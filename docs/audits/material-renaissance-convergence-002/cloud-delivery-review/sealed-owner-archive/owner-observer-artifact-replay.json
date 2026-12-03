@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "original_run_id": 47027802282,
+  "review_source": "c6f2d447ffcde56a200f645df4b30f9b13ac8d71",
+  "artifacts": [
+    {
+      "artifact_id": 15682640782,
+      "archive_bytes": 22653,
+      "archive_sha256": "cae309955eef1fe2af751735796b0fb47279cb21acec6894e514cd46b3304daa",
+      "members": [
+        {
+          "name": "additional-findings.json",
+          "bytes": 15793,
+          "sha256": "36d289d596d4a1c4bdf70a200a84616cde56f6cc4cc00b212dc231ad7ff00af3"
+        },
+        {
+          "name": "admission-register.json",
+          "bytes": 60431,
+          "sha256": "e6d6564255d431806662f5c08919fe512cdc684e13792d86a2a9207b4fcea0f0"
+        },
+        {
+          "name": "attempt-1.json",
+          "bytes": 123338,
+          "sha256": "56e3227dbee981c3174236d3f08f53731abe53cc2dd61d100e5a326294cb559f"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15681019462,
+      "archive_bytes": 1264127,
+      "archive_sha256": "905dbf356b07d7a1ec6f6a677913aedf0a31eb38e42cb5cf1aeea9d40cec9701",
+      "members": [
+        {
+          "name": "CyberSand-Megaflora-Performance-001-Windows.identity.json",
+          "bytes": 948,
+          "sha256": "43cadba7f3188436aad69098bb968995fc3c069e2469548fe0afc5c5154fc05b"
+        },
+        {
+          "name": "review.json",
+          "bytes": 3893,
+          "sha256": "50067c6654f06fd58003798853836f40cc688cb4b876307a3f019826a6523482"
+        },
+        {
+          "name": "producer-metadata.json",
+          "bytes": 7235,
+          "sha256": "25aa515ad67a6d9b384a4c296f88a714c09d40488ac423662df616257525cea1"
+        },
+        {
+          "name": "material-audition-evaluator.json",
+          "bytes": 4657428,
+          "sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7"
+        }
+      ]
+    }
+  ]
+}

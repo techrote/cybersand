@@ -1,0 +1,34 @@
+{
+  "archive": "evidence.tar.gz",
+  "bytes": 21714266,
+  "sha256": "a630f376b5feb10040fea3a3d0f1a178a032bdfb3bc45f6cdde859b75838108b",
+  "files": 1228,
+  "parts": [
+    {
+      "path": "evidence.tar.gz.part01",
+      "bytes": 5242880,
+      "sha256": "b95adeab2f0a73800d86cccd621e72a642ebdaeb555f49102d098351d47a1f26"
+    },
+    {
+      "path": "evidence.tar.gz.part02",
+      "bytes": 5242880,
+      "sha256": "45596bf9988a85249df174a048ba4146bed110748974e54d8f8d387f4f67b71c"
+    },
+    {
+      "path": "evidence.tar.gz.part03",
+      "bytes": 5242880,
+      "sha256": "f46091648eeae088444e76c963892d1588d1e2ba11b7658df940d2ebf0fcc226"
+    },
+    {
+      "path": "evidence.tar.gz.part04",
+      "bytes": 5242880,
+      "sha256": "c49ba483c853fe17097f37f19f1b4e4ae99b265c5d0fef9e7b4a4708edd2b7e9"
+    },
+    {
+      "path": "evidence.tar.gz.part05",
+      "bytes": 742746,
+      "sha256": "3b78bf877f20d87cfea8259b7c07bb872914d3ffb75c619b1669f2f35a5e8a8b"
+    }
+  ],
+  "scope": "Complete original quick auxiliary16-source/16-worker evidence, all864 retained snapshots, source/build/executable/process logs and original incomplete launch."
+}

@@ -1,0 +1,11 @@
+{
+  "frozen_validator_source": "aad5f8da8505b631a5b426f12f0e556cd5a6c5c5",
+  "observer_source": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+  "adapter_change": "Expected attempt literal1\u21922 only. Original artifacts, native samples and acceptance thresholds are untouched.",
+  "sha256": {
+    "review_causal_attempt2.py": "6b44cbfa945b4c20a8db0964b0e838c848ba1f01dd3eb2f4c12dc0e23f1a8c1d",
+    "tail_causality.py": "17abb13eb06132d3defb8bc8b46e9beb74acf10accbca4bc52d8c15c1f916edf",
+    "review_causal.py": "34f4f9315549e43d78f0daeaaac447083b08cfb90704f45c2de819d98e1c0fb4",
+    "review.py": "188e33b5d18cafa87d929a731fdc55d6c20dcf58b72f7f557bac17fe3cd97584"
+  }
+}

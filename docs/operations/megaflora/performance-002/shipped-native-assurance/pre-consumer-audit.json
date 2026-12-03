@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "pre-consumer-source-and-binary-audit",
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "source_tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+  "scope": "Observed frozen-validator and original-byte checks before the local executor outage; no new native or application execution. The final independent Windows consumer remains pending.",
+  "receipt_retention": "This checkpoint is reconstructed from retained tool outputs and inspected source after the local executor became unavailable. The fuller newly generated /tmp JSON receipts had not been published; they are not represented as retained byte-for-byte here. All original remote source, executable and MSVC artifact inputs remain available.",
+  "bundle_manifest_sha256": "f63643f8f241dd6d06a3e2967d499e69d3286b2632f37d251827a32e42a4b655",
+  "owner_manifest_sha256": "ea1f5a0f08f8573d4147b87d326cc140d35430cff81e428e2216130f3645e6a7",
+  "assembly_artifact_id": 15679267204,
+  "owner_artifact_id": 15680430930,
+  "frozen_bundle_validator": {
+    "status": "passed_before_outage",
+    "functions": [
+      "timing.load_bundle",
+      "delivery_contract.validate_native_bundle"
+    ],
+    "repository": "separate filtered verification repository; shared shallow state unchanged",
+    "merge_base": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "apparatus": "native/bench/megaflora_scale.cpp",
+    "apparatus_sha256": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+    "compiler": "Microsoft C/C++ 19.44.35230 for x64",
+    "flags": [
+      "/nologo",
+      "/std:c++20",
+      "/O2",
+      "/EHsc",
+      "/MT",
+      "/Inative/include"
+    ],
+    "roles": {
+      "control": {
+        "source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+        "tree": "c20528bd4118028ee78e3400db7cd049287cbb52",
+        "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+        "native_input_files": 95,
+        "binary": "control-megaflora-scale.exe",
+        "binary_bytes": 1056768,
+        "binary_sha256": "2923433db9a953186efdf7ca8f85bee3ebd80a08618c89931002198553faf86d"
+      },
+      "candidate": {
+        "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+        "tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+        "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+        "native_input_files": 98,
+        "binary": "candidate-megaflora-scale.exe",
+        "binary_bytes": 1062400,
+        "binary_sha256": "7d9a8e7e82053f9eed6e9623d433ec5b4d41d3738aa2b74b1887f4e3bbd5f11a"
+      }
+    }
+  },
+  "build_log_replay": {
+    "status": "passed_before_outage",
+    "artifact_id": 15671333088,
+    "artifact_bytes": 27322067,
+    "artifact_sha256": "580704d13ea1932b84862d50556f3c43bfcb4dc74bc9228e630a97508181acdd",
+    "original_logs_rehashed": 10,
+    "complete_build_receipts_equal_manifest": 2,
+    "all_compile_and_link_exits": 0,
+    "all_command_flag_arrays_match": true
+  },
+  "launcher_audit": {
+    "source_path": "tools/megaflora_performance/package.py",
+    "helper_path": "tools/megaflora_performance/owner_tools.py",
+    "absolute_bundled_python": true,
+    "external_python_git_overrides_cleared": true,
+    "exit_code_preserved_before_pause": true,
+    "new_output_outside_package_required": true,
+    "bundle_mode_does_not_compile": true
+  },
+  "comparison_scope": {
+    "default_cases": [
+      "botanical-monument-512x512",
+      "botanical-forest-512x512",
+      "botanical-fungal-512x512"
+    ],
+    "default_workers": [
+      1,
+      4
+    ],
+    "independent_consumer_workers": [
+      1
+    ],
+    "independent_consumer_native_processes": 12,
+    "order": "ABBA",
+    "native_seconds": 600,
+    "actual_workers": "Per-tick observed_workers, summary maximum and independent histograms remain separate from configured_workers.",
+    "native_timeout_status": 124,
+    "incomplete_native_exit": 2,
+    "aggregate_failure_exit": 1,
+    "incomplete_speedup": "No qualified ratio.",
+    "windows_peak_process_rss": "Unavailable, recorded as null; native storage estimates separately identified."
+  },
+  "hold": {
+    "package_disposition": "Draft/HOLD",
+    "physical_owner_acceptance": false,
+    "registered_95_percent_gate_evaluated": false,
+    "inherited_botanical_campaign_replaced": false,
+    "runtime_publication_eligible": false,
+    "prior_amd_p99_finding_unchanged": true
+  },
+  "supplemental_observer": {
+    "source": "3b8a3364225c60ce2c6ac3f15bebb87cade984e5",
+    "path": "docs/audits/material-renaissance-convergence-002/cloud-delivery-review/review_consumers.py",
+    "git_blob": "06118f42cfc07b492757fe43b1a121fc645d6121",
+    "static_review": "No blocker found; complete frozen validators run before the supplemental binding.",
+    "assertions": [
+      "All source_inputs and build objects equal the actual sealed manifest.",
+      "Each command[0] equals the authenticated package/native-comparison/role executable.",
+      "Each command[1] equals the exact isolated case/worker/sequence/role output prefix.",
+      "All twelve original quick one-worker ABBA processes remain required."
+    ],
+    "controls_source": "test_review_consumers.py",
+    "controls_git_blob": "6f8235bebaa69f837e166244149b4a52f009e19e",
+    "control_execution_scope": "Seven controls reported passed by Specialist C; this lane independently read their published source and did not rerun them."
+  },
+  "prior_local_attempts": [
+    {
+      "status": "incomplete",
+      "reason": "Shared repository shallow boundary caused merge-base to exit1 before full bundle validation.",
+      "correction": "Separate full-ancestry filtered repository; successful unchanged validator."
+    },
+    {
+      "status": "artifact_scope_mismatch",
+      "reason": "Smaller assembly artifact intentionally omits original native-comparison build logs.",
+      "correction": "Used authenticated full MSVC artifact15671333088; all ten original log bytes matched."
+    }
+  ]
+}

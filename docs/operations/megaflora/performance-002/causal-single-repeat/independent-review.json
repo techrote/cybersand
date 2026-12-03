@@ -1,0 +1,349 @@
+{
+  "admission_changed": false,
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682466234/zip",
+    "created_at": "2026-12-03T03:22:20Z",
+    "digest": "sha256:049b78f5f89748d2f5248c638e89a5c4fcc14309ebeb0f181631d2e16f5de2b9",
+    "expired": false,
+    "expires_at": "2027-03-03T03:18:26Z",
+    "id": 15682466234,
+    "name": "material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-2-1",
+    "size_in_bytes": 4097190,
+    "updated_at": "2026-12-03T03:22:20Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15682466234",
+    "workflow_run": {
+      "head_branch": "experiments/material-convergence-002-tail-causality",
+      "head_repository_id": 1350077435,
+      "head_sha": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+      "id": 47016308236,
+      "repository_id": 1350077435
+    }
+  },
+  "binary_match_to_original_attempt": {
+    "legacy": true,
+    "miss_outlined": true,
+    "outlined": true,
+    "selected": true
+  },
+  "job_id": 143981004503,
+  "observation": {
+    "actual_worker_count": 4,
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "all_native_intervals_revalidated": true,
+    "binary_identity": {
+      "legacy": {
+        "bytes": 888840,
+        "path": "evidence/build/legacy/material-probe",
+        "sha256": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+      },
+      "miss_outlined": {
+        "bytes": 997856,
+        "path": "evidence/build/miss_outlined/material-probe",
+        "sha256": "8a484190b4d346b7830c0138848bb19315171495443dec3d64cb65fb8de22d9f"
+      },
+      "outlined": {
+        "bytes": 997856,
+        "path": "evidence/build/outlined/material-probe",
+        "sha256": "a975a638e2ace9286f79d91c399680277d92b4a52b4a091394366a6f48b17d2a"
+      },
+      "selected": {
+        "bytes": 997720,
+        "path": "evidence/build/selected/material-probe",
+        "sha256": "f08445866d069a82b159a0768279da5d0db7bec42344f9e8490c3153bc20dd38"
+      }
+    },
+    "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "compiler_version": "13.3.0",
+    "cpu_models": [
+      "Intel(R) Xeon(R) 6975P-C"
+    ],
+    "native_tick_intervals": 8192,
+    "new_native_execution_performed": false,
+    "original_reduction": {
+      "all_original_samples_retained": true,
+      "comparisons": [
+        {
+          "exact_reported_tuples_and_counted_work": true,
+          "observations": {
+            "maximum_tick_ms": 6.507314,
+            "median_tick_ms": 4.174643,
+            "p95_tick_ms": 4.4075085000000005,
+            "p99_repeat_ms": [
+              4.65675,
+              4.952769,
+              4.496015,
+              4.974507,
+              5.159052,
+              4.399551,
+              4.648776,
+              4.600972
+            ],
+            "p99_tick_ms": 4.652763,
+            "ticks_per_second": 239.55090844400002
+          },
+          "original_numeric_floor_met_in_this_subset": true,
+          "original_tail_review_triggered_in_this_subset": false,
+          "processes": 8,
+          "role": "selected",
+          "scene": "active_liquids",
+          "side": 512,
+          "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "versus_legacy": {
+            "p95_ratio": 1.0369241935180307,
+            "p99_ratio": 1.0660810292639602,
+            "throughput_ratio": 0.9621195274780513
+          },
+          "versus_selected": {
+            "p95_ratio": 1.0,
+            "p99_ratio": 1.0,
+            "throughput_ratio": 1.0
+          },
+          "workers": 4
+        },
+        {
+          "exact_reported_tuples_and_counted_work": true,
+          "observations": {
+            "maximum_tick_ms": 6.197084,
+            "median_tick_ms": 4.1322235,
+            "p95_tick_ms": 4.3126549999999995,
+            "p99_repeat_ms": [
+              4.628683,
+              4.756856,
+              5.746464,
+              4.756219,
+              4.416277,
+              4.654094,
+              4.353447,
+              4.395175
+            ],
+            "p99_tick_ms": 4.6413885,
+            "ticks_per_second": 243.1847226835
+          },
+          "original_numeric_floor_met_in_this_subset": true,
+          "original_tail_review_triggered_in_this_subset": false,
+          "processes": 8,
+          "role": "outlined",
+          "scene": "active_liquids",
+          "side": 512,
+          "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+          "versus_legacy": {
+            "p95_ratio": 1.0146086633290672,
+            "p99_ratio": 1.0634748061085224,
+            "throughput_ratio": 0.9767141857148329
+          },
+          "versus_selected": {
+            "p95_ratio": 0.9784791112711408,
+            "p99_ratio": 0.9975553235786992,
+            "throughput_ratio": 1.0151692776416645
+          },
+          "workers": 4
+        },
+        {
+          "exact_reported_tuples_and_counted_work": true,
+          "observations": {
+            "maximum_tick_ms": 5.63897,
+            "median_tick_ms": 4.1093415,
+            "p95_tick_ms": 4.3247345,
+            "p99_repeat_ms": [
+              4.445489,
+              4.805186,
+              4.871626,
+              4.379568,
+              4.290297,
+              4.496689,
+              4.460813,
+              4.385286
+            ],
+            "p99_tick_ms": 4.453151,
+            "ticks_per_second": 243.9878112305
+          },
+          "original_numeric_floor_met_in_this_subset": true,
+          "original_tail_review_triggered_in_this_subset": false,
+          "processes": 8,
+          "role": "miss_outlined",
+          "scene": "active_liquids",
+          "side": 512,
+          "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+          "versus_legacy": {
+            "p95_ratio": 1.0174505241662275,
+            "p99_ratio": 1.0203442130080198,
+            "throughput_ratio": 0.979939667840455
+          },
+          "versus_selected": {
+            "p95_ratio": 0.9812197752993556,
+            "p99_ratio": 0.957098180156608,
+            "throughput_ratio": 1.0185217531226236
+          },
+          "workers": 4
+        },
+        {
+          "exact_reported_tuples_and_counted_work": true,
+          "observations": {
+            "maximum_tick_ms": 19.631531,
+            "median_tick_ms": 15.572445,
+            "p95_tick_ms": 16.5939975,
+            "p99_repeat_ms": [
+              16.777928,
+              17.06856,
+              16.912655,
+              16.999377,
+              16.9179,
+              16.941969,
+              18.96103,
+              17.182503
+            ],
+            "p99_tick_ms": 16.970672999999998,
+            "ticks_per_second": 63.523417993500004
+          },
+          "original_numeric_floor_met_in_this_subset": true,
+          "original_tail_review_triggered_in_this_subset": false,
+          "processes": 8,
+          "role": "selected",
+          "scene": "active_liquids",
+          "side": 1024,
+          "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+          "versus_legacy": {
+            "p95_ratio": 1.0184485657772937,
+            "p99_ratio": 1.0237989736716733,
+            "throughput_ratio": 0.9832593613626527
+          },
+          "versus_selected": {
+            "p95_ratio": 1.0,
+            "p99_ratio": 1.0,
+            "throughput_ratio": 1.0
+          },
+          "workers": 4
+        },
+        {
+          "exact_reported_tuples_and_counted_work": true,
+          "observations": {
+            "maximum_tick_ms": 21.695627,
+            "median_tick_ms": 15.6365715,
+            "p95_tick_ms": 16.761077999999998,
+            "p99_repeat_ms": [
+              21.398727,
+              16.96568,
+              17.494871,
+              16.78793,
+              16.475026,
+              17.523338,
+              16.698071,
+              16.738331
+            ],
+            "p99_tick_ms": 16.876804999999997,
+            "ticks_per_second": 63.36331524735
+          },
+          "original_numeric_floor_met_in_this_subset": true,
+          "original_tail_review_triggered_in_this_subset": false,
+          "processes": 8,
+          "role": "outlined",
+          "scene": "active_liquids",
+          "side": 1024,
+          "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5",
+          "versus_legacy": {
+            "p95_ratio": 1.0287030506049761,
+            "p99_ratio": 1.0181361480394422,
+            "throughput_ratio": 0.9807811804192411
+          },
+          "versus_selected": {
+            "p95_ratio": 1.0100687311782466,
+            "p99_ratio": 0.9944688109894051,
+            "throughput_ratio": 0.9974796263927992
+          },
+          "workers": 4
+        },
+        {
+          "exact_reported_tuples_and_counted_work": true,
+          "observations": {
+            "maximum_tick_ms": 21.555189,
+            "median_tick_ms": 15.59896,
+            "p95_tick_ms": 16.699149,
+            "p99_repeat_ms": [
+              17.145331,
+              20.418614,
+              16.88946,
+              17.02231,
+              17.653211,
+              17.672278,
+              17.273596,
+              16.639078
+            ],
+            "p99_tick_ms": 17.2094635,
+            "ticks_per_second": 63.3659153893
+          },
+          "original_numeric_floor_met_in_this_subset": true,
+          "original_tail_review_triggered_in_this_subset": false,
+          "processes": 8,
+          "role": "miss_outlined",
+          "scene": "active_liquids",
+          "side": 1024,
+          "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3",
+          "versus_legacy": {
+            "p95_ratio": 1.024902188200964,
+            "p99_ratio": 1.0382046173855406,
+            "throughput_ratio": 0.9808214272131632
+          },
+          "versus_selected": {
+            "p95_ratio": 1.0063367190455463,
+            "p99_ratio": 1.014070773740087,
+            "throughput_ratio": 0.997520558414912
+          },
+          "workers": 4
+        }
+      ],
+      "disposition": "EXPERIMENT_ONLY_NOT_ADMISSION_QUALIFICATION",
+      "exact_reported_tuples_and_counted_work": true,
+      "independent_processes": 64,
+      "measured_native_tick_intervals": 8192,
+      "scope": "Two unchanged ordinary cases with eight independent process repeats. This subset cannot replace the complete registered matrix, erase earlier negative observations, qualify botanical performance, or authorize runtime publication."
+    },
+    "original_rows": 64,
+    "original_runs_sha256": "958091acdd7a6d2311db0fdf145bbfca1675c1aac82184e4aa4186e6e3ec3ced",
+    "original_summary_sha256": "1f7e3c8a9b2de0ce7a4c4c04cd43b13c02b7d81faa41475638f71d1c609c7332",
+    "physical_owner_acceptance": false,
+    "producer_host": {
+      "GITHUB_JOB": "collect",
+      "GITHUB_RUN_ATTEMPT": "2",
+      "GITHUB_RUN_ID": "47016308236",
+      "GITHUB_SHA": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+      "ImageOS": "ubuntu24",
+      "ImageVersion": "20261122.23.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_NAME": "GitHub Actions 1000183244",
+      "RUNNER_OS": "Linux"
+    },
+    "replica": 1,
+    "source_files_verified": {
+      "legacy": 86,
+      "miss_outlined": 98,
+      "outlined": 98,
+      "selected": 98
+    },
+    "status": "passed"
+  },
+  "observer_source": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+  "physical_owner_acceptance": false,
+  "primary_changed": false,
+  "requested_repeats": 1,
+  "review_inputs": {
+    "adapter_change": "Expected attempt literal1\u21922 only. Original artifacts, native samples and acceptance thresholds are untouched.",
+    "frozen_validator_source": "aad5f8da8505b631a5b426f12f0e556cd5a6c5c5",
+    "observer_source": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203",
+    "sha256": {
+      "review.py": "188e33b5d18cafa87d929a731fdc55d6c20dcf58b72f7f557bac17fe3cd97584",
+      "review_causal.py": "34f4f9315549e43d78f0daeaaac447083b08cfb90704f45c2de819d98e1c0fb4",
+      "review_causal_attempt2.py": "6b44cbfa945b4c20a8db0964b0e838c848ba1f01dd3eb2f4c12dc0e23f1a8c1d",
+      "tail_causality.py": "17abb13eb06132d3defb8bc8b46e9beb74acf10accbca4bc52d8c15c1f916edf"
+    }
+  },
+  "run_attempt": 2,
+  "run_id": 47016308236,
+  "schema": "cybersand.material-convergence.single-causal-repeat-independent.v1",
+  "scope": "One naturally allocated host only. No CPU selection or additional rerun. All4 roles,2 original cases,8 repeats and8192 native intervals retained. Original AMD ordinary tail HOLD and every earlier adverse observation remain unchanged.",
+  "status": "passed"
+}

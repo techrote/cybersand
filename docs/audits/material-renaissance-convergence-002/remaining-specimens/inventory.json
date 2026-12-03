@@ -1,0 +1,94 @@
+{
+  "schema": "cybersand.material-convergence.remaining-specimen-archive.v1",
+  "archive": "evidence.tar.gz",
+  "bytes": 137519,
+  "sha256": "c22a4cb1310c5f07409661ccf396f4a7986aa49a7f6738f9e073254cea8e929c",
+  "records": [
+    {
+      "file": "README.md",
+      "bytes": 3781,
+      "sha256": "0042c4f43ce38337f6fc5566aafe53cb34fdf7dfa70364715c7dd1ebb9e4fb2d"
+    },
+    {
+      "file": "epiphyte-humus-3072.png",
+      "bytes": 8669,
+      "sha256": "0c3c5adf8d626947ade7c38e0f5217f4d5dc47035a389b24936972a2dbcba41d"
+    },
+    {
+      "file": "fungal-180-tick0000.png",
+      "bytes": 1909,
+      "sha256": "682ffffa50d7746816cb1fb1b1a3246143d03de7b2787e105743cab5b7171c64"
+    },
+    {
+      "file": "fungal-180-tick128.png",
+      "bytes": 6466,
+      "sha256": "304cdd9e9c9f5a0a2fc97f0fc13f7ee75028d0c1549d559f8e5fa4d6dfcc32e3"
+    },
+    {
+      "file": "fungal-180-tick1536.png",
+      "bytes": 31177,
+      "sha256": "7a11ae5707cdbc235097540a9c706435d38837dfdb097c32ac6076833f15f90c"
+    },
+    {
+      "file": "fungal-180-tick4096.png",
+      "bytes": 31510,
+      "sha256": "6e0000556036ecc255d1066dd3208bf12152b5b2df665cfa8b321dfdadb4e755"
+    },
+    {
+      "file": "fungal-180-tick512.png",
+      "bytes": 20552,
+      "sha256": "d18cc53673855ce1c0766affe7e27f542a112d35cd081186f4708bb124e90eeb"
+    },
+    {
+      "file": "independent-review.json",
+      "bytes": 7872,
+      "sha256": "a25b1b1cb597afa9b51585cc7ac0a0d02b686fa2a7b83a516272639c1fcba9fa"
+    },
+    {
+      "file": "original-native-receipt.json",
+      "bytes": 90600,
+      "sha256": "a81056fb79dd5da4664a54757a87773b4990782e3b12f7b71a707414b3075a4b"
+    },
+    {
+      "file": "review.py",
+      "bytes": 6280,
+      "sha256": "46cb03ff0b914056ca7d89b4f07b88fb19098965a8def43f33cecb7bda4983d7"
+    },
+    {
+      "file": "reviewer-attempt-1.json",
+      "bytes": 705,
+      "sha256": "b2a3a391756e61ec644aaeca651e51a66004e7db19749ff0632cc54d5f70b8b8"
+    },
+    {
+      "file": "reviewer-attempt-1.py",
+      "bytes": 6088,
+      "sha256": "834f2f95889a8f5cfe970bd40b68f6397a3bd39e45a681e3f64663ee5dd1dabf"
+    },
+    {
+      "file": "reviewer-premise-correction.json",
+      "bytes": 543,
+      "sha256": "9946027249b9b0d54ddf5fc74f47823f9c9d03b6f05029808dc0df950769f647"
+    },
+    {
+      "file": "run-test_megaflora_colonies.log",
+      "bytes": 2896,
+      "sha256": "4e70607236793f83d7f59004e7422bc70470a0858414dd4d663b585c8b07fb1e"
+    },
+    {
+      "file": "run-test_megaflora_fungal.log",
+      "bytes": 3100,
+      "sha256": "47e9b9a649a7428b022e412e660ea1c0f5a8853304e982e02449578c5947a9ea"
+    },
+    {
+      "file": "test_megaflora_colonies.cpp",
+      "bytes": 19629,
+      "sha256": "072190f5da839bca7d8e986ca85e44e5996115cdfa2a89a0e3c96ae9598ed136"
+    },
+    {
+      "file": "test_megaflora_fungal.cpp",
+      "bytes": 30651,
+      "sha256": "e6c3cbeb8e9b4f09db3f5e4df33919b0509c2379b131d292b6519f20eeb754ec"
+    }
+  ],
+  "status": "all_original_member_bytes_verified"
+}

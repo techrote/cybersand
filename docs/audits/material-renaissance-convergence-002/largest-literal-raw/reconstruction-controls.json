@@ -1,0 +1,99 @@
+{
+  "schema": "cybersand.material-largest-literal.reconstruction-controls.v1",
+  "status": "passed",
+  "positive": 1,
+  "negative_controls": 5,
+  "reconstruction_script_sha256": "0824e02e22a5044ff9e68fd956fc4979dbc825724fd5d2863a8b767fcfc331ac",
+  "checks": [
+    {
+      "check": "exact original archive reconstruction",
+      "command": [
+        "python3",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication/reconstruct.py",
+        "--source",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication",
+        "--output",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/Reconstructed original archives with spaces"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "{\n  \"schema\": \"cybersand.material-largest-literal.raw-reconstruction.v1\",\n  \"status\": \"passed\",\n  \"source_commit\": \"6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b\",\n  \"observer_commit\": \"1dd86bcf14e8c57e41be533d204eeb6a5c940650\",\n  \"run_id\": 47020868305,\n  \"run_attempt\": 1,\n  \"parts_manifest_sha256\": \"7ba6e7e0b0d4ec30427af0c46b315ca602d2930c9d0afb394202deaf75d37efa\",\n  \"artifacts\": {\n    \"control\": {\n      \"file\": \"control.zip\",\n      \"bytes\": 21756574,\n      \"sha256\": \"22a82898cc9e94ac19d5a07bedbb0c772be89fcd7a6f57d31afdcddc6b380bfa\"\n    },\n    \"candidate\": {\n      \"file\": \"candidate.zip\",\n      \"bytes\": 21768210,\n      \"sha256\": \"35bc517ffff2fdf0ebcf172387ead0838379a18a319fef5c300fbbccbb614cbe\"\n    }\n  },\n  \"original_zip_bytes_preserved\": true,\n  \"recompressed\": false,\n  \"extracted\": false,\n  \"native_execution\": false,\n  \"performance_qualification\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "check": "existing evidence refusal",
+      "command": [
+        "python3",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication/reconstruct.py",
+        "--source",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication",
+        "--output",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/Reconstructed original archives with spaces"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "{\"status\": \"failed\", \"error\": \"Choose a new output directory; existing evidence is never overwritten\"}\n",
+      "stderr": ""
+    },
+    {
+      "check": "corrupted segment refusal",
+      "command": [
+        "python3",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication/reconstruct.py",
+        "--source",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/corrupted segment",
+        "--output",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/Rejected corrupted segment"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "{\"status\": \"failed\", \"error\": \"Part size or SHA-256 mismatch: control.zip.part01\"}\n",
+      "stderr": ""
+    },
+    {
+      "check": "missing segment refusal",
+      "command": [
+        "python3",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication/reconstruct.py",
+        "--source",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/missing segment",
+        "--output",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/Rejected missing segment"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "{\"status\": \"failed\", \"error\": \"Missing or aliased part: control.zip.part01\"}\n",
+      "stderr": ""
+    },
+    {
+      "check": "reordered segments refusal",
+      "command": [
+        "python3",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication/reconstruct.py",
+        "--source",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/reordered segments",
+        "--output",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/Rejected reordered segments"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "{\"status\": \"failed\", \"error\": \"Wrong part name, offset, or size: control.zip.part01\"}\n",
+      "stderr": ""
+    },
+    {
+      "check": "changed original archive identity refusal",
+      "command": [
+        "python3",
+        "/tmp/cybersand-mrc002/largest-literal-raw-publication/reconstruct.py",
+        "--source",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/changed original archive identity",
+        "--output",
+        "/tmp/cybersand-mrc002/largest-literal-raw-checks/Rejected changed original archive identity"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 1,
+      "stdout": "{\"status\": \"failed\", \"error\": \"Original artifact identity changed: control\"}\n",
+      "stderr": ""
+    }
+  ]
+}

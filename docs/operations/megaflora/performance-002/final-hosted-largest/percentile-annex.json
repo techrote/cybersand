@@ -1,0 +1,1641 @@
+{
+  "all_worker_field_map": {
+    "coverage": "Every original configured1/2/4/6-worker process remains in the immutable referenced full review. The concise records below select completed one-worker processes only.",
+    "damage": "damage.phases[pre_cut|post_cut|response_until_final_rest|active_response|final_post_cut_rest]",
+    "fields": [
+      "ticks",
+      "native_seconds",
+      "p50_ms",
+      "p95_ms",
+      "p99_ms",
+      "maximum_ms"
+    ],
+    "phases": [
+      "active",
+      "rest_nonwrap",
+      "rest_epoch_wraps",
+      "rest"
+    ],
+    "root": "reports[index].groups[index].runs[index].result"
+  },
+  "candidate": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "classification": "Active means visited_cells !=0 or active_blocks_after !=0. Rest uses zero for both. Rest epoch-wrap means tick>1 and (tick-1)%255==0. The original reader remains unchanged.",
+  "completed_one_worker_processes": [
+    {
+      "case": "botanical-fungal-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/active",
+          "maximum_ms": 2.086068,
+          "native_seconds": 1.66685635,
+          "p50_ms": 0.97829,
+          "p95_ms": 1.403242,
+          "p99_ms": 1.448507,
+          "ticks": 1669
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest",
+          "maximum_ms": 0.223311,
+          "native_seconds": 0.00645465,
+          "p50_ms": 0.00055,
+          "p95_ms": 0.00077,
+          "p99_ms": 0.00079,
+          "ticks": 6523
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_epoch_wraps",
+          "maximum_ms": 0.223311,
+          "native_seconds": 0.002320726,
+          "p50_ms": 0.080716,
+          "p95_ms": 0.112699,
+          "p99_ms": 0.223311,
+          "ticks": 26
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_nonwrap",
+          "maximum_ms": 0.019932,
+          "native_seconds": 0.004133924,
+          "p50_ms": 0.00055,
+          "p95_ms": 0.00077,
+          "p99_ms": 0.000785,
+          "ticks": 6497
+        }
+      },
+      "role": "control",
+      "sequence": 0,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-fungal-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/active",
+          "maximum_ms": 0.667686,
+          "native_seconds": 0.561132891,
+          "p50_ms": 0.346,
+          "p95_ms": 0.439599,
+          "p99_ms": 0.48526,
+          "ticks": 1669
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest",
+          "maximum_ms": 0.014593,
+          "native_seconds": 0.000872908,
+          "p50_ms": 0.000128,
+          "p95_ms": 0.000143,
+          "p99_ms": 0.000152,
+          "ticks": 6523
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_epoch_wraps",
+          "maximum_ms": 0.014593,
+          "native_seconds": 1.8504e-05,
+          "p50_ms": 0.000151,
+          "p95_ms": 0.000246,
+          "p99_ms": 0.014593,
+          "ticks": 26
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_nonwrap",
+          "maximum_ms": 0.010837,
+          "native_seconds": 0.000854404,
+          "p50_ms": 0.000128,
+          "p95_ms": 0.000143,
+          "p99_ms": 0.000151,
+          "ticks": 6497
+        }
+      },
+      "role": "candidate",
+      "sequence": 1,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-fungal-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/active",
+          "maximum_ms": 0.635363,
+          "native_seconds": 0.557719108,
+          "p50_ms": 0.344429,
+          "p95_ms": 0.431665,
+          "p99_ms": 0.474189,
+          "ticks": 1669
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest",
+          "maximum_ms": 0.01059,
+          "native_seconds": 0.000847764,
+          "p50_ms": 0.000126,
+          "p95_ms": 0.00014,
+          "p99_ms": 0.000147,
+          "ticks": 6523
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_epoch_wraps",
+          "maximum_ms": 0.01059,
+          "native_seconds": 1.4438e-05,
+          "p50_ms": 0.000149,
+          "p95_ms": 0.000192,
+          "p99_ms": 0.01059,
+          "ticks": 26
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_nonwrap",
+          "maximum_ms": 0.004818,
+          "native_seconds": 0.000833326,
+          "p50_ms": 0.000126,
+          "p95_ms": 0.00014,
+          "p99_ms": 0.000145,
+          "ticks": 6497
+        }
+      },
+      "role": "candidate",
+      "sequence": 2,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-fungal-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/active",
+          "maximum_ms": 2.072985,
+          "native_seconds": 1.667625217,
+          "p50_ms": 0.981096,
+          "p95_ms": 1.404932,
+          "p99_ms": 1.445929,
+          "ticks": 1669
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest",
+          "maximum_ms": 0.210586,
+          "native_seconds": 0.006261927,
+          "p50_ms": 0.000543,
+          "p95_ms": 0.000762,
+          "p99_ms": 0.000781,
+          "ticks": 6523
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_epoch_wraps",
+          "maximum_ms": 0.210586,
+          "native_seconds": 0.00233767,
+          "p50_ms": 0.080965,
+          "p95_ms": 0.118326,
+          "p99_ms": 0.210586,
+          "ticks": 26
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_nonwrap",
+          "maximum_ms": 0.016876,
+          "native_seconds": 0.003924257,
+          "p50_ms": 0.000543,
+          "p95_ms": 0.000761,
+          "p99_ms": 0.000773,
+          "ticks": 6497
+        }
+      },
+      "role": "control",
+      "sequence": 3,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/active",
+          "maximum_ms": 11.2288,
+          "native_seconds": 60.083536197,
+          "p50_ms": 5.995737,
+          "p95_ms": 10.096711,
+          "p99_ms": 10.432781,
+          "ticks": 9005
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/rest",
+          "maximum_ms": 0.239472,
+          "native_seconds": 0.025439549,
+          "p50_ms": 0.0006,
+          "p95_ms": 0.000838,
+          "p99_ms": 0.000857,
+          "ticks": 23763
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/rest_epoch_wraps",
+          "maximum_ms": 0.239472,
+          "native_seconds": 0.009094066,
+          "p50_ms": 0.091771,
+          "p95_ms": 0.116044,
+          "p99_ms": 0.239472,
+          "ticks": 93
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/rest_nonwrap",
+          "maximum_ms": 0.021203,
+          "native_seconds": 0.016345483,
+          "p50_ms": 0.000599,
+          "p95_ms": 0.000838,
+          "p99_ms": 0.000852,
+          "ticks": 23670
+        }
+      },
+      "role": "control",
+      "sequence": 0,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/active",
+          "maximum_ms": 5.667505,
+          "native_seconds": 19.445735521,
+          "p50_ms": 2.191805,
+          "p95_ms": 3.457059,
+          "p99_ms": 3.584871,
+          "ticks": 9005
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/rest",
+          "maximum_ms": 0.007809,
+          "native_seconds": 0.003246323,
+          "p50_ms": 0.000134,
+          "p95_ms": 0.000149,
+          "p99_ms": 0.000162,
+          "ticks": 23763
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/rest_epoch_wraps",
+          "maximum_ms": 0.007809,
+          "native_seconds": 2.3062e-05,
+          "p50_ms": 0.000163,
+          "p95_ms": 0.000192,
+          "p99_ms": 0.007809,
+          "ticks": 93
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/rest_nonwrap",
+          "maximum_ms": 0.007807,
+          "native_seconds": 0.003223261,
+          "p50_ms": 0.000134,
+          "p95_ms": 0.000148,
+          "p99_ms": 0.000159,
+          "ticks": 23670
+        }
+      },
+      "role": "candidate",
+      "sequence": 1,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/active",
+          "maximum_ms": 4.391962,
+          "native_seconds": 19.550979437,
+          "p50_ms": 2.200524,
+          "p95_ms": 3.478983,
+          "p99_ms": 3.598545,
+          "ticks": 9005
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/rest",
+          "maximum_ms": 0.007792,
+          "native_seconds": 0.003235784,
+          "p50_ms": 0.000133,
+          "p95_ms": 0.000148,
+          "p99_ms": 0.000159,
+          "ticks": 23763
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/rest_epoch_wraps",
+          "maximum_ms": 0.007792,
+          "native_seconds": 2.2843e-05,
+          "p50_ms": 0.00016,
+          "p95_ms": 0.000191,
+          "p99_ms": 0.007792,
+          "ticks": 93
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/rest_nonwrap",
+          "maximum_ms": 0.007521,
+          "native_seconds": 0.003212941,
+          "p50_ms": 0.000133,
+          "p95_ms": 0.000148,
+          "p99_ms": 0.000156,
+          "ticks": 23670
+        }
+      },
+      "role": "candidate",
+      "sequence": 2,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/active",
+          "maximum_ms": 11.530843,
+          "native_seconds": 60.173059208,
+          "p50_ms": 5.996035,
+          "p95_ms": 10.120757,
+          "p99_ms": 10.548701,
+          "ticks": 9005
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/rest",
+          "maximum_ms": 0.258671,
+          "native_seconds": 0.025616764,
+          "p50_ms": 0.000611,
+          "p95_ms": 0.000857,
+          "p99_ms": 0.000877,
+          "ticks": 23763
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/rest_epoch_wraps",
+          "maximum_ms": 0.258671,
+          "native_seconds": 0.009011361,
+          "p50_ms": 0.092004,
+          "p95_ms": 0.113623,
+          "p99_ms": 0.258671,
+          "ticks": 93
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/rest_nonwrap",
+          "maximum_ms": 0.021172,
+          "native_seconds": 0.016605403,
+          "p50_ms": 0.00061,
+          "p95_ms": 0.000856,
+          "p99_ms": 0.000871,
+          "ticks": 23670
+        }
+      },
+      "role": "control",
+      "sequence": 3,
+      "source_review_public": {
+        "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+        "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/active",
+          "maximum_ms": 46.044214,
+          "native_seconds": 165.667986785,
+          "p50_ms": 16.384969,
+          "p95_ms": 32.53058,
+          "p99_ms": 33.639533,
+          "ticks": 8984
+        },
+        "damage.active_response": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/damage/phases/active_response",
+          "maximum_ms": 32.145775,
+          "native_seconds": 6.695294401,
+          "p50_ms": 10.701676,
+          "p95_ms": 18.181974,
+          "p99_ms": 25.298145,
+          "ticks": 691
+        },
+        "damage.final_post_cut_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/damage/phases/final_post_cut_rest",
+          "maximum_ms": 1.249156,
+          "native_seconds": 0.14471848,
+          "p50_ms": 0.005661,
+          "p95_ms": 0.006362,
+          "p99_ms": 0.008696,
+          "ticks": 15694
+        },
+        "damage.post_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/damage/phases/post_cut",
+          "maximum_ms": 32.145775,
+          "native_seconds": 6.840012881,
+          "p50_ms": 0.00567,
+          "p95_ms": 0.013585,
+          "p99_ms": 13.359756,
+          "ticks": 16385
+        },
+        "damage.pre_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/damage/phases/pre_cut",
+          "maximum_ms": 46.044214,
+          "native_seconds": 159.193876589,
+          "p50_ms": 0.0057,
+          "p95_ms": 29.449717,
+          "p99_ms": 32.786649,
+          "ticks": 32767
+        },
+        "damage.response_until_final_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/damage/phases/response_until_final_rest",
+          "maximum_ms": 32.145775,
+          "native_seconds": 6.695294401,
+          "p50_ms": 10.701676,
+          "p95_ms": 18.181974,
+          "p99_ms": 25.298145,
+          "ticks": 691
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest",
+          "maximum_ms": 1.249156,
+          "native_seconds": 0.365902685,
+          "p50_ms": 0.00566,
+          "p95_ms": 0.006352,
+          "p99_ms": 0.010409,
+          "ticks": 40168
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_epoch_wraps",
+          "maximum_ms": 1.249156,
+          "native_seconds": 0.134459422,
+          "p50_ms": 0.846406,
+          "p95_ms": 1.04746,
+          "p99_ms": 1.196387,
+          "ticks": 157
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_nonwrap",
+          "maximum_ms": 0.045254,
+          "native_seconds": 0.231443263,
+          "p50_ms": 0.00566,
+          "p95_ms": 0.006332,
+          "p99_ms": 0.006573,
+          "ticks": 40011
+        }
+      },
+      "role": "control",
+      "sequence": 0,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/active",
+          "maximum_ms": 14.359216,
+          "native_seconds": 50.707880564,
+          "p50_ms": 4.566893,
+          "p95_ms": 10.55954,
+          "p99_ms": 11.094156,
+          "ticks": 8984
+        },
+        "damage.active_response": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/damage/phases/active_response",
+          "maximum_ms": 12.441835,
+          "native_seconds": 3.042716569,
+          "p50_ms": 4.519916,
+          "p95_ms": 10.247109,
+          "p99_ms": 11.263641,
+          "ticks": 691
+        },
+        "damage.final_post_cut_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/damage/phases/final_post_cut_rest",
+          "maximum_ms": 0.022782,
+          "native_seconds": 0.02091049,
+          "p50_ms": 0.001313,
+          "p95_ms": 0.001362,
+          "p99_ms": 0.001522,
+          "ticks": 15694
+        },
+        "damage.post_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/damage/phases/post_cut",
+          "maximum_ms": 12.441835,
+          "native_seconds": 3.063627059,
+          "p50_ms": 0.001313,
+          "p95_ms": 0.001552,
+          "p99_ms": 6.070632,
+          "ticks": 16385
+        },
+        "damage.pre_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/damage/phases/pre_cut",
+          "maximum_ms": 14.359216,
+          "native_seconds": 47.697805494,
+          "p50_ms": 0.001323,
+          "p95_ms": 9.322918,
+          "p99_ms": 10.660488,
+          "ticks": 32767
+        },
+        "damage.response_until_final_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/damage/phases/response_until_final_rest",
+          "maximum_ms": 12.441835,
+          "native_seconds": 3.042716569,
+          "p50_ms": 4.519916,
+          "p95_ms": 10.247109,
+          "p99_ms": 11.263641,
+          "ticks": 691
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest",
+          "maximum_ms": 0.028173,
+          "native_seconds": 0.053551989,
+          "p50_ms": 0.001313,
+          "p95_ms": 0.001362,
+          "p99_ms": 0.001553,
+          "ticks": 40168
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_epoch_wraps",
+          "maximum_ms": 0.022782,
+          "native_seconds": 0.0003057,
+          "p50_ms": 0.001713,
+          "p95_ms": 0.001783,
+          "p99_ms": 0.015449,
+          "ticks": 157
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_nonwrap",
+          "maximum_ms": 0.028173,
+          "native_seconds": 0.053246289,
+          "p50_ms": 0.001313,
+          "p95_ms": 0.001353,
+          "p99_ms": 0.001493,
+          "ticks": 40011
+        }
+      },
+      "role": "candidate",
+      "sequence": 1,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/active",
+          "maximum_ms": 12.96065,
+          "native_seconds": 49.113303432,
+          "p50_ms": 4.562485,
+          "p95_ms": 9.900143,
+          "p99_ms": 10.309965,
+          "ticks": 8984
+        },
+        "damage.active_response": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/damage/phases/active_response",
+          "maximum_ms": 12.34191,
+          "native_seconds": 3.038771236,
+          "p50_ms": 4.431791,
+          "p95_ms": 10.040675,
+          "p99_ms": 11.333642,
+          "ticks": 691
+        },
+        "damage.final_post_cut_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/damage/phases/final_post_cut_rest",
+          "maximum_ms": 0.019977,
+          "native_seconds": 0.023477912,
+          "p50_ms": 0.001482,
+          "p95_ms": 0.001503,
+          "p99_ms": 0.001663,
+          "ticks": 15694
+        },
+        "damage.post_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/damage/phases/post_cut",
+          "maximum_ms": 12.34191,
+          "native_seconds": 3.062249148,
+          "p50_ms": 0.001482,
+          "p95_ms": 0.001703,
+          "p99_ms": 6.013937,
+          "ticks": 16385
+        },
+        "damage.pre_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/damage/phases/pre_cut",
+          "maximum_ms": 12.96065,
+          "native_seconds": 46.111242157,
+          "p50_ms": 0.001483,
+          "p95_ms": 8.942069,
+          "p99_ms": 9.957079,
+          "ticks": 32767
+        },
+        "damage.response_until_final_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/damage/phases/response_until_final_rest",
+          "maximum_ms": 12.34191,
+          "native_seconds": 3.038771236,
+          "p50_ms": 4.431791,
+          "p95_ms": 10.040675,
+          "p99_ms": 11.333642,
+          "ticks": 691
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest",
+          "maximum_ms": 0.027742,
+          "native_seconds": 0.060187873,
+          "p50_ms": 0.001482,
+          "p95_ms": 0.001503,
+          "p99_ms": 0.001683,
+          "ticks": 40168
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_epoch_wraps",
+          "maximum_ms": 0.019977,
+          "native_seconds": 0.000334917,
+          "p50_ms": 0.001934,
+          "p95_ms": 0.001974,
+          "p99_ms": 0.013886,
+          "ticks": 157
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_nonwrap",
+          "maximum_ms": 0.027742,
+          "native_seconds": 0.059852956,
+          "p50_ms": 0.001482,
+          "p95_ms": 0.001503,
+          "p99_ms": 0.001643,
+          "ticks": 40011
+        }
+      },
+      "role": "candidate",
+      "sequence": 2,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/active",
+          "maximum_ms": 38.654611,
+          "native_seconds": 164.646023277,
+          "p50_ms": 16.062229,
+          "p95_ms": 32.277507,
+          "p99_ms": 33.314642,
+          "ticks": 8984
+        },
+        "damage.active_response": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/damage/phases/active_response",
+          "maximum_ms": 32.708226,
+          "native_seconds": 7.026801461,
+          "p50_ms": 11.052668,
+          "p95_ms": 19.323536,
+          "p99_ms": 29.271407,
+          "ticks": 691
+        },
+        "damage.final_post_cut_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/damage/phases/final_post_cut_rest",
+          "maximum_ms": 1.361856,
+          "native_seconds": 0.155182171,
+          "p50_ms": 0.00543,
+          "p95_ms": 0.006072,
+          "p99_ms": 0.010269,
+          "ticks": 15694
+        },
+        "damage.post_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/damage/phases/post_cut",
+          "maximum_ms": 32.708226,
+          "native_seconds": 7.181983632,
+          "p50_ms": 0.005431,
+          "p95_ms": 0.014096,
+          "p99_ms": 14.310964,
+          "ticks": 16385
+        },
+        "damage.pre_cut": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/damage/phases/pre_cut",
+          "maximum_ms": 38.654611,
+          "native_seconds": 157.844439803,
+          "p50_ms": 0.00542,
+          "p95_ms": 29.077614,
+          "p99_ms": 32.517469,
+          "ticks": 32767
+        },
+        "damage.response_until_final_rest": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/damage/phases/response_until_final_rest",
+          "maximum_ms": 32.708226,
+          "native_seconds": 7.026801461,
+          "p50_ms": 11.052668,
+          "p95_ms": 19.323536,
+          "p99_ms": 29.271407,
+          "ticks": 691
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest",
+          "maximum_ms": 1.456412,
+          "native_seconds": 0.380400158,
+          "p50_ms": 0.0054,
+          "p95_ms": 0.005801,
+          "p99_ms": 0.009588,
+          "ticks": 40168
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_epoch_wraps",
+          "maximum_ms": 1.456412,
+          "native_seconds": 0.160189618,
+          "p50_ms": 1.008948,
+          "p95_ms": 1.260187,
+          "p99_ms": 1.373847,
+          "ticks": 157
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_nonwrap",
+          "maximum_ms": 0.046136,
+          "native_seconds": 0.22021054,
+          "p50_ms": 0.0054,
+          "p95_ms": 0.005791,
+          "p99_ms": 0.006181,
+          "ticks": 40011
+        }
+      },
+      "role": "control",
+      "sequence": 3,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/active",
+          "maximum_ms": 43.245014,
+          "native_seconds": 54.247917385,
+          "p50_ms": 15.441424,
+          "p95_ms": 36.148035,
+          "p99_ms": 37.057887,
+          "ticks": 3250
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/rest",
+          "maximum_ms": 7.800449,
+          "native_seconds": 0.264854691,
+          "p50_ms": 0.023729,
+          "p95_ms": 0.02485,
+          "p99_ms": 0.034538,
+          "ticks": 4942
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/rest_epoch_wraps",
+          "maximum_ms": 7.800449,
+          "native_seconds": 0.147653797,
+          "p50_ms": 7.335258,
+          "p95_ms": 7.767652,
+          "p99_ms": 7.800449,
+          "ticks": 20
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/0/result/rest_nonwrap",
+          "maximum_ms": 0.127262,
+          "native_seconds": 0.117200894,
+          "p50_ms": 0.023728,
+          "p95_ms": 0.024813,
+          "p99_ms": 0.033233,
+          "ticks": 4922
+        }
+      },
+      "role": "control",
+      "sequence": 0,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/active",
+          "maximum_ms": 20.066597,
+          "native_seconds": 20.092472034,
+          "p50_ms": 5.194496,
+          "p95_ms": 14.758042,
+          "p99_ms": 15.487637,
+          "ticks": 3250
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/rest",
+          "maximum_ms": 0.089758,
+          "native_seconds": 0.035968314,
+          "p50_ms": 0.007154,
+          "p95_ms": 0.007362,
+          "p99_ms": 0.009437,
+          "ticks": 4942
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/rest_epoch_wraps",
+          "maximum_ms": 0.089758,
+          "native_seconds": 0.000268411,
+          "p50_ms": 0.009397,
+          "p95_ms": 0.009613,
+          "p99_ms": 0.089758,
+          "ticks": 20
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/1/result/rest_nonwrap",
+          "maximum_ms": 0.075729,
+          "native_seconds": 0.035699903,
+          "p50_ms": 0.007154,
+          "p95_ms": 0.007358,
+          "p99_ms": 0.009232,
+          "ticks": 4922
+        }
+      },
+      "role": "candidate",
+      "sequence": 1,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/active",
+          "maximum_ms": 19.540981,
+          "native_seconds": 20.218490636,
+          "p50_ms": 5.176556,
+          "p95_ms": 14.883932,
+          "p99_ms": 15.615893,
+          "ticks": 3250
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/rest",
+          "maximum_ms": 0.084385,
+          "native_seconds": 0.036114983,
+          "p50_ms": 0.007163,
+          "p95_ms": 0.007371,
+          "p99_ms": 0.009939,
+          "ticks": 4942
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/rest_epoch_wraps",
+          "maximum_ms": 0.084385,
+          "native_seconds": 0.000264068,
+          "p50_ms": 0.009432,
+          "p95_ms": 0.009659,
+          "p99_ms": 0.084385,
+          "ticks": 20
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/2/result/rest_nonwrap",
+          "maximum_ms": 0.07151,
+          "native_seconds": 0.035850915,
+          "p50_ms": 0.007163,
+          "p95_ms": 0.00737,
+          "p99_ms": 0.009835,
+          "ticks": 4922
+        }
+      },
+      "role": "candidate",
+      "sequence": 2,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/active",
+          "maximum_ms": 43.134027,
+          "native_seconds": 54.045720163,
+          "p50_ms": 15.306625,
+          "p95_ms": 35.757274,
+          "p99_ms": 36.614699,
+          "ticks": 3250
+        },
+        "rest": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/rest",
+          "maximum_ms": 8.00436,
+          "native_seconds": 0.265916117,
+          "p50_ms": 0.023684,
+          "p95_ms": 0.026935,
+          "p99_ms": 0.033853,
+          "ticks": 4942
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/rest_epoch_wraps",
+          "maximum_ms": 8.00436,
+          "native_seconds": 0.149351605,
+          "p50_ms": 7.427163,
+          "p95_ms": 7.884187,
+          "p99_ms": 8.00436,
+          "ticks": 20
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/1/groups/0/runs/3/result/rest_nonwrap",
+          "maximum_ms": 0.079135,
+          "native_seconds": 0.116564512,
+          "p50_ms": 0.023683,
+          "p95_ms": 0.026706,
+          "p99_ms": 0.032801,
+          "ticks": 4922
+        }
+      },
+      "role": "control",
+      "sequence": 3,
+      "source_review_public": {
+        "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+        "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-monument-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 9V45 96-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/active",
+          "maximum_ms": 13.47105,
+          "native_seconds": 30.1154357,
+          "p50_ms": 3.130602,
+          "p95_ms": 4.846028,
+          "p99_ms": 4.961993,
+          "ticks": 10087
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest",
+          "maximum_ms": 0.071618,
+          "native_seconds": 0.011676096,
+          "p50_ms": 0.000351,
+          "p95_ms": 0.000361,
+          "p99_ms": 0.00041,
+          "ticks": 22681
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_epoch_wraps",
+          "maximum_ms": 0.071618,
+          "native_seconds": 0.003618749,
+          "p50_ms": 0.039891,
+          "p95_ms": 0.046991,
+          "p99_ms": 0.071618,
+          "ticks": 89
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_nonwrap",
+          "maximum_ms": 0.009074,
+          "native_seconds": 0.008057347,
+          "p50_ms": 0.000351,
+          "p95_ms": 0.000361,
+          "p99_ms": 0.0004,
+          "ticks": 22592
+        }
+      },
+      "role": "control",
+      "sequence": 0,
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-monument-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 9V45 96-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/active",
+          "maximum_ms": 2.021466,
+          "native_seconds": 8.590877576,
+          "p50_ms": 0.956867,
+          "p95_ms": 1.267739,
+          "p99_ms": 1.351456,
+          "ticks": 10087
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest",
+          "maximum_ms": 0.010926,
+          "native_seconds": 0.002231958,
+          "p50_ms": 0.0001,
+          "p95_ms": 0.000101,
+          "p99_ms": 0.00012,
+          "ticks": 22681
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_epoch_wraps",
+          "maximum_ms": 0.007862,
+          "native_seconds": 1.7993e-05,
+          "p50_ms": 0.00011,
+          "p95_ms": 0.00013,
+          "p99_ms": 0.007862,
+          "ticks": 89
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_nonwrap",
+          "maximum_ms": 0.010926,
+          "native_seconds": 0.002213965,
+          "p50_ms": 0.0001,
+          "p95_ms": 0.000101,
+          "p99_ms": 0.00012,
+          "ticks": 22592
+        }
+      },
+      "role": "candidate",
+      "sequence": 1,
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-monument-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 9V45 96-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/active",
+          "maximum_ms": 1.873696,
+          "native_seconds": 8.479654051,
+          "p50_ms": 0.947133,
+          "p95_ms": 1.237282,
+          "p99_ms": 1.326367,
+          "ticks": 10087
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest",
+          "maximum_ms": 0.012279,
+          "native_seconds": 0.002262412,
+          "p50_ms": 0.0001,
+          "p95_ms": 0.000101,
+          "p99_ms": 0.00012,
+          "ticks": 22681
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_epoch_wraps",
+          "maximum_ms": 0.012279,
+          "native_seconds": 2.2564e-05,
+          "p50_ms": 0.00012,
+          "p95_ms": 0.000121,
+          "p99_ms": 0.012279,
+          "ticks": 89
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_nonwrap",
+          "maximum_ms": 0.005649,
+          "native_seconds": 0.002239848,
+          "p50_ms": 0.0001,
+          "p95_ms": 0.000101,
+          "p99_ms": 0.00012,
+          "ticks": 22592
+        }
+      },
+      "role": "candidate",
+      "sequence": 2,
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-monument-512x512",
+      "full_matched_comparison_qualified": true,
+      "hardware": "AMD EPYC 9V45 96-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/active",
+          "maximum_ms": 12.887825,
+          "native_seconds": 29.409142241,
+          "p50_ms": 3.030313,
+          "p95_ms": 4.889402,
+          "p99_ms": 5.096395,
+          "ticks": 10087
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest",
+          "maximum_ms": 0.060341,
+          "native_seconds": 0.011491185,
+          "p50_ms": 0.000341,
+          "p95_ms": 0.000351,
+          "p99_ms": 0.000411,
+          "ticks": 22681
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_epoch_wraps",
+          "maximum_ms": 0.060341,
+          "native_seconds": 0.003592852,
+          "p50_ms": 0.03934,
+          "p95_ms": 0.04661,
+          "p99_ms": 0.060341,
+          "ticks": 89
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_nonwrap",
+          "maximum_ms": 0.012599,
+          "native_seconds": 0.007898333,
+          "p50_ms": 0.000341,
+          "p95_ms": 0.000351,
+          "p99_ms": 0.0004,
+          "ticks": 22592
+        }
+      },
+      "role": "control",
+      "sequence": 3,
+      "source_review_public": {
+        "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+        "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/active",
+          "maximum_ms": 41.329309,
+          "native_seconds": 396.160304186,
+          "p50_ms": 16.779118,
+          "p95_ms": 34.778467,
+          "p99_ms": 37.209408,
+          "ticks": 20311
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest",
+          "maximum_ms": 1.621786,
+          "native_seconds": 0.095559073,
+          "p50_ms": 0.004735,
+          "p95_ms": 0.005548,
+          "p99_ms": 0.008139,
+          "ticks": 12457
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_epoch_wraps",
+          "maximum_ms": 1.621786,
+          "native_seconds": 0.034355679,
+          "p50_ms": 0.6647,
+          "p95_ms": 0.714726,
+          "p99_ms": 1.621786,
+          "ticks": 49
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/0/result/rest_nonwrap",
+          "maximum_ms": 0.030147,
+          "native_seconds": 0.061203394,
+          "p50_ms": 0.004732,
+          "p95_ms": 0.005533,
+          "p99_ms": 0.006268,
+          "ticks": 12408
+        }
+      },
+      "role": "control",
+      "sequence": 0,
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/active",
+          "maximum_ms": 12.355141,
+          "native_seconds": 105.540841719,
+          "p50_ms": 3.500582,
+          "p95_ms": 10.892972,
+          "p99_ms": 11.494008,
+          "ticks": 20311
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest",
+          "maximum_ms": 0.017311,
+          "native_seconds": 0.008430879,
+          "p50_ms": 0.00066,
+          "p95_ms": 0.000681,
+          "p99_ms": 0.000877,
+          "ticks": 12457
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_epoch_wraps",
+          "maximum_ms": 0.017311,
+          "native_seconds": 5.9514e-05,
+          "p50_ms": 0.000877,
+          "p95_ms": 0.000899,
+          "p99_ms": 0.017311,
+          "ticks": 49
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_nonwrap",
+          "maximum_ms": 0.009692,
+          "native_seconds": 0.008371365,
+          "p50_ms": 0.00066,
+          "p95_ms": 0.00068,
+          "p99_ms": 0.000826,
+          "ticks": 12408
+        }
+      },
+      "role": "candidate",
+      "sequence": 1,
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/active",
+          "maximum_ms": 12.800627,
+          "native_seconds": 105.492761784,
+          "p50_ms": 3.498834,
+          "p95_ms": 10.891075,
+          "p99_ms": 11.493521,
+          "ticks": 20311
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest",
+          "maximum_ms": 0.021723,
+          "native_seconds": 0.008566563,
+          "p50_ms": 0.000679,
+          "p95_ms": 0.000701,
+          "p99_ms": 0.000898,
+          "ticks": 12457
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_epoch_wraps",
+          "maximum_ms": 0.021723,
+          "native_seconds": 6.4939e-05,
+          "p50_ms": 0.000899,
+          "p95_ms": 0.00092,
+          "p99_ms": 0.021723,
+          "ticks": 49
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_nonwrap",
+          "maximum_ms": 0.01082,
+          "native_seconds": 0.008501624,
+          "p50_ms": 0.000679,
+          "p95_ms": 0.0007,
+          "p99_ms": 0.000821,
+          "ticks": 12408
+        }
+      },
+      "role": "candidate",
+      "sequence": 2,
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-2048x1024",
+      "full_matched_comparison_qualified": true,
+      "hardware": "Intel(R) Xeon(R) 6975P-C",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/active",
+          "maximum_ms": 38.965878,
+          "native_seconds": 396.004110431,
+          "p50_ms": 16.779911,
+          "p95_ms": 34.558127,
+          "p99_ms": 37.207719,
+          "ticks": 20311
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest",
+          "maximum_ms": 1.534537,
+          "native_seconds": 0.099299802,
+          "p50_ms": 0.005355,
+          "p95_ms": 0.005597,
+          "p99_ms": 0.012585,
+          "ticks": 12457
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_epoch_wraps",
+          "maximum_ms": 1.534537,
+          "native_seconds": 0.032820972,
+          "p50_ms": 0.626062,
+          "p95_ms": 0.866524,
+          "p99_ms": 1.534537,
+          "ticks": 49
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/3/result/rest_nonwrap",
+          "maximum_ms": 0.041452,
+          "native_seconds": 0.06647883,
+          "p50_ms": 0.005355,
+          "p95_ms": 0.005583,
+          "p99_ms": 0.007037,
+          "ticks": 12408
+        }
+      },
+      "role": "control",
+      "sequence": 3,
+      "source_review_public": {
+        "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+        "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-8192x1024",
+      "full_matched_comparison_qualified": false,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/active",
+          "maximum_ms": 73.222326,
+          "native_seconds": 526.521858507,
+          "p50_ms": 15.52463,
+          "p95_ms": 63.628483,
+          "p99_ms": 66.330558,
+          "ticks": 21246
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest",
+          "maximum_ms": 0.040737,
+          "native_seconds": 0.090265623,
+          "p50_ms": 0.007725,
+          "p95_ms": 0.007815,
+          "p99_ms": 0.010349,
+          "ticks": 11522
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_epoch_wraps",
+          "maximum_ms": 0.018976,
+          "native_seconds": 0.000472899,
+          "p50_ms": 0.010259,
+          "p95_ms": 0.01055,
+          "p99_ms": 0.018976,
+          "ticks": 45
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/1/result/rest_nonwrap",
+          "maximum_ms": 0.040737,
+          "native_seconds": 0.089792724,
+          "p50_ms": 0.007725,
+          "p95_ms": 0.007815,
+          "p99_ms": 0.010119,
+          "ticks": 11477
+        }
+      },
+      "role": "candidate",
+      "sequence": 1,
+      "source_review_public": {
+        "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
+      },
+      "workers": 1
+    },
+    {
+      "case": "botanical-forest-8192x1024",
+      "full_matched_comparison_qualified": false,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "per_process_phase_statistics": {
+        "active": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/active",
+          "maximum_ms": 68.500145,
+          "native_seconds": 513.660733402,
+          "p50_ms": 15.473998,
+          "p95_ms": 61.671984,
+          "p99_ms": 63.67485,
+          "ticks": 21246
+        },
+        "rest": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest",
+          "maximum_ms": 0.044783,
+          "native_seconds": 0.097041008,
+          "p50_ms": 0.008305,
+          "p95_ms": 0.008466,
+          "p99_ms": 0.011722,
+          "ticks": 11522
+        },
+        "rest_epoch_wraps": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_epoch_wraps",
+          "maximum_ms": 0.020508,
+          "native_seconds": 0.000509066,
+          "p50_ms": 0.010991,
+          "p95_ms": 0.012192,
+          "p99_ms": 0.020508,
+          "ticks": 45
+        },
+        "rest_nonwrap": {
+          "json_pointer": "/reports/0/groups/0/runs/2/result/rest_nonwrap",
+          "maximum_ms": 0.044783,
+          "native_seconds": 0.096531942,
+          "p50_ms": 0.008305,
+          "p95_ms": 0.008465,
+          "p99_ms": 0.011231,
+          "ticks": 11477
+        }
+      },
+      "role": "candidate",
+      "sequence": 2,
+      "source_review_public": {
+        "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+        "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+        "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+        "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
+      },
+      "workers": 1
+    }
+  ],
+  "control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "quantiles": "Original timing.window convention: sort per-process native_ns; choose ceil(q*n)-1 for p50/p95/p99; maximum is the largest original tick. These are individual process phase quantiles, never pooled or averaged percentiles.",
+  "reader_url": "https://github.com/techrote/cybersand/blob/6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b/tools/megaflora_performance/timing.py",
+  "schema": "cybersand.material-convergence.original-percentile-annex.v1",
+  "scope": "Absolute original per-process phase observations only. Largest candidate observations remain separate from incomplete pinned controls; no largest speedup or admission waiver is introduced. Original AMD material p99 HOLD remains unchanged.",
+  "source_reviews": [
+    {
+      "decoded_sha256": "83ec317d3d815bf2b6872ac7843a6f831859b9fe8270b1568cdab33451f1a3a4",
+      "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-first-matched-review.json.gz",
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-first-matched-review.json.gz",
+      "sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27",
+      "stored_encoding": "gzip",
+      "stored_sha256": "a846caa71418e534879d7f5b7b0b59efefc23ea6822cac0b67da6ca2425e7c27"
+    },
+    {
+      "decoded_sha256": "f008c941a4b3b49e6f312376de0a89216d5fefd0fbde4c80578885c5bd14a381",
+      "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-cut-fungi8192-review.json.gz",
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-cut-fungi8192-review.json.gz",
+      "sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53",
+      "stored_encoding": "gzip",
+      "stored_sha256": "c9684ace4c82bf82faa4ae918f4c690b4f46e122eda7aedb53c05fad15e28f53"
+    },
+    {
+      "decoded_sha256": "3ccf6b77d04b2a29f42ec4bb40b17bd8f56e52951e51ac3b11620ee3b6cd4bcd",
+      "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-monument-review.json.gz",
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-monument-review.json.gz",
+      "sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250",
+      "stored_encoding": "gzip",
+      "stored_sha256": "1758d5345bf1299311b8d9943e7b0cc63b8c8d02030c6271689d74380630c250"
+    },
+    {
+      "decoded_sha256": "fd34a91c2e6f1d9d9b016fd47e3f5dce58b58637b6636270aaca3c519231466a",
+      "path": "/workspace/scratch/03c50fbb00ef/material-convergence-performance-evidence/final-6571-forest2048-review.json.gz",
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-forest2048-review.json.gz",
+      "sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5",
+      "stored_encoding": "gzip",
+      "stored_sha256": "cbdf9107d5e5c44fe33562c06a1315ef92db7d4c3fd089f6f52e339153de5de5"
+    },
+    {
+      "decoded_sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+      "path": "/tmp/cybersand-mrc002/final-largest-review/independent-review.json",
+      "public_commit": "8b55780841024f760b03a09eb151f380323da2e9",
+      "public_url": "https://github.com/techrote/cybersand/blob/8b55780841024f760b03a09eb151f380323da2e9/docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+      "repository_path": "docs/operations/megaflora/performance-002/final-hosted-largest/independent-review.json.gz",
+      "sha256": "fc4094333e27a7cffa2a2bc85e6365fd7cc08f9a53049049811af886360966f6",
+      "stored_encoding": "gzip",
+      "stored_sha256": "ace58421f6f68e32224edc2332d6d8ed3392c24669d1f0ff24fbfb7ec5e82ec1"
+    }
+  ],
+  "units": "milliseconds for all *_ms fields; seconds for native_seconds"
+}
