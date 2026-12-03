@@ -1,0 +1,16 @@
+{
+  "schema": "mainline-exact-windows-shard7-retry-v1",
+  "expected_parent": "5f384e099318f15f12e7799e3fad68f2404da853",
+  "application_source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+  "original_run": 47027779666,
+  "failed_job": 143987609554,
+  "shard_index": 7,
+  "shard_count": 34,
+  "artifact_ids": {
+    "native": 15681897632,
+    "rapier": 15682381762,
+    "plan": 15682213123,
+    "failure": 15683195789
+  },
+  "reason": "Preserve the material-capture expiry during initial shader capture and retry the complete unchanged sixteen-case shard once."
+}
