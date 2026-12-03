@@ -1,0 +1,39 @@
+{
+  "schema": "cybersand.material-closure-003.amd-reviewer-controls.v1",
+  "reviewer_sha256": "5fd16759fe56f13e5f5c96eb9ec28b410af138fdfcdaf8ea02960625e4e93e55",
+  "controls_executed": 5,
+  "cases": [
+    {
+      "controller_status": "original-population-failed",
+      "returncode": 1,
+      "qualification_status": "incomplete-or-failed-controller",
+      "passed": true
+    },
+    {
+      "controller_status": "original-report-validation-failed",
+      "returncode": 0,
+      "qualification_status": "incomplete-or-failed-controller",
+      "passed": true
+    },
+    {
+      "controller_status": "running",
+      "returncode": 0,
+      "qualification_status": "incomplete-or-failed-controller",
+      "passed": true
+    },
+    {
+      "controller_status": "completed-original-population",
+      "returncode": 1,
+      "qualification_status": "incomplete-or-failed-controller",
+      "passed": true
+    },
+    {
+      "controller_status": "completed-original-population",
+      "returncode": 0,
+      "qualification_status": "passed",
+      "passed": true
+    }
+  ],
+  "status": "passed",
+  "scope": "Focused refusal controls; actual archive reread has its own receipt."
+}

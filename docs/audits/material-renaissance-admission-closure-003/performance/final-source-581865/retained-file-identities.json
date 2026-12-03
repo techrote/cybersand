@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 12067,
-    "sha256": "e2e3ca4a2c54cbc9214319f5691c05c0eed981c9f725f61d5ce1203cc75135e0"
+    "bytes": 12297,
+    "sha256": "32ba9348b56518766a58258e944f77719b31ade0e833abfd94dddcc141fa53ff"
   },
   "archives.json": {
     "bytes": 8208,
@@ -164,7 +164,7 @@
     "sha256": "f1f9e45ac6b5a77de7e033b1d4d32337412994f51437b6b1fb9f2bb83fbca2e8"
   },
   "summary.json": {
-    "bytes": 956731,
-    "sha256": "2be6c847fe0de19012a4702ab5b3e5a60b202ce3f62fec5ed3611bca5c096124"
+    "bytes": 957484,
+    "sha256": "7aeaa54f5bbace2ffe3a7b774296fc999a5699dca81d831c19f770ab22b5c83c"
   }
 }

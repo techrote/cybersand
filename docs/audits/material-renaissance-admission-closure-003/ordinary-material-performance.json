@@ -201,6 +201,15 @@
   "schema": "cybersand.material-closure-003.ordinary-performance.final.v1",
   "selected_implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
   "selected_implementation_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "separate_amd_mature_rest_renewal": {
+    "evidence": "performance/amd-mature-rest/summary.json",
+    "execution_source": "a82aee095d4ed79167e7469ddce22b6a349d2725",
+    "native_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "ordinary_tail_requirement_claimed": false,
+    "requirement": "amd-mature-rest-coverage",
+    "run_id": 47075696474,
+    "status": "passed"
+  },
   "unchanged_thresholds": {
     "median_throughput_retention_minimum": 0.95,
     "p99_review_ratio_maximum": 1.1
