@@ -129,6 +129,12 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           LP_NUM_THREADS: '2'
         run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' python tools/wb_production/qualification.py source --expected-source "$GITHUB_SHA" --engine "$GODOT_EXE" --console "$GODOT_CONSOLE" --archive "$GODOT_ARCHIVE" --baseline ../baseline-source --output evidence/source
+      - name: Verify additive source retirement and preserve the actual gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/wb_production/retirement.py --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --engine "$GODOT_CONSOLE" --output evidence/response-retirement
+          python tools/wb_production/gallery.py --evidence evidence/source --output evidence/gallery --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --emit-frames
       - name: Retain original source evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -198,6 +204,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: python tools/wb_production/qualification.py source --expected-source "$GITHUB_SHA" --engine "$GODOT_EXE" --console "$GODOT_CONSOLE" --archive "$GODOT_ARCHIVE" --output evidence/source
+      - name: Verify additive source retirement and preserve the actual gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/wb_production/retirement.py --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --engine "$GODOT_CONSOLE" --output evidence/response-retirement
+          python tools/wb_production/gallery.py --evidence evidence/source --output evidence/gallery --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --emit-frames
       - name: Checkout pristine packaging source
         if: runner.os == 'Windows'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -317,6 +329,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Installed complete Workbench campaign failed' }
           python tools/package_workbench_production_002.py verify --output .
           if ($LASTEXITCODE -ne 0) { throw 'Immutable payload changed during qualification' }
+      - name: Verify additive installed retirement and preserve the actual gallery
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          $console = Join-Path $env:PACKAGE 'Godot_v4.7-stable_win64_console.exe'
+          python tools/wb_production/retirement.py --installed --expected-source $env:GITHUB_SHA --expected-tree '${{ needs.windows-source.outputs.application_tree }}' --engine $console --output "$env:EVIDENCE/response-retirement"
+          if ($LASTEXITCODE -ne 0) { throw 'Installed retirement witness failed' }
+          python tools/wb_production/gallery.py --evidence "$env:EVIDENCE/populations" --output "$env:EVIDENCE/gallery" --expected-source $env:GITHUB_SHA --expected-tree '${{ needs.windows-source.outputs.application_tree }}' --emit-frames
+          if ($LASTEXITCODE -ne 0) { throw 'Actual installed gallery refused' }
       - name: Recheck independent original evidence and frames
         shell: pwsh
         run: |
