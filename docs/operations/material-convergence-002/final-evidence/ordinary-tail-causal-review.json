@@ -1,0 +1,98 @@
+{
+  "schema": "cybersand.material-convergence.ordinary-tail-causal-review.v1",
+  "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "run_id": 47004333542,
+  "run_attempt": 1,
+  "job_id": 143906277549,
+  "artifact": {
+    "id": 15672553848,
+    "size_bytes": 184311,
+    "sha256": "f5b587879908fd479c8ddd5738770a34a2ff70c008af3ec6b54fb93b24e13105"
+  },
+  "original_archive": "docs/operations/megaflora/performance-002/final-hosted-6571/final-6571-ordinary/original.zip",
+  "review_scope": "The original ZIP was downloaded, hash-checked and replayed locally before the executor became unavailable. This bounded receipt transcribes the verified reduction; the original archive remains public and authoritative. The fuller local utility/output is presently inaccessible and is not claimed as attached.",
+  "case": {
+    "scene": "active_liquids",
+    "side": 512,
+    "actual_workers": 4,
+    "warmup_ticks": 32,
+    "first_observed_native_tick": 33,
+    "last_observed_native_tick": 160,
+    "processes": 6,
+    "original_intervals": 768
+  },
+  "hardware": "AMD EPYC 7763",
+  "baseline_p99_ms": [
+    6.357525,
+    6.404904,
+    6.907891
+  ],
+  "candidate_p99_ms": [
+    7.075867,
+    7.1217,
+    9.177832
+  ],
+  "p99_ratio": 1.1119136211877647,
+  "minimum_registered_median_retention": 0.9613279256808945,
+  "per_process_peaks": [
+    {
+      "role": "baseline",
+      "repeat": 0,
+      "p99_tick": 47,
+      "worst_tick": 36
+    },
+    {
+      "role": "candidate",
+      "repeat": 0,
+      "p99_tick": 82,
+      "worst_tick": 35
+    },
+    {
+      "role": "candidate",
+      "repeat": 1,
+      "p99_tick": 65,
+      "worst_tick": 36
+    },
+    {
+      "role": "baseline",
+      "repeat": 1,
+      "p99_tick": 121,
+      "worst_tick": 146
+    },
+    {
+      "role": "baseline",
+      "repeat": 2,
+      "p99_tick": 83,
+      "worst_tick": 84
+    },
+    {
+      "role": "candidate",
+      "repeat": 2,
+      "p99_tick": 88,
+      "worst_tick": 89
+    }
+  ],
+  "identical_work": {
+    "visited_cells": 7571256,
+    "moved_cells": 4404848,
+    "scheduled_cores": 8192,
+    "living_cells": 0,
+    "mean_active_blocks": 256
+  },
+  "setup_and_final_reported_tuples_equal": true,
+  "epoch_model": {
+    "initial_epoch": 0,
+    "first_wrap_tick": 256,
+    "later_wrap_period": 255,
+    "wraps_in_observed_window": []
+  },
+  "all_candidate_repeat_p99_exceed_all_baseline_repeat_p99": true,
+  "unproven_causes": [
+    "Cache and branch behaviour",
+    "Memory bandwidth",
+    "Operating-system scheduling",
+    "CPU frequency or shared-host contention"
+  ],
+  "sample_policy": "All original processes and samples retained; no trimming, new warmup, threshold change or waiver.",
+  "disposition": "HOLD_FOR_TAIL_REVIEW"
+}

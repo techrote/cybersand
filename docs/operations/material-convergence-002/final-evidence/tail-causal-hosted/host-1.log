@@ -1,0 +1,1291 @@
+﻿2026-12-03T02:01:27.6237552Z Current runner version: '2.338.2'
+2026-12-03T02:01:27.6255706Z ##[group]Runner Image Provisioner
+2026-12-03T02:01:27.6256331Z Hosted Compute Agent
+2026-12-03T02:01:27.6256730Z Version: 20261111.635
+2026-12-03T02:01:27.6257254Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T02:01:27.6257817Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T02:01:27.6258307Z Worker ID: {b9bcd223-0fdb-4add-8d8f-d93d9e0b5028}
+2026-12-03T02:01:27.6258805Z Region: us-west-2
+2026-12-03T02:01:27.6259179Z Cloud: AWS
+2026-12-03T02:01:27.6259571Z ##[endgroup]
+2026-12-03T02:01:27.6260532Z ##[group]Operating System
+2026-12-03T02:01:27.6260956Z Ubuntu
+2026-12-03T02:01:27.6261320Z 24.04.5
+2026-12-03T02:01:27.6261677Z LTS
+2026-12-03T02:01:27.6262389Z ##[endgroup]
+2026-12-03T02:01:27.6262774Z ##[group]Runner Image
+2026-12-03T02:01:27.6263203Z Image: ubuntu-24.04
+2026-12-03T02:01:27.6263603Z Version: 20261122.23.1
+2026-12-03T02:01:27.6264514Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T02:01:27.6265617Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T02:01:27.6266462Z ##[endgroup]
+2026-12-03T02:01:27.6267230Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T02:01:27.6268954Z Contents: read
+2026-12-03T02:01:27.6269379Z Metadata: read
+2026-12-03T02:01:27.6269916Z ##[endgroup]
+2026-12-03T02:01:27.6271466Z Secret source: Actions
+2026-12-03T02:01:27.6272402Z Cache mode: write
+2026-12-03T02:01:27.6272935Z Prepare workflow directory
+2026-12-03T02:01:27.6500953Z Prepare all required actions
+2026-12-03T02:01:27.6552144Z Getting action download info
+2026-12-03T02:01:28.0985434Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-03T02:01:29.7388022Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T02:01:30.1390227Z Complete job name: Collect unchanged ordinary-tail evidence on host 1
+2026-12-03T02:01:30.2104653Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-03T02:01:30.2106148Z with:
+2026-12-03T02:01:30.2106955Z   ref: 4b442c2cef94cd9b9cfb892ac838e5eaf7965203
+2026-12-03T02:01:30.2108009Z   fetch-depth: 0
+2026-12-03T02:01:30.2108796Z   persist-credentials: false
+2026-12-03T02:01:30.2109805Z   repository: techrote/cybersand
+2026-12-03T02:01:30.2116266Z   token: ***
+2026-12-03T02:01:30.2117041Z   ssh-strict: true
+2026-12-03T02:01:30.2117823Z   ssh-user: git
+2026-12-03T02:01:30.2118583Z   clean: true
+2026-12-03T02:01:30.2119324Z   sparse-checkout-cone-mode: true
+2026-12-03T02:01:30.2120215Z   fetch-tags: false
+2026-12-03T02:01:30.2120996Z   show-progress: true
+2026-12-03T02:01:30.2121771Z   lfs: false
+2026-12-03T02:01:30.2122645Z   submodules: false
+2026-12-03T02:01:30.2123407Z   set-safe-directory: true
+2026-12-03T02:01:30.2124491Z ##[endgroup]
+2026-12-03T02:01:33.0678175Z Syncing repository: techrote/cybersand
+2026-12-03T02:01:33.0679865Z ##[group]Getting Git version info
+2026-12-03T02:01:33.0680374Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-03T02:01:33.0681082Z [command]/usr/bin/git version
+2026-12-03T02:01:33.2683474Z git version 2.56.1
+2026-12-03T02:01:33.2704979Z ##[endgroup]
+2026-12-03T02:01:33.2717839Z Temporarily overriding HOME='/home/runner/work/_temp/88a51fb7-de63-471b-952b-28b6fe4d2d53' before making global git config changes
+2026-12-03T02:01:33.2718791Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T02:01:33.2721836Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-03T02:01:33.2774251Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-03T02:01:33.2776807Z ##[group]Initializing the repository
+2026-12-03T02:01:33.2780187Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-03T02:01:33.3385489Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T02:01:33.3386225Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T02:01:33.3386937Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T02:01:33.3387370Z hint: call:
+2026-12-03T02:01:33.3387675Z hint:
+2026-12-03T02:01:33.3388024Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T02:01:33.3388325Z hint:
+2026-12-03T02:01:33.3388756Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T02:01:33.3389211Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T02:01:33.3389725Z hint:
+2026-12-03T02:01:33.3389985Z hint: 	git branch -m <name>
+2026-12-03T02:01:33.3390249Z hint:
+2026-12-03T02:01:33.3393329Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T02:01:33.3393892Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-03T02:01:33.3400420Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-03T02:01:33.3468566Z ##[endgroup]
+2026-12-03T02:01:33.3469178Z ##[group]Disabling automatic garbage collection
+2026-12-03T02:01:33.3470751Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T02:01:33.3493723Z ##[endgroup]
+2026-12-03T02:01:33.3494268Z ##[group]Setting up auth
+2026-12-03T02:01:33.3498107Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T02:01:33.3525743Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T02:01:33.7925175Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T02:01:33.7952598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T02:01:33.8104449Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T02:01:33.8131535Z ##[endgroup]
+2026-12-03T02:01:33.8132928Z ##[group]Fetching the repository
+2026-12-03T02:01:33.8147622Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-03T02:02:07.8206194Z From https://github.com/techrote/cybersand
+2026-12-03T02:02:07.8207071Z  * [new branch]          agent/pf201-selective-gas-cache-20261107 -> origin/agent/pf201-selective-gas-cache-20261107
+2026-12-03T02:02:07.8208063Z  * [new branch]          archaeology/571-m1-knowledge-capture -> origin/archaeology/571-m1-knowledge-capture
+2026-12-03T02:02:07.8208947Z  * [new branch]          archive/pubpres-integration-001-4302ba20-20261122 -> origin/archive/pubpres-integration-001-4302ba20-20261122
+2026-12-03T02:02:07.8209675Z  * [new branch]          art/collaborative-002       -> origin/art/collaborative-002
+2026-12-03T02:02:07.8210462Z  * [new branch]          art/collaborative-002-apply-integration -> origin/art/collaborative-002-apply-integration
+2026-12-03T02:02:07.8211172Z  * [new branch]          art/collaborative-002-apply-profile -> origin/art/collaborative-002-apply-profile
+2026-12-03T02:02:07.8212206Z  * [new branch]          art/collaborative-002-apply-ui -> origin/art/collaborative-002-apply-ui
+2026-12-03T02:02:07.8212908Z  * [new branch]          art/collaborative-002-cohort-evidence -> origin/art/collaborative-002-cohort-evidence
+2026-12-03T02:02:07.8213633Z  * [new branch]          art/collaborative-002-context-phase-evidence -> origin/art/collaborative-002-context-phase-evidence
+2026-12-03T02:02:07.8214560Z  * [new branch]          art/collaborative-002-context-scan-evidence -> origin/art/collaborative-002-context-scan-evidence
+2026-12-03T02:02:07.8215332Z  * [new branch]          art/collaborative-002-conversation-provider -> origin/art/collaborative-002-conversation-provider
+2026-12-03T02:02:07.8216450Z  * [new branch]          art/collaborative-002-delivery-doc -> origin/art/collaborative-002-delivery-doc
+2026-12-03T02:02:07.8217214Z  * [new branch]          art/collaborative-002-evidence -> origin/art/collaborative-002-evidence
+2026-12-03T02:02:07.8217745Z  * [new branch]          art/collaborative-002-experience-evidence -> origin/art/collaborative-002-experience-evidence
+2026-12-03T02:02:07.8218569Z  * [new branch]          art/collaborative-002-finite -> origin/art/collaborative-002-finite
+2026-12-03T02:02:07.8226512Z  * [new branch]          art/collaborative-002-independent-apply-evidence -> origin/art/collaborative-002-independent-apply-evidence
+2026-12-03T02:02:07.8233122Z  * [new branch]          art/collaborative-002-integration -> origin/art/collaborative-002-integration
+2026-12-03T02:02:07.8233952Z  * [new branch]          art/collaborative-002-lead-evidence -> origin/art/collaborative-002-lead-evidence
+2026-12-03T02:02:07.8234612Z  * [new branch]          art/collaborative-002-native -> origin/art/collaborative-002-native
+2026-12-03T02:02:07.8235247Z  * [new branch]          art/collaborative-002-native-handoff -> origin/art/collaborative-002-native-handoff
+2026-12-03T02:02:07.8236001Z  * [new branch]          art/collaborative-002-native-handoff-evidence -> origin/art/collaborative-002-native-handoff-evidence
+2026-12-03T02:02:07.8237173Z  * [new branch]          art/collaborative-002-provider-evidence -> origin/art/collaborative-002-provider-evidence
+2026-12-03T02:02:07.8238076Z  * [new branch]          art/collaborative-002-provider-recovered -> origin/art/collaborative-002-provider-recovered
+2026-12-03T02:02:07.8239054Z  * [new branch]          art/collaborative-002-root-recovered -> origin/art/collaborative-002-root-recovered
+2026-12-03T02:02:07.8239778Z  * [new branch]          art/collaborative-002-startup-probe -> origin/art/collaborative-002-startup-probe
+2026-12-03T02:02:07.8240768Z  * [new branch]          art/collaborative-002-startup-windows -> origin/art/collaborative-002-startup-windows
+2026-12-03T02:02:07.8241461Z  * [new branch]          art/collaborative-002-ui    -> origin/art/collaborative-002-ui
+2026-12-03T02:02:07.8242233Z  * [new branch]          art/workbench-final-001     -> origin/art/workbench-final-001
+2026-12-03T02:02:07.8242682Z  * [new branch]          art/workflow-003-20261129   -> origin/art/workflow-003-20261129
+2026-12-03T02:02:07.8243152Z  * [new branch]          artifacts/material-tiles-20261105 -> origin/artifacts/material-tiles-20261105
+2026-12-03T02:02:07.8243704Z  * [new branch]          astra/wave-mt-001-669-finisher -> origin/astra/wave-mt-001-669-finisher
+2026-12-03T02:02:07.8244226Z  * [new branch]          audit/in-tools-383-qualification-20261104 -> origin/audit/in-tools-383-qualification-20261104
+2026-12-03T02:02:07.8244810Z  * [new branch]          audit/mat-sol-protected-consumer-20261104 -> origin/audit/mat-sol-protected-consumer-20261104
+2026-12-03T02:02:07.8245511Z  * [new branch]          audit/material-renaissance-002-receipts -> origin/audit/material-renaissance-002-receipts
+2026-12-03T02:02:07.8246256Z  * [new branch]          audit/wb002-evidence-421376ab -> origin/audit/wb002-evidence-421376ab
+2026-12-03T02:02:07.8246800Z  * [new branch]          audit/wb002-handover-421376ab -> origin/audit/wb002-handover-421376ab
+2026-12-03T02:02:07.8247395Z  * [new branch]          audit/wb002-handover-validation-421376ab -> origin/audit/wb002-handover-validation-421376ab
+2026-12-03T02:02:07.8248641Z  * [new branch]          audit/wb002-handover-validation-421376ab-v2 -> origin/audit/wb002-handover-validation-421376ab-v2
+2026-12-03T02:02:07.8249261Z  * [new branch]          avrea/convert-09ccaeffecbe  -> origin/avrea/convert-09ccaeffecbe
+2026-12-03T02:02:07.8249705Z  * [new branch]          avrea/convert-6905f97e81b2  -> origin/avrea/convert-6905f97e81b2
+2026-12-03T02:02:07.8250156Z  * [new branch]          avrea/convert-b12ea4f16103  -> origin/avrea/convert-b12ea4f16103
+2026-12-03T02:02:07.8250739Z  * [new branch]          avrea/convert-df472865011b  -> origin/avrea/convert-df472865011b
+2026-12-03T02:02:07.8251268Z  * [new branch]          bench/weekend-slim-avrea-2026-09-19 -> origin/bench/weekend-slim-avrea-2026-09-19
+2026-12-03T02:02:07.8251863Z  * [new branch]          chatgpt/issue-233-physical-timeout-diagnostics -> origin/chatgpt/issue-233-physical-timeout-diagnostics
+2026-12-03T02:02:07.8253150Z  * [new branch]          chatgpt/lcb001-pressure-publisher-prep -> origin/chatgpt/lcb001-pressure-publisher-prep
+2026-12-03T02:02:07.8253787Z  * [new branch]          chore/repository-housekeeping-20261107 -> origin/chore/repository-housekeeping-20261107
+2026-12-03T02:02:07.8254337Z  * [new branch]          ci-renaissance/donor-artifact-custody -> origin/ci-renaissance/donor-artifact-custody
+2026-12-03T02:02:07.8254886Z  * [new branch]          ci-renaissance/donor-bounded-builds -> origin/ci-renaissance/donor-bounded-builds
+2026-12-03T02:02:07.8255464Z  * [new branch]          ci-renaissance/donor-retry-accounting -> origin/ci-renaissance/donor-retry-accounting
+2026-12-03T02:02:07.8256104Z  * [new branch]          ci/ci-opt-002-admission-proof-20261121 -> origin/ci/ci-opt-002-admission-proof-20261121
+2026-12-03T02:02:07.8256650Z  * [new branch]          ci/ci-opt-002-evidence-20261121 -> origin/ci/ci-opt-002-evidence-20261121
+2026-12-03T02:02:07.8257121Z  * [new branch]          ci/ci-opt-002-finisher-20261121 -> origin/ci/ci-opt-002-finisher-20261121
+2026-12-03T02:02:07.8257636Z  * [new branch]          ci/ci-opt-002-native-control-20261121 -> origin/ci/ci-opt-002-native-control-20261121
+2026-12-03T02:02:07.8258142Z  * [new branch]          ci/ci-opt-002-rapid-20261121 -> origin/ci/ci-opt-002-rapid-20261121
+2026-12-03T02:02:07.8258651Z  * [new branch]          ci/ci-opt-002-worldgen-split-20261121 -> origin/ci/ci-opt-002-worldgen-split-20261121
+2026-12-03T02:02:07.8259159Z  * [new branch]          ci/ci-opt-003-evidence-20261121 -> origin/ci/ci-opt-003-evidence-20261121
+2026-12-03T02:02:07.8259782Z  * [new branch]          ci/ci-opt-003-native-acceleration-20261121 -> origin/ci/ci-opt-003-native-acceleration-20261121
+2026-12-03T02:02:07.8260370Z  * [new branch]          ci/ci-opt-003-soliding-proof-20261121 -> origin/ci/ci-opt-003-soliding-proof-20261121
+2026-12-03T02:02:07.8260900Z  * [new branch]          ci/ci-opt-003-soliding-reuse-20261121 -> origin/ci/ci-opt-003-soliding-reuse-20261121
+2026-12-03T02:02:07.8261475Z  * [new branch]          ci/ci-opt-003-worldgen-proof-20261121 -> origin/ci/ci-opt-003-worldgen-proof-20261121
+2026-12-03T02:02:07.8262530Z  * [new branch]          ci/ci-opt-003-worldgen-runtime-20261121 -> origin/ci/ci-opt-003-worldgen-runtime-20261121
+2026-12-03T02:02:07.8263146Z  * [new branch]          ci/ci-opt-003-worldgen-runtime-proof-20261121 -> origin/ci/ci-opt-003-worldgen-runtime-proof-20261121
+2026-12-03T02:02:07.8263749Z  * [new branch]          ci/ci-opt-004-gde-fanout-12-20261122 -> origin/ci/ci-opt-004-gde-fanout-12-20261122
+2026-12-03T02:02:07.8264277Z  * [new branch]          ci/ci-opt-004-gde-fanout-16-20261122 -> origin/ci/ci-opt-004-gde-fanout-16-20261122
+2026-12-03T02:02:07.8264827Z  * [new branch]          ci/ci-opt-004-gde-win18-linux14-20261122 -> origin/ci/ci-opt-004-gde-win18-linux14-20261122
+2026-12-03T02:02:07.8265384Z  * [new branch]          ci/circleci-windows-cutover -> origin/ci/circleci-windows-cutover
+2026-12-03T02:02:07.8265827Z  * [new branch]          ci/circleci-windows-gdext   -> origin/ci/circleci-windows-gdext
+2026-12-03T02:02:07.8266348Z  * [new branch]          ci/copy292-main-branch-regression-20261107 -> origin/ci/copy292-main-branch-regression-20261107
+2026-12-03T02:02:07.8266905Z  * [new branch]          ci/draft-pr-cost-guard      -> origin/ci/draft-pr-cost-guard
+2026-12-03T02:02:07.8267340Z  * [new branch]          ci/drop-mesa-utils-display  -> origin/ci/drop-mesa-utils-display
+2026-12-03T02:02:07.8267857Z  * [new branch]          ci/fix-gdextension-ready-regressions -> origin/ci/fix-gdextension-ready-regressions
+2026-12-03T02:02:07.8268475Z  * [new branch]          ci/gdextension-linux-shards-stage-a -> origin/ci/gdextension-linux-shards-stage-a
+2026-12-03T02:02:07.8268994Z  * [new branch]          ci/gentek80-final-admission -> origin/ci/gentek80-final-admission
+2026-12-03T02:02:07.8269453Z  * [new branch]          ci/gentek80-main-integration -> origin/ci/gentek80-main-integration
+2026-12-03T02:02:07.8270000Z  * [new branch]          ci/gentek80-mixed-admission -> origin/ci/gentek80-mixed-admission
+2026-12-03T02:02:07.8270523Z  * [new branch]          ci/native-parallel-isolated-20261030 -> origin/ci/native-parallel-isolated-20261030
+2026-12-03T02:02:07.8271052Z  * [new branch]          ci/native-pixel-13way-abba-20261113 -> origin/ci/native-pixel-13way-abba-20261113
+2026-12-03T02:02:07.8271597Z  * [new branch]          ci/native-scope-advisory-20261030 -> origin/ci/native-scope-advisory-20261030
+2026-12-03T02:02:07.8272381Z  * [new branch]          ci/palette-win3-parallel-20261122 -> origin/ci/palette-win3-parallel-20261122
+2026-12-03T02:02:07.8272985Z  * [new branch]          ci/parallel-production-integration-20261031 -> origin/ci/parallel-production-integration-20261031
+2026-12-03T02:02:07.8273607Z  * [new branch]          ci/pr593-owner-windows-9628729a-20261114 -> origin/ci/pr593-owner-windows-9628729a-20261114
+2026-12-03T02:02:07.8274182Z  * [new branch]          ci/qualification-checkout-experiment-001 -> origin/ci/qualification-checkout-experiment-001
+2026-12-03T02:02:07.8274791Z  * [new branch]          ci/qualification-source-fetch-experiment-001 -> origin/ci/qualification-source-fetch-experiment-001
+2026-12-03T02:02:07.8275378Z  * [new branch]          ci/ramdisk-four-shards-20261122 -> origin/ci/ramdisk-four-shards-20261122
+2026-12-03T02:02:07.8275877Z  * [new branch]          ci/ramfirst-four-shards-20261122 -> origin/ci/ramfirst-four-shards-20261122
+2026-12-03T02:02:07.8276399Z  * [new branch]          ci/ready-foundation-repair-20261125 -> origin/ci/ready-foundation-repair-20261125
+2026-12-03T02:02:07.8276975Z  * [new branch]          ci/restore-github-hosted-runners -> origin/ci/restore-github-hosted-runners
+2026-12-03T02:02:07.8277507Z  * [new branch]          ci/script-hotpath-690-exact-5cdf41b0 -> origin/ci/script-hotpath-690-exact-5cdf41b0
+2026-12-03T02:02:07.8278136Z  * [new branch]          ci/script-hotpath-latency-prune-20261121 -> origin/ci/script-hotpath-latency-prune-20261121
+2026-12-03T02:02:07.8278633Z  * [new branch]          ci/sengi-benchmark-run      -> origin/ci/sengi-benchmark-run
+2026-12-03T02:02:07.8279073Z  * [new branch]          ci/sengi-defaults           -> origin/ci/sengi-defaults
+2026-12-03T02:02:07.8279615Z  * [new branch]          ci/swarm45-final-admission-dispatch-20261121 -> origin/ci/swarm45-final-admission-dispatch-20261121
+2026-12-03T02:02:07.8280370Z  * [new branch]          ci/windows-four-shard-isolated-20261030 -> origin/ci/windows-four-shard-isolated-20261030
+2026-12-03T02:02:07.8281039Z  * [new branch]          circleci-project-setup      -> origin/circleci-project-setup
+2026-12-03T02:02:07.8281608Z  * [new branch]          circleci/pilot-issue61      -> origin/circleci/pilot-issue61
+2026-12-03T02:02:07.8282446Z  * [new branch]          claude/cybersand-wave-mt-001-9d38c0 -> origin/claude/cybersand-wave-mt-001-9d38c0
+2026-12-03T02:02:07.8283144Z  * [new branch]          claude/dazzling-nobel-943f75 -> origin/claude/dazzling-nobel-943f75
+2026-12-03T02:02:07.8283771Z  * [new branch]          claude/gifted-franklin-0cd8e3 -> origin/claude/gifted-franklin-0cd8e3
+2026-12-03T02:02:07.8284483Z  * [new branch]          claude/godot-atlas-unattended-render-af7b88 -> origin/claude/godot-atlas-unattended-render-af7b88
+2026-12-03T02:02:07.8285016Z  * [new branch]          claude/lcb-physics-prepass  -> origin/claude/lcb-physics-prepass
+2026-12-03T02:02:07.8285501Z  * [new branch]          claude/lcb000-comparison-design -> origin/claude/lcb000-comparison-design
+2026-12-03T02:02:07.8285983Z  * [new branch]          claude/lcb000-water-architecture -> origin/claude/lcb000-water-architecture
+2026-12-03T02:02:07.8286617Z  * [new branch]          claude/lcb001-pressure-reference -> origin/claude/lcb001-pressure-reference
+2026-12-03T02:02:07.8287177Z  * [new branch]          claude/lcb003-scenario-qualification -> origin/claude/lcb003-scenario-qualification
+2026-12-03T02:02:07.8287657Z  * [new branch]          claude/lcb005-inertial      -> origin/claude/lcb005-inertial
+2026-12-03T02:02:07.8288234Z  * [new branch]          claude/lcb201-p1-wake-summaries -> origin/claude/lcb201-p1-wake-summaries
+2026-12-03T02:02:07.8288842Z  * [new branch]          claude/lcb201-pressure-idle-cost -> origin/claude/lcb201-pressure-idle-cost
+2026-12-03T02:02:07.8289307Z  * [new branch]          claude/lcb201-region-flip   -> origin/claude/lcb201-region-flip
+2026-12-03T02:02:07.8289749Z  * [new branch]          claude/lcb360-feel          -> origin/claude/lcb360-feel
+2026-12-03T02:02:07.8290194Z  * [new branch]          claude/lockstep-opt-in-mode -> origin/claude/lockstep-opt-in-mode
+2026-12-03T02:02:07.8290648Z  * [new branch]          claude/loving-bose-34b309   -> origin/claude/loving-bose-34b309
+2026-12-03T02:02:07.8291120Z  * [new branch]          claude/map-auto-02-api-agent-runner -> origin/claude/map-auto-02-api-agent-runner
+2026-12-03T02:02:07.8291678Z  * [new branch]          claude/mat-auth-reviewed-transitions -> origin/claude/mat-auth-reviewed-transitions
+2026-12-03T02:02:07.8292441Z  * [new branch]          claude/palette-fxc-cost     -> origin/claude/palette-fxc-cost
+2026-12-03T02:02:07.8292899Z  * [new branch]          claude/pf201-moving-camera  -> origin/claude/pf201-moving-camera
+2026-12-03T02:02:07.8293410Z  * [new branch]          claude/play-pace003-successor-graphics -> origin/claude/play-pace003-successor-graphics
+2026-12-03T02:02:07.8294019Z  * [new branch]          claude/rapier-water-splash-discrimination-dc6b5c -> origin/claude/rapier-water-splash-discrimination-dc6b5c
+2026-12-03T02:02:07.8294600Z  * [new branch]          claude/render-copy-per-run  -> origin/claude/render-copy-per-run
+2026-12-03T02:02:07.8295246Z  * [new branch]          claude/sol-bearing-gate-diagnostic-20261106 -> origin/claude/sol-bearing-gate-diagnostic-20261106
+2026-12-03T02:02:07.8295785Z  * [new branch]          claude/ui005-real-cursor-click -> origin/claude/ui005-real-cursor-click
+2026-12-03T02:02:07.8296291Z  * [new branch]          claude/water-ballistic-hybrid -> origin/claude/water-ballistic-hybrid
+2026-12-03T02:02:07.8296791Z  * [new branch]          claude/water-pressure-prototype -> origin/claude/water-pressure-prototype
+2026-12-03T02:02:07.8297234Z  * [new branch]          claude/wave-waterwall-001   -> origin/claude/wave-waterwall-001
+2026-12-03T02:02:07.8297676Z  * [new branch]          claude/window-placement     -> origin/claude/window-placement
+2026-12-03T02:02:07.8298151Z  * [new branch]          codex/act001-actor-control-prototypes -> origin/codex/act001-actor-control-prototypes
+2026-12-03T02:02:07.8298653Z  * [new branch]          codex/act002-actor-rig-sets -> origin/codex/act002-actor-rig-sets
+2026-12-03T02:02:07.8299197Z  * [new branch]          codex/act003-thunderbowl-control-lab -> origin/codex/act003-thunderbowl-control-lab
+2026-12-03T02:02:07.8299678Z  * [new branch]          codex/act004-complete-41-rigs -> origin/codex/act004-complete-41-rigs
+2026-12-03T02:02:07.8300200Z  * [new branch]          codex/actor-equipment-exit-evidence -> origin/codex/actor-equipment-exit-evidence
+2026-12-03T02:02:07.8300699Z  * [new branch]          codex/actor-material-admission -> origin/codex/actor-material-admission
+2026-12-03T02:02:07.8301160Z  * [new branch]          codex/agent-art-workbench-v2 -> origin/codex/agent-art-workbench-v2
+2026-12-03T02:02:07.8301673Z  * [new branch]          codex/agent-painter-foundation-568 -> origin/codex/agent-painter-foundation-568
+2026-12-03T02:02:07.8302392Z  * [new branch]          codex/agent-painter-lfm25-vl-568 -> origin/codex/agent-painter-lfm25-vl-568
+2026-12-03T02:02:07.8302926Z  * [new branch]          codex/agent-painter-smol-568 -> origin/codex/agent-painter-smol-568
+2026-12-03T02:02:07.8303480Z  * [new branch]          codex/agent-painter-sprocket-568 -> origin/codex/agent-painter-sprocket-568
+2026-12-03T02:02:07.8303956Z  * [new branch]          codex/agent-painter-void-568 -> origin/codex/agent-painter-void-568
+2026-12-03T02:02:07.8304464Z  * [new branch]          codex/areas-coverage-source-repair -> origin/codex/areas-coverage-source-repair
+2026-12-03T02:02:07.8304943Z  * [new branch]          codex/areas-cross-authoring -> origin/codex/areas-cross-authoring
+2026-12-03T02:02:07.8305385Z  * [new branch]          codex/areas-f5-independent  -> origin/codex/areas-f5-independent
+2026-12-03T02:02:07.8305874Z  * [new branch]          codex/areas-native-consolidation -> origin/codex/areas-native-consolidation
+2026-12-03T02:02:07.8306365Z  * [new branch]          codex/areas-ordinary-actor-config -> origin/codex/areas-ordinary-actor-config
+2026-12-03T02:02:07.8306892Z  * [new branch]          codex/areas-ordinary-open-controls -> origin/codex/areas-ordinary-open-controls
+2026-12-03T02:02:07.8307392Z  * [new branch]          codex/areas-portable-join-guard -> origin/codex/areas-portable-join-guard
+2026-12-03T02:02:07.8307893Z  * [new branch]          codex/areas-swarm-resident-review -> origin/codex/areas-swarm-resident-review
+2026-12-03T02:02:07.8308406Z  * [new branch]          codex/areas-water-host-qualification -> origin/codex/areas-water-host-qualification
+2026-12-03T02:02:07.8308944Z  * [new branch]          codex/c128-workflow-publication -> origin/codex/c128-workflow-publication
+2026-12-03T02:02:07.8309452Z  * [new branch]          codex/ci-engineering-closure-001 -> origin/codex/ci-engineering-closure-001
+2026-12-03T02:02:07.8310123Z  * [new branch]          codex/ci-scheduling-rehabilitation-20261101 -> origin/codex/ci-scheduling-rehabilitation-20261101
+2026-12-03T02:02:07.8310695Z  * [new branch]          codex/ci-worker-parity-shard-fix -> origin/codex/ci-worker-parity-shard-fix
+2026-12-03T02:02:07.8311176Z  * [new branch]          codex/combined-feature-launcher -> origin/codex/combined-feature-launcher
+2026-12-03T02:02:07.8311862Z  * [new branch]          codex/experiment-la-selective-sol-feasibility-20261105 -> origin/codex/experiment-la-selective-sol-feasibility-20261105
+2026-12-03T02:02:07.8312723Z  * [new branch]          codex/exploratory-actor-selection -> origin/codex/exploratory-actor-selection
+2026-12-03T02:02:07.8313306Z  * [new branch]          codex/fast-in-chunk-neighbour-cursor-20261106 -> origin/codex/fast-in-chunk-neighbour-cursor-20261106
+2026-12-03T02:02:07.8313864Z  * [new branch]          codex/flyer-options-20261105 -> origin/codex/flyer-options-20261105
+2026-12-03T02:02:07.8314380Z  * [new branch]          codex/freemass-confirmation-review-20261129 -> origin/codex/freemass-confirmation-review-20261129
+2026-12-03T02:02:07.8314929Z  * [new branch]          codex/gcr-admission-only-20261101 -> origin/codex/gcr-admission-only-20261101
+2026-12-03T02:02:07.8315510Z  * [new branch]          codex/gcr-authored-compound-scooper-20261104 -> origin/codex/gcr-authored-compound-scooper-20261104
+2026-12-03T02:02:07.8316061Z  * [new branch]          codex/gcr-causal-tests-20261103 -> origin/codex/gcr-causal-tests-20261103
+2026-12-03T02:02:07.8316704Z  * [new branch]          codex/gcr-creep-investigation-20261103 -> origin/codex/gcr-creep-investigation-20261103
+2026-12-03T02:02:07.8317351Z  * [new branch]          codex/gcr-detachment-integration-20261101 -> origin/codex/gcr-detachment-integration-20261101
+2026-12-03T02:02:07.8317929Z  * [new branch]          codex/gcr-flight-review-controls-20261104 -> origin/codex/gcr-flight-review-controls-20261104
+2026-12-03T02:02:07.8318494Z  * [new branch]          codex/gcr-granular-events-20261104 -> origin/codex/gcr-granular-events-20261104
+2026-12-03T02:02:07.8318969Z  * [new branch]          codex/gcr-load-aware-20261102 -> origin/codex/gcr-load-aware-20261102
+2026-12-03T02:02:07.8319508Z  * [new branch]          codex/gcr-powder-review-tests-20261104 -> origin/codex/gcr-powder-review-tests-20261104
+2026-12-03T02:02:07.8320199Z  * [new branch]          codex/gcr-repeatable-flight-ui-20261104 -> origin/codex/gcr-repeatable-flight-ui-20261104
+2026-12-03T02:02:07.8320810Z  * [new branch]          codex/gcr-rest-comparison-20261102 -> origin/codex/gcr-rest-comparison-20261102
+2026-12-03T02:02:07.8321405Z  * [new branch]          codex/gcr-scooper-leak-investigation-20261104 -> origin/codex/gcr-scooper-leak-investigation-20261104
+2026-12-03T02:02:07.8322086Z  * [new branch]          codex/gcr-scooper-u-hull-20261104 -> origin/codex/gcr-scooper-u-hull-20261104
+2026-12-03T02:02:07.8322658Z  * [new branch]          codex/gcr-selective-events-20261104 -> origin/codex/gcr-selective-events-20261104
+2026-12-03T02:02:07.8323197Z  * [new branch]          codex/gcr001-category-contact-20261101 -> origin/codex/gcr001-category-contact-20261101
+2026-12-03T02:02:07.8323740Z  * [new branch]          codex/gen007-source-checkpoint -> origin/codex/gen007-source-checkpoint
+2026-12-03T02:02:07.8324265Z  * [new branch]          codex/gen007-workbench-qualification -> origin/codex/gen007-workbench-qualification
+2026-12-03T02:02:07.8324836Z  * [new branch]          codex/granular-bearing-candidates-20261101 -> origin/codex/granular-bearing-candidates-20261101
+2026-12-03T02:02:07.8325439Z  * [new branch]          codex/granular-bearing-pre-overlap-20261101 -> origin/codex/granular-bearing-pre-overlap-20261101
+2026-12-03T02:02:07.8325979Z  * [new branch]          codex/h-gate-capture-ux     -> origin/codex/h-gate-capture-ux
+2026-12-03T02:02:07.8326483Z  * [new branch]          codex/hard-surface-tile-revisions-20261106 -> origin/codex/hard-surface-tile-revisions-20261106
+2026-12-03T02:02:07.8327100Z  * [new branch]          codex/inv154-windows-thread-time-20261105 -> origin/codex/inv154-windows-thread-time-20261105
+2026-12-03T02:02:07.8327639Z  * [new branch]          codex/issue-10-player-and-exchange -> origin/codex/issue-10-player-and-exchange
+2026-12-03T02:02:07.8328099Z  * [new branch]          codex/issue-11-repair       -> origin/codex/issue-11-repair
+2026-12-03T02:02:07.8328669Z  * [new branch]          codex/issue-12-incremental-foundation -> origin/codex/issue-12-incremental-foundation
+2026-12-03T02:02:07.8329147Z  * [new branch]          codex/issue-12-soliding     -> origin/codex/issue-12-soliding
+2026-12-03T02:02:07.8329591Z  * [new branch]          codex/issue-12-stage3-freeze -> origin/codex/issue-12-stage3-freeze
+2026-12-03T02:02:07.8330085Z  * [new branch]          codex/issue-12-stage3-integration -> origin/codex/issue-12-stage3-integration
+2026-12-03T02:02:07.8330633Z  * [new branch]          codex/issue-12-stage3b-architecture-packet -> origin/codex/issue-12-stage3b-architecture-packet
+2026-12-03T02:02:07.8331242Z  * [new branch]          codex/issue-12-stage3b-production-plan -> origin/codex/issue-12-stage3b-production-plan
+2026-12-03T02:02:07.8331771Z  * [new branch]          codex/issue-135-gameplay-recording -> origin/codex/issue-135-gameplay-recording
+2026-12-03T02:02:07.8332521Z  * [new branch]          codex/issue-15-liquid-characterization -> origin/codex/issue-15-liquid-characterization
+2026-12-03T02:02:07.8333022Z  * [new branch]          codex/issue-16-cell-layout  -> origin/codex/issue-16-cell-layout
+2026-12-03T02:02:07.8333545Z  * [new branch]          codex/issue-160-contact-fixture-20261019 -> origin/codex/issue-160-contact-fixture-20261019
+2026-12-03T02:02:07.8334086Z  * [new branch]          codex/issue-17-state-precision -> origin/codex/issue-17-state-precision
+2026-12-03T02:02:07.8334564Z  * [new branch]          codex/issue-182-physical-usables -> origin/codex/issue-182-physical-usables
+2026-12-03T02:02:07.8335044Z  * [new branch]          codex/issue-19-water-feel-lab -> origin/codex/issue-19-water-feel-lab
+2026-12-03T02:02:07.8335520Z  * [new branch]          codex/issue-19-water-feel-lab-sync -> origin/codex/issue-19-water-feel-lab-sync
+2026-12-03T02:02:07.8335966Z  * [new branch]          codex/issue-24-focus-fix    -> origin/codex/issue-24-focus-fix
+2026-12-03T02:02:07.8336468Z  * [new branch]          codex/issue-26-water-leveling -> origin/codex/issue-26-water-leveling
+2026-12-03T02:02:07.8337054Z  * [new branch]          codex/issue-26-water-leveling-2026-09-19 -> origin/codex/issue-26-water-leveling-2026-09-19
+2026-12-03T02:02:07.8337620Z  * [new branch]          codex/issue-27-microscenarios-harness -> origin/codex/issue-27-microscenarios-harness
+2026-12-03T02:02:07.8338118Z  * [new branch]          codex/issue-27-ms000-validated -> origin/codex/issue-27-ms000-validated
+2026-12-03T02:02:07.8338577Z  * [new branch]          codex/issue-28-finalize-review -> origin/codex/issue-28-finalize-review
+2026-12-03T02:02:07.8339039Z  * [new branch]          codex/issue-28-ms001        -> origin/codex/issue-28-ms001
+2026-12-03T02:02:07.8339441Z  * [new branch]          codex/issue-29-int000       -> origin/codex/issue-29-int000
+2026-12-03T02:02:07.8339891Z  * [new branch]          codex/issue-29-preflight    -> origin/codex/issue-29-preflight
+2026-12-03T02:02:07.8340520Z  * [new branch]          codex/issue-49-water-apparatus-correction-records -> origin/codex/issue-49-water-apparatus-correction-records
+2026-12-03T02:02:07.8341129Z  * [new branch]          codex/issue-49-water-apparatus-v2 -> origin/codex/issue-49-water-apparatus-v2
+2026-12-03T02:02:07.8341692Z  * [new branch]          codex/issue-57-stage3b-event-halo -> origin/codex/issue-57-stage3b-event-halo
+2026-12-03T02:02:07.8342437Z  * [new branch]          codex/issue-58-stage3b-lifecycle -> origin/codex/issue-58-stage3b-lifecycle
+2026-12-03T02:02:07.8343125Z  * [new branch]          codex/issue-59-stage3b-runtime-sized-storage -> origin/codex/issue-59-stage3b-runtime-sized-storage
+2026-12-03T02:02:07.8343777Z  * [new branch]          codex/issue-60-stage3b-bounded-spatial-index -> origin/codex/issue-60-stage3b-bounded-spatial-index
+2026-12-03T02:02:07.8344404Z  * [new branch]          codex/issue-61-stage3b-sparse-mutation-witness -> origin/codex/issue-61-stage3b-sparse-mutation-witness
+2026-12-03T02:02:07.8345166Z  * [new branch]          codex/issue-62-stage3b-activity-deadline-sparse-state -> origin/codex/issue-62-stage3b-activity-deadline-sparse-state
+2026-12-03T02:02:07.8345947Z  * [new branch]          codex/issue-63-stage3b-sparse-coverage-witnesses -> origin/codex/issue-63-stage3b-sparse-coverage-witnesses
+2026-12-03T02:02:07.8346639Z  * [new branch]          codex/issue-64-runtime-publication -> origin/codex/issue-64-runtime-publication
+2026-12-03T02:02:07.8347153Z  * [new branch]          codex/issue-64-stage3b-local-graph -> origin/codex/issue-64-stage3b-local-graph
+2026-12-03T02:02:07.8347867Z  * [new branch]          codex/issue-65-stage3b-exact-reconstruction -> origin/codex/issue-65-stage3b-exact-reconstruction
+2026-12-03T02:02:07.8348612Z  * [new branch]          codex/issue-69-stage3b-validation -> origin/codex/issue-69-stage3b-validation
+2026-12-03T02:02:07.8349266Z  * [new branch]          codex/issue-80-remediation-rag -> origin/codex/issue-80-remediation-rag
+2026-12-03T02:02:07.8350110Z  * [new branch]          codex/issue-9-physics-characterisation -> origin/codex/issue-9-physics-characterisation
+2026-12-03T02:02:07.8351042Z  * [new branch]          codex/issue-91-wex001-water-body-baseline -> origin/codex/issue-91-wex001-water-body-baseline
+2026-12-03T02:02:07.8351790Z  * [new branch]          codex/issue-93-wex003-gas-regions -> origin/codex/issue-93-wex003-gas-regions
+2026-12-03T02:02:07.8352800Z  * [new branch]          codex/issue-94-wex004-decompression-proof -> origin/codex/issue-94-wex004-decompression-proof
+2026-12-03T02:02:07.8353531Z  * [new branch]          codex/issue18-subagent-config -> origin/codex/issue18-subagent-config
+2026-12-03T02:02:07.8354007Z  * [new branch]          codex/issue233-evidence     -> origin/codex/issue233-evidence
+2026-12-03T02:02:07.8354471Z  * [new branch]          codex/issue234-qualification -> origin/codex/issue234-qualification
+2026-12-03T02:02:07.8354885Z  * [new branch]          codex/issues-1-2            -> origin/codex/issues-1-2
+2026-12-03T02:02:07.8355350Z  * [new branch]          codex/lcb-pressure-moving-body-gas -> origin/codex/lcb-pressure-moving-body-gas
+2026-12-03T02:02:07.8355974Z  * [new branch]          codex/lcb-session-handover  -> origin/codex/lcb-session-handover
+2026-12-03T02:02:07.8356449Z  * [new branch]          codex/lcb-status-reconciliation -> origin/codex/lcb-status-reconciliation
+2026-12-03T02:02:07.8356963Z  * [new branch]          codex/lcb001-accepted-checkpoint -> origin/codex/lcb001-accepted-checkpoint
+2026-12-03T02:02:07.8357435Z  * [new branch]          codex/lcb001-shared-contract -> origin/codex/lcb001-shared-contract
+2026-12-03T02:02:07.8357899Z  * [new branch]          codex/lcb002-pressure-variants -> origin/codex/lcb002-pressure-variants
+2026-12-03T02:02:07.8358334Z  * [new branch]          codex/lcb003-actor-host     -> origin/codex/lcb003-actor-host
+2026-12-03T02:02:07.8358798Z  * [new branch]          codex/lcb003-application-host -> origin/codex/lcb003-application-host
+2026-12-03T02:02:07.8359296Z  * [new branch]          codex/lcb003-desktop-default -> origin/codex/lcb003-desktop-default
+2026-12-03T02:02:07.8359763Z  * [new branch]          codex/lcb003-final-integration -> origin/codex/lcb003-final-integration
+2026-12-03T02:02:07.8360229Z  * [new branch]          codex/lcb003-thermal-import -> origin/codex/lcb003-thermal-import
+2026-12-03T02:02:07.8360647Z  * [new branch]          codex/lcb003-trial-body     -> origin/codex/lcb003-trial-body
+2026-12-03T02:02:07.8361078Z  * [new branch]          codex/lcb004-observer       -> origin/codex/lcb004-observer
+2026-12-03T02:02:07.8361522Z  * [new branch]          codex/lcb004-science        -> origin/codex/lcb004-science
+2026-12-03T02:02:07.8362123Z  * [new branch]          codex/lcb005-inertial       -> origin/codex/lcb005-inertial
+2026-12-03T02:02:07.8362564Z  * [new branch]          codex/lcb005-water-inertial -> origin/codex/lcb005-water-inertial
+2026-12-03T02:02:07.8363091Z  * [new branch]          codex/lcb370-workbench-salvage-20261107 -> origin/codex/lcb370-workbench-salvage-20261107
+2026-12-03T02:02:07.8363744Z  * [new branch]          codex/mat-003prepass-foundation -> origin/codex/mat-003prepass-foundation
+2026-12-03T02:02:07.8364262Z  * [new branch]          codex/mat-003prepass-s2-feasibility -> origin/codex/mat-003prepass-s2-feasibility
+2026-12-03T02:02:07.8364834Z  * [new branch]          codex/mat-auth-workbench-integration-20261112 -> origin/codex/mat-auth-workbench-integration-20261112
+2026-12-03T02:02:07.8365516Z  * [new branch]          codex/mat-workbench-evaluation-preparation-20261113 -> origin/codex/mat-workbench-evaluation-preparation-20261113
+2026-12-03T02:02:07.8366197Z  * [new branch]          codex/mat-workbench-evaluation-release-20261113 -> origin/codex/mat-workbench-evaluation-release-20261113
+2026-12-03T02:02:07.8366870Z  * [new branch]          codex/mat-workbench-evaluation-release-r2-20261113 -> origin/codex/mat-workbench-evaluation-release-r2-20261113
+2026-12-03T02:02:07.8367609Z  * [new branch]          codex/mat-workbench-evaluation-transport-20261113 -> origin/codex/mat-workbench-evaluation-transport-20261113
+2026-12-03T02:02:07.8368292Z  * [new branch]          codex/mat-workbench-windows-diagnostic-20261113 -> origin/codex/mat-workbench-windows-diagnostic-20261113
+2026-12-03T02:02:07.8368959Z  * [new branch]          codex/mat-workbench-windows-diagnostic2-20261113 -> origin/codex/mat-workbench-windows-diagnostic2-20261113
+2026-12-03T02:02:07.8369616Z  * [new branch]          codex/mat-workbench-windows-diagnostic3-20261113 -> origin/codex/mat-workbench-windows-diagnostic3-20261113
+2026-12-03T02:02:07.8370166Z  * [new branch]          codex/mat003-continuation   -> origin/codex/mat003-continuation
+2026-12-03T02:02:07.8370692Z  * [new branch]          codex/mat003-overnight-requalification -> origin/codex/mat003-overnight-requalification
+2026-12-03T02:02:07.8371321Z  * [new branch]          codex/mat003-readback-verifier-repair-20261023 -> origin/codex/mat003-readback-verifier-repair-20261023
+2026-12-03T02:02:07.8372064Z  * [new branch]          codex/material-gentek-consolidation -> origin/codex/material-gentek-consolidation
+2026-12-03T02:02:07.8372682Z  * [new branch]          codex/materials-lab-v1-20261111 -> origin/codex/materials-lab-v1-20261111
+2026-12-03T02:02:07.8373215Z  * [new branch]          codex/materials-native-capabilities-20261111 -> origin/codex/materials-native-capabilities-20261111
+2026-12-03T02:02:07.8373794Z  * [new branch]          codex/microscenarios-programme -> origin/codex/microscenarios-programme
+2026-12-03T02:02:07.8374302Z  * [new branch]          codex/native-consolidation-actor -> origin/codex/native-consolidation-actor
+2026-12-03T02:02:07.8374981Z  * [new branch]          codex/native-consolidation-actor-material -> origin/codex/native-consolidation-actor-material
+2026-12-03T02:02:07.8375648Z  * [new branch]          codex/native-consolidation-areas-final-titan -> origin/codex/native-consolidation-areas-final-titan
+2026-12-03T02:02:07.8376316Z  * [new branch]          codex/native-consolidation-areas-titan-evidence -> origin/codex/native-consolidation-areas-titan-evidence
+2026-12-03T02:02:07.8377114Z  * [new branch]          codex/native-consolidation-delivery -> origin/codex/native-consolidation-delivery
+2026-12-03T02:02:07.8377722Z  * [new branch]          codex/native-consolidation-delivery-prep -> origin/codex/native-consolidation-delivery-prep
+2026-12-03T02:02:07.8378368Z  * [new branch]          codex/native-consolidation-objectshard -> origin/codex/native-consolidation-objectshard
+2026-12-03T02:02:07.8379009Z  * [new branch]          codex/native-consolidation-windows-exit-evidence -> origin/codex/native-consolidation-windows-exit-evidence
+2026-12-03T02:02:07.8379637Z  * [new branch]          codex/native-pixel-scrolling-20261113 -> origin/codex/native-pixel-scrolling-20261113
+2026-12-03T02:02:07.8380290Z  * [new branch]          codex/native-worldgen-bounded-build-20261031 -> origin/codex/native-worldgen-bounded-build-20261031
+2026-12-03T02:02:07.8381026Z  * [new branch]          codex/neighbour-cursor-independent-qualification-20261106 -> origin/codex/neighbour-cursor-independent-qualification-20261106
+2026-12-03T02:02:07.8381815Z  * [new branch]          codex/neighbour-cursor-timing-only-20261106 -> origin/codex/neighbour-cursor-timing-only-20261106
+2026-12-03T02:02:07.8382626Z  * [new branch]          codex/objectshard-actor-clock-regression -> origin/codex/objectshard-actor-clock-regression
+2026-12-03T02:02:07.8383203Z  * [new branch]          codex/objectshard-display-region -> origin/codex/objectshard-display-region
+2026-12-03T02:02:07.8383808Z  * [new branch]          codex/objectshard-final-coverage-repair -> origin/codex/objectshard-final-coverage-repair
+2026-12-03T02:02:07.8384405Z  * [new branch]          codex/objectshard-final-qualification -> origin/codex/objectshard-final-qualification
+2026-12-03T02:02:07.8384955Z  * [new branch]          codex/objectshard-integrated-followup -> origin/codex/objectshard-integrated-followup
+2026-12-03T02:02:07.8385599Z  * [new branch]          codex/objectshard-liquid-owner-qualification -> origin/codex/objectshard-liquid-owner-qualification
+2026-12-03T02:02:07.8386308Z  * [new branch]          codex/objectshard-ordinary-fixture-qualification -> origin/codex/objectshard-ordinary-fixture-qualification
+2026-12-03T02:02:07.8386994Z  * [new branch]          codex/objectshard-owned-receipt-transfer -> origin/codex/objectshard-owned-receipt-transfer
+2026-12-03T02:02:07.8387584Z  * [new branch]          codex/objectshard-portable-binding -> origin/codex/objectshard-portable-binding
+2026-12-03T02:02:07.8388183Z  * [new branch]          codex/objectshard-production-publication -> origin/codex/objectshard-production-publication
+2026-12-03T02:02:07.8388842Z  * [new branch]          codex/objectshard-synchronized-visible-23e8 -> origin/codex/objectshard-synchronized-visible-23e8
+2026-12-03T02:02:07.8389557Z  * [new branch]          codex/observe-goblin781-graphics-20261126 -> origin/codex/observe-goblin781-graphics-20261126
+2026-12-03T02:02:07.8390222Z  * [new branch]          codex/ordinary-liquid-owner-retirement -> origin/codex/ordinary-liquid-owner-retirement
+2026-12-03T02:02:07.8390852Z  * [new branch]          codex/paired-materials-20261103 -> origin/codex/paired-materials-20261103
+2026-12-03T02:02:07.8391394Z  * [new branch]          codex/pf-c2048-admitted-20261107 -> origin/codex/pf-c2048-admitted-20261107
+2026-12-03T02:02:07.8392061Z  * [new branch]          codex/pf-gas-exact-hotpath-20261107 -> origin/codex/pf-gas-exact-hotpath-20261107
+2026-12-03T02:02:07.8392594Z  * [new branch]          codex/pf-run-head-repair-20261106 -> origin/codex/pf-run-head-repair-20261106
+2026-12-03T02:02:07.8393203Z  * [new branch]          codex/pf504-real-workbench-stress-20261107 -> origin/codex/pf504-real-workbench-stress-20261107
+2026-12-03T02:02:07.8393820Z  * [new branch]          codex/pf504-stress-gas-cpu-20261107 -> origin/codex/pf504-stress-gas-cpu-20261107
+2026-12-03T02:02:07.8394369Z  * [new branch]          codex/physical-actor-timeouts -> origin/codex/physical-actor-timeouts
+2026-12-03T02:02:07.8394912Z  * [new branch]          codex/physical-detachment-a2-20261031 -> origin/codex/physical-detachment-a2-20261031
+2026-12-03T02:02:07.8395474Z  * [new branch]          codex/physical-detachment-abc-20261031 -> origin/codex/physical-detachment-abc-20261031
+2026-12-03T02:02:07.8396042Z  * [new branch]          codex/play-acceptance-20261029 -> origin/codex/play-acceptance-20261029
+2026-12-03T02:02:07.8396563Z  * [new branch]          codex/play-async-001-architecture -> origin/codex/play-async-001-architecture
+2026-12-03T02:02:07.8397159Z  * [new branch]          codex/play-auto002-publisher-retirement -> origin/codex/play-auto002-publisher-retirement
+2026-12-03T02:02:07.8397741Z  * [new branch]          codex/play-auto003-local-six-evidence -> origin/codex/play-auto003-local-six-evidence
+2026-12-03T02:02:07.8398303Z  * [new branch]          codex/play-auto004-wsl-six-evidence -> origin/codex/play-auto004-wsl-six-evidence
+2026-12-03T02:02:07.8398854Z  * [new branch]          codex/play-busy001a-pool-20261029 -> origin/codex/play-busy001a-pool-20261029
+2026-12-03T02:02:07.8399448Z  * [new branch]          codex/play-busy001c-cleanup-20261103 -> origin/codex/play-busy001c-cleanup-20261103
+2026-12-03T02:02:07.8399983Z  * [new branch]          codex/play-busy001c-rendered-20261029 -> origin/codex/play-busy001c-rendered-20261029
+2026-12-03T02:02:07.8400667Z  * [new branch]          codex/play-comp001-existing-host-spike-20261026 -> origin/codex/play-comp001-existing-host-spike-20261026
+2026-12-03T02:02:07.8401333Z  * [new branch]          codex/play-comp002-course-solvers-20261027 -> origin/codex/play-comp002-course-solvers-20261027
+2026-12-03T02:02:07.8402114Z  * [new branch]          codex/play-comp002-five-rig-course-20261027 -> origin/codex/play-comp002-five-rig-course-20261027
+2026-12-03T02:02:07.8402817Z  * [new branch]          codex/play-input010-pause-transitions-20261031 -> origin/codex/play-input010-pause-transitions-20261031
+2026-12-03T02:02:07.8403402Z  * [new branch]          codex/play-input011-authority-20261031 -> origin/codex/play-input011-authority-20261031
+2026-12-03T02:02:07.8404064Z  * [new branch]          codex/play-integration-handoff-final-20261031 -> origin/codex/play-integration-handoff-final-20261031
+2026-12-03T02:02:07.8404688Z  * [new branch]          codex/play-life002-solver-stress -> origin/codex/play-life002-solver-stress
+2026-12-03T02:02:07.8405251Z  * [new branch]          codex/play-life003-prepared-shutdown -> origin/codex/play-life003-prepared-shutdown
+2026-12-03T02:02:07.8405845Z  * [new branch]          codex/play-life004-populated-retirement -> origin/codex/play-life004-populated-retirement
+2026-12-03T02:02:07.8406371Z  * [new branch]          codex/play-life005-failure-recovery -> origin/codex/play-life005-failure-recovery
+2026-12-03T02:02:07.8406983Z  * [new branch]          codex/play-life006-integrated-stress-20261030 -> origin/codex/play-life006-integrated-stress-20261030
+2026-12-03T02:02:07.8407607Z  * [new branch]          codex/play-life009-pause-resume-20261031 -> origin/codex/play-life009-pause-resume-20261031
+2026-12-03T02:02:07.8408327Z  * [new branch]          codex/play-life010-live-delivery-20261031 -> origin/codex/play-life010-live-delivery-20261031
+2026-12-03T02:02:07.8408964Z  * [new branch]          codex/play-life011-solver-matrix-20261031 -> origin/codex/play-life011-solver-matrix-20261031
+2026-12-03T02:02:07.8409538Z  * [new branch]          codex/play-pace001-shared-host-20261029 -> origin/codex/play-pace001-shared-host-20261029
+2026-12-03T02:02:07.8410182Z  * [new branch]          codex/play-pace002-constructed-policies-20261029 -> origin/codex/play-pace002-constructed-policies-20261029
+2026-12-03T02:02:07.8410821Z  * [new branch]          codex/play-pace003-cold-start-20261030 -> origin/codex/play-pace003-cold-start-20261030
+2026-12-03T02:02:07.8411462Z  * [new branch]          codex/play-pace003-palette-decomposition-20261031 -> origin/codex/play-pace003-palette-decomposition-20261031
+2026-12-03T02:02:07.8412333Z  * [new branch]          codex/play-pace003-windows-diagnosis-20261030 -> origin/codex/play-pace003-windows-diagnosis-20261030
+2026-12-03T02:02:07.8412968Z  * [new branch]          codex/play-pace004-input-custody-20261031 -> origin/codex/play-pace004-input-custody-20261031
+2026-12-03T02:02:07.8413554Z  * [new branch]          codex/play-pace004-qualified-20261031 -> origin/codex/play-pace004-qualified-20261031
+2026-12-03T02:02:07.8414107Z  * [new branch]          codex/play-recovery-qualified-20261031 -> origin/codex/play-recovery-qualified-20261031
+2026-12-03T02:02:07.8414660Z  * [new branch]          codex/play-shader-qualified-20261031 -> origin/codex/play-shader-qualified-20261031
+2026-12-03T02:02:07.8415277Z  * [new branch]          codex/play-ui005-integrated-session-20261030 -> origin/codex/play-ui005-integrated-session-20261030
+2026-12-03T02:02:07.8415893Z  * [new branch]          codex/play-ui007-desktop-readiness-20261031 -> origin/codex/play-ui007-desktop-readiness-20261031
+2026-12-03T02:02:07.8416532Z  * [new branch]          codex/play-wait001-snapshot-lock-20261029 -> origin/codex/play-wait001-snapshot-lock-20261029
+2026-12-03T02:02:07.8417116Z  * [new branch]          codex/play-watchdogs-20261031 -> origin/codex/play-watchdogs-20261031
+2026-12-03T02:02:07.8417696Z  * [new branch]          codex/play-windows-capture-successor-20261031 -> origin/codex/play-windows-capture-successor-20261031
+2026-12-03T02:02:07.8418334Z  * [new branch]          codex/play-windows-exception-capture-20261031 -> origin/codex/play-windows-exception-capture-20261031
+2026-12-03T02:02:07.8418877Z  * [new branch]          codex/player-playground-maps -> origin/codex/player-playground-maps
+2026-12-03T02:02:07.8419412Z  * [new branch]          codex/pr383-retention-readback-tests -> origin/codex/pr383-retention-readback-tests
+2026-12-03T02:02:07.8419926Z  * [new branch]          codex/pr405-matched-bench-20261107 -> origin/codex/pr405-matched-bench-20261107
+2026-12-03T02:02:07.8420466Z  * [new branch]          codex/pr405-sanitizer-20261107 -> origin/codex/pr405-sanitizer-20261107
+2026-12-03T02:02:07.8420984Z  * [new branch]          codex/pr566-artifact-readback-20261114 -> origin/codex/pr566-artifact-readback-20261114
+2026-12-03T02:02:07.8421545Z  * [new branch]          codex/pr566-fire-smoke-recoil-ab-20261114 -> origin/codex/pr566-fire-smoke-recoil-ab-20261114
+2026-12-03T02:02:07.8422318Z  * [new branch]          codex/pr566-flyer-pose-presentation-ab-20261114 -> origin/codex/pr566-flyer-pose-presentation-ab-20261114
+2026-12-03T02:02:07.8422947Z  * [new branch]          codex/pr566-mask-coherent-flyer-20261114 -> origin/codex/pr566-mask-coherent-flyer-20261114
+2026-12-03T02:02:07.8423526Z  * [new branch]          codex/pr593-win-evaluation-zip-20261114 -> origin/codex/pr593-win-evaluation-zip-20261114
+2026-12-03T02:02:07.8424159Z  * [new branch]          codex/pubpres-9e-independent-delivery-audit-20261129 -> origin/codex/pubpres-9e-independent-delivery-audit-20261129
+2026-12-03T02:02:07.8424827Z  * [new branch]          codex/pubpres-cc82-extracted-audit-20261128 -> origin/codex/pubpres-cc82-extracted-audit-20261128
+2026-12-03T02:02:07.8425541Z  * [new branch]          codex/pubpres-completion-001-20261122 -> origin/codex/pubpres-completion-001-20261122
+2026-12-03T02:02:07.8426291Z  * [new branch]          codex/pubpres-completion-001-transition-qualification-20261122 -> origin/codex/pubpres-completion-001-transition-qualification-20261122
+2026-12-03T02:02:07.8427106Z  * [new branch]          codex/pubpres-coupling-publication-serial-20261128 -> origin/codex/pubpres-coupling-publication-serial-20261128
+2026-12-03T02:02:07.8427739Z  * [new branch]          codex/pubpres-delivery-recovery-001 -> origin/codex/pubpres-delivery-recovery-001
+2026-12-03T02:02:07.8428339Z  * [new branch]          codex/pubpres-delivery-recovery-evidence-20261128 -> origin/codex/pubpres-delivery-recovery-evidence-20261128
+2026-12-03T02:02:07.8428951Z  * [new branch]          codex/pubpres-desktop-exit-20261128 -> origin/codex/pubpres-desktop-exit-20261128
+2026-12-03T02:02:07.8429615Z  * [new branch]          codex/pubpres-desktop-exit-evidence-20261128 -> origin/codex/pubpres-desktop-exit-evidence-20261128
+2026-12-03T02:02:07.8430383Z  * [new branch]          codex/pubpres-final-independent-delivery-audit-20261129 -> origin/codex/pubpres-final-independent-delivery-audit-20261129
+2026-12-03T02:02:07.8431004Z  * [new branch]          codex/pubpres-integration-001 -> origin/codex/pubpres-integration-001
+2026-12-03T02:02:07.8431532Z  * [new branch]          codex/pubpres-mainline-evidence-001-20261128 -> origin/codex/pubpres-mainline-evidence-001-20261128
+2026-12-03T02:02:07.8432364Z  * [new branch]          codex/pubpres-mainline-package-followup-001-20261128 -> origin/codex/pubpres-mainline-package-followup-001-20261128
+2026-12-03T02:02:07.8433079Z  * [new branch]          codex/pubpres-mainline-spawn-followup-001-20261128 -> origin/codex/pubpres-mainline-spawn-followup-001-20261128
+2026-12-03T02:02:07.8433683Z  * [new branch]          codex/pubpres-measurement   -> origin/codex/pubpres-measurement
+2026-12-03T02:02:07.8434341Z  * [new branch]          codex/pubpres-measurement-reader-correction-20261129 -> origin/codex/pubpres-measurement-reader-correction-20261129
+2026-12-03T02:02:07.8434986Z  * [new branch]          codex/pubpres-measurement-recovery-001 -> origin/codex/pubpres-measurement-recovery-001
+2026-12-03T02:02:07.8435595Z  * [new branch]          codex/pubpres-mixed-pause-diagnostic-20261128 -> origin/codex/pubpres-mixed-pause-diagnostic-20261128
+2026-12-03T02:02:07.8436221Z  * [new branch]          codex/pubpres-playability-final-001-20261124 -> origin/codex/pubpres-playability-final-001-20261124
+2026-12-03T02:02:07.8436809Z  * [new branch]          codex/pubpres-ready-suite-repair-20261128 -> origin/codex/pubpres-ready-suite-repair-20261128
+2026-12-03T02:02:07.8437437Z  * [new branch]          codex/pubpres-review-wave-strip-20261128 -> origin/codex/pubpres-review-wave-strip-20261128
+2026-12-03T02:02:07.8438005Z  * [new branch]          codex/pubpres-runtime-observer-20261128 -> origin/codex/pubpres-runtime-observer-20261128
+2026-12-03T02:02:07.8438651Z  * [new branch]          codex/pubpres-staging-reachability-linux-20261129 -> origin/codex/pubpres-staging-reachability-linux-20261129
+2026-12-03T02:02:07.8439297Z  * [new branch]          codex/pubpres-workshop-coverage-20261128 -> origin/codex/pubpres-workshop-coverage-20261128
+2026-12-03T02:02:07.8439870Z  * [new branch]          codex/ramcache-final-qualification-evidence -> origin/codex/ramcache-final-qualification-evidence
+2026-12-03T02:02:07.8440552Z  * [new branch]          codex/ramcache-integrated-controls-20261127 -> origin/codex/ramcache-integrated-controls-20261127
+2026-12-03T02:02:07.8441137Z  * [new branch]          codex/reconcile-architecture-gates -> origin/codex/reconcile-architecture-gates
+2026-12-03T02:02:07.8441725Z  * [new branch]          codex/recoverable-workbench-linux-race-20261129 -> origin/codex/recoverable-workbench-linux-race-20261129
+2026-12-03T02:02:07.8442463Z  * [new branch]          codex/release-hash-artifact-name -> origin/codex/release-hash-artifact-name
+2026-12-03T02:02:07.8443171Z  * [new branch]          codex/render-copy-production-20261101 -> origin/codex/render-copy-production-20261101
+2026-12-03T02:02:07.8443732Z  * [new branch]          codex/render-publication-abc-20261031 -> origin/codex/render-publication-abc-20261031
+2026-12-03T02:02:07.8444303Z  * [new branch]          codex/render-retention-production-20261101 -> origin/codex/render-retention-production-20261101
+2026-12-03T02:02:07.8444932Z  * [new branch]          codex/research-preparation-2026-09-12 -> origin/codex/research-preparation-2026-09-12
+2026-12-03T02:02:07.8445442Z  * [new branch]          codex/s2p-workflow-publication -> origin/codex/s2p-workflow-publication
+2026-12-03T02:02:07.8445935Z  * [new branch]          codex/sol-active-normal-live-20261105 -> origin/codex/sol-active-normal-live-20261105
+2026-12-03T02:02:07.8446495Z  * [new branch]          codex/sol-chamber-yielding-20261105 -> origin/codex/sol-chamber-yielding-20261105
+2026-12-03T02:02:07.8447040Z  * [new branch]          codex/sol-contact-gravity-order-20261106 -> origin/codex/sol-contact-gravity-order-20261106
+2026-12-03T02:02:07.8447593Z  * [new branch]          codex/sol-energy-precision-20261105 -> origin/codex/sol-energy-precision-20261105
+2026-12-03T02:02:07.8448129Z  * [new branch]          codex/sol-normal-active-20261105 -> origin/codex/sol-normal-active-20261105
+2026-12-03T02:02:07.8448597Z  * [new branch]          codex/sol-response-cost-20261105 -> origin/codex/sol-response-cost-20261105
+2026-12-03T02:02:07.8449099Z  * [new branch]          codex/sol-structure-cut-20261106 -> origin/codex/sol-structure-cut-20261106
+2026-12-03T02:02:07.8449566Z  * [new branch]          codex/sol-workbench-law-20261106 -> origin/codex/sol-workbench-law-20261106
+2026-12-03T02:02:07.8450086Z  * [new branch]          codex/swarm-goblin-windows-package -> origin/codex/swarm-goblin-windows-package
+2026-12-03T02:02:07.8450602Z  * [new branch]          codex/swarm-material-consolidation -> origin/codex/swarm-material-consolidation
+2026-12-03T02:02:07.8451199Z  * [new branch]          codex/usables-set-a         -> origin/codex/usables-set-a
+2026-12-03T02:02:07.8451703Z  * [new branch]          codex/water-h-gate-synthesis-2026-09-18 -> origin/codex/water-h-gate-synthesis-2026-09-18
+2026-12-03T02:02:07.8452467Z  * [new branch]          codex/water-hybrid-pressure-extension-rag -> origin/codex/water-hybrid-pressure-extension-rag
+2026-12-03T02:02:07.8453056Z  * [new branch]          codex/wave-mt-001-parallel-20261115 -> origin/codex/wave-mt-001-parallel-20261115
+2026-12-03T02:02:07.8453565Z  * [new branch]          codex/wave-oil-679-timing-20261120 -> origin/codex/wave-oil-679-timing-20261120
+2026-12-03T02:02:07.8454011Z  * [new branch]          codex/wave-oil-buoyancy     -> origin/codex/wave-oil-buoyancy
+2026-12-03T02:02:07.8454442Z  * [new branch]          codex/wave-water-face-004   -> origin/codex/wave-water-face-004
+2026-12-03T02:02:07.8454905Z  * [new branch]          codex/wave-water-ramp-003   -> origin/codex/wave-water-ramp-003
+2026-12-03T02:02:07.8455330Z  * [new branch]          codex/wave-waterwall-002    -> origin/codex/wave-waterwall-002
+2026-12-03T02:02:07.8455843Z  * [new branch]          codex/wb-agent-528-panel-openai-20261107 -> origin/codex/wb-agent-528-panel-openai-20261107
+2026-12-03T02:02:07.8456414Z  * [new branch]          codex/wb-art-paint-integrated-20261111 -> origin/codex/wb-art-paint-integrated-20261111
+2026-12-03T02:02:07.8456921Z  * [new branch]          codex/wb-art-repair-20261111 -> origin/codex/wb-art-repair-20261111
+2026-12-03T02:02:07.8457341Z  * [new branch]          codex/wb-art-slm-001        -> origin/codex/wb-art-slm-001
+2026-12-03T02:02:07.8457788Z  * [new branch]          codex/wb-art-slm-controls   -> origin/codex/wb-art-slm-controls
+2026-12-03T02:02:07.8458213Z  * [new branch]          codex/wb-art-slm-corpus     -> origin/codex/wb-art-slm-corpus
+2026-12-03T02:02:07.8458638Z  * [new branch]          codex/wb-art-slm-evaluation -> origin/codex/wb-art-slm-evaluation
+2026-12-03T02:02:07.8459160Z  * [new branch]          codex/wb-art-slm-training   -> origin/codex/wb-art-slm-training
+2026-12-03T02:02:07.8459678Z  * [new branch]          codex/wb-provider-ui-integration-20261108 -> origin/codex/wb-provider-ui-integration-20261108
+2026-12-03T02:02:07.8460257Z  * [new branch]          codex/wb525-combined-qualification-20261107 -> origin/codex/wb525-combined-qualification-20261107
+2026-12-03T02:02:07.8460869Z  * [new branch]          codex/wb525-strike-evidence-20261107 -> origin/codex/wb525-strike-evidence-20261107
+2026-12-03T02:02:07.8461413Z  * [new branch]          codex/wb531-configurable-budgets-20261108 -> origin/codex/wb531-configurable-budgets-20261108
+2026-12-03T02:02:07.8462163Z  * [new branch]          codex/wb531-conversation-filters-20261108 -> origin/codex/wb531-conversation-filters-20261108
+2026-12-03T02:02:07.8462742Z  * [new branch]          codex/wb531-usable-console-20261108 -> origin/codex/wb531-usable-console-20261108
+2026-12-03T02:02:07.8463241Z  * [new branch]          codex/wclear-workflow-publication -> origin/codex/wclear-workflow-publication
+2026-12-03T02:02:07.8463859Z  * [new branch]          codex/windows-shard-coverage-correction-20261129 -> origin/codex/windows-shard-coverage-correction-20261129
+2026-12-03T02:02:07.8464466Z  * [new branch]          codex/winexit-equipment-shutdown -> origin/codex/winexit-equipment-shutdown
+2026-12-03T02:02:07.8465025Z  * [new branch]          codex/workbench-consolidation-retry-20261104 -> origin/codex/workbench-consolidation-retry-20261104
+2026-12-03T02:02:07.8465596Z  * [new branch]          codex/workbench-first-2048-brush -> origin/codex/workbench-first-2048-brush
+2026-12-03T02:02:07.8466102Z  * [new branch]          codex/workbench-player-usables-20261105 -> origin/codex/workbench-player-usables-20261105
+2026-12-03T02:02:07.8466743Z  * [new branch]          codex/workbench-rectangle-core-20261107 -> origin/codex/workbench-rectangle-core-20261107
+2026-12-03T02:02:07.8467392Z  * [new branch]          codex/workbench-small-cut-debris-20261107 -> origin/codex/workbench-small-cut-debris-20261107
+2026-12-03T02:02:07.8467952Z  * [new branch]          codex/workspace-docs        -> origin/codex/workspace-docs
+2026-12-03T02:02:07.8468362Z  * [new branch]          codex/worldgen-candidates   -> origin/codex/worldgen-candidates
+2026-12-03T02:02:07.8468833Z  * [new branch]          codex/worldgen-fields-and-aggregates -> origin/codex/worldgen-fields-and-aggregates
+2026-12-03T02:02:07.8469458Z  * [new branch]          codex/y1-post-arrest-clearance-20261101 -> origin/codex/y1-post-arrest-clearance-20261101
+2026-12-03T02:02:07.8470109Z  * [new branch]          codex/y1-production-envelope-20261101 -> origin/codex/y1-production-envelope-20261101
+2026-12-03T02:02:07.8470652Z  * [new branch]          compare/owner-five-windows-20260926 -> origin/compare/owner-five-windows-20260926
+2026-12-03T02:02:07.8471188Z  * [new branch]          delivery/material-renaissance-001 -> origin/delivery/material-renaissance-001
+2026-12-03T02:02:07.8471742Z  * [new branch]          design/world-ashroot-nursery-20261105 -> origin/design/world-ashroot-nursery-20261105
+2026-12-03T02:02:07.8472489Z  * [new branch]          design/world-atlas-015-refinement-20261105 -> origin/design/world-atlas-015-refinement-20261105
+2026-12-03T02:02:07.8473062Z  * [new branch]          design/world-carved-ice-choir-20261105 -> origin/design/world-carved-ice-choir-20261105
+2026-12-03T02:02:07.8473664Z  * [new branch]          design/world-cathedral-of-capacitors-20261105 -> origin/design/world-cathedral-of-capacitors-20261105
+2026-12-03T02:02:07.8474265Z  * [new branch]          design/world-chalkbone-coast-20261105 -> origin/design/world-chalkbone-coast-20261105
+2026-12-03T02:02:07.8474794Z  * [new branch]          design/world-coral-telegraph-20261105 -> origin/design/world-coral-telegraph-20261105
+2026-12-03T02:02:07.8475399Z  * [new branch]          design/world-drowned-observatory-20261105 -> origin/design/world-drowned-observatory-20261105
+2026-12-03T02:02:07.8475948Z  * [new branch]          design/world-dust-meridian-20261105 -> origin/design/world-dust-meridian-20261105
+2026-12-03T02:02:07.8476614Z  * [new branch]          design/world-emberglass-fumaroles-20261105 -> origin/design/world-emberglass-fumaroles-20261105
+2026-12-03T02:02:07.8477191Z  * [new branch]          design/world-fallow-carnival-20261105 -> origin/design/world-fallow-carnival-20261105
+2026-12-03T02:02:07.8477748Z  * [new branch]          design/world-ironroot-necropolis-20261105 -> origin/design/world-ironroot-necropolis-20261105
+2026-12-03T02:02:07.8478331Z  * [new branch]          design/world-lumen-fault-20261105 -> origin/design/world-lumen-fault-20261105
+2026-12-03T02:02:07.8478818Z  * [new branch]          design/world-mirror-marsh-20261105 -> origin/design/world-mirror-marsh-20261105
+2026-12-03T02:02:07.8479345Z  * [new branch]          design/world-signal-orchard-20261105 -> origin/design/world-signal-orchard-20261105
+2026-12-03T02:02:07.8479886Z  * [new branch]          design/world-silt-clockworks-20261105 -> origin/design/world-silt-clockworks-20261105
+2026-12-03T02:02:07.8480435Z  * [new branch]          design/world-tectonic-archive-20261105 -> origin/design/world-tectonic-archive-20261105
+2026-12-03T02:02:07.8481017Z  * [new branch]          diagnostic/rapier-synthesis-gallery-98e8 -> origin/diagnostic/rapier-synthesis-gallery-98e8
+2026-12-03T02:02:07.8481610Z  * [new branch]          diagnostic/swarm006-source-admission-20261121 -> origin/diagnostic/swarm006-source-admission-20261121
+2026-12-03T02:02:07.8482400Z  * [new branch]          diagnostic/swarm006-windows-fixture-20261121 -> origin/diagnostic/swarm006-windows-fixture-20261121
+2026-12-03T02:02:07.8483002Z  * [new branch]          diagnostics/engine-lab-pose-trace-20261115 -> origin/diagnostics/engine-lab-pose-trace-20261115
+2026-12-03T02:02:07.8483637Z  * [new branch]          diagnostics/godot117991-windbg-oneoff-20261107 -> origin/diagnostics/godot117991-windbg-oneoff-20261107
+2026-12-03T02:02:07.8484323Z  * [new branch]          diagnostics/material-staging-reuse-20261116 -> origin/diagnostics/material-staging-reuse-20261116
+2026-12-03T02:02:07.8484936Z  * [new branch]          diagnostics/paint-startup-readiness-20261116 -> origin/diagnostics/paint-startup-readiness-20261116
+2026-12-03T02:02:07.8485567Z  * [new branch]          diagnostics/physics-angle-context-20261116 -> origin/diagnostics/physics-angle-context-20261116
+2026-12-03T02:02:07.8486244Z  * [new branch]          diagnostics/physics-completion-source-20261117 -> origin/diagnostics/physics-completion-source-20261117
+2026-12-03T02:02:07.8486870Z  * [new branch]          diagnostics/physics-rendezvous-20261116 -> origin/diagnostics/physics-rendezvous-20261116
+2026-12-03T02:02:07.8487454Z  * [new branch]          docs/active-work-ledger-001-20261104 -> origin/docs/active-work-ledger-001-20261104
+2026-12-03T02:02:07.8488029Z  * [new branch]          docs/agent-paint-001-evidence-20261109 -> origin/docs/agent-paint-001-evidence-20261109
+2026-12-03T02:02:07.8488542Z  * [new branch]          docs/docs-renaissance-001   -> origin/docs/docs-renaissance-001
+2026-12-03T02:02:07.8489097Z  * [new branch]          docs/docs-renaissance-ultima-001 -> origin/docs/docs-renaissance-ultima-001
+2026-12-03T02:02:07.8489628Z  * [new branch]          docs/in-tools-361-admission-20261104 -> origin/docs/in-tools-361-admission-20261104
+2026-12-03T02:02:07.8490156Z  * [new branch]          docs/lcb-reassess-359-20261103 -> origin/docs/lcb-reassess-359-20261103
+2026-12-03T02:02:07.8490676Z  * [new branch]          docs/map-authoring-guide-20261020 -> origin/docs/map-authoring-guide-20261020
+2026-12-03T02:02:07.8491200Z  * [new branch]          docs/mat-auth-catalogue-plan-20261102 -> origin/docs/mat-auth-catalogue-plan-20261102
+2026-12-03T02:02:07.8491861Z  * [new branch]          docs/mat003prepass-gen006-state-contract-20261023 -> origin/docs/mat003prepass-gen006-state-contract-20261023
+2026-12-03T02:02:07.8492650Z  * [new branch]          docs/materials-wiki-2026-11-02 -> origin/docs/materials-wiki-2026-11-02
+2026-12-03T02:02:07.8493295Z  * [new branch]          docs/owner-priority-reset-20261107 -> origin/docs/owner-priority-reset-20261107
+2026-12-03T02:02:07.8493840Z  * [new branch]          docs/polished-map-production-guide -> origin/docs/polished-map-production-guide
+2026-12-03T02:02:07.8494441Z  * [new branch]          docs/sol-structural-detachment-primary-20261027 -> origin/docs/sol-structural-detachment-primary-20261027
+2026-12-03T02:02:07.8495155Z  * [new branch]          docs/sol347-independent-physical-review-20261104 -> origin/docs/sol347-independent-physical-review-20261104
+2026-12-03T02:02:07.8495739Z  * [new branch]          docs/stage3b-close-g2-open-60 -> origin/docs/stage3b-close-g2-open-60
+2026-12-03T02:02:07.8496308Z  * [new branch]          docs/world-engine-readme-20261129 -> origin/docs/world-engine-readme-20261129
+2026-12-03T02:02:07.8496859Z  * [new branch]          evidence/gentek80-final-bf1bd8c8 -> origin/evidence/gentek80-final-bf1bd8c8
+2026-12-03T02:02:07.8497379Z  * [new branch]          evidence/material-convergence-002-final -> origin/evidence/material-convergence-002-final
+2026-12-03T02:02:07.8497987Z  * [new branch]          evidence/material-convergence-002-richness -> origin/evidence/material-convergence-002-richness
+2026-12-03T02:02:07.8498595Z  * [new branch]          evidence/material-performance-002-final-hosted -> origin/evidence/material-performance-002-final-hosted
+2026-12-03T02:02:07.8499158Z  * [new branch]          evidence/material-renaissance-002 -> origin/evidence/material-renaissance-002
+2026-12-03T02:02:07.8499779Z  * [new branch]          evidence/material-renaissance-convergence-002 -> origin/evidence/material-renaissance-convergence-002
+2026-12-03T02:02:07.8500444Z  * [new branch]          evidence/pubpres757-physics-selector-contract-20261123 -> origin/evidence/pubpres757-physics-selector-contract-20261123
+2026-12-03T02:02:07.8501149Z  * [new branch]          evidence/pubpres757-wave512-full-target-20261123 -> origin/evidence/pubpres757-wave512-full-target-20261123
+2026-12-03T02:02:07.8501824Z  * [new branch]          evidence/rapier-synthesis-98e8-delivery -> origin/evidence/rapier-synthesis-98e8-delivery
+2026-12-03T02:02:07.8502612Z  * [new branch]          evidence/strata-theatre-003-cold-launch-unarmed -> origin/evidence/strata-theatre-003-cold-launch-unarmed
+2026-12-03T02:02:07.8503231Z  * [new branch]          evidence/strata-theatre-003-cold-review-c -> origin/evidence/strata-theatre-003-cold-review-c
+2026-12-03T02:02:07.8503797Z  * [new branch]          evidence/strata-theatre-003-cold-v2 -> origin/evidence/strata-theatre-003-cold-v2
+2026-12-03T02:02:07.8504386Z  * [new branch]          evidence/strata-theatre-003-delivery-review-b -> origin/evidence/strata-theatre-003-delivery-review-b
+2026-12-03T02:02:07.8504942Z  * [new branch]          evidence/strata-theatre-003-final -> origin/evidence/strata-theatre-003-final
+2026-12-03T02:02:07.8505513Z  * [new branch]          evidence/strata-theatre-003-package-review-a -> origin/evidence/strata-theatre-003-package-review-a
+2026-12-03T02:02:07.8506088Z  * [new branch]          evidence/swarm006-finisher-428f8420 -> origin/evidence/swarm006-finisher-428f8420
+2026-12-03T02:02:07.8506627Z  * [new branch]          exp/gen006-persistent-areas-001-20261121 -> origin/exp/gen006-persistent-areas-001-20261121
+2026-12-03T02:02:07.8507260Z  * [new branch]          exp/gen006-ramcache-001-20261122 -> origin/exp/gen006-ramcache-001-20261122
+2026-12-03T02:02:07.8507827Z  * [new branch]          exp/gen006-ramcache-ci-retirement-001-20261122 -> origin/exp/gen006-ramcache-ci-retirement-001-20261122
+2026-12-03T02:02:07.8508496Z  * [new branch]          exp/gen006-ramcache-filesystem-probe-20261122 -> origin/exp/gen006-ramcache-filesystem-probe-20261122
+2026-12-03T02:02:07.8509127Z  * [new branch]          exp/gen006-ramcache-finisher-001-20261122 -> origin/exp/gen006-ramcache-finisher-001-20261122
+2026-12-03T02:02:07.8509832Z  * [new branch]          exp/gen006-ramcache-pinned-death-001-20261122 -> origin/exp/gen006-ramcache-pinned-death-001-20261122
+2026-12-03T02:02:07.8510560Z  * [new branch]          exp/paint-end2end-002-bounded-burst -> origin/exp/paint-end2end-002-bounded-burst
+2026-12-03T02:02:07.8511154Z  * [new branch]          exp/paint-end2end-002-owner-windows -> origin/exp/paint-end2end-002-owner-windows
+2026-12-03T02:02:07.8511710Z  * [new branch]          exp/script-hotpath-001-native-fill -> origin/exp/script-hotpath-001-native-fill
+2026-12-03T02:02:07.8512457Z  * [new branch]          exp/script-hotpath-end-to-end-latency-001 -> origin/exp/script-hotpath-end-to-end-latency-001
+2026-12-03T02:02:07.8513171Z  * [new branch]          experiment/gen006-native-bundle-partial-admission-20261105 -> origin/experiment/gen006-native-bundle-partial-admission-20261105
+2026-12-03T02:02:07.8513909Z  * [new branch]          experiment/gen006-native-cyps-scaling-20261106 -> origin/experiment/gen006-native-cyps-scaling-20261106
+2026-12-03T02:02:07.8514611Z  * [new branch]          experiment/gen006-native-demand-fence-20261105 -> origin/experiment/gen006-native-demand-fence-20261105
+2026-12-03T02:02:07.8515298Z  * [new branch]          experiment/gen006-native-dynamic-fullworld-20261107 -> origin/experiment/gen006-native-dynamic-fullworld-20261107
+2026-12-03T02:02:07.8515997Z  * [new branch]          experiment/gen006-native-material-only-20261105 -> origin/experiment/gen006-native-material-only-20261105
+2026-12-03T02:02:07.8516653Z  * [new branch]          experiment/gen006-native-private-stage-20261105 -> origin/experiment/gen006-native-private-stage-20261105
+2026-12-03T02:02:07.8517321Z  * [new branch]          experiment/gen006-save-ack-fault-20261105 -> origin/experiment/gen006-save-ack-fault-20261105
+2026-12-03T02:02:07.8517968Z  * [new branch]          experiment/gen006-selective-domain-refusal-20261105 -> origin/experiment/gen006-selective-domain-refusal-20261105
+2026-12-03T02:02:07.8518780Z  * [new branch]          experiment/gen006-storage-journal-20261107 -> origin/experiment/gen006-storage-journal-20261107
+2026-12-03T02:02:07.8519512Z  * [new branch]          experiment/gen006-windows-reader-lease-20261106 -> origin/experiment/gen006-windows-reader-lease-20261106
+2026-12-03T02:02:07.8520092Z  * [new branch]          experiment/gentek-classic-001-20261115 -> origin/experiment/gentek-classic-001-20261115
+2026-12-03T02:02:07.8520702Z  * [new branch]          experiment/gentek-showcase-cathedral-001 -> origin/experiment/gentek-showcase-cathedral-001
+2026-12-03T02:02:07.8521287Z  * [new branch]          experiment/gentek-showcase-interlaced-001 -> origin/experiment/gentek-showcase-interlaced-001
+2026-12-03T02:02:07.8522038Z  * [new branch]          experiment/gentek-showcase-interlock-001 -> origin/experiment/gentek-showcase-interlock-001
+2026-12-03T02:02:07.8522620Z  * [new branch]          experiment/gentek-showcase-megablock-001 -> origin/experiment/gentek-showcase-megablock-001
+2026-12-03T02:02:07.8523170Z  * [new branch]          experiment/gentek-showcase-megatruss-001 -> origin/experiment/gentek-showcase-megatruss-001
+2026-12-03T02:02:07.8523796Z  * [new branch]          experiment/gentek-showcase-metabolist-001 -> origin/experiment/gentek-showcase-metabolist-001
+2026-12-03T02:02:07.8524368Z  * [new branch]          experiment/gentek-showcase-rosework-001 -> origin/experiment/gentek-showcase-rosework-001
+2026-12-03T02:02:07.8524923Z  * [new branch]          experiment/gentek-showcase-suspended-001 -> origin/experiment/gentek-showcase-suspended-001
+2026-12-03T02:02:07.8525492Z  * [new branch]          experiment/gentek-swarm-001-20261115 -> origin/experiment/gentek-swarm-001-20261115
+2026-12-03T02:02:07.8526015Z  * [new branch]          experiment/gentek-swarm-001-corpus-100 -> origin/experiment/gentek-swarm-001-corpus-100
+2026-12-03T02:02:07.8526644Z  * [new branch]          experiment/gentek-swarm-001-corpus-100-evidence -> origin/experiment/gentek-swarm-001-corpus-100-evidence
+2026-12-03T02:02:07.8527278Z  * [new branch]          experiment/gentek-swarm-002-negotiated-boundary -> origin/experiment/gentek-swarm-002-negotiated-boundary
+2026-12-03T02:02:07.8528016Z  * [new branch]          experiment/gentek-swarm-003-negotiation-resilience -> origin/experiment/gentek-swarm-003-negotiation-resilience
+2026-12-03T02:02:07.8528680Z  * [new branch]          experiment/gentek-swarm-004-fixed-round-audit -> origin/experiment/gentek-swarm-004-fixed-round-audit
+2026-12-03T02:02:07.8529320Z  * [new branch]          experiment/gentek-swarm-004-reciprocal-assembly -> origin/experiment/gentek-swarm-004-reciprocal-assembly
+2026-12-03T02:02:07.8529944Z  * [new branch]          experiment/gentek-swarm-004-workbench -> origin/experiment/gentek-swarm-004-workbench
+2026-12-03T02:02:07.8530474Z  * [new branch]          experiment/gentek-swarm-005-doc-gate -> origin/experiment/gentek-swarm-005-doc-gate
+2026-12-03T02:02:07.8531028Z  * [new branch]          experiment/gentek-swarm-005-native-closure -> origin/experiment/gentek-swarm-005-native-closure
+2026-12-03T02:02:07.8531661Z  * [new branch]          experiment/gentek-swarm-005-workbench-closure -> origin/experiment/gentek-swarm-005-workbench-closure
+2026-12-03T02:02:07.8532460Z  * [new branch]          experiment/gentek-swarm-006-exact-crop-compare -> origin/experiment/gentek-swarm-006-exact-crop-compare
+2026-12-03T02:02:07.8533195Z  * [new branch]          experiment/gentek-swarm-006-final-round-inspector-fix -> origin/experiment/gentek-swarm-006-final-round-inspector-fix
+2026-12-03T02:02:07.8533850Z  * [new branch]          experiment/gentek-swarm-006-native-recovery -> origin/experiment/gentek-swarm-006-native-recovery
+2026-12-03T02:02:07.8534468Z  * [new branch]          experiment/gentek-swarm-006-workbench-recovery -> origin/experiment/gentek-swarm-006-workbench-recovery
+2026-12-03T02:02:07.8535037Z  * [new branch]          experiment/gip013-gremlin-20261122 -> origin/experiment/gip013-gremlin-20261122
+2026-12-03T02:02:07.8535566Z  * [new branch]          experiment/gip014-goblin-002-20261125 -> origin/experiment/gip014-goblin-002-20261125
+2026-12-03T02:02:07.8536186Z  * [new branch]          experiment/gip014-goblin-gameplay-20261124 -> origin/experiment/gip014-goblin-gameplay-20261124
+2026-12-03T02:02:07.8536788Z  * [new branch]          experiment/hs-pkt-active-stress-20261106 -> origin/experiment/hs-pkt-active-stress-20261106
+2026-12-03T02:02:07.8537408Z  * [new branch]          experiment/material-renaissance-002-crystal-valve -> origin/experiment/material-renaissance-002-crystal-valve
+2026-12-03T02:02:07.8538020Z  * [new branch]          experiment/objectshard-001-m0-20261122 -> origin/experiment/objectshard-001-m0-20261122
+2026-12-03T02:02:07.8538561Z  * [new branch]          experiment/objectshard-001-m1-20261122 -> origin/experiment/objectshard-001-m1-20261122
+2026-12-03T02:02:07.8539209Z  * [new branch]          experiment/objectshard-001-m2-20261122 -> origin/experiment/objectshard-001-m2-20261122
+2026-12-03T02:02:07.8539757Z  * [new branch]          experiment/objectshard-001r-20261122 -> origin/experiment/objectshard-001r-20261122
+2026-12-03T02:02:07.8540398Z  * [new branch]          experiment/objectshard-m3-preflight-continuous-20261122 -> origin/experiment/objectshard-m3-preflight-continuous-20261122
+2026-12-03T02:02:07.8541133Z  * [new branch]          experiment/objectshard-m3-preflight-m4-final-20261122 -> origin/experiment/objectshard-m3-preflight-m4-final-20261122
+2026-12-03T02:02:07.8542056Z  * [new branch]          experiment/objectshard-m3-preflight-m4-native-qualification-20261122 -> origin/experiment/objectshard-m3-preflight-m4-native-qualification-20261122
+2026-12-03T02:02:07.8542908Z  * [new branch]          experiment/objectshard-m3-preflight-m4-postfix-20261122 -> origin/experiment/objectshard-m3-preflight-m4-postfix-20261122
+2026-12-03T02:02:07.8543675Z  * [new branch]          experiment/objectshard-m3-preflight-m4-qualification-20261122 -> origin/experiment/objectshard-m3-preflight-m4-qualification-20261122
+2026-12-03T02:02:07.8544439Z  * [new branch]          experiment/objectshard-m4-fps-edit-repair-20261123 -> origin/experiment/objectshard-m4-fps-edit-repair-20261123
+2026-12-03T02:02:07.8545235Z  * [new branch]          experiment/objectshard-m4-main-receipt-pacing-20261123 -> origin/experiment/objectshard-m4-main-receipt-pacing-20261123
+2026-12-03T02:02:07.8545943Z  * [new branch]          experiment/objectshard-m4-native-seam-20261122 -> origin/experiment/objectshard-m4-native-seam-20261122
+2026-12-03T02:02:07.8546602Z  * [new branch]          experiment/objectshard-m4-native-verify-20261122 -> origin/experiment/objectshard-m4-native-verify-20261122
+2026-12-03T02:02:07.8547278Z  * [new branch]          experiment/objectshard-m4-physical-completion-20261123 -> origin/experiment/objectshard-m4-physical-completion-20261123
+2026-12-03T02:02:07.8547990Z  * [new branch]          experiment/objectshard-m4-workbench-seam-20261122 -> origin/experiment/objectshard-m4-workbench-seam-20261122
+2026-12-03T02:02:07.8548659Z  * [new branch]          experiment/pf504-current-msvc-baseline-20261107 -> origin/experiment/pf504-current-msvc-baseline-20261107
+2026-12-03T02:02:07.8549294Z  * [new branch]          experiment/pf504-post405-reduced-godot-20261107 -> origin/experiment/pf504-post405-reduced-godot-20261107
+2026-12-03T02:02:07.8550050Z  * [new branch]          experiment/pr379-godot117991-windows-ab-20261105 -> origin/experiment/pr379-godot117991-windows-ab-20261105
+2026-12-03T02:02:07.8550623Z  * [new branch]          experiment/pubpres-playability-001 -> origin/experiment/pubpres-playability-001
+2026-12-03T02:02:07.8551123Z  * [new branch]          experiment/pubpres-playability-003 -> origin/experiment/pubpres-playability-003
+2026-12-03T02:02:07.8551794Z  * [new branch]          experiment/rapier-completion-003-batch-observation -> origin/experiment/rapier-completion-003-batch-observation
+2026-12-03T02:02:07.8552603Z  * [new branch]          experiment/sol-active-normal-weight-20261105 -> origin/experiment/sol-active-normal-weight-20261105
+2026-12-03T02:02:07.8553207Z  * [new branch]          experiment/waterlab-631-consolidated-ui -> origin/experiment/waterlab-631-consolidated-ui
+2026-12-03T02:02:07.8553842Z  * [new branch]          experiment/wb-actor-compose-002r-20261122 -> origin/experiment/wb-actor-compose-002r-20261122
+2026-12-03T02:02:07.8554469Z  * [new branch]          experiment/wb-agent-signed-translation-parity-20261107 -> origin/experiment/wb-agent-signed-translation-parity-20261107
+2026-12-03T02:02:07.8555258Z  * [new branch]          experiments/material-convergence-002-inline-definition -> origin/experiments/material-convergence-002-inline-definition
+2026-12-03T02:02:07.8555991Z  * [new branch]          experiments/material-convergence-002-kernel-projection -> origin/experiments/material-convergence-002-kernel-projection
+2026-12-03T02:02:07.8556732Z  * [new branch]          experiments/material-convergence-002-ordinary-fast-path -> origin/experiments/material-convergence-002-ordinary-fast-path
+2026-12-03T02:02:07.8557438Z  * [new branch]          experiments/material-convergence-002-outlined-cache -> origin/experiments/material-convergence-002-outlined-cache
+2026-12-03T02:02:07.8558098Z  * [new branch]          experiments/material-convergence-002-tail-causality -> origin/experiments/material-convergence-002-tail-causality
+2026-12-03T02:02:07.8558706Z  * [new branch]          feat/4ly-001-physical-flight -> origin/feat/4ly-001-physical-flight
+2026-12-03T02:02:07.8559191Z  * [new branch]          feat/4ly-002-profiles-selection -> origin/feat/4ly-002-profiles-selection
+2026-12-03T02:02:07.8559741Z  * [new branch]          feat/4ly-003-flight-lab     -> origin/feat/4ly-003-flight-lab
+2026-12-03T02:02:07.8560257Z  * [new branch]          feat/act-ik-001-joint-owner -> origin/feat/act-ik-001-joint-owner
+2026-12-03T02:02:07.8560803Z  * [new branch]          feat/ballistic-solids-20261110 -> origin/feat/ballistic-solids-20261110
+2026-12-03T02:02:07.8561510Z  * [new branch]          feat/explore001-gen007-playable-workbench -> origin/feat/explore001-gen007-playable-workbench
+2026-12-03T02:02:07.8562441Z  * [new branch]          feat/gen003-typed-spatial-fields -> origin/feat/gen003-typed-spatial-fields
+2026-12-03T02:02:07.8563218Z  * [new branch]          feat/gen004-hierarchical-grammar -> origin/feat/gen004-hierarchical-grammar
+2026-12-03T02:02:07.8563682Z  * [new branch]          feat/gen005-semantic-planes -> origin/feat/gen005-semantic-planes
+2026-12-03T02:02:07.8564266Z  * [new branch]          feat/gen006-native-streaming-vertical-slice-20261107 -> origin/feat/gen006-native-streaming-vertical-slice-20261107
+2026-12-03T02:02:07.8564979Z  * [new branch]          feat/gen006-persistent-native-controller-20261107 -> origin/feat/gen006-persistent-native-controller-20261107
+2026-12-03T02:02:07.8565637Z  * [new branch]          feat/gen006-persistent-native-session-20261107 -> origin/feat/gen006-persistent-native-session-20261107
+2026-12-03T02:02:07.8566287Z  * [new branch]          feat/gen006-shared-world-pristine-release-20261107 -> origin/feat/gen006-shared-world-pristine-release-20261107
+2026-12-03T02:02:07.8566932Z  * [new branch]          feat/gen007-architectural-generator-ab -> origin/feat/gen007-architectural-generator-ab
+2026-12-03T02:02:07.8567482Z  * [new branch]          feat/gen008-flatten-material-baseline -> origin/feat/gen008-flatten-material-baseline
+2026-12-03T02:02:07.8568107Z  * [new branch]          feat/in-tools-361-current-main-admission-20261105 -> origin/feat/in-tools-361-current-main-admission-20261105
+2026-12-03T02:02:07.8568726Z  * [new branch]          feat/in-tools-361-implementation-20261106 -> origin/feat/in-tools-361-implementation-20261106
+2026-12-03T02:02:07.8569311Z  * [new branch]          feat/in-tools-361-main-a01-successor-20261107 -> origin/feat/in-tools-361-main-a01-successor-20261107
+2026-12-03T02:02:07.8569943Z  * [new branch]          feat/in-tools-361-workbench-equipment-20261109 -> origin/feat/in-tools-361-workbench-equipment-20261109
+2026-12-03T02:02:07.8570584Z  * [new branch]          feat/in-tools-361a-metered-liquid-drain -> origin/feat/in-tools-361a-metered-liquid-drain
+2026-12-03T02:02:07.8571240Z  * [new branch]          feat/map-auto03-three-lane-pilot-20261107 -> origin/feat/map-auto03-three-lane-pilot-20261107
+2026-12-03T02:02:07.8571860Z  * [new branch]          feat/mat-auth-353a-compatibility-shadow-20261104 -> origin/feat/mat-auth-353a-compatibility-shadow-20261104
+2026-12-03T02:02:07.8572662Z  * [new branch]          feat/mat-auth-353b-display-names-20261104 -> origin/feat/mat-auth-353b-display-names-20261104
+2026-12-03T02:02:07.8573256Z  * [new branch]          feat/paint001-shape-planner-20261108 -> origin/feat/paint001-shape-planner-20261108
+2026-12-03T02:02:07.8573782Z  * [new branch]          feat/player-control-playground -> origin/feat/player-control-playground
+2026-12-03T02:02:07.8574277Z  * [new branch]          feat/strata-theatre-002-20261124 -> origin/feat/strata-theatre-002-20261124
+2026-12-03T02:02:07.8574746Z  * [new branch]          feat/strata-theatre-003-20261125 -> origin/feat/strata-theatre-003-20261125
+2026-12-03T02:02:07.8575284Z  * [new branch]          feat/strata-theatre-workbench-001-20261124 -> origin/feat/strata-theatre-workbench-001-20261124
+2026-12-03T02:02:07.8575973Z  * [new branch]          feat/wb-agent-527-sand-hopper-native-control-20261107 -> origin/feat/wb-agent-527-sand-hopper-native-control-20261107
+2026-12-03T02:02:07.8576580Z  * [new branch]          feat/wb-ergonomics-netgraph-001 -> origin/feat/wb-ergonomics-netgraph-001
+2026-12-03T02:02:07.8577152Z  * [new branch]          feat/workbench-001-shared-sandbox-20261104 -> origin/feat/workbench-001-shared-sandbox-20261104
+2026-12-03T02:02:07.8577708Z  * [new branch]          feat/workbench-actor-composition-589 -> origin/feat/workbench-actor-composition-589
+2026-12-03T02:02:07.8578225Z  * [new branch]          feat/world-steer-batch-001-20261121 -> origin/feat/world-steer-batch-001-20261121
+2026-12-03T02:02:07.8578865Z  * [new branch]          feat/world-steer-collaborative-architecture-20261124 -> origin/feat/world-steer-collaborative-architecture-20261124
+2026-12-03T02:02:07.8579456Z  * [new branch]          feat/world-steer-m3-m5-20261124 -> origin/feat/world-steer-m3-m5-20261124
+2026-12-03T02:02:07.8579989Z  * [new branch]          feature/ambient-001-20261124 -> origin/feature/ambient-001-20261124
+2026-12-03T02:02:07.8580541Z  * [new branch]          feature/ambient-002-living-inhabitants-20261125 -> origin/feature/ambient-002-living-inhabitants-20261125
+2026-12-03T02:02:07.8581129Z  * [new branch]          feature/engine-lab-controls-20261114 -> origin/feature/engine-lab-controls-20261114
+2026-12-03T02:02:07.8581650Z  * [new branch]          feature/gentek-2048-square-001 -> origin/feature/gentek-2048-square-001
+2026-12-03T02:02:07.8582353Z  * [new branch]          feature/wb-agent-authoring-foundation-526-20261107 -> origin/feature/wb-agent-authoring-foundation-526-20261107
+2026-12-03T02:02:07.8583043Z  * [new branch]          feature/wb-api-agent-provider-neutral-20261108 -> origin/feature/wb-api-agent-provider-neutral-20261108
+2026-12-03T02:02:07.8583689Z  * [new branch]          feature/wb-remote-codespaces-iteration-20261108 -> origin/feature/wb-remote-codespaces-iteration-20261108
+2026-12-03T02:02:07.8584335Z  * [new branch]          feature/wb-remote-file-bridge-20261108 -> origin/feature/wb-remote-file-bridge-20261108
+2026-12-03T02:02:07.8584915Z  * [new branch]          feature/wb-remote-mcp-chat-adapter-20261108 -> origin/feature/wb-remote-mcp-chat-adapter-20261108
+2026-12-03T02:02:07.8585495Z  * [new branch]          feature/windows-acceptance-rdp-20261122 -> origin/feature/windows-acceptance-rdp-20261122
+2026-12-03T02:02:07.8586023Z  * [new branch]          fix/4ly003-episode-lease-expiry -> origin/fix/4ly003-episode-lease-expiry
+2026-12-03T02:02:07.8586503Z  * [new branch]          fix/actor-compose-002r-apply-ack -> origin/fix/actor-compose-002r-apply-ack
+2026-12-03T02:02:07.8586994Z  * [new branch]          fix/actor-compose-pilot-input-759 -> origin/fix/actor-compose-pilot-input-759
+2026-12-03T02:02:07.8587575Z  * [new branch]          fix/actor-world-stack-bound-20261122 -> origin/fix/actor-world-stack-bound-20261122
+2026-12-03T02:02:07.8588195Z  * [new branch]          fix/art-conversation-bounded-713-20261123 -> origin/fix/art-conversation-bounded-713-20261123
+2026-12-03T02:02:07.8588839Z  * [new branch]          fix/art-invalid-model-close-latency-744-20261123 -> origin/fix/art-invalid-model-close-latency-744-20261123
+2026-12-03T02:02:07.8589446Z  * [new branch]          fix/art-session-scoped-logging-20261122 -> origin/fix/art-session-scoped-logging-20261122
+2026-12-03T02:02:07.8590093Z  * [new branch]          fix/gen007-acceptance-water-exit -> origin/fix/gen007-acceptance-water-exit
+2026-12-03T02:02:07.8590652Z  * [new branch]          fix/goblin001-verified-storage-closure -> origin/fix/goblin001-verified-storage-closure
+2026-12-03T02:02:07.8591225Z  * [new branch]          fix/liquid-desktop-exit-lifetime-001 -> origin/fix/liquid-desktop-exit-lifetime-001
+2026-12-03T02:02:07.8591788Z  * [new branch]          fix/mat354b-moltenglass-deadline-20261104 -> origin/fix/mat354b-moltenglass-deadline-20261104
+2026-12-03T02:02:07.8592626Z  * [new branch]          fix/native-copy-extreme-coordinate-preflight-292-20261107 -> origin/fix/native-copy-extreme-coordinate-preflight-292-20261107
+2026-12-03T02:02:07.8593265Z  * [new branch]          fix/objectshard-m4-chemistry-001 -> origin/fix/objectshard-m4-chemistry-001
+2026-12-03T02:02:07.8593778Z  * [new branch]          fix/objectshard-m4-dynamics-001 -> origin/fix/objectshard-m4-dynamics-001
+2026-12-03T02:02:07.8594272Z  * [new branch]          fix/presentation-time-001-20261115 -> origin/fix/presentation-time-001-20261115
+2026-12-03T02:02:07.8594823Z  * [new branch]          fix/rapier-adversarial-closure-001 -> origin/fix/rapier-adversarial-closure-001
+2026-12-03T02:02:07.8595317Z  * [new branch]          fix/rapier-backend-repair-001 -> origin/fix/rapier-backend-repair-001
+2026-12-03T02:02:07.8595784Z  * [new branch]          fix/render-cadence-001-20261115 -> origin/fix/render-cadence-001-20261115
+2026-12-03T02:02:07.8596316Z  * [new branch]          fix/sol347-facade-refusal-20261104-095628 -> origin/fix/sol347-facade-refusal-20261104-095628
+2026-12-03T02:02:07.8596947Z  * [new branch]          fix/wb-art-lazy-linked-traffic-20261120 -> origin/fix/wb-art-lazy-linked-traffic-20261120
+2026-12-03T02:02:07.8597486Z  * [new branch]          fix/wb-art-model-roster-750-20261122 -> origin/fix/wb-art-model-roster-750-20261122
+2026-12-03T02:02:07.8598147Z  * [new branch]          fix/workbench-host-claims-large-landscapes-20261119 -> origin/fix/workbench-host-claims-large-landscapes-20261119
+2026-12-03T02:02:07.8598769Z  * [new branch]          gpt/hard-surface-dirty-tiles-20261106 -> origin/gpt/hard-surface-dirty-tiles-20261106
+2026-12-03T02:02:07.8599310Z  * [new branch]          gpt/hs-packet-benchmark-20261106 -> origin/gpt/hs-packet-benchmark-20261106
+2026-12-03T02:02:07.8599804Z  * [new branch]          integrate/hs-pkt-neighbour-20261107 -> origin/integrate/hs-pkt-neighbour-20261107
+2026-12-03T02:02:07.8600359Z  * [new branch]          integration/actor-compose-final-001-20261123 -> origin/integration/actor-compose-final-001-20261123
+2026-12-03T02:02:07.8601018Z  * [new branch]          integration/camera-stack-reconciliation-20261115 -> origin/integration/camera-stack-reconciliation-20261115
+2026-12-03T02:02:07.8601728Z  * [new branch]          integration/ci-qualification-renaissance-001 -> origin/integration/ci-qualification-renaissance-001
+2026-12-03T02:02:07.8602449Z  * [new branch]          integration/gentek-80-001   -> origin/integration/gentek-80-001
+2026-12-03T02:02:07.8602936Z  * [new branch]          integration/gentek-showcases-001 -> origin/integration/gentek-showcases-001
+2026-12-03T02:02:07.8603510Z  * [new branch]          integration/gentek-swarm-006-finisher-20261121 -> origin/integration/gentek-swarm-006-finisher-20261121
+2026-12-03T02:02:07.8604216Z  * [new branch]          integration/gentek80-actor-reconcile-stage-20261121 -> origin/integration/gentek80-actor-reconcile-stage-20261121
+2026-12-03T02:02:07.8604889Z  * [new branch]          integration/gentek80-water-conflict-reconcile -> origin/integration/gentek80-water-conflict-reconcile
+2026-12-03T02:02:07.8605619Z  * [new branch]          integration/mainline-convergence-002 -> origin/integration/mainline-convergence-002
+2026-12-03T02:02:07.8606225Z  * [new branch]          integration/material-convergence-preflight-001 -> origin/integration/material-convergence-preflight-001
+2026-12-03T02:02:07.8606829Z  * [new branch]          integration/material-renaissance-001 -> origin/integration/material-renaissance-001
+2026-12-03T02:02:07.8607408Z  * [new branch]          integration/material-renaissance-002 -> origin/integration/material-renaissance-002
+2026-12-03T02:02:07.8608028Z  * [new branch]          integration/material-renaissance-convergence-002 -> origin/integration/material-renaissance-convergence-002
+2026-12-03T02:02:07.8608662Z  * [new branch]          integration/mergedown-renaissance-001 -> origin/integration/mergedown-renaissance-001
+2026-12-03T02:02:07.8609271Z  * [new branch]          integration/objectshard-m4-admission-001 -> origin/integration/objectshard-m4-admission-001
+2026-12-03T02:02:07.8609918Z  * [new branch]          integration/objectshard-m4-admission-preflight-001 -> origin/integration/objectshard-m4-admission-preflight-001
+2026-12-03T02:02:07.8610623Z  * [new branch]          integration/objectshard-m4-convergence-20261129 -> origin/integration/objectshard-m4-convergence-20261129
+2026-12-03T02:02:07.8611273Z  * [new branch]          integration/objectshard-m4-mainline-20261122 -> origin/integration/objectshard-m4-mainline-20261122
+2026-12-03T02:02:07.8612075Z  * [new branch]          integration/paint001-corpus-registration-20261108 -> origin/integration/paint001-corpus-registration-20261108
+2026-12-03T02:02:07.8612762Z  * [new branch]          integration/pf504-after-405-20261107 -> origin/integration/pf504-after-405-20261107
+2026-12-03T02:02:07.8613343Z  * [new branch]          integration/pixelboats-001-hydromechanical -> origin/integration/pixelboats-001-hydromechanical
+2026-12-03T02:02:07.8613928Z  * [new branch]          integration/pixelboats-renaissance-001 -> origin/integration/pixelboats-renaissance-001
+2026-12-03T02:02:07.8614570Z  * [new branch]          integration/pixelflyers-aerogenesis-001 -> origin/integration/pixelflyers-aerogenesis-001
+2026-12-03T02:02:07.8615138Z  * [new branch]          integration/pixelflyers-aerogenesis-002 -> origin/integration/pixelflyers-aerogenesis-002
+2026-12-03T02:02:07.8615749Z  * [new branch]          integration/pixelflyers-aerogenesis-preflight-001 -> origin/integration/pixelflyers-aerogenesis-preflight-001
+2026-12-03T02:02:07.8616387Z  * [new branch]          integration/pixeltanks-genesis-001 -> origin/integration/pixeltanks-genesis-001
+2026-12-03T02:02:07.8616941Z  * [new branch]          integration/pixeltanks-mechanogenesis-001 -> origin/integration/pixeltanks-mechanogenesis-001
+2026-12-03T02:02:07.8617577Z  * [new branch]          integration/pixeltanks-mechanogenesis-preflight-001 -> origin/integration/pixeltanks-mechanogenesis-preflight-001
+2026-12-03T02:02:07.8618277Z  * [new branch]          integration/production-convergence-closeout-001 -> origin/integration/production-convergence-closeout-001
+2026-12-03T02:02:07.8618952Z  * [new branch]          integration/ramcache-strata-package-diagnostic-20261128 -> origin/integration/ramcache-strata-package-diagnostic-20261128
+2026-12-03T02:02:07.8619730Z  * [new branch]          integration/ramcache-strata-portable-source-20261128 -> origin/integration/ramcache-strata-portable-source-20261128
+2026-12-03T02:02:07.8620524Z  * [new branch]          integration/ramcache-strata-pristine-dependencies-20261128 -> origin/integration/ramcache-strata-pristine-dependencies-20261128
+2026-12-03T02:02:07.8621220Z  * [new branch]          integration/rapier-production-convergence-002 -> origin/integration/rapier-production-convergence-002
+2026-12-03T02:02:07.8622052Z  * [new branch]          integration/rapier-production-convergence-002-ccd-experiment -> origin/integration/rapier-production-convergence-002-ccd-experiment
+2026-12-03T02:02:07.8623104Z  * [new branch]          integration/rapier-production-convergence-002-contact-impulse-experiment -> origin/integration/rapier-production-convergence-002-contact-impulse-experiment
+2026-12-03T02:02:07.8623893Z  * [new branch]          integration/rapier-renaissance-synthesis-001 -> origin/integration/rapier-renaissance-synthesis-001
+2026-12-03T02:02:07.8624581Z  * [new branch]          integration/swarm004-005-006-unified-20261122 -> origin/integration/swarm004-005-006-unified-20261122
+2026-12-03T02:02:07.8625182Z  * [new branch]          integration/swarm004-005-mainline-20261121 -> origin/integration/swarm004-005-mainline-20261121
+2026-12-03T02:02:07.8625806Z  * [new branch]          integration/wb525-released-common-ci-20261107 -> origin/integration/wb525-released-common-ci-20261107
+2026-12-03T02:02:07.8626439Z  * [new branch]          integration/wb525-step-stop-release-20261108 -> origin/integration/wb525-step-stop-release-20261108
+2026-12-03T02:02:07.8627030Z  * [new branch]          integration/web-renaissance-001 -> origin/integration/web-renaissance-001
+2026-12-03T02:02:07.8627565Z  * [new branch]          integration/web-renaissance-002 -> origin/integration/web-renaissance-002
+2026-12-03T02:02:07.8628188Z  * [new branch]          integration/workbench-maintenance-convergence-001 -> origin/integration/workbench-maintenance-convergence-001
+2026-12-03T02:02:07.8628867Z  * [new branch]          integration/workbench-maintenance-creative-001 -> origin/integration/workbench-maintenance-creative-001
+2026-12-03T02:02:07.8629639Z  * [new branch]          integration/workbench-maintenance-cumulative-001 -> origin/integration/workbench-maintenance-cumulative-001
+2026-12-03T02:02:07.8630344Z  * [new branch]          integration/workbench-maintenance-cumulative-retry-001 -> origin/integration/workbench-maintenance-cumulative-retry-001
+2026-12-03T02:02:07.8631091Z  * [new branch]          integration/workbench-maintenance-ergonomics-001 -> origin/integration/workbench-maintenance-ergonomics-001
+2026-12-03T02:02:07.8631983Z  * [new branch]          integration/workbench-maintenance-evidence-001 -> origin/integration/workbench-maintenance-evidence-001
+2026-12-03T02:02:07.8632707Z  * [new branch]          integration/workbench-production-completion-002 -> origin/integration/workbench-production-completion-002
+2026-12-03T02:02:07.8633385Z  * [new branch]          integration/workbench-production-creative-002 -> origin/integration/workbench-production-creative-002
+2026-12-03T02:02:07.8634030Z  * [new branch]          investigation/art-local-close-744-20261123 -> origin/investigation/art-local-close-744-20261123
+2026-12-03T02:02:07.8634653Z  * [new branch]          investigation/mat-auth-002-liveness-20261104 -> origin/investigation/mat-auth-002-liveness-20261104
+2026-12-03T02:02:07.8635132Z  * [new branch]          main                        -> origin/main
+2026-12-03T02:02:07.8635651Z  * [new branch]          maintenance/ci-rerun-artifact-custody-001 -> origin/maintenance/ci-rerun-artifact-custody-001
+2026-12-03T02:02:07.8636182Z  * [new branch]          maintenance/devcruft-closure-001 -> origin/maintenance/devcruft-closure-001
+2026-12-03T02:02:07.8636622Z  * [new branch]          maintenance/gardening-001   -> origin/maintenance/gardening-001
+2026-12-03T02:02:07.8637136Z  * [new branch]          maintenance/save-integrity-closure-001 -> origin/maintenance/save-integrity-closure-001
+2026-12-03T02:02:07.8637726Z  * [new branch]          maintenance/workbench-ergonomics-production-002 -> origin/maintenance/workbench-ergonomics-production-002
+2026-12-03T02:02:07.8638364Z  * [new branch]          maintenance/workbench-session-reliability-001 -> origin/maintenance/workbench-session-reliability-001
+2026-12-03T02:02:07.8638953Z  * [new branch]          mat/audition-delivery-001   -> origin/mat/audition-delivery-001
+2026-12-03T02:02:07.8639366Z  * [new branch]          mat/audition-live-001       -> origin/mat/audition-live-001
+2026-12-03T02:02:07.8639859Z  * [new branch]          mat/material-fidelity-pass-2 -> origin/mat/material-fidelity-pass-2
+2026-12-03T02:02:07.8640434Z  * [new branch]          mat/material-readability-shader-pass -> origin/mat/material-readability-shader-pass
+2026-12-03T02:02:07.8641071Z  * [new branch]          mat/persistent-reaction-progress -> origin/mat/persistent-reaction-progress
+2026-12-03T02:02:07.8641548Z  * [new branch]          mat/phase-quantity-quench   -> origin/mat/phase-quantity-quench
+2026-12-03T02:02:07.8642235Z  * [new branch]          mission/objectshard-m4-completion-20261124 -> origin/mission/objectshard-m4-completion-20261124
+2026-12-03T02:02:07.8642907Z  * [new branch]          mission/objectshard-m4-focused-windows-20261128 -> origin/mission/objectshard-m4-focused-windows-20261128
+2026-12-03T02:02:07.8643559Z  * [new branch]          mission/objectshard-m4-live-edit-preview-20261128 -> origin/mission/objectshard-m4-live-edit-preview-20261128
+2026-12-03T02:02:07.8644226Z  * [new branch]          mission/objectshard-m4-package-final-20261128 -> origin/mission/objectshard-m4-package-final-20261128
+2026-12-03T02:02:07.8644847Z  * [new branch]          pchar/issue-137-barrel-player-experiment -> origin/pchar/issue-137-barrel-player-experiment
+2026-12-03T02:02:07.8645431Z  * [new branch]          penv/issue-138-player-environment-profiles -> origin/penv/issue-138-player-environment-profiles
+2026-12-03T02:02:07.8646010Z  * [new branch]          penv/issue-138-reconcile-pchar -> origin/penv/issue-138-reconcile-pchar
+2026-12-03T02:02:07.8646482Z  * [new branch]          penv/issue-138-reconcile-testux -> origin/penv/issue-138-reconcile-testux
+2026-12-03T02:02:07.8647014Z  * [new branch]          penv/issue-147-local-contour-traversal -> origin/penv/issue-147-local-contour-traversal
+2026-12-03T02:02:07.8647597Z  * [new branch]          perf/inv154-acrobat-uncapped-sweep-20261106 -> origin/perf/inv154-acrobat-uncapped-sweep-20261106
+2026-12-03T02:02:07.8648168Z  * [new branch]          perf/inv154-main-phase-windows-20261105 -> origin/perf/inv154-main-phase-windows-20261105
+2026-12-03T02:02:07.8648802Z  * [new branch]          perf/inv154-main-scheduler-abba-20261105 -> origin/perf/inv154-main-scheduler-abba-20261105
+2026-12-03T02:02:07.8649476Z  * [new branch]          perf/inv154-microscenario-frame-copy-probe-20261105 -> origin/perf/inv154-microscenario-frame-copy-probe-20261105
+2026-12-03T02:02:07.8650161Z  * [new branch]          perf/inv154-physical-overlay-clone-probe-20261105 -> origin/perf/inv154-physical-overlay-clone-probe-20261105
+2026-12-03T02:02:07.8650782Z  * [new branch]          perf/inv154-physics-stage-abba-20261105 -> origin/perf/inv154-physics-stage-abba-20261105
+2026-12-03T02:02:07.8651392Z  * [new branch]          perf/inv154-physics-wrapper-attribution-20261105 -> origin/perf/inv154-physics-wrapper-attribution-20261105
+2026-12-03T02:02:07.8652188Z  * [new branch]          perf/inv154-rapier-threadstate-20261105 -> origin/perf/inv154-rapier-threadstate-20261105
+2026-12-03T02:02:07.8652807Z  * [new branch]          perf/inv154-rg8-upload-windows-angle-20261105 -> origin/perf/inv154-rg8-upload-windows-angle-20261105
+2026-12-03T02:02:07.8653464Z  * [new branch]          perf/inv154-space-step-threadtime-20261105 -> origin/perf/inv154-space-step-threadtime-20261105
+2026-12-03T02:02:07.8654004Z  * [new branch]          perf/pf-gas-acceptance-20261107 -> origin/perf/pf-gas-acceptance-20261107
+2026-12-03T02:02:07.8654536Z  * [new branch]          perf/render-upload-577-finisher-20261116 -> origin/perf/render-upload-577-finisher-20261116
+2026-12-03T02:02:07.8655157Z  * [new branch]          perf/stress-canvas-pf-ballistic-splash-20261107 -> origin/perf/stress-canvas-pf-ballistic-splash-20261107
+2026-12-03T02:02:07.8655792Z  * [new branch]          perf/stress-canvas-representative-20261107 -> origin/perf/stress-canvas-representative-20261107
+2026-12-03T02:02:07.8656346Z  * [new branch]          perf/water-factorial-stress-20261107 -> origin/perf/water-factorial-stress-20261107
+2026-12-03T02:02:07.8656946Z  * [new branch]          perf/workbench-native-admission-phases -> origin/perf/workbench-native-admission-phases
+2026-12-03T02:02:07.8657579Z  * [new branch]          performance/netgraph-observer-cost-001 -> origin/performance/netgraph-observer-cost-001
+2026-12-03T02:02:07.8658193Z  * [new branch]          physics/pf522-paired-provenance-repair-20261107 -> origin/physics/pf522-paired-provenance-repair-20261107
+2026-12-03T02:02:07.8658799Z  * [new branch]          play-266-auto-host-readback-20261027 -> origin/play-266-auto-host-readback-20261027
+2026-12-03T02:02:07.8659285Z  * [new branch]          play-266-worker-matrix-20261027 -> origin/play-266-worker-matrix-20261027
+2026-12-03T02:02:07.8659781Z  * [new branch]          play-268-course-camera-20261027 -> origin/play-268-course-camera-20261027
+2026-12-03T02:02:07.8660295Z  * [new branch]          play-268-course-lap-ticks-20261027 -> origin/play-268-course-lap-ticks-20261027
+2026-12-03T02:02:07.8660831Z  * [new branch]          play-268-course-shared-input-20261027 -> origin/play-268-course-shared-input-20261027
+2026-12-03T02:02:07.8661401Z  * [new branch]          play-268-gamepad-event-edges-20261028 -> origin/play-268-gamepad-event-edges-20261028
+2026-12-03T02:02:07.8662068Z  * [new branch]          play-269-shared-host-lifecycle-20261027 -> origin/play-269-shared-host-lifecycle-20261027
+2026-12-03T02:02:07.8662700Z  * [new branch]          playval/issue-139-selectable-player-fixtures -> origin/playval/issue-139-selectable-player-fixtures
+2026-12-03T02:02:07.8663321Z  * [new branch]          prep/render-copy290-lfs-publish-gate-20261029 -> origin/prep/render-copy290-lfs-publish-gate-20261029
+2026-12-03T02:02:07.8663965Z  * [new branch]          prep/render-copy290-publisher-20261029 -> origin/prep/render-copy290-publisher-20261029
+2026-12-03T02:02:07.8664533Z  * [new branch]          prep/render-copy290-runtime-writer-20261029 -> origin/prep/render-copy290-runtime-writer-20261029
+2026-12-03T02:02:07.8665220Z  * [new branch]          prepass/render-copy290-play-integration-20261031 -> origin/prepass/render-copy290-play-integration-20261031
+2026-12-03T02:02:07.8665903Z  * [new branch]          prototype/depth-parallax-lab -> origin/prototype/depth-parallax-lab
+2026-12-03T02:02:07.8666422Z  * [new branch]          publish/render-copy290-runtime-20261029 -> origin/publish/render-copy290-runtime-20261029
+2026-12-03T02:02:07.8667092Z  * [new branch]          qa/gen006-godot-actual-frame-qualification-20261107 -> origin/qa/gen006-godot-actual-frame-qualification-20261107
+2026-12-03T02:02:07.8667858Z  * [new branch]          qa/gen006-native-record-coordinate-binding-20261107 -> origin/qa/gen006-native-record-coordinate-binding-20261107
+2026-12-03T02:02:07.8668557Z  * [new branch]          qa/gen006-shared-world-parity-readmission-20261107 -> origin/qa/gen006-shared-world-parity-readmission-20261107
+2026-12-03T02:02:07.8669263Z  * [new branch]          qa/gen006-surface-crash-ownership-loss-20261107 -> origin/qa/gen006-surface-crash-ownership-loss-20261107
+2026-12-03T02:02:07.8669995Z  * [new branch]          qa/gen006-visible-pin-recovery-20261107 -> origin/qa/gen006-visible-pin-recovery-20261107
+2026-12-03T02:02:07.8670638Z  * [new branch]          qa/gen006-windows-desktop-playtest-20261107 -> origin/qa/gen006-windows-desktop-playtest-20261107
+2026-12-03T02:02:07.8671242Z  * [new branch]          qa/hs-pkt489-windows-20261107 -> origin/qa/hs-pkt489-windows-20261107
+2026-12-03T02:02:07.8671807Z  * [new branch]          qualification/ci-renaissance-build-proof-001 -> origin/qualification/ci-renaissance-build-proof-001
+2026-12-03T02:02:07.8672676Z  * [new branch]          qualification/ci-renaissance-coff-repro-proof-001 -> origin/qualification/ci-renaissance-coff-repro-proof-001
+2026-12-03T02:02:07.8673345Z  * [new branch]          qualification/ci-renaissance-documentation-001 -> origin/qualification/ci-renaissance-documentation-001
+2026-12-03T02:02:07.8674006Z  * [new branch]          qualification/ci-renaissance-gdextension-001 -> origin/qualification/ci-renaissance-gdextension-001
+2026-12-03T02:02:07.8674758Z  * [new branch]          qualification/ci-renaissance-godot-cpp-proof-001 -> origin/qualification/ci-renaissance-godot-cpp-proof-001
+2026-12-03T02:02:07.8675441Z  * [new branch]          qualification/ci-renaissance-native-001 -> origin/qualification/ci-renaissance-native-001
+2026-12-03T02:02:07.8676031Z  * [new branch]          qualification/ci-renaissance-palette-001 -> origin/qualification/ci-renaissance-palette-001
+2026-12-03T02:02:07.8676696Z  * [new branch]          qualification/ci-renaissance-windows-build-proof-001 -> origin/qualification/ci-renaissance-windows-build-proof-001
+2026-12-03T02:02:07.8677430Z  * [new branch]          qualification/ci-renaissance-windows-godot-cpp-proof-001 -> origin/qualification/ci-renaissance-windows-godot-cpp-proof-001
+2026-12-03T02:02:07.8678184Z  * [new branch]          qualification/current-main-gameplay-acceptance-20261106 -> origin/qualification/current-main-gameplay-acceptance-20261106
+2026-12-03T02:02:07.8678932Z  * [new branch]          qualification/gentek-final-example-stage-smoke-20261122 -> origin/qualification/gentek-final-example-stage-smoke-20261122
+2026-12-03T02:02:07.8679618Z  * [new branch]          qualification/gentek-windows-final-20261122 -> origin/qualification/gentek-windows-final-20261122
+2026-12-03T02:02:07.8680345Z  * [new branch]          qualification/gentek-windows-final-fixture-corrections-20261122 -> origin/qualification/gentek-windows-final-fixture-corrections-20261122
+2026-12-03T02:02:07.8681129Z  * [new branch]          qualification/gentek-windows-final-integrator-20261122 -> origin/qualification/gentek-windows-final-integrator-20261122
+2026-12-03T02:02:07.8681769Z  * [new branch]          qualification/gentek691-art-durability -> origin/qualification/gentek691-art-durability
+2026-12-03T02:02:07.8682471Z  * [new branch]          qualification/gentek691-final-ci-followup -> origin/qualification/gentek691-final-ci-followup
+2026-12-03T02:02:07.8683083Z  * [new branch]          qualification/gentek691-journal-bytes -> origin/qualification/gentek691-journal-bytes
+2026-12-03T02:02:07.8683816Z  * [new branch]          qualification/goblin001-storage-import-diagnostic-002 -> origin/qualification/goblin001-storage-import-diagnostic-002
+2026-12-03T02:02:07.8684521Z  * [new branch]          qualification/godot117991-production-candidate-20261107 -> origin/qualification/godot117991-production-candidate-20261107
+2026-12-03T02:02:07.8685229Z  * [new branch]          qualification/mainline-convergence-002-evidence-001 -> origin/qualification/mainline-convergence-002-evidence-001
+2026-12-03T02:02:07.8685925Z  * [new branch]          qualification/mainline-convergence-002-host-evidence-b -> origin/qualification/mainline-convergence-002-host-evidence-b
+2026-12-03T02:02:07.8686697Z  * [new branch]          qualification/mainline-convergence-002-linux-analysis-001 -> origin/qualification/mainline-convergence-002-linux-analysis-001
+2026-12-03T02:02:07.8687470Z  * [new branch]          qualification/mainline-convergence-002-native-harness-001 -> origin/qualification/mainline-convergence-002-native-harness-001
+2026-12-03T02:02:07.8688242Z  * [new branch]          qualification/mainline-convergence-002-windows-launcher-001 -> origin/qualification/mainline-convergence-002-windows-launcher-001
+2026-12-03T02:02:07.8688993Z  * [new branch]          qualification/objectshard-m4-admission-preflight-003 -> origin/qualification/objectshard-m4-admission-preflight-003
+2026-12-03T02:02:07.8689636Z  * [new branch]          qualification/physics-worker-1v4-20261107 -> origin/qualification/physics-worker-1v4-20261107
+2026-12-03T02:02:07.8690291Z  * [new branch]          qualification/rapier-production-extracted-registry-001 -> origin/qualification/rapier-production-extracted-registry-001
+2026-12-03T02:02:07.8691022Z  * [new branch]          qualification/render-production-harness-20261101 -> origin/qualification/render-production-harness-20261101
+2026-12-03T02:02:07.8691771Z  * [new branch]          qualification/render-retention-paired-harness-20261101 -> origin/qualification/render-retention-paired-harness-20261101
+2026-12-03T02:02:07.8692804Z  * [new branch]          qualification/render-retention-paired-harness-v2b-20261101 -> origin/qualification/render-retention-paired-harness-v2b-20261101
+2026-12-03T02:02:07.8693561Z  * [new branch]          qualification/render-retention-slow250-harness-20261101 -> origin/qualification/render-retention-slow250-harness-20261101
+2026-12-03T02:02:07.8694287Z  * [new branch]          qualification/strata-theatre-003-cold-launch -> origin/qualification/strata-theatre-003-cold-launch
+2026-12-03T02:02:07.8694911Z  * [new branch]          qualification/strata-theatre-003-cost-probe -> origin/qualification/strata-theatre-003-cost-probe
+2026-12-03T02:02:07.8695504Z  * [new branch]          qualification/strata-theatre-003-fd0830ab -> origin/qualification/strata-theatre-003-fd0830ab
+2026-12-03T02:02:07.8696084Z  * [new branch]          qualification/wb-agent-e7-527-528-20261107 -> origin/qualification/wb-agent-e7-527-528-20261107
+2026-12-03T02:02:07.8696660Z  * [new branch]          qualification/workbench-actor-refusal-002 -> origin/qualification/workbench-actor-refusal-002
+2026-12-03T02:02:07.8697369Z  * [new branch]          qualification/workbench-creative-production-002 -> origin/qualification/workbench-creative-production-002
+2026-12-03T02:02:07.8698030Z  * [new branch]          qualification/workbench-ergonomics-production-002 -> origin/qualification/workbench-ergonomics-production-002
+2026-12-03T02:02:07.8698707Z  * [new branch]          qualification/world-design-capture-457-20261106 -> origin/qualification/world-design-capture-457-20261106
+2026-12-03T02:02:07.8699311Z  * [new branch]          rec/issue-135-actor-capture-integration -> origin/rec/issue-135-actor-capture-integration
+2026-12-03T02:02:07.8699893Z  * [new branch]          recovery/actor-compose-002r-final-20261122 -> origin/recovery/actor-compose-002r-final-20261122
+2026-12-03T02:02:07.8700487Z  * [new branch]          recovery/actor-compose-002r-mainline -> origin/recovery/actor-compose-002r-mainline
+2026-12-03T02:02:07.8701159Z  * [new branch]          recovery/actor-compose-publication-tooling-20261122 -> origin/recovery/actor-compose-publication-tooling-20261122
+2026-12-03T02:02:07.8701760Z  * [new branch]          recovery/equip-bs001-20261121 -> origin/recovery/equip-bs001-20261121
+2026-12-03T02:02:07.8702372Z  * [new branch]          recovery/issue-94-wex004-clean -> origin/recovery/issue-94-wex004-clean
+2026-12-03T02:02:07.8702910Z  * [new branch]          recovery/material-renaissance-002-source -> origin/recovery/material-renaissance-002-source
+2026-12-03T02:02:07.8703448Z  * [new branch]          recovery/rec-007-ci-guardrails -> origin/recovery/rec-007-ci-guardrails
+2026-12-03T02:02:07.8703940Z  * [new branch]          recovery/rec-007-ci-guardrails-final -> origin/recovery/rec-007-ci-guardrails-final
+2026-12-03T02:02:07.8704410Z  * [new branch]          recovery/rec-007-policy-final -> origin/recovery/rec-007-policy-final
+2026-12-03T02:02:07.8704896Z  * [new branch]          recovery/rec-007-ready-scope -> origin/recovery/rec-007-ready-scope
+2026-12-03T02:02:07.8705410Z  * [new branch]          recovery/rec-007-validation-scope -> origin/recovery/rec-007-validation-scope
+2026-12-03T02:02:07.8705937Z  * [new branch]          recovery/rec-007-validation-scope-fix -> origin/recovery/rec-007-validation-scope-fix
+2026-12-03T02:02:07.8706424Z  * [new branch]          recovery/rec-008-final-audit -> origin/recovery/rec-008-final-audit
+2026-12-03T02:02:07.8706928Z  * [new branch]          recovery/workbench-response-retirement-002 -> origin/recovery/workbench-response-retirement-002
+2026-12-03T02:02:07.8707556Z  * [new branch]          rem/issue-81-body-coupling-reconciliation -> origin/rem/issue-81-body-coupling-reconciliation
+2026-12-03T02:02:07.8708160Z  * [new branch]          rem/issue-82-player-granular-acceptance -> origin/rem/issue-82-player-granular-acceptance
+2026-12-03T02:02:07.8708714Z  * [new branch]          rem/issue-82-web-acceptance -> origin/rem/issue-82-web-acceptance
+2026-12-03T02:02:07.8709293Z  * [new branch]          renaissance/megaflora-002   -> origin/renaissance/megaflora-002
+2026-12-03T02:02:07.8709916Z  * [new branch]          repair/gen006-486-restore-regression-20261107 -> origin/repair/gen006-486-restore-regression-20261107
+2026-12-03T02:02:07.8710529Z  * [new branch]          research/570-d-common-interfaces-v1 -> origin/research/570-d-common-interfaces-v1
+2026-12-03T02:02:07.8711019Z  * [new branch]          research/570-d-m2-preflight -> origin/research/570-d-m2-preflight
+2026-12-03T02:02:07.8711471Z  * [new branch]          research/570-d-m3-history-short -> origin/research/570-d-m3-history-short
+2026-12-03T02:02:07.8712112Z  * [new branch]          research/570-d-m3-native-smoke -> origin/research/570-d-m3-native-smoke
+2026-12-03T02:02:07.8712563Z  * [new branch]          research/570-d1a-long-horizon -> origin/research/570-d1a-long-horizon
+2026-12-03T02:02:07.8713047Z  * [new branch]          research/570-d1b-soft-guidance -> origin/research/570-d1b-soft-guidance
+2026-12-03T02:02:07.8713553Z  * [new branch]          research/570-d2-procedural-discovery -> origin/research/570-d2-procedural-discovery
+2026-12-03T02:02:07.8714038Z  * [new branch]          research/570-driv3r-stage-a -> origin/research/570-driv3r-stage-a
+2026-12-03T02:02:07.8714562Z  * [new branch]          research/570-fleet-training-throughput-001 -> origin/research/570-fleet-training-throughput-001
+2026-12-03T02:02:07.8715133Z  * [new branch]          research/570-game-action-language-001 -> origin/research/570-game-action-language-001
+2026-12-03T02:02:07.8715707Z  * [new branch]          research/570-guidance-recovery-training -> origin/research/570-guidance-recovery-training
+2026-12-03T02:02:07.8716223Z  * [new branch]          research/570-m3-model-short -> origin/research/570-m3-model-short
+2026-12-03T02:02:07.8716666Z  * [new branch]          research/570-m4-a1a2a3-native -> origin/research/570-m4-a1a2a3-native
+2026-12-03T02:02:07.8717173Z  * [new branch]          research/570-m5-forced-recovery-controls -> origin/research/570-m5-forced-recovery-controls
+2026-12-03T02:02:07.8717802Z  * [new branch]          research/570-population-game-policy-001 -> origin/research/570-population-game-policy-001
+2026-12-03T02:02:07.8718370Z  * [new branch]          research/570-slmworm-q4-shadow -> origin/research/570-slmworm-q4-shadow
+2026-12-03T02:02:07.8718834Z  * [new branch]          research/570-wormbrain-body-lab -> origin/research/570-wormbrain-body-lab
+2026-12-03T02:02:07.8719332Z  * [new branch]          research/570-wormbrain-native-pilot -> origin/research/570-wormbrain-native-pilot
+2026-12-03T02:02:07.8719887Z  * [new branch]          research/570-wormfleet-inference -> origin/research/570-wormfleet-inference
+2026-12-03T02:02:07.8720372Z  * [new branch]          research/612-sprocket-surgery -> origin/research/612-sprocket-surgery
+2026-12-03T02:02:07.8720894Z  * [new branch]          research/612-worm-common    -> origin/research/612-worm-common
+2026-12-03T02:02:07.8721332Z  * [new branch]          research/612-worm-lfm-support -> origin/research/612-worm-lfm-support
+2026-12-03T02:02:07.8721845Z  * [new branch]          research/612-worm-sprocket-support -> origin/research/612-worm-sprocket-support
+2026-12-03T02:02:07.8722483Z  * [new branch]          research/619-d1-frankenlayers-yolo -> origin/research/619-d1-frankenlayers-yolo
+2026-12-03T02:02:07.8722964Z  * [new branch]          research/619-frankenlayers-lab -> origin/research/619-frankenlayers-lab
+2026-12-03T02:02:07.8723478Z  * [new branch]          research/620-d1-m1-long-trajectory -> origin/research/620-d1-m1-long-trajectory
+2026-12-03T02:02:07.8723951Z  * [new branch]          research/620-d1-rusty-spoon-m0 -> origin/research/620-d1-rusty-spoon-m0
+2026-12-03T02:02:07.8724437Z  * [new branch]          research/620-franken-mutagen-ten-brains -> origin/research/620-franken-mutagen-ten-brains
+2026-12-03T02:02:07.8725060Z  * [new branch]          research/b2-region-invalidation-20261109 -> origin/research/b2-region-invalidation-20261109
+2026-12-03T02:02:07.8725678Z  * [new branch]          research/b3-handoff-proof-20261109 -> origin/research/b3-handoff-proof-20261109
+2026-12-03T02:02:07.8726292Z  * [new branch]          research/b4-hs470-independent-abba-20261109 -> origin/research/b4-hs470-independent-abba-20261109
+2026-12-03T02:02:07.8726910Z  * [new branch]          research/driv3r-game-corpus-factory-v1-20261116 -> origin/research/driv3r-game-corpus-factory-v1-20261116
+2026-12-03T02:02:07.8727511Z  * [new branch]          research/driv3r-game-distill-student-001 -> origin/research/driv3r-game-distill-student-001
+2026-12-03T02:02:07.8728151Z  * [new branch]          research/driv3r-long-horizon-policy-trainer-001 -> origin/research/driv3r-long-horizon-policy-trainer-001
+2026-12-03T02:02:07.8728857Z  * [new branch]          research/driv3r-preference-eval-proxy-20261116 -> origin/research/driv3r-preference-eval-proxy-20261116
+2026-12-03T02:02:07.8729497Z  * [new branch]          research/driv3r-quant-lab-ql001-20261116 -> origin/research/driv3r-quant-lab-ql001-20261116
+2026-12-03T02:02:07.8730057Z  * [new branch]          research/eng-lab-001-passive-benchmark -> origin/research/eng-lab-001-passive-benchmark
+2026-12-03T02:02:07.8730604Z  * [new branch]          research/eng-lab-001-water-family-matched -> origin/research/eng-lab-001-water-family-matched
+2026-12-03T02:02:07.8731146Z  * [new branch]          research/lfm-game-policy-350m -> origin/research/lfm-game-policy-350m
+2026-12-03T02:02:07.8731712Z  * [new branch]          research/mainline-convergence-002-msvc-recovery-a -> origin/research/mainline-convergence-002-msvc-recovery-a
+2026-12-03T02:02:07.8732647Z  * [new branch]          research/mainline-convergence-002-oracle-codegen-b -> origin/research/mainline-convergence-002-oracle-codegen-b
+2026-12-03T02:02:07.8733197Z  * [new branch]          research/megaflora-001      -> origin/research/megaflora-001
+2026-12-03T02:02:07.8733642Z  * [new branch]          research/megaflora-performance-001 -> origin/research/megaflora-performance-001
+2026-12-03T02:02:07.8734207Z  * [new branch]          research/model-zoo-diagonal-state-mz011 -> origin/research/model-zoo-diagonal-state-mz011
+2026-12-03T02:02:07.8734857Z  * [new branch]          research/model-zoo-frame-audit-mz014 -> origin/research/model-zoo-frame-audit-mz014
+2026-12-03T02:02:07.8735383Z  * [new branch]          research/model-zoo-gru-game-mz007 -> origin/research/model-zoo-gru-game-mz007
+2026-12-03T02:02:07.8735931Z  * [new branch]          research/model-zoo-history-law-mz008 -> origin/research/model-zoo-history-law-mz008
+2026-12-03T02:02:07.8736397Z  * [new branch]          research/model-zoo-mamba130 -> origin/research/model-zoo-mamba130
+2026-12-03T02:02:07.8736914Z  * [new branch]          research/model-zoo-material-forks-mz009 -> origin/research/model-zoo-material-forks-mz009
+2026-12-03T02:02:07.8737445Z  * [new branch]          research/model-zoo-memory-mz008 -> origin/research/model-zoo-memory-mz008
+2026-12-03T02:02:07.8737949Z  * [new branch]          research/model-zoo-modernbert-mz006 -> origin/research/model-zoo-modernbert-mz006
+2026-12-03T02:02:07.8738467Z  * [new branch]          research/model-zoo-mz001-pythia70 -> origin/research/model-zoo-mz001-pythia70
+2026-12-03T02:02:07.8738985Z  * [new branch]          research/model-zoo-phase-state-mz012 -> origin/research/model-zoo-phase-state-mz012
+2026-12-03T02:02:07.8739641Z  * [new branch]          research/model-zoo-pythia70-mz004 -> origin/research/model-zoo-pythia70-mz004
+2026-12-03T02:02:07.8740136Z  * [new branch]          research/model-zoo-qwen3-mz005 -> origin/research/model-zoo-qwen3-mz005
+2026-12-03T02:02:07.8740600Z  * [new branch]          research/model-zoo-rwkv7-mz003 -> origin/research/model-zoo-rwkv7-mz003
+2026-12-03T02:02:07.8741118Z  * [new branch]          research/model-zoo-spatial-paint-mz013 -> origin/research/model-zoo-spatial-paint-mz013
+2026-12-03T02:02:07.8741665Z  * [new branch]          research/model-zoo-turning-maps-mz015 -> origin/research/model-zoo-turning-maps-mz015
+2026-12-03T02:02:07.8742400Z  * [new branch]          research/model-zoo-wide-gru-mz010 -> origin/research/model-zoo-wide-gru-mz010
+2026-12-03T02:02:07.8742933Z  * [new branch]          research/perf-engine-001    -> origin/research/perf-engine-001
+2026-12-03T02:02:07.8743471Z  * [new branch]          research/performance-convergence-preflight-001 -> origin/research/performance-convergence-preflight-001
+2026-12-03T02:02:07.8744131Z  * [new branch]          research/pf-gas-capacity-native-20261106-gpt6-2120 -> origin/research/pf-gas-capacity-native-20261106-gpt6-2120
+2026-12-03T02:02:07.8744723Z  * [new branch]          research/physics-coupling-lab-001 -> origin/research/physics-coupling-lab-001
+2026-12-03T02:02:07.8745392Z  * [new branch]          research/pixelflyers-airframe-destruction-lab-001 -> origin/research/pixelflyers-airframe-destruction-lab-001
+2026-12-03T02:02:07.8746036Z  * [new branch]          research/pixelflyers-atmosphere-lab-001 -> origin/research/pixelflyers-atmosphere-lab-001
+2026-12-03T02:02:07.8746593Z  * [new branch]          research/pixeltanks-machinery-lab-001 -> origin/research/pixeltanks-machinery-lab-001
+2026-12-03T02:02:07.8747122Z  * [new branch]          research/pixeltanks-track-lab-001 -> origin/research/pixeltanks-track-lab-001
+2026-12-03T02:02:07.8747630Z  * [new branch]          research/rapier-0361-migration-lab-001 -> origin/research/rapier-0361-migration-lab-001
+2026-12-03T02:02:07.8748194Z  * [new branch]          research/rapier-adversarial-lab-001 -> origin/research/rapier-adversarial-lab-001
+2026-12-03T02:02:07.8748728Z  * [new branch]          research/rapier-backend-forensics-001 -> origin/research/rapier-backend-forensics-001
+2026-12-03T02:02:07.8749392Z  * [new branch]          research/rapier-completion-003-relative-ccd-experiment -> origin/research/rapier-completion-003-relative-ccd-experiment
+2026-12-03T02:02:07.8750215Z  * [new branch]          research/rapier-completion-003-snapshot-experiment -> origin/research/rapier-completion-003-snapshot-experiment
+2026-12-03T02:02:07.8750818Z  * [new branch]          research/rapier-joint-machinery-001 -> origin/research/rapier-joint-machinery-001
+2026-12-03T02:02:07.8751527Z  * [new branch]          research/rapier-production-preflight-001 -> origin/research/rapier-production-preflight-001
+2026-12-03T02:02:07.8752236Z  * [new branch]          research/rapier-renaissance-001 -> origin/research/rapier-renaissance-001
+2026-12-03T02:02:07.8752791Z  * [new branch]          research/rapier-renaissance-002-applied-physics -> origin/research/rapier-renaissance-002-applied-physics
+2026-12-03T02:02:07.8753511Z  * [new branch]          research/rapier-renaissance-r01-concurrency-review -> origin/research/rapier-renaissance-r01-concurrency-review
+2026-12-03T02:02:07.8754195Z  * [new branch]          research/rapier-renaissance-r02-state-semantics -> origin/research/rapier-renaissance-r02-state-semantics
+2026-12-03T02:02:07.8754902Z  * [new branch]          research/rapier-renaissance-r03-platform-architecture -> origin/research/rapier-renaissance-r03-platform-architecture
+2026-12-03T02:02:07.8755531Z  * [new branch]          research/rapier-state-continuity-001 -> origin/research/rapier-state-continuity-001
+2026-12-03T02:02:07.8756024Z  * [new branch]          research/render-ack-feedback-001 -> origin/research/render-ack-feedback-001
+2026-12-03T02:02:07.8756556Z  * [new branch]          research/render-ack-pacing-002 -> origin/research/render-ack-pacing-002
+2026-12-03T02:02:07.8757029Z  * [new branch]          research/render-upload-001  -> origin/research/render-upload-001
+2026-12-03T02:02:07.8757486Z  * [new branch]          research/rr002-computational -> origin/research/rr002-computational
+2026-12-03T02:02:07.8757934Z  * [new branch]          research/rr002-hydromechanics -> origin/research/rr002-hydromechanics
+2026-12-03T02:02:07.8758365Z  * [new branch]          research/rr002-structural   -> origin/research/rr002-structural
+2026-12-03T02:02:07.8758840Z  * [new branch]          research/terramechanics-lab-001 -> origin/research/terramechanics-lab-001
+2026-12-03T02:02:07.8759411Z  * [new branch]          research/thermal-archaeology-001 -> origin/research/thermal-archaeology-001
+2026-12-03T02:02:07.8759996Z  * [new branch]          research/tiny-policy-trainer-20261116-m0 -> origin/research/tiny-policy-trainer-20261116-m0
+2026-12-03T02:02:07.8760524Z  * [new branch]          research/web-performance-lab-001 -> origin/research/web-performance-lab-001
+2026-12-03T02:02:07.8760987Z  * [new branch]          research/web-ux-experiments-001 -> origin/research/web-ux-experiments-001
+2026-12-03T02:02:07.8761526Z  * [new branch]          review/cumulative-runtime-lifecycle-001 -> origin/review/cumulative-runtime-lifecycle-001
+2026-12-03T02:02:07.8762289Z  * [new branch]          review/lcb000-gatea-gateb-s2a-refresh-20261023 -> origin/review/lcb000-gatea-gateb-s2a-refresh-20261023
+2026-12-03T02:02:07.8762877Z  * [new branch]          review/lcb000-sol-admission-20261023 -> origin/review/lcb000-sol-admission-20261023
+2026-12-03T02:02:07.8763506Z  * [new branch]          review/mat003prepass-c-carrier-synthesis-20261023 -> origin/review/mat003prepass-c-carrier-synthesis-20261023
+2026-12-03T02:02:07.8764164Z  * [new branch]          review/objectshard-m4-physical-continuity-001 -> origin/review/objectshard-m4-physical-continuity-001
+2026-12-03T02:02:07.8764752Z  * [new branch]          review/pr179-validation-progress -> origin/review/pr179-validation-progress
+2026-12-03T02:02:07.8765222Z  * [new branch]          scene/blacksite-nine        -> origin/scene/blacksite-nine
+2026-12-03T02:02:07.8765700Z  * [new branch]          scene/deepworks-exhibition-1024 -> origin/scene/deepworks-exhibition-1024
+2026-12-03T02:02:07.8766141Z  * [new branch]          scene/grey-area-51          -> origin/scene/grey-area-51
+2026-12-03T02:02:07.8766560Z  * [new branch]          scene/neon-reliquary-demo   -> origin/scene/neon-reliquary-demo
+2026-12-03T02:02:07.8767044Z  * [new branch]          scheduswarm/adopt-policy-20261030 -> origin/scheduswarm/adopt-policy-20261030
+2026-12-03T02:02:07.8767508Z  * [new branch]          scheduswarm/queue           -> origin/scheduswarm/queue
+2026-12-03T02:02:07.8768072Z  * [new branch]          scouting/material-megaflora-convergence-002 -> origin/scouting/material-megaflora-convergence-002
+2026-12-03T02:02:07.8768701Z  * [new branch]          scouting/objectshard-m4-rapier-convergence-001 -> origin/scouting/objectshard-m4-rapier-convergence-001
+2026-12-03T02:02:07.8769310Z  * [new branch]          scouting/vehicle-physics-convergence-001 -> origin/scouting/vehicle-physics-convergence-001
+2026-12-03T02:02:07.8769935Z  * [new branch]          scouting/web-desktop-compatibility-001 -> origin/scouting/web-desktop-compatibility-001
+2026-12-03T02:02:07.8770495Z  * [new branch]          scouting/web-threaded-firefox-replay-001 -> origin/scouting/web-threaded-firefox-replay-001
+2026-12-03T02:02:07.8771038Z  * [new branch]          sol-detach-001-compound-interface -> origin/sol-detach-001-compound-interface
+2026-12-03T02:02:07.8771525Z  * [new branch]          sol-detach-001-current-main -> origin/sol-detach-001-current-main
+2026-12-03T02:02:07.8772173Z  * [new branch]          sol/433-msvc-redgreen-host-20261105 -> origin/sol/433-msvc-redgreen-host-20261105
+2026-12-03T02:02:07.8772813Z  * [new branch]          sol/active-normal-fallback-provenance-20261105 -> origin/sol/active-normal-fallback-provenance-20261105
+2026-12-03T02:02:07.8773488Z  * [new branch]          sol/active-normal-passivity-fallback-20261105 -> origin/sol/active-normal-passivity-fallback-20261105
+2026-12-03T02:02:07.8774061Z  * [new branch]          sol/bin-mean-range-guard-20261105 -> origin/sol/bin-mean-range-guard-20261105
+2026-12-03T02:02:07.8774582Z  * [new branch]          sol/copy-body-domain-guard-20261105 -> origin/sol/copy-body-domain-guard-20261105
+2026-12-03T02:02:07.8775183Z  * [new branch]          sol/live-active-normal-body-domain-guard-20261105 -> origin/sol/live-active-normal-body-domain-guard-20261105
+2026-12-03T02:02:07.8775862Z  * [new branch]          sol/live-active-passivity-fallback-20261105 -> origin/sol/live-active-passivity-fallback-20261105
+2026-12-03T02:02:07.8776501Z  * [new branch]          sol/live-bin-domain-guard-20261105 -> origin/sol/live-bin-domain-guard-20261105
+2026-12-03T02:02:07.8777087Z  * [new branch]          sol/live-derived-geometry-refusal-20261105 -> origin/sol/live-derived-geometry-refusal-20261105
+2026-12-03T02:02:07.8777671Z  * [new branch]          sol/mixed-face-envelope-probe-20261105 -> origin/sol/mixed-face-envelope-probe-20261105
+2026-12-03T02:02:07.8778233Z  * [new branch]          sol/pf-gas-selective-bootstrap-20261107 -> origin/sol/pf-gas-selective-bootstrap-20261107
+2026-12-03T02:02:07.8778801Z  * [new branch]          sol/pf-v2-discrimination-20261106 -> origin/sol/pf-v2-discrimination-20261106
+2026-12-03T02:02:07.8779286Z  * [new branch]          sol/safety-composition-20261105 -> origin/sol/safety-composition-20261105
+2026-12-03T02:02:07.8779781Z  * [new branch]          sol6/pf-run-head-repair-20261106-2100 -> origin/sol6/pf-run-head-repair-20261106-2100
+2026-12-03T02:02:07.8780410Z  * [new branch]          specialist/workbench-production-002-netgraph -> origin/specialist/workbench-production-002-netgraph
+2026-12-03T02:02:07.8781037Z  * [new branch]          test/pf504-fullsize-cpu-physics-20261107 -> origin/test/pf504-fullsize-cpu-physics-20261107
+2026-12-03T02:02:07.8781558Z  * [new branch]          tmp/4ly003-248-rebase-20261025 -> origin/tmp/4ly003-248-rebase-20261025
+2026-12-03T02:02:07.8782149Z  * [new branch]          tooling/friend-playtest-win64 -> origin/tooling/friend-playtest-win64
+2026-12-03T02:02:07.8782684Z  * [new branch]          tools/art-pipeline-unification-001-20261120 -> origin/tools/art-pipeline-unification-001-20261120
+2026-12-03T02:02:07.8783324Z  * [new branch]          tools/rec001-observation-bookmarks-20261105 -> origin/tools/rec001-observation-bookmarks-20261105
+2026-12-03T02:02:07.8783949Z  * [new branch]          tools/rec001-offline-comparison-20261105 -> origin/tools/rec001-offline-comparison-20261105
+2026-12-03T02:02:07.8784581Z  * [new branch]          tools/rec001-windows-recorder-cost-probe-20261105 -> origin/tools/rec001-windows-recorder-cost-probe-20261105
+2026-12-03T02:02:07.8785299Z  * [new branch]          tools/world-art-interactive-preview-20261107 -> origin/tools/world-art-interactive-preview-20261107
+2026-12-03T02:02:07.8785984Z  * [new branch]          tools/world-art-physical-nvidia-acceptance-20261121 -> origin/tools/world-art-physical-nvidia-acceptance-20261121
+2026-12-03T02:02:07.8786860Z  * [new branch]          tools/world-design-capture-final-r1d-visibility-archive-repair-20261106 -> origin/tools/world-design-capture-final-r1d-visibility-archive-repair-20261106
+2026-12-03T02:02:07.8787775Z  * [new branch]          tools/world-design-capture-final-repair-independent-20261106 -> origin/tools/world-design-capture-final-repair-independent-20261106
+2026-12-03T02:02:07.8788578Z  * [new branch]          tools/world-design-capture-identity-fencing-20261106 -> origin/tools/world-design-capture-identity-fencing-20261106
+2026-12-03T02:02:07.8789300Z  * [new branch]          tools/world-design-capture-live-claim-probe-20261106 -> origin/tools/world-design-capture-live-claim-probe-20261106
+2026-12-03T02:02:07.8790110Z  * [new branch]          tools/world-design-capture-live-owner-repair-20261106 -> origin/tools/world-design-capture-live-owner-repair-20261106
+2026-12-03T02:02:07.8790836Z  * [new branch]          tools/world-design-capture-repair-r1-r5-20261106 -> origin/tools/world-design-capture-repair-r1-r5-20261106
+2026-12-03T02:02:07.8791470Z  * [new branch]          tools/world-design-godot-capture-20261105 -> origin/tools/world-design-godot-capture-20261105
+2026-12-03T02:02:07.8792205Z  * [new branch]          ux/issue-136-test-ux-001    -> origin/ux/issue-136-test-ux-001
+2026-12-03T02:02:07.8792697Z  * [new branch]          verify/render-copy-per-run-20261029 -> origin/verify/render-copy-per-run-20261029
+2026-12-03T02:02:07.8793231Z  * [new branch]          verify/render-copy-per-run-godot-20261029 -> origin/verify/render-copy-per-run-godot-20261029
+2026-12-03T02:02:07.8793924Z  * [new branch]          verify/render-copy-production-20261101 -> origin/verify/render-copy-production-20261101
+2026-12-03T02:02:07.8794506Z  * [new branch]          verify/render-copy290-fixed-godot-20261029 -> origin/verify/render-copy290-fixed-godot-20261029
+2026-12-03T02:02:07.8795112Z  * [new branch]          verify/render-copy290-fixed-native-20261029 -> origin/verify/render-copy290-fixed-native-20261029
+2026-12-03T02:02:07.8795748Z  * [new branch]          verify/render-copy290-host-producer-20261029 -> origin/verify/render-copy290-host-producer-20261029
+2026-12-03T02:02:07.8796333Z  * [new branch]          verify/render-copy290-live-custody-20261029 -> origin/verify/render-copy290-live-custody-20261029
+2026-12-03T02:02:07.8797033Z  * [new branch]          verify/render-copy290-live-custody-integrated-20261029 -> origin/verify/render-copy290-live-custody-integrated-20261029
+2026-12-03T02:02:07.8797726Z  * [new branch]          verify/render-copy290-monolithic-sanitizer-20261029 -> origin/verify/render-copy290-monolithic-sanitizer-20261029
+2026-12-03T02:02:07.8798402Z  * [new branch]          verify/render-copy290-postpublication-20261029 -> origin/verify/render-copy290-postpublication-20261029
+2026-12-03T02:02:07.8799050Z  * [new branch]          verify/render-copy290-sanitizer-shards-20261029 -> origin/verify/render-copy290-sanitizer-shards-20261029
+2026-12-03T02:02:07.8799656Z  * [new branch]          verify/render-retention-final-20261101 -> origin/verify/render-retention-final-20261101
+2026-12-03T02:02:07.8800286Z  * [new branch]          verify/render-retention-paired-windows-20261101 -> origin/verify/render-retention-paired-windows-20261101
+2026-12-03T02:02:07.8800788Z  * [new branch]          web-demo-m11                -> origin/web-demo-m11
+2026-12-03T02:02:07.8801226Z  * [new branch]          wex/issue-92-blocked-disposition -> origin/wex/issue-92-blocked-disposition
+2026-12-03T02:02:07.8801740Z  * [new branch]          work/pr304-cleanup-prepare-20261103 -> origin/work/pr304-cleanup-prepare-20261103
+2026-12-03T02:02:07.8802468Z  * [new branch]          work/pr304-cleanup-source-20261103 -> origin/work/pr304-cleanup-source-20261103
+2026-12-03T02:02:07.8803063Z  * [new branch]          work/sol281-native-detachment-20261027 -> origin/work/sol281-native-detachment-20261027
+2026-12-03T02:02:07.8803638Z  * [new branch]          work/sol281-render-ack-consumer-20261028-run4 -> origin/work/sol281-render-ack-consumer-20261028-run4
+2026-12-03T02:02:07.8804142Z  * [new branch]          workspace-build             -> origin/workspace-build
+2026-12-03T02:02:07.8804625Z  * [new tag]             agent-painter-foundation-568-18fa55e80b4b -> agent-painter-foundation-568-18fa55e80b4b
+2026-12-03T02:02:07.8805181Z  * [new tag]             agent-painter-foundation-568-633920373a3d -> agent-painter-foundation-568-633920373a3d
+2026-12-03T02:02:07.8805859Z  * [new tag]             agent-painter-preflight-lfm25_vl-2a565df45efc-43515770587-1 -> agent-painter-preflight-lfm25_vl-2a565df45efc-43515770587-1
+2026-12-03T02:02:07.8806635Z  * [new tag]             agent-painter-preflight-sprocket-2a565df45efc-43515770587-1 -> agent-painter-preflight-sprocket-2a565df45efc-43515770587-1
+2026-12-03T02:02:07.8807404Z  * [new tag]             agent-painter-preflight-void-2a565df45efc-43515770587-1 -> agent-painter-preflight-void-2a565df45efc-43515770587-1
+2026-12-03T02:02:07.8807960Z  * [new tag]             codex/c128-70-001-authorized -> codex/c128-70-001-authorized
+2026-12-03T02:02:07.8808350Z  * [new tag]             codex/s2p-56-001-authorized -> codex/s2p-56-001-authorized
+2026-12-03T02:02:07.8808805Z  * [new tag]             codex/wclear-001-672-001-authorized -> codex/wclear-001-672-001-authorized
+2026-12-03T02:02:07.8809227Z  * [new tag]             correctness-2026-09-08      -> correctness-2026-09-08
+2026-12-03T02:02:07.8809642Z  * [new tag]             docs-correctness-2026-09-08 -> docs-correctness-2026-09-08
+2026-12-03T02:02:07.8810111Z  * [new tag]             driv3r-stage-a-c5329498937e-43536143188-1 -> driv3r-stage-a-c5329498937e-43536143188-1
+2026-12-03T02:02:07.8810761Z  * [new tag]             driv3r-stage-a-ee95f547f31f-43537377045-1 -> driv3r-stage-a-ee95f547f31f-43537377045-1
+2026-12-03T02:02:07.8811304Z  * [new tag]             driv3r-stage-b-2ea0f09c8fbb-43546244572-1 -> driv3r-stage-b-2ea0f09c8fbb-43546244572-1
+2026-12-03T02:02:07.8811830Z  * [new tag]             driv3r-stage-c-6067ea31adb8-43587940174-1 -> driv3r-stage-c-6067ea31adb8-43587940174-1
+2026-12-03T02:02:07.8812540Z  * [new tag]             eval-mat-workbench-20261113-266d43a33e9e -> eval-mat-workbench-20261113-266d43a33e9e
+2026-12-03T02:02:07.8813140Z  * [new tag]             evidence-coupling-lockstep-001-20261106 -> evidence-coupling-lockstep-001-20261106
+2026-12-03T02:02:07.8813733Z  * [new tag]             evidence-lockstep-opt-in-packed-001-20261106 -> evidence-lockstep-opt-in-packed-001-20261106
+2026-12-03T02:02:07.8814215Z  * [new tag]             m11-audited                 -> m11-audited
+2026-12-03T02:02:07.8814622Z  * [new tag]             research/gentek-swarm-003-cd0de74b -> research/gentek-swarm-003-cd0de74b
+2026-12-03T02:02:07.8815082Z  * [new tag]             workspace-correctness-2026-09-08 -> workspace-correctness-2026-09-08
+2026-12-03T02:02:07.8815596Z  * [new tag]             workspace-docs-correctness-2026-09-08 -> workspace-docs-correctness-2026-09-08
+2026-12-03T02:02:07.8817028Z [command]/usr/bin/git rev-parse --verify --quiet 4b442c2cef94cd9b9cfb892ac838e5eaf7965203^{object}
+2026-12-03T02:02:07.8817426Z 4b442c2cef94cd9b9cfb892ac838e5eaf7965203
+2026-12-03T02:02:07.8818190Z ##[endgroup]
+2026-12-03T02:02:07.8818536Z ##[group]Determining the checkout info
+2026-12-03T02:02:07.8818938Z ##[endgroup]
+2026-12-03T02:02:07.8819172Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T02:02:07.8819820Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T02:02:07.8820565Z ##[group]Checking out the ref
+2026-12-03T02:02:07.8820938Z [command]/usr/bin/git checkout --progress --force 4b442c2cef94cd9b9cfb892ac838e5eaf7965203
+2026-12-03T02:02:08.8606299Z Updating files:  31% (4008/12888)
+2026-12-03T02:02:08.8800195Z Updating files:  32% (4125/12888)
+2026-12-03T02:02:08.8906206Z Updating files:  33% (4254/12888)
+2026-12-03T02:02:08.9029953Z Updating files:  34% (4382/12888)
+2026-12-03T02:02:08.9186004Z Updating files:  35% (4511/12888)
+2026-12-03T02:02:08.9296943Z Updating files:  36% (4640/12888)
+2026-12-03T02:02:08.9754378Z Updating files:  37% (4769/12888)
+2026-12-03T02:02:09.0067004Z Updating files:  38% (4898/12888)
+2026-12-03T02:02:09.0182875Z Updating files:  39% (5027/12888)
+2026-12-03T02:02:09.0454293Z Updating files:  40% (5156/12888)
+2026-12-03T02:02:09.0712833Z Updating files:  41% (5285/12888)
+2026-12-03T02:02:09.1338276Z Updating files:  42% (5413/12888)
+2026-12-03T02:02:09.1931176Z Updating files:  43% (5542/12888)
+2026-12-03T02:02:09.2569254Z Updating files:  44% (5671/12888)
+2026-12-03T02:02:09.2850214Z Updating files:  45% (5800/12888)
+2026-12-03T02:02:09.3200568Z Updating files:  46% (5929/12888)
+2026-12-03T02:02:09.3504536Z Updating files:  47% (6058/12888)
+2026-12-03T02:02:09.3609748Z Updating files:  48% (6187/12888)
+2026-12-03T02:02:09.3690219Z Updating files:  49% (6316/12888)
+2026-12-03T02:02:09.3760114Z Updating files:  50% (6444/12888)
+2026-12-03T02:02:09.3877419Z Updating files:  51% (6573/12888)
+2026-12-03T02:02:09.4147408Z Updating files:  52% (6702/12888)
+2026-12-03T02:02:09.4195789Z Updating files:  53% (6831/12888)
+2026-12-03T02:02:09.4358066Z Updating files:  54% (6960/12888)
+2026-12-03T02:02:09.4478405Z Updating files:  55% (7089/12888)
+2026-12-03T02:02:09.4528342Z Updating files:  56% (7218/12888)
+2026-12-03T02:02:09.4694355Z Updating files:  57% (7347/12888)
+2026-12-03T02:02:09.4844202Z Updating files:  58% (7476/12888)
+2026-12-03T02:02:09.4988458Z Updating files:  59% (7604/12888)
+2026-12-03T02:02:09.5200046Z Updating files:  60% (7733/12888)
+2026-12-03T02:02:09.5618097Z Updating files:  61% (7862/12888)
+2026-12-03T02:02:09.8075282Z Updating files:  62% (7991/12888)
+2026-12-03T02:02:09.8498542Z Updating files:  63% (8120/12888)
+2026-12-03T02:02:09.8544572Z Updating files:  64% (8249/12888)
+2026-12-03T02:02:09.9922215Z Updating files:  64% (8260/12888)
+2026-12-03T02:02:10.1506076Z Updating files:  65% (8378/12888)
+2026-12-03T02:02:10.1653114Z Updating files:  66% (8507/12888)
+2026-12-03T02:02:10.1778527Z Updating files:  67% (8635/12888)
+2026-12-03T02:02:10.1899093Z Updating files:  68% (8764/12888)
+2026-12-03T02:02:10.2392246Z Updating files:  69% (8893/12888)
+2026-12-03T02:02:10.2990710Z Updating files:  70% (9022/12888)
+2026-12-03T02:02:10.5285712Z Updating files:  71% (9151/12888)
+2026-12-03T02:02:10.6901383Z Updating files:  72% (9280/12888)
+2026-12-03T02:02:10.7216699Z Updating files:  73% (9409/12888)
+2026-12-03T02:02:10.7785443Z Updating files:  74% (9538/12888)
+2026-12-03T02:02:11.4161171Z Updating files:  75% (9666/12888)
+2026-12-03T02:02:11.4205278Z Updating files:  75% (9743/12888)
+2026-12-03T02:02:11.4280410Z Updating files:  76% (9795/12888)
+2026-12-03T02:02:11.4374424Z Updating files:  77% (9924/12888)
+2026-12-03T02:02:11.4480896Z Updating files:  78% (10053/12888)
+2026-12-03T02:02:11.4577013Z Updating files:  79% (10182/12888)
+2026-12-03T02:02:11.4659015Z Updating files:  80% (10311/12888)
+2026-12-03T02:02:11.4715098Z Updating files:  81% (10440/12888)
+2026-12-03T02:02:11.4791656Z Updating files:  82% (10569/12888)
+2026-12-03T02:02:11.4868878Z Updating files:  83% (10698/12888)
+2026-12-03T02:02:11.4933462Z Updating files:  84% (10826/12888)
+2026-12-03T02:02:11.4977049Z Updating files:  85% (10955/12888)
+2026-12-03T02:02:11.5064996Z Updating files:  86% (11084/12888)
+2026-12-03T02:02:11.5149193Z Updating files:  87% (11213/12888)
+2026-12-03T02:02:11.5249943Z Updating files:  88% (11342/12888)
+2026-12-03T02:02:11.5373116Z Updating files:  89% (11471/12888)
+2026-12-03T02:02:11.5439459Z Updating files:  90% (11600/12888)
+2026-12-03T02:02:11.5517503Z Updating files:  91% (11729/12888)
+2026-12-03T02:02:11.5603655Z Updating files:  92% (11857/12888)
+2026-12-03T02:02:11.5768632Z Updating files:  93% (11986/12888)
+2026-12-03T02:02:11.5862862Z Updating files:  94% (12115/12888)
+2026-12-03T02:02:11.5929856Z Updating files:  95% (12244/12888)
+2026-12-03T02:02:11.6004719Z Updating files:  96% (12373/12888)
+2026-12-03T02:02:11.6082934Z Updating files:  97% (12502/12888)
+2026-12-03T02:02:11.6150515Z Updating files:  98% (12631/12888)
+2026-12-03T02:02:11.6215304Z Updating files:  99% (12760/12888)
+2026-12-03T02:02:11.6215791Z Updating files: 100% (12888/12888)
+2026-12-03T02:02:11.6216467Z Updating files: 100% (12888/12888), done.
+2026-12-03T02:02:11.6352316Z Note: switching to '4b442c2cef94cd9b9cfb892ac838e5eaf7965203'.
+2026-12-03T02:02:11.6352584Z 
+2026-12-03T02:02:11.6353019Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T02:02:11.6353429Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T02:02:11.6353874Z state without impacting any branches by switching back to a branch.
+2026-12-03T02:02:11.6354131Z 
+2026-12-03T02:02:11.6354360Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T02:02:11.6354776Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T02:02:11.6354954Z 
+2026-12-03T02:02:11.6355140Z   git switch -c <new-branch-name>
+2026-12-03T02:02:11.6355281Z 
+2026-12-03T02:02:11.6355404Z Or undo this operation with:
+2026-12-03T02:02:11.6355538Z 
+2026-12-03T02:02:11.6355653Z   git switch -
+2026-12-03T02:02:11.6355832Z 
+2026-12-03T02:02:11.6356009Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T02:02:11.6356257Z 
+2026-12-03T02:02:11.6356731Z HEAD is now at 4b442c2ce experiment(materials): measure ordinary-tail compiler and host transfer without changing admission
+2026-12-03T02:02:11.6963523Z ##[endgroup]
+2026-12-03T02:02:11.7004174Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T02:02:11.7029028Z 4b442c2cef94cd9b9cfb892ac838e5eaf7965203
+2026-12-03T02:02:11.7035698Z ##[group]Removing auth
+2026-12-03T02:02:11.7038531Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T02:02:11.7061671Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T02:02:11.7239187Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T02:02:11.7259697Z http.https://github.com/.extraheader
+2026-12-03T02:02:11.7265402Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T02:02:11.7291618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T02:02:11.7464793Z ##[endgroup]
+2026-12-03T02:02:11.7652153Z ##[group]Run python3 tools/material_convergence/tail_causality.py --compiler g++-13 --replica '1' --output evidence
+2026-12-03T02:02:11.7652950Z [36;1mpython3 tools/material_convergence/tail_causality.py --compiler g++-13 --replica '1' --output evidence[0m
+2026-12-03T02:02:12.4699643Z shell: /usr/bin/bash -e {0}
+2026-12-03T02:02:12.4700080Z ##[endgroup]
+2026-12-03T02:03:43.6855656Z 00-512-legacy completed
+2026-12-03T02:03:44.4021002Z 00-512-selected completed
+2026-12-03T02:03:45.1195146Z 00-512-outlined completed
+2026-12-03T02:03:45.8374474Z 00-512-miss_outlined completed
+2026-12-03T02:03:48.3646958Z 00-1024-legacy completed
+2026-12-03T02:03:50.8897443Z 00-1024-selected completed
+2026-12-03T02:03:53.4127327Z 00-1024-outlined completed
+2026-12-03T02:03:55.9375176Z 00-1024-miss_outlined completed
+2026-12-03T02:03:58.5114719Z 01-1024-selected completed
+2026-12-03T02:04:01.0316693Z 01-1024-outlined completed
+2026-12-03T02:04:03.5588137Z 01-1024-miss_outlined completed
+2026-12-03T02:04:06.0300625Z 01-1024-legacy completed
+2026-12-03T02:04:06.7479388Z 01-512-selected completed
+2026-12-03T02:04:07.4640731Z 01-512-outlined completed
+2026-12-03T02:04:08.1320484Z 01-512-miss_outlined completed
+2026-12-03T02:04:08.7996895Z 01-512-legacy completed
+2026-12-03T02:04:09.5175620Z 02-512-outlined completed
+2026-12-03T02:04:10.2367435Z 02-512-miss_outlined completed
+2026-12-03T02:04:10.9541674Z 02-512-legacy completed
+2026-12-03T02:04:11.6702658Z 02-512-selected completed
+2026-12-03T02:04:14.2420443Z 02-1024-outlined completed
+2026-12-03T02:04:16.8140572Z 02-1024-miss_outlined completed
+2026-12-03T02:04:19.3418117Z 02-1024-legacy completed
+2026-12-03T02:04:21.9163757Z 02-1024-selected completed
+2026-12-03T02:04:24.4931113Z 03-1024-miss_outlined completed
+2026-12-03T02:04:27.0171044Z 03-1024-legacy completed
+2026-12-03T02:04:29.6423329Z 03-1024-selected completed
+2026-12-03T02:04:32.2152746Z 03-1024-outlined completed
+2026-12-03T02:04:32.9322803Z 03-512-miss_outlined completed
+2026-12-03T02:04:33.5980550Z 03-512-legacy completed
+2026-12-03T02:04:34.3153380Z 03-512-selected completed
+2026-12-03T02:04:35.0335449Z 03-512-outlined completed
+2026-12-03T02:04:35.7527340Z 04-512-miss_outlined completed
+2026-12-03T02:04:36.4707310Z 04-512-outlined completed
+2026-12-03T02:04:37.1870182Z 04-512-selected completed
+2026-12-03T02:04:37.8553445Z 04-512-legacy completed
+2026-12-03T02:04:40.4269358Z 04-1024-miss_outlined completed
+2026-12-03T02:04:42.9477872Z 04-1024-outlined completed
+2026-12-03T02:04:45.4760851Z 04-1024-selected completed
+2026-12-03T02:04:47.9481360Z 04-1024-legacy completed
+2026-12-03T02:04:50.4231045Z 05-1024-legacy completed
+2026-12-03T02:04:52.9443503Z 05-1024-miss_outlined completed
+2026-12-03T02:04:55.4671571Z 05-1024-outlined completed
+2026-12-03T02:04:57.9898729Z 05-1024-selected completed
+2026-12-03T02:04:58.7067575Z 05-512-legacy completed
+2026-12-03T02:04:59.4244043Z 05-512-miss_outlined completed
+2026-12-03T02:05:00.0910010Z 05-512-outlined completed
+2026-12-03T02:05:00.8068023Z 05-512-selected completed
+2026-12-03T02:05:01.5244709Z 06-512-selected completed
+2026-12-03T02:05:02.1905512Z 06-512-legacy completed
+2026-12-03T02:05:02.9071153Z 06-512-miss_outlined completed
+2026-12-03T02:05:03.6236714Z 06-512-outlined completed
+2026-12-03T02:05:06.1441729Z 06-1024-selected completed
+2026-12-03T02:05:08.6686268Z 06-1024-legacy completed
+2026-12-03T02:05:11.1907811Z 06-1024-miss_outlined completed
+2026-12-03T02:05:13.7177476Z 06-1024-outlined completed
+2026-12-03T02:05:16.2391619Z 07-1024-outlined completed
+2026-12-03T02:05:18.7653151Z 07-1024-selected completed
+2026-12-03T02:05:21.2385281Z 07-1024-legacy completed
+2026-12-03T02:05:23.7608825Z 07-1024-miss_outlined completed
+2026-12-03T02:05:24.4768988Z 07-512-outlined completed
+2026-12-03T02:05:25.1932815Z 07-512-selected completed
+2026-12-03T02:05:25.8594053Z 07-512-legacy completed
+2026-12-03T02:05:26.5768591Z 07-512-miss_outlined completed
+2026-12-03T02:05:26.5778015Z CAUSAL_SUMMARY_BEGIN
+2026-12-03T02:05:26.5832552Z {"all_original_samples_retained": true, "comparisons": [{"exact_reported_tuples_and_counted_work": true, "observations": {"maximum_tick_ms": 5.786451, "median_tick_ms": 4.158383, "p95_tick_ms": 4.4430595, "p99_repeat_ms": [4.492092, 4.687062, 4.605765, 4.682728, 4.556258, 4.722993, 4.689094, 4.609684], "p99_tick_ms": 4.646205999999999, "ticks_per_second": 240.94239554450002}, "original_numeric_floor_met_in_this_subset": true, "original_tail_review_triggered_in_this_subset": false, "processes": 8, "role": "selected", "scene": "active_liquids", "side": 512, "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b", "versus_legacy": {"p95_ratio": 1.038064422448012, "p99_ratio": 1.046223533559014, "throughput_ratio": 0.9640799934959798}, "versus_selected": {"p95_ratio": 1.0, "p99_ratio": 1.0, "throughput_ratio": 1.0}, "workers": 4}, {"exact_reported_tuples_and_counted_work": true, "observations": {"maximum_tick_ms": 5.418204, "median_tick_ms": 4.0946195, "p95_tick_ms": 4.3103465, "p99_repeat_ms": [4.425299, 4.507035, 4.669697, 4.704566, 4.700347, 4.218487, 4.491794, 4.31731], "p99_tick_ms": 4.4994145, "ticks_per_second": 244.8027674935}, "original_numeric_floor_met_in_this_subset": true, "original_tail_review_triggered_in_this_subset": false, "processes": 8, "role": "outlined", "scene": "active_liquids", "side": 512, "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5", "versus_legacy": {"p95_ratio": 1.007057715538878, "p99_ratio": 1.0131693121520366, "throughput_ratio": 0.9795264546929534}, "versus_selected": {"p95_ratio": 0.9701302672178933, "p99_ratio": 0.968406157626244, "throughput_ratio": 1.016021970480853}, "workers": 4}, {"exact_reported_tuples_and_counted_work": true, "observations": {"maximum_tick_ms": 5.272327, "median_tick_ms": 4.1003345, "p95_tick_ms": 4.312905000000001, "p99_repeat_ms": [4.465671, 4.544391, 4.524023, 4.558381, 4.781899, 4.359394, 4.436613, 4.56169], "p99_tick_ms": 4.534207, "ticks_per_second": 243.901629937}, "original_numeric_floor_met_in_this_subset": true, "original_tail_review_triggered_in_this_subset": false, "processes": 8, "role": "miss_outlined", "scene": "active_liquids", "side": 512, "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3", "versus_legacy": {"p95_ratio": 1.007655476569275, "p99_ratio": 1.021003818906871, "throughput_ratio": 0.9759207435118796}, "versus_selected": {"p95_ratio": 0.9707061091574399, "p99_ratio": 0.9758945255548293, "throughput_ratio": 1.01228191653782}, "workers": 4}, {"exact_reported_tuples_and_counted_work": true, "observations": {"maximum_tick_ms": 20.782801, "median_tick_ms": 15.5973945, "p95_tick_ms": 16.475788, "p99_repeat_ms": [17.554428, 20.781886, 16.86393, 17.973113, 16.850841, 17.395373, 16.348993, 16.908217], "p99_tick_ms": 17.151795, "ticks_per_second": 63.75547812255}, "original_numeric_floor_met_in_this_subset": true, "original_tail_review_triggered_in_this_subset": false, "processes": 8, "role": "selected", "scene": "active_liquids", "side": 1024, "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b", "versus_legacy": {"p95_ratio": 1.0210665547998958, "p99_ratio": 1.0337142719213916, "throughput_ratio": 0.9803444107993592}, "versus_selected": {"p95_ratio": 1.0, "p99_ratio": 1.0, "throughput_ratio": 1.0}, "workers": 4}, {"exact_reported_tuples_and_counted_work": true, "observations": {"maximum_tick_ms": 19.124738, "median_tick_ms": 15.444465999999998, "p95_tick_ms": 16.4919555, "p99_repeat_ms": [16.390932, 16.831278, 17.045071, 16.742129, 16.705696, 16.873331, 18.304695, 17.200602], "p99_tick_ms": 16.852304500000002, "ticks_per_second": 64.0567383227}, "original_numeric_floor_met_in_this_subset": true, "original_tail_review_triggered_in_this_subset": false, "processes": 8, "role": "outlined", "scene": "active_liquids", "side": 1024, "source": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5", "versus_legacy": {"p95_ratio": 1.0220685155877336, "p99_ratio": 1.0156644057613267, "throughput_ratio": 0.9849767774933341}, "versus_selected": {"p95_ratio": 1.000981288421531, "p99_ratio": 0.9825388246536297, "throughput_ratio": 1.0047252441518972}, "workers": 4}, {"exact_reported_tuples_and_counted_work": true, "observations": {"maximum_tick_ms": 18.532536, "median_tick_ms": 15.361849, "p95_tick_ms": 16.346548499999997, "p99_repeat_ms": [17.331928, 16.30967, 17.601936, 16.604456, 17.468571, 16.407957, 16.425079, 16.964534], "p99_tick_ms": 16.784495, "ticks_per_second": 64.4857188014}, "original_numeric_floor_met_in_this_subset": true, "original_tail_review_triggered_in_this_subset": false, "processes": 8, "role": "miss_outlined", "scene": "active_liquids", "side": 1024, "source": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3", "versus_legacy": {"p95_ratio": 1.013057096860217, "p99_ratio": 1.011577623711876, "throughput_ratio": 0.9915730516805844}, "versus_selected": {"p95_ratio": 0.9921557924877399, "p99_ratio": 0.978585331739331, "throughput_ratio": 1.0114537715088001}, "workers": 4}], "completed_utc": "2026-12-03T02:05:26.576980+00:00", "disposition": "EXPERIMENT_ONLY_NOT_ADMISSION_QUALIFICATION", "exact_reported_tuples_and_counted_work": true, "independent_processes": 64, "measured_native_tick_intervals": 8192, "metadata": {"affinity": [0, 1, 2, 3], "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n", "compiler_version": "13.3.0", "cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 173\nmodel name\t: Intel(R) Xeon(R) 6975P-C\nstepping\t: 1\nmicrocode\t: 0x1000434\ncpu MHz\t\t: 2700.000\ncache size\t: 491520 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 2\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 36\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nvmx flags\t: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb ept_5level flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid shadow_vmcs pml tsc_scaling usr_wait_pause\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs bhi spectre_v2_user\nbogomips\t: 5400.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 173\nmodel name\t: Intel(R) Xeon(R) 6975P-C\nstepping\t: 1\nmicrocode\t: 0x1000434\ncpu MHz\t\t: 3469.104\ncache size\t: 491520 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 2\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 36\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nvmx flags\t: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb ept_5level flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid shadow_vmcs pml tsc_scaling usr_wait_pause\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs bhi spectre_v2_user\nbogomips\t: 5400.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 173\nmodel name\t: Intel(R) Xeon(R) 6975P-C\nstepping\t: 1\nmicrocode\t: 0x1000434\ncpu MHz\t\t: 3862.419\ncache size\t: 491520 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 2\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 36\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nvmx flags\t: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb ept_5level flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid shadow_vmcs pml tsc_scaling usr_wait_pause\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs bhi spectre_v2_user\nbogomips\t: 5400.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 173\nmodel name\t: Intel(R) Xeon(R) 6975P-C\nstepping\t: 1\nmicrocode\t: 0x1000434\ncpu MHz\t\t: 2700.000\ncache size\t: 491520 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 2\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 36\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nvmx flags\t: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb ept_5level flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid shadow_vmcs pml tsc_scaling usr_wait_pause\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs bhi spectre_v2_user\nbogomips\t: 5400.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management:\n\n", "execution_file_sha256": {".github/workflows/material-tail-causality.yml": "85f2ff48450c0c3e6fd70eec71482623950f9e427bcb49b2e7de7d08492e14b9", "tools/material_convergence/tail_causality.py": "17abb13eb06132d3defb8bc8b46e9beb74acf10accbca4bc52d8c15c1f916edf"}, "execution_source": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203", "execution_tree": "024837b08a4b2189160a230e1d39a8c8482def59", "logical_cpus": 4, "orders": [["legacy", "selected", "outlined", "miss_outlined"], ["selected", "outlined", "miss_outlined", "legacy"], ["outlined", "miss_outlined", "legacy", "selected"], ["miss_outlined", "legacy", "selected", "outlined"], ["miss_outlined", "outlined", "selected", "legacy"], ["legacy", "miss_outlined", "outlined", "selected"], ["selected", "legacy", "miss_outlined", "outlined"], ["outlined", "selected", "legacy", "miss_outlined"]], "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "replica": 1, "schema": "cybersand.material-convergence.hosted-tail-causality.v1", "scope": "Auxiliary causal measurement. A successful job means evidence collection and exactness checks completed; it does not mean all numerical observations pass or authorize admission.", "selected_architecture_changed": false, "selected_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b", "sources": {"legacy": "2e8d81dd9510657e537e52a6e9e493e9576bf89c", "miss_outlined": "6a1bc90879eeeb3e7f29f0c3b33af857f622c1b3", "outlined": "fd79cd34e85d243d6f8a74206ed54ef21a0695d5", "selected": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"}, "started_utc": "2026-12-03T02:02:12.511850+00:00", "workflow": {"GITHUB_JOB": "collect", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_RUN_ID": "47016308236", "GITHUB_SHA": "4b442c2cef94cd9b9cfb892ac838e5eaf7965203", "ImageOS": "ubuntu24", "ImageVersion": "20261122.23.1", "RUNNER_ARCH": "X64", "RUNNER_NAME": "GitHub Actions 1000182669", "RUNNER_OS": "Linux"}}, "original_runs_sha256": "7dd11a8b71945d7c14b08fb99a6af0dcd5d519e4c9bdb32822a243fe43eb643e", "scope": "Two unchanged ordinary cases with eight independent process repeats. This subset cannot replace the complete registered matrix, erase earlier negative observations, qualify botanical performance, or authorize runtime publication."}
+2026-12-03T02:05:26.5872714Z CAUSAL_SUMMARY_END
+2026-12-03T02:05:26.5929932Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-03T02:05:26.5930298Z with:
+2026-12-03T02:05:26.5930708Z   name: material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-1-1
+2026-12-03T02:05:26.5931173Z   path: evidence/
+2026-12-03T02:05:26.5931413Z   if-no-files-found: error
+2026-12-03T02:05:26.5931659Z   retention-days: 90
+2026-12-03T02:05:26.5932140Z   compression-level: 6
+2026-12-03T02:05:26.5932416Z   overwrite: false
+2026-12-03T02:05:26.5932671Z   include-hidden-files: false
+2026-12-03T02:05:26.5932948Z ##[endgroup]
+2026-12-03T02:05:26.7225753Z (node:2702) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T02:05:26.7226656Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T02:05:26.8178006Z With the provided path, there will be 609 files uploaded
+2026-12-03T02:05:26.8182093Z Artifact name is valid!
+2026-12-03T02:05:26.8182573Z Root directory input is valid!
+2026-12-03T02:05:27.4753318Z Beginning upload of artifact content to blob storage
+2026-12-03T02:05:27.9929817Z (node:2702) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T02:05:29.0373795Z Uploaded bytes 4096895
+2026-12-03T02:05:29.1280517Z Finished uploading artifact content to blob storage!
+2026-12-03T02:05:29.1281295Z SHA256 digest of uploaded artifact zip is 2f50a53836a9542297405c9868b295bc9f20e2bc938a3bb67a257884f8509edb
+2026-12-03T02:05:29.1282467Z Finalizing artifact upload
+2026-12-03T02:05:29.5412516Z Artifact material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-1-1.zip successfully finalized. Artifact ID 15677497622
+2026-12-03T02:05:29.5414119Z Artifact material-convergence-tail-causality-4b442c2cef94cd9b9cfb892ac838e5eaf7965203-47016308236-1-1 has been successfully uploaded! Final size is 4096895 bytes. Artifact ID is 15677497622
+2026-12-03T02:05:29.5418987Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/47016308236/artifacts/15677497622
+2026-12-03T02:05:29.5632177Z Post job cleanup.
+2026-12-03T02:05:29.6302381Z [command]/usr/bin/git version
+2026-12-03T02:05:29.6339064Z git version 2.56.1
+2026-12-03T02:05:29.6369290Z Temporarily overriding HOME='/home/runner/work/_temp/39901d29-b58c-4104-85bd-f32fe5e74b2a' before making global git config changes
+2026-12-03T02:05:29.6370019Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T02:05:29.6374360Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-03T02:05:29.6408276Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T02:05:29.6437755Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T02:05:29.6631170Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T02:05:29.6655439Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T02:05:29.6998414Z Cleaning up orphan processes
+2026-12-03T02:05:29.7382279Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
