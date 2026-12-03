@@ -82,3 +82,73 @@ remain Q; neither the prototype nor a timing threshold change is included.
 No original failure is changed to a pass by this note. Fresh qualification,
 source-bound runtime admission, actual publication, compact-archive consumers and
 physical owner acceptance remain separate requirements.
+
+## Actual publication-branch fixture failure in R
+
+R is `3e9a3928802c29be9bbebff4b7866762908ffebb`, tree
+`f9745042e1265f872dff588be047026f87e3a548`, executed by
+[run 47217431855](https://github.com/techrote/cybersand/actions/runs/47217431855).
+Its integrated source job `144651210299` failed at 23:02:23 UTC on 3 December
+2026. Original source artifact
+[`15782352821`](https://github.com/techrote/cybersand/actions/runs/47217431855/artifacts/15782352821)
+is 1,622,566 bytes, SHA-256
+`dcdec0c1e1385a59ac12bbab0007903378a52da207353156cc90732d8f33beaf`.
+
+The failing `test_failed_admission_stops_before_runtime_staging` fixture omits
+the required original-and-extended forest evidence under the actual closure
+`GITHUB_REF`. The production publisher correctly refuses at that earlier guard.
+The test expects the later mocked admission refusal containing `HOLD`, so its
+intended assertion is not reached. Earlier local discovery used the legacy
+branch environment and did not exercise this closure-specific prerequisite.
+
+The correction supplies the valid synthetic prerequisite and exercises the
+admission refusal under both explicit publication routes. A separate assertion
+requires missing forest evidence to stop before admission, reader loading or
+any runtime write. Production guards, refusal messages, thresholds and watchdogs
+are unchanged. All 154 admission tests pass in separate processes under explicit
+legacy and closure environments on the corrected local source. An independent
+review also executes the two focused tests under closure, legacy and unset
+environments. These are apparatus controls, not native or application execution.
+
+R had already passed exact-source documentation, 50 direct Lab tests, 391
+catalogue tests, 192 core tests and both six-executable normal/sanitized
+Renaissance native suites. One of 153 admission tests fails. Subsequent Linux
+mutation-oracle, census, work-profile, certificate, residency-sanitizer and
+nineteen-test botanical commands did not execute in that job. Separate R MSVC
+mutation and Linux literal/sanitizer jobs retain their own successful executions.
+
+The final qualification-only successor retains every native file and measurement
+job body and independently renews source, native, application and delivery
+requirements. Its registration retains both complete prior Q and R cohorts.
+R adds a valid EPYC 9V74 512-square/four-worker median retention failure
+`0.9499123083002411`, below `0.95`, and contains no actual EPYC 7763 allocation.
+Q's earlier EPYC 9V45 tail failures remain binding. Missing prior registration,
+changed native/measurement inputs, missing observations or failed supported
+outcomes refuse admission; favorable new allocations cannot erase either prior.
+
+No R failure is relabelled. Earlier campaigns continue to completion and the
+principal remains Draft/HOLD pending every applicable computational, scientific,
+publication and physical-owner obligation.
+
+## Persisted forest receipt comparison discovered before successor publication
+
+Independent replay of the complete original Q forest population exposed a
+second accounting defect before the successor branch was advanced. The original
+reader returns integer keys in 32 observed-worker histogram maps. JSON persists
+those keys as strings. Consequently, comparing a persisted admission register
+with a newly reconstructed Python receipt could refuse identical evidence with
+`Admission register does not reproduce from its exact-attempt snapshots`.
+
+The forest replay now returns strict JSON data at its boundary. Every histogram,
+count, original outcome, source identity and censored observation is retained;
+no acceptance predicate or register-equality requirement is relaxed. The actual
+Q counterexample reproduces exactly after this correction and then still refuses
+the other mandatory failed or missing requirements. Focused controls also reject
+tampered worker counts and an altered original job outcome. The separate AMD
+joint receipt was inspected in memory and already reproduces through JSON
+without an equivalent correction.
+
+This is a qualification-apparatus repair. It neither improves native performance
+nor admits the historical maturity contract. The earlier unreferenced prepared
+tree was not pushed or executed as a campaign; the final source includes this
+correction before its first hosted execution.

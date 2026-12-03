@@ -85,6 +85,8 @@ jobs:
           mkdir -p evidence
           python3 tools/material_convergence/documentation.py --source-sha "$GITHUB_SHA" --output evidence/documentation/preflight.json
           python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          # Reject source-route fixture errors before expensive native builds.
+          python3 -m unittest discover -s tools/material_convergence -p 'test_*.py' -q > evidence/convergence-admission-tests.log 2>&1
           python3 tools/material_catalogue/compatibility.py --check > evidence/compatibility.json
           python3 -m unittest discover -s tools/material_catalogue -p 'test_compatibility.py' -q > evidence/legacy-guard-tests.log 2>&1
           python3 -m unittest discover -s tools/material_catalogue -p 'test_native_capability_guard.py' -q > evidence/capability-guard-tests.log 2>&1
@@ -114,7 +116,6 @@ jobs:
           python3 tools/megaflora002/test_qualification.py > evidence/botanical-delivery-guards.log 2>&1
           python3 tools/megaflora002/test_performance.py > evidence/botanical-performance-guards.log 2>&1
           python3 -m unittest discover -s tools/megaflora_performance -p 'test_*.py' -q > evidence/optimisation-apparatus-tests.log 2>&1
-          python3 -m unittest discover -s tools/material_convergence -p 'test_*.py' -q > evidence/convergence-admission-tests.log 2>&1
           python3 tools/megaflora_performance/mutation_oracle.py --source-sha "$GITHUB_SHA" --compiler g++-13 --output evidence/botanical-mutation-oracle --timeout-seconds 1200
           g++-13 -std=c++20 -O2 -pthread -I native/include native/tests/test_megaflora_work_census.cpp -o build/census-off
           ./build/census-off > evidence/census-disabled.log

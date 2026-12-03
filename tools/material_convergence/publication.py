@@ -445,12 +445,14 @@ def verify_matched(paths: list[Path], source: str, renewals: list[dict] | None =
                     "Mature-rest screen requires complete AMD one-worker forest coverage and >=95% retention: " +
                     json.dumps(screen, sort_keys=True))
     if extended_forest is not None:
-        prior = extended_forest.get('prior', {})
-        if prior.get('mature_reports'):
-            prior_screen = mature_rest_screen(prior['mature_reports'], prior['source_commit'])
-            custody.require(prior_screen['blocking_profiles'] == 0,
-                            'A retained prior forest has an adverse or incomplete mature-rest observation')
-            screen['retained_prior_forest_screen'] = prior_screen
+        for key in ('prior', 'additional_prior'):
+            retained = extended_forest.get(key, {})
+            if retained.get('mature_reports'):
+                retained_screen = mature_rest_screen(retained['mature_reports'], retained['source_commit'])
+                custody.require(retained_screen['blocking_profiles'] == 0,
+                                'A retained ' + key.replace('_', ' ') +
+                                ' forest has an adverse or incomplete mature-rest observation')
+                screen['retained_' + key + '_forest_screen'] = retained_screen
     for result in results:
         result["mature_rest_screen"] = screen
     return results

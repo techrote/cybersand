@@ -34,6 +34,11 @@ PRIOR_COHORT = {
     'run_id': 47206857481, 'workers': [1, 2, 4, 6], 'extended_workers': [1, 2],
     'policy': 'retain-all-candidate-outcomes',
 }
+ADDITIONAL_PRIOR_COHORT = {
+    'source_commit': '3e9a3928802c29be9bbebff4b7866762908ffebb',
+    'run_id': 47217431855, 'workers': [1, 2, 4, 6], 'extended_workers': [1, 2],
+    'policy': 'retain-all-candidate-outcomes',
+}
 MEASUREMENT_INPUTS = tuple('tools/megaflora_performance/' + name for name in (
     'compare.py', 'timing.py', 'atlas.py', 'review.py', 'delivery_contract.py',
     'extended_controls.py', 'extended_controls_review.py', 'extended_window.py',
@@ -68,15 +73,25 @@ def write(path, value):
     path.write_bytes((json.dumps(value, indent=2, sort_keys=True) + '\n').encode())
 
 
-def source_equivalence(source, publication):
-    """One explicitly registered Q-to-R repair with every measured input fixed."""
-    prior = PRIOR_COHORT['source_commit']
+def prior_populations(source):
+    """Q and R remain standalone-replayable; a later repair must retain both."""
+    if source == PRIOR_COHORT['source_commit']:
+        return []
+    rows = [('prior', PRIOR_COHORT)]
+    if source != ADDITIONAL_PRIOR_COHORT['source_commit']:
+        rows.append(('additional_prior', ADDITIONAL_PRIOR_COHORT))
+    return rows
+
+
+def _source_equivalence(source, publication, cohort, registration_key):
+    """An explicitly registered repair with every measured input fixed."""
+    prior = cohort['source_commit']
     git = lambda *args: publication.custody.git(publication.ROOT, *args)
     require(source != prior and admission.SHA.fullmatch(source), 'successor source must be complete and distinct')
     git('merge-base', '--is-ancestor', prior, source)
     registration = strict_json(git('show', source + ':' + REGISTRATION))
-    require(json.dumps(registration.get('prior_forest_cohort'), sort_keys=True) == json.dumps(PRIOR_COHORT, sort_keys=True),
-            'complete fixed prior forest cohort was not registered in the successor')
+    require(json.dumps(registration.get(registration_key), sort_keys=True) == json.dumps(cohort, sort_keys=True),
+            'complete fixed prior forest cohort was not registered in the successor: ' + registration_key)
     before, after = (git('rev-parse', ref + ':native').decode().strip() for ref in (prior, source))
     require(before == after, 'complete native/benchmark tree changed across source repair')
     measured = {}
@@ -99,8 +114,21 @@ def source_equivalence(source, publication):
     return {'status': 'passed', 'prior_source_commit': prior, 'source_commit': source,
             'native_tree': before, 'measurement_inputs_sha256': measured,
             'execution_job_sha256': {key: sha(blocks[0]) for key, blocks in jobs.items()},
-            'shared_workflow_environment_sha256': sha(environments[0]), 'registration': PRIOR_COHORT,
-            'scope': 'Exact complete native tree, measurement/readers, job allocations and environment; Q is not relabelled as R.'}
+            'shared_workflow_environment_sha256': sha(environments[0]), 'registration': cohort,
+            'scope': 'Exact complete native tree, measurement/readers, job allocations and environment; each prior source retains its actual identity.'}
+
+
+def source_equivalence(source, publication):
+    """The fixed Q source bridge, retained for existing Q/R evidence readers."""
+    result = _source_equivalence(source, publication, PRIOR_COHORT, 'prior_forest_cohort')
+    result['scope'] = 'Exact complete native tree, measurement/readers, job allocations and environment; Q is not relabelled as R.'
+    return result
+
+
+def additional_source_equivalence(source, publication):
+    """A subsequent apparatus repair cannot omit the independently executed R."""
+    return _source_equivalence(source, publication, ADDITIONAL_PRIOR_COHORT,
+                               'additional_prior_forest_cohort')
 
 
 def snapshots(directory, source):
@@ -432,18 +460,21 @@ def replay(directory, source, publication):
     result = {'schema': 'cybersand.material-closure-004.extended-admission.v1', 'source_commit': source,
               'original_requirement_identity': IDENTITY, 'status': 'invalid',
               'physical_owner_acceptance': False, 'original_gate_outcomes_retained': True}
-    populations = [('current', source)]
-    if source != PRIOR_COHORT['source_commit']:
-        populations.append(('prior', PRIOR_COHORT['source_commit']))
+    priors = prior_populations(source)
+    populations = [('current', source)] + [(key, cohort['source_commit']) for key, cohort in priors]
+    equivalence_keys = []
+    for key, _ in priors:
+        field = 'input_equivalence' if key == 'prior' else 'additional_input_equivalence'
+        equivalence_keys.append(field)
         try:
-            result['input_equivalence'] = source_equivalence(source, publication)
+            result[field] = (source_equivalence if key == 'prior' else additional_source_equivalence)(source, publication)
         except Exception as error:
-            result['input_equivalence'] = {'status': 'invalid', 'reason': str(error)}
+            result[field] = {'status': 'invalid', 'reason': str(error)}
+    expected_runs = {'current': request['run_id'], **{key: cohort['run_id'] for key, cohort in priors}}
     for key, executed in populations:
         try:
             values = stable_run(directory / key, executed)
-            expected_run = request['run_id'] if key == 'current' else PRIOR_COHORT['run_id']
-            require(values[-1]['run']['id'] == expected_run, 'registered current/prior run substituted')
+            require(values[-1]['run']['id'] == expected_runs[key], 'registered current/prior run substituted')
             if key == 'current':
                 require(len(values) == request['run_attempt'], 'current requested attempt differs')
             result[key] = cohort(directory / key, executed, publication)
@@ -453,14 +484,18 @@ def replay(directory, source, publication):
         require(request['run_id'] == PRIOR_COHORT['run_id'], 'Q may only use its fixed original cohort')
         result['prior'] = {'status': 'same-registered-execution', **PRIOR_COHORT}
     statuses = [result[key]['status'] for key, _ in populations]
-    if 'input_equivalence' in result:
-        statuses.append(result['input_equivalence']['status'])
+    statuses.extend(result[field]['status'] for field in equivalence_keys)
     result['status'] = 'passed' if all(s == 'passed' for s in statuses) else ('failed' if 'failed' in statuses else 'invalid')
-    return result
+    # The original raw reader counts observed worker populations with integer
+    # map keys. Admission persists JSON and compares a fresh replay with that
+    # persisted register, so the return value must already have JSON key types.
+    # This preserves the complete serialized evidence rather than dropping the
+    # work distributions or weakening the register equality requirement.
+    return strict_json(json.dumps(result, sort_keys=True, allow_nan=False))
 
 
 def join(directory, source, publication, client=None, *, run_id=None, run_attempt=None):
-    """Collect current plus fixed Q evidence; R cannot substitute Q for itself."""
+    """Collect fresh current evidence plus every applicable fixed prior cohort."""
     require(admission.SHA.fullmatch(source), 'full current source required')
     run_id = int(os.environ['GITHUB_RUN_ID']) if run_id is None else run_id
     run_attempt = int(os.environ['GITHUB_RUN_ATTEMPT']) if run_attempt is None else run_attempt
@@ -471,9 +506,9 @@ def join(directory, source, publication, client=None, *, run_id=None, run_attemp
     write(directory / 'request.json', {'schema': 'cybersand.material-closure-004.forest-join-request.v1',
                                       'source_commit': source, 'run_id': run_id, 'run_attempt': run_attempt})
     populations = [('current', source, run_id, run_attempt)]
-    if source != PRIOR_COHORT['source_commit']:
-        prior = client.json('/repos/techrote/cybersand/actions/runs/' + str(PRIOR_COHORT['run_id']))
-        populations.append(('prior', PRIOR_COHORT['source_commit'], PRIOR_COHORT['run_id'], prior['run_attempt']))
+    for key, fixed in prior_populations(source):
+        prior = client.json('/repos/techrote/cybersand/actions/runs/' + str(fixed['run_id']))
+        populations.append((key, fixed['source_commit'], fixed['run_id'], prior['run_attempt']))
     for key, executed, number, attempt in populations:
         try:
             capture(directory / key, executed, number, attempt, client)

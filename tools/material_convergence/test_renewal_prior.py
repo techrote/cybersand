@@ -17,7 +17,8 @@ import zipfile
 import publication
 import renewal as subject
 
-CURRENT = 'a' * 40
+# The original two-cohort route belongs to the exact frozen R source.
+CURRENT = subject.ADDITIONAL_PRIOR_COHORT['source_commit']
 
 
 class PriorInputIdentity(unittest.TestCase):
@@ -172,8 +173,9 @@ class JointDecision(unittest.TestCase):
 
 
 class ActualPriorArchiveReplay(unittest.TestCase):
-    def fixture(self, directory, *, missing_clock=False, failed_slot=False, tampered_archive=False):
-        source, run = subject.PRIOR_COHORT['source_commit'], subject.PRIOR_COHORT['run_id']
+    def fixture(self, directory, *, missing_clock=False, failed_slot=False, tampered_archive=False, registration=None):
+        registration = subject.PRIOR_COHORT if registration is None else registration
+        source, run = registration['source_commit'], registration['run_id']
         live = {'id': run, 'run_attempt': 1, 'head_sha': source}
         directory.mkdir(parents=True)
         for name in ('live-run-before.json', 'live-run-after.json'):
@@ -233,6 +235,153 @@ class ActualPriorArchiveReplay(unittest.TestCase):
                 (root / 'live-run-before.json').write_text(json.dumps(live))
                 with self.assertRaises(ValueError):
                     subject._prior_metadata(root)
+
+    def test_actual_additional_R_archives_keep_fixed_identity_and_fail_closed(self):
+        for mutation in (None, 'missing_clock', 'failed_slot', 'tampered_archive'):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / 'additional-prior-cohort'
+                self.fixture(root, registration=subject.ADDITIONAL_PRIOR_COHORT,
+                             **({mutation: True} if mutation else {}))
+                live = subject._prior_metadata(root, prior=subject.ADDITIONAL_PRIOR_COHORT)
+                self.assertEqual(live['id'], 47217431855)
+                result, reports = subject.cohort(root, subject.ADDITIONAL_PRIOR_COHORT['source_commit'], publication)
+                self.assertEqual(reports, [])
+                self.assertEqual(result['status'], 'incomplete' if mutation is None else 'failed')
+                self.assertEqual(result['source_commit'], subject.ADDITIONAL_PRIOR_COHORT['source_commit'])
+                self.assertEqual(result['original_adverse_configurations_passed'], 0)
+                if mutation is None:
+                    self.assertEqual([row['status'] for row in result['allocations']], ['unsupported'] * 4)
+
+
+class AdditionalPriorInputIdentity(PriorInputIdentity):
+    """The same real-Git mutation controls also apply independently to R→S."""
+    def setUp(self):
+        super().setUp()
+        self.original_q_registration = self.registration
+        self.registration = dict(subject.ADDITIONAL_PRIOR_COHORT, source_commit=self.current)
+        patched = mock.patch.object(subject, 'ADDITIONAL_PRIOR_COHORT', self.registration)
+        patched.start(); self.addCleanup(patched.stop)
+        self.write(subject.COHORT_REGISTRATION, json.dumps({
+            'prior_amd_cohort': self.original_q_registration,
+            'additional_prior_amd_cohort': self.registration}))
+        self.write('tools/material_convergence/test_only_fixture.py', '# isolated test-custody repair\n')
+        self.current = self.commit()
+
+    def verify(self):
+        return subject.additional_prior_input_equivalence(self.current, self.publication)
+
+    def test_additional_registration_cannot_replace_original_Q(self):
+        self.write(subject.COHORT_REGISTRATION, json.dumps({'additional_prior_amd_cohort': self.registration}))
+        self.current = self.commit()
+        self.assertEqual(self.verify()['status'], 'passed')
+        with self.assertRaisesRegex(ValueError, 'did not preregister'):
+            subject.prior_input_equivalence(self.current, self.publication)
+
+    def test_R_must_be_an_ancestor_and_cannot_be_its_own_prior(self):
+        with self.assertRaisesRegex(ValueError, 'distinct and complete'):
+            subject.additional_prior_input_equivalence(self.registration['source_commit'], self.publication)
+        self.git('checkout', '--detach', '-q', self.original_q_registration['source_commit'])
+        self.write(subject.COHORT_REGISTRATION, json.dumps({
+            'prior_amd_cohort': self.original_q_registration,
+            'additional_prior_amd_cohort': self.registration}))
+        self.current = self.commit()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.verify()
+
+    def test_missing_or_changed_R_registration_refuses(self):
+        for additional in (None, self.registration | {'run_id': 999},
+                           self.registration | {'allocations': [True, 2, 3, 4]},
+                           self.registration | {'source_commit': 'b' * 40}):
+            value = {'prior_amd_cohort': self.original_q_registration}
+            if additional is not None:
+                value['additional_prior_amd_cohort'] = additional
+            self.write(subject.COHORT_REGISTRATION, json.dumps(value))
+            self.current = self.commit()
+            with self.subTest(additional=additional), self.assertRaisesRegex(ValueError, 'did not preregister'):
+                self.verify()
+
+
+class ThreeCohortDecision(unittest.TestCase):
+    FUTURE = 'b' * 40
+
+    def join(self, current, q, r, *, changed_R_attempt=False, R_identity_error=False):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, registration in (('prior-cohort', subject.PRIOR_COHORT),
+                                       ('additional-prior-cohort', subject.ADDITIONAL_PRIOR_COHORT)):
+                directory = root / name
+                directory.mkdir()
+                live = {'id': registration['run_id'], 'head_sha': registration['source_commit'], 'run_attempt': 1}
+                after = live | {'run_attempt': 2} if changed_R_attempt and name == 'additional-prior-cohort' else live
+                (directory / 'live-run-after.json').write_text(json.dumps(after))
+            def metadata(directory, client=None, *, prior=None):
+                return {'id': prior['run_id'], 'head_sha': prior['source_commit'], 'run_attempt': 1}
+            with mock.patch.object(subject, 'cohort', side_effect=[(current, ['current-only']), (q, ['Q-only']), (r, ['R-only'])]) as replay, \
+                 mock.patch.object(subject, 'prior_input_equivalence', return_value={'status': 'passed'}), \
+                 mock.patch.object(subject, 'additional_prior_input_equivalence', return_value={'status': 'passed'},
+                    side_effect=ValueError('measured R input changed') if R_identity_error else None), \
+                 mock.patch.object(subject, '_prior_metadata', side_effect=metadata):
+                result, reports = subject.joint_cohort(root, self.FUTURE, publication)
+            self.assertEqual(reports, ['current-only'])
+            expected = [self.FUTURE, subject.PRIOR_COHORT['source_commit']]
+            if not R_identity_error:
+                expected.append(subject.ADDITIONAL_PRIOR_COHORT['source_commit'])
+            self.assertEqual([call.args[1] for call in replay.call_args_list], expected)
+            return result
+
+    def test_current_success_cannot_replace_either_original_failure(self):
+        q = decision(subject.PRIOR_COHORT['source_commit'], ['passed', 'passed', 'unsupported', 'failed'], status='failed')
+        r = decision(subject.ADDITIONAL_PRIOR_COHORT['source_commit'], ['passed', 'passed', 'failed', 'unsupported'],
+                     status='failed', adverse=0)
+        result = self.join(decision(self.FUTURE), q, r)
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['blocking_allocations'], {'current': [], 'prior': [4], 'additional_prior': [3]})
+        self.assertFalse(result['all_retained_prior_supported_outcomes_passed'])
+        self.assertFalse(result['prior_all_supported_outcomes_passed'])
+        self.assertFalse(result['additional_prior_all_supported_outcomes_passed'])
+        self.assertEqual(result['prior_cohort']['source_commit'], subject.PRIOR_COHORT['source_commit'])
+        self.assertEqual(result['additional_prior_cohort']['source_commit'], subject.ADDITIONAL_PRIOR_COHORT['source_commit'])
+
+    def test_every_original_R_supported_failure_or_missing_slot_refuses(self):
+        q = decision(subject.PRIOR_COHORT['source_commit'])
+        for state in ('failed', 'invalid', 'incomplete'):
+            r = decision(subject.ADDITIONAL_PRIOR_COHORT['source_commit'], ['passed', state, 'passed', 'unsupported'], status='failed')
+            with self.subTest(state=state):
+                result = self.join(decision(self.FUTURE), q, r)
+                self.assertEqual(result['status'], 'failed')
+                self.assertEqual(result['additional_prior_cohort']['allocations'][1]['status'], state)
+        r = decision(subject.ADDITIONAL_PRIOR_COHORT['source_commit'])
+        r['allocations'].pop()
+        self.assertEqual(self.join(decision(self.FUTURE), q, r)['status'], 'failed')
+
+    def test_unsupported_prior_hosts_never_supply_current_AMD_coverage(self):
+        q = decision(subject.PRIOR_COHORT['source_commit'], ['unsupported'] * 4, status='incomplete', adverse=0)
+        r = decision(subject.ADDITIONAL_PRIOR_COHORT['source_commit'], ['unsupported'] * 4, status='incomplete', adverse=0)
+        result = self.join(decision(self.FUTURE), q, r)
+        self.assertEqual(result['status'], 'passed')
+        self.assertEqual(result['additional_prior_cohort']['original_adverse_configurations_passed'], 0)
+        current = decision(self.FUTURE, ['unsupported'] * 4, status='incomplete', adverse=0)
+        result = self.join(current, q, r)
+        self.assertEqual(result['status'], 'incomplete')
+        self.assertEqual(result['original_adverse_configurations_passed'], 0)
+
+    def test_changed_R_attempt_or_measured_input_refuses(self):
+        q = decision(subject.PRIOR_COHORT['source_commit'])
+        r = decision(subject.ADDITIONAL_PRIOR_COHORT['source_commit'])
+        result = self.join(decision(self.FUTURE), q, r, changed_R_attempt=True)
+        self.assertEqual(result['status'], 'failed')
+        self.assertIn('attempt changed', result['additional_prior_cohort']['joint_refusal'])
+        result = self.join(decision(self.FUTURE), q, r, R_identity_error=True)
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['additional_input_equivalence']['status'], 'invalid')
+        self.assertIn('measured R input changed', result['additional_prior_cohort']['joint_refusal'])
+
+    def test_full_success_preserves_all_actual_sources_and_current_reports_only(self):
+        result = self.join(decision(self.FUTURE), decision(subject.PRIOR_COHORT['source_commit']),
+                           decision(subject.ADDITIONAL_PRIOR_COHORT['source_commit']))
+        self.assertEqual(result['status'], 'passed')
+        self.assertTrue(result['all_retained_prior_supported_outcomes_passed'])
+        self.assertEqual(result['additional_prior_registration'], subject.ADDITIONAL_PRIOR_COHORT)
 
 
 if __name__ == '__main__':
