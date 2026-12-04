@@ -35,7 +35,7 @@ DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
                 "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py",
                 "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
-                "tools/wb_ergonomics/common.py")
+                "tools/wb_ergonomics/common.py", "tools/ci/windows_process_reader.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -872,11 +872,15 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     capture_error = None
     timeout_kind = None
     resources = {"available": False, "scope": "direct_process_only"}
+    engine_observer = None
+    engine_observer_error = None
     def observe_resources(observed_pid):
         nonlocal resources
         observation = execution_telemetry.observe_process(observed_pid)
         if observation["available"]:
             resources = observation
+        if engine_observer is not None:
+            engine_observer.sample(observed_pid)
     # Let graphical fixtures retain their raw captures beside the process log.
     # This is per-process test evidence, never production-frame instrumentation.
     process_env = dict(os.environ if env is None else env)
@@ -949,6 +953,12 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                 command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=process_env, **options,
             )
             pid = process.pid
+            if (sys.platform == "win32" and restart_context.registered(case.name)
+                    and command[0].casefold().endswith("_console.exe")):
+                try:
+                    engine_observer = restart_context.WindowsEngineObserver(command[0])
+                except (OSError, RuntimeError, ValueError, ImportError) as error:
+                    engine_observer_error = type(error).__name__ + ": " + str(error)
             def observe_timeout(now):
                 nonlocal timeout_observed
                 timeout_observed = now - started
@@ -1033,6 +1043,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "log": log_path.name,
         "log_sha256": sha256(log_path),
         "pid": pid,
+        "engine_process": (engine_observer.result if engine_observer is not None else
+                           {"available": False, "errors": [engine_observer_error]} if engine_observer_error else None),
         "timeout_diagnostics": snapshot_path.name if timed_out and snapshot_path.exists() else None,
         "timeout_diagnostic_error": timeout_diagnostic_error,
         "last_progress": next(

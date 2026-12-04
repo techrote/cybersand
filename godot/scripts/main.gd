@@ -2326,6 +2326,11 @@ func _ready() -> void:
 	var body_sizes: PackedVector2Array = PackedVector2Array()
 	body_sizes.resize(rigid_bodies.size())
 	body_sizes.fill(TEST_RIGID_BODY_SIZE)
+	# The scene has just constructed these reference bodies. Publish their
+	# authored sleep choice before adapter acquisition; the backend's initial
+	# active-list cache is not yet a completed observation of that choice.
+	for body: RigidBody2D in rigid_bodies:
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, body.sleeping)
 	rapier_start_error = rapier_bridge.initialize(
 		get_viewport().world_2d.space,
 		rigid_bodies,

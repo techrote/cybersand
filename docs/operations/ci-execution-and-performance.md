@@ -129,9 +129,25 @@ and production-native jobs. The original
 contains sixteen filename-length failures in retained Megaflora evidence and
 does not establish an MSVC semantic result. No evidence paths are removed.
 Successful checkout, compilation and complete execution are separate successor
-requirements. Local parsing of all 193 workflows and all twelve scheduling
-controls passes with these declarations; hosted Windows verification remains
-pending at this implementation checkpoint.
+requirements. [Successor run 47303881589](https://github.com/techrote/cybersand/actions/runs/47303881589)
+checked out `efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3`, compiled with actual
+Windows MSVC and passed all seventeen original signed-copy/C ABI cases. Its
+Linux candidate ASan and UBSan jobs also passed. These results close that
+checkout defect and its signed-copy execution requirement; the broader native
+families and runtime builds retain their separate gates.
+
+[Draft documentation run 47304049473](https://github.com/techrote/cybersand/actions/runs/47304049473)
+passed the complete 193-workflow inventory, thirteen scheduling controls,
+actionlint and documentation checks. Its later bounded-builder control exposed
+a stale synthetic project: it omitted the three integrated ObjectShard
+translation units, so the real build helper refused missing inputs before the
+intended compiler failure and produced no compilation receipt. The corrected
+fixture supplies all nineteen translation units and checks twenty ordered
+compile/link records, the injected compiler diagnostic, retained old runtime
+on failure, atomic successful replacement and executable output. The full
+fourteen-test compiler/process suite and ten capacity controls pass locally.
+The original documentation run remains failed; all stages skipped after that
+failure still require a complete successor run.
 
 The cumulative application workflow now assembles the Windows evaluator in a
 fresh dependent job. It downloads the immutable artifact ID produced by this

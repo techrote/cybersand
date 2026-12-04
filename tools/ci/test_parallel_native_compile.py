@@ -135,10 +135,11 @@ class CompileTests(unittest.TestCase):
                          "tools/ci/godot_timeout_diagnostics.py", "godot/tests/support/ci_execution_policy.json"):
             (project / relative).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / relative, project / relative)
-        bridge = ["cyber_native_cell_world", "cyber_world_generator", "material_baseline_file",
+        bridge = ["cyber_native_cell_world", "cyber_world_generator", "cyber_object_shard_lab", "material_baseline_file",
                   "persistent_area_storage", "register_types"]
         core = ["world", "world_generation", "generation_fields", "generation_typed_fields", "generation_spatial",
                 "generation_grammar", "generation_planes", "render_snapshot", "settled_world_discovery",
+                "object_shard", "object_shard_coordinator",
                 "material_rules", "scheduler_geometry"]
         paths = []
         for directory, names in (("godot/native_extension", bridge), ("native/src", core)):
@@ -162,6 +163,7 @@ class CompileTests(unittest.TestCase):
         result = subprocess.run(["bash", str(project / "tools/build_native_extension.sh")], env=environment,
                                 text=True, capture_output=True, timeout=30)
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("original failure", result.stdout + result.stderr)
         self.assertEqual(self.output.read_bytes(), b"previous accepted runtime")
         self.assertFalse(list(self.output.parent.glob(".candidate.so.partial.*")))
         self.assertFalse(self.receipt()["complete"])
@@ -173,7 +175,7 @@ class CompileTests(unittest.TestCase):
         self.assertTrue(self.output.read_bytes().startswith(b"\x7fELF"))
         self.assertEqual(ctypes.CDLL(str(self.output)).observed(), 42)
         success = json.loads((self.root / "second-evidence/compilation.json").read_text())
-        self.assertEqual(len(success["records"]), 17)
+        self.assertEqual(len(success["records"]), 20)
         self.assertTrue(success["complete"])
         self.assertFalse(list(self.output.parent.glob(".candidate.so.partial.*")))
 

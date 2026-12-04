@@ -1,0 +1,278 @@
+{
+  "schema": "cybersand.cumulative-admission.principal-diagnostics.v1",
+  "application_correction_commit": "4608a8b9",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "native_sha256": "751a18c83adbe208d066dcbacb123fb7c77a2e5d5cd7a6dfec002b7cdb686aec",
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "scope": "Focused local causal diagnostics with recorded preceding cumulative runtime bytes; does not replace fresh source-bound qualification. Historical and intermediate failures are preserved. Water baseline direct invocation omitted registered selectors; only its exact COM failure was reproduced from original Windows evidence, while six additional local-only refusals are apparatus observations. Later correction2 uses the full registered selector set. Desktop correction2 exposed paused-controller cancellation; correction3 samples running actuator before the unchanged pause boundary.",
+  "rows": [
+    {
+      "name": "test_physical_actor_session",
+      "exit": 1,
+      "status": "completed",
+      "elapsed_seconds": 2.1323823980000043,
+      "original_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "note": "Direct local diagnostic; native and selected backend copied from authenticated original artifact; no compiled input delta",
+      "receipt_file": "test_physical_actor_session-baseline.json",
+      "log_sha256": "14dbe84215484a299e3c6f9ad2205fae7c54f5203f4617bf2a3c7c2ba64e175c",
+      "error_lines": [
+        "ERROR: PHYSICAL_SESSION: quarantine retires previously accepted input",
+        "ERROR: PHYSICAL_SESSION: quarantine notifies the host to revoke the faulted actor's copied effects",
+        "ERROR: PHYSICAL_SESSION: fault retirement preserves another actor's pending effect"
+      ],
+      "summary_lines": [
+        "Physical actor session: 113 assertions, 3 failures"
+      ]
+    },
+    {
+      "name": "test_physical_actor_session",
+      "exit": 0,
+      "status": "completed",
+      "elapsed_seconds": 1.7702379649999784,
+      "scope": "local construction/quarantine correction1 on6070049f; pinned baseline runtime",
+      "receipt_file": "test_physical_actor_session-correction1.json",
+      "log_sha256": "dea4c6339df9d124422e4252ba70cc976da6d4aef0f622e89d741ab11487064e",
+      "error_lines": [],
+      "summary_lines": [
+        "Physical actor session: 115 assertions, 0 failures"
+      ]
+    },
+    {
+      "name": "test_physical_flight_lab",
+      "exit": 1,
+      "status": "completed",
+      "elapsed_seconds": 11.904674332000013,
+      "original_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "note": "Direct local diagnostic; native and selected backend copied from authenticated original artifact; no compiled input delta",
+      "receipt_file": "test_physical_flight_lab-baseline.json",
+      "log_sha256": "a3ea9f1d1a0557fa5bb7bda8b7d84080f7f1fdd82ced3480cbb928e4c141a70b",
+      "error_lines": [
+        "ERROR: 4LY003_DEV: without propulsion actual gravity makes unsupported chassis descend"
+      ],
+      "summary_lines": []
+    },
+    {
+      "name": "test_physical_flight_lab",
+      "exit": 0,
+      "status": "completed",
+      "elapsed_seconds": 11.334496962999992,
+      "scope": "local construction/quarantine correction1 on6070049f; pinned baseline runtime",
+      "receipt_file": "test_physical_flight_lab-correction1.json",
+      "log_sha256": "68966ef91bc56963654620702ff09248862720d0985167341f203dffd81bcf9e",
+      "error_lines": [],
+      "summary_lines": []
+    },
+    {
+      "name": "test_rapier_manual_step",
+      "exit": 1,
+      "status": "completed",
+      "elapsed_seconds": 5.322692641000003,
+      "original_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "note": "Direct local diagnostic; native and selected backend copied from authenticated original artifact; no compiled input delta",
+      "receipt_file": "test_rapier_manual_step-baseline.json",
+      "log_sha256": "b2e5f68f2eb54ad6359f988f880775737ff3357e0af23cf66e1214d28fd3ca98",
+      "error_lines": [
+        "ERROR: manual Rapier stepping did not advance the falling body"
+      ],
+      "summary_lines": []
+    },
+    {
+      "name": "test_rapier_manual_step",
+      "exit": 0,
+      "status": "completed",
+      "elapsed_seconds": 5.583200809999994,
+      "scope": "local construction/quarantine correction1 on6070049f; pinned baseline runtime",
+      "receipt_file": "test_rapier_manual_step-correction1.json",
+      "log_sha256": "63165079068c4d20a8c438aec07c7af478379c695af4a227b19d7781eaf9b222",
+      "error_lines": [],
+      "summary_lines": []
+    },
+    {
+      "name": "test_rapier_production_ownership",
+      "exit": 0,
+      "status": "completed",
+      "elapsed_seconds": 1.0583343050000167,
+      "scope": "local construction/quarantine correction1 on6070049f; pinned baseline runtime",
+      "receipt_file": "test_rapier_production_ownership-correction1.json",
+      "log_sha256": "ec0f1fa8ab0290ce68a562b71414d2ce59c5ff57d4c1c67d884ec5951783add9",
+      "error_lines": [],
+      "summary_lines": []
+    },
+    {
+      "name": "test_rapier_semantic_reconstruction",
+      "exit": 0,
+      "status": "completed",
+      "elapsed_seconds": 2.6260024829999793,
+      "scope": "local construction/quarantine correction1 on6070049f; pinned baseline runtime",
+      "receipt_file": "test_rapier_semantic_reconstruction-correction1.json",
+      "log_sha256": "70c8c73c979ef2f1f501ef69c8cc873eaef0c205d945d06250837ca211609ac3",
+      "error_lines": [],
+      "summary_lines": []
+    },
+    {
+      "name": "test_workbench_desktop_interest",
+      "exit": 1,
+      "status": "completed",
+      "elapsed_seconds": 13.956526015999998,
+      "original_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "note": "Direct local diagnostic; native and selected backend copied from authenticated original artifact; no compiled input delta",
+      "receipt_file": "test_workbench_desktop_interest-baseline.json",
+      "log_sha256": "18ba0cfd768fa1eb59efa0e85ca9734a9056790fdf8b384a8846769a6cbc4888",
+      "assertion_failures": [
+        "distant physical actors continue falling"
+      ],
+      "error_lines": [
+        "ERROR: distant physical actors continue falling"
+      ],
+      "summary_lines": []
+    },
+    {
+      "name": "test_workbench_desktop_interest",
+      "exit": 1,
+      "status": "completed",
+      "elapsed_seconds": 15.46701348800002,
+      "scope": "local construction/quarantine correction1 on6070049f; pinned baseline runtime",
+      "receipt_file": "test_workbench_desktop_interest-correction1.json",
+      "log_sha256": "15845328a1f93cad3a70810dc4416b8a8ef38aa59c08996ac21b315722ffeb3b",
+      "assertion_failures": [
+        "distant physical actors continue falling"
+      ],
+      "error_lines": [
+        "ERROR: distant physical actors continue falling"
+      ],
+      "summary_lines": []
+    },
+    {
+      "case": "test_workbench_desktop_interest",
+      "status": "completed",
+      "exit_code": 1,
+      "elapsed_seconds": 22.19280364899987,
+      "source_head": "293c2f0f1ce8a84dfaecf53032786d395bb74eff",
+      "working_changes": true,
+      "qualification": "local diagnostic with original candidate native and selected backend",
+      "receipt_file": "test_workbench_desktop_interest-correction2.json",
+      "log_sha256": "95bcad3f3b3dcd3ad189346ff0c7baebf58b3f4811ab5548c5f5a00fe4620690",
+      "assertion_failures": [
+        "distant Scooper continues actual physical steps with its authored hover actuator"
+      ],
+      "error_lines": [
+        "ERROR: distant Scooper continues actual physical steps with its authored hover actuator"
+      ],
+      "summary_lines": []
+    },
+    {
+      "case": "test_workbench_desktop_interest",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 24.38332746800006,
+      "source_head": "efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3",
+      "working_changes": true,
+      "qualification": "local diagnostic with original candidate native and selected backend",
+      "receipt_file": "test_workbench_desktop_interest-correction3.json",
+      "log_sha256": "9974b8c38b6bcb1f9a83fe72e34fae5aab80839bdcff0df2ca0ad7b0c0776fb4",
+      "assertion_failures": [],
+      "error_lines": [],
+      "summary_lines": []
+    },
+    {
+      "name": "test_workbench_native_rendezvous_integration",
+      "exit": 1,
+      "status": "completed",
+      "elapsed_seconds": 13.691396369000017,
+      "original_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "note": "Direct local diagnostic; native and selected backend copied from authenticated original artifact; no compiled input delta",
+      "receipt_file": "test_workbench_native_rendezvous_integration-baseline.json",
+      "log_sha256": "a8f547a6da7c13c1fad4b90db2e71e87fedf9fbb715cd2db60aa0a49a4dea7ed",
+      "assertion_failures": [
+        "early actual catch-up callbacks enter rendezvous during publication hold",
+        "early actual Main exhausts a bounded wait while native authority is unavailable",
+        "early no additional physical completion is fabricated by expired waits"
+      ],
+      "checks": 142,
+      "error_lines": [
+        "ERROR: PHYSICS_PUBLICATION: early actual catch-up callbacks enter rendezvous during publication hold",
+        "ERROR: PHYSICS_PUBLICATION: early actual Main exhausts a bounded wait while native authority is unavailable",
+        "ERROR: PHYSICS_PUBLICATION: early no additional physical completion is fabricated by expired waits"
+      ],
+      "summary_lines": []
+    },
+    {
+      "case": "test_workbench_native_rendezvous_integration",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 18.88457709699992,
+      "source_head": "d7e7072ae3fe9e1db19d2814cc4bc32ba1bab5b6",
+      "working_changes": true,
+      "qualification": "local diagnostic with original candidate native and selected backend",
+      "receipt_file": "test_workbench_native_rendezvous_integration-correction2.json",
+      "log_sha256": "5e4e2dd63b38dd3746b0a15d4dea4673770ef7d91345fbfd1be12ab9c56e06b3",
+      "assertion_failures": [],
+      "checks": 136,
+      "error_lines": [],
+      "summary_lines": []
+    },
+    {
+      "name": "test_workbench_water_composition",
+      "exit": 1,
+      "status": "completed",
+      "elapsed_seconds": 3.6827946299999894,
+      "original_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "note": "Direct local diagnostic; native and selected backend copied from authenticated original artifact; no compiled input delta",
+      "receipt_file": "test_workbench_water_composition-baseline.json",
+      "log_sha256": "91cb52ab3b213d687e275a303cf7a28798ef333ba91b3b38d1a708d06e59b1f6",
+      "assertion_failures": [
+        "consumed proxy coordinates and force COM retain the exact sampled body basis and origin",
+        "the held Water endpoint preserves its original selected physical step",
+        "the first-owner geometry queue retains an actual Sand refusal",
+        "the first-owner check cannot restart an expired clock or spend a second cell budget",
+        "initial real dry material planes seed the pilot's spatial proof",
+        "real distant Sand upload rebinds certified cells through an expired shared clock without scanning",
+        "a byte-identical full refresh rebinds the exact two certified planes"
+      ],
+      "checks": 194,
+      "error_lines": [
+        "ERROR: WATER_COMPOSITION: consumed proxy coordinates and force COM retain the exact sampled body basis and origin",
+        "ERROR: WATER_COMPOSITION: the held Water endpoint preserves its original selected physical step",
+        "ERROR: WATER_COMPOSITION: the first-owner geometry queue retains an actual Sand refusal",
+        "ERROR: WATER_COMPOSITION: the first-owner check cannot restart an expired clock or spend a second cell budget",
+        "ERROR: WATER_COMPOSITION: initial real dry material planes seed the pilot's spatial proof",
+        "ERROR: WATER_COMPOSITION: real distant Sand upload rebinds certified cells through an expired shared clock without scanning",
+        "ERROR: WATER_COMPOSITION: a byte-identical full refresh rebinds the exact two certified planes"
+      ],
+      "summary_lines": []
+    },
+    {
+      "case": "test_workbench_water_composition",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 7.411291530999961,
+      "source_head": "d7e7072ae3fe9e1db19d2814cc4bc32ba1bab5b6",
+      "working_changes": true,
+      "qualification": "local diagnostic with original candidate native and selected backend",
+      "receipt_file": "test_workbench_water_composition-correction2.json",
+      "log_sha256": "92294613037ca772d74b15114e716fb16116c807c3835cfb63ab14073e05240b",
+      "assertion_failures": [],
+      "checks": 196,
+      "error_lines": [],
+      "summary_lines": []
+    }
+  ],
+  "independent_native": {
+    "schema": "cybersand.cumulative-admission.independent-native.v1",
+    "source_implementation_commit": "3c34b391ce90fb44350df3805077d2ae57f10032",
+    "published_equivalent_source": "efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3",
+    "binary_sha256": "be6252b389b7ae955e2abc7e6a18cb249fd3561353abaab4561b420d6c99dfba",
+    "input_sha256": {
+      "native/src/object_shard_coordinator.cpp": "9ce6a73942afdcb46379a7a63a64d6a2640239a9d3b8b32d573f8a2346c2d2b0",
+      "native/tests/test_object_shard_coordinator.cpp": "8f17ee225b9fedf4142052b8fb263a81e52e1748aa016f10c2e359d6035c3429"
+    },
+    "compiler": "GCC14.2; binutils ld2.44; -O2 -g -pthread",
+    "toolchain_drift": true,
+    "scope": "principal independent local execution of specialist-built exact native inputs; hosted pinned toolchain qualification remains separate",
+    "status": "completed",
+    "exit_code": 0,
+    "elapsed_seconds": 8.979894650999995,
+    "process_cpu_seconds": 7.9392700000000005,
+    "log_sha256": "af30a2c428d11ebcc353629650677c329b16ce5e22e9645d3b13964124adfea7"
+  }
+}

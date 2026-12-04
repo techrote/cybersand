@@ -436,6 +436,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	_status.theme_changed.connect(_update_status_minimum_height)
+	_update_status_minimum_height()
 	workspace_layout = preload("res://scripts/workbench_workspace_layout.gd").new()
 	add_child(workspace_layout)
 	workspace_layout.mount(self)
@@ -1497,6 +1499,16 @@ func _water_identity(context: Dictionary) -> String:
 			return "%s/%s" % [str(assignment.applied_family).trim_suffix("_v1"),assignment.applied_variant]
 	return "pending"
 
+
+func _update_status_minimum_height() -> void:
+	# Status text refreshes independently of native publication and can wrap
+	# from one line to two after a selection, edit or owner receipt. Reserve
+	# both lines so that this ordinary update cannot move the canvas/camera
+	# between two otherwise identical submitted frames. Recompute from the
+	# effective theme so accessibility text scaling keeps its actual metrics.
+	var font: Font = _status.get_theme_font("font")
+	var line_height: float = font.get_height(_status.get_theme_font_size("font_size"))
+	_status.custom_minimum_size.y = ceilf(line_height * 2.0 + _status.get_theme_constant("line_spacing"))
 
 func _details_visibility_changed() -> void:
 	_details_scroll.visible = _details.visible

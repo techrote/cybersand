@@ -314,6 +314,11 @@ func stalled_completion(combined: bool) -> void:
 	observations.back()["hold_released_usec"] = worker.status().released_usec
 	check(await until(func() -> bool: return worker.status().full != null),label + " delayed graphical publication completes")
 	var full: CyberSimulationSnapshot = worker.status().full
+	if full != null:
+		# Retain this exact held turn before the repeated-response control below
+		# deliberately starts another publication and replaces worker.status().
+		observations.back()["full_handoff_usec"] = full.worker_handoff_usec
+		observations.back()["full_completed_sample"] = full.lab_context.workbench_completed_sample
 	if full != null and not combined:
 		check(full.serial == completed.serial and full.tick_index == completed.tick_index \
 			and full.physics_world_generation == completed.physics_world_generation,
