@@ -1,0 +1,126 @@
+{
+  "schema": "windows-lifecycle-symbolized-diagnostic-pair-v1",
+  "disposition": "Draft/HOLD; diagnostic hypothesis only",
+  "engine": {
+    "source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "tree": "a74f51b5f510fdacf72be7d8f8d598e7b7c192cd",
+    "upstream_pr": 120976,
+    "upstream_head": "546e46d3b6e0739c4665f93df9cbf677407bb3eb",
+    "upstream_merge": "bbad33562d2edbef59ee23f2ad83d0b12725454f",
+    "manifest": [
+      {
+        "path": "modules/gdscript/gdscript.cpp",
+        "pinned_blob": "f9f9567ec29718f6ef5e659e98c8a3f37a1b16c8",
+        "old_lines": 2925,
+        "new_lines": 2948,
+        "hunks": [
+          {
+            "old_line": 1430,
+            "old_count": 6,
+            "new_count": 7,
+            "adaptation": "exact-upstream-context"
+          },
+          {
+            "old_line": 1484,
+            "old_count": 31,
+            "new_count": 36,
+            "adaptation": "4.7 prerequisite base/base_cache retirement during clear"
+          },
+          {
+            "old_line": 1519,
+            "old_count": 14,
+            "new_count": 6,
+            "adaptation": "exact-upstream-context"
+          },
+          {
+            "old_line": 2067,
+            "old_count": 20,
+            "new_count": 11,
+            "adaptation": "exact-upstream-context"
+          },
+          {
+            "old_line": 2226,
+            "old_count": 44,
+            "new_count": 78,
+            "adaptation": "exact-upstream-context"
+          }
+        ]
+      },
+      {
+        "path": "modules/gdscript/gdscript.h",
+        "pinned_blob": "b88596b6fe478afe47ff3f4b0d097b0a98db0a96",
+        "old_lines": 662,
+        "new_lines": 666,
+        "hunks": [
+          {
+            "old_line": 453,
+            "old_count": 6,
+            "new_count": 10,
+            "adaptation": "exact-upstream-context"
+          }
+        ]
+      },
+      {
+        "path": "modules/gdscript/gdscript_function.cpp",
+        "pinned_blob": "2925e2d59e6e1e63e9a56ccfa3f206c87e1b4a80",
+        "old_lines": 384,
+        "new_lines": 398,
+        "hunks": [
+          {
+            "old_line": 374,
+            "old_count": 11,
+            "new_count": 25,
+            "adaptation": "4.7 destructor block adaptation; invalidate preserved public state API"
+          }
+        ]
+      },
+      {
+        "path": "modules/gdscript/gdscript_function.h",
+        "pinned_blob": "8171a0f125f160d7be87b112fb2c10cee05a622c",
+        "old_lines": 531,
+        "new_lines": 541,
+        "hunks": [
+          {
+            "old_line": 512,
+            "old_count": 6,
+            "new_count": 16,
+            "adaptation": "preserve 4.7 public resume/is_valid declarations; add upstream clear"
+          }
+        ]
+      }
+    ]
+  },
+  "limits": "Eight old-side contexts uniquely matched after explicit compatibility adaptations. Exact in-memory application, not compiled or causal. Baseline MSVC diagnostic build is source-matched, not official binary-equivalent. Candidate adds base/base_cache retirement missing in pinned clear as a documented prerequisite and nulls cleared function pointer to preserve 4.7 public resume/is_valid safety. No unrelated upstream changes.",
+  "build": {
+    "scons": "4.10.1",
+    "options": [
+      "platform=windows",
+      "target=editor",
+      "arch=x86_64",
+      "windows_subsystem=console",
+      "debug_symbols=yes",
+      "optimize=speed",
+      "lto=none",
+      "d3d12=no",
+      "angle=no",
+      "accesskit=no",
+      "winrt=no",
+      "-j2"
+    ],
+    "ordinary_primary": {
+      "baseline": 100,
+      "candidate": 100
+    },
+    "minimal_import": {
+      "arms": [
+        "empty",
+        "native",
+        "rapier",
+        "both"
+      ],
+      "per_arm_per_engine": 3
+    },
+    "debugger_max": 2,
+    "actual_status": "NOT RUN at publication"
+  }
+}
