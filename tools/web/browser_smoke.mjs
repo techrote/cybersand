@@ -25,12 +25,12 @@ const scenario = args.get('--scenario') || 'workbench';
 const withoutIsolation = args.get('--without-isolation') === 'true';
 const expectIsolationRefusal = args.get('--expect-isolation-refusal') === 'true';
 const skipCoreInteraction = args.get('--skip-core-interaction') === 'true';
-const nativeProbeRequested = scenario!=='performance' && !expectIsolationRefusal && args.get('--skip-native-probe') !== 'true';
+const nativeProbeRequested = scenario!=='material-corpus' && scenario!=='performance' && !expectIsolationRefusal && args.get('--skip-native-probe') !== 'true';
 mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='browser-shell'?'ordinary-browser-controls-focus-fullscreen-files':scenario==='performance'?'isolated-native-reference-and-ordinary-pacing-comparison':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='browser-shell'?'ordinary-browser-controls-focus-fullscreen-files':scenario==='material-corpus'?'isolated-expanded-material-and-botanical-envelopes':scenario==='performance'?'isolated-native-reference-and-ordinary-pacing-comparison':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
 report.requested_isolation_headers=!withoutIsolation;
@@ -42,7 +42,7 @@ report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_s
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
 }));
-report.cold_startup_scope=nativeProbeRequested||args.get('--residency-probe')==='true'||args.get('--memory-probe')==='true'
+report.cold_startup_scope=scenario==='material-corpus'||nativeProbeRequested||args.get('--residency-probe')==='true'||args.get('--memory-probe')==='true'
   ?'Observer plus explicitly requested private qualification probes; not ordinary owner startup'
   :'Read-only observer, with no private qualification Worlds';
 let closingBrowser=false;
@@ -258,6 +258,7 @@ try {
   });
   url.searchParams.set('web_test','1');
   if(scenario==='performance')url.searchParams.set('web_performance_test','1');
+  if(scenario==='material-corpus')url.searchParams.set('web_material_corpus_test','1');
   if(scenario==='goblin')url.pathname=new URL('goblin.html',url).pathname;
   if(nativeProbeRequested)url.searchParams.set('web_native_test','1');
   if(args.get('--render-quality'))url.searchParams.set('render_quality',args.get('--render-quality'));
@@ -309,6 +310,19 @@ try {
     await snapshot('native-world-envelope-completed');
   }
   if(observeOnly){report.status='diagnostic-only';}
+  else if(scenario==='material-corpus') {
+    phase='isolated-material-corpus';
+    report.core_interaction={omitted:true,reason:'Private native corpus; ordinary Workbench routes remain separate and unchanged'};
+    await page.waitForFunction(()=>window.cybersandMaterialCorpus?.terminal===true,null,{timeout:Math.min(deadline(),1000000),polling:250});
+    report.material_corpus=await page.evaluate(()=>window.cybersandMaterialCorpus);
+    save();
+    check('expanded-material-and-botanical-native-corpus',report.material_corpus.ok,{failures:report.material_corpus.failures});
+    check('material-corpus-no-browser-runtime-exceptions',report.page_errors.length===0,{errors:report.page_errors});
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text));
+    check('material-corpus-no-engine-browser-console-errors',errors.length===0,{errors});
+    await snapshot('material-corpus-retired');
+    report.status='passed';
+  }
   else if(scenario==='launcher-features') {
     report.core_interaction={omitted:true,reason:'Separate launcher gameplay campaign; no ordinary Workbench brush/file roundtrip claim'};
     await runLauncherFeatureScenarios({page,report,output,deadline,
@@ -635,7 +649,7 @@ try {
     instrumentation:window.__cybersandBrowser}));
 } catch(error){
   report.status='failed';report.failure=error.stack||String(error);
-  if(page){try{await snapshot('failure');await capture('failure');}catch(captureError){report.failure_capture=String(captureError);}}
+  if(page){try{if(scenario==='material-corpus')report.material_corpus_progress=await page.evaluate(()=>window.cybersandMaterialCorpusProgress??null);await snapshot('failure');await capture('failure');}catch(captureError){report.failure_capture=String(captureError);}}
 } finally {
   report.elapsed_ms=performance.now()-started;save();
   closingBrowser=true;

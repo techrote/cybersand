@@ -332,6 +332,14 @@ func _run_qualification_probes() -> void:
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_memory_test') === '1'",true)):
 		var memory: Dictionary = await preload("res://scripts/web_memory_probe.gd").run(get_tree())
 		JavaScriptBridge.eval("window.cybersandMemoryProbe=" + JSON.stringify(memory),true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_material_corpus_test') === '1'",true)):
+		var origin := get_tree().current_scene
+		var cancelled := func() -> bool:
+			return not is_instance_valid(origin) or get_tree().current_scene != origin
+		var progress := func(value: Dictionary) -> void:
+			JavaScriptBridge.eval("window.cybersandMaterialCorpusProgress="+JSON.stringify(value),true)
+		var corpus: Dictionary = await preload("res://scripts/web_material_corpus.gd").run(get_tree(),progress,cancelled)
+		JavaScriptBridge.eval("window.cybersandMaterialCorpus="+JSON.stringify(corpus),true)
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_performance_test') === '1'",true)):
 		# An explicit private benchmark starts while the launcher is idle. The
 		# harness must wait for completion before activating Workbench; ordinary
