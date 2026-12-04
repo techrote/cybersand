@@ -20,7 +20,7 @@ Choose **Close panel · continue authoring**. The normal palette, camera and pai
 tools remain available. Paint Sand, Water or Acid around the four Wood blocks.
 Use ordinary Play/Pause or reopen the panel for **Single native interval**. Each
 interval advances the native simulation once; **Mechanical segments** divides
-that interval into 1, 2, 4, 8 or 16 physical segments.
+that interval into any whole-number count from 1 through 16 physical segments.
 
 The panel provides **Inspect first body**, a click-to-inspect mode, **Split
 selected**, **Upward impulse**, **Ignite Wood**, and **Return selected to native**.
@@ -70,6 +70,11 @@ This evaluator does not establish complete vehicle migration, complete fluid
 coupling, native-material reconstruction, closure of the retained CCD failures,
 general owned/legacy performance parity, or botanical maturity contract closure.
 Living tissues remain native and are not admitted as coherent rigid inventory.
+Disconnected foliage covered by a sleeping mechanical body can remain living
+until the body moves away. A sustained native-grown tree experiment retained
+this failure; ordinary upward impulses cleared the covering bodies and allowed
+the remaining tissue to retire. This recovery does not close the original
+botanical maturity or forest contracts.
 Physical Windows owner acceptance is a separate required disposition.
 
 Extract the complete archive into a new folder. No installed Godot, compiler, Rust or Git LFS is required. The included engine uses Compatibility rendering at 1920×1080. Selected backend: addon 0.35.2 / Rapier2D 0.35.1 with the selected deferred-BVH correction.

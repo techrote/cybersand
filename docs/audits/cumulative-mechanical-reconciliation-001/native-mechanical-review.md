@@ -272,7 +272,48 @@ workers 1/2/4/6, all original trace channels and complete ABBA observations. Its
 shorter measured population is explicitly diagnostic. Actual campaign results
 belong to the principal's source-bound receipt.
 
+## Native Acid divergence: retained failure and causal isolation
+
+The principal's actual matched campaign at source `a0d8c70325` failed full
+semantic equality against cumulative source `7794b15d44`: 56 of 64 timing groups
+and 28 of 32 complete trace witnesses match. Every `react_acid` population
+differs, first at tick 10. The selected mechanical donor's original reviewed
+transition explicitly admitted an ordinary Structures-off change: trapped Acid
+retains its next period-2, stream-191 opportunity while a susceptible neighbor
+remains. Shared chemistry formulas were separately unchanged.
+
+To isolate that cause, a diagnostic-only copy of the exact candidate changed
+only the local `is_acid` scheduling predicate to false. All production files,
+original receipts and numerical contracts remained untouched. The diagnostic
+build restored every original trace channel at every one of the first 64 ticks
+for workers 1/2/4/6. It also restored every final physical-state and work-count
+field in all eight cold/warm128 cases. All twelve executions completed with
+natural exit zero. The full source inputs, one-line diff, compiler/object and
+binary identities, production failed report, original and diagnostic traces,
+and process receipts are retained in `acid-pending-wake-diagnostic.json` and its
+independently reopened evidence capsule.
+
+This establishes a specific inherited semantic difference, not a source-merge
+accident or a shared-helper extraction error. The production comparison remains
+FAIL. The diagnostic does not propose suppressing the admitted Acid correction,
+grant a general trace exemption, or establish cumulative native performance
+closure. Its effect on native-only behavior remains an explicit review item.
+
 ## Retained obligations
+
+An isolated actual-native experiment also confirms a remaining source of
+coordination work. Republishing an identical four-cell coherent occupancy mask
+clears and restamps it, invalidating local derived state. After an identical
+64-tick warmup, a retained static mask visits no cells and schedules no cores;
+republication visits 64 cells and schedules 128 cores over 64 ticks, both with
+requested workers 1 and 4. Native biological payload and complete quantity
+ledgers remain equal, but complete physical hashes differ because they include
+activity and epoch state. The original implementation is retained. A fast path
+would need fresh receipts, contact reset and chemistry/derived-state review;
+this is a concrete Cumulative Performance Reconciliation obligation, not an
+unqualified change made during candidate freeze. The experiment is scoped in
+`identical-mask-work-diagnostic.json` and does not purport to explain every
+observation in the separate mature-tree application stress campaign.
 
 No result here closes the inherited CCD failures, general owned/legacy
 throughput gap, original Material Renaissance AMD threshold failure, forest or

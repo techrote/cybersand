@@ -22,7 +22,10 @@ ROOT = runner.ROOT
 PROVENANCE = "godot/addons/cybersand_native/runtime-provenance.json"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
-RAPIER_SHA256 = "8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf"
+# Selected production-repair runtime at ec375537, authenticated again through
+# the committed override manifest and canonical LFS pointer below. Historical
+# readback tools retain their original runtime pins.
+RAPIER_SHA256 = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
 GODOT_VERSION = "4.7.stable.official.5b4e0cb0f"
 GODOT_SHA512 = (
     "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e"

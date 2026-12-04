@@ -206,7 +206,7 @@ jobs:
           python3 tools/ci/materialize_lfs.py \
             --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
             --expected-source "$GITHUB_SHA" --output build/build-timing/lfs-acquisition
-          echo "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+          echo "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
 
       - name: Validate shard planner
         run: |
@@ -490,9 +490,15 @@ jobs:
       # not initialize the MSVC INCLUDE/LIB environment required by cl.exe.
       CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
     steps:
-      - name: Admit preserved long evidence paths
-        shell: pwsh
-        run: git config --global core.longpaths true
+      # This existing preparation step is independent of the checkout. Configure
+      # long paths here before checkout, inside its unchanged 20-minute allowance.
+      # All setup/retention steps still fit the original 70-minute reserve.
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
       - name: Check out exact tested source
         timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -560,12 +566,6 @@ jobs:
           python tools/ci/test_rapier_candidate_identity.py
           python tools/ci/test_rapier_pair.py
           python tools/ci/test_rapier_same_host.py
-
-      - name: Download official Windows Godot archive
-        timeout-minutes: 20
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
 
       - name: Verify retained runtime and execute every applicable Windows case
         timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.windows_execution_minutes) }}

@@ -20,6 +20,20 @@ class RefusingNavigation:
 		requests += 1
 		return ERR_CANT_CREATE
 
+# Navigation-only negative control. Actual query retirement is qualified by
+# test_cumulative_mechanical_callback_exit; no native/solver state is fabricated.
+class RetirementRefusalSession:
+	extends Control
+	var cancelled := false
+	var refused_notifications := 0
+	func cancel_playable_session_recovery() -> void:
+		cancelled = true
+	func retire_workbench_mechanics_before_exit() -> bool:
+		return false
+	func workbench_navigation_refused() -> void:
+		cancelled = false
+		refused_notifications += 1
+
 class PersistentSession:
 	extends Control
 	var requested: Array[String] = []
@@ -132,6 +146,19 @@ func check_refusal_controls() -> void:
 		"persistent owner retains its existing publication-before-navigation authority")
 	await close_current()
 	persistent = null
+	var retained := RetirementRefusalSession.new()
+	root.add_child(retained)
+	current_scene = retained
+	navigation.return_to_launcher()
+	await process_frame
+	check(current_scene == retained and navigation.requests == 2 and not navigation._launcher_change_pending,
+		"pending retirement preserves the current scene without requesting the launcher")
+	check(not retained.cancelled and retained.refused_notifications == 1,
+		"pending retirement allows a new explicit Restore after cancelling the old envelope")
+	check(get_meta("cybersand_feature") == "shared_workbench",
+		"pending retirement preserves the selected ordinary feature")
+	await close_current()
+	retained = null
 	navigation.queue_free()
 	await process_frame
 	navigation = null

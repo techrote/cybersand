@@ -204,6 +204,59 @@ component remains native/deferred. A complete terrain successor exceeding the
 global rectangle budget refuses before installing any of that successor's
 colliders; no fragment is silently deleted or geometry silently simplified.
 
+Removing the final structural cell retires its physical body immediately after
+the geometry acknowledgement, while its empty native `Draining` slot remains
+fenced until the next completed native product/exchange step. A pending fragment
+therefore resumes at that next native boundary rather than acquiring the slot
+during the erase call. This distinction is visible at the 16-body ceiling:
+physical body count can briefly be 15 while all 16 native slots remain retained.
+
+## Mature botanical contact boundary
+
+The additional `test_workbench_mechanical_biology_capacity.gd` grows the original
+256-by-768 BroadOak seed/soil specimen in the actual cumulative native World,
+then lends that same World to the selected Rapier owner. It records the original
+8,192-tick horizon independently. In the pinned-625 Linux observation that
+horizon still scanned 17,272 cells and scheduled 13 jobs; the separately bounded
+hazard preflight reached literal rest after 593 further ticks. Sixteen additional
+literal resting controls precede mechanical admission. This is not closure of
+the original maturity or forest obligations.
+
+The mixed continuation authors 17 SteelPlate components, admits 16, and preserves
+the seventeenth natively. It exercises 2,048 actual native intervals with 8,203
+mechanical segments, deferred fragmentation, exact draining-slot release,
+continuing physical motion, sleep/wake, live Sand/Water edits, native root and
+branch cuts, observed recolonisation and a separate complete trunk blocker.
+Every material is compared with the native/coherent lifetime accounting ledger
+at every completed interval. No living ID is promoted. The 255 authored Steel
+carriers become 237 solely through the three-cell split and explicit fifteen-cell
+body retirement.
+
+The strict mixed crown-retirement assertion currently **fails**: ten unsupported
+native foliage cells remain above the complete trunk blocker while sleeping
+coherent-body raster masks cover their source cells. Their recorded parents are
+Empty and unmasked. An independent World restored from the same pre-mechanical
+mature checkpoint, with the same botanical and Sand/Water edits but no mechanical
+objects, retires the entire crown. The mixed run produces 7,204 depleted native
+Wood cells and retains 1,782 living cells below the blocker, but those positive
+results do not erase the ten retained crown cells. The fixture keeps its zero
+living-crown assertion and nonzero process exit; this is an explicit mixed-domain
+limitation requiring further native/mechanical reconciliation.
+
+Source masks suspend native source processing, and a masked parent can suspend
+support observation even when its stored material has become Empty. The original
+unmasked botanical hazard protocol remains unchanged. No coherent biological
+admission, cell deletion, mask tolerance change or new biological law is inferred
+from this observation. The evidence record keeps independent native masking
+controls, the original strict failures and a separate physical-unmask diagnostic.
+In that separate diagnostic, owner-delivered impulses matching the ordinary
+Pulse strength (18 velocity units per mass unit) lift the admitted bodies; all
+ten retained crown cells subsequently retire during 128 additional native
+intervals. This recovery does not change the initial strict failure, does not
+claim exact save continuation and does not require a native state rewrite.
+The complete original receipts and source/runtime identities are retained in
+`docs/audits/cumulative-mechanical-reconciliation-001/specialist-b-mature-biology-capacity-qualification.json`.
+
 ## Inspector observation cost
 
 `body_summary(id)` returns detached completed scalar identity, mass, COM,

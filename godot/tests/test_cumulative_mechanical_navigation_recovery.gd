@@ -39,6 +39,15 @@ func run() -> void:
 	check(host.simulation_worker.workbench_mechanical_status().replacement_required \
 		and bench.message.contains("Restore start") and not host._playable_recovery_cancelled,
 		"refused exit exposes recoverable authored replacement without reviving old request")
+	controller.open_panel()
+	check(controller._status.text.contains("ENDED") and controller._enable.disabled and controller._workers.disabled
+		and not controller._disable.disabled,"retired owner panel preserves Restore and refuses readmission or worker edits")
+	check(bench.workspace_layout._buttons["Structures / Mechanics…"].text.contains("HELD"),
+		"ordinary toolbar keeps retired ownership visible outside the panel")
+	controller.request_disable()
+	check(controller._replace_confirmation.visible,"retired owner retains its practical confirmed Restore control")
+	controller._replace_confirmation.hide()
+	controller._panel.hide()
 	var state_hash: String = host.simulation_worker._world.get_physical_state_hash()
 	check(not bench.toggle_pause() and not bench.step_once() and not bench.paint(Vector2i(32,32),58),
 		"retired World refuses Play, Step and native edits")

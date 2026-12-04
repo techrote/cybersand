@@ -93,6 +93,10 @@ func _change_to_launcher(expected_scene_id: int) -> void:
 	if scene != null and scene.has_method("retire_workbench_mechanics_before_exit") \
 			and not scene.retire_workbench_mechanics_before_exit():
 		_launcher_change_pending = false
+		# Pending retirement kept this scene alive. The old restart envelope
+		# remains epoch-fenced, but a new explicit Restore must remain usable.
+		if scene.has_method("workbench_navigation_refused"):
+			scene.workbench_navigation_refused()
 		return
 	var had_feature: bool = tree.has_meta("cybersand_feature")
 	var previous_feature: Variant = tree.get_meta("cybersand_feature") if had_feature else null

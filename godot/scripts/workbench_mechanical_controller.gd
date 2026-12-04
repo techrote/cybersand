@@ -373,7 +373,7 @@ func save_start() -> bool:
 	return bench.save_setup()
 
 func request_disable() -> void:
-	if not owns_world(): return
+	if not owns_world() and not host.workbench_mechanical_replacement_required(): return
 	if _replace_confirmation == null: _build_panel()
 	host.paused = true
 	host.update_worker_frame_state()
@@ -408,11 +408,20 @@ func load_scene(id: String) -> bool:
 	return result
 
 func _refresh_controls() -> void:
-	if _panel == null: return
-	_enable.disabled = owns_world() or _enable_pending
-	_disable.disabled = not owns_world()
-	_workers.disabled = owns_world()
-	var state: String = "OFF · ordinary native Workbench" if not owns_world() else ("HELD · " + fault if not fault.is_empty() else "ON · " + ("paused" if host.paused else "playing"))
+	if not is_instance_valid(_panel) or not is_instance_valid(bench): return
+	var replacement_required: bool = host.workbench_mechanical_replacement_required()
+	_enable.disabled = owns_world() or _enable_pending or replacement_required
+	_disable.disabled = not owns_world() and not replacement_required
+	_workers.disabled = owns_world() or replacement_required
+	var held: bool = not fault.is_empty() or _closing
+	var state: String = "OFF · ordinary native Workbench"
+	if owns_world(): state = ("HELD · " + fault if held else "ON · " + ("paused" if host.paused else "playing"))
+	elif replacement_required: state = "ENDED · restore the authored start before continuing"
+	# The entry remains visible when the popup is closed, and must not call a
+	# retired, fenced native World an ordinary running Workbench after refusal.
+	var entry: Button = bench.workspace_layout._buttons.get("Structures / Mechanics…")
+	if entry != null:
+		entry.text = ("Structures HELD / Mechanics…" if held or replacement_required else "Structures ON / Mechanics…") if owns_world() or replacement_required else "Structures / Mechanics…"
 	_status.text = "Structures %s\nNative intervals %d · mechanical segments %d · requested segments/interval %d" % [state,completed_intervals,completed_segments,segment_count]
 	var selected: Dictionary = material.body_summary(selected_id) if material != null and owns_world() and selected_id > 0 else {}
 	_inspector.text = "Select a material body to inspect it."
@@ -455,4 +464,5 @@ func shutdown(defer_viewport_free: bool = false) -> Dictionary:
 	material = null
 	if _overlay != null and is_instance_valid(_overlay): _overlay.clear_material()
 	last_retirement["closed"] = true
+	if is_inside_tree(): _refresh_controls()
 	return last_retirement.duplicate(true)
