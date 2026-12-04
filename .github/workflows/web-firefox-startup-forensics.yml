@@ -1,0 +1,83 @@
+name: Firefox Threaded startup forensic derivatives
+on:
+  push:
+    branches: [research/web-firefox-threaded-startup-forensics-003]
+    paths:
+      - .github/workflows/web-firefox-startup-forensics.yml
+      - tools/web/startup_frontier_candidate.py
+      - tools/web/contender_launch_diagnostics.mjs
+      - tools/web/persistence_adversarial_scenarios.mjs
+      - tools/web/browser_smoke.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  startup:
+    if: github.ref_name == 'research/web-firefox-threaded-startup-forensics-003'
+    runs-on: ${{ matrix.platform.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - {os: windows-2022, browser: firefox}
+          - {os: ubuntu-24.04, browser: chromium}
+        arm: [control, observe, reject]
+    env:
+      CS_STARTUP_ARM: ${{ matrix.arm }}
+      CS_BROWSER: ${{ matrix.platform.browser }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser
+        shell: bash
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if [ "$CS_BROWSER" = firefox ]; then
+            node tools/web/node_modules/playwright/cli.js install firefox
+          else
+            node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47382710261
+          name: cybersand-web-threaded-5f67d6730e51877ecb129b69272855b5e83ebf7a
+          path: downloaded
+      - name: Verify immutable evaluator and prepare separately identified derivative
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python -c "import hashlib,pathlib; p=pathlib.Path('downloaded/CyberSand-Web-threaded.zip'); h=hashlib.sha256(p.read_bytes()).hexdigest(); print(h); assert h=='a0c4664ee1f4d4e927e479982a9958267898951d872ffe63e35626ce8a010860'"
+          python -m zipfile -e downloaded/CyberSand-Web-threaded.zip extracted
+          if [ "$CS_STARTUP_ARM" != control ]; then
+            python tools/web/startup_frontier_candidate.py --source extracted/CyberSand-Web-threaded --destination diagnostic --evidence evidence --arm "$CS_STARTUP_ARM"
+          fi
+          node --test tools/web/test_contender_launch_diagnostics.mjs
+          git rev-parse HEAD > evidence/harness-commit.txt
+          git rev-parse 'HEAD^{tree}' > evidence/harness-tree.txt
+      - name: Run actual original persistence contention assertions
+        shell: bash
+        run: |
+          source_dir=extracted/CyberSand-Web-threaded
+          if [ "$CS_STARTUP_ARM" != control ]; then source_dir=diagnostic; fi
+          args=()
+          if [ "$CS_BROWSER" = firefox ]; then args+=(--headed); fi
+          python tools/web_browser_smoke.py --directory "$source_dir" --browser "$CS_BROWSER" \
+            --scenario persistence-adversarial --skip-native-probe --timeout-seconds 1200 \
+            --output evidence/browser \
+            --observation-note "Pinned predecessor evaluator, forensic arm=$CS_STARTUP_ARM. Separate diagnostic derivative when not control; no production qualification." "${args[@]}"
+      - name: Retain candidate identity, original observations and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: startup-${{ matrix.platform.browser }}-${{ matrix.arm }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error

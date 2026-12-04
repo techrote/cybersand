@@ -37,7 +37,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','contender_launch_diagnostics.mjs','startup_frontier_candidate.py','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -62,6 +62,7 @@ const snapshot = async (label,observedPage=page) => {
         finished:pool.finishedThreads?.size??null,pthreads:Object.keys(pool.pthreads||{}).length};
     }catch{}
     return {state:window.cybersand||null,browser:{
+      startup_frontier:window.__csStartupFrontier??null,
       raf_intervals_ms:window.__cybersandBrowser.raf.slice(),
       workers_created:window.__cybersandBrowser.workers_created,
       workers_active:window.__cybersandBrowser.workers_active,

@@ -88,7 +88,18 @@ export async function runPersistenceAdversarialScenarios({
     launchMonitor.mark('navigation-attempt');
     await contender.goto(contenderUrl.toString(), {waitUntil: 'load', timeout: bound()});
     launchMonitor.mark('navigation-returned');
-    await launcher(contender);
+    if (process.env.CS_STARTUP_ARM === 'reject') {
+      const result = await contender.waitForFunction(() => {
+        if (window.cybersand?.scene?.endsWith('feature_launcher.tscn') &&
+            window.cybersand.process_frames > 4) return 'ready';
+        const notice = document.getElementById('status-notice');
+        if (window.__csStartupFrontier?.events.some(row => row.event === 'startup-refused') &&
+            notice?.textContent.trim() && getComputedStyle(notice).display !== 'none' &&
+            getComputedStyle(notice).visibility !== 'hidden') return 'refused';
+        return false;
+      }, null, {timeout: bound(), polling: 250});
+      if (await result.jsonValue() !== 'ready') throw new Error('Diagnostic startup refusal reached; not a successful launch');
+    } else await launcher(contender);
   } catch (error) {
     await launchMonitor.finish('launcher-failed');
     throw error;
