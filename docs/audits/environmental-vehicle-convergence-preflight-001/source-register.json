@@ -1,0 +1,100 @@
+{
+  "schema": "cybersand.environmental-vehicle-preflight.source-register.v1",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "accepted_main": {
+    "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+  },
+  "mechanical": {
+    "pr": 886,
+    "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+    "tree": "0cb9dc8aa289dc51f4b165befa50271ebd5ad1c8",
+    "qualified_application": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+    "qualified_tree": "8d1922dd773b4b186e9a24353213ab4118bd1f27",
+    "candidate_run": 47229121652,
+    "reported_candidate_status": "pass: 6 jobs; 82 extracted cases",
+    "publication_run": 47233146435,
+    "publication_observed_status": "in_progress",
+    "backend": {
+      "godot": "4.7",
+      "addon": "0.35.2",
+      "rapier2d": "0.35.1",
+      "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "run": 46987534903,
+      "linux_artifact": 15662033718,
+      "windows_artifact": 15663767459
+    },
+    "native": {
+      "source": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+      "run": 47210660408,
+      "linux_artifact": 15775389635,
+      "windows_artifact": 15775314394
+    },
+    "evidence_scope": "PR body and publication run metadata; inherited qualification not rerun"
+  },
+  "vehicles": [
+    {
+      "family": "marine",
+      "pr": 816,
+      "head": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "tree": "f2238787155234593abd238d693785fd3db3665a",
+      "application": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+      "application_tree": "f3c710a1eed86dc94f79612f0054f96cfd6acb7b",
+      "merge_base_with_mechanical": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "commits_ahead_of_merge_base": 18,
+      "mechanical_commits_since_merge_base": 287,
+      "run": 46567484613,
+      "historical_scope": "30 source processes/platform; 28 extracted; no owner acceptance",
+      "native_runtime_identity": "not independently fetched",
+      "controller_blob": "669c4987e7e0e9042122573484fa4b8d8b7c22e0",
+      "known_limit": "full flood/compartment, distributed hydro, anchor and payload remain unmigrated"
+    },
+    {
+      "family": "tracked",
+      "pr": 860,
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "tree": "e849829e8114a8f6990da94e3cca68788516eb09",
+      "application": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+      "application_tree": "e9fed09123dfc41311de6ec38ca45f69a53b9e84",
+      "merge_base_with_mechanical": "7b991938a2b66e3d82e062873eac654eada02282",
+      "commits_ahead_of_merge_base": 141,
+      "mechanical_commits_since_merge_base": 255,
+      "run": 46815591088,
+      "historical_scope": "7 jobs pass; 48 source/extracted processes; no owner acceptance",
+      "native_runtime_identity": "not independently fetched",
+      "bridge_blob": "9655301ef834d33c5ff38021f25ffcb37d7a38ce",
+      "runtime_blob": "471073d0fac3cd10bbd65069e7555b2e221bd0ad",
+      "known_limit": "virtual tracks, not continuous belt; native cargo/soil transaction ordering not migrated"
+    },
+    {
+      "family": "aerial",
+      "pr": 861,
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "tree": "b0cc7f638a6586d1f6d864ebadaba68ed43a2fd0",
+      "application": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "application_tree": "b0cc7f638a6586d1f6d864ebadaba68ed43a2fd0",
+      "merge_base_with_mechanical": "7b991938a2b66e3d82e062873eac654eada02282",
+      "commits_ahead_of_merge_base": 63,
+      "mechanical_commits_since_merge_base": 255,
+      "run": 46811760618,
+      "historical_scope": "29/29 source cases/platform; extracted 1778 sealed files; no owner acceptance",
+      "native_runtime_identity": {
+        "windows_sha256": "6a03b9604494cd8e45c04a24625e7dd6560a10d60aec5c3486f92c39abfd750f",
+        "linux_sha256": "18d5e6e45dbe12af48c6721b10d66be97ad3a5372de91148ac50c8136f3263df"
+      },
+      "rig_blob": "c77409068a80e0cae35447ae898916796c5f529c",
+      "atmosphere_blob": "ab35ccf3295031f25639d74e048d9b414ecd8ee2",
+      "known_limit": "full airframe, fragment, weather and cargo lifecycle not migrated"
+    }
+  ],
+  "new_evidence": {
+    "source_review": "performed",
+    "engine": "NOT-RUN",
+    "local_native": "NOT-RUN",
+    "portable_windows": "NOT-BUILT",
+    "performance": "NOT-MEASURED",
+    "qualification_runner": "opt-in source-bound runner; new case only",
+    "candidate_status": "experimental, not qualified"
+  }
+}
