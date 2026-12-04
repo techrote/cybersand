@@ -9,6 +9,7 @@
 #include <span>
 #include <stdexcept>
 #include <vector>
+#include <utility>
 
 namespace cybersand {
 struct ThermalSeed {
@@ -293,7 +294,7 @@ struct ExperimentalThermalDomain {
     }
 };
 
-// Exclusive actual-World owner: no mutable escape, no arbitrary paint, save,
+// Exclusive actual-World owner: no mutable escape, arbitrary paint, legacy save export,
 // phase/reaction, non-FreeMass liquid, parcel or mechanical admission. Fresh authored
 // chambers only. Native legacy T remains unchanged and is not the E authority.
 class ExperimentalThermalWorld {
@@ -304,8 +305,69 @@ class ExperimentalThermalWorld {
     const ExperimentalThermalDomain& state() const {
         world_.require_healthy();return *world_.experimental_thermal_;
     }
+    ExperimentalThermalWorld(World&& native,std::unique_ptr<ExperimentalThermalDomain> d)
+      :world_(std::move(native)){world_.experimental_thermal_=std::move(d);}
 public:
     using I=ExperimentalThermalDomain::I;
+    // Opaque, same-build, in-memory snapshot. Not a serialized production
+    // save format. Snapshot values own no live material; restoring creates
+    // an independent simulation. Frontier and diagnostic receipts are derived.
+    class Capture {
+        friend class ExperimentalThermalWorld;
+        unsigned version_=0;
+        std::int64_t x_=0,y_=0;
+        int w_=0,h_=0;
+        ThermalSchedule schedule_{};
+        std::vector<std::uint8_t> native_;
+        std::vector<ExperimentalThermalDomain::Record> records_;
+        I initial_=0,sources_=0,sinks_=0;
+        std::uint64_t steps_=0,moves_=0,partial_=0,gross_=0,native_hash_=0;
+    public:
+        Capture()=default;
+        unsigned version() const noexcept{return version_;}
+        std::uint64_t tick() const noexcept{return steps_;}
+        std::size_t native_bytes() const noexcept{return native_.size();}
+    };
+    Capture capture() const {
+        const auto& d=state();
+        d.verify(world_);
+        if(d.steps!=world_.completed_tick_index())
+            throw std::logic_error("capture requires completed thermal frontier");
+        Capture c;c.version_=1;c.x_=d.x0;c.y_=d.y0;c.w_=d.width;c.h_=d.height;
+        c.schedule_={d.tile_size,d.force_dense};
+        c.native_=world_.save_physical_state();c.native_hash_=world_.physical_state_hash();
+        c.records_=d.records;c.initial_=d.initial;c.sources_=d.sources;c.sinks_=d.sinks;
+        c.steps_=d.steps;c.moves_=d.moves;c.partial_=d.partial_transfers;c.gross_=d.gross_quantity;
+        return c;
+    }
+    static std::unique_ptr<ExperimentalThermalWorld> reconstruct(const Capture& c,
+                                                                 std::uint64_t expected_tick) {
+        using D=ExperimentalThermalDomain;
+        if(c.version_!=1 || c.steps_!=expected_tick || c.native_.empty() ||
+           c.initial_<-(I{1}<<58) || c.initial_>(I{1}<<58) ||
+           c.sources_<0 || c.sources_>D::budget || c.sinks_<0 || c.sinks_>D::budget)
+            throw std::invalid_argument("invalid experimental capture or expected frontier");
+        D::checked_size(c.x_,c.y_,c.w_,c.h_,c.records_.size());
+        std::vector<ThermalSeed> seeds;seeds.reserve(c.records_.size());
+        for(const auto& rec:c.records_) {
+            (void)D::capacity(rec);
+            seeds.push_back({rec.witness,0,rec.witness==Material::Water?rec.quantity:std::uint16_t{0}});
+        }
+        auto d=std::make_unique<D>(c.x_,c.y_,c.w_,c.h_,seeds,c.schedule_);
+        d->records=c.records_;d->initial=c.initial_;d->sources=c.sources_;d->sinks=c.sinks_;
+        d->steps=c.steps_;d->moves=c.moves_;d->partial_transfers=c.partial_;d->gross_quantity=c.gross_;
+        auto native=World::restore_physical_state(native_config(),c.native_);
+        if(!native || native->completed_tick_index()!=expected_tick ||
+           native->physical_state_hash()!=c.native_hash_)
+            throw std::invalid_argument("native capture frontier or state mismatch");
+        d->verify(*native);
+        // All tiles start awake; the frontier is recomputed from authority,
+        // not copied from the snapshot. No mutation of a live World.
+        return std::unique_ptr<ExperimentalThermalWorld>(
+            new ExperimentalThermalWorld(std::move(*native),std::move(d)));
+    }
+    std::uint64_t native_physical_hash() const{(void)state();return world_.physical_state_hash();}
+
     static constexpr I scale=ExperimentalThermalDomain::scale;
     static WorldConfig native_config() {
         WorldConfig c;c.chunk_size=32;c.scheduling_core_size=32;c.activity_block_size=16;

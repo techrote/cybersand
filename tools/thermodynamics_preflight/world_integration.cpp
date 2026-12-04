@@ -214,6 +214,46 @@ static void sparse_campaign(){
     try{Lab a(0,0,4,4,s,{7,false});}catch(const std::invalid_argument&){refused=true;}
     check(refused,"invalid tile size refused");
 }
+static void capture_continuation(){
+    constexpr int ox=30,oy=29,w=3,h=5;
+    auto s=chamber(w,h);
+    s[4]={Material::Water,100,64};s[7]={Material::Water,-50,128};
+    s[10]={Material::Water,-50,191};
+    Lab a(ox,oy,w,h,s);
+    (void)a.tick();check(a.heat(31,31,12345),"capture source");
+    const auto cap=a.capture();
+    check(cap.version()==1 && cap.tick()==1 && cap.native_bytes()>0,"versioned actual native capture");
+    bool refused=false;
+    try{(void)Lab::reconstruct(cap,2);}catch(const std::invalid_argument&){refused=true;}
+    check(refused,"wrong expected capture frontier refused");
+    refused=false;
+    try{(void)Lab::reconstruct(Lab::Capture{},0);}catch(const std::invalid_argument&){refused=true;}
+    check(refused,"default invalid capture refused");
+    auto b=Lab::reconstruct(cap,1);
+    auto compare=[&] {
+        for(int j=0;j<h;++j)for(int i=0;i<w;++i){
+            const int x=ox+i,y=oy+j;
+            check(a.material(x,y)==b->material(x,y) && a.quantity(x,y)==b->quantity(x,y) &&
+                  a.energy(x,y)==b->energy(x,y),"exact reconstructed per-owner authority");
+        }
+        check(a.native_physical_hash()==b->native_physical_hash(),"native physical continuation");
+        check(a.initial()==b->initial() && a.sources()==b->sources() && a.sinks()==b->sinks() &&
+              a.moves()==b->moves() && a.partial_transfers()==b->partial_transfers() &&
+              a.gross_quantity()==b->gross_quantity() && a.steps()==b->steps(),"capture ledger and counters");
+        ledger(a);ledger(*b);
+    };
+    compare();
+    check(a.relocate(31,31,31,30) && b->relocate(31,31,31,30),"restored committed relocation");
+    compare();
+    for(int i=0;i<12;++i){
+        check(a.heat(31,32,-12345) && b->heat(31,32,-12345),"continuation sink");
+        (void)a.tick();(void)b->tick();compare();
+    }
+    check(cap.tick()==1 && a.steps()==13,"snapshot remains detached");
+    auto c=Lab::reconstruct(cap,1);
+    check(c->steps()==1 && c->sources()==12345,"independent repeated reconstruction");
+    std::cout<<"capture_continuation,1,"<<a.steps()<<','<<cap.native_bytes()<<','<<a.total()<<",PASS\n";
+}
 static void refusal(){
     auto s=chamber(4,4);s[5]={Material::Water,0};bool refused=false;
     try{Lab a(0,0,4,4,s);}catch(const std::invalid_argument&){refused=true;}
@@ -229,7 +269,7 @@ static void refusal(){
     check(refused,"unsealed chamber refused");
 }
 int main(){
-    try{rod();composite();transport();rest_extreme();gross_freemass();sparse_campaign();refusal();
+    try{rod();composite();transport();rest_extreme();gross_freemass();sparse_campaign();capture_continuation();refusal();
         std::cout<<"world_thermal_assertions,"<<assertions<<",PASS\n";return 0;
     }catch(const std::exception& e){
         std::cerr<<"world_thermal_assertions,"<<assertions<<",FAIL,"<<e.what()<<'\n';return 1;
