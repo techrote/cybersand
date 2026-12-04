@@ -255,6 +255,7 @@ PackedFloat64Array CyberNativeCellWorld::inspect_ballistic_parcels(std::int64_t 
 }
 
 String CyberNativeCellWorld::inject_water_parcel(Vector2 position, Vector2 velocity, std::int64_t quantity) try {
+    if (mechanical_mutation_fenced()) return "native_interval_prepared";
     if (has_failed()) return "world_failed";
     if (!position.is_finite() || !velocity.is_finite() || quantity < 1 || quantity > 255) return "invalid_request";
     const double position_x = static_cast<double>(position.x) * kSprayQ;
@@ -283,6 +284,7 @@ String CyberNativeCellWorld::inject_water_parcel(Vector2 position, Vector2 veloc
 }
 
 void CyberNativeCellWorld::water_spray_before_tick() try {
+    if (mechanical_mutation_fenced()) return;
     if (world_ == nullptr || world_->has_failed() || !world_->ballistic_water_enabled() || !spray_.jet_enabled)
         return;
     const auto maximum = static_cast<std::int64_t>(world_->config().water_experiment_policy.maximum());

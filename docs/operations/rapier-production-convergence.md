@@ -396,7 +396,11 @@ and closes the actual default graphical application. Its inner ZIP SHA-256 is
 These original full receipts authorize the four published desktop runtime
 identities. The [published-checkout gate](../../tools/rapier_production/qualify_published.py)
 additionally executes committed runtimes directly without overlays; its explicit
-five-case scope does not replace the complete application registry. The principal
+original five-case scope does not replace the complete application registry.
+The mechanical consumer successor expands this direct-checkout subset to twelve
+cases, retaining the original five and adding native intervals, native-only
+partial cancellation, consumer workshops, ordinary navigation and native material
+flight. The principal
 PR identifies the final owner download and its separately qualified source. No
 hosted result substitutes for the requested physical Windows evaluation.
 

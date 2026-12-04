@@ -1,0 +1,5324 @@
+{
+  "application_source": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+  "application_tree": "f1729572433a52b48d9c5d3e66ca8508622f42e5",
+  "argv": [
+    "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/scratch/8ca1b4b40038/vehicle-project",
+    "--script",
+    "res://tests/profile_native_glider_turn.gd"
+  ],
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "completed_utc": "2026-12-03T23:16:18.026255+00:00",
+  "cwd": "/workspace/scratch/8ca1b4b40038/vehicle-staging/hosted-review-005",
+  "driver_sha256": "9cb4d615a9c80f3cafc5c97860fd51aa8c0b572ce46ea1fd4c1c5afa2362fa6b",
+  "engine_error_lines": [],
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "host": {
+    "contention": "Shared executor. Principal and specialist C reported no active local engine/compiler/timing campaign. Other host workload is uncontrolled.",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "loadavg_after": [
+      1.94287109375,
+      2.28369140625,
+      2.4912109375
+    ],
+    "loadavg_before": [
+      1.52294921875,
+      2.23291015625,
+      2.4794921875
+    ],
+    "logical_cpus": 9,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "log_bytes": 82724,
+  "log_sha256": "81ecab74695da30d90b7f80eb0c9ad86fe2bb197e2ddeada855c15cc495e3df6",
+  "native_sha256": "55b4387e1f62c46f68a0ef0b27fa9509e9c92ca2cb9e4bdaa1d4c824f43f594d",
+  "native_source": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+  "ok": true,
+  "reports": [
+    {
+      "completed_intervals": 600,
+      "damage": [
+        {
+          "call_usec": 7468,
+          "interval": 60,
+          "ok": true,
+          "removed": 4
+        },
+        {
+          "call_usec": 14865,
+          "interval": 90,
+          "ok": true,
+          "removed": 4
+        },
+        {
+          "call_usec": 19406,
+          "interval": 120,
+          "ok": true,
+          "removed": 3
+        }
+      ],
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "failures": [],
+      "native_workers": 1,
+      "ok": true,
+      "percentile_definition": "nearest rank ceil(p*n); all values microseconds",
+      "physics_server": "RapierPhysicsServer2D",
+      "remaining_wood": 269,
+      "rows": [
+        {
+          "bodies": 1,
+          "call_usec": 17075,
+          "interval": 0,
+          "phase": "intact",
+          "reported_turn_usec": 17013,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14407,
+          "interval": 1,
+          "phase": "intact",
+          "reported_turn_usec": 14311,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14743,
+          "interval": 2,
+          "phase": "intact",
+          "reported_turn_usec": 14584,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13300,
+          "interval": 3,
+          "phase": "intact",
+          "reported_turn_usec": 13214,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15529,
+          "interval": 4,
+          "phase": "intact",
+          "reported_turn_usec": 15443,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14285,
+          "interval": 5,
+          "phase": "intact",
+          "reported_turn_usec": 14171,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14620,
+          "interval": 6,
+          "phase": "intact",
+          "reported_turn_usec": 14532,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 20404,
+          "interval": 7,
+          "phase": "intact",
+          "reported_turn_usec": 20319,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14136,
+          "interval": 8,
+          "phase": "intact",
+          "reported_turn_usec": 14053,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13601,
+          "interval": 9,
+          "phase": "intact",
+          "reported_turn_usec": 13517,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13344,
+          "interval": 10,
+          "phase": "intact",
+          "reported_turn_usec": 13260,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13114,
+          "interval": 11,
+          "phase": "intact",
+          "reported_turn_usec": 13031,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 18081,
+          "interval": 12,
+          "phase": "intact",
+          "reported_turn_usec": 18001,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 17212,
+          "interval": 13,
+          "phase": "intact",
+          "reported_turn_usec": 17130,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13739,
+          "interval": 14,
+          "phase": "intact",
+          "reported_turn_usec": 13656,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 18589,
+          "interval": 15,
+          "phase": "intact",
+          "reported_turn_usec": 18505,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13834,
+          "interval": 16,
+          "phase": "intact",
+          "reported_turn_usec": 13751,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13036,
+          "interval": 17,
+          "phase": "intact",
+          "reported_turn_usec": 12954,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13444,
+          "interval": 18,
+          "phase": "intact",
+          "reported_turn_usec": 13360,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13778,
+          "interval": 19,
+          "phase": "intact",
+          "reported_turn_usec": 13693,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16198,
+          "interval": 20,
+          "phase": "intact",
+          "reported_turn_usec": 16117,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 17262,
+          "interval": 21,
+          "phase": "intact",
+          "reported_turn_usec": 17146,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14649,
+          "interval": 22,
+          "phase": "intact",
+          "reported_turn_usec": 14567,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 17105,
+          "interval": 23,
+          "phase": "intact",
+          "reported_turn_usec": 17023,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 24890,
+          "interval": 24,
+          "phase": "intact",
+          "reported_turn_usec": 24806,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 32441,
+          "interval": 25,
+          "phase": "intact",
+          "reported_turn_usec": 32359,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 27366,
+          "interval": 26,
+          "phase": "intact",
+          "reported_turn_usec": 27284,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 26752,
+          "interval": 27,
+          "phase": "intact",
+          "reported_turn_usec": 26630,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 21400,
+          "interval": 28,
+          "phase": "intact",
+          "reported_turn_usec": 21317,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16114,
+          "interval": 29,
+          "phase": "intact",
+          "reported_turn_usec": 16022,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 18307,
+          "interval": 30,
+          "phase": "intact",
+          "reported_turn_usec": 18221,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 19359,
+          "interval": 31,
+          "phase": "intact",
+          "reported_turn_usec": 19268,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13482,
+          "interval": 32,
+          "phase": "intact",
+          "reported_turn_usec": 13367,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13675,
+          "interval": 33,
+          "phase": "intact",
+          "reported_turn_usec": 13375,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13815,
+          "interval": 34,
+          "phase": "intact",
+          "reported_turn_usec": 13730,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15359,
+          "interval": 35,
+          "phase": "intact",
+          "reported_turn_usec": 15276,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16337,
+          "interval": 36,
+          "phase": "intact",
+          "reported_turn_usec": 16254,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14958,
+          "interval": 37,
+          "phase": "intact",
+          "reported_turn_usec": 14777,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13636,
+          "interval": 38,
+          "phase": "intact",
+          "reported_turn_usec": 13553,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14582,
+          "interval": 39,
+          "phase": "intact",
+          "reported_turn_usec": 14496,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13046,
+          "interval": 40,
+          "phase": "intact",
+          "reported_turn_usec": 12964,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13111,
+          "interval": 41,
+          "phase": "intact",
+          "reported_turn_usec": 13029,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13307,
+          "interval": 42,
+          "phase": "intact",
+          "reported_turn_usec": 13223,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14089,
+          "interval": 43,
+          "phase": "intact",
+          "reported_turn_usec": 13984,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16804,
+          "interval": 44,
+          "phase": "intact",
+          "reported_turn_usec": 16719,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14690,
+          "interval": 45,
+          "phase": "intact",
+          "reported_turn_usec": 14603,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 24253,
+          "interval": 46,
+          "phase": "intact",
+          "reported_turn_usec": 24162,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16403,
+          "interval": 47,
+          "phase": "intact",
+          "reported_turn_usec": 16319,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16489,
+          "interval": 48,
+          "phase": "intact",
+          "reported_turn_usec": 16401,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13815,
+          "interval": 49,
+          "phase": "intact",
+          "reported_turn_usec": 13731,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13945,
+          "interval": 50,
+          "phase": "intact",
+          "reported_turn_usec": 13862,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14441,
+          "interval": 51,
+          "phase": "intact",
+          "reported_turn_usec": 14360,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 18079,
+          "interval": 52,
+          "phase": "intact",
+          "reported_turn_usec": 17957,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15906,
+          "interval": 53,
+          "phase": "intact",
+          "reported_turn_usec": 15452,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15897,
+          "interval": 54,
+          "phase": "intact",
+          "reported_turn_usec": 15812,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15765,
+          "interval": 55,
+          "phase": "intact",
+          "reported_turn_usec": 15679,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 18722,
+          "interval": 56,
+          "phase": "intact",
+          "reported_turn_usec": 18638,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16201,
+          "interval": 57,
+          "phase": "intact",
+          "reported_turn_usec": 16118,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13214,
+          "interval": 58,
+          "phase": "intact",
+          "reported_turn_usec": 13132,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13516,
+          "interval": 59,
+          "phase": "intact",
+          "reported_turn_usec": 13434,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14757,
+          "interval": 60,
+          "phase": "eroded",
+          "reported_turn_usec": 14587,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14139,
+          "interval": 61,
+          "phase": "eroded",
+          "reported_turn_usec": 14054,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 32552,
+          "interval": 62,
+          "phase": "eroded",
+          "reported_turn_usec": 32466,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 48852,
+          "interval": 63,
+          "phase": "eroded",
+          "reported_turn_usec": 48703,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 94555,
+          "interval": 64,
+          "phase": "eroded",
+          "reported_turn_usec": 94466,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 46359,
+          "interval": 65,
+          "phase": "eroded",
+          "reported_turn_usec": 46225,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 29696,
+          "interval": 66,
+          "phase": "eroded",
+          "reported_turn_usec": 29612,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 29661,
+          "interval": 67,
+          "phase": "eroded",
+          "reported_turn_usec": 29547,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 23013,
+          "interval": 68,
+          "phase": "eroded",
+          "reported_turn_usec": 22926,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 28050,
+          "interval": 69,
+          "phase": "eroded",
+          "reported_turn_usec": 27937,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 39002,
+          "interval": 70,
+          "phase": "eroded",
+          "reported_turn_usec": 38916,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 41551,
+          "interval": 71,
+          "phase": "eroded",
+          "reported_turn_usec": 41424,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 47624,
+          "interval": 72,
+          "phase": "eroded",
+          "reported_turn_usec": 47538,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 67284,
+          "interval": 73,
+          "phase": "eroded",
+          "reported_turn_usec": 67196,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 157860,
+          "interval": 74,
+          "phase": "eroded",
+          "reported_turn_usec": 157673,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 102671,
+          "interval": 75,
+          "phase": "eroded",
+          "reported_turn_usec": 102560,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 96475,
+          "interval": 76,
+          "phase": "eroded",
+          "reported_turn_usec": 96325,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 163793,
+          "interval": 77,
+          "phase": "eroded",
+          "reported_turn_usec": 163430,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 71768,
+          "interval": 78,
+          "phase": "eroded",
+          "reported_turn_usec": 71625,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 47456,
+          "interval": 79,
+          "phase": "eroded",
+          "reported_turn_usec": 47366,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 35411,
+          "interval": 80,
+          "phase": "eroded",
+          "reported_turn_usec": 35320,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 17930,
+          "interval": 81,
+          "phase": "eroded",
+          "reported_turn_usec": 17799,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 18002,
+          "interval": 82,
+          "phase": "eroded",
+          "reported_turn_usec": 17913,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15959,
+          "interval": 83,
+          "phase": "eroded",
+          "reported_turn_usec": 15871,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13393,
+          "interval": 84,
+          "phase": "eroded",
+          "reported_turn_usec": 13308,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16150,
+          "interval": 85,
+          "phase": "eroded",
+          "reported_turn_usec": 16066,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14788,
+          "interval": 86,
+          "phase": "eroded",
+          "reported_turn_usec": 14704,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13971,
+          "interval": 87,
+          "phase": "eroded",
+          "reported_turn_usec": 13887,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14684,
+          "interval": 88,
+          "phase": "eroded",
+          "reported_turn_usec": 14602,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15920,
+          "interval": 89,
+          "phase": "eroded",
+          "reported_turn_usec": 15831,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16571,
+          "interval": 90,
+          "phase": "eroded",
+          "reported_turn_usec": 16493,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13199,
+          "interval": 91,
+          "phase": "eroded",
+          "reported_turn_usec": 13115,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 19076,
+          "interval": 92,
+          "phase": "eroded",
+          "reported_turn_usec": 18985,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 18362,
+          "interval": 93,
+          "phase": "eroded",
+          "reported_turn_usec": 18275,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 30316,
+          "interval": 94,
+          "phase": "eroded",
+          "reported_turn_usec": 30230,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 44484,
+          "interval": 95,
+          "phase": "eroded",
+          "reported_turn_usec": 44400,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 119522,
+          "interval": 96,
+          "phase": "eroded",
+          "reported_turn_usec": 119423,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 17843,
+          "interval": 97,
+          "phase": "eroded",
+          "reported_turn_usec": 17756,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 27422,
+          "interval": 98,
+          "phase": "eroded",
+          "reported_turn_usec": 25769,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 21860,
+          "interval": 99,
+          "phase": "eroded",
+          "reported_turn_usec": 21773,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 21777,
+          "interval": 100,
+          "phase": "eroded",
+          "reported_turn_usec": 21691,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 22398,
+          "interval": 101,
+          "phase": "eroded",
+          "reported_turn_usec": 22315,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13745,
+          "interval": 102,
+          "phase": "eroded",
+          "reported_turn_usec": 13598,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 12735,
+          "interval": 103,
+          "phase": "eroded",
+          "reported_turn_usec": 12650,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14593,
+          "interval": 104,
+          "phase": "eroded",
+          "reported_turn_usec": 14508,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14685,
+          "interval": 105,
+          "phase": "eroded",
+          "reported_turn_usec": 14600,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13462,
+          "interval": 106,
+          "phase": "eroded",
+          "reported_turn_usec": 13345,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 19104,
+          "interval": 107,
+          "phase": "eroded",
+          "reported_turn_usec": 19014,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 24611,
+          "interval": 108,
+          "phase": "eroded",
+          "reported_turn_usec": 24527,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 35425,
+          "interval": 109,
+          "phase": "eroded",
+          "reported_turn_usec": 35197,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 13907,
+          "interval": 110,
+          "phase": "eroded",
+          "reported_turn_usec": 13722,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 14613,
+          "interval": 111,
+          "phase": "eroded",
+          "reported_turn_usec": 14527,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 15126,
+          "interval": 112,
+          "phase": "eroded",
+          "reported_turn_usec": 15042,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 12848,
+          "interval": 113,
+          "phase": "eroded",
+          "reported_turn_usec": 12758,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 16469,
+          "interval": 114,
+          "phase": "eroded",
+          "reported_turn_usec": 16381,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 48237,
+          "interval": 115,
+          "phase": "eroded",
+          "reported_turn_usec": 48153,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 48058,
+          "interval": 116,
+          "phase": "eroded",
+          "reported_turn_usec": 47937,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 34291,
+          "interval": 117,
+          "phase": "eroded",
+          "reported_turn_usec": 34205,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 35822,
+          "interval": 118,
+          "phase": "eroded",
+          "reported_turn_usec": 35737,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 1,
+          "call_usec": 27503,
+          "interval": 119,
+          "phase": "eroded",
+          "reported_turn_usec": 27418,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 32914,
+          "interval": 120,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 32770,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 44285,
+          "interval": 121,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 44162,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 55681,
+          "interval": 122,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 55555,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 52543,
+          "interval": 123,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 52378,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 78606,
+          "interval": 124,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 78472,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 86292,
+          "interval": 125,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 86165,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 43372,
+          "interval": 126,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 43225,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 70225,
+          "interval": 127,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 70097,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 53185,
+          "interval": 128,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 53061,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 67292,
+          "interval": 129,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 67110,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 37783,
+          "interval": 130,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 37651,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 30584,
+          "interval": 131,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 30455,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 33232,
+          "interval": 132,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 33086,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 29585,
+          "interval": 133,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 29301,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 31128,
+          "interval": 134,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 30998,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 46712,
+          "interval": 135,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 46549,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 54894,
+          "interval": 136,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 54754,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 33273,
+          "interval": 137,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 33117,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 26046,
+          "interval": 138,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 25918,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18123,
+          "interval": 139,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17998,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24117,
+          "interval": 140,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23962,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19349,
+          "interval": 141,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19223,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17295,
+          "interval": 142,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17172,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19535,
+          "interval": 143,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19322,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17603,
+          "interval": 144,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17478,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17189,
+          "interval": 145,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17065,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20950,
+          "interval": 146,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20821,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16416,
+          "interval": 147,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16294,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25367,
+          "interval": 148,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 25238,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22421,
+          "interval": 149,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22294,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24517,
+          "interval": 150,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 24391,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21591,
+          "interval": 151,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21467,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18700,
+          "interval": 152,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18511,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23202,
+          "interval": 153,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23067,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19401,
+          "interval": 154,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19277,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18987,
+          "interval": 155,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18745,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19145,
+          "interval": 156,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18930,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17684,
+          "interval": 157,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17528,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18810,
+          "interval": 158,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18682,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17994,
+          "interval": 159,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17871,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17643,
+          "interval": 160,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17515,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17500,
+          "interval": 161,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17379,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17321,
+          "interval": 162,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17193,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17111,
+          "interval": 163,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16987,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22044,
+          "interval": 164,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21850,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18239,
+          "interval": 165,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18110,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22618,
+          "interval": 166,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22484,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17339,
+          "interval": 167,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17216,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16750,
+          "interval": 168,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16626,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16859,
+          "interval": 169,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16735,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 26961,
+          "interval": 170,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 26839,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 43247,
+          "interval": 171,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 43123,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 57748,
+          "interval": 172,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 57624,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 58185,
+          "interval": 173,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 58053,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 70184,
+          "interval": 174,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 70054,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 64215,
+          "interval": 175,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 64057,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 58254,
+          "interval": 176,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 58129,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 97740,
+          "interval": 177,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 97609,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 99669,
+          "interval": 178,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 99478,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 116538,
+          "interval": 179,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 116359,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 33653,
+          "interval": 180,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 33325,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 32912,
+          "interval": 181,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 32787,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 44913,
+          "interval": 182,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 44780,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 53601,
+          "interval": 183,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 53463,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 56498,
+          "interval": 184,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 56371,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 58460,
+          "interval": 185,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 58328,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 50498,
+          "interval": 186,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 50366,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 54112,
+          "interval": 187,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 53960,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 67868,
+          "interval": 188,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 66732,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 60581,
+          "interval": 189,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 60435,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 56115,
+          "interval": 190,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 55961,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 51347,
+          "interval": 191,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 50095,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 59470,
+          "interval": 192,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 59319,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 56988,
+          "interval": 193,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 56852,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 58774,
+          "interval": 194,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 58644,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 27753,
+          "interval": 195,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 27596,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22632,
+          "interval": 196,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22507,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22298,
+          "interval": 197,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22170,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19260,
+          "interval": 198,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19134,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17770,
+          "interval": 199,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17638,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 32174,
+          "interval": 200,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 32046,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 38178,
+          "interval": 201,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 37936,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20356,
+          "interval": 202,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20222,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23670,
+          "interval": 203,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23541,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17664,
+          "interval": 204,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17513,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17667,
+          "interval": 205,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17540,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24884,
+          "interval": 206,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 24605,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23171,
+          "interval": 207,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22980,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19493,
+          "interval": 208,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19365,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 29870,
+          "interval": 209,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 29734,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 32058,
+          "interval": 210,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 31917,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 75227,
+          "interval": 211,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 66417,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 39503,
+          "interval": 212,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 39328,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 54480,
+          "interval": 213,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 54345,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18631,
+          "interval": 214,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18496,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 31753,
+          "interval": 215,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 31624,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 51307,
+          "interval": 216,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 51179,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22933,
+          "interval": 217,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22807,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 74460,
+          "interval": 218,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 74322,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23898,
+          "interval": 219,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23726,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 82891,
+          "interval": 220,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 82729,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23723,
+          "interval": 221,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23589,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 47912,
+          "interval": 222,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 47721,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 57609,
+          "interval": 223,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 57409,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 28913,
+          "interval": 224,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 28432,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18665,
+          "interval": 225,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18536,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21426,
+          "interval": 226,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21297,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18095,
+          "interval": 227,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17957,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17613,
+          "interval": 228,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17422,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21263,
+          "interval": 229,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21129,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18744,
+          "interval": 230,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18619,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25662,
+          "interval": 231,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 25464,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 36476,
+          "interval": 232,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 36199,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24225,
+          "interval": 233,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 24092,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19139,
+          "interval": 234,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18954,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19520,
+          "interval": 235,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19392,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19767,
+          "interval": 236,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19641,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19979,
+          "interval": 237,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19775,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 38071,
+          "interval": 238,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 37938,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18327,
+          "interval": 239,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18199,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17428,
+          "interval": 240,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17264,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21482,
+          "interval": 241,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21308,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 31158,
+          "interval": 242,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 30895,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24179,
+          "interval": 243,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23970,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25312,
+          "interval": 244,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 25163,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 36086,
+          "interval": 245,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 35945,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 45997,
+          "interval": 246,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 45863,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19622,
+          "interval": 247,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19489,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 28653,
+          "interval": 248,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 28527,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25119,
+          "interval": 249,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 24925,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23503,
+          "interval": 250,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23207,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22794,
+          "interval": 251,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22632,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19337,
+          "interval": 252,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19210,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23440,
+          "interval": 253,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 23129,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 26069,
+          "interval": 254,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 25925,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21734,
+          "interval": 255,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21368,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19564,
+          "interval": 256,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19435,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20978,
+          "interval": 257,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20850,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19080,
+          "interval": 258,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18952,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 30408,
+          "interval": 259,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 30278,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 39558,
+          "interval": 260,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 39429,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 63887,
+          "interval": 261,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 63689,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 39497,
+          "interval": 262,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 39361,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 80272,
+          "interval": 263,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 80134,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 40716,
+          "interval": 264,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 40589,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17409,
+          "interval": 265,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17281,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22691,
+          "interval": 266,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22389,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17886,
+          "interval": 267,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17760,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16913,
+          "interval": 268,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16784,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 29148,
+          "interval": 269,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 29022,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18536,
+          "interval": 270,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18338,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18617,
+          "interval": 271,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18490,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18228,
+          "interval": 272,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18087,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17578,
+          "interval": 273,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17438,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22096,
+          "interval": 274,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21819,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17620,
+          "interval": 275,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17491,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22298,
+          "interval": 276,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22169,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20435,
+          "interval": 277,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20302,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16062,
+          "interval": 278,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 15936,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17131,
+          "interval": 279,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17010,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16994,
+          "interval": 280,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16864,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18352,
+          "interval": 281,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18177,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21801,
+          "interval": 282,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21671,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19708,
+          "interval": 283,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19576,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18332,
+          "interval": 284,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18206,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17356,
+          "interval": 285,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17078,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17929,
+          "interval": 286,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17800,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20218,
+          "interval": 287,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20087,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22101,
+          "interval": 288,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21968,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22000,
+          "interval": 289,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21867,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18129,
+          "interval": 290,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17999,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17072,
+          "interval": 291,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16931,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19551,
+          "interval": 292,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19423,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20338,
+          "interval": 293,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20144,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17303,
+          "interval": 294,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17177,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21376,
+          "interval": 295,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21253,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18044,
+          "interval": 296,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17909,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18894,
+          "interval": 297,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18693,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17533,
+          "interval": 298,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17405,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19033,
+          "interval": 299,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18903,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20702,
+          "interval": 300,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20551,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17821,
+          "interval": 301,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17689,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18474,
+          "interval": 302,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18346,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18874,
+          "interval": 303,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18744,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19594,
+          "interval": 304,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19463,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18817,
+          "interval": 305,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18650,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20909,
+          "interval": 306,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20757,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18908,
+          "interval": 307,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18778,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24535,
+          "interval": 308,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 24396,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22263,
+          "interval": 309,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22134,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19620,
+          "interval": 310,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19489,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20361,
+          "interval": 311,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20235,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24144,
+          "interval": 312,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 24016,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16814,
+          "interval": 313,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16688,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19081,
+          "interval": 314,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18722,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19258,
+          "interval": 315,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19101,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17259,
+          "interval": 316,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17128,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18356,
+          "interval": 317,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18214,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17082,
+          "interval": 318,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16952,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17240,
+          "interval": 319,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17073,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20589,
+          "interval": 320,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20458,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 58341,
+          "interval": 321,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 58198,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18064,
+          "interval": 322,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17902,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19657,
+          "interval": 323,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19442,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22891,
+          "interval": 324,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22763,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18563,
+          "interval": 325,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18355,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19258,
+          "interval": 326,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19097,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18153,
+          "interval": 327,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18025,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18253,
+          "interval": 328,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18120,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19300,
+          "interval": 329,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19173,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16324,
+          "interval": 330,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16158,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17308,
+          "interval": 331,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17176,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22315,
+          "interval": 332,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22183,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18195,
+          "interval": 333,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18068,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21725,
+          "interval": 334,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21466,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17774,
+          "interval": 335,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17649,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17756,
+          "interval": 336,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17625,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17927,
+          "interval": 337,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17800,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18219,
+          "interval": 338,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18085,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20745,
+          "interval": 339,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20579,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20724,
+          "interval": 340,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20595,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16922,
+          "interval": 341,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 16789,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18953,
+          "interval": 342,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18820,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19195,
+          "interval": 343,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19066,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17740,
+          "interval": 344,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17591,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23037,
+          "interval": 345,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22904,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18578,
+          "interval": 346,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18453,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19589,
+          "interval": 347,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19454,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18154,
+          "interval": 348,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18026,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17170,
+          "interval": 349,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 17040,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20256,
+          "interval": 350,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20125,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19652,
+          "interval": 351,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19522,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20876,
+          "interval": 352,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 20748,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22907,
+          "interval": 353,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 22774,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18526,
+          "interval": 354,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18298,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21174,
+          "interval": 355,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 21002,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19633,
+          "interval": 356,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19504,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18303,
+          "interval": 357,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18145,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25227,
+          "interval": 358,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 25098,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18864,
+          "interval": 359,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 18730,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19447,
+          "interval": 360,
+          "phase": "fragments_airborne",
+          "reported_turn_usec": 19311,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19327,
+          "interval": 361,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19202,
+          "terrain_response_observations": 2
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20736,
+          "interval": 362,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20609,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19048,
+          "interval": 363,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18922,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17177,
+          "interval": 364,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17053,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17570,
+          "interval": 365,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17443,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20307,
+          "interval": 366,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20178,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19156,
+          "interval": 367,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19022,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19610,
+          "interval": 368,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19439,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19214,
+          "interval": 369,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19083,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20431,
+          "interval": 370,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20303,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20427,
+          "interval": 371,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20157,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21083,
+          "interval": 372,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20957,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18870,
+          "interval": 373,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18611,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18722,
+          "interval": 374,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18595,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18605,
+          "interval": 375,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18480,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18940,
+          "interval": 376,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18816,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19875,
+          "interval": 377,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19664,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20570,
+          "interval": 378,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20438,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17588,
+          "interval": 379,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17461,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19654,
+          "interval": 380,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19523,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16768,
+          "interval": 381,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16638,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19496,
+          "interval": 382,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19281,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19734,
+          "interval": 383,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19596,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 30641,
+          "interval": 384,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 30512,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18307,
+          "interval": 385,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18178,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17233,
+          "interval": 386,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17104,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20668,
+          "interval": 387,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20538,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19327,
+          "interval": 388,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19198,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19212,
+          "interval": 389,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19050,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19817,
+          "interval": 390,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19688,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17398,
+          "interval": 391,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17268,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18375,
+          "interval": 392,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18242,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20044,
+          "interval": 393,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19914,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19049,
+          "interval": 394,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18913,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18142,
+          "interval": 395,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18014,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20002,
+          "interval": 396,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19867,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19443,
+          "interval": 397,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19209,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21731,
+          "interval": 398,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21560,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17525,
+          "interval": 399,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17398,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16900,
+          "interval": 400,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16717,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17778,
+          "interval": 401,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17649,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18178,
+          "interval": 402,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18013,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21017,
+          "interval": 403,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20883,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20105,
+          "interval": 404,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19839,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19614,
+          "interval": 405,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19483,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22812,
+          "interval": 406,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 22642,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18232,
+          "interval": 407,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18102,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20973,
+          "interval": 408,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20828,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 26063,
+          "interval": 409,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 25927,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19343,
+          "interval": 410,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19199,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19088,
+          "interval": 411,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18956,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16790,
+          "interval": 412,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16623,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21457,
+          "interval": 413,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21296,
+          "terrain_response_observations": 2
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21930,
+          "interval": 414,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21794,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20771,
+          "interval": 415,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20637,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18894,
+          "interval": 416,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18767,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18260,
+          "interval": 417,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18125,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18501,
+          "interval": 418,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18277,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21413,
+          "interval": 419,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21281,
+          "terrain_response_observations": 2
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17426,
+          "interval": 420,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17283,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20663,
+          "interval": 421,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20534,
+          "terrain_response_observations": 1
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20179,
+          "interval": 422,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20017,
+          "terrain_response_observations": 1
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23307,
+          "interval": 423,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 22759,
+          "terrain_response_observations": 4
+        },
+        {
+          "bodies": 2,
+          "call_usec": 35198,
+          "interval": 424,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 35061,
+          "terrain_response_observations": 1
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19727,
+          "interval": 425,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19598,
+          "terrain_response_observations": 0
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16688,
+          "interval": 426,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16529,
+          "terrain_response_observations": 2
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17193,
+          "interval": 427,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16986,
+          "terrain_response_observations": 5
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18146,
+          "interval": 428,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17915,
+          "terrain_response_observations": 6
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20958,
+          "interval": 429,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20824,
+          "terrain_response_observations": 6
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18123,
+          "interval": 430,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17993,
+          "terrain_response_observations": 6
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19131,
+          "interval": 431,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18984,
+          "terrain_response_observations": 5
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21077,
+          "interval": 432,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20948,
+          "terrain_response_observations": 4
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19367,
+          "interval": 433,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19200,
+          "terrain_response_observations": 4
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22351,
+          "interval": 434,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 22216,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20006,
+          "interval": 435,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19878,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16782,
+          "interval": 436,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16569,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17773,
+          "interval": 437,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17614,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17605,
+          "interval": 438,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17473,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20609,
+          "interval": 439,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20475,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20636,
+          "interval": 440,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20504,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17429,
+          "interval": 441,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17298,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17710,
+          "interval": 442,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17551,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16542,
+          "interval": 443,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16377,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18775,
+          "interval": 444,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18641,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18974,
+          "interval": 445,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18736,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21025,
+          "interval": 446,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20891,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19771,
+          "interval": 447,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19641,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17755,
+          "interval": 448,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17617,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18264,
+          "interval": 449,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17983,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17067,
+          "interval": 450,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16934,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20006,
+          "interval": 451,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19874,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17019,
+          "interval": 452,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16889,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16210,
+          "interval": 453,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16082,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17803,
+          "interval": 454,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17670,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17594,
+          "interval": 455,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17461,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18464,
+          "interval": 456,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18329,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22027,
+          "interval": 457,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21900,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18032,
+          "interval": 458,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17904,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16453,
+          "interval": 459,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16328,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22219,
+          "interval": 460,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21153,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20490,
+          "interval": 461,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20359,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 34276,
+          "interval": 462,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 34142,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19870,
+          "interval": 463,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19735,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20103,
+          "interval": 464,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19973,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 37769,
+          "interval": 465,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 37631,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25522,
+          "interval": 466,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 25394,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 92483,
+          "interval": 467,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 91968,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22477,
+          "interval": 468,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 22342,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20845,
+          "interval": 469,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20670,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20694,
+          "interval": 470,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20568,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20056,
+          "interval": 471,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19928,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21784,
+          "interval": 472,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21654,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19698,
+          "interval": 473,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19571,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17306,
+          "interval": 474,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17178,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17323,
+          "interval": 475,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17169,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16705,
+          "interval": 476,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16575,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20150,
+          "interval": 477,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20026,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18778,
+          "interval": 478,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18613,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17729,
+          "interval": 479,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17478,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18867,
+          "interval": 480,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18733,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18939,
+          "interval": 481,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18810,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19417,
+          "interval": 482,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19289,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21800,
+          "interval": 483,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21673,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16839,
+          "interval": 484,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16712,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18366,
+          "interval": 485,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18237,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18716,
+          "interval": 486,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18588,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19137,
+          "interval": 487,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19004,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18861,
+          "interval": 488,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18734,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17800,
+          "interval": 489,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17672,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17133,
+          "interval": 490,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17001,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17028,
+          "interval": 491,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16902,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17346,
+          "interval": 492,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17163,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20879,
+          "interval": 493,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20749,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22971,
+          "interval": 494,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 22840,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18766,
+          "interval": 495,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18633,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19382,
+          "interval": 496,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19251,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18671,
+          "interval": 497,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18543,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19402,
+          "interval": 498,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19269,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17982,
+          "interval": 499,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17858,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18911,
+          "interval": 500,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18779,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17098,
+          "interval": 501,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16964,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17599,
+          "interval": 502,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17466,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18061,
+          "interval": 503,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17892,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21176,
+          "interval": 504,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21044,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21122,
+          "interval": 505,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20991,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19536,
+          "interval": 506,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19258,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23439,
+          "interval": 507,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 23313,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17623,
+          "interval": 508,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17494,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20016,
+          "interval": 509,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19889,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 28081,
+          "interval": 510,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 27950,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17818,
+          "interval": 511,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17689,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18405,
+          "interval": 512,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18277,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18327,
+          "interval": 513,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18197,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16637,
+          "interval": 514,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16503,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 31470,
+          "interval": 515,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 31228,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20255,
+          "interval": 516,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20090,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17177,
+          "interval": 517,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16956,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 16442,
+          "interval": 518,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 16314,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20386,
+          "interval": 519,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20227,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21250,
+          "interval": 520,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21125,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21861,
+          "interval": 521,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21673,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20898,
+          "interval": 522,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20695,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20190,
+          "interval": 523,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20055,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20060,
+          "interval": 524,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19628,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 48706,
+          "interval": 525,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 48469,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20009,
+          "interval": 526,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19815,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18935,
+          "interval": 527,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18734,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18803,
+          "interval": 528,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18597,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20417,
+          "interval": 529,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20287,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24933,
+          "interval": 530,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 24798,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20563,
+          "interval": 531,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20430,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21472,
+          "interval": 532,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21339,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22073,
+          "interval": 533,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21935,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24886,
+          "interval": 534,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 24743,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25813,
+          "interval": 535,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 25683,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19430,
+          "interval": 536,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19302,
+          "terrain_response_observations": 4
+        },
+        {
+          "bodies": 2,
+          "call_usec": 24674,
+          "interval": 537,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 24529,
+          "terrain_response_observations": 7
+        },
+        {
+          "bodies": 2,
+          "call_usec": 28131,
+          "interval": 538,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 28001,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21411,
+          "interval": 539,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21167,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20443,
+          "interval": 540,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20315,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19579,
+          "interval": 541,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19330,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21902,
+          "interval": 542,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21711,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19933,
+          "interval": 543,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19764,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20695,
+          "interval": 544,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20563,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21860,
+          "interval": 545,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21729,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 18915,
+          "interval": 546,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 18728,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22050,
+          "interval": 547,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21921,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 33118,
+          "interval": 548,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 32989,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 23357,
+          "interval": 549,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 23189,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20239,
+          "interval": 550,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20108,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21865,
+          "interval": 551,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21579,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 39676,
+          "interval": 552,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 39468,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 26593,
+          "interval": 553,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 26456,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 21785,
+          "interval": 554,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 21654,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20013,
+          "interval": 555,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19881,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20391,
+          "interval": 556,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20261,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19669,
+          "interval": 557,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19536,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17743,
+          "interval": 558,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17577,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17471,
+          "interval": 559,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17301,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20609,
+          "interval": 560,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20472,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 26185,
+          "interval": 561,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 25974,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 42206,
+          "interval": 562,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 42066,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 39954,
+          "interval": 563,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 39821,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 30416,
+          "interval": 564,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 30209,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 43397,
+          "interval": 565,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 43264,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 59735,
+          "interval": 566,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 59546,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 35918,
+          "interval": 567,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 33833,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 95425,
+          "interval": 568,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 95271,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 52984,
+          "interval": 569,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 52375,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 60500,
+          "interval": 570,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 59640,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 63787,
+          "interval": 571,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 63133,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 59512,
+          "interval": 572,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 59371,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 45841,
+          "interval": 573,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 45136,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 49964,
+          "interval": 574,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 49832,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 51295,
+          "interval": 575,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 50579,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 43884,
+          "interval": 576,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 43389,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 56795,
+          "interval": 577,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 56653,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 119932,
+          "interval": 578,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 117699,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 46006,
+          "interval": 579,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 45862,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 62703,
+          "interval": 580,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 60391,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 38116,
+          "interval": 581,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 37980,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 39852,
+          "interval": 582,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 39717,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 36719,
+          "interval": 583,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 36551,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 31288,
+          "interval": 584,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 31157,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 70592,
+          "interval": 585,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 67439,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 47268,
+          "interval": 586,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 44945,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 53215,
+          "interval": 587,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 53076,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 56409,
+          "interval": 588,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 56273,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 50615,
+          "interval": 589,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 50432,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 43324,
+          "interval": 590,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 43191,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 42798,
+          "interval": 591,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 42657,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20012,
+          "interval": 592,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19876,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 22223,
+          "interval": 593,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 22095,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 17497,
+          "interval": 594,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 17367,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20836,
+          "interval": 595,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20707,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 19955,
+          "interval": 596,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 19822,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 25123,
+          "interval": 597,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 24991,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20747,
+          "interval": 598,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20553,
+          "terrain_response_observations": 8
+        },
+        {
+          "bodies": 2,
+          "call_usec": 20386,
+          "interval": 599,
+          "phase": "landing_and_settling",
+          "reported_turn_usec": 20247,
+          "terrain_response_observations": 8
+        }
+      ],
+      "scope": "one unchanged public glider sequence, shared-host headless process; per-turn consumer cost only, no graphical FPS, legacy equivalence or cross-machine throughput claim",
+      "segments_per_interval": 4,
+      "summaries": [
+        {
+          "phase": "all",
+          "public_turn_call_usec": {
+            "count": 600,
+            "p50": 19955,
+            "p95": 60500,
+            "p99": 99669,
+            "sum": 16072914,
+            "worst": 163793
+          },
+          "reported_turn_usec": {
+            "count": 600,
+            "p50": 19764,
+            "p95": 59640,
+            "p99": 99478,
+            "sum": 15959287,
+            "worst": 163430
+          }
+        },
+        {
+          "phase": "intact",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 14743,
+            "p95": 24890,
+            "p99": 32441,
+            "sum": 979651,
+            "worst": 32441
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 14603,
+            "p95": 24806,
+            "p99": 32359,
+            "sum": 973665,
+            "worst": 32359
+          }
+        },
+        {
+          "phase": "eroded",
+          "public_turn_call_usec": {
+            "count": 60,
+            "p50": 22398,
+            "p95": 102671,
+            "p99": 163793,
+            "sum": 2161390,
+            "worst": 163793
+          },
+          "reported_turn_usec": {
+            "count": 60,
+            "p50": 22315,
+            "p95": 102560,
+            "p99": 163430,
+            "sum": 2153421,
+            "worst": 163430
+          }
+        },
+        {
+          "phase": "fragments_airborne",
+          "public_turn_call_usec": {
+            "count": 241,
+            "p50": 20950,
+            "p95": 67292,
+            "p99": 97740,
+            "sum": 7024074,
+            "worst": 116538
+          },
+          "reported_turn_usec": {
+            "count": 241,
+            "p50": 20821,
+            "p95": 66417,
+            "p99": 97609,
+            "sum": 6976607,
+            "worst": 116359
+          }
+        },
+        {
+          "phase": "landing_and_settling",
+          "public_turn_call_usec": {
+            "count": 239,
+            "p50": 20016,
+            "p95": 53215,
+            "p99": 92483,
+            "sum": 5907799,
+            "worst": 119932
+          },
+          "reported_turn_usec": {
+            "count": 239,
+            "p50": 19878,
+            "p95": 53076,
+            "p99": 91968,
+            "sum": 5855594,
+            "worst": 117699
+          }
+        }
+      ]
+    }
+  ],
+  "returncode": 0,
+  "schema": "cybersand.native-glider-turn-latency.v1",
+  "script_inputs": {
+    "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+    "godot/scripts/actor_presentation_bounds.gd": "928f511488669d9cc623004cd72f7cb082ac85ac94d5766e5247edfbc164c0c0",
+    "godot/scripts/actor_prototype.gd": "ccb25275e52150f1e4bfdd228854da3bcaa6e1d2026b52775c3150e6f451bb92",
+    "godot/scripts/actor_prototype_overlay.gd": "972a711b50747ce1e198d80d9f9cb112ba797cd39bd2b6ee8e7217a2690477d4",
+    "godot/scripts/actor_prototype_panel.gd": "8c28e322bd8eca393441cd41dfd9e6d0a1ff75ca4612ec9816e4a25dfa4e8c1e",
+    "godot/scripts/actor_prototype_session.gd": "c87ed7c684675d686b093b1aab758c4099430343c4775dd36da89214354f7282",
+    "godot/scripts/actor_rig_actuation.gd": "78ba62edbffcf9af9e0f4f1b35831dd29d5ad67bc60e7b2ecbfd78fee59ae251",
+    "godot/scripts/actor_rig_catalog.gd": "5808438bd056686c7f96d4ee81908588a2004b49d4b7c048124a86042ade2944",
+    "godot/scripts/actor_rig_effects.gd": "4f116db47173cb7ae000293541bf8fd5bcd64081dab801775b9624854ce146a4",
+    "godot/scripts/actor_rig_motor.gd": "2a876dcd7e7dd9b9506dd278f81090f1fab011b7bc8006886d2d4d796f6b5c90",
+    "godot/scripts/ambient/ambient_actuator.gd": "11c14b1e2eca8e8623ac328e36ebf47d269fab17b329be07a0abfe66080608ef",
+    "godot/scripts/ambient/ambient_authoring.gd": "42650450530f5169def0b601cfed41e85433ee7a6f1f839f81e0c651d6286a9f",
+    "godot/scripts/ambient/ambient_debug_overlay.gd": "a7807cef490a35160b66bd1f72c0182e61fb78639d723c6ae055dc9cfbc301d2",
+    "godot/scripts/ambient/ambient_engine.gd": "a406e33433327229c077dc8cfdb065196c4eecea70a51752c2cc9120adc60ab7",
+    "godot/scripts/ambient/ambient_examples.gd": "e7cd0230038ed7c50d575bfbbfa5ad6d4a84dca8705ddce21164118672501386",
+    "godot/scripts/ambient/ambient_living_examples.gd": "0fe05b85a0c079fd5e41db15104e700a157bde6ab173eeb38ff66601263b5e3b",
+    "godot/scripts/ambient/ambient_memory.gd": "36d61c69440850a295c85bfb1b855c6ca3e455a34ba3c18f049c26ca98cc4f32",
+    "godot/scripts/ambient/ambient_modules.gd": "fb085974637fbd51628ad0e17b981c87f26250867453f2576a0d469e44ca59da",
+    "godot/scripts/ambient/ambient_perception.gd": "084c3ef1f879d57ea87217854bffbffef0e295eddde7748131e215a20cc0b8d2",
+    "godot/scripts/ambient/ambient_profile.gd": "149979a6cf3d4ae0437c9eecaf5807f9598a9e6d135d9f0d7cfcf1e54c5cd689",
+    "godot/scripts/ambient/ambient_profile_editor.gd": "16519fd316271b171d82e485ff6d7f1f369ac85a80694363b23c4bfb0f84fba6",
+    "godot/scripts/ambient/ambient_stateful_modules.gd": "37c9c039cd8581a31bf4bb46a9eb8c796309cb95983ea30eed6266ddbcb00f8a",
+    "godot/scripts/architectural_generator_dialog.gd": "ec7f736d7d41625cdb98a912f1497ecd5281551a2aa0ce1377a377f959ed9f89",
+    "godot/scripts/architectural_generator_project.gd": "dc71fdb5219b5268d9f78a17edf0e41a952bf7512a5995d9d53ce2699feb08f5",
+    "godot/scripts/art_authoring_preview.gd": "9786bb8892ebe5ec2f29d7908abd94abddbc7eb8a744873188e589becc96c067",
+    "godot/scripts/art_authoring_proposal.gd": "49a5684a476a788c524a4638f29fa3e83ab8d3d59acbbdedce52efae64b13b0c",
+    "godot/scripts/art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+    "godot/scripts/art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+    "godot/scripts/art_batch_plan.gd": "b9b011c8d38470ff7dab46e741e5d610addcda7ae9adbd79adcc3ef2b7d76df2",
+    "godot/scripts/art_collaboration_overlay.gd": "37dd656df150917ad4adcf45da25c69d027e1a6dcfa5f3f44279154c24bb9234",
+    "godot/scripts/art_collaboration_session.gd": "57ef5761f5160752348c65b4eaf6e8f429e0fe4c35587024cb7b89fe9b9cd13c",
+    "godot/scripts/art_collaboration_workspace.gd": "491702ec17566c5382f564bad911394ce29480092b36d291e6d8477dfe302744",
+    "godot/scripts/art_conversation_editor.gd": "1305858a301fac41bd5e6355c0e9821730683ff289b35b83bfd5c4f064811e24",
+    "godot/scripts/art_conversation_text_edit.gd": "0e4d5928cfe20c50ca7843f9c816037c5abec2cc97dca4e814ebc3ea879bd932",
+    "godot/scripts/art_creative_examples.gd": "e76fdeac6291090d56ba1b3eaa7cde8178909a1253cd3d5b3d9ce318d4ecf075",
+    "godot/scripts/art_knowledge_context.gd": "9b240a13a11a9c32005a90dc0ee09f5898838b24e97b78ab7641ba226bad5c33",
+    "godot/scripts/art_proposal_transport.gd": "aa0186660b0bf09471359dab879fd4dbc0801d5e012494bb252613880208e001",
+    "godot/scripts/art_provider.gd": "fe3c57571f1d4445bfaa721f5a49b0c072b48cc99af795859ed7b2a4967de685",
+    "godot/scripts/art_provider_capabilities.gd": "d0c2ba90586f0af832a2fefc965182603d63cfcfac6534cbe1ce7eaca6498fa5",
+    "godot/scripts/art_redaction.gd": "0c3298ea2659e6f66815ae5fc5456677185a85cdd3c305e44856ef8c06fe8869",
+    "godot/scripts/art_response_preparation.gd": "95b3607e1b073e97acd95d18e8de3a4f4f0cdb7f818c121435e690de05512942",
+    "godot/scripts/art_traffic_archive.gd": "f73b3edeef71af34c5a64a0217d274c1a6c095f79569b28b3847ff237b7c50ee",
+    "godot/scripts/art_world_context.gd": "73113cb9330bbdbdeb597a36257c27f281883eb1778a8e6bafe4da0392c0931d",
+    "godot/scripts/batch_lab/architectural_retrieval.gd": "a9c130afc9cdf3b53f45bab00c950eb573168021074ed004c926e55e83f8c1f2",
+    "godot/scripts/batch_lab/architecture_campaign.gd": "0b35479ddf41b639f91a92a3b4fe43de5cbe95ecb9d66f745499b20dfa9bb256",
+    "godot/scripts/batch_lab/architecture_comparison_catalogue.gd": "2dcadd929396024255c8dcddfa3a173af4e3f759d23370e62660f6ba1d19698a",
+    "godot/scripts/batch_lab/architecture_comparison_recipes.gd": "c3644b3673ad9f71eaa23ba14636591da15af6f5bae3654100c3cb6ff3a8d8e1",
+    "godot/scripts/batch_lab/architecture_compositional_retrieval.gd": "caca3f318615c2b903910db02c9dc828c627ba0f9e62a22b785e8532ee5471e8",
+    "godot/scripts/batch_lab/architecture_context_detail.gd": "f7d8869e177f5c43f79f7b1afa3bbc70eeed644fcc3987fa62cfcaee4ffb50c6",
+    "godot/scripts/batch_lab/architecture_delegation.gd": "b05d9d05ee71002f66950879d01e69bbd6e1c86bc8ef0af562a4be319f08cc48",
+    "godot/scripts/batch_lab/architecture_detail_panel.gd": "99d105ba660f438daa526db0783ca24afb21bb93c11037ecd2fe23a9ae61e099",
+    "godot/scripts/batch_lab/architecture_document_editor.gd": "61c8454318d026df5e66bff00809e9e6d334dec917bd9745570b1a809923b51c",
+    "godot/scripts/batch_lab/architecture_examples.gd": "17d7cd6229193df4d5d50110863c56c97fd861880428ef3e2008c7b2f481c679",
+    "godot/scripts/batch_lab/architecture_flagships.gd": "ad8e27be8d914687f62692c427d52c8dcbb99c42e59316f73b768f723e100580",
+    "godot/scripts/batch_lab/architecture_hierarchy_demo.gd": "d5dc1382b87b8e5d4a7d4d93d580ad5e21af6ca190a1e48bc47af329faaea476",
+    "godot/scripts/batch_lab/architecture_intent_recipes.gd": "28bfd430ec5f408399e3e135a015dd1c4ef6df5f62a4870500ec34f336af83dc",
+    "godot/scripts/batch_lab/architecture_module_canvas.gd": "0779a6a3485daa0299d1878be81ac446de7a870aa2f304b53c92e647d92bf540",
+    "godot/scripts/batch_lab/architecture_module_compositions.gd": "004874f318801473678a3596f62abd640d235fc931859db0275c75272bb625a3",
+    "godot/scripts/batch_lab/architecture_planning_adapter.gd": "f3f5f5b7eb15bbcf8364909cd97909907144ed2f8f0127d406ae3fbf8281be3e",
+    "godot/scripts/batch_lab/architecture_proposal_bridge.gd": "bfd26453ed26c7ccdd1e580889b52f1024879f21ebb9a5e3c4bc3ed1ce89aaf7",
+    "godot/scripts/batch_lab/architecture_semantics_editor.gd": "79ee69aed64e7e66fa0b3fc5b773dc795f2333663b82ca7c444b1db7a669aad8",
+    "godot/scripts/batch_lab/architecture_stage_panel.gd": "21a999c867d4fcd1bfb40ff90966f260a3a84ddb72beac899ff5f46f82abb72b",
+    "godot/scripts/batch_lab/architecture_stage_plan.gd": "4af0c7cf31e0566807348a12f90ae4374464f101185ac88c575a3198463b3795",
+    "godot/scripts/batch_lab/architecture_stage_session.gd": "464f1ae5f907b258f0779bac2099536019eeeac93aa9fa52d8cb135887f7dc3a",
+    "godot/scripts/batch_lab/architecture_workflow.gd": "6232c4ee4e4142373bd4495487eeb3c69c4bcade451a9a739bf80598341d0c31",
+    "godot/scripts/batch_lab/architecture_workflow_panel.gd": "cdf04e58cbea9bcc37494aa033d1e25caf997c14568d109463afbccb32c9fdb3",
+    "godot/scripts/batch_lab/art_architecture_mount.gd": "738b592104fc595063ba4abebf084047bd1a41507604cf5060a3f763776f6f0d",
+    "godot/scripts/batch_lab/batch_lab_controller.gd": "7131d6fa9d8040a217dd0c1708dd10f07ceb372c0f05dcc212eca7bb616e3eb3",
+    "godot/scripts/batch_lab/batch_lab_experiments.gd": "2577c5f23793ed0a7c5f86a6f4979c4b971c8959dda7215cb0d48254bd2576dc",
+    "godot/scripts/batch_lab/batch_lab_metrics.gd": "9017241538157f1084cc85c93f24f06cb1e2d9d04db40a6e95966b6bf3529a11",
+    "godot/scripts/batch_lab/batch_lab_panel.gd": "0313f5628632c056b3e3984795456269d85c467702f9177050b00921e6a210dd",
+    "godot/scripts/batch_lab/batch_lab_source.gd": "46743171ebf094ad20a705c80203de36ed5288a26da2f617940a39f040486930",
+    "godot/scripts/batch_lab/batch_lab_tile_host.gd": "d516ce5746847616e18b79d46d34aaf4379965cad4d89774f20c520e3d683f64",
+    "godot/scripts/batch_lab/batch_lab_view.gd": "6c3ee6297aa89fdfb26faea820092b625e32f35a1694a711c5dfbca3b7edba3f",
+    "godot/scripts/batch_lab/goldmaps_consumer.gd": "2ce8d559c1a6774b58da51614e49c39ae1f9f8f785bb178fa66da2bb8f332fb8",
+    "godot/scripts/batch_lab/native_detail_jobs.gd": "984242abf3470166ac498c44c76d3f016a6fd44fe8b00e143089fe45bc63dc42",
+    "godot/scripts/batch_lab/native_module.gd": "e3b0b67f31f9667d2f37a364c5e94ffb0bfb1544a80b798bd1da049526ff73f5",
+    "godot/scripts/batch_lab/native_module_catalogue.gd": "4ba41d82e3d12d14f39ce9b32902f19cf063ec6587c178925129ff5dd60477da",
+    "godot/scripts/batch_lab/native_module_connections.gd": "b512cfa5cb32cfee8202f5e256014c4b789dd60051c9b5cbc600fb2a3bbe97ab",
+    "godot/scripts/batch_lab/native_module_examples.gd": "7c76fe48ec8ed46e313299ad4bdb945ea6e74468e810da5112f67a88e980bb0b",
+    "godot/scripts/batch_lab/native_module_library.gd": "6eea7540964687d0d3697eb5def4bea62e9f7ad32561fff5a06376fd6a11532c",
+    "godot/scripts/blacksite_nine.gd": "81b119e4b19a886f1864efc9dd3bbf2d61745adda7f6c470627cdc93acb28244",
+    "godot/scripts/blacksite_nine_art.gd": "651428983c725e1a2d87e3596279f8c7a5964a5e49663a35782bc3f1e450a22e",
+    "godot/scripts/blacksite_nine_depths.gd": "fe6db42104fc135e56aaa731895cb85b42ecbb5d29acf4ed79f2bb099638d2d1",
+    "godot/scripts/blacksite_nine_layout.gd": "ccc27cdaf2479d58a9ec4391485f9141c8ac07b58d0c1d97e2c35f4f286ac69d",
+    "godot/scripts/blacksite_nine_midworks.gd": "eaf655d2ccf6ce54551a49852e0a6c39038bfa93f1fb7624a2db68100d71ace6",
+    "godot/scripts/blacksite_nine_presentation.gd": "adfcfb7746539789edf407799ebaa3ebd8e47c6376548a4d456d9ce658830ba5",
+    "godot/scripts/blacksite_nine_surface.gd": "347888118cf2b20b564d8171f35d8d80feae1c0341f90829fbfee482b0397813",
+    "godot/scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+    "godot/scripts/cell_world.gd": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+    "godot/scripts/decompression_diagnostic.gd": "fda5d64f917ddb4b65fd811784ce693177f1f1c76830ea55efe7c0a710c77ee9",
+    "godot/scripts/demo_save_codec.gd": "0f47752549ba84447e4168fcb6ae4ec4d7ba852a3c603cbc9d4bb92f92703047",
+    "godot/scripts/demo_worlds.gd": "a83ad490681cc9da262f9d2863d9b9100bbb5dbc17eef88e6cfba55d88a8cf5d",
+    "godot/scripts/depth/depth_compositor.gd": "5d4baff8cdad550859232c832d22369841af19063d89b77babd6529d88cc569e",
+    "godot/scripts/depth/depth_lab.gd": "8692dc3227e8cf3921c171f65cf2fbccb4963fef0aa3b8d665e9187b5d963b13",
+    "godot/scripts/depth/depth_lab_fixture.gd": "b1f22f85d7f15c28de04f853816cc48acbf84064cb248e31f33bc5972bcc70b1",
+    "godot/scripts/depth/depth_layer_runtime.gd": "c9498a006fe98d30408478ef78cad1c7784049fa84791a9b64d201631c38c3cd",
+    "godot/scripts/depth/depth_layer_surface.gd": "0cc3af52d69bb65f7a4ff94d0ff69ec0749c0d8f4ee205412f38587a3606922c",
+    "godot/scripts/depth/semantic_depth_demo.gd": "19b799d9496c67fe03916199df54c2f801b51bfee699ad9cd27bdd6786e549d4",
+    "godot/scripts/depth/semantic_plane_runtime.gd": "2d53fb1167289433385899566956cc3653768efee06b8648a688902edc0d524d",
+    "godot/scripts/depth/strata_atmosphere.gd": "9763e5852f39f5cc8f941e9e394d7df06a25b4f38990fd772d1477d098700b1f",
+    "godot/scripts/depth/strata_atmosphere_profiles.gd": "78c391fbe9c1c0d47767949a631c978fceeecae254601cfe6d8f95ec41f19aa1",
+    "godot/scripts/depth/strata_authoring_library.gd": "137f12d580e0a2e6c1f5df2e0f748ac99f4b51e08525d5dd04ee3fb82771f1cb",
+    "godot/scripts/depth/strata_authoring_provenance.gd": "9535667c513bb02ff29f81195fd0361d4dac5441161ea1516059fddf70dcb520",
+    "godot/scripts/depth/strata_construction_plan.gd": "47fb0379056a0ffcaa01c94f37f1f87621d83b5df688494df1da3d2412b7b35f",
+    "godot/scripts/depth/strata_construction_session.gd": "a50d12c5ab5680ac0ef5afd2b2ebb7aa485e79e31e5c903afe716fd68a2a76ad",
+    "godot/scripts/depth/strata_import_codec.gd": "a7eb2e86e91a37da3f43920a7c1c04ca5318cecbc0bab80f53abde4498d4f738",
+    "godot/scripts/depth/strata_native_module.gd": "ba5a0e560d59636d3d31d24ecd30880db0f32f671bd3240fc2c427d229ee24d7",
+    "godot/scripts/depth/strata_optical_profiles.gd": "91d696a1feac21638df8e207be4c8fe7d99a3a849dd6801705e95fda0784765e",
+    "godot/scripts/depth/strata_optical_renderer.gd": "ec1b2bc4f342a57be55a6e83a94df68094eac35b04d9c15e5492f35ee049345f",
+    "godot/scripts/depth/strata_optical_showcase_scenes.gd": "ddc02bfbf911b0e4e9ae02d5c56dda9a304d709fcd269f0ad8133732780390f4",
+    "godot/scripts/depth/strata_optics_configuration.gd": "638d8fa83a41167a2e7402de2437d10a1a4f04329451e0ec5c14560165637397",
+    "godot/scripts/depth/strata_optics_fixtures.gd": "06a2dd457d5bfc5e3ef2d4c350d10b4a87e41c9774f18844559e1cfdb798a68e",
+    "godot/scripts/depth/strata_optics_presets.gd": "693575bf302fb9f238de3a61ff4e061f6b2f37e527618776be9d2a2440094807",
+    "godot/scripts/depth/strata_showcase_scenes.gd": "dabd7aae92d3ab652ce55f73eb59a78afbc99c403b4fa6f499af49cb1257ae51",
+    "godot/scripts/depth/workbench_layer_document.gd": "e1ce23a835a4506dcac4a5c47f2aa31fe57cc66cdc6dab06c002fa678c87b1f7",
+    "godot/scripts/depth/workbench_layer_owner.gd": "168cea01f60803caaad88cac8eaebdef8ca1c9140960d79ff6314d9a1fac01ed",
+    "godot/scripts/depth/workbench_strata_authoring.gd": "9e3502d649668f0ab653903f2f0f74272979611df88fa67d87404d322a816022",
+    "godot/scripts/depth/workbench_strata_authoring_panel.gd": "ae4f77ffda0f31e2e6559f5224c069b8099c74612fdba6db538b3121067a995e",
+    "godot/scripts/depth/workbench_strata_controller.gd": "1f953298d86d16e1acf0bf5efa8480051c8e036adf38e0540f4d14b9e0fce2f4",
+    "godot/scripts/depth/workbench_strata_edit_overlay.gd": "d9b542996ed3064616da7b9862ab4b0b94e017eca6bb83bcb39e871108911668",
+    "godot/scripts/depth/workbench_strata_optics_panel.gd": "192ff99cbb5c3e287e4599115f43ac5615ca16e32873a40050fa223d9a9558b7",
+    "godot/scripts/depth/workbench_strata_panel.gd": "77c72e4e62127d40bfe234b9973a781eb8dcdb22174123da1afdb07a2aca5870",
+    "godot/scripts/depth/workbench_strata_presentation.gd": "e2ff24a17ad153a9df371104f81d6fa5216197ffa53a6db611d005794f0f971b",
+    "godot/scripts/depth/workbench_strata_scenes.gd": "843486b722e2124552d4cac1f0add5b73e832e2c66102b94cea683f5aa921a69",
+    "godot/scripts/engine_lab_reference_fixture.gd": "b5b10d5de557395066aa07802c40e43c6bf47df6b997f5dcd1510c63aaed9934",
+    "godot/scripts/exhibition/deepworks.gd": "f168ffe863cd00688c96fa58a4169bfa977cdf1cfd2041fa47a060cb1627f0dd",
+    "godot/scripts/exhibition/deepworks_architecture.gd": "e0e77ff4f551c06dcc62cc3d211cc62f19dfeb1d4e3b99b6edd9438ddef0143f",
+    "godot/scripts/exhibition/deepworks_exhibits.gd": "5d18ce5c8bfe4c993251bb09bc5cd810a84e15b222035522997d0a0818a88c57",
+    "godot/scripts/exhibition/deepworks_map.gd": "e0a66f9ea2300ea00a26b501ce70817a1763ab1e277a640a862e3b9968286722",
+    "godot/scripts/exhibition/deepworks_runtime.gd": "f7136e573835f678a1ceafcbba9ebf4d3d9f824572b76407b5aad94df1216541",
+    "godot/scripts/experiment_tower.gd": "aa65451d8bacba91c715445a41cd64ef3849d6dce4e207166abc1a9410a545e8",
+    "godot/scripts/feature_launcher.gd": "61bea9d568ba4c1828c6e934b2736d9d2e804907a41201ab3013d92b7509296d",
+    "godot/scripts/feature_navigation.gd": "f4cc2418691bb20eea5f4ded3c55a55ef7514fb6355cb807febbb26750534b07",
+    "godot/scripts/full_image_ring_publisher.gd": "d3640e08987927c6779fa58cfbc3f6d9239603cff08d0b90c50453166bf323cb",
+    "godot/scripts/gameplay_recorder.gd": "48fb8b7aa3feb17792a70370df43b6f2a0a91e8823c1606945912791d414cefa",
+    "godot/scripts/gcr_flyer_authoring.gd": "f9e5795bc8ef2e4e28856b95949150aca03ccf2bc9b075ec66270606a1a642fd",
+    "godot/scripts/gcr_review_fleet.gd": "344f6fcbc30967ac7591aff03c00e47d8ed87594b7f4a35a28c48a2381c9467a",
+    "godot/scripts/gcr_review_fleet_controller.gd": "016400cd42ae2bde57d793c17635f34e3fd8e652d335fc83bcf9168bdf55d505",
+    "godot/scripts/hard_surface_packet_profile.gd": "db2686bd8a2ef46a4c5d5a3274d0a7b8e6806947854f49ba665963dbe435ba24",
+    "godot/scripts/industrial_underswamp.gd": "d603d587c36e1ebf0d2ec16bd244c03df1c0cab83896e95472d768fb9c418cf8",
+    "godot/scripts/interaction_policy.gd": "ba4acd7587b044ca412caaa75c740a6487f59ed6cae09c4d9d271a7342d06742",
+    "godot/scripts/interaction_policy_probe.gd": "e369778ca76a365af4cea4eccda7d288c2c498e623d6b3ff76f0d3cfcc01da36",
+    "godot/scripts/liquid_comparison_panel.gd": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a",
+    "godot/scripts/liquid_feel_probe.gd": "2785a4bc6ac7f6f202cfc431622727e72a296c8147ba720f7af459bba4d4e749",
+    "godot/scripts/liquid_host_evidence.gd": "0211cac1d9ca810b02c271e8b42da96d613544614374679ddc2ffa6d8320fca0",
+    "godot/scripts/liquid_host_web_probe.gd": "dbcfe003cf9f2c0fa41bdee2d3cbfec06620c18ddbf9c6329c7a67396e804ef2",
+    "godot/scripts/main.gd": "3dbf8044d4d5e2a784aa295103d584bf947bb3283c168dbfad27488a11562ba9",
+    "godot/scripts/material_appearance_lut.gd": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a",
+    "godot/scripts/material_audition_controller.gd": "efa648ab3c0a3f526b119a2eac0888b7cf056cc7b5025c88f9eaac49e1609423",
+    "godot/scripts/material_audition_mailbox.gd": "6e48a5cf6adedc21f90ea53f1e7e0c2eefc754a50dc78437ea5bda92f6464fe6",
+    "godot/scripts/material_audition_profile.gd": "deefe8a08b55c990c02876b71f21bbb33d270008d1eb7bac8c21ebf299ee2513",
+    "godot/scripts/material_lab_audition_panel.gd": "6b390e9068ecd4cce881897e2eee64fcf4d340062f3f1689f599bb1b02adacc9",
+    "godot/scripts/material_lab_catalogue.gd": "01391d9569fb20fee905ec4fc6705a6c443872e7fc87ed5960ae78650d7deb1f",
+    "godot/scripts/material_lab_experiment.gd": "f3512c6eb4663f629d790795be2f259f6484928d16cb1fbf0f52e0b7ada2c34e",
+    "godot/scripts/material_lab_panel.gd": "c7e4ea5e2fd2749483b27dd8f76e21c44c40c130400b0e259d331b27fce636c8",
+    "godot/scripts/material_lab_property_tree.gd": "779b1266171d3d7197ef07955f25426c1158ca1d3d1f63f06e1f154c24e79058",
+    "godot/scripts/material_lab_screen.gd": "87fcc9c66dd57b765b2809a66d10e58051455449fe0d5a0408ca2acaac99e646",
+    "godot/scripts/material_lab_service.gd": "0981980b6500703aba771e7bd54f4a97070491db4b54bab8015ec8fa08dfb3e9",
+    "godot/scripts/material_lab_world_panel.gd": "138593f8a917c45d188df857ee2eea6e72a1673acc8552811c91ff309e1411b5",
+    "godot/scripts/material_publication_deadline.gd": "a3ee3e49b9269dfd1941d3bc9b2af9b8fe7956db70019c1289cd9791388eb20d",
+    "godot/scripts/material_publication_steps.gd": "a20ccad2c447c88df08e709a8e25d799604377ff1c731248f1504d65dd342ff1",
+    "godot/scripts/mechanical_consumer_adapter.gd": "9e58d3f5a01a1942f878c9a4523b9a80ef192b04a7473eddcf114a0dc5505305",
+    "godot/scripts/mechanical_consumer_commands.gd": "cc514d81db37b0006f2cb5d888832d75d53b7e08fbd068198df176556034c43e",
+    "godot/scripts/mechanical_consumer_specimen.gd": "767b0e75124cd576ddcdefa1f047449c08983a2cc3209928ec2c5c82836016b1",
+    "godot/scripts/mechanical_consumer_workshop.gd": "132151043f428be9c9ba41e9f8b56ace89bdac8bedc095d51ac2a5e94572270b",
+    "godot/scripts/mechanical_environmental_forces.gd": "b465e8c71a7e9dc8ea3cf4e66085f03594f0f0d400b309f2e8761b8f273d6cfa",
+    "godot/scripts/mechanical_finite_actuator.gd": "4e545ed1eb1cb275a1e1f324260c33dc41fc580327c5140437acbd6ba60e0fdd",
+    "godot/scripts/mechanical_interval_session.gd": "36cdd8fe23ac45b59718d1a0c3ae07aa314ac5c377c63d7d44fa7afd4fba98a0",
+    "godot/scripts/mechanical_material_consumer_owner.gd": "4b947f255028020b5e3f1cdd113e6fd74ffd7d6c8978d405cbfa325b7947de5e",
+    "godot/scripts/mechanical_material_flight_specimen.gd": "6c8d24fe24f8d92eec2ed47ceffba640c0568576a677ad967148319cc8e0ac16",
+    "godot/scripts/mechanical_member_roster.gd": "ef0303ebf70377c826742f5129059ed65c8b0b3a302bb2ea6cea98eb9f867c5c",
+    "godot/scripts/microscenario_catalogue.gd": "37dfc628f5b23519a906fcb61cd2ba95671d49f9cc17a37704f55a7526182599",
+    "godot/scripts/microscenario_comparison.gd": "a4aab7a504db70698dafedb368384bcce61b73edaa01795b5ae368a8912a4890",
+    "godot/scripts/microscenario_contract.gd": "0a32ecacd2dff9f4712fd752d6d356d4937739abbf9f1d3c1c810047b7779af1",
+    "godot/scripts/microscenario_host.gd": "5cf0e058c628f29f2cc56bfbb0d1e0b783943548a92a2e91f288db25823e19ff",
+    "godot/scripts/microscenario_identity.gd": "84131b8d511ad5ed46d17f1743fef74d61e9fc9fdfbb3acebc384e30424121f6",
+    "godot/scripts/microscenario_panel.gd": "6ecb5a17645eaee40931a081a4e576a6be5c4df4a64130ab5f12f83c4113cba7",
+    "godot/scripts/microscenario_reference_pack.gd": "98e3c2f8d215c698ac4b13501934dec2e8c48fe8f992650be0f7b658a540480f",
+    "godot/scripts/microscenario_telemetry.gd": "539c9832b3514b844cd650afe56683dc2933bc8ed01822d04c2c1f793a52903d",
+    "godot/scripts/microscenario_workbench.gd": "105609292ec9720d45d1826a3532c6377aaf9809c38ce201b305ce5be0244234",
+    "godot/scripts/middle_cyberberbia.gd": "aee352913a6cb7e067f3412f061698f1a6ee64c21044b5b7997cf7ac419420c8",
+    "godot/scripts/neon_reliquary.gd": "f48f4ffac8d8e112991ebc948864a3da7783439b0450e6e12df4b3a2073110fa",
+    "godot/scripts/object_shard_mechanical_workshop.gd": "02728852eeba837e4a245e51b072edcfa0962c5473200d0380725dcfbd714b1d",
+    "godot/scripts/object_shard_owned_session.gd": "94533e342eea15dfd165a6589b056dc7778b173cfb24103886200e50b544a1ac",
+    "godot/scripts/palette_shader_selector.gd": "31785f54212aa743e4cae521907355a3780c4c2e9cc40f6e36aa8bc9f5974eb4",
+    "godot/scripts/persistent_area_cache.gd": "bb327f955e82aaea6ad7c26c32f59ce76fb5a64b97b96a56243b164e11bdbe13",
+    "godot/scripts/persistent_area_clock.gd": "09b25a55d61d506f83c14565f4948d14b7ae4a8b8a683d2b89ba49f3020c0b22",
+    "godot/scripts/persistent_area_connectivity.gd": "83878bda3570b715136b24746d966385292d3d8ec4dc62f8416542c6e18cce45",
+    "godot/scripts/persistent_area_fixtures.gd": "c2b87b6b50ce8058403986c49faf6104b2e326df8dc1bd69e29d8c9e3f4be48d",
+    "godot/scripts/persistent_area_recovery.gd": "89449c99a11a2bcf41564c257fe0965d4b9745d66119dfb28c1ff618806d62a3",
+    "godot/scripts/persistent_area_store.gd": "31714527c771eb81188a3e3a462b9df68cc6c6c81513552e8d689daea031c3f0",
+    "godot/scripts/persistent_area_worker_protocol.gd": "784c919ff312a999bf2bfc22a3bfafa87816d2dd7e39272557767e8ddab77ca3",
+    "godot/scripts/persistent_area_writeback.gd": "33d19eb456b8ffb1588851653f0b1d20b30a9f688804160cf64188aca437fcbe",
+    "godot/scripts/persistent_areas_controller.gd": "83af6fbfe8244ef1d3baa08f8dcaaca5080a861b46a0950b3c9ea73c6f99af24",
+    "godot/scripts/persistent_areas_main.gd": "dfce5d28c42d52b5be2a98e35db9eae5c15934312103373bd959ad4a79fff0ec",
+    "godot/scripts/persistent_areas_panel.gd": "a8702650b99ae30d22818742933b6725aeb313bfb3220da77bb5b749925890e9",
+    "godot/scripts/physical_actor_arena.gd": "fe43a2ff3c161d2f345645c7d2a2ef4023ee1228764ead47a4c63fd8c1f12826",
+    "godot/scripts/physical_actor_catalog.gd": "a2d9a1d683ed07d344a9205b17c89e9ff0306f2e97723b748a3b2726dc4f02a8",
+    "godot/scripts/physical_actor_effects.gd": "7acaa62d6d94f57f40788b58f88cb03e11fbb2c85221dfd8461d30274dd6fd48",
+    "godot/scripts/physical_actor_overlay.gd": "51b546c5fb3fca0f0bb814a94b60a1bb791621a99ad66330071297e5b72665f2",
+    "godot/scripts/physical_actor_rig.gd": "694af757cc295e724d3d480f22444647f59a863ed06a1e568de1f4de2f912a16",
+    "godot/scripts/physical_actor_script.gd": "50eb5f452f28ae6c4d56cc0bded4d01d64eb56a95c2bc8a694f39ebf2f684da1",
+    "godot/scripts/physical_actor_session.gd": "ed9de5f166fd9aee9dd40a5dfcae9fde9c6e324db5ac6a6f6e0a748e9cbb6b1e",
+    "godot/scripts/physical_actor_trial.gd": "8f2255cc3eedef597c945d5d7a9b9a50a5937ccd3a21ff3383a4414404ef8ffe",
+    "godot/scripts/physical_flight_controller.gd": "47ce24b4253d8e4f7aee2d79bc329d2589fa416d258125c540a999e0151e7b4d",
+    "godot/scripts/physical_flight_course.gd": "29557a84577fce245fc84c9d5922939bf118404c223dcd0dad42b537e49c2915",
+    "godot/scripts/physical_flight_course_view.gd": "9534d0dd3ca39efd7a86fcdc57e92a83fbb588412d74de4e9e589671a426535a",
+    "godot/scripts/physical_flight_development_scoring.gd": "dc938fcb80a41dc5990662f9428cc871f80d8c488c7582866c5276dbbd73095e",
+    "godot/scripts/physical_flight_episode.gd": "b8b42195c97dcf3b5292f841ff53043db8b7fb486e8b46a35707838a7e75f8d0",
+    "godot/scripts/physical_flight_lab_screen.gd": "110cc086644517b49dffe9c033e952e05c783002fe97db370b8519e5691a1f90",
+    "godot/scripts/physical_flight_observation_adapter.gd": "afa43dad5ed8737961567070bbf04754107547c065ab61cb58c56b2df447d71d",
+    "godot/scripts/physical_flight_profile.gd": "82e9e7f156c29d9baf0fd4c6ac36ff6a130467e4209b7b28d22030554f57a440",
+    "godot/scripts/physical_flight_sealed_suite.gd": "2270b7b9a54a8380d0db9437fa33ffe1331bf5a92070f640db933e46965781f8",
+    "godot/scripts/physical_flight_teacher.gd": "0fb571cfd314a53fc86b3517fb5a8258a77d7215fcbcb43fc7f53519e7e29761",
+    "godot/scripts/physical_usable_course.gd": "4dc9cff392b2a82ceb8f63280f084b56d0ae11bc32020d7ccb4a1636b424f2c5",
+    "godot/scripts/physical_usable_equipment.gd": "5804fbda0a5ba055eae5e0bbecbb18fb2949bc844ed58988560095cde0352deb",
+    "godot/scripts/physical_usable_loadouts.gd": "f09afeabae2aea9abbc033b721bfa3d11f6dcadb110c0079c991d2f908826bcc",
+    "godot/scripts/physical_usable_runtime.gd": "99729390621d65a4bcbf1e96ce813dbf93db83c4ed4f285a859cc82f115dc73d",
+    "godot/scripts/physical_usable_script.gd": "e21454479b42b1a54e001c02c219d8892101884348ad7aabc9ea4d1e3e58bb19",
+    "godot/scripts/physics_characterisation.gd": "43eca3584031d6059872d2d4b5e0b6b48d35511d01658673b5c78468dc7a1783",
+    "godot/scripts/pixel_camera_transform.gd": "7afe5eb19e24bad3986db567d5da2a3967e3a463f86e1f15f797f98565bd4e7b",
+    "godot/scripts/pixelboat_controller.gd": "58acc29cb9226eec6ff9d18a8eccbdbf5ff316867beeb628047a4dc98737a814",
+    "godot/scripts/pixelboat_profile.gd": "e773349b26baa248a58a3459158979e00e35bde4680103574a27f37f0cbe86c7",
+    "godot/scripts/pixelflyers/flight_model.gd": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+    "godot/scripts/playable_course_gamepad_events.gd": "6c27178e11ea723ec587158fc635372db1abcdc70c8492bec13e0a4d35c4c3d2",
+    "godot/scripts/playable_course_lap.gd": "17d93b12ad1d1123e63e9ab8e9f14c291c5288bd4edb0d1a7588909be6acab3e",
+    "godot/scripts/playable_course_overlay.gd": "93f6840a830afb3c2c79fedb979f75c62e25cbc4ef4cb02887a07a45bf7c0fa1",
+    "godot/scripts/playable_session_panel.gd": "49ef302fbbc9696478817c1acd0c1b67c2fdfc7abb72473168e68f07808d5456",
+    "godot/scripts/player_acrobat_controller.gd": "9cf4d6a65a9c8d7ee1c94179c53aaaf4e118662b52e4ad9469c78deef3fb04a7",
+    "godot/scripts/player_actor_catalog.gd": "f506c97fcfe6772ffb3a989b422c2d0a5e7ae189f2020bf15826fa4f6a0a7091",
+    "godot/scripts/player_environment_panel.gd": "85a4410fdb34a91a4cfd9f3cfc43f98593654d44991329fdc7d5c66d73a71d7b",
+    "godot/scripts/player_environment_profiles.gd": "9a1ec7673554e3f5277d2a4ee7fdccfe39064a2c07ab1888b5dba70b67b8aa06",
+    "godot/scripts/player_playground.gd": "20822400c57998f4bef223b19920c551cf7ee0ff3cdb25c6221b0dd9d420b2e8",
+    "godot/scripts/player_playground_course.gd": "1fb66932f1c12f6d6d408afcd0ab42904bd858211a008ff1f8b5a4f81164997d",
+    "godot/scripts/player_playground_input.gd": "6a16650f9f6478a0053bc6b7f463d584fe74d9f6351a9909eaa655429315512c",
+    "godot/scripts/player_playground_overlay.gd": "bc297ae298a80a27c02459be098f9b3b975eb3c90d85564ebe3a67ff50aeee80",
+    "godot/scripts/player_playground_runtime.gd": "77ac953a10e5253e2c9bce4a08291f6ec3de9bf121d975499aa3e5a9685c3eb6",
+    "godot/scripts/player_representation.gd": "4b481c04af45ecf9139cd57d0c5ef3dd9d7579c1ce21addaef99132ff420dc96",
+    "godot/scripts/player_vehicle_controller.gd": "c20ab7420bde632b2d77efe1e17f3bc82910d2b8f07e1612890f05fac624f6d2",
+    "godot/scripts/prepared_level_session.gd": "ec3bde428d416751f10891075f0ac0193cb0f03014bb04977516cdad4776a855",
+    "godot/scripts/prepared_physical_session.gd": "6a54f76033b36886fc46fc0ef106d1232b79f43c8ab5d553d3f4e44f5960735b",
+    "godot/scripts/prepared_reference_body_session.gd": "de0aebef396116e209eb3fa88e9cb20a94699be148170060c8ee0385ea6fe5b3",
+    "godot/scripts/prepared_sampled_session.gd": "9238e92229ae5ea1f703c0a025c5dbbbb680a3583622ed2698fc1c24b95635b0",
+    "godot/scripts/prepared_synchronous_reference_session.gd": "31115ef143804e2e60079c3a8917b600ca51e7790007bf0fbb53bb00453e7af9",
+    "godot/scripts/prepared_trial_body_session.gd": "eff2c4e3f82a28520634ec101a27a51b54e62de4968f259ae180fe35ce370ccf",
+    "godot/scripts/rapier_collision_bench.gd": "9ad40a466ec43a0d6e113b5086224dd9901a0cbd2c0ed84b60e693ab955fb787",
+    "godot/scripts/rapier_continuity_workshop.gd": "c4ce24428c809e9497adef6b6787ec979b3eb44436208a672bf7a9ef4a7300af",
+    "godot/scripts/rapier_owned_session.gd": "14dda9c9791d4e33ab0f2a649d4c485086f85c641f4bb8f09dee8ca97b31f020",
+    "godot/scripts/rapier_physics_bridge.gd": "3422f5bc3425fb22421af93b1e90bc18a93c6c63a7a246db56b6e0c2df575c47",
+    "godot/scripts/rapier_semantic_reconstruction.gd": "02f1b81ee65a8402db160a0793cd7833237593ae0584a153fbf37bfc0aaf8403",
+    "godot/scripts/rapier_synthesis_workshop.gd": "1a4f07519d29261b985acbbb45aaa9083b4fac081d11ceb1e5531b19bb0663fe",
+    "godot/scripts/rigid_body_coupling.gd": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+    "godot/scripts/sampled_character.gd": "fb56187c5fa44cfd2124dd003fb2bb046d3ef5377e346c933d0bd377fa29fe40",
+    "godot/scripts/sewertech_alley.gd": "985371f4632880ceb297128b332bf6a265a83cbcc7675bde342119a6d2822357",
+    "godot/scripts/shared_workbench.gd": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+    "godot/scripts/showcase_presentation.gd": "05d070044708e83170a823a2e49dd94a1626387fd3fd6c223e8186a758648ade",
+    "godot/scripts/showcase_tiles.gd": "c496da1fb7507e11763cec92113ad594b3f0fae44e54af040f8501f91e03a7d5",
+    "godot/scripts/simulation_snapshot.gd": "8505afc790431defe77d6ff22acaf96de5b0552d7cd21beb32f35c6c178008ef",
+    "godot/scripts/simulation_worker.gd": "df8a20ced542992a310036832e58dffe805aa13be52272479902a2c1863aec33",
+    "godot/scripts/snapshot_publication_counter.gd": "89a7fe973cc8c162f3211c6c051dc9083a42a8775ec9bb3a155c106d3029f6d8",
+    "godot/scripts/thunderbowl_arena.gd": "d075422be9275fc3ca2543e977a39d39d2397335f2785d9c475df78c20fd5ab5",
+    "godot/scripts/thunderbowl_contract.gd": "1eb1c5cfcd6ec5db398a9677413ec1afefcaf0c2337427d51c6c545a21391218",
+    "godot/scripts/tick_failure_probe.gd": "575910573f6f70093fae9d5f8dfe20d8d6219e22671e0d6aa28603bc26c4f14a",
+    "godot/scripts/tower_panel.gd": "f768cb510be7b69fd211da227e24db44da98ee727d1396aa2204b4d3c20bfe60",
+    "godot/scripts/transport_probe.gd": "c7f495b72eeb165dc366667ac6d31bdbf79c0323a67f0779797cd73975d287e8",
+    "godot/scripts/transport_profile_panel.gd": "adc51b0e6fdac969e61d59ac8fe2125ce34b1ae7537efac0d797e35f7a803208",
+    "godot/scripts/transport_profiles.gd": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
+    "godot/scripts/usable_catalog.gd": "e13abf66a92be690bc33f453f54bd04ef1e6af02e297df0b964c4154d78d0f7c",
+    "godot/scripts/usable_overlay.gd": "19a334be61ede09c5bb0c6641050423190e0d629c860236c4dc8d1af397219b6",
+    "godot/scripts/usable_runtime.gd": "9112b4bee63e27defbe3018ef1885d9bc3407c0e2ac055198be019866bd7f120",
+    "godot/scripts/usable_session.gd": "0b6c3a1903f1469a7ee2a9f94e5f7fcb23687e1d2eeca9dcc79e670926c3bc50",
+    "godot/scripts/water_experiment_blind.gd": "25dab75373382c09d11afeda4e3b9ab027e491c4f83f6d4b526f5f824a11ae85",
+    "godot/scripts/water_experiment_contract.gd": "80c3147e28885b099d67dcb89d4327e58d84fed7357c76d2d42db65cc8375d6a",
+    "godot/scripts/water_experiment_panel.gd": "0ff5791741fcf72220a72f161ceecdb553bf827838c0d1aad9c19c420b5ee903",
+    "godot/scripts/water_experiment_profiles.gd": "172cd621c16561fce17f3a16e80a060007348201c2b901922531cd620dabaca5",
+    "godot/scripts/water_feel_scenarios.gd": "3eed68b0cf4a986c516f7b7962b91ad71e1059998ca794c0563026322b8628f7",
+    "godot/scripts/water_feel_web_probe.gd": "81ddc84d026fe7a81868a59ab5f0556e34885275ef3c1fc484e884d9549de2a4",
+    "godot/scripts/water_presentation_model.gd": "6c5d808c98ef3359b4d697a46750dec41f344894ec58b5e2adc5a7e9969c4f24",
+    "godot/scripts/wave_flow_evaluation.gd": "67be655258ab8d9a5bbf12460e1154270f620151c63caf54ad47ee4d8258828a",
+    "godot/scripts/wave_flow_session.gd": "8ec41d437370a8f42753c17caf13925265c6ff26bf944c70aa43d9e62590372a",
+    "godot/scripts/web_capabilities.gd": "c7435f4af9e5161e6aab337b1804e5fe2e39b974f2149b519778caaf6e311527",
+    "godot/scripts/web_demo_controller.gd": "2e244b711e3efb735184a797fa0e035a8671f72549db7d955d25a8ba4b216776",
+    "godot/scripts/web_demo_menu.gd": "97e1a82f7194773f236d891b38f83061c02d6cf58809317799f0c831f1ce1a3a",
+    "godot/scripts/web_rapier_probe.gd": "9c0105c7f57fe04642b09050f087ac4f5afcfe799ae2b06a24d85253eca0ff06",
+    "godot/scripts/web_worker_probe.gd": "e13b3e12484c41fd5d19b4b135bb2d464c576abce429a23cb3d1618a4150a2f5",
+    "godot/scripts/workbench_actor_catalog.gd": "83668bcbdedf6eacac8e1af9e1cab83e9a291c7d1c5d54dc25cdc6df876c36ca",
+    "godot/scripts/workbench_actor_control.gd": "342a925a2ba0df06599768879fbb04e9f687dac21c0d72147cb1253b51c0cbff",
+    "godot/scripts/workbench_actor_interaction.gd": "9b8a36ddc7727975c65cfe719cf22f004541b910e29aace5366ef180496fe3fe",
+    "godot/scripts/workbench_actor_interaction_overlay.gd": "4cdcd13d791e4d3d690731c73e40ad82f62bce024bb65ca8bf332a8e65d7e577",
+    "godot/scripts/workbench_actor_manipulator.gd": "5955f1df055f27bea7e75b515126efda7ac3a90bda0cacff1367c56ace021222",
+    "godot/scripts/workbench_actor_panel.gd": "c9da857c08412956a849bf438434bf70935d0743a66c54dacdb9d8276f041bd8",
+    "godot/scripts/workbench_actor_sandbox.gd": "c113992b2e3c8d02f9898e6add3983bf431bb4c9f12927235983a816e5e79dc1",
+    "godot/scripts/workbench_emitter.gd": "ceb446312deea414208f999c7f2d92b44c136cb6565c90c027ed07516ab5d6fe",
+    "godot/scripts/workbench_engine_lab.gd": "e45112831610c7d1996e4044ea3c6a2a370ff8ad41fe22ccde0b3956f9c24ecf",
+    "godot/scripts/workbench_file_transaction.gd": "d4f7eb8b60247d24f1105c661ff7c431356101ee541ac5abfbd257660afea64a",
+    "godot/scripts/workbench_generated_map.gd": "b3561ad426f6efa1ae0b4d148d561536824adaac06f0a9c427d0e4b67cd618c6",
+    "godot/scripts/workbench_generator_dialog.gd": "cb3d0d1e205faab9609f52c60fbb21fc9751df93f837a9af63899e965a5f871e",
+    "godot/scripts/workbench_lab_window_policy.gd": "2732fc51af3df42671a2bafde14579d2df761e9699f13e565921fde440e9ca7d",
+    "godot/scripts/workbench_liquid_equipment.gd": "27411a621e6fb3faf98a19688aa31c7df8843c60dc4fcb662751162b27ff5ee4",
+    "godot/scripts/workbench_liquid_equipment_panel.gd": "30fd3eba2e3e68ff9859192fd46a5ada5955de536d4cdee4db601cf3505b44dc",
+    "godot/scripts/workbench_material_audition_scenes.gd": "259b7f98748906ba2b2eff029e4a983ad0aa74dfc4ea5864de0a3da40f3b8f33",
+    "godot/scripts/workbench_material_baseline.gd": "33ad72104cb233214526248fcb629e77c825dcb705c5ed32d1e45bc1551aab63",
+    "godot/scripts/workbench_material_timeline.gd": "b6a9e447708515d55a3533e874f71b47229da160f0364dd9d29370d814d15efb",
+    "godot/scripts/workbench_native_rendezvous.gd": "67837fa261cae861f4bc4fb08d0816447d4fa23826914f464ba7020a29950385",
+    "godot/scripts/workbench_owner_gameplay.gd": "d85197b0715f2febde7f27a1792976d44d9c82d7930ce3e7e97d8e07b8b94c8e",
+    "godot/scripts/workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+    "godot/scripts/workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+    "godot/scripts/workbench_paint_editor_history.gd": "1e9aa02be1247874e9e507129a404c1aba9a76399a23978dd6039de0bf96732a",
+    "godot/scripts/workbench_paint_editor_overlay.gd": "23b182e46738a94995dcc96b9f2619c395db27d809d8f4d4ce8cdc530da9d6c6",
+    "godot/scripts/workbench_paint_editor_shapes.gd": "c0bea86eae202bc197a386615bb24f125d25313d0f8071b8566dad10e64ee912",
+    "godot/scripts/workbench_physics_bridge.gd": "2ff6f680d4edd1308e70d0718c12888ca763f66cb5a8284110ee81c645dcb335",
+    "godot/scripts/workbench_pose_trace.gd": "ff2dae72121cc5cf2f08c320956f81972cbdae2452fbbe3eb02954cc6fb04eff",
+    "godot/scripts/workbench_powder_source.gd": "c724cc84ae5bd8cda3d8a83984b026948f57400bd313272fffc4bee0ae46a58c",
+    "godot/scripts/workbench_presentation_coherence.gd": "6d246f609e260f1ac69930ebf2404a280339a03ba5dcad4e2b102f4aca3b3fd9",
+    "godot/scripts/workbench_presentation_history.gd": "7905a0ba67ad07c4eeef4095a246aeda9edf6c8659d885c3d9022b8ce2a9dd9c",
+    "godot/scripts/workbench_presentation_submission.gd": "14fc27dc18587f41ba1958b6eeb38e16020428a7c153a237e3025a8533a430b4",
+    "godot/scripts/workbench_reactive_policy.gd": "17097c342757755b469cda3f7c1b310a5de812d21e768488d79ade46fd3a4e6f",
+    "godot/scripts/workbench_reciprocal_overlay.gd": "39f82206cb6bd5e40915a6307264691a03b06e845376eb63d8066373ec64b411",
+    "godot/scripts/workbench_reciprocal_panel.gd": "526d5c472357c3d6a364e2ab5ebfe31ac858b28d2774af29f223d6910c6fa61c",
+    "godot/scripts/workbench_reciprocal_protocol.gd": "631ed2b7d13792e7f8763c7464bea98780c9b8ce8dd169f32f398ae540ddc428",
+    "godot/scripts/workbench_same_frame_continuation.gd": "99c2aba2f4ea52f0643cf42d2366b80d0cd5d4f71243d0d0ceeb2143eb82fcb1",
+    "godot/scripts/workbench_sandbox_capacity.gd": "bba4245b878709054fcc4af9dca29d2da43cfbf7cde6efd956f7a914ad25f7ea",
+    "godot/scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+    "godot/scripts/workbench_water_comparison_scenes.gd": "e2127c0da8ce3469054305631f7313a8d7a336723229214ce16e803accc371a4",
+    "godot/scripts/workbench_water_composition.gd": "8ddcba261a192cf43cc996a45b992c2f268a06c337f3b53947fbc6750b810ee3",
+    "godot/scripts/workbench_water_lab.gd": "8d722b6ba76098547f3bf7af09d8430191dfa204aa2b5da378fc76ed2bd7fe4d",
+    "godot/scripts/workbench_water_spray_panel.gd": "e47f1ddc48090fa08dc182c389dfb36d459eb15f6d9db4b6928e7efa06c91894",
+    "godot/scripts/worker_benchmark.gd": "9028c48f440f3ee436403fa4b65e209094514ecceb274c6a1cbc6d81b539f121",
+    "godot/scripts/worldgen_preview.gd": "f9f23c1b0f968a341560646489ec940767a9efaaf11f23b0d1c5f0c58389bd3f",
+    "godot/scripts/worldgen_qualification.gd": "5b4a54e0a4933646e5822947040f1c3613a7387c3853a25f95d4b5429db354f5",
+    "godot/scripts/worldgen_qualification_data.gd": "ea518a05167d728df2dab4528152d6462c5b8dc873f75b8a3179eb6bf707da47",
+    "godot/scripts/worldgen_workbench.gd": "12e3cbf7869c7f84058599c2708c14f3c271672a79ecd42a2b785b052f6fc56f",
+    "godot/scripts/worldgen_workbench_tools.gd": "764e1eac346ea8fba5e29d572b22548e27971d766755291a67b2d35aacb38908"
+  },
+  "seconds": 17.511230444999455,
+  "started_utc": "2026-12-03T23:16:00.514991+00:00",
+  "verified_build_inputs": 6,
+  "verified_compiled_inputs": 129
+}

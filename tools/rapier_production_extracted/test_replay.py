@@ -28,6 +28,8 @@ class Guards(unittest.TestCase):
         self.assertEqual(replay.entry_arguments("rapier_collision_bench.tscn", True),
                          ["res://rapier_collision_bench.tscn", "--quit-after", "6", "--", "--rapier-production-owned"])
         self.assertEqual(replay.entry_arguments("test_owned.gd", False), ["--script", "res://tests/test_owned.gd"])
+        self.assertEqual(replay.entry_arguments("benchmark_object_shard_owned.gd", False),
+                         ["--script", "res://tests/benchmark_object_shard_owned.gd"])
         for entry in ("res://main.tscn", "../main.tscn", "main.gd", "test_one.gd --quit", "scene.tscn/other", "scene\\name.tscn"):
             with self.subTest(entry=entry), self.assertRaises(ValueError):
                 replay.entry_arguments(entry, True)

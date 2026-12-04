@@ -10,6 +10,20 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Mechanical consumer convergence — 2026-12-03
+
+**Implemented opt-in successor / Draft/HOLD with source-specific qualification:**
+[PR #886](https://github.com/techrote/cybersand/pull/886) adds a leased dynamic
+mechanical roster, actual native World interval operations, scene-backed
+ObjectShard continuation and shared environmental consumer adapters. The
+[mechanical contract](../architecture/mechanical-consumers.md) separates native
+semantic ticks from bounded solver segments and refuses invented rollback.
+The [qualification runbook](../operations/mechanical-consumer-convergence.md)
+keeps local diagnostics, pinned builds, complete application qualification,
+runtime publication and physical owner acceptance separately attributable.
+Complete individual vehicle applications and arbitrary constrained actuation
+remain outside this shared-adapter admission. Ordinary defaults are preserved.
+
 ## Rapier production admission — 2026-12-03
 
 **Implemented narrow corrections / final qualification pending:** the existing

@@ -109,6 +109,15 @@ Dictionary CyberNativeCellWorld::native_failure_status() const {
 }
 
 void CyberNativeCellWorld::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("mechanical_owner_bind", "request"), &CyberNativeCellWorld::mechanical_owner_bind);
+    ClassDB::bind_method(D_METHOD("mechanical_owner_retire", "request"), &CyberNativeCellWorld::mechanical_owner_retire);
+    ClassDB::bind_method(D_METHOD("mechanical_interval_begin", "request"), &CyberNativeCellWorld::mechanical_interval_begin);
+    ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request"), &CyberNativeCellWorld::mechanical_segment_prepare);
+    ClassDB::bind_method(D_METHOD("mechanical_segment_commit", "identity", "poses", "workbench_sample"),
+        &CyberNativeCellWorld::mechanical_segment_commit, DEFVAL(Dictionary()));
+    ClassDB::bind_method(D_METHOD("mechanical_interval_complete", "request"), &CyberNativeCellWorld::mechanical_interval_complete);
+    ClassDB::bind_method(D_METHOD("mechanical_interval_cancel", "request"), &CyberNativeCellWorld::mechanical_interval_cancel);
+    ClassDB::bind_method(D_METHOD("mechanical_interval_status"), &CyberNativeCellWorld::mechanical_interval_status);
     ClassDB::bind_method(D_METHOD("get_material_audition_state"), &CyberNativeCellWorld::get_material_audition_state);
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
     ClassDB::bind_method(D_METHOD("diagnostic_reset", "options"), &CyberNativeCellWorld::diagnostic_reset);
@@ -165,6 +174,23 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_default_demo_identity"), &CyberNativeCellWorld::get_default_demo_identity);
     ClassDB::bind_method(D_METHOD("simulation_tick"),
                          &CyberNativeCellWorld::simulation_tick);
+    ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds"), &CyberNativeCellWorld::object_shard_attach);
+    ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
+    ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true));
+    ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
+    ClassDB::bind_method(D_METHOD("object_shard_edit_cell", "cell", "material", "state_a", "state_b", "temperature"), &CyberNativeCellWorld::object_shard_edit_cell);
+    ClassDB::bind_method(D_METHOD("object_shard_inspect_cell", "cell"), &CyberNativeCellWorld::object_shard_inspect_cell);
+    ClassDB::bind_method(D_METHOD("object_shard_prepare_next"), &CyberNativeCellWorld::object_shard_prepare_next);
+    ClassDB::bind_method(D_METHOD("object_shard_cancel_precommit", "request"), &CyberNativeCellWorld::object_shard_cancel_precommit);
+    ClassDB::bind_method(D_METHOD("object_shard_acknowledge", "receipt"), &CyberNativeCellWorld::object_shard_acknowledge);
+    ClassDB::bind_method(D_METHOD("object_shard_accept_motion", "poses"), &CyberNativeCellWorld::object_shard_accept_motion);
+    ClassDB::bind_method(D_METHOD("object_shard_constrain_motion", "poses", "policy", "owner_ids"),
+        &CyberNativeCellWorld::object_shard_constrain_motion, DEFVAL(Array()));
+    ClassDB::bind_method(D_METHOD("object_shard_accept_workbench_motion", "poses", "states", "geometry", "bodies", "session", "epoch"),
+        &CyberNativeCellWorld::object_shard_accept_workbench_motion);
+    ClassDB::bind_method(D_METHOD("object_shard_erase_shard", "receipt"), &CyberNativeCellWorld::object_shard_erase_shard);
+    ClassDB::bind_method(D_METHOD("object_shard_ignite_shard", "id", "generation", "cell"), &CyberNativeCellWorld::object_shard_ignite_shard);
+    ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
     ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
     ClassDB::bind_method(D_METHOD("get_attempted_tick_index"),
                          &CyberNativeCellWorld::get_attempted_tick_index);
@@ -191,6 +217,8 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::material_at);
     ClassDB::bind_method(D_METHOD("stored_material_at", "x", "y"),
                          &CyberNativeCellWorld::stored_material_at);
+    ClassDB::bind_method(D_METHOD("inspect_material_census", "maximum_cells"),
+                         &CyberNativeCellWorld::inspect_material_census);
     ClassDB::bind_method(D_METHOD("box_collides", "origin", "size"),
                          &CyberNativeCellWorld::box_collides);
     ClassDB::bind_method(D_METHOD("character_box_collides", "origin", "size", "mode"),
@@ -307,6 +335,7 @@ std::int64_t CyberNativeCellWorld::logical_processor_count() {
 }
 
 void CyberNativeCellWorld::create_world() {
+    retire_shard_for_world_replacement();
     try {
         // Reject the preserved negative experiment explicitly. The ordinary
         // reference path remains the only admitted column execution layout.
@@ -462,6 +491,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
         });
 
         candidate->set_simulation_region(world_->simulation_region());
+        retire_shard_for_world_replacement();
         world_.swap(candidate);
         committed = true;
         tick_failure_count_ = 0; last_tick_error_ = String{};
@@ -516,13 +546,298 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
     density_limit_ = 1.6;
 }
 
+void CyberNativeCellWorld::retire_shard_for_world_replacement() noexcept {
+    // Must happen before World pointer swap or owner destruction.
+    if (mechanical_.bound || mechanical_.phase != MechanicalPhase::Idle) mechanical_.phase = MechanicalPhase::Retired;
+    mechanical_.bound = false;
+    mechanical_.owner = {};
+    shard_lab_.unref();
+    shard_owner_thread_ = {};
+    shard_quarantined_ = false;
+}
+
+bool CyberNativeCellWorld::object_shard_retire() {
+    if (mechanical_.bound || mechanical_mutation_fenced() || mechanical_.phase == MechanicalPhase::Ready) return false;
+    if (!shard_owner()) return false;
+    if (shard_lab_->coordinator_->detach().outcome!=cybersand::object_shard::Outcome::Retired)
+        return false;
+    retire_shard_for_world_replacement();
+    return true;
+}
+
+Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
+    Dictionary refused;
+    refused["ok"] = false;
+    refused["outcome"] = "SameWorldAttachmentRefused";
+    if (mechanical_mutation_fenced() || mechanical_.phase == MechanicalPhase::Ready) return refused;
+    if (active_resident_handle_ != 0) {
+        refused["detail"] = "Persistent Areas requires a structural-body-free World";
+        return refused;
+    }
+    if (world_ == nullptr || world_->has_failed() || world_->is_tick_in_progress() ||
+        !workbench_ || shard_lab_.is_valid() ||
+        bounds.size.x < 64 || bounds.size.y < 64 ||
+        bounds.size.x > 1024 || bounds.size.y > 1024 ||
+        static_cast<std::int64_t>(bounds.size.x) * bounds.size.y > 1048576 ||
+        bounds.position.x < 0 || bounds.position.y < 0 ||
+        bounds.get_end().x > extent_.x || bounds.get_end().y > extent_.y ||
+        world_->completed_tick_index() == 0)
+        return refused;
+    try {
+        for (const auto& body:current_bodies_)
+            if (body.valid && body.id>=cybersand::object_shard::Coordinator::kFirstMutableBodyId) {
+                refused["detail"]="An existing actor occupies an ID reserved for a mutable structural body";
+                refused["first_mutable_body_id"]=cybersand::object_shard::Coordinator::kFirstMutableBodyId;
+                refused["conflicting_body_id"]=body.id;
+                return refused;
+            }
+        cybersand::object_shard::Config config;
+        config.scenario = 0; // Do not create or paint a competing Lab World.
+        config.world_bounds = {bounds.position.x, bounds.position.y,
+            static_cast<std::uint16_t>(bounds.size.x),
+            static_cast<std::uint16_t>(bounds.size.y)};
+        config.limits.max_shards=16;
+        config.limits.max_area=16384;
+        config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(65536,config.world_bounds.area()));
+        config.limits.max_shapes=512;
+        shard_gcr_mask_.assign(static_cast<std::size_t>(extent_.x)*extent_.y,0);
+        shard_gcr_cells_.reserve(shard_gcr_mask_.size());
+        Ref<CyberObjectShardLab> pending = Ref<CyberObjectShardLab>(memnew(CyberObjectShardLab));
+        auto receipt = pending->attach_owner_world(*world_, config);
+        if (!receipt.get("ok", false)) return receipt;
+        shard_lab_ = pending;
+        shard_owner_thread_ = std::this_thread::get_id();
+        shard_quarantined_ = false;
+        receipt["native_instance_id"] = static_cast<std::int64_t>(get_instance_id());
+        receipt["same_world"] = true;
+        receipt["worker_exclusive"] = true;
+        return receipt;
+    } catch (const std::exception& error) {
+        refused["detail"] = String(error.what());
+        return refused;
+    }
+}
+
+Dictionary CyberNativeCellWorld::object_shard_status() const {
+    Dictionary status;
+    status["attached"] = false;
+    status["outcome"] = "SameWorldAdapterMissing";
+    if (!shard_owner() || !shard_lab_->coordinator_ || world_ == nullptr) return status;
+    const auto proof = shard_lab_->coordinator_->m4_owner_readback();
+    const bool attached = shard_lab_->coordinator_->same_world_attached(*world_) &&
+        proof.world_available && !world_->has_failed() && !shard_quarantined_;
+    status["attached"] = attached;
+    status["outcome"] = attached ? "AttachedSameWorld" : "OwnerHeld";
+    status["native_instance_id"] = static_cast<std::int64_t>(get_instance_id());
+    status["session"] = static_cast<std::int64_t>(proof.session);
+    status["shard_session"] = static_cast<std::int64_t>(proof.session);
+    status["world_incarnation"] = static_cast<std::int64_t>(proof.world_incarnation);
+    status["tick"] = static_cast<std::int64_t>(proof.tick);
+    status["paused"] = proof.paused;
+    status["promotion_pending"] = proof.promotion_pending;
+    status["quarantined"] = proof.quarantined || shard_quarantined_;
+    status["active_bodies"] = proof.active_count;
+    status["can_retire"] = shard_lab_->coordinator_->can_detach();
+    status["max_bodies"] = shard_lab_->coordinator_->config().limits.max_shards;
+    status["max_body_area"] = shard_lab_->coordinator_->config().limits.max_area;
+    status["max_total_area"] = shard_lab_->coordinator_->config().limits.max_total_area;
+    status["relocation_radius"] = cybersand::object_shard::Coordinator::kAttachedRelocationRadius;
+    status["relocation_probe_budget"] = shard_lab_->coordinator_->config().relocation_probe_budget;
+    status["first_mutable_body_id"] = cybersand::object_shard::Coordinator::kFirstMutableBodyId;
+    status["physical_fragmentation"] = true;
+    status["settled_reabsorption"] = true;
+    status["reabsorption_policy"] = "explicit slow quarter-turn body; unique empty grid destinations; freeze, World transfer, physical retirement receipts";
+    status["support_policy"] = "boundary-rooted connected architecture; severed Wall caps travel with structure";
+    return status;
+}
+
+Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world) {
+    return shard_owner() ? shard_lab_->snapshot(include_world) : Dictionary{};
+}
+Dictionary CyberNativeCellWorld::object_shard_workbench_action(const Dictionary& request) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    if (!shard_owner() || !world_ || world_->has_failed() ||
+        request.get("native_instance_id",Variant()).get_type()!=Variant::INT ||
+        static_cast<std::int64_t>(request.get("native_instance_id",0))!=static_cast<std::int64_t>(get_instance_id())) {
+        Dictionary refusal;refusal["ok"]=false;refusal["outcome"]="ForeignNativeOwner";return refusal;
+    }
+    if (request.has("terrain_cells")) {
+        const Variant observation_value=request.get("observation",Variant());
+        if (observation_value.get_type()!=Variant::DICTIONARY) {
+            Dictionary refused;refused["ok"]=false;refused["outcome"]="VisiblePublicationRequired";return refused;
+        }
+        const Dictionary observation=observation_value;
+        if (observation.get("world_revision",Variant()).get_type()!=Variant::INT ||
+            static_cast<std::int64_t>(observation["world_revision"])!=static_cast<std::int64_t>(revision_)) {
+            Dictionary refused;refused["ok"]=false;refused["outcome"]="Stale";
+            refused["detail"]="terrain batch visible World revision changed";return refused;
+        }
+    }
+    const auto before=shard_lab_->coordinator_->world_material_revision();
+    auto receipt=shard_lab_->workbench_action(request);
+    if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
+    receipt["native_instance_id"]=static_cast<std::int64_t>(get_instance_id());
+    receipt["world_revision"]=static_cast<std::int64_t>(revision_);
+    return receipt;
+}
+Dictionary CyberNativeCellWorld::object_shard_edit_cell(Vector2i cell,
+    std::int64_t material, std::int64_t state_a, std::int64_t state_b, std::int64_t temperature) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    if (!shard_owner() || !world_ || world_->has_failed()) {
+        Dictionary refused;
+        refused["ok"] = false;
+        refused["outcome"] = "SameWorldWorkerRequired";
+        return refused;
+    }
+    const auto before=shard_lab_->coordinator_->world_material_revision();
+    auto receipt=shard_lab_->edit_cell(cell, material, state_a, state_b, temperature);
+    if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
+    return receipt;
+}
+Dictionary CyberNativeCellWorld::object_shard_inspect_cell(Vector2i cell) const {
+    return shard_owner() ? shard_lab_->inspect(cell) : Dictionary{};
+}
+Dictionary CyberNativeCellWorld::object_shard_prepare_next() {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    return shard_owner() ? shard_lab_->prepare_next() : Dictionary{};
+}
+Dictionary CyberNativeCellWorld::object_shard_cancel_precommit(const Dictionary& request) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    Dictionary refused; refused["ok"]=false; refused["accepted"]=false; refused["reason"]="precommit_identity";
+    if (!shard_owner() || !mechanical_.bound || !world_ || world_->has_failed()) return refused;
+    const auto& current=shard_lab_->coordinator_->snapshot(false);
+    for (const char* key : {"native_instance_id", "shard_session", "world_incarnation", "generation", "transaction"})
+        if (request.get(key,Variant()).get_type()!=Variant::INT) return refused;
+    if (static_cast<std::int64_t>(request["native_instance_id"])!=static_cast<std::int64_t>(get_instance_id()) ||
+        static_cast<std::int64_t>(request["shard_session"])!=static_cast<std::int64_t>(current.session) ||
+        static_cast<std::int64_t>(request["world_incarnation"])!=static_cast<std::int64_t>(current.world_incarnation) ||
+        static_cast<std::int64_t>(request["generation"])!=static_cast<std::int64_t>(mechanical_.generation)) return refused;
+    const auto transaction=static_cast<std::int64_t>(request["transaction"]);
+    // Never call the research cancel path after a World debit: its recovery
+    // disposition is quarantine, not rollback. This production operation is
+    // restricted to an actual, still-reversible preparation in this World.
+    if (transaction<=0 || !current.promotion.present || current.reabsorption.present ||
+        static_cast<std::uint64_t>(transaction)!=current.promotion.transaction ||
+        current.promotion.phase!=cybersand::object_shard::Phase::Prepared) {
+        refused["reason"]="precommit_only"; return refused;
+    }
+    auto result=shard_lab_->cancel(transaction);
+    const bool cancelled=static_cast<String>(result.get("outcome",String()))=="Cancelled";
+    result["ok"]=cancelled; result["accepted"]=cancelled;
+    result["reason"]=cancelled ? "precommit_cancelled" : "precommit_cancel_refused";
+    result["native_instance_id"]=static_cast<std::int64_t>(get_instance_id());
+    result["shard_session"]=static_cast<std::int64_t>(current.session);
+    result["world_incarnation"]=static_cast<std::int64_t>(current.world_incarnation);
+    result["generation"]=static_cast<std::int64_t>(mechanical_.generation);
+    result["material_effects_committed"]=false;
+    return result;
+}
+Dictionary CyberNativeCellWorld::object_shard_acknowledge(const Dictionary& receipt) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    if (!shard_owner()) return {};
+    const auto before=shard_lab_->coordinator_->world_material_revision();
+    auto result=shard_lab_->acknowledge(receipt);
+    result["native_instance_id"]=static_cast<std::int64_t>(get_instance_id());
+    if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
+    return result;
+}
+Dictionary CyberNativeCellWorld::object_shard_accept_motion(const Array& poses) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    if (!shard_owner()) return {};
+    const auto before=shard_lab_->coordinator_->world_material_revision();
+    auto result=shard_lab_->accept_motion(poses);
+    if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
+    return result;
+}
+Dictionary CyberNativeCellWorld::object_shard_constrain_motion(const Array& poses, const String& policy,
+        const Array& owner_ids) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    if (!shard_owner()) return {};
+    const auto before=shard_lab_->coordinator_->world_material_revision();
+    auto result=shard_lab_->constrain_motion(poses,policy,owner_ids);
+    if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
+    return result;
+}
+Dictionary CyberNativeCellWorld::object_shard_accept_workbench_motion(const Array& poses,
+    const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& bodies,
+    std::int64_t session, std::int64_t epoch) {
+    Dictionary result;
+    if (!shard_owner() || !world_ || world_->has_failed() || shard_lab_->coordinator_->paused()) {
+        result["ok"]=false;result["outcome"]="SameWorldMotionHeld";return result;
+    }
+    // The worker invokes one exclusive command for the actual shared Rapier
+    // segment. Install its exact GCR sample before validating the shard pose;
+    // no native tick, equipment effect or publication can interleave. Expected
+    // pose refusal retains this actual immutable-body occupancy and holds play.
+    if (!prepare_workbench_coupling(states,geometry,bodies,session,epoch,false)) {
+        result["ok"]=false;result["outcome"]="WorkbenchMotionSampleRefused";return result;
+    }
+    result=object_shard_accept_motion(poses);
+    result["workbench_session"]=session;result["workbench_epoch"]=epoch;
+    result["workbench_sample_applied"]=true;
+    result["native_instance_id"]=static_cast<std::int64_t>(get_instance_id());
+    return result;
+}
+Dictionary CyberNativeCellWorld::object_shard_erase_shard(const Dictionary& receipt) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    return shard_owner() ? shard_lab_->erase_shard(receipt) : Dictionary{};
+}
+Dictionary CyberNativeCellWorld::object_shard_ignite_shard(
+    std::int64_t id, std::int64_t generation, std::int64_t cell) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
+    return shard_owner() ? shard_lab_->ignite_shard(id, generation, cell) : Dictionary{};
+}
+
+// Material and shard collision domains join inside the authoritative World.
+bool CyberNativeCellWorld::compose_shard_with_workbench_occupancy() {
+    if (!shard_owner()) return true;
+    auto& gcr=shard_gcr_cells_;
+    gcr.clear();
+    for (const auto index : raster_indices_) {
+        if (index < 0 || index >= extent_.x * extent_.y) return false;
+        const auto x = index % extent_.x, y = index / extent_.x;
+        const auto id = shard_gcr_mask_[static_cast<std::size_t>(index)];
+        if (id == 0) continue;
+        if (id >= cybersand::object_shard::Coordinator::kFirstMutableBodyId) return false;
+        gcr.push_back({x, y, id});
+    }
+    std::sort(gcr.begin(), gcr.end(), [](const auto& a, const auto& b) {
+        return a.y != b.y ? a.y < b.y : a.x < b.x;
+    });
+    gcr.erase(std::unique(gcr.begin(), gcr.end(), [](const auto& a, const auto& b) {
+        return a.x == b.x && a.y == b.y;
+    }), gcr.end());
+    return shard_lab_->coordinator_->set_immutable_occupancy(gcr).outcome ==
+        cybersand::object_shard::Outcome::Accepted;
+}
+
 bool CyberNativeCellWorld::simulation_tick() {
+    if (!mechanical_.committing_tick && (mechanical_.bound || mechanical_mutation_fenced() || mechanical_.phase == MechanicalPhase::Ready))
+        return false; // A native-issued lease authorizes its own later completion only.
     if (world_ == nullptr || world_->has_failed()) return false;
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
+    const auto shard_before=shard_owner() ? shard_lab_->coordinator_->world_material_revision() : 0;
     try {
+        if (shard_owner()) {
+            const auto admission = shard_lab_->coordinator_->begin_owner_world_tick();
+            if (admission.outcome != cybersand::object_shard::Outcome::Accepted) {
+                shard_quarantined_ = true;
+                record_native_failure("ObjectShard owner tick admission", "physics or ownership barrier");
+                return false;
+            }
+        }
         last_stats_ = world_->tick();
-        if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U) ++revision_;
+        if (shard_owner()) {
+            const auto advanced = shard_lab_->after_owner_tick();
+            if (!advanced.get("ok", false)) {
+                shard_quarantined_ = true;
+                record_native_failure("ObjectShard after owner tick", "exact owner-local service refused");
+                return false;
+            }
+        }
+        if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U ||
+            (shard_owner() && shard_lab_->coordinator_->world_material_revision()!=shard_before)) ++revision_;
         succeeded = true;
     } catch (const std::exception& error) {
         record_native_failure("simulation_tick", error.what());
@@ -543,6 +858,7 @@ bool CyberNativeCellWorld::simulation_tick() {
 void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_y,
                                      std::int64_t radius, std::int64_t material_id,
                                      std::int64_t emission_flags) try {
+    if (mechanical_mutation_fenced()) return;
     if (world_ == nullptr || world_->has_failed() || radius < 0 || radius > 128 || material_id < 0 ||
         material_id > 255 || !cybersand::valid_material(static_cast<std::uint16_t>(material_id))) {
         return;
@@ -560,6 +876,8 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
     }
     const auto& definition = cybersand::MaterialRules::descriptor(material);
     const auto radius_squared = radius * radius;
+    const auto shard_before = shard_owner()
+        ? shard_lab_->coordinator_->world_material_revision() : 0;
     bool changed = false;
     bool hard_changed = false;
     for (auto offset_y = -radius; offset_y <= radius; ++offset_y) {
@@ -577,7 +895,11 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
             if (material == cybersand::Material::Water && (emission_flags & 1) != 0) {
                 state_b = world_->config().water_experiment_policy.coherence_ticks();
             }
-            if (!world_->set_cell_state(x, y, material, state_a, state_b)) {
+            const bool written=shard_owner()
+                ? shard_lab_->coordinator_->edit(x,y,{material,state_a,state_b,
+                    world_->stored_temperature(x,y)}).outcome==cybersand::object_shard::Outcome::Accepted
+                : world_->set_cell_state(x, y, material, state_a, state_b);
+            if (!written) {
                 continue;
             }
             changed = true;
@@ -586,6 +908,13 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
                                cybersand::MaterialRules::is_hard_surface(material);
         }
     }
+    // The coordinator accepts an unchanged World cell without writing it.
+    // A partly protected Erase can therefore contain successful acknowledgements
+    // but no mutation at all. Bind the application revision to the actual native
+    // mutation witness, including state changes, as the direct shard edit path
+    // already does; otherwise NoChanges render packets cannot publish that
+    // fictitious revision and a paused material publication waits forever.
+    if (shard_owner()) changed = shard_lab_->coordinator_->world_material_revision() != shard_before;
     if (changed) ++revision_;
     if (hard_changed) ++hard_surface_revision_;
 } catch (const std::exception& error) {
@@ -609,6 +938,7 @@ void CyberNativeCellWorld::paint_disc(std::int64_t centre_x, std::int64_t centre
 }
 
 void CyberNativeCellWorld::prepare_rigid_body_coupling(const PackedFloat32Array& states, bool resolve_overlaps) try {
+    if (mechanical_mutation_fenced()) return;
     if (workbench_ || world_ == nullptr || world_->has_failed()) return;
     parse_body_states(states);
     prepare_body_coupling(resolve_overlaps);
@@ -621,31 +951,50 @@ void CyberNativeCellWorld::prepare_rigid_body_coupling(const PackedFloat32Array&
 }
 
 void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
+    const auto shard_before=shard_owner() ? shard_lab_->coordinator_->world_material_revision() : 0;
     coupling_failure_context_ = {"clear swept mask"};
-    world_->clear_transient_obstacles();
+    if (shard_owner()) {
+        for (const auto index:raster_indices_) shard_gcr_mask_[static_cast<std::size_t>(index)]=0;
+    } else world_->clear_transient_obstacles();
     clear_observations();
     spray_tick_ = {};
     spray_budget_used_.fill(0);
     raster_indices_.clear();
-    for (std::size_t body_id = 1; body_id <= current_body_high_water_; ++body_id) {
-        const auto& body = current_bodies_[body_id];
-        if (!body.valid) continue;
-        const auto& previous = previous_bodies_[body_id];
-        coupling_failure_context_ = {"raster swept mask", static_cast<std::uint16_t>(body_id)};
-        if (previous.valid) rasterize_body_sweep(body, previous);
-        else rasterize_body(body);
-    }
-    if (resolve_overlaps) {
-        coupling_failure_context_ = {"reconcile overlaps"};
-        reconcile_swept_overlaps();
+    // An attached physical subsegment requests no GCR overlap reconciliation
+    // and advances no World tick here. Its intermediate sweep has no observer;
+    // install the actual final GCR raster once before accepting shard poses.
+    // Preserve the ordinary non-M4 coupling path and every real swept solve.
+    if (resolve_overlaps || !shard_owner()) {
+        for (std::size_t body_id = 1; body_id <= current_body_high_water_; ++body_id) {
+            const auto& body = current_bodies_[body_id];
+            if (!body.valid) continue;
+            const auto& previous = previous_bodies_[body_id];
+            coupling_failure_context_ = {"raster swept mask", static_cast<std::uint16_t>(body_id)};
+            if (previous.valid) rasterize_body_sweep(body, previous);
+            else rasterize_body(body);
+        }
+        if (!compose_shard_with_workbench_occupancy()) {
+            record_native_failure("ObjectShard GCR swept compose", "shared occupancy refused");
+            return;
+        }
+        if (resolve_overlaps) {
+            coupling_failure_context_ = {"reconcile overlaps"};
+            reconcile_swept_overlaps();
+        }
     }
 
     coupling_failure_context_ = {"clear final mask"};
-    world_->clear_transient_obstacles();
+    if (shard_owner()) {
+        for (const auto index:raster_indices_) shard_gcr_mask_[static_cast<std::size_t>(index)]=0;
+    } else world_->clear_transient_obstacles();
     raster_indices_.clear();
     for (std::size_t body_id = 1; body_id <= current_body_high_water_; ++body_id) {
         coupling_failure_context_ = {"raster final mask", static_cast<std::uint16_t>(body_id)};
         if (current_bodies_[body_id].valid) rasterize_body(current_bodies_[body_id]);
+    }
+    if (!compose_shard_with_workbench_occupancy()) {
+        record_native_failure("ObjectShard GCR final compose", "shared occupancy refused");
+        return;
     }
     if (resolve_overlaps) {
         coupling_failure_context_ = {"boundary pressure"};
@@ -655,8 +1004,10 @@ void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
         else accumulate_granular_bearing();
     }
     retain_previous_body_states();
+    if (shard_owner() && shard_lab_->coordinator_->world_material_revision()!=shard_before) ++revision_;
     coupling_failure_context_ = {};
 }
+
 
 void CyberNativeCellWorld::clear_observations() {
     // Clear departed IDs as well as the newly admitted interval. Entries above
@@ -782,12 +1133,13 @@ void CyberNativeCellWorld::rasterize_body_sweep(const BodyState& body,
 
 void CyberNativeCellWorld::rasterize_transform(std::uint16_t body_id, Vector2 center,
                                                double rotation, Vector2 half_size) {
-    rasterize_transform_in(*world_, extent_, &raster_indices_, body_id, center, rotation, half_size);
+    rasterize_transform_in(*world_, extent_, &raster_indices_, body_id, center, rotation, half_size,
+        shard_owner() ? &shard_gcr_mask_ : nullptr);
 }
 
 void CyberNativeCellWorld::rasterize_transform_in(cybersand::World& world, Vector2i canvas,
     std::vector<std::int32_t>* indices, std::uint16_t body_id, Vector2 center,
-    double rotation, Vector2 half_size) {
+    double rotation, Vector2 half_size, std::vector<std::uint16_t>* staging_mask) {
     const auto cosine = std::cos(rotation);
     const auto sine = std::sin(rotation);
     const Vector2 extent{
@@ -811,7 +1163,11 @@ void CyberNativeCellWorld::rasterize_transform_in(cybersand::World& world, Vecto
             const Vector2 local{cosine * delta.x + sine * delta.y,
                                 -sine * delta.x + cosine * delta.y};
             if (std::abs(local.x) > half_size.x || std::abs(local.y) > half_size.y) continue;
-            if (world.set_transient_obstacle(x, y, body_id)) {
+            if (staging_mask) {
+                auto& target=(*staging_mask)[static_cast<std::size_t>(y)*canvas.x+x];
+                if (!target) {target=body_id;if (indices) indices->push_back(y*canvas.x+x);}
+                else target=std::min(target,body_id);
+            } else if (world.set_transient_obstacle(x, y, body_id)) {
                 if (indices) indices->push_back(y * canvas.x + x);
             }
         }
@@ -1175,6 +1531,37 @@ std::int64_t CyberNativeCellWorld::stored_material_at(std::int64_t x, std::int64
     return static_cast<std::int64_t>(world_->stored_material(x, y));
 }
 
+Dictionary CyberNativeCellWorld::inspect_material_census(std::int64_t maximum_cells) const {
+    Dictionary result;
+    result["ok"] = false;
+    result["schema"] = "resident-material-census-v1";
+    if (!world_ || has_failed() || maximum_cells < 1 || maximum_cells > 4'194'304 ||
+        (shard_lab_.is_valid() && !shard_owner())) {
+        result["outcome"] = "MaterialCensusOwnerOrCapacityRefused";
+        return result;
+    }
+    try {
+        const auto census = world_->material_census({0,0,extent_.x,extent_.y},
+            static_cast<std::size_t>(maximum_cells));
+        result["ok"] = census.complete;
+        result["outcome"] = census.complete ? "CompleteResidentMaterialCensus" : "MaterialCensusCapacity";
+        result["tick"] = static_cast<std::int64_t>(world_->completed_tick_index());
+        result["maximum_cells"] = maximum_cells;
+        result["resident_chunks"] = static_cast<std::int64_t>(census.resident_chunks);
+        result["scanned_cells"] = static_cast<std::int64_t>(census.scanned_cells);
+        PackedInt64Array total, outside;
+        if (census.complete) {
+            for (const auto value : census.material_cells) total.push_back(static_cast<std::int64_t>(value));
+            for (const auto value : census.outside_region_cells) outside.push_back(static_cast<std::int64_t>(value));
+        }
+        result["material_counts"] = total;
+        result["outside_viewport_counts"] = outside;
+    } catch (const std::exception& error) {
+        result["outcome"] = String::utf8(error.what());
+    }
+    return result;
+}
+
 std::int64_t CyberNativeCellWorld::rigid_body_id_at(std::int64_t x, std::int64_t y) const {
     if (has_failed() || !in_bounds(x, y)) return 0;
     return world_->transient_obstacle_at(x, y);
@@ -1213,6 +1600,7 @@ bool CyberNativeCellWorld::character_box_collides_in(
 
 std::int64_t CyberNativeCellWorld::character_disturb_granular(
     Vector2 origin, Vector2 size, double impact_speed) try {
+    if (mechanical_mutation_fenced()) return 0;
     if (world_ == nullptr || world_->has_failed() || !origin.is_finite() ||
         !size.is_finite() || !std::isfinite(impact_speed) || impact_speed < 24.0 ||
         size.x <= 0 || size.y <= 0 || size.x > 32 || size.y > 32 ||
@@ -1836,6 +2224,7 @@ void CyberNativeCellWorld::set_interest_center(Vector2i world_cell) try {
 void CyberNativeCellWorld::set_simulation_window(Vector2i view_origin, Vector2i view_size,
                                                  std::int64_t horizontal_buffer,
                                                  std::int64_t vertical_buffer) try {
+    if (mechanical_.bound) return; // Bound material ownership retains its admitted native region.
     if (has_failed()) return;
     last_view_origin_ = view_origin;
     last_view_size_ = view_size;
@@ -1879,6 +2268,7 @@ void CyberNativeCellWorld::refresh_simulation_region() {
 }
 
 void CyberNativeCellWorld::set_simulation_window_enabled(bool enabled) try {
+    if (mechanical_.bound) return;
     if (has_failed()) return;
     if (simulation_window_enabled_ == enabled) return;
     simulation_window_enabled_ = enabled;
@@ -2138,6 +2528,9 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
             ? std::make_unique<cybersand::RenderSnapshotExchange>(
                 3, 64, static_cast<std::size_t>(kWorldWidth) * kWorldHeight * 2U)
             : nullptr;
+        // All fallible preparation precedes retirement. The coordinator borrows
+        // the current World, so destroy it before swapping that owner away.
+        retire_shard_for_world_replacement();
         world_.swap(candidate);
         if (replacement_exchange) render_exchange_.swap(replacement_exchange);
         committed = true;
@@ -2171,6 +2564,7 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
 
 bool CyberNativeCellWorld::diagnostic_fill_rect(Vector2i origin, Vector2i size,
     std::int64_t material, std::int64_t state_b) try {
+    if (mechanical_mutation_fenced()) return false;
     if (!diagnostic_fixture_ || has_failed() || material < 0 ||
         material > static_cast<std::int64_t>(cybersand::kLastMaterial) ||
         !cybersand::valid_material(static_cast<std::uint16_t>(material)) || state_b < 0 || state_b > 255 ||
@@ -2199,6 +2593,7 @@ bool CyberNativeCellWorld::diagnostic_fill_rect(Vector2i origin, Vector2i size,
 
 Dictionary CyberNativeCellWorld::apply_player_material_field(Vector2i center,
     Vector2 direction, std::int64_t material_id, std::int64_t mode, std::int64_t phase) try {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
     Dictionary result;
     result["accepted"] = false;
     result["reason"] = "invalid_command";
@@ -2253,6 +2648,7 @@ Dictionary CyberNativeCellWorld::apply_player_material_field(Vector2i center,
 }
 
 bool CyberNativeCellWorld::diagnostic_relocate_cell(Vector2i from, Vector2i to) try {
+    if (mechanical_mutation_fenced()) return false;
     if (!diagnostic_fixture_ || world_ == nullptr || world_->has_failed() ||
         !in_bounds(from.x, from.y) || !in_bounds(to.x, to.y)) {
         return false;
@@ -2868,6 +3264,7 @@ std::int64_t CyberNativeCellWorld::get_liquid_policy_session_generation() const 
 bool CyberNativeCellWorld::water_experiment_fill_rect(
     Vector2i origin, Vector2i size, std::int64_t normalized_mass,
     std::int64_t coherence) try {
+    if (mechanical_mutation_fenced()) return false;
     if (world_ == nullptr || world_->has_failed() || normalized_mass < 1 ||
         normalized_mass > 255 || coherence < 0 ||
         coherence > world_->config().water_experiment_policy.coherence_ticks() ||
@@ -2915,6 +3312,7 @@ bool CyberNativeCellWorld::water_experiment_fill_rect(
 }
 
 bool CyberNativeCellWorld::water_experiment_erase_rect(Vector2i origin, Vector2i size) try {
+    if (mechanical_mutation_fenced()) return false;
     if (world_ == nullptr || world_->has_failed() || size.x < 1 || size.y < 1 ||
         !in_bounds(origin.x, origin.y) ||
         !in_bounds(static_cast<std::int64_t>(origin.x) + size.x - 1,
@@ -3094,5 +3492,6 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "workbench_granular_coupling.inc"
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
+#include "mechanical_native_interval.inc"
 
 }  // namespace godot

@@ -135,11 +135,15 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
 bool CyberNativeCellWorld::prepare_workbench_coupling(const PackedFloat64Array& states,
         const PackedFloat64Array& geometry, const Array& owners, std::int64_t session,
         std::int64_t epoch, bool resolve_overlaps) {
+    if (mechanical_mutation_fenced()) return false;
     if (!world_ || world_->has_failed() || !workbench_) return false;
     try {
         workbench_->valid = false;
         auto& next = workbench_->pending;
         if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch)) return false;
+        if (shard_owner()) for (std::size_t id = 1; id <= next.proxy_high_water; ++id)
+            if (next.proxies[id].valid && next.proxies[id].id >= cybersand::object_shard::Coordinator::kFirstMutableBodyId)
+                return false; // Mutable and immutable occupancy use disjoint identity ranges.
         const auto bin_high_water = std::max(workbench_->sample.proxy_high_water, next.proxy_high_water);
         workbench_->sample.assign_active(next);
         // Validated proxy IDs occupy 1..states.size()/17; retain exact sparse

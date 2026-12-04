@@ -89,7 +89,7 @@ func initialize(
 		return ERR_UNAVAILABLE
 	if str(ProjectSettings.get_setting(ENGINE_SETTING, "")) != EXPECTED_ENGINE:
 		return ERR_UNAVAILABLE
-	if not space.is_valid() or bodies.is_empty() or bodies.size() != body_sizes.size():
+	if not space.is_valid() or (bodies.is_empty() and not _allows_empty_roster()) or bodies.size() != body_sizes.size():
 		return ERR_INVALID_PARAMETER
 	if bodies.size() > CyberRigidBodyCoupling.MAX_BODIES:
 		return ERR_OUT_OF_MEMORY
@@ -170,6 +170,10 @@ func initialize(
 			PhysicsServer2D.body_set_state(_body_rids[body_index], PhysicsServer2D.BODY_STATE_SLEEPING, true)
 	refresh_all_states()
 	return OK
+
+
+func _allows_empty_roster() -> bool:
+	return false
 
 
 func shutdown() -> void:

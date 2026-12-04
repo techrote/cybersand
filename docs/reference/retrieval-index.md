@@ -10,6 +10,17 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Mechanical consumer convergence
+
+For sole ownership, dynamic cohorts, native leases, segmented time and partial
+completion, read the [mechanical consumer contract](../architecture/mechanical-consumers.md).
+For application-point transformations, command planning reads, finite actuators
+and environmental adapter scope, read the [shared adapter contract](../architecture/mechanical-consumer-adapters.md).
+The [qualification runbook](../operations/mechanical-consumer-convergence.md)
+owns source-bound delivery and the separate physical owner decision.
+[Focused questions](retrieval-questions-mechanical-consumers.json) supplement
+the unchanged frozen evaluation set.
+
 ## Rapier production completion
 
 The [production runbook](../operations/rapier-production-convergence.md) owns source/runtime selection, mandatory qualification, explicit limitations and physical owner acceptance. The [owned-session contract](../architecture/rapier-owned-physics-sessions.md) owns command, completed observation, native response and reconstruction semantics. [Completion questions](retrieval-questions-rapier-completion.json) are additive to the unchanged frozen evaluation set; original negative evidence remains separately attributed.

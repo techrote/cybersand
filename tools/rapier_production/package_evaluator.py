@@ -48,6 +48,24 @@ Enable **Live diagnostics** for optional contact reports and phase timings. The 
 
 **Body in Water** starts a rotating body partly immersed in a closed basin. Observe displacement, contact and continued motion. The display and saved report retain the exact Water quantity, accumulated native contact reports, displaced cells and unresolved cells. Unresolved displacement stays visible. This specimen demonstrates the current native interaction route; it does not assert floating equilibrium, complete material continuity or reciprocal energy conservation. A refused native response stops the scene and records its frontier instead of silently advancing.
 
+## Shared vehicle mechanics
+
+From Physics Workshop, open **Vehicle mechanics**. Select the native Water propulsor, virtual tracked vehicle, distributed flight forces, finite rotary mechanism, native Sand boom or destructible Wood glider. Use **W/S** for drive, **A/D** for steering, **Shift** to brake or brace, **P** to pause, **N** for one step and **R** for a fresh World. Sliders provide the same controls. The white cross marks the centre of mass, the green point marks the propulsor, and cyan arrows show delivered forces or contact impulses. Forces applied away from the centre of mass should also produce rotation.
+
+The Water specimen uses actual native Water sampling and displacement with pressure lift in zero gravity. The propulsor stops delivering thrust when its application point leaves Water. This is a bounded environmental interaction, not a complete floating-vessel admission. Virtual tracks exchange forces with their authored external terrain contract; the display does not assert reciprocal terrain momentum or a complete excavator cargo model. The distributed-flight specimen isolates the established aerodynamic force law.
+
+The **Destructible Wood glider** joins that force law to actual native coherent material. It receives one launch impulse and then advances under gravity and distributed aerodynamics. W applies flaps, S applies the airbrake, and A/D controls pitch. **Erode glider wing** removes four actual Wood cells through an explicit native edit; **Sever glider tail** cuts the connecting cells and admits a continuing tail fragment. These actions pause the specimen: resume or single-step to watch both bodies continue and land. Surviving material changes the aerodynamic regions, collider geometry, mass, centre of mass and inertia. The edits are not Acid chemistry. Complete PixelFlyers support/linkage, weather integration and application migration remain separate obligations. Mechanical-only capture is refused for this native material specimen.
+
+Try **Pause + capture**, then **Reconstruct** on an admitted mechanical specimen. The new generation should preserve the supported motion, geometry, mass and actuator state and continue when stepped. The native Water specimen refuses mechanical-only reconstruction because its material World requires a separate ownership handoff. Refusal is a visible boundary, not a saved complete World. The **Native Sand boom** uses a single fixed passive pin and bounded drive against actual native Sand. W lowers it, S reverses it and Shift brakes. Contact, displacement and unresolved relocation counts are shown separately. Mechanical-only capture is also refused for this material-bearing specimen. **Timing** enables optional diagnostics. Native workers are independently selectable at 1, 2, 4 and 6; changing them replaces the specimen through its ordinary lifecycle.
+
+## Destructible matter and native segments
+
+From Physics Workshop, open **Destructible matter + segments**. This route uses the actual native coherent-material owner and the same production mechanical authority. Follow the scene's actions to create material, admit detached bodies, corrode or separate them, observe continued motion and supported chemistry, and reabsorb settled matter. Native material identity and inventory remain authoritative as the shape, mass, centre of mass and inertia change. Geometry acknowledgement precedes further mechanical participation.
+
+**New world** applies the preset, spawn population and native worker selections. Spawn population counts the initial bodies; the live body count can change after separation. Chemistry presets have a fixed specimen, so their population selector is disabled. Segment selection applies to subsequent intervals.
+
+Compare the supported body populations and segment counts. One completed interval consumes one native semantic tick of 1/60 second, divided into the selected number of mechanical solver segments. A segment is not another native chemistry tick or another graphical frame. The display keeps these counts separate. An interval with no consumed time and no committed native effects can be cancelled. Material changes made before the first solver segment still require an explicit partial disposition and may require a fresh World. No control promises rollback of committed material or physical time. Structures in the ordinary Workbench remain disabled by default.
+
 ## Collision bench
 
 Open **Collision bench** from the workshop. Compare a fast circle and box against a one-pixel static wall, then compare a crossing moving target with a true near miss. Each **Single step** executes exactly one physical turn of 1/60 second. **Slow replay** displays five unchanged turns per wall second and stops after eight. Reset for another attempt. The faint shapes show the initial positions; lines connect completed positions and do not depict internal solver substeps.
@@ -144,10 +162,13 @@ def main():
     admission.require(not output.exists() and not archive.exists(), 'Package output must be new')
     output.mkdir(parents=True); archive.parent.mkdir(parents=True,exist_ok=True)
     retained.desktop.verify_vc_runtime(a.vc_runtime)
-    names=['godot','native','examples/worldgen','tools/rapier_production','tools/rapier_synthesis','tools/ci',
+    names=['godot','native','examples/worldgen','tools/rapier_production','tools/rapier_synthesis',
+        'tools/rapier_mechanical_consumers','tools/rapier_consumer_contracts','tools/ci',
         'tools/build_native_extension.sh','tools/build_native_extension_windows.sh','tools/build_pinned_godot_cpp.sh',
         'tools/requirements-build.txt','tools/toolchains','docs/architecture/rapier-owned-physics-sessions.md',
-        'docs/operations/rapier-production-convergence.md','third_party/godot-runtime.lock.json','third_party/native-toolchain.lock.json',
+        'docs/operations/rapier-production-convergence.md','docs/operations/mechanical-consumer-convergence.md',
+        'docs/architecture/mechanical-consumers.md','docs/architecture/mechanical-consumer-adapters.md',
+        'third_party/godot-runtime.lock.json','third_party/native-toolchain.lock.json',
         'third_party/rapier-bvh-build.lock.json','third_party/patches','research/rapier-backend-repair-001',
         'THIRD_PARTY_NOTICES.md','LICENSE_STATUS.md']
     retained.desktop.stage_project_archive(retained.desktop.committed_archive(names,root=ROOT),None,output,root=ROOT)
@@ -189,7 +210,9 @@ def main():
     base = [str(output/console.name),'--headless','--audio-driver','Dummy','--path',str(output/'godot')]
     smoke = [retained.checked(base+['--editor','--quit'],smoke_dir/'import.log')]
     for label,script,marker,owned in application.CASES:
-        if label not in {'owned-contract','production-evaluator','collision-evaluator','collision-entry','native-application-points','semantic','evaluator','workbench-owned'}:
+        if label not in {'owned-contract','production-evaluator','collision-evaluator','collision-entry','native-application-points','semantic','evaluator','workbench-owned',
+                         'mechanical-workshop-navigation','mechanical-consumer-workshop','objectshard-workshop',
+                         'mechanical-interval-lifecycle','objectshard-native-cancellation','objectshard-owned-continuity'}:
             continue
         command = base + application.application_cases.arguments(script, owned)
         smoke.append(retained.checked(command,smoke_dir/(label+'.log'),marker,timeout=600))

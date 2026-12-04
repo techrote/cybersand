@@ -20,7 +20,11 @@ ROOT = application.ROOT
 admission = application.admission
 qualify = application.qualify
 LABELS = ('owned-contract', 'consumed-origin-identity', 'workbench-owned',
-          'application-retirement-owned', 'collision-entry')
+          'application-retirement-owned', 'collision-entry',
+          'native-mechanical-interval', 'mechanical-interval-lifecycle',
+          'objectshard-native-cancellation', 'objectshard-workshop',
+          'mechanical-consumer-workshop', 'mechanical-workshop-navigation',
+          'mechanical-material-flight')
 
 
 def main():
@@ -33,7 +37,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     report = {'schema': 'cybersand.rapier-production.published-checkout.v1',
               'ok': False, 'complete': False, 'candidate_overlay': False,
-              'scope': 'Actual committed checkout; explicit five-case subset including actual collision scene entry',
+              'scope': 'Actual committed checkout; twelve-case subset including predecessor entry points, native intervals, zero-time native effects, both mechanical consumer workshops and native material flight',
               'graphical_requested': args.graphical,
               'owner_physical_acceptance': False, 'disposition': 'Draft/HOLD',
               'rows': [], 'runtimes': {}}

@@ -608,6 +608,27 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# Mechanical consumer M4 join: opt-in material ownership hooks, equivalent
+# extracted lifecycle formulas, and the separately demonstrated ordinary Acid
+# pending-reaction wake correction. This is not a blanket trace-equivalence claim.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+    "to_lf_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
+    "source_commit": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+    "record": "docs/audits/rapier-mechanical-consumer-convergence-005/material-world-transition.md",
+    "issue": 840, "pr": 886},)
+
+
+# The same selected source adds a bounded, const stored-material census. Its
+# original quantity code is byte-identical outside that single added function.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5",
+    "source_commit": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+    "record": "docs/audits/rapier-mechanical-consumer-convergence-005/material-world-transition.md",
+    "issue": 840, "pr": 886},)
+
+
 # Keep unusual script-owned Object keys outside the pure value reuse lifetime.
 REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "from_lf_sha256": "4e97c1d67ef87b8a610024c71837a506ff13d95181179bbc7bd8e17cd361241a",
