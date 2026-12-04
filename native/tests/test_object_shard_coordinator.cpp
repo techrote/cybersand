@@ -3248,10 +3248,10 @@ void m5_full_roster_reference_hold_preserves_inventory() {
     WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
     wc.initial_chunk_reserve=64;wc.maximum_chunk_count=256;
     wc.active_chunk_capacity=256;wc.active_core_capacity=256;
-    World owner(wc);const RectI64 domain{0,0,256,128};
-    owner.reserve_region({-32,-32,320,192});owner.reserve_temperature_region({-32,-32,320,192});
+    World owner(wc);const RectI64 domain{0,0,256,256};
+    owner.reserve_region({-32,-32,320,320});owner.reserve_temperature_region({-32,-32,320,320});
     owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);(void)owner.tick();
-    auto config=small_config();config.world_bounds={0,0,256,128};
+    auto config=small_config();config.world_bounds={0,0,256,256};
     config.limits.max_shards=16;config.limits.max_area=16384;
     config.limits.max_total_area=65536;config.limits.max_shapes=512;
     Coordinator c(owner,config);
