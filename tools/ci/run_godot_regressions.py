@@ -26,13 +26,14 @@ import execution_telemetry
 import godot_scheduling as scheduling
 import run_art_local_close
 import _architecture_campaign_context as architecture_context
+import _workbench_maintenance_context as maintenance_context
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
-                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py")
+                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py") + maintenance_context.SOURCE_INPUTS
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -47,6 +48,17 @@ def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]
 # not pass/fail thresholds. Unknown tests deliberately receive a conservative
 # weight so new fixtures are never omitted and are unlikely to overload one shard.
 CASE_WEIGHTS_SECONDS = {
+    # CI-QUALIFICATION-RENAISSANCE-001: provisional upper-platform hints from
+    # clean run 46763740858, tested source 27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a.
+    # Previously unknown cases above 100s are rounded up to 5s; the existing
+    # 1.5x margin is applied below. These are not a qualified rolling baseline
+    # or acceptance limits. Full process watchdogs and scientific work remain.
+    "test_workbench_water_composition_native": 750.0,
+    "test_architecture_gameplay": 340.0,
+    "test_material_lab_ui": 270.0,
+    "test_material_lab_world": 140.0,
+    "test_persistent_area_advance_recovery": 145.0,
+    "test_persistent_area_hot_recovery": 110.0,
     # First Linux production-mount probe: 8.043s. This 30s provisional
     # cross-platform hint is not a Windows measurement or a watchdog change.
     "test_art_architecture_workbench": 30.0,
@@ -144,6 +156,43 @@ def case_diagnostic_error(name: str, output: str, returncode: int | None) -> boo
     refusal/recovery assertions and complete 345-check successful suite footer.
     Raw logs remain untouched. Every other case keeps its original error policy.
     """
+    owner_markers = {
+        "test_art_owner_evaluator_sessions": "ART_OWNER_EVALUATOR_SESSIONS",
+        "test_art_owner_evaluator_transition_close": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE",
+        "test_art_owner_evaluator_early_close": "ART_OWNER_EVALUATOR_EARLY_CLOSE",
+    }
+    if name in owner_markers:
+        # The inherited observer may itself request quit(0). Require the actual
+        # fixture coroutine to finish its assertions before admitting that exit.
+        if type(returncode) is not int or returncode != 0 or "SCRIPT ERROR:" in output or "ERROR:" in output:
+            return True
+        marker = owner_markers[name]
+        footers = [line for line in output.splitlines() if line.startswith(marker + ":")]
+        if len(footers) != 1:
+            return True
+        match = re.fullmatch(re.escape(marker) + r": ([1-9][0-9]*) checks, 0 failures", footers[0])
+        if match is None:
+            return True
+        if name == "test_art_owner_evaluator_early_close":
+            return False
+        results = [line[len(marker) + 8:] for line in output.splitlines() if line.startswith(marker + "_RESULT ")]
+        if len(results) != 1:
+            return True
+        try:
+            receipt = maintenance_context.parse(results[0])
+        except (TypeError, ValueError):
+            return True
+        if (not isinstance(receipt, dict) or type(receipt.get("checks")) is not int
+                or receipt["checks"] != int(match[1]) or type(receipt.get("failures")) is not int
+                or receipt["failures"] != 0 or receipt.get("physical_input_qualified") is not False):
+            return True
+        if name == "test_art_owner_evaluator_sessions":
+            return not (type(receipt.get("workbench_instances")) is int and receipt["workbench_instances"] == 3
+                        and type(receipt.get("native_workers_retired")) is int and receipt["native_workers_retired"] == 3
+                        and receipt.get("owner_observer") == "actual" and receipt.get("routes") == ["menu", "f2"])
+        return not (receipt.get("closing_entries") == ["res://main.tscn", "res://feature_launcher.tscn"]
+                    and type(receipt.get("pending_worker_was_started")) is bool)
+
     # The owner retired cross-session Art restoration in ART-SESSION-LOG-001.
     # The replacement suite deliberately has no corrupt-profile parser errors;
     # preserve the historical 345-check admission for archived synthetic probes.
@@ -244,7 +293,7 @@ PERSISTENT_PROFILE_CASES = frozenset({
     "test_persistent_area_ramcache", "test_persistent_area_responsiveness",
     "test_persistent_area_recoverable_workbench", "test_persistent_area_hot_recovery",
     "test_persistent_area_resident_storage_recovery", "test_persistent_area_advance_recovery",
-    "test_ramcache_strata_boundaries",
+    "test_ramcache_strata_boundaries", "test_workbench_persistent_reflow",
 })
 
 
@@ -267,6 +316,19 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
         )
         for p in sorted((root / "godot/tests").glob("test_*.gd"))
     ]
+    by_name = {case.name: case for case in cases}
+    if maintenance_context.REOPEN in by_name:
+        original = by_name[maintenance_context.REOPEN]
+        cases.append(Case(maintenance_context.SEED, original.flags, original.timeout,
+                          original.weight, original.requires_display))
+    if all(name in by_name for name in (maintenance_context.CANVAS_SEED, maintenance_context.CANVAS_REOPEN)):
+        # The reopen extends the original canvas fixture; admit its complete
+        # inherited watchdog, never a shorter bound from the tiny child file.
+        full_timeout = max(by_name[name].timeout for name in (
+            maintenance_context.CANVAS_SEED, maintenance_context.CANVAS_REOPEN))
+        cases = [Case(case.name, case.flags, max(case.timeout, full_timeout),
+                      case.weight, case.requires_display)
+                 if case.name == maintenance_context.CANVAS_REOPEN else case for case in cases]
     cases += [
         Case(
             name,
@@ -375,7 +437,11 @@ def admit_case(budget: scheduling.ExecutionBudget, case: Case, report: dict,
     return False
 
 
-def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[str]:
+def case_command(godot: str, case: Case, platform: str = sys.platform, *, restart_context: bool = False) -> list[str]:
+    if platform == "win32" and restart_context and godot.endswith("_console.exe"):
+        # The original restart verifier witnesses the direct engine PID. Its
+        # named phases use the shared suspended Job owner, not a console PID.
+        godot = godot.removesuffix("_console.exe") + ".exe"
     command = [godot]
     if case.requires_display:
         # Match the project's compatibility renderer. On Linux, Xvfb supplies
@@ -387,8 +453,10 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             # Existing qualification callers carry their own exact driver in
             # Case.flags. Supply ANGLE for the registered Windows graphics cases.
             command += ["--rendering-driver", "opengl3_angle"]
-        if case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES:
+        if case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES or restart_context:
             command += ["--render-thread", "safe"]
+        if restart_context:
+            command += ["--max-fps", "60"]
     else:
         command.append("--headless")
     return [*command, "--path", str(ROOT / "godot"), *case.flags]
@@ -759,6 +827,9 @@ def context_case_kwargs(case: Case, contexts: dict, results: list[dict]) -> dict
 def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              env: dict[str, str] | None = None,
              failed_context_producers: tuple[str, ...] = ()) -> tuple[dict, bool]:
+    if case.name in maintenance_context.NAMES and env is not None and maintenance_context.CONTEXT_ENV in env:
+        return maintenance_context.run_case(sys.modules[__name__], godot, case, output_dir, role,
+            env=env, failed_context_producers=failed_context_producers)
     log_path = output_dir / (case.name + ".log")
     snapshot_path = output_dir / (case.name + ".timeout-diagnostics.txt")
     command = case_command(godot, case)
@@ -769,6 +840,12 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         # invokes the same fixture with its separate engine admission assertions.
         evidence = (output_dir / (case.name + "-artifacts")).resolve()
         command.extend(("--", "--stock-held-limb-placement", "--submission-evidence=" + str(evidence / "receipt.json")))
+    elif case.name == "test_workbench_persistent_reflow":
+        evidence = (output_dir / (case.name + "-artifacts")).resolve()
+        evidence.mkdir(parents=True, exist_ok=True)
+        profile = tempfile.mkdtemp(prefix="profile-", dir=evidence)
+        command.extend(("--", "--persistent-start-paused", "--persistent-profile=" + profile,
+                        "--wb-evidence=" + str(evidence)))
     elif case.name in PERSISTENT_PROFILE_CASES:
         # Each child starts with a new isolated profile. The dedicated GEN-006
         # campaign also runs the paired fresh-process reopens and crash matrix.
@@ -783,6 +860,9 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         if case.name == "test_persistent_area_ramcache":
             command.extend(("--ramcache-hot-samples=2", "--ramcache-warm-samples=2"))
     print(f"Running {case.name}, timeout {case.timeout}s: {command}", flush=True)
+    # Parent admission uses this clock. Keep its duration separate from the
+    # higher-resolution perf_counter measurement on supported Windows Python.
+    parent_clock_started = time.monotonic()
     started = time.perf_counter()
     timed_out = False
     returncode = None
@@ -899,6 +979,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             launch_error = str(error)
             log.write(f"\nLAUNCH ERROR: {launch_error}\n")
     elapsed = time.perf_counter() - started
+    parent_clock_elapsed = time.monotonic() - parent_clock_started
     output = log_path.read_text(encoding="utf-8", errors="replace")
     print(output, end="", flush=True)
     diagnostic_error = case_diagnostic_error(case.name, output, returncode)
@@ -931,6 +1012,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "role": role,
         "status": status,
         "seconds": round(timeout_observed if timeout_observed is not None else elapsed, 3),
+        "monotonic_seconds": round(parent_clock_elapsed, 3),
         "diagnostic_seconds": round(elapsed - timeout_observed, 3) if timeout_observed is not None else 0.0,
         "timeout_seconds": case.timeout,
         "timeout_kind": timeout_kind,

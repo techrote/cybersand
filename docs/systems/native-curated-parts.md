@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: WORLD-STEER-COLLABORATIVE-ARCHITECTURE-M6-M7-001
 canonical-for: [native-curated-parts-catalogue]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-01
 related-documents: [native-architectural-modules.md, native-module-connections-v2.md]
 ---
 
@@ -70,6 +70,46 @@ contact faces survive bounded thinning. Existing per-cell thinning can still
 fragment noncritical decoration; it remains a visibly separate variation
 control, never a claim of preserved structural coherence. Primary source
 definitions remain complete, face-connected geometry.
+
+## Connected workflow additions
+
+WORKFLOW-003 adds two separate definitions in
+`architecture_workflow_parts.gd`. It leaves every source recipe in
+`native_module_catalogue.gd` unchanged. **Add curated templates** loads
+both source libraries, preserving pre-existing module identities.
+
+| Additional part | Source extent | Required contacts | Source occupancy |
+| --- | --- | --- | ---: |
+| Pier-bearing cable gallery | 96 × 36 | One complete 24-cell underside bearing | 934 |
+| Twin-bearing lattice span | 120 × 40 | Two separate complete 24-cell underside bearings | 1,877 |
+
+The gallery adds a visible 24 × 4 bearing pad below its deck. The span adds two
+distinct end pads and four alternating lattice bays. Both use the existing
+Hard Wall and Metal identities, and v2 face contracts with zero tolerance.
+Their ordinary source bootstrap records
+`cybersand-workflow-connected-parts-2026-12-v1` provenance and leaves
+volatile native qualification false. Native current-session replay remains
+separate from source geometry and declared contacts.
+
+A missing second native bearing refuses the twin span even when the first
+binding is valid. Neither a name nor a model assertion can supply that missing
+contact. No original connector is silently relabelled: the original asymmetric
+gallery still has deck and mounting-rail contacts, not a pier bearing.
+
+`architecture_assembly_recipes.gd` builds finite three- and five-stage
+proposals from pinned caller-library manifests. It also draws an explicitly
+declared arrangement through the existing module compiler and connection
+resolver. That drawing plane contains no current World observation or execution
+authority. See the [stage contract](architecture-staged-construction.md) and
+[owner route](../operations/world-steer-collaborative-architecture.md#build-a-connected-multipart-recipe).
+
+`test_architecture_assembly_recipes.gd` checks bounded source documents,
+counts, full planned contacts, required bearings, stale manifests and region
+refusal. `test_architecture_assembly_workflow.gd` exercises the actual native
+recipes, the missing-secondary-bearing refusal and recovery, outside-region
+equality, separate approvals, readback, cancellation, native history and finite
+next-part selection. The original forty-part catalogue tests retain their
+original scope. Platform passes require the new exact-source campaign evidence.
 
 ## Qualification
 

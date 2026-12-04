@@ -1,0 +1,125 @@
+{
+  "schema": "workbench-session-b-feedback-peer-review-v1",
+  "scope": "Independent source and original receipt replay; no new Godot process, Windows or graphical execution.",
+  "comparison": [
+    {
+      "arm": "baseline",
+      "source_commit": "a1769e27c94e5f3ca3bc4055b8534d9bcdb8cc96",
+      "source_tree": "1ac6b249806a30adc5033e48d6dc16b034c57aaf",
+      "report": "/dev/shm/workbench-session-root/feedback-baseline/session-results.json",
+      "report_sha256": "a32761472eee2b1962c0dfef8cc4ca84e0715de2f25cc86ed75f1ef16bb5debe",
+      "identity_sha256": "5a00803fb8c90f7bb80721a68b37435c66ec44c55ccf91fc7f97c4e7c6bff4c0",
+      "preflight_natural_zero": true,
+      "phases": [
+        {
+          "phase": "unit",
+          "executed": true,
+          "completion": {
+            "assertions": 117,
+            "failures": [
+              "initial action feedback survives initial counter refresh",
+              "periodic live counters preserve the last Save outcome",
+              "periodic counter refresh preserves the refused action and recovery guidance",
+              "periodic counter refresh preserves the baseline-restoration outcome"
+            ],
+            "phase": "unit",
+            "saved_native_threads": 4,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "a1769e27c94e5f3ca3bc4055b8534d9bcdb8cc96"
+          },
+          "natural_completion": true,
+          "returncode": 1,
+          "log": "/dev/shm/workbench-session-root/feedback-baseline/repeat-001/test_workbench_session_preferences/unit/test_workbench_session_preferences.log",
+          "log_sha256": "6667b7d7985e3a36dbee9cf3a5846fd0a695eb2695dc7bc32433157d1eea393e",
+          "phase_context_sha256": "5f00a291b672fbbfda4b30b0480b668e36af7f1b203207dd404cf99948114597"
+        },
+        {
+          "phase": "write",
+          "executed": false,
+          "status": "blocked"
+        },
+        {
+          "phase": "read",
+          "executed": false,
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "source_commit": "593183ebd7cb85dc0e32ecb661465b43872b2295",
+      "source_tree": "ffb189825993c95ff2aef40755171cdd0db077f1",
+      "report": "/dev/shm/workbench-session-root/feedback-candidate/session-results.json",
+      "report_sha256": "0b9044f1c699043f15cda9d7ed4172c7ccccc8afbbfd74b283b3e61d9432a14a",
+      "identity_sha256": "eda820ed0278ae6cc20e38d438e489f4bce2050bbc3e045d7e8defa164a8ca4c",
+      "preflight_natural_zero": true,
+      "phases": [
+        {
+          "phase": "unit",
+          "executed": true,
+          "completion": {
+            "assertions": 117,
+            "failures": [],
+            "phase": "unit",
+            "saved_native_threads": 4,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "593183ebd7cb85dc0e32ecb661465b43872b2295"
+          },
+          "natural_completion": true,
+          "returncode": 0,
+          "log": "/dev/shm/workbench-session-root/feedback-candidate/repeat-001/test_workbench_session_preferences/unit/test_workbench_session_preferences.log",
+          "log_sha256": "dd50ed8da31eea3920e65b5d02dd0d499a2701263077705d35a1e13d39c0b1b0",
+          "phase_context_sha256": "0e8bf4d34d0462df3efe4b3c5d4e95900e80bfb71bd9cd9c1f4547e0c2db6018"
+        },
+        {
+          "phase": "write",
+          "executed": true,
+          "completion": {
+            "assertions": 30,
+            "failures": [],
+            "phase": "write",
+            "saved_native_threads": 32,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "593183ebd7cb85dc0e32ecb661465b43872b2295"
+          },
+          "natural_completion": true,
+          "returncode": 0,
+          "log": "/dev/shm/workbench-session-root/feedback-candidate/repeat-001/test_workbench_session_preferences/write/test_workbench_session_preferences.log",
+          "log_sha256": "7cdeca853a20b260686d2f4aab7919f81dbed5312184bb6b1f51bf2a6ce29c31",
+          "phase_context_sha256": "283f3cb7d200dcd557508ff00f5e2287948c353c8b9bb558da7fcc3bcf87b6e9"
+        },
+        {
+          "phase": "read",
+          "executed": true,
+          "completion": {
+            "assertions": 7,
+            "failures": [],
+            "phase": "read",
+            "saved_native_threads": 32,
+            "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+            "source": "593183ebd7cb85dc0e32ecb661465b43872b2295"
+          },
+          "natural_completion": true,
+          "returncode": 0,
+          "log": "/dev/shm/workbench-session-root/feedback-candidate/repeat-001/test_workbench_session_preferences/read/test_workbench_session_preferences.log",
+          "log_sha256": "80bf05f0de5b044d38259042e51290bc3a872c8a89b7bfa38d479761a5a300dd",
+          "phase_context_sha256": "f2155519be02ec7f65536b35e443f80134cd135e7b2c9288dd976bcf760801f0"
+        }
+      ]
+    }
+  ],
+  "total_inputs": 2849,
+  "matched_inputs": 2848,
+  "changed_inputs": [
+    "godot/scripts/workbench_engine_lab.gd"
+  ],
+  "original_fixture_identical": true,
+  "runtime_and_policy_identical": true,
+  "source_review": "Periodic counter refresh now targets a separate bounded Label. Existing reported outcomes retain _status. Capture/worker behavior and clock configuration are unchanged.",
+  "limitations": [
+    "One deterministic unit comparison per arm; no reliability-rate inference.",
+    "Candidate write/read are additional processes; baseline dependent phases are blocked and are not counted as passing.",
+    "The later texture-retry follow-on is a separate source/fixture and requires separate evidence."
+  ],
+  "conclusion": "No blocker found in 593183ebd for the tested feedback persistence contract. Successful texture-mode retry must replace its earlier refusal before cumulative publication."
+}

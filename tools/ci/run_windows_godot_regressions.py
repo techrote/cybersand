@@ -48,7 +48,7 @@ INPUT_SCOPES = (
     "third_party/godot-runtime.lock.json", "third_party/native-toolchain.lock.json",
     "third_party/rapier-bvh-build.lock.json", "third_party/patches",
     "tools/ci/build_rapier_bvh_candidate.py", ".github/workflows/rapier-bvh-build.yml",
-)
+) + runner.maintenance_context.SOURCE_INPUTS
 RAPIER_IMPORT_DESCRIPTORS = frozenset({
     "godot/addons/godot-rapier2d/Radial2D.svg.import",
     "godot/addons/godot-rapier2d/icons/Fluid2D.svg.import",

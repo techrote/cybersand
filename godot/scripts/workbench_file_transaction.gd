@@ -50,8 +50,38 @@ class FileOperations extends RefCounted:
 			return "The staged bytes failed verification; the file was not committed."
 		return ""
 
-	func replace(bridge: Object, staging: String, target: String) -> Dictionary:
+	# Retry only the exact native Windows atomic-move refusals that can arise
+	# during a competing reader/writer's brief file-sharing window. Error 5 can
+	# also mean persistent ACL denial; never treat it as success. Every attempt
+	# re-enters the same native endpoint/identity validation and atomic move.
+	# The already verified sibling is reused. No remove(target), re-staging,
+	# unbounded queue, or cross-process edit/locking promise.
+	const REPLACEMENT_RETRY_DELAYS_MS := [5, 10, 20, 40]
+
+	func replacement_platform() -> String:
+		return OS.get_name()
+
+	func wait_for_replacement_retry(delay_ms: int) -> void:
+		OS.delay_msec(delay_ms)
+
+	func replace_once(bridge: Object, staging: String, target: String) -> Dictionary:
 		return bridge.call(&"replace_material_baseline_file", staging, target)
+
+	func _retryable_windows_move_refusal(result: Dictionary) -> bool:
+		return replacement_platform() == "Windows" and not result.get("ok", false) \
+			and str(result.get("error", "")) in [
+				"Atomic material baseline replacement failed (Windows error 5)",
+				"Atomic material baseline replacement failed (Windows error 32)",
+				"Atomic material baseline replacement failed (Windows error 33)"]
+
+	func replace(bridge: Object, staging: String, target: String) -> Dictionary:
+		var result := replace_once(bridge, staging, target)
+		for delay_ms: int in REPLACEMENT_RETRY_DELAYS_MS:
+			if not _retryable_windows_move_refusal(result) or not FileAccess.file_exists(staging):
+				break
+			wait_for_replacement_retry(delay_ms)
+			result = replace_once(bridge, staging, target)
+		return result
 
 	func remove(path: String) -> Error:
 		return DirAccess.remove_absolute(path)

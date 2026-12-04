@@ -34,8 +34,8 @@ class _LinuxGroup:
         self.pid = 0
         self.process: subprocess.Popen | None = None
 
-    def launch(self, command: list[str], cwd: Path) -> subprocess.Popen:
-        process = subprocess.Popen(command, cwd=cwd, start_new_session=True)
+    def launch(self, command: list[str] | str, cwd: Path, **options) -> subprocess.Popen:
+        process = subprocess.Popen(command, cwd=cwd, start_new_session=True, **options)
         self.process = process
         if process.pid <= 1 or process.pid == os.getpgrp():
             raise CampaignRetirementError("Campaign did not acquire a distinct process group")
@@ -148,8 +148,8 @@ class _WindowsJob:
             self.close()
             raise error
 
-    def launch(self, command: list[str], cwd: Path) -> subprocess.Popen:
-        process = subprocess.Popen(command, cwd=cwd, creationflags=0x4)  # CREATE_SUSPENDED
+    def launch(self, command: list[str] | str, cwd: Path, **options) -> subprocess.Popen:
+        process = subprocess.Popen(command, cwd=cwd, creationflags=0x4, **options)  # CREATE_SUSPENDED
         # Retain the exact child before any fallible assignment/resume operation.
         # An empty Job is not proof of retirement if this child was not assigned.
         self.process = process
@@ -275,8 +275,9 @@ class _WindowsJob:
             raise error
 
 
-def run_campaign(command: list[str], *, cwd: Path, timeout: float,
-                 record_path: Path | None = None) -> subprocess.CompletedProcess:
+def run_campaign(command: list[str] | str, *, cwd: Path, timeout: float,
+                 record_path: Path | None = None, env: dict[str, str] | None = None,
+                 stdout=None, stderr=None) -> subprocess.CompletedProcess:
     """Bound cleanup, separately record proven retirement, preserve failures.
 
 An aggregate timeout is raised after retirement, never converted to a pass.
@@ -286,8 +287,13 @@ Windows lifetime members absent from the retained handle set leave retirement
 explicitly unproven. A normal parent return is then only its return status; the
 caller must independently verify complete campaign child-wait/custody evidence.
 Unknown retirement never authorizes uploading a failed mutable profile tree.
+Optional environment and output streams apply only to the owned child. Windows
+may supply an explicit command-line string for the documented CMD quoting form;
+ordinary argument-list callers retain their original launch and cleanup rules.
 """
-    if not command or any(not isinstance(arg, str) or "\0" in arg for arg in command) \
+    arguments = [command] if isinstance(command, str) else command
+    if not command or (isinstance(command, str) and os.name != "nt") \
+            or any(not isinstance(arg, str) or "\0" in arg for arg in arguments) \
             or isinstance(timeout, bool) or not isinstance(timeout, (int, float)) \
             or not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("Campaign command and finite positive timeout are required")
@@ -314,7 +320,8 @@ Unknown retirement never authorizes uploading a failed mutable profile tree.
             owner = _LinuxGroup()
         else:
             raise CampaignRetirementError("Only qualified Linux and Windows campaign owners are supported")
-        process = owner.launch(command, Path(cwd))
+        options = {name: value for name, value in (("env", env), ("stdout", stdout), ("stderr", stderr)) if value is not None}
+        process = owner.launch(command, Path(cwd), **options)
         record.update(pid=process.pid,process_created=True,method=owner.method,status="running")
         write_record()
         process.wait(timeout=timeout)

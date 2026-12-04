@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "scope": "Accepted-main ordinary Linux baseline; not correction qualification.",
+  "source_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+  "source_tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+  "platform": "linux",
+  "engine": {
+    "path": "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "native": {
+    "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+    "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "provenance": "/workspace/scratch/5cadb9262b0e/lane-c/godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+    "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "size": 5633848,
+    "source_inputs_verified": 115
+  },
+  "rapier": {
+    "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+    "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "provenance": "/workspace/scratch/5cadb9262b0e/lane-c/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+    "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "size": 117275416,
+    "source_inputs_verified": 4
+  },
+  "tool_source": "Local development runner, modified inputs retained in original identity.",
+  "cohort": {
+    "fixed_repetitions": 2,
+    "processes": 6,
+    "natural_zero_exits": 6,
+    "unsuccessful_exits": 0,
+    "summary": {
+      "complete_and_passed": true,
+      "duration_seconds": {
+        "test_feature_launcher/exercise": {
+          "maximum": 9.311,
+          "median": 9.128499999999999,
+          "minimum": 8.946,
+          "samples": 2
+        },
+        "test_feature_worker_preference/exercise": {
+          "maximum": 2.146,
+          "median": 2.0585,
+          "minimum": 1.971,
+          "samples": 2
+        },
+        "test_workbench_engine_lab/exercise": {
+          "maximum": 6.331,
+          "median": 6.251,
+          "minimum": 6.171,
+          "samples": 2
+        }
+      },
+      "executed_processes": 6,
+      "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+      "natural_zero_exits": 6,
+      "phase_statuses": {
+        "passed": 6
+      },
+      "planned_processes": 6,
+      "recorded_phases": 6,
+      "unsuccessful_exits": 0
+    },
+    "inputs_unchanged": true
+  },
+  "original_receipt": {
+    "path": "/dev/shm/workbench-session-c-runner-baseline/session-results.json",
+    "sha256": "515ee37b99c8351609821280c86cd80e54d2bcb340a7c1239ed6b34120da995f"
+  },
+  "results": [
+    {
+      "repeat": 1,
+      "case": "test_feature_launcher",
+      "phase": "exercise",
+      "status": "passed",
+      "completion": {
+        "checks": 43,
+        "failures": 0
+      },
+      "seconds": 9.311,
+      "returncode": 0,
+      "natural_completion": true,
+      "log_sha256": "94652df92d3ded2166877155994fb4684c5d5521899c917c457d1d007bb1938c"
+    },
+    {
+      "repeat": 1,
+      "case": "test_feature_worker_preference",
+      "phase": "exercise",
+      "status": "passed",
+      "completion": {
+        "assertions": 31,
+        "failures": [],
+        "scope": "Real Engine Lab save, profile JSON, launcher ready and new worker request; no native tick",
+        "source": "7b991938a2b66e3d82e062873eac654eada02282"
+      },
+      "seconds": 1.971,
+      "returncode": 0,
+      "natural_completion": true,
+      "log_sha256": "92f519d042a599c5510ae47487c5572ce9f1ff18da08d93d41e3183ccf8dbfae"
+    },
+    {
+      "repeat": 1,
+      "case": "test_workbench_engine_lab",
+      "phase": "exercise",
+      "status": "passed",
+      "completion": {
+        "checks": 94,
+        "controls": "fps,vsync,render,pixel,rapier,ack,native_sample_gate,native_wake,workers,benchmark",
+        "failures": [],
+        "observations": [
+          {
+            "before": 1,
+            "case": "native VSync dispatch",
+            "reported": 1,
+            "requested": 0,
+            "scope": "Native setter returned on rendering owner; cached mode is not physical scanout proof.",
+            "separate": false
+          },
+          {
+            "before": 1,
+            "case": "native VSync dispatch",
+            "reported": 1,
+            "requested": 1,
+            "scope": "Native setter returned on rendering owner; cached mode is not physical scanout proof.",
+            "separate": false
+          }
+        ],
+        "render_thread": "safe",
+        "runtime": "real Main/Workbench/natively built World",
+        "source": "7b991938a2b66e3d82e062873eac654eada02282"
+      },
+      "seconds": 6.171,
+      "returncode": 0,
+      "natural_completion": true,
+      "log_sha256": "4a8886ae056b4c15c047e70be8ecd3b1754ecdf78cfd9cacef01f81e5aff458c"
+    },
+    {
+      "repeat": 2,
+      "case": "test_feature_launcher",
+      "phase": "exercise",
+      "status": "passed",
+      "completion": {
+        "checks": 43,
+        "failures": 0
+      },
+      "seconds": 8.946,
+      "returncode": 0,
+      "natural_completion": true,
+      "log_sha256": "94652df92d3ded2166877155994fb4684c5d5521899c917c457d1d007bb1938c"
+    },
+    {
+      "repeat": 2,
+      "case": "test_feature_worker_preference",
+      "phase": "exercise",
+      "status": "passed",
+      "completion": {
+        "assertions": 31,
+        "failures": [],
+        "scope": "Real Engine Lab save, profile JSON, launcher ready and new worker request; no native tick",
+        "source": "7b991938a2b66e3d82e062873eac654eada02282"
+      },
+      "seconds": 2.146,
+      "returncode": 0,
+      "natural_completion": true,
+      "log_sha256": "92f519d042a599c5510ae47487c5572ce9f1ff18da08d93d41e3183ccf8dbfae"
+    },
+    {
+      "repeat": 2,
+      "case": "test_workbench_engine_lab",
+      "phase": "exercise",
+      "status": "passed",
+      "completion": {
+        "checks": 94,
+        "controls": "fps,vsync,render,pixel,rapier,ack,native_sample_gate,native_wake,workers,benchmark",
+        "failures": [],
+        "observations": [
+          {
+            "before": 1,
+            "case": "native VSync dispatch",
+            "reported": 1,
+            "requested": 0,
+            "scope": "Native setter returned on rendering owner; cached mode is not physical scanout proof.",
+            "separate": false
+          },
+          {
+            "before": 1,
+            "case": "native VSync dispatch",
+            "reported": 1,
+            "requested": 1,
+            "scope": "Native setter returned on rendering owner; cached mode is not physical scanout proof.",
+            "separate": false
+          }
+        ],
+        "render_thread": "safe",
+        "runtime": "real Main/Workbench/natively built World",
+        "source": "7b991938a2b66e3d82e062873eac654eada02282"
+      },
+      "seconds": 6.331,
+      "returncode": 0,
+      "natural_completion": true,
+      "log_sha256": "4a8886ae056b4c15c047e70be8ecd3b1754ecdf78cfd9cacef01f81e5aff458c"
+    }
+  ]
+}

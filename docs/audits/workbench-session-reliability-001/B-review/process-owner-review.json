@@ -1,0 +1,29 @@
+{
+  "scope": "Independent ordinary process-owner compatibility review; no Godot or Windows execution",
+  "source_base": "d83b4a970e477e9ce26a9eca7d18461a7efe20b8",
+  "source_inputs": {
+    "tools/ci/bounded_campaign_process.py": "824469d1fcb45bc136e81d874da39398c071d06aa195d769b995c345fe4c1c46",
+    "tools/ci/verify_workbench_session_launcher.py": "9dacc2fc9036667a36f06cf42c3205e31a0401503d9400e3306c5006117bd96b",
+    "tools/ci/test_workbench_session_launcher.py": "950aea8585afe69416e0db6034170f8ba97d2ae7c9825a38f3d973eac8a58472"
+  },
+  "session_apparatus": {
+    "declared": 61,
+    "executed": 61,
+    "passed": 61,
+    "command_exit": 0,
+    "log": "package-owner-unit-tests.log",
+    "log_sha256": "3f0c8bfda38857224c447ecbe75b5184d308f5a2bc7fdab5ead67dba8e6ffddf"
+  },
+  "existing_process_owner": {
+    "declared": 11,
+    "executed": 8,
+    "passed": 8,
+    "skipped_windows_only": 3,
+    "command_exit": 0,
+    "log": "bounded-owner-review.log",
+    "log_sha256": "63f0d7f9cfb12381528559cb0395363709995d7ade73d24698e9f908e2ca3dd5",
+    "complete_receipts": "owner-review-001/results.json",
+    "receipts_sha256": "d0c376e4af49fb324a44e1c14cc48d89fae1412d3e4b6428ee1097485bba2a4d"
+  },
+  "review": "No blocker for this scoped environment/output passthrough; original ownership and cleanup rules retained. Active retained descendants or cleanup failure are refused. Historical Windows exact-handle proof remains explicitly unproven where the original helper reports that limitation."
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "scope": "Supplemental standard CI observations; separate from the fixed Workbench session matrix",
+  "source": "acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+  "docs": {
+    "run_id": 47025487523,
+    "job_id": 143977361251,
+    "status": "success",
+    "executed_git_commit": "12bf4a59f8770bbe5e75a7cc56d90b81db07f05e",
+    "provenance_step": "skipped",
+    "original_log": {
+      "bytes": 344310,
+      "sha256": "c3a3aea4c1bcc87f1f66179aad82b1a7806d1e3164030a6bb105ccec8759f15e"
+    },
+    "merged_head": "acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+    "base": "7b991938a2b66e3d82e062873eac654eada02282"
+  },
+  "art": {
+    "run_id": 47025487538,
+    "status": "success",
+    "linux": {
+      "job_id": 143977936417,
+      "source": "acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+      "ordinary_case_pass_lines": 23,
+      "collaborative_headless": {
+        "processes": 9,
+        "checks": 1786,
+        "failures": 0
+      },
+      "collaborative_displayed": {
+        "processes": 9,
+        "checks": 1825,
+        "failures": 0
+      },
+      "original_log": {
+        "bytes": 202573,
+        "sha256": "81ff4545000bbfbf97c474a2b5fff4a50871595bdaad32d7a1933fe9b6a7f0e0"
+      }
+    },
+    "windows": {
+      "job_id": 143977936414,
+      "source": "acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+      "collaborative_headless": {
+        "processes": 9,
+        "checks": 1786,
+        "failures": 0
+      },
+      "collaborative_displayed": {
+        "processes": 9,
+        "checks": 1853,
+        "failures": 0
+      },
+      "installed_art_evaluator_smoke": "passed according to original job log",
+      "original_log": {
+        "bytes": 550960,
+        "sha256": "1f90e03380b26834e9d2ffae08dd523e5c6b8d625b842c776cbc17c641d9aac0"
+      }
+    },
+    "artifacts": [
+      {
+        "id": 15682080886,
+        "name": "art-workbench-linux-acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+        "size_in_bytes": 17290334,
+        "api_digest": "sha256:75e24e205fa53a5e30023e89b52c468a501de15ee28467d9f1bba376ddf4352a"
+      },
+      {
+        "id": 15681894336,
+        "name": "art-workbench-collaborative-002-windows-acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+        "size_in_bytes": 98891369,
+        "api_digest": "sha256:425e209c53e189f4cb9167a018b50bb2761729971e82aa26d04f6c30d8b6bfb1"
+      },
+      {
+        "id": 15681864327,
+        "name": "art-workbench-windows-evidence-acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+        "size_in_bytes": 13004936,
+        "api_digest": "sha256:52199312866d58bf894cbaf7bb0eb89e4c1a6de38aa955070f36f3ba9022d6f0"
+      },
+      {
+        "id": 15680228874,
+        "name": "art-workbench-qualification-scope-acf5cbfff1e1acf8712e54631f0ed1465c053e70",
+        "size_in_bytes": 60184,
+        "api_digest": "sha256:4aa3bf6db16fadeb9fdfe3c7ef5d3ac7e5033bc0330302c3f9ce7c569e38a7e4"
+      }
+    ]
+  },
+  "limits": [
+    "This is an API-original-job-log review; full Art archives and per-process contexts were not independently replayed during executor unavailability.",
+    "The Art evaluator is a separate programme artifact, not the requested Workbench session evaluator.",
+    "These Art jobs do not execute test_workbench_deferred_paint or test_paint_editor_workbench author/reopen.",
+    "No physical owner acceptance or native mandatory-gate qualification follows from these statuses."
+  ]
+}

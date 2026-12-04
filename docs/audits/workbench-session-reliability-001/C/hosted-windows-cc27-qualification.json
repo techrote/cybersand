@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "reviewer": "Specialist C",
+  "status": "passed",
+  "scope": "Scoped Windows functional qualification with separately authenticated original selected-member replay; delivery remains a separate receipt.",
+  "source": {
+    "commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+    "tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+    "source_status": [],
+    "inputs_unchanged": true,
+    "input_count": 2849,
+    "fixture_sha256": "8922aaf682066e66d88a59e583af0ede8741c77be5872b05fd81548e6eff316e",
+    "docs_only_successor": "acf5cbfff1e1acf8712e54631f0ed1465c053e70"
+  },
+  "campaign": {
+    "run_id": 47025000305,
+    "run_attempt": 1,
+    "job_id": 143981361835,
+    "started_utc": "2026-12-03T03:19:20Z",
+    "completed_utc": "2026-12-03T03:57:35Z",
+    "phases": 45,
+    "natural_zero": 45,
+    "checks": 2271,
+    "failures": 0,
+    "checks_per_repeat": [
+      757,
+      757,
+      757
+    ],
+    "session_apparatus_tests": 64,
+    "owner_tests_passed": 11,
+    "owner_tests_skipped": 0,
+    "hosted_independent_reducer": "passed"
+  },
+  "artifact": {
+    "id": 15683238279,
+    "bytes": 20661886,
+    "sha256": "d9fc36316f18c64714f386f3596b5ef61563fff3141a613b808180826482bb34",
+    "members": 1429,
+    "hosted_archive_hash_verified": true,
+    "independent_selected_members": 23,
+    "independent_selected_bytes": 1463376,
+    "identity_sha256": "02a8f7786cd1b379f8f67a05ad80780b776f695a82e0511def23338844ba0234",
+    "results_sha256": "6f7749df45b90fa452d891a9b546c1bb6467652469153bac548aeab42127b816",
+    "full_local_archive_replay": false
+  },
+  "export": {
+    "run_id": 47032012258,
+    "run_attempt": 1,
+    "job_id": 143998896925,
+    "source": "014edce72b7b12b829530b912d037e5208c2edfe",
+    "status": "success",
+    "application_executions": 0,
+    "chunks_verified": 177,
+    "validation_errors": [],
+    "original_job_log": {
+      "bytes": 57926,
+      "sha256": "1b5a751b46272d6c853891c7560aea52fd5b5b22c5e78fa1e2bb85ec201203ee"
+    },
+    "export_log": {
+      "bytes": 2027186,
+      "sha256": "441af38130454b98a94be3da9fdbfbfa093b76ea3fe25e95c5b8fcfdea184b3c"
+    },
+    "workflow_sha256": "90cf212a15beb2e95d16fdb85c49d666e3c3796dede514deb9b60a571fafa19f",
+    "workflow_bytes": 10503
+  },
+  "runtime": {
+    "engine": {
+      "files": {
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+      },
+      "path": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+      "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "native": {
+      "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "source_inputs_verified": 115
+    },
+    "rapier": {
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "source_inputs_verified": 4
+    }
+  },
+  "native": [
+    {
+      "repeat": 1,
+      "checks": 43,
+      "failures": [],
+      "exit": 0,
+      "natural": true,
+      "seconds": 67.983,
+      "log_sha256": "60c5cd2b77023d3a3b730ed16fc83ef386e7e7e493f2d09964feb164e906a957",
+      "context_sha256": "ab29c20c990cf3556c5b6709cd3645309bce6d16bce49e831655fdb019a18d12",
+      "readiness_records": 4,
+      "readiness": {
+        "first_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 40776354,
+          "predicate_calls": 3,
+          "last_result": true,
+          "since_last_predicate_usec": 3,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        },
+        "second_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 1190651,
+          "predicate_calls": 12,
+          "last_result": true,
+          "since_last_predicate_usec": 4,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "checks": 43,
+      "failures": [],
+      "exit": 0,
+      "natural": true,
+      "seconds": 68.295,
+      "log_sha256": "5498eb3b71bbbfe7afd911a2d816214729099df177045afcb8e80a247859b3c1",
+      "context_sha256": "5103a986810a81a3fc68a413e533f72fa77e1ead815a3e74f9b7f8a8c899989b",
+      "readiness_records": 4,
+      "readiness": {
+        "first_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 41142729,
+          "predicate_calls": 3,
+          "last_result": true,
+          "since_last_predicate_usec": 4,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        },
+        "second_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 1002269,
+          "predicate_calls": 10,
+          "last_result": true,
+          "since_last_predicate_usec": 5,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "checks": 43,
+      "failures": [],
+      "exit": 0,
+      "natural": true,
+      "seconds": 89.489,
+      "log_sha256": "fd0d2cf6fe0127ca657ad871a463444d7f5e0f05195e1029a1d73b7a32bbe74e",
+      "context_sha256": "3826d154d1d5f4ecfeb25b8f424ac6985a8c40a8194c4e9ffcacc5a9d450e94d",
+      "readiness_records": 4,
+      "readiness": {
+        "first_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 61926078,
+          "predicate_calls": 3,
+          "last_result": true,
+          "since_last_predicate_usec": 4,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        },
+        "second_workbench": {
+          "outcome": "accepted",
+          "elapsed_usec": 1212298,
+          "predicate_calls": 12,
+          "last_result": true,
+          "since_last_predicate_usec": 11,
+          "returned_ready": true,
+          "pending_empty": true,
+          "snapshot_present": true,
+          "applied_present": true,
+          "worker_start_error": 0,
+          "rapier_start_error": 0,
+          "snapshot_failed": false
+        }
+      }
+    }
+  ],
+  "reports": [
+    {
+      "repeat": 1,
+      "phase": "uninterrupted_native_benchmark",
+      "sha256": "b2149c22107518e95d94f8fdb327cb72c6020ebb10ea6d90af2c40e21a9640a7",
+      "elapsed_seconds": 10.066237,
+      "native_ticks": 351,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 1,
+      "phase": "successor_after_cancelled_capture",
+      "sha256": "9014252581cae612066a16dc542439a8f75a86556a55bfe89c7ddba5b1e8136a",
+      "elapsed_seconds": 9.93729,
+      "native_ticks": 305,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 2,
+      "phase": "uninterrupted_native_benchmark",
+      "sha256": "64531243ab3c876f6982a831e6a065658570519026f3e530b0b5d8f586bb464d",
+      "elapsed_seconds": 10.031204,
+      "native_ticks": 347,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 2,
+      "phase": "successor_after_cancelled_capture",
+      "sha256": "f4bc0437ebe25ab91ddea358e7b588ff3183de231698cb1d19bea9f00f8c2438",
+      "elapsed_seconds": 9.98643,
+      "native_ticks": 265,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 3,
+      "phase": "uninterrupted_native_benchmark",
+      "sha256": "278151653b81edc8875648d493ae610320307b2fd613796b585b82c4435bfaae",
+      "elapsed_seconds": 10.052876,
+      "native_ticks": 386,
+      "rapier_steps": 0
+    },
+    {
+      "repeat": 3,
+      "phase": "successor_after_cancelled_capture",
+      "sha256": "519f4eda06645df786c9d13f818c626ab363decb6444d4c5f140fe6992f08cb3",
+      "elapsed_seconds": 9.93912,
+      "native_ticks": 335,
+      "rapier_steps": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "repeat": 1,
+      "member": "windows-sessions/repeat-001/test_workbench_engine_lab/exercise/engine-lab.png",
+      "sha256": "cf3f5ef69c9212aaef10a904adad8d4be4073011b74a71d57791ebe2e0a06b30",
+      "bytes": 101320,
+      "completion_checks": 116,
+      "completion_failures": []
+    },
+    {
+      "repeat": 2,
+      "member": "windows-sessions/repeat-002/test_workbench_engine_lab/exercise/engine-lab.png",
+      "sha256": "d779f527714655c75f51ed62d17b36b193da5440b1bb542013b06e578fdc70d5",
+      "bytes": 101711,
+      "completion_checks": 116,
+      "completion_failures": []
+    },
+    {
+      "repeat": 3,
+      "member": "windows-sessions/repeat-003/test_workbench_engine_lab/exercise/engine-lab.png",
+      "sha256": "8dbbabb1dba880294f57511d82a8f1f91016a0f238c8251bb8b5ec8d7c18fa82",
+      "bytes": 101617,
+      "completion_checks": 116,
+      "completion_failures": []
+    }
+  ],
+  "graphics": [
+    "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+  ],
+  "limits": [
+    "23 selected original members were reconstructed. The exporter checked all 45 original process log/context hashes. Full 1,429-member local archive extraction and full 2,849-source Git replay were not repeated during executor unavailability.",
+    "Production, runner and policy remain unchanged from 2d12. This fixture only adds bounded observations with the same 90-second readiness limit. Three successful new native repetitions do not establish a correction or cause for the prior Windows readiness failure.",
+    "First readiness waits made only three predicate calls across 40.776 to 61.926 seconds. Begin/end value observations do not localize the cause of the intervening delay.",
+    "All six blank-World native reports have zero Rapier steps; no mechanical workload inference.",
+    "ANGLE with Microsoft Basic Render Driver is hosted software rendering, not the owner's physical TITAN RTX environment.",
+    "The session-evaluator delivery and its historical process-handle limitations are recorded separately. No physical owner acceptance.",
+    "All application execution is attributed to cc27, not documentation successor acf5."
+  ],
+  "lifecycle": [
+    {
+      "repeat": 1,
+      "pause_capturing": false,
+      "pause_timer_present": false,
+      "pause_acknowledgement": "cancelled",
+      "active_exit_request": 5,
+      "active_exit_callbacks": 1,
+      "owner_cleared": true,
+      "timer_cleared": true,
+      "polling_stopped": true,
+      "counters_cleared": true,
+      "successor_request": 1,
+      "successor_host_distinct": true,
+      "retired_timeout_deliveries": 0,
+      "retired_observation_seconds": 11.577452
+    },
+    {
+      "repeat": 2,
+      "pause_capturing": false,
+      "pause_timer_present": false,
+      "pause_acknowledgement": "cancelled",
+      "active_exit_request": 5,
+      "active_exit_callbacks": 1,
+      "owner_cleared": true,
+      "timer_cleared": true,
+      "polling_stopped": true,
+      "counters_cleared": true,
+      "successor_request": 1,
+      "successor_host_distinct": true,
+      "retired_timeout_deliveries": 0,
+      "retired_observation_seconds": 11.449054
+    },
+    {
+      "repeat": 3,
+      "pause_capturing": false,
+      "pause_timer_present": false,
+      "pause_acknowledgement": "cancelled",
+      "active_exit_request": 5,
+      "active_exit_callbacks": 1,
+      "owner_cleared": true,
+      "timer_cleared": true,
+      "polling_stopped": true,
+      "counters_cleared": true,
+      "successor_request": 1,
+      "successor_host_distinct": true,
+      "retired_timeout_deliveries": 0,
+      "retired_observation_seconds": 11.602637
+    }
+  ],
+  "peer_review": {
+    "reviewer": "Specialist A",
+    "blob": "15267d05351ac3e0a9b770a0af2abba16cb99449",
+    "bytes": 6069,
+    "sha256": "1968b8e1b672c1bd7cf5503bc29a3f83bb8007586620890f9d8c59c604b497cf",
+    "scope": "All three actual Windows PNGs individually displayed: visible labels and controls readable, persistent action text distinct from live counters; lower scrolled controls outside the captures. Native retirement, twelve readiness rows and all six saved reports independently replayed."
+  }
+}

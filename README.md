@@ -1,6 +1,17 @@
 
 # CyberSand
 
+The **Draft/HOLD ordinary Workbench production candidate** combines the independently
+reviewable persistence, ergonomics and recoverable creative components. Start with
+the [portable owner routes](docs/operations/workbench-production-002-evaluation.md)
+and [source-specific evidence](docs/audits/workbench-production-completion-002/README.md).
+Optional NetGraph corrections remain a separate performance candidate.
+
+The **Draft/HOLD creative workflow evaluator** adds reusable Art proposals, bounded
+remaining-plan approval, and connected Architecture assembly recipes. The
+[first-use guide](docs/operations/art-architecture-workflow-003-evaluation.md)
+separates native qualification from pending model, visual and physical acceptance.
+
 The owner-accepted RAMCACHE and Strata Theatre integration is documented in the [combined Workbench guide](docs/operations/ramcache-strata-integration.md). RAMCACHE remains an opt-in persistent-area mode; Strata starts in Classic and enhanced optical profiles remain optional.
 
 <img width="1196" height="2644" alt="cybersand_material_tiles_preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />

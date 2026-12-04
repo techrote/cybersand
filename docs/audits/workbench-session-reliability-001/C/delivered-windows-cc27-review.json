@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "reviewer": "Specialist C",
+  "status": "passed under the defined functional and active-descendant contract",
+  "disposition": "Draft/HOLD; no complete historical process-handle proof or physical owner acceptance",
+  "source": {
+    "commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+    "tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395"
+  },
+  "campaign": {
+    "run_id": 47025000305,
+    "run_attempt": 1,
+    "job_id": 143997542334,
+    "started_utc": "2026-12-03T03:57:38Z",
+    "completed_utc": "2026-12-03T04:00:21Z"
+  },
+  "package": {
+    "artifact_id": 15683178452,
+    "artifact_name": "workbench-sessions-evaluator-cc27cc9926cf9129b7dca7b4d1038da07cc77be1-47025000305-1",
+    "outer_zip_bytes": 97307291,
+    "outer_zip_sha256": "c8d7bb905499936b80d53f6bc08015ca9834ea151ea21999131e6e8b1e4ba8da",
+    "inner_zip_name": "CyberSand-Workbench-Sessions-Windows.zip",
+    "inner_zip_sha256": "e1b5751da37bad933e889996956db88101eaba9299dc1f832621867c942774ba",
+    "manifest_sha256": "788e04425eece7a2bc2f3e6d7cef15ad3f3255b1f521f0c7871032f22bf0175c",
+    "actual_hosted_download_verified": true,
+    "fresh_extraction": "D:\\a\\_temp\\Workbench session evaluation",
+    "unrelated_working_directory": "D:\\a\\_temp\\unrelated working directory",
+    "package_inventory_verified_before_and_after": true
+  },
+  "artifact": {
+    "id": 15683797697,
+    "bytes": 11883,
+    "sha256": "a4bc6c7d91c80a23c15fe0d01d52e0bda0e7263259cbe8301d58da9bc1646053",
+    "archive_members": 8,
+    "all_original_members_reconstructed": 8,
+    "original_bytes": 91261,
+    "inventory": [
+      {
+        "path": "delivered-launcher/cold-launch/process-owner.json",
+        "bytes": 848,
+        "sha256": "ae87a9b68c245eb23793a9a36754d546600d4d9beab7902e9feaf362a50cb138"
+      },
+      {
+        "path": "delivered-launcher/cold-launch/process.json",
+        "bytes": 1695,
+        "sha256": "b3f6c43140132d41256210fd14ab38e4d887836b0f2fa4d05efdb975815f1583"
+      },
+      {
+        "path": "delivered-launcher/cold-launch/process.log",
+        "bytes": 74687,
+        "sha256": "dee9c3f7cf8e0d50a549660c146903b8b6402624b73750629afc17086023ce38"
+      },
+      {
+        "path": "delivered-launcher/installed-ready.json",
+        "bytes": 1397,
+        "sha256": "0a18ef8e93bea386e33c72cfe876fcbb9d1ea96f4d008b6fa84f179d7767d54d"
+      },
+      {
+        "path": "delivered-launcher/launcher-results.json",
+        "bytes": 7095,
+        "sha256": "68a8de7ea148ec4c1d2fc93c52c83af01d4869bdf94628f3f9ed65a1d2ebd249"
+      },
+      {
+        "path": "delivered-launcher/navigation/process-owner.json",
+        "bytes": 906,
+        "sha256": "ba7a771f022093588b676d013b1233a305f046e0b96bec9bb6edda5295321588"
+      },
+      {
+        "path": "delivered-launcher/navigation/process.json",
+        "bytes": 1812,
+        "sha256": "7885158ddacb2374fc5d961515213cd950fa914068688c1509d718cc5d08fb3c"
+      },
+      {
+        "path": "delivered-launcher/navigation/process.log",
+        "bytes": 2821,
+        "sha256": "e51b7e9d62d850153cba21e3eb71cd1bba3a5a234f5e45f1dbcbdd5b8c6bc604"
+      }
+    ]
+  },
+  "export": {
+    "run_id": 47032488069,
+    "run_attempt": 1,
+    "job_id": 144000490847,
+    "source": "088adefc370f96874cf62828f74fe2638bdec1ee",
+    "workflow_sha256": "a2af8fa4a1b0fe310b02fc9d565625358fa24889f65105aac1883b78452b7642",
+    "application_executions": 0,
+    "chunks_verified": 16,
+    "validation_errors": [],
+    "export_log": {
+      "bytes": 138873,
+      "sha256": "9e3656f511301fb6cfb2c481216aac23a25c0f0475a3ae548264201e53bdb991"
+    },
+    "original_delivery_job_log": {
+      "bytes": 24726,
+      "sha256": "741cf6035c6c62b64c8a0bbae3c0254d178733441fdc5bb5b4065b6ab5aa5abf"
+    }
+  },
+  "processes": [
+    {
+      "phase": "cold-launch",
+      "process_sha256": "b3f6c43140132d41256210fd14ab38e4d887836b0f2fa4d05efdb975815f1583",
+      "log_sha256": "dee9c3f7cf8e0d50a549660c146903b8b6402624b73750629afc17086023ce38",
+      "owner_sha256": "ae87a9b68c245eb23793a9a36754d546600d4d9beab7902e9feaf362a50cb138",
+      "seconds": 82.91901,
+      "natural_completion": true,
+      "returncode": 0,
+      "retirement_proof": {
+        "complete": false,
+        "scope": "exact retained Windows process handles",
+        "job_lifetime_processes": 7,
+        "retained_job_pids": [
+          6424
+        ],
+        "stable_lifetime_count": true,
+        "unassigned_direct_child": null,
+        "termination_requested": true
+      },
+      "retirement_status": "retirement-unproven",
+      "gl_headers": [
+        "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      ]
+    },
+    {
+      "phase": "navigation",
+      "process_sha256": "7885158ddacb2374fc5d961515213cd950fa914068688c1509d718cc5d08fb3c",
+      "log_sha256": "e51b7e9d62d850153cba21e3eb71cd1bba3a5a234f5e45f1dbcbdd5b8c6bc604",
+      "owner_sha256": "ba7a771f022093588b676d013b1233a305f046e0b96bec9bb6edda5295321588",
+      "seconds": 16.122578,
+      "natural_completion": true,
+      "returncode": 0,
+      "retirement_proof": {
+        "complete": false,
+        "scope": "exact retained Windows process handles",
+        "job_lifetime_processes": 5,
+        "retained_job_pids": [
+          2768
+        ],
+        "stable_lifetime_count": true,
+        "unassigned_direct_child": null,
+        "termination_requested": true
+      },
+      "retirement_status": "retirement-unproven",
+      "gl_headers": [
+        "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      ]
+    }
+  ],
+  "installed": {
+    "workbench_installed": true,
+    "world_generation": 2,
+    "uploaded_revision": 2,
+    "snapshot_serial": 3611,
+    "pending_hard_chunks": 0,
+    "authored_actor_count": 0,
+    "physics_required": false,
+    "rapier_initialized": false,
+    "material_publication": {
+      "driver": "opengl3_angle",
+      "backend": "full",
+      "logical_source_format": "RG8",
+      "gpu_storage_format": "RG8",
+      "submitted_bytes": 8388608
+    }
+  },
+  "navigation": {
+    "checks": 31,
+    "failures": 0,
+    "physical_input_qualified": false,
+    "real_native_workbench": true,
+    "rows": [
+      {
+        "launch_usec": 7105107,
+        "launcher_entries": 1,
+        "return_usec": 164554,
+        "route": "menu",
+        "workbench_entries": 1,
+        "worker_joined": true
+      },
+      {
+        "launch_usec": 1443661,
+        "launcher_entries": 1,
+        "return_usec": 374004,
+        "route": "f2",
+        "workbench_entries": 1,
+        "worker_joined": true
+      }
+    ],
+    "scene_refusal_controls": "ordinary Error return overrides"
+  },
+  "bindings": {
+    "all_process_summary_and_original_json_equal": true,
+    "all_owner_json_and_hashes_equal": true,
+    "all_original_log_hashes_equal": true,
+    "ready_file_raw_footer_and_installed_equal": true,
+    "navigation_raw_footer_and_summary_equal": true,
+    "actual_commands_use_shipped_cmd": true,
+    "renderer_override_in_commands": false
+  },
+  "limits": [
+    "Both original process-owner receipts explicitly retain retirement-unproven: seven/five job lifetime processes versus only the exact root handle retained. No active descendants or cleanup errors were observed. This does not prove complete historical lifetime-handle custody.",
+    "Actual default project selection used Compatibility with ANGLE and Microsoft Basic Render Driver on hosted Windows. It does not qualify the owner's physical NVIDIA TITAN RTX environment.",
+    "The two shipped CMD invocations cover ordinary native admission and supported injected Menu/F2 navigation with worker joining. Packaged Save/Reopen, all settings/cancellation routes and a physical title-bar click were not exercised by these two invocations.",
+    "The authenticated hosted job downloaded and verified the actual archive and executed its shipped launcher. During the local executor outage, C reconstructed all delivery evidence bytes through a read-only exporter; C did not independently re-extract or execute the large package locally.",
+    "Earlier unsuccessful application attempts remain in their original source-specific registers. This delivery result is not a causal explanation or cure for the prior native readiness failure.",
+    "No shared production runtime pointer, Ready promotion, merge or physical owner acceptance is authorized by this record."
+  ]
+}

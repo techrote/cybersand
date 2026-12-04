@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "record_kind": "New principal reduction from completed independent reviews and retained tool observations; inaccessible original files are separately identified.",
+  "implementation_commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+  "implementation_tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+  "restart_comparison": {
+    "original_archive": {
+      "bytes": 194977,
+      "members": 25,
+      "sha256": "c502bf9795bea2f04f54d414dd493b5a64844ce30c19a087996b8ba876387748"
+    },
+    "principal_replay": [
+      "ZIP CRC and all 25 member bytes/hashes",
+      "Exact Git script blobs matched separately loaded profile copies",
+      "Unchanged committed probe",
+      "Actual process records and original log observations",
+      "All four saved trace summaries"
+    ],
+    "baseline": {
+      "script_commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "script_sha256": "e45112831610c7d1996e4044ea3c6a2a370ff8ad41fe22ccde0b3956f9c24ecf",
+      "processes": 1,
+      "exit": 1,
+      "successor_trace_seconds": 6.985943,
+      "retained_at_observation": false,
+      "observation_seconds_after_restart": 7.992975
+    },
+    "candidate": {
+      "script_commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+      "script_sha256": "aad6b5ce3587889d154de4062d2bfc0a13ceb155dc862af32f627e7d8b75fcbc",
+      "processes": 1,
+      "exit": 0,
+      "successor_active_at_observation": true,
+      "observation_seconds_after_restart": 8.000427,
+      "probe_then_stopped_at_seconds": 8.001484
+    },
+    "source_mechanism": "The former asynchronous wait checked a shared trace-running flag. Stop followed by restart reused that flag, allowing the first deadline to finish the successor. The correction retires a child Timer and advances the request serial; completion must match that serial.",
+    "limits": [
+      "Common frozen project/support/runtime; baseline is a script comparison, not the complete accepted-main application.",
+      "The probe stops the successor after observation; separate native-session fixtures qualify full interval completion.",
+      "One process per arm is not a long-term reliability estimate.",
+      "Original files were archived and replayed before the outage; local access is currently unavailable."
+    ]
+  },
+  "linux_resource_observations": {
+    "artifact_id": 15675196143,
+    "source_commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "processes": 45,
+    "rss_samples_missing": 10,
+    "native_session": {
+      "samples": 3,
+      "whole_fixture_seconds": {
+        "minimum": 27.115,
+        "median": 27.361,
+        "maximum": 27.385
+      },
+      "direct_process_peak_rss_bytes": {
+        "minimum": 895991808,
+        "median": 898248704,
+        "maximum": 909561856
+      }
+    },
+    "canvas_reopen": {
+      "samples": 3,
+      "whole_fixture_seconds": {
+        "minimum": 7.19,
+        "median": 7.396,
+        "maximum": 7.533
+      }
+    },
+    "generated_reopen": {
+      "samples": 3,
+      "whole_fixture_seconds": {
+        "minimum": 21.58,
+        "median": 21.656,
+        "maximum": 21.758
+      }
+    },
+    "original_local_report_sha256": "bcccfc99f4ede836e2b8d713169acff768bb62e39a7478f221a6ec43fce62c74",
+    "limits": [
+      "Fixture time includes startup, assertions and deliberate waits, not isolated UI latency.",
+      "Direct-process RSS excludes descendants and does not distinguish live objects from allocator retention.",
+      "Three fresh processes per phase do not establish a leak trend or speedup.",
+      "Null resource values remain unmeasured."
+    ]
+  },
+  "visual_review": {
+    "actual_linux_images_inspected_by_principal": 3,
+    "dimensions": [
+      760,
+      650
+    ],
+    "source_commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "artifact_id": 15675196143,
+    "conclusion": "Latest-action result and live counters were readable in separate lines without overlap in the captured panel. Only the displayed scroll position was inspected.",
+    "windows_images_reviewed_after_outage": true,
+    "physical_owner_acceptance": false,
+    "actual_windows_images_inspected_by_principal": 3,
+    "windows_originals": [
+      {
+        "path": "windows-sessions/repeat-001/test_workbench_engine_lab/exercise/engine-lab.png",
+        "bytes": 101524,
+        "sha256": "ce5bc39ee468ff433797c5a322984cf055163f1fb0aac73c0b7815d6a9f8bb9f"
+      },
+      {
+        "path": "windows-sessions/repeat-002/test_workbench_engine_lab/exercise/engine-lab.png",
+        "bytes": 101683,
+        "sha256": "108b3c00bf3d48aa9dfb31bda75b37a46c3b86bde4703883dc3dcb76d7b5ef2f"
+      },
+      {
+        "path": "windows-sessions/repeat-003/test_workbench_engine_lab/exercise/engine-lab.png",
+        "bytes": 101545,
+        "sha256": "e911207d18bc552366ba16457c80ddfe05e5cddcbdea0adbd2eb89e5b8d0d673"
+      }
+    ],
+    "windows_conclusion": "All three authenticated originals individually displayed. Labels, fields and separate action/live counters readable at retained scroll position; lower controls outside capture."
+  },
+  "static_checks_at_local_documentation_checkpoint": {
+    "source_commit": "a058f6971f37c8e5a3ccdeb23b3e96afc5a4ed95",
+    "docs": {
+      "status": "passed",
+      "documents": 200,
+      "claims": 357,
+      "links": 4699,
+      "anchors": 831,
+      "questions": 33,
+      "errors": 0,
+      "warnings": 0
+    },
+    "repository": {
+      "status": "passed",
+      "scope": "Pinned companion sources; Linux runtime binaries materialized. Other-platform LFS identities are not platform execution."
+    },
+    "historical_m11": {
+      "status": "passed",
+      "records": 18,
+      "source_hashes": 28,
+      "working_tree_comparison": false
+    },
+    "retrieval": {
+      "questions": 33,
+      "hit_at_1": 19,
+      "hit_at_5": 31,
+      "mrr_at_5": 0.7222,
+      "answer_correctness_established": false
+    },
+    "diff_check": "Passed before the later outage.",
+    "final_remote_handover": "Newly assembled documentation needs its own hosted Documentation/provenance result."
+  },
+  "disposition": "Draft/HOLD",
+  "windows_original_recovery": {
+    "run": 47009608375,
+    "attempt": 1,
+    "artifact_id": 15676448868,
+    "artifact_bytes": 20633833,
+    "artifact_sha256": "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216",
+    "export_run": 47021335601,
+    "exporter_commit": "5a9a32f2c874e2c9753c52a705a0c86377d26a59",
+    "selected_members": 21,
+    "selected_bytes": 1336684,
+    "export_application_executions": 0,
+    "decoded_export_log_sha256": "f268b8ba0b52463d93f1dde24217e1b203f6d85e1ddb6a30bb5ab106d2152bb7",
+    "review": "Principal independently reconstructed selected member lengths and SHA256 before interpretation. Whole ZIP and45 log/context pairs checked by hosted exporter; no local ZIP download during outage.",
+    "failed_native": {
+      "repeat": 2,
+      "checks": 3,
+      "failures": [
+        "actual native Workbench session is ready"
+      ],
+      "returncode": 1,
+      "seconds": 100.529,
+      "outer_timeout_seconds": 1200,
+      "timeout_kind": null
+    },
+    "cause": "Not established; readiness operands absent and later capture/Pause/F2 checks not reached."
+  }
+}

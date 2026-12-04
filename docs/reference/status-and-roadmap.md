@@ -10,6 +10,56 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Ordinary Workbench production completion 002 — 2026-12-02
+
+The cumulative Draft/HOLD successor builds directly on #874 and preserves #871,
+#873 and #872 as independent admission candidates. It adopts the already-qualified
+#871 Windows replacement retry correction missing from the original cumulative
+source, refreshes the Workspace menu from shared command state, and synchronizes
+the creative drift witness with ordinary session retirement. The
+[owner guide](../operations/workbench-production-002-evaluation.md) and
+[admission register](../audits/workbench-production-completion-002/admission-register.md)
+separate these changes, complete original qualification populations and physical
+owner evaluation. The dedicated portable Windows workflow must execute its actual
+archive from a fresh path. NetGraph remains separate under performance HOLD; no
+production runtime pointer, native material law or physics backend is changed.
+
+## Art and Architecture workflow 003 — extended 2026-12-01
+
+**Current implementation candidate / Draft/HOLD:** owner-activated #789 and its
+1 December extension continue on PR #798, including accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c`. The #780 integration and #784
+evaluator prerequisites are complete. The
+[owner route](../operations/art-architecture-workflow-003-evaluation.md) and
+[shared presentation contract](../systems/creative-workflow-modes.md) cover
+proposal-bound capture identity, local recovery and a bounded reusable geometry
+notebook, explicit one-shot disclosure, and native next-action presentation.
+
+Rapid/Guided Art can review and explicitly approve an immutable finite remaining
+stage sequence. Each stage still uses fresh native admission and exact readback;
+drift, Stop, history changes or expiry retire the remainder. Structured/Advanced
+Art retain individual-stage approval. Architecture adds bearing-compatible
+gallery/span parts, three-/five-stage recipes and inspected next-part suggestions,
+while retaining a separate native preview and approval for every stage. The
+original forty-part catalogue remains unchanged.
+
+Exact-source platform and extracted Windows evidence belongs to the successor
+PR and its dated audit. Genuine-model, visual preference, physical input and
+merge remain owner-pending. #790's separate wizard programme and live AutoArt are
+deferred. Generic camera/toolbar, ObjectShard and the parallel performance work
+remain outside this mission.
+
+## Workbench session maintenance — 2026-12-02
+
+**Implemented candidate / Draft/HOLD:** the [session reliability contract](../operations/workbench-session-reliability.md)
+unifies Menu/F2 navigation, validates the existing saved worker preference,
+preserves advanced-rate displays and owns Engine Lab captures and temporary
+settings within their Workbench session. The [qualification register](../audits/workbench-session-reliability-001/README.md)
+records actual source-specific results and remaining platform/package gates.
+It introduces no native, dependency, material or persistence-format change.
+Historical unsuccessful exits are not investigated or claimed corrected by this
+ordinary application maintenance candidate.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.

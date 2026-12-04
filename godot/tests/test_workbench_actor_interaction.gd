@@ -5,12 +5,37 @@ extends "res://tests/test_workbench_actor_composition.gd"
 var placement_receipts: Array = []
 var grab_receipts: Array = []
 const SAVED_PAINT := Vector2i(438,160)
+var refusal_trace_started := false
 
 
 func wait_state() -> Dictionary:
-	return {"message":ui.message if ui != null else "opening", "native_tick":native_tick(),
-		"rapier_tick":physical_tick(),"busy":ui.busy() if ui != null else true,
-		"worker_failed":host.simulation_worker.has_failed() if host != null else false}
+	# Retain the inherited owner readout when the unchanged phase stalls.
+	var state := super.wait_state()
+	state.merge({"message":ui.message if ui != null else "opening", "native_tick":native_tick(),
+		"rapier_tick":physical_tick(), "busy":ui.busy() if ui != null else true,
+		"worker_failed":host.simulation_worker.has_failed() if host != null else false}, true)
+	if not str(state.get("workbench_refusal", "")).is_empty():
+		finish_refusal_trace("first observed native refusal", state)
+	return state
+
+
+func finish_refusal_trace(reason: String, state: Dictionary = {}) -> void:
+	if not refusal_trace_started or host == null or host.simulation_worker == null: return
+	refusal_trace_started = false
+	var worker = host.simulation_worker
+	# The existing 16,384-event value buffer is bounded. Draining it does not
+	# query the World, change admission, or request an engine tick.
+	var trace: Dictionary = worker.finish_render_cadence_trace()
+	worker._mutex.lock()
+	var offered: Dictionary = worker._workbench_sample.duplicate(true)
+	worker._mutex.unlock()
+	var packet := {"session":offered.get("session", -1), "epoch":offered.get("epoch", -1),
+		"states":Array(offered.get("states", PackedFloat64Array())),
+		"geometry":Array(offered.get("geometry", PackedFloat64Array())),
+		"bodies":offered.get("bodies", [])}
+	print("WB_ACTOR_REFUSAL_DIAGNOSTIC ", JSON.stringify(Catalog._json_value({
+		"reason":reason, "owner_state":state, "trace":trace, "offered_packet":packet,
+		"packet_scope":"Current mutex-owned offer at observation time; not an assertion about the exact refused packet."})))
 
 
 func canvas_position(point: Vector2) -> Vector2:
@@ -255,6 +280,10 @@ func live_interactions() -> void:
 		await pointer(limb.position,false)
 		await phase("released runner resumes its original controller",12)
 		check(session.workbench_control(2).accepted>accepted,"release resumes previous scripted producer")
+	# Observe the existing cancellation and live-paint sequence through the
+	# supported causal trace. All operations and progression assertions remain.
+	refusal_trace_started = host.simulation_worker.begin_render_cadence_trace()
+	print("WB_ACTOR_REFUSAL_TRACE_STARTED ", refusal_trace_started)
 	for reason: String in ["focus","panel","pause","save"]:
 		await pointer(displayed_part_position(3,0),true)
 		if not check(interaction.grab_state().active,"repeat grab before "+reason): continue
@@ -341,6 +370,7 @@ func reopen() -> void:
 
 func run() -> void:
 	root.size = Vector2i(1920,1080)
+	OS.set_environment("CYBERSAND_DIAG_PHYSICS_CAUSAL_TRACE", "1")
 	save_name = OS.get_environment("CYBERSAND_ACTOR_SANDBOX_NAME")
 	if save_name.is_empty(): save_name = "actor-sandbox-737-evaluation"
 	set_meta("cybersand_feature","shared_workbench")
@@ -361,6 +391,7 @@ func run() -> void:
 
 
 func finish() -> void:
+	finish_refusal_trace("natural fixture completion", super.wait_state())
 	var record := {"case":"WB-ACTOR-COMPOSE-002R actual viewport/native/Rapier", "checks":checks,"failures":failures,
 		"headless":DisplayServer.get_name()=="headless","elapsed_msec":Time.get_ticks_msec()-started_msec,
 		"placements":placement_receipts,"grabs":grab_receipts,"phases":phases,"screenshots":screenshots,

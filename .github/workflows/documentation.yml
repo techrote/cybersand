@@ -2,7 +2,8 @@ name: Documentation and provenance
 
 on:
   push:
-    branches: [main]
+    # Dedicated frozen-source pushes permit full provenance checks while Draft.
+    branches: [main, qualification/ci-renaissance-documentation-001, admission/backlog-workbench-maintenance-001]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
@@ -55,6 +56,8 @@ jobs:
           "$RUNNER_TEMP/ci-audit/bin/python" tools/ci/test_ci_scheduling_policy.py
           "$RUNNER_TEMP/ci-audit/bin/python" tools/ci/check_ci_scheduling_policy.py --output build/ci-workflow-inventory.json
           python3 tools/ci/test_ci_run_metrics.py
+          python3 tools/ci/test_ci_retry_metrics.py
+          python3 tools/ci/test_ci_schedule_model.py
       - name: Retain machine-readable workflow inventory
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -80,6 +83,10 @@ jobs:
           command -v g++
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_soliding_build_inventory.py --output build/soliding-build-inventory.json
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_soliding_build_reuse.py
+      - name: Verify bounded native compilation process ownership
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_parallel_native_compile.py
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_native_build_capacity.py
       - name: Retain soliding build contract evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

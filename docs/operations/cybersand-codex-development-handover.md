@@ -10,6 +10,51 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## WORKBENCH-PRODUCTION-COMPLETION-002 — 2026-12-02
+
+Continue the #874 cumulative source on `integration/workbench-production-completion-002`.
+Read the [integration handover](../audits/workbench-production-completion-002/INTEGRATION-HANDOVER.md),
+[source and runtime custody](../audits/workbench-production-completion-002/README.md)
+and [owner routes](workbench-production-002-evaluation.md). The original seven
+writers, 21 ergonomics cases and complete creative populations remain mandatory;
+the independent Windows job executes those populations from the downloaded
+portable archive. Native inputs and runtime pointers are unchanged. Coordinate
+session-exit work with WORKBENCH-SESSION-RELIABILITY-001; do not replace #873's
+exit-confirmation/deferred-host interfaces wholesale. Optional NetGraph model
+corrections have a separate candidate and do not qualify application performance.
+Keep Draft/HOLD pending explicit owner approval and physical Windows acceptance.
+
+## ART-WORKBENCH-WORKFLOW-003 — extended 2026-12-01
+
+The owner explicitly activated #789 after #780 integration and #784 verification.
+The dedicated `art/workflow-003-20261129` branch and Draft PR #798 continue under
+the owner's 1 December extension request, with accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c` reconciled. The extension adds a bounded
+local Art proposal notebook and ephemeral remaining-plan approval, plus compatible
+Architecture gallery/span recipes and source-bound next-part suggestions. Art
+finite execution remains incremental with native admission/readback at every
+stage; Architecture retains individual-stage approval. Read the
+[first-use guide](art-architecture-workflow-003-evaluation.md) and
+[presentation/approval contract](../systems/creative-workflow-modes.md).
+Keep one Draft/HOLD PR and independent Art, Architecture and workflow commits.
+The scoped campaign uses keyless fixtures and existing native owners; the
+separate Windows extraction job must execute the downloaded archive. Preserve
+the parallel #791/#792 ergonomics and Claude performance ownership. #790 and live
+AutoArt remain deferred; merge, genuine-model acceptance and physical input need
+the owner's later decision.
+
+## Workbench session reliability — 2026-12-02
+
+The independent `maintenance/workbench-session-reliability-001` candidate starts
+from accepted main `7b991938a2b66e3d82e062873eac654eada02282` and remains Draft/HOLD.
+Read the [session guide](workbench-session-reliability.md) for settings ownership,
+navigation and cancellable Engine Lab measurements, then the
+[mission record](../audits/workbench-session-reliability-001/README.md) for actual
+functional qualification and delivery status. Active physics, native, material,
+vehicle, authoring and Web programmes retain their branches and authorities.
+No merge, Ready promotion, shared runtime publication or physical acceptance is
+authorized by this maintenance checkpoint.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

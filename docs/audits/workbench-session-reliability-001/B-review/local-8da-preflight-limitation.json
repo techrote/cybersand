@@ -1,0 +1,106 @@
+{
+  "schema": "workbench-session-b-local-preflight-limitation-v1",
+  "source_commit": "8da92a59629542884c3d9d018dddc1e73d866278",
+  "source_tree": "743d7aac8c9cf980903c3c07e8654497a0401de0",
+  "source_status": [],
+  "runtime_sha256": {
+    "engine": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "rapier": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "campaign": "/dev/shm/workbench-session-b/cumulative-8da92a596",
+  "report_sha256": "abef5ef3c6dee804a26d40193d9db2a4e5994702fbb7c54b856988bfd159f59f",
+  "identity_sha256": "f7b39f752944953ad007be54c65118edb2fd5f92790ae7cf21c860835c08e841",
+  "planned_cases": [
+    "test_workbench_engine_lab",
+    "test_workbench_engine_lab_session_native"
+  ],
+  "planned_fixture_processes": 2,
+  "executed_fixture_processes": 0,
+  "preflight": {
+    "capture_error": null,
+    "command": [
+      "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/5cadb9262b0e/lane-b/godot",
+      "--editor",
+      "--quit"
+    ],
+    "diagnostic_error": false,
+    "diagnostic_seconds": 0.0,
+    "diagnostics": null,
+    "execution_policy": {
+      "advisories": {
+        "drift_ratio": 1.2,
+        "drift_window": 5,
+        "minimum_baseline_samples": 3,
+        "prominent_ratio": 2.0,
+        "rolling_window": 10,
+        "warning_ratio": 1.5
+      },
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1.0,
+      "schema_version": 1,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "watchdogs": {
+        "aggregate_headroom_seconds": 600.0,
+        "complex_fixture_seconds": 3600.0,
+        "dependency_prepare_seconds": 1200.0,
+        "diagnostic_capture_seconds": 30.0,
+        "godot_import_seconds": 1200.0,
+        "godot_job_minutes": 360.0,
+        "godot_metadata_seconds": 900.0,
+        "godot_setup_seconds": 4200.0,
+        "graphical_case_seconds": 1200.0,
+        "hosted_job_minutes": 180.0,
+        "main_ack_seconds": 600.0,
+        "native_case_seconds": 3600.0,
+        "native_compile_seconds": 3600.0,
+        "native_suite_seconds": 7200.0,
+        "operation_seconds": 300.0,
+        "ordinary_case_seconds": 1200.0,
+        "terminate_grace_seconds": 10.0
+      }
+    },
+    "last_heartbeat": null,
+    "last_progress": null,
+    "launch_error": null,
+    "log": "import.log",
+    "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
+    "name": "import",
+    "natural_completion": true,
+    "pid": 50,
+    "requires_display": false,
+    "resources": {
+      "available": true,
+      "cpu_seconds": 4.51,
+      "peak_rss_bytes": null,
+      "scope": "direct_process_only"
+    },
+    "returncode": -9,
+    "role": "preflight",
+    "seconds": 4.736,
+    "skip_messages": [],
+    "status": "failed",
+    "timeout_diagnostic_error": null,
+    "timeout_diagnostics": null,
+    "timeout_kind": null,
+    "timeout_seconds": 1200.0
+  },
+  "inputs_independently_rechecked_after_failure": true,
+  "host_observation": {
+    "available_memory_before_launch_kib": 1383288,
+    "available_memory_after_failure_kib": 1672600,
+    "swap_total_kib": 0,
+    "memory_event_counters": "Not exposed at the checked standard cgroup paths; no causal OOM claim."
+  },
+  "classification": "HOLD \u2014 editor import ended by signal 9; zero fixture executions.",
+  "limits": [
+    "Cause of signal9 is unknown. No watchdog expiration or application diagnostic was retained.",
+    "Harness natural_completion flag indicates observed process termination; a signal-terminated import does not qualify natural application shutdown.",
+    "No application pass, graphical result, retirement result or reliability-rate observation follows from this attempt.",
+    "Original logs are retained externally and no retry replaces this attempt."
+  ]
+}

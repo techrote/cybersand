@@ -1,0 +1,31 @@
+{
+  "schema": "workbench-session-b-canonical-path-correction-v1",
+  "source_commit": "f0879ef4238cfc90101fedf35df07969b9d2c8d5",
+  "source_parent": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+  "source_inputs": {
+    "tools/ci/run_workbench_sessions.py": "d95f7acc31b65d8d12bca338194493283b402aca96029e21b3e69e03e0faaa96",
+    "tools/ci/test_workbench_sessions.py": "31debc87be8534c2a26a5a218e0bb10b2e18d1f8469806e4b7af31647b625ad7",
+    "tools/ci/bounded_campaign_process.py": "824469d1fcb45bc136e81d874da39398c071d06aa195d769b995c345fe4c1c46",
+    "tools/ci/verify_workbench_sessions.py": "c23bf6af49afb8affd2470a955770b6430d573ef7bb07647ff6b9ae4f52cc975",
+    "tools/package_workbench_sessions.py": "40df95ec71a6639e9dcb6d94780d536349caec7a7d3e35e9f2f47026a1719340",
+    "tools/ci/verify_workbench_session_launcher.py": "9dacc2fc9036667a36f06cf42c3205e31a0401503d9400e3306c5006117bd96b",
+    "tools/ci/test_workbench_session_launcher.py": "950aea8585afe69416e0db6034170f8ba97d2ae7c9825a38f3d973eac8a58472"
+  },
+  "platform": "Linux",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/ci",
+    "-p",
+    "test*workbench_session*.py"
+  ],
+  "tests": 61,
+  "failures": 0,
+  "command_exit": 0,
+  "log": "/dev/shm/workbench-session-b/windows-path-correction-tests.log",
+  "log_sha256": "1fd5e7c345043865f3c582b842e7c57595d2556bdb3c806fe27dedbd4a98ecee",
+  "scope": "Synthetic receipt checks and one benign owned Python child; no Godot or Windows execution. Expected-path normalization only; production identity and binary-mutation sensitivity unchanged."
+}

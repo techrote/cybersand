@@ -592,6 +592,13 @@ func activation() -> bool:
 	# Each Window retains its own focused field. With the Lab already open,
 	# leave BOTH main X and child supply text pending, then place a real nozzle.
 	# The action must commit child first and main second before construction.
+	var workspace: Node = panel.workspace_layout
+	var previous_workspace_tab: int = workspace.tabs.current_tab
+	var previous_workspace_collapsed: bool = workspace.collapsed
+	workspace.set_collapsed(false)
+	workspace.tabs.current_tab = 1
+	for frame: int in 2: await process_frame
+	if not require(panel._position[0].is_visible_in_tree(),"actual Actors & sources page exposes main-window X"): return false
 	panel.water_lab.select_tab(3)
 	panel.water_lab.window.position = Vector2i(480,300)
 	panel._position[0].value = 300
@@ -635,6 +642,9 @@ func activation() -> bool:
 		return int(host.tower_context.get("workbench_equipment",{}).get("serial",-1)) == panel.equipment.serial,
 		"numeric-input fixture equipment removed")
 	panel.water_lab.window.hide()
+	workspace.tabs.current_tab = previous_workspace_tab
+	workspace.set_collapsed(previous_workspace_collapsed)
+	for frame: int in 2: await process_frame
 	before = generation()
 	if not require(panel.restore_start(),"restore authored Water after nozzle position witness") or \
 		not await installed_after(before,"numeric-input fixture restored"): return false

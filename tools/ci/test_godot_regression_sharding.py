@@ -1415,5 +1415,187 @@ class ArchitectureContextTests(unittest.TestCase):
                 self.assertEqual(row["failed_context_producers"], ["producer"])
 
 
+class WorkbenchRestartContextTests(unittest.TestCase):
+    """Adversarial apparatus controls, never replacement application evidence."""
+
+    def test_original_restart_pairs_stay_together_and_execute_in_order(self):
+        helper = subject.maintenance_context
+        selected = [case for case in subject.discover_cases() if case.name in helper.NAMES]
+        shards, _ = subject.build_shard_plan(selected, 3)
+        for pair in helper.PAIRS:
+            owners = [shard for shard in shards if any(case.name in pair for case in shard)]
+            self.assertEqual(len(owners), 1)
+            self.assertEqual(tuple(case.name for case in owners[0] if case.name in pair), pair)
+        by_name = {case.name: case for case in selected}
+        self.assertEqual(by_name[helper.CANVAS_REOPEN].timeout, by_name[helper.CANVAS_SEED].timeout)
+        self.assertEqual(by_name[helper.CANVAS_REOPEN].timeout, subject.execution_policy.complex_process_seconds())
+        self.assertEqual(by_name[helper.SEED].timeout, by_name[helper.REOPEN].timeout)
+        for case in selected:
+            self.assertTrue(case.requires_display)
+            self.assertTrue(context.windows_applicable(case))
+            command = subject.case_command(r"C:\Pinned\Godot_v4.7-stable_win64_console.exe", case, "win32", restart_context=True)
+            self.assertEqual(command[0], r"C:\Pinned\Godot_v4.7-stable_win64.exe")
+            self.assertIn("opengl3_angle", command)
+        ordinary = fake("ordinary", 1)
+        self.assertEqual(subject.case_command("original_console.exe", ordinary, "win32")[0], "original_console.exe")
+
+    def test_restart_and_owner_fixtures_get_complete_fresh_profiles(self):
+        helper = subject.maintenance_context
+        owners = {"test_art_owner_evaluator_sessions", "test_art_owner_evaluator_transition_close",
+                  "test_art_owner_evaluator_early_close"}
+        selected = [case for case in subject.discover_cases() if case.name in helper.NAMES | owners]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            contexts = context.prepare_contexts(selected, output)
+            for env in contexts.values():
+                for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME"):
+                    self.assertTrue(Path(env[key]).is_dir())
+                    self.assertTrue(Path(env[key]).is_relative_to(output))
+            for seed, reopen in helper.PAIRS:
+                self.assertEqual(contexts[seed], contexts[reopen])
+            profiles = {contexts[name]["APPDATA"] for name in owners | {helper.SEED, helper.CANVAS_SEED}}
+            self.assertEqual(len(profiles), 5)
+            with self.assertRaises(FileExistsError):
+                context.prepare_contexts(selected, output)
+
+    def owner_pair(self):
+        record = {"pid": 41, "command": ["synthetic-owned-engine"], "timeout_seconds": 1200}
+        owner = {"schema": "gen006-campaign-process-owner-v1", **record,
+                 "process_created": True, "retired": True, "status": "retired", "returncode": 0,
+                 "timed_out": False, "parent_left_descendants": False,
+                 "original_error": "", "retirement_error": "", "method": "suspended-windows-process-job",
+                 "retirement_proof": {"complete": True, "scope": "exact retained Windows process handles",
+                     "stable_lifetime_count": True, "job_lifetime_processes": 1,
+                     "retained_job_pids": [41], "unassigned_direct_child": None}}
+        return owner, record
+
+    def test_natural_zero_exit_does_not_replace_exact_owner_retirement(self):
+        helper = subject.maintenance_context
+        owner, record = self.owner_pair()
+        helper.verify_owner(owner, record, "win32")
+        for mutation in ({"retired": False}, {"parent_left_descendants": True}, {"timed_out": True},
+                         {"returncode": False}, {"returncode": 1}, {"pid": 42}, {"timeout_seconds": 30},
+                         {"original_error": "failed resume"}, {"retirement_proof": None}):
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                helper.verify_owner(owner | mutation, record, "win32")
+        for mutation in ({"complete": False}, {"stable_lifetime_count": False},
+                         {"job_lifetime_processes": 2}, {"retained_job_pids": [42]},
+                         {"retained_job_pids": [41, 41], "job_lifetime_processes": 2},
+                         {"unassigned_direct_child": 41}):
+            bad = owner | {"retirement_proof": owner["retirement_proof"] | mutation}
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                helper.verify_owner(bad, record, "win32")
+        complete = owner | {"retirement_proof": owner["retirement_proof"] | {
+            "job_lifetime_processes": 2, "retained_job_pids": [41, 42]}}
+        helper.verify_owner(complete, record, "win32")
+
+    def test_dedicated_session_caller_keeps_its_original_execution_envelope(self):
+        case = next(case for case in subject.discover_cases() if case.name == subject.maintenance_context.CANVAS_SEED)
+        self.assertEqual(subject.case_command("pinned_console.exe", case, "win32")[0], "pinned_console.exe")
+        with tempfile.TemporaryDirectory() as directory, \
+                mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", "print('original dedicated caller')"]), \
+                mock.patch.object(subject.maintenance_context, "run_case", side_effect=AssertionError("unregistered context")):
+            row, failed = subject.run_case("unused", case, Path(directory), "case", env=dict(os.environ))
+        self.assertFalse(failed)
+        self.assertEqual(row["returncode"], 0)
+
+    def test_actual_owned_pair_replays_original_canvas_verifier_and_refuses_substitution(self):
+        helper = subject.maintenance_context
+        prefix = '''import hashlib,json,os,sys
+from pathlib import Path
+user=(Path(os.environ["APPDATA"])/"Godot/app_userdata" if sys.platform=="win32" else Path(os.environ["XDG_DATA_HOME"])/"godot/app_userdata")/"Cyber Sand Reference Sandbox"
+saved=user/"workbench/setup-canvas-regression.json"
+'''
+        writer = prefix + '''saved.parent.mkdir(parents=True)
+saved.write_bytes(b'{"synthetic_control":true}\\n')
+print("WORKBENCH_CANVAS 1 checks, 0 failures")
+'''
+        reader = prefix + '''args=dict(a[2:].split("=",1) for a in sys.argv[1:] if a.startswith("--wb-"))
+receipt={"schema":"wb-canvas-reopen-v1","checks":1,"failures":0,"graphical":True,"process_id":os.getpid(),"writer_process_id":int(args["wb-writer-pid"]),"user_data_dir":str(user),"saved_relative_path":"workbench/setup-canvas-regression.json","saved_name":"canvas-regression","saved_file_sha256":hashlib.sha256(saved.read_bytes()).hexdigest(),"expected_saved_file_sha256":args["wb-saved-sha256"],"saved_file_sha256_after":hashlib.sha256(saved.read_bytes()).hexdigest(),"reopen_mode":True,"readback_completed":True,"refusal_witnesses":{"missing":True,"corrupt":True}}
+(Path(args["wb-evidence"])/"canvas-reopen.json").write_text(json.dumps(receipt))
+print("WB_CANVAS_REOPEN "+json.dumps(receipt))
+'''
+        cases = {case.name: case for case in subject.discover_cases() if case.name in helper.PAIRS[1]}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            contexts = context.prepare_contexts(list(cases.values()), output)
+            rows = []
+            for name, program in zip(helper.PAIRS[1], (writer, reader)):
+                with mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", program]):
+                    row, failed = subject.run_case("unused", cases[name], output, "case",
+                                                  **subject.context_case_kwargs(cases[name], contexts, rows))
+                self.assertFalse(failed, row)
+                rows.append(row)
+            self.assertNotEqual(rows[0]["pid"], rows[1]["pid"])
+            helper.verify_pairs(output, rows, sys.platform)
+            saved = output.joinpath(*helper.context_parts(helper.CANVAS_SEED), "canvas-save-load/saved-start.json")
+            saved.write_bytes(b"substituted")
+            with self.assertRaisesRegex(ValueError, "Original Workbench restart verifier failed"):
+                helper.verify_pairs(output, rows, sys.platform)
+
+    def test_original_restart_footer_requires_hash_pid_graphics_and_positive_counts(self):
+        helper = subject.maintenance_context
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            phase = output / "context" / "canvas-reopen"
+            phase.mkdir(parents=True)
+            log = output / "original.log"
+            receipt = {"checks": 4, "failures": 0, "graphical": True, "process_id": 41}
+            def write(value, suffix=""):
+                log.write_bytes(("WB_CANVAS_REOPEN " + json.dumps(value) + "\r\n" + suffix).encode())
+                (phase / "canvas-reopen.json").write_text(json.dumps(value))
+                return {"name": helper.CANVAS_REOPEN, "pid": 41, "log": log.name, "log_sha256": helper.digest(log)}
+            record = write(receipt)
+            self.assertEqual(helper.summary(record, output, output / "context"), receipt)
+            for mutation in ({"checks": 0}, {"checks": True}, {"failures": False}, {"failures": 1},
+                             {"graphical": False}, {"process_id": 42}):
+                with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                    helper.summary(write(receipt | mutation), output, output / "context")
+            duplicate = "WB_CANVAS_REOPEN " + json.dumps(receipt) + "\n"
+            with self.assertRaisesRegex(ValueError, "duplicated"):
+                helper.summary(write(receipt, duplicate), output, output / "context")
+            record = write(receipt)
+            log.write_bytes(log.read_bytes() + b"changed\n")
+            with self.assertRaisesRegex(ValueError, "Changed restart process log"):
+                helper.summary(record, output, output / "context")
+
+
+class OwnerEvaluatorCompletionTests(unittest.TestCase):
+    def outputs(self):
+        rows = {
+            "test_art_owner_evaluator_sessions": ("ART_OWNER_EVALUATOR_SESSIONS", {
+                "checks": 30, "failures": 0, "workbench_instances": 3, "native_workers_retired": 3,
+                "owner_observer": "actual", "routes": ["menu", "f2"], "physical_input_qualified": False}),
+            "test_art_owner_evaluator_transition_close": ("ART_OWNER_EVALUATOR_TRANSITION_CLOSE", {
+                "checks": 12, "failures": 0, "closing_entries": ["res://main.tscn", "res://feature_launcher.tscn"],
+                "pending_worker_was_started": False, "physical_input_qualified": False}),
+            "test_art_owner_evaluator_early_close": ("ART_OWNER_EVALUATOR_EARLY_CLOSE", None),
+        }
+        for name, (marker, receipt) in rows.items():
+            checks = receipt["checks"] if receipt else 4
+            result = marker + "_RESULT " + json.dumps(receipt) + "\n" if receipt else ""
+            footer = marker + f": {checks} checks, 0 failures\n"
+            yield name, marker, result, footer
+
+    def test_observer_zero_exit_requires_the_actual_fixture_completion(self):
+        for name, marker, result, footer in self.outputs():
+            self.assertFalse(subject.case_diagnostic_error(name, result + footer, 0))
+            for output in ("observer teardown complete\n", result, result + footer + footer,
+                           result + footer.replace("0 failures", "1 failures"),
+                           result + footer.replace(" checks", "0 checks"), result + footer + "SCRIPT ERROR: retained\n"):
+                # Appending zero to a count is still a positive count. For the
+                # early-close fixture explicitly replace it with zero below.
+                if output == result + footer.replace(" checks", "0 checks") and not result:
+                    output = marker + ": 0 checks, 0 failures\n"
+                with self.subTest(name=name, output=output):
+                    self.assertTrue(subject.case_diagnostic_error(name, output, 0))
+            for code in (None, False, 1, 3221225477):
+                self.assertTrue(subject.case_diagnostic_error(name, result + footer, code))
+            if result:
+                self.assertTrue(subject.case_diagnostic_error(name, result + result + footer, 0))
+                self.assertTrue(subject.case_diagnostic_error(name, footer, 0))
+                self.assertTrue(subject.case_diagnostic_error(name, result.replace('"failures": 0', '"failures": 0, "failures": 1') + footer, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

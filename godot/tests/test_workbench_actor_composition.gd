@@ -539,14 +539,22 @@ func handoff_and_inspection() -> void:
 	check(ui.actor_observation(1).lease_remaining==0,"held human input cannot rearm on focus return")
 	key(KEY_W,false)
 	await process_frame
-	# Inline Details uses a non-focusable toolbar button. Opening it must
-	# retire the held human lease even when no OS or text focus event fires.
+	# Q5 owns Details on the Tools & settings page. Select its visible page
+	# before exercising the existing action without an OS/text focus event.
+	var workspace: Node = ui.workspace_layout
+	var previous_tab: int = workspace.tabs.current_tab
+	var previous_collapsed: bool = workspace.collapsed
+	workspace.set_collapsed(false)
+	workspace.tabs.current_tab = 2
+	for frame: int in 2: await process_frame
+	# Opening visible Details must retire the held human lease independently
+	# of focus; the existing signal path intentionally does not focus a button.
 	if not await until(func() -> bool: return not host._actor_input_rearm,
 		"released controls rearm before inline Details check"): return
 	var details_button: Button
 	for candidate: Node in ui.find_children("*","Button",true,false):
 		if candidate.text == "Details": details_button = candidate
-	if not check(details_button != null and not ui._details.visible,"ordinary inline Details starts closed"): return
+	if not check(details_button != null and details_button.is_visible_in_tree() and not ui._details.visible,"ordinary visible inline Details starts closed"): return
 	key(KEY_W,true)
 	await phase("human pilot holds drive before opening Details",6)
 	check(ui.actor_observation(1).lease_remaining>0 and not host._actor_input_rearm,
@@ -574,6 +582,9 @@ func handoff_and_inspection() -> void:
 		"fresh human drive works after Details cancellation and neutral rearm")
 	key(KEY_W,false)
 	await process_frame
+	workspace.tabs.current_tab = previous_tab
+	workspace.set_collapsed(previous_collapsed)
+	for frame: int in 2: await process_frame
 	for panel: Dictionary in [
 		{"name":"Water Lab", "open":ui.water_lab.open, "window":ui.water_lab.window},
 		{"name":"Generator", "open":ui._generated_dialog.open_new, "window":ui._generated_dialog},

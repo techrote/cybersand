@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "Ordinary synthetic runner and evidence-custody tests; no additional application execution",
+  "source_base": "d7c01a6dc9a2e8fe66b1da508a26988ee35b8e0b",
+  "source_inputs": {
+    "tools/ci/run_workbench_sessions.py": "f0b0637473ad7f46230f2fb67d4e62c28ebc27260f61e6e98be73de62a7617d8",
+    "tools/ci/test_workbench_sessions.py": "563164feffd1b1c8a804940efd3e7d4bbf81b4427481de50ade02941e038d7ec",
+    "tools/ci/workbench_session_cases.json": "bba9afdfdf30301829fcf14515005b71679f7bde9c6173383c84fad750c51d28"
+  },
+  "tests": {
+    "command": [
+      "python3",
+      "tools/ci/test_workbench_sessions.py"
+    ],
+    "returncode": 0,
+    "tests": 29,
+    "failed": 0,
+    "output_sha256": "b14ae2daebdcb1680fcf86baafbb2a18319fb7a621ba333979e350f31106faab",
+    "original_output": ".............................\n----------------------------------------------------------------------\nRan 29 tests in 0.039s\n\nOK\n"
+  },
+  "manifest_listing": {
+    "output_sha256": "6256f093d8d6634507fe911df9cda8d5e6828eb1bcff1b1632c671a3b8e208dc",
+    "cases": 10,
+    "process_phases_per_repeat": 14,
+    "import_preflight_counted_separately": true
+  },
+  "qualification_limits": [
+    "Synthetic receipt and identity controls do not qualify application behavior.",
+    "Independent reducer must consume the new phase-context fields.",
+    "Windows console-companion test uses small synthetic files; it does not execute Windows."
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "scope": "One local actual-native ordinary Workbench benchmark, Pause cancellation, natural F2/launcher retirement and successor-session reopening; no graphical or Windows claim.",
+  "source_binding": {
+    "base_commit": "d7c01a6dc9a2e8fe66b1da508a26988ee35b8e0b",
+    "base_tree": "e4e2d0498a108312b2543f2da950244d76438e17",
+    "qualification_delta": "Only the explicitly hashed test_workbench_engine_lab_session_native.gd extension beyond the cumulative base; production source unchanged.",
+    "committed_fixture_increment": "7c4661d665620fe74488bd0cac4df219064e28df",
+    "invocation_input_sha256": {
+      "godot/scripts/workbench_engine_lab.gd": "2ffb3fa2127bdd47feb92576d75c0b2ec413bb4d109c0cdef23665575b4ee918",
+      "godot/tests/test_workbench_engine_lab_session_native.gd": "d38dffb739a43fa02ee3b27d9ba4c74c83c9ad08d73c692b624a7ea97e2b6268",
+      "godot/scripts/feature_navigation.gd": "44af652494eb89888475c821d9e47eef52590c160aa91910c240e5d1c46f1f93",
+      "godot/scripts/feature_launcher.gd": "65f1ae7230966951b4e2eaedb1613b059b2e7cf6dfb267ec237bc95676bb355f",
+      "godot/scripts/shared_workbench.gd": "afdf2df24aee34443364ba6cd71b3d0139c5b3a6d83d710cba69d3cc9b8f3489",
+      "godot/scripts/workbench_worker_preferences.gd": "b4937b1ce6b10d193548f390d99cba431e6678add911fa0595857be6e87d512c"
+    },
+    "inputs_unchanged_through_completion": true
+  },
+  "runtime_sha256": {
+    "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "/workspace/scratch/5cadb9262b0e/lane-a/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "/workspace/scratch/5cadb9262b0e/lane-a/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "execution": {
+    "started_utc": "2026-12-02T23:38:25.889340+00:00",
+    "platform": "Linux",
+    "display": "headless",
+    "command": [
+      "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/5cadb9262b0e/lane-a/godot",
+      "--script",
+      "res://tests/test_workbench_engine_lab_session_native.gd"
+    ],
+    "processes": 1,
+    "watchdog_seconds": 1200,
+    "exit_code": 0,
+    "natural_process_completion": true,
+    "timed_out": false,
+    "elapsed_seconds": 20.916878276000716,
+    "script_or_engine_error_lines": [],
+    "log_sha256": "c491f70245fa4d52dc356e01661870821077e5f58b461ba05b30d0b37cbf4805",
+    "original_receipt_sha256": "15403db0f6a03d039b4abe0f0a3973d4268d62ac5576c1ffa7c38da8b4cdc042"
+  },
+  "completion": {
+    "checks": 27,
+    "display": "headless",
+    "failures": [],
+    "observations": [
+      {
+        "elapsed_usec": 7894498,
+        "host": 89573557741,
+        "phase": "first_workbench_ready",
+        "world_generation": 2
+      },
+      {
+        "phase": "uninterrupted_native_benchmark",
+        "report": {
+          "after": {
+            "fps_now": 78.0,
+            "frame_time_ms": 12.1836925960637,
+            "guard": {
+              "blocked_material": 0.0,
+              "blocked_other": 0.0,
+              "blocked_unknown": 0.0,
+              "budget_vetoes": 0.0,
+              "cells_examined": 0.0,
+              "elapsed_usec": 68183.0,
+              "frames": 910.0,
+              "intentional_holds": 0.0,
+              "refined_clear": 0.0,
+              "refined_queries": 0.0,
+              "safe_live": 0.0,
+              "water_coverage_reuses": 0.0,
+              "withheld": 0.0
+            },
+            "native_ticks": 588.0,
+            "physics_frames": 1078.0,
+            "process_frames": 911.0,
+            "rapier_steps": -1.0,
+            "render_uploaded_serial": 2.0,
+            "time_usec": 18120892.0
+          },
+          "before": {
+            "fps_now": 69.0,
+            "frame_time_ms": 12.5082783505155,
+            "guard": {
+              "blocked_material": 0.0,
+              "blocked_other": 0.0,
+              "blocked_unknown": 0.0,
+              "budget_vetoes": 0.0,
+              "cells_examined": 0.0,
+              "elapsed_usec": 7631.0,
+              "frames": 93.0,
+              "intentional_holds": 0.0,
+              "refined_clear": 0.0,
+              "refined_queries": 0.0,
+              "safe_live": 0.0,
+              "water_coverage_reuses": 0.0,
+              "withheld": 0.0
+            },
+            "native_ticks": 0.0,
+            "physics_frames": 110.0,
+            "process_frames": 95.0,
+            "rapier_steps": -1.0,
+            "render_uploaded_serial": 2.0,
+            "time_usec": 8117301.0
+          },
+          "capture_request": 3.0,
+          "capture_status": "completed",
+          "counts": {
+            "native_ticks": 588.0,
+            "physics_frames": 968.0,
+            "process_frames": 816.0,
+            "rapier_steps": 0.0,
+            "render_uploaded_serial": 0.0
+          },
+          "elapsed_seconds": 10.003591,
+          "guard_delta": {
+            "blocked_material": 0.0,
+            "blocked_other": 0.0,
+            "blocked_unknown": 0.0,
+            "budget_vetoes": 0.0,
+            "cells_examined": 0.0,
+            "elapsed_usec": 60552.0,
+            "frames": 817.0,
+            "intentional_holds": 0.0,
+            "refined_clear": 0.0,
+            "refined_queries": 0.0,
+            "safe_live": 0.0,
+            "water_coverage_reuses": 0.0,
+            "withheld": 0.0
+          },
+          "input_mode": "manual",
+          "native_actual_hz": 58.7788924997034,
+          "rapier_actual_hz": 0.0,
+          "render_callback_fps": 81.570707958772,
+          "schema": "engine-lab-001-actual-clock-v1",
+          "session_identity": {
+            "actor_session": 0.0,
+            "host": 89573557741.0,
+            "pilot": 0.0,
+            "request_serial": 1.0,
+            "world_generation": 2.0
+          },
+          "settings": {
+            "fps_cap": 83.0,
+            "material_publication": {
+              "backend": "full",
+              "backend_submit_usec": 10.0,
+              "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+              "candidate_tiles": 1.0,
+              "content_cache_usec": 2315.0,
+              "driver": "opengl3",
+              "fallback_reason": "",
+              "full_image_slots": 2.0,
+              "full_image_slots_requested": "",
+              "gpu_storage_format": "RG8",
+              "image_patch_usec": 20.0,
+              "logical_source_format": "RG8",
+              "mode": "full",
+              "policy": "",
+              "requested_mode": "full",
+              "submitted_bytes": 8388608.0,
+              "tile_assembly_usec": 0.0,
+              "tile_count": 1.0,
+              "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+              "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+              "updated_tiles": 1.0
+            },
+            "native_wake_on_sample": true,
+            "native_workers_current_request": 1.0,
+            "native_workers_next_launch": 1.0,
+            "pixel_target_hz": 60.0,
+            "rapier_target_hz": 97.0,
+            "rapier_waits_for_native_sample": true,
+            "render_ack_delay_frames": 0.0,
+            "render_target_hz": 60.0,
+            "vsync": 1.0
+          }
+        },
+        "report_path": "/dev/shm/workbench-session-a/native-benchmark/profile/data/godot/app_userdata/Cyber Sand Reference Sandbox/engine-lab-2026-12-02T23-38-44-8117301-manual.json",
+        "report_sha256": "e6c32a5f3a7bc04185849f5552d35c9791154c0fbc0a123c3fb2615579e34138",
+        "wall_seconds": 10.017056
+      },
+      {
+        "elapsed_usec": 307094,
+        "fps": 71,
+        "phase": "returned_to_launcher",
+        "physics_hz": 73
+      },
+      {
+        "elapsed_usec": 2035608,
+        "host": 352858408460,
+        "phase": "second_workbench_ready",
+        "world_generation": 2
+      }
+    ],
+    "scope": "Actual native Workbench, ordinary control callbacks, pause and launcher/reopen; no physical-display acceptance.",
+    "source": "d7c01a6dc9a2e8fe66b1da508a26988ee35b8e0b-plus-a-native-benchmark-fixture"
+  },
+  "interpretation": {
+    "checks": 27,
+    "failures": [],
+    "original_checks_preserved": 16,
+    "additional_checks": 11,
+    "native_ticks": 588.0,
+    "rapier_steps": 0.0,
+    "timer_interval_seconds": 10.003591,
+    "world_and_session_owner_unchanged": true,
+    "limitations": [
+      "This ordinary blank Workbench produced zero Rapier steps; it is not mechanical interaction qualification.",
+      "The actual production ten-second Timer completed naturally; no Timer duration override or synthetic timeout delivery was used in this process.",
+      "One local completed execution is not a reliability-rate estimate or comparative performance result.",
+      "Actual Windows, graphical execution, the final cumulative commit and portable-package execution remain separate requirements."
+    ]
+  }
+}

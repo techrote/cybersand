@@ -1,0 +1,71 @@
+{
+  "actual_producer_readback": {
+    "artifact_created_inside_job_envelope": true,
+    "artifact_id": 15670500108,
+    "artifact_upload_id_digest_and_size_match": true,
+    "decoded_log_scope": "Exact UTF-8 encoding of GitHub connector decoded job-log content; raw decoded response also retained",
+    "decoded_original_log_bytes": 123219,
+    "decoded_original_log_sha256": "8119e3c68c74a047c758aff1c2e3043a1b09a93560af6bc2589ba0be72f7a2b9",
+    "head_sha": "ac41be10a748c51001e69922f3ef9ceeadef7990",
+    "job_id": 143890123812,
+    "name": "windows same-worker fresh godot-cpp ABBA builds",
+    "original_conclusion": "failure",
+    "run_attempt": 1,
+    "run_id": 47000118979
+  },
+  "archive_bytes": 56361,
+  "archive_payload_retained": false,
+  "archive_sha256": "sha256:28a4f3a3beb4b27daebe3dcbaef4ecbfd2fcab3372c6c785413f1a5036803695",
+  "artifact_id": 15670500108,
+  "comparison_complete": false,
+  "comparison_error": "ValueError: Unterminated ar long name",
+  "comparison_status": "invalid_apparatus",
+  "disposition": "CORRECTIVE ENGINEERING REQUIRED \u2014 original apparatus refused; no valid performance population",
+  "independent_format_sensitivity": {
+    "archive_sha256": "72bf7cbbb6aff4de68936a411e3717c6fd06f3e1bedd31f8c88ffd58c9735a88",
+    "expected_members": [
+      {
+        "bytes": 20,
+        "name": "duplicate_long_object_filename.windows.template_debug.x86_64.o",
+        "sha256": "de598012a087ffc1df7c8284b721e5dbac5272ab6a52a838712c6e165a2e4a61"
+      },
+      {
+        "bytes": 31,
+        "name": "duplicate_long_object_filename.windows.template_debug.x86_64.o",
+        "sha256": "3dc4879b5d1ae837ef94e57cd39aaca547eefc5faa666145f066827a53b95662"
+      }
+    ],
+    "expected_name": "duplicate_long_object_filename.windows.template_debug.x86_64.o",
+    "fixture": "synthetic ordinary ar members with COFF NUL-terminated long-name table; not an actual compiler-produced archive",
+    "format_reference": "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#longnames-member",
+    "original_refusal": "Unterminated ar long name",
+    "original_result": null,
+    "original_source": "eec544dddc808c8ce23287637fa9839ae69023e7"
+  },
+  "limitations": [
+    "Original built .a archive was not retained, so its exact original name table and member bytes cannot be independently read back.",
+    "The COFF format witness is synthetic and is not substituted for the missing original.",
+    "No four-job arm, complete ABBA population, archive-content equivalence or behavioral result is established by this failed run."
+  ],
+  "original_members_verified": 7,
+  "published_build_input_hashes_verified": 267,
+  "receipt": {
+    "complete": true,
+    "elapsed_seconds": 184.800741053,
+    "log_sha256": "b76691fc52ba89381611e5250d2e77c32865c0d9cef7f8b7d31c6f963ab350b8",
+    "natural_completion": true,
+    "returncode": 0,
+    "status": "passed",
+    "timed_out": false
+  },
+  "recorded_arms": 0,
+  "source": {
+    "commit": "ac41be10a748c51001e69922f3ef9ceeadef7990",
+    "job": "paired-build",
+    "run_attempt": "1",
+    "run_id": "47000118979",
+    "runner_name_sha256": "e7a14d5ede80441916056c459411f3c96aee3c5a3b8206554f5b7635225fe30b",
+    "tracked_delta_sha256": null,
+    "tree": "b3afbbf864c9db21db1265e1068310405809ed07"
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "disposition": "Draft/HOLD; IMPROVED — FURTHER QUALIFICATION REQUIRED",
+  "scope": "Separate ordinary Instance selector follow-on; not part of the frozen hosted candidate or its qualification.",
+  "frozen_candidate": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+  "source_binding": {
+    "local_base_commit": "bacb2bab0af050898e63445da50954d7d1ac5d2b",
+    "local_base_tree": "565e6f971bd46df7e4b8a8beb83367e6af5a0d05",
+    "baseline_tracked_godot_tree_equal_to_frozen_candidate": true,
+    "baseline_delta": "Only the new regression fixture; actual Linux runtimes materialized from their accepted immutable identities.",
+    "candidate_delta": "Only the shared_workbench.gd Instance item_selected callback beyond baseline; exact same fixture.",
+    "fixture": "godot/tests/test_workbench_instance_selection.gd",
+    "fixture_sha256": "caf69c6a202cacc8b468b94f4e0920a2db0c62b322480677b28cf568763376b3",
+    "input_count": 1474,
+    "matched_input_count": 1473,
+    "changed_inputs": {
+      "godot/scripts/shared_workbench.gd": {
+        "baseline_sha256": "afdf2df24aee34443364ba6cd71b3d0139c5b3a6d83d710cba69d3cc9b8f3489",
+        "candidate_sha256": "f939ce1a5eaa0c6681fd9081157b61349533389d16b4dd920a503762442fcb29"
+      }
+    },
+    "runtime_sha256": {
+      "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    }
+  },
+  "environment": {
+    "platform": "Linux",
+    "display": "headless",
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "processes_per_arm": 1,
+    "watchdog_seconds": 1200,
+    "internal_watchdog": "unchanged main_ack_seconds from ci_execution_policy.json",
+    "profile_policy": "fresh isolated XDG_DATA_HOME and XDG_CONFIG_HOME per arm",
+    "import_policy": "same existing imported project; no editor imports or fixture changes between arms"
+  },
+  "executions": [
+    {
+      "arm": "baseline",
+      "started_utc": "2026-12-03T00:07:24.003552+00:00",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/5cadb9262b0e/lane-a/godot",
+        "--script",
+        "res://tests/test_workbench_instance_selection.gd"
+      ],
+      "cwd": "/tmp",
+      "environment": {
+        "XDG_DATA_HOME": "/dev/shm/workbench-session-a/instance-selection/baseline-profile/data",
+        "XDG_CONFIG_HOME": "/dev/shm/workbench-session-a/instance-selection/baseline-profile/config",
+        "GODOT_SILENCE_ROOT_WARNING": "1"
+      },
+      "exit_code": 1,
+      "natural_process_completion": true,
+      "timed_out": false,
+      "elapsed_seconds": 11.649153385002137,
+      "log_sha256": "0b926f4600b8bb7c77541f374a3f81d62f54f4f05ce065fb36a3bb963cbddfeb",
+      "inputs_unchanged_through_completion": true,
+      "completion": [
+        {
+          "checks": 31,
+          "display": "headless",
+          "failures": [
+            "Reset: refused selection restores the visible Instance choice",
+            "Restore: refused selection restores the visible Instance choice"
+          ],
+          "observations": [
+            {
+              "admitted_id": 2,
+              "message": "Refused · Wait for owner acknowledgement.",
+              "operation": "Reset",
+              "pending_request_serial": 4,
+              "phase": "refused_selection",
+              "requested_id": 1,
+              "selected_id": 2,
+              "visible_id": 1
+            },
+            {
+              "message": "Selected Reference Barrel #1.",
+              "operation": "Reset",
+              "pending": false,
+              "phase": "selection_retry",
+              "selected_id": 1,
+              "visible_id": 1
+            },
+            {
+              "admitted_id": 1,
+              "message": "Refused · Wait for owner acknowledgement.",
+              "operation": "Restore",
+              "pending_request_serial": 5,
+              "phase": "refused_selection",
+              "requested_id": 0,
+              "selected_id": 1,
+              "visible_id": 0
+            },
+            {
+              "message": "Observer selected.",
+              "operation": "Restore",
+              "pending": false,
+              "phase": "selection_retry",
+              "selected_id": 0,
+              "visible_id": 0
+            }
+          ],
+          "physical_input_qualified": false,
+          "real_native_workbench": true
+        }
+      ],
+      "error_lines": [
+        "ERROR: WORKBENCH_INSTANCE_SELECTION: Reset: refused selection restores the visible Instance choice",
+        "ERROR: WORKBENCH_INSTANCE_SELECTION: Restore: refused selection restores the visible Instance choice"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "started_utc": "2026-12-03T00:07:53.294981+00:00",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/5cadb9262b0e/lane-a/godot",
+        "--script",
+        "res://tests/test_workbench_instance_selection.gd"
+      ],
+      "cwd": "/tmp",
+      "environment": {
+        "XDG_DATA_HOME": "/dev/shm/workbench-session-a/instance-selection/candidate-profile/data",
+        "XDG_CONFIG_HOME": "/dev/shm/workbench-session-a/instance-selection/candidate-profile/config",
+        "GODOT_SILENCE_ROOT_WARNING": "1"
+      },
+      "exit_code": 0,
+      "natural_process_completion": true,
+      "timed_out": false,
+      "elapsed_seconds": 11.573473724998621,
+      "log_sha256": "f891a451d946842950ba228e8ab8f3f0e44cab9eec826ad64db0d5372592668f",
+      "inputs_unchanged_through_completion": true,
+      "completion": [
+        {
+          "checks": 31,
+          "display": "headless",
+          "failures": [],
+          "observations": [
+            {
+              "admitted_id": 2,
+              "message": "Refused · Wait for owner acknowledgement.",
+              "operation": "Reset",
+              "pending_request_serial": 4,
+              "phase": "refused_selection",
+              "requested_id": 1,
+              "selected_id": 2,
+              "visible_id": 2
+            },
+            {
+              "message": "Selected Reference Barrel #1.",
+              "operation": "Reset",
+              "pending": false,
+              "phase": "selection_retry",
+              "selected_id": 1,
+              "visible_id": 1
+            },
+            {
+              "admitted_id": 1,
+              "message": "Refused · Wait for owner acknowledgement.",
+              "operation": "Restore",
+              "pending_request_serial": 5,
+              "phase": "refused_selection",
+              "requested_id": 0,
+              "selected_id": 1,
+              "visible_id": 1
+            },
+            {
+              "message": "Observer selected.",
+              "operation": "Restore",
+              "pending": false,
+              "phase": "selection_retry",
+              "selected_id": 0,
+              "visible_id": 0
+            }
+          ],
+          "physical_input_qualified": false,
+          "real_native_workbench": true
+        }
+      ],
+      "error_lines": []
+    }
+  ],
+  "original_evidence": {
+    "directory": "/dev/shm/workbench-session-a/instance-selection",
+    "files": [
+      {
+        "name": "baseline.log",
+        "bytes": 2320,
+        "sha256": "0b926f4600b8bb7c77541f374a3f81d62f54f4f05ce065fb36a3bb963cbddfeb"
+      },
+      {
+        "name": "baseline.json",
+        "bytes": 182143,
+        "sha256": "80a04e9e1a0a61f776e51ca6b0a5848d8bd37a2b114f32fb7b54134f7daff496"
+      },
+      {
+        "name": "candidate.log",
+        "bytes": 1096,
+        "sha256": "f891a451d946842950ba228e8ab8f3f0e44cab9eec826ad64db0d5372592668f"
+      },
+      {
+        "name": "candidate.json",
+        "bytes": 181847,
+        "sha256": "a6abd9e84a7a263ba8e8cba31308288b196bff0c0e0ce4b0e644be0621cd463c"
+      },
+      {
+        "name": "run_compare.py",
+        "bytes": 3252,
+        "sha256": "3306a5004a8efe5d530bb3a4e3f67aefcbea5c85009cab51e7e738a1eef1b0b8"
+      }
+    ]
+  },
+  "limits": [
+    "One process per arm establishes the deterministic visible-selection regression only; it is not a reliability-rate estimate.",
+    "Elapsed times are process custody observations, not measured performance improvement.",
+    "Physical pointer/keyboard interaction, graphical appearance, Windows and cumulative follow-on execution remain unqualified.",
+    "The current hosted campaign and its portable evaluator exclude this separate follow-on.",
+    "Original local logs and full input manifests remain outside Git; a future hosted attempt must publish its own exact-source artifacts.",
+    "No descendant-process inventory was collected by this small local comparison runner."
+  ],
+  "maintenance_checks": {
+    "git_diff_check": "passed",
+    "session_apparatus": {
+      "command": "python -m unittest discover -s tools/ci -p test_workbench_sessions.py",
+      "exit_code": 0,
+      "tests": 19,
+      "scope": "current isolated lane runner version; no Godot execution"
+    },
+    "m11": {
+      "exit_code": 0,
+      "records_checked": 18,
+      "source_hashes_checked": 28,
+      "scope": "historical integrity only"
+    },
+    "retrieval": {
+      "exit_code": 0,
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_5": 31,
+      "questions": 33,
+      "scope": "lexical routing; not answer correctness"
+    },
+    "documentation": {
+      "exit_code": 1,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "new_errors": [],
+      "warnings": []
+    },
+    "repository": {
+      "exit_code": 1,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "note": "Only the same absent companion-workspace sources; no new runtime or source-provenance errors"
+    },
+    "log_sha256": {
+      "check-docs.log": "0ff0ec6880ff8c895b6932c6d7cdb9b65a5101862f0ed03fe7ee617f38aa1d0a",
+      "check-m11.log": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "check-repository.log": "999371ef70a0eb00172c0eac4a0119c827b22e967e42fb7027e89bf9ae8e4a67",
+      "session-apparatus.log": "489e251338e5220aeb9d28b7c1925ab668fdbf49e4d9b2b5aa1ac3fe5a2dcda4",
+      "retrieval.log": "21183880960c574782fd038bac75557d55cb30da7be80f07cb49fd621c5c6a79"
+    }
+  }
+}

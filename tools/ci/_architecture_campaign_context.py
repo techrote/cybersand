@@ -1,10 +1,12 @@
-"""Private intake registration for existing Architecture and Batch qualification.
+"""Private intake registration for existing Architecture, Batch and Workbench qualification.
 
-These are the producer/reopen/render groups already invoked by batch_lab/qualify.py.
-This does not add cases, reducers, fallback inputs or a general dependency system.
+Named producer/reopen/render groups retain their dedicated original obligations.
+Workbench pairs preserve separate processes and exact closed-file input custody.
 """
 
 from pathlib import Path
+
+import _workbench_maintenance_context as maintenance_context
 
 
 COMPONENTS = (
@@ -51,6 +53,16 @@ COMPONENTS = (
     ("batch-ui", ("test_batch_lab_ui",), {
         "BATCH_LAB_EVIDENCE_DIR": "batch/ui",
     }),
+    ("workbench-preferences-restart", maintenance_context.PAIRS[0], {
+        maintenance_context.CONTEXT_ENV: "workbench/preferences-restart",
+    }),
+    ("workbench-canvas-restart", maintenance_context.PAIRS[1], {
+        maintenance_context.CONTEXT_ENV: "workbench/canvas-restart",
+    }),
+    ("workbench-persistent-reflow", ("test_workbench_persistent_reflow",), {}),
+    ("workbench-owner-sessions", ("test_art_owner_evaluator_sessions",), {}),
+    ("workbench-owner-transition-close", ("test_art_owner_evaluator_transition_close",), {}),
+    ("workbench-owner-early-close", ("test_art_owner_evaluator_early_close",), {}),
 )
 
 # The dedicated Batch driver shares a profile across provider -> mounted editor,
@@ -61,6 +73,8 @@ _BATCH_PROCESS_EVIDENCE = {
 }
 
 DEPENDENCIES = {
+    maintenance_context.REOPEN: (maintenance_context.SEED,),
+    maintenance_context.CANVAS_REOPEN: (maintenance_context.CANVAS_SEED,),
     "test_architecture_stage_reopen": ("test_architecture_stage_native",),
     "test_architecture_stage_render": ("test_architecture_stage_native", "test_architecture_module_compositions"),
     "test_native_module_catalogue_render": ("test_native_module_catalogue_native",),
@@ -89,7 +103,9 @@ FULL_IMAGE_HISTORY_SLOTS = {
 PUBPRES_STOCK_GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset(FULL_IMAGE_HISTORY_SLOTS) | {
     "test_workbench_presentation_submission", "test_material_staging_reachability",
 }
-GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
+GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | maintenance_context.NAMES | frozenset({
+    "test_workbench_persistent_reflow", "test_art_owner_evaluator_sessions",
+    "test_art_owner_evaluator_transition_close",
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
@@ -142,6 +158,8 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
         overrides.update({"APPDATA": str(profile / "appdata"),
                           "LOCALAPPDATA": str(profile / "localappdata"),
                           "XDG_DATA_HOME": str(profile / "xdg-data")})
+        if component.startswith("workbench-"):
+            overrides["XDG_CONFIG_HOME"] = str(profile / "xdg-config")
         for name, value in overrides.items():
             path = Path(value)
             (path.parent if name == "ARCHITECTURE_GAMEPLAY_MANIFEST" else path).mkdir(parents=True, exist_ok=True)

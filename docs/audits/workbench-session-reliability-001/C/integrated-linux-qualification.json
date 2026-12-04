@@ -1,0 +1,955 @@
+{
+  "campaign_id": "20b39308686d4bbc8cf9b0987ff8f2b7",
+  "engine": {
+    "files": {
+      "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "path": "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "independent_reduction_sha256": "58e51d4dbe47fcc139ef9872ff7e817d62dcd03a83c2e5b509ad1de44f1510c0",
+  "inputs_unchanged": true,
+  "native": {
+    "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+    "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "provenance": "/workspace/scratch/5cadb9262b0e/lane-c/godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+    "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "size": 5633848,
+    "source_inputs_verified": 115
+  },
+  "original_report": "/dev/shm/workbench-session-c-integrated-final/session-results.json",
+  "original_report_sha256": "8ff5eb48f17fd98656e7ff05b4e51e086cfad5d35c38ffbd00f923db1c8fb0a0",
+  "preflight": {
+    "capture_error": null,
+    "command": [
+      "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/5cadb9262b0e/lane-c/godot",
+      "--editor",
+      "--quit"
+    ],
+    "diagnostic_error": false,
+    "diagnostic_seconds": 0.0,
+    "diagnostics": null,
+    "execution_policy": {
+      "advisories": {
+        "drift_ratio": 1.2,
+        "drift_window": 5,
+        "minimum_baseline_samples": 3,
+        "prominent_ratio": 2.0,
+        "rolling_window": 10,
+        "warning_ratio": 1.5
+      },
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1.0,
+      "schema_version": 1,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "watchdogs": {
+        "aggregate_headroom_seconds": 600.0,
+        "complex_fixture_seconds": 3600.0,
+        "dependency_prepare_seconds": 1200.0,
+        "diagnostic_capture_seconds": 30.0,
+        "godot_import_seconds": 1200.0,
+        "godot_job_minutes": 360.0,
+        "godot_metadata_seconds": 900.0,
+        "godot_setup_seconds": 4200.0,
+        "graphical_case_seconds": 1200.0,
+        "hosted_job_minutes": 180.0,
+        "main_ack_seconds": 600.0,
+        "native_case_seconds": 3600.0,
+        "native_compile_seconds": 3600.0,
+        "native_suite_seconds": 7200.0,
+        "operation_seconds": 300.0,
+        "ordinary_case_seconds": 1200.0,
+        "terminate_grace_seconds": 10.0
+      }
+    },
+    "last_heartbeat": null,
+    "last_progress": null,
+    "launch_error": null,
+    "log": "import.log",
+    "log_sha256": "e54ab7f71649dad2f065fd797b0909f819b94f1c1fb2b46ce9f5aba55cb72f82",
+    "name": "import",
+    "natural_completion": true,
+    "pid": 50,
+    "requires_display": false,
+    "resources": {
+      "available": true,
+      "cpu_seconds": 5.92,
+      "peak_rss_bytes": 791699456,
+      "scope": "direct_process_only"
+    },
+    "returncode": 0,
+    "role": "preflight",
+    "seconds": 6.397,
+    "skip_messages": [],
+    "status": "passed",
+    "timeout_diagnostic_error": null,
+    "timeout_diagnostics": null,
+    "timeout_kind": null,
+    "timeout_seconds": 1200.0
+  },
+  "rapier": {
+    "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+    "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "provenance": "/workspace/scratch/5cadb9262b0e/lane-c/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+    "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "size": 117275416,
+    "source_inputs_verified": 4
+  },
+  "rows": [
+    {
+      "case": "test_feature_launcher",
+      "completion": {
+        "checks": 43,
+        "failures": 0
+      },
+      "executed": true,
+      "families": [
+        "S01",
+        "S03",
+        "S05",
+        "S09",
+        "S10"
+      ],
+      "phase": "exercise",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "1e3f28eb6922d3881862c25076d4e0e8df37d2660823a410b7379048ed2b9a7e"
+      },
+      "process": {
+        "log": "test_feature_launcher.log",
+        "log_sha256": "94652df92d3ded2166877155994fb4684c5d5521899c917c457d1d007bb1938c",
+        "name": "test_feature_launcher",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 8.03,
+          "peak_rss_bytes": 513875968,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 7.881,
+        "status": "passed",
+        "timeout_seconds": 3940.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_session_navigation",
+      "completion": {
+        "checks": 31,
+        "failures": 0,
+        "physical_input_qualified": false,
+        "real_native_workbench": true,
+        "rows": [
+          {
+            "launch_usec": 5772484,
+            "launcher_entries": 1,
+            "return_usec": 108194,
+            "route": "menu",
+            "workbench_entries": 1,
+            "worker_joined": true
+          },
+          {
+            "launch_usec": 1145488,
+            "launcher_entries": 1,
+            "return_usec": 99508,
+            "route": "f2",
+            "workbench_entries": 1,
+            "worker_joined": true
+          }
+        ],
+        "scene_refusal_controls": "ordinary Error return overrides"
+      },
+      "executed": true,
+      "families": [
+        "S01",
+        "S03",
+        "S05",
+        "S07",
+        "S09",
+        "S10"
+      ],
+      "phase": "exercise",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "7b7a68fe7a725e1c7c24d8f39ba67661c0e21333d54daf34fc036c1f426228e0"
+      },
+      "process": {
+        "log": "test_workbench_session_navigation.log",
+        "log_sha256": "71bf95b9c7c706d724bb1a45d7ba7e8a10e5ca46a6863a385831608f981403cc",
+        "name": "test_workbench_session_navigation",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 8.59,
+          "peak_rss_bytes": 710463488,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 8.516,
+        "status": "passed",
+        "timeout_seconds": 3940.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_navigation_status",
+      "completion": {
+        "checks": 7,
+        "failures": 0,
+        "observations": {
+          "menu_return_usec": 84321,
+          "session_selection_present_after_menu": false,
+          "water_install_usec": 450367,
+          "water_status": "Two crests \u00b7 512\u00b2 \u00b7 Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances."
+        },
+        "physical_input_qualified": false,
+        "real_native_workbench": true
+      },
+      "executed": true,
+      "families": [
+        "S03",
+        "S07",
+        "S10"
+      ],
+      "phase": "exercise",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "9924c4865465739cbd2d28474dcac46103dea7574ce0a06a87a241bac5233e70"
+      },
+      "process": {
+        "log": "test_workbench_navigation_status.log",
+        "log_sha256": "c0f6cfec40a9d5e94cbbcc4e764276e3ca926768932cb9d169a0e639d8f38ebc",
+        "name": "test_workbench_navigation_status",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 7.0,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 6.97,
+        "status": "passed",
+        "timeout_seconds": 3940.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_canvas",
+      "completion": {
+        "checks": 199,
+        "failures": 0
+      },
+      "executed": true,
+      "families": [
+        "S02",
+        "S03",
+        "S04",
+        "S06"
+      ],
+      "phase": "author",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "20f3168f6d0c12b6b4fc744d62862aebe2fd1960c416af74267e0adbb91d6df1"
+      },
+      "process": {
+        "log": "test_workbench_canvas.log",
+        "log_sha256": "35b040309819cdfa0ce59ad129aaaee3190835cd34514456cdbd51d2d7c9ebab",
+        "name": "test_workbench_canvas",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 51.37,
+          "peak_rss_bytes": 1151975424,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 38.14,
+        "status": "passed",
+        "timeout_seconds": 3940.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_canvas",
+      "completion": {
+        "checks": 23,
+        "failures": 0
+      },
+      "executed": true,
+      "families": [
+        "S02",
+        "S03",
+        "S04",
+        "S06"
+      ],
+      "phase": "reopen",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "823f10f4a1d30c4771f5ba2f5d8a71b8cd9733eaac25990c41f3c836541d9d2b"
+      },
+      "process": {
+        "log": "test_workbench_canvas.log",
+        "log_sha256": "46a960b3433da1079fd77ded73e2cb070be07fc0f50bebc51926b5dab6ba1292",
+        "name": "test_workbench_canvas",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 7.15,
+          "peak_rss_bytes": 820355072,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 7.085,
+        "status": "passed",
+        "timeout_seconds": 3940.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_generator_installed",
+      "completion": {
+        "checks": 17,
+        "failures": 0
+      },
+      "executed": true,
+      "families": [
+        "S02",
+        "S03",
+        "S04",
+        "S06"
+      ],
+      "phase": "author",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "ae09e2650b0c8705912e057220546fd42bf3dfa737459d13485745735749c731"
+      },
+      "process": {
+        "log": "test_workbench_generator_installed.log",
+        "log_sha256": "10617892abab84d7667f2dbf8c776af57df45bc84fc7a5773e3be4c0cb59d24c",
+        "name": "test_workbench_generator_installed",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 9.21,
+          "peak_rss_bytes": 673804288,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 9.516,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_generator_installed",
+      "completion": {
+        "checks": 18,
+        "failures": 0
+      },
+      "executed": true,
+      "families": [
+        "S02",
+        "S03",
+        "S04",
+        "S06"
+      ],
+      "phase": "reopen",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "9b84d4dfa5ed265b70347c0111b41c18a3411ac43fe9153789ff546e99885cb0"
+      },
+      "process": {
+        "log": "test_workbench_generator_installed.log",
+        "log_sha256": "5ea1624be79d19a91b9602d453596a1feb1bc567198f013687fe9db9866b8a2d",
+        "name": "test_workbench_generator_installed",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 9.26,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 9.445,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_feature_worker_preference",
+      "completion": {
+        "assertions": 31,
+        "failures": [],
+        "scope": "Real Engine Lab save, profile JSON, launcher ready and new worker request; no native tick",
+        "source": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4"
+      },
+      "executed": true,
+      "families": [
+        "S08"
+      ],
+      "phase": "exercise",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "3740d53043a89a599b0b5f6d710ba938ed292d96e9b38354c3bdab7b8d41c517"
+      },
+      "process": {
+        "log": "test_feature_worker_preference.log",
+        "log_sha256": "5c1785f3e10c1c9996903845334245e251f723bd3f273bdfdd790d729ed59fb2",
+        "name": "test_feature_worker_preference",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 2.8,
+          "peak_rss_bytes": 319602688,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 2.911,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_session_preferences",
+      "completion": {
+        "assertions": 107,
+        "failures": [],
+        "phase": "unit",
+        "saved_native_threads": 4,
+        "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+        "source": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4"
+      },
+      "executed": true,
+      "families": [
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "phase": "unit",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "827ad8b5f160bd075f00fe80077a7e8517467fc214351abaf858e3ebe6d4bd5a"
+      },
+      "process": {
+        "log": "test_workbench_session_preferences.log",
+        "log_sha256": "0a013a95453d6d4aa4df709c98ca0dc2c36f7aaa4ef0691ecd4740d6464f7a1c",
+        "name": "test_workbench_session_preferences",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 3.28,
+          "peak_rss_bytes": 351633408,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 3.413,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_session_preferences",
+      "completion": {
+        "assertions": 30,
+        "failures": [],
+        "phase": "write",
+        "saved_native_threads": 32,
+        "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+        "source": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4"
+      },
+      "executed": true,
+      "families": [
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "phase": "write",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "33336c77f2dcbc4470c8d035b1eaa8af8f71bf80c59856e7360b478474600748"
+      },
+      "process": {
+        "log": "test_workbench_session_preferences.log",
+        "log_sha256": "8b84a2ff137b8dc0af31aa4c238c1908939c2543cf9275a63d548dc1d47f38f2",
+        "name": "test_workbench_session_preferences",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 1.98,
+          "peak_rss_bytes": 351051776,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 2.075,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_session_preferences",
+      "completion": {
+        "assertions": 7,
+        "failures": [],
+        "phase": "read",
+        "saved_native_threads": 32,
+        "scope": "Real Engine Lab controls, profile, launcher and worker construction; no native World stepping",
+        "source": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4"
+      },
+      "executed": true,
+      "families": [
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "phase": "read",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "9755de3ada10a47720ce9fc010aefba69423d7cca21fd88b8f60783a9bbcce02"
+      },
+      "process": {
+        "log": "test_workbench_session_preferences.log",
+        "log_sha256": "745d4113698d02ebdab2c88b855655e42cbd8a46287628a561978dbf1f711b88",
+        "name": "test_workbench_session_preferences",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 1.7,
+          "peak_rss_bytes": 320737280,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 1.875,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_engine_lab",
+      "completion": {
+        "checks": 94,
+        "controls": "fps,vsync,render,pixel,rapier,ack,native_sample_gate,native_wake,workers,benchmark",
+        "failures": [],
+        "observations": [
+          {
+            "before": 1,
+            "case": "native VSync dispatch",
+            "reported": 1,
+            "requested": 0,
+            "scope": "Native setter returned on rendering owner; cached mode is not physical scanout proof.",
+            "separate": false
+          },
+          {
+            "before": 1,
+            "case": "native VSync dispatch",
+            "reported": 1,
+            "requested": 1,
+            "scope": "Native setter returned on rendering owner; cached mode is not physical scanout proof.",
+            "separate": false
+          }
+        ],
+        "render_thread": "safe",
+        "runtime": "real Main/Workbench/natively built World",
+        "source": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4"
+      },
+      "executed": true,
+      "families": [
+        "S01",
+        "S04",
+        "S05",
+        "S08"
+      ],
+      "phase": "exercise",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "fa9393e3262b5cc0ae43508109c09aa12bcf20e7134ab9dc8631bc2421a614ae"
+      },
+      "process": {
+        "log": "test_workbench_engine_lab.log",
+        "log_sha256": "99865aa20a674e4f44ff5032e7157661ecc1887caf1123c0391a817503373176",
+        "name": "test_workbench_engine_lab",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 6.94,
+          "peak_rss_bytes": 625373184,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 7.09,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_engine_lab_session_native",
+      "completion": {
+        "checks": 27,
+        "display": "headless",
+        "failures": [],
+        "observations": [
+          {
+            "elapsed_usec": 7381645,
+            "host": 89573557741,
+            "phase": "first_workbench_ready",
+            "world_generation": 2
+          },
+          {
+            "phase": "uninterrupted_native_benchmark",
+            "report": {
+              "after": {
+                "fps_now": 83.0,
+                "frame_time_ms": 12.0274914089347,
+                "guard": {
+                  "blocked_material": 0.0,
+                  "blocked_other": 0.0,
+                  "blocked_unknown": 0.0,
+                  "budget_vetoes": 0.0,
+                  "cells_examined": 0.0,
+                  "elapsed_usec": 60920.0,
+                  "frames": 877.0,
+                  "intentional_holds": 0.0,
+                  "refined_clear": 0.0,
+                  "refined_queries": 0.0,
+                  "safe_live": 0.0,
+                  "water_coverage_reuses": 0.0,
+                  "withheld": 0.0
+                },
+                "native_ticks": 591.0,
+                "physics_frames": 1035.0,
+                "process_frames": 878.0,
+                "rapier_steps": -1.0,
+                "render_uploaded_serial": 2.0,
+                "time_usec": 17647968.0
+              },
+              "before": {
+                "fps_now": 4.0,
+                "frame_time_ms": 10.3092783505155,
+                "guard": {
+                  "blocked_material": 0.0,
+                  "blocked_other": 0.0,
+                  "blocked_unknown": 0.0,
+                  "budget_vetoes": 0.0,
+                  "cells_examined": 0.0,
+                  "elapsed_usec": 3147.0,
+                  "frames": 51.0,
+                  "intentional_holds": 0.0,
+                  "refined_clear": 0.0,
+                  "refined_queries": 0.0,
+                  "safe_live": 0.0,
+                  "water_coverage_reuses": 0.0,
+                  "withheld": 0.0
+                },
+                "native_ticks": 0.0,
+                "physics_frames": 66.0,
+                "process_frames": 53.0,
+                "rapier_steps": -1.0,
+                "render_uploaded_serial": 2.0,
+                "time_usec": 7666914.0
+              },
+              "capture_request": 3.0,
+              "capture_status": "completed",
+              "counts": {
+                "native_ticks": 591.0,
+                "physics_frames": 969.0,
+                "process_frames": 825.0,
+                "rapier_steps": 0.0,
+                "render_uploaded_serial": 0.0
+              },
+              "elapsed_seconds": 9.981054,
+              "guard_delta": {
+                "blocked_material": 0.0,
+                "blocked_other": 0.0,
+                "blocked_unknown": 0.0,
+                "budget_vetoes": 0.0,
+                "cells_examined": 0.0,
+                "elapsed_usec": 57773.0,
+                "frames": 826.0,
+                "intentional_holds": 0.0,
+                "refined_clear": 0.0,
+                "refined_queries": 0.0,
+                "safe_live": 0.0,
+                "water_coverage_reuses": 0.0,
+                "withheld": 0.0
+              },
+              "input_mode": "manual",
+              "native_actual_hz": 59.2121834026747,
+              "rapier_actual_hz": 0.0,
+              "render_callback_fps": 82.6566011966271,
+              "schema": "engine-lab-001-actual-clock-v1",
+              "session_identity": {
+                "actor_session": 0.0,
+                "host": 89573557741.0,
+                "pilot": 0.0,
+                "request_serial": 1.0,
+                "world_generation": 2.0
+              },
+              "settings": {
+                "fps_cap": 83.0,
+                "material_publication": {
+                  "backend": "full",
+                  "backend_submit_usec": 8.0,
+                  "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+                  "candidate_tiles": 1.0,
+                  "content_cache_usec": 712.0,
+                  "driver": "opengl3",
+                  "fallback_reason": "",
+                  "full_image_slots": 2.0,
+                  "full_image_slots_requested": "",
+                  "gpu_storage_format": "RG8",
+                  "image_patch_usec": 20.0,
+                  "logical_source_format": "RG8",
+                  "mode": "full",
+                  "policy": "",
+                  "requested_mode": "full",
+                  "submitted_bytes": 8388608.0,
+                  "tile_assembly_usec": 0.0,
+                  "tile_count": 1.0,
+                  "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+                  "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+                  "updated_tiles": 1.0
+                },
+                "native_wake_on_sample": true,
+                "native_workers_current_request": 1.0,
+                "native_workers_next_launch": 1.0,
+                "pixel_target_hz": 60.0,
+                "rapier_target_hz": 97.0,
+                "rapier_waits_for_native_sample": true,
+                "render_ack_delay_frames": 0.0,
+                "render_target_hz": 60.0,
+                "vsync": 1.0
+              }
+            },
+            "report_path": "/dev/shm/workbench-session-c-integrated-final/repeat-001/test_workbench_engine_lab_session_native/profile/godot/app_userdata/Cyber Sand Reference Sandbox/engine-lab-2026-12-02T23-48-59-7666914-manual.json",
+            "report_sha256": "922cc00a24f4d2cd06b89bb13334603140bebd82e17c7046c79ad10364aa619e",
+            "wall_seconds": 9.993147
+          },
+          {
+            "elapsed_usec": 143154,
+            "fps": 71,
+            "phase": "returned_to_launcher",
+            "physics_hz": 73
+          },
+          {
+            "elapsed_usec": 2115218,
+            "host": 352556418595,
+            "phase": "second_workbench_ready",
+            "world_generation": 2
+          }
+        ],
+        "scope": "Actual native Workbench, ordinary control callbacks, pause and launcher/reopen; no physical-display acceptance.",
+        "source": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4"
+      },
+      "executed": true,
+      "families": [
+        "S01",
+        "S05",
+        "S07",
+        "S09",
+        "S10"
+      ],
+      "phase": "exercise",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "43030890d1c4570275ab2c022d08d149a8205a21c4204ee0b81118c8d8112b74"
+      },
+      "process": {
+        "log": "test_workbench_engine_lab_session_native.log",
+        "log_sha256": "d860d1d590ef7caaef7cf73413ebfb3c8846daab8c017cde901fc5c22c091a24",
+        "name": "test_workbench_engine_lab_session_native",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 13.48,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 20.406,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    },
+    {
+      "case": "test_workbench_engine_lab_sessions",
+      "completion": {
+        "checks": 40,
+        "failures": [],
+        "observations": [
+          {
+            "case": "stop_restart",
+            "completed_traces": 2,
+            "first_request": 1,
+            "second_request": 3
+          }
+        ],
+        "scope": "Production Engine Lab Window and Timer; copied application observations. Existing real-native and graphical suites remain separate.",
+        "source": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4"
+      },
+      "executed": true,
+      "families": [
+        "S07",
+        "S09",
+        "S10"
+      ],
+      "phase": "exercise",
+      "phase_context": {
+        "file": "phase-context.json",
+        "sha256": "406ddd3af5883e492da048aa0c7266b9b0e8d79388deedb1e4ae254da3bd27fb"
+      },
+      "process": {
+        "log": "test_workbench_engine_lab_sessions.log",
+        "log_sha256": "6f9744ac9f3d61644c32b78af85f82e5c8866e759c960034cd5acafdb3947369",
+        "name": "test_workbench_engine_lab_sessions",
+        "natural_completion": true,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 0.39,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 0.623,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      },
+      "repeat": 1,
+      "status": "passed"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "One complete ordinary Linux session matrix at the frozen source, before later CI-only ownership/manifest edits. No Windows or physical-owner claim.",
+  "source_commit": "fb25592ff4237ca90d84f9caeb7050fb5bbe77b4",
+  "source_tree": "c3c45fe6976b60f631d0afa3287cd277ff85c1a6",
+  "status": "passed",
+  "summary": {
+    "complete_and_passed": true,
+    "duration_seconds": {
+      "test_feature_launcher/exercise": {
+        "maximum": 7.881,
+        "median": 7.881,
+        "minimum": 7.881,
+        "samples": 1
+      },
+      "test_feature_worker_preference/exercise": {
+        "maximum": 2.911,
+        "median": 2.911,
+        "minimum": 2.911,
+        "samples": 1
+      },
+      "test_workbench_canvas/author": {
+        "maximum": 38.14,
+        "median": 38.14,
+        "minimum": 38.14,
+        "samples": 1
+      },
+      "test_workbench_canvas/reopen": {
+        "maximum": 7.085,
+        "median": 7.085,
+        "minimum": 7.085,
+        "samples": 1
+      },
+      "test_workbench_engine_lab/exercise": {
+        "maximum": 7.09,
+        "median": 7.09,
+        "minimum": 7.09,
+        "samples": 1
+      },
+      "test_workbench_engine_lab_session_native/exercise": {
+        "maximum": 20.406,
+        "median": 20.406,
+        "minimum": 20.406,
+        "samples": 1
+      },
+      "test_workbench_engine_lab_sessions/exercise": {
+        "maximum": 0.623,
+        "median": 0.623,
+        "minimum": 0.623,
+        "samples": 1
+      },
+      "test_workbench_generator_installed/author": {
+        "maximum": 9.516,
+        "median": 9.516,
+        "minimum": 9.516,
+        "samples": 1
+      },
+      "test_workbench_generator_installed/reopen": {
+        "maximum": 9.445,
+        "median": 9.445,
+        "minimum": 9.445,
+        "samples": 1
+      },
+      "test_workbench_navigation_status/exercise": {
+        "maximum": 6.97,
+        "median": 6.97,
+        "minimum": 6.97,
+        "samples": 1
+      },
+      "test_workbench_session_navigation/exercise": {
+        "maximum": 8.516,
+        "median": 8.516,
+        "minimum": 8.516,
+        "samples": 1
+      },
+      "test_workbench_session_preferences/read": {
+        "maximum": 1.875,
+        "median": 1.875,
+        "minimum": 1.875,
+        "samples": 1
+      },
+      "test_workbench_session_preferences/unit": {
+        "maximum": 3.413,
+        "median": 3.413,
+        "minimum": 3.413,
+        "samples": 1
+      },
+      "test_workbench_session_preferences/write": {
+        "maximum": 2.075,
+        "median": 2.075,
+        "minimum": 2.075,
+        "samples": 1
+      }
+    },
+    "executed_processes": 14,
+    "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+    "natural_zero_exits": 14,
+    "phase_statuses": {
+      "passed": 14
+    },
+    "planned_processes": 14,
+    "recorded_phases": 14,
+    "unsuccessful_exits": 0
+  },
+  "tested_input_count": 2848,
+  "tested_input_map_sha256": "27f3a68aec5633c28cfff300a78d5004bb031931f1e62b866ce8edbb95f2081c",
+  "total_assertions": 674
+}
