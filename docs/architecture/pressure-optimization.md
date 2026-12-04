@@ -411,8 +411,16 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   Worlds), peels a whole face column off as a blob once its bottom cell
   spills over an open drop, tapers the edge zone (48 cells, four moves fading
   linearly from full at the face to none at the zone end, so no step at the
-  zone boundary), and lets a landing splash reach three cells per tick. Off
-  is exactly the previous B2.
+  zone boundary), and lets a landing splash reach the inertia speed. Face
+  launches happen before any proposal in a band's first sweep: over a real
+  drop (the open side stays open eight rows down within the band), the face
+  cell and up to three cells behind it leave the grid at once as one
+  overpacked parcel (`kBulkOverpack`; parcel quantity up to four cells in
+  such Worlds), so the body flows into the gap that sweep; each band takes at
+  most 4x pour launches and only its share of free parcel slots. Inertia also
+  uses a 16x head push and up to six cells per tick (`kBulkFlowCells`), and
+  the Workbench raises Ballistic capacity to 32,768. Off is exactly the
+  previous B2.
   On this Draft branch an owner launch (`--workbench`) starts PressureFlow
   Water with PF bulk, Bulk ballistic pour and PF bulk inertia for testing.
   Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk

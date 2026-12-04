@@ -470,7 +470,7 @@ void bulk_inertia_carries_water_over_the_edge() {
     check(fast, "bulk inertia never moved Water faster than one cell per tick");
     // Without inertia this shelf keeps about 6192 cells at tick 120.
     const auto left = one->water_quantity(shelf) / 255U;
-    check(left <= 5800U, "bulk inertia drained no faster (" + std::to_string(left) + " cells left)");
+    check(left <= 5600U, "bulk inertia drained no faster (" + std::to_string(left) + " cells left)");
     bool refused = false;
     try { auto c = base_config(2, 1); c.pressure_bulk_inertia = true; World w(c); }
     catch (const std::invalid_argument&) { refused = true; }

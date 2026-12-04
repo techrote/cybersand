@@ -57,7 +57,10 @@ struct World::PressureBulkState {
     // Ballistic pour: sideways-moving falling-stream Water leaves as Ballistic Water.
     // flow: launch velocity in flow units; face: an open face's horizontal
     // Torricelli/Bernoulli jet (no initial fall speed).
-    struct Lip { std::int64_t x = 0, y = 0; std::int32_t flow = 0; std::int8_t step = 0; bool face = false; };
+    // quantity: a face cell's Water already taken out of the grid during the row
+    // pass (inertia face launch); the parcel is created after the pass.
+    struct Lip { std::int64_t x = 0, y = 0; std::int32_t flow = 0; std::int8_t step = 0; bool face = false;
+                 std::uint32_t quantity = 0; };
     static constexpr std::size_t kLipMaxPerTask = 32;  // WorldConfig bound
     static constexpr std::int32_t kLipMinFlow = 64;    // 1/16 cell per tick sideways
     struct RowScratch {
@@ -221,13 +224,18 @@ void World::advance_pressure_bulk(TickStats& stats) {
     }
     if (state.scratch.size() < state.row_tasks.size()) {
         state.scratch.resize(state.row_tasks.size());
-        for (auto& rs : state.scratch) rs.lips.reserve(2 * PressureBulkState::kLipMaxPerTask);
+        // Stream lips (<= pour) plus inertia face lips (<= 4x pour): no tick-time growth.
+        for (auto& rs : state.scratch) rs.lips.reserve(5 * PressureBulkState::kLipMaxPerTask);
     }
     const auto lip_per_task = static_cast<std::size_t>(config_.pressure_bulk_ballistic_pour);
     const bool lip_release = lip_per_task != 0U && config_.ballistic_water.enabled;
     // Owner option: sideways inertia (up to kFlowCells per tick), smoothed body
     // pressure gradient, Bernoulli face launches and fewer edge moves.
     const bool inertia = config_.pressure_bulk_inertia;
+    // Inertia face launches empty their cells during the row pass, so each band
+    // may take only its share of the free parcel slots (no Water can be left
+    // without a parcel), at most 4x pour. Set just before the row pass.
+    std::size_t face_allowance = 0;
     if (state.runs.size() < state.column_tasks.size()) state.runs.resize(state.column_tasks.size());
     if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
     if (state.falling.size() < state.column_tasks.size()) state.falling.resize(state.column_tasks.size());
@@ -807,7 +815,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // Head (and air gauge) units count kHeadScale times in the sideways
         // push, so the body spreads with half Ballistic Water's gravity (the
         // PF constants give about 1/8); overfill stiffness keeps its weight.
-        constexpr std::int64_t kHeadScale = 4;
+        // (inertia: 16, a strong push; the body is smoothed and cells may carry
+        // up to kBulkFlowCells per tick, so it stays stable.)
+        const std::int64_t kHeadScale = inertia ? 16 : 4;
         // Sideways pressure gradient over kGradRadius cells each side (1: the
         // PressureFlow stencil). Column heads under a ragged surface jump from
         // cell to cell; connected Water's pressure is smooth, so a wider window
@@ -994,6 +1004,92 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 for (std::size_t q = width; q-- > 0;)
                     to[q] = static_cast<std::int32_t>(q + 1 < width && ok(q) && ok(q + 1) ? to[q + 1] : static_cast<std::int32_t>(q + 1));
             }
+                if (!extra && inertia && lip_release) {
+                    // Face launches (inertia, with Bulk ballistic pour), before any
+                    // proposal: an open face cell with at least kFaceHead rows of
+                    // head and the up to kBulkOverpack - 1 cells behind it in its row
+                    // leave the grid now as one Ballistic parcel thrown at the face's
+                    // Bernoulli speed sqrt(2 g d + u^2); the cells become Empty for
+                    // this sweep, so the body behind flows into them instead of
+                    // braking against a full face, and the column above collapses
+                    // into the gap. The parcel is created after the pass.
+                    const auto open_side = [&](std::size_t n) {
+                        return (scratch.kind[n] == 1 && scratch.sample[n] <= 0) || (scratch.kind[n] == 2 && scratch.air[n] != 0U);
+                    };
+                    const auto take = [&](std::size_t j) {
+                        const auto sj = slot_at[j / static_cast<std::size_t>(size)];
+                        const auto quantity = static_cast<std::uint32_t>(scratch.mass[j]);
+                        set_mass_into(*scratch.chunk[j], scratch.acc[j / static_cast<std::size_t>(size)], sj, scratch.index[j],
+                                      scratch.mass[j], 0, 0, 0);
+                        scratch.kind[j] = 1; scratch.mass[j] = 0; scratch.flow[j] = 0; scratch.fall[j] = 0;
+                        scratch.sample[j] = 0;  // atmospheric Empty
+                        return quantity;
+                    };
+                    for (std::size_t i = 0; i < width && scratch.face_lips < face_allowance; ++i) {
+                        if (scratch.kind[i] != 2 || scratch.air[i] != 0U || scratch.over[i] != 0 || scratch.mass[i] == 0 ||
+                            scratch.sample[i] < kFaceHead * kHeadScale * maximum) continue;
+                        const auto s = slot_at[i / static_cast<std::size_t>(size)];
+                        if (!processable(state.slots[s], static_cast<std::int32_t>(i % static_cast<std::size_t>(size)), ly)) continue;
+                        const auto x = first_x + static_cast<std::int64_t>(i);
+                        const bool left = i > 0 && open_side(i - 1);
+                        const bool right = i + 1 < width && open_side(i + 1);
+                        if (!left && !right) continue;
+                        const std::int64_t flow = scratch.flow[i];
+                        const auto way = left && right ? (flow != 0 ? (flow < 0 ? -1 : 1) : deterministic_direction(x, y))
+                                                       : (left ? -1 : 1);
+                        bool edge = true;  // open four cells out: a real edge
+                        for (std::int64_t k = 2; k <= 4 && edge; ++k) {
+                            const auto beyond = static_cast<std::int64_t>(i) + k * way;
+                            edge = beyond >= 0 && beyond < static_cast<std::int64_t>(width) &&
+                                   open_side(static_cast<std::size_t>(beyond));
+                        }
+                        if (!edge) continue;
+                        // A launch only over a real drop: the open side stays open for
+                        // kDropRows rows below (not a heap or slosh front inside a
+                        // basin, whose throws would land back in the same pool).
+                        // Deterministic and independent of chunk activity: only rows
+                        // of this band below the face (not yet moved this tick; other
+                        // bands are moving their rows now) are read: Empty, or Water
+                        // already falling (fall speed); the band's end counts as open.
+                        bool drop = true;
+                        constexpr std::int32_t kDropRows = 8;
+                        for (std::int32_t k = 1; k <= kDropRows && drop && ly + k < task.last_row; ++k) {
+                            const auto ax = x + way, ay = y + k;
+                            if (obstacle_at(ax, ay) != 0U) { drop = false; break; }
+                            const auto a = address(ax, ay);
+                            const auto* chunk = find_chunk(a.chunk);
+                            if (chunk == nullptr) continue;  // non-resident: open air (a restore may omit empty chunks)
+                            const auto m = chunk->cells[a.index].material_value();
+                            drop = m == Material::Empty ||
+                                   (m == Material::Water && chunk->pressure != nullptr && !chunk->pressure->fall.empty() &&
+                                    chunk->pressure->fall[a.index] != 0U);
+                        }
+                        if (!drop) continue;
+                        const auto square = scratch.sample[i] * (36 * P::kFlowScale * P::kFlowScale / 256) /
+                                            (kHeadScale * maximum);
+                        const auto arriving = (flow < 0) == (way < 0) ? flow : std::int64_t{0};
+                        const auto total = square + arriving * arriving;
+                        std::int64_t low = 0, high = 6 * P::kFlowScale;
+                        while (low < high) {
+                            const auto mid = (low + high + 1) / 2;
+                            if (mid * mid <= total) low = mid; else high = mid - 1;
+                        }
+                        auto quantity = take(i);
+                        for (std::uint32_t k = 1; k < P::kBulkOverpack; ++k) {
+                            const auto j = static_cast<std::int64_t>(i) - way * static_cast<std::int64_t>(k);
+                            if (j < 0 || j >= static_cast<std::int64_t>(width)) break;
+                            const auto ju = static_cast<std::size_t>(j);
+                            if (scratch.kind[ju] != 2 || scratch.air[ju] != 0U || scratch.over[ju] != 0 || scratch.mass[ju] == 0 ||
+                                !processable(state.slots[slot_at[ju / static_cast<std::size_t>(size)]],
+                                             static_cast<std::int32_t>(ju % static_cast<std::size_t>(size)), ly)) break;
+                            quantity += take(ju);
+                        }
+                        scratch.lips.push_back({x, y, static_cast<std::int32_t>(way * low), static_cast<std::int8_t>(way), true, quantity});
+                        ++scratch.face_lips;
+                        face[i] = 1;  // still seeds the edge zone
+                        any_face = true;
+                    }
+                }
             // Proposals: PF velocity update from the prepared head field.
                 if (extra) {
                     // Outside the zone nothing moves in this sweep.
@@ -1021,7 +1117,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
                                   (ly + 1 < task.last_row && material_at(x, y + 1) == Material::Empty))) continue;
                     if (level > 0 && fast[i] < level) continue;  // only Water this fast moves again
                     std::int64_t flow = scratch.flow[i];
-                    bool face_launched = false;
                     // Array stencil equal to pressure_lateral_gradient; the generic
                     // path near a gap or the row edge (non-resident reads as 0).
                     std::int64_t gradient = 0;
@@ -1104,9 +1199,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
                                 }
                                 speed = low;
                             }
-                            // Arriving momentum toward the face (a slosh) adds to the
-                            // jet: v^2 = 2 g d + u^2 (Bernoulli).
-                            const auto arriving = (flow < 0) == (way < 0) ? flow : std::int64_t{0};
                             if (speed > (flow < 0 ? -flow : flow) || (flow < 0) != (way < 0)) flow = way * speed;
                             // An edge zone only for a real edge: open four cells out
                             // (slits and holes in a churning body are not lips).
@@ -1119,21 +1211,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             if (edge) {
                                 face[i] = 1;
                                 any_face = true;
-                                // Face launch (with Bulk ballistic pour): the face cell
-                                // leaves as Ballistic Water thrown horizontally at its
-                                // Bernoulli speed, so the edge empties as fast as the
-                                // body arrives and a slosh carries over the lip.
-                                if (inertia && lip_release && scratch.over[i] == 0 && scratch.face_lips < lip_per_task) {
-                                    const auto total = square + arriving * arriving;
-                                    std::int64_t low = 0, high = 6 * P::kFlowScale;
-                                    while (low < high) {
-                                        const auto mid = (low + high + 1) / 2;
-                                        if (mid * mid <= total) low = mid; else high = mid - 1;
-                                    }
-                                    scratch.lips.push_back({x, y, static_cast<std::int32_t>(way * low), static_cast<std::int8_t>(way), true});
-                                    ++scratch.face_lips;
-                                    face_launched = true;
-                                }
+
                             }
                         }
                     }
@@ -1204,7 +1282,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             break;
                         }
                     }
-                    if (face_launched) want = 0;  // leaves as Ballistic Water after the pass
                     if (covered) want = std::min(want, mass - 1);  // never open an interior void
                     scratch.flow[i] = static_cast<std::int32_t>(flow);
                     scratch.proposed[i] = 0;
@@ -1336,13 +1413,49 @@ void World::advance_pressure_bulk(TickStats& stats) {
     // free surface, all within the tick, so the next head preparation sees a
     // compact body without stale overfill.
     run(state.column_tasks.size(), covered_task);
+    if (inertia && lip_release) {
+        const auto live = ballistic_parcels_.size();
+        const auto free_slots = live < config_.ballistic_water.capacity ? config_.ballistic_water.capacity - live : 0U;
+        face_allowance = std::min<std::size_t>(4 * lip_per_task, free_slots / std::max<std::size_t>(1, state.row_tasks.size()));
+    }
     run(state.row_tasks.size(), row_task);
     // Owner: ballistic pour in band order (each band picked at most
     // lip_per_task cells). A launch carries the cell's sideways velocity and its
     // one-cell-per-tick fall; gravity accelerates it from there.
     if (lip_release) {
+        // Faces first (their Water is already out of the grid and has reserved
+        // slots), then falling-stream cells.
+        for (int faces_pass = 1; faces_pass >= 0; --faces_pass)
         for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
             for (const auto& lip : state.scratch[t].lips) {
+                if (lip.face != (faces_pass == 1)) continue;
+                if (lip.face && lip.quantity != 0U) {
+                    std::int64_t spawn_x = 0, spawn_y = 0;
+                    (void)BallisticWaterConfig::spawn_cell_center_q(lip.x, 0, spawn_x);
+                    (void)BallisticWaterConfig::spawn_cell_center_q(lip.y, 0, spawn_y);
+                    BallisticParcel parcel;
+                    parcel.x = spawn_x;
+                    parcel.y = spawn_y;
+                    parcel.vx = static_cast<std::int32_t>(std::clamp<std::int64_t>(
+                        static_cast<std::int64_t>(lip.flow) * BallisticWaterConfig::kQ / P::kFlowScale,
+                        -config_.ballistic_water.max_speed_q, config_.ballistic_water.max_speed_q));
+                    parcel.vy = 0;
+                    parcel.quantity = lip.quantity;
+                    parcel.coyote_left = P::kBulkCoyoteFace;
+                    ballistic_parcels_.push_back(parcel);
+                    mark_ballistic_render_dirty(lip.x, lip.y);
+                    // Grid Water became in-flight Water (B2 itself only moves
+                    // Water between cells).
+                    quantity_.water_visible = quantity_apply(quantity_.water_visible, -static_cast<std::int64_t>(lip.quantity));
+                    quantity_.water_ballistic += lip.quantity;
+                    auto& l = ballistic_ledger_;
+                    ++l.launched_parcels;
+                    l.launched_quantity += lip.quantity;
+                    l.launch_px += static_cast<std::int64_t>(lip.quantity) * parcel.vx;
+                    l.maximum_live = std::max<std::uint64_t>(l.maximum_live, ballistic_parcels_.size());
+                    ++state.lip_launches;
+                    continue;
+                }
                 if (material_at(lip.x, lip.y) != Material::Water) continue;
                 std::int64_t spawn_x = 0, spawn_y = 0;
                 if (!BallisticWaterConfig::spawn_cell_center_q(lip.x, 0, spawn_x) ||

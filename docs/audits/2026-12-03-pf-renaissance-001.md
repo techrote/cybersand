@@ -576,6 +576,55 @@ Workbench construction raises capacity to at least 32,768 (headless probe:
 capacity 32768 at an owner launch). Pipe outflows looked unchanged at the
 larger budget. Bench options `bcap=` and `facerel=` added.
 
+### Faster drain: pre-emptied, overpacked face launches (2026-12-04)
+
+Owner: "absolutely amazing"; asked for a drain "a few times faster", and
+suggested 6- or 4-bit fill accounting plus 8-bit "overpacked" Ballistic Water.
+Apparatus: water-silly-adv frames every 150 ticks; drain counted as grid
+Water plus in-flight parcels inside the upper tank (counting grid Water only
+misread internal throws as drainage).
+
+- **Fill bits** (`WaterExperimentPolicy` mass_bits, bench `massbits=`): 6 bits
+  drained like 8; 4 bits stalled the drain (49.1 k vs 27.8 k cells left at
+  20 s: small transfers round to zero); cost mixed and single-run only. No
+  engine-wide gain established; not adopted.
+- **Measured cause.** Mid-depth Water within ~40 cells of the lip was nearly
+  still (|flow| < 0.15 cells/tick vs 0.5–0.8 behind): face launches happened
+  after the row pass, so during it the face was full and the refused pushes
+  braked the approach; gravity then refilled the emptied face from above.
+  Stronger push (16x), a 5–6 cell cap, overpacking and a larger budget alone
+  each changed the 20 s level by ≤ 2 k cells.
+- **Pre-emptied face launches.** In a band's first sweep, before proposals,
+  face cells (and with overpacking up to three cells behind) leave the grid
+  (B2 records the visible-to-in-flight move in the quantity ledger after the
+  pass and creates the parcel then); per-band allowance = min(4x pour, free
+  slots / bands) so no Water is left without a parcel.
+- **Real drops only.** Faces inside the basin (heap and slosh fronts) threw
+  Water back into the same pool and cost budget; launches now need the open
+  side to stay open for eight rows below. A first version read start-of-tick
+  bits from other chunks: deterministic across workers once fixed but not
+  restore-stable (slot activity is not saved); the final check reads only this
+  band's not-yet-moved rows (Empty, or Water with fall speed; a non-resident
+  chunk counts as open).
+
+Results (owner Workbench settings: Ballistic capacity 32,768, face release
+off, pour 8, 6 workers): water-silly-adv upper tank 76.3/59.9/50.1/37.5/27.8 k
+→ 69.1/48.5/38.9/23.6/15.8 k cells at 2.5/7.5/10/15/20 s (the old 20 s level
+at ~12.5 s); water-silly discharge 48% → 103% of the 2D free-overfall value,
+15.1 k vs 27.9 k cells left at 20 s, lip step 11.7 rows, wall2 6.0. Gas on:
+25/12 compartments at ticks 347/1200. One/six workers agree; ledgers close;
+inertia off hash-identical to `166143ddb`. Native 193/193 (inertia test
+threshold 5,600; the inertia-pour test saves and restores with overpacked
+parcels in flight).
+
+Cost (ABBA ×2, pinned LLVM-MinGW -O3, inertia on, `90bc645d0` → candidate,
+mean ms/tick): vessels −1.3%, deep −7.8%, dambreak +4.3%, stress-canvas
++4.7%, bell −0.1% (4 workers); water-silly-adv with pour 8 +16.4% (11.4 →
+13.3 ms, 6 workers): about twice as much Water is in flight at once, so the
+cost per cell drained falls. Each band's lip list now reserves room for
+stream plus face lips (5x the 32-lip bound) so pour up to 32 does not grow it
+during a tick.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

@@ -225,6 +225,8 @@ WorldConfig make_config(const Args& a, int w, int h) {
         cfg.pressure_bulk_transport = true;
         cfg.pressure_bulk_ballistic_pour = static_cast<std::uint8_t>(a.num("pour", 0));
         cfg.pressure_bulk_inertia = a.num("inertia", 0) != 0;
+        if (a.num("massbits", 8) != 8)
+            cfg.water_experiment_policy = WaterExperimentPolicy(static_cast<std::uint8_t>(a.num("massbits", 8)));
     }
 #endif
     if (variant != "fm" && variant != "wave") {

@@ -224,7 +224,8 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
     for (const auto& origin : source.ballistic_parcels_) {
         const bool fits = config_.ballistic_water.enabled &&
             ballistic_parcels_.size() < config_.ballistic_water.capacity &&
-            (!whole_cell_water_enabled() || origin.quantity == maximum) && origin.quantity <= maximum;
+            (!whole_cell_water_enabled() || origin.quantity == maximum) &&
+            origin.quantity <= maximum * (config_.pressure_bulk_inertia ? PressureFlowParameters::kBulkOverpack : 1U);
         if (!fits) { transfer.discarded_in_flight_water += origin.quantity; continue; }
         auto parcel = origin;
         // A retained crest adopts the new owner's flight law on Workbench Apply.

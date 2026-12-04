@@ -758,7 +758,9 @@ void World::validate_ballistic_ledger() const {
     std::uint64_t quantity = 0;
     std::int64_t px = 0, py = 0;
     for (const auto& p : ballistic_parcels_) {
-        if (p.quantity == 0U || p.quantity > config_.water_experiment_policy.maximum() ||
+        if (p.quantity == 0U ||
+            p.quantity > config_.water_experiment_policy.maximum() *
+                (config_.pressure_bulk_inertia ? PressureFlowParameters::kBulkOverpack : 1U) ||
             std::abs(p.vx) > config_.ballistic_water.max_speed_q || std::abs(p.vy) > config_.ballistic_water.max_speed_q)
             throw std::invalid_argument("ballistic parcel outside its state domain");
         quantity += p.quantity;
