@@ -35,7 +35,7 @@ def cases():
                 for motion,velocity,omega,angle in MOTIONS:
                     # Frozen fractional design: terrain and scheduling are
                     # independently balanced across the case ordinal, not full Cartesian.
-                    terrain=TERRAINS[idx%5]
+                    terrain=TERRAINS[(idx+idx//5)%5]
                     worker=WORKERS[(idx//5)%4]
                     seg=SEGMENTS[(idx//20)%5]
                     position=[64,32]
@@ -44,6 +44,12 @@ def cases():
                     parent_com=[64.5,32.5]
                     if motion.startswith("parent_"):
                         parent_com=[60.5,29.5]
+                    local_com=[sum(x+0.5 for x,y in coords)/n,sum(y+0.5 for x,y in coords)/n]
+                    ca,sa=math.cos(angle),math.sin(angle)
+                    child_com=[position[0]+ca*local_com[0]-sa*local_com[1],position[1]+sa*local_com[0]+ca*local_com[1]]
+                    child_velocity=list(velocity)
+                    if motion.startswith("parent_"):
+                        child_velocity=[velocity[0]-omega*(child_com[1]-parent_com[1]),velocity[1]+omega*(child_com[0]-parent_com[0])]
                     # Terrain specifications are authored in World lattice coordinates.
                     # For granular beds, fill rectangles with Sand (native material 2).
                     regions=[{"material":1,"rect":[0,96,192,1]}]
@@ -60,7 +66,7 @@ def cases():
                                   "role":"structural","incarnation":1,"birth":0,"due":1}
                                  for i,(x,y) in enumerate(coords)],
                         "shape":shape,"extent":extent,"storage_origin":position,
-                        "angle_rad":angle,"motion":motion,"velocity_cells_s":velocity,
+                        "angle_rad":angle,"motion":motion,"initial_com_world":child_com,"velocity_cells_s":child_velocity,
                         "omega_rad_s":omega,"parent_com_world":parent_com,
                         "parent_velocity_cells_s":velocity,"parent_omega_rad_s":omega,
                         "terrain":terrain,"terrain_regions":regions,"blocked_deposition_cell":blocked,
