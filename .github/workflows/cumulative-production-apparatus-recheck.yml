@@ -1,0 +1,278 @@
+# Qualification-only rerun against exact, unchanged T2 archive and published R.
+# Pause parent:67m setup/frontier +153m unchanged child limits +5m retention +5m headroom.
+# The Pause child retains1200s import and two3940s cases, with14s running windows.
+name: Cumulative immutable delivery apparatus recheck
+'on':
+  push:
+    branches:
+    - qualification/cumulative-production-admission-startup-001
+    paths:
+    - .github/workflows/cumulative-production-apparatus-recheck.yml
+    - tools/rapier_production/review_evaluator.py
+    - tools/rapier_production/test_evaluator_archive.py
+    - tools/rapier_production/test_runtime_publication.py
+    - tools/cumulative_mechanical/observe_workshop_pause.py
+    - tools/cumulative_mechanical/probe_admission_running_workshop_pause.gd
+  workflow_dispatch: null
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cumulative-apparatus-recheck-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  APPLICATION_SOURCE: 9c80df0d4db2a2ce9b74885b5ee097030e82531f
+  PUBLISHED_SOURCE: 8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8
+jobs:
+  independent-delivery-review:
+    runs-on: windows-2022
+    timeout-minutes: 165
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - name: Admit exact line endings and repository paths before checkout
+      timeout-minutes: 2
+      run: 'git config --global core.autocrlf false
+
+        git config --global core.longpaths true
+
+        '
+    - name: Check out independently identified corrected observer
+      timeout-minutes: 10
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: observer
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Check out exact delivered application source
+      timeout-minutes: 10
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ env.APPLICATION_SOURCE }}
+        path: source
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python 3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Preserve exact capture census and PNG refusal controls
+      timeout-minutes: 5
+      working-directory: observer
+      run: 'set -euo pipefail
+
+        mkdir -p "$GITHUB_WORKSPACE/source/build/delivery-recheck"
+
+        python tools/rapier_production/test_evaluator_archive.py 2>&1 | tee "$GITHUB_WORKSPACE/source/build/delivery-recheck/capture-controls.log"
+
+        '
+    - name: Independently pin unchanged original current-attempt archive
+      timeout-minutes: 10
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      working-directory: source
+      run: "set -euo pipefail\npython tools/rapier_production_extracted/pin_current.py --profile cumulative-mechanical --source-named \\\n  --artifact-id 15839839109 --run-id 47327522673 --run-attempt 1 \\\n  --outer-sha256 2fc56158947429b912abe11e38fb0516647a05d6ed89e6157ebc3a48d9436c18 \\\n  --inner-sha256 5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4 \\\n  --expected-source \"$APPLICATION_SOURCE\" --work \"$RUNNER_TEMP/delivery recheck acquisition\" \\\n  --output build/delivery-recheck/pin\npython - <<'PYEXTRACT'\nimport json, os, zipfile\nfrom pathlib import Path\nspec = json.loads(Path('build/delivery-recheck/pin/input.json').read_text(encoding='utf-8'))\nwork = Path(os.environ['RUNNER_TEMP']) / 'delivery recheck acquisition'\nwith zipfile.ZipFile(work / 'original-artifact.zip') as archive:\n    for name in (spec['inner_name'], Path(spec['inner_name']).with_suffix('.json').name):\n        (work / name).write_bytes(archive.read(name))\nPYEXTRACT\n"
+    - name: Execute complete independent review against unchanged shipped bytes
+      timeout-minutes: 110
+      working-directory: source
+      run: "python \"$GITHUB_WORKSPACE/observer/tools/rapier_production/review_evaluator.py\" \\\n  --source-root \"$GITHUB_WORKSPACE/source\" --expected-source \"$APPLICATION_SOURCE\" \\\n  --archive \"$RUNNER_TEMP/delivery recheck acquisition/CyberSand-Cumulative-Production-Admission-001-Windows-$APPLICATION_SOURCE.zip\" \\\n  --delivery-receipt \"$RUNNER_TEMP/delivery recheck acquisition/CyberSand-Cumulative-Production-Admission-001-Windows-$APPLICATION_SOURCE.json\" \\\n  --output build/delivery-recheck/review\n"
+    - name: Preserve original outcomes and every independent review receipt
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: cumulative-delivery-recheck-${{ github.run_id }}-${{ github.run_attempt }}
+        path: 'source/build/delivery-recheck/
+
+          !source/build/delivery-recheck/review/fresh physics ZIP with spaces/
+
+          '
+        if-no-files-found: error
+        retention-days: 90
+  published-windows-recheck:
+    name: committed R checkout after exact fixture correction (windows)
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET_PLATFORM: windows
+      ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      NATIVE_RUNTIME: godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+      BACKEND_RUNTIME: godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      AUTHORING_TOOL: godot/tools/gentek_reciprocal.exe
+    steps:
+    - name: Admit exact line endings and repository paths before checkout
+      timeout-minutes: 2
+      run: 'git config --global core.autocrlf false
+
+        git config --global core.longpaths true
+
+        '
+    - name: Check out independently identified corrected fixture writer
+      timeout-minutes: 10
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: observer
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Check out exact published source without qualification edits
+      timeout-minutes: 10
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ env.PUBLISHED_SOURCE }}
+        path: published
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python 3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Preserve all publication controls with literal LF fixture bytes
+      timeout-minutes: 5
+      run: 'set -euo pipefail
+
+        mkdir -p build/cumulative-published-recheck
+
+        git -C "$GITHUB_WORKSPACE/observer" rev-parse HEAD > build/cumulative-published-recheck/observer-source.txt
+
+        python -m unittest discover -s "$GITHUB_WORKSPACE/observer/tools/rapier_production" -p test_runtime_publication.py 2>&1 | tee build/cumulative-published-recheck/publication-controls.log
+
+        '
+      working-directory: published
+    - name: Materialize only exact committed runtime and ordinary tool identities
+      id: lfs
+      timeout-minutes: 15
+      run: "set -euo pipefail\npython tools/ci/materialize_lfs.py --expected-source \"$PUBLISHED_SOURCE\" --output build/cumulative-published-recheck/lfs \\\n  --include \"$NATIVE_RUNTIME\" --include \"$BACKEND_RUNTIME\" --include \"$AUTHORING_TOOL\"\nif test \"$TARGET_PLATFORM\" = linux; then chmod +x \"$AUTHORING_TOOL\"; fi\n"
+      working-directory: published
+    - name: Prepare the independently pinned Godot engine
+      id: engine
+      timeout-minutes: 15
+      run: "set -euo pipefail\ncurl --fail --location --retry 3 --max-time 300 --output \"$RUNNER_TEMP/godot.zip\" \"$ENGINE_URL\"\npython - <<'PYENGINE'\nimport json, os, sys\nfrom pathlib import Path\nsys.path.insert(0, 'tools/rapier_synthesis')\nfrom qualify import prepare_engine\nbinary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')\noutput = Path('build/cumulative-published-recheck').resolve()\noutput.mkdir(parents=True, exist_ok=True)\n(output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\\n')\nwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:\n    env.write('GODOT_BIN=' + str(binary) + '\\n')\nPYENGINE\n"
+      working-directory: published
+    - name: Authenticate the publication frontier before engine execution
+      id: frontier
+      timeout-minutes: 5
+      run: "set -euo pipefail\npython tools/ci/prepare_documentation_companions.py --output build/cumulative-published-recheck/documentation-companions.json\npython - <<'PYFRONTIER'\nimport json, os, sys\nfrom pathlib import Path\nsys.path.insert(0, 'tools/rapier_production')\nimport runtime_publication as publication\nroot = Path.cwd()\npublication.require(publication.admission.git(root, \"rev-parse\", \"HEAD\") == os.environ[\"PUBLISHED_SOURCE\"], \"Published source lease changed\")\nplatform = os.environ['TARGET_PLATFORM']\nobserved = {}\nfor kind in ('backend', 'native'):\n    manifest = publication.admission.strict_json(root / publication.PROVENANCE[kind][platform])\n    identity = publication.verify_provenance(root, manifest, platform, kind)\n    publication.require(identity['application_qualification_matches_current'],\n                        'Published checkout has later unqualified application changes')\n    publication.require(identity['materialization'] == 'materialized and hash-verified',\n\
+        \                        'Actual committed runtime bytes required before execution')\n    observed[kind] = publication.publication_frontier(root, identity['qualified_application_source'])\nPath('build/cumulative-published-recheck/frontier.json').write_text(json.dumps(observed, indent=2) + '\\n')\nPYFRONTIER\n"
+      working-directory: published
+    - name: Execute the unchanged twelve-case committed headless gate
+      timeout-minutes: 35
+      run: python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" --output build/cumulative-published-recheck/headless
+      working-directory: published
+    - name: Execute the unchanged twelve-case committed graphical gate
+      if: always() && steps.frontier.outcome == 'success' && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+      timeout-minutes: 35
+      run: "set -euo pipefail\nif test \"$TARGET_PLATFORM\" = linux; then\n  LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1920x1080x24' \\\n    python tools/rapier_production/qualify_published.py --godot \"$GODOT_BIN\" --graphical --output build/cumulative-published-recheck/graphical\nelse\n  python tools/rapier_production/qualify_published.py --godot \"$GODOT_BIN\" --graphical --output build/cumulative-published-recheck/graphical\nfi\n"
+      working-directory: published
+    - name: Preserve every original committed-checkout receipt and process log
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: cumulative-published-windows-recheck-${{ github.run_id }}-${{ github.run_attempt }}
+        path: published/build/cumulative-published-recheck/
+        if-no-files-found: error
+        retention-days: 90
+  windows-pause-observation:
+    name: exact R ordinary Pause and read-only transition observation (windows)
+    runs-on: windows-2022
+    timeout-minutes: 230
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET_PLATFORM: windows
+      ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      NATIVE_RUNTIME: godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+      BACKEND_RUNTIME: godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      AUTHORING_TOOL: godot/tools/gentek_reciprocal.exe
+    steps:
+    - name: Admit exact line endings and repository paths before checkout
+      timeout-minutes: 2
+      run: 'git config --global core.autocrlf false
+
+        git config --global core.longpaths true
+
+        '
+    - name: Check out independently identified corrected fixture writer
+      timeout-minutes: 10
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: observer
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Check out exact published source without qualification edits
+      timeout-minutes: 10
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ env.PUBLISHED_SOURCE }}
+        path: published
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python 3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Preserve all publication controls with literal LF fixture bytes
+      timeout-minutes: 5
+      run: 'set -euo pipefail
+
+        mkdir -p build/pause-runtime-preparation
+
+        git -C "$GITHUB_WORKSPACE/observer" rev-parse HEAD > build/pause-runtime-preparation/observer-source.txt
+
+        python -m unittest discover -s "$GITHUB_WORKSPACE/observer/tools/rapier_production" -p test_runtime_publication.py 2>&1 | tee build/pause-runtime-preparation/publication-controls.log
+
+        '
+      working-directory: published
+    - name: Materialize only exact committed runtime and ordinary tool identities
+      id: lfs
+      timeout-minutes: 15
+      run: "set -euo pipefail\npython tools/ci/materialize_lfs.py --expected-source \"$PUBLISHED_SOURCE\" --output build/pause-runtime-preparation/lfs \\\n  --include \"$NATIVE_RUNTIME\" --include \"$BACKEND_RUNTIME\" --include \"$AUTHORING_TOOL\"\nif test \"$TARGET_PLATFORM\" = linux; then chmod +x \"$AUTHORING_TOOL\"; fi\n"
+      working-directory: published
+    - name: Prepare the independently pinned Godot engine
+      id: engine
+      timeout-minutes: 15
+      run: "set -euo pipefail\ncurl --fail --location --retry 3 --max-time 300 --output \"$RUNNER_TEMP/godot.zip\" \"$ENGINE_URL\"\npython - <<'PYENGINE'\nimport json, os, sys\nfrom pathlib import Path\nsys.path.insert(0, 'tools/rapier_synthesis')\nfrom qualify import prepare_engine\nbinary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')\noutput = Path('build/pause-runtime-preparation').resolve()\noutput.mkdir(parents=True, exist_ok=True)\n(output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\\n')\nwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:\n    env.write('GODOT_BIN=' + str(binary) + '\\n')\nPYENGINE\n"
+      working-directory: published
+    - name: Authenticate the publication frontier before engine execution
+      id: frontier
+      timeout-minutes: 5
+      run: "set -euo pipefail\npython tools/ci/prepare_documentation_companions.py --output build/pause-runtime-preparation/documentation-companions.json\npython - <<'PYFRONTIER'\nimport json, os, sys\nfrom pathlib import Path\nsys.path.insert(0, 'tools/rapier_production')\nimport runtime_publication as publication\nroot = Path.cwd()\npublication.require(publication.admission.git(root, \"rev-parse\", \"HEAD\") == os.environ[\"PUBLISHED_SOURCE\"], \"Published source lease changed\")\nplatform = os.environ['TARGET_PLATFORM']\nobserved = {}\nfor kind in ('backend', 'native'):\n    manifest = publication.admission.strict_json(root / publication.PROVENANCE[kind][platform])\n    identity = publication.verify_provenance(root, manifest, platform, kind)\n    publication.require(identity['application_qualification_matches_current'],\n                        'Published checkout has later unqualified application changes')\n    publication.require(identity['materialization'] == 'materialized and hash-verified',\n\
+        \                        'Actual committed runtime bytes required before execution')\n    observed[kind] = publication.publication_frontier(root, identity['qualified_application_source'])\nPath('build/pause-runtime-preparation/frontier.json').write_text(json.dumps(observed, indent=2) + '\\n')\nPYFRONTIER\n"
+      working-directory: published
+    - name: Observe unchanged original and telemetry-only Pause transition
+      timeout-minutes: 153
+      working-directory: published
+      run: "python \"$GITHUB_WORKSPACE/observer/tools/cumulative_mechanical/observe_workshop_pause.py\" \\\n  --root \"$GITHUB_WORKSPACE/published\" --godot \"$GODOT_BIN\" \\\n  --diagnostic \"$GITHUB_WORKSPACE/observer/tools/cumulative_mechanical/probe_admission_running_workshop_pause.gd\" \\\n  --output build/workshop-pause-observation\n"
+    - name: Preserve both original outcomes and exact transition state
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: cumulative-windows-pause-${{ github.run_id }}-${{ github.run_attempt }}
+        path: 'published/build/pause-runtime-preparation/
+
+          published/build/workshop-pause-observation/evidence/
+
+          '
+        if-no-files-found: error
+        retention-days: 90
