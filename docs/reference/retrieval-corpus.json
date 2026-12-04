@@ -211,7 +211,8 @@
     "operations/strata-optics-evaluation.md",
     "architecture/rapier-owned-physics-sessions.md",
     "operations/rapier-adversarial-lab.md",
-    "operations/rapier-production-convergence.md"
+    "operations/rapier-production-convergence.md",
+    "qualification/salva-workbench/capability-register.md"
   ],
   "navigation": [
     "README.md",

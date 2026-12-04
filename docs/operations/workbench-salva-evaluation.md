@@ -5,7 +5,7 @@ document-kind: guide
 scope: Draft/HOLD experimental particle-liquid authoring, native terrain and shared mechanics; physical owner acceptance remains separate
 canonical-for: [workbench-salva-owner-controls]
 last-reviewed: 2026-12-04
-related-documents: [../architecture/workbench-salva.md, workbench-water-lab.md, ../systems/player-control-playground.md]
+related-documents: [../architecture/workbench-salva.md, workbench-water-lab.md, ../systems/player-control-playground.md, ../qualification/salva-workbench/capability-register.md]
 ---
 
 # Salva Flow in ordinary Workbench
@@ -13,8 +13,14 @@ related-documents: [../architecture/workbench-salva.md, workbench-water-lab.md, 
 This candidate adds experimental particle Water to the existing Workbench. It
 uses the same native World, terrain tools, mechanical bodies, camera and
 Play/Pause/Step controls. The old standalone Salva workshop is a research
-fixture, not the owner application. The candidate remains Draft/HOLD; use the
-source-matched qualification record to determine which platform gates passed.
+fixture, not the owner application. Source
+`ac49070bac4c02c45a7fec1de75b2a88e0338f51` passes the hosted Linux/Windows
+application gates and independent extracted Windows launcher/application review.
+The disposition is **ACCEPTABLE WITH EXPLICIT LIMITATIONS**, still **Draft/HOLD
+pending explicit physical owner acceptance**. The [capability register](../qualification/salva-workbench/capability-register.md)
+and [final campaign custody record](../qualification/salva-workbench/final-campaign.json)
+bind those results to the immutable evaluator and preserve remaining failures.
+This later guide update does not replace or alter the qualified archive.
 
 ## Start and select liquid ownership
 
@@ -219,3 +225,19 @@ a headless run is explicitly marked non-graphical while exercising the same
 bounded native menus and routed controls. Neither establishes physical
 Windows/NVIDIA owner acceptance. Preserve failed receipts and bind successful
 receipts to the precise source/runtime identities being evaluated.
+
+The independent portable review executes both exact no-argument launchers from a
+fresh path containing spaces and an unrelated working directory. It verifies
+ordinary and Salva-selected readiness in the extracted `res://main.tscn`, then
+naturally joins each process after a child-scoped window close. Graphical UI,
+dam/wheel and live Hybrid cases also pass in that extracted payload; all 1,827
+immutable files still verify afterward. See the capability register for the
+archive byte count, SHA-256, exact runtime identities and retained receipts.
+
+Hosted graphical measurements use software renderers, including ANGLE/D3D11
+with Microsoft Basic Render Driver on Windows. The sustained 512-particle
+30-second physical-time case fails its existing wall deadline on both hosted
+platforms, despite its intact visible population. Those failures remain in the
+record. Headless throughput and shorter graphical passes do not promise an
+interactive frame rate on the owner's machine; compare actual mechanical
+elapsed time as well as FPS during physical evaluation.

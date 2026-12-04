@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-04
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -686,3 +686,15 @@ Windows qualification from owner NVIDIA acceptance. The
 [SWARM-005 owner guide](../operations/swarm005-workbench-playtest.md) preserves
 its historical two-switch scope. Neither guide authorizes Ready, merge or
 production-default promotion.
+
+## Integrated Salva Workbench evaluation
+
+For selecting particle Water, using ordinary terrain tools, releasing the dam,
+operating the passive wheel and explicit fixed-region Hybrid controls, use the
+[Workbench Salva owner guide](../operations/workbench-salva-evaluation.md).
+For what exact source `ac49070` actually passed, the self-contained Windows
+archive, retained software-renderer performance failures, unsupported physics
+and the physical-owner Draft/HOLD boundary, use the
+[capability register](../qualification/salva-workbench/capability-register.md)
+and its [final campaign custody record](../qualification/salva-workbench/final-campaign.json).
+Source-scoped qualification does not promote accepted production defaults.
