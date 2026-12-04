@@ -61,7 +61,9 @@ export function monitorContenderLaunch(page, report, {now = () => performance.no
               first_sampled_scene: first(row => row.scene != null),
               first_sampled_generation: first(row => row.generation != null),
               first_sampled_memory: first(row => row.wasm_linear_memory_bytes != null),
-              wasm_compile_instantiate_phases: 'not directly observed'};
+              startup_frontier: window.__csStartupFrontier ?? null,
+              startup_notice: document.getElementById('status-notice')?.textContent?.slice(0, 1024) ?? null,
+              wasm_compile_instantiate_phases: window.__csStartupFrontier ? 'generated startup hooks; combined compile/instantiate operations, not separate compiler phases' : 'not directly observed'};
           }),
           new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('terminal snapshot deadline')), observationMs); }),
         ]);
