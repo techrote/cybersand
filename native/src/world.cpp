@@ -3328,7 +3328,7 @@ std::uint16_t World::transfer_water(std::int64_t from_x, std::int64_t from_y,
             config_.water_experiment_policy.maximum() - destination_mass);
     const auto amount = std::min({requested, source_mass, capacity});
     if (amount == 0) return 0;
-    ExperimentalThermalDomain::PreparedTransfer thermal_transfer{};
+    std::optional<ExperimentalThermalDomain::PreparedTransfer> thermal_transfer;
     if (experimental_thermal_) {
         if (effects != nullptr) throw std::logic_error("parallel FreeMass thermal transfer not admitted");
         thermal_transfer=experimental_thermal_->prepare_transfer(
@@ -3362,7 +3362,7 @@ std::uint16_t World::transfer_water(std::int64_t from_x, std::int64_t from_y,
         source_cell.set_state_a(source_after);
     }
     source_cell.set_epoch(update_epoch_);
-    if (experimental_thermal_) experimental_thermal_->commit_transfer(thermal_transfer);
+    if (thermal_transfer) experimental_thermal_->commit_transfer(*thermal_transfer);
 
     const auto source_delta = source_becomes_empty ? std::int64_t{-1} : std::int64_t{0};
     const auto destination_delta = destination_was_empty ? std::int64_t{1} : std::int64_t{0};

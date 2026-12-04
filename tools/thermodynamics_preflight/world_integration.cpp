@@ -1,5 +1,6 @@
 #include "cybersand/experimental_thermal.hpp"
 #include <cmath>
+#include <chrono>
 #include <iostream>
 #include <numbers>
 #include <stdexcept>
@@ -145,6 +146,74 @@ static void gross_freemass(){
     check(a.partial_transfers()==2 && a.last_receipts().empty(),"capacity refusal produced no energy receipt");
     check(a.native_hash()==control.state_hash(),"second FreeMass native trajectory unchanged");
 }
+static double median(std::vector<double> times) {
+    std::sort(times.begin(),times.end());
+    return times[times.size()/2];
+}
+static void sparse_specimen(int n,int tile,bool full) {
+    auto s=chamber(n,n);
+    for(int y=1;y<n-1;++y)for(int x=1;x<n-1;++x)
+        s[static_cast<std::size_t>(y*n+x)]={Material::Glass,full?((x+y)%2?100:-100):0};
+    constexpr int ox=-17,oy=13;
+    Lab sparse(ox,oy,n,n,s,{tile,false}),dense(ox,oy,n,n,s,{tile,true});
+    World control(Lab::native_config());
+    control.reserve_region({ox-32,oy-32,n+64,n+64});
+    control.set_simulation_region(RectI64{ox,oy,n,n});
+    for(int j=0;j<n;++j)for(int i=0;i<n;++i)
+        control.set(ox+i,oy+j,s[static_cast<std::size_t>(j*n+i)].material);
+    auto compare=[&] {
+        bool equal=true;
+        for(int j=0;j<n;++j)for(int i=0;i<n;++i)
+            equal=equal && sparse.energy(ox+i,oy+j)==dense.energy(ox+i,oy+j);
+        check(equal,"dense/sparse exact per-owner parity");
+        check(sparse.nonzero_faces()==dense.nonzero_faces(),"dense/sparse exact nonzero face parity");
+        ledger(sparse);ledger(dense);
+    };
+    // Rest certificate and post-rest source; whole native worlds, not an
+    // independent lattice. x/y deliberately unaligned to native chunks.
+    for(int i=0;i<3;++i) {
+        (void)sparse.tick();(void)dense.tick();(void)control.tick();compare();
+    }
+    if(!full) {
+        check(sparse.faces_examined()==0,"discrete rest skipped all faces");
+        check(sparse.active_tiles()==0,"rest frontier empty");
+        const int x=ox+n/2-1,y=oy+n/2;
+        check(sparse.heat(x,y,100*Lab::scale) && dense.heat(x,y,100*Lab::scale),"source invalidates rest");
+    }
+    std::uint64_t sparse_faces=0,dense_faces=0;
+    std::vector<double> st,dt,nt;
+    auto timed=[](auto& world) {
+        auto a=std::chrono::steady_clock::now();
+        (void)world.tick();
+        return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-a).count();
+    };
+    for(int i=0;i<16;++i) {
+        // Alternating order reduces systematic warm-cache bias.
+        if(i%2){dt.push_back(timed(dense));st.push_back(timed(sparse));}
+        else{st.push_back(timed(sparse));dt.push_back(timed(dense));}
+        nt.push_back(timed(control));
+        sparse_faces+=sparse.faces_examined();dense_faces+=dense.faces_examined();
+        if(full)check(sparse.dense_last(),"high-activity fallback");
+        compare();
+    }
+    if(!full && n>=128 && tile<=16)
+        check(sparse_faces<dense_faces,"localized frontier reduced actual faces");
+    check(sparse.native_hash()==control.state_hash() &&
+          dense.native_hash()==control.state_hash(),"ordinary native hash under both schedules");
+    std::cout<<"thermal_sparse,"<<n<<','<<tile<<','<<(full?"full":"local")<<",16,"
+             <<sparse_faces<<','<<dense_faces<<','<<median(st)<<','<<median(dt)<<','<<median(nt)
+             <<','<<sparse.payload_bytes()<<'\n';
+}
+static void sparse_campaign(){
+    for(int tile:{8,16,32,64})sparse_specimen(128,tile,false);
+    sparse_specimen(512,16,false);
+    // Full activity retains dense fallback and its measured cost.
+    sparse_specimen(128,16,true);
+    // Invalid tile size rejected before installing experimental state.
+    auto s=chamber(4,4);bool refused=false;
+    try{Lab a(0,0,4,4,s,{7,false});}catch(const std::invalid_argument&){refused=true;}
+    check(refused,"invalid tile size refused");
+}
 static void refusal(){
     auto s=chamber(4,4);s[5]={Material::Water,0};bool refused=false;
     try{Lab a(0,0,4,4,s);}catch(const std::invalid_argument&){refused=true;}
@@ -160,7 +229,7 @@ static void refusal(){
     check(refused,"unsealed chamber refused");
 }
 int main(){
-    try{rod();composite();transport();rest_extreme();gross_freemass();refusal();
+    try{rod();composite();transport();rest_extreme();gross_freemass();sparse_campaign();refusal();
         std::cout<<"world_thermal_assertions,"<<assertions<<",PASS\n";return 0;
     }catch(const std::exception& e){
         std::cerr<<"world_thermal_assertions,"<<assertions<<",FAIL,"<<e.what()<<'\n';return 1;

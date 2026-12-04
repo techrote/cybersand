@@ -17,6 +17,8 @@ struct ThermalSeed {
     std::uint16_t water_quantity = 0; // explicit 1..255 for FreeMass Water
 };
 
+struct ThermalSchedule { int tile_size=16; bool force_dense=false; };
+
 struct ExperimentalThermalDomain {
     using I = std::int64_t;
     static constexpr I scale = I{1} << 24;
@@ -39,9 +41,13 @@ struct ExperimentalThermalDomain {
     const int width,height;
     std::vector<Record> records;
     std::vector<I> delta;
+    const int tile_size,tiles_x,tiles_y;
+    const bool force_dense;
+    std::vector<std::uint8_t> frontier,next_frontier;
     I initial=0,sources=0,sinks=0;
     std::uint64_t steps=0,moves=0;
-    std::size_t nonzero_faces=0;
+    std::size_t nonzero_faces=0,faces_examined=0,active_tiles=0;
+    bool dense_last=false;
     std::uint64_t partial_transfers=0,gross_quantity=0;
     std::array<Receipt,64> receipts{};
     std::size_t receipt_count=0,receipt_dropped=0;
@@ -79,10 +85,18 @@ struct ExperimentalThermalDomain {
             throw std::invalid_argument("thermal rectangle outside bounded domain");
         return n;
     }
+    static int checked_tile(int tile) {
+        if(tile!=8 && tile!=16 && tile!=32 && tile!=64)
+            throw std::invalid_argument("unsupported thermal tile size");
+        return tile;
+    }
     ExperimentalThermalDomain(std::int64_t x,std::int64_t y,int w,int h,
-                              std::span<const ThermalSeed> seeds)
+                              std::span<const ThermalSeed> seeds,ThermalSchedule schedule={})
       :x0(x),y0(y),width(w),height(h),
-       records(checked_size(x,y,w,h,seeds.size())),delta(records.size()) {
+       records(checked_size(x,y,w,h,seeds.size())),delta(records.size()),
+       tile_size(checked_tile(schedule.tile_size)),tiles_x((w+tile_size-1)/tile_size),
+       tiles_y((h+tile_size-1)/tile_size),force_dense(schedule.force_dense),
+       frontier(static_cast<std::size_t>(tiles_x*tiles_y),1),next_frontier(frontier.size()) {
         for(int j=0;j<h;++j)for(int i=0;i<w;++i) {
             auto k=local(i,j);auto s=seeds[k];
             if(s.material!=Material::Water && s.water_quantity)
@@ -110,6 +124,21 @@ struct ExperimentalThermalDomain {
     std::size_t index(std::int64_t x,std::int64_t y) const {
         if(!contains(x,y))throw std::out_of_range("outside thermal domain");
         return local(static_cast<int>(x-x0),static_cast<int>(y-y0));
+    }
+    // Faces are owned by the left/top cell. A changed endpoint invalidates
+    // its own tile and all neighbouring tiles (conservative one-tile halo).
+    // All bitsets are preallocated; no allocation in native move/transfer.
+    std::size_t tile_of(std::size_t i) const noexcept {
+        const int x=static_cast<int>(i%static_cast<std::size_t>(width))/tile_size;
+        const int y=static_cast<int>(i/static_cast<std::size_t>(width))/tile_size;
+        return static_cast<std::size_t>(y*tiles_x+x);
+    }
+    void mark_near(std::vector<std::uint8_t>& bits,std::size_t i) const noexcept {
+        const int x=static_cast<int>(i%static_cast<std::size_t>(width))/tile_size;
+        const int y=static_cast<int>(i/static_cast<std::size_t>(width))/tile_size;
+        for(int ty=std::max(0,y-1);ty<=std::min(tiles_y-1,y+1);++ty)
+            for(int tx=std::max(0,x-1);tx<=std::min(tiles_x-1,x+1);++tx)
+                bits[static_cast<std::size_t>(ty*tiles_x+tx)]=1;
     }
     I total() const noexcept {
         I sum=0;for(const auto& c:records)sum+=c.energy;return sum;
@@ -143,8 +172,10 @@ struct ExperimentalThermalDomain {
             throw std::logic_error("unsupported or stale native thermal move");
     }
     void commit_move(std::int64_t ax,std::int64_t ay,std::int64_t bx,std::int64_t by) noexcept {
-        std::swap(records[local(static_cast<int>(ax-x0),static_cast<int>(ay-y0))],
-                  records[local(static_cast<int>(bx-x0),static_cast<int>(by-y0))]);
+        const auto ai=local(static_cast<int>(ax-x0),static_cast<int>(ay-y0));
+        const auto bi=local(static_cast<int>(bx-x0),static_cast<int>(by-y0));
+        std::swap(records[ai],records[bi]);
+        mark_near(frontier,ai);mark_near(frontier,bi);
         ++moves;
     }
     void begin_stage() noexcept {receipt_count=0;receipt_dropped=0;}
@@ -180,6 +211,7 @@ struct ExperimentalThermalDomain {
     }
     void commit_transfer(const PreparedTransfer& p) noexcept {
         records[p.a]=p.after_a;records[p.b]=p.after_b;
+        mark_near(frontier,p.a);mark_near(frontier,p.b);
         ++partial_transfers;gross_quantity+=p.receipt.amount;
         if(receipt_count<receipts.size())receipts[receipt_count++]=p.receipt;
         else ++receipt_dropped;
@@ -190,7 +222,9 @@ struct ExperimentalThermalDomain {
         I next=c.energy+q;
         if(next < -limit(c) || next > limit(c))return false;
         if((q>=0 && sources>budget-q) || (q<0 && sinks>budget+q))return false;
-        c.energy=next;if(q>=0)sources+=q;else sinks-=q;return true;
+        c.energy=next;if(q>=0)sources+=q;else sinks-=q;
+        if(q)mark_near(frontier,i);
+        return true;
     }
     // Harmonic interface conductance, immutable E, dt=1/32. C<=255, K<=8,
     // |E|<2^40 and numerator <2^56; all products fit signed int64.
@@ -205,15 +239,40 @@ struct ExperimentalThermalDomain {
         verify(world);
         if(steps==std::numeric_limits<std::uint64_t>::max())
             throw std::overflow_error("thermal clock exhausted");
+        active_tiles=static_cast<std::size_t>(std::count(frontier.begin(),frontier.end(),std::uint8_t{1}));
+        dense_last=force_dense || active_tiles*2>=frontier.size();
+        faces_examined=0;nonzero_faces=0;
+        // Exact discrete rest: every formerly examined face was zero and no
+        // admitted energy/material mutation invalidated it. NOT continuum
+        // equilibrium; integer subquantum gradients may remain. Full custody
+        // verification above is deliberately retained even at rest.
+        if(!active_tiles && !force_dense){++steps;return;}
         std::fill(delta.begin(),delta.end(),I{0});
+        std::fill(next_frontier.begin(),next_frontier.end(),std::uint8_t{0});
         std::size_t active=0;
         auto face=[&](std::size_t a,std::size_t b){
-            I q=exchange(records[a],records[b]);delta[a]-=q;delta[b]+=q;active+=q!=0;
+            ++faces_examined;
+            I q=exchange(records[a],records[b]);
+            if(q) {
+                delta[a]-=q;delta[b]+=q;++active;
+                // Retain every nonzero face and its incident halo even if
+                // multiple fluxes cancel the owner's net energy change.
+                next_frontier[tile_of(a)]=1;next_frontier[tile_of(b)]=1;
+            }
         };
-        for(int j=0;j<height;++j)for(int i=0;i<width;++i) {
+        auto cell_faces=[&](int i,int j) {
             auto a=local(i,j);
             if(i+1<width)face(a,local(i+1,j));
             if(j+1<height)face(a,local(i,j+1));
+        };
+        if(dense_last) {
+            for(int j=0;j<height;++j)for(int i=0;i<width;++i)cell_faces(i,j);
+        } else {
+            for(int ty=0;ty<tiles_y;++ty)for(int tx=0;tx<tiles_x;++tx) {
+                if(!frontier[static_cast<std::size_t>(ty*tiles_x+tx)])continue;
+                for(int j=ty*tile_size;j<std::min(height,(ty+1)*tile_size);++j)
+                    for(int i=tx*tile_size;i<std::min(width,(tx+1)*tile_size);++i)cell_faces(i,j);
+            }
         }
         I sum=0;
         for(std::size_t i=0;i<records.size();++i) {
@@ -224,6 +283,12 @@ struct ExperimentalThermalDomain {
         }
         if(sum!=initial+sources-sinks)throw std::logic_error("nonconservative thermal step");
         for(std::size_t i=0;i<records.size();++i)records[i].energy+=delta[i];
+        // Dilate changed/nonzero-face endpoint tiles once per tile, not once
+        // per face: conservative and cheap at high activity.
+        std::fill(frontier.begin(),frontier.end(),std::uint8_t{0});
+        for(int ty=0;ty<tiles_y;++ty)for(int tx=0;tx<tiles_x;++tx)
+            if(next_frontier[static_cast<std::size_t>(ty*tiles_x+tx)])
+                mark_near(frontier,local(tx*tile_size,ty*tile_size));
         nonzero_faces=active;++steps;
     }
 };
@@ -248,13 +313,13 @@ public:
         return c;
     }
     ExperimentalThermalWorld(std::int64_t x,std::int64_t y,int w,int h,
-                             std::span<const ThermalSeed> seeds):world_(native_config()) {
+                             std::span<const ThermalSeed> seeds,ThermalSchedule schedule={}):world_(native_config()) {
         const auto water=world_.liquid_solver_policy().assignment(static_cast<std::uint16_t>(Material::Water));
         if(!water || water->family!=LiquidSolverFamily::FreeMassV1 ||
            world_.wave_ || world_.pressure_ || world_.whole_cell_water_enabled() ||
            world_.ballistic_water_enabled() || world_.config().water_experiment_policy.maximum()!=255)
             throw std::logic_error("thermal experiment requires serial 8-bit FreeMass");
-        auto d=std::make_unique<ExperimentalThermalDomain>(x,y,w,h,seeds);
+        auto d=std::make_unique<ExperimentalThermalDomain>(x,y,w,h,seeds,schedule);
         world_.reserve_region({x-32,y-32,w+64,h+64});
         world_.set_simulation_region(RectI64{x,y,w,h});
         for(int j=0;j<h;++j)for(int i=0;i<w;++i) {
@@ -308,8 +373,12 @@ public:
     std::uint64_t steps() const{return state().steps;}
     std::uint64_t moves() const{return state().moves;}
     std::size_t nonzero_faces() const{return state().nonzero_faces;}
+    std::size_t faces_examined() const{return state().faces_examined;}
+    std::size_t active_tiles() const{return state().active_tiles;}
+    bool dense_last() const{return state().dense_last;}
     std::size_t payload_bytes() const {
-        const auto& d=state();return d.records.capacity()*sizeof(ExperimentalThermalDomain::Record)+d.delta.capacity()*sizeof(I);
+        const auto& d=state();return d.records.capacity()*sizeof(ExperimentalThermalDomain::Record)+d.delta.capacity()*sizeof(I)
+               +d.frontier.capacity()+d.next_frontier.capacity();
     }
     std::uint64_t native_hash() const{(void)state();return world_.state_hash();}
     std::uint64_t completed_tick() const{(void)state();return world_.completed_tick_index();}
