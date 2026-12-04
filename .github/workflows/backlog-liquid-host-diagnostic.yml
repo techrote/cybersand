@@ -1,0 +1,100 @@
+name: Backlog original liquid host matched diagnostic
+on:
+  push:
+    branches: [qualification/mainline-backlog-liquid-diagnostic-001]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: backlog-liquid-diagnostic-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    name: Four fixed original-source Windows observations
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: apparatus
+    env:
+      CYBERSAND_CI_WATCHDOG_SCALE: '1'
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: 'true'
+    steps:
+      - name: Exact diagnostic apparatus
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: apparatus
+          persist-credentials: false
+      - name: Frozen original CI control
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ef21476c230d19fe900cec103e13ecbc981e5f1a
+          path: control
+          persist-credentials: false
+      - name: Frozen original Workbench union
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3313b599ed5ffbf65bfc1549749ba91a8b20bba6
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Retain source and validate original diagnostic predicates
+        run: |
+          New-Item -ItemType Directory evidence | Out-Null
+          git rev-parse HEAD | Set-Content evidence/apparatus-source.txt
+          git rev-parse 'HEAD^{tree}' | Set-Content evidence/apparatus-tree.txt
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Literal hosted provider policy failed' }
+          python -m unittest discover -s tools/ci -p test_backlog_liquid_diagnostic.py
+          if ($LASTEXITCODE -ne 0) { throw 'Original receipt refusal controls failed' }
+          $minutes = python tools/ci/execution_policy.py minutes hosted_job_minutes
+          if ($LASTEXITCODE -ne 0 -or $minutes -ne '180') { throw 'Canonical parent budget changed' }
+      - name: Materialize both exact retained runtime sets
+        run: |
+          foreach ($source in @('control','candidate')) {
+            Push-Location (Join-Path $env:GITHUB_WORKSPACE $source)
+            git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+            $materialized = $LASTEXITCODE
+            Pop-Location
+            if ($materialized -ne 0) { throw ('Exact runtime materialization failed: ' + $source) }
+          }
+      - name: Authenticate one shared official Godot runtime
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'backlog-diagnostic-godot.zip'
+          curl.exe --fail --location --retry 2 --connect-timeout 20 --max-time 300 --output $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned official Godot acquisition failed' }
+          $env:BACKLOG_GODOT_ARCHIVE = $archive
+          @'
+          import json, os, pathlib, sys
+          sys.path.insert(0, 'tools/ci')
+          from run_windows_godot_regressions import prepare_godot
+          executable, record = prepare_godot(pathlib.Path(os.environ['BACKLOG_GODOT_ARCHIVE']))
+          pathlib.Path('evidence/godot-archive.json').write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+              stream.write('GODOT_EXE='+str(executable)+'\n')
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw 'Official engine identity verification failed' }
+      - name: Observe the actual current parent allowance
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/ci/workbench_session_budget.py --parent-minutes 180 --output evidence/parent-budget.json
+          if ($LASTEXITCODE -ne 0) { throw 'Actual hosted parent observation failed' }
+      - name: Observe control candidate control candidate without retry
+        run: |
+          python tools/ci/run_backlog_liquid_diagnostic.py --control "$env:GITHUB_WORKSPACE/control" --candidate "$env:GITHUB_WORKSPACE/candidate" --godot $env:GODOT_EXE --parent-budget evidence/parent-budget.json --output evidence/matched
+          if ($LASTEXITCODE -ne 0) { throw 'Matched diagnostic contains a failed or incomplete original observation; retain every result' }
+      - name: Retain all original diagnostic observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backlog-liquid-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: apparatus/evidence/
+          if-no-files-found: error
+          retention-days: 90
