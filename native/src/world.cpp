@@ -713,6 +713,10 @@ struct World::TransientObstacleState {
     RectI64 region{};
     std::vector<std::uint16_t> body_ids;
     std::vector<std::size_t> occupied_indices;
+    // Derived mask-local occupied rows [first, last) for each Wave column.
+    // Sized before mask reconfiguration; rebuilt by the exclusive Wave owner.
+    // Keeping offsets avoids forming an unrepresentable global end coordinate.
+    std::vector<std::uint64_t> wave_column_first_row, wave_column_last_row;
     std::uint16_t body_high_water = 0;
     std::array<std::atomic<std::uint64_t>, kMaximumTransientBodies + 1U> contacts{};
     std::array<std::atomic<std::int64_t>, kMaximumTransientBodies + 1U> impulse_x{};
@@ -2444,6 +2448,17 @@ void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occu
     if (width > std::numeric_limits<std::size_t>::max() / height) {
         throw std::overflow_error("transient obstacle field exceeds addressable size");
     }
+    // Prepare the derived column bounds before mutating the mask. Only Wave
+    // Worlds use this storage, bounded by the already admitted dense field.
+    // The solver retains its conservative occupied-rectangle fallback.
+#if defined(CYBERSAND_WAVE_FORCE_RECTANGULAR_MASK)
+    // Diagnostic build: exercise the conservative fallback with actual bodies.
+    constexpr std::size_t columns = 0;
+#else
+    const auto columns = wave_ != nullptr ? static_cast<std::size_t>(width) : std::size_t{0};
+#endif
+    std::vector<std::uint64_t> wave_column_first_row(columns, std::numeric_limits<std::uint64_t>::max());
+    std::vector<std::uint64_t> wave_column_last_row(columns, 0U);
     (void)witness_discovery_rect(
         transient_obstacles_->region, soliding::ProducerReason::TransientMask, 0);
     clear_transient_obstacles();
@@ -2454,6 +2469,8 @@ void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occu
     }
     transient_obstacles_->occupied_indices.reserve(
         reserve_full_occupancy ? required : std::min<std::size_t>(required, 64U * 256U));
+    transient_obstacles_->wave_column_first_row.swap(wave_column_first_row);
+    transient_obstacles_->wave_column_last_row.swap(wave_column_last_row);
     (void)witness_discovery_rect(
         region, soliding::ProducerReason::TransientMask, 0);
 }
@@ -2466,6 +2483,11 @@ void World::clear_transient_obstacles() {
         for (const auto index : state.occupied_indices) {
             if (index >= state.body_ids.size()) continue;
             state.body_ids[index] = 0U;
+            if (static_cast<std::size_t>(width) == state.wave_column_first_row.size() &&
+                static_cast<std::size_t>(width) == state.wave_column_last_row.size()) {
+                state.wave_column_first_row[index % static_cast<std::size_t>(width)] = std::numeric_limits<std::uint64_t>::max();
+                state.wave_column_last_row[index % static_cast<std::size_t>(width)] = 0U;
+            }
             const auto local_x = static_cast<std::int64_t>(index % static_cast<std::size_t>(width));
             const auto local_y = static_cast<std::int64_t>(index / static_cast<std::size_t>(width));
             const auto at = address(state.region.x + local_x, state.region.y + local_y);
@@ -5002,6 +5024,8 @@ std::size_t World::current_resident_storage_bytes() const noexcept {
         result += sizeof(TransientObstacleState);
         result += transient_obstacles_->body_ids.capacity() * sizeof(std::uint16_t);
         result += transient_obstacles_->occupied_indices.capacity() * sizeof(std::size_t);
+        result += (transient_obstacles_->wave_column_first_row.capacity() +
+                   transient_obstacles_->wave_column_last_row.capacity()) * sizeof(std::uint64_t);
     }
     if (physics_totals_) result += sizeof(PhysicsTotals);
     return result;
