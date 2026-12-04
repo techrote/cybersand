@@ -21,7 +21,7 @@
     "tools/objectshard_m5/representation_transitions/reduce.py": "ea9a0ac0af7c2f4695eea3888fd25e7b20d515e4",
     "native/include/cybersand/object_shard.hpp": "247ecbe2174c67a959717190f043ec2d0ecf34e4",
     "native/include/cybersand/object_shard_coordinator.hpp": "279e43f946c9d0d21b7ada3cb689c3f70fec6820",
-    "native/src/object_shard.cpp": "6ff8211719e61b82946e61830d3c3c0b51f60769",
+    "native/src/object_shard.cpp": "6ff8211719e61b99468e61830d3c3c0b51f60769",
     "native/src/object_shard_coordinator.cpp": "97ea3e9908eee35a53657531721bcab538e8a62c",
     "native/tests/test_object_shard_coordinator.cpp": "b19b753f343b48af00f1c5dffd35397d03d97e4c",
     ".github/workflows/objectshard-m5-transition-research.yml": "9e68c12f180e2b2b896e69de7c00a028a494395c",
