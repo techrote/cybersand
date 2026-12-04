@@ -1,0 +1,200 @@
+{
+  "schema": "cybersand-commander-pinned-application-v1",
+  "source": "48c4ddc4490d06b69b91c8f79308c528b6658727",
+  "platform": "linux",
+  "graphical": false,
+  "status": "PASS",
+  "scope": "ordinary integrated CyberSand Workbench",
+  "original_receipt_sha256": "c500f8c56e21a0bbf0134725f8eaf4ac0618287987fc5fc2782accb8f9542543",
+  "source_input_count": 2088,
+  "runtime": {
+    "engine": {
+      "launcher_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "runtime_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "native": {
+      "accepted_runtime_publication": false,
+      "build_source": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+      "bytes": 6363456,
+      "manifest_sha256": "c3ded729728de3de3fdcc7a830e0df2a30f36a11af78e52fd18000e9ead1482f",
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "a39d61b52ef58000ae49588a372795d0b5b8139ea33edfb9051273f1049c5323",
+      "source_inputs_match": true
+    },
+    "rapier": {
+      "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "bytes": 117219088,
+      "manifest_sha256": "2b826c587557466ba28ee534254e8f48380e2e96a61b365c0296de7d629285da",
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    }
+  },
+  "engine": {
+    "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+    "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "cases": [
+    {
+      "name": "salva-session",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "0ea5b1516c7d63fcaa38e41e9083d9ef165d3bdb0f3fb455c9e66d2da21c065b",
+        "natural_completion": true,
+        "seconds": 2.9295050500004436,
+        "timed_out": false
+      },
+      "checks": 2984,
+      "failures": []
+    },
+    {
+      "name": "salva-ui",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "40e88e116cfa7ad2eb8aa36d266b9a4cd51e0641529f95f639c885293fb927e9",
+        "natural_completion": true,
+        "seconds": 17.54513739200047,
+        "timed_out": false
+      },
+      "checks": 174,
+      "failures": 0
+    },
+    {
+      "name": "salva-open-basin",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "26ee8c2c90efc5378f9806b84e13112de6ca23daed693cabe9188078b598749a",
+        "natural_completion": true,
+        "seconds": 18.700722172001406,
+        "timed_out": false
+      },
+      "checks": 172,
+      "failures": 0
+    },
+    {
+      "name": "salva-physics",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "fb58149f2797c4a12a0c91324fcb870cbfd46d05bcc21eb508b8b2fdbe5ca385",
+        "natural_completion": true,
+        "seconds": 30.90582918400105,
+        "timed_out": false
+      },
+      "checks": 111,
+      "failures": 0
+    },
+    {
+      "name": "salva-force-segments",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "a186bf6cca777a13707de82d64142aee640d6b54bd554c12d2f651a95df0f148",
+        "natural_completion": true,
+        "seconds": 1.4357513549985015,
+        "timed_out": false
+      },
+      "checks": 113,
+      "failures": []
+    },
+    {
+      "name": "hybrid-water",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "0a546c9240846f6055fd33485935f988f219ea92aad18a63c8d5d960373bf9b0",
+        "natural_completion": true,
+        "seconds": 12.846291367000958,
+        "timed_out": false
+      },
+      "checks": 164,
+      "failures": []
+    },
+    {
+      "name": "hybrid-ui",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "efea32287b3f75793e0b8af4c9905debba85e16deae52b5061e803ae90b1ed94",
+        "natural_completion": true,
+        "seconds": 12.135923031000857,
+        "timed_out": false
+      },
+      "checks": 201,
+      "failures": 0
+    },
+    {
+      "name": "ordinary-owned",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "f9761ac14feb7207199af648faefd39ad39e0512852b444ee302ca40e16adf5e",
+        "natural_completion": true,
+        "seconds": 13.122100919998047,
+        "timed_out": false
+      },
+      "checks": 30,
+      "failures": []
+    },
+    {
+      "name": "ordinary-input",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "efc76ea10413738991c58050b5ba422f1292aaa244ed057e3eb9c62ec078a0c0",
+        "natural_completion": true,
+        "seconds": 11.153381485000864,
+        "timed_out": false
+      },
+      "checks": 26,
+      "failures": []
+    },
+    {
+      "name": "ordinary-file-transaction",
+      "status": "PASS",
+      "process": {
+        "exit": 0,
+        "log_sha256": "3aa4ab0653791f31a7324abf0c2048b4c84ad826a8aaa7f5cfbf9c868c87ea7a",
+        "natural_completion": true,
+        "seconds": 0.5777235829991696,
+        "timed_out": false
+      },
+      "checks": 84,
+      "failures": []
+    }
+  ],
+  "owner_physical_acceptance": false,
+  "note": "Commander independently reran all ten actual application cases on the pinned hosted native binary after the menu/scroll corrections; headless scope only. Final hosted source is separately identified.",
+  "post_peer_admission_supplement": {
+    "source": "019ab081d6b01affa0b0ef3f6b460eaa6adad6e2",
+    "platform": "linux",
+    "graphical": false,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "runtime": "same pinned native and engine identities as above; hash verified after execution",
+    "peer_checks": 4242,
+    "hybrid_checks": 186,
+    "hybrid_events": 31,
+    "completed_peer_intervals": 600,
+    "physical_seconds": 10.0,
+    "peer_particles": 128,
+    "peer_containment": true,
+    "cross_population_contact_interval": 22,
+    "logs": {
+      "commander-peers-pinned.log": {
+        "sha256": "c25a511551e6ea90e8428fa74b4711588cb00fc027b89df31ecf45461f7d3d03",
+        "bytes": 2237
+      },
+      "commander-hybrid-peer-pinned.log": {
+        "sha256": "46dfaeac1f4cc8b39af26de729aef75a00518222ae2a7e8262a3adca91a43a12",
+        "bytes": 285
+      }
+    },
+    "scope": "Component shared-space and actual Workbench live hybrid controls. This supplement is not graphical or Windows acceptance."
+  }
+}

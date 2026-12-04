@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-04
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -423,6 +423,7 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | Desktop/Web order, synchronous ticks, failed-world reset/replacement | [Tick and threading](../architecture/simulation-tick-and-threading.md) |
 | Web compatibility/threaded Auto and hosting | [Web threading](../operations/web-threading.md) |
 | Body masks, displacement, terrain, Rapier scope | [Rigid-body/cellular coupling](../architecture/rigid-body-and-cellular-coupling.md) |
+| How do I paint experimental Salva Water in ordinary Workbench, edit its native terrain, drive the wheel and return transferred native quantity? | [Owner controls and limits](../operations/workbench-salva-evaluation.md), [shared application ownership](../architecture/workbench-salva.md), [mechanical evidence and adverse cases](../architecture/workbench-salva-mechanics.md), [experimental conservative exchange](../architecture/workbench-hybrid-water.md); Draft/HOLD and physical owner acceptance remains separate |
 | Current powder/player collision and Mercury penetration | [Granular policy](../systems/granular-interaction-policy.md), [version decision](../decisions/ADR-011-granular-interaction-policy.md), [issue #10 evidence](../audits/2026-09-09-issue-10-granular-policy.md); use the [remediation programme](../operations/development-claims-remediation-programme.md) for broad gameplay-acceptance status |
 | Sampled-player gravity, terminal speed, effective mass, jetpack and step/knee/clamber tuning | [Player/environment tuning](../systems/player-environment-profiles-and-traversal.md); use [granular policy](../systems/granular-interaction-policy.md) for REM-003/PCHAR sampled-player response boundaries and [Water design](../systems/water-design.md) for the separate liquid semantic owner |
 | Which Runner, Skimmer and Crawler actions remain compatible with either player or policy input? | [SetA actor controls](../systems/actor-control-prototypes.md), [SetA limits](configuration-reference.md#actor-control-prototype-values) |
@@ -685,3 +686,15 @@ Windows qualification from owner NVIDIA acceptance. The
 [SWARM-005 owner guide](../operations/swarm005-workbench-playtest.md) preserves
 its historical two-switch scope. Neither guide authorizes Ready, merge or
 production-default promotion.
+
+## Integrated Salva Workbench evaluation
+
+For selecting particle Water, using ordinary terrain tools, releasing the dam,
+operating the passive wheel and explicit fixed-region Hybrid controls, use the
+[Workbench Salva owner guide](../operations/workbench-salva-evaluation.md).
+For what exact source `ac49070` actually passed, the self-contained Windows
+archive, retained software-renderer performance failures, unsupported physics
+and the physical-owner Draft/HOLD boundary, use the
+[capability register](../qualification/salva-workbench/capability-register.md)
+and its [final campaign custody record](../qualification/salva-workbench/final-campaign.json).
+Source-scoped qualification does not promote accepted production defaults.

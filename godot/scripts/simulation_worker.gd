@@ -54,6 +54,107 @@ var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/nat
 # platforms retain the script world as a functional compatibility fallback.
 var _world: Variant
 var _gameplay_water: bool
+# One bounded copied exchange command. Native execution and status refresh occur
+# on this worker only; Main receives no World reference or mutable cell storage.
+var _salva_hybrid_command: Dictionary = {}
+var _salva_hybrid_result: Dictionary = {}
+var _salva_hybrid_status: Dictionary = {}
+var _salva_hybrid_sequence := 0
+
+func salva_hybrid_request(payload: Dictionary, expected_world_generation: int) -> Dictionary:
+	var operation := str(payload.get("op", ""))
+	if operation not in ["status", "bind", "take", "admit", "reserve_return", "retire", "deposit", "cancel_return"] or payload.size() > 20:
+		return {"accepted": false, "reason": "hybrid_command_invalid"}
+	for value: Variant in payload.values():
+		if typeof(value) not in [TYPE_INT, TYPE_STRING, TYPE_RECT2I]:
+			return {"accepted": false, "reason": "hybrid_command_requires_values"}
+	_mutex.lock()
+	var reason := ""
+	if not _running or _workbench_extent == Vector2i.ZERO: reason = "workbench_native_owner_unavailable"
+	elif expected_world_generation != _world_generation: reason = "stale_workbench_generation"
+	elif not _salva_hybrid_command.is_empty(): reason = "hybrid_command_pending"
+	elif _simulation_failed or _world_change_inflight or _reset_requested or not _lab_request.is_empty(): reason = "native_transition_or_failure"
+	elif _persistent_lease or _material_capture_holds_slot_locked(): reason = "native_capture_in_progress"
+	if reason.is_empty():
+		_salva_hybrid_sequence += 1
+		_salva_hybrid_command = {"ticket": _salva_hybrid_sequence, "world_generation": _world_generation,
+			"owner_revision": _lab_request_revision, "payload": payload.duplicate(true)}
+		_salva_hybrid_result = {}
+	var ticket := _salva_hybrid_sequence
+	_mutex.unlock()
+	return {"accepted": true, "ticket": ticket} if reason.is_empty() else {"accepted": false, "reason": reason}
+
+func salva_hybrid_poll(ticket: int) -> Dictionary:
+	_mutex.lock()
+	var result := {"completed": false, "ticket": ticket}
+	if ticket != _salva_hybrid_sequence or ticket <= 0:
+		result = {"completed": true, "accepted": false, "reason": "stale_hybrid_ticket", "ticket": ticket}
+	elif not _salva_hybrid_result.is_empty(): result = _salva_hybrid_result.duplicate(true)
+	_mutex.unlock()
+	return result
+
+func salva_hybrid_status() -> Dictionary:
+	_mutex.lock()
+	var result := _salva_hybrid_status.duplicate(true)
+	result["request_pending"] = not _salva_hybrid_command.is_empty()
+	_mutex.unlock()
+	return result
+
+func _salva_hybrid_cancel_stopped_locked() -> void:
+	# Only after joining the owner: an executed prefix has already published its
+	# actual receipt. A command still in this slot was never consumed.
+	if _salva_hybrid_command.is_empty(): return
+	_salva_hybrid_result = {"completed": true, "accepted": false,
+		"ticket": int(_salva_hybrid_command.ticket),
+		"world_generation": int(_salva_hybrid_command.world_generation),
+		"receipt": {"ok": false, "code": "native_owner_stopped_before_command"}, "operation_usec": 0}
+	_salva_hybrid_command = {}
+
+func _consume_salva_hybrid() -> void:
+	_mutex.lock()
+	if _salva_hybrid_command.is_empty():
+		_mutex.unlock()
+		return
+	var command := _salva_hybrid_command.duplicate(true)
+	var refusal := ""
+	if not _running or _simulation_failed: refusal = "native_owner_unavailable"
+	elif int(command.world_generation) != _world_generation or int(command.owner_revision) != _lab_request_revision:
+		refusal = "stale_native_owner_command"
+	elif _world_change_inflight or _reset_requested or not _lab_request.is_empty() or _persistent_lease:
+		refusal = "native_transition_in_progress"
+	_mutex.unlock()
+	var receipt := {"ok": false, "code": refusal}
+	var status := {}
+	var started := Time.get_ticks_usec()
+	if refusal.is_empty():
+		if not _world.has_method("hybrid_water_exchange") or not _world.has_method("hybrid_water_status"):
+			receipt.code = "source_matched_native_hybrid_extension_required"
+		else:
+			status = _world.hybrid_water_status()
+			var request: Dictionary = command.payload.duplicate(true)
+			if str(request.op) == "status":
+				receipt = status.duplicate(true)
+				receipt.merge({"ok": true, "code": "status"})
+			elif int(request.get("native_instance_id", -1)) != int(status.native_instance_id) or int(request.get("generation", -1)) != int(status.generation):
+				receipt = status.duplicate(true)
+				receipt.merge({"ok": false, "code": "stale_native_identity"})
+			else:
+				# The queued semantic operation is bound to the actual completed
+				# tick at execution. Instance/generation and transaction sequence
+				# stay caller-fenced; source/capacity is validated afresh by native.
+				request.tick = int(status.tick)
+				receipt = _world.hybrid_water_exchange(request)
+			status = _world.hybrid_water_status()
+	status["world_generation"] = int(command.world_generation)
+	status["operation_usec"] = Time.get_ticks_usec() - started
+	_mutex.lock()
+	# Never replace an executed receipt with a later cancellation or UI intent.
+	_salva_hybrid_status = status.duplicate(true)
+	_salva_hybrid_result = {"completed": true, "accepted": bool(receipt.get("ok", false)),
+		"ticket": int(command.ticket), "world_generation": int(command.world_generation),
+		"receipt": receipt.duplicate(true), "operation_usec": int(status.operation_usec)}
+	_salva_hybrid_command = {}
+	_mutex.unlock()
 
 func _init(gameplay_water: bool = false) -> void:
 	# Bounded identity generations must cover the same hard range as admission.
@@ -1512,12 +1613,16 @@ func stop_worker() -> void:
 	_resident_prefetch_cancelled = true
 	_mutex.unlock()
 	if not _thread.is_started():
+		_mutex.lock()
+		_salva_hybrid_cancel_stopped_locked()
+		_mutex.unlock()
 		_persistent_retire_candidate()
 		_retire_prepared_physical_liquid()
 		_persistent_finish_stopped_prefetch()
 		return
 	_thread.wait_to_finish()
 	_mutex.lock()
+	_salva_hybrid_cancel_stopped_locked()
 	_published_physics_snapshot = null
 	_mutex.unlock()
 
@@ -1734,6 +1839,7 @@ func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 			or not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty()
 			or not _workbench_source_commands.is_empty() or not _workbench_equipment_commands.is_empty()
 			or not _water_spray_requests.is_empty() or not _paint_pending.is_empty() or not _art_pending.is_empty()
+			or not _salva_hybrid_command.is_empty()
 			or (not _material_capture_request.is_empty() and _material_capture_result.is_empty())
 			or _render_full_refresh_requested or not _engine_lab_sample_wake
 			or _engine_lab_pixel_interval_usec != pixel_interval_usec
@@ -2683,6 +2789,8 @@ func _persistent_stop_locked() -> void:
 
 func _persistent_capture_refusal() -> String:
 	if _simulation_failed or _world.has_failed(): return "Native World is quarantined."
+	if _world.has_method("hybrid_water_status") and bool(_world.hybrid_water_status().get("save_refused", false)):
+		return "Return particle Water and hybrid transfer escrow before saving or leaving this native area."
 	var host_refusal: String = _scenario_host.persistent_continuation_refusal()
 	if not host_refusal.is_empty(): return host_refusal
 	if _actor_session.active() or _sampled_character_enabled or not _rigid_body_states.is_empty() \
@@ -2960,6 +3068,8 @@ func _persistent_publish_refusal(reason: String) -> void:
 # after the capture boundary is not part of this authored material baseline.
 func _material_capture_error_locked(request: Dictionary) -> String:
 	if not _running: return "Native owner stopped during material capture."
+	if bool(_salva_hybrid_status.get("save_refused", false)) or not _salva_hybrid_command.is_empty():
+		return "Hybrid liquid or a transfer owns quantity outside native cells; return it before capturing materials."
 	if _simulation_failed: return "Native owner failed during material capture."
 	if Time.get_ticks_usec() > int(request.deadline): return "Material capture timed out; previous authoring history is retained."
 	if int(request.generation) != _world_generation or int(request.owner_revision) != _lab_request_revision \
@@ -2974,6 +3084,8 @@ func material_capture_request(expected_generation: int, capacity_bytes: int = MA
 	_mutex.lock()
 	var reason := ""
 	if _persistent_lease: reason = "The area continuation owner is frozen."
+	elif bool(_salva_hybrid_status.get("save_refused", false)) or not _salva_hybrid_command.is_empty():
+		reason = "Return hybrid particle liquid and transfer escrow before capturing native materials."
 	elif not _running or _workbench_extent == Vector2i.ZERO: reason = "The native Workbench is not ready."
 	elif _simulation_failed: reason = "The native owner failed."
 	elif expected_generation != _world_generation: reason = "Stale session/World generation; retry with the current canvas."
@@ -3623,6 +3735,7 @@ func _worker_loop() -> void:
 	var lockstep_hold_start_usec: int = -1
 	var lockstep_hold_timed_out: bool = false
 	while true:
+		_consume_salva_hybrid()
 		_consume_persistent_prefetch()
 		var persistent_command := _consume_persistent_request()
 		_mutex.lock()

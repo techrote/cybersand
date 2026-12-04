@@ -115,6 +115,7 @@ var strata: Node
 var _launch_admission_emitted := false
 # IN-TOOLS #361 valve / drain / nozzle controls (separate owner script).
 var equipment := preload("res://scripts/workbench_liquid_equipment_panel.gd").new()
+var salva: RefCounted
 
 func open_reciprocal() -> void:
 	_cancel()
@@ -227,7 +228,9 @@ func _label(row: Control, caption: String) -> void:
 
 func _picker(row: Control, picker: OptionButton, names: Array, action: Callable = Callable()) -> void:
 	picker.focus_mode = Control.FOCUS_NONE
-	if picker in [_model,_roster,_instances]:
+	if picker in [_model,_roster,_instances,_material]:
+		# The native material catalogue is taller than the desktop. Keep its
+		# popup below the toolbar rather than over the opening mouse release.
 		picker.fit_to_longest_item = false
 		picker.clip_text = true
 		picker.custom_minimum_size.x = 190
@@ -397,7 +400,9 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	add_child(_flatten_confirmation)
 	_material.clear()
 	for material_id: int in host.simulation_worker.paint_materials():
-		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
+		var caption: String = host.material_name(material_id).capitalize()
+		if material_id == Setup.WALL: caption = "Hard wall / "+caption
+		_material.add_item("%s · %d" % [caption,material_id],material_id)
 	_brush.min_value = 0
 	_brush.tooltip_text = "Radius in cells. Zero paints one cell; [ and ] adjust width."
 	_liquids = host.playable_session_panel.policy_editor
@@ -405,6 +410,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_liquids.use_one_shot_normalization()
 	_liquids.water_family_selected.connect(water_spray.stage_advanced_water_family)
 	_button(_row(water_lab.pages["advanced"]),"Apply liquid selection",apply_liquids)
+	salva = preload("res://scripts/workbench_salva_controls.gd").new()
+	salva.mount(self,water_lab.pages)
 	_detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_details.add_child(_detail_label)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1219,6 +1226,7 @@ func load_material_audition_demo(scene_id: String) -> Dictionary:
 	return {"ok":true,"status":"pending","scene_id":scene_id}
 
 func installed(candidate: Dictionary) -> void:
+	if salva != null: salva.installed(candidate)
 	if host._owner_gameplay != null:
 		host._owner_gameplay.spawn_phase("owner_installed",0,
 			{"actor_count":candidate.actors.size(),"selected_actor":candidate.selected,
@@ -1673,6 +1681,9 @@ func apply_liquids() -> bool:
 func _save_block_reason() -> String:
 	if host == null or host.simulation_worker == null or applied.is_empty():
 		return "No acknowledged authored start is available to save."
+	if salva != null:
+		var particle_reason: String = salva.save_block_reason()
+		if not particle_reason.is_empty(): return particle_reason
 	if not host.pending_microscenario_apply.is_empty() or step_pending or is_flatten_pending():
 		return "Wait for the current owner transaction before saving."
 	# Admission is not completion. Ordinary brush commands and both editors
@@ -1868,6 +1879,8 @@ func paint(pos: Vector2i, material: int) -> bool:
 		if deferred != 0: return deferred > 0
 	if busy() or applied.is_empty(): return false
 	if material not in Setup.MATERIALS or not Rect2i(Vector2i.ZERO,Setup.extent_of(applied)).has_point(pos): return false
+	if salva != null and salva.handles_material(material):
+		return salva.author_disc(pos,material,int(applied.brush))
 	var stamp := [pos.x,pos.y,int(applied.brush),material]
 	var new_stamp: bool = applied.edits.is_empty() or applied.edits.back() != stamp
 	var has_baseline := not _generated_active.is_empty() or not _material_baseline.is_empty()
@@ -2108,6 +2121,7 @@ func update_camera(presentation: Dictionary = {}) -> void:
 
 func _process(_delta: float) -> void:
 	if host == null: return
+	if salva != null: salva.refresh()
 	if actor_interaction != null: actor_interaction.poll()
 	if _ambient_overlay_id > 0 and is_instance_valid(_ambient_overlay):
 		var control: Dictionary = host.physical_actor_session.workbench_control(_ambient_overlay_id) if host.physical_actor_session != null else {}

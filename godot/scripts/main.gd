@@ -9,6 +9,8 @@ const PhysicalTrial = preload("res://scripts/physical_actor_trial.gd")
 const PhysicalCatalog = preload("res://scripts/physical_actor_catalog.gd")
 const PhysicalSession = preload("res://scripts/physical_actor_session.gd")
 const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
+const WorkbenchSalvaSession = preload("res://scripts/workbench_salva_session.gd")
+const WorkbenchSalvaHost = preload("res://scripts/workbench_salva_host.gd")
 const WorkbenchPresentationCoherence = preload("res://scripts/workbench_presentation_coherence.gd")
 const WorkbenchWaterComposition = preload("res://scripts/workbench_water_composition.gd")
 const WorkbenchMaterialTimeline = preload("res://scripts/workbench_material_timeline.gd")
@@ -96,6 +98,36 @@ var _workbench_same_frame = WorkbenchSameFrameContinuation.new()
 var _workbench_same_frame_requested: bool = OS.get_environment("CYBERSAND_DIAG_SAME_FRAME_CONTINUATION") == "1"
 var _workbench_same_frame_enabled: bool = _workbench_same_frame_requested and not _workbench_native_rendezvous_enabled
 var shared_workbench: Control
+var workbench_salva = WorkbenchSalvaSession.new()
+var _workbench_salva_host = WorkbenchSalvaHost.new()
+
+func salva_set_enabled(enabled: bool) -> Dictionary:
+	return _workbench_salva_host.set_enabled(enabled)
+
+func salva_wants_world_radius() -> float:
+	return _workbench_salva_host.requested_radius()
+
+func salva_diagnostics() -> Dictionary:
+	return _workbench_salva_host.diagnostics()
+
+func salva_hybrid_enable() -> Dictionary:
+	return _workbench_salva_host.hybrid_enable()
+
+func salva_hybrid_convert(source: Rect2i, points: PackedVector2Array, velocity: Vector2 = Vector2.ZERO) -> Dictionary:
+	return _workbench_salva_host.hybrid_convert(source, points, velocity)
+
+func salva_hybrid_return(destination: Rect2i, region: Rect2, maximum_count: int = 1) -> Dictionary:
+	return _workbench_salva_host.hybrid_return(destination, region, maximum_count)
+
+func salva_hybrid_retry_deposit(destination: Rect2i) -> Dictionary:
+	return _workbench_salva_host.hybrid_retry_deposit(destination)
+
+func salva_hybrid_state() -> Dictionary:
+	return _workbench_salva_host.hybrid_state()
+
+func salva_hybrid_snapshot() -> Dictionary:
+	return _workbench_salva_host.hybrid_snapshot()
+
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
 var workbench_pose_trace = WorkbenchPoseTrace.new()
 var _owner_gameplay: OwnerGameplay
@@ -895,6 +927,10 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {}) -> bool:
 	if shared_workbench == null: return false
+	var salva_refusal: String = _workbench_salva_host.replacement_allowed(preserve_cells)
+	if not salva_refusal.is_empty():
+		microscenario_error = salva_refusal
+		return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
 		if not refused.is_empty():
@@ -1021,6 +1057,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	pending_microscenario_apply.workbench = candidate.duplicate(true)
 	pending_microscenario_apply.workbench_resume = resume_play
 	pending_microscenario_apply.workbench_adopt_authored_law = adopt_authored_law
+	pending_microscenario_apply.salva_preserve = preserve_cells
 	return true
 
 # Optional GEN-006 host hooks. They keep construction-source identity separate
@@ -1271,6 +1308,7 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 	return true
 
 func _microscenario_installed(definition: Dictionary) -> void:
+	_workbench_salva_host.before_world_install(bool(pending_microscenario_apply.get("salva_preserve", false)))
 	_liquid_tower_active = false
 	_liquid_water_active = false
 	microscenario_error = ""
@@ -1749,6 +1787,8 @@ func _reconcile_water_exit(context: Dictionary) -> void:
 		pending_water_exit.clear()
 
 func water_runtime_identity() -> Dictionary:
+	var candidate: Dictionary = preload("res://scripts/workbench_candidate_identity.gd").read()
+	if not candidate.is_empty(): return candidate
 	var path: String=(
 		"res://addons/cybersand_native/runtime-provenance.web.json"
 		if OS.has_feature("web")
@@ -2168,6 +2208,7 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	_workbench_salva_host.configure(self)
 	_launcher_ready_progress("main_ready_begin",true)
 	if not _launcher_ready_receipt.is_empty():
 		RenderingServer.frame_pre_draw.connect(func() -> void: _launcher_ready_progress("first_render_submission",true),CONNECT_ONE_SHOT)
@@ -2386,6 +2427,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	_workbench_salva_host.close()
 	if _owner_gameplay != null:
 		RenderingServer.frame_post_draw.disconnect(_owner_gameplay.draw)
 		_owner_gameplay.close()
@@ -2445,6 +2487,7 @@ func _process(delta: float) -> void:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	consume_worker_snapshot()
+	_workbench_salva_host.pump()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
@@ -2567,12 +2610,29 @@ func _write_launcher_ready_receipt() -> void:
 		or _actor_reset_receipt != 0 or not _physical_terrain_ready):
 		_launcher_ready_frames = 0
 		return
+	var salva_state: Dictionary = workbench_salva.telemetry()
+	var salva_selected: bool = _workbench_salva_host.selected
+	if salva_selected and (not salva_state.enabled or not salva_state.same_workbench_space \
+		or not salva_state.mutation_ready or not str(salva_state.fault).is_empty()):
+		_launcher_ready_frames = 0
+		return
 	_launcher_ready_frames += 1
 	if _launcher_ready_frames < 2: return
+	var native_library := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
+	var mechanical_library := "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if OS.get_name() == "Windows" else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
 	var receipt := {"ok":true,"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
+		"executable_sha256":FileAccess.get_sha256(OS.get_executable_path()),
+		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_library),
+		"mechanical_sha256":FileAccess.get_sha256("res://addons/godot-rapier2d/bin/"+mechanical_library),
+		"physics_engine":ProjectSettings.get_setting("physics/2d/physics_engine",""),
 		"scene_path":scene_file_path,
 		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
+		"salva_requested":OS.get_cmdline_user_args().has("--salva-flow"),
+		"salva_selected":salva_selected,"salva_enabled":bool(salva_state.enabled),
+		"salva_same_workbench_space":bool(salva_state.same_workbench_space),
+		"salva_mutation_ready":bool(salva_state.mutation_ready),
+		"salva_radius":float(salva_state.radius),"particle_count":int(salva_state.count),
 		"workbench_installed":true,"world_generation":last_uploaded_world_generation,
 		"uploaded_revision":last_uploaded_revision,"snapshot_serial":latest_snapshot.serial,
 		"native_tick":latest_snapshot.tick_index,"pending_hard_chunks":0,
@@ -2752,6 +2812,7 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 		and _actor_reset_receipt == 0
 		and pending_microscenario_apply.is_empty()
 		and (physical_actor_session == null or _physical_terrain_ready)
+		and _workbench_salva_host.allow_mechanical_step()
 	):
 		if lockstep_coupling_enabled and shared_workbench == null:
 			# Peek (not consume) the newest completion; rendering still takes it in _process.
@@ -2780,6 +2841,11 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				_cadence_physics_hold("owned_turn_preflight", physics_snapshot)
 				return
 		var manual_step_before: int = rapier_bridge.manual_step_count()
+		if _workbench_salva_host.selected:
+			var fluid_admission: Dictionary = _workbench_salva_host.before_step(physics_snapshot, single_step)
+			if not fluid_admission.get("accepted", false):
+				_cadence_physics_hold(str(fluid_admission.get("reason", "salva_pending")), physics_snapshot)
+				return
 		var cadence_step_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active else 0
 		if _pubpres_trace_enabled and shared_workbench != null and physical_actor_session != null:
 			_pubpres_packet_observed("transaction_entry", Time.get_ticks_usec(), physics_snapshot,
@@ -2813,6 +2879,8 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				microscenario_error = "Owned physics turn did not complete; replace the World to recover"
 				if physical_actor_session != null: physical_actor_session.set_suspended(true)
 				return
+		if _workbench_salva_host.selected:
+			_workbench_salva_host.after_step(physics_snapshot, single_step)
 		if physical_actor_session != null:
 			var before_completed_tick: int = physical_actor_session.tick
 			physical_actor_session.complete_step()
@@ -3113,6 +3181,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
 		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
 			match event.keycode:
+				KEY_F3: toggle_debug_statistics(event.shift_pressed)
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
 				KEY_R: shared_workbench.reset_selected()
 				KEY_PERIOD: shared_workbench.step_once()
@@ -3288,18 +3357,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_G:
 			set_glow_enabled(not glow_enabled)
 		KEY_F3:
-			if key_event.shift_pressed:
-				debug_stats_visible = not debug_stats_visible
-			else:
-				debug_stats_expanded = not debug_stats_expanded
-			$Layout/Help.visible = (
-				debug_stats_visible
-				and debug_stats_expanded
-				and not microscenario_hud_hidden
-			)
-			status_label.visible = debug_stats_visible and not microscenario_hud_hidden
-			if debug_stats_visible:
-				update_status()
+			toggle_debug_statistics(key_event.shift_pressed)
+
+
+func toggle_debug_statistics(visibility_only: bool = false) -> void:
+	if visibility_only: debug_stats_visible = not debug_stats_visible
+	else: debug_stats_expanded = not debug_stats_expanded
+	# Workbench already supplies its own compact authoring status and controls.
+	# F3 reveals the existing detailed counters without restoring legacy tools.
+	$Layout/Help.visible = shared_workbench==null and debug_stats_visible and debug_stats_expanded and not microscenario_hud_hidden
+	status_label.visible = debug_stats_visible and not microscenario_hud_hidden \
+		and (shared_workbench==null or debug_stats_expanded)
+	if debug_stats_visible: update_status()
 
 
 func select_paint_slot(slot: int) -> void:
@@ -8443,7 +8512,9 @@ func recording_status_for_hud() -> Dictionary:
 
 
 func update_status() -> void:
-	if shared_workbench != null: return
+	if shared_workbench != null and not debug_stats_expanded:
+		status_label.hide()
+		return
 	var sampling_requested: bool = debug_stats_visible and debug_stats_expanded \
 		and not microscenario_hud_hidden and _playable_course_controls_active()
 	if sampling_requested != _participation_sampling_requested:
@@ -8544,6 +8615,9 @@ func update_status() -> void:
 		recording_text,
 		run_text,
 	]
+	if shared_workbench != null:
+		status_label.text = status_label.text.get_slice("\n",0) \
+			+ "\nWorkbench · " + run_text + " · F3 details · Shift+F3 statistics"
 
 	if debug_stats_expanded:
 		var request_text: String = "Auto" if latest_snapshot.native_worker_request <= 0 else str(latest_snapshot.native_worker_request)
@@ -8608,6 +8682,9 @@ func update_status() -> void:
 		status_label.text += "\nWORK %s · owner publications %d consumed / %d coalesced / %d refused · render payloads %d refused" % [
 			participation_text, worker_publication_counter.consumed, worker_publication_counter.coalesced,
 			worker_publication_counter.rejected, rejected_render_snapshot_count]
+		if shared_workbench != null:
+			var liquid_diagnostics: String = shared_workbench.salva.diagnostic_line()
+			if not liquid_diagnostics.is_empty(): status_label.text += "\n"+liquid_diagnostics
 
 	if latest_snapshot.tick_failure_count > 0:
 		status_label.text += " // STOPPED — R reset. Fault %d: %s" % [

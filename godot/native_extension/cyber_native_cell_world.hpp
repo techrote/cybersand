@@ -5,6 +5,7 @@
 #include "cybersand/world.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
+#include "cybersand/hybrid_water_exchange.hpp"
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -169,6 +170,14 @@ public:
     bool water_experiment_erase_rect(Vector2i origin, Vector2i size);
     [[nodiscard]] Dictionary water_experiment_observation(
         Vector2i origin, Vector2i size) const;
+    // Opt-in experimental Water exchange. Exclusive native owner, completed
+    // tick frontier only. Copy-only request/receipts; no Cell or save ABI change.
+    [[nodiscard]] Dictionary hybrid_water_exchange(const Dictionary& request);
+    [[nodiscard]] Dictionary hybrid_water_status() const;
+    [[nodiscard]] bool hybrid_water_capture_refused() const noexcept {
+        return hybrid_water_ && (hybrid_water_->owned_quantity() != 0 ||
+            hybrid_water_->phase() == cybersand::HybridWaterExchange::Phase::Held);
+    }
     [[nodiscard]] Dictionary inspect_material_census(std::int64_t maximum_cells) const;
     // LCB-001 pressure_flow_v1 (#200) inspection. Serialized owner-only reads of
     // immutable values; nothing exposes live World storage.
@@ -369,6 +378,10 @@ private:
     // observational binding discovers an invalid World. Keep the first cause.
     mutable std::uint64_t tick_failure_count_ = 0;
     std::uint64_t liquid_policy_session_generation_ = 0;
+    std::unique_ptr<cybersand::HybridWaterExchange> hybrid_water_;
+    std::uint64_t hybrid_water_generation_ = 0, hybrid_water_sequence_ = 0;
+    std::uint64_t hybrid_water_particle_units_ = 0, hybrid_water_particle_count_ = 0;
+    std::uint64_t hybrid_water_step_ = 0, hybrid_water_return_step_ = 0;
     Vector2i extent_{kWorldWidth, kWorldHeight};
     // Configured authored actors can own multiple real parts, including released
     // equipment. Each physical body retains its own response and mask budget.

@@ -1,0 +1,91 @@
+{
+  "schema": "cybersand.workbench.hybrid-retained-evidence.v1",
+  "application_source_commit": "774092d456274193e6e56f7ede244dce0e600b2b",
+  "application_scope": "Actual ordinary Workbench; API-level application commands; no private diagnostic World",
+  "compiler_scope": "Local diagnostic GCC 14.2 extension; independent pinned Linux and Windows release qualification remains required",
+  "mechanical_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "cases": [
+    {
+      "name": "pass-live-selected-four-164",
+      "pass": true,
+      "checks": 164,
+      "failures": [],
+      "application_source_commit": "774092d456274193e6e56f7ede244dce0e600b2b",
+      "mechanical_segments": 4,
+      "rayon_num_threads_env": "1",
+      "native_worker_request": 0,
+      "receipt_sha256": "2c677ca79f32b3ece1f9b2d1596427e61029eb1c2efb2b8e73ac0b621c6db239",
+      "native_sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755",
+      "receipt_file": "pass-live-selected-four-164.json",
+      "log_file": "pass-live-selected-four-164.log",
+      "natural_exit_code": 0
+    },
+    {
+      "name": "pass-live-selected-four-160",
+      "pass": true,
+      "checks": 160,
+      "failures": [],
+      "application_source_commit": "323842d69f6ad5529254eddba9a40ce26356776a",
+      "mechanical_segments": 4,
+      "rayon_num_threads_env": "1",
+      "native_worker_request": 0,
+      "receipt_sha256": "1307c0584b59bba6f4dcff14e016146f1e28ae204b5e62b51f45362c8b86d245",
+      "native_sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755",
+      "receipt_file": "pass-live-selected-four-160.json",
+      "log_file": "pass-live-selected-four-160.log",
+      "natural_exit_code": 0
+    },
+    {
+      "name": "pass-live-160",
+      "pass": true,
+      "checks": 160,
+      "failures": [],
+      "receipt_sha256": "de102a8a11ecaf1479f9ed135f7c6c9cc5a2e36fba570ae91e5f77428776622a",
+      "native_sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755",
+      "receipt_file": "pass-live-160.json",
+      "log_file": "pass-live-160.log",
+      "application_source_commit": "082defb51992f61df0eadabedce3c94fd7582743",
+      "mechanical_segments": 8
+    },
+    {
+      "name": "adverse-object-identity",
+      "pass": false,
+      "checks": 9,
+      "failures": [
+        "mass8 FreeMass binding succeeds: { \"schema\": \"cybersand.hybrid-water.v1\", \"native_instance_id\": -9223371945033071025, \"generation\": 4, \"tick\": 0, \"bound\": false, \"sequence\": 0, \"particle_units\": 0, \"particle_count\": 0, \"backend_step\": 0, \"stale_generation\": false, \"phase\": \"unbound\", \"token\": 0, \"escrow_quantity\": 0, \"particle_quantity\": 0, \"pending_retirement_quantity\": 0, \"native_debited\": 0, \"native_credited\": 0, \"balanced\": true, \"save_refused\": false, \"scope\": \"mass8 FreeMass Water; homogeneous particle authority; exact quantity and nominal volume; no momentum/thermal/persistence claim\", \"ok\": false, \"code\": \"stale_native_identity\", \"moved_quantity\": 0 }"
+      ],
+      "receipt_sha256": "6215b9a458a21354897a2124d2dfd056e8fe1f3a71065985e7f8e37389b49495",
+      "native_sha256": "10e9db18e0ba9f9b4886a6dc58a6b21a99377b43c2d3c47dc504e4060b161bdc",
+      "receipt_file": "adverse-object-identity.json",
+      "log_file": "adverse-object-identity.log"
+    },
+    {
+      "name": "adverse-unselected-native-policy",
+      "pass": false,
+      "checks": 9,
+      "failures": [
+        "mass8 FreeMass binding succeeds: { \"schema\": \"cybersand.hybrid-water.v1\", \"native_instance_id\": -9223371945033071025, \"generation\": 4, \"tick\": 0, \"bound\": false, \"sequence\": 0, \"particle_units\": 0, \"particle_count\": 0, \"backend_step\": 0, \"stale_generation\": false, \"phase\": \"unbound\", \"token\": 0, \"escrow_quantity\": 0, \"particle_quantity\": 0, \"pending_retirement_quantity\": 0, \"native_debited\": 0, \"native_credited\": 0, \"balanced\": true, \"save_refused\": false, \"scope\": \"mass8 FreeMass Water; homogeneous particle authority; exact quantity and nominal volume; no momentum/thermal/persistence claim\", \"ok\": false, \"code\": \"native_policy_unsupported\", \"moved_quantity\": 0 }"
+      ],
+      "receipt_sha256": "e5d31c1e45d3848d7e2e25b4094763259419cfa37385cb224538f73de9bed166",
+      "native_sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755",
+      "receipt_file": "adverse-unselected-native-policy.json",
+      "log_file": "adverse-unselected-native-policy.log"
+    },
+    {
+      "name": "adverse-refund-total-oracle",
+      "pass": false,
+      "checks": 160,
+      "failures": [
+        "occupied capacity never deletes particles or credits native Water",
+        "no premature native credit at deletion request",
+        "completed deletion plus unavailable destination remains exact recoverable escrow",
+        "retained escrow deposited once without duplicate credit"
+      ],
+      "receipt_sha256": "7c23034941f97869322d12d02b0d8d3b693aba2cb58abe5fb7da9e634b6eb5d9",
+      "native_sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755",
+      "receipt_file": "adverse-refund-total-oracle.json",
+      "log_file": "adverse-refund-total-oracle.log"
+    }
+  ]
+}

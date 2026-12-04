@@ -1,0 +1,10 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ERROR: WORKBENCH_SALVA_SESSION: all128 retained throughout600 full intervals
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/test_workbench_salva_session.gd:25)
+       [1] run (/tmp/salva-peers-matched-single.gd:19)
+SALVA_MATCHED_SINGLE {"bounds":"[P: (-4357.322, -782.3638), S: (7563.633, 31264.36)]","failures":["all128 retained throughout600 full intervals"],"final":{"accepted":true,"admission_usec":1071,"advanced_seconds":10.0000000000001,"authority":"external","boundary_force_coefficient":0.00001,"count":128,"created":128,"density":1000.0,"enabled":true,"external_created":128,"external_removed":0,"fault":"","fluid_allocated":true,"generation":2,"handoff_particles":0,"last_retirement":{},"mechanical_step":600,"mutation_ready":true,"native_world_extent":"(512, 512)","observation_usec":18,"owner_generation":1,"particle_limit":2048,"particle_segment_requirement":4,"particle_volume":51.2,"pending_retire":0,"pending_terrain_chunks":0,"population_revision":601,"radius":4.0,"reason":"observation","refused":0,"removed":0,"same_workbench_space":true,"solver_segment_count":2400,"solver_segments":4,"steps":600,"terrain_revision":1,"xsph_viscosity":0.1},"first_escape":{"interval":66,"point":"(54.33466, 12.30787)"}}

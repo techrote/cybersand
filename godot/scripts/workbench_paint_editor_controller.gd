@@ -15,6 +15,7 @@ const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","P
 const MAX_CELLS := 262144
 const MAX_HISTORY := 32
 const HISTORY_CELLS := 1048576
+const WATER_ID := 3
 var bench: Control
 var host: Control
 var selection := Rect2i()
@@ -550,6 +551,9 @@ func copy_selection() -> bool:
 	return _queue_capture("copy",selection)
 
 func fill_at(point: Vector2i) -> bool:
+	if bench.salva != null and bench.salva.handles_material(material_id,material_id):
+		_say("Particle Water has no native connected-cell Fill. Use Rectangle or Brush in Salva Flow.")
+		return false
 	var region := selection
 	if not region.has_area() or not region.has_point(point):
 		var size := Vector2i(256,256).min(extent())
@@ -607,6 +611,26 @@ func _finish_deferred(job: Dictionary, receipt: Dictionary) -> void:
 
 func _begin_plan(job: Dictionary, label: String) -> bool:
 	if not _ready_to_author(): return false
+	if bench.salva != null and bench.salva.is_selected():
+		if bench.salva.handles_material(int(job.get("material",-1)),material_id):
+			var authored: bool = bench.salva.author_job(job)
+			_say(str(bench.message))
+			_finish_deferred(job,{"status":"completed" if authored else "refused","reason":bench.message,
+				"particle_authoring":true,"applied":0})
+			return authored
+		var water_in_native_command := false
+		if str(job.get("tool","")) == "Paste":
+			water_in_native_command = WATER_ID in job.get("clipboard",{}).get("materials",PackedInt32Array())
+		elif str(job.get("tool","")) == "Cells":
+			var cells: PackedInt32Array = job.get("cells",PackedInt32Array())
+			for index: int in range(2,cells.size(),3):
+				if cells[index] == WATER_ID:
+					water_in_native_command = true
+					break
+		if water_in_native_command:
+			_say("Native clipboard or multi-material Water placement is unsupported while Salva Flow owns Water authoring. Select native Water authoring first.")
+			_finish_deferred(job,{"status":"refused","reason":_message,"applied":0})
+			return false
 	finish_agent_history()
 	job.setup = bench.applied.duplicate(true)
 	job.generated = bench._generated_active.duplicate(true)

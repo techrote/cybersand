@@ -1,0 +1,22 @@
+{
+  "schema": "cybersand.rapier-production.native-candidate.v1",
+  "platform": "windows",
+  "source_commit": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+  "source_tree": "9f714c773dc090967d5d65b8f8727f52bce55834",
+  "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9",
+  "size": 7509504,
+  "toolchain": {
+    "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n",
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "godot_cpp_library_sha256": "cf4d7f1796e40f5cd7910ce0841fbb26ddcbe7f1f705b90c1636b2d73bb3916d",
+    "platform": "windows",
+    "scons": "4.10.1",
+    "toolchain_drift": false,
+    "windows_toolchain_archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
+  },
+  "accepted_runtime_publication": false,
+  "artifact_id": 15803734233,
+  "run_id": 47255345808,
+  "artifact_archive_sha256": "8bb3cd2462527034216c5e6eaa423ef8b656f8173224efe6bde3829e059ac7cc",
+  "qualification_scope": "Pinned source-built native Windows candidate; application and portable archive qualification are separate."
+}

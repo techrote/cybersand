@@ -1,0 +1,85 @@
+{
+  "schema": "cybersand.salva.documentation-review.v1",
+  "date": "2026-12-04",
+  "scope": "Post-campaign docs-only A checkpoint; immutable application/archive remains ac49070bac4c02c45a7fec1de75b2a88e0338f51. No application, runtime, workflow, launcher or packaging script is changed.",
+  "qualified_application_source": "ac49070bac4c02c45a7fec1de75b2a88e0338f51",
+  "portable_archive_sha256": "1222529db2703cba7e5979c926aa7f383c8bd68439729a84fde0ff63a66a2bb6",
+  "file_sha256": {
+    "docs/qualification/salva-workbench/capability-register.md": "2221b961ee928acef2e25e6b17f29b96528d4804aa7bada9abad7ff2b11befda",
+    "docs/qualification/salva-workbench/graphical-review.json": "456a7aae30832a2393274037979bd19675a72eaa394b47e894646b7ed1ddb08b",
+    "docs/operations/workbench-salva-evaluation.md": "aa7d9616e6585fb7de292d7c40165824eb0ff0109e879858a18bd4a264410a14",
+    "docs/reference/retrieval-corpus.json": "4ac41d47f84cf75674d5d93086a3f5bd8995de71f6a8e0692eaa502c2760da88",
+    "docs/reference/retrieval-index.md": "58dab9ff81bade353c4c3321d7791b1d4482a7c1a4585409c5d74a9065df71dd",
+    "docs/reference/retrieval-questions-salva-workbench.json": "6e336cc6c645e96e33df92c08d7079e9690f059ad2bcb09790b4ca8052fad4cf"
+  },
+  "structural_comparison": {
+    "schema": "cybersand.salva.docs-comparison.v1",
+    "scope": "Docs-only composed integration comparison, with current root corpus plus candidate register, using the same sparse filesystem for both passes; not a full historical docs gate.",
+    "before_errors": 1524,
+    "after_errors": 1524,
+    "added_errors": [],
+    "removed_errors": [],
+    "before_documents": 209,
+    "after_documents": 210,
+    "baseline_error_examples": [
+      "systems/gentek-negotiated-recovery.md: missing related-documents target ../audits/2026-11-21-swarm006-baseline-custody.md",
+      "operations/art-workbench-final-evaluation.md: missing related-documents target ../audits/2026-11-24-art-workbench-final/README.md",
+      "operations/gen008-flatten-qualification.md: missing related-documents target ../audits/2026-11-13-gen008-flatten-qualification.md",
+      "architecture/rigid-body-and-cellular-coupling.md: missing related-documents target ../audits/2026-09-24-rem002-issue11-integration-forensics.md",
+      "architecture/rigid-body-and-cellular-coupling.md: missing related-documents target ../audits/2026-09-25-pchar001-player-representation-experiment.md",
+      "architecture/liquid-solver-family-policy.md: missing related-documents target ../audits/2026-10-23-lcb000-gates-cde-design-evidence.md",
+      "architecture/liquid-state-transition-matrix.md: missing related-documents target ../audits/2026-10-23-lcb-physics-mechanism-report.md",
+      "architecture/lcb-pressure-inertial-handoff.md: missing related-documents target ../audits/2026-10-23-lcb-physics-mechanism-report.md"
+    ]
+  },
+  "full_gates": {
+    "check_docs": "Executed; full gate remains failed on sparse historical links and existing baseline issues. The composed candidate adds zero structural errors.",
+    "check_repository": "Executed; existing sparse documentation and local diagnostic-runtime state prevents full current-source gate. No runtime changes are staged in this docs checkpoint.",
+    "check_m11_consistency": "Executed; blocked by sparse docs/audits/m11-retention.json, zero historical records checked. No historical hashes or records changed.",
+    "git_diff_check": "PASS, including the staged docs-only diff."
+  },
+  "frozen_retrieval": {
+    "fixture": "docs/reference/retrieval-questions.json",
+    "before": {
+      "questions": 33,
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7247,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    "after": {
+      "questions": 33,
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7247,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    "unchanged_fixture_sha256": "9e9bcda73e112e76506affc01e85b28af8b0e0adf92445fb7c1b70e8123884c4"
+  },
+  "additive_retrieval": {
+    "fixture": "docs/reference/retrieval-questions-salva-workbench.json",
+    "summary": {
+      "questions": 6,
+      "canonical_hit_at_1": 6,
+      "canonical_hit_at_k": 6,
+      "mrr_at_k": 1.0,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    "manual_review": "All six full canonical source answers contain the required facts and source/platform limitations. Canonical hits alone are not answer correctness.",
+    "top_five_context_limits": [
+      "Hybrid replacement and momentum qualifiers are outside the top-five contexts for SALVA-WORKBENCH-03; opening the canonical register supplies them.",
+      "The exact extracted main.tscn scene identity and detailed close/join evidence are in the runtime/delivery section beyond the top-five contexts for SALVA-WORKBENCH-05."
+    ],
+    "scope": "Additive six-question lexical development fixture; original frozen fixture unchanged; not an unseen retrieval or deployed-model benchmark."
+  },
+  "graphical_review": {
+    "final_source_platform_and_extraction_images_viewed": 39,
+    "independently_verified_coordinate_and_color_classification_samples": 168,
+    "source6_platform_images": 30,
+    "independent_extraction_images": 9,
+    "actual_no_argument_owner_launchers_verified": 2,
+    "physical_owner_acceptance": false
+  },
+  "documentation_parent": "5287959eb5ee595c023a98548ea482c7d499ba8b",
+  "file_hash_scope": "Exact Specialist A docs-only worktree inputs before root cherry-pick. Root already carries additional source6 architecture/corpus entries; the merged corpus hash will therefore differ without altering application archive identity."
+}

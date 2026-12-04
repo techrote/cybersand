@@ -1,0 +1,13 @@
+{
+	"checks": 9,
+	"display": "headless",
+	"events": [],
+	"failures": [
+		"mass8 FreeMass binding succeeds: { \"schema\": \"cybersand.hybrid-water.v1\", \"native_instance_id\": -9223371945033071025, \"generation\": 4, \"tick\": 0, \"bound\": false, \"sequence\": 0, \"particle_units\": 0, \"particle_count\": 0, \"backend_step\": 0, \"stale_generation\": false, \"phase\": \"unbound\", \"token\": 0, \"escrow_quantity\": 0, \"particle_quantity\": 0, \"pending_retirement_quantity\": 0, \"native_debited\": 0, \"native_credited\": 0, \"balanced\": true, \"save_refused\": false, \"scope\": \"mass8 FreeMass Water; homogeneous particle authority; exact quantity and nominal volume; no momentum/thermal/persistence claim\", \"ok\": false, \"code\": \"stale_native_identity\", \"moved_quantity\": 0 }"
+	],
+	"godot": "4.7-stable (official)",
+	"native_sha256": "10e9db18e0ba9f9b4886a6dc58a6b21a99377b43c2d3c47dc504e4060b161bdc",
+	"schema": "cybersand.workbench.hybrid-water-qualification.v1",
+	"scope": "Actual ordinary Workbench; copied application API actions; continuously advancing native World; same-space selected Salva. No physical-owner or momentum qualification.",
+	"source_commit": ""
+}

@@ -32,6 +32,7 @@ static func ids() -> Array[String]:
 	var result: Array[String] = []
 	for index: int in Fleet.count(): result.append(Fleet.stable_id(index))
 	result.append(BARREL)
+	result.append(str(Physical.SALVA_WATERWHEEL))
 	for model: StringName in Physical.RIG_IDS: result.append(str(model))
 	for model: StringName in Flight.IDS: result.append(str(model))
 	return result
@@ -85,13 +86,14 @@ static func part_count(model: String) -> int:
 
 
 static func proxy_count(model: String) -> int:
+	if model == str(Physical.SALVA_WATERWHEEL): return 3
 	var index := Fleet.index_for_id(model)
 	return Fleet.collision_rects(index).size() if index >= 0 else part_count(model)
 
 
 static func supports(model: String, source: String) -> bool:
 	if not has_model(model) or source not in SOURCES: return false
-	if model == BARREL: return source == "passive"
+	if model in [BARREL, str(Physical.SALVA_WATERWHEEL)]: return source == "passive"
 	return not definition(model).is_empty()
 
 
@@ -105,7 +107,7 @@ static func supports_producer(model: String, producer: String) -> bool:
 
 static func default_control(model: String) -> Dictionary:
 	var source := "scripted"
-	if model == BARREL: source = "passive"
+	if model in [BARREL, str(Physical.SALVA_WATERWHEEL)]: source = "passive"
 	elif Fleet.index_for_id(model) >= 0 or Player.has_rig(StringName(model)): source = "human"
 	return {"version":VERSION, "source":source, "enabled":true, "decision_ticks":6,
 		"policy":"fixture", "usable_index":int(Loadouts.entry(StringName(model)).get("usable_index", -1))}

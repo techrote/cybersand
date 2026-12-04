@@ -1,0 +1,1796 @@
+{
+  "schema": "cybersand.salva-workbench.final-campaign.v1",
+  "source": "ac49070bac4c02c45a7fec1de75b2a88e0338f51",
+  "tree": "d7550d31b5fd0bffd28e1b7a40efb3f78737cacb",
+  "workflow_run": 47264075657,
+  "workflow_url": "https://github.com/techrote/cybersand/actions/runs/47264075657",
+  "pull_request": 893,
+  "pull_request_url": "https://github.com/techrote/cybersand/pull/893",
+  "disposition": "SALVA WORKBENCH INTEGRATION ACCEPTABLE WITH EXPLICIT LIMITATIONS",
+  "branch_status": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "automatic_merge": false,
+  "ready_promotion": false,
+  "production_default_changed": false,
+  "documentation_scope": "Post-campaign evidence register for exactly the source and archive named here. Subsequent documentation-only branch changes do not change or relabel that archive identity.",
+  "original_artifacts": [
+    {
+      "id": 15809679670,
+      "name": "salva-workbench-windows-review-47264075657",
+      "bytes": 974830,
+      "sha256": "80a964acaa2c42f545c6690167dd3deac331ebdace04c774a0b9506a9807c7f5",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15809679670",
+      "expires_at": "2027-03-04T04:06:29Z",
+      "commander_download_verified": true
+    },
+    {
+      "id": 15809485323,
+      "name": "salva-workbench-core-asan-ubsan-47264075657-1",
+      "bytes": 13629,
+      "sha256": "8dc406bcf4c6c40ed08aab8507c57e930723cf5dc997783597701f886a39823c",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15809485323",
+      "expires_at": "2027-03-04T04:06:29Z",
+      "commander_download_verified": true
+    },
+    {
+      "id": 15809239089,
+      "name": "salva-workbench-windows-candidate-47264075657",
+      "bytes": 99053985,
+      "sha256": "fa832cfb9cf23147c5fcf68f570fa399965f4ddf2182391985e5554f6e7b6761",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15809239089",
+      "expires_at": "2027-03-04T04:06:29Z"
+    },
+    {
+      "id": 15808731127,
+      "name": "salva-workbench-msvc-47264075657-1",
+      "bytes": 2278325,
+      "sha256": "f14b4094714987b8aa5588d354daf1f1f1b764525e7d892e7d432aa70b0d44bb",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15808731127",
+      "expires_at": "2027-03-04T04:06:29Z",
+      "commander_download_verified": true
+    },
+    {
+      "id": 15808555900,
+      "name": "salva-workbench-core-native-normal-47264075657-1",
+      "bytes": 26126,
+      "sha256": "80087499dace74d667831a97340fe1f88b12c4b404c1a4665cb898efac621620",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15808555900",
+      "expires_at": "2027-03-04T04:06:29Z",
+      "commander_download_verified": true
+    },
+    {
+      "id": 15808377928,
+      "name": "salva-workbench-Linux-47264075657",
+      "bytes": 2855878,
+      "sha256": "ae92c0da40cb0a52128fed4c5bac1d96450f3c0a366d92c111957d4f35c9cdef",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15808377928",
+      "expires_at": "2027-03-04T04:06:29Z",
+      "commander_download_verified": true
+    },
+    {
+      "id": 15808223836,
+      "name": "salva-workbench-Windows-47264075657",
+      "bytes": 2781790,
+      "sha256": "f19b24107f401dcc9fa748b0d26c1f20a2d0aee7a9685ee72c246ca4d8fca326",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15808223836",
+      "expires_at": "2027-03-04T04:06:29Z",
+      "commander_download_verified": true
+    },
+    {
+      "id": 15807083928,
+      "name": "salva-workbench-native-linux-47264075657-1",
+      "bytes": 2457086,
+      "sha256": "b1e7dd01cbebfd452bbb29fcb5f6a3499d2f027d7ea10370cd3479cd8b5455fb",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15807083928",
+      "expires_at": "2027-03-04T04:06:29Z"
+    },
+    {
+      "id": 15807003999,
+      "name": "salva-workbench-native-windows-47264075657-1",
+      "bytes": 2766647,
+      "sha256": "2cf72cd4f009e423b962bdf3ceeb5f496a527c4ded79c305d31fba53af5b1462",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47264075657/artifacts/15807003999",
+      "expires_at": "2027-03-04T04:06:29Z"
+    }
+  ],
+  "portable": {
+    "schema": "cybersand-commander-portable-download-v1",
+    "source": "ac49070bac4c02c45a7fec1de75b2a88e0338f51",
+    "archive": "CyberSand-Workbench-Salva.zip",
+    "archive_bytes": 99488317,
+    "archive_sha256": "1222529db2703cba7e5979c926aa7f383c8bd68439729a84fde0ff63a66a2bb6",
+    "manifest_sha256": "ce83683dee775ae144aabbd2b14b4404ee85346b549ba7fbac2fe8ae2086c779",
+    "immutable_files": 1827,
+    "zip_files": 1829,
+    "uncompressed_bytes": 233962614,
+    "all_payload_hashes_verified": true,
+    "outer_artifact_id": 15809239089,
+    "outer_artifact_sha256": "fa832cfb9cf23147c5fcf68f570fa399965f4ddf2182391985e5554f6e7b6761",
+    "runtime": {
+      "engine": {
+        "launcher_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+      },
+      "native": {
+        "accepted_runtime_publication": false,
+        "build_source": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+        "bytes": 7509504,
+        "manifest_sha256": "fbece27e98c3e81b335369ec6623c5e83039c4e1d47f475b0010caf2bc630820",
+        "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9",
+        "source_inputs_match": true
+      },
+      "rapier": {
+        "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "bytes": 9985536,
+        "manifest_sha256": "dcfdc0bcee46b964387a4689ba92eb7ccec70020c3aaee67f91ef79f294c92fb",
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+      }
+    },
+    "performance": {
+      "performance-graphical": "PARTIAL",
+      "performance-headless": "PASS"
+    },
+    "execution_review": "PASS",
+    "physical_owner_acceptance": false,
+    "execution_review_artifact": {
+      "id": 15809679670,
+      "bytes": 974830,
+      "sha256": "80a964acaa2c42f545c6690167dd3deac331ebdace04c774a0b9506a9807c7f5",
+      "review_sha256": "eb7a7474bc9528a480d27442948f911b3b2ba3da34674a7ab5df62fe698561d5",
+      "source": "ac49070bac4c02c45a7fec1de75b2a88e0338f51",
+      "fresh_download": true,
+      "fresh_extraction": true,
+      "all_immutable_files_verified_after_execution": true,
+      "actual_no_argument_launchers": 2,
+      "extracted_application_smoke_cases": 5,
+      "natural_completion": true,
+      "physical_owner_acceptance": false
+    }
+  },
+  "runtime_by_platform": {
+    "linux": {
+      "engine": {
+        "launcher_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "runtime_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      },
+      "rapier": {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+        "bytes": 117219088,
+        "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "manifest_sha256": "2b826c587557466ba28ee534254e8f48380e2e96a61b365c0296de7d629285da"
+      },
+      "native": {
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "sha256": "a39d61b52ef58000ae49588a372795d0b5b8139ea33edfb9051273f1049c5323",
+        "bytes": 6363456,
+        "manifest_sha256": "c3ded729728de3de3fdcc7a830e0df2a30f36a11af78e52fd18000e9ead1482f",
+        "build_source": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+        "source_inputs_match": true,
+        "accepted_runtime_publication": false
+      }
+    },
+    "windows": {
+      "engine": {
+        "launcher_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+      },
+      "rapier": {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "bytes": 9985536,
+        "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "manifest_sha256": "dcfdc0bcee46b964387a4689ba92eb7ccec70020c3aaee67f91ef79f294c92fb"
+      },
+      "native": {
+        "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9",
+        "bytes": 7509504,
+        "manifest_sha256": "fbece27e98c3e81b335369ec6623c5e83039c4e1d47f475b0010caf2bc630820",
+        "build_source": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+        "source_inputs_match": true,
+        "accepted_runtime_publication": false
+      }
+    }
+  },
+  "native_gates": [
+    {
+      "name": "native_normal",
+      "status": "PASS",
+      "native_tests_passed": 192,
+      "hybrid_journal_assertions": 246,
+      "hybrid_journal_log": {
+        "path": "hybrid-water.log",
+        "sha256": "c6ddf5d23f395601bc3a3a17a1afc5576009dd237f7504d7850393ee564b62c4"
+      },
+      "commands": [
+        {
+          "label": "native-normal-benchmark",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 1.0165488609999898,
+          "receipt": {
+            "path": "native-normal/commands/benchmark/receipt.json",
+            "sha256": "b02c0904427b10f6ff15692bf1613ddb890b3232f44e6415ce6a414ee00bef35"
+          }
+        },
+        {
+          "label": "native-normal-build-benchmark",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 17.189535862000014,
+          "receipt": {
+            "path": "native-normal/commands/build-benchmark/receipt.json",
+            "sha256": "b145ce6be926e07976b266e2f1cda0576536b24841135925278e8cd09b864421"
+          }
+        },
+        {
+          "label": "native-normal-build-tests",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 47.951260235,
+          "receipt": {
+            "path": "native-normal/commands/build-tests/receipt.json",
+            "sha256": "7bcb7cd8b3a1e18c411688a67c1fd8620c9ca2e21dc9e7599cf8aeb164a745f8"
+          }
+        },
+        {
+          "label": "native-normal-c-header-check",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 0.11623949199999828,
+          "receipt": {
+            "path": "native-normal/commands/c-header-check/receipt.json",
+            "sha256": "1b11f88843e38059d12fdacdfa751d10437ea97c793f1eaf2851d699400a3e83"
+          }
+        },
+        {
+          "label": "native-normal-shared",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 20.958804723000014,
+          "receipt": {
+            "path": "native-normal/commands/shared/receipt.json",
+            "sha256": "a11ba920983cfa269203f26e2ae23abfb7a1fc5cfacadc40500dafedb0674818"
+          }
+        },
+        {
+          "label": "native-normal-tests",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 313.210583395,
+          "receipt": {
+            "path": "native-normal/commands/tests/receipt.json",
+            "sha256": "e533052615e85d43912c2d9998d1c778ca7c8a97bde3869bc2ab10d55dae6af5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sanitizers",
+      "status": "PASS",
+      "native_tests_passed": 192,
+      "hybrid_journal_assertions": 246,
+      "hybrid_journal_log": {
+        "path": "hybrid-sanitized.log",
+        "sha256": "d3e2e691dc4bf6d49aedd96582cf850196d462ef8f59fb59d2c8b5efebaa4ea2"
+      },
+      "commands": [
+        {
+          "label": "asan-ubsan-build-tests-sanitized",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 261.916271285,
+          "receipt": {
+            "path": "asan-ubsan/commands/build-tests-sanitized/receipt.json",
+            "sha256": "068bf747832597ffba2fe00b61db79b77c18c18c1a143c4788ea6527ba251148"
+          }
+        },
+        {
+          "label": "asan-ubsan-tests-sanitized",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "elapsed_seconds": 439.12170198600006,
+          "receipt": {
+            "path": "asan-ubsan/commands/tests-sanitized/receipt.json",
+            "sha256": "dfa60efb9782b3c1000c13112b5f0cd897c05b35ba830ddb92124988d5c4c9cf"
+          }
+        }
+      ]
+    },
+    {
+      "name": "msvc",
+      "status": "PASS",
+      "native_tests_passed": 192,
+      "process_controls_passed": 16,
+      "source_receipt": {
+        "path": "original/source-and-binaries.json",
+        "sha256": "b7c2a25c90034c6e6438e3c5d9f9ce66f2feb9e2744466fb1ea029d717e6b368"
+      },
+      "process_receipt": {
+        "path": "original/process-owner.json",
+        "sha256": "94be6b5e9ee79a8fc3774bbe4e9856f195f233b2469e81fe718f80797510d086"
+      },
+      "process_proof": {
+        "status": "retirement-unproven",
+        "returncode": 0,
+        "timed_out": false,
+        "parent_left_descendants": false,
+        "elapsed_seconds": 529.1879999999999
+      },
+      "process_proof_limitation": "See original process-owner.json; short-lived descendant handle coverage may be unproven"
+    }
+  ],
+  "application_gates": [
+    {
+      "platform": "linux",
+      "mode": "headless",
+      "status": "PASS",
+      "receipt": {
+        "path": "headless/receipt.json",
+        "sha256": "30094251948b3555d9dc418965c05076dfdaf6ef6ead170e8e220697be3cfcf2"
+      },
+      "cases": [
+        {
+          "name": "salva-session",
+          "status": "PASS",
+          "checks": 2984,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 1.0880581589999991
+        },
+        {
+          "name": "salva-ui",
+          "status": "PASS",
+          "checks": 174,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 11.33552990199999
+        },
+        {
+          "name": "salva-open-basin",
+          "status": "PASS",
+          "checks": 172,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 12.452384511000005
+        },
+        {
+          "name": "salva-physics",
+          "status": "PASS",
+          "checks": 111,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 19.786011046999988
+        },
+        {
+          "name": "salva-force-segments",
+          "status": "PASS",
+          "checks": 113,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 0.6242326039999853
+        },
+        {
+          "name": "salva-peers",
+          "status": "PASS",
+          "checks": 4242,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 2.5740633640000112
+        },
+        {
+          "name": "hybrid-water",
+          "status": "PASS",
+          "checks": 186,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 8.446584247999994
+        },
+        {
+          "name": "hybrid-ui",
+          "status": "PASS",
+          "checks": 201,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 7.980416754999993
+        },
+        {
+          "name": "ordinary-owned",
+          "status": "PASS",
+          "checks": 30,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 6.868398859999985
+        },
+        {
+          "name": "ordinary-input",
+          "status": "PASS",
+          "checks": 26,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 6.306646086000001
+        },
+        {
+          "name": "ordinary-file-transaction",
+          "status": "PASS",
+          "checks": 84,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 0.4343374340000139
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "mode": "graphical",
+      "status": "PASS",
+      "receipt": {
+        "path": "graphical/receipt.json",
+        "sha256": "c42c60b0a3012cbb529d96f27c9d593e86a00dfd76b958a77576599baf9bd527"
+      },
+      "cases": [
+        {
+          "name": "salva-ui",
+          "status": "PASS",
+          "checks": 182,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 64.52212478599998
+        },
+        {
+          "name": "salva-physics",
+          "status": "PASS",
+          "checks": 120,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 63.58415501800002
+        },
+        {
+          "name": "hybrid-ui",
+          "status": "PASS",
+          "checks": 209,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 36.827955551
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "mode": "headless",
+      "status": "PASS",
+      "receipt": {
+        "path": "headless/receipt.json",
+        "sha256": "71409a93fb300823e8c33f522f3d1aeaf76f394d9c2624ff185e70788c69dd6d"
+      },
+      "cases": [
+        {
+          "name": "salva-session",
+          "status": "PASS",
+          "checks": 2984,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 1.156000000000006
+        },
+        {
+          "name": "salva-ui",
+          "status": "PASS",
+          "checks": 174,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 14.390999999999991
+        },
+        {
+          "name": "salva-open-basin",
+          "status": "PASS",
+          "checks": 172,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 12.078000000000003
+        },
+        {
+          "name": "salva-physics",
+          "status": "PASS",
+          "checks": 111,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 20.96799999999999
+        },
+        {
+          "name": "salva-force-segments",
+          "status": "PASS",
+          "checks": 113,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 0.75
+        },
+        {
+          "name": "salva-peers",
+          "status": "PASS",
+          "checks": 4242,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 2.5
+        },
+        {
+          "name": "hybrid-water",
+          "status": "PASS",
+          "checks": 186,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 9.219000000000023
+        },
+        {
+          "name": "hybrid-ui",
+          "status": "PASS",
+          "checks": 201,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 9.014999999999986
+        },
+        {
+          "name": "ordinary-owned",
+          "status": "PASS",
+          "checks": 30,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 7.421999999999997
+        },
+        {
+          "name": "ordinary-input",
+          "status": "PASS",
+          "checks": 26,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 7.421999999999997
+        },
+        {
+          "name": "ordinary-file-transaction",
+          "status": "PASS",
+          "checks": 75,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 0.5470000000000255
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "mode": "graphical",
+      "status": "PASS",
+      "receipt": {
+        "path": "graphical/receipt.json",
+        "sha256": "8d8c5c919fbf39952bc5e2147e426819d86e1cb8145ba3a7900fad9583f628d7"
+      },
+      "cases": [
+        {
+          "name": "salva-ui",
+          "status": "PASS",
+          "checks": 182,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 155.813
+        },
+        {
+          "name": "salva-physics",
+          "status": "PASS",
+          "checks": 120,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 97.0
+        },
+        {
+          "name": "hybrid-ui",
+          "status": "PASS",
+          "checks": 209,
+          "failures": 0,
+          "natural_completion": true,
+          "wall_seconds": 62.40600000000006
+        }
+      ]
+    }
+  ],
+  "independent_extracted_windows_review": {
+    "status": "PASS",
+    "receipt": {
+      "path": "review.json",
+      "sha256": "eb7a7474bc9528a480d27442948f911b3b2ba3da34674a7ab5df62fe698561d5"
+    },
+    "fresh_download": true,
+    "fresh_extraction": true,
+    "immutable_payload_verified": true,
+    "source_and_runtime": {
+      "source_commit": "ac49070bac4c02c45a7fec1de75b2a88e0338f51",
+      "committed_input_count": 2089,
+      "native_source_inputs_verified": true,
+      "native_sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9",
+      "mechanical_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      }
+    },
+    "cases": [
+      {
+        "checks": 174,
+        "label": "workbench-headless",
+        "natural_completion": true,
+        "seconds": 32.531000000000006
+      },
+      {
+        "checks": 182,
+        "label": "workbench-graphical",
+        "natural_completion": true,
+        "seconds": 208.17200000000003
+      },
+      {
+        "checks": 209,
+        "label": "workbench-hybrid-graphical",
+        "natural_completion": true,
+        "seconds": 94.28099999999995
+      },
+      {
+        "checks": 120,
+        "label": "workbench-physics-graphical",
+        "natural_completion": true,
+        "seconds": 137.39099999999996
+      },
+      {
+        "checks": 30,
+        "label": "ordinary-workbench",
+        "natural_completion": true,
+        "seconds": 17.422000000000025
+      }
+    ],
+    "normal_no_argument_launchers": [
+      {
+        "arguments": [],
+        "driver": "opengl3_angle",
+        "executable": "D:/a/cybersand/cybersand/build/salva-reviewed/fresh Salva extraction with spaces/Godot_v4.7-stable_win64.exe",
+        "joined": true,
+        "label": "ordinary-owner-launch",
+        "natural_completion": true,
+        "project": "D:/a/cybersand/cybersand/build/salva-reviewed/fresh Salva extraction with spaces/godot/",
+        "raw_log_sha256": "0f1deb5119ad66da2d0eed715f0f89365c3d821cdf62eedc29fbe1ab70115c83",
+        "returncode": 0,
+        "runtime_after": {
+          "console": {
+            "bytes": 198152,
+            "path": "Godot_v4.7-stable_win64_console.exe",
+            "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+          },
+          "gui": {
+            "bytes": 178485256,
+            "path": "Godot_v4.7-stable_win64.exe",
+            "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+          },
+          "native": {
+            "bytes": 7509504,
+            "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+            "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9"
+          },
+          "rapier": {
+            "bytes": 9985536,
+            "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+          }
+        },
+        "runtime_before": {
+          "console": {
+            "bytes": 198152,
+            "path": "Godot_v4.7-stable_win64_console.exe",
+            "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+          },
+          "gui": {
+            "bytes": 178485256,
+            "path": "Godot_v4.7-stable_win64.exe",
+            "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+          },
+          "native": {
+            "bytes": 7509504,
+            "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+            "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9"
+          },
+          "rapier": {
+            "bytes": 9985536,
+            "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+          }
+        },
+        "scene": "res://main.tscn",
+        "seconds": 16.764999999999986,
+        "selected": false,
+        "source": "ac49070bac4c02c45a7fec1de75b2a88e0338f51",
+        "wm_close": [
+          {
+            "message": "WM_CLOSE",
+            "pid": 5596,
+            "window": 786832
+          }
+        ]
+      },
+      {
+        "arguments": [],
+        "driver": "opengl3_angle",
+        "executable": "D:/a/cybersand/cybersand/build/salva-reviewed/fresh Salva extraction with spaces/Godot_v4.7-stable_win64.exe",
+        "joined": true,
+        "label": "salva-owner-launch",
+        "natural_completion": true,
+        "project": "D:/a/cybersand/cybersand/build/salva-reviewed/fresh Salva extraction with spaces/godot/",
+        "raw_log_sha256": "997bbe1c4c701b7716dc859fcfdb2b01ab7f1d895233b1a30dafccb1c35d7485",
+        "returncode": 0,
+        "runtime_after": {
+          "console": {
+            "bytes": 198152,
+            "path": "Godot_v4.7-stable_win64_console.exe",
+            "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+          },
+          "gui": {
+            "bytes": 178485256,
+            "path": "Godot_v4.7-stable_win64.exe",
+            "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+          },
+          "native": {
+            "bytes": 7509504,
+            "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+            "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9"
+          },
+          "rapier": {
+            "bytes": 9985536,
+            "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+          }
+        },
+        "runtime_before": {
+          "console": {
+            "bytes": 198152,
+            "path": "Godot_v4.7-stable_win64_console.exe",
+            "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+          },
+          "gui": {
+            "bytes": 178485256,
+            "path": "Godot_v4.7-stable_win64.exe",
+            "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+          },
+          "native": {
+            "bytes": 7509504,
+            "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+            "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9"
+          },
+          "rapier": {
+            "bytes": 9985536,
+            "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+          }
+        },
+        "scene": "res://main.tscn",
+        "seconds": 17.843999999999937,
+        "selected": true,
+        "source": "ac49070bac4c02c45a7fec1de75b2a88e0338f51",
+        "wm_close": [
+          {
+            "message": "WM_CLOSE",
+            "pid": 6436,
+            "window": 918004
+          }
+        ]
+      }
+    ],
+    "hybrid_final_native_ledger": {
+      "native_debited": 169728,
+      "native_credited": 169728,
+      "particle_count": 0,
+      "particle_quantity": 0,
+      "escrow_quantity": 0,
+      "pending_retirement_quantity": 0,
+      "save_refused": false
+    },
+    "physical_owner_acceptance": false
+  },
+  "physical_numerical_evidence": [
+    {
+      "platform": "linux",
+      "mode": "application_graphical",
+      "receipt": {
+        "path": "graphical/salva-physics/workbench-salva-physics.json",
+        "sha256": "4b2fa29a563743b871f1a67bf153229a0a10510afb31cee64bc162f70b1f135f"
+      },
+      "assertions": 120,
+      "failures": 0,
+      "records": [
+        {
+          "case": "ordinary_workbench_dam",
+          "native_edit": {
+            "cells": 1740,
+            "revision_after": 12028,
+            "revision_before": 10288
+          },
+          "particles": 272,
+          "released_downstream": 181,
+          "released_run": {
+            "intervals": 181,
+            "segments": 724,
+            "seconds": 3.01666666666666,
+            "native_ticks": 182,
+            "particle_count_before": 272,
+            "particle_count": 272,
+            "peak_omega": 99.0429534912109
+          },
+          "retained_beyond_gate": 0,
+          "retained_max_y": 212.451354980469,
+          "retained_run": {
+            "intervals": 181,
+            "segments": 724,
+            "seconds": 3.01666666666666,
+            "native_ticks": 182,
+            "particle_count_before": 272,
+            "particle_count": 272,
+            "peak_omega": 1.08448076907575e-11
+          }
+        },
+        {
+          "angle": 2.58106279373169,
+          "case": "ordinary_workbench_waterwheel",
+          "dry": {
+            "intervals": 121,
+            "segments": 121,
+            "seconds": 2.0166666666666666,
+            "native_ticks": 122,
+            "particle_count_before": 0,
+            "particle_count": 0,
+            "peak_omega": 0.0
+          },
+          "held": {
+            "intervals": 121,
+            "segments": 484,
+            "seconds": 2.01666666666666,
+            "native_ticks": 122,
+            "particle_count_before": 120,
+            "particle_count": 120,
+            "peak_omega": 0.0
+          },
+          "native_edit": {
+            "cells": 736,
+            "revision_after": 10368,
+            "revision_before": 9632
+          },
+          "particles": 120,
+          "pin_error": 0.0,
+          "wet": {
+            "intervals": 241,
+            "segments": 964,
+            "seconds": 4.01666666666666,
+            "native_ticks": 242,
+            "particle_count_before": 120,
+            "particle_count": 120,
+            "peak_omega": 6.96530199050903
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "mode": "application_graphical",
+      "receipt": {
+        "path": "graphical/salva-physics/workbench-salva-physics.json",
+        "sha256": "37a8eac04cf94c83649e541124113cc2e53a49c144ef92a25387cae205f897a2"
+      },
+      "assertions": 120,
+      "failures": 0,
+      "records": [
+        {
+          "case": "ordinary_workbench_dam",
+          "native_edit": {
+            "cells": 1740,
+            "revision_after": 12028,
+            "revision_before": 10288
+          },
+          "particles": 272,
+          "released_downstream": 181,
+          "released_run": {
+            "intervals": 181,
+            "segments": 724,
+            "seconds": 3.01666666666666,
+            "native_ticks": 181,
+            "particle_count_before": 272,
+            "particle_count": 272,
+            "peak_omega": 99.0429534912109
+          },
+          "retained_beyond_gate": 0,
+          "retained_max_y": 212.451354980469,
+          "retained_run": {
+            "intervals": 181,
+            "segments": 724,
+            "seconds": 3.01666666666666,
+            "native_ticks": 181,
+            "particle_count_before": 272,
+            "particle_count": 272,
+            "peak_omega": 1.08448076907575e-11
+          }
+        },
+        {
+          "angle": 2.34125733375549,
+          "case": "ordinary_workbench_waterwheel",
+          "dry": {
+            "intervals": 123,
+            "segments": 123,
+            "seconds": 2.049999999999993,
+            "native_ticks": 124,
+            "particle_count_before": 0,
+            "particle_count": 0,
+            "peak_omega": 0.0
+          },
+          "held": {
+            "intervals": 121,
+            "segments": 484,
+            "seconds": 2.01666666666666,
+            "native_ticks": 121,
+            "particle_count_before": 120,
+            "particle_count": 120,
+            "peak_omega": 0.0
+          },
+          "native_edit": {
+            "cells": 736,
+            "revision_after": 10368,
+            "revision_before": 9632
+          },
+          "particles": 120,
+          "pin_error": 0.0,
+          "wet": {
+            "intervals": 241,
+            "segments": 964,
+            "seconds": 4.01666666666666,
+            "native_ticks": 242,
+            "particle_count_before": 120,
+            "particle_count": 120,
+            "peak_omega": 6.28290700912476
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "mode": "fresh_extracted_archive_graphical",
+      "assertions": 120,
+      "failures": 0,
+      "records": [
+        {
+          "case": "ordinary_workbench_dam",
+          "native_edit": {
+            "cells": 1740,
+            "revision_after": 12028,
+            "revision_before": 10288
+          },
+          "particles": 272,
+          "released_downstream": 181,
+          "released_run": {
+            "intervals": 182,
+            "native_ticks": 183,
+            "particle_count": 272,
+            "peak_omega": 99.0429534912109,
+            "seconds": 3.0333333333333203,
+            "segments": 728
+          },
+          "retained_beyond_gate": 0,
+          "retained_max_y": 212.451354980469,
+          "retained_run": {
+            "intervals": 181,
+            "native_ticks": 181,
+            "particle_count": 272,
+            "peak_omega": 1.08448076907575e-11,
+            "seconds": 3.01666666666666,
+            "segments": 724
+          }
+        },
+        {
+          "angle": -1.41276478767395,
+          "case": "ordinary_workbench_waterwheel",
+          "dry": {
+            "intervals": 123,
+            "native_ticks": 124,
+            "particle_count": 0,
+            "peak_omega": 0.0,
+            "seconds": 2.0499999999999967,
+            "segments": 123
+          },
+          "held": {
+            "intervals": 122,
+            "native_ticks": 123,
+            "particle_count": 120,
+            "peak_omega": 0.0,
+            "seconds": 2.03333333333333,
+            "segments": 488
+          },
+          "native_edit": {
+            "cells": 736,
+            "revision_after": 10368,
+            "revision_before": 9632
+          },
+          "particles": 120,
+          "pin_error": 0.0,
+          "wet": {
+            "intervals": 241,
+            "native_ticks": 242,
+            "particle_count": 120,
+            "peak_omega": 5.96027660369873,
+            "seconds": 4.01666666666665,
+            "segments": 964
+          }
+        }
+      ],
+      "receipt": {
+        "path": "workbench-physics-graphical/workbench-salva-physics.json",
+        "sha256": "0d42904ecd73e19da19dff72982877794e8607b3b2aad8fe2db8f07ae06ac553"
+      }
+    }
+  ],
+  "hybrid": {
+    "classification": "Experimental live conservative exchange, implemented and qualified within stated bounds",
+    "native_units_per_particle": 13056,
+    "nominal_particle_area_native_cells": 51.2,
+    "radius_native_cells": 4,
+    "full_FreeMass_cell_quantity": 255,
+    "exact_quantity": true,
+    "nominal_volume_consistency": true,
+    "physical_mass_momentum_energy_thermal_conservation": false,
+    "persistent_native_cell_bytes": 8,
+    "native_schema_changed": false,
+    "fixed_authored_manual_gateways": true,
+    "adaptive_regions": false,
+    "transferred_particle_limit": 64,
+    "platform_results": [
+      {
+        "platform": "linux",
+        "headless": {
+          "checks": 186,
+          "failures": 0,
+          "events": 31,
+          "receipt": {
+            "path": "headless/hybrid-water/workbench-hybrid-water.json",
+            "sha256": "b827292c60f81fe530285c96e6e080f323d8cd7dfb9405d4ea7c945bcf0dc654"
+          },
+          "selected_events": [
+            {
+              "label": "blocked_inlet_refunded",
+              "native_tick": 14,
+              "native_generation": 4,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 4,
+                "moved_quantity": 13056,
+                "native_debited": 13056,
+                "native_credited": 13056,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            },
+            {
+              "label": "occupied_after_reservation_escrow",
+              "native_tick": 29,
+              "native_generation": 4,
+              "phase": "escrow",
+              "fault": "",
+              "ledger": {
+                "backend_step": 27,
+                "balanced": true,
+                "code": "native_capacity_unavailable",
+                "generation": 4,
+                "moved_quantity": 0,
+                "native_debited": 39168,
+                "native_credited": 13056,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 26112,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "retired_escrow",
+                "save_refused": true
+              }
+            },
+            {
+              "label": "partial_native_deposit",
+              "native_tick": 29,
+              "native_generation": 4,
+              "phase": "escrow",
+              "fault": "",
+              "ledger": {
+                "backend_step": 27,
+                "balanced": true,
+                "code": "partial_credit_retained",
+                "generation": 4,
+                "moved_quantity": 255,
+                "native_debited": 39168,
+                "native_credited": 13311,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 25857,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "retired_escrow",
+                "save_refused": true
+              }
+            },
+            {
+              "label": "balanced_live_circulation",
+              "native_tick": 68,
+              "native_generation": 4,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 63,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 4,
+                "moved_quantity": 26112,
+                "native_debited": 195840,
+                "native_credited": 195840,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            },
+            {
+              "label": "transferred_peer_overlap_refunded",
+              "native_tick": 0,
+              "native_generation": 5,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 5,
+                "moved_quantity": 13056,
+                "native_debited": 13056,
+                "native_credited": 13056,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            },
+            {
+              "label": "separated_transfer_after_peer_refusal",
+              "native_tick": 5,
+              "native_generation": 5,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 4,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 5,
+                "moved_quantity": 13056,
+                "native_debited": 26112,
+                "native_credited": 26112,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            }
+          ]
+        },
+        "graphical": {
+          "assertions": 209,
+          "failures": 0,
+          "captures": [
+            {
+              "name": "hybrid-source-and-inlet",
+              "native_tick": 0,
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "native_debited": 104448,
+                "native_credited": 0,
+                "particle_count": 8,
+                "particle_quantity": 104448,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "save_refused": true
+              }
+            },
+            {
+              "name": "hybrid-live-mechanics",
+              "native_tick": 92,
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "native_debited": 104448,
+                "native_credited": 0,
+                "particle_count": 8,
+                "particle_quantity": 104448,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "save_refused": true
+              }
+            },
+            {
+              "name": "hybrid-native-return",
+              "native_tick": 108,
+              "ledger": {
+                "backend_step": 105,
+                "balanced": true,
+                "native_debited": 169728,
+                "native_credited": 169728,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "save_refused": false
+              }
+            }
+          ],
+          "receipt": {
+            "path": "graphical/hybrid-ui/workbench-hybrid-ui.json",
+            "sha256": "e85f4df54dda0ccb94fe2a0cce21a73e7f046056e934ceda899bd55bdd0882c2"
+          },
+          "native_runtime_unchanged": true
+        }
+      },
+      {
+        "platform": "windows",
+        "headless": {
+          "checks": 186,
+          "failures": 0,
+          "events": 31,
+          "receipt": {
+            "path": "headless/hybrid-water/workbench-hybrid-water.json",
+            "sha256": "3a12eded645950410e5916d2a9d3333549464009fc57a770fa2dcb299c044ed6"
+          },
+          "selected_events": [
+            {
+              "label": "blocked_inlet_refunded",
+              "native_tick": 13,
+              "native_generation": 4,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 4,
+                "moved_quantity": 13056,
+                "native_debited": 13056,
+                "native_credited": 13056,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            },
+            {
+              "label": "occupied_after_reservation_escrow",
+              "native_tick": 27,
+              "native_generation": 4,
+              "phase": "escrow",
+              "fault": "",
+              "ledger": {
+                "backend_step": 27,
+                "balanced": true,
+                "code": "native_capacity_unavailable",
+                "generation": 4,
+                "moved_quantity": 0,
+                "native_debited": 39168,
+                "native_credited": 13056,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 26112,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "retired_escrow",
+                "save_refused": true
+              }
+            },
+            {
+              "label": "partial_native_deposit",
+              "native_tick": 27,
+              "native_generation": 4,
+              "phase": "escrow",
+              "fault": "",
+              "ledger": {
+                "backend_step": 27,
+                "balanced": true,
+                "code": "partial_credit_retained",
+                "generation": 4,
+                "moved_quantity": 255,
+                "native_debited": 39168,
+                "native_credited": 13311,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 25857,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "retired_escrow",
+                "save_refused": true
+              }
+            },
+            {
+              "label": "balanced_live_circulation",
+              "native_tick": 64,
+              "native_generation": 4,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 63,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 4,
+                "moved_quantity": 26112,
+                "native_debited": 195840,
+                "native_credited": 195840,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            },
+            {
+              "label": "transferred_peer_overlap_refunded",
+              "native_tick": 0,
+              "native_generation": 5,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 5,
+                "moved_quantity": 13056,
+                "native_debited": 13056,
+                "native_credited": 13056,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            },
+            {
+              "label": "separated_transfer_after_peer_refusal",
+              "native_tick": 4,
+              "native_generation": 5,
+              "phase": "ready",
+              "fault": "",
+              "ledger": {
+                "backend_step": 4,
+                "balanced": true,
+                "code": "native_credited",
+                "generation": 5,
+                "moved_quantity": 13056,
+                "native_debited": 26112,
+                "native_credited": 26112,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "phase": "idle",
+                "save_refused": false
+              }
+            }
+          ]
+        },
+        "graphical": {
+          "assertions": 209,
+          "failures": 0,
+          "captures": [
+            {
+              "name": "hybrid-source-and-inlet",
+              "native_tick": 0,
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "native_debited": 104448,
+                "native_credited": 0,
+                "particle_count": 8,
+                "particle_quantity": 104448,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "save_refused": true
+              }
+            },
+            {
+              "name": "hybrid-live-mechanics",
+              "native_tick": 91,
+              "ledger": {
+                "backend_step": 0,
+                "balanced": true,
+                "native_debited": 104448,
+                "native_credited": 0,
+                "particle_count": 8,
+                "particle_quantity": 104448,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "save_refused": true
+              }
+            },
+            {
+              "name": "hybrid-native-return",
+              "native_tick": 110,
+              "ledger": {
+                "backend_step": 108,
+                "balanced": true,
+                "native_debited": 169728,
+                "native_credited": 169728,
+                "particle_count": 0,
+                "particle_quantity": 0,
+                "escrow_quantity": 0,
+                "pending_retirement_quantity": 0,
+                "particle_units": 13056,
+                "save_refused": false
+              }
+            }
+          ],
+          "receipt": {
+            "path": "graphical/hybrid-ui/workbench-hybrid-ui.json",
+            "sha256": "7f749c66b295185864464cf837ff31f08915eb4f08b62fe10bd28e2ee7d8e9ed"
+          },
+          "native_runtime_unchanged": true
+        }
+      }
+    ]
+  },
+  "performance": {
+    "headless_status": "PASS",
+    "graphical_status": "PARTIAL",
+    "total_actual_cases": 56,
+    "passes": 54,
+    "failures": 2,
+    "recommended_owner_operating_envelope": null,
+    "profile": {
+      "radius": 4,
+      "density": 1000,
+      "xsph_viscosity": 0.1,
+      "mechanical_segments_per_populated_interval": 4,
+      "interval_seconds": 0.016666666666666666,
+      "normal_global_Rayon_environment": "1",
+      "worker_comparisons": [
+        "unset",
+        "1",
+        "2",
+        "4"
+      ],
+      "initial_condition": "bottom-supported8px lattice; zero initial velocity; bodies above top particle row",
+      "same_world_extent_control": "identical512-cell local basin and256 particle coordinates for512/1024/2048 Worlds",
+      "camera": "existing Workbench view frames local basin before warmup",
+      "actual_window_logical_viewport_and_framebuffer": [
+        1920,
+        1080
+      ],
+      "warmup_intervals": 30,
+      "sustained_headless_intervals": 3600,
+      "sustained_graphical_target_intervals": 1800,
+      "sustained_graphical_measurement_deadline_seconds": 180,
+      "outer_process_watchdog_seconds": 360
+    },
+    "measurement_scope": {
+      "frame": "process frame duration; graphical_fps is actual rendered-frame rate",
+      "whole_space_solver": "wall time in shared mechanical backend segments; not isolated Salva CPU time",
+      "observation": "backend position-read timer only",
+      "presentation": "CPU build/upload submission only; not GPU time",
+      "memory": "whole process lifetime peak RSS",
+      "workers": "last completed native-tick task claim count and configured global Rayon env; actual Salva worker execution not observed",
+      "population": "three detached frontiers; no continuous containment claim",
+      "final_png": "after measurement and native/mechanical Pause acknowledgement; counter must equal measurement endpoint"
+    },
+    "campaigns": [
+      {
+        "platform": "linux",
+        "mode": "performance-headless",
+        "status": "PASS",
+        "receipt": {
+          "path": "performance-headless/receipt.json",
+          "sha256": "f5ecfaafdb0f27caa19e673b9c8ee5be877e366d07de18dedfba1f5178451540"
+        },
+        "processor": "Intel(R) Xeon(R) 6975P-C",
+        "visible_processors": 4,
+        "renderer": {
+          "adapter": "",
+          "api_version": "",
+          "driver": "opengl3",
+          "method": "gl_compatibility",
+          "vendor": ""
+        },
+        "actual_window_logical_viewport_and_framebuffer": [
+          1920,
+          1080
+        ],
+        "rows": [
+          {"name":"native-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.005122,"mechanical_ips":0.0,"native_tps":59.969283732872,"graphical_fps":null,"frame_ms":{"maximum":7.411,"p50":6.898,"p95":7.149,"p99":7.198,"samples":1450},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":691867648,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/native-0/workbench-salva-profile.json","sha256":"eb506861f557edf93a51ce6714e3c7db6cf0dd6e851748cfc034f941173c4802"},"samples":{"path":"performance-headless/native-0/profile-samples.json","sha256":"6ab00ad189a6a63572eb1bd1125310d864b265e4f03cdaa5a859d5749c0b8b29"},"initial_condition":"empty_native_basin","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"selected-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.004903,"mechanical_ips":0.0,"native_tps":59.9705964165769,"graphical_fps":null,"frame_ms":{"maximum":7.565,"p50":6.901,"p95":7.174,"p99":7.243,"samples":1450},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":693997568,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/selected-0/workbench-salva-profile.json","sha256":"0e83d2f1ba1d4303e348ae0ccdfad935da87f4bf4c05ad038a91b1ca46e19730"},"samples":{"path":"performance-headless/selected-0/profile-samples.json","sha256":"b5038fcabea0c3458d54d22704ba4dc77d4dcf2ee997b90ed89e7dc45b058ee2"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-64","status":"PASS","population":64,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":365,"segments":1460,"physical_seconds":6.08333333333333,"wall_seconds":10.001469,"mechanical_ips":36.4946389375401,"native_tps":59.9911872945864,"graphical_fps":null,"frame_ms":{"maximum":10.925,"p50":6.903,"p95":9.05,"p99":9.583,"samples":1450},"solver_ms":{"maximum":3.725,"p50":1.461,"p95":2.375,"p99":2.931,"samples":365},"observation_ms":{"maximum":0.039,"p50":0.018,"p95":0.033,"p99":0.037,"samples":365},"presentation_ms":{"maximum":0.039,"p50":0.019,"p95":0.021,"p99":0.033,"samples":366},"process_peak_rss_bytes":694177792,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-64/workbench-salva-profile.json","sha256":"31ad778fd0f4c758ba8b84afbaf4119b26ab6bf28361252d871dae29b00ee018"},"samples":{"path":"performance-headless/particles-64/profile-samples.json","sha256":"690e5c43c3768c28169c1a5ed2bac5ab271a70fdbe16fe82967b1f2bbd489297"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[64,64,64],"visible_in_view_at_three_frontiers":[64,64,64],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-128","status":"PASS","population":128,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.0025,"mechanical_ips":59.9850037490627,"native_tps":60.0849787553112,"graphical_fps":null,"frame_ms":{"maximum":11.277,"p50":6.917,"p95":9.923,"p99":10.342,"samples":1450},"solver_ms":{"maximum":3.963,"p50":2.261,"p95":3.005,"p99":3.353,"samples":600},"observation_ms":{"maximum":0.054,"p50":0.018,"p95":0.024,"p99":0.03,"samples":600},"presentation_ms":{"maximum":0.042,"p50":0.02,"p95":0.027,"p99":0.039,"samples":601},"process_peak_rss_bytes":687808512,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-128/workbench-salva-profile.json","sha256":"a324b51bdb23abe1e06ac626d5b6ea480bc4bc59d8c03037a2cc4df0b91cbbe2"},"samples":{"path":"performance-headless/particles-128/profile-samples.json","sha256":"52121db92d300b89237aedaf62ec8f4a8456bf84720e5b4edbd172a8520ff89b"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[128,128,128],"visible_in_view_at_three_frontiers":[128,128,128],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-256","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.003984,"mechanical_ips":59.976105519561,"native_tps":59.976105519561,"graphical_fps":null,"frame_ms":{"maximum":13.905,"p50":6.925,"p95":11.691,"p99":12.221,"samples":1450},"solver_ms":{"maximum":6.744,"p50":4.024,"p95":4.783,"p99":5.336,"samples":600},"observation_ms":{"maximum":0.159,"p50":0.023,"p95":0.082,"p99":0.121,"samples":600},"presentation_ms":{"maximum":0.057,"p50":0.029,"p95":0.042,"p99":0.05,"samples":600},"process_peak_rss_bytes":694870016,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-256/workbench-salva-profile.json","sha256":"125c72008feb05cbb29eb004aefb434899b95b57312c8e9f56ef6216b237202c"},"samples":{"path":"performance-headless/particles-256/profile-samples.json","sha256":"938d96d1866199db09f2d1125db21a67fc9d44677b8673f51ada1a3d4f8945ba"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-512","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.005843,"mechanical_ips":59.9649624724274,"native_tps":60.0649040765481,"graphical_fps":null,"frame_ms":{"maximum":14.896,"p50":6.879,"p95":13.793,"p99":14.294,"samples":1451},"solver_ms":{"maximum":8.278,"p50":6.099,"p95":7.082,"p99":7.549,"samples":600},"observation_ms":{"maximum":0.111,"p50":0.03,"p95":0.04,"p99":0.049,"samples":600},"presentation_ms":{"maximum":0.073,"p50":0.049,"p95":0.06,"p99":0.07,"samples":601},"process_peak_rss_bytes":691253248,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-512/workbench-salva-profile.json","sha256":"808db0d55478dbcd277de76b879e623dea7ef549d7270495e15f7e422240e106"},"samples":{"path":"performance-headless/particles-512/profile-samples.json","sha256":"1e9a8e511d4a8936bbe5b8adfc479d2fc1d6c98ec3ebbff3093dd5fd70566094"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-1024","status":"PASS","population":1024,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.000656,"mechanical_ips":59.9960642581847,"native_tps":60.096057698615,"graphical_fps":null,"frame_ms":{"maximum":19.247,"p50":2.693,"p95":17.829,"p99":18.398,"samples":1451},"solver_ms":{"maximum":13.062,"p50":10.044,"p95":11.128,"p99":11.756,"samples":600},"observation_ms":{"maximum":0.085,"p50":0.06,"p95":0.071,"p99":0.082,"samples":600},"presentation_ms":{"maximum":0.155,"p50":0.101,"p95":0.119,"p99":0.126,"samples":601},"process_peak_rss_bytes":690409472,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-1024/workbench-salva-profile.json","sha256":"d843fb23cf79c46ac7ec2079e8214ef80615f83f04f7e6936233942434b16e13"},"samples":{"path":"performance-headless/particles-1024/profile-samples.json","sha256":"0df1258f3bfdcf34fbbaa2195071b1cffb1fdd258946aa3fb7dcf41fb8356018"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[1024,1024,1024],"visible_in_view_at_three_frontiers":[1024,1024,1024],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-2048","status":"PASS","population":2048,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":522,"segments":2088,"physical_seconds":8.7,"wall_seconds":10.007942,"mechanical_ips":52.1585756592115,"native_tps":60.0523064582109,"graphical_fps":null,"frame_ms":{"maximum":24.587,"p50":19.107,"p95":21.521,"p99":22.97,"samples":530},"solver_ms":{"maximum":21.897,"p50":17.869,"p95":19.999,"p99":21.173,"samples":522},"observation_ms":{"maximum":0.257,"p50":0.114,"p95":0.156,"p99":0.213,"samples":522},"presentation_ms":{"maximum":0.325,"p50":0.189,"p95":0.224,"p99":0.286,"samples":522},"process_peak_rss_bytes":692387840,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":79,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-2048/workbench-salva-profile.json","sha256":"ce3ca100ba065b0f268f324a44879d63cd00250666e3c022a84e8b3883aae076"},"samples":{"path":"performance-headless/particles-2048/profile-samples.json","sha256":"b86d7180ba9642b23e6bd7c4c054d5a55fbd25a327d065a34ab147dcea5e2e67"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[2048,2048,2048],"visible_in_view_at_three_frontiers":[2048,2048,2048],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-4096","status":"PASS","population":4096,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":264,"segments":1056,"physical_seconds":4.4,"wall_seconds":10.037532,"mechanical_ips":26.3012860133347,"native_tps":60.0745282804578,"graphical_fps":null,"frame_ms":{"maximum":59.1,"p50":35.655,"p95":50.161,"p99":55.175,"samples":264},"solver_ms":{"maximum":56.929,"p50":33.834,"p95":48.517,"p99":53.09,"samples":264},"observation_ms":{"maximum":0.316,"p50":0.217,"p95":0.264,"p99":0.306,"samples":264},"presentation_ms":{"maximum":0.559,"p50":0.353,"p95":0.378,"p99":0.537,"samples":264},"process_peak_rss_bytes":696156160,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":339,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.05,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-4096/workbench-salva-profile.json","sha256":"dc92937ace1e1403dd0049e3dc2615349ea2b4bb4d9cb10e645e82ef24980f51"},"samples":{"path":"performance-headless/particles-4096/profile-samples.json","sha256":"2ce69edc47cc210640d7eb3a8597967b0ccacc13c14b3537372475210b1077be"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[4096,4096,4096],"visible_in_view_at_three_frontiers":[4096,4096,4096],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-8192","status":"PASS","population":8192,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":120,"segments":480,"physical_seconds":2.0,"wall_seconds":11.36033,"mechanical_ips":10.5630734318457,"native_tps":60.5616210092489,"graphical_fps":null,"frame_ms":{"maximum":185.852,"p50":82.479,"p95":177.636,"p99":183.677,"samples":120},"solver_ms":{"maximum":182.049,"p50":79.553,"p95":173.65,"p99":179.683,"samples":120},"observation_ms":{"maximum":0.515,"p50":0.424,"p95":0.482,"p99":0.512,"samples":120},"presentation_ms":{"maximum":0.819,"p50":0.704,"p95":0.736,"p99":0.755,"samples":120},"process_peak_rss_bytes":709115904,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":568,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":11.4666666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-8192/workbench-salva-profile.json","sha256":"3546ea036e790118243abc7382a87cfa1ad84338df8d1fc804be6642bae4b4bd"},"samples":{"path":"performance-headless/particles-8192/profile-samples.json","sha256":"547e4220b05f35a1ce33c89b218884fc7d8dbcb703f1f8b51989c47db155d578"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[8192,8192,8192],"visible_in_view_at_three_frontiers":[8192,8192,8192],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"bodies-and-native-water","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":557,"segments":2228,"physical_seconds":9.28333333333333,"wall_seconds":10.006216,"mechanical_ips":55.6653983883618,"native_tps":55.6653983883618,"graphical_fps":null,"frame_ms":{"maximum":13.444,"p50":6.901,"p95":12.586,"p99":12.884,"samples":1451},"solver_ms":{"maximum":5.589,"p50":4.459,"p95":4.993,"p99":5.241,"samples":557},"observation_ms":{"maximum":0.052,"p50":0.019,"p95":0.024,"p99":0.032,"samples":557},"presentation_ms":{"maximum":1.137,"p50":0.045,"p95":0.06,"p99":0.632,"samples":558},"process_peak_rss_bytes":691290112,"maximum_threads":23,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":9.28333333333333,"requested_native_workers":0,"last_tick_native_participants":3,"receipt":{"path":"performance-headless/bodies-and-native-water/workbench-salva-profile.json","sha256":"dbf87a4408123bb0f87d18fac842d14852781d78c4355393c91b2f70a7e1d50f"},"samples":{"path":"performance-headless/bodies-and-native-water/profile-samples.json","sha256":"837ddc2d6ce457b5d7be56cca0a64b1bc52ee2b97505d3b9b137de52f60d412e"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"sustained-1024","status":"PASS","population":1024,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":3600,"segments":14400,"physical_seconds":60.0,"wall_seconds":60.130204,"mechanical_ips":59.8700779395327,"native_tps":60.0031225571761,"graphical_fps":null,"frame_ms":{"maximum":20.493,"p50":3.032,"p95":17.595,"p99":18.097,"samples":8714},"solver_ms":{"maximum":13.213,"p50":9.944,"p95":10.826,"p99":11.744,"samples":3600},"observation_ms":{"maximum":0.141,"p50":0.054,"p95":0.063,"p99":0.074,"samples":3600},"presentation_ms":{"maximum":0.167,"p50":0.097,"p95":0.113,"p99":0.121,"samples":3600},"process_peak_rss_bytes":696754176,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":1,"presentation":0,"solver":0},"failures":[],"target_intervals":3600,"native_semantic_seconds":60.1333333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/sustained-1024/workbench-salva-profile.json","sha256":"b51a33ae5b2de037fa7df1de21a9e2e26f0b54e7d84502771e34a80b787827a3"},"samples":{"path":"performance-headless/sustained-1024/profile-samples.json","sha256":"032058c27f7b28a1f3be7ccae73b4253ac926ca7412e9c93ecad12859617259d"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[1024,1024,1024],"visible_in_view_at_three_frontiers":[1024,1024,1024],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"sustained-2048","status":"PASS","population":2048,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":3600,"segments":14400,"physical_seconds":60.0,"wall_seconds":68.882508,"mechanical_ips":52.2629054098901,"native_tps":60.0007189052989,"graphical_fps":null,"frame_ms":{"maximum":24.074,"p50":19.36,"p95":21.278,"p99":22.425,"samples":3606},"solver_ms":{"maximum":22.457,"p50":18.201,"p95":19.828,"p99":20.859,"samples":3600},"observation_ms":{"maximum":0.271,"p50":0.12,"p95":0.157,"p99":0.177,"samples":3600},"presentation_ms":{"maximum":0.346,"p50":0.19,"p95":0.226,"p99":0.27,"samples":3600},"process_peak_rss_bytes":698671104,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":533,"presentation":0,"solver":0},"failures":[],"target_intervals":3600,"native_semantic_seconds":68.8833333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/sustained-2048/workbench-salva-profile.json","sha256":"4e8ee5d04c1bfe62f5e383b2d40d22775d1cde296cbdf5c4cb5f2761fbfa6075"},"samples":{"path":"performance-headless/sustained-2048/profile-samples.json","sha256":"766628625eab79d195f0d19646b148e7fe10c8339b90556c47606ccec8c0c8d5"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[2048,2048,2048],"visible_in_view_at_three_frontiers":[2048,2048,2048],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"world-512","status":"PASS","population":256,"extent":512,"basin":512,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":9.999424,"mechanical_ips":60.0034561990771,"native_tps":60.0034561990771,"graphical_fps":null,"frame_ms":{"maximum":12.313,"p50":6.945,"p95":11.556,"p99":11.793,"samples":1449},"solver_ms":{"maximum":4.931,"p50":3.884,"p95":4.448,"p99":4.707,"samples":600},"observation_ms":{"maximum":0.055,"p50":0.029,"p95":0.037,"p99":0.046,"samples":600},"presentation_ms":{"maximum":0.07,"p50":0.036,"p95":0.044,"p99":0.058,"samples":600},"process_peak_rss_bytes":655769600,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/world-512/workbench-salva-profile.json","sha256":"5974035a275ed36734eda0c33fbc30a2a28e2cf4e378c7ddb33e9d6d47e9bfa1"},"samples":{"path":"performance-headless/world-512/profile-samples.json","sha256":"cd466f30a2ee9c678d015dfc85b95cba6a05a64a7be9a5afa66b189363f67872"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"world-1024","status":"PASS","population":256,"extent":1024,"basin":512,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.184436,"mechanical_ips":58.9134243663567,"native_tps":59.9935038130732,"graphical_fps":null,"frame_ms":{"maximum":12.438,"p50":6.947,"p95":11.395,"p99":11.901,"samples":1476},"solver_ms":{"maximum":5.296,"p50":2.848,"p95":4.449,"p99":4.829,"samples":600},"observation_ms":{"maximum":0.119,"p50":0.028,"p95":0.034,"p99":0.045,"samples":600},"presentation_ms":{"maximum":0.059,"p50":0.035,"p95":0.045,"p99":0.055,"samples":600},"process_peak_rss_bytes":695361536,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.1833333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/world-1024/workbench-salva-profile.json","sha256":"e32666dc2ccd6a801432ad5c8179c007122d3903d6afe722c863e622236273f8"},"samples":{"path":"performance-headless/world-1024/profile-samples.json","sha256":"921118ae140be4a5d4978139b5afc1057df0550163681ee1bf5240f4f531a3f8"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"world-2048","status":"PASS","population":256,"extent":2048,"basin":512,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.049555,"mechanical_ips":59.7041361532924,"native_tps":60.0026568340588,"graphical_fps":null,"frame_ms":{"maximum":15.272,"p50":6.945,"p95":11.464,"p99":12.99,"samples":1457},"solver_ms":{"maximum":7.91,"p50":3.699,"p95":4.605,"p99":6.71,"samples":600},"observation_ms":{"maximum":0.164,"p50":0.029,"p95":0.035,"p99":0.043,"samples":600},"presentation_ms":{"maximum":0.06,"p50":0.037,"p95":0.047,"p99":0.057,"samples":600},"process_peak_rss_bytes":831938560,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.05,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/world-2048/workbench-salva-profile.json","sha256":"8873b95f6e0338368be8aa0d255eb1f85263ca9b145fa7f278926f930414ae64"},"samples":{"path":"performance-headless/world-2048/profile-samples.json","sha256":"d643d0cec3d68edf8c1a0e02b7d9f261e30cce8a087a44a24b526e3f6743ac25"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"native-workers-0","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.018229,"mechanical_ips":59.89082501508,"native_tps":59.9906430567718,"graphical_fps":null,"frame_ms":{"maximum":15.759,"p50":6.897,"p95":13.812,"p99":14.393,"samples":1452},"solver_ms":{"maximum":8.562,"p50":5.914,"p95":7.04,"p99":7.693,"samples":600},"observation_ms":{"maximum":0.199,"p50":0.039,"p95":0.148,"p99":0.177,"samples":600},"presentation_ms":{"maximum":0.111,"p50":0.057,"p95":0.076,"p99":0.091,"samples":600},"process_peak_rss_bytes":689475584,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/native-workers-0/workbench-salva-profile.json","sha256":"dc484ddaf8cac855141d56a04dace87ba37c1293053fe46224f1d8300483e571"},"samples":{"path":"performance-headless/native-workers-0/profile-samples.json","sha256":"b751cecdcef292f68f0fbfa04a132147fa7abe78924c8569510c8ed4edc42657"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"native-workers-1","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.00304,"mechanical_ips":59.9817655432748,"native_tps":59.9817655432748,"graphical_fps":null,"frame_ms":{"maximum":15.121,"p50":6.802,"p95":13.626,"p99":14.091,"samples":1450},"solver_ms":{"maximum":7.94,"p50":5.965,"p95":6.896,"p99":7.191,"samples":600},"observation_ms":{"maximum":0.066,"p50":0.036,"p95":0.044,"p99":0.052,"samples":600},"presentation_ms":{"maximum":0.089,"p50":0.056,"p95":0.071,"p99":0.081,"samples":600},"process_peak_rss_bytes":695701504,"maximum_threads":14,"native_worker_capacity":1,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.0,"requested_native_workers":1,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/native-workers-1/workbench-salva-profile.json","sha256":"4795685710081db6a5001524a9b5c6d48fd450aaac6de9a6ca4bccd653e2ccd3"},"samples":{"path":"performance-headless/native-workers-1/profile-samples.json","sha256":"c54b036e1d723bb1e034f5f2753b78b9e7db90efe867b467811a3747afdc862e"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-auto","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":12.30224,"mechanical_ips":48.7716058213789,"native_tps":60.0703611699983,"graphical_fps":null,"frame_ms":{"maximum":15.451,"p50":6.923,"p95":12.374,"p99":12.626,"samples":1783},"solver_ms":{"maximum":8.29,"p50":4.957,"p95":5.35,"p99":5.549,"samples":600},"observation_ms":{"maximum":0.162,"p50":0.038,"p95":0.115,"p99":0.143,"samples":600},"presentation_ms":{"maximum":0.084,"p50":0.056,"p95":0.068,"p99":0.076,"samples":600},"process_peak_rss_bytes":695939072,"maximum_threads":21,"native_worker_capacity":4,"rayon":"auto","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":12.3166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-auto/workbench-salva-profile.json","sha256":"2ee4afe1ae6e4e81d8bf2dadb887fb6bc2b57c35f6f45c9a18cda12410ae8b63"},"samples":{"path":"performance-headless/rayon-auto/profile-samples.json","sha256":"2dab37e20d9bb602dab792dc138dcb9562e5fbeb18355c4128bd6d6e7016c25d"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-1","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":9.997984,"mechanical_ips":60.0120984390453,"native_tps":60.0120984390453,"graphical_fps":null,"frame_ms":{"maximum":14.856,"p50":6.561,"p95":13.81,"p99":14.289,"samples":1449},"solver_ms":{"maximum":8.348,"p50":6.236,"p95":7.089,"p99":7.501,"samples":600},"observation_ms":{"maximum":0.145,"p50":0.035,"p95":0.046,"p99":0.129,"samples":600},"presentation_ms":{"maximum":0.087,"p50":0.054,"p95":0.069,"p99":0.078,"samples":600},"process_peak_rss_bytes":689278976,"maximum_threads":19,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-1/workbench-salva-profile.json","sha256":"54b2e1ef94a2d8dd805073fa224b7c4633bb6a40e9813522b6c140726101ce93"},"samples":{"path":"performance-headless/rayon-1/profile-samples.json","sha256":"5a974cf1e7d1a162433d45d9847a42015ac22c71a967e75d431cb94a27068893"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-2","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.004499,"mechanical_ips":59.9730181391392,"native_tps":59.9730181391392,"graphical_fps":null,"frame_ms":{"maximum":14.461,"p50":6.929,"p95":12.679,"p99":13.656,"samples":1450},"solver_ms":{"maximum":7.356,"p50":4.926,"p95":6.21,"p99":7.019,"samples":600},"observation_ms":{"maximum":0.166,"p50":0.034,"p95":0.093,"p99":0.136,"samples":600},"presentation_ms":{"maximum":0.098,"p50":0.053,"p95":0.071,"p99":0.082,"samples":600},"process_peak_rss_bytes":695549952,"maximum_threads":19,"native_worker_capacity":4,"rayon":"2","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-2/workbench-salva-profile.json","sha256":"387a10fd700221afe51a95300086eaf0d896908053aa1747d419a5eda51f237d"},"samples":{"path":"performance-headless/rayon-2/profile-samples.json","sha256":"685b55178f0d9caa0e7c03bc146b25b0c6752c02e497dfb7eb2af25fa2e1d5a2"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-4","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.002391,"mechanical_ips":59.9856574293087,"native_tps":59.9856574293087,"graphical_fps":null,"frame_ms":{"maximum":14.862,"p50":6.914,"p95":12.708,"p99":13.808,"samples":1450},"solver_ms":{"maximum":7.757,"p50":5.007,"p95":6.332,"p99":7.094,"samples":600},"observation_ms":{"maximum":0.051,"p50":0.032,"p95":0.04,"p99":0.048,"samples":600},"presentation_ms":{"maximum":0.081,"p50":0.051,"p95":0.066,"p99":0.074,"samples":600},"process_peak_rss_bytes":689561600,"maximum_threads":21,"native_worker_capacity":4,"rayon":"4","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-4/workbench-salva-profile.json","sha256":"2f67d9bac4ff3e052dd73f4aa9169d7bfd5edb73d6ac2f0ff76317d0cb87480f"},"samples":{"path":"performance-headless/rayon-4/profile-samples.json","sha256":"a63e2f5537a66de50f4b082bac39e02052d60a06cc51ed6bff82fca9aaea6815"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]}
+        ]
+      },
+      {
+        "platform": "linux",
+        "mode": "performance-graphical",
+        "status": "PARTIAL",
+        "receipt": {
+          "path": "performance-graphical/receipt.json",
+          "sha256": "bc0e31461b0ab8c2023b0b8e0293dccacbf9c27fd88845ab1066d3fc919f5f9e"
+        },
+        "processor": "Intel(R) Xeon(R) 6975P-C",
+        "visible_processors": 4,
+        "renderer": {
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "api_version": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+          "driver": "opengl3",
+          "method": "gl_compatibility",
+          "vendor": "Mesa"
+        },
+        "actual_window_logical_viewport_and_framebuffer": [
+          1920,
+          1080
+        ],
+        "rows": [
+          {"name":"native-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.063278,"mechanical_ips":0.0,"native_tps":60.1195753510933,"graphical_fps":7.94969591419416,"frame_ms":{"maximum":146.08,"p50":119.415,"p95":142.179,"p99":146.08,"samples":80},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":982441984,"maximum_threads":33,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":525,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0833333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/native-0/workbench-salva-profile.json","sha256":"1541f24e3a16dbfbde2b9d6f8517d5ce822e135d3601f03c66a43a7ce2033e33"},"samples":{"path":"performance-graphical/native-0/profile-samples.json","sha256":"a79e3732f40fb6c08016b52c941495e7ee615d1399d6485484d1d6dd35126488"},"initial_condition":"empty_native_basin","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[0,0,0],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":0,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"8ff32ee8ae259f5d52ed88824ebabda0e6f30ba42523b119fc92c43addff927b","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"selected-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.006692,"mechanical_ips":0.0,"native_tps":60.0598079765021,"graphical_fps":8.89404810300947,"frame_ms":{"maximum":120.932,"p50":112.022,"p95":117.481,"p99":120.932,"samples":89},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":981143552,"maximum_threads":33,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":512,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/selected-0/workbench-salva-profile.json","sha256":"d007f882d25f5375c5ceb1033e387f005dfe360e55f8d2c5e276048b3917b1c8"},"samples":{"path":"performance-graphical/selected-0/profile-samples.json","sha256":"f1d8e3d38a5d28d6cd629736b3ba5533f2306859bc303d888921322de2b43db8"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[0,0,0],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":0,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"8ff32ee8ae259f5d52ed88824ebabda0e6f30ba42523b119fc92c43addff927b","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"particles-256","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":120,"segments":480,"physical_seconds":2.0,"wall_seconds":13.981834,"mechanical_ips":8.58256506263771,"native_tps":60.006434062942,"graphical_fps":8.58256506263771,"frame_ms":{"maximum":122.28,"p50":116.322,"p95":119.731,"p99":120.499,"samples":120},"solver_ms":{"maximum":5.27,"p50":4.066,"p95":4.75,"p99":5.261,"samples":120},"observation_ms":{"maximum":0.134,"p50":0.032,"p95":0.1,"p99":0.13,"samples":120},"presentation_ms":{"maximum":0.072,"p50":0.049,"p95":0.057,"p99":0.066,"samples":120},"process_peak_rss_bytes":984354816,"maximum_threads":33,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":719,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":13.9833333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/particles-256/workbench-salva-profile.json","sha256":"2e69b27f2a568d610ba542fd5f439f16c9530b04debe356da25870ac700bbeb2"},"samples":{"path":"performance-graphical/particles-256/profile-samples.json","sha256":"56b4337ebea1c57bea587b020cbb3b805f5e91f49e0640302772ddbaf1d1cb7c"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[256,256,256],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":150,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"576744be34068c9a651ed4ad2da6180d058f9a1851337656ef170d05b1fd7940","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"particles-1024","status":"PASS","population":1024,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":120,"segments":480,"physical_seconds":2.0,"wall_seconds":14.87133,"mechanical_ips":8.06921774985828,"native_tps":60.0484287551954,"graphical_fps":8.06921774985828,"frame_ms":{"maximum":130.31,"p50":123.672,"p95":126.931,"p99":129.154,"samples":120},"solver_ms":{"maximum":12.486,"p50":10.009,"p95":10.903,"p99":11.379,"samples":120},"observation_ms":{"maximum":0.227,"p50":0.061,"p95":0.115,"p99":0.211,"samples":120},"presentation_ms":{"maximum":0.2,"p50":0.128,"p95":0.146,"p99":0.188,"samples":120},"process_peak_rss_bytes":985567232,"maximum_threads":33,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":773,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":14.8833333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/particles-1024/workbench-salva-profile.json","sha256":"ca824646274ea339310b91de1f8bf4c7b3c92495a3a6c1f14e86ada47677bb5b"},"samples":{"path":"performance-graphical/particles-1024/profile-samples.json","sha256":"8fe673d13fb2469123a24831ff5d902bc66a53610f60ec683f9e32c006746379"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[1024,1024,1024],"visible_in_view_at_three_frontiers":[1024,1024,1024],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[1024,1024,1024],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":150,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"902465fadc11e681cf269f0dc4fcfcb5a2f64c2c99c90a8a3585a26bcfb800b0","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"bodies-and-native-water","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":120,"segments":480,"physical_seconds":2.0,"wall_seconds":15.009019,"mechanical_ips":7.99519275710158,"native_tps":7.99519275710158,"graphical_fps":7.99519275710158,"frame_ms":{"maximum":140.444,"p50":124.504,"p95":130.789,"p99":134.01,"samples":120},"solver_ms":{"maximum":5.41,"p50":4.296,"p95":4.824,"p99":5.275,"samples":120},"observation_ms":{"maximum":0.099,"p50":0.027,"p95":0.033,"p99":0.042,"samples":120},"presentation_ms":{"maximum":0.098,"p50":0.07,"p95":0.085,"p99":0.096,"samples":120},"process_peak_rss_bytes":993439744,"maximum_threads":37,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":2.0,"requested_native_workers":0,"last_tick_native_participants":3,"receipt":{"path":"performance-graphical/bodies-and-native-water/workbench-salva-profile.json","sha256":"23df864b984a233fe2466ab30efe298604d222599096ec48b09d41a3513bc8c1"},"samples":{"path":"performance-graphical/bodies-and-native-water/profile-samples.json","sha256":"cb1a104ccb9965c5fabb37523b19783db48d29e830588217b838ab2bfef0fe7f"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[256,256,256],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":150,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"9efb849b802250502c4f8cd9e1582400a697dd11e3d44e1dade92cb4bb80d793","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"sustained-512","status":"FAIL","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":1504,"segments":6016,"physical_seconds":25.0666666666667,"wall_seconds":180.018476,"mechanical_ips":8.35469799222164,"native_tps":59.9993969507885,"graphical_fps":8.35469799222164,"frame_ms":{"maximum":141.867,"p50":119.346,"p95":123.448,"p99":130.184,"samples":1504},"solver_ms":{"maximum":14.426,"p50":6.185,"p95":7.119,"p99":7.666,"samples":1504},"observation_ms":{"maximum":0.207,"p50":0.042,"p95":0.131,"p99":0.172,"samples":1504},"presentation_ms":{"maximum":0.831,"p50":0.077,"p95":0.093,"p99":0.107,"samples":1504},"process_peak_rss_bytes":980582400,"maximum_threads":33,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":false,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":9297,"presentation":0,"solver":0},"failures":["profile completion deadline or runtime fault","exact fixed completed interval horizon was not preserved"],"target_intervals":1800,"native_semantic_seconds":180.016666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/sustained-512/workbench-salva-profile.json","sha256":"fc3c56a87953b121dedbd9d94ab3ee22de3f61e1631dd8fc46f5a8013b9fc794"},"samples":{"path":"performance-graphical/sustained-512/profile-samples.json","sha256":"e5246a703ae85d5fd631a1c24b141ec8e5defc911408c3a451f2392fa32aeca0"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[512,512,512],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":1534,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"78d4aedb1cd0abb40722769a522771fedd96123f97fdd4e73876800f2616269e","same_mechanical_endpoint_as_measurement":true}}
+        ]
+      },
+      {
+        "platform": "windows",
+        "mode": "performance-headless",
+        "status": "PASS",
+        "receipt": {
+          "path": "performance-headless/receipt.json",
+          "sha256": "1257f16c97701d6ea54213c79a87f63f0fcc6f8435e77f77dcc16e81e652592d"
+        },
+        "processor": "AMD EPYC 9V45 96-Core Processor",
+        "visible_processors": 4,
+        "renderer": {
+          "adapter": "",
+          "api_version": "",
+          "driver": "opengl3",
+          "method": "gl_compatibility",
+          "vendor": ""
+        },
+        "actual_window_logical_viewport_and_framebuffer": [
+          1920,
+          1080
+        ],
+        "rows": [
+          {"name":"native-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.004916,"mechanical_ips":0.0,"native_tps":59.9705184931088,"graphical_fps":null,"frame_ms":{"maximum":7.532,"p50":6.9,"p95":6.965,"p99":6.988,"samples":1450},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":632262656,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/native-0/workbench-salva-profile.json","sha256":"8404cca643e3411527c04bc242d7beec10d5cd27e4496e6d4fa869c0fddd7f63"},"samples":{"path":"performance-headless/native-0/profile-samples.json","sha256":"7eebc710ab9c5b63b03f43200f1ce84a08e85a811a1609d6f20b16d84d637235"},"initial_condition":"empty_native_basin","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"selected-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.004971,"mechanical_ips":0.0,"native_tps":59.970188819138,"graphical_fps":null,"frame_ms":{"maximum":7.067,"p50":6.9,"p95":6.963,"p99":6.979,"samples":1450},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":636219392,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/selected-0/workbench-salva-profile.json","sha256":"109594ca019b233bd83dc166c9f7338d4abca1c1078cef93a58a7af12a905390"},"samples":{"path":"performance-headless/selected-0/profile-samples.json","sha256":"64c07fc84cdab80bd0d56f502e4e2f05c6d63b541a47b42e77a847501591a593"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-64","status":"PASS","population":64,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.004817,"mechanical_ips":59.9711119153904,"native_tps":59.9711119153904,"graphical_fps":null,"frame_ms":{"maximum":12.228,"p50":6.899,"p95":8.072,"p99":9.511,"samples":1450},"solver_ms":{"maximum":4.177,"p50":0.799,"p95":1.453,"p99":3.345,"samples":600},"observation_ms":{"maximum":0.137,"p50":0.008,"p95":0.015,"p99":0.023,"samples":600},"presentation_ms":{"maximum":0.033,"p50":0.011,"p95":0.017,"p99":0.02,"samples":600},"process_peak_rss_bytes":633348096,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-64/workbench-salva-profile.json","sha256":"d5d00641959a03bae146722ea7ec1380c881d3423158271fa4514040c4bdb130"},"samples":{"path":"performance-headless/particles-64/profile-samples.json","sha256":"0f2df41e0a11b2a32fc115b1c66d4767063139aa5da743ba5ceec5f920e23230"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[64,64,64],"visible_in_view_at_three_frontiers":[64,64,64],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-128","status":"PASS","population":128,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":498,"segments":1992,"physical_seconds":8.3,"wall_seconds":10.004843,"mechanical_ips":49.7758935347611,"native_tps":59.9709560659773,"graphical_fps":null,"frame_ms":{"maximum":11.367,"p50":6.9,"p95":8.463,"p99":8.671,"samples":1450},"solver_ms":{"maximum":4.342,"p50":1.313,"p95":1.522,"p99":1.644,"samples":498},"observation_ms":{"maximum":0.072,"p50":0.009,"p95":0.02,"p99":0.024,"samples":498},"presentation_ms":{"maximum":0.036,"p50":0.013,"p95":0.022,"p99":0.024,"samples":498},"process_peak_rss_bytes":635125760,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-128/workbench-salva-profile.json","sha256":"31217048e6543b662b6c54fb1a131d3fc37ce7abe241b54f42e52680364fd28c"},"samples":{"path":"performance-headless/particles-128/profile-samples.json","sha256":"78759da88e7d77131eb8d837fbd6dc1ec5ea169ea0d06aa2dcf628e4ce44e636"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[128,128,128],"visible_in_view_at_three_frontiers":[128,128,128],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-256","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":526,"segments":2104,"physical_seconds":8.76666666666667,"wall_seconds":10.00293,"mechanical_ips":52.5845927143347,"native_tps":59.9824251494312,"graphical_fps":null,"frame_ms":{"maximum":29.941,"p50":6.899,"p95":9.946,"p99":11.436,"samples":1443},"solver_ms":{"maximum":22.902,"p50":2.701,"p95":3.441,"p99":15.877,"samples":526},"observation_ms":{"maximum":0.173,"p50":0.014,"p95":0.018,"p99":0.024,"samples":526},"presentation_ms":{"maximum":0.151,"p50":0.022,"p95":0.027,"p99":0.041,"samples":526},"process_peak_rss_bytes":635379712,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":4,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-256/workbench-salva-profile.json","sha256":"2654019578892de6cc19598cf86a72247c76d8eddc0d73ecec9665216bbd2d15"},"samples":{"path":"performance-headless/particles-256/profile-samples.json","sha256":"7471c7679bca9f5ad6920a43d38e038239ef745bd2c85d6a1cca639d336e7858"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-512","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":465,"segments":1860,"physical_seconds":7.75,"wall_seconds":10.000539,"mechanical_ips":46.497493785085,"native_tps":60.0967607845937,"graphical_fps":null,"frame_ms":{"maximum":27.953,"p50":6.901,"p95":11.993,"p99":12.535,"samples":1443},"solver_ms":{"maximum":20.681,"p50":4.583,"p95":5.073,"p99":16.396,"samples":465},"observation_ms":{"maximum":0.381,"p50":0.022,"p95":0.032,"p99":0.048,"samples":465},"presentation_ms":{"maximum":0.223,"p50":0.042,"p95":0.055,"p99":0.086,"samples":466},"process_peak_rss_bytes":636612608,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":1,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-512/workbench-salva-profile.json","sha256":"eb849535e9bb0e05ddf2a389b6b7ad73f17f1331996059acb348d27c3ceeb4a4"},"samples":{"path":"performance-headless/particles-512/profile-samples.json","sha256":"bda953341e85d979ec99ee8f4df4d92c8e155bc3a2c5533b2f5cc202737a9386"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-1024","status":"PASS","population":1024,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":491,"segments":1964,"physical_seconds":8.18333333333333,"wall_seconds":10.005364,"mechanical_ips":49.0736768797217,"native_tps":59.9678332542424,"graphical_fps":null,"frame_ms":{"maximum":16.578,"p50":6.284,"p95":14.782,"p99":15.298,"samples":1450},"solver_ms":{"maximum":9.462,"p50":7.444,"p95":8.028,"p99":8.807,"samples":491},"observation_ms":{"maximum":0.068,"p50":0.038,"p95":0.048,"p99":0.055,"samples":491},"presentation_ms":{"maximum":0.144,"p50":0.079,"p95":0.096,"p99":0.134,"samples":491},"process_peak_rss_bytes":633753600,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-1024/workbench-salva-profile.json","sha256":"f1a093a26a7e0e6870196835c64d799a9470092f1c1657a6b054ace428534e69"},"samples":{"path":"performance-headless/particles-1024/profile-samples.json","sha256":"a4207173072edc7ec807d007226dcb7846e7caef7206daea6c24a26a22103e4d"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[1024,1024,1024],"visible_in_view_at_three_frontiers":[1024,1024,1024],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-2048","status":"PASS","population":2048,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":578,"segments":2312,"physical_seconds":9.63333333333333,"wall_seconds":10.014404,"mechanical_ips":57.7168646281896,"native_tps":60.0135564732559,"graphical_fps":null,"frame_ms":{"maximum":33.349,"p50":1.017,"p95":19.761,"p99":20.523,"samples":1411},"solver_ms":{"maximum":31.909,"p50":12.349,"p95":13.244,"p99":19.457,"samples":578},"observation_ms":{"maximum":0.253,"p50":0.072,"p95":0.084,"p99":0.092,"samples":578},"presentation_ms":{"maximum":0.574,"p50":0.159,"p95":0.177,"p99":0.235,"samples":578},"process_peak_rss_bytes":635039744,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":12,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-2048/workbench-salva-profile.json","sha256":"72ca40afd0ffec8c5f705e9d3344dabef0cb031bab765b84dfa4c6d9045d206e"},"samples":{"path":"performance-headless/particles-2048/profile-samples.json","sha256":"c45fbdc883c569bd6e52827e0af22a516dfe5a133b334d298aa7aadc2540f58d"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[2048,2048,2048],"visible_in_view_at_three_frontiers":[2048,2048,2048],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-4096","status":"PASS","population":4096,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":380,"segments":1520,"physical_seconds":6.33333333333333,"wall_seconds":10.009113,"mechanical_ips":37.9654021290398,"native_tps":60.1451896886367,"graphical_fps":null,"frame_ms":{"maximum":63.785,"p50":24.624,"p95":34.223,"p99":39.324,"samples":380},"solver_ms":{"maximum":61.875,"p50":23.0,"p95":32.005,"p99":37.519,"samples":380},"observation_ms":{"maximum":0.273,"p50":0.138,"p95":0.153,"p99":0.168,"samples":380},"presentation_ms":{"maximum":0.84,"p50":0.31,"p95":0.335,"p99":0.391,"samples":380},"process_peak_rss_bytes":634880000,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":222,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.0333333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-4096/workbench-salva-profile.json","sha256":"a8409ed19b2833c595d84d0c6becc8888c529cf691a7466a9c4b2e6b35cfaa41"},"samples":{"path":"performance-headless/particles-4096/profile-samples.json","sha256":"aa623ded02a463afcb6ed756de05cc1f95b8fe31658906964e65b8e76d93f178"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[4096,4096,4096],"visible_in_view_at_three_frontiers":[4096,4096,4096],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"particles-8192","status":"PASS","population":8192,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":145,"segments":580,"physical_seconds":2.41666666666667,"wall_seconds":10.032652,"mechanical_ips":14.4528086890685,"native_tps":60.7017964940875,"graphical_fps":null,"frame_ms":{"maximum":157.396,"p50":63.345,"p95":109.927,"p99":118.737,"samples":145},"solver_ms":{"maximum":154.615,"p50":60.414,"p95":106.526,"p99":115.394,"samples":145},"observation_ms":{"maximum":0.845,"p50":0.267,"p95":0.29,"p99":0.582,"samples":145},"presentation_ms":{"maximum":0.727,"p50":0.602,"p95":0.635,"p99":0.654,"samples":145},"process_peak_rss_bytes":635256832,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":464,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":10.15,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/particles-8192/workbench-salva-profile.json","sha256":"da114c3f673421c52164378483e1692e0016c134a19e982fe4514d9811dc1153"},"samples":{"path":"performance-headless/particles-8192/profile-samples.json","sha256":"1e0caa20a3b8c6fec8fbbc5d3f20249114fa398832fa12f6cabbf9f633d453f2"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[8192,8192,8192],"visible_in_view_at_three_frontiers":[8192,8192,8192],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"bodies-and-native-water","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":557,"segments":2228,"physical_seconds":9.28333333333333,"wall_seconds":10.005685,"mechanical_ips":55.6683525415801,"native_tps":55.6683525415801,"graphical_fps":null,"frame_ms":{"maximum":21.398,"p50":6.9,"p95":11.902,"p99":12.171,"samples":1449},"solver_ms":{"maximum":11.991,"p50":3.507,"p95":3.861,"p99":4.167,"samples":557},"observation_ms":{"maximum":0.051,"p50":0.023,"p95":0.027,"p99":0.04,"samples":557},"presentation_ms":{"maximum":0.073,"p50":0.032,"p95":0.052,"p99":0.059,"samples":557},"process_peak_rss_bytes":644231168,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":9.28333333333333,"requested_native_workers":0,"last_tick_native_participants":4,"receipt":{"path":"performance-headless/bodies-and-native-water/workbench-salva-profile.json","sha256":"5266efccd71c061cee1917c8152b3f54c1bc1915779e196644c96c71cb9b8fba"},"samples":{"path":"performance-headless/bodies-and-native-water/profile-samples.json","sha256":"537dff91de07c68321590ae075e9b2f589de9ab585cfb8d81699f93ad9444ebd"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"sustained-1024","status":"PASS","population":1024,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":3600,"segments":14400,"physical_seconds":60.0,"wall_seconds":60.812839,"mechanical_ips":59.1980256011399,"native_tps":60.0037765051554,"graphical_fps":null,"frame_ms":{"maximum":41.885,"p50":5.055,"p95":15.431,"p99":15.94,"samples":8775},"solver_ms":{"maximum":35.034,"p50":7.786,"p95":8.589,"p99":9.66,"samples":3600},"observation_ms":{"maximum":0.359,"p50":0.047,"p95":0.054,"p99":0.065,"samples":3600},"presentation_ms":{"maximum":0.442,"p50":0.085,"p95":0.103,"p99":0.127,"samples":3600},"process_peak_rss_bytes":632451072,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":13,"presentation":0,"solver":0},"failures":[],"target_intervals":3600,"native_semantic_seconds":60.8166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/sustained-1024/workbench-salva-profile.json","sha256":"eeceacfae8b27bdba2037baf1fb401f96a96792c4afb2b538925b2ef21dfa0fd"},"samples":{"path":"performance-headless/sustained-1024/profile-samples.json","sha256":"23add690d7d896fc031fcc38551f11d75bd13049cc8bc171eff4bb55e0b51c5e"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[1024,1024,1024],"visible_in_view_at_three_frontiers":[1024,1024,1024],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"sustained-2048","status":"PASS","population":2048,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":3600,"segments":14400,"physical_seconds":60.0,"wall_seconds":63.457857,"mechanical_ips":56.7305637188473,"native_tps":60.0083296226029,"graphical_fps":null,"frame_ms":{"maximum":45.368,"p50":1.284,"p95":20.444,"p99":21.268,"samples":8684},"solver_ms":{"maximum":40.158,"p50":12.665,"p95":13.849,"p99":15.738,"samples":3600},"observation_ms":{"maximum":0.77,"p50":0.082,"p95":0.096,"p99":0.106,"samples":3600},"presentation_ms":{"maximum":0.893,"p50":0.163,"p95":0.182,"p99":0.233,"samples":3600},"process_peak_rss_bytes":648519680,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":147,"presentation":0,"solver":0},"failures":[],"target_intervals":3600,"native_semantic_seconds":63.4666666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/sustained-2048/workbench-salva-profile.json","sha256":"bd0211833af579a9d026430df8287445cb07d168fd597e9b83a47f3f3664a802"},"samples":{"path":"performance-headless/sustained-2048/profile-samples.json","sha256":"a99a5ffd5ef1ba5bbfc0140548383efc9db9a4882664422f0b0e390fade47d02"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[2048,2048,2048],"visible_in_view_at_three_frontiers":[2048,2048,2048],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"world-512","status":"PASS","population":256,"extent":512,"basin":512,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":11.308013,"mechanical_ips":53.0597196872695,"native_tps":60.04591611276,"graphical_fps":null,"frame_ms":{"maximum":25.266,"p50":6.9,"p95":10.093,"p99":10.748,"samples":1637},"solver_ms":{"maximum":17.666,"p50":2.572,"p95":3.162,"p99":7.832,"samples":600},"observation_ms":{"maximum":0.128,"p50":0.015,"p95":0.026,"p99":0.028,"samples":600},"presentation_ms":{"maximum":0.133,"p50":0.025,"p95":0.035,"p99":0.049,"samples":600},"process_peak_rss_bytes":593633280,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":1,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":11.3166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/world-512/workbench-salva-profile.json","sha256":"e0f9df51f620fd9488437377b4c3b4cdbf016bc364efd6fc9502cc99295da6c6"},"samples":{"path":"performance-headless/world-512/profile-samples.json","sha256":"210f46da8a839c5bf82cf9a6b50a100cc2a86be581707d235bbbe6ac068b0d27"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"world-1024","status":"PASS","population":256,"extent":1024,"basin":512,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.0868,"mechanical_ips":59.4836816433358,"native_tps":59.9793789903636,"graphical_fps":null,"frame_ms":{"maximum":17.615,"p50":6.899,"p95":9.99,"p99":10.705,"samples":1462},"solver_ms":{"maximum":10.539,"p50":2.634,"p95":3.137,"p99":3.902,"samples":600},"observation_ms":{"maximum":0.096,"p50":0.017,"p95":0.025,"p99":0.032,"samples":600},"presentation_ms":{"maximum":0.069,"p50":0.025,"p95":0.032,"p99":0.045,"samples":600},"process_peak_rss_bytes":638451712,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.0833333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/world-1024/workbench-salva-profile.json","sha256":"f56d64072b27ece9e34242e6ee4ae257bede2db37ab1901619b23e13888b046a"},"samples":{"path":"performance-headless/world-1024/profile-samples.json","sha256":"d289c3b8b9f22c2d5696f792d372bc012658ab3b33afb6fceff30a671fb3c9f5"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"world-2048","status":"PASS","population":256,"extent":2048,"basin":512,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.139084,"mechanical_ips":59.1769434004097,"native_tps":60.0645975514159,"graphical_fps":null,"frame_ms":{"maximum":23.769,"p50":6.899,"p95":9.916,"p99":11.403,"samples":1469},"solver_ms":{"maximum":16.449,"p50":2.527,"p95":2.991,"p99":6.52,"samples":600},"observation_ms":{"maximum":0.118,"p50":0.015,"p95":0.024,"p99":0.028,"samples":600},"presentation_ms":{"maximum":0.084,"p50":0.022,"p95":0.031,"p99":0.045,"samples":600},"process_peak_rss_bytes":783622144,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.15,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/world-2048/workbench-salva-profile.json","sha256":"614adb131f75501da5c00433cc47fd479dce907f1e050e1109d73b3544f9619b"},"samples":{"path":"performance-headless/world-2048/profile-samples.json","sha256":"ebe8c21f90c9ac6e08c54b9298c23cb1edb744701817aa915bb8c9f3ebbf2288"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"native-workers-0","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":11.558994,"mechanical_ips":51.907631408062,"native_tps":59.9533142763116,"graphical_fps":null,"frame_ms":{"maximum":32.141,"p50":6.901,"p95":12.59,"p99":17.001,"samples":1644},"solver_ms":{"maximum":30.45,"p50":4.647,"p95":6.995,"p99":19.588,"samples":600},"observation_ms":{"maximum":0.37,"p50":0.026,"p95":0.037,"p99":0.049,"samples":600},"presentation_ms":{"maximum":0.192,"p50":0.045,"p95":0.065,"p99":0.128,"samples":600},"process_peak_rss_bytes":638877696,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":5,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":11.55,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/native-workers-0/workbench-salva-profile.json","sha256":"6c18e0dafac25e8e158df41858ce87d34364d2f5662ddeda14f276d1bdee6f8b"},"samples":{"path":"performance-headless/native-workers-0/profile-samples.json","sha256":"239badd4de670f7a22fae86a2aaf6d1dfaf0528d24378553dd9a929a74cea58a"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"native-workers-1","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.251963,"mechanical_ips":58.5253770424259,"native_tps":59.9885114684866,"graphical_fps":null,"frame_ms":{"maximum":13.026,"p50":6.9,"p95":12.039,"p99":12.481,"samples":1486},"solver_ms":{"maximum":5.882,"p50":4.475,"p95":5.153,"p99":5.523,"samples":600},"observation_ms":{"maximum":0.046,"p50":0.023,"p95":0.031,"p99":0.039,"samples":600},"presentation_ms":{"maximum":0.076,"p50":0.041,"p95":0.061,"p99":0.073,"samples":600},"process_peak_rss_bytes":636051456,"maximum_threads":null,"native_worker_capacity":1,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.25,"requested_native_workers":1,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/native-workers-1/workbench-salva-profile.json","sha256":"6165d4704ac9d5a004f5be5c7af07973269da239d5d9efb2124cfbb0d25fd1ea"},"samples":{"path":"performance-headless/native-workers-1/profile-samples.json","sha256":"fcb0c9605cee2b1a8731ba37ca755fd8809afff7fe5add6c379f2a62477e39b6"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-auto","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":11.201821,"mechanical_ips":53.5627198470677,"native_tps":60.079517428461,"graphical_fps":null,"frame_ms":{"maximum":22.424,"p50":6.901,"p95":13.173,"p99":15.122,"samples":1621},"solver_ms":{"maximum":15.171,"p50":5.745,"p95":6.386,"p99":13.728,"samples":600},"observation_ms":{"maximum":0.13,"p50":0.026,"p95":0.033,"p99":0.044,"samples":600},"presentation_ms":{"maximum":0.246,"p50":0.043,"p95":0.057,"p99":0.092,"samples":600},"process_peak_rss_bytes":647565312,"maximum_threads":null,"native_worker_capacity":4,"rayon":"auto","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":4,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":11.2166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-auto/workbench-salva-profile.json","sha256":"3f36adf95bc4702959f53f87c830cdae31a93af83de444849770ca1f2c0e9892"},"samples":{"path":"performance-headless/rayon-auto/profile-samples.json","sha256":"a323a061d76ef1be54ec2b9065369991031aae105b244b8bf2664a47cde9a6f7"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-1","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":11.016281,"mechanical_ips":54.4648416284951,"native_tps":60.0021005273921,"graphical_fps":null,"frame_ms":{"maximum":25.092,"p50":6.901,"p95":12.063,"p99":12.898,"samples":1595},"solver_ms":{"maximum":17.668,"p50":4.542,"p95":5.358,"p99":6.54,"samples":600},"observation_ms":{"maximum":0.049,"p50":0.024,"p95":0.032,"p99":0.038,"samples":600},"presentation_ms":{"maximum":0.079,"p50":0.044,"p95":0.056,"p99":0.071,"samples":600},"process_peak_rss_bytes":639320064,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":1,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":11.0166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-1/workbench-salva-profile.json","sha256":"b1d8233e32d578b667a434dc86861913a9e449c48ec35b16b123479228468dc0"},"samples":{"path":"performance-headless/rayon-1/profile-samples.json","sha256":"8673db4684bc0c6a9c7674ef8f0d5bce42efd67fb5192b7fca7f0c7007c1361e"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-2","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":10.427137,"mechanical_ips":57.5421613814032,"native_tps":60.035655041264,"graphical_fps":null,"frame_ms":{"maximum":27.41,"p50":6.901,"p95":12.746,"p99":13.679,"samples":1508},"solver_ms":{"maximum":20.093,"p50":5.229,"p95":6.358,"p99":8.445,"samples":600},"observation_ms":{"maximum":0.048,"p50":0.025,"p95":0.034,"p99":0.041,"samples":600},"presentation_ms":{"maximum":0.097,"p50":0.044,"p95":0.061,"p99":0.074,"samples":600},"process_peak_rss_bytes":632553472,"maximum_threads":null,"native_worker_capacity":4,"rayon":"2","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":2,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":10.4333333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-2/workbench-salva-profile.json","sha256":"2b5033450214a1a32c204a75a829e2ca8ea491949e313ab5f2a596845fd63412"},"samples":{"path":"performance-headless/rayon-2/profile-samples.json","sha256":"cfa71aa1a1195a83f7833891bcb86986c13f9e6c5be2ae6a679dc7e0ae704ac0"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]},
+          {"name":"rayon-4","status":"PASS","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":600,"segments":2400,"physical_seconds":10.0,"wall_seconds":12.112865,"mechanical_ips":49.5341110463957,"native_tps":60.0188312178828,"graphical_fps":null,"frame_ms":{"maximum":22.288,"p50":6.9,"p95":13.234,"p99":14.055,"samples":1753},"solver_ms":{"maximum":16.985,"p50":5.769,"p95":6.568,"p99":12.825,"samples":600},"observation_ms":{"maximum":0.116,"p50":0.03,"p95":0.038,"p99":0.044,"samples":600},"presentation_ms":{"maximum":0.249,"p50":0.048,"p95":0.072,"p99":0.082,"samples":600},"process_peak_rss_bytes":635580416,"maximum_threads":null,"native_worker_capacity":4,"rayon":"4","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":0,"presentation":0,"solver":0},"failures":[],"target_intervals":600,"native_semantic_seconds":12.1166666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-headless/rayon-4/workbench-salva-profile.json","sha256":"8dcfb2aa7a25272cfe92a11b54dc01eb451acdfc772661cca586c77ea4165658"},"samples":{"path":"performance-headless/rayon-4/profile-samples.json","sha256":"02935ef875bdc5f7952617735812d7afcf16d9580c2f433c7547e545a23b9798"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0]}
+        ]
+      },
+      {
+        "platform": "windows",
+        "mode": "performance-graphical",
+        "status": "PARTIAL",
+        "receipt": {
+          "path": "performance-graphical/receipt.json",
+          "sha256": "576c2d4e70eff59961529f011117e4f39c799da5eb941afa8c0188142f0df1cc"
+        },
+        "processor": "AMD EPYC 9V45 96-Core Processor",
+        "visible_processors": 4,
+        "renderer": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "api_version": "OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40)",
+          "driver": "opengl3_angle",
+          "method": "gl_compatibility",
+          "vendor": "Google Inc. (Microsoft)"
+        },
+        "actual_window_logical_viewport_and_framebuffer": [
+          1920,
+          1080
+        ],
+        "rows": [
+          {"name":"native-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.172415,"mechanical_ips":0.0,"native_tps":43.4508423024424,"graphical_fps":4.2271181425453,"frame_ms":{"maximum":259.425,"p50":240.021,"p95":254.093,"p99":259.425,"samples":43},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":911290368,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":400,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":7.36666666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/native-0/workbench-salva-profile.json","sha256":"30a126e0c14098e7d1ec366b7ce071724e3f9a7b1ec6bd92a341186444fa04e9"},"samples":{"path":"performance-graphical/native-0/profile-samples.json","sha256":"6afce9e7832bc44434665518c5387dc60e725c923317bb0efc1a6ed745451abc"},"initial_condition":"empty_native_basin","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[0,0,0],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":0,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"120a62f7193a9a13945a8a5652c6dfe5a03a3e715e8a75f85f7cbab0e62f36fc","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"selected-0","status":"PASS","population":0,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":0,"segments":0,"physical_seconds":0.0,"wall_seconds":10.021698,"mechanical_ips":0.0,"native_tps":43.2062510764144,"graphical_fps":4.19090657092241,"frame_ms":{"maximum":255.677,"p50":242.736,"p95":253.08,"p99":255.677,"samples":42},"solver_ms":{"samples":0},"observation_ms":{"samples":0},"presentation_ms":{"samples":0},"process_peak_rss_bytes":909647872,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":391,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":7.21666666666667,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/selected-0/workbench-salva-profile.json","sha256":"197232c2514ae5c7fa5ee6f027320e533e30eef225f1993640e4370789bdb33b"},"samples":{"path":"performance-graphical/selected-0/profile-samples.json","sha256":"94a078bb5dc3b612ba5f5bb8cfc6f052a048a7cc8438d939dc44a0f7bed79426"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[0,0,0],"visible_in_view_at_three_frontiers":[0,0,0],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[0,0,0],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":0,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"120a62f7193a9a13945a8a5652c6dfe5a03a3e715e8a75f85f7cbab0e62f36fc","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"particles-256","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":120,"segments":480,"physical_seconds":2.0,"wall_seconds":29.585215,"mechanical_ips":4.0560800386274,"native_tps":35.9977103428182,"graphical_fps":4.15748203959309,"frame_ms":{"maximum":488.784,"p50":193.535,"p95":478.411,"p99":487.065,"samples":123},"solver_ms":{"maximum":219.377,"p50":43.898,"p95":183.397,"p99":216.955,"samples":120},"observation_ms":{"maximum":0.063,"p50":0.032,"p95":0.05,"p99":0.058,"samples":120},"presentation_ms":{"maximum":433.004,"p50":0.095,"p95":257.899,"p99":427.373,"samples":120},"process_peak_rss_bytes":918024192,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":945,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":17.75,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/particles-256/workbench-salva-profile.json","sha256":"ad271b576c2e01c33dc0fb84329c0a2f9bfa1e976a03648cf7c9a0f5f9f79b26"},"samples":{"path":"performance-graphical/particles-256/profile-samples.json","sha256":"be5993edc26fcbcc8ad0d4deb82e4997f1e532d2bdc0b23cb228225cef741c2d"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[256,256,256],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":150,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"a9ad3ff3a90e332e348975ef56f8ec314c2b2b84bdb48dc467d7d93df0e248ee","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"particles-1024","status":"PASS","population":1024,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":120,"segments":480,"physical_seconds":2.0,"wall_seconds":28.979696,"mechanical_ips":4.14083018676248,"native_tps":39.3033798560206,"graphical_fps":4.14083018676248,"frame_ms":{"maximum":489.732,"p50":230.17,"p95":480.132,"p99":484.451,"samples":120},"solver_ms":{"maximum":240.022,"p50":173.554,"p95":230.791,"p99":239.882,"samples":120},"observation_ms":{"maximum":0.14,"p50":0.061,"p95":0.074,"p99":0.087,"samples":120},"presentation_ms":{"maximum":255.611,"p50":0.187,"p95":248.182,"p99":252.431,"samples":120},"process_peak_rss_bytes":910131200,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":1019,"presentation":0,"solver":0},"failures":[],"target_intervals":120,"native_semantic_seconds":18.9833333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/particles-1024/workbench-salva-profile.json","sha256":"a21480fd5b4f2f3e603585f0c1507b3be13fd8f7456c4582a322f85096e2ee90"},"samples":{"path":"performance-graphical/particles-1024/profile-samples.json","sha256":"1654f1f49da6fb3860d5140030069fac3eef80382bca5933adc0d9ee9191e5c9"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[1024,1024,1024],"visible_in_view_at_three_frontiers":[1024,1024,1024],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[1024,1024,1024],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":150,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"cae950aed3fd46e3c94a35859acc4ca69dfcfa1168e5be3ed0f9fc930ad531d3","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"bodies-and-native-water","status":"PASS","population":256,"extent":1024,"basin":1024,"horizon":"dual_minimum","intervals":120,"segments":480,"physical_seconds":2.0,"wall_seconds":19.686755,"mechanical_ips":6.09546875551608,"native_tps":6.09546875551608,"graphical_fps":3.75887239923492,"frame_ms":{"maximum":511.929,"p50":264.777,"p95":469.208,"p99":511.929,"samples":74},"solver_ms":{"maximum":194.637,"p50":41.602,"p95":190.245,"p99":194.637,"samples":74},"observation_ms":{"maximum":0.065,"p50":0.032,"p95":0.045,"p99":0.065,"samples":74},"presentation_ms":{"maximum":0.086,"p50":0.06,"p95":0.079,"p99":0.086,"samples":74},"process_peak_rss_bytes":913068032,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":true,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":48,"presentation":0,"solver":46},"failures":[],"target_intervals":120,"native_semantic_seconds":2.0,"requested_native_workers":0,"last_tick_native_participants":3,"receipt":{"path":"performance-graphical/bodies-and-native-water/workbench-salva-profile.json","sha256":"9ee889a52a6f6db3192df7becb8e6e4bd00b66f0d6cd0b56d51dcb431a94622c"},"samples":{"path":"performance-graphical/bodies-and-native-water/profile-samples.json","sha256":"8d290991ffb3bb3b971d1cfdf3919b588220fc6ef16fec8dd184d97d067b2e5e"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[256,256,256],"visible_in_view_at_three_frontiers":[256,256,256],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[256,256,256],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":151,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"b428a0c898ac1157e495c1c9f04df57e23cf294c69a8555b6598e8f804f2e454","same_mechanical_endpoint_as_measurement":true}},
+          {"name":"sustained-512","status":"FAIL","population":512,"extent":1024,"basin":1024,"horizon":"fixed_intervals","intervals":705,"segments":2820,"physical_seconds":11.75,"wall_seconds":180.454608,"mechanical_ips":3.90679965346188,"native_tps":37.7823546628413,"graphical_fps":4.11183736577123,"frame_ms":{"maximum":638.957,"p50":231.696,"p95":490.348,"p99":534.37,"samples":742},"solver_ms":{"maximum":274.422,"p50":125.553,"p95":228.96,"p99":243.229,"samples":705},"observation_ms":{"maximum":0.167,"p50":0.043,"p95":0.052,"p99":0.076,"samples":705},"presentation_ms":{"maximum":442.167,"p50":0.125,"p95":260.165,"p99":310.21,"samples":705},"process_peak_rss_bytes":911020032,"maximum_threads":null,"native_worker_capacity":4,"rayon":"1","healthy_population_frontiers":true,"visible_population_frontiers":true,"eligible":false,"dropped_samples":{"frames":0,"native":0,"presentation":0,"solver":0},"unobserved_completions":{"native":6113,"presentation":0,"solver":0},"failures":["profile completion deadline or runtime fault","exact fixed completed interval horizon was not preserved"],"target_intervals":1800,"native_semantic_seconds":113.633333333333,"requested_native_workers":0,"last_tick_native_participants":0,"receipt":{"path":"performance-graphical/sustained-512/workbench-salva-profile.json","sha256":"7c96344ac6bf8cde6022c6c1ef35651c20491829b6ce38995cd048a8434161dd"},"samples":{"path":"performance-graphical/sustained-512/profile-samples.json","sha256":"28f4824e3ef1e122cd3354ddc7945b21c85868411f4b048af53fa5e762e7a4f1"},"initial_condition":"bottom_supported_lattice","population_at_three_frontiers":[512,512,512],"visible_in_view_at_three_frontiers":[512,512,512],"outside_world_at_three_frontiers":[0,0,0],"visible_in_framebuffer_at_three_frontiers":[512,512,512],"final_frame":{"file":"profile-final-frame.png","mechanical_intervals":735,"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement","size":[1920,1080],"sha256":"16cc163ad403eee8ea4521e30df4bfdd48918098ace3b1e5c41f4807f5fd646b","same_mechanical_endpoint_as_measurement":true}}
+        ]
+      }
+    ]
+  },
+  "independent_review": {
+    "source_runtime_and_clock_issues": 0,
+    "actual_case_clock_population_reviews": 56,
+    "raw_timing_distribution_recomputations": 280,
+    "graphical_final_frame_counters_match_measured_endpoint": true,
+    "all_56_raw_sample_files_present": true,
+    "all_original_downloads_in_shared_review_match_artifact_digest": true,
+    "none_of_the_2_failed_profiles_reclassified": true
+  },
+  "capability_register": [
+    {
+      "capability": "Ordinary Workbench entry, selected Salva UI, native brush coexistence, camera, pause/step, erase and clean reset",
+      "classification": "Implemented and qualified"
+    },
+    {
+      "capability": "Particle response to actual authored mutable native hard-surface terrain and real shared-space mechanical bodies",
+      "classification": "Implemented and qualified within bounded specimens"
+    },
+    {
+      "capability": "Editable retained dam, removable gate, downstream release and fluid-driven waterwheel with dry control",
+      "classification": "Implemented and qualified within retained numerical/graphical specimens"
+    },
+    {
+      "capability": "Coherent batched particle presentation and direct diagnostic inspection",
+      "classification": "Implemented and qualified"
+    },
+    {
+      "capability": "Live native debit/admission, acknowledged retirement, checked reabsorption, partial escrow recovery, peer overlap refund and clean generation switch",
+      "classification": "Experimental; bounded actual Workbench implementation qualified"
+    },
+    {
+      "capability": "Particle-owned save refusal and ordinary native persistence regression",
+      "classification": "Implemented and qualified"
+    },
+    {
+      "capability": "Particle/hybrid persistence extension",
+      "classification": "Unsupported"
+    },
+    {
+      "capability": "Automatic fixed-region exchange, adaptive moving fidelity regions and momentum-conservative conversion",
+      "classification": "Unsupported"
+    },
+    {
+      "capability": "Hosted headless populations through8192, exact60-second sustained1024/2048, matched world and worker observations",
+      "classification": "Measured and qualified for the exact recorded fixture and hosts"
+    },
+    {
+      "capability": "Hosted graphical sustained512 at30 physical seconds within180 wall seconds",
+      "classification": "Failed on both hosted software adapters; retained"
+    },
+    {
+      "capability": "Portable Windows archive, fresh download/extraction, actual shipped no-argument launchers, natural close and immutable inventory",
+      "classification": "Implemented and independently qualified"
+    },
+    {
+      "capability": "Physical owner Windows acceptance",
+      "classification": "Not performed; Draft/HOLD"
+    }
+  ],
+  "retained_adverse": [
+    {
+      "scope": "selected earlier local physical controls",
+      "result": "retained adverse",
+      "evidence": "docs/audits/salva-workbench-integration-001/mechanics-evidence.json",
+      "finding": "One mechanical segment and inviscid controls failed retention or escaped; an inviscid8-segment crossing was above the rim, not proved through-floor leakage. Final bounded Water uses4 segments, radius4 and XSPH0.1. Original failures remain failures."
+    },
+    {
+      "scope": "cross-population overlap",
+      "result": "corrected admission defect",
+      "finding": "Identical particle placements across authority populations ejected; same-space cached-peer admission spacing and cache-health refusal now prevent this admission. Actual hybrid blocked-outlet refund and inverse external overlap refusal are qualified."
+    },
+    {
+      "scope": "high free fall",
+      "result": "unqualified physical regime",
+      "finding": "Separated64+64 and matched single128 population both escaped in high-fall basin; no false attribution to authority domains or pass relabel."
+    },
+    {
+      "source": "910116e73ff88a645dea052a860b49737de2aa62",
+      "run": 47261241311,
+      "result": "Windows source custody refusal retained",
+      "evidence": "docs/qualification/salva-workbench/checkout-custody-adverse.json",
+      "finding": "text=auto Windows checkout line endings disagreed with canonical LF input. Explicit core.eol=lf fixed checkout; strict byte validator preserved."
+    },
+    {
+      "source": "462d95ab8d4b4e31ff26038ba2f870c1b7f2c751",
+      "run": 47261834014,
+      "result": "graphical oracle failure retained",
+      "finding": "Logical canvas coordinates were sampled in a different framebuffer size. Source-authenticated root stretch transform corrected the oracle without relaxing physical or colour predicates."
+    },
+    {
+      "source": "1ea07d2b4c80f7f1ad593baaa4d0a53bdc61a55d",
+      "run": 47262751579,
+      "result": "prior-camera performance control only",
+      "finding": "Default480x270 view left bottom-supported particles offscreen. Final source6 frames the actual local basin and retains visibility frontiers plus a final framebuffer; no retrospective onscreen claim for source5."
+    }
+  ],
+  "limitations": [
+    "Physical owner Windows11 / Ryzen5600X / TITAN RTX acceptance is not performed. Draft/HOLD remains; no merge, Ready promotion or production-default change.",
+    "Both hosted graphical sustained512 profiles failed the original 180-second measurement deadline and 1800-interval horizon. Their intact finite visible population does not turn these failures into passes.",
+    "Linux graphical measurements use llvmpipe; Windows uses ANGLE on Microsoft Basic Render Driver. Neither is an owner GPU operating-envelope or FPS recommendation.",
+    "The 56 measurements are single retained case runs. Population rates and matched worker/extent results are observations, not statistically established scaling or universal budgets.",
+    "Population, finite-position and escape checks are at three detached frontiers, not continuous containment qualification. Known deep-fall/high-impact escape regimes remain adverse.",
+    "Whole-space solver timers are wall time across shared Rapier and fluid work; isolated Salva computation is unobserved. CPU presentation timing is not GPU duration.",
+    "Backend observation timing covers backend position retrieval, excluding later finite validation and detached-copy overhead. No complete observation-pipeline latency claim.",
+    "Native tick and solver timing samples are latest completed observations; intervening completions can be unobserved and are counted. No retained-sample cap drops occurred.",
+    "Peak RSS is whole engine process lifetime high-water mark, including startup/warmup/final capture. It is not isolated fluid memory or steady-state usage.",
+    "Global Rayon settings, native task participants, and whole-process thread counts do not establish actual Salva worker participation. Native worker controls used a quiet world; contention is not characterized.",
+    "Independent terrain-boundary rebuilding cost, isolated fluid cost, end-to-end transfer latency/throughput, and actual Salva worker utilization were not measured.",
+    "Terrain coupling uses the supported native hard-surface inventory. Mobile Sand and Stone granular fluid coupling is excluded; ordinary native material authoring remains available.",
+    "13,056 native units per radius4 particle conserves supported native quantity and nominal two-dimensional area. No calibrated SI mass, momentum, kinetic energy, temperature or chemistry equivalence is claimed. Selected boundary force coefficient remains 1e-5.",
+    "Live Hybrid is limited to homogeneous mass8 FreeMass Water, exact integer conversion, a64-particle transferred population, bounded source/destination scans, manual finite transfers, and fixed authored gateways.",
+    "Gateway relocation is an authored transfer; the physical particle domain is not a clipped/adaptive region and the workflow is not an automatic circulation pump.",
+    "Particle/hybrid persistence is unsupported. Affected saves and destructive session replacement refuse while particle or escrow custody remains; ordinary native persistence is unchanged when eligible.",
+    "Matched bounded peer coexistence is qualified, but unrestricted multi-fluid chemistry, differentiated physical presets, general buoyancy/sinking calibration, advanced vehicle programs, hydraulic pressure machinery and adaptive hydromechanics are not qualified.",
+    "The strict heavy-body sink predicate failed; relative submergence is not calibrated floating/sinking qualification.",
+    "MSVC native tests pass with the inherited process-owner short-lived descendant handle coverage marked retirement-unproven. Portable GUI launch retirement is independently proved and is a distinct gate.",
+    "This documentation register and owner-guide edits are post-campaign documentation. The shipped archive remains source ac49070; final documentation changes are not falsely labelled identical packaging inputs or repackaged qualification."
+  ]
+}

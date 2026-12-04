@@ -1,0 +1,20 @@
+{
+  "run_id": 47255345808,
+  "source": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+  "windows_artifact": {
+    "id": 15805547010,
+    "bytes": 149484,
+    "sha256": "fd33a61ec1b40f14bdd54c69bc393970800f4947cd73a2768a00f7985cc92ceb"
+  },
+  "linux_artifact": {
+    "id": 15804401454,
+    "bytes": 82029,
+    "sha256": "d5e784b73dfb4bd164974e02a9c88c2f0388047298dc01c655457fb115ef0430"
+  },
+  "native_gates": "Pinned Linux and Windows candidates, original normal/ASAN-UBSAN/MSVC suites passed",
+  "windows_application": "All ten headless cases passed; graphical Salva UI failed ordinary material popup visibility after real Rectangle authoring of sixty particles",
+  "linux_application": "Physical and live transaction cases passed; Hybrid UI failed routed pointer targeting Transfer 8 after layout changes",
+  "captures": 0,
+  "delivery": "Not built; graphical application gate failed; performance and packaging skipped",
+  "disposition": "Retained adverse evidence; these failures are not passes"
+}

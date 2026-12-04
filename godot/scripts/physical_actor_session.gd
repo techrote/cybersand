@@ -67,6 +67,7 @@ class RetirementCustody extends RefCounted:
 			"scope":"raw resource custody; no physics stepping or backend allocator reclamation claim"}
 
 var bridge: CyberRapierPhysicsBridge = CyberRapierPhysicsBridge.new()
+var production_owned_override: bool = false
 var _space_lifetime: World2D
 var _retirement: RefCounted
 var last_error: String = ""
@@ -276,7 +277,7 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 	_definitions = definitions.duplicate(true)
 	if _definitions[0].has("workbench_options"):
 		bridge = WorkbenchBridge.new()
-		bridge.production_owned_requested = OS.get_cmdline_user_args().has("--rapier-production-owned")
+		bridge.production_owned_requested = production_owned_override or OS.get_cmdline_user_args().has("--rapier-production-owned")
 	var all_bodies: Array[RigidBody2D] = []
 	var sizes := PackedVector2Array()
 	for index: int in range(definitions.size()):

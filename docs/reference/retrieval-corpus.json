@@ -1,8 +1,12 @@
 {
   "version": 1,
-  "reviewed": "2026-12-03",
+  "reviewed": "2026-12-04",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "architecture/workbench-salva.md",
+    "architecture/workbench-salva-mechanics.md",
+    "architecture/workbench-hybrid-water.md",
+    "operations/workbench-salva-evaluation.md",
     "operations/mechanical-consumer-convergence.md",
     "architecture/mechanical-consumer-adapters.md",
     "architecture/mechanical-consumers.md",
@@ -207,7 +211,8 @@
     "operations/strata-optics-evaluation.md",
     "architecture/rapier-owned-physics-sessions.md",
     "operations/rapier-adversarial-lab.md",
-    "operations/rapier-production-convergence.md"
+    "operations/rapier-production-convergence.md",
+    "qualification/salva-workbench/capability-register.md"
   ],
   "navigation": [
     "README.md",

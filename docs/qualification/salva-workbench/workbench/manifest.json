@@ -1,0 +1,95 @@
+{
+  "schema": "cybersand.salva-workbench.local-interaction-register.v1",
+  "date": "2026-12-04",
+  "disposition": "DRAFT/HOLD; local headless evidence only",
+  "final_ui_source_commit": "4a7e08a6f3bb7907361a2d8bc421a2ee2418b2bb",
+  "receipt_source_abbreviation": "4a7e08a6f",
+  "scope": "Ordinary Workbench; real native worker and selected Rapier/Salva owner; routed pointer buttons/gestures; headless menu selection signals. This is not graphical, Windows, portable-archive or physical-owner acceptance.",
+  "profile": {
+    "headless": true,
+    "rayon_num_threads": 1,
+    "solver_segments_per_interval": 4,
+    "native_ticks_per_interval": 1,
+    "interval_seconds": "1/60",
+    "radius_cells": 4,
+    "reference_density": 1000,
+    "xsph_viscosity_coefficient": 0.1,
+    "hybrid_particle_cap": 64
+  },
+  "runtime": {
+    "godot_version": "4.7-stable official",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "native_build_scope": "Local Linux GCC 14.2 diagnostic build; independent pinned-release/platform qualification remains separate."
+  },
+  "source_sha256": {
+    "godot/tests/test_workbench_salva_ui.gd": "93715b307f601abdb27b1bc3ebdfd849aafd0fcf87de67779bb99c5a384098d4",
+    "godot/tests/test_workbench_hybrid_ui.gd": "4458c0bd2add70d34ec1ea216f0e6ac0f4180f16a3812fd629e396c6ba0bafe7",
+    "godot/scripts/main.gd": "36021399621813226a7e95d5214490234524686c2d5a6ecc9bdbfa96a72ac776",
+    "godot/scripts/shared_workbench.gd": "7b2631717eee09da79cbb3ef9db10161f66e5d09076de09095d04b0f9f123632",
+    "godot/scripts/workbench_paint_editor_controller.gd": "1becb6baec6220d382a3b21d30cd61ff3059c40fda76a483592b901cda56dbd2",
+    "godot/scripts/workbench_salva_controls.gd": "cc9c7688aa409b418b6c9cfb011c47f2033ef09056f81740c78410ce37056246",
+    "godot/scripts/workbench_salva_presentation.gd": "c987771c3caf1d12af17e3307df1baa16b4fbd7bccdf7b87bc3d7edc6ac6c580",
+    "godot/scripts/workbench_salva_environments.gd": "716b327964b5992ccd3dbd3370faa916787d828ec3554124b5dc6a905f6e9f86",
+    "godot/scripts/workbench_salva_session.gd": "92a8e2b90b46bae060200e57d408a5b1606918cfef6b808b2f2e4bb6d3963a4c",
+    "godot/scripts/workbench_salva_host.gd": "99e28980b07ddcefd80847a4411db6317e032d566b5b1f62f835296153d791be",
+    "godot/scripts/workbench_hybrid_water.gd": "23715cc9af5bc8e11443e8e1d9fbb348ae17f51a2a78641be1ad1605c7dcd21e",
+    "godot/scripts/simulation_worker.gd": "f709fb95d87635ba2c0a0df4a9c013a2facb5e4f846affd214a11662e444e6b2",
+    "godot/scripts/rapier_physics_bridge.gd": "eaff44e07691b8ec3b2afed80e3d6b3a9137cc1251186b28033d9a79b196d910",
+    "godot/tests/test_workbench_wave.gd": "6cfec7852e43d1484751a13428547516eb3882f51e4e8a56a03bacece4ca9b8e",
+    "godot/tests/test_paint_editor_workbench.gd": "ffd2cee42cba7272f2f41de5a76f622f0076c30bcae8e05826eb9066985f439c"
+  },
+  "receipts": [
+    {
+      "path": "ui-closed-final4.json",
+      "bytes": 6746,
+      "sha256": "38a4db92718471c36e4ae303a7b4664a72ee6fe09cdd612c5510173866421b0e",
+      "original_receipt_retained": true
+    },
+    {
+      "path": "ui-open-final4.json",
+      "bytes": 6523,
+      "sha256": "87782e97a3aed8a35ead3653ade415299e5eeb5f609e5e29f8fbf6ce60b249ab",
+      "original_receipt_retained": true
+    },
+    {
+      "path": "ui-hybrid-final4.json",
+      "bytes": 42364,
+      "sha256": "991d4001988100ce12811acb82c5f6f530e652d8c518e89c72826f5e69981568",
+      "original_receipt_retained": true
+    },
+    {
+      "path": "adverse-open-undamped.json",
+      "bytes": 5521,
+      "sha256": "44eee990d36f11a6cf65c8f07f9432e8f77e523753298f25bf84189d3ea53bb7",
+      "original_receipt_retained": true
+    },
+    {
+      "path": "adverse-hybrid-step-transition.json",
+      "bytes": 14700,
+      "sha256": "2a88df86f3c889119d0eb5d0d93aa35f1f258add1d7ecbcd3d0cc913109b271c",
+      "original_receipt_retained": true
+    },
+    {
+      "path": "native-paint-authoring.json",
+      "bytes": 297,
+      "sha256": "4383de4fce4752bbed23d2e6c13c0ed54ac186d6c16a100b4e9e099f0d74a049",
+      "source_log_result_unmodified": true
+    },
+    {
+      "path": "native-paint-reopen.json",
+      "bytes": 297,
+      "sha256": "d1914b772922aa3fd4538dde604e2acefe58350d9e3a99a5378b62f48d47c022",
+      "source_log_result_unmodified": true
+    },
+    {
+      "path": "native-wave-regression.json",
+      "bytes": 119564,
+      "sha256": "faac549f8a3be64616125a21bb4866eb0af0c9c74b03a6a0be66815d0b97fe2d",
+      "source_log_result_unmodified": true
+    }
+  ],
+  "adverse_scope": "Adverse receipts are unmodified earlier worktree diagnostics. They did not capture an immutable full script identity or start/end payload custody and must not be used as packaged-source qualification. Their failed predicates remain failed.",
+  "native_regression_scope": "Native paint and Wave regression results are retained from earlier same-mission checkpoints with Salva inactive. Their test sources and native law remained unchanged; final candidate/platform gates are independent."
+}

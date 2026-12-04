@@ -1,0 +1,43 @@
+{
+  "schema": "salva-workbench-checkout-custody-adverse-v1",
+  "status": "FAILED_AS_RECORDED",
+  "source": "910116e73ff88a645dea052a860b49737de2aa62",
+  "observed": {
+    "run": 47261241311,
+    "job": 144801366085,
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/47261241311/job/144801366085",
+    "artifact": 15806441759,
+    "artifact_bytes": 1775,
+    "artifact_zip_sha256": "7ffe09e207d0cba81cad109b26d74eb477d2b8bf021825e1da43058d6a862d88",
+    "error": "Uncommitted qualification input: godot/addons/godot-rapier2d/LICENSE",
+    "stage": "source() before engine import, runtime execution or application tests",
+    "actual_failed_checkout_license_bytes": "Not retained by that job; do not substitute the reproduced hash below for an observed Windows hash.",
+    "original_log_excerpt": [
+      "2026-12-04T03:44:56.0766087Z Uncommitted qualification input: godot/addons/godot-rapier2d/LICENSE",
+      "2026-12-04T03:44:56.0767572Z {\"status\": \"FAIL\", \"head\": \"910116e73ff88a645dea052a860b49737de2aa62\", \"platform\": \"windows\", \"graphical\": false}",
+      "2026-12-04T03:44:56.0914326Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  "reproduction": {
+    "method": "git -c core.autocrlf=false -c core.eol=<lf|crlf> archive HEAD -- godot/addons/godot-rapier2d/LICENSE; read the tar member as bytes",
+    "tracked_attributes": "text=auto; no explicit eol attribute",
+    "lf": {
+      "bytes": 1102,
+      "crlf_count": 0,
+      "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8"
+    },
+    "crlf": {
+      "bytes": 1123,
+      "crlf_count": 21,
+      "sha256": "e4ef4fcabb96d2ec7908d3ce798f847a0bbfe65d5ed2fcf489a0d9dedcce54f5"
+    },
+    "inference": "core.autocrlf=false alone permits text=auto files to use native Windows CRLF, while qualification explicitly archives with core.eol=lf. This reproduces a byte mismatch without any application mutation."
+  },
+  "correction": {
+    "action": "Set core.eol=lf alongside core.autocrlf=false before checkout in both application jobs, independent Windows review and MSVC qualification.",
+    "strict_source_validator_changed": false,
+    "explicit_file_eol_attributes_preserved": true,
+    "qualification_predicates_changed": false,
+    "windows_execution_after_correction": "Requires the successor hosted campaign; this note is not a pass receipt."
+  }
+}

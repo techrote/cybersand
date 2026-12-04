@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-04",
+  "purpose": "Additive exact-source Salva Workbench questions; existing frozen fixtures and failed historical records remain unchanged. Source-specific qualification is separate from accepted production authority.",
+  "questions": [
+    {
+      "id": "SALVA-WORKBENCH-01",
+      "query": "How do I paint Salva Water into an ordinary CyberSand Workbench landscape and edit its retaining wall?",
+      "canonical": [
+        "operations/workbench-salva-evaluation.md",
+        "qualification/salva-workbench/capability-register.md"
+      ],
+      "facts": [
+        "Select Water Lab, Solvers & scenes, then Salva Flow Water brush ownership; native is still the default.",
+        "Water tools author external particles exclusively; select a terrain material such as Hard wall before erasing native retaining geometry.",
+        "Existing camera and Play/Pause/Step own the same native/mechanical environment; particle Fill, Undo and Water clipboard conversion are unsupported."
+      ],
+      "sources": [
+        "qualification/salva-workbench/capability-register.md",
+        "operations/workbench-salva-evaluation.md"
+      ]
+    },
+    {
+      "id": "SALVA-WORKBENCH-02",
+      "query": "What does the integrated Salva waterwheel prove, and are boats or heavy sinking physically qualified?",
+      "canonical": [
+        "qualification/salva-workbench/capability-register.md"
+      ],
+      "facts": [
+        "An actual passive Workbench catalogue wheel shares native terrain and the owned Rapier space; dry and retained-fluid controls have zero angular speed and released fluid turns it.",
+        "The heavy-barrel floor-contact test fails after 16 simulated seconds, and full vessel, hydraulic, vehicle and ObjectShard-fluid claims remain unqualified.",
+        "Existing gravity scaling and fluid reaction values do not establish SI density or calibrated buoyancy."
+      ],
+      "sources": [
+        "qualification/salva-workbench/capability-register.md",
+        "operations/workbench-salva-evaluation.md"
+      ]
+    },
+    {
+      "id": "SALVA-WORKBENCH-03",
+      "query": "Is Hybrid Waterworks live and conservative, and can its particles be saved or reset?",
+      "canonical": [
+        "qualification/salva-workbench/capability-register.md",
+        "operations/workbench-salva-evaluation.md"
+      ],
+      "facts": [
+        "Mass8 FreeMass native Water advances between finite conservative transfers; 13,056 native units represent each radius-four particle.",
+        "Native credit follows confirmed backend deletion and available native capacity; exact escrow and generation fences prevent silent loss.",
+        "Transferred particles and unresolved transactions block save and replacement; particle persistence, automatic circulation and momentum/energy preservation remain unsupported."
+      ],
+      "sources": [
+        "qualification/salva-workbench/capability-register.md",
+        "operations/workbench-salva-evaluation.md"
+      ]
+    },
+    {
+      "id": "SALVA-WORKBENCH-04",
+      "query": "Does the final Salva performance campaign establish an interactive frame rate for the owner PC?",
+      "canonical": [
+        "qualification/salva-workbench/capability-register.md"
+      ],
+      "facts": [
+        "Each platform passes 22 headless performance cases, including sustained 60-second mechanical horizons and localized populations in Worlds up to 2048 squared.",
+        "Both software-renderer graphical campaigns retain a sustained-512 deadline failure, reaching 25.0667 or 11.75 of 30 physical seconds.",
+        "Hosted llvmpipe and Microsoft Basic Render Driver do not establish Ryzen 5600X/TITAN RTX performance; separate physical-owner evaluation remains pending."
+      ],
+      "sources": [
+        "qualification/salva-workbench/capability-register.md",
+        "operations/workbench-salva-evaluation.md"
+      ]
+    },
+    {
+      "id": "SALVA-WORKBENCH-05",
+      "query": "Which exact portable Salva Workbench archive was independently launched and checked?",
+      "canonical": [
+        "qualification/salva-workbench/capability-register.md"
+      ],
+      "facts": [
+        "Application source ac49070bac4c02c45a7fec1de75b2a88e0338f51; archive size 99,488,317 bytes and SHA-256 1222529db2703cba7e5979c926aa7f383c8bd68439729a84fde0ff63a66a2bb6.",
+        "Both exact no-argument CMD launchers reach the extracted main.tscn from an unrelated working directory, naturally join after scoped window close, and preserve 1,827 immutable files.",
+        "The extracted payload also passes graphical UI, physics and live Hybrid qualification; a qualification artifact ZIP hash is not the portable evaluator hash."
+      ],
+      "sources": [
+        "qualification/salva-workbench/capability-register.md",
+        "operations/workbench-salva-evaluation.md"
+      ]
+    },
+    {
+      "id": "SALVA-WORKBENCH-06",
+      "query": "Does successful hosted Salva Workbench delivery authorize merge or production default promotion?",
+      "canonical": [
+        "qualification/salva-workbench/capability-register.md"
+      ],
+      "facts": [
+        "Disposition is SALVA WORKBENCH INTEGRATION ACCEPTABLE WITH EXPLICIT LIMITATIONS.",
+        "The implementation remains Draft/HOLD pending explicit physical owner Windows acceptance.",
+        "No automatic merge, Ready promotion, native-authority replacement or production-default adoption follows hosted qualification."
+      ],
+      "sources": [
+        "qualification/salva-workbench/capability-register.md",
+        "operations/workbench-salva-evaluation.md"
+      ]
+    }
+  ]
+}
