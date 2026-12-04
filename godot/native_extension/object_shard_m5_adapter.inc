@@ -10,7 +10,8 @@ const char* phase(Phase p) {
     switch(p) {
     case Phase::Idle:return "Idle";case Phase::Prepared:return "Prepared";
     case Phase::Debited:return "CommittedHeld";case Phase::Geometry:return "SourceGeometryInstalled";
-    case Phase::Placement:return "DestinationReserved";case Phase::Credited:return "WorldCommitted";
+    case Phase::Placement:return "DestinationReserved";case Phase::PartialCredit:return "WorldPartiallyCommitted";
+    case Phase::Credited:return "WorldCommitted";case Phase::Quarantined:return "Quarantined";
     case Phase::Complete:return "Complete";case Phase::Cancelled:return "Cancelled";
     } return "Invalid";
 }
@@ -156,6 +157,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
     if(const auto* source=c.registry().find(s.reservation.source))d["source_after"]=inventory(*source);
     d["physical_before"]=s.physical_before.duplicate(true);d["physical_frozen"]=s.physical_frozen.duplicate(true);
     d["physical_after"]=s.physical_after.duplicate(true);
+    d["last_credit_progress"]=s.last_credit_progress.duplicate(true);
+    d["physical_credit_source"]=s.physical_credit_source.duplicate(true);
     d["native_credit"]=s.native_credit.duplicate(true);d["installed_terrain"]=s.installed_terrain.duplicate(true);
     const auto& hold=c.registry().fragment_hold();Array held;
     for(const auto& a:hold.inventory())held.push_back(atom(a));
@@ -285,7 +288,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         s.native_generation=liquid_policy_session_generation_;s.owner_generation=generation;s.space=space;
         s.dynamic=dynamic;s.micro_destination=micro;s.motion_admitted=0;s.source_before=inventory(*source);s.physical_before=physical;
         s.launch_velocities=std::move(launch);
-        s.physical_frozen={};s.physical_after={};s.native_credit.clear();s.installed_terrain.clear();
+        s.physical_frozen={};s.physical_after={};s.last_credit_progress={};s.physical_credit_source={};
+        s.native_credit.clear();s.installed_terrain.clear();
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
     }
 
@@ -360,12 +364,39 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(result!=os::Outcome::Accepted)return outcome(result);
         s.phase=Phase::Placement;
     }else if(operation=="commit_placement"){
-        if(s.phase!=Phase::Placement)return refuse("placement_commit_order");
-        const auto result=c.commit_fragment_placement(s.placement);
-        if(result!=os::Outcome::Accepted)return outcome(result);
-        s.phase=Phase::Credited;++revision_;
+        if(s.phase!=Phase::Placement&&s.phase!=Phase::PartialCredit)return refuse("placement_commit_order");
+        std::uint64_t expected_credited{},max_additional{};
+        if(!mechanical_interval_detail::integer(identity,"expected_credited",expected_credited)||
+            !mechanical_interval_detail::integer(identity,"max_additional",max_additional,true)||
+            expected_credited>256||max_additional>256)return refuse("native_credit_cursor_and_budget_required");
+        // A partial credit can remain pending across Main calls. Re-observe the
+        // actual frozen source before each bounded continuation; the original
+        // installation receipt is not a perpetual physical authorization.
+        os::PoseSample current_pose{};bool found=false;
+        const auto current=c.m4_owner_readback();
+        for(std::size_t i=0;i<current.copied_count;++i)if(current.bodies[i].shard==s.reservation.source){
+            current_pose=current.bodies[i].pose;found=true;break;
+        }
+        if(!found)return refuse("source_pose_missing");
+        current_pose.geometry_revision=parent->geometry().revision;
+        const auto observed=body(node,*parent,current_pose,true,s.space);
+        if(!bool(observed.get("verified",false)))return refuse("actual_frozen_credit_source_readback");
+        os::FragmentPlacementProgress progress;
+        const auto result=c.advance_fragment_placement(s.placement,
+            static_cast<std::uint32_t>(expected_credited),static_cast<std::uint32_t>(max_additional),progress);
+        Dictionary step;step["contract_version"]=1;
+        step["placement_transaction"]=number(progress.placement_transaction);
+        step["completed_tick"]=number(progress.completed_tick);step["watch_revision"]=number(progress.watch_revision);
+        step["credited_before"]=progress.credited_before;step["credited_after"]=progress.credited_after;
+        step["total_atoms"]=progress.total_atoms;step["world_committed"]=progress.world_committed;
+        step["requested_expected_credited"]=number(expected_credited);step["requested_max_additional"]=number(max_additional);
+        step["outcome"]=os::outcome_name(result);s.last_credit_progress=step;s.physical_credit_source=observed;
         const auto& capture=s.candidate.capture;const auto& pose=s.candidate.parent_pose;
-        for(const auto& a:capture.atoms){
+        // Capture only actual credited positions, including a known committed
+        // prefix on failure. The canonical capture itself owns no extra matter.
+        const auto credited=c.registry().fragment_hold().world_credited_atoms;
+        for(std::size_t i=static_cast<std::size_t>(s.native_credit.size());i<credited&&i<capture.atoms.size();++i){
+            const auto& a=capture.atoms[i];
             const auto x=static_cast<std::int64_t>(pose.x)+a.source_index%capture.source_bounds.width;
             const auto y=static_cast<std::int64_t>(pose.y)+a.source_index/capture.source_bounds.width;
             const auto cell=c.inspect_world(x,y);Dictionary item=atom(a);
@@ -375,6 +406,11 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
             item["state_b"]=cell.state_b;item["temperature"]=cell.temperature;
             item["native_occupancy"]=world_->transient_obstacle_at(x,y)!=0;s.native_credit.push_back(item);
         }
+        if(progress.credited_after>progress.credited_before)++revision_;
+        if(result==os::Outcome::Quarantined)s.phase=Phase::Quarantined;
+        else if(result==os::Outcome::Accepted)s.phase=progress.world_committed?Phase::Credited:Phase::PartialCredit;
+        if(result!=os::Outcome::Accepted){auto d=object_shard_m5_status();d["ok"]=false;d["accepted"]=false;
+            d["reason"]=os::outcome_name(result);d["outcome"]=os::outcome_name(result);return d;}
     }else if(operation=="terrain"){
         if(s.phase!=Phase::Credited)return refuse("terrain_acknowledgement_order");
         if(terrain_nodes.size()>256)return refuse("terrain_observation_capacity");

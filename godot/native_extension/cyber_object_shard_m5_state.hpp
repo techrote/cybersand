@@ -11,7 +11,7 @@
 
 namespace godot {
 struct ObjectShardM5State {
-    enum class Phase { Idle, Prepared, Debited, Geometry, Placement, Credited, Complete, Cancelled };
+    enum class Phase { Idle, Prepared, Debited, Geometry, Placement, PartialCredit, Credited, Complete, Cancelled, Quarantined };
     static constexpr std::size_t debris_capacity = 4096;
     Phase phase{Phase::Idle};
     cybersand::object_shard::FragmentCandidate candidate;
@@ -28,6 +28,7 @@ struct ObjectShardM5State {
     std::uint32_t motion_admitted{};
     std::vector<m5_debris::Velocity> launch_velocities;
     Dictionary source_before, physical_before, physical_frozen, physical_after;
+    Dictionary last_credit_progress, physical_credit_source;
     Array native_credit, installed_terrain;
     std::unique_ptr<m5_debris::world_v2::Lane> debris;
     [[nodiscard]] bool pending() const noexcept {

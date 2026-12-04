@@ -2,7 +2,7 @@
 
 **Experimental / Draft/HOLD. This evaluator does not promote a production default or record physical owner acceptance.**
 
-Extract the entire Windows archive into a new folder and double-click **Open Destruction Laboratory.cmd**. The launcher verifies the delivered files, imports the packaged project and opens the laboratory with Godot 4.7 Compatibility rendering at 1920×1080. The package contains the engine, selected Rapier runtime, source-matched native extension and runtime dependency. No installed compiler, Python, Godot, Rust, Git or Git LFS is required for this route. Keep the manifest, launcher and application folders together.
+Extract the entire Windows archive into a short folder, such as **C:\\CyberSand-M5**, and double-click **Open Destruction Laboratory.cmd**. The launcher verifies the delivered files, imports the packaged project and opens the laboratory with Godot 4.7 Compatibility rendering at 1920×1080. The package contains the engine, selected Rapier runtime, source-matched native extension and runtime dependency. No installed compiler, Python, Godot, Rust, Git or Git LFS is required for this route. Keep the manifest, launcher and application folders together. The engine launch path must be at most 240 characters; an overly deep extraction receives an explicit request to use a shorter folder.
 
 The intended physical evaluation machine is Windows 11, AMD Ryzen 5 5600X and NVIDIA TITAN RTX. Hosted execution and local diagnostic timings do not establish performance or visual acceptance on that machine. The archive manifest identifies the exact source/tree and compiled binaries; `hosted-qualification.json` states the automated scope actually completed.
 

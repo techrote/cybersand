@@ -157,3 +157,157 @@ void m5_native_debris_state_and_material_refusals() {
         check_population_balance(c);
     }
 }
+
+Handle m5_partial_native_reservation(Coordinator& c,World& owner,bool native,
+        FragmentCandidate& candidate,FragmentPlacementReservation& placement) {
+    const auto parent=m5_native_debris_parent(c);if (!parent.id) return {};
+    const auto* shard=c.registry().find(parent);
+    CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+    CHECK(c.inspect_fragment(parent,candidate)==Outcome::Accepted);
+    FragmentReservation token;
+    CHECK((native ? c.prepare_native_debris_hold(parent,token) : c.prepare_fragment_hold(parent,token))==Outcome::Accepted);
+    const auto tick=owner.completed_tick_index();
+    FragmentPhysicalReceipt frozen{token,FragmentPhysicalKind::SourceFrozen,29,tick,
+        shard->payload_digest(),shard->geometry().mask_digest,shard->geometry().shape_digest,candidate.parent_pose};
+    CHECK(c.acknowledge_fragment_hold(frozen)==Outcome::Accepted);
+    auto pose=CoordinatorTestAccess::body(c,parent)->pose;pose.geometry_revision=shard->geometry().revision;
+    FragmentPhysicalReceipt installed{token,FragmentPhysicalKind::SourceGeometryInstalled,29,tick,
+        shard->payload_digest(),shard->geometry().mask_digest,shard->geometry().shape_digest,pose};
+    CHECK(c.acknowledge_fragment_hold(installed)==Outcome::Accepted);
+    CHECK(c.prepare_fragment_placement(token,placement)==Outcome::Accepted);
+    return parent;
+}
+
+void m5_partial_native_prefix_custody_and_forward_completion() {
+    for (const bool native:{false,true}) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        World owner(wc);const RectI64 domain{0,0,128,96};
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);(void)owner.tick();
+        Coordinator c(owner,small_config());FragmentCandidate candidate;FragmentPlacementReservation placement;
+        const auto parent=m5_partial_native_reservation(c,owner,native,candidate,placement);
+        if (!parent.id) continue;
+        const auto* shard=c.registry().find(parent);const auto total=owned_population(c,Material::RedBrick);
+        const auto tick=owner.completed_tick_index();const auto first_revision=c.world_material_revision();
+        FragmentPlacementProgress progress;
+        CHECK(c.advance_fragment_placement(placement,0,0,progress)==Outcome::Invalid);
+        CHECK(progress.credited_before==0 && progress.credited_after==0 && progress.total_atoms==9);
+        CHECK(c.advance_fragment_placement(placement,1,3,progress)==Outcome::Stale);
+        CHECK(c.world_material_revision()==first_revision && c.registry().fragment_hold().inventory().size()==9);
+        auto wrong=placement;++wrong.watch_incarnation;
+        CHECK(c.advance_fragment_placement(wrong,0,3,progress)==Outcome::Stale);
+        CHECK(progress.placement_transaction==0 && progress.total_atoms==0);
+        CHECK(c.advance_fragment_placement(placement,0,3,progress)==Outcome::Accepted);
+        CHECK(progress.placement_transaction==placement.transaction && progress.completed_tick==tick &&
+            progress.watch_revision==c.world_material_revision() && progress.credited_before==0 &&
+            progress.credited_after==3 && progress.total_atoms==9 && !progress.world_committed);
+        const auto known_revision=c.world_material_revision();
+        const auto& hold=c.registry().fragment_hold();
+        CHECK(hold.world_credited_atoms==3 && hold.committed_atoms==9 && hold.inventory().size()==6);
+        CHECK(shard->counts().structural==9 && c.paused() && !c.can_detach());
+        CHECK(c.fragment_placement_terrain().empty());
+        for (std::size_t i=0;i<candidate.capture.atoms.size();++i) {
+            const auto& atom=candidate.capture.atoms[i];
+            const auto x=static_cast<std::int64_t>(candidate.parent_pose.x)+atom.source_index%candidate.capture.source_bounds.width;
+            const auto y=static_cast<std::int64_t>(candidate.parent_pose.y)+atom.source_index/candidate.capture.source_bounds.width;
+            CHECK(c.inspect_world(x,y)==(i<3 ? atom.payload : empty()));
+            CHECK(!shard->occupied(atom.source_index));
+            if (i>=3) {
+                const auto& held=hold.inventory()[i-3];
+                CHECK(held.source_index==atom.source_index && held.local_index==atom.local_index &&
+                    held.payload==atom.payload && held.role==atom.role &&
+                    held.schedule.birth_tick==atom.schedule.birth_tick &&
+                    held.schedule.next_due_tick==atom.schedule.next_due_tick && held.schedule.incarnation==atom.schedule.incarnation);
+            }
+        }
+        CHECK(owned_population(c,Material::RedBrick)==total);check_population_balance(c);
+        // snapshot() may refresh derived terrain; it cannot credit the suffix
+        // or provide the final placement's physical-installation receipt list.
+        (void)c.snapshot();CHECK(c.fragment_placement_terrain().empty());
+        CHECK(c.world_material_revision()==known_revision);
+        CHECK(c.begin_owner_world_tick().outcome==Outcome::Fenced);
+        CHECK(c.accept_motion(next_poses(c)).outcome==Outcome::Fenced);
+        CHECK(c.edit(80,80,{Material::RedBrick}).outcome==Outcome::Fenced);
+        CHECK(c.cancel_fragment_placement(placement)==Outcome::Fenced);
+        CHECK(c.cancel_fragment_hold(placement.source)==Outcome::Fenced);
+        FragmentPlacementReservation competing;
+        CHECK(c.prepare_fragment_placement(placement.source,competing)==Outcome::Busy);
+        CHECK(c.acknowledge_fragment_placement(placement,{})==Outcome::Stale);
+        CHECK(c.advance_fragment_placement(placement,0,3,progress)==Outcome::Stale);
+        CHECK(progress.credited_before==3 && progress.credited_after==3 && !progress.world_committed &&
+            progress.watch_revision==known_revision && c.world_material_revision()==known_revision);
+        CHECK(owner.completed_tick_index()==tick && hold.inventory().size()==6);
+        CHECK(c.advance_fragment_placement(placement,3,2,progress)==Outcome::Accepted);
+        CHECK(progress.credited_before==3 && progress.credited_after==5 && !progress.world_committed);
+        CHECK(hold.inventory().size()==4 && owned_population(c,Material::RedBrick)==total);
+        check_population_balance(c);
+        // The legacy full operation now completes only the known remaining
+        // suffix and retains its historical idempotent complete behavior.
+        CHECK(c.commit_fragment_placement(placement)==Outcome::Accepted);
+        CHECK(hold.world_credited_atoms==9 && hold.inventory().empty());
+        CHECK(c.advance_fragment_placement(placement,5,4,progress)==Outcome::Stale);
+        CHECK(progress.credited_before==9 && progress.credited_after==9 && progress.world_committed);
+        CHECK(c.advance_fragment_placement(placement,9,1,progress)==Outcome::Accepted);
+        CHECK(c.commit_fragment_placement(placement)==Outcome::Accepted);
+        const auto terrain=c.fragment_placement_terrain();CHECK(!terrain.empty());
+        CHECK(c.acknowledge_fragment_placement(placement,terrain)==Outcome::Accepted);
+        CHECK(c.registry().fragment_hold().stage==FragmentHoldStage::Empty && !c.paused());
+        CHECK(c.advance_fragment_placement(placement,9,1,progress)==Outcome::Accepted);
+        CHECK(progress.credited_before==9 && progress.credited_after==9 && progress.world_committed);
+        CHECK(c.commit_fragment_placement(placement)==Outcome::Accepted);
+        CHECK(owned_population(c,Material::RedBrick)==total && owner.completed_tick_index()==tick);
+        check_population_balance(c);
+        CHECK(c.begin_owner_world_tick().outcome==Outcome::Accepted);
+        (void)owner.tick();CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
+        CHECK(owner.completed_tick_index()==tick+1 && owned_population(c,Material::RedBrick)==total);
+        check_population_balance(c);
+    }
+    std::printf("M5_PARTIAL_NATIVE_CREDIT prefixes=3,5,9 destinations=reference,native custody=exact physical_receipts=SYNTHETIC\n");
+}
+
+void m5_partial_native_prefix_refuses_mutation() {
+    for (int variant=0;variant<6;++variant) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        World owner(wc);const RectI64 domain{0,0,128,96};
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);(void)owner.tick();
+        Coordinator c(owner,small_config());FragmentCandidate candidate;FragmentPlacementReservation placement;
+        const auto parent=m5_partial_native_reservation(c,owner,true,candidate,placement);
+        if (!parent.id) continue;
+        FragmentPlacementProgress progress;
+        CHECK(c.advance_fragment_placement(placement,0,3,progress)==Outcome::Accepted);
+        if (variant<=2) {
+            const auto& atom=candidate.capture.atoms[variant==1 ? 3 : 0];
+            const auto x=static_cast<std::int64_t>(candidate.parent_pose.x)+atom.source_index%candidate.capture.source_bounds.width;
+            const auto y=static_cast<std::int64_t>(candidate.parent_pose.y)+atom.source_index/candidate.capture.source_bounds.width;
+            if (variant==0) {
+                CHECK(owner.set_cell_state(x,y,Material::Empty,0,0));
+                CHECK(owner.set_cell_state(x,y,Material::RedBrick,0,0));
+                CHECK(c.inspect_world(x,y)==atom.payload); // Credited identical-payload ABA.
+            } else if (variant==1) {
+                CHECK(owner.set_cell_state(x,y,Material::RedBrick,0,0));
+                CHECK(owner.set_cell_state(x,y,Material::Empty,0,0));
+                CHECK(c.inspect_world(x,y)==empty()); // Uncredited empty ABA.
+            } else CHECK(owner.set_cell_state(80,80,Material::Sand,0,0));
+        } else if (variant==3) {
+            auto* shard=CoordinatorTestAccess::registry(c).find(parent);
+            std::uint32_t at=0;while (at<shard->area() && !shard->occupied(at)) ++at;
+            CHECK(at<shard->area());const auto payload=shard->payload(at);const auto due=shard->schedule(at).next_due_tick;
+            const auto digest=shard->payload_digest();auto changed=payload;++changed.state_a;
+            CHECK(shard->set_cell(at,changed,Role::Structural,owner.completed_tick_index())==Outcome::Accepted);
+            CHECK(shard->set_cell(at,payload,Role::Structural,owner.completed_tick_index())==Outcome::Accepted);
+            CHECK(shard->set_due(at,due)==Outcome::Accepted);
+            CHECK(shard->payload_digest()==digest); // Source revision catches equal tuples/schedule.
+        } else if (variant==4) ++CoordinatorTestAccess::body(c,parent)->pose.pose_serial;
+        else (void)owner.tick(); // Erroneous external owner bypass, never an admitted interval.
+        const auto before=c.world_material_revision();
+        CHECK(c.advance_fragment_placement(placement,3,2,progress)==Outcome::Stale);
+        CHECK(progress.credited_before==3 && progress.credited_after==3 && !progress.world_committed);
+        CHECK(progress.watch_revision==before);
+        CHECK(c.world_material_revision()==before && c.registry().fragment_hold().inventory().size()==6);
+        CHECK(c.registry().fragment_hold().world_credited_atoms==3 && c.paused());
+        CHECK(c.cancel_fragment_placement(placement)==Outcome::Fenced);
+        CHECK(c.acknowledge_fragment_placement(placement,{})==Outcome::Stale);
+    }
+    std::printf("M5_PARTIAL_NATIVE_REFUSAL controls=6 credited_prefix=3 held_suffix=6 physical_receipts=SYNTHETIC\n");
+}

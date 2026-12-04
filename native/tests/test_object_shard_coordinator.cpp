@@ -4336,6 +4336,8 @@ int main() {
     m5_microfragment_single_slot_custody();
     m5_native_debris_translation_preserves_exact_custody();
     m5_native_debris_state_and_material_refusals();
+    m5_partial_native_prefix_custody_and_forward_completion();
+    m5_partial_native_prefix_refuses_mutation();
     m4_attached_owner_one_world_native_material_and_mask();
     m4_composed_transient_collision_is_atomic();
     m4_same_world_promotion_and_exact_motion();

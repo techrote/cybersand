@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.m5.extracted-evaluator-failure.v1",
+  "source": "c40e9e8d341e260879f141e3d5a5287887d1b58e",
+  "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
+  "campaign": 47420484032,
+  "artifact_id": 15889280717,
+  "artifact_sha256": "aaea031ff1e163a5c79dba5627eddaa194436930a6d7d3371d22bfd7ce4128e7",
+  "produced_archive": "CyberSand-ObjectShard-M5-Synthesis-Windows-c40e9e8d341e260879f141e3d5a5287887d1b58e.zip",
+  "produced_archive_sha256": "814a814f87c992f06480436a6c89563219145ff1dcf0a8f6a176210dd054ebe5",
+  "produced_archive_bytes": 99520346,
+  "outer_and_inner_crc": "PASS",
+  "independently_verified_files": 1775,
+  "manifest_sha256": "3684a5fb8ef1a1db08614621877c17d934c362e298fa855553661962fa87a68b",
+  "native_runtime_sha256": "f49c83f523455c4f4b0a23d1d8bc593f5d92425eaa3d2f1776facd5a9b5688fb",
+  "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+  "source_matched_engine_campaign": "PASS_21_PROCESSES",
+  "staged_material_and_lab_execution": "PASS",
+  "extracted_launcher": "FAIL_BEFORE_GODOT_STARTED",
+  "failure_log_sha256": "a121460f709b176a7afdbb28de5d4107b4c5e7a1cc137e629c22d797ab6da453",
+  "process": {
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\a\\cybersand\\cybersand\\build\\m5-synthesis\\windows-evaluator\\CyberSand-ObjectShard-M5-Synthesis-Windows-c40e9e8d341e260879f141e3d5a5287887d1b58e-package-evidence\\fresh-extraction\\CyberSand-ObjectShard-M5-Synthesis-Windows-c40e9e8d341e260879f141e3d5a5287887d1b58e\\Open Destruction Laboratory.cmd",
+      "-Smoke"
+    ],
+    "timeout_seconds": 600,
+    "ok": false,
+    "returncode": 2,
+    "error": "Packaged execution returned failure or runtime diagnostics",
+    "log_sha256": "a121460f709b176a7afdbb28de5d4107b4c5e7a1cc137e629c22d797ab6da453"
+  },
+  "actual_engine_path_characters": 299,
+  "diagnosis": "The console executable could not start from the deeply nested 299-character path. Short-path successor execution is required to qualify the inferred path-domain cause.",
+  "successor_correction": "Independent fresh extraction under a short runner temporary directory; explicit 240-character launcher domain with actual long-path refusal control.",
+  "portable_evaluator_qualified": false,
+  "owner_physical_acceptance": false,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

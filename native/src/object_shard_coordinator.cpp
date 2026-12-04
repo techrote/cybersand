@@ -370,6 +370,7 @@ bool Coordinator::fragment_hold_pending() const noexcept {
         stage==FragmentHoldStage::Reserved || stage==FragmentHoldStage::CommittedHeld ||
         stage==FragmentHoldStage::Quarantined ||
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::Reserved ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::PartiallyCommitted ||
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::WorldCommitted ||
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
 }
@@ -1047,6 +1048,7 @@ Outcome Coordinator::prepare_fragment_placement(const FragmentReservation& sourc
     const bool native_completion=source.destination==FragmentDestination::NativeDebris &&
         hold.stage==FragmentHoldStage::Complete && hold.reservation==source;
     const bool placement_pending=fragment_placement_.stage==FragmentPlacementBarrier::Stage::Reserved ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::PartiallyCommitted ||
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::WorldCommitted ||
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
     // A translating destination keeps every ordinary owner operation paused
@@ -1059,6 +1061,10 @@ Outcome Coordinator::prepare_fragment_placement(const FragmentReservation& sourc
         hold.inventory().empty()) return Outcome::Stale;
     if (source.destination!=FragmentDestination::ReferenceHold && !native_completion) return Outcome::Unsupported;
     if (native_completion && world_->completed_tick_index()!=source.captured_tick) return Outcome::Stale;
+    const auto* parent=registry_.find(source.source);const auto* physical=body(source.source);
+    if (!parent || !physical || !physical->has_body || physical->geometry_pending ||
+        parent->geometry_dirty() || parent->applied_physics_revision()!=parent->geometry().revision ||
+        physical->pose.geometry_revision!=parent->geometry().revision) return Outcome::Stale;
     if (world_->has_failed() || world_->object_shard_mutations_->exhausted()) return Outcome::Quarantined;
     if (next_transaction_==UINT64_MAX) return Outcome::GenerationExhausted;
     if (!world_->transient_composition_current(accepted_composition_)) return Outcome::Stale;
@@ -1083,6 +1089,16 @@ Outcome Coordinator::prepare_fragment_placement(const FragmentReservation& sourc
         world_->object_shard_mutations_->incarnation(),world_material_revision(),
         accepted_composition_.revision,accepted_composition_.world_token};
     staged.composition=accepted_composition_;
+    staged.credited_watch_revision=staged.reservation.watch_revision;
+    // Reference custody may legitimately outlive a native tick before placing.
+    // Bind the currently applied source here; resuming any prefix must preserve
+    // this exact material/geometry frontier without freezing an old due clock.
+    staged.source_payload_digest=parent->payload_digest();
+    staged.source_material_revision=parent->material_revision();
+    staged.source_topology_revision=parent->topology_revision();
+    staged.source_mask_digest=parent->geometry().mask_digest;
+    staged.source_shape_digest=parent->geometry().shape_digest;
+    staged.source_pose=physical->pose;
     try {
         staged.targets.reserve(hold.inventory().size());
         staged.terrain.reserve(terrain_.size());
@@ -1116,38 +1132,90 @@ std::span<const TerrainReceipt> Coordinator::fragment_placement_terrain() const 
 }
 
 Outcome Coordinator::commit_fragment_placement(const FragmentPlacementReservation& reservation) {
+    // Preserve the original whole-known-suffix operation and its idempotent
+    // completed receipt. Explicit bounded callers use their observed cursor.
+    FragmentPlacementProgress progress;
+    const auto credited=fragment_placement_.stage==FragmentPlacementBarrier::Stage::Retired
+        ? static_cast<std::uint32_t>(fragment_placement_.targets.size())
+        : registry_.fragment_hold_.world_credited_atoms;
+    return advance_fragment_placement(reservation,credited,UINT32_MAX,progress);
+}
+
+Outcome Coordinator::advance_fragment_placement(const FragmentPlacementReservation& reservation,
+        std::uint32_t expected_credited,std::uint32_t max_additional,FragmentPlacementProgress& progress) {
+    progress={};
     auto& placement=fragment_placement_;auto& hold=registry_.fragment_hold_;
     using Stage=FragmentPlacementBarrier::Stage;
     if (placement.reservation!=reservation || !reservation.transaction) return Outcome::Stale;
-    if (placement.stage==Stage::WorldCommitted || placement.stage==Stage::Retired) return Outcome::Accepted;
-    if (placement.stage==Stage::Quarantined || quarantined_) return Outcome::Quarantined;
-    if (placement.stage!=Stage::Reserved || hold.stage!=FragmentHoldStage::Complete ||
+    const auto total=static_cast<std::uint32_t>(placement.targets.size());
+    const auto observed_prefix=[&]() {
+        return placement.stage==Stage::Retired ? total : hold.world_credited_atoms;
+    };
+    progress.placement_transaction=reservation.transaction;
+    progress.completed_tick=reservation.completed_tick;
+    progress.credited_before=observed_prefix();progress.total_atoms=total;
+    const auto report=[&](Outcome outcome) {
+        progress.credited_after=observed_prefix();
+        // Expose the actual return frontier even on a refused foreign edit.
+        // The separate stored credited_watch_revision remains the resume fence.
+        progress.watch_revision=world_ ? world_material_revision() : placement.credited_watch_revision;
+        progress.world_committed=placement.stage==Stage::WorldCommitted || placement.stage==Stage::Retired;
+        return outcome;
+    };
+    if (placement.stage==Stage::Quarantined || quarantined_) return report(Outcome::Quarantined);
+    // A repeated/late bounded request cannot silently consume another budget.
+    if (expected_credited!=observed_prefix()) return report(Outcome::Stale);
+    if (!max_additional) return report(Outcome::Invalid);
+    if (placement.stage==Stage::WorldCommitted || placement.stage==Stage::Retired) return report(Outcome::Accepted);
+    if ((placement.stage!=Stage::Reserved && placement.stage!=Stage::PartiallyCommitted) ||
+        hold.stage!=FragmentHoldStage::Complete ||
         hold.reservation!=reservation.source || !world_ || world_->has_failed() ||
         world_->is_tick_in_progress() || owner_tick_admitted_ ||
         reservation.source.world_incarnation!=world_incarnation_ ||
         world_->completed_tick_index()!=reservation.completed_tick ||
         world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
-        world_material_revision()!=reservation.watch_revision ||
+        world_material_revision()!=placement.credited_watch_revision ||
         !world_->transient_composition_current(placement.composition) ||
-        placement.targets.size()!=hold.inventory().size()) return Outcome::Stale;
-    for (const auto& target:placement.targets) {
-        if (world_witness(target.x,target.y)!=target.witness) return Outcome::Stale;
-        if (inspect_world(target.x,target.y).material!=Material::Empty || immutable_occupied(target.x,target.y) ||
+        total!=hold.committed_atoms || total!=hold.capture.atoms.size() ||
+        hold.world_credited_atoms>total) return report(Outcome::Stale);
+    const auto* parent=registry_.find(reservation.source.source);
+    const auto* physical=body(reservation.source.source);
+    if (!parent || !physical || !physical->has_body || physical->geometry_pending ||
+        parent->geometry_dirty() || parent->applied_physics_revision()!=parent->geometry().revision ||
+        parent->payload_digest()!=placement.source_payload_digest ||
+        parent->material_revision()!=placement.source_material_revision ||
+        parent->topology_revision()!=placement.source_topology_revision ||
+        parent->geometry().revision!=placement.source_pose.geometry_revision ||
+        parent->geometry().mask_digest!=placement.source_mask_digest ||
+        parent->geometry().shape_digest!=placement.source_shape_digest ||
+        physical->pose!=placement.source_pose) return report(Outcome::Stale);
+    for (std::size_t i=0;i<placement.targets.size();++i) {
+        const auto& target=placement.targets[i];
+        if (world_witness(target.x,target.y)!=target.witness) return report(Outcome::Stale);
+        const auto actual=inspect_world(target.x,target.y);
+        if (i<hold.world_credited_atoms) {
+            if (actual!=hold.capture.atoms[i].payload) return report(Outcome::Stale);
+        } else if (actual.material!=Material::Empty) return report(Outcome::DestinationUnavailable);
+        if (immutable_occupied(target.x,target.y) ||
             world_->transient_obstacle_at(target.x,target.y) || owned_material_at(target.x,target.y))
-            return Outcome::DestinationUnavailable;
-        if (pending_conflict({target.x,target.y,1,1})) return Outcome::PendingEvent;
+            return report(Outcome::DestinationUnavailable);
+        if (pending_conflict({target.x,target.y,1,1})) return report(Outcome::PendingEvent);
     }
     // Exact material credit and its numerical temperature can each publish a
-    // witness. Refuse generation exhaustion before the first real write;
-    // preserve the existing exact-prefix quarantine for unexpected failure.
-    if (!world_->object_shard_mutations_->can_observe(2ULL*placement.targets.size(),placement.targets.size()))
-        return Outcome::GenerationExhausted;
+    // witness. Reserve headroom for the whole remaining suffix before writing
+    // even a bounded prefix; do not intentionally create an unfinishable hold.
+    const auto remaining=total-hold.world_credited_atoms;
+    if (!world_->object_shard_mutations_->can_observe(2ULL*remaining,remaining))
+        return report(Outcome::GenerationExhausted);
     const auto fault=[&]() {
         placement.stage=Stage::Quarantined;hold.stage=FragmentHoldStage::Quarantined;
-        quarantined_=true;return Outcome::Quarantined;
+        placement.credited_watch_revision=world_material_revision();
+        quarantined_=true;return report(Outcome::Quarantined);
     };
-    for (const auto& target:placement.targets) {
-        const auto payload=hold.inventory().front().payload;
+    const auto stop=hold.world_credited_atoms+std::min(max_additional,remaining);
+    for (auto index=hold.world_credited_atoms;index<stop;++index) {
+        auto& target=placement.targets[index];
+        const auto payload=hold.capture.atoms[index].payload;
         // Same exclusive World write/temperature contract as reabsorption.
         // The destination is verified empty first; no external paint or erase.
         bool returned=false;
@@ -1161,15 +1229,28 @@ Outcome Coordinator::commit_fragment_placement(const FragmentPlacementReservatio
             }
             return fault();
         }
-        if (!returned) return fault();
+        if (!returned) {
+            const auto actual=inspect_world(target.x,target.y);
+            if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
+                ++hold.world_credited_atoms;
+                ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+            }
+            return fault();
+        }
         // Material authority changes once the actual credit succeeds, BEFORE
         // temperature or geometry operations that could fail. No rollback.
         ++hold.world_credited_atoms;
         ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+        placement.stage=Stage::PartiallyCommitted;
         try {world_->set_temperature(target.x,target.y,payload.temperature);}
         catch (...) {return fault();}
         if (inspect_world(target.x,target.y)!=payload) return fault();
+        target.witness=world_witness(target.x,target.y);
+        placement.credited_watch_revision=world_material_revision();
     }
+    // World owns this exact prefix; Registry still owns the held suffix. No
+    // terrain installation, motion claim or native interval is admitted yet.
+    if (hold.world_credited_atoms<total) return report(Outcome::Accepted);
     try {
         rebuild_terrain();
         const auto bounds=config_.world_bounds;const auto columns=(bounds.width+63U)/64U;
@@ -1184,7 +1265,7 @@ Outcome Coordinator::commit_fragment_placement(const FragmentPlacementReservatio
     } catch (...) {return fault();}
     placement.credited_watch_revision=world_material_revision();
     placement.stage=Stage::WorldCommitted;
-    return Outcome::Accepted;
+    return report(Outcome::Accepted);
 }
 
 Outcome Coordinator::acknowledge_fragment_placement(const FragmentPlacementReservation& reservation,

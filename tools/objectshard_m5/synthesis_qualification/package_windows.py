@@ -10,6 +10,7 @@ import subprocess
 import sys
 import zipfile
 import struct
+import tempfile
 
 import build_and_run as campaign
 ROOT=campaign.ROOT
@@ -88,6 +89,15 @@ def launchers(output,source,console):
         'Physics workshop':'Destruction laboratory',
     }
     for a,b in replacements.items():script=script.replace(a,b)
+    # The retained console bootstrap failed before Godot at the 299-character
+    # extraction path in campaign 47420484032. Refuse the bounded unsupported
+    # launch domain explicitly instead of reporting an opaque native error.
+    anchor="try {\n    $manifestPath"
+    campaign.require(anchor in script,'Retained launcher integrity entry changed')
+    guard=("try {\n    $launchPath = Join-Path $root '"+console+"'\n"
+        "    if ($launchPath.Length -gt 240) { throw 'Extract this package to a shorter folder, such as C:\\CyberSand-M5; the supported engine path is at most 240 characters' }\n"
+        "    $manifestPath")
+    script=script.replace(anchor,guard,1)
     old.unlink()
     (output/'Start Destruction Laboratory.ps1').write_text(script,encoding='utf-8',newline='\r\n')
     old=output/'Open Physics Workshop.cmd'
@@ -159,6 +169,7 @@ def main():
     manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.synthesis-windows-evaluator.v1',
         'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
         'owner_physical_acceptance':False,'production_admission':False,
+        'maximum_engine_launch_path_characters':240,
         'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],
         'vc_runtime_sha256':vc_sha,'qualification_sha256':sha(args.qualification),'packaged_smoke':rows,
         'native_historical_provenance':'godot/addons/cybersand_native/runtime-provenance.reference.json',
@@ -170,10 +181,17 @@ def main():
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for path in sorted(output.rglob('*')):
             if path.is_file():z.write(path,Path(output.name)/path.relative_to(output))
-    extracted=smoke/'fresh-extraction';extracted.mkdir()
+    # A source-named evidence folder nested inside another source-named folder
+    # exceeded the Windows console bootstrap's path domain. The independently
+    # extracted archive keeps its original package name under a short fresh
+    # runner temporary directory; receipts remain in the durable evidence path.
+    extracted=Path(tempfile.mkdtemp(prefix='m5-extracted-',dir=os.environ.get('RUNNER_TEMP')))
     with zipfile.ZipFile(archive) as z:
         require(z.testzip() is None,'Produced ZIP failed CRC verification');z.extractall(extracted)
     review=extracted/output.name
+    require(len(str(review/console.name))<=240,'Independent extracted engine path exceeds supported launch domain')
+    campaign.write(smoke/'extracted-layout.json',{'archive':archive.name,'fresh_root':str(review),
+        'engine_path_characters':len(str(review/console.name)),'maximum_engine_path_characters':240})
     require(inventory(review)==manifest['files_sha256'],'Independent extracted payload inventory differs')
     command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(review/'Open Destruction Laboratory.cmd'),'-Smoke']
     extracted_row=checked(command,smoke/'extracted-owner-launcher.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)
@@ -181,6 +199,19 @@ def main():
         'Extracted launcher did not identify its own actual engine/project')
     clean_generated_products(review,manifest['files_sha256'])
     display=review_windows_display(review,gui.name,smoke,manifest)
+    # Reproduce the observed unsupported path domain without duplicating the
+    # package, then restore the same verified extraction for the integrity test.
+    long_parent=extracted/('long-launch-'+('x'*150));long_parent.mkdir()
+    long_review=long_parent/review.name
+    require(len(str(long_review/console.name))>240,'Long-path refusal specimen is not outside the admitted domain')
+    review.rename(long_review)
+    long_command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(long_review/'Open Destruction Laboratory.cmd'),'-Smoke']
+    path_result=subprocess.run(long_command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
+    (smoke/'long-path-refusal.log').write_bytes(path_result.stdout)
+    require(path_result.returncode!=0 and b'M5_PACKAGE_REFUSED' in path_result.stdout and
+        b'shorter folder' in path_result.stdout and b'M5_PACKAGE_ENGINE_START' not in path_result.stdout,
+        'Delivered launcher did not explicitly refuse the unsupported long launch path')
+    long_review.rename(review);long_parent.rmdir()
     # This damaged extraction is external to the immutable produced archive.
     dll=review/'godot'/native['runtime_path'];dll.rename(dll.with_suffix('.dll.removed'))
     result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
@@ -192,6 +223,7 @@ def main():
         'archive':archive.name,'archive_sha256':sha(archive),'archive_bytes':archive.stat().st_size,
         'manifest_sha256':sha(output/retained_artifact.MANIFEST),'extracted_owner_launcher':extracted_row,
         'windows_display_review':display,
+        'long_engine_path_refused_before_engine':True,
         'missing_native_refused_before_engine':True,'physical_owner_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
     campaign.write(smoke/'package-review.json',report)
     print('M5_SYNTHESIS_PACKAGE '+json.dumps(report,sort_keys=True),flush=True)

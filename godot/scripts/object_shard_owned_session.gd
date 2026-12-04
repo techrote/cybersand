@@ -729,8 +729,11 @@ func continue_m5_transfer(stop_after: String = "") -> Dictionary:
 					receipt = _m5_operation("micro_install",node)
 				else:
 					receipt = _m5_operation("reserve_placement",node)
-			"DestinationReserved":
-				receipt = _m5_operation("commit_placement",node)
+			"DestinationReserved", "WorldPartiallyCommitted":
+				# Read the known prefix before each intentional continuation. A
+				# repeated old cursor cannot silently credit another batch.
+				receipt = _m5_operation("commit_placement",node,{
+					"expected_credited":int(status.get("world_credited_atoms",0)),"max_additional":256})
 			"WorldCommitted":
 				if not _read_material_frame():
 					return {"accepted":false,"reason":"m5_world_readback"}
@@ -752,6 +755,8 @@ func continue_m5_transfer(stop_after: String = "") -> Dictionary:
 				status["full_body_count"] = _material_bodies.size()
 				status["active_full_body_count"] = roster_status().body_ids.size()
 				return status
+			"Quarantined":
+				return {"accepted":false,"reason":"m5_quarantined_custody_requires_supported_recovery","custody":status}
 			_:
 				return {"accepted":false,"reason":"m5_unknown_phase","status":status}
 		if not receipt.get("ok",false):

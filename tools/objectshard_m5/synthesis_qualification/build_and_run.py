@@ -30,6 +30,7 @@ from reduce_common_subset import reduce_common_subset
 from reduce_cost_scopes import reduce_cost_scopes
 from reduce_native_population import reduce_native_population
 from reduce_micro_foreign_reset import reduce_micro_foreign_reset
+from reduce_partial_native_credit import reduce_partial_native_credit
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -297,6 +298,8 @@ def engine(args):
                 reduction=reduce_native_population(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
+            elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":
+                reduction=reduce_partial_native_credit(report)
             elif marker=="M5_COMMON_SUBSET_RESULT":
                 reduction=reduce_common_subset(report)
                 write(out/"common-405-execution-register.json",annotate_partial(reduction,{

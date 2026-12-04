@@ -98,6 +98,13 @@ struct FragmentPlacementReservation {
         occupancy_revision{}, occupancy_world_token{};
     bool operator==(const FragmentPlacementReservation&) const = default;
 };
+// Actual known destination-credit prefix. This is a value observation, never
+// permission to repeat a debit or to acknowledge uninstalled physical terrain.
+struct FragmentPlacementProgress {
+    std::uint64_t placement_transaction{}, completed_tick{}, watch_revision{};
+    std::uint32_t credited_before{}, credited_after{}, total_atoms{};
+    bool world_committed{};
+};
 struct TerrainChunk {
     TerrainReceipt identity{};
     std::int64_t x{}, y{};
@@ -329,6 +336,10 @@ public:
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome prepare_fragment_placement(const FragmentReservation& source, FragmentPlacementReservation& result);
     [[nodiscard]] Outcome commit_fragment_placement(const FragmentPlacementReservation& reservation);
+    // Bounds new material writes only. Final terrain reconstruction remains a
+    // separate cost; the native/mechanical interval stays paused until its ack.
+    [[nodiscard]] Outcome advance_fragment_placement(const FragmentPlacementReservation& reservation,
+        std::uint32_t expected_credited, std::uint32_t max_additional, FragmentPlacementProgress& progress);
     [[nodiscard]] Outcome cancel_fragment_placement(const FragmentPlacementReservation& reservation) noexcept;
     [[nodiscard]] std::span<const TerrainReceipt> fragment_placement_terrain() const noexcept;
     [[nodiscard]] Outcome acknowledge_fragment_placement(const FragmentPlacementReservation& reservation,
@@ -392,12 +403,15 @@ private:
         bool freeze_received{}, geometry_received{};
     } fragment_hold_barrier_{};
     struct FragmentPlacementBarrier {
-        enum class Stage : std::uint8_t { Empty, Reserved, WorldCommitted, Retired, Quarantined };
+        enum class Stage : std::uint8_t { Empty, Reserved, PartiallyCommitted, WorldCommitted, Retired, Quarantined };
         struct Target { std::int64_t x{}, y{}; std::uint64_t witness{}; };
         Stage stage{Stage::Empty};
         FragmentPlacementReservation reservation{};
         World::TransientCompositionReceipt composition{};
         std::uint64_t credited_watch_revision{};
+        std::uint64_t source_payload_digest{}, source_material_revision{}, source_topology_revision{},
+            source_mask_digest{}, source_shape_digest{};
+        PoseSample source_pose{};
         std::vector<Target> targets;
         std::vector<TerrainReceipt> terrain;
     } fragment_placement_{};
