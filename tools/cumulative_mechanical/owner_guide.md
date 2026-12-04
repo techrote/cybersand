@@ -12,6 +12,18 @@ is in the normal Workbench; the separate engineering laboratories are optional.
 The source, runtime digests and actual executed platform receipts belong to the
 archive manifest. A hosted run does not establish physical owner acceptance.
 
+## First ordinary session
+
+Extract the complete ZIP into a new folder, then double-click **Open Cumulative
+Workbench.cmd**. Keep every shipped file together. The launcher resolves its
+own directory, so it also works when called from a different working directory.
+
+Begin with Structures off. Select Sand and Water from the ordinary palette,
+paint a small arrangement, pan or zoom the canvas, then use Play/Pause and Step.
+Save the authored start under a new name and load it again. This checks the
+ordinary native-only route before borrowing the World for mechanics. A saved
+authored start is the recipe and edits; it is not a snapshot of evolved matter.
+
 ## Begin with the authoring canvas
 
 Open **Structures / Mechanics…**, select **Mechanical authoring canvas**, and
@@ -103,6 +115,31 @@ Physical Windows owner acceptance is a separate required disposition.
 Extract the complete archive into a new folder. Ordinary Workbench operation requires no installed Godot, Git, Python, compiler, Rust or Git LFS. The included engine uses Compatibility rendering at 1920×1080. Selected backend: addon 0.35.2 / Rapier2D 0.35.1 with the selected deferred-BVH correction.
 
 The coherent cap remains 16 bodies and presentation cap 32,768 rectangles. Native workers: 1/2/4/6 subject to host capacity. Native ticks/s, mechanical segments/s and rendered FPS are distinct.
+
+## Record the physical Windows evaluation
+
+The intended owner machine is Windows 11, Ryzen 5 5600X, TITAN RTX and
+1920×1080 with the Compatibility renderer. Hosted Windows evidence uses a
+different graphics device and does not measure that NVIDIA machine.
+
+Record the archive source and SHA-256, Windows/GPU-driver version, renderer,
+resolution, worker count, segment count and selected scene. For the first launch,
+record launch-to-visible-frame and launch-to-usable-controls separately. Close
+naturally, reopen the same extracted copy and repeat to distinguish first and
+subsequent launches. Retain a slow or failed launch even if a later one succeeds.
+
+For a short practical sequence, first complete the native-only exercise above;
+then admit the mechanical authoring canvas, paint Acid near a block, run several
+intervals, inspect and split a body, and try a supported return to native matter.
+Next try the living landscape and larger mixed scene. Finish with authored Save,
+Restore, another scene, return to the menu, reopen and natural window close.
+An explicit unsupported-state refusal is a different result from an unresponsive
+control. Preserve its visible explanation and recovery outcome.
+
+Record rendered FPS, native completed intervals and mechanical segments as
+separate measurements. More segments do not promise more native ticks or closure
+of the retained CCD failures. Owner observations do not automatically change
+Draft/HOLD, production defaults or mainline admission.
 
 Original evidence retained 38 passing and 12 failing CCD cases, owned/legacy median ratios near 0.933 Linux and 0.931 Windows against 0.95, ordinary-material 0.949912 below 0.95, unresolved 8,192-tick maturity and forest obligations, and the full-law ThreadSanitizer spill timeout. This evaluator does not erase those observations.
 

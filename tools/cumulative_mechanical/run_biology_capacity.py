@@ -106,7 +106,7 @@ def main() -> int:
             row = execute("mature-biology-capacity", base + ["--script", "res://tests/" + SCRIPT], 1200, MARKER)
             # Parse and preserve failure records as data too. Neither exit one
             # nor the original known failure is converted into a passing result.
-            report["terminal"] = terminal_record((out / "mature-biology-capacity.log").read_text(errors="replace"))
+            report["terminal"] = terminal_record((out / "mature-biology-capacity.log").read_text(encoding='utf-8', errors="replace"))
             after = application.inventory(project)
             report["immutable_project_unchanged"] = all(after.get(p) == h for p, h in before.items())
             admission.require(report["immutable_project_unchanged"], "Staged source changed")

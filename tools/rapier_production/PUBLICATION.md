@@ -119,8 +119,9 @@ frontier, and invokes the unchanged twelve-case `qualify_published.py` gate
 headless and graphically on Linux and Windows. It does not repeat candidate
 qualification, rebuild a runtime or construct another package. All original
 1,800-second internal wall budgets, 600-second process bounds, natural-exit
-checks and immutable source checks remain unchanged. The two-platform matrix
-is capped at two independent jobs. Each 150-minute parent covers the explicit
+checks and immutable source checks remain unchanged. Two jobs use literal
+GitHub-hosted Linux and Windows labels, preserving the active provider policy.
+Each 150-minute parent covers the explicit
 142-minute step sum and eight minutes of teardown headroom.
 
 Commit this workflow and all other application/apparatus changes before the

@@ -206,7 +206,7 @@ def main():
                                      'RAPIER_PRODUCTION_WORKBENCH_TEST', cwd=Path(review['unrelated_cwd']))
             if result['status'] == 'pass':
                 result['terminal_report'] = qualify.terminal_report(
-                    (evidence / (process_label + '.log')).read_text(errors='replace'),
+                    (evidence / (process_label + '.log')).read_text(encoding='utf-8', errors='replace'),
                     'RAPIER_PRODUCTION_WORKBENCH_TEST')
             record[label] = result
             save()
@@ -260,7 +260,7 @@ def main():
                     admission.require(result['status'] == 'pass' and result.get('joined') is True
                         and result.get('returncode') == 0 and not result.get('timed_out'),
                         'Extracted cumulative Workbench failed its application witness: ' + label)
-                    terminal = qualify.terminal_report((evidence / (label + '.log')).read_text(errors='replace'),
+                    terminal = qualify.terminal_report((evidence / (label + '.log')).read_text(encoding='utf-8', errors='replace'),
                                                        'CUMULATIVE_MECHANICAL_WORKBENCH')
                     admission.require(terminal.get('ok') is True and terminal.get('failures') == [],
                                       'Cumulative Workbench reported functional failures')
@@ -304,7 +304,7 @@ def main():
                     command.append('-GraphicalSmoke')
                 result = qualify.execute(label, command, evidence, 180, 'RAPIER_COLLISION_BENCH',
                                          cwd=Path(review['unrelated_cwd']))
-                log = (evidence / (label + '.log')).read_text(errors='replace')
+                log = (evidence / (label + '.log')).read_text(encoding='utf-8', errors='replace')
                 unsupported = (graphical_mode and window_close.unsupported_renderer(log)
                     and result.get('joined') and not result.get('timed_out')
                     and 'RAPIER_PACKAGE_ENGINE_START' in log and 'SCRIPT ERROR:' not in log)
@@ -384,7 +384,7 @@ def main():
                 admission.require(result['status'] == 'pass' and result.get('joined') is True
                     and result.get('returncode') == 0 and not result.get('timed_out'),
                     'Extracted consumer did not complete naturally: ' + label)
-                log = (evidence / (label + '.log')).read_text(errors='replace')
+                log = (evidence / (label + '.log')).read_text(encoding='utf-8', errors='replace')
                 terminal = qualify.terminal_report(log, marker)
                 record[label]['terminal_report'] = terminal
                 record[label]['captures'] = verify_consumer_captures(terminal, images, field, prefix, specimens)

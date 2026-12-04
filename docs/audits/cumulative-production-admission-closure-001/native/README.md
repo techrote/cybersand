@@ -152,6 +152,71 @@ diagnostic. That is retained as INCONCLUSIVE, not PASS. A separately labelled
 or UndefinedBehaviorSanitizer findings. Full hosted sanitizer qualification is a
 separate gate.
 
+## Graphical timeout and publication diagnosis
+
+The original complete Godot recheck
+[47269697940](https://github.com/techrote/cybersand/actions/runs/47269697940)
+contains three distinct censored Megaflora observations. The performance fixture
+timed out at its original 1,200-second limit on Linux and Windows; neither had a
+failed printed assertion. Linux completed its 257 initial rested Steps and
+admitted 589 damage-response Steps, of which at least 588 completed. Windows
+admitted 253 initial rested Steps, with 252 independently asserted complete.
+The Windows thirteen-scene fixture was registered **headless** and completed
+eleven gallery Play windows before its same 1,200-second timeout. A later
+explicit graphical supplement of its unchanged full fixture is a separate
+execution mode. Diagnostic-helper exit zero does not change those
+application failures.
+
+Two subsequent actual software-rendered runs retained the complete original
+performance fixture, first-corrected source-matched native bytes and exactly
+one shader difference. Both still timed out at 1,200 seconds without natural
+shutdown. The ca77 shader arm completed growth, all 257 initial rest Steps,
+672 damage recovery Steps and at least 62 final rest Steps. The 305 arm completed
+growth, all 257 initial rest Steps, 725 damage recovery Steps and at least 239
+final rest Steps. Both reached the original 32-consecutive-zero-work recovery
+predicate. Their incomplete final rest, live edit, persistence and natural
+shutdown requirements remain unqualified by these runs.
+
+The ordinary Play/pause loop polls rendered frames: the first verified rested
+native tick was 32,772 versus 32,773. That one-tick intervention difference can
+change the later deterministic native trajectory. These shared-host observations
+therefore do not establish a literal matched physical trajectory or a pure shader
+speedup. Exact original artifact identities, source/runtime/shader digests,
+censored process receipts, CPU observations and completion frontiers are retained
+in [megaflora-graphical-frontiers.json](megaflora-graphical-frontiers.json).
+
+A separate actual ordinary Workbench [static-terrain specimen](rest-publication-specimen.gd)
+isolated publication during 48 zero-work literal Steps. It passed 160 checks and
+shut down naturally. Native/render revision and render/upload serial remained
+three; patch bytes, render exchange and geometry work remained zero. The existing
+pipeline already reused static material. Software-rendered frame p50/p95 was
+133.5/142.8 ms, while Step acknowledgment p50/p95 was 575.8/659.4 ms. Request to
+native start p50 was 194.3 ms and native completion to fixture observation p50
+was 360.2 ms. The measurements point to frame and receipt scheduling on this
+shared software-rendering host. No texture-cache, acknowledgment, Step predicate
+or original watchdog change was enacted. This static control is not botanical
+maturity qualification or physical Windows performance.
+
+A separate read-only [paused-publication diagnostic](paused-publication.json)
+investigated the thousands of status serials seen while graphical startup blocked
+the presentation owner. With the strict optimized runtime, three five-second
+main-owner blocks produced 296/300/300 statuses while native tick stayed zero,
+render serial stayed one, and all 2 MiB of complete material bytes stayed equal.
+Render exchange and terrain geometry work were zero. Gross process CPU during
+those intervals was 0.28/0.25/0.23 seconds; that includes Godot background work.
+The existing publication timing fields, sampled 299 times, gave metadata
+publication p50/p95/p99 of 0.229/0.598/4.137 ms and copy-path p50 of 0.006 ms.
+
+The same paused status branch and byte-identical render-payload cache function
+are present in native–material predecessor `7794b15`. Complete material packets
+already share immutable storage, and unchanged payload generations return from
+the copy helper immediately. Existing cadence regression also requires later
+paused status receipts without inventing a native completion. This is retained
+metadata activity, with no demonstrated new cumulative startup defect. No worker
+cadence or acknowledgement rule was changed. The Linux headless diagnostic does
+not measure Windows first draw; its [small executable specimen](paused-publication-specimen.gd)
+and exact receipts preserve that distinction.
+
 ## Remaining admission boundaries
 
 Fresh Windows selected-engine execution, final cumulative source/runtime

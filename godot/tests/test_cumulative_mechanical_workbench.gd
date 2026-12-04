@@ -162,6 +162,8 @@ func run() -> void:
 	check(enabled.get("accepted",false) or enabled.get("pending",false),"enable admits or requests explicit native frontier preparation")
 	if not await until(func() -> bool: return controller.active() or not controller.fault.is_empty() or (not controller._enable_pending and not controller.last_action.is_empty()),"mechanical owner admission completes"): finish();return
 	if not check(controller.active(),"actual material owner active in ordinary application: " + controller.fault + " " + JSON.stringify(controller.last_action)): finish();return
+	check(bench.workspace_layout._buttons["Structures / Mechanics…"].text == "Structures ON / Mechanics…",
+		"healthy acquired owner stays visibly ON despite its eventual native replacement fence")
 	check(host.simulation_worker._world.get_instance_id() == native_identity,"enable retains exactly the same native World")
 	check(not host.simulation_worker._thread.is_started() and host.simulation_worker._running,"worker joins before exclusive main-thread native custody")
 	check(int(host.simulation_worker._world.tick_index) == maxi(before_tick,1),"admission performs at most its explicit initial native interval")

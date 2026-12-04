@@ -98,7 +98,7 @@ def run(root, cwd, gui_name, scene, evidence, timeout=90, *,
         record["pid"] = process.pid
         try:
             while process.poll() is None and time.monotonic() < deadline:
-                text = log.read_text(errors="replace")
+                text = log.read_text(encoding='utf-8', errors="replace")
                 ready = None
                 if any(line.startswith(ready_marker + ' ') for line in text.splitlines()):
                     ready = qualify.terminal_report(text, ready_marker)
@@ -141,7 +141,7 @@ def run(root, cwd, gui_name, scene, evidence, timeout=90, *,
                 except subprocess.TimeoutExpired:
                     record["error"] = "Owned launcher process could not be joined after bounded cleanup"
                     record["returncode"] = None
-    text = log.read_text(errors="replace")
+    text = log.read_text(encoding='utf-8', errors="replace")
     record["unsupported_renderer_reported"] = (unsupported_renderer(text)
         and "RAPIER_PACKAGE_ENGINE_START" in text and not record.get("forced_cleanup")
         and "SCRIPT ERROR:" not in text and not record.get("error"))

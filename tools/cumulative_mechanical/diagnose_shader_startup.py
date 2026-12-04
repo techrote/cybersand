@@ -22,8 +22,8 @@ SHADER = "godot/shaders/material_palette.gdshader"
 ORIGINAL_SHADER_SHA = "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425"
 CONTROL_SOURCE = "e5a3cd523fac560fc42b2d56e0c3beac807309e7"
 CONTROL_SHADER_SHA = "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
-CANDIDATE_SHADER_SHA = "9334061e4ba397d86645af9ba87f0c74d9724bcec41119fb20c9c541db864520"
-CANDIDATE_INPUT = "tools/cumulative_mechanical/experiments/material_palette_angle_loop.gdshader"
+CANDIDATE_SHADER_SHA = "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b"
+CANDIDATE_INPUT = "tools/cumulative_mechanical/experiments/material_palette_angle_noise.gdshader"
 PROBE = "godot/tests/probe_palette_dispatch.gd"
 
 
@@ -211,13 +211,13 @@ def run_diagnostic(args, out: Path, evidence: Path, cwd: Path) -> int:
                            str(extracted / "Open Cumulative Workbench.cmd"), "-Smoke"]
                 if graphical:
                     command.append("-GraphicalSmoke")
-                row = original.qualify.execute(label, command, evidence, 600,
+                row = original.run_process(label, command, evidence, 600,
                                                "CUMULATIVE_MECHANICAL_WORKBENCH", cwd=cwd)
-                text = (evidence / (label + ".log")).read_text(errors="replace")
+                text = (evidence / (label + ".log")).read_text(encoding='utf-8', errors="replace")
                 phases = [line for line in text.splitlines() if line.startswith((
                     "WORKBENCH_LAUNCH_PROGRESS ", "WORKBENCH_LAUNCH_READY ", "CUMULATIVE_MECHANICAL_WORKBENCH "))]
                 arm_record["rows"].append({"graphical":graphical,"process":row,"phase_observations":phases,
-                    "ready_receipt":json.loads(ready.read_text()) if ready.is_file() else None})
+                    "ready_receipt":json.loads(ready.read_text(encoding="utf-8")) if ready.is_file() else None})
                 original.write(evidence / "comparison.json", record)
                 # This verifies that the one registered replacement is still the
                 # only changed sealed input, then removes fresh import products.
@@ -243,11 +243,11 @@ def run_diagnostic(args, out: Path, evidence: Path, cwd: Path) -> int:
                                "CYBERSAND_SHADER_CAPTURE":str(captures), "CYBERSAND_SOURCE_REVISION":shader_source})
             command = [str(engines[0]), "--rendering-method", "gl_compatibility", "--audio-driver", "Dummy",
                        "--path", str(extracted / "godot"), "--script", str(original.ROOT / PROBE)]
-            process = original.qualify.execute(label, command, evidence, 600, "PALETTE_DISPATCH_DIAGNOSTIC", cwd=cwd)
+            process = original.run_process(label, command, evidence, 600, "PALETTE_DISPATCH_DIAGNOSTIC", cwd=cwd)
             arm_record["palette_process"] = process
             arm_record["palette_cache_state"] = "after primary graphical launch; visual equality only"
             if process["status"] == "pass" and process["returncode"] == 0:
-                arm_record["palette_frames"] = probe_frames((evidence / (label + ".log")).read_text(errors="replace"), captures)
+                arm_record["palette_frames"] = probe_frames((evidence / (label + ".log")).read_text(encoding="utf-8", errors="replace"), captures)
             else:
                 arm_record["ok"] = False
             original.packaging.clean_generated_products(extracted, baseline)

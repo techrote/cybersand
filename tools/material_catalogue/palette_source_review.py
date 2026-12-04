@@ -1,4 +1,4 @@
-"""Independent, bounded source review for the two admission shader changes.
+"""Independent, bounded source review for admission shader transformations.
 
 These checks compare every significant token outside the named transformations.
 They do not claim driver execution, visual equivalence or startup performance.
@@ -163,6 +163,41 @@ def review_cell_field(original: bytes | str, candidate: bytes | str) -> dict:
     return {"calls": reviewed, "kernel_and_other_tokens_identical": True, "runtime_execution": False}
 
 
+def review_angle_loop(original: bytes | str, candidate: bytes | str) -> dict:
+    """Check only the default-one ANGLE loop bound; this does not admit it."""
+    before, after = tokens(original), tokens(candidate)
+    declaration = tokens("""#ifdef CYBER_BOUNDED_CROSSFADE
+        uniform int cell_field_last_offset = 1;
+        #define CYBER_CELL_FIELD_LAST_OFFSET cell_field_last_offset
+        #else
+        #define CYBER_CELL_FIELD_LAST_OFFSET 1
+        #endif""")
+    inserted = locate(after, declaration)
+    boundary = tokens("const int LAST_MATERIAL_ID = 131;")
+    require(after[inserted - len(boundary):inserted] == boundary,
+            "ANGLE bound declaration moved outside the reviewed boundary")
+    del after[inserted:inserted + len(declaration)]
+    signature = tokens("vec3 cell_field(vec2 pixel, float size, float seed)")
+    original_start = locate(before, signature) + len(signature)
+    candidate_start = locate(after, signature) + len(signature)
+    old_body, _ = block(before, original_start)
+    new_body, candidate_end = block(after, candidate_start)
+    for axis in ("y", "x"):
+        old_loop = tokens(f"for (int {axis} = -1; {axis} <= 1; {axis}++)")
+        new_loop = tokens(f"for (int {axis} = -1; {axis} <= CYBER_CELL_FIELD_LAST_OFFSET; {axis}++)")
+        locate(old_body, old_loop)
+        position = locate(new_body, new_loop)
+        new_body[position:position + len(new_loop)] = old_loop
+    require(old_body == new_body, "cell-field traversal, body or arithmetic changed")
+    after[candidate_start + 1:candidate_end - 1] = new_body
+    require(before == after, "source changes outside the two exact ANGLE loop bounds")
+    return {"loop_order": ["y", "x"], "first_offset": -1,
+            "angle_default_last_offset": 1, "native_opengl_last_offset": 1,
+            "sites_at_default": 9, "kernel_and_other_tokens_identical": True,
+            "requires_unchanged_uniform_default": True, "runtime_execution": False,
+            "admission_granted": False}
+
+
 def main() -> int:
     import argparse
     import hashlib
@@ -171,7 +206,7 @@ def main() -> int:
     from pathlib import Path
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=("dispatch", "cell-field"), required=True)
+    parser.add_argument("--kind", choices=("dispatch", "cell-field", "angle-loop"), required=True)
     parser.add_argument("--original-source", required=True)
     parser.add_argument("--candidate-source", required=True)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
@@ -182,7 +217,8 @@ def main() -> int:
     name = "godot/shaders/material_palette.gdshader"
     original, candidate = [subprocess.check_output(["git", "show", source + ":" + name], cwd=args.repo)
                            for source in (args.original_source, args.candidate_source)]
-    review = (review_dispatch if args.kind == "dispatch" else review_cell_field)(original, candidate)
+    reviews = {"dispatch": review_dispatch, "cell-field": review_cell_field, "angle-loop": review_angle_loop}
+    review = reviews[args.kind](original, candidate)
     result = {"schema": "cybersand.cumulative-admission.palette-source-review.v1", "kind": args.kind,
               "original_source": args.original_source, "candidate_source": args.candidate_source,
               "original_lf_sha256": hashlib.sha256(original.replace(b"\r\n", b"\n")).hexdigest(),

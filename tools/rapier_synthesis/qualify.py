@@ -118,7 +118,7 @@ def compare_traces(summaries):
     return comparisons
 
 
-def execute(label, command, out, timeout, marker=None, cwd=None):
+def execute(label, command, out, timeout, marker=None, cwd=None, *, process_started=None):
     run_cwd = ROOT if cwd is None else Path(cwd)
     row = {"label": label, "command": command, "cwd": str(run_cwd), "timeout_seconds": timeout, "status": "running"}
     receipt = out / (label + ".process.json")
@@ -129,6 +129,13 @@ def execute(label, command, out, timeout, marker=None, cwd=None):
         process = subprocess.Popen(command, cwd=run_cwd, stdout=stream, stderr=subprocess.STDOUT,
             start_new_session=os.name != "nt", creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
         row["pid"] = process.pid
+        if process_started is not None:
+            # Diagnostics receive only an identity and clock. The original
+            # command, wait, timeout and process retirement remain unchanged.
+            try:
+                process_started(process.pid, start)
+            except Exception as error:
+                row["diagnostic_observer_error"] = type(error).__name__ + ": " + str(error)
         try: row["returncode"] = process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             row["timed_out"] = True
@@ -139,7 +146,9 @@ def execute(label, command, out, timeout, marker=None, cwd=None):
                 try: process.wait(timeout=5)
                 except subprocess.TimeoutExpired: os.killpg(process.pid, signal.SIGKILL)
             row["returncode"] = process.wait(timeout=20)
-    text = log.read_text(errors="replace")
+    # Godot emits UTF-8 even when the Windows host locale is cp1252. Decode the
+    # same immutable bytes that archive/publication readback authenticates.
+    text = log.read_text(encoding='utf-8', errors="replace")
     row["diagnostics"] = [line for line in text.splitlines() if re.match(r"\s*(SCRIPT ERROR:|ERROR:|FATAL:)", line)]
     row.update(seconds=time.monotonic() - start, log_sha256=workloads.sha(log), joined=process.poll() is not None,
                marker_present=marker is None or marker in text)

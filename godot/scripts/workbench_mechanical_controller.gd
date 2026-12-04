@@ -421,7 +421,12 @@ func _refresh_controls() -> void:
 	# retired, fenced native World an ordinary running Workbench after refusal.
 	var entry: Button = bench.workspace_layout._buttons.get("Structures / Mechanics…")
 	if entry != null:
-		entry.text = ("Structures HELD / Mechanics…" if held or replacement_required else "Structures ON / Mechanics…") if owns_world() or replacement_required else "Structures / Mechanics…"
+		# Every acquired lease requires replacement after retirement. While its
+		# current owner is healthy, that future fence is not a held operation.
+		if owns_world():
+			entry.text = "Structures HELD / Mechanics…" if held else "Structures ON / Mechanics…"
+		else:
+			entry.text = "Structures HELD / Mechanics…" if replacement_required else "Structures / Mechanics…"
 	_status.text = "Structures %s\nNative intervals %d · mechanical segments %d · requested segments/interval %d" % [state,completed_intervals,completed_segments,segment_count]
 	var selected: Dictionary = material.body_summary(selected_id) if material != null and owns_world() and selected_id > 0 else {}
 	_inspector.text = "Select a material body to inspect it."

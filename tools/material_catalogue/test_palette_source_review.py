@@ -1,7 +1,7 @@
 """Negative controls for the bounded shader source review, independent of hashes."""
 import unittest
 
-from palette_source_review import ReviewError, review_dispatch, review_cell_field
+from palette_source_review import ReviewError, review_dispatch, review_cell_field, review_angle_loop
 
 
 class PaletteSourceReview(unittest.TestCase):
@@ -81,6 +81,53 @@ class PaletteSourceReview(unittest.TestCase):
                                       ("p / s", "p * s"), ("local_90 = field", "local_90 = vec3(0.0)")]:
             with self.subTest(replacement=replacement), self.assertRaises(ReviewError):
                 review_cell_field(before, after.replace(original, replacement, 1))
+
+
+    def angle_pair(self):
+        before = """const int LAST_MATERIAL_ID = 131;
+            vec3 cell_field(vec2 pixel, float size, float seed) {
+                float nearest = 9.0;
+                for (int y = -1; y <= 1; y++) {
+                    for (int x = -1; x <= 1; x++) {
+                        nearest += pixel.x + float(x) + float(y) + seed;
+                    }
+                }
+                return vec3(nearest);
+            }
+            void finish() { colour += cell_field(pixel, 4.0, 5.0); }
+        """
+        declaration = """#ifdef CYBER_BOUNDED_CROSSFADE
+            uniform int cell_field_last_offset = 1;
+            #define CYBER_CELL_FIELD_LAST_OFFSET cell_field_last_offset
+            #else
+            #define CYBER_CELL_FIELD_LAST_OFFSET 1
+            #endif
+        """
+        after = before.replace("const int LAST_MATERIAL_ID = 131;",
+                               "const int LAST_MATERIAL_ID = 131;\n" + declaration)
+        after = after.replace("y <= 1", "y <= CYBER_CELL_FIELD_LAST_OFFSET")
+        after = after.replace("x <= 1", "x <= CYBER_CELL_FIELD_LAST_OFFSET")
+        return before, after
+
+    def test_angle_loop_preserves_nine_sites_and_native_constant_bounds(self):
+        review = review_angle_loop(*self.angle_pair())
+        self.assertEqual(review["sites_at_default"], 9)
+        self.assertEqual(review["loop_order"], ["y", "x"])
+        self.assertTrue(review["kernel_and_other_tokens_identical"])
+        self.assertFalse(review["admission_granted"])
+        self.assertFalse(review["runtime_execution"])
+
+    def test_angle_loop_rejects_default_guard_bounds_order_body_and_other_changes(self):
+        before, after = self.angle_pair()
+        for original, replacement in [("cell_field_last_offset = 1", "cell_field_last_offset = 2"),
+                                      ("#ifdef CYBER_BOUNDED_CROSSFADE", "#ifndef CYBER_BOUNDED_CROSSFADE"),
+                                      ("#define CYBER_CELL_FIELD_LAST_OFFSET 1", "#define CYBER_CELL_FIELD_LAST_OFFSET 2"),
+                                      ("int y = -1", "int y = 0"),
+                                      ("y <= CYBER_CELL_FIELD_LAST_OFFSET", "y < CYBER_CELL_FIELD_LAST_OFFSET"),
+                                      ("x++", "x--"), ("float(x) + float(y)", "float(y) + float(x)"),
+                                      ("pixel, 4.0, 5.0", "pixel, 4.0, 6.0")]:
+            with self.subTest(replacement=replacement), self.assertRaises(ReviewError):
+                review_angle_loop(before, after.replace(original, replacement, 1))
 
 
 if __name__ == "__main__":

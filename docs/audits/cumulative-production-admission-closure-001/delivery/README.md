@@ -110,3 +110,18 @@ route require a development checkout, Python and a compiler; that operation is
 explicitly unavailable in the portable application. Original biological,
 material-performance, physical CCD and owner-GPU acceptance obligations remain
 separate from infrastructure repair.
+
+## New publication-workflow provider refusal
+
+The next [documentation run47313408535](https://github.com/techrote/cybersand/actions/runs/47313408535)
+rejected the new publication-only workflow because its matrix-selected runner
+violated the existing literal GitHub-hosted runner rule. The downstream inventory
+upload then had no produced input. This is a new declaration defect, and does
+not erase the preceding193-workflow/material qualification pass.
+
+The successor expands the same complete11-step population into explicit Linux
+and Windows jobs. Each retains142 minutes of declared child ceilings inside its
+150-minute parent and the unchanged twelve-case headless/graphical gate. The
+provider policy is unchanged. Local provider validation and all14 scheduling
+controls passed; fresh hosted validation remains required. See the
+[original refusal and exact population comparison](published-workflow-provider-refusal.json).
