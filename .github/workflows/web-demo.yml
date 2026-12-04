@@ -3,7 +3,7 @@ name: Web Workbench build and browser qualification
 on:
   workflow_dispatch:
   push:
-    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001]
+    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002]
     paths:
       - .github/workflows/web-demo.yml
       - .github/web-renaissance-run.json
@@ -97,6 +97,12 @@ jobs:
           python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
           python3 -m venv "$RUNNER_TEMP/web-python"
           "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
+      - name: Cross-platform streaming SHA-256 oracle
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          python3 tools/web/convergence_sha256_probe.py --profile "$WEB_PROFILE" --output build/qualification/convergence-sha256.json
       - name: Materialize exact editor and Web extension inputs
         run: |
           python3 tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" \
@@ -157,6 +163,7 @@ jobs:
             ${{ runner.temp }}/web-lfs
             ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
             build/web-libs/*.build.json
+            build/qualification/convergence-sha256.json
             build/qualification/web-profile-archive.log
             build/qualification/web-generator-preview-budget.log
             build/qualification/engine-lab-capture-clock.log

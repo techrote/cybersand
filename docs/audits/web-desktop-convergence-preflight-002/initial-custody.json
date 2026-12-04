@@ -1,0 +1,41 @@
+{
+  "disposition": "Draft/HOLD",
+  "scout": {
+    "source": "ddceec3955bbb06f8c70e983e6608e1780d4a7c0",
+    "tree": "1ec76ae4bace499f4156efe7096156b62baf7cb3",
+    "run": 46977560473,
+    "observed_successful_jobs": 28
+  },
+  "cumulative": {
+    "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+    "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+    "publication": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+    "publication_tree": "60054427e7f9d228dc77caedeb188ba4bd48a420"
+  },
+  "comparison": {
+    "recursive_truncated": false,
+    "scout_entries": 8314,
+    "cumulative_entries": 16399,
+    "blob_path_union": 14942,
+    "sha_differing_paths": 7859,
+    "sha_equal_paths": 7083,
+    "scope": "SHA path comparison, not ancestry or merge-conflict count"
+  },
+  "increment": {
+    "path": "native/include/cybersand/sha256.hpp",
+    "scout_blob": "78f6c401fecf2b87a5d20a6993a326dc5e59aafe",
+    "donor_blob": "6e95195226f0ed6b019db267552fb219398ac7fa",
+    "strategy": "Web-first, exact cumulative SHA donor; Emscripten portable guard retained",
+    "qualification": "NOT_RUN at commit construction"
+  },
+  "environment": {
+    "git_ls_remote": "fatal: unable to access 'https://github.com/techrote/cybersand.git/': Could not resolve host: github.com",
+    "local_tools": "GCC 14.2.0, clang++, CMake, Ninja, Chromium, Node; no emcc/em++, Godot, Firefox, gh in PATH"
+  },
+  "firefox": {
+    "original_run": 46808848188,
+    "job": 143215578689,
+    "artifact": 15571275604,
+    "classification": "historical prelaunch stall; unresolved"
+  }
+}
