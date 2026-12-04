@@ -50,7 +50,8 @@ func water_lab_ui() -> void:
 	require(lab != null and lab.window != null and lab.tabs != null,
 		"Water Lab is a single owned Workbench window")
 	if lab == null or lab.window == null: return
-	require(lab.tabs.get_tab_count() == 5,"all five Water control groups are visible as tabs")
+	require(lab.tabs.get_tab_count() == 6,"five native Water groups and experimental Salva group are visible as tabs")
+	require(lab.tabs.get_tab_title(5) == "Salva Flow","experimental Salva appends after the unchanged native groups")
 	require(not lab.window.visible,"Water Lab starts closed to preserve canvas space")
 	require(lab.pages["solvers"].is_ancestor_of(panel.water_spray._scene_picker),
 		"solver and comparison scene picker are in Water Lab")

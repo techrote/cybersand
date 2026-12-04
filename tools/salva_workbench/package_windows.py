@@ -32,7 +32,7 @@ def checkout_head():
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
 def launchers(root, source):
-    script = r"""param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Salva, [switch]$OrdinarySmoke)
+    script = r"""param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Salva, [switch]$OrdinarySmoke, [switch]$HybridSmoke)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = $PSScriptRoot
@@ -63,6 +63,8 @@ try {
         if ($entry.Value -cnotmatch '^[0-9a-f]{64}$') { throw 'Invalid inventory digest' }
         if ((Get-PackageSha256 $path) -cne $entry.Value) { throw ('Payload mismatch: ' + $entry.Name) }
     }
+    $env:CYBERSAND_SOURCE_REVISION = $manifest.source
+    if (-not $env:RAYON_NUM_THREADS) { $env:RAYON_NUM_THREADS = '1' }
     $engine = Join-Path $root '__ENGINE__'
     $project = Join-Path $root 'godot'
     & $engine --headless --audio-driver Dummy --path $project --editor --import
@@ -70,10 +72,11 @@ try {
     if ($OrdinarySmoke) {
         & $engine --headless --audio-driver Dummy --path $project --script res://tests/test_rapier_production_workbench.gd -- --rapier-production-owned
     } elseif ($Smoke) {
+        $testScript = if ($HybridSmoke) { 'res://tests/test_workbench_hybrid_ui.gd' } else { 'res://tests/test_workbench_salva_ui.gd' }
         if ($GraphicalSmoke) {
-            & $engine --audio-driver Dummy --path $project --rendering-method gl_compatibility --resolution 1920x1080 --script res://tests/test_workbench_salva_ui.gd
+            & $engine --audio-driver Dummy --path $project --rendering-method gl_compatibility --resolution 1920x1080 --script $testScript
         } else {
-            & $engine --headless --audio-driver Dummy --path $project --script res://tests/test_workbench_salva_ui.gd
+            & $engine --headless --audio-driver Dummy --path $project --script $testScript
         }
     } elseif ($Salva) {
         & $engine --audio-driver Dummy --path $project --rendering-method gl_compatibility --resolution 1920x1080 -- --workbench --rapier-production-owned --salva-flow
@@ -120,11 +123,12 @@ def package(args):
     if archive.exists():
         raise ValueError("Archive exists")
     names = ["godot", "examples/worldgen", "THIRD_PARTY_NOTICES.md", "LICENSE_STATUS.md",
-             "docs/operations/workbench-salva-evaluation.md", "docs/architecture/workbench-salva.md"]
+             "docs/operations/workbench-salva-evaluation.md", "docs/architecture/workbench-salva.md", "docs/architecture/workbench-hybrid-water.md", "docs/architecture/workbench-salva-mechanics.md", "docs/qualification/salva-workbench"]
     retained.desktop.stage_project_archive(retained.desktop.committed_archive(names, root=ROOT), args.native_manifest.resolve().parent, out, root=ROOT)
     omitted = retained.omit_regenerated_imports(out)
     retained.desktop.stage_generator_profiles(out)
     shutil.copy2(args.native_manifest, out / "native-candidate.json")
+    shutil.copy2(args.native_manifest, out / "godot/addons/cybersand_native/workbench-candidate.json")
     if sha(out / runtimes["native"]["path"]) != runtimes["native"]["sha256"]:
         raise ValueError("Packaged native candidate differs from qualified bytes")
     for path in (engine, engine.with_name(GUI)):
@@ -134,6 +138,13 @@ def package(args):
     retained.desktop.stage_vc_runtime(args.dependencies / "vc", out)
     for label in ("headless", "graphical"):
         shutil.copy2(args.probes / label / "receipt.json", out / (label + "-qualification.json"))
+    performance = {}
+    for label in ("performance-headless", "performance-graphical"):
+        record = json.loads((args.probes / label / "receipt.json").read_text())
+        if record["head"] != source or record["runtime"] != runtimes or record["status"] not in {"PASS", "PARTIAL"}:
+            raise ValueError("Source-bound measured Workbench performance required")
+        performance[label] = record["status"]
+        shutil.copy2(args.probes / label / "receipt.json", out / (label + ".json"))
     (out / "READ-ME.md").write_text(
         "# CyberSand Workbench — Experimental Salva / Draft / HOLD\n\n"
         "Extract the complete archive. Double-click Open CyberSand Workbench.cmd. "
@@ -147,7 +158,7 @@ def package(args):
     launchers(out, source)
     manifest = {"schema": "cybersand-salva-workbench-windows-v1", "source": source, "disposition": "Draft/HOLD",
                 "owner_physical_acceptance": False, "engine": info, "runtime": runtimes, "native_candidate": candidate["manifest"],
-                "omitted_regenerated_imports": omitted, "files_sha256": inventory(out)}
+                "performance": performance, "omitted_regenerated_imports": omitted, "files_sha256": inventory(out)}
     (out / MANIFEST).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (out / SEAL).write_text(sha(out / MANIFEST) + "\n", encoding="ascii")
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
@@ -191,6 +202,7 @@ def review(args):
     for label, launcher, flags, marker in [
         ("workbench-headless", CMD, ["-Smoke"], MARKER),
         ("workbench-graphical", SALVA, ["-Smoke", "-GraphicalSmoke"], MARKER),
+        ("workbench-hybrid-graphical", CMD, ["-Smoke", "-GraphicalSmoke", "-HybridSmoke"], "WORKBENCH_HYBRID_UI "),
         ("ordinary-workbench", CMD, ["-Smoke", "-OrdinarySmoke"], "RAPIER_PRODUCTION_WORKBENCH_TEST ")]:
         artifacts = out / label
         artifacts.mkdir()
@@ -205,9 +217,9 @@ def review(args):
         text = (out / (label + ".log")).read_text(errors="replace")
         record = terminal(text, marker)
         if label.startswith("workbench"):
-            ui = json.loads((artifacts / "workbench-salva-ui.json").read_text())
+            ui = json.loads((artifacts / ("workbench-hybrid-ui.json" if "hybrid" in label else "workbench-salva-ui.json")).read_text())
             if (ui["failures"] != 0 or len(ui["captures"]) != 3
-                    or ui["graphical"] != (label == "workbench-graphical")
+                    or ui["graphical"] != label.endswith("graphical")
                     or ui["native_sha256"] != manifest["runtime"]["native"]["sha256"]
                     or Path(ui["project_path"]).resolve() != (extracted / "godot").resolve()
                     or Path(ui["executable_path"]).resolve() != (extracted / GUI).resolve()):

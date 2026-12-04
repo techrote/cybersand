@@ -6,6 +6,7 @@ const MAX_PRESENTED := 8192
 var host: Control
 var inspect_particles := false
 var last_render_usec := 0
+var upload_count := 0
 var presented_count := 0
 var _mesh := MultiMesh.new()
 var _instances := MultiMeshInstance2D.new()
@@ -81,6 +82,7 @@ func present(snapshot: Dictionary) -> void:
 		buffer[at+5] = diameter
 		buffer[at+7] = point.y
 	_mesh.buffer = buffer
+	upload_count += 1
 	visible = presented_count > 0
 	last_render_usec = Time.get_ticks_usec()-started
 

@@ -1,0 +1,29 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ERROR: WORKBENCH_HYBRID: occupied capacity never deletes particles or credits native Water
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/test_workbench_hybrid_water.gd:25)
+       [1] exercise (res://tests/test_workbench_hybrid_water.gd:166)
+       [2] until (res://tests/test_workbench_hybrid_water.gd:31)
+ERROR: WORKBENCH_HYBRID: no premature native credit at deletion request
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/test_workbench_hybrid_water.gd:25)
+       [1] exercise (res://tests/test_workbench_hybrid_water.gd:171)
+       [2] until (res://tests/test_workbench_hybrid_water.gd:31)
+ERROR: WORKBENCH_HYBRID: completed deletion plus unavailable destination remains exact recoverable escrow
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/test_workbench_hybrid_water.gd:25)
+       [1] exercise (res://tests/test_workbench_hybrid_water.gd:177)
+       [2] until (res://tests/test_workbench_hybrid_water.gd:31)
+ERROR: WORKBENCH_HYBRID: retained escrow deposited once without duplicate credit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/test_workbench_hybrid_water.gd:25)
+       [1] exercise (res://tests/test_workbench_hybrid_water.gd:182)
+       [2] until (res://tests/test_workbench_hybrid_water.gd:31)
+WORKBENCH_HYBRID_WATER {"checks":160,"events":24,"failures":["occupied capacity never deletes particles or credits native Water","no premature native credit at deletion request","completed deletion plus unavailable destination remains exact recoverable escrow","retained escrow deposited once without duplicate credit"]}

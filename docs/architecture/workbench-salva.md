@@ -43,9 +43,35 @@ Native-preserving actor changes capture particle positions and velocities at a
 completed boundary into explicit sidecar custody, then restore them in the new
 mechanical owner. Pending particle erasure refuses that operation until an
 actual completed step acknowledges retirement. Backend solver caches are not
-part of this semantic handoff. Explicit World reset discards its population.
+part of this semantic handoff. Explicit World reset discards externally authored particle liquid. Native-owned hybrid quantity or unresolved transfers refuse replacement until conservatively returned.
 Save refuses while particle or handoff ownership remains; accepted save schemas
-are unchanged. Coexistence alone is never described as qualified Hybrid Flow.
+are unchanged. Coexistence alone is never described as Hybrid Flow. The separately labelled experimental Hybrid Waterworks performs actual conservative exchange through the [native transfer contract](workbench-hybrid-water.md).
+
+## Supported mechanical profile
+
+Particle Water uses radius 4 native-coordinate units, reference density 1000,
+actual XSPH viscosity 0.1, and four bounded mechanical solver segments per
+existing interval. Each interval still advances exactly 1/60 second. The
+selected Salva dependency does not internally subdivide that timestep.
+The [mechanics qualification record](workbench-salva-mechanics.md) retains
+inviscid and eight-segment controls, force delivery, real dam release and
+passive waterwheel measurements. Solver mass is not calibrated SI mass.
+
+The portable evaluator requests one global Rayon worker when no explicit
+worker environment is provided. The selected dedicated Rapier pool and native
+worker pool retain their existing independent configuration. This is an
+experimental evaluator profile; project defaults and accepted runtime
+provenance remain unchanged. Exact application and compiled native identities
+are recorded separately in the sealed candidate inventory.
+
+## User controls and retained evidence
+
+Use the [Workbench owner guide](../operations/workbench-salva-evaluation.md).
+The [hybrid register](../qualification/salva-workbench/hybrid/README.md) retains
+successful and adverse original receipts. All active populations share the
+actual Workbench space. Native Water preserves its selected native authority;
+transfer currently admits only mass8 FreeMass and refuses other native laws.
+The persistent Cell representation and existing save schemas are unchanged.
 
 ## Qualification status
 

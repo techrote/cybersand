@@ -4,6 +4,9 @@ extends "res://tests/test_workbench_wave_render.gd"
 # Headless execution proves routed input and physics, never graphical quality.
 const SetupData = preload("res://scripts/workbench_setup.gd")
 var action_receipts: Array[Dictionary] = []
+var closed_reservoir := not OS.get_cmdline_user_args().has("--salva-open-basin")
+var runtime_native_path := ""
+var runtime_native_sha256 := ""
 
 func expect(ok: bool, reason: String) -> bool:
 	assertions += 1
@@ -68,7 +71,12 @@ func advance(count: int) -> bool:
 	if host.paused and not await click(button("Play / Pause [P]")): return false
 	if not await until(func() -> bool: return int(fluid().get("steps",0)) >= before+count,"shared fluid advancement"): return false
 	if not host.paused and not await click(button("Play / Pause [P]")): return false
-	return await until(func() -> bool: return host.paused and host.latest_snapshot.paused and installed(),"existing Pause settles")
+	var pause_serial: int = host.simulation_worker.workbench_pause_request_serial()
+	return await until(func() -> bool:
+		return host.paused and host.latest_snapshot.paused and installed() \
+			and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1)) >= pause_serial \
+			and (host.physical_actor_session==null or host.physical_actor_session._suspended),
+		"existing native and mechanical owners acknowledge Pause")
 
 func mean_y(snapshot: Dictionary) -> float:
 	var points: PackedVector2Array = snapshot.get("positions",PackedVector2Array())
@@ -94,6 +102,7 @@ func inspect_native(region: Rect2i) -> PackedInt32Array:
 
 func capture(name_text: String) -> void:
 	var filename := ""
+	var pixel_receipt := {"graphical":false}
 	if DisplayServer.get_name() != "headless":
 		for frame: int in 3: await process_frame
 		await RenderingServer.frame_post_draw
@@ -101,10 +110,26 @@ func capture(name_text: String) -> void:
 		if not expect(pixels != null and not pixels.is_empty(),"submitted pixels: "+name_text): return
 		filename = "workbench-salva-"+name_text+".png"
 		expect(pixels.save_png(output.path_join(filename)) == OK,"retain integrated screenshot")
+		var positions: PackedVector2Array = fluid().get("positions",PackedVector2Array()).duplicate()
+		if host.has_method("salva_hybrid_snapshot"):
+			var transferred: Dictionary = host.call("salva_hybrid_snapshot")
+			positions.append_array(transferred.get("positions",PackedVector2Array()))
+		var visible_samples := 0
+		var blue_samples := 0
+		for point: Vector2 in positions:
+			var screen := canvas_point(point.floor()+Vector2(0.5,0.5))
+			if not host.world_view.get_global_rect().has_point(screen): continue
+			var sample := Vector2i(screen.round())
+			if sample.x<0 or sample.y<0 or sample.x>=pixels.get_width() or sample.y>=pixels.get_height(): continue
+			visible_samples += 1
+			var color := pixels.get_pixelv(sample)
+			if color.b-color.r>0.15 and color.b-color.g>0.1 and color.g>0.2: blue_samples += 1
+		if visible_samples>0: expect(blue_samples>0,"submitted framebuffer contains visible particle Water at actual World coordinates")
+		pixel_receipt = {"graphical":true,"visible_particle_samples":visible_samples,"blue_particle_samples":blue_samples}
 	var snapshot := fluid().duplicate()
 	snapshot.erase("positions")
 	captures.append({"name":name_text,"screenshot":filename,"fluid":snapshot,"native_tick":host.latest_snapshot.tick_index,
-		"window":str(root.size),"camera":str(host.camera_origin),"view_size":str(host.current_view_size)})
+		"window":str(root.size),"camera":str(host.camera_origin),"view_size":str(host.current_view_size),"particle_pixels":pixel_receipt})
 
 func exercise() -> void:
 	expect(not bench.salva.is_enabled(),"ordinary Workbench keeps native Water default")
@@ -120,29 +145,39 @@ func exercise() -> void:
 	var materials := await inspect_native(Rect2i(76,76,73,41))
 	expect(not materials.is_empty() and 3 not in materials,"particle brush does not also author native Water")
 	if not await choose_material(58): return
-	for shape: Array in [[Vector2(40,170),Vector2(220,178)],
-			[Vector2(40,40),Vector2(48,178)],[Vector2(212,40),Vector2(220,178)]]:
+	# The original open basin ejected one high-impact droplet over its rim;
+	# that retained adverse receipt is not recast as a collision failure/pass.
+	# Here a visibly authored native roof defines a closed containment test.
+	var terrain_shapes := [[Vector2(40,170),Vector2(220,178)],
+		[Vector2(40,40),Vector2(48,178)],[Vector2(212,40),Vector2(220,178)]]
+	if closed_reservoir: terrain_shapes.append([Vector2(40,30),Vector2(220,40)])
+	for shape: Array in terrain_shapes:
 		if not await gesture(shape[0],shape[1]): return
 	if not await advance(180): return
 	var retained := fluid()
-	action_receipts.append({"action":"held_reservoir","mean_y":mean_y(retained),"bounds":str(fluid_bounds(retained)),"terrain_revision":retained.get("terrain_revision",-1)})
+	action_receipts.append({"action":"closed_retained_reservoir" if closed_reservoir else "open_retained_reservoir", "mean_y":mean_y(retained),"bounds":str(fluid_bounds(retained)),"terrain_revision":retained.get("terrain_revision",-1)})
 	expect(int(retained.count) == authored,"native terrain retains authored population")
-	expect(mean_y(retained) > 110 and fluid_bounds(retained).end.y < 178,"native basin obstructs every retained particle")
+	var bounds := fluid_bounds(retained)
+	expect(mean_y(retained) > 110 and bounds.end.y < 178 and bounds.position.y >= 40 \
+		and bounds.position.x >= 40 and bounds.end.x < 220,"native reservoir retains every particle inside its authored bounds")
 	materials = await inspect_native(Rect2i(118,173,4,2))
 	expect(not materials.is_empty() and 58 in materials,"actual retained native barrier exists before erasure")
-	await capture("native-reservoir")
+	await capture("closed-native-reservoir" if closed_reservoir else "open-native-reservoir")
 	if not await pick(bench.paint_editor.tools,0): return
 	bench._brush.get_line_edit().text = "18"
 	bench._brush.apply()
 	if not await click(button("Play / Pause [P]")): return
 	if not await gesture(Vector2(110,174),Vector2(134,174),true): return
-	if not await advance(80): return
+	if not await advance(20): return
+	# Retain a visible release frame before freely falling liquid leaves the
+	# initial camera; the physical release gate still observes all 80 intervals.
+	await capture("edited-dam-release")
+	if not await advance(60): return
 	action_receipts.append({"action":"released_reservoir","mean_y":mean_y(fluid()),"bounds":str(fluid_bounds(fluid())),"terrain_revision":fluid().get("terrain_revision",-1)})
 	materials = await inspect_native(Rect2i(118,173,4,2))
 	expect(not materials.is_empty() and 58 not in materials,"routed running eraser actually removed native retaining cells")
 	expect(int(fluid().get("terrain_revision",-1)) > int(retained.get("terrain_revision",-1)),"completed fluid step consumes newer native terrain boundary")
 	expect(mean_y(fluid()) > mean_y(retained)+15.0,"native terrain edit releases actual liquid")
-	await capture("edited-dam-release")
 	if not await click(button("−")): return
 	await process_frame
 	var point := Vector2(100,120)
@@ -185,9 +220,17 @@ func exercise() -> void:
 	expect(int(fluid().get("count",0)) == retained_count,"particle ownership survives body admission")
 	expect(host.physical_actor_session != null and host.physical_actor_session.bodies().size()==1,"actual shared Workbench body")
 	var step_before := int(fluid().get("steps",0))
+	var seconds_before := float(fluid().get("advanced_seconds",0.0))
+	var segments_before := int(fluid().get("solver_segment_count",0))
+	var native_tick_before: int = host.latest_snapshot.tick_index
 	if not await click(button("Step [.]")): return
 	if not await until(func() -> bool: return not bench.step_pending and int(fluid().get("steps",0))>step_before,"single-step advances liquid"): return
 	expect(int(fluid().get("steps",0)) == step_before+1,"single-step has one mechanical owner")
+	expect(absf(float(fluid().get("advanced_seconds",0.0))-seconds_before-1.0/60.0)<0.000001,"solver segmentation preserves one actual 1/60 second interval")
+	expect(int(fluid().get("solver_segment_count",0))-segments_before == int(fluid().get("solver_segments",0)) \
+		and int(fluid().get("solver_segments",0)) >= 1,"actual solver segment count is reported separately from owner intervals")
+	if not await until(func() -> bool: return host.latest_snapshot.tick_index > native_tick_before,"single-step native completion"): return
+	expect(host.latest_snapshot.tick_index == native_tick_before+1,"segmented mechanical interval accompanies one native semantic tick")
 	bench._name.text = "salva-refused-"+str(Time.get_ticks_usec())
 	if not await click(button("Save start [Ctrl+S]")): return
 	expect(bench.message.contains("particle-owned liquid"),"Save refuses unsupported particle capture")
@@ -212,6 +255,9 @@ func exercise() -> void:
 	await capture("native-return")
 
 func run() -> void:
+	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
+	runtime_native_path = "res://addons/cybersand_native/bin/"+binary
+	runtime_native_sha256 = FileAccess.get_sha256(runtime_native_path)
 	output = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
 	if output.is_empty(): output = ProjectSettings.globalize_path("user://workbench-salva-ui")
 	expect(DirAccess.make_dir_recursive_absolute(output) == OK,"capture directory")
@@ -227,14 +273,24 @@ func run() -> void:
 	if await until(installed,"ordinary Workbench opens"): await exercise()
 	await finish()
 
+func renderer_identity() -> Dictionary:
+	return {"rendering_method":RenderingServer.get_current_rendering_method(),
+		"driver":RenderingServer.get_current_rendering_driver_name(),
+		"adapter":RenderingServer.get_video_adapter_name(),
+		"vendor":RenderingServer.get_video_adapter_vendor(),
+		"api_version":RenderingServer.get_video_adapter_api_version()}
+
 func finish() -> void:
-	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
+	var native_hash_after := FileAccess.get_sha256(runtime_native_path)
+	expect(not runtime_native_sha256.is_empty() and native_hash_after==runtime_native_sha256,"native payload remains unchanged throughout actual UI execution")
 	var receipt := {"schema":"workbench-salva-ui-v1","source_commit":OS.get_environment("GITHUB_SHA"),
+		"reservoir_geometry":"closed native roof" if closed_reservoir else "open native basin",
 		"project_path":ProjectSettings.globalize_path("res://"),"executable_path":OS.get_executable_path(),
 		"kind":"ordinary Workbench, routed pointer/menu controls, actual native/Rapier/Salva",
 		"graphical":DisplayServer.get_name() != "headless","physical_owner_acceptance":false,
 		"godot":Engine.get_version_info().string,"display":DisplayServer.get_name(),
-		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary),
+		"renderer":renderer_identity(),
+		"native_sha256":runtime_native_sha256,"native_sha256_after":native_hash_after,
 		"assertions":assertions,"failures":failures,"captures":captures,"actions":action_receipts}
 	var file := FileAccess.open(output.path_join("workbench-salva-ui.json"),FileAccess.WRITE)
 	if file != null:

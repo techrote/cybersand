@@ -68,12 +68,22 @@ paused. Native terrain is committed before external particle seeds are added.
 | Editable liquid sandbox | Paint particle Water, draw native obstacles and use ordinary Place body to add a passive barrel. |
 | Retained dam and spillway | Observe the reservoir retained by the native barrier near X 170. Select Hard wall and erase the barrier to release it. |
 | Waterwheel works | Release the finite upstream reservoir through its native retaining wall near X 166. The paddle is an ordinary passive Workbench mechanical actor with a fixed pin and no drive force. |
+| Hybrid Waterworks · experimental | Release explicitly accounted native Water through the fixed particle outlet above the wheel; return downstream particles to native capacity through the controls described below. |
 
 These are actual authored native terrains, not hidden hard-coded fluid walls.
 Painting or erasing them changes the shared collision geometry. Reload the
 chosen environment for a matched initial state. **Restore start** reconstructs
 the native authored start; particle state is not part of the accepted native
 save schema.
+
+Open reservoirs can eject droplets over their rim during energetic impact.
+The original zero-viscosity open-basin failure is retained as adverse evidence.
+The selected Water preset adds the backend's actual XSPH viscosity effect at
+coefficient 0.1; this is not an SI viscosity calibration. Both open and visibly
+roofed native reservoirs have distinct test invocations. Each requires every
+particle to remain inside its authored bounds before the ordinary running
+eraser removes its native floor. Preserve the exact preset and geometry when
+comparing the corresponding receipts.
 
 ## Mechanics, camera and presentation
 
@@ -85,9 +95,12 @@ wheel has no invisible motor. Quantitative flotation, viscosity and hydraulic
 claims require separate measured fixtures.
 
 The ordinary **Play / Pause [P]** and **Step [.]** controls own advancement.
-There is no particle timer. The readback reports completed mechanical steps
-and the physical time actually advanced. A graphical frame is not a solver
-step. Pan with the middle button and zoom with the existing wheel or toolbar.
+There is no particle timer. The readback distinguishes completed mechanical
+intervals, their actual physical time and the solver segments within them.
+The selected experimental interval uses four shared-space segments whose
+durations sum to the original 1/60 second; the native semantic tick still
+advances once. A graphical frame is not a solver step. Pan with the middle
+button and zoom with the existing wheel or toolbar.
 Particle presentation uses the same aspect-fit viewport and floored camera
 origin as native materials.
 
@@ -97,9 +110,50 @@ individual particles** switches to separated diagnostic squares. No scene node
 is created per particle. Presentation quantization does not change solver
 positions. The native 32,768-rectangle limit is unchanged.
 
+## Experimental fixed-region Hybrid Waterworks
+
+Loading this environment explicitly selects mass8 FreeMass Water and disables
+Wave and Ballistic overlays for that World. It authors 3,840 source cells in
+the upper-left native reservoir, a fixed particle outlet above the wheel, a
+downstream pickup region and a 3,840-cell native return destination. It does
+not automatically convert painted liquid or continuously cycle quantity.
+
+**Transfer 1**, **Transfer 4** and **Transfer 8** request finite native-to-particle
+transactions. Each accepted radius-four particle represents 13,056 native
+quantity units, derived from nominal volume `3.2 × radius²` and 255 units per
+full native cell. Source quantity is reserved and debited before particle
+admission; refused admission is refunded through the transaction authority.
+The outlet is an explicit spatial transfer with zero initial velocity. It does
+not preserve native momentum or imply an invisible physical pipe.
+
+Let the same Workbench play so particles can strike the ordinary pinned wheel
+and reach the downstream pickup region. **Return downstream 1 / 4 / 8** selects
+only transferred particles currently in that region. Native capacity is
+checked before retirement is requested. A subsequent completed mechanical
+step acknowledges actual deletion before native quantity is credited. The
+native World continues to simulate between these commands.
+
+The transferred population is capped at 64 particles and shown in a second
+bounded batch with the same camera and Water appearance. External brush
+liquid keeps its separate authoring limit and is not eligible for native
+reabsorption. The ledger displays native debits and credits, particle-owned
+quantity, escrow, pending retirement, balance and the most recent native
+receipt. This establishes exact supported quantity accounting and nominal
+volume consistency; physical mass, momentum, energy, chemistry and temperature
+equivalence remain unqualified.
+
+**Return all transferred Water** is an explicit recovery action: it requests
+return of the whole bounded transferred population to the authored native
+destination, wherever those particles currently lie. While paused, use
+**Step** to acknowledge retirement. If destination occupancy prevents a
+complete deposit, quantity remains in escrow. Clear appropriate native cells
+in the return region and use **Retry native deposit**. Do not interpret a
+queued request as a completed transfer; inspect the phase and exact ledger.
+
 ## Clearing, saving and returning to native Water
 
-**Clear particle liquid** requests backend retirement. Deletion is deferred:
+**Clear particle liquid** requests retirement of externally authored Water.
+Transferred Water must use its conservative return controls. Deletion is deferred:
 while paused, press **Step** to receive a completed retirement acknowledgement.
 The old population remains owned until that step completes. Saving and
 retained body reconstruction must respect unfinished retirement.
@@ -109,7 +163,9 @@ particle-environment installation is owned. The message explains that the
 native save format cannot capture that state. It does not produce a native
 file that appears to preserve particles. Native saving is unchanged when
 particle ownership is empty. Reset, new World and explicit replacement retire
-the previous generation.
+the previous external-authoring generation. Hybrid Water also blocks these
+replacements until transferred quantity and unfinished transactions are
+settled; reset cannot silently discard native quantity in another owner.
 
 After clearing and acknowledging retirement, select **Native cellular Water**
 to return the familiar Water tools to the selected native law. Existing

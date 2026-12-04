@@ -1,0 +1,21 @@
+{
+	"checks": 9,
+	"display": "headless",
+	"events": [],
+	"failures": [
+		"mass8 FreeMass binding succeeds: { \"schema\": \"cybersand.hybrid-water.v1\", \"native_instance_id\": -9223371945033071025, \"generation\": 4, \"tick\": 0, \"bound\": false, \"sequence\": 0, \"particle_units\": 0, \"particle_count\": 0, \"backend_step\": 0, \"stale_generation\": false, \"phase\": \"unbound\", \"token\": 0, \"escrow_quantity\": 0, \"particle_quantity\": 0, \"pending_retirement_quantity\": 0, \"native_debited\": 0, \"native_credited\": 0, \"balanced\": true, \"save_refused\": false, \"scope\": \"mass8 FreeMass Water; homogeneous particle authority; exact quantity and nominal volume; no momentum/thermal/persistence claim\", \"ok\": false, \"code\": \"native_policy_unsupported\", \"moved_quantity\": 0 }"
+	],
+	"godot": "4.7-stable (official)",
+	"native_sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755",
+	"schema": "cybersand.workbench.hybrid-water-qualification.v1",
+	"scope": "Actual ordinary Workbench; copied application API actions; continuously advancing native World; same-space selected Salva. No physical-owner or momentum qualification.",
+	"source_commit": "",
+	"source_file_sha256": {
+		"scripts/main.gd": "36021399621813226a7e95d5214490234524686c2d5a6ecc9bdbfa96a72ac776",
+		"scripts/simulation_worker.gd": "81c2fc62587a7faab63e14408b27ae97000bb93109fc80a36885260bf7731f76",
+		"scripts/workbench_hybrid_water.gd": "0f5776bab6ecdc0330af2cdeee0e5f0cb21ddc79399e8b000ca8695c906c40d3",
+		"scripts/workbench_salva_host.gd": "99e28980b07ddcefd80847a4411db6317e032d566b5b1f62f835296153d791be",
+		"scripts/workbench_salva_session.gd": "b826e777a16da689fb3ad71f4b23c71ce2059231d1fa56946a02e2efb04a158c",
+		"tests/test_workbench_hybrid_water.gd": "e5d3f9b5daa09c566c5cb5fbaf07e3bd9922cb91d2f6ef25f88a583b3e89f465"
+	}
+}

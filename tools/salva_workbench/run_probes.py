@@ -27,6 +27,11 @@ MARKER = "WORKBENCH_SALVA_UI "
 CASES = [
     ("salva-session", "test_workbench_salva_session.gd", "WORKBENCH_SALVA_SESSION ", []),
     ("salva-ui", "test_workbench_salva_ui.gd", MARKER, []),
+    ("salva-open-basin", "test_workbench_salva_ui.gd", MARKER, ["--salva-open-basin"]),
+    ("salva-physics", "test_workbench_salva_physics.gd", "WORKBENCH_SALVA_PHYSICS ", []),
+    ("salva-force-segments", "test_workbench_salva_force_segments.gd", "WORKBENCH_SALVA_FORCE_SEGMENTS ", []),
+    ("hybrid-water", "test_workbench_hybrid_water.gd", "WORKBENCH_HYBRID_WATER ", []),
+    ("hybrid-ui", "test_workbench_hybrid_ui.gd", "WORKBENCH_HYBRID_UI ", []),
     ("ordinary-owned", "test_rapier_production_workbench.gd", "RAPIER_PRODUCTION_WORKBENCH_TEST ", ["--rapier-production-owned"]),
     ("ordinary-input", "test_workbench_input.gd", "WORKBENCH_INPUT ", []),
     ("ordinary-file-transaction", "test_workbench_file_transaction.gd", "FILE_TRANSACTION_RESULT ", []),
@@ -66,6 +71,8 @@ def identity(engine, info, manifest):
     path = ROOT / backend["artifact"]
     if sha(path) != backend["sha256"] or path.stat().st_size != backend["size"] or backend["godot_sha256"] != expected_engine:
         raise ValueError("Selected mechanical runtime or engine identity mismatch")
+    if sha(ROOT / "godot/addons/cybersand_native/workbench-candidate.json") != sha(manifest):
+        raise ValueError("Application candidate provenance differs from verified build")
     native_path = ROOT / "godot" / candidate["runtime_path"]
     if sha(native_path) != candidate["runtime_sha256"]:
         raise ValueError("Loaded native candidate differs from source-verified build")
@@ -101,7 +108,7 @@ def terminal(text, marker):
     record = records[0]
     if record.get("failures") not in (0, []) or record.get("ok", True) is not True:
         raise ValueError("Failed terminal predicates: " + marker)
-    if marker == MARKER and record.get("captures") != 3:
+    if marker in {MARKER, "WORKBENCH_HYBRID_UI "} and record.get("captures") != 3:
         raise ValueError("Incomplete actual Workbench action sequence")
     return record
 
@@ -116,11 +123,13 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     report = {"status":"FAIL", "head":head(), "platform":PLATFORM, "graphical":args.graphical,
               "scope":"ordinary integrated CyberSand Workbench", "owner_physical_acceptance":False, "cases":[]}
+    report["execution_profile"] = {"rayon_num_threads":os.environ.get("RAYON_NUM_THREADS", "auto")}
     try:
         report["source"] = source()
         verified = native_runtime.verify(ROOT, args.native_manifest.resolve(), PLATFORM)
         destination = ROOT / "godot" / verified["runtime_path"]
         shutil.copyfile(verified["library"], destination)
+        shutil.copyfile(args.native_manifest, ROOT / "godot/addons/cybersand_native/workbench-candidate.json")
         engine, info = prepare_engine(args.engine_archive.resolve())
         report["engine"] = info
         report["runtime"] = identity(engine, info, args.native_manifest.resolve())
@@ -129,7 +138,7 @@ def main():
         report["import"] = process
         if process["exit"] or re.search(r"SCRIPT ERROR:|Parse Error", text):
             raise ValueError("Cold import failed; retained original log")
-        cases = [CASES[1]] if args.graphical else CASES
+        cases = [case for case in CASES if case[0] in {"salva-ui", "hybrid-ui"}] if args.graphical else CASES
         for label, script, marker, user_args in cases:
             folder = out / label
             folder.mkdir()
@@ -142,8 +151,9 @@ def main():
             if process["exit"] or re.search(r"^\s*(ERROR:|SCRIPT ERROR:|FATAL:)", text, re.M):
                 raise ValueError("Application case failed: " + label)
             row["terminal"] = terminal(text, marker)
-            if label == "salva-ui":
-                ui = json.loads((folder / "workbench-salva-ui.json").read_text())
+            if label in {"salva-ui", "salva-open-basin", "hybrid-ui"}:
+                ui_file = folder / ("workbench-hybrid-ui.json" if label == "hybrid-ui" else "workbench-salva-ui.json")
+                ui = json.loads(ui_file.read_text())
                 if ui["graphical"] != args.graphical or ui["native_sha256"] != report["runtime"]["native"]["sha256"]:
                     raise ValueError("UI rendering/native identity mismatch")
                 if args.graphical:
@@ -151,7 +161,7 @@ def main():
                         image = folder / capture["screenshot"]
                         if not image.is_file() or image.stat().st_size < 1000:
                             raise ValueError("Missing submitted Workbench screenshot")
-                row["ui_receipt_sha256"] = sha(folder / "workbench-salva-ui.json")
+                row["ui_receipt_sha256"] = sha(ui_file)
             row["status"] = "PASS"
         if source() != report["source"] or identity(engine, info, args.native_manifest.resolve()) != report["runtime"]:
             raise ValueError("Qualified source/runtime changed during execution")

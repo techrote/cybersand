@@ -1,0 +1,12 @@
+{
+  "source_log_sha256": "29b399d154e814b1f05b34e16539b1d0150937b963713fb1918de76191132422",
+  "result": {
+    "checks": 12,
+    "failures": [],
+    "frame_gap_p95_usec": 8579,
+    "frame_gap_p99_usec": 83923,
+    "frame_samples": 105,
+    "maximum_frame_gap_usec": 94401,
+    "reopen": "1"
+  }
+}

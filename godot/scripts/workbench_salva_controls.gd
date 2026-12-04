@@ -14,6 +14,9 @@ var mode_picker: OptionButton
 var scene_picker: OptionButton
 var status: Label
 var presentation: Control
+var hybrid_status: Label
+var hybrid_presentation: Control
+var _hybrid_environment: Dictionary = {}
 var jet_x: SpinBox
 var jet_y: SpinBox
 var limit_field: SpinBox
@@ -58,11 +61,12 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	row = HFlowContainer.new()
 	page.add_child(row)
 	_button(row,"Choose Water brush",select_water)
-	_button(row,"Clear particle liquid",clear_liquid)
+	_button(row,"Clear particle liquid",clear_liquid).tooltip_text = "Clear externally authored particle Water. Transferred native Water uses its conservative return controls below."
 	var inspect := CheckButton.new()
 	inspect.text = "Inspect individual particles"
 	inspect.toggled.connect(func(enabled: bool) -> void:
-		if presentation != null: presentation.set_inspection(enabled))
+		if presentation != null: presentation.set_inspection(enabled)
+		if hybrid_presentation != null: hybrid_presentation.set_inspection(enabled))
 	row.add_child(inspect)
 	row = HFlowContainer.new()
 	page.add_child(row)
@@ -81,6 +85,21 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	status = _label(page,"Native Water selected. Salva is inactive.")
 	status.name = "SalvaStatus"
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label(page,"Hybrid Waterworks · experimental fixed-region exchange")
+	_label(page,"Load Hybrid Waterworks above to select its native FreeMass reservoir and fixed transfer regions. Transfer debits native Water before admission. Downstream return waits for actual particle retirement before native credit. External brush liquid remains a separate quantity. No momentum or thermal transfer is claimed.").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row = HFlowContainer.new()
+	page.add_child(row)
+	for amount: int in [1,4,8]:
+		_button(row,"Transfer %d" % amount,hybrid_transfer.bind(amount))
+		_button(row,"Return downstream %d" % amount,hybrid_return.bind(amount,false))
+	row = HFlowContainer.new()
+	page.add_child(row)
+	_button(row,"Return all transferred Water",hybrid_return.bind(64,true))
+	_button(row,"Retry native deposit",hybrid_retry_deposit)
+	_label(page,"Return all is explicit recovery to the fixed native destination. If paused, Step to acknowledge retirement. An occupied destination retains the quantity in escrow; clear valid native capacity and Retry native deposit. Transferred liquid blocks Save and World replacement until every quantity has returned.").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hybrid_status = _label(page,"Hybrid exchange is inactive. Ordinary Salva Flow does not imply hybrid conversion.")
+	hybrid_status.name = "HybridWaterStatus"
+	hybrid_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	presentation = Presentation.new()
 	presentation.name = "SalvaLiquidPresentation"
 	host.world_view.add_child(presentation)
@@ -89,6 +108,15 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 		host.world_view.move_child(presentation,host.physical_actor_overlay.get_index())
 	presentation.mount(host)
 	presentation.hide()
+	# One bounded batch per ownership population, not one node per particle.
+	# Both use the exact native view transform and the same Water presentation.
+	hybrid_presentation = Presentation.new()
+	hybrid_presentation.name = "HybridWaterPresentation"
+	host.world_view.add_child(hybrid_presentation)
+	if host.physical_actor_overlay != null:
+		host.world_view.move_child(hybrid_presentation,host.physical_actor_overlay.get_index())
+	hybrid_presentation.mount(host)
+	hybrid_presentation.hide()
 
 func owner() -> RefCounted:
 	if host == null: return null
@@ -291,7 +319,8 @@ func _near_existing(point: Vector2, occupied: Dictionary, spacing: float) -> boo
 func clear_liquid() -> bool:
 	var service := owner()
 	if service == null or not service.has_owned_liquid():
-		bench.message = "No particle liquid to clear."
+		bench.message = ("No externally authored particles to clear. Use Return all transferred Water for the separately owned hybrid population."
+			if int(_hybrid_state().get("particles",{}).get("count",0)) > 0 else "No externally authored particle liquid to clear.")
 		return true
 	var receipt: Dictionary = service.clear()
 	if not receipt.get("accepted",false): return bench.refuse(str(receipt.get("reason","Particle removal refused.")))
@@ -301,21 +330,42 @@ func clear_liquid() -> bool:
 func save_block_reason() -> String:
 	var service := owner()
 	if not _pending_scene.is_empty(): return "Wait for the particle environment to finish installing before saving."
+	if bool(_hybrid_state().get("save_refused",false)):
+		return "Save refused: transferred Water or unfinished Hybrid Water ownership is not captured. Return all transferred Water, Step to acknowledge retirement, and finish any native deposit before saving."
 	if service != null and service.has_owned_liquid():
 		return "Save refused: particle-owned liquid is not captured by authored native saves. Clear the particles and acknowledge retirement with Step, or reset the World first."
 	return ""
 
 func load_environment(id: String) -> bool:
 	if bench.busy() or bench._liquids == null: return bench.refuse("Wait for the Workbench owner transaction.")
-	var environment := Scenes.create(id,PackedInt32Array(bench.applied.get("liquid_policy",[])))
+	var policy := PackedInt32Array(bench.applied.get("liquid_policy",[]))
+	var previous_water_options: Dictionary = host.workbench_water_options.duplicate(true)
+	if id == "hybrid":
+		if not host.has_method("salva_hybrid_enable"):
+			return bench.refuse("This build does not expose integrated Hybrid Water transactions.")
+		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+		policy = PackedInt32Array(bridge.call("default_liquid_policy"))
+		# Only this explicitly selected environment changes the native options.
+		# They are staged before apply captures its construction request.
+		for key: String in ["workbench_wave_flow","workbench_ballistic","workbench_face_release","workbench_inertial_signed"]:
+			host.workbench_water_options[key] = false
+	var environment := Scenes.create(id,policy)
 	if environment.is_empty(): return bench.refuse("Unknown integrated Salva environment.")
-	if not bench.apply(environment.setup): return false
+	if not bench.apply(environment.setup):
+		host.workbench_water_options = previous_water_options
+		return false
+	if id == "hybrid":
+		bench.water_spray._wave.set_pressed_no_signal(false)
+		bench.water_spray._ballistic.set_pressed_no_signal(false)
+		bench.water_spray._face.set_pressed_no_signal(false)
+		bench.water_spray._signed.set_pressed_no_signal(false)
 	_pending_scene = environment
 	_pending_install = true
 	bench.message = "Preparing native terrain for "+str(Scenes.description(id).label)+"…"
 	return true
 
 func installed(candidate: Dictionary) -> void:
+	_hybrid_environment.clear()
 	if not _pending_scene.is_empty():
 		var requested: Dictionary = _pending_scene.setup
 		if candidate.get("extent",[]) == requested.extent and candidate.get("edits",[]) == requested.edits \
@@ -326,6 +376,7 @@ func installed(candidate: Dictionary) -> void:
 			_pending_scene.clear()
 			_pending_install = false
 	if presentation != null: presentation.clear()
+	if hybrid_presentation != null: hybrid_presentation.clear()
 
 func _finish_environment() -> void:
 	if _pending_scene.is_empty() or _pending_install or bench.busy(): return
@@ -335,6 +386,20 @@ func _finish_environment() -> void:
 	if not is_enabled() or host.rapier_bridge.pending_hard_surface_chunks() > 0: return
 	var environment := _pending_scene
 	var service := owner()
+	if not bool(service.telemetry().get("mutation_ready",false)): return
+	if environment.has("hybrid"):
+		var receipt: Dictionary = host.call("salva_hybrid_enable")
+		if not receipt.get("accepted",false):
+			bench.refuse(_reason_text(str(receipt.get("reason","Hybrid Water binding refused."))))
+			return
+		var state := _hybrid_state()
+		if state.get("phase","") in ["unavailable","held"]:
+			_pending_scene.clear()
+			bench.refuse("Hybrid Water unavailable: "+str(state.get("last_receipt",{}).get("code",state.get("fault","unknown"))))
+			return
+		if state.get("phase","") != "ready": return
+		_hybrid_environment = environment.hybrid.duplicate(true)
+		_hybrid_environment["world_generation"] = host.latest_snapshot.physics_world_generation
 	var seeded := 0
 	for region: Rect2 in environment.regions:
 		var job := {"tool":"Rectangle","anchor":Vector2i(region.position),
@@ -348,6 +413,51 @@ func _finish_environment() -> void:
 	bench.message = str(environment.help)
 	_pending_scene.clear()
 
+func _hybrid_state() -> Dictionary:
+	return host.call("salva_hybrid_state") if host != null and host.has_method("salva_hybrid_state") else {}
+
+func _hybrid_ready() -> bool:
+	if _hybrid_environment.is_empty() or host.latest_snapshot == null \
+			or int(_hybrid_environment.get("world_generation",-1)) != host.latest_snapshot.physics_world_generation:
+		return bench.refuse("Load Hybrid Waterworks to author the fixed native reservoir, outlet and return regions in this World.")
+	if bench.busy() or not host.pending_microscenario_apply.is_empty():
+		return bench.refuse("Wait for the current Workbench transaction.")
+	return true
+
+func _hybrid_result(receipt: Dictionary, accepted_message: String) -> bool:
+	if not receipt.get("accepted",false): return bench.refuse(_reason_text(str(receipt.get("reason","Hybrid transaction refused."))))
+	bench.message = accepted_message
+	return true
+
+func hybrid_transfer(amount: int) -> bool:
+	if not _hybrid_ready(): return false
+	var points: PackedVector2Array = _hybrid_environment.inlet
+	return _hybrid_result(host.call("salva_hybrid_convert",_hybrid_environment.source,
+		points.slice(0,clampi(amount,1,8)),Vector2.ZERO),
+		"Native Water debit requested. The receipt will confirm admission or exact native refund; external Water brush quantity is unchanged.")
+
+func hybrid_return(amount: int, all_transferred: bool = false) -> bool:
+	if not _hybrid_ready(): return false
+	var region: Rect2 = _hybrid_environment.pickup
+	if all_transferred:
+		var snapshot: Dictionary = host.call("salva_hybrid_snapshot")
+		var positions: PackedVector2Array = snapshot.get("positions",PackedVector2Array())
+		if positions.is_empty(): return bench.refuse("No transferred particles remain. Retry native deposit if quantity is held in escrow.")
+		var low := positions[0]
+		var high := positions[0]
+		for point: Vector2 in positions:
+			if not point.is_finite(): return bench.refuse("A nonfinite particle observation requires corrective engineering; ownership remains held.")
+			low = low.min(point)
+			high = high.max(point)
+		region = Rect2(low,high-low).grow(1.0)
+	return _hybrid_result(host.call("salva_hybrid_return",_hybrid_environment.destination,region,clampi(amount,1,64)),
+		"Transferred Water return requested. Step or Play to acknowledge particle retirement before native credit.")
+
+func hybrid_retry_deposit() -> bool:
+	if not _hybrid_ready(): return false
+	return _hybrid_result(host.call("salva_hybrid_retry_deposit",_hybrid_environment.destination),
+		"Retrying exact native deposition into the fixed return region. Unaccepted quantity stays in escrow.")
+
 func refresh() -> void:
 	if host == null: return
 	if _pending_install and host.pending_microscenario_apply.is_empty() and bench._pending_request_serial == 0:
@@ -359,21 +469,55 @@ func refresh() -> void:
 		_last_snapshot = service.snapshot()
 		presentation.present(_last_snapshot)
 	elif presentation != null: presentation.clear()
+	if hybrid_presentation != null:
+		if host.has_method("salva_hybrid_snapshot"):
+			hybrid_presentation.present(host.call("salva_hybrid_snapshot"))
+		else: hybrid_presentation.clear()
 	if Time.get_ticks_msec()-_last_status_ms < 200: return
 	_last_status_ms = Time.get_ticks_msec()
 	_sync_mode()
+	_refresh_hybrid_status()
 	if not is_enabled():
 		status.text = ("Preparing Salva Flow in this Workbench mechanical owner…"
 			if is_selected() else "Native Water authoring selected · Salva is inactive.")
 		return
-	status.text = "Salva Flow · %d particles · %d retiring · radius %.3f cells · %d completed mechanical steps · %.6f s advanced\nObservation %.3f ms · particle presentation %.3f ms. Native and particle Water coexist under separate ownership; this is not a qualified Hybrid Flow mode." % [
+	status.text = "Salva Flow · %d external particles · %d retiring · radius %.3f cells · %d completed mechanical intervals · %.6f s advanced\nObservation %.3f ms · particle presentation %.3f ms. External authoring and transferred native Water have separate ownership." % [
 		int(_last_snapshot.get("count",0)),int(_last_snapshot.get("pending_retire",0)),float(_last_snapshot.get("radius",0.0)),
 		int(_last_snapshot.get("steps",0)),float(_last_snapshot.get("advanced_seconds",0.0)),
 		float(_last_snapshot.get("observation_usec",0))/1000.0,float(presentation.last_render_usec)/1000.0]
-	var reason := str(_last_snapshot.get("reason",_last_snapshot.get("fault","")))
+	status.text += "\n%d solver segments in the last interval; %d completed solver segments in total." % [
+		int(_last_snapshot.get("solver_segments",0)),int(_last_snapshot.get("solver_segment_count",0))]
+	status.text += " Water preset: reference density %.1f; XSPH coefficient %.3f." % [
+		float(_last_snapshot.get("density",0.0)),float(_last_snapshot.get("xsph_viscosity",0.0))]
 	if host.rapier_bridge.pending_hard_surface_chunks() > 0:
 		status.text += "\nInstalling native terrain boundaries; particle authoring waits for completion."
 	elif not str(_last_snapshot.get("fault","")).is_empty(): status.text += "\n"+str(_last_snapshot.fault)
+
+func _refresh_hybrid_status() -> void:
+	var state := _hybrid_state()
+	if not state.get("enabled",false):
+		hybrid_status.text = "Hybrid exchange is inactive. Ordinary Salva Flow does not imply hybrid conversion."
+		return
+	var native: Dictionary = state.get("native",{})
+	var particles: Dictionary = state.get("particles",{})
+	hybrid_status.text = "Experimental Hybrid Water · %s · %d / %d transferred particles\nNative quantity units: %d debited · %d credited · %d particle-owned · %d escrow · %d awaiting retirement\nAccount balanced: %s · %d units per particle · last transaction: %s · %.3f ms" % [
+		str(state.get("phase","unknown")),int(particles.get("count",0)),int(particles.get("particle_limit",64)),
+		int(native.get("native_debited",0)),int(native.get("native_credited",0)),int(native.get("particle_quantity",0)),
+		int(native.get("escrow_quantity",0)),int(native.get("pending_retirement_quantity",0)),
+		str(native.get("balanced",false)),int(native.get("particle_units",0)),
+		str(state.get("last_receipt",{}).get("code","pending")),float(state.get("operation_usec",0))/1000.0]
+	if not str(state.get("fault","")).is_empty(): hybrid_status.text += "\nOwnership held: "+str(state.fault)
+
+func diagnostic_line() -> String:
+	# Existing F3 diagnostics can reuse these detached completed observations.
+	# This does not read live backend arrays or advance either simulation owner.
+	if not is_selected(): return ""
+	var transferred := int(_hybrid_state().get("particles",{}).get("count",0))
+	return "SALVA %d external + %d transferred · %d mechanical intervals / %.3fs · %d solver segments · last observation %.3fms / splat upload %.3fms" % [
+		int(_last_snapshot.get("count",0)),transferred,int(_last_snapshot.get("steps",0)),
+		float(_last_snapshot.get("advanced_seconds",0.0)),int(_last_snapshot.get("solver_segment_count",0)),
+		float(_last_snapshot.get("observation_usec",0))/1000.0,
+		float(presentation.last_render_usec+hybrid_presentation.last_render_usec)/1000.0]
 
 func _reason_text(reason: String) -> String:
 	match reason:
@@ -383,6 +527,9 @@ func _reason_text(reason: String) -> String:
 		"occupied_or_capacity": return "The brush footprint is occupied by terrain, bodies or particles, or the particle limit was reached."
 		"clear_particle_liquid_and_complete_its_retirement_first": return "Clear the particle liquid and press Step to confirm its retirement before returning to native Water authoring."
 		"workbench_physical_owner_unavailable": return "The shared Workbench mechanical owner is not ready yet."
+		"hybrid_transfer_boundary_unavailable": return "Wait for the current Hybrid Water transaction to complete. Step if particle retirement is pending."
+		"no_particles_in_return_region": return "No transferred particles are in the downstream pickup region. Play to let them arrive, or use Return all transferred Water for explicit recovery."
+		"no_recoverable_escrow": return "No recoverable native deposit is waiting. Check the Hybrid Water receipt."
 	return reason
 
 func _label(parent: Control, text: String) -> Label:

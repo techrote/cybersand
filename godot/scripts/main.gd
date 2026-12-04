@@ -110,6 +110,24 @@ func salva_wants_world_radius() -> float:
 func salva_diagnostics() -> Dictionary:
 	return _workbench_salva_host.diagnostics()
 
+func salva_hybrid_enable() -> Dictionary:
+	return _workbench_salva_host.hybrid_enable()
+
+func salva_hybrid_convert(source: Rect2i, points: PackedVector2Array, velocity: Vector2 = Vector2.ZERO) -> Dictionary:
+	return _workbench_salva_host.hybrid_convert(source, points, velocity)
+
+func salva_hybrid_return(destination: Rect2i, region: Rect2, maximum_count: int = 1) -> Dictionary:
+	return _workbench_salva_host.hybrid_return(destination, region, maximum_count)
+
+func salva_hybrid_retry_deposit(destination: Rect2i) -> Dictionary:
+	return _workbench_salva_host.hybrid_retry_deposit(destination)
+
+func salva_hybrid_state() -> Dictionary:
+	return _workbench_salva_host.hybrid_state()
+
+func salva_hybrid_snapshot() -> Dictionary:
+	return _workbench_salva_host.hybrid_snapshot()
+
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
 var workbench_pose_trace = WorkbenchPoseTrace.new()
 var _owner_gameplay: OwnerGameplay
@@ -1769,6 +1787,8 @@ func _reconcile_water_exit(context: Dictionary) -> void:
 		pending_water_exit.clear()
 
 func water_runtime_identity() -> Dictionary:
+	var candidate: Dictionary = preload("res://scripts/workbench_candidate_identity.gd").read()
+	if not candidate.is_empty(): return candidate
 	var path: String=(
 		"res://addons/cybersand_native/runtime-provenance.web.json"
 		if OS.has_feature("web")
@@ -8639,6 +8659,9 @@ func update_status() -> void:
 		status_label.text += "\nWORK %s · owner publications %d consumed / %d coalesced / %d refused · render payloads %d refused" % [
 			participation_text, worker_publication_counter.consumed, worker_publication_counter.coalesced,
 			worker_publication_counter.rejected, rejected_render_snapshot_count]
+		if shared_workbench != null:
+			var liquid_diagnostics: String = shared_workbench.salva.diagnostic_line()
+			if not liquid_diagnostics.is_empty(): status_label.text += "\n"+liquid_diagnostics
 
 	if latest_snapshot.tick_failure_count > 0:
 		status_label.text += " // STOPPED — R reset. Fault %d: %s" % [

@@ -10,7 +10,7 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
-**Salva Workbench integration — Draft/HOLD:** [particle authoring, shared mechanical ownership and explicit native authority](architecture/workbench-salva.md). Cumulative application and portable-delivery qualification are in progress.
+**Salva Workbench integration — Draft/HOLD:** [particle authoring, shared mechanical ownership and explicit native authority](architecture/workbench-salva.md). [Owner controls](operations/workbench-salva-evaluation.md), [conservative transfer contract](architecture/workbench-hybrid-water.md), and [physical evidence](architecture/workbench-salva-mechanics.md). Hosted application and portable-delivery qualification remain in progress.
 
 **Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.
 

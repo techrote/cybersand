@@ -2,10 +2,14 @@ extends RefCounted
 ## Same-space Workbench particle owner. Main alone advances physics.
 const RADIUS_SETTING := "physics/rapier/fluid/fluid_particle_radius_2d"
 const WORLD_RADIUS_META: StringName = &"cybersand_salva_particle_radius"
+const WORLD_BOUNDARY_FORCE_META: StringName = &"cybersand_salva_boundary_force_coefficient"
 const MAX_PARTICLES := 8192
 const MAX_ADMISSION := 2048
 var particle_limit := 2048
 var density := 1000.0
+# Genuine selected-backend XSPH effect. Not native Water chemistry or SI tuning.
+var viscosity_coefficient := 0.1
+var mechanical_segments := 4
 var _parent: Node
 var _bridge: CyberRapierOwnedSession
 var _world: World2D
@@ -46,6 +50,7 @@ static func create_workbench_world(radius: float = 4.0) -> World2D:
 	ProjectSettings.set_setting(RADIUS_SETTING, previous)
 	if not space.is_valid(): return null
 	world.set_meta(WORLD_RADIUS_META, radius)
+	world.set_meta(WORLD_BOUNDARY_FORCE_META, ProjectSettings.get_setting("physics/rapier/fluid/fluid_boundary_coefficient",0.00001))
 	return world
 
 static func create_world(radius: float = 4.0) -> World2D:
@@ -130,6 +135,12 @@ func _binding_current() -> bool:
 
 func _ensure_fluid() -> bool:
 	if is_instance_valid(_fluid): return true
+	if not is_finite(density) or density <= 0.0 or not is_finite(viscosity_coefficient) or viscosity_coefficient < 0.0 or viscosity_coefficient > 1.0:
+		_fault = "fluid_property_range"
+		return false
+	if viscosity_coefficient > 0.0 and not ClassDB.class_exists(&"FluidEffect2DViscosityXSPH"):
+		_fault = "selected_viscosity_runtime_unavailable"
+		return false
 	# Fluid2D copies this setting but cannot retune an existing space.
 	var previous: Variant = ProjectSettings.get_setting(RADIUS_SETTING, null)
 	ProjectSettings.set_setting(RADIUS_SETTING, _radius)
@@ -145,6 +156,12 @@ func _ensure_fluid() -> bool:
 	_fluid.set("debug_draw", false)
 	_fluid.set("lifetime", 0.0)
 	_parent.add_child(_fluid)
+	if viscosity_coefficient > 0.0:
+		var viscosity: Resource = ClassDB.instantiate(&"FluidEffect2DViscosityXSPH")
+		viscosity.set("fluid_viscosity_coefficient",viscosity_coefficient)
+		viscosity.set("boundary_adhesion_coefficient",0.0)
+		var effects: Array[Resource] = [viscosity]
+		_fluid.set("effects",effects)
 	_fluid.set_process(false)
 	_fluid.set_physics_process(false)
 	if _fluid.get_world_2d() != _world or absf(float(_fluid.get("radius")) - _radius) > 0.0001:
@@ -275,14 +292,32 @@ func request_retirement(indices: PackedInt32Array, expected_revision: int, trans
 	receipt["retirement"] = _pending.duplicate(true)
 	return receipt
 
+# Read-only preflight lets the host check every coexisting population before
+# preparing any of them. No counters, claims or prepared frontiers change here.
+func can_prepare_step(native_generation: int, terrain_revision: int) -> Dictionary:
+	if not _on_main_thread(): return {"accepted":false,"reason":"main_thread_required"}
+	if not _enabled: return {"accepted":true,"reason":"inactive"}
+	var reason := "ready"
+	if not _binding_current() or native_generation != _native_generation:
+		reason = "native_or_mechanical_generation_changed"
+	elif not _fault.is_empty(): reason = _fault
+	elif _prepared_step >= 0 or _bridge.manual_step_count() != _observed_step:
+		reason = "unobserved_or_duplicate_mechanical_step"
+	elif _bridge.pending_hard_surface_chunks() != 0 or not _bridge.hard_surface_install_failure().is_empty():
+		reason = "terrain_not_committed"
+	elif terrain_revision < 0: reason = "terrain_revision_required"
+	elif mechanical_segments < 1 or mechanical_segments > 16: reason = "mechanical_segment_capacity"
+	return {"accepted":reason=="ready","reason":reason,"generation":_native_generation,
+		"owner_generation":_owner_generation,"target_step":_observed_step+1}
+
 func before_step(native_generation: int, terrain_revision: int) -> Dictionary:
-	if not _enabled: return {"accepted": true, "reason": "inactive"}
-	if not _binding_current() or native_generation != _native_generation: return _refuse("native_or_mechanical_generation_changed")
-	if not _fault.is_empty(): return _refuse(_fault)
-	if _prepared_step >= 0 or _bridge.manual_step_count() != _observed_step: return _quarantine("unobserved_or_duplicate_mechanical_step")
-	if _bridge.pending_hard_surface_chunks() != 0 or not _bridge.hard_surface_install_failure().is_empty():
-		return _refuse("terrain_not_committed")
-	if terrain_revision < 0: return _refuse("terrain_revision_required")
+	var admission := can_prepare_step(native_generation,terrain_revision)
+	if not admission.accepted:
+		if admission.reason == "unobserved_or_duplicate_mechanical_step": return _quarantine(admission.reason)
+		return _refuse(admission.reason)
+	if admission.reason == "inactive": return admission
+	if not _bridge.set_fluid_step_segments(get_instance_id(), mechanical_segments if _expected_count > 0 else 0):
+		return _refuse("mechanical_segments_unavailable")
 	_terrain_revision = terrain_revision
 	_prepared_step = _observed_step + 1
 	return _receipt("prepared")
@@ -326,10 +361,14 @@ func _observe() -> void:
 			_fault = "nonfinite_particle_observation"
 			return
 
+func _release_segment_claim() -> void:
+	if _bridge != null and _bridge.is_initialized(): _bridge.set_fluid_step_segments(get_instance_id(),0)
+
 func _retire_empty_fluid() -> void:
-	if _expected_count == 0 and _pending.is_empty() and is_instance_valid(_fluid):
-		_fluid.free()
+	if _expected_count == 0 and _pending.is_empty():
+		if is_instance_valid(_fluid): _fluid.free()
 		_fluid = null
+		_release_segment_claim()
 
 func snapshot() -> Dictionary:
 	var result := telemetry()
@@ -342,6 +381,8 @@ func telemetry() -> Dictionary:
 	var result: Dictionary = _receipt("observation")
 	result.merge({"enabled": _enabled, "count": _expected_count,
 		"pending_retire": int(_pending.get("count", 0)), "radius": _radius, "density": density,
+		"xsph_viscosity": viscosity_coefficient,
+		"boundary_force_coefficient": _world.get_meta(WORLD_BOUNDARY_FORCE_META,null) if _world != null else null,
 		"particle_volume": 3.2 * _radius * _radius, "particle_limit": clampi(particle_limit, 1, MAX_PARTICLES),
 		"steps": _steps, "advanced_seconds": _advanced_seconds, "mechanical_step": _observed_step,
 		"terrain_revision": _terrain_revision, "created": _created, "removed": _removed,
@@ -351,7 +392,12 @@ func telemetry() -> Dictionary:
 		"admission_usec": _last_admission_usec, "fault": _fault,
 		"same_workbench_space": _binding_current(), "fluid_allocated": is_instance_valid(_fluid),
 		"native_world_extent": _extent, "handoff_particles": _handoff.get("count", 0),
-		"last_retirement": _retirement.duplicate(true)})
+		"last_retirement": _retirement.duplicate(true),
+		"mutation_ready": _mutation_ready(),
+		"pending_terrain_chunks": _bridge.pending_hard_surface_chunks() if _bridge != null else 0,
+		"particle_segment_requirement": mechanical_segments,
+		"solver_segments": _bridge.last_solver_segments() if _bridge != null else 0,
+		"solver_segment_count": _bridge.solver_segment_count() if _bridge != null else 0})
 	return result
 
 func take_handoff() -> Dictionary:
@@ -365,13 +411,14 @@ func take_handoff() -> Dictionary:
 	_handoff = {"schema": "cybersand.workbench.salva-handoff.v1", "generation": _native_generation,
 		"owner_generation": _owner_generation, "population_revision": _population_revision,
 		"positions": _points.duplicate(), "velocities": velocities, "count": _expected_count,
-		"radius": _radius, "density": density, "created": _created, "removed": _removed,
+		"radius": _radius, "density": density, "xsph_viscosity": viscosity_coefficient, "created": _created, "removed": _removed,
 		"steps": _steps, "advanced_seconds": _advanced_seconds, "authority": _authority,
 		"particle_limit": particle_limit, "retirement": _retirement.duplicate(true)}
 	# Values own the represented liquid between physical Worlds. Destruction of
 	# the old fluid is acknowledged synchronously through its resource lifetime;
 	# this handoff does not masquerade as native absorption or particle deletion.
 	if is_instance_valid(_fluid): _fluid.free()
+	_release_segment_claim()
 	_fluid = null
 	_enabled = false
 	_parent = null
@@ -389,6 +436,7 @@ func restore_handoff() -> Dictionary:
 	if _radius != float(_handoff.radius) or _authority != str(_handoff.authority):
 		return _refuse("handoff_representation_changed")
 	density = float(_handoff.density)
+	viscosity_coefficient = float(_handoff.xsph_viscosity)
 	particle_limit = int(_handoff.particle_limit)
 	if int(_handoff.count) > 0:
 		if not _ensure_fluid(): return _refuse(_fault)
@@ -416,6 +464,7 @@ func shutdown(reason: String = "world_replacement") -> Dictionary:
 		"advanced_seconds": _advanced_seconds, "fault": _fault}
 	# Explicit World replacement discards its generation, never a native return.
 	if is_instance_valid(_fluid): _fluid.free()
+	_release_segment_claim()
 	_fluid = null
 	_enabled = false
 	_parent = null

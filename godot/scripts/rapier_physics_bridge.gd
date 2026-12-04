@@ -16,6 +16,7 @@ const HARD_SURFACE_FRICTION: float = 0.78
 const HARD_SURFACE_BOUNCE: float = 0.0
 const HARD_SURFACE_CHUNK_SIZE: int = 64
 const MAX_HARD_SURFACE_RECTANGLES: int = 32768
+const MAX_FLUID_SOLVER_SEGMENTS: int = 16
 
 var _space: RID
 var _bodies: Array[RigidBody2D] = []
@@ -57,6 +58,13 @@ var _sample_serial: int = 0
 var deterministic_rotation_packing: bool = false
 var _last_result_snapshot_serial: int = -1
 var _manual_step_count: int = 0
+# Fluid requests subdivide the SAME owned mechanical interval. Native results,
+# generation commands and completed publication occur once at its boundaries.
+# Salva 0.10.0 has no active internal CFL subdivision; thin cellular terrain
+# needs bounded shared-space steps. No claim exists in ordinary zero-fluid use.
+var _fluid_segment_claims: Dictionary = {}
+var _solver_segment_count: int = 0
+var _last_solver_segments: int = 1
 var _last_active_body_count: int = 0
 var _last_step_time_ms: float = 0.0
 var _last_flush_time_ms: float = 0.0
@@ -110,6 +118,9 @@ func initialize(
 			candidate.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING)))
 
 	_space = space
+	_fluid_segment_claims.clear()
+	_solver_segment_count = 0
+	_last_solver_segments = 1
 	_bodies.assign(bodies)
 	_body_sizes = body_sizes.duplicate()
 	_body_rids.clear()
@@ -898,7 +909,17 @@ func step() -> void:
 	if not _initialized:
 		return
 	var step_start_usec: int = Time.get_ticks_usec()
-	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_step", _space, fixed_delta())
+	var interval_delta: float = fixed_delta()
+	var segments: int = requested_solver_segments()
+	var completed_duration := 0.0
+	for segment: int in range(segments):
+		# The final remainder preserves the existing interval duration. Do not
+		# repeat native impulses or command dispatch for each solver segment.
+		var delta: float = interval_delta - completed_duration if segment + 1 == segments else interval_delta / float(segments)
+		ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_step", _space, delta)
+		completed_duration += delta
+		_solver_segment_count += 1
+	_last_solver_segments = segments
 	_last_step_time_ms = float(Time.get_ticks_usec() - step_start_usec) / 1000.0
 	_manual_step_count += 1
 
@@ -1082,6 +1103,31 @@ func body_transform(body_index: int) -> Transform2D:
 	return _transforms[body_index]
 
 
+# One key per actual fluid owner; concurrent populations cannot release each
+# other's requirement. This changes no space, lease, timestep or global setting.
+func set_fluid_step_segments(claimant: int, segments: int) -> bool:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized \
+		or claimant == 0 or segments < 0 or segments > MAX_FLUID_SOLVER_SEGMENTS:
+		return false
+	if segments == 0:
+		_fluid_segment_claims.erase(claimant)
+		return true
+	if not _fluid_segment_claims.has(claimant) and _fluid_segment_claims.size() >= 64:
+		return false
+	_fluid_segment_claims[claimant] = segments
+	return true
+
+func requested_solver_segments() -> int:
+	var count := 1
+	for value: int in _fluid_segment_claims.values(): count = maxi(count,value)
+	return count
+
+func solver_segment_count() -> int:
+	return _solver_segment_count
+
+func last_solver_segments() -> int:
+	return _last_solver_segments
+
 func manual_step_count() -> int:
 	return _manual_step_count
 
@@ -1156,6 +1202,7 @@ func refresh_dynamic_states() -> void:
 
 func clear_state() -> void:
 	_initialized = false
+	_fluid_segment_claims.clear()
 	_space = RID()
 	_bodies.clear()
 	_body_rids.clear()

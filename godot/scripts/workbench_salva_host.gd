@@ -3,6 +3,8 @@ extends RefCounted
 # Main owns every callback; this joins particles to its actual Workbench World.
 const Bridge = preload("res://scripts/workbench_physics_bridge.gd")
 const PhysicalSession = preload("res://scripts/physical_actor_session.gd")
+const FluidSession = preload("res://scripts/workbench_salva_session.gd")
+const HybridWater = preload("res://scripts/workbench_hybrid_water.gd")
 const RADIUS: float = 4.0
 var host: Control
 var selected := false
@@ -17,6 +19,9 @@ var _completed_steps := 0
 var _mechanical_usec := PackedInt64Array()
 var _step_started_usec := 0
 var _owner_rebuild_requested := false
+var _hybrid_fluid: RefCounted
+var _hybrid: RefCounted
+var _hybrid_lifecycle_receipt: Dictionary = {}
 
 func configure(owner: Control) -> void:
 	host = owner
@@ -27,11 +32,14 @@ func set_enabled(value: bool) -> Dictionary:
 	if host == null or host.shared_workbench == null:
 		return _receipt(false, "Open Workbench before selecting Salva Flow.")
 	if not value:
+		if _hybrid_owns_quantity():
+			return _receipt(false, "Return transferred Water to native capacity and finish pending transactions before changing liquid ownership.")
 		if not _handoff.is_empty() or host.workbench_salva.has_owned_liquid():
 			return _receipt(false, "Erase particle Water or reset the World before returning to native authoring.")
 		var disabled: Dictionary = host.workbench_salva.set_enabled(false)
 		if not disabled.get("accepted", false): return disabled
 		host.workbench_salva.shutdown("empty_particle_owner_disabled")
+		_close_hybrid("empty_particle_owner_disabled")
 		selected = false
 		_rebind_needed = false
 		_close_empty_space()
@@ -45,6 +53,12 @@ func requested_radius() -> float:
 	return RADIUS if selected else 0.0
 
 func pump() -> void:
+	if _hybrid != null:
+		_hybrid.pump()
+		var hybrid_status: Dictionary = _hybrid.state()
+		if not str(hybrid_status.get("fault", "")).is_empty() and host != null:
+			host.paused = true
+			host.microscenario_error = "Hybrid Water ownership held: " + str(hybrid_status.fault)
 	if not selected or not _rebind_needed or host == null: return
 	if host.shared_workbench == null or host.shared_workbench.applied.is_empty() \
 			or not host.pending_microscenario_apply.is_empty() or host._pending_physical_candidate != null \
@@ -134,6 +148,7 @@ func _receipt(accepted: bool, reason: String) -> Dictionary:
 
 func before_world_install(preserve: bool) -> void:
 	if not selected and _empty_viewport == null: return
+	_close_hybrid("empty_world_replacement")
 	if preserve and host.workbench_salva.is_enabled():
 		_handoff = host.workbench_salva.take_handoff()
 		if not _handoff.get("accepted", false):
@@ -148,6 +163,8 @@ func before_world_install(preserve: bool) -> void:
 	_rebind_needed = selected
 
 func replacement_allowed(preserve: bool) -> String:
+	if _hybrid_owns_quantity():
+		return "World replacement refused: return transferred Water to native capacity and finish Hybrid Water transactions first. Unfinished ownership cannot be silently discarded."
 	if not _handoff.is_empty():
 		return "Finish restoring retained particle ownership before replacing this World."
 	if preserve and host.workbench_salva.is_enabled():
@@ -171,6 +188,7 @@ func _close_empty_space() -> void:
 
 func close() -> void:
 	if host == null: return
+	_close_hybrid("whole_unsaved_workbench_closed")
 	host.workbench_salva.shutdown("workbench_closed")
 	_handoff.clear()
 	_close_empty_space()
@@ -181,6 +199,7 @@ func allow_mechanical_step() -> bool:
 	if _empty_viewport == null: return true
 	if not selected or _rebind_needed: return false
 	return host.workbench_salva.has_owned_liquid() \
+		or (_hybrid_fluid != null and _hybrid_fluid.has_owned_liquid()) \
 		or not _empty_bridge.roster_status().get("body_ids", PackedInt64Array()).is_empty()
 
 func before_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictionary:
@@ -193,14 +212,27 @@ func before_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictio
 		return {"accepted": false, "reason": "salva_terrain_pending"}
 	if host.physical_actor_session == null and not single_step and snapshot.tick_index <= _last_native_tick:
 		return {"accepted": false, "reason": "salva_native_tick_pending"}
+	# Both populations observe one owner interval. Validate all read-only
+	# predicates before either records a prepared frontier; a refused second
+	# population cannot strand the first in an interval that never advanced.
+	var preflight: Dictionary = host.workbench_salva.can_prepare_step(
+		_bound_native_generation, snapshot.hard_surface_revision)
+	if not preflight.get("accepted", false): return preflight
+	if _hybrid_fluid != null:
+		preflight = _hybrid_fluid.can_prepare_step(_bound_native_generation, snapshot.hard_surface_revision)
+		if not preflight.get("accepted", false): return preflight
 	var admission: Dictionary = host.workbench_salva.before_step(
 		_bound_native_generation, snapshot.hard_surface_revision)
+	if admission.get("accepted", false) and _hybrid_fluid != null:
+		admission = _hybrid_fluid.before_step(_bound_native_generation, snapshot.hard_surface_revision)
 	if admission.get("accepted", false): _step_started_usec = Time.get_ticks_usec()
 	return admission
 
 func after_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictionary:
 	if not selected: return {"accepted": true}
 	var result: Dictionary = host.workbench_salva.after_step(_bound_native_generation)
+	if result.get("accepted", false) and _hybrid_fluid != null:
+		result = _hybrid_fluid.after_step(_bound_native_generation)
 	if result.get("accepted", false):
 		_completed_steps += 1
 		_last_native_tick = snapshot.tick_index + int(single_step and host.physical_actor_session == null)
@@ -215,4 +247,68 @@ func diagnostics() -> Dictionary:
 	return {"selected": selected, "bound_native_generation": _bound_native_generation,
 		"last_native_tick": _last_native_tick, "completed_steps": _completed_steps,
 		"mechanical_usec": _mechanical_usec.duplicate(), "handoff_owned": not _handoff.is_empty(),
-		"pending_owner": _rebind_needed, "receipt": last_receipt.duplicate(true)}
+		"pending_owner": _rebind_needed, "receipt": last_receipt.duplicate(true),
+		"hybrid": hybrid_state(), "hybrid_lifecycle": _hybrid_lifecycle_receipt.duplicate(true)}
+
+func hybrid_enable() -> Dictionary:
+	if host == null or not selected or _rebind_needed or not host.workbench_salva.is_enabled():
+		return {"accepted": false, "reason": "Select Salva Flow and wait for its actual Workbench owner first."}
+	if _hybrid != null: return {"accepted": true, "reason": "Hybrid Water is already attached.", "state": hybrid_state()}
+	if host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty():
+		return {"accepted": false, "reason": "Wait for the current Workbench transaction."}
+	var parent: Node = host.physical_actor_session if host.physical_actor_session != null else _empty_viewport
+	var service := FluidSession.new()
+	service.particle_limit = 64 # Fixed-region experimental ownership and one-batch recovery.
+	var bound: Dictionary = service.bind(parent, host.rapier_bridge,
+		_bound_native_generation, host.world_extent, RADIUS, "native_transfer")
+	if not bound.get("accepted", false): return bound
+	var enabled: Dictionary = service.set_enabled(true)
+	if not enabled.get("accepted", false):
+		service.shutdown("hybrid_bind_refused")
+		return enabled
+	var controller := HybridWater.new()
+	var queued: Dictionary = controller.bind(host.simulation_worker, service, _bound_native_generation)
+	if not queued.get("accepted", false):
+		service.shutdown("hybrid_native_bind_refused")
+		return queued
+	_hybrid_fluid = service
+	_hybrid = controller
+	return {"accepted": true, "reason": "Experimental Hybrid Water is binding to the existing Workbench World."}
+
+func hybrid_convert(source: Rect2i, points: PackedVector2Array, velocity: Vector2 = Vector2.ZERO) -> Dictionary:
+	if _hybrid == null: return {"accepted": false, "reason": "Enable experimental Hybrid Water first."}
+	if host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty():
+		return {"accepted": false, "reason": "Wait for the current Workbench transaction."}
+	return _hybrid.convert_to_particles(source, points, velocity)
+
+func hybrid_return(destination: Rect2i, region: Rect2, maximum_count: int = 1) -> Dictionary:
+	if _hybrid == null: return {"accepted": false, "reason": "Enable experimental Hybrid Water first."}
+	if host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty():
+		return {"accepted": false, "reason": "Wait for the current Workbench transaction."}
+	return _hybrid.return_particles(destination, region, maximum_count)
+
+func hybrid_retry_deposit(destination: Rect2i) -> Dictionary:
+	if _hybrid == null: return {"accepted": false, "reason": "Enable experimental Hybrid Water first."}
+	return _hybrid.retry_deposit(destination)
+
+func hybrid_state() -> Dictionary:
+	if _hybrid == null: return {"enabled": false, "phase": "inactive", "save_refused": false}
+	var state: Dictionary = _hybrid.state()
+	state["enabled"] = true
+	state["particles"] = _hybrid_fluid.telemetry()
+	return state
+
+func hybrid_snapshot() -> Dictionary:
+	return _hybrid_fluid.snapshot() if _hybrid_fluid != null else {}
+
+func _hybrid_owns_quantity() -> bool:
+	return _hybrid != null and (bool(_hybrid.state().get("save_refused", true)) \
+		or _hybrid_fluid.has_owned_liquid())
+
+func _close_hybrid(reason: String) -> void:
+	if _hybrid == null: return
+	_hybrid_lifecycle_receipt = _hybrid.state()
+	_hybrid_lifecycle_receipt["close_reason"] = reason
+	_hybrid_lifecycle_receipt["population_retirement"] = _hybrid_fluid.shutdown(reason)
+	_hybrid = null
+	_hybrid_fluid = null

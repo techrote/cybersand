@@ -42,6 +42,7 @@ func fresh() -> void:
 	var empty: Array[RigidBody2D] = []
 	check(owner.initialize_cohort(viewport.world_2d.space, empty, PackedVector2Array(), PackedInt64Array()) == OK, "actual empty owned cohort")
 	fluid = Salva.new()
+	fluid.mechanical_segments = int(OS.get_environment("SALVA_TEST_SEGMENTS")) if OS.has_environment("SALVA_TEST_SEGMENTS") else 8
 	check(fluid.bind(board, owner, generation, Vector2i(512,512), 4.0).accepted, "same-world particle admission")
 	check(fluid.set_enabled(true).accepted, "Salva enabled")
 	install_terrain()
@@ -56,9 +57,15 @@ func install_terrain() -> void:
 
 func advance(count: int) -> bool:
 	for _index: int in range(count):
+		var before: Dictionary = fluid.telemetry()
+		var backend_before: int = owner.solver_segment_count()
+		var required: int = fluid.mechanical_segments if int(before.count) > 0 else 1
 		if not check(fluid.before_step(generation, revision).accepted, "fluid prepared on existing owner"): return false
 		if not check(owner.advance().accepted, "exactly one owned mechanical step"): return false
 		if not check(fluid.after_step(generation).accepted, "completed fluid population observed"): return false
+		check(owner.solver_segment_count()-backend_before == required, "explicit actual solver segment count")
+		check(absf(float(fluid.telemetry().advanced_seconds)-float(before.advanced_seconds)-owner.fixed_delta()) < 0.0000001,
+			"subdivision preserves actual interval duration")
 		check(native.simulation_tick(), "actual native world continues between fluid intervals")
 	return true
 
@@ -120,9 +127,47 @@ func gravity_retirement_handoff() -> void:
 	var cleared: Dictionary = fluid.clear()
 	check(cleared.accepted and advance(1), "clear acknowledged by subsequent step")
 	check(not fluid.has_owned_liquid() and not fluid.snapshot().fluid_allocated, "empty fluid retires completely")
+	check(owner.requested_solver_segments() == 1, "zero-fluid interval restores ordinary single solver invocation")
 	check(fluid.set_enabled(false).accepted, "ordinary mode available after retirement")
 	records.append({"case":"gravity_retirement_handoff","initial_particles":64,"retired":3,
 		"gravity_displacement":(end_y-start_y)/64.0,"snapshot":fluid.snapshot()})
+	close_fixture()
+
+func native_terrain_replacement() -> void:
+	fresh()
+	check(native.diagnostic_fill_rect(Vector2i(60,260),Vector2i(300,12),1), "real native shelf authored")
+	check(native.diagnostic_fill_rect(Vector2i(60,40),Vector2i(12,220),1), "reservoir left side authored")
+	check(native.diagnostic_fill_rect(Vector2i(348,40),Vector2i(12,220),1), "reservoir right side authored")
+	install_terrain()
+	var points := PackedVector2Array()
+	for y: int in range(8):
+		for x: int in range(8): points.append(Vector2(140+x*8,130+y*8))
+	check(fluid.admit(points).get("admitted",0) == 64, "shelf fluid authored")
+	check(advance(120), "reservoir settles over native geometry")
+	var held: PackedVector2Array = fluid.snapshot().positions
+	var held_max_y := -INF
+	var held_mean_y := 0.0
+	for point: Vector2 in held:
+		held_max_y = maxf(held_max_y,point.y)
+		held_mean_y += point.y/float(held.size())
+	check(held.size() == 64 and held_max_y < 270.0, "native shelf retains all particles")
+	var previous_revision := revision
+	check(native.diagnostic_fill_rect(Vector2i(60,260),Vector2i(300,12),0), "ordinary native terrain removal")
+	install_terrain()
+	check(revision > previous_revision, "removed terrain commits a newer collision revision")
+	check(advance(90), "liquid responds after committed native removal")
+	var released: PackedVector2Array = fluid.snapshot().positions
+	var below := 0
+	var released_mean_y := 0.0
+	for point: Vector2 in released:
+		if point.y > 290.0: below += 1
+		released_mean_y += point.y/float(released.size())
+	check(released.size() == 64 and below >= 60, "native terrain edit releases conserved liquid")
+	check(released_mean_y > held_mean_y+100.0, "removed native boundary no longer confines particles")
+	records.append({"case":"native_terrain_replacement","held_max_y":held_max_y,
+		"held_mean_y":held_mean_y,"released_mean_y":released_mean_y,"below_removed_shelf":below,
+		"population":released.size(),"terrain_revision_before":previous_revision,
+		"terrain_revision_after":revision,"native_ticks":210,"segments_per_interval":fluid.mechanical_segments})
 	close_fixture()
 
 func rotor(wet: bool) -> Dictionary:
@@ -150,7 +195,8 @@ func rotor(wet: bool) -> Dictionary:
 		maximum = maxf(maximum,absf(float(PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))))
 	var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
 	var result := {"case":"wet_rotor" if wet else "dry_rotor","peak_omega":maximum,
-		"angle":pose.get_rotation(),"center_error":pose.origin.distance_to(Vector2(270,300)),"steps":owner.manual_step_count()}
+		"angle":pose.get_rotation(),"center_error":pose.origin.distance_to(Vector2(270,300)),"steps":owner.manual_step_count(),
+		"backend_segments":owner.solver_segment_count(),"advanced_seconds":fluid.telemetry().advanced_seconds}
 	records.append(result)
 	fluid.shutdown("qualification_end")
 	owner.shutdown()
@@ -163,6 +209,7 @@ func rotor(wet: bool) -> Dictionary:
 
 func run() -> void:
 	gravity_retirement_handoff()
+	native_terrain_replacement()
 	var dry: Dictionary = rotor(false)
 	var wet: Dictionary = rotor(true)
 	check(dry.peak_omega < 0.001, "passive dry wheel has no invisible drive")

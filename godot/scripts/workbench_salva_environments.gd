@@ -7,6 +7,7 @@ const SCENES := [
 	{"id":"sandbox","label":"Editable liquid sandbox","help":"Paint Water into the basin. Select Hard wall to draw or erase terrain; place a barrel through the usual body controls."},
 	{"id":"dam","label":"Retained dam and spillway","help":"The reservoir is held by the native wall at X 170. Select Hard wall and right-drag through the barrier to release it. Reload the environment for a matched start."},
 	{"id":"waterwheel","label":"Waterwheel works","help":"A finite reservoir spills through a native chute onto a pinned mechanical wheel. Remove the retaining wall at X 166 to release it."},
+	{"id":"hybrid","label":"Hybrid Waterworks · experimental","help":"Native FreeMass Water occupies the upper-left reservoir. Transfer 1 / 4 / 8 particles through the fixed outlet above the wheel, then return downstream liquid to native capacity. The native World continues to advance between transfers. Quantity and nominal volume are accounted; momentum is not transferred."},
 ]
 
 static func description(id: String) -> Dictionary:
@@ -52,8 +53,24 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 			setup.actors.append(Setup.instance("salva_waterwheel",1,Vector2(300,190)))
 			setup.next_id = 2
 			setup.selected = 1
-	return {"setup":setup,"regions":regions,"help":scene.help,
+		"hybrid":
+			# This recipe has native Water, not external particle seeds. Transfer
+			# commands alone debit it and create the separately owned population.
+			_box(terrain,24,90,132,98,Setup.WALL)
+			_box(terrain,124,32,132,98,Setup.WALL)
+			_box(terrain,36,42,116,90,Setup.WATER)
+			_box(terrain,344,208,352,248,Setup.WALL)
+			setup.actors.append(Setup.instance("salva_waterwheel",1,Vector2(300,190)))
+			setup.next_id = 2
+			setup.selected = 1
+	var result := {"setup":setup,"regions":regions,"help":scene.help,
 		"camera_origin":Vector2.ZERO,"view_size":Vector2i(480,270),"id":id}
+	if id == "hybrid":
+		result["hybrid"] = {"source":Rect2i(36,42,80,48),"destination":Rect2i(352,208,96,40),
+			"pickup":Rect2(260,208,188,36),"inlet":PackedVector2Array([
+				Vector2(312,72),Vector2(320,72),Vector2(312,80),Vector2(320,80),
+				Vector2(312,88),Vector2(320,88),Vector2(312,96),Vector2(320,96)])}
+	return result
 
 static func _box(edits: Array, x0: int, y0: int, x1: int, y1: int, material: int) -> void:
 	edits.append([x0,y0,x1-x0,y1-y0,material])

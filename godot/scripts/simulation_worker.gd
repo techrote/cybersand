@@ -100,6 +100,16 @@ func salva_hybrid_status() -> Dictionary:
 	_mutex.unlock()
 	return result
 
+func _salva_hybrid_cancel_stopped_locked() -> void:
+	# Only after joining the owner: an executed prefix has already published its
+	# actual receipt. A command still in this slot was never consumed.
+	if _salva_hybrid_command.is_empty(): return
+	_salva_hybrid_result = {"completed": true, "accepted": false,
+		"ticket": int(_salva_hybrid_command.ticket),
+		"world_generation": int(_salva_hybrid_command.world_generation),
+		"receipt": {"ok": false, "code": "native_owner_stopped_before_command"}, "operation_usec": 0}
+	_salva_hybrid_command = {}
+
 func _consume_salva_hybrid() -> void:
 	_mutex.lock()
 	if _salva_hybrid_command.is_empty():
@@ -1603,12 +1613,16 @@ func stop_worker() -> void:
 	_resident_prefetch_cancelled = true
 	_mutex.unlock()
 	if not _thread.is_started():
+		_mutex.lock()
+		_salva_hybrid_cancel_stopped_locked()
+		_mutex.unlock()
 		_persistent_retire_candidate()
 		_retire_prepared_physical_liquid()
 		_persistent_finish_stopped_prefetch()
 		return
 	_thread.wait_to_finish()
 	_mutex.lock()
+	_salva_hybrid_cancel_stopped_locked()
 	_published_physics_snapshot = null
 	_mutex.unlock()
 

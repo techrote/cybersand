@@ -38,18 +38,24 @@ Dictionary CyberNativeCellWorld::hybrid_water_exchange(const Dictionary& request
     };
     if (!mechanical_owner() || mechanical_mutation_fenced() || !world_ || world_->has_failed() || world_->is_tick_in_progress())
         return result(false, "exclusive_native_frontier_required");
-    std::uint64_t instance{}, generation{}, tick{}, sequence{};
-    if (!integer(request, "native_instance_id", instance, true) ||
+    std::uint64_t generation{}, tick{}, sequence{};
+    // RefCounted ObjectIDs use the high bit. Godot transports that same opaque
+    // identity through a signed Variant::INT; negativity is not staleness.
+    if (!request.has("native_instance_id") || request["native_instance_id"].get_type() != Variant::INT ||
         !integer(request, "generation", generation, true) || !integer(request, "tick", tick) ||
         !integer(request, "sequence", sequence, true) ||
-        instance != get_instance_id() || generation != liquid_policy_session_generation_ ||
+        static_cast<std::uint64_t>(static_cast<std::int64_t>(request["native_instance_id"])) != get_instance_id() ||
+        generation != liquid_policy_session_generation_ ||
         tick != world_->completed_tick_index()) return result(false, "stale_native_identity");
     if (!request.has("op") || request["op"].get_type() != Variant::STRING)
         return result(false, "operation_required");
     const String op = request["op"];
     if (op == "bind") {
-        if (hybrid_water_) return result(false, "already_bound");
-        if (sequence != 1) return result(false, "stale_sequence");
+        const bool replacing_empty = hybrid_water_ != nullptr;
+        if (replacing_empty && (hybrid_water_->owned_quantity() != 0 ||
+            hybrid_water_->phase() != Journal::Phase::Idle || !hybrid_water_->balanced()))
+            return result(false, "existing_transfer_ownership");
+        if (sequence != hybrid_water_sequence_ + 1) return result(false, "stale_sequence");
         std::uint64_t radius_num{}, radius_den{}, pitch_num{}, pitch_den{};
         if (!integer(request, "radius_num", radius_num, true) || !integer(request, "radius_den", radius_den, true) ||
             !integer(request, "cell_pitch_num", pitch_num, true) || !integer(request, "cell_pitch_den", pitch_den, true) ||
@@ -64,9 +70,12 @@ Dictionary CyberNativeCellWorld::hybrid_water_exchange(const Dictionary& request
             return result(false, "native_policy_unsupported");
         hybrid_water_ = std::make_unique<Journal>();
         hybrid_water_generation_ = generation;
-        hybrid_water_sequence_ = 1;
+        hybrid_water_sequence_ = sequence;
         hybrid_water_particle_units_ = calibration.numerator;
-        return result(true, "bound");
+        hybrid_water_particle_count_ = 0;
+        hybrid_water_step_ = 0;
+        hybrid_water_return_step_ = 0;
+        return result(true, replacing_empty ? "rebound_empty" : "bound");
     }
     if (!hybrid_water_ || generation != hybrid_water_generation_) return result(false, "unbound_or_stale_generation");
     if (sequence != hybrid_water_sequence_ + 1) return result(false, "stale_sequence");
