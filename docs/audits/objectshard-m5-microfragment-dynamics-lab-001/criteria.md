@@ -1,0 +1,8 @@
+# Registered focused successor criteria (before candidate002 execution)
+
+- Exact payload digest unchanged for every terminal record; unit-mass structural cells, cell intrinsic inertia 1/6. No calibrated density claim.
+- Analytical controls require 1e-12 absolute agreement in the small authored fixtures. Both linear momentum components and angular momentum about the fixed world origin are checked for partition of a moving rotating rod.
+- Thin wall: infinite one-cell-wide authored barrier; all initial exact occupied cells start strictly left of x=0. Raw intrusions sampled at EVERY internal segment before correction. A case fails the 0.25 cell maximum intrusion bound or any full crossing. Discrete samples cannot establish continuous collision detection; passing cases remain limited discrete evidence.
+- Population: no sleeping, no dropped or capped contacts, 60 completed 1/60 second lab intervals; count actual substep updates, minimum nonzero-motion count at interval boundaries, pairs, pair contacts, terrain contacts, max SAT overlap, any fully escaped floor body, and terminal payload digests. Timing is exploratory with no acceptance envelope; population motion quality is not qualified by the measured interval cost.
+- Exact and proxy modes start from identical payloads and pose/velocities, geometry/material combinations and physical duration. Bounding-box collision geometry has explicit phantom area. No material conversion.
+- No World, Rapier, native workers, application runtime, render or transition acceptance evidence in this standalone experiment. Retain candidate001's flawed finite-wall development output separately; do not use it for final wall disposition.

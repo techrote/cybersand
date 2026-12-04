@@ -1,0 +1,160 @@
+name: ObjectShard M5 microfragment isolated qualification
+on:
+  push:
+    branches: [research/objectshard-m5-microfragment-dynamics-lab-001]
+    paths: ['.github/workflows/objectshard-m5-microfragment-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  standalone-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build and execute optimized and sanitizer standalone matrices
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=tools/objectshard_m5/microfragment_dynamics
+          mkdir -p out/m5-linux
+          git rev-parse HEAD 'HEAD^{tree}' > out/m5-linux/source-tree.txt
+          g++ --version > out/m5-linux/compiler.txt
+          uname -a > out/m5-linux/host.txt
+          sha256sum "$p/lab.cpp" "$p/swept_plane.cpp" "$p/reduce.py" > out/m5-linux/source-sha256.txt
+          for unit in lab swept_plane; do
+            g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Werror "$p/$unit.cpp" -o "$RUNNER_TEMP/$unit"
+            g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer "$p/$unit.cpp" -o "$RUNNER_TEMP/${unit}_san"
+          done
+          "$RUNNER_TEMP/lab" 60 > out/m5-linux/discrete.csv
+          "$RUNNER_TEMP/swept_plane" > out/m5-linux/sweep.csv
+          export ASAN_OPTIONS=detect_leaks=1
+          export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+          "$RUNNER_TEMP/lab_san" 60 > out/m5-linux/discrete-san.csv
+          "$RUNNER_TEMP/swept_plane_san" > out/m5-linux/sweep-san.csv
+          python3 "$p/reduce.py" out/m5-linux/discrete.csv out/m5-linux/sweep.csv out/m5-linux/register.json
+          python3 "$p/reduce.py" out/m5-linux/discrete-san.csv out/m5-linux/sweep-san.csv out/m5-linux/register-san.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for p in Path('out/m5-linux').glob('register*.json'):
+              r=json.loads(p.read_text())
+              assert r['summary']['swept_plane']=={'PASS':720}, r['summary']
+              assert r['summary']['population']=={'INCONCLUSIVE':40}, r['summary']
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: microfragment-linux-${ github.run_id }}-${ github.run_attempt }}
+          path: out/m5-linux/
+          if-no-files-found: warn
+          retention-days: 90
+  standalone-windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build and execute MSVC standalone matrices
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = 'tools/objectshard_m5/microfragment_dynamics'
+          New-Item -ItemType Directory -Force out/m5-windows | Out-Null
+          git rev-parse HEAD 'HEAD^{tree}' | Set-Content -Encoding ascii out/m5-windows/source-tree.txt
+          Get-FileHash "$p/lab.cpp","$p/swept_plane.cpp","$p/reduce.py" -Algorithm SHA256 | Format-List | Out-File out/m5-windows/source-sha256.txt
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $vc = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vc) { throw 'MSVC unavailable' }
+          $bat = @"
+          @echo off
+          call "$vc\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /O2 /W4 "$p/lab.cpp" /Fe:out/m5-windows/lab.exe || exit /b 1
+          cl /nologo /std:c++17 /EHsc /O2 /W4 "$p/swept_plane.cpp" /Fe:out/m5-windows/swept_plane.exe || exit /b 1
+          out\m5-windows\lab.exe 60 > out\m5-windows\discrete.csv || exit /b 1
+          out\m5-windows\swept_plane.exe > out\m5-windows\sweep.csv || exit /b 1
+          "@
+          $bat | Set-Content -Encoding ascii "$env:RUNNER_TEMP\m5-build.cmd"
+          cmd.exe /d /c "$env:RUNNER_TEMP\m5-build.cmd"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python "$p/reduce.py" out/m5-windows/discrete.csv out/m5-windows/sweep.csv out/m5-windows/register.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import json; r=json.load(open('out/m5-windows/register.json')); assert r['summary']['swept_plane']=={'PASS':720}; assert r['summary']['population']=={'INCONCLUSIVE':40}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: microfragment-windows-${ github.run_id }}-${ github.run_attempt }}
+          path: out/m5-windows/
+          if-no-files-found: warn
+          retention-days: 90
+  full-rigid-reference-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: lab-source
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d52688eb2e49079019db66ac81abf7cedc80ed3e
+          path: frozen-runtime
+      - name: Authenticate and execute frozen full-rigid reference (not mixed)
+        shell: bash
+        working-directory: frozen-runtime
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/out/m5-reference"
+          mkdir -p "$out"
+          git rev-parse HEAD 'HEAD^{tree}' > "$out/runtime-source-tree.txt"
+          git -C ../lab-source rev-parse HEAD 'HEAD^{tree}' > "$out/apparatus-source-tree.txt"
+          test "$(git rev-parse HEAD)" = d52688eb2e49079019db66ac81abf7cedc80ed3e
+          test "$(git rev-parse 'HEAD^{tree}')" = 0cb9dc8aa289dc51f4b165befa50271ebd5ad1c8
+          python3 tools/ci/materialize_lfs.py --expected-source d52688eb2e49079019db66ac81abf7cedc80ed3e --output "$out/lfs" \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/tools/gentek_reciprocal
+          chmod +x godot/tools/gentek_reciprocal
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess,sys
+          from pathlib import Path
+          sys.path.insert(0,'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary,identity=prepare_engine(Path(os.environ['RUNNER_TEMP'])/'godot.zip')
+          binary=Path(binary).resolve()
+          def digest(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          engine={'sha256':digest(binary),'version':subprocess.check_output([str(binary),'--version'],text=True).strip()}
+          records={}
+          for name in ('cybersand_native/runtime-provenance.linux.json','godot-rapier2d/runtime-provenance.linux.json'):
+              p=Path('godot/addons')/name
+              m=json.loads(p.read_text())
+              a=Path(m['artifact'])
+              pointer=subprocess.check_output(['git','show','HEAD:'+str(a)],text=True)
+              assert 'oid sha256:'+m['sha256'] in pointer
+              assert digest(a)==m['sha256']
+              assert engine=={'sha256':m['godot_sha256'],'version':m['godot_version']}
+              records[name]={'sha256':digest(a),'manifest':m}
+          out=Path(os.environ['GITHUB_WORKSPACE'])/'out/m5-reference'
+          (out/'runtime-identity.json').write_text(json.dumps({'engine':engine,'runtimes':records},indent=2))
+          with open(os.environ['GITHUB_ENV'],'a') as f: f.write('GODOT_BIN='+str(binary)+'\n')
+          PY
+      - name: Execute actual native full-rigid specimens
+        shell: bash
+        working-directory: frozen-runtime
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/out/m5-reference"
+          cp ../lab-source/tools/objectshard_m5/microfragment_dynamics/reference_owned.gd godot/tests/m5_reference_owned.gd
+          sha256sum godot/tests/m5_reference_owned.gd > "$out/apparatus-sha256.txt"
+          timeout 240s "$GODOT_BIN" --headless --audio-driver Dummy --path godot --editor --quit > "$out/import.log" 2>&1
+          timeout 1200s "$GODOT_BIN" --headless --audio-driver Dummy --path godot --script res://tests/m5_reference_owned.gd -- --rapier-production-owned > "$out/reference.log" 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: microfragment-full-rigid-reference-${ github.run_id }}-${ github.run_attempt }}
+          path: out/m5-reference/
+          if-no-files-found: warn
+          retention-days: 90

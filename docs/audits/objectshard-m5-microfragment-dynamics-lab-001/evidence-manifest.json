@@ -1,0 +1,59 @@
+{
+  "schema": "cybersand.m5.microfragment.evidence-manifest.v1",
+  "foundation": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+  "runtime_successor": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+  "runtime_tree_reported_by_886": "0cb9dc8aa289dc51f4b165befa50271ebd5ad1c8",
+  "platform": "Linux x86_64; GCC 14.2.0; Intel Xeon Platinum 8573C",
+  "sources": {
+    "lab.cpp": {
+      "git_blob": "22460a14a2f3944b5f50567fada5f62b1abfc003",
+      "sha256": "39d0bfd4df5ff410482da8c58aa476964b6519b4438862357ee8cb16ab99ce5b"
+    },
+    "swept_plane.cpp": {
+      "git_blob": "45b1f14df5017c4d12dd3dee7fadb2d10c1a27e6",
+      "sha256": "b0455ca899316e8ee18431f3966f5acc9e2586e2fecd9e8ff042c6df8fbecf22"
+    },
+    "reduce.py": {
+      "git_blob": "1c2cf087f10d4628def30c412973509f66e45f34"
+    }
+  },
+  "receipts": {
+    "optimized-linux.csv": {
+      "git_blob": "acc7ce55c29bffdc1528ee58844cead63aeb3092",
+      "sha256": "11ccc35d028bb87dd7b51d1d9103271b478f880839fa4da7f363480f7ee1114e",
+      "population_intervals": 60
+    },
+    "sanitizer-linux.csv": {
+      "git_blob": "a0efb27b2d9cefbfa3d01897e21985326db22a8e",
+      "sha256": "7aadf5cc442f5c7e7b0b0ef9a6758e92356b00c7022da4aff32ae2e09ac39fc7",
+      "population_intervals": 6
+    },
+    "sweep-linux.csv": {
+      "git_blob": "6e64253b0cd72452db98c5807c2d0d6e8cc794d3",
+      "sha256": "f8ca3f2ead3e80eea9ed98505d28110f89bccab219b014e255f8082e41ccb5c3",
+      "optimized_and_sanitizer_identical": true
+    },
+    "development001.csv": {
+      "git_blob": "f7681ce2a4ff1ef501444b3f1dfdf5141757f78c",
+      "sha256": "fb8d0d7721592c2d06914888357fb2f545b50473a88870a488a180244cbdd9b6",
+      "development_only": true
+    }
+  },
+  "summary": {
+    "discrete": {
+      "PASS": 207,
+      "FAIL": 513
+    },
+    "swept_plane": {
+      "PASS": 720
+    },
+    "population": {
+      "INCONCLUSIVE": 40
+    }
+  },
+  "actual_world_mixed": "NOT_RUN",
+  "selected_backend_fresh_matched": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "owner_acceptance": false,
+  "disposition": "MICROFRAGMENT LAB PARTIAL — TARGETED ENGINEERING REQUIRED"
+}
