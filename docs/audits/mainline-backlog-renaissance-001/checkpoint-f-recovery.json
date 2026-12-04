@@ -1,0 +1,263 @@
+{
+  "schema": "mainline-backlog-checkpoint-f-recovery/v1",
+  "date": "2026-12-04",
+  "disposition": "Draft/HOLD — blocked; not final technical or physical admission",
+  "previous_checkpoint": {
+    "head": "9357417d6bc4076affc1a52ce6e17c7cfca26dfd",
+    "tree": "9df754fb57646ed86ac89a18c99b822291eb84b7"
+  },
+  "accepted_main": {
+    "head": "7b991938a2b66e3d82e062873eac654eada02282",
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+  },
+  "software": {
+    "original_rehearsal": {
+      "head": "6fdaddea92614f307f403660b88cc4c1e5b4ca1f",
+      "tree": "54777340653a15870e63256d2180497b2b119f89",
+      "run": 47415643288,
+      "steps_passed": 35
+    },
+    "selected_heads": {
+      "802": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "877": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "914": "0fbfbaa9d7e1cd4db412ee9da49609ef50483bc0",
+      "915": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472"
+    },
+    "map_corrected": {
+      "head": "0fbfbaa9d7e1cd4db412ee9da49609ef50483bc0",
+      "tree": "5bd7412c796c73759250fc3a8b998175c8fba8fa",
+      "pr_documentation_run": 47427062844,
+      "owner_order_rehearsal": "d3ce56aa099ab664561401468273fdb09f1495f7",
+      "owner_order_tree": "fe805d0d94ab26bb191d5360a66c74d4bd5a7f7b",
+      "qualifier": "f350b8c4e2f9398ebf3df3679c51aa6f591f0162",
+      "qualifier_tree": "c3c276eeb426b2e6fcfeee0d8387bc6fbe89106f",
+      "run": 47427277796,
+      "steps_passed": 35,
+      "scope": "Owner-order rehearsal includes Workbench; one instrumentation workflow differs from rehearsal. Not independent proof of Workbench acceptance or refreshed software-only resulting tree.",
+      "artifacts": [
+        {
+          "id": 15892421243,
+          "bytes": 94031,
+          "sha256": "4da311abd11b9a1ac8d8852f12f2a3cc637071384b21bfea4110290542475833",
+          "crc": "pass",
+          "questions": 10,
+          "top_one": 8,
+          "top_five": 10,
+          "mrr": 0.8833,
+          "corpus": 208
+        },
+        {
+          "id": 15892456323,
+          "bytes": 33025,
+          "sha256": "f31c9669990d499613c46a4e97b12fc78c00c4ecd6d64ec15ab8ac091a0fc4af",
+          "crc": "pass",
+          "questions": 5,
+          "top_one": 5,
+          "top_five": 5,
+          "mrr": 1,
+          "corpus": 208
+        }
+      ]
+    }
+  },
+  "workbench": {
+    "published_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "proposed_head": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+    "proposed_tree": "143f95fc2fd4be7113615e2eddfc621f13da156d",
+    "actual_qualifier": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+    "qualifier_tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+    "campaigns": [
+      {
+        "id": 47421083260,
+        "conclusion": "success"
+      },
+      {
+        "id": 47421083298,
+        "conclusion": "success"
+      },
+      {
+        "id": 47421083448,
+        "conclusion": "failure",
+        "jobs": {
+          "success": 79,
+          "failure": 2,
+          "scope_skips": 2
+        }
+      },
+      {
+        "id": 47421083276,
+        "conclusion": "success"
+      },
+      {
+        "id": 47421083243,
+        "conclusion": "success"
+      },
+      {
+        "id": 47421083438,
+        "conclusion": "success"
+      },
+      {
+        "id": 47421083303,
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+        "run_attempt": 1
+      },
+      {
+        "id": 47421083348,
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+        "run_attempt": 1
+      }
+    ],
+    "gde": {
+      "linux": {
+        "artifact_id": 15890790971,
+        "bytes": 92109,
+        "sha256": "c91801fa83514d5035f8d8b380615c638496f0c6fe925bd482fe7cff77f45245",
+        "zip_crc": "pass",
+        "case_count": 593,
+        "shards": 38,
+        "status": "passed"
+      },
+      "windows": {
+        "expected_cases": 561,
+        "shard_count": 36,
+        "failed_shard": 21,
+        "failed_job": 145353054180,
+        "coverage_refusal_job": 145371251448,
+        "failed_case": "test_liquid_desktop_default_host",
+        "assigned": 16,
+        "executed": 16,
+        "other_assigned_passed": 15,
+        "assertions": 92,
+        "assertion_failures": 0,
+        "retirement_witnesses": 6,
+        "returncode": 3221225477,
+        "exit_hex": "0xC0000005",
+        "duration_seconds": 13.867,
+        "watchdog_seconds": 3940,
+        "artifact": {
+          "id": 15891935354,
+          "bytes": 144146,
+          "sha256": "3f09c8c1d356398cb3b8dd6840b76a2ca370f64a5acd57258aeea479e6f90688",
+          "zip_crc": "pass",
+          "case_log_sha256": "49d68a858aefe905823302247a6670c040bce247da6ff1127a62e0c6cd551594"
+        },
+        "runtime": {
+          "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+          "build": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+          "native_sha256": "5ba1be05f43750ce1fd157d6104675307a5d515ba28104a731ef35c406a4be7c",
+          "native_bytes": 6901760,
+          "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+          "godot_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+          "godot_runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+        },
+        "classification": "Post-assertion abnormal process retirement; precise fault site and causality unproven. Not a new scientific assertion failure or timeout."
+      }
+    },
+    "linux_sessions": {
+      "artifact_id": 15889916848,
+      "bytes": 15350148,
+      "sha256": "2b27514f00c3a1e58bebb586393dbbc60a465c07436abf01537d81598b1f7840",
+      "zip_crc": "pass",
+      "family": "S01–S10",
+      "planned": 45,
+      "executed": 45,
+      "natural_zero_exit": 45,
+      "parent_minutes": 180,
+      "largest_admission": 5380,
+      "terminal_reserve": 900,
+      "final_remaining": 10027.952,
+      "original_receipt_sha256": "f5b77a5c34985065ebdcf5df1cdef085d63611c6370be79259ba4f3087eee0d0",
+      "original_api_sha256": "a8b718e1fbe0b69be6d9d2764449da2c6b74495883bf0c30ddd6d4cc3efd697b",
+      "bounded_readback": "Actual archived receipt and API hashes, job/start/source/run/attempt, all 45 unique admitted monotonic intervals and natural returns, final reserve checked. Maximum child/interval duration difference 0.008s. Not a replay of the complete independent original reducer."
+    },
+    "linux_workbench": {
+      "artifact_id": 15888533575,
+      "bytes": 30066550,
+      "sha256": "9202ba64407f9fc9cc2cceb80e8ee3aa5ea602a0daa8f9315dcb2427353421fe",
+      "zip_crc": "pass",
+      "persistence": 9,
+      "ergonomics": 21,
+      "creative_headless": 32,
+      "creative_displayed": 11,
+      "source_response_retirement": "passed",
+      "runtime": {
+        "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "native_build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "rapier_build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      }
+    },
+    "physical_acceptance": false,
+    "evaluator_release_authorized": false
+  },
+  "retirement": {
+    "original_census_open": 352,
+    "current_open_count_observed": 353,
+    "source_inspected_dated": 88,
+    "deep_reviewed_dated": 50,
+    "metadata_only_dated": 264,
+    "previous_count": 31,
+    "new_count": 34,
+    "all_original_34_pr_heads_reauthenticated_open": true,
+    "actual_closed": 0,
+    "groups": {
+      "accepted_main": 16,
+      "ci_nonselection": 5,
+      "map": 2,
+      "workbench": 11
+    },
+    "binding": {
+      "previous_register_blob": "9f3af2871779f17d6627e97501adef40e7600d67",
+      "proposal_blob": "8d0652791acf9ab3e415abc78bb57504e2f3fc49",
+      "session_proof_blob": "92c5971cd8306666db8ba483f980c281f15c5622",
+      "source_compare": {
+        "base": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "head": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+        "paths": [
+          "godot/tests/test_paint_editor_workbench.gd",
+          "godot/tests/test_play_ui005_session_selection.gd",
+          "godot/tests/test_workbench_deferred_paint.gd",
+          "godot/tests/test_workbench_water_composition_native.gd",
+          "tools/ci/run_godot_regressions.py",
+          "tools/ci/test_godot_regression_sharding.py"
+        ]
+      },
+      "counts": {
+        "879": {
+          "changed": 99,
+          "exact": 80,
+          "catalogued": 19,
+          "intersection": 0
+        },
+        "880": {
+          "production": 694,
+          "exact": 689,
+          "reconciled": 5,
+          "changed_production_paths": 0
+        },
+        "884": {
+          "changed": 97,
+          "exact": 72,
+          "catalogued": 25,
+          "intersection": 0
+        }
+      },
+      "limits": "Rebound published source dossiers with bounded exact compare. Original unpublished workspace/commit and full prior transcript were unavailable; no qualification/closure dependency waived."
+    }
+  },
+  "coordination": {
+    "pressureflow_pr": 920,
+    "head_observed": "568159cffe399e75d92832d42d15ff65a6bbbcfe",
+    "operation": "Separate owner-authorised reconciliation. No changes by this mission. Reauthenticate main and affected resulting inputs after its admission."
+  },
+  "limitations": [
+    "Original scratch workspace was not mounted; no new full clone, no prior complete transcript ingestion.",
+    "Only selected original archives downloaded/read; all other original receipts remain at their recorded run/artifact identities. Preserve byte custody before expiry.",
+    "No new speculative crash fix, no duplicate run, no #913 advance, no package offered as qualified, no merges, closures, Ready promotions or branch deletions."
+  ]
+}
