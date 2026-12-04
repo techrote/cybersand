@@ -632,6 +632,9 @@ with a fountain over drains and where the waterfall lands) and "drain spikes"
 (narrow slits down from the tank surface that kill surface waves).
 Apparatus: bench `framedir` with new `framefrom`/`frameto`/`parcelvel` and
 `ledger=1` (Ballistic ledger counters); frames every 10 ticks, 6 workers.
+Reproduce: the owner's canvases are bench scenes `water-silly-canvas` and
+`water-silly-adv-canvas` (`native/bench/data/pf_renaissance/`); metrics with
+`native/bench/spill/spike_metrics.py`, tick cost with `native/bench/spill/abba.py`.
 Metrics over ticks 120–900 of the upper tank and the right drain: slits =
 surface columns ≥ 5 rows deeper than the surface three columns either side;
 holes = Empty cells below the tank surface; stalk = tallest column over the
