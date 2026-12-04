@@ -250,6 +250,13 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(operation=="inspect"){Dictionary d;d["ok"]=true;d["capture"]=capture(candidate);d["physical"]=physical;return d;}
         if(candidate.capture.atoms.size()>256)return refuse("experimental_transfer_atom_capacity");
         if(identity.has("dynamic")&&identity["dynamic"].get_type()!=Variant::BOOL)return refuse("dynamic_boolean_required");
+        // The actual-engine destination domain is narrower than the retained
+        // native reference-holder API. A stationary request must not bypass the
+        // ambient/zero-state policy simply because it requests no motion claim.
+        for(const auto& a:candidate.capture.atoms)
+            if(a.role!=os::Role::Structural||a.payload.material!=cybersand::Material::RedBrick||
+                a.payload.state_a||a.payload.state_b||a.payload.temperature!=200)
+                return refuse("m5_ambient_structural_redbrick_required");
         const bool micro=operation=="prepare_micro";
         const bool dynamic=!micro&&bool(identity.get("dynamic",false));
         std::vector<m5_debris::Velocity> launch;

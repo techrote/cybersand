@@ -1,0 +1,779 @@
+{
+  "schema": "cybersand.m5.checkpoint-f-independent-readback.v1",
+  "source": "bda44584009cabfb73322e5a21c763777b20d571",
+  "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+  "campaign": 47423952057,
+  "native_modes": [
+    {
+      "mode": "normal",
+      "artifact": {
+        "id": 15888314306,
+        "archive_sha256": "1b27484ad77c0fcd6f22f7353efabcc8f6d0c5522fcbcf84d1b7562fd2a894de",
+        "crc": "PASS"
+      },
+      "all_required_executions_pass": true,
+      "ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "coordinator_checks": 22004,
+      "ordinary_checks": 156778,
+      "native_owner_checks": 48517,
+      "independent_readback_sha256": "6d031bee631365c862e0698baf99c60457ad1b3f0d4a6d3f04154cd93bf00fc5",
+      "compiler_frontiers": []
+    },
+    {
+      "mode": "sanitizer",
+      "artifact": {
+        "id": 15890294585,
+        "archive_sha256": "328b55682bd57e51e0c508047311499e0e70b1e8db6236fb9ef0b224284b7e0a",
+        "crc": "PASS"
+      },
+      "all_required_executions_pass": true,
+      "ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "coordinator_checks": 22004,
+      "ordinary_checks": 156778,
+      "native_owner_checks": 48517,
+      "independent_readback_sha256": "7822848d76b1aca2e309db5dbc38f89099d2c849bea6b80f82493ad0d92508f6",
+      "compiler_frontiers": []
+    },
+    {
+      "mode": "msvc",
+      "artifact": {
+        "id": 15889829003,
+        "archive_sha256": "bec6e617a6db9e6dbf07f42c20f9addd01cac2962496e509e59c9e3df2be54f9",
+        "crc": "PASS"
+      },
+      "all_required_executions_pass": true,
+      "ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "coordinator_checks": 22004,
+      "ordinary_checks": 156778,
+      "native_owner_checks": 48517,
+      "independent_readback_sha256": "6e38f01ff013d7ade7b7e12d1b22850d985c3e1c8e4f11971fbfc08331a30568",
+      "compiler_frontiers": [
+        {
+          "stage": "compile-reference",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-original-capture",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-canonical-capture",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-micro-destination-contract",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-core-world",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-core-material_rules",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-core-scheduler_geometry",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-core-settled_world_discovery",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-core-object_shard",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-core-object_shard_coordinator",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-storage",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-contact",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-chemistry",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-coordinator",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-admission",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-external_fire",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-material_census",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        },
+        {
+          "stage": "compile-native-owner",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": false
+        }
+      ]
+    }
+  ],
+  "actual_engines": [
+    {
+      "platform": "linux",
+      "artifact": {
+        "id": 15889373551,
+        "archive_sha256": "cbef574a20e0b9e4cf875bae8ef69fa30e3bdec9580899823986843dbb472506",
+        "crc": "PASS",
+        "members": 108
+      },
+      "native_runtime_sha256": "265e1cc4ac8f8cb9b592a39df3c8e7c61eb4cec7a37b8556cb6198f4031a6653",
+      "native_runtime_bytes": 7620392,
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "compiled_include_files_verified": 37,
+      "rows": [
+        {
+          "test": "test_object_shard_m5_synthesis.gd",
+          "checks": 1890,
+          "process_pass": true,
+          "log_sha256": "0049359b5f34e81df40049bbec19e9c65cb766f10a2022098c6994980ad19fbf",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_lifecycle.gd",
+          "checks": 6026,
+          "process_pass": true,
+          "log_sha256": "162a3b23c81e4c1ea475df1c8d0a3e48dc7909e8f362f654abb4ca22521d60ef",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_translating.gd",
+          "checks": 2513,
+          "process_pass": true,
+          "log_sha256": "20f13ebe8cd94f36417df383522fad8b8e0bef3fcc116580ca86577ac2ad41e2",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_material.gd",
+          "checks": 2574,
+          "process_pass": true,
+          "log_sha256": "20f6bbf018755e0de410cc960823dd20e1bd5f9dbc50d392cf16d90118943f4c",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_inherited_motion.gd",
+          "checks": 359,
+          "process_pass": true,
+          "log_sha256": "68d9ca18e1f0860c9e2bc130be40ce695c55d5085106af76af303d83d27a1f41",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_lifecycle.gd",
+          "checks": 697,
+          "process_pass": true,
+          "log_sha256": "6a8e0974d1887155640ea7dfe97af42df3bd4efac41d0483a506d981be8e5bf4",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_exact_geometry.gd",
+          "checks": 357,
+          "process_pass": true,
+          "log_sha256": "a86c857d13bd20699766e5df2db68dab84e999f474df43de91549380292bf04a",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_foreign_reset.gd",
+          "checks": 89,
+          "process_pass": true,
+          "log_sha256": "9819868015ff33c4565a53c6e4e5a6b300c9f6b40dfb0b57eb3068c952d9b723",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_partial_native_credit.gd",
+          "checks": 626,
+          "process_pass": true,
+          "log_sha256": "765c4fea7bd8c7a18278d97be1d742df0dd4a91128213bd8a00668b42c167650",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_terrain_capacity.gd",
+          "checks": 334,
+          "process_pass": true,
+          "log_sha256": "a78579a0152d34f94c0709cb80a977ef6a5883b262250afe9dfa466015e04b44",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_common_subset.gd",
+          "checks": 324,
+          "process_pass": true,
+          "log_sha256": "19063e4135bd030a43d1245626f24e6636f3193dde60fe0c210c6ce9dd640cab",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_cost_scopes.gd",
+          "checks": 2112,
+          "process_pass": true,
+          "log_sha256": "89d768b324dc03181d91b86700d79baf5c910ac933f5f7310db922c950763c1f",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_native_population.gd",
+          "checks": 99573,
+          "process_pass": true,
+          "log_sha256": "c82290c5d6bff30806055ae814a4f68bc5ee988fb23a1291c48e56054bce7a61",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_bounded.gd",
+          "checks": 5531,
+          "process_pass": true,
+          "log_sha256": "a8949a01a1643b6a9b375e086f3ba072cd59c77563a1055d1353570be0460310",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_disabled.gd",
+          "checks": 448,
+          "process_pass": true,
+          "log_sha256": "2969cfb8f9637c768648ce7a4bcb65fb288eba558eb6bb67ef09fd62a3feb65a",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_owned_session.gd",
+          "checks": 1099,
+          "process_pass": true,
+          "log_sha256": "ceb4b1fa2e92351a4a4e4706f8d4d0ea91c531c4cfa357aed6ad2aaeaf8d1399",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_owned_lifecycle.gd",
+          "checks": 4580,
+          "process_pass": true,
+          "log_sha256": "5c13f9be3df4a83cdcac52a36ffe8b4a57267e1596087c258b850ab2bb4864ba",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_native_cancellation.gd",
+          "checks": 75,
+          "process_pass": true,
+          "log_sha256": "74ba20161a33c7368fa8594b533ba2fc17919c2c685d7e15e288a20855ffa260",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_native_mechanical_interval.gd",
+          "checks": 761,
+          "process_pass": true,
+          "log_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_microfragment_same_space.gd",
+          "checks": 1428,
+          "process_pass": true,
+          "log_sha256": "feb53a776f5eb00ec9c1ad97f93d11388690fbf1291068663515ed973a100577",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_microfragment_raw_physics.gd",
+          "checks": 617,
+          "process_pass": true,
+          "log_sha256": "9ce437bce3772c52dffb4e0a5d392406a01ded0d1ac119bdb01fec03d595a904",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "object_shard_m5_synthesis.tscn",
+          "checks": null,
+          "process_pass": true,
+          "log_sha256": "3b3199a06043ae71579406882ee0969dc5422914337b50c5376b9d53f3b69e0e",
+          "independent_reduction_reproduced": false
+        }
+      ],
+      "complete_engine_campaign_pass": true,
+      "independent_reductions_reproduced": 17,
+      "script_assertion_checks": 132013,
+      "partial_native_credit": {
+        "schema": "cybersand.m5.partial-native-credit-reduction.v1",
+        "ok": true,
+        "case_id": "M5-supp-native-partial-credit-forward-completion-001",
+        "transfer": {
+          "transaction": "18",
+          "world_identity": "3",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "281",
+          "admitted_space": "26",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+        },
+        "native_prefix": 4,
+        "held_suffix": 5,
+        "full_body_resources": 16,
+        "exact_global_material_partition": "PASS",
+        "attributable_known_prefix_forward_completion": "PASS",
+        "refusals": [
+          "actual_frozen_mass_changed",
+          "duplicate_cursor",
+          "early_terrain_acknowledgement",
+          "future_cursor",
+          "missing_cursor",
+          "over_budget",
+          "stale_transaction",
+          "zero_budget"
+        ],
+        "completed_native_intervals": 12,
+        "completed_mechanical_segments": 48,
+        "actual_native_motion_payload_readbacks": 108,
+        "single_whole_main_owner_call_usec": {
+          "bounded_prefix_owner_call": 253,
+          "known_suffix_owner_call": 1427,
+          "terrain_acknowledgement_and_reactivation": 2003
+        },
+        "timing_scope": "Includes readback and final reconstruction; no pure native-credit or 8-ms guarantee",
+        "native_lineage_scope": "Canonical audit association; native World has no added persistent lineage fields",
+        "scope": "Deterministic budget interruption; unknown exceptional commitment remains quarantined",
+        "source_runtime_custody": "Requires external exact-source build and execution manifests"
+      },
+      "independent_readback_sha256": "436c32a12e1eed35d8256f8857321bc953792e6c35fb2084206066d7e785c28a"
+    },
+    {
+      "platform": "windows",
+      "artifact": {
+        "id": 15888534462,
+        "archive_sha256": "ef21b825440a1c9845ea8dfcc0af40879ab1eecde1b4fa2841f8f626096dd062",
+        "crc": "PASS",
+        "members": 101
+      },
+      "native_runtime_sha256": "1e68c64068fff2059637e2138aa5581be4ec12e0897206dd1804b86098f4c7de",
+      "native_runtime_bytes": 8483328,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "compiled_include_files_verified": 37,
+      "rows": [
+        {
+          "test": "test_object_shard_m5_synthesis.gd",
+          "checks": 1890,
+          "process_pass": true,
+          "log_sha256": "f42231f8bd702f9943861f44f473ac6b5e091753f1c9862693098dc2afc4d19e",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_lifecycle.gd",
+          "checks": 6026,
+          "process_pass": true,
+          "log_sha256": "9cc71e38401d8e9e16ddeb7b9fc8a781e580193cb7f57fa18cf685a0f7fba296",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_translating.gd",
+          "checks": 2513,
+          "process_pass": true,
+          "log_sha256": "cacd48c13af56b22e421143ee813dcfaa5e87dc0626d70b49f09f6d6e2051086",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_material.gd",
+          "checks": 2574,
+          "process_pass": true,
+          "log_sha256": "66de670f21c52ffb09be17b34ed4f0c70dd1cc49b1fa896be122c034b47af019",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_inherited_motion.gd",
+          "checks": 359,
+          "process_pass": true,
+          "log_sha256": "1370df7f43cfb8984862204cb403bbae68be1dc01c632a9c1fbbf5b8751e54a1",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_lifecycle.gd",
+          "checks": 697,
+          "process_pass": true,
+          "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_exact_geometry.gd",
+          "checks": 357,
+          "process_pass": true,
+          "log_sha256": "647cda02605e522e2f322c33a9c65fee95ef7565253e22a6ed0d3e5577221b20",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_foreign_reset.gd",
+          "checks": 89,
+          "process_pass": true,
+          "log_sha256": "07ab613227f57b56081b736b0074e08428d8899e0c00c235c3a5981563d1b139",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_partial_native_credit.gd",
+          "checks": 626,
+          "process_pass": true,
+          "log_sha256": "6ce7ac9e5275e6f7814afd108ad6db91ba7c00814d54348a95cd477049a6e931",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_terrain_capacity.gd",
+          "checks": 334,
+          "process_pass": true,
+          "log_sha256": "37fa5bcfdb0429b63cc66f20a3f8bee3c5e6e6c792beb4ee9588112f4e26e9a2",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_common_subset.gd",
+          "checks": 324,
+          "process_pass": true,
+          "log_sha256": "0ed9b07df619441413070f0a9f19d224b4105afc62b25bc3d06901179e5d6ec7",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_cost_scopes.gd",
+          "checks": 2112,
+          "process_pass": true,
+          "log_sha256": "a6c639296f58b60ca4f51ccbcd914079dcc2b5a75f6b799ac7ebcb2ba903c947",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_native_population.gd",
+          "checks": 99573,
+          "process_pass": true,
+          "log_sha256": "fce24a2a23832cb8e1c3322844021d184dbe490f2d0424f5aaee14c9a0a4b08d",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_bounded.gd",
+          "checks": 5531,
+          "process_pass": true,
+          "log_sha256": "1830d4e6b9d47f962dbc7371cd6d2fefd45dbbb7a8a7c7ed17d3bef3aa745945",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_disabled.gd",
+          "checks": 448,
+          "process_pass": true,
+          "log_sha256": "42e466ce114c57f8a0587f3e1fea01061fc205bdb79a32e77864eada3f678114",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_owned_session.gd",
+          "checks": 1099,
+          "process_pass": true,
+          "log_sha256": "9c7027289c95446dded06f2c71c9f0ab95254f34e7ae9447f12787860d848248",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_owned_lifecycle.gd",
+          "checks": 4580,
+          "process_pass": true,
+          "log_sha256": "3be2b9827a72c60ff3870cae459fff2e57265ddb8234da5b2fb1d4d2d0082038",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_native_cancellation.gd",
+          "checks": 75,
+          "process_pass": true,
+          "log_sha256": "c5900a6cf63676aa0708f18351b52c371b823dc2064f7c31d7dd1044c314d99a",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_native_mechanical_interval.gd",
+          "checks": 761,
+          "process_pass": true,
+          "log_sha256": "1263e300f836a3a15bebe0b16630d9057157ca0c09bded37ffa481f3cf52d33e",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_microfragment_same_space.gd",
+          "checks": 1428,
+          "process_pass": true,
+          "log_sha256": "de784af3f181bbcceac1ee25102a2ae5efe538cde3e92d256384806c0c54ba51",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_microfragment_raw_physics.gd",
+          "checks": 617,
+          "process_pass": true,
+          "log_sha256": "ffb2f8b687d6f909f8756dba2b81f8bbceb6be3f34219607c0cfcf2ac564f911",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "object_shard_m5_synthesis.tscn",
+          "checks": null,
+          "process_pass": true,
+          "log_sha256": "730ca28eb1bdd9f20dc1f593b4c7a157c1c78717d36e3f31de997ecf5623ff20",
+          "independent_reduction_reproduced": false
+        }
+      ],
+      "complete_engine_campaign_pass": true,
+      "independent_reductions_reproduced": 17,
+      "script_assertion_checks": 132013,
+      "partial_native_credit": {
+        "schema": "cybersand.m5.partial-native-credit-reduction.v1",
+        "ok": true,
+        "case_id": "M5-supp-native-partial-credit-forward-completion-001",
+        "transfer": {
+          "transaction": "18",
+          "world_identity": "3",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "281",
+          "admitted_space": "26",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+        },
+        "native_prefix": 4,
+        "held_suffix": 5,
+        "full_body_resources": 16,
+        "exact_global_material_partition": "PASS",
+        "attributable_known_prefix_forward_completion": "PASS",
+        "refusals": [
+          "actual_frozen_mass_changed",
+          "duplicate_cursor",
+          "early_terrain_acknowledgement",
+          "future_cursor",
+          "missing_cursor",
+          "over_budget",
+          "stale_transaction",
+          "zero_budget"
+        ],
+        "completed_native_intervals": 12,
+        "completed_mechanical_segments": 48,
+        "actual_native_motion_payload_readbacks": 108,
+        "single_whole_main_owner_call_usec": {
+          "bounded_prefix_owner_call": 285,
+          "known_suffix_owner_call": 1304,
+          "terrain_acknowledgement_and_reactivation": 2631
+        },
+        "timing_scope": "Includes readback and final reconstruction; no pure native-credit or 8-ms guarantee",
+        "native_lineage_scope": "Canonical audit association; native World has no added persistent lineage fields",
+        "scope": "Deterministic budget interruption; unknown exceptional commitment remains quarantined",
+        "source_runtime_custody": "Requires external exact-source build and execution manifests"
+      },
+      "independent_readback_sha256": "0c3b070c0a10decf3a79e13e6ab4b7b031c03df0767f9f19f4bcaa45336a0edf"
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "source_authentication": {
+    "source": "bda44584009cabfb73322e5a21c763777b20d571",
+    "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+    "files": [
+      {
+        "path": "native/include/cybersand/object_shard.hpp",
+        "git_blob": "60169ef73166443d5cfd4ff28f0ecdfa1ab30b57",
+        "sha256": "47a51ef565769fe181926be496d5594e5bcbe3a5fdbc0e7c7048c100605449d1",
+        "bytes": 19469,
+        "independent_git_match": true
+      },
+      {
+        "path": "native/include/cybersand/object_shard_coordinator.hpp",
+        "git_blob": "060d6435ef9a5c361c3f595ef2c2bc3303cbfce3",
+        "sha256": "eeb07bd7e3c400a8f1a75c6fcb968570e0b125ac95ffa0782c4106abea39d4a5",
+        "bytes": 29585,
+        "independent_git_match": true
+      },
+      {
+        "path": "native/src/object_shard.cpp",
+        "git_blob": "3bb77a6f4c274ee5831bb18678cde9e3cdee08d2",
+        "sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777",
+        "bytes": 51913,
+        "independent_git_match": true
+      },
+      {
+        "path": "native/src/object_shard_coordinator.cpp",
+        "git_blob": "e3f8939f896ac6261c632bfb4fa7ca3c2d837ba2",
+        "sha256": "ee5b4c4454030d2347a770f859e8f514f8ff1c384e9381abe13547df86b30841",
+        "bytes": 222034,
+        "independent_git_match": true
+      },
+      {
+        "path": "native/tests/test_object_shard_native_debris.inc",
+        "git_blob": "06c1b87781af854ae4af5b7640d4a8f38128333e",
+        "sha256": "853dca05de46d34db747e7b6cc4adb9a07097ea9aeabe3056c7f3c2e4d747999",
+        "bytes": 22103,
+        "independent_git_match": true
+      },
+      {
+        "path": "godot/native_extension/object_shard_m5_adapter.inc",
+        "git_blob": "d394306e7520a7c374614225cb6b43b2bb09f3df",
+        "sha256": "46f2003789c04776b076ee04c0ef81592ae365b25a420af5d66a3f2a909e0adf",
+        "bytes": 36765,
+        "independent_git_match": true
+      },
+      {
+        "path": "godot/native_extension/cyber_native_cell_world.cpp",
+        "git_blob": "a87d69587c280ecdc87647fc9aa5b1249167a410",
+        "sha256": "938d07b30ec998bf1e155dcce509f46da6f54709b276f61522e39b842a046366",
+        "bytes": 190931,
+        "independent_git_match": true
+      },
+      {
+        "path": "godot/scripts/object_shard_owned_session.gd",
+        "git_blob": "0bc1ec77ebabe7080011d1432ad8901212ad820f",
+        "sha256": "4df4349c24c38525bbbf398e1087a24e0c71c67aebb007794b2c888d138f2304",
+        "bytes": 39415,
+        "independent_git_match": true
+      },
+      {
+        "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+        "git_blob": "453f0719672b9c7b80d67258709c75c1594a4d28",
+        "sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5",
+        "bytes": 15042,
+        "independent_git_match": true
+      },
+      {
+        "path": ".github/workflows/objectshard-m5-synthesis.yml",
+        "git_blob": "bc3f0e79d4678bad458e0bf22e1aef0013670f59",
+        "sha256": "68f0561caed187dcea26d937807c7d1b4db4cc0efa8fb6a4c33d06410949a481",
+        "bytes": 17897,
+        "independent_git_match": true
+      },
+      {
+        "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+        "git_blob": "b7222e838123770b130274d6fb4ff4bce418815a",
+        "sha256": "70210a905ed8b718c07985839526f8128aca714d6396d09a5b81b132cbfb34b7",
+        "bytes": 22007,
+        "independent_git_match": true
+      },
+      {
+        "path": "tools/objectshard_m5/synthesis_qualification/reduce_partial_native_credit.py",
+        "git_blob": "e706abcac4132c0a4d4073f8dd6da998efef3214",
+        "sha256": "1a3c678f4618cb2e2ca89aed92566cda5b8b49b72728c1f1e1ff6291248f9514",
+        "bytes": 24084,
+        "independent_git_match": true
+      },
+      {
+        "path": "tools/objectshard_m5/synthesis_qualification/package_windows.py",
+        "git_blob": "e5f9e3a66906185c0f64e5796e3d0856fc095817",
+        "sha256": "911f298134d1c524ab3d139f3b30da0b405e2589b66bf58dbf71244d44b5e6e6",
+        "bytes": 16514,
+        "independent_git_match": true
+      },
+      {
+        "path": "godot/tests/test_object_shard_m5_partial_native_credit.gd",
+        "git_blob": "7dcda5031e43042957d316c8082a51291c76fc0b",
+        "sha256": "02bdd307901aa861df2bdda9aea47c7918840d518fb700cea3f63dc2dc9dbbcd",
+        "bytes": 15765,
+        "independent_git_match": true
+      }
+    ]
+  },
+  "scope_limits": [
+    "Actual known-prefix interruption and forward completion are now independently qualified on both OS; this is not unknown exception or crash recovery.",
+    "The ambient test domain passed. A later local new eligibility probe found static nonambient payloads admitted by this source. The next implementation adds common predebit payload refusal; no eligibility PASS is assigned here.",
+    "Three original common IDs retain partial paired comparisons. No complete matched execution of any original405 case.",
+    "Windows package job later failed terminal-report metadata verification after extracted headless and actual constrained graphical execution; root package register is separate."
+  ],
+  "package_evidence_register": "checkpoint-f-package-failure.json"
+}

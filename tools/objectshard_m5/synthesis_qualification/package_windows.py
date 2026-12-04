@@ -44,18 +44,32 @@ def review_windows_display(root,gui_name,evidence,manifest):
         if previous is None:os.environ.pop('CYBERSAND_PRODUCTION_CAPTURE',None)
         else:os.environ['CYBERSAND_PRODUCTION_CAPTURE']=previous
     text=(evidence/'extracted-graphical-launch.log').read_text(errors='replace')
+    # The retained process wrapper parses only its registered legacy markers.
+    # Bind this route to the actual M5 terminal record before checking paths.
+    if graphic['status']=='pass':
+        graphic['terminal_report']=campaign.terminal(text,'M5_SYNTHESIS_LAB_RESULT')
+        campaign.write(evidence/'extracted-graphical-launch.process.json',graphic)
     qualified=graphic['status']=='pass' and retained_artifact.verify_launched_paths(graphic,root,gui_name)
     unavailable=(unsupported_renderer(text) and graphic.get('joined') and not graphic.get('timed_out')
         and 'M5_PACKAGE_ENGINE_START' in text and 'SCRIPT ERROR:' not in text)
     campaign.require(qualified or unavailable,'Extracted graphical route failed without an explicit unavailable-renderer diagnosis')
     pictures=[]
     if qualified:
-        report=campaign.terminal(text,'M5_SYNTHESIS_LAB_RESULT')
+        report=graphic['terminal_report']
         campaign.require(report.get('display')!='headless','Graphical package witness unexpectedly headless')
+        observed=report.get('display_observation',{})
+        campaign.require(observed.get('configured_target')==[1920,1080],'Evaluator target resolution changed')
         for item in report.get('captures',[]):
             path=Path(item['path']).resolve();campaign.require(path.parent==captures.resolve(),'Capture outside admitted directory')
             data=path.read_bytes();campaign.require(data[:8]==b'\x89PNG\r\n\x1a\n','Actual graphical capture is not PNG')
-            size=struct.unpack('>II',data[16:24]);campaign.require(size==(1920,1080),'Actual graphical capture dimensions')
+            size=struct.unpack('>II',data[16:24])
+            campaign.require(list(size)==observed.get('window_pixels') and
+                size==(item.get('width'),item.get('height')),'PNG, capture and actual window dimensions disagree')
+            # The hosted Windows desktop may constrain the physical window.
+            # Keep the real pixels and report that scope; never resize evidence
+            # or count this as a 1920x1080 owner-hardware observation.
+            campaign.require(1024<=size[0]<=1920 and 576<=size[1]<=1080,
+                'Hosted graphical window is outside the reviewed display domain')
             pictures.append({'case':item['case'],'file':path.name,'bytes':len(data),'sha256':campaign.digest(path),
                 'width':size[0],'height':size[1]})
         campaign.require(len(pictures)==4,'Missing actual Windows scene captures')
@@ -70,7 +84,9 @@ def review_windows_display(root,gui_name,evidence,manifest):
     clean_generated_products(root,manifest['files_sha256'])
     result={'graphical':{'qualified':qualified,'renderer_unavailable':unavailable,'process':graphic},
         'default_owner':{'qualified':owner.get('ok',False),'renderer_unavailable':owner_unavailable,'process':owner},
-        'captures':pictures,'scope':'Hosted Compatibility window/capture/close; owner Windows 11 GPU acceptance remains pending'}
+        'captures':pictures,
+        'target_resolution_exercised':bool(pictures) and all((x['width'],x['height'])==(1920,1080) for x in pictures),
+        'scope':'Actual hosted Compatibility window dimensions only; Windows 11 owner GPU and 1920x1080 acceptance remain pending'}
     campaign.write(evidence/'windows-display-review.json',result)
     return result
 
@@ -201,9 +217,16 @@ def main():
     display=review_windows_display(review,gui.name,smoke,manifest)
     # Reproduce the observed unsupported path domain without duplicating the
     # package, then restore the same verified extraction for the integrity test.
-    long_parent=extracted/('long-launch-'+('x'*150));long_parent.mkdir()
+    # Put the engine just outside the admitted 240-character domain while
+    # keeping the shorter CMD/PowerShell paths below Windows' legacy limit.
+    # A much longer fixture could fail to open the launcher before its guard.
+    long_component_length=244-len(str(review/console.name))-1
+    require(12<=long_component_length<=200,'Cannot construct the bounded long-path refusal specimen')
+    long_parent=extracted/('long-launch-'+('x'*(long_component_length-12)));long_parent.mkdir()
     long_review=long_parent/review.name
-    require(len(str(long_review/console.name))>240,'Long-path refusal specimen is not outside the admitted domain')
+    require(240<len(str(long_review/console.name))<250 and
+        len(str(long_review/'Start Destruction Laboratory.ps1'))<260,
+        'Long-path refusal specimen does not isolate the admitted engine path boundary')
     review.rename(long_review)
     long_command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(long_review/'Open Destruction Laboratory.cmd'),'-Smoke']
     path_result=subprocess.run(long_command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)

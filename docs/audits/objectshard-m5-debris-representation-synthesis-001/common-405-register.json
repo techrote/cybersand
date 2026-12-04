@@ -1,4 +1,5 @@
 {
+  "aggregate_evidence_scope": "Independent source-qualified Linux and Windows partial observations; all original matched dispositions preserved.",
   "case_count": 405,
   "cases": [
     {
@@ -76,6 +77,60 @@
           "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
           "workflow_attempt": "1",
           "workflow_run": "47420484032"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "2eed16ec0aaf1c97f13034c4bca2670ddab6f4edfc13509e0263aa03039aaed0",
+          "native_runtime_sha256": "83f2a02ebba64dc651e7306b9e7c48638b404ef963ffc835903847221c9e1f20",
+          "paired_native_intervals": 120,
+          "platform": "linux",
+          "source": "c40e9e8d341e260879f141e3d5a5287887d1b58e",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
+          "workflow_attempt": "1",
+          "workflow_run": "47420484032"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "19063e4135bd030a43d1245626f24e6636f3193dde60fe0c210c6ce9dd640cab",
+          "native_runtime_sha256": "265e1cc4ac8f8cb9b592a39df3c8e7c61eb4cec7a37b8556cb6198f4031a6653",
+          "paired_native_intervals": 120,
+          "platform": "linux",
+          "source": "bda44584009cabfb73322e5a21c763777b20d571",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+          "workflow_attempt": "1",
+          "workflow_run": "47423952057"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "0ed9b07df619441413070f0a9f19d224b4105afc62b25bc3d06901179e5d6ec7",
+          "native_runtime_sha256": "1e68c64068fff2059637e2138aa5581be4ec12e0897206dd1804b86098f4c7de",
+          "paired_native_intervals": 120,
+          "platform": "windows",
+          "source": "bda44584009cabfb73322e5a21c763777b20d571",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+          "workflow_attempt": "1",
+          "workflow_run": "47423952057"
         }
       ],
       "execution_status": "PARTIAL_COMPARISON",
@@ -592,6 +647,60 @@
           "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
           "workflow_attempt": "1",
           "workflow_run": "47420484032"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "2eed16ec0aaf1c97f13034c4bca2670ddab6f4edfc13509e0263aa03039aaed0",
+          "native_runtime_sha256": "83f2a02ebba64dc651e7306b9e7c48638b404ef963ffc835903847221c9e1f20",
+          "paired_native_intervals": 120,
+          "platform": "linux",
+          "source": "c40e9e8d341e260879f141e3d5a5287887d1b58e",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
+          "workflow_attempt": "1",
+          "workflow_run": "47420484032"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "19063e4135bd030a43d1245626f24e6636f3193dde60fe0c210c6ce9dd640cab",
+          "native_runtime_sha256": "265e1cc4ac8f8cb9b592a39df3c8e7c61eb4cec7a37b8556cb6198f4031a6653",
+          "paired_native_intervals": 120,
+          "platform": "linux",
+          "source": "bda44584009cabfb73322e5a21c763777b20d571",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+          "workflow_attempt": "1",
+          "workflow_run": "47423952057"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "0ed9b07df619441413070f0a9f19d224b4105afc62b25bc3d06901179e5d6ec7",
+          "native_runtime_sha256": "1e68c64068fff2059637e2138aa5581be4ec12e0897206dd1804b86098f4c7de",
+          "paired_native_intervals": 120,
+          "platform": "windows",
+          "source": "bda44584009cabfb73322e5a21c763777b20d571",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+          "workflow_attempt": "1",
+          "workflow_run": "47423952057"
         }
       ],
       "execution_status": "PARTIAL_COMPARISON",
@@ -1438,6 +1547,60 @@
           "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
           "workflow_attempt": "1",
           "workflow_run": "47420484032"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "2eed16ec0aaf1c97f13034c4bca2670ddab6f4edfc13509e0263aa03039aaed0",
+          "native_runtime_sha256": "83f2a02ebba64dc651e7306b9e7c48638b404ef963ffc835903847221c9e1f20",
+          "paired_native_intervals": 120,
+          "platform": "linux",
+          "source": "c40e9e8d341e260879f141e3d5a5287887d1b58e",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
+          "workflow_attempt": "1",
+          "workflow_run": "47420484032"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "19063e4135bd030a43d1245626f24e6636f3193dde60fe0c210c6ce9dd640cab",
+          "native_runtime_sha256": "265e1cc4ac8f8cb9b592a39df3c8e7c61eb4cec7a37b8556cb6198f4031a6653",
+          "paired_native_intervals": 120,
+          "platform": "linux",
+          "source": "bda44584009cabfb73322e5a21c763777b20d571",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+          "workflow_attempt": "1",
+          "workflow_run": "47423952057"
+        },
+        {
+          "input_deviations": [
+            "Additional actual retained 21-cell source in each mechanical space",
+            "Actual authored incarnation/birth/due differ from original fixture",
+            "Padded native storage differs while occupied World coordinates and COM match",
+            "Final ordinary rigid schedule clocks not exported",
+            "Actual worker participation not established"
+          ],
+          "log_sha256": "0ed9b07df619441413070f0a9f19d224b4105afc62b25bc3d06901179e5d6ec7",
+          "native_runtime_sha256": "1e68c64068fff2059637e2138aa5581be4ec12e0897206dd1804b86098f4c7de",
+          "paired_native_intervals": 120,
+          "platform": "windows",
+          "source": "bda44584009cabfb73322e5a21c763777b20d571",
+          "test": "test_object_shard_m5_common_subset.gd",
+          "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+          "workflow_attempt": "1",
+          "workflow_run": "47423952057"
         }
       ],
       "execution_status": "PARTIAL_COMPARISON",

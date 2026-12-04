@@ -1,14 +1,26 @@
 # ObjectShard M5 debris representation synthesis 001
 
-**Disposition: experimental Draft/HOLD. Actual native capacity relief passes on Linux and Windows; the expanded mixed implementation is undergoing exact-source hosted qualification.**
+**Experimental / Draft/HOLD. Actual sixteen-body capacity relief, native debris and same-space compact material now execute on both Linux and Windows. Production admission and physical owner acceptance remain false.**
 
-## Executed checkpoints
+## Qualification frontier
+
+Source `bda44584009cabfb73322e5a21c763777b20d571`, tree `7f86c6e07f4c03c6a10bcea8779a48071f50f41b`, passed **22 actual-engine processes, 17 independent reductions and 132,013 script assertions on each of Linux and Windows** in [campaign 47423952057](https://github.com/techrote/cybersand/actions/runs/47423952057). Linux optimized, Linux ASan/UBSan and Windows MSVC each passed all seven ordinary ObjectShard executables (156,778 assertions, including 22,004 Coordinator checks), the original reference/capture controls, 48,517 native-owner checks and the retained micro destination contract. Read [checkpoint-f-bda44584.json](checkpoint-f-bda44584.json). Earlier source `c40e9e8d341e260879f141e3d5a5287887d1b58e` retains its separate 21-process/131,387-assertion evidence. Four actual 1920×1080 Linux Compatibility captures were independently authenticated and visually reviewed.
+
+The Windows job then failed in extracted-package review, before Godot started from a 299-character executable path. The passing physical campaign does not qualify that package. Both ZIP CRCs, all 1,775 payload hashes and the failed launch were independently verified; see [checkpoint-e-package-failure.json](checkpoint-e-package-failure.json).
+
+The bda successor established known partial-credit recovery on both platforms and a successful shorter-path extracted Windows headless launch. Its actual Windows graphical process also passed and produced four 1028×578 captures; package qualification subsequently failed because the retained wrapper did not parse the new M5 terminal marker before checking actual executable/project paths. Independent parsing verifies those identities. The original failed package result is preserved in [checkpoint-f-package-failure.json](checkpoint-f-package-failure.json). The current successor corrects terminal parsing, records actual display dimensions separately from the 1920×1080 target, and keeps default-launch/close and damaged-package refusal qualification pending until executed.
+
+A bridge payload-eligibility correction has actual local failure/correction evidence and awaits its own exact-source hosted qualification. It rejects nonzero state and nonambient temperature before destination reservation or source debit. Read [material-eligibility-correction.md](material-eligibility-correction.md); earlier scoped reviews do not erase that defect.
+
+These are distinct source frontiers. A passing predecessor does not qualify later C++ bytes. Local GCC14 O0 results remain diagnostic, independently of pinned hosted source builds.
+
+## Preserved checkpoint history
 
 Source `89270784b8b82783ef3e590797da54c038a59ef0`, tree `d1a4497a86ff1b88e9b61724a23faab3b8e183d5`, executed five authoritative transfer specimens with **1,890 checks** on each actual Linux/Windows engine route in run **47407146734**. Independent artifact reduction verifies actual sixteen-body capacity relief, source debit, installed parent and terrain resources, native material credit, gravity-driven continuation and recovery from interruptions after debit and after credit. The whole campaign remains failed because its then-new lifecycle apparatus had two failures. Those failures are retained; a successful principal specimen does not relabel the campaign.
 
 The successor repairs completed-frontier occupancy recomposition and pending-retirement reporting. Local source-built diagnostics pass the supplementary lifecycle suite, the unchanged ordinary owner/session/cancellation controls, and a bounded worker/segment matrix. Requested native workers 1/2/4/6 all observed only one participating worker in these small fixtures. No parallel scaling claim follows.
 
-The expanded implementation now includes **one Registry-owned compact slot**, bounded to 64 ambient RedBrick atoms and 16 exact rectangles, plus actual raw-RID admission in the same selected-owner space. Local actual-engine specimens keep sixteen full bodies, transfer nine cells into that slot, and continue 180 native intervals with translation, rotation and actual terrain/full-body contact. A mixed specimen also credits nine native debris cells. Another actual specimen captures a moving, rotating parent and checks inherited point velocity and split momentum/energy under the unit-square gameplay mass policy. Frozen resources have actual zero velocity; the previously authenticated completed source motion is retained separately for destination and parent activation. These diagnostic observations require the new source-matched hosted campaign before cross-platform acceptance.
+The independently exercised implementation includes **one Registry-owned compact slot**, bounded to 64 ambient RedBrick atoms and 16 exact rectangles, plus actual raw-RID admission in the same selected-owner space. Actual Linux and Windows specimens keep sixteen full bodies, transfer nine cells into that slot, and continue 180 native intervals with translation, rotation and actual terrain/full-body contact. A mixed specimen also credits nine native debris cells. Another actual specimen captures a moving, rotating parent and checks inherited point velocity and split momentum/energy under the unit-square gameplay mass policy. Frozen resources have actual zero velocity; the previously authenticated completed source motion is retained separately for destination and parent activation. The source-bda campaign establishes this bounded cross-platform execution; it does not grant general physical equivalence or production selection.
 
 The native route also has a separately typed translating destination. It keeps the original stationary reference holder unchanged, permits finite inherited translation only at exact integer-grid zero-angle/zero-spin release poses, and preflights q256 conversion before debit. Its actual inherited-motion and natural-retirement fixture is separately registered. Unsupported projection and state still refuse.
 
@@ -28,11 +40,11 @@ The native lane includes a provisional-active-peer contact candidate so contact 
 
 ## Registered actual-engine specimens
 
-test_object_shard_m5_synthesis.gd constructs real full coherent bodies in the existing selected-owner space. It registers one-body static transfer, sixteen-body static capacity relief, sixteen-body moving-native release, interruption after actual debit, and interruption after native credit. Each reads real source and terrain resources, exact Registry atom tuples, native destination payloads, completed semantic time, and the entire authored RedBrick census. The independent Python reducer checks canonical component digest, source partition, mass and exact geometry, native credit, installed terrain coverage, actual roster and continued relocation. Other-material complete World inventory is an explicit remaining gate.
+test_object_shard_m5_synthesis.gd constructs real full coherent bodies in the existing selected-owner space. It registers one-body static transfer, sixteen-body static capacity relief, sixteen-body moving-native release, interruption after actual debit, and interruption after native credit. Each reads real source and terrain resources, exact Registry atom tuples, native destination payloads, completed semantic time, and the entire authored RedBrick census. The independent Python reducer checks canonical component digest, source partition, mass and exact geometry, native credit, installed terrain coverage, actual roster and continued relocation. Supplementary reducers now verify complete per-material World/full/compact/held inventory, while chemistry uses separately versioned observations instead of weakening the closed transfer oracle.
 
 The original compact mechanical controls remain physical-only controls. The new material-owning microfragment specimen is separate: the existing Coordinator authenticates extraction, debits into existing held custody, observes actual parent geometry and raw resource installation, then moves the same atom vector into its bounded Registry micro slot. Full and compact completed poses reach native composition together. The micro resource and presentation own zero additional matter. Natural microfragment retirement remains unsupported; active custody is retained until explicit whole-world disposal.
 
-The original 405 shared fixture identities remain NOT_RUN for matched integrated physics. Supplementary specimens do not relabel them.
+All original 405 fixture identities remain NOT_RUN for fully matched integrated physics. Three original IDs (0006, 0051 and 0126) now have actual paired partial executions: 120 intervals per route with equal exported motion in those inputs. Additional retained-parent contact topology and schedule/lifecycle differences keep them PARTIAL_COMPARISON / INCONCLUSIVE. Supplementary specimens do not relabel the original registry.
 
 ## Qualification and provenance
 
@@ -44,13 +56,26 @@ The initial local workspace interruption was recovered by exact Git blob/commit/
 
 Structures remain disabled by default. No default backend, Cell layout, material ID, liquid law, production capacity, save format or production runtime selection changes. Rotated native lattice projection, stateful/hot material, off-grid carriers, exact live save continuation, automatic rubble wake/reaggregation and natural microfragment retirement remain unsupported. Compact custody currently fences subsequent native edits and admits only its dry Wall/RedBrick domain. Existing custom-solver failures and inconclusive comparative results remain unchanged.
 
-## Review and next gates
+## Known-prefix recovery and actual eligibility
 
-1. Build the exact integrated native extension and execute the static transfer.
-2. Establish actual sixteen-body capacity relief and continuing native motion.
-3. Exercise repeated transfer, controlled edits, refusal and recovery.
-4. Expand independent full inventory and physical observations.
-5. Admit compact material ownership only through the shared transaction.
-6. Qualify a practical Windows evaluator only after the actual-engine gates.
+The bounded native credit API carries the expected credited cursor and maximum additional atoms. In the actual sixteen-body specimen, World owns four observed cells and the existing Registry hold owns five exact remaining atoms. Eight no-write refusals preserve the partition, including duplicate/stale requests, invalid budgets, actual frozen-source property mutation, replacement and shutdown. Restoring the known resource permits explicit forward completion and twelve further shared native intervals. The source-bda actual-engine specimen passes 626 assertions on each platform; its independent reducer rejects thirty altered evidence controls. Unexpected exceptions still quarantine custody; crash/restart and arbitrary partial-prefix exception recovery remain unqualified. A cell budget bounds new writes, not final reconstruction or a whole Main call to eight milliseconds. See [native-partial-credit-qualification.md](native-partial-credit-qualification.md).
+
+Review also found that the static bridge had inherited a broader native reference-holder material domain. Real pre-fix execution admitted three stateful/hot static specimens, although the published actual-engine domain was ambient zero-state. A common bridge preflight now rejects state A/B and nonambient temperature before reservation, composition or debit. The legacy native reference API is preserved. Corrected local execution passes 598 assertions across nine refused and three ambient-admitted cases; hosted qualification must bind the corrected source.
+
+## Populations and cost scopes
+
+Actual native releases exercise 64 and 256 cells through 115 and 152 loaded intervals respectively. Repeated 64-cell release at sixteen full bodies preserves prior deposition and complete material inventory. The population suite executes 99,573 assertions and 47,392 direct native payload/occupancy observations; exported final deposition payloads are independently reduced. This is bounded settling and accumulated-rubble evidence, not sustained dense production throughput.
+
+Mixed cost specimens retain sixteen full bodies, one compact body and nine native atoms for 180 intervals at one or four mechanical segments. Timings distinguish whole owner calls, actual Rapier stepping, the sole World tick, native motion, publication and observation. Nested timings must not be added to containing scopes. Requested workers1/2/4/6 in the small envelope observed only one participating worker; population worker participation is separately unmeasured. No parallel scaling or owner-hardware FPS claim follows.
+
+The original custom-solver and comparative failures remain unchanged: 207/720 discrete PASS, 513/720 FAIL, 171 complete barrier crossings; 720 limited infinite-plane PASS; 193 scoped finite PASS and 99 INCONCLUSIVE; and the #906 17-cell/32-cell contact divergences. No general CCD or proxy-equivalence claim follows.
+
+## Evaluation and definitive handover
+
+The Workbench-compatible experimental laboratory provides sixteen actual full bodies, explicit static/native/compact release, a mixed demonstration, census and generation observations, Pause, one-native-interval stepping and segment selection. It uses the existing owner and has no independent simulation clock. The Windows evaluator is offered as qualified only after fresh extracted execution, exact runtime identity and launcher integrity/refusal gates pass. [owner-guide.md](owner-guide.md) describes its supported controls and limits.
+
+[representation-eligibility.md](representation-eligibility.md) records authority, capacities and refusal domains. [cumulative-adoption-map.md](cumulative-adoption-map.md) identifies exact #905 adoption requirements; only its existing global terrain ceiling preflight is selected here. [renaissance-handover.md](renaissance-handover.md) assigns the next Astra+3 to native debris, compact mechanics, and representation ownership/qualification, with the principal owning cumulative refresh, integration, policy and delivery. Detailed lane and lifecycle maps are [native-debris-handover.md](native-debris-handover.md), [microfragment-adoption.md](microfragment-adoption.md), [microfragment-further-cut-plan.md](microfragment-further-cut-plan.md) and [native-partial-credit-qualification.md](native-partial-credit-qualification.md).
+
+Remaining substantial boundaries include natural compact retirement, further edits with active compact custody, off-grid carriers, hot/stateful/living/joint-dependent demotion, native-only automatic wake, exact live saves and exceptional crash recovery. These are explicit future work, not implied passing capabilities.
 
 Principal programme: #795. Future mission: OBJECTSHARD-M5-DESTRUCTION-RENAISSANCE-001, Astra principal with exactly three specialists for native debris, compact mechanics, and ownership/qualification.
