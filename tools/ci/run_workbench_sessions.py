@@ -380,6 +380,18 @@ def admit_process(budget, timeout: float, report: dict, planned: list[dict],
     return admission
 
 
+def complete_parent_stage(budget, admission: dict) -> dict:
+    """Retain the completed interval on the same clock as parent admission.
+
+    Process wall-time reports use perf_counter. On supported Windows Python
+    versions its resolution can differ from time.monotonic, so those reports
+    cannot establish a millisecond-exact decrement of the parent clock.
+    """
+    return {"clock": "time.monotonic", "stage": admission["stage"],
+            "started_remaining_seconds": admission["remaining_seconds"],
+            "completed_remaining_seconds": round(budget.remaining(), 3)}
+
+
 def retain_parent_budget(path: Path | None, identity: dict, output: Path) -> dict:
     """Retain authenticated original clocks inside the portable campaign.
 
@@ -448,6 +460,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                 raise ValueError("Session manifest references missing registered fixture: " + spec["name"])
         identity = identify(args.godot.resolve(), allow_worktree=args.allow_worktree,
                             native_provenance=args.native_provenance)
+        report["identity_budget_interval"] = complete_parent_stage(budget, report["identity_admission"])
         receipt = budget_identity.get("receipt")
         if receipt is not None and receipt["context"]["source_commit"] != identity["source_commit"]:
             incomplete_budget(report, planned, "parent_budget_source_mismatch")
@@ -466,6 +479,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
             budget, case.timeout, report, planned, "import", readback=False)
         with (preflight / "runner.txt").open("w", encoding="utf-8") as log, contextlib.redirect_stdout(log):
             record, failed = regressions.run_case(str(args.godot.resolve()), case, preflight, "preflight", env=env)
+        report["preflight_budget_interval"] = complete_parent_stage(budget, report["preflight_admission"])
         report["preflight"] = record
         write_json(destination, report)
         if not process_passed(record, failed):
@@ -495,6 +509,7 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                     report["results"].append(row)
                     row.update(execute_phase(args.godot.resolve(), spec, phase, cases[spec["name"]],
                                              phase_directory, env, context=context))
+                    row["parent_budget_interval"] = complete_parent_stage(budget, row["budget_admission"])
                     row["evidence_directory"] = phase_directory.relative_to(output).as_posix()
                     prior_phase_passed = row["status"] == "passed"
                     write_json(destination, report)
