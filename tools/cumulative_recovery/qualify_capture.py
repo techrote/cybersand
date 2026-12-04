@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Qualify one original capture-related case on the exact Linux/Windows source.
 
-The five original fixtures remain headless with their original 1,200-second
-watchdogs. Each job owns a fresh profile and original import. Only the paused
+The five original capture fixtures retain their 1,200-second watchdogs.
+The separate native host provenance observer retains its registered complex-fixture watchdog. Each job owns a fresh profile and original import. Only the paused
 capture worker may differ from preserved R product sources; U/R native and
 Rapier bytes remain pinned. This is a focused campaign, not full regression,
 portable evaluator qualification or physical owner acceptance.
@@ -25,6 +25,8 @@ import run_godot_regressions as runner
 
 CASES = ("test_paint_editor_executor", "test_paint_editor_native",
          "test_paint_editor_workbench", "test_art_undo", "test_megaflora002_app")
+OBSERVER_CASE = "test_liquid_host_evidence"
+OBSERVER_SOURCE = "c35778c484d75c5224dd771217566db80700b88b"
 PRESERVED_SOURCE = "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8"
 PRODUCT_PATHS = ("native/include", "native/src", "godot/native_extension",
                  "godot/scripts", "godot/shaders", "godot/project.godot")
@@ -38,11 +40,13 @@ RUNTIME_PINS = {
 
 
 def registered_case(name: str) -> runner.Case:
-    if name not in CASES:
-        raise ValueError("Case is outside the original five-case capture population")
+    if name not in (*CASES, OBSERVER_CASE):
+        raise ValueError("Case is outside the original capture and provenance observer populations")
     case = next(case for case in runner.discover_cases() if case.name == name)
+    expected_timeout = (runner.execution_policy.case_seconds(name, False, complex_fixture=True)
+                        if name == OBSERVER_CASE else 1200)
     if (case.flags != ("--script", "res://tests/" + name + ".gd")
-            or case.requires_display or case.timeout != 1200):
+            or case.requires_display or case.timeout != expected_timeout):
         raise ValueError("Original registered capture fixture, display mode or deadline changed")
     return case
 
@@ -62,7 +66,17 @@ def source_scope(source: str) -> dict:
         if actual != original:
             raise ValueError("Original complete fixture changed: " + path)
         fixtures[path] = hashlib.sha256(actual).hexdigest()
-    return {"preserved_product_source": PRESERVED_SOURCE, "product_delta": changed,
+    # Preserve the already-published fail-fast observer and its original policy.
+    observer_inputs = {}
+    for path in ("godot/tests/test_liquid_host_evidence.gd", "godot/scripts/liquid_host_evidence.gd",
+                 "tools/ci/run_godot_regressions.py", "tools/ci/execution_policy.py",
+                 "godot/tests/support/ci_execution_policy.json"):
+        original = subprocess.check_output(["git", "show", OBSERVER_SOURCE + ":" + path], cwd=ROOT)
+        actual = (ROOT / path).read_bytes()
+        if actual != original:
+            raise ValueError("Original published observer or watchdog changed: " + path)
+        observer_inputs[path] = hashlib.sha256(actual).hexdigest()
+    return {"observer_inputs": observer_inputs, "preserved_product_source": PRESERVED_SOURCE, "product_delta": changed,
             "worker_sha256": runner.sha256(ROOT / WORKER_PATH),
             "original_fixture_sha256": fixtures, "all_five_original_fixtures_unchanged": True}
 
@@ -78,7 +92,7 @@ def check_runtime(platform: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True, type=Path)
-    parser.add_argument("--case", required=True, choices=CASES)
+    parser.add_argument("--case", required=True, choices=(*CASES, OBSERVER_CASE))
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()

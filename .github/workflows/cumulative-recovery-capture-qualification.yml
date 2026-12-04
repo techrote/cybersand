@@ -17,6 +17,7 @@ jobs:
   linux-original-case:
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         case:
           - test_paint_editor_executor
@@ -94,6 +95,7 @@ jobs:
   windows-original-case:
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         case:
           - test_paint_editor_executor

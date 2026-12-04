@@ -4,7 +4,7 @@ name: Cumulative committed runtime checkout qualification
 # gate. Application qualification and portable archive execution stay separate.
 on:
   push:
-    branches: [integration/cumulative-production-admission-closure-001, integration/cumulative-production-admission-recovery-002]
+    branches: [integration/cumulative-production-admission-closure-001, integration/cumulative-production-admission-recovery-002, integration/cumulative-production-delivery-closure-003]
     paths:
       - 'godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'
       - 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'

@@ -19,6 +19,29 @@ def metadata(source, digest='e' * 64, size=100, identity=7):
         'workflow_run': {'id': 8, 'head_sha': source}}
 
 
+class CompactManifestControls(unittest.TestCase):
+    def test_complete_values_and_original_embedded_text_are_preserved(self):
+        manifest = {'build_custody': {'original_manifest_text': '{\n  "x": "\\\\n"\n}\n'},
+                    'integer': 9223372036854775807, 'nested': [None, False, 1.25, 'a b'],
+                    'source_inputs': {'p': '0' * 64}}
+        raw = publication.compact_manifest_bytes(manifest)
+        self.assertEqual(publication.payload(raw), manifest)
+        self.assertEqual(raw, publication.canonical(manifest) + b'\n')
+        self.assertLess(len(raw), len(json.dumps(manifest, indent=2).encode()))
+
+    def test_exact_observer_bound_and_one_byte_overflow(self):
+        base = len(publication.compact_manifest_bytes({'x': ''}))
+        n = publication.MAX_MANIFEST_BYTES - base
+        self.assertEqual(len(publication.compact_manifest_bytes({'x': 'a' * n})),
+                         publication.MAX_MANIFEST_BYTES)
+        with self.assertRaisesRegex(ValueError, 'observer byte capacity'):
+            publication.compact_manifest_bytes({'x': 'a' * (n + 1)})
+
+    def test_nonfinite_provenance_cannot_be_serialized(self):
+        with self.assertRaises(ValueError):
+            publication.compact_manifest_bytes({'bad': float('nan')})
+
+
 class RuntimeSelectionControls(unittest.TestCase):
     def setUp(self):
         self.fixture = test_native_admission.NativeAdmission()

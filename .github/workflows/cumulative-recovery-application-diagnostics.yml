@@ -18,6 +18,7 @@ jobs:
   original-case:
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         case:
           - test_workbench_running_workshop
