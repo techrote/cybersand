@@ -1,4 +1,61 @@
-# THERMODYNAMICS-WORLD-INTEGRATION-PREFLIGHT-002 — initial research checkpoint
+# THERMODYNAMICS-WORLD-INTEGRATION-PREFLIGHT-002 — qualified bounded World substrate
+
+**THERMODYNAMIC WORLD AUTHORITY AND TRANSPORT ACCEPTABLE WITH EXPLICIT LIMITATIONS — Draft/HOLD.** Bounded serial research domain only; not production admission.
+
+Latest executed source: 1785ecff4abb06623db4ecf193b5ed2fdc6d31db; tree be70ec10e4482dc43b5ffa65dc9d8e18835495c7; [run 47375009765](https://github.com/techrote/cybersand/actions/runs/47375009765) 5/5 successful jobs. Linux and MSVC and actual-native Linux ASan/UBSan each 20,707 integrated assertions, exact scientific receipts. Prior standalone 8,558 + 1,037 unchanged assertions pass Linux/MSVC and standalone sanitizers. Exact native zero-net/gross FreeMass witness, whole Sand moves, conduction, sparse face frontier and bounded opaque capture all demonstrated. No production save/thermal law/default changes, mainline merge, Ready promotion or owner acceptance. [PR #900](https://github.com/techrote/cybersand/pull/900) targets #890's research branch to isolate the new delta. Later documentation commits are evidence-only, not claimed as separately executed binaries.
+
+Read [COMPATIBILITY-AND-ASTRA.md](COMPATIBILITY-AND-ASTRA.md) for pinned source conflict map, required commitment adapters, staged integration, specialist write sets and open acceptance obligations.
+
+## Exact latest qualification
+
+| Job | Job ID | Result |
+|---|---:|---|
+| Linux actual native | 145187670980 | PASS 20707 |
+| Windows MSVC actual native | 145187671576 | PASS 20707 |
+| Linux actual native ASan/UBSan | 145187671645 | PASS 20707 |
+| Windows MSVC original numerical + transport | 145187671583 | PASS 8558 + 1037 |
+| Linux original numerical + transport, normal and sanitized | 145187671592 | PASS 8558 + 1037 each |
+
+The original net Water observation suite remains in the workflow. The final executed source uses the same four original laboratory file blobs as #890. Prior archaeology 46786004815 and 46787215164: 2/2 jobs each verified successful. All four new campaigns completed 4+5+5+5=19 successful jobs. No failed hosted campaign was observed. Local container lacked a checkout/network route, so build/run evidence is hosted, not local or independently exercised on the physical owner's Windows machine.
+
+Latest artifact metadata (hosted digest, NOT independently downloaded/rehashed):
+| Artifact | Bytes | Hosted SHA-256 |
+|---|---:|---|
+| [Linux native](https://github.com/techrote/cybersand/actions/runs/47375009765/artifacts/15860492894) | 6777 | 093923dfecbe374863e243311aaa93dc9f3a2f1fc524c7f38dfbcaadce6828c8 |
+| [MSVC native](https://github.com/techrote/cybersand/actions/runs/47375009765/artifacts/15859863721) | 626 | 699e4b9f358e88d3ea49255b62e48ffa12f87bdbc3771f555ab0410fc0f02c06 |
+| [Native sanitizers](https://github.com/techrote/cybersand/actions/runs/47375009765/artifacts/15861717527) | 1218 | df0b4644ace551fb61c73ec77515286016880a9c3c2813252cda782788bd0686 |
+| [Linux original numerical](https://github.com/techrote/cybersand/actions/runs/47375009765/artifacts/15861006750) | 6476 | 5b81b6da8e1b6698ccd1237aca3ad6d632d55a76744eb86a50739919585e288e |
+| [Windows original numerical](https://github.com/techrote/cybersand/actions/runs/47375009765/artifacts/15859808719) | 1230 | 9549f72584b17e1ed71e0d21464e129ddcc2463fd1ff8a918eca043b85a6dc47 |
+
+These are research receipts, not a portable Windows graphical evaluator. No Workbench or Materials Lab UI, native extension package, archive extraction qualification, or physical evaluation in this mission.
+
+## Checkpoint 3 executed sparse closure
+[Run 47374119369](https://github.com/techrote/cybersand/actions/runs/47374119369), source 16741cc98a74dd03e14645eb03b75d1efd5cbfe8, tree 1c21535a11235c532956d7c820d78cf4dee514dd, 5/5 jobs, 20394 integrated assertions Linux/MSVC/native sanitizers. Exact face counts and per-owner E across sparse/forced dense. Native control state hashes match.
+
+## Final-source computational receipts
+Latest run 47375009765 confirms checkpoint 3 results; times vary between hosted workers. 3 preconditioning steps, 16 timed whole native ticks per specimen, alternating sparse/dense order, upper-middle sample. Linux native -O1 -g, MSVC /O2. Same-source ordinary control, not an original-vs-modified disabled performance benchmark.
+
+| Region/activity | Tile | Sparse faces | Dense faces | Linux sparse/dense/ordinary ms | MSVC sparse/dense/ordinary ms | Thermal vector payload bytes |
+|---|---:|---:|---:|---|---|---:|
+| 128 local | 8 | 42496 | 520192 | 0.150656/0.304666/0.000820 | 0.4525/0.8295/0.0013 | 393728 |
+| 128 local | 16 | 126976 | 520192 | 0.181305/0.304914/0.000722 | 0.5226/0.8291/0.0013 | 393344 |
+| 128 local | 32 | 520192 | 520192 | 0.304249/0.304457/0.000730 | 0.7724/0.7726/0.0013 | 393248 |
+| 128 local | 64 | 520192 | 520192 | 0.304247/0.30319/0.000846 | 0.8306/0.8310/0.0014 | 393224 |
+| 512 local | 16 | 126976 | 8372224 | 2.54298/5.32721/0.025116 | 6.7943/13.3866/0.0364 | 6293504 |
+| 128 full | 16 | 520192 | 520192 | 0.578606/0.584403/0.001131 | 1.3135/1.3457/0.0015 | 393344 |
+
+Sparse face scheduling removes 98.48% of face visits in the largest local specimen, but remains much slower than ordinary sleeping World; full ownership verification and dense delta reduction dominate. Payload counts vector capacities, excluding fixed diagnostic receipt storage and native World/residency/allocator overhead. Approximately 6.0 MiB for the 512 square specimen. The 16 tile default and 50% fallback are experimental engineering choices, not a production-optimal policy; 8 is preferable in measured 128 local cases. No general distribution/churn campaign, 8M sparse residency or worker scaling.
+
+## Checkpoint 4 — versioned opaque actual-World reconstruction
+New source 1785ecff4abb06623db4ecf193b5ed2fdc6d31db uses native CYPS bytes plus a separate private in-memory Capture v1 value: region, schedule, native physical hash, per-owner record material/quantity/E, initial/sources/sinks, completed steps, moves, gross quantity and transfer count. No new CYPS section, no ordinary authored-start export, no public persisted thermal file. Immutable snapshot by interface (copyable value, no writable field access); not a live owner. Reconstruct into fresh exclusive native World, validate version/frontier/region/property/ledger/actual quantity and physical hash, initialize all thermal tiles awake; diagnostics and rest frontier recomputed, not authoritative capture fields. Reject default invalid capture and mismatched requested tick. No cross-version or arbitrary malicious-byte thermal parsing claim; generation-fenced coherent ownership not yet supported.
+
+Executed receipt on all three integrated runners: capture_continuation,1,13,105748,-160222548595,PASS. Capture after actual gross FreeMass exchange plus nonintegral-thermal-unit source, recreate native and thermal state, check every owner and physical hash, perform whole Water relocation and twelve further native ticks with signed sinks. Exact replay and independent repeat restoration from tick 1. Native CYPS bytes 105748 (not entire snapshot). Original simulation remains independently owned; no in-place replacement/retirement transaction qualified.
+
+## Final limitations and handover
+
+The admission domain is a sealed authored 3..512 by 3..512 chamber, serial native FreeMass only, Empty/Wall/Glass/Sand/Metal/Water, admitted Water quantities 1..255, E signed int64 / 2^24, T in [-256,256] arbitrary experimental units, dt=1/32 per native tick. Whole-owner heat capacities and conductivities illustrative; Water C=M, K=4. No calibrated physical scale, phase/latent heat or chemical/work reservoir beyond the standalone prior tests. Unsupported arbitrary native mutations fail/quarantine rather than silently create/lose energy. No general authored insertion/deletion, arbitrary existing World admission or region replacement. No Wave, PressureFlow, ballistic, coherent-body, gas or biological thermal custody; no thermal worker pool; no public persistent thermal format or full ordinary compatibility regression. Full disabled-mode measurements against original and broad test suite remain mandatory. Laboratory CLI is actual World, not Workbench. Future Astra should build on these executed seams, not redo standalone numerics, and maintain Draft/HOLD throughout.
+
+## Historical checkpoint records (superseded where stated)
 
 **PARTIAL, Draft/HOLD; qualification pending.** Parent #890 `ff7198a0ce2fde7735164baea28e4dbf5fdb3b86`; accepted-main ancestry 7b991938a2b66e3d82e062873eac654eada02282. Predecessor run [47231276951](https://github.com/techrote/cybersand/actions/runs/47231276951) has 3/3 successful jobs; reported 8558+1037 assertions and 68 World observations belong to the previous source. #859 archaeology head 27aac9964845ebe826e6defd83869425de669a6a. #895/#896 read only (8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8 / 81346d384ef38841b174b6770d1b11286aec55da). No donor merges, solver-law edits or owner/runtime promotion.
 
