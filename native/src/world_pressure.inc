@@ -2326,6 +2326,8 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             hash_integer(hash, std::uint64_t{0x6761732d61746d6fULL} ^ config_.pressure_gas_atmosphere_cells);
         if (config_.bulk_pressure_pockets) hash_integer(hash, std::uint64_t{0x62756c6b2d706f63ULL});
         if (config_.pressure_bulk_transport) hash_integer(hash, std::uint64_t{0x62756c6b2d747270ULL});
+        if (config_.pressure_bulk_ballistic_pour != 0U && config_.ballistic_water.enabled)
+            hash_integer(hash, std::uint64_t{0x62756c6b2d706f00ULL} ^ config_.pressure_bulk_ballistic_pour);
         if (config_.pressure_gas_atmosphere_recheck >= 2U && pressure_->parameters.gas_enabled)
             hash_integer(hash, std::uint64_t{0x6761732d72636b00ULL} ^ config_.pressure_gas_atmosphere_recheck);
     }

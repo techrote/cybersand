@@ -167,6 +167,8 @@ World::BallisticCell World::classify_ballistic_cell(std::int64_t x, std::int64_t
             (config_.wave_flow.spill.catch_falling == 0 || parcel.age <= BallisticWaterConfig::kSelfContactGraceTicks) &&
             (chunk->wave->meta[target.index] >> WaveChunk::kDepthShift) == WaveChunk::kFalling)
             return BallisticCell::Free;
+        // PF bulk (B2): likewise for Water in a falling run.
+        if (config_.pressure_bulk_ballistic_pour != 0U && pressure_bulk_falling(x, y)) return BallisticCell::Free;
         return BallisticCell::Water;
     }
     if (MaterialRules::descriptor(material).state == MaterialState::Gas) return BallisticCell::Free;
@@ -208,7 +210,11 @@ BallisticLaunchResult World::admit_ballistic_spawn(std::int64_t spawn_x, std::in
             const auto meta = chunk->wave->meta[address(cx, cy).index];
             return (meta & WaveChunk::kWet) == 0U || (meta >> WaveChunk::kDepthShift) == WaveChunk::kFalling;
         }();
-    if (!falling_spawn && material != Material::Empty && MaterialRules::descriptor(material).state != MaterialState::Gas) {
+    // PF bulk (B2) only: the World converts its own falling-stream Water in place.
+    const bool bulk_spawn = internal && config_.pressure_bulk_ballistic_pour != 0U && material == Material::Water &&
+                            pressure_bulk_falling(cx, cy);
+    if (!falling_spawn && !bulk_spawn && material != Material::Empty &&
+        MaterialRules::descriptor(material).state != MaterialState::Gas) {
         result.outcome = BallisticLaunchOutcome::InvalidRequest;
         return result;
     }

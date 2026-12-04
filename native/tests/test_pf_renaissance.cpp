@@ -308,6 +308,45 @@ void bulk_transport_keeps_bodies_whole_and_transmits() {
     check(holes <= 4, "bulk Water body has " + std::to_string(holes) + " interior holes");
     check(thin <= 16, "bulk Water body has " + std::to_string(thin) + " thin interior cells");
 }
+// B2 ballistic pour: sideways-moving falling-stream Water leaves as Ballistic
+// Water. Grid plus in-flight Water is conserved, worker counts agree, and the
+// option is refused without bulk transport.
+std::unique_ptr<World> pour_scene(std::uint32_t workers, std::uint8_t pour) {
+    auto config = base_config(2, workers);
+    config.pressure_bulk_transport = true;
+    config.pressure_bulk_ballistic_pour = pour;
+    config.ballistic_water.enabled = true;
+    config.ballistic_water.capacity = 4096;
+    auto w = std::make_unique<World>(config);
+    const RectI64 extent{0, 0, 128, 128};
+    w->reserve_region(extent);
+    w->configure_transient_obstacles(extent);
+    fill(*w, 0, 120, 128, 8, Material::Wall);
+    fill(*w, 0, 40, 48, 2, Material::Wall);     // platform with an open edge at x = 48
+    fill(*w, 0, 16, 48, 24, Material::Water);
+    return w;
+}
+
+void bulk_ballistic_pour_conserves() {
+    auto one = pour_scene(1, 8), four = pour_scene(4, 8), off = pour_scene(1, 0);
+    const auto total = [](const World& w) {
+        return w.water_quantity({0, 0, 128, 128}) + w.ballistic_water_snapshot().in_flight_quantity;
+    };
+    const auto water = total(*one);
+    for (int tick = 1; tick <= 200; ++tick) {
+        for (auto* w : {one.get(), four.get(), off.get()}) (void)w->tick();
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "ballistic pour differs between one and four workers at tick " + std::to_string(tick));
+        check(total(*one) == water, "ballistic pour changed grid plus in-flight Water");
+    }
+    check(one->ballistic_water_snapshot().ledger.launched_parcels >
+              off->ballistic_water_snapshot().ledger.launched_parcels + 50U,
+          "ballistic pour launched no stream Water");
+    bool refused = false;
+    try { auto c = base_config(2, 1); c.pressure_bulk_ballistic_pour = 8; World w(c); }
+    catch (const std::invalid_argument&) { refused = true; }
+    check(refused, "ballistic pour accepted without bulk transport");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
@@ -316,4 +355,5 @@ void test_pf_renaissance_gas_modes() {
     out_of_range_approximations_refuse();
     bulk_transport_conserves_and_resists();
     bulk_transport_keeps_bodies_whole_and_transmits();
+    bulk_ballistic_pour_conserves();
 }

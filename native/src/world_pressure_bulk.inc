@@ -51,7 +51,12 @@ struct World::PressureBulkState {
         Acc edge[2];  // diagonal falls into this chunk from the left / right chunk column
     };
     struct Task { std::size_t first = 0, count = 0; std::int32_t first_row = 0, last_row = 0; };
+    // Ballistic pour: sideways-moving falling-stream Water leaves as Ballistic Water.
+    struct Lip { std::int64_t x = 0, y = 0; std::int32_t flow = 0; std::int8_t step = 0; };
+    static constexpr std::size_t kLipMaxPerTask = 32;  // WorldConfig bound
+    static constexpr std::int32_t kLipMinFlow = 64;    // 1/16 cell per tick sideways
     struct RowScratch {
+        std::vector<Lip> lips;                // lip-release candidates, in row order
         std::vector<Acc> acc;                 // per chunk position along the row
         std::vector<std::size_t> slot_at;     // chunk position -> slot index
         std::vector<std::int64_t> sample;     // PF gradient sample per cell
@@ -69,14 +74,14 @@ struct World::PressureBulkState {
     std::vector<std::size_t> by_row;               // slot indices sorted by (y, x)
     std::vector<Task> column_tasks, row_tasks;
     std::vector<std::size_t> column_parity[2];     // column task indices by chunk-x parity
-    std::vector<std::uint64_t> changed, live, covered, airborne, dropping; // per slot x words
+    std::vector<std::uint64_t> changed, live, covered, airborne, dropping, chasm; // per slot x words
     std::vector<RowScratch> scratch;               // per row task
     struct RunEnd { std::size_t slot = 0; std::int32_t ly = -1; };  // ly < 0: no open run
     std::vector<std::vector<RunEnd>> runs;         // per column task: compaction write cell per x
     std::vector<std::vector<std::int64_t>> pending; // per column task: overfill carried up each x
     std::vector<std::vector<std::uint8_t>> falling;  // per column task: falling-run sweep state per x
     std::size_t words = 0;
-    std::uint64_t ticks = 0, moved_units = 0;
+    std::uint64_t ticks = 0, moved_units = 0, lip_launches = 0;
 };
 
 void World::reserve_pressure_bulk() {
@@ -97,6 +102,20 @@ void World::reserve_pressure_bulk() {
     state.covered.reserve(config_.maximum_chunk_count * state.words);
     state.airborne.reserve(config_.maximum_chunk_count * state.words);
     state.dropping.reserve(config_.maximum_chunk_count * state.words);
+    state.chasm.reserve(config_.maximum_chunk_count * state.words);
+}
+
+bool World::pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept {
+    if (pressure_bulk_ == nullptr) return false;
+    const auto& state = *pressure_bulk_;
+    const auto at = address(x, y);
+    const auto it = std::lower_bound(state.slots.begin(), state.slots.end(), at.chunk, [](const auto& slot, const ChunkCoord& c) {
+        return slot.coord.x != c.x ? slot.coord.x < c.x : slot.coord.y < c.y;
+    });
+    if (it == state.slots.end() || !(it->coord == at.chunk)) return false;
+    const auto slot = static_cast<std::size_t>(it - state.slots.begin());
+    if ((slot + 1U) * state.words > state.airborne.size()) return false;
+    return ((state.airborne[slot * state.words + at.index / 64U] >> (at.index % 64U)) & 1U) != 0U;
 }
 
 void World::advance_pressure_bulk(TickStats& stats) {
@@ -136,6 +155,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
     state.covered.assign(slot_count * words, 0U);
     state.airborne.assign(slot_count * words, 0U);
     state.dropping.assign(slot_count * words, 0U);
+    state.chasm.assign(slot_count * words, 0U);
     // Processable blocks: active and inside the selected cores.
     for (auto& slot : state.slots) {
         if (!slot.chunk->active) continue;
@@ -171,7 +191,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
             state.row_tasks.push_back({i, j - i, row, std::min(size, row + kBand)});
         i = j;
     }
-    if (state.scratch.size() < state.row_tasks.size()) state.scratch.resize(state.row_tasks.size());
+    if (state.scratch.size() < state.row_tasks.size()) {
+        state.scratch.resize(state.row_tasks.size());
+        for (auto& rs : state.scratch) rs.lips.reserve(PressureBulkState::kLipMaxPerTask);
+    }
+    const auto lip_per_task = static_cast<std::size_t>(config_.pressure_bulk_ballistic_pour);
+    const bool lip_release = lip_per_task != 0U && config_.ballistic_water.enabled;
     if (state.runs.size() < state.column_tasks.size()) state.runs.resize(state.column_tasks.size());
     if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
     if (state.falling.size() < state.column_tasks.size()) state.falling.resize(state.column_tasks.size());
@@ -601,6 +626,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         state_below = state_below != 0 ? 2 : 0;
                         if (state_below == 2) bit_set(state.airborne, slot_index, at);
                     } else {
+                        // Chasm: open Empty over open Empty (a drop beside a lip).
+                        if (material == Material::Empty && !body && state_below == 1) bit_set(state.chasm, slot_index, at);
                         state_below = material == Material::Empty && !body ? 1 : 0;
                     }
                 }
@@ -612,6 +639,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
     const auto row_task = [&](std::size_t task_index) {
         const auto& task = state.row_tasks[task_index];
         auto& scratch = state.scratch[task_index];
+        scratch.lips.clear();
         // Lay out the task's chunks along x; gaps between slots stay solid.
         const auto first_slot = state.by_row[task.first];
         const auto last_slot = state.by_row[task.first + task.count - 1];
@@ -765,6 +793,15 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         flow = 0; step = 0;
                     } else if (!inside || scratch.kind[static_cast<std::size_t>(target)] == 0) {
                         flow = 0; step = 0;  // contact loss against a solid or unowned cell
+                    } else if (lip_release && in_air && scratch.over[i] == 0 &&
+                               (flow < 0 ? -flow : flow) >= PressureBulkState::kLipMinFlow &&
+                               scratch.lips.size() < lip_per_task) {
+                        // Falling Water moving sideways: this whole cell leaves as
+                        // Ballistic Water after the pass, so a pour over a lip turns
+                        // into accelerating arcs (a band picks at most lip_per_task per
+                        // tick; the rest fall as grid Water).
+                        scratch.lips.push_back({x, y, static_cast<std::int32_t>(flow), step});
+                        step = 0;
                     } else {
                         const auto magnitude = flow < 0 ? -flow : flow;
                         const auto numerator = magnitude * mass;
@@ -903,6 +940,26 @@ void World::advance_pressure_bulk(TickStats& stats) {
     // compact body without stale overfill.
     run(state.column_tasks.size(), covered_task);
     run(state.row_tasks.size(), row_task);
+    // Owner: ballistic pour in band order (each band picked at most
+    // lip_per_task cells). A launch carries the cell's sideways velocity and its
+    // one-cell-per-tick fall; gravity accelerates it from there.
+    if (lip_release) {
+        for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
+            for (const auto& lip : state.scratch[t].lips) {
+                if (material_at(lip.x, lip.y) != Material::Water) continue;
+                std::int64_t spawn_x = 0, spawn_y = 0;
+                if (!BallisticWaterConfig::spawn_cell_center_q(lip.x, 0, spawn_x) ||
+                    !BallisticWaterConfig::spawn_cell_center_q(lip.y, 0, spawn_y)) continue;
+                const auto vx = static_cast<std::int32_t>(std::clamp<std::int64_t>(
+                    static_cast<std::int64_t>(lip.flow) * BallisticWaterConfig::kQ / P::kFlowScale,
+                    -config_.ballistic_water.max_speed_q, config_.ballistic_water.max_speed_q));
+                const auto result = launch_ballistic_water_internal(lip.x, lip.y, spawn_x, spawn_y, vx,
+                                                                    static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
+                                                                    std::numeric_limits<std::uint32_t>::max(), true);
+                if (result.outcome == BallisticLaunchOutcome::Launched) ++state.lip_launches;
+            }
+        }
+    }
     for (const auto& list : state.column_parity) {
         const auto by_parity = [&](std::size_t i) { column_task(list[i]); };
         run(list.size(), by_parity);

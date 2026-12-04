@@ -2672,6 +2672,7 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     construction["pressure_gas_atmosphere_recheck"] = static_cast<std::int64_t>(config.pressure_gas_atmosphere_recheck);
     construction["pressure_gas_atmosphere_cells"] = static_cast<std::int64_t>(config.pressure_gas_atmosphere_cells);
     construction["pressure_bulk_transport"] = config.pressure_bulk_transport;
+    construction["pressure_bulk_ballistic_pour"] = static_cast<std::int64_t>(config.pressure_bulk_ballistic_pour);
     out["construction_options"] = construction;
     out["scheduling_core_size"] = static_cast<std::int64_t>(config.scheduling_core_size);
     out["version"] = static_cast<std::int64_t>(cybersand::WaveFlowParameters::kVersion);

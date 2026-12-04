@@ -693,6 +693,9 @@ World::World(WorldConfig config)
          config_.activity_block_size <= 0 ||
          (config_.chunk_size + config_.activity_block_size - 1) / config_.activity_block_size > 4))
         throw std::invalid_argument("pressure bulk transport requires PressureFlow Water, no wave_flow and <= 4x4 activity blocks per chunk");
+    if (config_.pressure_bulk_ballistic_pour > 32U ||
+        (config_.pressure_bulk_ballistic_pour != 0U && !config_.pressure_bulk_transport))
+        throw std::invalid_argument("pressure bulk ballistic pour requires pressure bulk transport and 0..32 cells per band");
     for (const auto& item : config_.liquid_solver_policy.assignments()) {
         if (item.family != LiquidSolverFamily::InertialCellularV1) continue;
         inertial_materials_[item.material] = true;

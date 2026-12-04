@@ -206,7 +206,10 @@ WorldConfig make_config(const Args& a, int w, int h) {
     if (variant == "wave") cfg.wave_flow.enabled = true;  // contextual bulk-law reference
 #ifndef PF_RENAISSANCE_BASELINE
     if (variant == "bulk") { cfg.wave_flow.enabled = true; cfg.bulk_pressure_pockets = true; }
-    if (variant == "b2") cfg.pressure_bulk_transport = true;
+    if (variant == "b2") {
+        cfg.pressure_bulk_transport = true;
+        cfg.pressure_bulk_ballistic_pour = static_cast<std::uint8_t>(a.num("pour", 0));
+    }
 #endif
     if (variant != "fm" && variant != "wave") {
         auto request = LiquidSolverPolicy::default_request();
@@ -373,8 +376,8 @@ int main(int argc, char** argv) {
                   << " final_hash=" << hex(world.physical_state_hash()) << '\n';
         if (a.kv.count("dump")) {
             // Binary PPM of the final cells: Water shaded by mass, walls grey.
-            std::ofstream img(a.get("dump", ""), std::ios::binary);
-            img << "P6" << '\n' << scene.width << ' ' << scene.height << '\n' << 255 << '\n';
+            // In-flight Ballistic Water is drawn pale over the cells.
+            std::vector<unsigned char> pixels(static_cast<std::size_t>(scene.width) * static_cast<std::size_t>(scene.height) * 3U);
             const auto maximum = static_cast<int>(cfg.water_experiment_policy.maximum());
             for (int y = 0; y < scene.height; ++y)
                 for (int x = 0; x < scene.width; ++x) {
@@ -386,8 +389,19 @@ int main(int argc, char** argv) {
                         px[0] = static_cast<unsigned char>(shade / 5); px[1] = static_cast<unsigned char>(shade / 2);
                         px[2] = static_cast<unsigned char>(shade);
                     } else if (m != kEmpty) { px[0] = px[1] = px[2] = 110; }
-                    img.write(reinterpret_cast<const char*>(px), 3);
+                    std::copy(px, px + 3, pixels.begin() + (static_cast<std::ptrdiff_t>(y) * scene.width + x) * 3);
                 }
+            std::vector<BallisticParcel> parcels(world.ballistic_parcel_count());
+            (void)world.copy_ballistic_parcels(parcels);
+            for (const auto& parcel : parcels) {
+                const auto px = static_cast<int>(parcel.x / BallisticWaterConfig::kQ), py = static_cast<int>(parcel.y / BallisticWaterConfig::kQ);
+                if (px < 0 || py < 0 || px >= scene.width || py >= scene.height) continue;
+                auto* p = &pixels[(static_cast<std::size_t>(py) * static_cast<std::size_t>(scene.width) + static_cast<std::size_t>(px)) * 3U];
+                p[0] = 170; p[1] = 220; p[2] = 255;
+            }
+            std::ofstream img(a.get("dump", ""), std::ios::binary);
+            img << "P6" << '\n' << scene.width << ' ' << scene.height << '\n' << 255 << '\n';
+            img.write(reinterpret_cast<const char*>(pixels.data()), static_cast<std::streamsize>(pixels.size()));
         }
         if (a.kv.count("rowdump")) {
             // rowdump=y:x0:x1 prints material/mass/overfill/flow along one row.

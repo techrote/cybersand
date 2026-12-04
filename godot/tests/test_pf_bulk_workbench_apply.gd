@@ -70,6 +70,7 @@ func _run() -> void:
 	main.workbench_water_options.erase("pressure_gas_compartment_capacity")
 	main.workbench_water_options["workbench_wave_flow"] = false  # choosing PressureFlow leaves Wave
 	main.workbench_water_options["pressure_bulk_transport"] = true
+	main.workbench_water_options["pressure_bulk_ballistic_pour"] = 8
 	main.workbench_water_options["pressure_gas_cadence"] = 4
 	main.workbench_water_options["pressure_gas_atmosphere_recheck"] = 8
 	panel._liquids.requested_policy = policy
@@ -78,7 +79,7 @@ func _run() -> void:
 		await _until(func() -> bool:
 			var c := _construction()
 			return _installed() and bool(c.get("pressure_bulk_transport", false)) \
-				and int(c.get("pressure_gas_cadence", 0)) == 4 and int(c.get("pressure_gas_atmosphere_recheck", -1)) == 8,
+				and int(c.get("pressure_bulk_ballistic_pour", 0)) == 8 and int(c.get("pressure_gas_cadence", 0)) == 4 and int(c.get("pressure_gas_atmosphere_recheck", -1)) == 8,
 			"native World reads back PF bulk + Fast PF gas")
 		print("PF_BULK_WORKBENCH stage: construction ", JSON.stringify(_construction()))
 		main.paused = false  # as the Workbench's run toggle does
@@ -90,6 +91,7 @@ func _run() -> void:
 		print("PF_BULK_WORKBENCH stage: advanced to tick ", int(main.latest_snapshot.tick_index))
 		# Turning PF bulk off again applies the exact default.
 		main.workbench_water_options["pressure_bulk_transport"] = false
+		main.workbench_water_options["pressure_bulk_ballistic_pour"] = 0
 		main.workbench_water_options["pressure_gas_cadence"] = 1
 		main.workbench_water_options["pressure_gas_atmosphere_recheck"] = 0
 		if _require(panel.apply_liquids(), "second Apply liquids refused: " + str(panel.message)):

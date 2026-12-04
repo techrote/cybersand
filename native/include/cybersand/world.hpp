@@ -127,6 +127,12 @@ struct WorldConfig {
     // policy and no wave_flow; at most 16 activity blocks per chunk. Hash
     // domain, not serialized.
     bool pressure_bulk_transport = false;
+    // B2 ballistic pour (experimental, 0 = off, 1..32): per 16-row band and
+    // tick, up to this many falling-stream Water cells that move sideways
+    // leave as Ballistic Water (their velocity, then gravity), and Ballistic
+    // Water passes through falling streams. Needs pressure_bulk_transport;
+    // inert without ballistic_water. Hash domain, not serialized.
+    std::uint8_t pressure_bulk_ballistic_pour = 0;
 };
 
 struct WorkerPoolDiagnostics {
@@ -676,6 +682,9 @@ private:
     std::unique_ptr<PressureBulkState> pressure_bulk_;
     void reserve_pressure_bulk();
     void advance_pressure_bulk(TickStats& stats);
+    // B2: whether (x, y) was Water in a falling run at the last bulk pass
+    // (Ballistic Water passes through falling streams instead of landing).
+    [[nodiscard]] bool pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept;
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     void advance_floating_oil();
