@@ -215,6 +215,50 @@ Remaining gaps: thin streaks while blobs are still falling, a few surface
 notches in turbulent water, and a deep (512²) bell still leaks air through
 pocket fragmentation (fill 23.4 k vs PF 19.5 k). Owner re-evaluation needed.
 
+### B2 pour and waterwall follow-up (2026-12-04, `c11b4c5ee`, `a7c135251`)
+
+Owner feedback on DLL `6a29c2fb…`: water pouring off an edge fell as evenly
+spaced flat mounds ("uniform flat globbing"). Reproduced on the owner scene
+rasterized at full height (1024²). Causes: run compaction packed the falling
+stream into blobs; mid-air surface levelling flattened each blob; head
+gradients and friction kept acting on Water in the air; and the world's edge
+read as open air, so a pile there never compacted and grew upward. Fix
+(`c11b4c5ee`): a bottom-up sweep marks Water in a falling run (a touching run
+whose lowest cell has open, resident Empty below); it keeps its sideways
+velocity, never compresses or compacts, and its lowest cell never levels;
+vents never stack above both neighbouring surfaces. The pour now leaves the
+lip as one coherent stream. Tried and rejected on the way: whole-cell
+sideways drift of falling cells (a fan of droplets), no sideways motion at all
+in falling runs (a one-cell trickle; the basin barely pours), and no motion
+for only the run's lowest cell (sheared sawtooth packets).
+
+Waterwall survey (512², 600 ticks, source Water left of 31.4 k cells for the
+open-sided block, 13 k for the platform falls):
+
+| Scene | PressureFlow | B2 | Wave (no spill) |
+|---|---:|---:|---:|
+| Open-sided block | 19.1 k | 8.9 k | 29.9 k |
+| Platform falls | 8.0 k | 7.2 k | 11.7 k |
+
+PressureFlow and B2 do not keep a standing waterwall (PF sheds faces through
+WCX-FR face release); Wave without spill does. The remaining over-lip issue
+in B2 is the fall itself: one cell per tick, so a pour looks slow and arcs at
+about 45°. **Ballistic pour** (`a7c135251`, opt-in, Workbench "Bulk ballistic
+pour" = 8 per band) converts sideways-moving falling-stream cells into
+Ballistic Water carrying their velocity, and lets Ballistic Water pass
+through B2 falling streams (the WAVE-WATERWALL-001 B′ rule). The pour then
+accelerates and falls steeply like a real waterfall with low lip speed;
+drain rate is unchanged because the lip outflow, not the fall, limits it.
+Converting only lip cells flowing into open air was tried first: almost no
+cell qualifies, because the stream itself occupies the cells past the lip,
+and its parcels landed straight back in the stream until pass-through was
+added. Not yet done: launching with extra outward speed for a visible arc,
+and the existing face release that sheds curtain water backwards under a
+platform (present in exact PressureFlow too). Native 193/193; Godot PF bulk
+apply (now including the pour readback), pressure, C2048, Rapier, policy and
+microscenario tests pass on DLL
+`de2485787abcc24b75920abb308eb7f39024c37a9f2a99d5421aecaeca22f0cd`.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

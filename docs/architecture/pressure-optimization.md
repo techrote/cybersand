@@ -383,5 +383,9 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   visible/overfill ledger shift, render dirt, activity, perimeter wakes and
   head/gas invalidation. Worker-count deterministic. It omits coherence,
   Water-kernel reactions and flow mixing. Workbench switch: **PF bulk**.
+  Water in a falling run keeps its sideways velocity and never compresses or
+  compacts. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
+  ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
+  Water and lets Ballistic Water pass through falling streams.
   Owner-feedback revision and evidence: the
   [PF renaissance audit](../audits/2026-12-03-pf-renaissance-001.md#b2-owner-feedback-revision-2026-12-04-9d8306e75).
