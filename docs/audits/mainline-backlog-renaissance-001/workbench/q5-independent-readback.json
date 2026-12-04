@@ -1,0 +1,20 @@
+{
+  "schema": "mainline-backlog-original-q5-readback-v1",
+  "original_run": 47023753750,
+  "original_artifact": 15682949186,
+  "actual_outer_bytes": 99363484,
+  "outer_sha256": "d5a0aaa678add4be3a6b6c46a9391fa3db2f5171445ae7110ef61dfd84a1eec9",
+  "inner_bytes": 99362347,
+  "inner_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+  "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+  "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+  "manifest_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8",
+  "immutable_count": 2054,
+  "independent_download_and_extraction": true,
+  "original_reader_passed": true,
+  "engine_processes_started": 0,
+  "physical_owner_acceptance": false,
+  "reader_blob": "a41bde8df5f451701bb248a4ce9aa31b5979a38e",
+  "reader_same_as_q5": true,
+  "scope": "Fresh original Q5 download, safe spaced-path extraction and replay of unchanged immutable package reader; no new Windows or Godot execution."
+}

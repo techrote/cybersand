@@ -1,0 +1,54 @@
+{
+  "observed_at": "2026-12-04T18:14:00.898352+00:00",
+  "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "source_tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+  "run_id": 47014910818,
+  "attempt": 1,
+  "status": "passed",
+  "archives": [
+    {
+      "artifact_id": 15678372050,
+      "name": "linux-coverage-47014910818-1",
+      "bytes": 91291,
+      "sha256": "f96239769bf5116a3d5314fd9e11ceb35f6a34dcb4b8d1c15a726fd560aa765a",
+      "api_digest_match": true,
+      "archive_url": "https://github.com/techrote/cybersand/actions/runs/47014910818/artifacts/15678372050"
+    },
+    {
+      "artifact_id": 15677172812,
+      "name": "windows-coverage-47014910818-1",
+      "bytes": 92614,
+      "sha256": "7847c3a28ba53a4f488eb462a5b188f52cba160d006d8a82a7867f7242867163",
+      "api_digest_match": true,
+      "archive_url": "https://github.com/techrote/cybersand/actions/runs/47014910818/artifacts/15677172812"
+    },
+    {
+      "artifact_id": 15674874113,
+      "name": "godot-execution-plan-47014910818-1",
+      "bytes": 19959,
+      "sha256": "ffd9f6aca4d14093dba32369c6b68e755e505ac3ac74eaad802fc35d85cee033",
+      "api_digest_match": true,
+      "archive_url": "https://github.com/techrote/cybersand/actions/runs/47014910818/artifacts/15674874113"
+    }
+  ],
+  "platforms": {
+    "linux": {
+      "complete_case_population": 565,
+      "shards": 36,
+      "unique_plan_case_set_equal": true,
+      "custody_producers_api_matched": 38,
+      "source_inputs_verified_by_original_reducer": 45,
+      "original_raw_logs_verified": null,
+      "scope": "Current mission authenticated immutable reducer and plan bytes plus all producer API identities. Original hosted reducers executed full raw shard validation; raw shards were not all downloaded again."
+    },
+    "windows": {
+      "complete_case_population": 533,
+      "shards": 34,
+      "unique_plan_case_set_equal": true,
+      "custody_producers_api_matched": 36,
+      "source_inputs_verified_by_original_reducer": 1621,
+      "original_raw_logs_verified": 567,
+      "scope": "Current mission authenticated immutable reducer and plan bytes plus all producer API identities. Original hosted reducers executed full raw shard validation; raw shards were not all downloaded again."
+    }
+  }
+}

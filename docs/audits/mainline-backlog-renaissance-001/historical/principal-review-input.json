@@ -1,0 +1,1893 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "number": 802,
+      "head": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "classification": "ADMISSION READY",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "README-only product-identity revision preserves launch, navigation, license/attribution and accepted-versus-experimental distinctions; exact-head recorded required workflows succeeded.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 802,
+          "scope": [
+            "complete_tree_diff_README_only",
+            "all_28_relative_links_exist",
+            "source_semantic_editorial_review",
+            "90_exact_head_check_records_87_success_3_skipped"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/802",
+          "source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [],
+      "latest_meaningful_implementation_source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "latest_meaningful_executed_source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [
+        {
+          "name": "Documentation and provenance",
+          "source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/46778469143",
+          "evidence": "docs/audits/mainline-backlog-renaissance-001/historical/proof/readme-802-checks.json"
+        },
+        {
+          "name": "Native",
+          "source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/46778469054",
+          "evidence": "docs/audits/mainline-backlog-renaissance-001/historical/proof/readme-802-checks.json"
+        },
+        {
+          "name": "Full GDExtension",
+          "source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/46778469212",
+          "evidence": "docs/audits/mainline-backlog-renaissance-001/historical/proof/readme-802-checks.json"
+        }
+      ],
+      "required_gates": [
+        "Documentation and provenance",
+        "Native",
+        "Full GDExtension"
+      ],
+      "gate_scope_review": "README-only change, product/runtime inputs unchanged. Recorded exact-head required campaigns succeeded; report-only advisory and three skipped scope/stress checks remain separately recorded, not passing gates.",
+      "owner_action": "Explicit editorial/software admission approval; preserve frozen source/state until decision.",
+      "physical_evaluation_required": false
+    },
+    {
+      "number": 186,
+      "head": "5f287b9af7bbe7af13778fd41515208d55b1b717",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Four focused map guides, ten separate questions and useful exhibit-card planning record projected onto current main; source limits and watchdog commands reconciled, actual resulting-source documentation qualification executed.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 186,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "topic_and_residual_mapping",
+            "current_Deepworks_contract_review",
+            "actual_source_documentation_repository_M11_retrieval_execution"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/186",
+          "source": "5f287b9af7bbe7af13778fd41515208d55b1b717"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-186.json",
+          "sha256": "453f699d55328f2166e283f3d7c420045e3a658ba7757f07a313f92a45bf899b"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/candidate-qualification.json",
+          "source_relation": "Local canonical and published source share complete tree88532e0a0f41da77c4a0e57204b56d617e167ecb; published Docs separately authenticated."
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Accept exact published #914 after Documentation and owner editorial/software approval; then consider #186/#187 together for archival closure.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+      "latest_meaningful_executed_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 914,
+      "retirement": {
+        "successor": "#914",
+        "successor_head": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Four focused map guides, ten separate questions and useful exhibit-card planning record projected onto current main; source limits and watchdog commands reconciled, actual resulting-source documentation qualification executed.",
+        "unique_residual_disposition": "Current navigation retained with additive routes; old broad AGENTS/status/corpus rewrites deliberately not reapplied. Original captures and failed mechanisms remain historical.",
+        "original_failure_evidence": "Retain original Deepworks helper false-pass, Stone outlet repair and platform-limited captures; guidance is not map/runtime qualification.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Accept exact published #914 after Documentation and owner editorial/software approval; then consider #186/#187 together for archival closure.",
+        "closure_rationale": "Useful scope of #186 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 187,
+      "head": "fa05be4e8c0e492a500862c7ab91863ada3c90e4",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Four focused map guides, ten separate questions and useful exhibit-card planning record projected onto current main; source limits and watchdog commands reconciled, actual resulting-source documentation qualification executed.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 187,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "topic_and_residual_mapping",
+            "current_Deepworks_contract_review",
+            "actual_source_documentation_repository_M11_retrieval_execution"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/187",
+          "source": "fa05be4e8c0e492a500862c7ab91863ada3c90e4"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-187.json",
+          "sha256": "d8f9941bb5cc9e4008686e74df7152dc377fd0bfd91056a816377e1aaf0722bf"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/candidate-qualification.json",
+          "source_relation": "Local canonical and published source share complete tree88532e0a0f41da77c4a0e57204b56d617e167ecb; published Docs separately authenticated."
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Accept exact published #914 after Documentation and owner editorial/software approval; then consider #186/#187 together for archival closure.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+      "latest_meaningful_executed_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 914,
+      "retirement": {
+        "successor": "#914",
+        "successor_head": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Four focused map guides, ten separate questions and useful exhibit-card planning record projected onto current main; source limits and watchdog commands reconciled, actual resulting-source documentation qualification executed.",
+        "unique_residual_disposition": "Current navigation retained with additive routes; old broad AGENTS/status/corpus rewrites deliberately not reapplied. Original captures and failed mechanisms remain historical.",
+        "original_failure_evidence": "Retain original Deepworks helper false-pass, Stone outlet repair and platform-limited captures; guidance is not map/runtime qualification.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Accept exact published #914 after Documentation and owner editorial/software approval; then consider #186/#187 together for archival closure.",
+        "closure_rationale": "Useful scope of #187 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 327,
+      "head": "c2ada0a8ce80871e2ce5c28bd9f039e1d1fd235a",
+      "classification": "INTEGRATION DONOR",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Startup placement utility and original pure fixture absent from main/#880; five-file current-main projection exists.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 327,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "byte_exact_original_utility_and_fixture",
+            "first_launch_hook_review",
+            "actual_14_geometry_expectations",
+            "actual_43_assertion_launcher_and_direct_return"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/327",
+          "source": "c2ada0a8ce80871e2ce5c28bd9f039e1d1fd235a"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-327.json",
+          "sha256": "4cf52916a60a1368fca71be342bed1d35f16c3491c9ca71f3696ec3ee59d1a59"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/candidate-qualification.json",
+          "record_original_pr": 327,
+          "scope": "Focused actual resulting-source Linux execution; graphical/physical gates remain."
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Projection e69d6f05decad559e3b9d51e02af1e0faeaa380f lacks new portable evaluator. Resulting-source Windows graphical, extraction and physical monitor/mixed-DPI/shrink acceptance remain. Preserve #880 independent admission."
+      ],
+      "latest_meaningful_implementation_source": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
+      "latest_meaningful_executed_source": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    },
+    {
+      "number": 328,
+      "head": "6e30e42e496d80c5f71c595888c1e1237e7c07f6",
+      "classification": "INTEGRATION DONOR",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Exact original four-line input test repair projected alone onto main; press/release/assertion now share a frame and original assertions remain.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 328,
+          "scope": [
+            "complete_single_file_patch",
+            "actual_headless_90_assertions_5_sessions_1_refusal",
+            "exact_native_Rapier_readback"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/328",
+          "source": "6e30e42e496d80c5f71c595888c1e1237e7c07f6"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/candidate-qualification.json",
+          "record_original_pr": 328,
+          "scope": "Focused actual resulting-source Linux execution; graphical/physical gates remain."
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Projection71fe29f94096f73640de4b1e71effb9a0be6535f requires actual resulting-source graphical95-assertion population. Test-only change requires software approval, no physical-owner tour."
+      ],
+      "latest_meaningful_implementation_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+      "latest_meaningful_executed_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    },
+    {
+      "number": 454,
+      "head": "c4aab63eed538a25687c66d368b0801d2d2e04d0",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "All77 original changed leaves retain identical mode/type/blob in main. Full world-design atlas subtree7f599357050472d0af7a31494c7b530bbc798073 is consumed by accepted#685.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 454,
+          "scope": [
+            "complete_77_of_77_exact_write_set",
+            "exact_atlas_subtree",
+            "accepted_successor_and_current_scope"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/454",
+          "source": "c4aab63eed538a25687c66d368b0801d2d2e04d0"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-454.json",
+          "sha256": "9469852f8ef6db385dec0c3f03004749b763a22b60997978a34ae11057fe04f1"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "c4aab63eed538a25687c66d368b0801d2d2e04d0",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "exact-retained-source",
+        "relevant_scope": "All77 original changed leaves retain identical mode/type/blob in main. Full world-design atlas subtree7f599357050472d0af7a31494c7b530bbc798073 is consumed by accepted#685.",
+        "unique_residual_disposition": "No residual in reviewed atlas source. Authored source/art guidance does not acquire native gameplay qualification.",
+        "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #454 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 624,
+      "head": "e27ff75758ef51c7b7c8b4d8a7093343cc2ecede",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 148, 'different': 8}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 624,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/624",
+          "source": "e27ff75758ef51c7b7c8b4d8a7093343cc2ecede"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-624.json",
+          "sha256": "1c1d98d19d46ac67d0351e479eab687512730947435f4e92ac4176e18aa75021"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "e27ff75758ef51c7b7c8b4d8a7093343cc2ecede",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 148, 'different': 8}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #624 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 664,
+      "head": "f99583cde1db2abd8384cc89eb7bda3151bbe726",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 172, 'different': 14}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 664,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/664",
+          "source": "f99583cde1db2abd8384cc89eb7bda3151bbe726"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-664.json",
+          "sha256": "2545773dc3eccca1f198cdb453f3a749ee883aee35099c654ef738089964cc18"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "f99583cde1db2abd8384cc89eb7bda3151bbe726",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 172, 'different': 14}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #664 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 666,
+      "head": "ef42af3d2f4210b1b53cfdc0e7d7bf77ff863304",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 226}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 666,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/666",
+          "source": "ef42af3d2f4210b1b53cfdc0e7d7bf77ff863304"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-666.json",
+          "sha256": "2fac7061180edd38925ebf0f3187fcba28188e124e63ed2c1f908613a8f44d12"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "ef42af3d2f4210b1b53cfdc0e7d7bf77ff863304",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 226}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #666 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 667,
+      "head": "965729b5b2773587d0c40e836b8f2848b1026e8b",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 18, 'exact_retained': 198}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 667,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/667",
+          "source": "965729b5b2773587d0c40e836b8f2848b1026e8b"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-667.json",
+          "sha256": "4b9b03a401aba6091987c180027a2b016c52433f87ccfdf132d6f99066b752b1"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "965729b5b2773587d0c40e836b8f2848b1026e8b",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 18, 'exact_retained': 198}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #667 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 668,
+      "head": "b01c300ac64993693e8b66f1b523e3f9dfa3baf1",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 19, 'exact_retained': 197}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 668,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/668",
+          "source": "b01c300ac64993693e8b66f1b523e3f9dfa3baf1"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-668.json",
+          "sha256": "a58fe76bdddb90f5fb6e397d68e00d214aa7d7e461e61d5d5b75d5331da54e6b"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "b01c300ac64993693e8b66f1b523e3f9dfa3baf1",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 19, 'exact_retained': 197}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #668 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 669,
+      "head": "ca8aba9c638d1c63d79bd3335a55f9ca55d81d49",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 235}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 669,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/669",
+          "source": "ca8aba9c638d1c63d79bd3335a55f9ca55d81d49"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-669.json",
+          "sha256": "32a504b1fc25c09470228f8eb813466ab04d010d333ba717ec98c6ff8ef45fe4"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "ca8aba9c638d1c63d79bd3335a55f9ca55d81d49",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 235}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #669 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 670,
+      "head": "01425a9a1aab6e01b88266a58b8b738ded38a28e",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 234}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 670,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/670",
+          "source": "01425a9a1aab6e01b88266a58b8b738ded38a28e"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-670.json",
+          "sha256": "8814438b96e7eac6c292d37f769aa44d8e3fa89092c521419c6e1e4f776dff15"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "01425a9a1aab6e01b88266a58b8b738ded38a28e",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'different': 17, 'exact_retained': 234}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #670 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 671,
+      "head": "eb786d97a769f4fed9f5d52bb0b50dd60f0ee16f",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 681, 'different': 32}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 671,
+          "scope": [
+            "complete_tree_and_changed_blobs",
+            "exact_advanced_implementation_retention",
+            "CLASSIC_class_body_inventory_and_repair_review",
+            "shared_catalogue_and_contract_review",
+            "accepted_691_source_and_execution_record"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/671",
+          "source": "eb786d97a769f4fed9f5d52bb0b50dd60f0ee16f"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-671.json",
+          "sha256": "d26706fb9ad423398fc44a669be1898c699cdc431d81e500fa49e4577452a80c"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "eb786d97a769f4fed9f5d52bb0b50dd60f0ee16f",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 691,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#691 retains80-form Gentek catalogue and useful donor source. Complete comparison:{'exact_retained': 681, 'different': 32}; no donor path missing. Shared registration matches#671. All72 CLASSIC classes remain;66 exact bodies and six accepted structural repairs relative to latest#624.",
+        "unique_residual_disposition": "No uncovered product residual after named selections. #671 has older RibVault; main retains latest#624 RibVault plus six documented repairs. Qualification exporters now bind corrected parent instead of stale615828. Preserve original galleries, source and failures.",
+        "original_failure_evidence": "Retain original CLASSIC support defects, stale-parent comparisons, compile/qualification failures and source-bound showcase captures. Earlier green runs do not qualify changed CLASSIC bodies.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #671 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 686,
+      "head": "cd0de74b83a66b5408668f81c82d854db45479ce",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "All20 original changed paths present:19 exact; sole changed mosaic.cpp adds one separate41-line receiver probe without changing any original line. Reconstructed resilience implementation, controls and evidence remain through accepted#729.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 686,
+          "scope": [
+            "complete_20_path_comparison",
+            "19_exact_blobs",
+            "remaining_file_diff_additive_function_only",
+            "accepted_main_entrypoint_729"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/686",
+          "source": "cd0de74b83a66b5408668f81c82d854db45479ce"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-686.json",
+          "sha256": "c7cd085252b649c842624e20f153b83b886e91973f48229160023731f4c51197"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "cd0de74b83a66b5408668f81c82d854db45479ce",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "All20 original changed paths present:19 exact; sole changed mosaic.cpp adds one separate41-line receiver probe without changing any original line. Reconstructed resilience implementation, controls and evidence remain through accepted#729.",
+        "unique_residual_disposition": "No missing reconstructed source. Preserve research controls and nonselection boundaries; no new production solver/default selection.",
+        "original_failure_evidence": "Original unpublished SWARM003 ffb9e85cc3baabda367adb0424f78e01eebb910d was unrecoverable; retain its old evidence separately. Do not conflate new reconstruction with lost original source.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #686 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 700,
+      "head": "580ff82f285b7aeda8fb4a2a0d034425f0d0401d",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Sole original change registers operations/swarm005-workbench-playtest.md in active corpus. Current corpus retains route and guide; accepted#729 includes head.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 700,
+          "scope": [
+            "original_single_path_intent",
+            "current_corpus_membership_and_document_presence",
+            "accepted_main_entrypoint_729"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/700",
+          "source": "580ff82f285b7aeda8fb4a2a0d034425f0d0401d"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-700.json",
+          "sha256": "288c1fdf58df83c648fd06ce4f2fecf4e7a39a79434ab7ea0ecd88251ab73004"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "580ff82f285b7aeda8fb4a2a0d034425f0d0401d",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Sole original change registers operations/swarm005-workbench-playtest.md in active corpus. Current corpus retains route and guide; accepted#729 includes head.",
+        "unique_residual_disposition": "No residual registration work. Docs-only fix does not waive separate runtime publication.",
+        "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #700 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 709,
+      "head": "9daceee82b5f06b1c32867a1f274f4bebf9f91ff",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "All three original comparator/tool/test leaves are exact in accepted main through#729; read-only source-bound scope excludes private owner setup from repository.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 709,
+          "scope": [
+            "complete_3_of_3_exact_write_set",
+            "comparison_and_private_input_scope",
+            "accepted_main_entrypoint_729"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/709",
+          "source": "9daceee82b5f06b1c32867a1f274f4bebf9f91ff"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-709.json",
+          "sha256": "d091b5ee43dc9907f44887412f182bf60a038aa759f1acd8024807657453ac3d"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "9daceee82b5f06b1c32867a1f274f4bebf9f91ff",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "exact-retained-source",
+        "relevant_scope": "All three original comparator/tool/test leaves are exact in accepted main through#729; read-only source-bound scope excludes private owner setup from repository.",
+        "unique_residual_disposition": "No source residual. Original matched demonstration is not an independent scientific holdout.",
+        "original_failure_evidence": "Retain original failed and incomplete campaigns at this frozen head and linked audits; this review does not convert them to passing results.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #709 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 710,
+      "head": "8fad90c78c7c0edb111a27fb21b69f94eadb629a",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Round mapping function exact; current panel retains index0→native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 710,
+          "scope": [
+            "complete_original_write_set",
+            "exact_index_mapping_function",
+            "remaining_panel_diff_review",
+            "renamed_fixture_and_inspector_semantics",
+            "actual_runner_entrypoints",
+            "accepted_main_entrypoint_729"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/710",
+          "source": "8fad90c78c7c0edb111a27fb21b69f94eadb629a"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-710.json",
+          "sha256": "63a7fd29c0320d44e51800fb260a7878a140a74cd1355da11207b411a138ba35"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "8fad90c78c7c0edb111a27fb21b69f94eadb629a",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Round mapping function exact; current panel retains index0→native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
+        "unique_residual_disposition": "No missing fix/test obligation: helper checks final/restored selection, every proposal index, layer enablement, actual pixels/native cell picks. Letterbox/mouse-button refusals are later accepted corrections.",
+        "original_failure_evidence": "Preserve original grey-layer owner finding and old#707 sealed evaluator lacking this fix; do not relabel old package.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #710 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 734,
+      "head": "ececa31e4337571ab672a4818c28f9d7d0e4d3ec",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted#745 preserves native HOT residency, bounded asynchronous durability and predictive preparation. Seven original cache/clock/connectivity/recovery/store/worker/writeback scripts are exact; native ownership and test contracts remain represented.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 734,
+          "scope": [
+            "complete_87_path_comparison_no_missing_paths",
+            "seven_exact_core_GDScript_owners",
+            "retained_native_lifetime_test_scope",
+            "current_durability_and_predictive_contract",
+            "accepted_main_entrypoint_745"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/734",
+          "source": "ececa31e4337571ab672a4818c28f9d7d0e4d3ec"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-734.json",
+          "sha256": "e106dbfd9aa6b2c1807392fcae8d4c223d4c84c2d9a114294a2929de50be9af8"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "ececa31e4337571ab672a4818c28f9d7d0e4d3ec",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 745,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted#745 preserves native HOT residency, bounded asynchronous durability and predictive preparation. Seven original cache/clock/connectivity/recovery/store/worker/writeback scripts are exact; native ownership and test contracts remain represented.",
+        "unique_residual_disposition": "No independent pending capability in original scope. Later Workbench integration adds ownership/refusal fences. Broader#194/GEN006 actor/streaming ambitions remain unfinished and separate.",
+        "original_failure_evidence": "Retain candidate4/5 path-spelling failures, candidate6 final identity refusal after101 passing Windows rows, skipped publication and retirement-unproven process evidence.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #734 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 755,
+      "head": "3bd0bc572e070103588e3dae49a8abc78cce4b40",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Original three-path stack-footprint repair represented: ballistic reset and sizeof(World)<64KiB guard exact; heap-owned zero-initialized bounded vectors unchanged in world.hpp, with unrelated later declarations added. Accepted#762 includes head.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 755,
+          "scope": [
+            "complete_3_path_comparison",
+            "two_exact_source_test_blobs",
+            "full_header_diff_no_impulse_lane_change",
+            "accepted_main_entrypoint_762"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/755",
+          "source": "3bd0bc572e070103588e3dae49a8abc78cce4b40"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-755.json",
+          "sha256": "c3748c093fb12a7f5b2d7f432174120a8a30586117deb5a4967bfb741a0bcbab"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "3bd0bc572e070103588e3dae49a8abc78cce4b40",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 762,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Original three-path stack-footprint repair represented: ballistic reset and sizeof(World)<64KiB guard exact; heap-owned zero-initialized bounded vectors unchanged in world.hpp, with unrelated later declarations added. Accepted#762 includes head.",
+        "unique_residual_disposition": "No source residual. Heap ownership and integer/bounds semantics remain; archival adds no liquid physics.",
+        "original_failure_evidence": "Retain Windows STATUS_STACK_OVERFLOW run45066539567 and attribution limits; no fresh causal Windows A/B is claimed.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #755 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 760,
+      "head": "d5b2def695e64d8ab0c79fcc986a9d5ae250c75d",
+      "classification": "ALREADY REPRESENTED IN MAIN",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Six original changed functions exact, including gesture blocking, pilot status and close/focus. Main retains gesture-neutralization branch; later additions are EngineLab routing and submitted-pointer aiming. Native displacement predicate remains.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 760,
+          "scope": [
+            "complete_6_path_comparison",
+            "six_exact_changed_functions",
+            "remaining_120_line_function_diff_review",
+            "actual_Rapier_displacement_assertion_retained",
+            "accepted_main_entrypoint_762"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/760",
+          "source": "d5b2def695e64d8ab0c79fcc986a9d5ae250c75d"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-760.json",
+          "sha256": "a358f0abfad2b4c663027fb53400c505f96993bfec1e6675a138c8be067e1cb1"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "Historical artifact retention/accessibility check remains."
+      ],
+      "latest_meaningful_implementation_source": "d5b2def695e64d8ab0c79fcc986a9d5ae250c75d",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 762,
+      "retirement": {
+        "successor": "main",
+        "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Six original changed functions exact, including gesture blocking, pilot status and close/focus. Main retains gesture-neutralization branch; later additions are EngineLab routing and submitted-pointer aiming. Native displacement predicate remains.",
+        "unique_residual_disposition": "No corrective behavior missing. Test runs before autonomous terrain collision and observes48 actual ticks with same positive displacement requirement; acceptance predicate not weakened.",
+        "original_failure_evidence": "Retain ineffective-pilot owner finding, idle Grab/Place suppression, active-grab cancellation and later terrain-collision diagnosis.",
+        "artifact_retention": [
+          "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
+          "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
+          "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
+          "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        ],
+        "acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
+        "closure_rationale": "Useful scope of #760 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
+        "branch_retention": "Keep original branch and exact head available. No deletion.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 662,
+      "head": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 662,
+          "scope": [
+            "complete_original_tree_delta",
+            "actual_first_parent_main_entrypoint",
+            "canonical_729_reconciliation_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/662",
+          "source": "5bf7b4b90616130577744e39c9fbc9c0376c52b2"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-662.json",
+          "sha256": "72ec9a56bda5e49be4c210ef74505fec0104c5f94d31131008c8bab6acd0159a"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement."
+      ],
+      "latest_meaningful_implementation_source": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729
+    },
+    {
+      "number": 692,
+      "head": "2c4b8061ef5315de6a31df933e9f84c31865284e",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 692,
+          "scope": [
+            "complete_original_tree_delta",
+            "actual_first_parent_main_entrypoint",
+            "canonical_729_reconciliation_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/692",
+          "source": "2c4b8061ef5315de6a31df933e9f84c31865284e"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-692.json",
+          "sha256": "f07c447373f1b2e59cec4a7161b4ebd571528b04f2df4fa53a81b08d6d5c9b86"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement."
+      ],
+      "latest_meaningful_implementation_source": "2c4b8061ef5315de6a31df933e9f84c31865284e",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729
+    },
+    {
+      "number": 693,
+      "head": "16a11ef2d25f03d58b229f4bba3f88009ebe1154",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 693,
+          "scope": [
+            "complete_original_tree_delta",
+            "actual_first_parent_main_entrypoint",
+            "canonical_729_reconciliation_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/693",
+          "source": "16a11ef2d25f03d58b229f4bba3f88009ebe1154"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-693.json",
+          "sha256": "154e4b4b890494a5ffe0fe00d4f339c75845f395697bca3af7cfb358c290ec9f"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement."
+      ],
+      "latest_meaningful_implementation_source": "16a11ef2d25f03d58b229f4bba3f88009ebe1154",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729
+    },
+    {
+      "number": 696,
+      "head": "c178feeb39899fd155b7deb9d5bde3f50ee28548",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 696,
+          "scope": [
+            "complete_original_tree_delta",
+            "actual_first_parent_main_entrypoint",
+            "canonical_729_reconciliation_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/696",
+          "source": "c178feeb39899fd155b7deb9d5bde3f50ee28548"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-696.json",
+          "sha256": "a8bd18d5e0bc2703583ba617db387626ca6c9243956d23131ab499788583bb45"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement."
+      ],
+      "latest_meaningful_implementation_source": "c178feeb39899fd155b7deb9d5bde3f50ee28548",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729
+    },
+    {
+      "number": 697,
+      "head": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 697,
+          "scope": [
+            "complete_original_tree_delta",
+            "actual_first_parent_main_entrypoint",
+            "canonical_729_reconciliation_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/697",
+          "source": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-697.json",
+          "sha256": "bcba57dc62aaf4928d4263fc0bf737dbb817679b6b7b837815fc468a8f991f84"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement."
+      ],
+      "latest_meaningful_implementation_source": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729
+    },
+    {
+      "number": 705,
+      "head": "a757ed4f0aa1c4ebfb1b235c657fbd3741c1c94d",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 705,
+          "scope": [
+            "complete_original_tree_delta",
+            "actual_first_parent_main_entrypoint",
+            "canonical_729_reconciliation_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/705",
+          "source": "a757ed4f0aa1c4ebfb1b235c657fbd3741c1c94d"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-705.json",
+          "sha256": "2559e7353bb1a441e2e21d120f3c89d1c788c1e208376fdbe2fbbec00585cd55"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement."
+      ],
+      "latest_meaningful_implementation_source": "a757ed4f0aa1c4ebfb1b235c657fbd3741c1c94d",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729
+    },
+    {
+      "number": 707,
+      "head": "4e8ff0b01043d9e1bed336559b17e37283094add",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Head genuinely in main through#729; full original delta compared, but broad coordinator/protocol/apparatus changes require deeper review for whole-scope closure.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 707,
+          "scope": [
+            "complete_original_tree_delta",
+            "actual_first_parent_main_entrypoint",
+            "canonical_729_reconciliation_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/707",
+          "source": "4e8ff0b01043d9e1bed336559b17e37283094add"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/ancestor-scope-707.json",
+          "sha256": "02fcf6eaedcbaf6d90043c3ef65f76ff3b3279854fcb1af74995bf5084fbf4fa"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Do not infer semantic inclusion from ancestry. Old graphical paths have scoped replacements; original native scientific/control obligations not exhaustively compared or reexecuted here. Retain donor, do not count verified retirement."
+      ],
+      "latest_meaningful_implementation_source": "4e8ff0b01043d9e1bed336559b17e37283094add",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 729
+    },
+    {
+      "number": 457,
+      "head": "cff6c7f947147a250e5a5c3bb9d46b0df39b376c",
+      "classification": "PARTIALLY INCORPORATED",
+      "confidence": "medium",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted Art#685 retains atlas adapter and develops renderer/capture path; full comparison finds historical helpers/controls without exact equivalence.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 457,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "exact_shared_adapter_and_test",
+            "current_Art_pipeline_contract_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/457",
+          "source": "cff6c7f947147a250e5a5c3bb9d46b0df39b376c"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-457.json",
+          "sha256": "863722b6976b532d83d8f843ff36baebaef5f45cd4633790a880573f434a32b7"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Retain unique capture/oracle/process-control evidence; do not resurrect stale implementations or claim whole-scope supersession."
+      ],
+      "latest_meaningful_implementation_source": "cff6c7f947147a250e5a5c3bb9d46b0df39b376c",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 487,
+      "head": "a3f469eb4d91bf3c0c41134f684d439e5e7fff2c",
+      "classification": "PARTIALLY INCORPORATED",
+      "confidence": "medium",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted Art#685 retains atlas adapter and develops renderer/capture path; full comparison finds historical helpers/controls without exact equivalence.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 487,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "exact_shared_adapter_and_test",
+            "current_Art_pipeline_contract_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/487",
+          "source": "a3f469eb4d91bf3c0c41134f684d439e5e7fff2c"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-487.json",
+          "sha256": "a702a6d5327a418184c31897c5a50a8556a969fc61c23f59e57baf97693529af"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Retain unique capture/oracle/process-control evidence; do not resurrect stale implementations or claim whole-scope supersession."
+      ],
+      "latest_meaningful_implementation_source": "a3f469eb4d91bf3c0c41134f684d439e5e7fff2c",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 506,
+      "head": "7b960b5eac5b7a4ed159ade97b1093a1b623ac19",
+      "classification": "PARTIALLY INCORPORATED",
+      "confidence": "medium",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted Art#685 retains atlas adapter and develops renderer/capture path; full comparison finds historical helpers/controls without exact equivalence.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 506,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "exact_shared_adapter_and_test",
+            "current_Art_pipeline_contract_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/506",
+          "source": "7b960b5eac5b7a4ed159ade97b1093a1b623ac19"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-506.json",
+          "sha256": "039f460fe4873eb3ee2f5959ab1fd29b33a83e285b7e350b1f79c229fc5b7d77"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Retain unique capture/oracle/process-control evidence; do not resurrect stale implementations or claim whole-scope supersession."
+      ],
+      "latest_meaningful_implementation_source": "7b960b5eac5b7a4ed159ade97b1093a1b623ac19",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 462,
+      "head": "282ed9dd13a9d17607650ca17d9ddb494ae62863",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 462,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "current_Art_nonselection_boundary"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/462",
+          "source": "282ed9dd13a9d17607650ca17d9ddb494ae62863"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-462.json",
+          "sha256": "6e33adc5230202cde7f8b7b22abb2b9de45178492e8b9758093840a696484ed3"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review."
+      ],
+      "latest_meaningful_implementation_source": "282ed9dd13a9d17607650ca17d9ddb494ae62863",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 467,
+      "head": "e9dc1da27ca18e8efa964209fcd2de4d9546a255",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 467,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "current_Art_nonselection_boundary"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/467",
+          "source": "e9dc1da27ca18e8efa964209fcd2de4d9546a255"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-467.json",
+          "sha256": "6ad084a98d68c1fca87bb5d25746283307f8ea033922e1184662c87b5263518f"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review."
+      ],
+      "latest_meaningful_implementation_source": "e9dc1da27ca18e8efa964209fcd2de4d9546a255",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 469,
+      "head": "14d879ee9a300c659c0b8211a86921018c0e80c1",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 469,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "current_Art_nonselection_boundary"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/469",
+          "source": "14d879ee9a300c659c0b8211a86921018c0e80c1"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-469.json",
+          "sha256": "c3d35756506075edd1bccf7ac4f7f67d8decf5dd25a579e856b66c0c98654aa9"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review."
+      ],
+      "latest_meaningful_implementation_source": "14d879ee9a300c659c0b8211a86921018c0e80c1",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 478,
+      "head": "8116c6245757c3dceb3b38af01da2e29c9c82448",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 478,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "current_Art_nonselection_boundary"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/478",
+          "source": "8116c6245757c3dceb3b38af01da2e29c9c82448"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-478.json",
+          "sha256": "f9952eab63edaae3c26839751b15b7840f7762bad20a1ed2b1843dc0bf2fced0"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review."
+      ],
+      "latest_meaningful_implementation_source": "8116c6245757c3dceb3b38af01da2e29c9c82448",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 479,
+      "head": "cae8333a49232aee84e06bf92893bf09c11f1e7d",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Old Art capture/process/publication controls remain valuable; accepted pipeline chooses exclusive no-clobber custody rather than recovering another retained job.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 479,
+          "scope": [
+            "complete_donor_tree_comparison",
+            "current_Art_nonselection_boundary"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/479",
+          "source": "cae8333a49232aee84e06bf92893bf09c11f1e7d"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-479.json",
+          "sha256": "35b344007860a39a33a7e72e28fded8d7e34cd92f41143aeeb2f36e806189f08"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Original failure/recovery evidence is unique. No import or closure; owner may later archive research after immutable retention review."
+      ],
+      "latest_meaningful_implementation_source": "cae8333a49232aee84e06bf92893bf09c11f1e7d",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": [],
+      "principal_successor": 685
+    },
+    {
+      "number": 534,
+      "head": "62422e83a40ab571c3b920accf2d0579d79a6c12",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Later explicit November14 owner record restates broad paint/play direction without adopting every older quota/sequence.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 534,
+          "scope": [
+            "complete_6_document_tree_comparison",
+            "current_owner_intent_record_review"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/534",
+          "source": "62422e83a40ab571c3b920accf2d0579d79a6c12"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-534.json",
+          "sha256": "d92cbda41601f4f1ccb5068e12ffd7be2853cde050481fd70a581657093ede54"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Retain dated intent evidence; do not reimport quotas, treat old status as current authority or infer editorial approval."
+      ],
+      "latest_meaningful_implementation_source": "62422e83a40ab571c3b920accf2d0579d79a6c12",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    },
+    {
+      "number": 602,
+      "head": "4ae1f82a7ec5c156e3d931af14c543cd53deda6d",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "EngineLab/passive-metrics evolution overlaps current source and later session qualification; complete comparison cannot alone prove original clock/scientific scopes.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 602,
+          "scope": [
+            "complete_original_tree_and_blob_comparison"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/602",
+          "source": "4ae1f82a7ec5c156e3d931af14c543cd53deda6d"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-602.json",
+          "sha256": "e8afc591b6f4a0110bd58b387d006caddd3deee664892480e0ed53b92ace8e69"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Defer semantic clock/control reconciliation to session successor. Retain passive metrics, four-Water worker campaigns, failures and evidence; no duplicate old import."
+      ],
+      "latest_meaningful_implementation_source": "4ae1f82a7ec5c156e3d931af14c543cd53deda6d",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    },
+    {
+      "number": 604,
+      "head": "2e6d507148e2732affa64d09834091477c90ddf8",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "EngineLab/passive-metrics evolution overlaps current source and later session qualification; complete comparison cannot alone prove original clock/scientific scopes.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 604,
+          "scope": [
+            "complete_original_tree_and_blob_comparison"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/604",
+          "source": "2e6d507148e2732affa64d09834091477c90ddf8"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-604.json",
+          "sha256": "4f364aab4bd0f4157e7444e2a1c591093d2e3bd17317128b3953c92695634511"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Defer semantic clock/control reconciliation to session successor. Retain passive metrics, four-Water worker campaigns, failures and evidence; no duplicate old import."
+      ],
+      "latest_meaningful_implementation_source": "2e6d507148e2732affa64d09834091477c90ddf8",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    },
+    {
+      "number": 606,
+      "head": "2632422aa67ee9acdc347089cd54c36e518c713a",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "EngineLab/passive-metrics evolution overlaps current source and later session qualification; complete comparison cannot alone prove original clock/scientific scopes.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 606,
+          "scope": [
+            "complete_original_tree_and_blob_comparison"
+          ]
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/606",
+          "source": "2632422aa67ee9acdc347089cd54c36e518c713a"
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/source-comparison-606.json",
+          "sha256": "d3b4411b292af0fbd877bc7b7acfaed3a9573b8d80d4d6ca1f861622105b6ff9"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Defer semantic clock/control reconciliation to session successor. Retain passive metrics, four-Water worker campaigns, failures and evidence; no duplicate old import."
+      ],
+      "latest_meaningful_implementation_source": "2632422aa67ee9acdc347089cd54c36e518c713a",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    },
+    {
+      "number": 774,
+      "head": "20170bd6259498c3d2774ab274567febb043fc1d",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "low",
+      "review_scope": "source-inspected",
+      "classification_reason": "Large documentation/retrieval programmes remain separate. Complete name inventory confirms four selected map guides absent; other hundreds of changes not semantically adjudicated.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 774,
+          "scope": []
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/774",
+          "source": "20170bd6259498c3d2774ab274567febb043fc1d"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Retain programme ownership; no blanket supersession."
+      ],
+      "latest_meaningful_implementation_source": "20170bd6259498c3d2774ab274567febb043fc1d",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    },
+    {
+      "number": 783,
+      "head": "e38e8f3025dd9d37007450af9928af68f092345b",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "low",
+      "review_scope": "source-inspected",
+      "classification_reason": "Large documentation/retrieval programmes remain separate. Complete name inventory confirms four selected map guides absent; other hundreds of changes not semantically adjudicated.",
+      "evidence": [
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
+          "record_pr": 783,
+          "scope": []
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/783",
+          "source": "e38e8f3025dd9d37007450af9928af68f092345b"
+        }
+      ],
+      "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
+      "known_blockers": [
+        "Retain programme ownership; no blanket supersession."
+      ],
+      "latest_meaningful_implementation_source": "e38e8f3025dd9d37007450af9928af68f092345b",
+      "latest_meaningful_executed_source": null,
+      "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
+      "qualification": []
+    }
+  ]
+}

@@ -1,0 +1,2705 @@
+{
+  "observed_at": "2026-12-04",
+  "scope": "Current complete provider artifact metadata; old original raw ZIP readbacks remain separately source-bound historical evidence.",
+  "runs": [
+    {
+      "run_id": 44903909709,
+      "total_count": 1,
+      "artifacts": [
+        {
+          "id": 14707132041,
+          "name": "ci-opt-002-fast-44903909709-1",
+          "bytes": 5144,
+          "digest": "sha256:da80d52477dff1a2b85e638c904eba8f1fdab3da894b1b3e33ce3b279f0aef7a",
+          "expired": false,
+          "expires_at": "2026-12-21T12:26:45Z",
+          "head": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44903909709/artifacts/14707132041"
+        }
+      ]
+    },
+    {
+      "run_id": 44948729271,
+      "total_count": 10,
+      "artifacts": [
+        {
+          "id": 14726151317,
+          "name": "execution-performance-native-44948729271-1",
+          "bytes": 267734,
+          "digest": "sha256:61cbb84da7a2bc360d988cc09286032285641b94d54f511cae29aae64a83d9d4",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14726151317"
+        },
+        {
+          "id": 14725892167,
+          "name": "native-qualification-44948729271-1",
+          "bytes": 11914,
+          "digest": "sha256:1ff621753245e8d0b348ec3e99f24ba12b271de88489904c4143b5810537a38c",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14725892167"
+        },
+        {
+          "id": 14725619047,
+          "name": "native-shard-worldgen-sanitize-44948729271-1",
+          "bytes": 26321,
+          "digest": "sha256:65ca2fb8a8525cc4c3a5146fc6ff6c06e7e6cd93cff28dd9059d2776bbd527dc",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14725619047"
+        },
+        {
+          "id": 14725566094,
+          "name": "native-shard-asan-ubsan-44948729271-1",
+          "bytes": 31342,
+          "digest": "sha256:67b368af7c85a9d03f60a5aada794ffff881e791319a45db4136fdd0e16a7573",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14725566094"
+        },
+        {
+          "id": 14725526513,
+          "name": "native-shard-soliding-asan-44948729271-1",
+          "bytes": 21191,
+          "digest": "sha256:2f9464a9bb2238297a27e1fd9844330966e1f7c45889fa27e12e45b26341a1c8",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14725526513"
+        },
+        {
+          "id": 14724877140,
+          "name": "native-shard-tsan-44948729271-1",
+          "bytes": 29780,
+          "digest": "sha256:274ef2e5afa046ef84fc46df418c2602995ef35b6d6e860313755e471c879567",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14724877140"
+        },
+        {
+          "id": 14724867315,
+          "name": "native-shard-native-normal-44948729271-1",
+          "bytes": 45050,
+          "digest": "sha256:6c768a5a97c7f6bd8ac7e5b4b458ee7e851c3560abff2e33e221b8d1c7d7647b",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14724867315"
+        },
+        {
+          "id": 14724548711,
+          "name": "native-shard-soliding-normal-44948729271-1",
+          "bytes": 83382,
+          "digest": "sha256:f89283d5398b7ae21808cc77861e73db6c8c8d165432b40b3fdbb355c4d33e4d",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14724548711"
+        },
+        {
+          "id": 14724538389,
+          "name": "native-shard-worldgen-44948729271-1",
+          "bytes": 145692,
+          "digest": "sha256:c53ba6e97238b186a851b2642b9c0d8a1ab227de8ff6d36901b55279ae8ef38d",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14724538389"
+        },
+        {
+          "id": 14723519970,
+          "name": "native-policy-44948729271-1",
+          "bytes": 18614,
+          "digest": "sha256:2acc0f7e1726d6efbacadec03fd42722edf273842505489d85ef2a8879932560",
+          "expired": false,
+          "expires_at": "2027-02-19T20:54:28Z",
+          "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271/artifacts/14723519970"
+        }
+      ]
+    },
+    {
+      "run_id": 44959131042,
+      "total_count": 2,
+      "artifacts": [
+        {
+          "id": 14730460793,
+          "name": "ci-opt003-worldgen-worldgen-sanitize-44959131042-1",
+          "bytes": 168882,
+          "digest": "sha256:33c9948018df1916b1c8b87270fd8385dfd82a959b59f2ee1e7e84c4692602db",
+          "expired": false,
+          "expires_at": "2027-02-19T22:54:31Z",
+          "head": "371b9aef07e75cf99e20417884402a22a9ad58da",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44959131042/artifacts/14730460793"
+        },
+        {
+          "id": 14729210780,
+          "name": "ci-opt003-worldgen-worldgen-test-44959131042-1",
+          "bytes": 157292,
+          "digest": "sha256:ae9e84dba2ededf27a863e28278649f45c0a8999360a9fc7cd85d75e6e2f2185",
+          "expired": false,
+          "expires_at": "2027-02-19T22:54:31Z",
+          "head": "371b9aef07e75cf99e20417884402a22a9ad58da",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44959131042/artifacts/14729210780"
+        }
+      ]
+    },
+    {
+      "run_id": 44974802645,
+      "total_count": 57,
+      "artifacts": [
+        {
+          "id": 14736225342,
+          "name": "linux-godot-shard-23-44974802645-1",
+          "bytes": 605324,
+          "digest": "sha256:896a64396e2b04ce1788a6bd9a9b7031ba0ebc48932d5b0aceb8cabe2027139f",
+          "expired": false,
+          "expires_at": "2026-12-22T02:23:46Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14736225342"
+        },
+        {
+          "id": 14736200096,
+          "name": "linux-godot-shard-17-44974802645-1",
+          "bytes": 264240,
+          "digest": "sha256:f9e2b5a91e4a7e60e2a3794162bee24fbeb0d28e808b7ba81316c6d0064d6074",
+          "expired": false,
+          "expires_at": "2026-12-22T02:23:46Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14736200096"
+        },
+        {
+          "id": 14736180386,
+          "name": "linux-godot-shard-16-44974802645-1",
+          "bytes": 162236,
+          "digest": "sha256:aff5f3b326a2a830e2b89e38e14b1331ec628826ddf9eb684aa137e7a6d5680f",
+          "expired": false,
+          "expires_at": "2026-12-22T02:22:18Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14736180386"
+        },
+        {
+          "id": 14736155144,
+          "name": "linux-godot-shard-19-44974802645-1",
+          "bytes": 317668,
+          "digest": "sha256:26abe28e7ab8d7f91c10582cad06bc5dc2c3e1a37f50b52c6c2cecd220f1bb5a",
+          "expired": false,
+          "expires_at": "2026-12-22T02:23:19Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14736155144"
+        },
+        {
+          "id": 14736150466,
+          "name": "linux-godot-shard-11-44974802645-1",
+          "bytes": 92810920,
+          "digest": "sha256:87c5a906f11ac6a99eb53caba04afca89b412ba2b54b1091f92bb8178d91e4eb",
+          "expired": false,
+          "expires_at": "2026-12-22T02:21:32Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14736150466"
+        },
+        {
+          "id": 14736000690,
+          "name": "linux-godot-shard-9-44974802645-1",
+          "bytes": 156924,
+          "digest": "sha256:600ece228d2551a4b432faf5382f34005a9aef808a4a9298ea07d8e4c7178518",
+          "expired": false,
+          "expires_at": "2026-12-22T02:19:57Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14736000690"
+        },
+        {
+          "id": 14735960896,
+          "name": "linux-coverage-44974802645-1",
+          "bytes": 83018,
+          "digest": "sha256:ee286a80334eb0c8a804c207fc6d16260c2b1f7dbb83441bcd567e69d4932e38",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735960896"
+        },
+        {
+          "id": 14735960537,
+          "name": "linux-godot-shard-15-44974802645-1",
+          "bytes": 48185,
+          "digest": "sha256:33945ff618dba87ba8b0a2b393cc2d3855d4646631e3bc518fddabe302464241",
+          "expired": false,
+          "expires_at": "2026-12-22T02:22:14Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735960537"
+        },
+        {
+          "id": 14735945811,
+          "name": "linux-godot-shard-5-44974802645-1",
+          "bytes": 4033035,
+          "digest": "sha256:950259f1bc1655acca22ebfc473694ff4353d1a59c246619850c9d7973198f24",
+          "expired": false,
+          "expires_at": "2026-12-22T02:19:47Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735945811"
+        },
+        {
+          "id": 14735925788,
+          "name": "linux-godot-shard-18-44974802645-1",
+          "bytes": 381167,
+          "digest": "sha256:75cfaa5b2e4218c642b58558b2b58d784356abb6645a6a1df49d2cced8011c3b",
+          "expired": false,
+          "expires_at": "2026-12-22T02:23:35Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735925788"
+        },
+        {
+          "id": 14735910691,
+          "name": "linux-godot-shard-20-44974802645-1",
+          "bytes": 137284,
+          "digest": "sha256:15d0512c9372fee420be6daca0670f72059b98197b367018c82b9f8388fa7c8a",
+          "expired": false,
+          "expires_at": "2026-12-22T02:23:05Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735910691"
+        },
+        {
+          "id": 14735870512,
+          "name": "linux-godot-shard-8-44974802645-1",
+          "bytes": 2680753,
+          "digest": "sha256:22b5d7c216903bd7f701a511634b95b0c9749e67315f8677e177071536a0b341",
+          "expired": false,
+          "expires_at": "2026-12-22T02:19:57Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735870512"
+        },
+        {
+          "id": 14735845721,
+          "name": "windows-godot-headless-6-44974802645-1",
+          "bytes": 127408,
+          "digest": "sha256:6ebc79c6a5f16a9806e1d9764eef0a0d8191793cfecd4be4738ab7d42c8408d0",
+          "expired": false,
+          "expires_at": "2026-12-22T02:17:22Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735845721"
+        },
+        {
+          "id": 14735792131,
+          "name": "execution-performance-godot-44974802645-1",
+          "bytes": 813848,
+          "digest": "sha256:300a1330ed457959c396475c1b15d44bace2e2a137c9b2b30b3c1ef3dbecc1f9",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735792131"
+        },
+        {
+          "id": 14735780823,
+          "name": "windows-godot-headless-2-44974802645-1",
+          "bytes": 84780,
+          "digest": "sha256:a870a3edb1488948b49a0a809fb8c5031f7929fe1fd225aef805ca5208380349",
+          "expired": false,
+          "expires_at": "2026-12-22T02:17:06Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735780823"
+        },
+        {
+          "id": 14735767178,
+          "name": "physical-timing-44974802645-1",
+          "bytes": 4144,
+          "digest": "sha256:fa9ab417cd6ec617e0e6f356b677e7decd9491028375bca82e9a76e484772481",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735767178"
+        },
+        {
+          "id": 14735760919,
+          "name": "windows-godot-headless-10-44974802645-1",
+          "bytes": 180196,
+          "digest": "sha256:7891bbb482a3252d4efa15fdb4e0a5fc4e81586ff7e1f0c1fad4fe1b10dd69dc",
+          "expired": false,
+          "expires_at": "2026-12-22T02:17:21Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735760919"
+        },
+        {
+          "id": 14735760899,
+          "name": "native-candidate-linux-44974802645-1",
+          "bytes": 22250666,
+          "digest": "sha256:10e9b0e057d0b958c670fe6655a4615764ae2ead94bd64844cc55df8a40419f3",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735760899"
+        },
+        {
+          "id": 14735746238,
+          "name": "windows-godot-headless-12-44974802645-1",
+          "bytes": 408166,
+          "digest": "sha256:8d835b17d27ab7fc299911584a227702370cb498e3b5e49e23a1ec92d2eae6e0",
+          "expired": false,
+          "expires_at": "2026-12-22T02:19:28Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735746238"
+        },
+        {
+          "id": 14735736462,
+          "name": "linux-godot-shard-7-44974802645-1",
+          "bytes": 81081,
+          "digest": "sha256:1a648ebe5a478f95180a2abdf3a0dca8425f237f26d6fd99c7a15d3ff6fa33af",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:34Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735736462"
+        },
+        {
+          "id": 14735721151,
+          "name": "windows-godot-headless-17-44974802645-1",
+          "bytes": 319021,
+          "digest": "sha256:22937579385fcf1e324306d48c3cb187ecd62c64b9bbffaed9b27f25b65b8738",
+          "expired": false,
+          "expires_at": "2026-12-22T02:18:33Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735721151"
+        },
+        {
+          "id": 14735706566,
+          "name": "windows-godot-headless-19-44974802645-1",
+          "bytes": 146009,
+          "digest": "sha256:9b3dbf8c1f5c46247914d6e4b9e5e9308a9b16410da48268422a3fb16fe23b5c",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:25Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735706566"
+        },
+        {
+          "id": 14735701826,
+          "name": "linux-godot-shard-13-44974802645-1",
+          "bytes": 130167,
+          "digest": "sha256:869fd11ab94ff6b7df712f8c1b3805b936956a0e60cc2b105b24da0381d73362",
+          "expired": false,
+          "expires_at": "2026-12-22T02:22:14Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735701826"
+        },
+        {
+          "id": 14735690455,
+          "name": "windows-godot-headless-9-44974802645-1",
+          "bytes": 133439,
+          "digest": "sha256:84cc011f8fd9ab37887c0db09df7713dc7cc6fdd194ef69a4cc626421d616e57",
+          "expired": false,
+          "expires_at": "2026-12-22T02:16:42Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735690455"
+        },
+        {
+          "id": 14735665892,
+          "name": "linux-godot-shard-6-44974802645-1",
+          "bytes": 156895,
+          "digest": "sha256:8c0639d5e7dda0adf3ba5ffc2ab83831bf860f150cc1b3aac9cc69ce942c8bbd",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:06Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735665892"
+        },
+        {
+          "id": 14735626670,
+          "name": "windows-godot-headless-15-44974802645-1",
+          "bytes": 335974,
+          "digest": "sha256:17dca2e77be0e317b6163e3e6223483efac19d0ee9fce50f302cfee21b27b81d",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:02Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735626670"
+        },
+        {
+          "id": 14735611989,
+          "name": "windows-godot-headless-21-44974802645-1",
+          "bytes": 127447,
+          "digest": "sha256:327cc5c882dcb7eb21f4fccf1486eed4be217c9c677947f6edb88bf882a68b44",
+          "expired": false,
+          "expires_at": "2026-12-22T02:21:53Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735611989"
+        },
+        {
+          "id": 14735611083,
+          "name": "windows-godot-headless-7-44974802645-1",
+          "bytes": 86113,
+          "digest": "sha256:8f0d74ca1812135a0d5ebfc394a534806e9beaeecd5a0161804833ecc843f7ee",
+          "expired": false,
+          "expires_at": "2026-12-22T02:16:30Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735611083"
+        },
+        {
+          "id": 14735591894,
+          "name": "linux-godot-shard-4-44974802645-1",
+          "bytes": 1413608,
+          "digest": "sha256:a26ac3b0725a54c01cbcd5c4f73687c438125718838b18ad5e34a890ad83e26b",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:46Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735591894"
+        },
+        {
+          "id": 14735556513,
+          "name": "windows-godot-headless-11-44974802645-1",
+          "bytes": 181073,
+          "digest": "sha256:3e3d9fb33999b518b5cc0f7dd4d8f417d311e22828b02384517d6384bf041d8d",
+          "expired": false,
+          "expires_at": "2026-12-22T02:17:25Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735556513"
+        },
+        {
+          "id": 14735546500,
+          "name": "godot-build-timing-linux-44974802645-1",
+          "bytes": 15590,
+          "digest": "sha256:7d1a21e490eab502cc2d9c4503495735bf7c9f6f71a88e047910edcf50e4dd7f",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735546500"
+        },
+        {
+          "id": 14735485878,
+          "name": "windows-godot-headless-3-44974802645-1",
+          "bytes": 90117,
+          "digest": "sha256:cc38277d2e74428d56bb9113907d4f1076ac80f81f11c168b492bfb7ea8accec",
+          "expired": false,
+          "expires_at": "2026-12-22T02:16:26Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735485878"
+        },
+        {
+          "id": 14735476716,
+          "name": "linux-godot-shard-22-44974802645-1",
+          "bytes": 55871,
+          "digest": "sha256:eb36e7c656142bfa2e61b47a567d0f2f79734d16acc71f44f0e499a6bd0d1012",
+          "expired": false,
+          "expires_at": "2026-12-22T02:24:01Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735476716"
+        },
+        {
+          "id": 14735438419,
+          "name": "windows-coverage-44974802645-1",
+          "bytes": 84499,
+          "digest": "sha256:9d3c38dc6fc1ca73560eb2923080b4959388fcdf482629cf85b29fb08f1bd6f0",
+          "expired": false,
+          "expires_at": "2026-12-22T02:26:53Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735438419"
+        },
+        {
+          "id": 14735418076,
+          "name": "linux-godot-shard-12-44974802645-1",
+          "bytes": 136283,
+          "digest": "sha256:e8257fc22c5ef6d1a47777ff23b31fac7b358f8ad290c9cb1c1722b3afa75aff",
+          "expired": false,
+          "expires_at": "2026-12-22T02:24:47Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735418076"
+        },
+        {
+          "id": 14735358091,
+          "name": "linux-godot-shard-14-44974802645-1",
+          "bytes": 129310,
+          "digest": "sha256:d3e53860fdd192f8a0642fb371d2a6f8be89fceac6e7e221a3a282b862b0dec8",
+          "expired": false,
+          "expires_at": "2026-12-22T02:23:09Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735358091"
+        },
+        {
+          "id": 14735342600,
+          "name": "windows-godot-headless-14-44974802645-1",
+          "bytes": 409782,
+          "digest": "sha256:ad2ebd4ee87882694ad339cf6c5aae309a5fb1f74049e5286b76d50bc0fdd041",
+          "expired": false,
+          "expires_at": "2026-12-22T02:21:16Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735342600"
+        },
+        {
+          "id": 14735331537,
+          "name": "linux-godot-shard-0-44974802645-1",
+          "bytes": 421749,
+          "digest": "sha256:83aaef66b87880b18057439e3901d40ca9a160b7ec3764a845e5b5379f1bd4a1",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:05Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735331537"
+        },
+        {
+          "id": 14735322718,
+          "name": "windows-godot-headless-20-44974802645-1",
+          "bytes": 129342,
+          "digest": "sha256:94aba8f673760f77828230cbba176fa6905f294995318855b9f6ae1c932e61bc",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:31Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735322718"
+        },
+        {
+          "id": 14735317430,
+          "name": "art-final-graphical-44974802645-1",
+          "bytes": 3386279,
+          "digest": "sha256:7b41e81c0aa3cd07ddc9ce12ec4f931f282fe938dc080f03112d2fdb6cd463ca",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735317430"
+        },
+        {
+          "id": 14735311595,
+          "name": "linux-godot-shard-2-44974802645-1",
+          "bytes": 72394,
+          "digest": "sha256:9b5d4e4bc5438233b0898aaed2291e3eff695c6f09662c916527c65ca6074277",
+          "expired": false,
+          "expires_at": "2026-12-22T02:19:19Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735311595"
+        },
+        {
+          "id": 14735306712,
+          "name": "windows-godot-headless-13-44974802645-1",
+          "bytes": 402108,
+          "digest": "sha256:29290493eccf76771131774cb6cd7a62f3ad288fa0e2d6fc9f483284ac400750",
+          "expired": false,
+          "expires_at": "2026-12-22T02:19:45Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735306712"
+        },
+        {
+          "id": 14735275859,
+          "name": "godot-execution-plan-44974802645-1",
+          "bytes": 12773,
+          "digest": "sha256:86753c3d633820f1f5fa568be8d07709cb1dca211e85166022d04a2fb85ad313",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735275859"
+        },
+        {
+          "id": 14735271425,
+          "name": "windows-godot-headless-4-44974802645-1",
+          "bytes": 138738,
+          "digest": "sha256:41aa47b20977ac99da4331f5ef33d69d4afeed2266182a185c8ae5e9b484fb11",
+          "expired": false,
+          "expires_at": "2026-12-22T02:16:20Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735271425"
+        },
+        {
+          "id": 14735267297,
+          "name": "windows-godot-headless-5-44974802645-1",
+          "bytes": 142683,
+          "digest": "sha256:73ab041f318769bb381b9f4d1db39bf0823c7b894be6a3529fe7bb01f1e68a43",
+          "expired": false,
+          "expires_at": "2026-12-22T02:15:49Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735267297"
+        },
+        {
+          "id": 14735238105,
+          "name": "windows-godot-headless-22-44974802645-1",
+          "bytes": 155710,
+          "digest": "sha256:2d623b5b21a036a9e38468380bf4d76d4f4ba0d912f7d3686bacf2f71a39c8cc",
+          "expired": false,
+          "expires_at": "2026-12-22T02:21:33Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735238105"
+        },
+        {
+          "id": 14735228512,
+          "name": "linux-godot-shard-21-44974802645-1",
+          "bytes": 414677,
+          "digest": "sha256:778574b2734b483098b9c35f1e62110f081701227b441a64a5df7f90a4055474",
+          "expired": false,
+          "expires_at": "2026-12-22T02:22:46Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735228512"
+        },
+        {
+          "id": 14735173963,
+          "name": "windows-godot-headless-16-44974802645-1",
+          "bytes": 95541,
+          "digest": "sha256:2fcec39dfef3d3a805fdfdfae9dc2326a2b31c8803cd2cb47cce39260a24bff9",
+          "expired": false,
+          "expires_at": "2026-12-22T02:23:49Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735173963"
+        },
+        {
+          "id": 14735122520,
+          "name": "linux-godot-shard-10-44974802645-1",
+          "bytes": 160654,
+          "digest": "sha256:3d1d0208156dbce57bc69af97d1da9c543f7f80e0022ed09589f6a63dcc99497",
+          "expired": false,
+          "expires_at": "2026-12-22T02:21:17Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735122520"
+        },
+        {
+          "id": 14735112770,
+          "name": "native-candidate-windows-44974802645-1",
+          "bytes": 2100736,
+          "digest": "sha256:42afe41fd4e4473dd1e934d1e5f9253e2705840acd0c446cce54f4076d4ebd62",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735112770"
+        },
+        {
+          "id": 14735088871,
+          "name": "linux-godot-shard-1-44974802645-1",
+          "bytes": 260192,
+          "digest": "sha256:ef42c4fd5ce7996cf39232e570e26245c65b60e255df1b821556b6dac5a7467b",
+          "expired": false,
+          "expires_at": "2026-12-22T02:20:18Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735088871"
+        },
+        {
+          "id": 14735087837,
+          "name": "godot-build-timing-windows-44974802645-1",
+          "bytes": 13463,
+          "digest": "sha256:0d1a00b5e52a128caba89cbe3d4612835de9da327ab7ff2576590d875e706232",
+          "expired": false,
+          "expires_at": "2027-02-20T02:10:08Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735087837"
+        },
+        {
+          "id": 14735067688,
+          "name": "linux-godot-shard-3-44974802645-1",
+          "bytes": 77758,
+          "digest": "sha256:a731383fed0624881766127978812b11ff435a8c81bd688b10893148e23ee5b3",
+          "expired": false,
+          "expires_at": "2026-12-22T02:19:19Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735067688"
+        },
+        {
+          "id": 14735054705,
+          "name": "windows-godot-headless-18-44974802645-1",
+          "bytes": 147692,
+          "digest": "sha256:02a925548c5c25dca48e81a9a5f2ed37d1ec6f5e58007687d6b0e02d087ade8a",
+          "expired": false,
+          "expires_at": "2026-12-22T02:21:20Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735054705"
+        },
+        {
+          "id": 14735029228,
+          "name": "windows-godot-headless-0-44974802645-1",
+          "bytes": 475309,
+          "digest": "sha256:29c3191eb3c05a0fd84ddf850c0f28c67d34de588d3f0a77cde72e41312c2ec5",
+          "expired": false,
+          "expires_at": "2026-12-22T02:17:20Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14735029228"
+        },
+        {
+          "id": 14734979695,
+          "name": "windows-godot-headless-8-44974802645-1",
+          "bytes": 103447,
+          "digest": "sha256:862e04f956cce9ffe1980dfcf50d48d943a998d1f7c83350f4bea97941d3c657",
+          "expired": false,
+          "expires_at": "2026-12-22T02:17:01Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14734979695"
+        },
+        {
+          "id": 14734559317,
+          "name": "windows-godot-headless-1-44974802645-1",
+          "bytes": 134440,
+          "digest": "sha256:8cccd585fa420f05c79a5b53073a955d1f295489076fa67ca31ceb9e2928608b",
+          "expired": false,
+          "expires_at": "2026-12-22T02:16:25Z",
+          "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645/artifacts/14734559317"
+        }
+      ]
+    },
+    {
+      "run_id": 44974802604,
+      "total_count": 0,
+      "artifacts": []
+    },
+    {
+      "run_id": 44977849960,
+      "total_count": 57,
+      "artifacts": [
+        {
+          "id": 14737380715,
+          "name": "windows-coverage-44977849960-1",
+          "bytes": 84493,
+          "digest": "sha256:63d33293cb711e1b9656a3c18d2edd86ca57cd13b282c1ce68905133b5c16456",
+          "expired": false,
+          "expires_at": "2026-12-22T03:04:25Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737380715"
+        },
+        {
+          "id": 14737370458,
+          "name": "linux-godot-shard-22-44977849960-1",
+          "bytes": 55825,
+          "digest": "sha256:6884102d5acd0edc511c40cac6b13128acb99cc04fe5e33210978079200f6356",
+          "expired": false,
+          "expires_at": "2026-12-22T03:03:00Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737370458"
+        },
+        {
+          "id": 14737310112,
+          "name": "windows-godot-headless-10-44977849960-1",
+          "bytes": 179309,
+          "digest": "sha256:ede6b397653f3f82d36f3b5de0db5dd92e90bf745ffa117f31b7043f02503446",
+          "expired": false,
+          "expires_at": "2026-12-22T02:56:54Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737310112"
+        },
+        {
+          "id": 14737211430,
+          "name": "execution-performance-godot-44977849960-1",
+          "bytes": 815691,
+          "digest": "sha256:80a13735332490ba9e815451876c6373b1a236119c02c6217b628f3cc3f76deb",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737211430"
+        },
+        {
+          "id": 14737210344,
+          "name": "windows-godot-headless-5-44977849960-1",
+          "bytes": 142734,
+          "digest": "sha256:373ffb0d02e864d06fb65018cd0c60d6536e106db8e355b271aedc724b66ee29",
+          "expired": false,
+          "expires_at": "2026-12-22T02:56:48Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737210344"
+        },
+        {
+          "id": 14737205385,
+          "name": "windows-godot-headless-19-44977849960-1",
+          "bytes": 145852,
+          "digest": "sha256:bfb5757b78b77907f6025191316abfbd4d869c695b568b8b358df3e13d42af62",
+          "expired": false,
+          "expires_at": "2026-12-22T03:00:41Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737205385"
+        },
+        {
+          "id": 14737185484,
+          "name": "windows-godot-headless-7-44977849960-1",
+          "bytes": 86188,
+          "digest": "sha256:2a1e2fb736495b6911c73adb2008f42f208d962d39cd34495aba93079761200b",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:17Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737185484"
+        },
+        {
+          "id": 14737150988,
+          "name": "linux-godot-shard-6-44977849960-1",
+          "bytes": 156988,
+          "digest": "sha256:a3021011635dfc92d14c6804aa3160ede01c2beb08ad1347e790a2b9092f37da",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:45Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737150988"
+        },
+        {
+          "id": 14737131040,
+          "name": "linux-godot-shard-7-44977849960-1",
+          "bytes": 81248,
+          "digest": "sha256:0b088a6faf28c16b44b376c9033270ca9e8321d979dbdca80de064d20d0b954e",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:41Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737131040"
+        },
+        {
+          "id": 14737106083,
+          "name": "windows-godot-headless-17-44977849960-1",
+          "bytes": 319513,
+          "digest": "sha256:6f14988f17033d5dcf02f7633228e28f1219f9aa73381cee6de5f5521b94f9eb",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:20Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737106083"
+        },
+        {
+          "id": 14737060927,
+          "name": "windows-godot-headless-4-44977849960-1",
+          "bytes": 138562,
+          "digest": "sha256:346284107c765b6c7b9ebdcd8f41f190a41a4e3e3ddcd6bc31abbe07aa3b8c24",
+          "expired": false,
+          "expires_at": "2026-12-22T02:56:56Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737060927"
+        },
+        {
+          "id": 14737051513,
+          "name": "linux-godot-shard-4-44977849960-1",
+          "bytes": 1413471,
+          "digest": "sha256:776cf87ce4a937bd41ff7d41c749a4376799e8e644990b2d7663a65563b03393",
+          "expired": false,
+          "expires_at": "2026-12-22T03:00:56Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737051513"
+        },
+        {
+          "id": 14737051277,
+          "name": "linux-godot-shard-9-44977849960-1",
+          "bytes": 156796,
+          "digest": "sha256:70fb8ad4bacc05b73bbdea0bf14ae4b4be3c62d03d995bbe427eb3256061e25c",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:12Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737051277"
+        },
+        {
+          "id": 14737012082,
+          "name": "physical-timing-44977849960-1",
+          "bytes": 4148,
+          "digest": "sha256:ced6cda3ad64dec204a869c1e47caf03d4a2e4e19e31e860a94bcd315ca0ea80",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737012082"
+        },
+        {
+          "id": 14737011174,
+          "name": "art-final-graphical-44977849960-1",
+          "bytes": 3387272,
+          "digest": "sha256:f260b36aeec04714d2da170ceaa517cb3af8b0bb03717bbd42b50f4e0b0f985c",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737011174"
+        },
+        {
+          "id": 14737001112,
+          "name": "windows-godot-headless-9-44977849960-1",
+          "bytes": 133186,
+          "digest": "sha256:28eaad7c5b4fcb2efae079bd319f55f87bededae406306543196e4703294d860",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:13Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14737001112"
+        },
+        {
+          "id": 14736976179,
+          "name": "windows-godot-headless-0-44977849960-1",
+          "bytes": 475248,
+          "digest": "sha256:ae11d76e852c37d23369de0276ac0f0be505b7e7319c06577e0b2c4589ef5d21",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:22Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736976179"
+        },
+        {
+          "id": 14736956247,
+          "name": "windows-godot-headless-6-44977849960-1",
+          "bytes": 127221,
+          "digest": "sha256:79f5558be007fb09a37cc34272b7202823a6dfa08d699002aa60eae32cad6875",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:27Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736956247"
+        },
+        {
+          "id": 14736916305,
+          "name": "windows-godot-headless-16-44977849960-1",
+          "bytes": 95416,
+          "digest": "sha256:18d70bf31f850fe71caabcad52d11c2b9589ef740463abda510e861cc5d8840d",
+          "expired": false,
+          "expires_at": "2026-12-22T03:03:15Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736916305"
+        },
+        {
+          "id": 14736905772,
+          "name": "native-candidate-windows-44977849960-1",
+          "bytes": 2100736,
+          "digest": "sha256:3098b7cbeda7efe92147558fce1ef5be69f06457a4486e5e8144a08ef62f9e62",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736905772"
+        },
+        {
+          "id": 14736876421,
+          "name": "windows-godot-headless-2-44977849960-1",
+          "bytes": 84926,
+          "digest": "sha256:8237d250d5b14fd19453d8299bd2f83ef6521787c4250ddf3d44334e9fa145c7",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:17Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736876421"
+        },
+        {
+          "id": 14736865887,
+          "name": "godot-build-timing-windows-44977849960-1",
+          "bytes": 13432,
+          "digest": "sha256:0c3c9a1108a9b5f821a3565f3b7a92efdbd03f6c73fc1f0edc41456f9a5b6427",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736865887"
+        },
+        {
+          "id": 14736787119,
+          "name": "windows-godot-headless-14-44977849960-1",
+          "bytes": 406282,
+          "digest": "sha256:805a86d6dd3ca7031313d3279429d9212da100fdb1ae8ad5b21f3e5c3d76699b",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:51Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736787119"
+        },
+        {
+          "id": 14736742570,
+          "name": "linux-godot-shard-17-44977849960-1",
+          "bytes": 264290,
+          "digest": "sha256:1aa17d78b450756c0040b0091a5483246d15e88f061f50e423748d3cb6cb1ebc",
+          "expired": false,
+          "expires_at": "2026-12-22T03:02:31Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736742570"
+        },
+        {
+          "id": 14736741772,
+          "name": "windows-godot-headless-13-44977849960-1",
+          "bytes": 399624,
+          "digest": "sha256:50ec6774c47d65b2f4e29a7590b6cefc18f4cdd8ca4d9ba5107398eafdf58df1",
+          "expired": false,
+          "expires_at": "2026-12-22T02:56:41Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736741772"
+        },
+        {
+          "id": 14736737179,
+          "name": "linux-godot-shard-1-44977849960-1",
+          "bytes": 259965,
+          "digest": "sha256:dd146a427131ae2ed2a0410f0ac25b58fa8cb7235cfb92c9cfe0c49193c1524a",
+          "expired": false,
+          "expires_at": "2026-12-22T03:00:13Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736737179"
+        },
+        {
+          "id": 14736730849,
+          "name": "godot-execution-plan-44977849960-1",
+          "bytes": 12779,
+          "digest": "sha256:1cc0948662e6993b154c1718428e1828f3daa462ebe609bfdef58521dcc10eed",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736730849"
+        },
+        {
+          "id": 14736721954,
+          "name": "linux-godot-shard-5-44977849960-1",
+          "bytes": 4032147,
+          "digest": "sha256:843843d10b1de09429cab2c842506f871bc81d7f4edfbdfc82bcaff4d2068f9f",
+          "expired": false,
+          "expires_at": "2026-12-22T02:58:31Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736721954"
+        },
+        {
+          "id": 14736717139,
+          "name": "linux-godot-shard-14-44977849960-1",
+          "bytes": 128540,
+          "digest": "sha256:9a3452d9c758ada4183b9d03c145ce7ce545915b6f54686884bde9bf714bf6a2",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:48Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736717139"
+        },
+        {
+          "id": 14736651078,
+          "name": "godot-build-timing-linux-44977849960-1",
+          "bytes": 15604,
+          "digest": "sha256:5ed4463b2eebeb7a64083155989b2106287c93ab1e24c5a35ef57a1065231e18",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736651078"
+        },
+        {
+          "id": 14736647470,
+          "name": "windows-godot-headless-18-44977849960-1",
+          "bytes": 147621,
+          "digest": "sha256:7deb11d7176d43f1b94964de403a3fe0cfb1f6ea75c76fe06e7f83ad30c38edb",
+          "expired": false,
+          "expires_at": "2026-12-22T03:01:02Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736647470"
+        },
+        {
+          "id": 14736626410,
+          "name": "linux-godot-shard-13-44977849960-1",
+          "bytes": 129293,
+          "digest": "sha256:a4bffaf57b54f8a57ccfc6076cfc98a823300542885dc65d599c4b920dc4e1c4",
+          "expired": false,
+          "expires_at": "2026-12-22T03:00:06Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736626410"
+        },
+        {
+          "id": 14736621616,
+          "name": "linux-godot-shard-11-44977849960-1",
+          "bytes": 92811095,
+          "digest": "sha256:310690d0c61ec7efe111095357464c603954537b1062b106a00250c4d2c2e7d1",
+          "expired": false,
+          "expires_at": "2026-12-22T03:01:29Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736621616"
+        },
+        {
+          "id": 14736607905,
+          "name": "linux-godot-shard-18-44977849960-1",
+          "bytes": 380858,
+          "digest": "sha256:17a037ed958f527e4be84cdb65e7d169585dc1b165c11cfb2155d20dd42a5c9a",
+          "expired": false,
+          "expires_at": "2026-12-22T03:02:12Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736607905"
+        },
+        {
+          "id": 14736597912,
+          "name": "linux-godot-shard-23-44977849960-1",
+          "bytes": 604819,
+          "digest": "sha256:e0402af25403d7d9e28753ce5c4f179370cc7029569ddafdad8f2d3163a6741e",
+          "expired": false,
+          "expires_at": "2026-12-22T03:01:50Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736597912"
+        },
+        {
+          "id": 14736587255,
+          "name": "windows-godot-headless-11-44977849960-1",
+          "bytes": 180004,
+          "digest": "sha256:8f02935cf4420c5fba96f1b25481f2bf48fdff2d69117b1ca954a930792cd6f7",
+          "expired": false,
+          "expires_at": "2026-12-22T02:58:23Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736587255"
+        },
+        {
+          "id": 14736582580,
+          "name": "linux-godot-shard-10-44977849960-1",
+          "bytes": 161263,
+          "digest": "sha256:b269c7ba0de510c0f00aa5805a192625da0904c2799106fa271afbb948c8bab2",
+          "expired": false,
+          "expires_at": "2026-12-22T03:01:09Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736582580"
+        },
+        {
+          "id": 14736577118,
+          "name": "windows-godot-headless-15-44977849960-1",
+          "bytes": 336276,
+          "digest": "sha256:e0e73e2683133b1064dd721d7f13e52eee85f9b32c4674977d5580c16c3c077b",
+          "expired": false,
+          "expires_at": "2026-12-22T02:56:37Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736577118"
+        },
+        {
+          "id": 14736562780,
+          "name": "linux-godot-shard-12-44977849960-1",
+          "bytes": 137047,
+          "digest": "sha256:78184cbadec4cdc0f7a9495885104575e8db7024239412fdaefd88f7a072dc54",
+          "expired": false,
+          "expires_at": "2026-12-22T03:00:49Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736562780"
+        },
+        {
+          "id": 14736542384,
+          "name": "windows-godot-headless-8-44977849960-1",
+          "bytes": 103410,
+          "digest": "sha256:f7a744ddfda619117f9bdf5030adbf4532698c1d4510207ca882d21061eeb175",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:21Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736542384"
+        },
+        {
+          "id": 14736538287,
+          "name": "linux-coverage-44977849960-1",
+          "bytes": 83018,
+          "digest": "sha256:fa6c448f75489724190b548553181bf88444f0cfe1c3826b17f99d9ed3ea37de",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736538287"
+        },
+        {
+          "id": 14736517457,
+          "name": "windows-godot-headless-3-44977849960-1",
+          "bytes": 90210,
+          "digest": "sha256:c918b396e1fc69cd55438b004c8b1533e795d06af123a8a60e9d3ba5bf42dace",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:18Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736517457"
+        },
+        {
+          "id": 14736512591,
+          "name": "linux-godot-shard-0-44977849960-1",
+          "bytes": 421732,
+          "digest": "sha256:bc19fb912a2fd59ad65e5068a72cead0fcb3a255b928909d05b61374a5e72998",
+          "expired": false,
+          "expires_at": "2026-12-22T02:58:43Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736512591"
+        },
+        {
+          "id": 14736492772,
+          "name": "linux-godot-shard-8-44977849960-1",
+          "bytes": 2680745,
+          "digest": "sha256:afb1e57ca708bccbbc3115a2fd3492569fa29d4eb4f6c19ece04e7c3914304e5",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:22Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736492772"
+        },
+        {
+          "id": 14736457602,
+          "name": "windows-godot-headless-1-44977849960-1",
+          "bytes": 134421,
+          "digest": "sha256:c5fd8dccb3bc9425f48a73bc54fd8cfbfcd4b410b861c6de24b079095c0f8dca",
+          "expired": false,
+          "expires_at": "2026-12-22T02:55:54Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736457602"
+        },
+        {
+          "id": 14736428559,
+          "name": "linux-godot-shard-16-44977849960-1",
+          "bytes": 162308,
+          "digest": "sha256:abcb27d5cd5eb99c85d5e711780b493bff279c0de5954d06b30d1de7e75c7f59",
+          "expired": false,
+          "expires_at": "2026-12-22T03:00:57Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736428559"
+        },
+        {
+          "id": 14736406857,
+          "name": "native-candidate-linux-44977849960-1",
+          "bytes": 22250667,
+          "digest": "sha256:056ad2088cfe99d0f4ac3b33b5d235d58f1b75352b3214b8678f997abc955e3a",
+          "expired": false,
+          "expires_at": "2027-02-20T02:49:34Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736406857"
+        },
+        {
+          "id": 14736324602,
+          "name": "windows-godot-headless-21-44977849960-1",
+          "bytes": 127247,
+          "digest": "sha256:b94e483b6a0090fa71847347fce2b5f8e8498d0a2bc916117062307b39ecab9d",
+          "expired": false,
+          "expires_at": "2026-12-22T03:02:58Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736324602"
+        },
+        {
+          "id": 14736324489,
+          "name": "linux-godot-shard-20-44977849960-1",
+          "bytes": 137128,
+          "digest": "sha256:7459c80c7c98c5832699b5517a483e344d65c2050e73d44055b58d363720fa36",
+          "expired": false,
+          "expires_at": "2026-12-22T03:02:07Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736324489"
+        },
+        {
+          "id": 14736304768,
+          "name": "windows-godot-headless-20-44977849960-1",
+          "bytes": 129268,
+          "digest": "sha256:53722ac13b317463a99d080aff615961934a12fe05d04855e7dfd7a63f297fdd",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:35Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736304768"
+        },
+        {
+          "id": 14736299341,
+          "name": "windows-godot-headless-12-44977849960-1",
+          "bytes": 407618,
+          "digest": "sha256:b0adcb5b22241d8b410876492159e9d929414ccdb1a99067ed5537600660a375",
+          "expired": false,
+          "expires_at": "2026-12-22T02:57:07Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736299341"
+        },
+        {
+          "id": 14736134195,
+          "name": "linux-godot-shard-21-44977849960-1",
+          "bytes": 414689,
+          "digest": "sha256:749f075fa4c0cea01f5f9f50364787d24f42d43688dc68312f1a32108dfa8fe8",
+          "expired": false,
+          "expires_at": "2026-12-22T03:01:47Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736134195"
+        },
+        {
+          "id": 14736124212,
+          "name": "linux-godot-shard-15-44977849960-1",
+          "bytes": 48199,
+          "digest": "sha256:273a853c6b631a054a5b797df8ccf5f21e9c8b9a0e6610ca6c56c8be28d9c31e",
+          "expired": false,
+          "expires_at": "2026-12-22T02:59:37Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14736124212"
+        },
+        {
+          "id": 14735929750,
+          "name": "windows-godot-headless-22-44977849960-1",
+          "bytes": 155903,
+          "digest": "sha256:14eb514716dca8f3601849d35d1851c6fde01b5c4df05df7c4b23a0ba4b6c0ba",
+          "expired": false,
+          "expires_at": "2026-12-22T03:01:51Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14735929750"
+        },
+        {
+          "id": 14735914853,
+          "name": "linux-godot-shard-19-44977849960-1",
+          "bytes": 317683,
+          "digest": "sha256:a06421a3d64213173a327a9a28188cedc4d7941eaabf33787749d4a824fc9fe6",
+          "expired": false,
+          "expires_at": "2026-12-22T03:02:57Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14735914853"
+        },
+        {
+          "id": 14735714949,
+          "name": "linux-godot-shard-3-44977849960-1",
+          "bytes": 78101,
+          "digest": "sha256:7408ca125ba0f428ded5a36fef6d89d420946e64cafe8507870fe013deabcfc6",
+          "expired": false,
+          "expires_at": "2026-12-22T02:58:55Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14735714949"
+        },
+        {
+          "id": 14735649991,
+          "name": "linux-godot-shard-2-44977849960-1",
+          "bytes": 72523,
+          "digest": "sha256:5cbb4f2b2999d809f46a597be8dc4d52b77a96b3e92cd8d275d20b58c877478f",
+          "expired": false,
+          "expires_at": "2026-12-22T02:58:59Z",
+          "head": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960/artifacts/14735649991"
+        }
+      ]
+    },
+    {
+      "run_id": 44977850017,
+      "total_count": 0,
+      "artifacts": []
+    },
+    {
+      "run_id": 44984940287,
+      "total_count": 57,
+      "artifacts": [
+        {
+          "id": 14740600014,
+          "name": "linux-godot-shard-22-44984940287-1",
+          "bytes": 55818,
+          "digest": "sha256:135159671328fe01d6a398c5c548d8c5f65d5b5e9505ff2b9298a72d639b4d9c",
+          "expired": false,
+          "expires_at": "2026-12-22T04:43:24Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740600014"
+        },
+        {
+          "id": 14740470257,
+          "name": "windows-godot-headless-21-44984940287-1",
+          "bytes": 127090,
+          "digest": "sha256:85ee58f841c159fee8b66df24978847781dd935f3636e960dddbd0b65b6a644b",
+          "expired": false,
+          "expires_at": "2026-12-22T04:44:25Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740470257"
+        },
+        {
+          "id": 14740430915,
+          "name": "windows-coverage-44984940287-1",
+          "bytes": 84495,
+          "digest": "sha256:a3894937e8a7fd358b3aee1fefac764878b941338247971517c8712b9d3d569f",
+          "expired": false,
+          "expires_at": "2026-12-22T04:45:03Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740430915"
+        },
+        {
+          "id": 14740270068,
+          "name": "linux-godot-shard-6-44984940287-1",
+          "bytes": 156377,
+          "digest": "sha256:0cae064fdc805c6b0809ddc1aa0c052429d13edde038aa0b09b9b6af74b10677",
+          "expired": false,
+          "expires_at": "2026-12-22T04:34:48Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740270068"
+        },
+        {
+          "id": 14740151713,
+          "name": "execution-performance-godot-44984940287-1",
+          "bytes": 733869,
+          "digest": "sha256:98bc9a000aba1ea2fbc5e49a28446483bc391dbc7144e9747fffacfef5fe2abe",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740151713"
+        },
+        {
+          "id": 14740125894,
+          "name": "linux-godot-shard-4-44984940287-1",
+          "bytes": 1414089,
+          "digest": "sha256:ab736ceb0a1cdabc4c9af96cdcebf26f0d7f340c7547e83b2ab5023c5a5e6e6a",
+          "expired": false,
+          "expires_at": "2026-12-22T04:37:58Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740125894"
+        },
+        {
+          "id": 14740125866,
+          "name": "windows-godot-headless-18-44984940287-1",
+          "bytes": 147593,
+          "digest": "sha256:ae7fd9244a33dcaf3e3c21513e841361bc3a0533b190e5387d0732c8cc1f107f",
+          "expired": false,
+          "expires_at": "2026-12-22T04:37:45Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740125866"
+        },
+        {
+          "id": 14740125205,
+          "name": "windows-godot-headless-7-44984940287-1",
+          "bytes": 86164,
+          "digest": "sha256:754a61b1b1f022f8086af6ad98c504db5b41d386edbb6c38f6ed20d73e7a01cf",
+          "expired": false,
+          "expires_at": "2026-12-22T04:32:55Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740125205"
+        },
+        {
+          "id": 14740091728,
+          "name": "linux-godot-shard-23-44984940287-1",
+          "bytes": 606921,
+          "digest": "sha256:9f572607a62fd30c06fb92e5aad31c5f0d1bbe49586b704b9298fde7fdbc8fc7",
+          "expired": false,
+          "expires_at": "2026-12-22T04:43:17Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740091728"
+        },
+        {
+          "id": 14740080163,
+          "name": "windows-godot-headless-2-44984940287-1",
+          "bytes": 84687,
+          "digest": "sha256:be39e26fc3229f73cd0eaf919c6edf33da6ae09a82af1d9ad4857ad61555529e",
+          "expired": false,
+          "expires_at": "2026-12-22T04:32:27Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740080163"
+        },
+        {
+          "id": 14740045811,
+          "name": "linux-godot-shard-1-44984940287-1",
+          "bytes": 260191,
+          "digest": "sha256:29e8af22718d678690007adbcee27ab78d6ea9d9181bc6ec5d0ccc91b3939bef",
+          "expired": false,
+          "expires_at": "2026-12-22T04:35:28Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740045811"
+        },
+        {
+          "id": 14740006149,
+          "name": "windows-godot-headless-19-44984940287-1",
+          "bytes": 145894,
+          "digest": "sha256:342abd448f82029de5359496a36de689f3e7a6b49a44e93ba73d1755c3b7dbe9",
+          "expired": false,
+          "expires_at": "2026-12-22T04:37:43Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14740006149"
+        },
+        {
+          "id": 14739991530,
+          "name": "linux-godot-shard-9-44984940287-1",
+          "bytes": 156812,
+          "digest": "sha256:dd8aa022a146d08254d1e0418a2cd4dda5471eb839d5ce1ccfdb3cbff26a3903",
+          "expired": false,
+          "expires_at": "2026-12-22T04:40:09Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739991530"
+        },
+        {
+          "id": 14739976484,
+          "name": "linux-godot-shard-10-44984940287-1",
+          "bytes": 161335,
+          "digest": "sha256:6ac5c362cfe7672e91b3a34794f7b5e701b20bd6ada3d7982b55803906590267",
+          "expired": false,
+          "expires_at": "2026-12-22T04:39:56Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739976484"
+        },
+        {
+          "id": 14739975548,
+          "name": "windows-godot-headless-3-44984940287-1",
+          "bytes": 90261,
+          "digest": "sha256:8243f89df1a462a7cb0e7e6da7a68c0f8abcce8a0d1644654811be64d10f8ac5",
+          "expired": false,
+          "expires_at": "2026-12-22T04:33:22Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739975548"
+        },
+        {
+          "id": 14739966872,
+          "name": "linux-godot-shard-19-44984940287-1",
+          "bytes": 317707,
+          "digest": "sha256:9c750b9e753e1f46645af308e4941223ee58434465cffcb3c76b8293275bbf45",
+          "expired": false,
+          "expires_at": "2026-12-22T04:42:20Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739966872"
+        },
+        {
+          "id": 14739955384,
+          "name": "windows-godot-headless-9-44984940287-1",
+          "bytes": 133319,
+          "digest": "sha256:7b8820b0b6caae6804f699c6e458f11761fca519abb72fffa2792f0eb431d7ae",
+          "expired": false,
+          "expires_at": "2026-12-22T04:35:03Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739955384"
+        },
+        {
+          "id": 14739935323,
+          "name": "linux-godot-shard-5-44984940287-1",
+          "bytes": 4032003,
+          "digest": "sha256:7406539d4de2d9b9d95c27697214e86cd2d791923e5f44d8019384dc7798efdf",
+          "expired": false,
+          "expires_at": "2026-12-22T04:34:24Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739935323"
+        },
+        {
+          "id": 14739931217,
+          "name": "linux-godot-shard-2-44984940287-1",
+          "bytes": 72381,
+          "digest": "sha256:973af360bb57177125b28ee24f9ff619e74174e8541a6ceda0d23a6f78b784f6",
+          "expired": false,
+          "expires_at": "2026-12-22T04:36:56Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739931217"
+        },
+        {
+          "id": 14739921498,
+          "name": "linux-godot-shard-12-44984940287-1",
+          "bytes": 135938,
+          "digest": "sha256:7a93f37a985f3b4291d4f8fb8c9c44e99a4bac57d773fbe5ab6e595554ae28ba",
+          "expired": false,
+          "expires_at": "2026-12-22T04:38:51Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739921498"
+        },
+        {
+          "id": 14739865908,
+          "name": "windows-godot-headless-10-44984940287-1",
+          "bytes": 180574,
+          "digest": "sha256:74a30cadf3a7078a5acd59e8110738e99e570954bbf3ffaef9e03fa299bc452e",
+          "expired": false,
+          "expires_at": "2026-12-22T04:32:53Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739865908"
+        },
+        {
+          "id": 14739846973,
+          "name": "linux-godot-shard-16-44984940287-1",
+          "bytes": 162331,
+          "digest": "sha256:3f7174a742a123db74a16b3e24e60cfc4dff69a41c4bcaf74ec4ab4ab4302b9f",
+          "expired": false,
+          "expires_at": "2026-12-22T04:40:43Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739846973"
+        },
+        {
+          "id": 14739831065,
+          "name": "windows-godot-headless-16-44984940287-1",
+          "bytes": 95338,
+          "digest": "sha256:457de66297bfe71cd6abea23ac0410ef046f051eab1a6a0a3f1d1865f63f6646",
+          "expired": false,
+          "expires_at": "2026-12-22T04:39:42Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739831065"
+        },
+        {
+          "id": 14739816442,
+          "name": "windows-godot-headless-11-44984940287-1",
+          "bytes": 180558,
+          "digest": "sha256:fe056971b2258d313b38ff478e426fb67b268e010930b228c1dca28e04c5d7e0",
+          "expired": false,
+          "expires_at": "2026-12-22T04:36:39Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739816442"
+        },
+        {
+          "id": 14739801010,
+          "name": "linux-godot-shard-15-44984940287-1",
+          "bytes": 48174,
+          "digest": "sha256:bdb41a423c6c8add1f0cd7cd573ea4b90440d9e1d34697a8c26f4fc0b125c0de",
+          "expired": false,
+          "expires_at": "2026-12-22T04:39:18Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739801010"
+        },
+        {
+          "id": 14739796338,
+          "name": "linux-godot-shard-21-44984940287-1",
+          "bytes": 414659,
+          "digest": "sha256:89ac9919547a575932531ba58237b1bb9020e865576ad1741c2dac7ef53c946e",
+          "expired": false,
+          "expires_at": "2026-12-22T04:42:08Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739796338"
+        },
+        {
+          "id": 14739771043,
+          "name": "linux-godot-shard-3-44984940287-1",
+          "bytes": 77650,
+          "digest": "sha256:0cd50fb8df8001fc580175c235e694f01cda86886a72f175abe75ae5b6822f6a",
+          "expired": false,
+          "expires_at": "2026-12-22T04:38:11Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739771043"
+        },
+        {
+          "id": 14739761154,
+          "name": "linux-godot-shard-11-44984940287-1",
+          "bytes": 92811358,
+          "digest": "sha256:d69013dc159dd01f99a7d272872a3b75f8a3d54b5c20f8a11754644f9eebd73e",
+          "expired": false,
+          "expires_at": "2026-12-22T04:38:41Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739761154"
+        },
+        {
+          "id": 14739741416,
+          "name": "linux-godot-shard-0-44984940287-1",
+          "bytes": 421769,
+          "digest": "sha256:7dc9d296304b60d41146120d730c3c913ad70024d86be8e903f6f8bd1c33fb92",
+          "expired": false,
+          "expires_at": "2026-12-22T04:35:26Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739741416"
+        },
+        {
+          "id": 14739731115,
+          "name": "windows-godot-headless-6-44984940287-1",
+          "bytes": 127318,
+          "digest": "sha256:ab1d21a9b1ee144c00bea0c353538303e780e14974e608933081222aec0702ec",
+          "expired": false,
+          "expires_at": "2026-12-22T04:33:02Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739731115"
+        },
+        {
+          "id": 14739686502,
+          "name": "windows-godot-headless-8-44984940287-1",
+          "bytes": 103321,
+          "digest": "sha256:ec960a0dd292dcbe3e5844044cddd4d88d6712688530017c2e1f9113ca4daa99",
+          "expired": false,
+          "expires_at": "2026-12-22T04:34:11Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739686502"
+        },
+        {
+          "id": 14739682848,
+          "name": "windows-godot-headless-22-44984940287-1",
+          "bytes": 155779,
+          "digest": "sha256:789875a9386a268d67a4d7bed4225320a6becfc696fd225d99ffd8a2d13feeaa",
+          "expired": false,
+          "expires_at": "2026-12-22T04:44:02Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739682848"
+        },
+        {
+          "id": 14739682545,
+          "name": "linux-godot-shard-18-44984940287-1",
+          "bytes": 380798,
+          "digest": "sha256:bc45dbf452c00599641909888c3d3f3ec840014b55a41bfc76636b9d47a6839c",
+          "expired": false,
+          "expires_at": "2026-12-22T04:41:37Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739682545"
+        },
+        {
+          "id": 14739650890,
+          "name": "art-final-graphical-44984940287-1",
+          "bytes": 3388645,
+          "digest": "sha256:2017c3c554153f0340fd160da144dc61fc7b8363092b597e3bc6145db8afee4c",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739650890"
+        },
+        {
+          "id": 14739641677,
+          "name": "linux-godot-shard-20-44984940287-1",
+          "bytes": 137227,
+          "digest": "sha256:1f1bd524516c082851bd18e5bca659b8cc8aeda68e59565165bcb70d2f64431d",
+          "expired": false,
+          "expires_at": "2026-12-22T04:42:22Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739641677"
+        },
+        {
+          "id": 14739620762,
+          "name": "windows-godot-headless-5-44984940287-1",
+          "bytes": 142574,
+          "digest": "sha256:36e99a7eb0b867f8fa3c222d98dec5f9d66de52478efbf89a5d149ee3d98461e",
+          "expired": false,
+          "expires_at": "2026-12-22T04:32:08Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739620762"
+        },
+        {
+          "id": 14739617002,
+          "name": "linux-coverage-44984940287-1",
+          "bytes": 83012,
+          "digest": "sha256:35f8f35773763b948b5f7de56a71e0ef32054d9a0dab2c96af3c23e765408509",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739617002"
+        },
+        {
+          "id": 14739616784,
+          "name": "linux-godot-shard-17-44984940287-1",
+          "bytes": 264211,
+          "digest": "sha256:28e25421df2305a13b2afc65aadd3f9ee65b4bd10d3e076e178bdf329c7f9f29",
+          "expired": false,
+          "expires_at": "2026-12-22T04:41:32Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739616784"
+        },
+        {
+          "id": 14739606814,
+          "name": "windows-godot-headless-0-44984940287-1",
+          "bytes": 475226,
+          "digest": "sha256:2e5f163e1c7b8b8a84e188cf2a26dab81140b4fa561f6d3ab45a3f34297fb418",
+          "expired": false,
+          "expires_at": "2026-12-22T04:33:49Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739606814"
+        },
+        {
+          "id": 14739527922,
+          "name": "linux-godot-shard-13-44984940287-1",
+          "bytes": 130154,
+          "digest": "sha256:a4eaa538978d4562e89e5bad904b4c245327b16354887b617706bc1023a0b06a",
+          "expired": false,
+          "expires_at": "2026-12-22T04:38:29Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739527922"
+        },
+        {
+          "id": 14739513961,
+          "name": "physical-timing-44984940287-1",
+          "bytes": 4112,
+          "digest": "sha256:d145d8cac3c00196913601e45b7a13576a7d0bfffcb4ace0a3fb4b11f5a43b2c",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739513961"
+        },
+        {
+          "id": 14739496231,
+          "name": "windows-godot-headless-12-44984940287-1",
+          "bytes": 407186,
+          "digest": "sha256:e1160acfb9e410a5ab84b8ce52cc7c16e8aa68bb2cd304940d031d7caa9888aa",
+          "expired": false,
+          "expires_at": "2026-12-22T04:32:02Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739496231"
+        },
+        {
+          "id": 14739486938,
+          "name": "native-candidate-windows-44984940287-1",
+          "bytes": 2100737,
+          "digest": "sha256:1092d9fb24b5fc82ed23661a8596465a43b72bf8e4a8da660f9e0435344d2e9a",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739486938"
+        },
+        {
+          "id": 14739473861,
+          "name": "windows-godot-headless-20-44984940287-1",
+          "bytes": 129372,
+          "digest": "sha256:3d1cb918c783550ee7c92217cb6e853e0f27fd411fb915813e96f1d770a19273",
+          "expired": false,
+          "expires_at": "2026-12-22T04:40:51Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739473861"
+        },
+        {
+          "id": 14739448998,
+          "name": "linux-godot-shard-14-44984940287-1",
+          "bytes": 129638,
+          "digest": "sha256:18ab04c6d782131df19b0d15acf7c46cc206a0df90f878b12a790cbf9ae54a12",
+          "expired": false,
+          "expires_at": "2026-12-22T04:36:56Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739448998"
+        },
+        {
+          "id": 14739443381,
+          "name": "native-candidate-linux-44984940287-1",
+          "bytes": 22250666,
+          "digest": "sha256:6ee23cb3b66e1952dd36f9a6a1b121aa97928256b6fb840b4d775509a6eb7d59",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739443381"
+        },
+        {
+          "id": 14739429254,
+          "name": "linux-godot-shard-7-44984940287-1",
+          "bytes": 81224,
+          "digest": "sha256:e724502624807afe651fd22985a83cd0f0d0aaf002412bdb5bc15c7466db2741",
+          "expired": false,
+          "expires_at": "2026-12-22T04:37:16Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739429254"
+        },
+        {
+          "id": 14739428532,
+          "name": "windows-godot-headless-4-44984940287-1",
+          "bytes": 138703,
+          "digest": "sha256:c7d66f78801f5da09d2c6bde83579fb55024cf2837c6ede031c4cc8f1bf6233c",
+          "expired": false,
+          "expires_at": "2026-12-22T04:31:56Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739428532"
+        },
+        {
+          "id": 14739304323,
+          "name": "godot-build-timing-linux-44984940287-1",
+          "bytes": 15595,
+          "digest": "sha256:b78d82dacf74839ee67ca5c521ad73bd1968aacde500963d2a6fdc7789ed3892",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739304323"
+        },
+        {
+          "id": 14739264852,
+          "name": "windows-godot-headless-13-44984940287-1",
+          "bytes": 402599,
+          "digest": "sha256:6fa042327cea8155839dd806388c5d20fd43356a7f5dd6e937777370f15219e2",
+          "expired": false,
+          "expires_at": "2026-12-22T04:34:08Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739264852"
+        },
+        {
+          "id": 14739233603,
+          "name": "godot-execution-plan-44984940287-1",
+          "bytes": 12779,
+          "digest": "sha256:5c68d65c9dfd8a8fc43b0e52f7f949e7deac249b85effc103edad34aea04b26a",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739233603"
+        },
+        {
+          "id": 14739103654,
+          "name": "windows-godot-headless-14-44984940287-1",
+          "bytes": 408468,
+          "digest": "sha256:c4bcfcce77febbf487cd3294cb937e1e5fc73a500df1f40af6bd3f242fd21432",
+          "expired": false,
+          "expires_at": "2026-12-22T04:34:19Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739103654"
+        },
+        {
+          "id": 14739033753,
+          "name": "windows-godot-headless-1-44984940287-1",
+          "bytes": 134656,
+          "digest": "sha256:a268a5d6e1eebf003183dd4cc800fb68180ea166d0865975ca7ea21b786a27a7",
+          "expired": false,
+          "expires_at": "2026-12-22T04:33:28Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14739033753"
+        },
+        {
+          "id": 14738979854,
+          "name": "godot-build-timing-windows-44984940287-1",
+          "bytes": 13462,
+          "digest": "sha256:6412498982e2e3b0c8c1715717584838b9c7403366a28cb80dcf2cfd3d4bb648",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14738979854"
+        },
+        {
+          "id": 14738949041,
+          "name": "windows-godot-headless-17-44984940287-1",
+          "bytes": 319028,
+          "digest": "sha256:0a30678c301fbbbe7e0df8771eff91a5261c79faf9d089edadd6b92472475946",
+          "expired": false,
+          "expires_at": "2026-12-22T04:35:07Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14738949041"
+        },
+        {
+          "id": 14738764514,
+          "name": "linux-godot-shard-8-44984940287-1",
+          "bytes": 2681429,
+          "digest": "sha256:d34b480722646c570981a221c49072d9484c196709627529db3bc9ad13fafebd",
+          "expired": false,
+          "expires_at": "2026-12-22T04:35:09Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14738764514"
+        },
+        {
+          "id": 14738539651,
+          "name": "windows-godot-headless-15-44984940287-1",
+          "bytes": 335949,
+          "digest": "sha256:900e0bb73c6efadde678885bf70711e3885cffccb447853b88c2509eaeb118a3",
+          "expired": false,
+          "expires_at": "2026-12-22T04:32:03Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287/artifacts/14738539651"
+        }
+      ]
+    },
+    {
+      "run_id": 44984940236,
+      "total_count": 4,
+      "artifacts": [
+        {
+          "id": 14739970490,
+          "name": "material-catalogue-parity-44984940236-1",
+          "bytes": 8463,
+          "digest": "sha256:ef3ba9abcedc328e3b281a4fa5cfa5385d27196e5f8a4165302f507c9cf01c18",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940236/artifacts/14739970490"
+        },
+        {
+          "id": 14739650028,
+          "name": "soliding-build-inventory-44984940236-1",
+          "bytes": 1413,
+          "digest": "sha256:8035c6b96b09b8a984c2421c3b9a9aff6009e73f895f573980be91f9494d4b4f",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940236/artifacts/14739650028"
+        },
+        {
+          "id": 14739571646,
+          "name": "retrieval-44984940236",
+          "bytes": 1489783,
+          "digest": "sha256:3a941a9ef42b5ab2453fad9b3c2ed151ed83384a0c3e60a55253825789490ded",
+          "expired": false,
+          "expires_at": "2026-12-22T04:31:56Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940236/artifacts/14739571646"
+        },
+        {
+          "id": 14738568890,
+          "name": "ci-workflow-inventory-44984940236-1",
+          "bytes": 19521,
+          "digest": "sha256:428e28441ae489e6d73058bc3753288ffe971e24d46ce018483369a21db8c17b",
+          "expired": false,
+          "expires_at": "2027-02-20T04:24:54Z",
+          "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940236/artifacts/14738568890"
+        }
+      ]
+    },
+    {
+      "run_id": 44989006830,
+      "total_count": 57,
+      "artifacts": [
+        {
+          "id": 14742010036,
+          "name": "linux-godot-shard-18-44989006830-1",
+          "bytes": 380929,
+          "digest": "sha256:93461ad4b9af3c2d30801139e91546f7b4a0a9f396069ff5ff4d8bcbeaba919b",
+          "expired": false,
+          "expires_at": "2026-12-22T05:37:12Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14742010036"
+        },
+        {
+          "id": 14741940112,
+          "name": "linux-godot-shard-21-44989006830-1",
+          "bytes": 414245,
+          "digest": "sha256:744b30f96cb047a517707d50bcdd5b115573eba9ad924ba309204aa359176188",
+          "expired": false,
+          "expires_at": "2026-12-22T05:36:22Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741940112"
+        },
+        {
+          "id": 14741860199,
+          "name": "linux-godot-shard-17-44989006830-1",
+          "bytes": 264253,
+          "digest": "sha256:e2891fce09f0a7fb53c464b2d92f2e1d21ef1b61e71ee8fed4837586f875b253",
+          "expired": false,
+          "expires_at": "2026-12-22T05:36:54Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741860199"
+        },
+        {
+          "id": 14741855609,
+          "name": "linux-godot-shard-10-44989006830-1",
+          "bytes": 159885,
+          "digest": "sha256:9b1363b7400c6fe85bf803ab3ed9f83bcf91914301ca5bf1b51cc187f176700c",
+          "expired": false,
+          "expires_at": "2026-12-22T05:36:18Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741855609"
+        },
+        {
+          "id": 14741855287,
+          "name": "linux-godot-shard-3-44989006830-1",
+          "bytes": 77801,
+          "digest": "sha256:9dab984494aadd5e6fd835a15c32d1134055a1b8572bd30b4f8eb0fb180b3f76",
+          "expired": false,
+          "expires_at": "2026-12-22T05:33:44Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741855287"
+        },
+        {
+          "id": 14741735386,
+          "name": "linux-godot-shard-2-44989006830-1",
+          "bytes": 72583,
+          "digest": "sha256:742d953b0d0747e81100fcc37d1b75f3d49a56b4348452b7752a7a0ebf6a9645",
+          "expired": false,
+          "expires_at": "2026-12-22T05:33:30Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741735386"
+        },
+        {
+          "id": 14741735116,
+          "name": "windows-godot-headless-16-44989006830-1",
+          "bytes": 95173,
+          "digest": "sha256:f843af78f4f7654454f0d926d11c55d915019a363145559caa84943a05002587",
+          "expired": false,
+          "expires_at": "2026-12-22T05:30:56Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741735116"
+        },
+        {
+          "id": 14741726474,
+          "name": "linux-coverage-44989006830-1",
+          "bytes": 82992,
+          "digest": "sha256:bb57f1b019d3ce632f61c7f965482a526acaba19c9022b10c2498670c0578657",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741726474"
+        },
+        {
+          "id": 14741685954,
+          "name": "linux-godot-shard-22-44989006830-1",
+          "bytes": 55769,
+          "digest": "sha256:4da0ac017a208d1214635e304115fff0b2037cf30c4c1e24f850a9c55762c772",
+          "expired": false,
+          "expires_at": "2026-12-22T05:38:09Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741685954"
+        },
+        {
+          "id": 14741685225,
+          "name": "windows-godot-headless-19-44989006830-1",
+          "bytes": 145721,
+          "digest": "sha256:fc3b8e2a0c2b55de16f767c77028e3d2088ba3b44c77e01541feaa2ed09e8ea1",
+          "expired": false,
+          "expires_at": "2026-12-22T05:30:12Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741685225"
+        },
+        {
+          "id": 14741655455,
+          "name": "godot-build-timing-linux-44989006830-1",
+          "bytes": 15559,
+          "digest": "sha256:cb213879c02dd054fcb5ad23fba060a071abc2c8906fc8503611947238ddbb86",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741655455"
+        },
+        {
+          "id": 14741625567,
+          "name": "native-candidate-linux-44989006830-1",
+          "bytes": 22250666,
+          "digest": "sha256:c5e664324a776576ba534690bc77245713bdf63e2183b4363f7a69558243a92a",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741625567"
+        },
+        {
+          "id": 14741602019,
+          "name": "linux-godot-shard-4-44989006830-1",
+          "bytes": 1413880,
+          "digest": "sha256:981280597c1a75aa9ce55c96327a714d10f842e1c4ad34224aecf78a2979e2a8",
+          "expired": false,
+          "expires_at": "2026-12-22T05:35:44Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741602019"
+        },
+        {
+          "id": 14741587503,
+          "name": "execution-performance-godot-44989006830-1",
+          "bytes": 729865,
+          "digest": "sha256:947a895bcd3aae2a2f7e649cc7b3cdee01481791d3224e6037c50a9672428b21",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741587503"
+        },
+        {
+          "id": 14741555967,
+          "name": "windows-coverage-44989006830-1",
+          "bytes": 84491,
+          "digest": "sha256:2e392dab4e88cd27456fe222070f149d3b9324dc3b43ae56e56ababa8d9e25a5",
+          "expired": false,
+          "expires_at": "2026-12-22T05:34:00Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741555967"
+        },
+        {
+          "id": 14741551967,
+          "name": "linux-godot-shard-8-44989006830-1",
+          "bytes": 2681141,
+          "digest": "sha256:96005d1019de1ace76ee5a8624e3bca0035fdec99abc4b059c343f32412138c5",
+          "expired": false,
+          "expires_at": "2026-12-22T05:34:12Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741551967"
+        },
+        {
+          "id": 14741545509,
+          "name": "windows-godot-headless-17-44989006830-1",
+          "bytes": 318955,
+          "digest": "sha256:46051987c8ceb10ed8581b660e89a7b1eee075a54d7cd8bde0cfc1b989cea9c7",
+          "expired": false,
+          "expires_at": "2026-12-22T05:27:52Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741545509"
+        },
+        {
+          "id": 14741530645,
+          "name": "windows-godot-headless-13-44989006830-1",
+          "bytes": 401142,
+          "digest": "sha256:36165141ca50d006f7140f2256c50c4182e3cb0b39ae8b1d8a78e985cac0c079",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:19Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741530645"
+        },
+        {
+          "id": 14741526212,
+          "name": "linux-godot-shard-1-44989006830-1",
+          "bytes": 260061,
+          "digest": "sha256:8d75643082daf23986350779ce7e7281f7f2e963100e8eabe4e2890f219a0b0d",
+          "expired": false,
+          "expires_at": "2026-12-22T05:34:36Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741526212"
+        },
+        {
+          "id": 14741497017,
+          "name": "art-final-graphical-44989006830-1",
+          "bytes": 3386180,
+          "digest": "sha256:9128cb2ff81c8376ed6d36f74b2fe605a96d9653b4e0627045927ae8b6ab2fa0",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741497017"
+        },
+        {
+          "id": 14741480779,
+          "name": "windows-godot-headless-10-44989006830-1",
+          "bytes": 178157,
+          "digest": "sha256:884c2dfb61b578aba95c0f87cfa669a29e8f8516a47847ccd0361b700d0af8ba",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:47Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741480779"
+        },
+        {
+          "id": 14741456586,
+          "name": "windows-godot-headless-6-44989006830-1",
+          "bytes": 127367,
+          "digest": "sha256:8baa1b001ebbf17e41755924277ea806250127e9d4285d53380c6efca621086a",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:26Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741456586"
+        },
+        {
+          "id": 14741372969,
+          "name": "linux-godot-shard-20-44989006830-1",
+          "bytes": 137304,
+          "digest": "sha256:a8d2f2c50bf0c99de9f96235dd6e277bd2d4722d7e3a27d0c7b042ef7ef73841",
+          "expired": false,
+          "expires_at": "2026-12-22T05:37:12Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741372969"
+        },
+        {
+          "id": 14741371981,
+          "name": "windows-godot-headless-11-44989006830-1",
+          "bytes": 178114,
+          "digest": "sha256:ae83fd1e89043187e30ba892d469740eea0b82224663801f7f5905067459eb96",
+          "expired": false,
+          "expires_at": "2026-12-22T05:29:47Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741371981"
+        },
+        {
+          "id": 14741296725,
+          "name": "linux-godot-shard-6-44989006830-1",
+          "bytes": 156739,
+          "digest": "sha256:c6db4d164e2cf1371e4e7080f0e5d5d2aeaddc752ac02c7e48e40413ab0363bb",
+          "expired": false,
+          "expires_at": "2026-12-22T05:34:21Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741296725"
+        },
+        {
+          "id": 14741277767,
+          "name": "windows-godot-headless-21-44989006830-1",
+          "bytes": 127319,
+          "digest": "sha256:9b01d82254d291b271daa72f541f61a233efe729fe7646d0777f462e14d43078",
+          "expired": false,
+          "expires_at": "2026-12-22T05:33:23Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741277767"
+        },
+        {
+          "id": 14741277127,
+          "name": "windows-godot-headless-2-44989006830-1",
+          "bytes": 84869,
+          "digest": "sha256:4de2ab6fd73046bcc0b7d74eca05bc431ec5fbceefd404f3bec1957ff923e09a",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:37Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741277127"
+        },
+        {
+          "id": 14741276985,
+          "name": "windows-godot-headless-9-44989006830-1",
+          "bytes": 133266,
+          "digest": "sha256:dab3e991caa6becefb4aa3817ee9bbb068db1264bf5d6a41e23e5ef4e5a5f27b",
+          "expired": false,
+          "expires_at": "2026-12-22T05:27:28Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741276985"
+        },
+        {
+          "id": 14741248409,
+          "name": "linux-godot-shard-14-44989006830-1",
+          "bytes": 130376,
+          "digest": "sha256:ecb9d89436b09841f35108a7164066275e47bdde27a5b8bde345827d8f61d9fb",
+          "expired": false,
+          "expires_at": "2026-12-22T05:37:01Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741248409"
+        },
+        {
+          "id": 14741217265,
+          "name": "windows-godot-headless-1-44989006830-1",
+          "bytes": 134520,
+          "digest": "sha256:08fa1a9c39653c2c586f0dc22e7759a89c0461610044acc8338b835e967a263d",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:28Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741217265"
+        },
+        {
+          "id": 14741212765,
+          "name": "windows-godot-headless-18-44989006830-1",
+          "bytes": 147553,
+          "digest": "sha256:2a7007bd97b44dcf42baec163564bf62c3fd7f5b198596c1bbdfce5daf9a3ac6",
+          "expired": false,
+          "expires_at": "2026-12-22T05:31:34Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741212765"
+        },
+        {
+          "id": 14741193489,
+          "name": "linux-godot-shard-19-44989006830-1",
+          "bytes": 317837,
+          "digest": "sha256:53825568c4b14a2eecd1243b981df8e65ea6a115f8d838ec5c1d79f20bc04b2c",
+          "expired": false,
+          "expires_at": "2026-12-22T05:36:51Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741193489"
+        },
+        {
+          "id": 14741188627,
+          "name": "physical-timing-44989006830-1",
+          "bytes": 4109,
+          "digest": "sha256:d3379c6268e4dc49851446cbe9e4e01519c75aee0b85feca7eb2ef4583bdd1be",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741188627"
+        },
+        {
+          "id": 14741117434,
+          "name": "windows-godot-headless-15-44989006830-1",
+          "bytes": 335993,
+          "digest": "sha256:0330a0a384a89512e3b9598f3c6d615cd404ec0503ecb36eb43c26522c70bf91",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:01Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741117434"
+        },
+        {
+          "id": 14741108933,
+          "name": "linux-godot-shard-23-44989006830-1",
+          "bytes": 607485,
+          "digest": "sha256:9ab967484d60ddaf8c1fc8ec74946af445a681097c9264f95d7f759378af0367",
+          "expired": false,
+          "expires_at": "2026-12-22T05:37:36Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741108933"
+        },
+        {
+          "id": 14741072737,
+          "name": "windows-godot-headless-5-44989006830-1",
+          "bytes": 142760,
+          "digest": "sha256:a8790a55d798f7de55371edb863d140de715419a237fb6813e2963c8ab6a7d69",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:13Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741072737"
+        },
+        {
+          "id": 14741032953,
+          "name": "windows-godot-headless-0-44989006830-1",
+          "bytes": 475271,
+          "digest": "sha256:36c457e16d0da5acb8407b17c429cb9bff7c899fbddc62dbc9e800ca4bd6ea72",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:25Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14741032953"
+        },
+        {
+          "id": 14740973108,
+          "name": "windows-godot-headless-7-44989006830-1",
+          "bytes": 86135,
+          "digest": "sha256:951e35616b76431eb2bb06a6bc3ed31574594fb3820e2cce95dd4b58160ff5dd",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:07Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740973108"
+        },
+        {
+          "id": 14740939065,
+          "name": "linux-godot-shard-9-44989006830-1",
+          "bytes": 156814,
+          "digest": "sha256:612d1344aba312e1ae889377987ad8264d56c4a64b045272c68e305f4a2c350f",
+          "expired": false,
+          "expires_at": "2026-12-22T05:34:08Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740939065"
+        },
+        {
+          "id": 14740904424,
+          "name": "linux-godot-shard-15-44989006830-1",
+          "bytes": 48214,
+          "digest": "sha256:020c655230fbead5afeb2e48a5dbf7239944d6a3526275f460cd65ac6aa89315",
+          "expired": false,
+          "expires_at": "2026-12-22T05:36:24Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740904424"
+        },
+        {
+          "id": 14740903289,
+          "name": "windows-godot-headless-8-44989006830-1",
+          "bytes": 103383,
+          "digest": "sha256:4efc2e5679a0eb65d51ab8a872440c637648a83431a0924260ea6bcfcf4afa7c",
+          "expired": false,
+          "expires_at": "2026-12-22T05:27:56Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740903289"
+        },
+        {
+          "id": 14740864445,
+          "name": "linux-godot-shard-7-44989006830-1",
+          "bytes": 81184,
+          "digest": "sha256:3a0dcaa14709e46014c7aa1061b5f7771d1f9bea0ad9cf012405e9d76d33274b",
+          "expired": false,
+          "expires_at": "2026-12-22T05:35:33Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740864445"
+        },
+        {
+          "id": 14740849802,
+          "name": "linux-godot-shard-12-44989006830-1",
+          "bytes": 136473,
+          "digest": "sha256:f8f826640e6c17b86171ad876760f940205e9c60d01e14bb95c7ff3e9b7e2556",
+          "expired": false,
+          "expires_at": "2026-12-22T05:37:02Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740849802"
+        },
+        {
+          "id": 14740843969,
+          "name": "windows-godot-headless-14-44989006830-1",
+          "bytes": 409147,
+          "digest": "sha256:23d0011c28125ee1536d1c867a25f565e28280389a93c7f4a31854f953c50e06",
+          "expired": false,
+          "expires_at": "2026-12-22T05:31:25Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740843969"
+        },
+        {
+          "id": 14740834901,
+          "name": "linux-godot-shard-16-44989006830-1",
+          "bytes": 162485,
+          "digest": "sha256:d720562fc5700ec96c4e61da463de16149bfb674269ca8bc6ce4ebb7ae1b0adb",
+          "expired": false,
+          "expires_at": "2026-12-22T05:36:29Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740834901"
+        },
+        {
+          "id": 14740794801,
+          "name": "linux-godot-shard-5-44989006830-1",
+          "bytes": 4032349,
+          "digest": "sha256:ff453f42c1880361b8c793cd7abbc0162ad575483aafb6a882f5b8049c4e83bd",
+          "expired": false,
+          "expires_at": "2026-12-22T05:33:45Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740794801"
+        },
+        {
+          "id": 14740774178,
+          "name": "windows-godot-headless-4-44989006830-1",
+          "bytes": 138621,
+          "digest": "sha256:98aea61920cbf3f1dcd5b8b985c9ba0ea9d9b85a3446fd99c13a62f213fa945b",
+          "expired": false,
+          "expires_at": "2026-12-22T05:27:16Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740774178"
+        },
+        {
+          "id": 14740764831,
+          "name": "windows-godot-headless-20-44989006830-1",
+          "bytes": 129559,
+          "digest": "sha256:9b01bdba580d8aae9b14fd9f11fa1ce8f1f70addef378adf8a880d18fb14f323",
+          "expired": false,
+          "expires_at": "2026-12-22T05:31:07Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740764831"
+        },
+        {
+          "id": 14740744419,
+          "name": "windows-godot-headless-12-44989006830-1",
+          "bytes": 407189,
+          "digest": "sha256:657c717598b70dd39e58c63358a6fca2c6e9d49c4cbb51b46d32317cd05364c7",
+          "expired": false,
+          "expires_at": "2026-12-22T05:28:10Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740744419"
+        },
+        {
+          "id": 14740744400,
+          "name": "windows-godot-headless-3-44989006830-1",
+          "bytes": 90154,
+          "digest": "sha256:1606aa79777743f6fb13916f32a360e69b1856dcb01ddc3ebfbd52ee466db0ab",
+          "expired": false,
+          "expires_at": "2026-12-22T05:27:57Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740744400"
+        },
+        {
+          "id": 14740684175,
+          "name": "linux-godot-shard-13-44989006830-1",
+          "bytes": 130760,
+          "digest": "sha256:8e6973d590faf0f90d1bd6c70dfdcc5099c281c1c4212a652aa83bfc31406f8a",
+          "expired": false,
+          "expires_at": "2026-12-22T05:34:38Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740684175"
+        },
+        {
+          "id": 14740654453,
+          "name": "linux-godot-shard-0-44989006830-1",
+          "bytes": 421757,
+          "digest": "sha256:04979f8123b49d8c9f7d60568705f337b57d789186c43335e0843bf9443d5559",
+          "expired": false,
+          "expires_at": "2026-12-22T05:34:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740654453"
+        },
+        {
+          "id": 14740639490,
+          "name": "linux-godot-shard-11-44989006830-1",
+          "bytes": 92810548,
+          "digest": "sha256:11bfc9c92966c5a2eab0bab929131360986eb1c5628f98ea9ac303c45f01a30d",
+          "expired": false,
+          "expires_at": "2026-12-22T05:36:05Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740639490"
+        },
+        {
+          "id": 14740613487,
+          "name": "godot-execution-plan-44989006830-1",
+          "bytes": 12781,
+          "digest": "sha256:727894efe67cfe8e3e24e361bb4dd3a71b866ae59b8f003c09c1fb7c2372c81d",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740613487"
+        },
+        {
+          "id": 14740479778,
+          "name": "windows-godot-headless-22-44989006830-1",
+          "bytes": 155959,
+          "digest": "sha256:f7bd3fec0f169bc238203b99724e805798cbf51333b2385d46ba485656d35286",
+          "expired": false,
+          "expires_at": "2026-12-22T05:32:10Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740479778"
+        },
+        {
+          "id": 14740464321,
+          "name": "native-candidate-windows-44989006830-1",
+          "bytes": 2100737,
+          "digest": "sha256:7528816f3a888919148ffedbbeecf2e49ca81785b65efd794e263a2dd3ecf4f9",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740464321"
+        },
+        {
+          "id": 14740279575,
+          "name": "godot-build-timing-windows-44989006830-1",
+          "bytes": 13421,
+          "digest": "sha256:9ac3db03b4a042e4338db42e5975b0be78a55e91459c9242d52fffec54cca09c",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830/artifacts/14740279575"
+        }
+      ]
+    },
+    {
+      "run_id": 44989006734,
+      "total_count": 4,
+      "artifacts": [
+        {
+          "id": 14741645804,
+          "name": "retrieval-44989006734",
+          "bytes": 1490760,
+          "digest": "sha256:27dc045cb51443915ac3212039ff29a1e8bd83a9e04caaf05d74b04a1575c364",
+          "expired": false,
+          "expires_at": "2026-12-22T05:29:35Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006734/artifacts/14741645804"
+        },
+        {
+          "id": 14741351417,
+          "name": "soliding-build-inventory-44989006734-1",
+          "bytes": 1413,
+          "digest": "sha256:2c1c595992fda18ee2bd1e2755af37c30d991e80ec850d8daf2eadc264481683",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006734/artifacts/14741351417"
+        },
+        {
+          "id": 14740634013,
+          "name": "material-catalogue-parity-44989006734-1",
+          "bytes": 8464,
+          "digest": "sha256:462cce03ff4a0fdf23678271e35f8b949394d00bd3ef6ad1db34d65397bda952",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006734/artifacts/14740634013"
+        },
+        {
+          "id": 14739914971,
+          "name": "ci-workflow-inventory-44989006734-1",
+          "bytes": 19524,
+          "digest": "sha256:b5d907be7cce2fc256311acc06530d4f14260cb3425a2db4f62851ef95f340a7",
+          "expired": false,
+          "expires_at": "2027-02-20T05:20:49Z",
+          "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006734/artifacts/14739914971"
+        }
+      ]
+    },
+    {
+      "run_id": 44976089046,
+      "total_count": 6,
+      "artifacts": [
+        {
+          "id": 14737061119,
+          "name": "ramdisk-four-shard-12-44976089046-1",
+          "bytes": 1489618,
+          "digest": "sha256:3d1c53329275a802e401957111950d75ffbd3401787c93f22844526be13bc45b",
+          "expired": false,
+          "expires_at": "2027-02-20T02:26:22Z",
+          "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976089046/artifacts/14737061119"
+        },
+        {
+          "id": 14736721982,
+          "name": "ramdisk-four-final-44976089046-1",
+          "bytes": 4969,
+          "digest": "sha256:89470d421f61cb6e43df04b22c3c049a6cc08b5c65dc301b3b502b1a775c60d5",
+          "expired": false,
+          "expires_at": "2027-02-20T02:26:22Z",
+          "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976089046/artifacts/14736721982"
+        },
+        {
+          "id": 14736254917,
+          "name": "ramdisk-four-shard-19-44976089046-1",
+          "bytes": 2055642,
+          "digest": "sha256:ad72ab595d9d329ee4ef02a24e320b9119d9fe9f2cc5a1bcefc884073303ced6",
+          "expired": false,
+          "expires_at": "2027-02-20T02:26:22Z",
+          "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976089046/artifacts/14736254917"
+        },
+        {
+          "id": 14735872237,
+          "name": "ramdisk-four-source-built-44976089046-1",
+          "bytes": 22266305,
+          "digest": "sha256:b84ed0e506f523d75a5dae83b9d7165af9dc8468a40116f5de598d52fba83676",
+          "expired": false,
+          "expires_at": "2027-02-20T02:26:22Z",
+          "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976089046/artifacts/14735872237"
+        },
+        {
+          "id": 14735778474,
+          "name": "ramdisk-four-shard-2-44976089046-1",
+          "bytes": 613200,
+          "digest": "sha256:58c69fd61a9457fc8da6a2f2a2215e94f7040c1e04797c32246e5af2f9a6bed0",
+          "expired": false,
+          "expires_at": "2027-02-20T02:26:22Z",
+          "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976089046/artifacts/14735778474"
+        },
+        {
+          "id": 14735449503,
+          "name": "ramdisk-four-shard-6-44976089046-1",
+          "bytes": 1134045,
+          "digest": "sha256:c7554e932d24606ba5fa2e48c99a7f5df39a61841f7a042f24d13952e29bc14e",
+          "expired": false,
+          "expires_at": "2027-02-20T02:26:22Z",
+          "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976089046/artifacts/14735449503"
+        }
+      ]
+    },
+    {
+      "run_id": 44976706404,
+      "total_count": 5,
+      "artifacts": [
+        {
+          "id": 14737320711,
+          "name": "ramfirst-shard-2-44976706404-1",
+          "bytes": 635692,
+          "digest": "sha256:8cb035094bfa3ff1ab9c86e19de3877e47fcff73c7cf47b87a8b3bb05d11c8ed",
+          "expired": false,
+          "expires_at": "2027-02-20T02:34:11Z",
+          "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976706404/artifacts/14737320711"
+        },
+        {
+          "id": 14737077528,
+          "name": "ramfirst-shard-12-44976706404-1",
+          "bytes": 1516540,
+          "digest": "sha256:9ed2bd13dc2ab2d266962b2040dea333734cce2483641da3386dfd94e414dd81",
+          "expired": false,
+          "expires_at": "2027-02-20T02:34:11Z",
+          "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976706404/artifacts/14737077528"
+        },
+        {
+          "id": 14736828523,
+          "name": "ramfirst-four-final-44976706404-1",
+          "bytes": 3443,
+          "digest": "sha256:ac81c8174e3e6cb7eac8d85e60f9747434b5ed47ccf70ce2c6b03a3e0504cf63",
+          "expired": false,
+          "expires_at": "2027-02-20T02:34:11Z",
+          "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976706404/artifacts/14736828523"
+        },
+        {
+          "id": 14736681530,
+          "name": "ramfirst-shard-19-44976706404-1",
+          "bytes": 2087738,
+          "digest": "sha256:f7a0a9c6886b6b04ecfa57cbf70bc5c6c2090df9f0c7018ce02b27ecbade69aa",
+          "expired": false,
+          "expires_at": "2027-02-20T02:34:11Z",
+          "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976706404/artifacts/14736681530"
+        },
+        {
+          "id": 14736299708,
+          "name": "ramfirst-shard-6-44976706404-1",
+          "bytes": 1159716,
+          "digest": "sha256:084f764e571bf0e50a53f6792baeabe5b021f5c41a0526c3485a39de68299057",
+          "expired": false,
+          "expires_at": "2027-02-20T02:34:11Z",
+          "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976706404/artifacts/14736299708"
+        }
+      ]
+    }
+  ],
+  "raw_archives_replayed_in_this_mission": false,
+  "raw_failure_logs_retrieved": [
+    {
+      "pr": 731,
+      "job_id": 137062184664,
+      "bytes": 129755,
+      "sha256": "22c2f31310622d716b7001cdf19571161b07306447d0227ea72c28a5544d3af8",
+      "scope": "Original failed provider job log retrieved as decoded text; retained outside Git in mission evidence bundle.",
+      "path_in_mission_evidence": "historical-failure-137062184664.log"
+    },
+    {
+      "pr": 735,
+      "job_id": 137071626745,
+      "bytes": 130172,
+      "sha256": "fa9a36cc1d6dfde5f42d3128a068fd84fd5ac112d441a7cb8fb16a51ff61d532",
+      "scope": "Original failed provider job log retrieved as decoded text; retained outside Git in mission evidence bundle.",
+      "path_in_mission_evidence": "historical-failure-137071626745.log"
+    }
+  ],
+  "artifact_count": 260,
+  "artifact_bytes": 590554368,
+  "earliest_expiry": "2026-12-21T12:26:45Z",
+  "expired_count": 0
+}

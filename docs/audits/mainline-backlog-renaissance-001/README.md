@@ -1,6 +1,6 @@
 # MAINLINE-BACKLOG-RENAISSANCE-001
 
-**Checkpoint A — 4 December 2026. Draft/HOLD; execution is ongoing.**
+**Checkpoints A–C — 4 December 2026. Draft/HOLD; execution is ongoing.**
 
 This dated investigation is historical admission evidence, not current product
 policy, merge authority or physical owner acceptance. No Ready promotion, merge,
@@ -25,12 +25,20 @@ before owner action. The final refresh will also include this mission's PRs.
   baseline and honest counts.
 - [Programme graph](programme-dependency-graph.json): branch-target metadata is
   distinct from semantically reviewed dependencies.
-- [Conditional retirements](conditional-retirement-register.json): initially
-  empty; age and ancestry alone establish no retirement.
+- [Conditional retirements](conditional-retirement-register.json): 31 source-bound
+  recommendations, each with acceptance and evidence-retention conditions.
+  No PR has been closed.
 
-At this checkpoint census records remain metadata-only. Independent specialist
-reviews must bind the exact captured head. Unknown meaningful implementation or
-executed sources are null, not silently equated with branch heads.
+Source-bound specialist reviews cover 60 records, including 42 deep semantic and
+obligation reviews. Another 20 cumulative records have complete leaf comparisons
+and named dependency triage, without semantic retirement proof. The remaining
+records retain preliminary metadata classifications. Unknown meaningful
+implementation or executed sources remain null. The generated provenance file
+owns exact counts; a complete census is not complete semantic closure.
+
+See [Checkpoint B–C: admission engineering and historical recovery](CHECKPOINT-B-C.md)
+for current candidates, actual corrections, qualification limits and the 31
+conditional recommendations.
 
 ## Engineering lanes and admission sequence
 
@@ -41,10 +49,12 @@ CI alone writes shared workflows. Sparse isolated workspaces reuse read-only Git
 objects and preserve other missions' working files. About 700 MiB of shared disk
 was free at the start; disposable runtime work can use temporary memory storage.
 
-The sequence remains A01 #877, A02 #880, and cumulative admission after Claude's
-frozen handover. #802 is an independent editorial candidate. Preserve #880's Q5
-evaluator while session reconciliation proceeds separately, avoiding unnecessary
-delay to ordinary maintenance owner evaluation.
+The sequence starts with A01 #877, then ordinary Workbench admission. A02 can use
+the frozen #880 fallback or the integrated #913 successor after its complete
+qualification and owner evaluation. #802 is an independent editorial candidate;
+#914 recovers historical authoring guides and #915 adds portfolio verification.
+Their small software/documentation decisions do not depend on Claude's eventual
+cumulative admission. Preserve the exact original #880 Q5 evaluator.
 
 ## Protected ownership
 

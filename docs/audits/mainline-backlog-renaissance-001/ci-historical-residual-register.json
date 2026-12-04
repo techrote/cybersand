@@ -1,0 +1,96 @@
+{
+  "observed_at": "2026-12-04T18:29:38.518939+00:00",
+  "scope": "Nine selected historical CI families. Five conditional archival recommendations require explicit nonselection and retained evidence; no actual PR closure.",
+  "records": [
+    {
+      "number": 701,
+      "head": "2cf96371a00192c72bfcda1cb3dacea44cb00d42",
+      "scope": "One added exact-main Windows friend-playtest workflow.",
+      "classification": "TARGETED CORRECTION REQUIRED",
+      "unique_residual_disposition": "Retain the workflow as a narrow design donor; a current projection needs complete pagination, accepted producer/attempt custody, exact immutable-archive readback and current process ownership. Do not merge the stale workflow or discard its independent convenience.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": null,
+      "original_qualification_recovery": null
+    },
+    {
+      "number": 708,
+      "head": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+      "scope": "Fifteen-path early acquisition/preflight, shared Godot download, explicit Gentek publication-request and source-fence experiment.",
+      "classification": "PARTIALLY INCORPORATED",
+      "unique_residual_disposition": "Keep unique acquisition/publication alternatives as historical donors. Do not broaden runtime publication or replace current source fences during this mission. Early failure ordering is retained in current workflows; absence of the old tools is not itself a bug.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "8973470c9ed9b9ca6f467d0ac193994f91390a56",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/ci-opt002-original-recovery.json"
+    },
+    {
+      "number": 718,
+      "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+      "scope": "Ten-path seven-family Native split, matrix ordering and family-specific custody controls, retaining twenty original commands.",
+      "classification": "HISTORICAL EVIDENCE",
+      "unique_residual_disposition": "Retain the split architecture and its family-specific adverse controls for a future explicitly selected scheduling study. The held seven-family implementation is not an omitted production requirement. No independent improvement is projected solely to increase admission count.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "9ae8b2a483d756af18ad21f1d99f529645640f12",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/worldgen-family-separation-recovery.json"
+    },
+    {
+      "number": 721,
+      "head": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+      "scope": "Six-path cold Make graph ordering of two long world_generation objects, in-recipe directory creation and matching compiler-double controls.",
+      "classification": "HISTORICAL EVIDENCE",
+      "unique_residual_disposition": "Retain the source, cold-graph rendezvous controls and original matched profiles. The test-only scheduling assertions are tied to the deliberately unselected graph and should not be transplanted into current main as a new production requirement.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/worldgen-compiler-recovery.json"
+    },
+    {
+      "number": 731,
+      "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "scope": "Two-path 12/12 GDExtension cap change and candidate-specific fail-fast/cap assertion.",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "unique_residual_disposition": "Deliberately do not adopt 12/12 or its policy-conflicting assertion. Preserve immutable original source, actual tested merge, successful GDE campaign and failed Documentation log.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "bfe9d03e6d7b216725919b106fb44ded9e7d29f0",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+    },
+    {
+      "number": 732,
+      "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "scope": "Three added experiment files: four Linux shards, same-host stock/copy-to-tmpfs trials and strict aggregate reducer.",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "unique_residual_disposition": "Preserve the unique experimental harness and complete original trial evidence on its immutable branch. Do not promote a storage experiment into ordinary CI or relabel it as RAM-first.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+    },
+    {
+      "number": 733,
+      "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "scope": "Three added experiment files: tmpfs mount before independent direct checkouts, paired builds/runs and strict reducer.",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "unique_residual_disposition": "Preserve true RAM-first apparatus and original paired source/build/run records as historical evidence, including neutral/adverse performance observations. No production default or test population is imported.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+    },
+    {
+      "number": 735,
+      "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "scope": "Five-path 16/16 GDExtension cap change, narrow policy exception, candidate tests and policy documentation.",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "unique_residual_disposition": "Deliberately do not import the higher-cap exception or assertion. Preserve both original failed-policy source fea11a6 and corrected d170da4 source/campaigns; a corrected success does not erase the original failure.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "8c606a1e440367f2e60fabfe48f137b2831c4c00",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+    },
+    {
+      "number": 739,
+      "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "scope": "Five-path Linux14/Windows18 cap change, platform-specific 16/18 policy ceilings, candidate tests and documentation.",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "unique_residual_disposition": "Deliberately retain ordinary8/8 caps. Preserve asymmetric source, actual tested merge and original job/artifact observations for future evidence use. No unique ordinary correctness fix is lost.",
+      "source_equivalence": "No complete non-audit changed file is byte-identical to current main; semantic inclusion/nonselection is assessed explicitly, not inferred from this absence.",
+      "original_qualified_source": "b1179c12b5cef3a55495b22713738eaad4e2b414",
+      "original_qualification_recovery": "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+    }
+  ]
+}

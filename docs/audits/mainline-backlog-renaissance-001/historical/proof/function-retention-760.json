@@ -1,0 +1,54 @@
+{
+  "pr": 760,
+  "head": "d5b2def695e64d8ab0c79fcc986a9d5ae250c75d",
+  "base": "a85b3a5655e7f711ce27fbfc8fee7819332006f0",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "functions": [
+    {
+      "path": "godot/scripts/main.gd",
+      "function": "_publish_workbench_keyboard",
+      "state": "changed_function"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "function": "pilot_instance",
+      "state": "exact_retained_function"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_interaction.gd",
+      "function": "actively_manipulating",
+      "state": "exact_retained_function"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_interaction.gd",
+      "function": "blocks_human_input",
+      "state": "exact_retained_function"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_panel.gd",
+      "function": "mount",
+      "state": "exact_retained_function"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_panel.gd",
+      "function": "_close_and_focus",
+      "state": "exact_retained_function"
+    },
+    {
+      "path": "godot/tests/test_workbench_actor_configuration_native.gd",
+      "function": "keyboard_edge",
+      "state": "exact_retained_function"
+    },
+    {
+      "path": "godot/tests/test_workbench_actor_configuration_native.gd",
+      "function": "exercise_pilot_input",
+      "state": "changed_function"
+    },
+    {
+      "path": "godot/tests/test_workbench_actor_configuration_native.gd",
+      "function": "exercise",
+      "state": "changed_function"
+    }
+  ],
+  "scope": "Only top-level GDScript functions changed by original PR; complete original changed trees separately registered. Non-function declarations require semantic review."
+}

@@ -1,0 +1,58 @@
+{
+  "pr": 709,
+  "title": "SWARM-006 Draft/HOLD \u2014 exact same-crop OFF/ON comparison from owner saved setup",
+  "head": "9daceee82b5f06b1c32867a1f274f4bebf9f91ff",
+  "head_tree": "d34679caa04714dfd6f3099d9563bfbdba2bb32c",
+  "base": "4e8ff0b01043d9e1bed336559b17e37283094add",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "ancestor_of_main": true,
+  "base_ancestor_of_head": true,
+  "changed_paths": [
+    {
+      "path": ".github/workflows/swarm006-owner-exact-crop.yml",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "10fc800d471906622d06eebeb56137eed168f7b3"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "10fc800d471906622d06eebeb56137eed168f7b3"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/swarm006/README-EXACT-CROP.md",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a3a84a82a22bcce741aa06d87292cd0e024474e8"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a3a84a82a22bcce741aa06d87292cd0e024474e8"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/swarm006/compare_saved_setup.ps1",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0894c6391a1756b0b0b1490c3ab42e270bf32052"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0894c6391a1756b0b0b1490c3ab42e270bf32052"
+      },
+      "state": "exact_retained"
+    }
+  ],
+  "state_counts": {
+    "exact_retained": 3
+  },
+  "scope": "Complete current head vs recorded PR base tree delta. Metadata equality includes mode/type/blob; semantic inclusion requires separate review."
+}

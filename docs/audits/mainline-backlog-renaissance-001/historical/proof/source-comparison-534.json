@@ -1,0 +1,54 @@
+{
+  "pr": 534,
+  "title": "docs: record owner physics convergence and gameplay-first product sequence",
+  "head": "62422e83a40ab571c3b920accf2d0579d79a6c12",
+  "ancestor": false,
+  "merge_base": "1f82dac1cebc9b38a319153354e4bcc774289417",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "994112dfb3501bbdbd2a2c1f46c4238858d7f4fe",
+  "changed_paths": [
+    {
+      "path": "AGENTS.md",
+      "donor": "100644 blob 54680af7c193e98ac52e2f4d5dbf4e9227e03fa0",
+      "main": "100644 blob 5325fb6750575409d17476380ee66b3e429c5c0e",
+      "merge_base": "100644 blob d12d9d07101b7f7bc734835cf4b4b7849fca16d8",
+      "state": "different"
+    },
+    {
+      "path": "README.md",
+      "donor": "100644 blob d8bd177a62275830b5c6d45093976d46d448d477",
+      "main": "100644 blob 5e632b5b90515dd7f9eb86896c22b05112fc9be7",
+      "merge_base": "100644 blob 5c2899fe6e961b2a2a639205ecf5cbee858aae3a",
+      "state": "different"
+    },
+    {
+      "path": "docs/README.md",
+      "donor": "100644 blob 2d189b0d04ecf05b9c3129f001e701d022783c26",
+      "main": "100644 blob e385c93652c7025dc52aaab2f2f926ab38eaab08",
+      "merge_base": "100644 blob 06659672163bec2fff5c7e60d1aaf35a98ca0a25",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/product-intent-and-priorities.md",
+      "donor": "100644 blob 4983c346a830174b67f2ae516407ff8ce7c29019",
+      "main": "100644 blob 8e2ab56f5dbf059018ccaa97646e17a71308cf34",
+      "merge_base": "100644 blob 3965d5a65b541c6f502fcbda362788df1985524b",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/retrieval-index.md",
+      "donor": "100644 blob 402696756559f33be8f8ef0cb01434b13e6e8cb4",
+      "main": "100644 blob 82b6f04789eaf111f4735d9a3167c81a94625224",
+      "merge_base": "100644 blob 232db6518b4b2f2a3e432e429fd6251dcf4b9671",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "donor": "100644 blob 20eb0c6d91e31040849f10fb9d2fe711ed10e28a",
+      "main": "100644 blob 7146360a31a18b1034a851e3be8e73a8a179ebc7",
+      "merge_base": "100644 blob 58d806f26e0b59c610e0bb5abe17fe925a268266",
+      "state": "different"
+    }
+  ]
+}
