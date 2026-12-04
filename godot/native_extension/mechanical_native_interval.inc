@@ -39,6 +39,7 @@ bool CyberNativeCellWorld::mechanical_mutation_fenced() const noexcept {
     // ABA is refused while claims or committed transfer custody remain.
     if (object_shard_m5_ && (object_shard_m5_->pending() ||
         (object_shard_m5_->debris && object_shard_m5_->debris->active()!=0))) return true;
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active()) return true;
     return mechanical_.phase == MechanicalPhase::Prepared ||
         mechanical_.phase == MechanicalPhase::AwaitingNativeTick ||
         mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Held;
@@ -243,18 +244,49 @@ Dictionary CyberNativeCellWorld::mechanical_owner_bind(const Dictionary& request
 }
 
 Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& request) {
+    if (object_shard_m5_ && object_shard_m5_->pending())
+        return mechanical_result(false, "m5_pending_custody_requires_live_owner");
     using namespace mechanical_interval_detail;
     std::uint64_t generation{};
     if (!mechanical_owner() || !exact_keys(request, {"generation"}) ||
         !integer(request, "generation", generation, true) || !mechanical_.bound ||
         generation != mechanical_.generation || liquid_policy_session_generation_ != mechanical_.native_generation)
         return mechanical_result(false, "native_owner_identity");
+    // The admitted compact body has no scene node. Retire this exact stored
+    // resource here, on its actual owner, before permitting whole-World disposal.
+    // The Registry inventory remains authoritative until that explicit disposal;
+    // this is not deposition or natural material retirement.
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active()) {
+        if (!Thread::is_main_thread() || !object_shard_m5_)
+            return mechanical_result(false, "m5_micro_retirement_owner_required");
+        auto& state=*object_shard_m5_;
+        if (state.micro_resource_retirement.is_empty()) {
+            if (!state.micro_resource.is_valid())
+                return mechanical_result(false, "m5_micro_retirement_resource_required");
+            auto* server=PhysicsServer2D::get_singleton();
+            Dictionary retired;
+            retired["resource_id"]=String::utf8(std::to_string(state.micro_resource.get_id()).c_str());
+            retired["space_id"]=String::utf8(std::to_string(server->body_get_space(state.micro_resource).get_id()).c_str());
+            retired["owner_generation"]=String::utf8(std::to_string(mechanical_.generation).c_str());
+            retired["completed_tick"]=String::utf8(std::to_string(world_->completed_tick_index()).c_str());
+            retired["shape_count"]=server->body_get_shape_count(state.micro_resource);
+            server->free_rid(state.micro_resource);
+            state.micro_resource=RID();
+            retired["body_freed"]=true;
+            retired["scope"]="explicit_whole_owner_disposal";
+            retired["natural_material_retirement"]=false;
+            state.micro_resource_retirement=retired;
+        }
+    }
     // The material/consumed-time ledger survives mechanical resource retirement.
     // Reconstructing another solver from these values is not solver rollback.
     mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     mechanical_.phase = MechanicalPhase::Held;
     mechanical_.fault = "native_owner_retired_requires_world_replacement";
-    return mechanical_result(true, "native_owner_retired");
+    auto result=mechanical_result(true, "native_owner_retired");
+    if(object_shard_m5_&&!object_shard_m5_->micro_resource_retirement.is_empty())
+        result["m5_micro_resource_retirement"]=object_shard_m5_->micro_resource_retirement.duplicate(true);
+    return result;
 }
 
 Dictionary CyberNativeCellWorld::mechanical_interval_begin(const Dictionary& request) {
@@ -376,7 +408,8 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         return mechanical_hold("native_workbench_sample_required");
     }
     if (shard_owner()) {
-        native_result = object_shard_accept_motion(poses);
+        native_result = shard_lab_->coordinator_->microfragment_active()
+            ? object_shard_m5_accept_motion(poses) : object_shard_accept_motion(poses);
         mechanical_.internal_operation = false;
         const auto material_after = shard_lab_->coordinator_->world_material_revision();
         mechanical_.material_effects_committed = mechanical_.material_effects_committed ||

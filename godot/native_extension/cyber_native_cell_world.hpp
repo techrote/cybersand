@@ -310,6 +310,8 @@ private:
     // Destroy before any World replacement. Never owns or ticks another World.
     Ref<CyberObjectShardLab> shard_lab_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
+    // Internal actual selected-owner readback; never bound as a caller receipt API.
+    [[nodiscard]] Dictionary object_shard_m5_accept_motion(const Array& poses);
     std::thread::id shard_owner_thread_{};
     bool shard_quarantined_{};
     std::vector<std::uint16_t> shard_gcr_mask_;

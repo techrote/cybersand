@@ -465,6 +465,11 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
         last_tick_error_="M5 pending transfer requires forward completion before World replacement";
         return false;
     }
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active() &&
+        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
+        return false;
+    }
     if (active_resident_handle_!=0) {
         last_tick_error_="Resident active World requires an admitted handoff before reset";
         return false;
@@ -2418,6 +2423,11 @@ double CyberNativeCellWorld::density_scale(cybersand::Material material, double 
 bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
     if (object_shard_m5_ && object_shard_m5_->pending()) {
         last_tick_error_="M5 pending transfer requires forward completion before World replacement";
+        return false;
+    }
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active() &&
+        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
         return false;
     }
     if (active_resident_handle_!=0) {

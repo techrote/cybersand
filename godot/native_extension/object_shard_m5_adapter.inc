@@ -36,6 +36,8 @@ Dictionary capture(const os::FragmentCandidate& c) {
     d["mass"]=values({x.mass.mass,x.mass.com_x,x.mass.com_y,x.mass.inertia});
     const auto& p=c.parent_pose;
     d["parent_pose"]=values({p.x,p.y,p.rotation,p.vx,p.vy,p.angular_velocity});
+    const auto& proposed=c.proposed_pose;
+    d["proposed_pose"]=values({proposed.x,proposed.y,proposed.rotation,proposed.vx,proposed.vy,proposed.angular_velocity});
     d["parent_mass"]=values({c.parent_mass.mass,c.parent_mass.com_x,c.parent_mass.com_y,c.parent_mass.inertia});
     Array a;for(const auto& x:c.capture.atoms)a.push_back(atom(x));d["atoms"]=a;
     d["owns_material"]=false;return d;
@@ -96,16 +98,24 @@ Dictionary body(RigidBody2D* node,const os::Shard& shard,const os::PoseSample& p
     const double inertia=p->body_get_param(rid,PhysicsServer2D::BODY_PARAM_INERTIA);
     const Vector2 com=p->body_get_param(rid,PhysicsServer2D::BODY_PARAM_CENTER_OF_MASS);
     const auto& expected=shard.geometry().mass;Array geometry;
+    // Rapier clears live velocity when the actual owner freezes and detaches
+    // a resource. The last completed moving state was authenticated before
+    // that operation and remains in native custody for parent/child activation.
+    const double expected_vx=frozen?0.:pose.vx,expected_vy=frozen?0.:pose.vy;
+    const double expected_angular=frozen?0.:pose.angular_velocity;
     if(!transform.is_equal_approx(Transform2D(pose.rotation,Vector2(pose.x,pose.y)))||
-        !near(velocity.x,pose.vx)||!near(velocity.y,pose.vy)||!near(angular,pose.angular_velocity)||
+        !near(velocity.x,expected_vx)||!near(velocity.y,expected_vy)||!near(angular,expected_angular)||
         !near(mass,expected.mass)||!near(inertia,expected.inertia)||
         !near(com.x,expected.com_x)||!near(com.y,expected.com_y)||!shapes(p,rid,shard.geometry().shapes,geometry))return d;
     d["verified"]=true;d["resource_id"]=number(rid.get_id());d["instance_id"]=number(node->get_instance_id());
     d["space_id"]=number(installed_space.get_id());d["admitted_space_id"]=number(space.get_id());
     d["pose"]=values({transform.get_origin().x,transform.get_origin().y,transform.get_rotation(),velocity.x,velocity.y,angular});
+    d["completed_source_pose"]=values({pose.x,pose.y,pose.rotation,pose.vx,pose.vy,pose.angular_velocity});
+    d["motion_basis"]=frozen?"actual frozen zero velocity; authenticated completed source motion retained":"actual completed moving resource";
     d["mass"]=mass;d["inertia"]=inertia;d["com"]=values({com.x,com.y});d["shapes"]=geometry;
     d["frozen"]=frozen;d["geometry_revision"]=number(shard.geometry().revision);return d;
 }
+#include "object_shard_m5_micro_readback.inc"
 } // namespace m5_bridge
 
 
@@ -122,6 +132,21 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
     if(!object_shard_m5_){d["phase"]="Idle";return d;}
     const auto& s=*object_shard_m5_;const auto& c=*shard_lab_->coordinator_;
     d["phase"]=phase(s.phase);d["pending"]=s.pending();d["dynamic"]=s.dynamic;
+    d["destination"]=s.micro_destination?"microfragment":"native_lattice";
+    const auto& micro=c.registry().microfragment();Dictionary compact;Array compact_atoms;
+    for(const auto& a:micro.inventory())compact_atoms.push_back(atom(a));
+    compact["active"]=micro.active;compact["quarantined"]=micro.quarantined;
+    compact["inventory"]=compact_atoms;compact["capacity_slots"]=int(os::kMicrofragmentSlots);
+    compact["bounds"]=values({double(micro.capture.bounds.x),double(micro.capture.bounds.y),
+        double(micro.capture.bounds.width),double(micro.capture.bounds.height)});
+    compact["capacity_atoms"]=int(os::kMicrofragmentAtoms);compact["capacity_shapes"]=int(os::kMicrofragmentShapes);
+    compact["observation"]=micro_observation(micro.observation);
+    compact["completed_native_tick"]=number(micro.completed_native_tick);
+    compact["installation"]=s.micro_installation.duplicate(true);
+    compact["resource_retirement"]=s.micro_resource_retirement.duplicate(true);
+    if(micro.active&&s.micro_resource_retirement.is_empty()){os::MicrofragmentInstallation actual;Dictionary physical;
+        micro_body(s.micro_resource,micro.capture,s.space,true,actual,physical);compact["physical"]=physical;}
+    d["microfragment"]=compact;
     d["transaction"]=number(s.reservation.transaction);
     d["destination_generation"]=number(s.reservation.generation);
     d["source_resource_id"]=number(s.source_resource);d["source_object_id"]=number(s.source_object);
@@ -202,9 +227,9 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
     }
     auto* node=Object::cast_to<RigidBody2D>(source_body);
-    if(operation=="inspect"||operation=="prepare"){
+    if(operation=="inspect"||operation=="prepare"||operation=="prepare_micro"){
         if(object_shard_m5_&&object_shard_m5_->pending())return refuse("transfer_pending");
-        if(operation=="prepare"&&object_shard_m5_&&object_shard_m5_->debris&&
+        if(operation!="inspect"&&object_shard_m5_&&object_shard_m5_->debris&&
             object_shard_m5_->debris->active()!=0)return refuse("active_motion_requires_explicit_edit_barrier");
         std::uint64_t id{},source_generation{};
         if(!mechanical_interval_detail::integer(identity,"id",id,true)||
@@ -222,11 +247,23 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(operation=="inspect"){Dictionary d;d["ok"]=true;d["capture"]=capture(candidate);d["physical"]=physical;return d;}
         if(candidate.capture.atoms.size()>256)return refuse("experimental_transfer_atom_capacity");
         if(identity.has("dynamic")&&identity["dynamic"].get_type()!=Variant::BOOL)return refuse("dynamic_boolean_required");
-        const bool dynamic=identity.get("dynamic",false);
+        const bool micro=operation=="prepare_micro";
+        const bool dynamic=!micro&&bool(identity.get("dynamic",false));
+        std::vector<m5_debris::Velocity> launch;
+        if(dynamic)launch.reserve(candidate.capture.atoms.size());
         if(dynamic)for(const auto& a:candidate.capture.atoms){
             const m5_debris::Cell cell{a.payload.state_a,a.payload.temperature,
                 static_cast<std::uint8_t>(a.payload.material),a.payload.state_b};
             if(!m5_debris::admissible(cell))return refuse("native_motion_payload_unsupported");
+            const auto& pose=candidate.parent_pose;const auto& mass=candidate.parent_mass;
+            const double cosine=std::cos(pose.rotation),sine=std::sin(pose.rotation);
+            const double lx=double(a.source_index%candidate.capture.source_bounds.width)+.5;
+            const double ly=double(a.source_index/candidate.capture.source_bounds.width)+.5;
+            m5_debris::Velocity velocity;
+            if(!m5_debris::inherited_velocity(pose.x+cosine*lx-sine*ly,pose.y+sine*lx+cosine*ly,
+                pose.x+cosine*mass.com_x-sine*mass.com_y,pose.y+sine*mass.com_x+cosine*mass.com_y,
+                pose.vx,pose.vy,pose.angular_velocity,velocity))return refuse("native_inherited_velocity_outside_q256_domain");
+            launch.push_back(velocity);
         }
         if(!object_shard_m5_)object_shard_m5_=std::make_unique<ObjectShardM5State>();
         auto& s=*object_shard_m5_;
@@ -235,13 +272,19 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
             m5_debris::world_v2::Contact::finite);
         if(dynamic&&(s.debris->held()||s.debris->active()+candidate.capture.atoms.size()>ObjectShardM5State::debris_capacity))
             return refuse("native_motion_capacity_or_hold");
+        // A completed native tick advances the composition frontier even when
+        // no body pose changed. Recompose the actual owned cohort at this
+        // completed frontier before native reservation; this advances no time.
+        if(!compose_shard_with_workbench_occupancy())return refuse("completed_composition_refresh");
         os::FragmentReservation reservation;
-        const auto reserved=c.prepare_fragment_hold(handle,reservation);
+        const auto reserved=micro?c.prepare_microfragment_hold(handle,reservation):
+            dynamic?c.prepare_native_debris_hold(handle,reservation):c.prepare_fragment_hold(handle,reservation);
         if(reserved!=os::Outcome::Accepted)return outcome(reserved);
         s.candidate=std::move(candidate);s.reservation=reservation;s.placement={};
         s.phase=Phase::Prepared;s.source_object=node->get_instance_id();s.source_resource=node->get_rid().get_id();
         s.native_generation=liquid_policy_session_generation_;s.owner_generation=generation;s.space=space;
-        s.dynamic=dynamic;s.motion_admitted=0;s.source_before=inventory(*source);s.physical_before=physical;
+        s.dynamic=dynamic;s.micro_destination=micro;s.motion_admitted=0;s.source_before=inventory(*source);s.physical_before=physical;
+        s.launch_velocities=std::move(launch);
         s.physical_frozen={};s.physical_after={};s.native_credit.clear();s.installed_terrain.clear();
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
     }
@@ -258,10 +301,40 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(s.phase!=Phase::Prepared)return refuse("precommit_cancellation_only");
         const auto result=c.cancel_fragment_hold(s.reservation);
         if(result!=os::Outcome::Cancelled)return outcome(result);
+        if(s.micro_destination)s.micro_resource=RID();
         s.phase=Phase::Cancelled;
+    }else if(operation=="micro_reserved"){
+        if(s.phase!=Phase::Prepared||!s.micro_destination||c.microfragment_active()||s.micro_resource.is_valid())
+            return refuse("micro_reservation_order");
+        if(!identity.has("destination_resource")||identity["destination_resource"].get_type()!=Variant::RID)
+            return refuse("actual_destination_resource_required");
+        const RID rid=identity["destination_resource"];
+        os::MicrofragmentInstallation installed;Dictionary physical;
+        if(!micro_body(rid,s.candidate.capture,s.space,false,installed,physical))return refuse("micro_reservation_readback");
+        const auto& p=s.candidate.proposed_pose;const auto& observed=installed.observation;
+        if(!near(observed.x,p.x)||!near(observed.y,p.y)||
+            !near(std::remainder(observed.rotation-p.rotation,6.283185307179586),0.))
+            return refuse("micro_prepared_pose");
+        s.micro_resource=rid;s.micro_installation=physical;
+    }else if(operation=="micro_install"){
+        if(s.phase!=Phase::Geometry||!s.micro_destination||!s.micro_resource.is_valid())
+            return refuse("micro_installation_order");
+        os::MicrofragmentInstallation installed;Dictionary physical;
+        if(!micro_body(s.micro_resource,s.candidate.capture,s.space,true,installed,physical))
+            return refuse("micro_actual_installation_readback");
+        installed.reservation=s.reservation;auto& p=installed.observation;
+        p.resource={s.micro_resource.get_id(),s.space.get_id(),s.owner_generation,s.reservation.generation};
+        p.transaction=s.reservation.transaction;p.reservation_generation=s.reservation.generation;
+        p.component_digest=s.candidate.capture.component_digest;p.geometry_revision=os::kMicrofragmentGeometryRevision;
+        p.completed_tick=world_->completed_tick_index();p.physics_step=mechanical_.physics_step;
+        p.pose_serial=++s.micro_pose_serial;
+        const auto result=c.admit_microfragment(installed);
+        if(result!=os::Outcome::Accepted)return outcome(result);
+        s.micro_installation=physical;s.phase=Phase::Complete;++revision_;
     }else if(operation=="frozen"||operation=="geometry"){
         const bool frozen=operation=="frozen";
         if(s.phase!=(frozen?Phase::Prepared:Phase::Debited))return refuse("duplicate_or_out_of_order_physical_acknowledgement");
+        if(frozen&&s.micro_destination&&!s.micro_resource.is_valid())return refuse("micro_physical_reservation_required");
         os::PoseSample pose=s.candidate.parent_pose;
         if(!frozen){
             const auto current=c.m4_owner_readback();bool found=false;
@@ -282,7 +355,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(frozen){s.physical_frozen=observed;s.phase=Phase::Debited;}
         else{s.physical_after=observed;s.phase=Phase::Geometry;}
     }else if(operation=="reserve_placement"){
-        if(s.phase!=Phase::Geometry)return refuse("placement_reservation_order");
+        if(s.phase!=Phase::Geometry||s.micro_destination)return refuse("placement_reservation_order");
         const auto result=c.prepare_fragment_placement(s.reservation,s.placement);
         if(result!=os::Outcome::Accepted)return outcome(result);
         s.phase=Phase::Placement;
@@ -339,23 +412,19 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         bool motion_complete=true;
         if(s.dynamic){
             const auto& capture=s.candidate.capture;const auto& pose=s.candidate.parent_pose;
-            const auto& mass=s.candidate.parent_mass;
             for(std::size_t i=0;i<capture.atoms.size();++i){
                 const auto& a=capture.atoms[i];
                 const auto x=static_cast<int>(pose.x)+static_cast<int>(a.source_index%capture.source_bounds.width);
                 const auto y=static_cast<int>(pose.y)+static_cast<int>(a.source_index/capture.source_bounds.width);
-                const double rx=double(a.source_index%capture.source_bounds.width)+.5-mass.com_x;
-                const double ry=double(a.source_index/capture.source_bounds.width)+.5-mass.com_y;
-                // This route is stationary and grid-aligned by native admission.
-                // Unit conversion is pixels/second -> q256/native 1/60 interval.
-                const m5_debris::Velocity velocity{
-                    static_cast<int>(std::llround((pose.vx-pose.angular_velocity*ry)*256./60.)),
-                    static_cast<int>(std::llround((pose.vy+pose.angular_velocity*rx)*256./60.))};
+                // Validated before debit against the same actual frozen pose.
+                // Unit conversion: cell units/s -> q256 per native interval.
+                const auto velocity=s.launch_velocities.at(i);
                 const m5_debris::Cell payload{a.payload.state_a,a.payload.temperature,
                     static_cast<std::uint8_t>(a.payload.material),a.payload.state_b};
                 const auto admitted=s.debris->adopt_material(world_->material_audition_world_id(),
                     world_->completed_tick_index(),{x,y},payload,velocity);
                 Dictionary item=s.native_credit[static_cast<std::int64_t>(i)];
+                item["initial_velocity_q"]=values({double(velocity.x),double(velocity.y)});
                 item["motion_admission"]=static_cast<int>(admitted);
                 if(admitted==m5_debris::Admission::accepted)++s.motion_admitted;
                 else motion_complete=false;
@@ -371,4 +440,30 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
 }catch(...){
     record_native_failure("M5 owner bridge","unknown exception");
     Dictionary d;d["ok"]=false;d["accepted"]=false;d["reason"]="m5_exception_committed_state_retained";return d;
+}
+
+Dictionary CyberNativeCellWorld::object_shard_m5_accept_motion(const Array& poses) {
+    using namespace m5_bridge;
+    if(!Thread::is_main_thread()||!mechanical_owner()||!mechanical_.internal_operation||
+        mechanical_.phase!=MechanicalPhase::Prepared||!object_shard_m5_||!shard_owner())
+        return mechanical_result(false,"micro_completed_owner_required");
+    auto& s=*object_shard_m5_;auto& c=*shard_lab_->coordinator_;
+    const auto& micro=c.registry().microfragment();
+    if(!micro.active||micro.quarantined||!s.micro_resource.is_valid())
+        return mechanical_result(false,"micro_custody_or_resource_missing");
+    os::MicrofragmentInstallation actual;Dictionary physical;
+    if(!micro_body(s.micro_resource,micro.capture,s.space,true,actual,physical))
+        return mechanical_result(false,"micro_completed_resource_readback");
+    auto& p=actual.observation;
+    p.resource=micro.observation.resource;p.transaction=micro.observation.transaction;
+    p.reservation_generation=micro.observation.reservation_generation;
+    p.component_digest=micro.capture.component_digest;p.geometry_revision=os::kMicrofragmentGeometryRevision;
+    p.completed_tick=world_->completed_tick_index();p.physics_step=mechanical_.physics_step;
+    p.pose_serial=++s.micro_pose_serial;
+    const auto before=c.world_material_revision();
+    auto result=shard_lab_->advance_native(poses,false,String(),Array(),&p);
+    if(c.world_material_revision()!=before)++revision_;
+    result["microfragment_physical"]=physical;
+    result["microfragment_observation"]=micro_observation(c.registry().microfragment().observation);
+    return result;
 }

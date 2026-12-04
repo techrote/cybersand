@@ -4,6 +4,7 @@ extends "res://tests/test_object_shard_m5_synthesis.gd"
 # the critical-path specimen; each transfer still passes through the real
 # Registry, actual source RID, and same selected-backend space.
 var lifecycle_transfers: Array[Dictionary] = []
+var native_motion_readbacks: int = 0
 
 
 func complete_material_counts(owner: RefCounted) -> Array[int]:
@@ -53,6 +54,17 @@ func lifecycle_step(value: Dictionary, expected: Array[int], segments: int = 4) 
 		check(complete_material_counts(value.owner) == expected,"supplementary complete material census")
 	var status: Dictionary = value.owner.m5_status()
 	motion_balance(status,"completed interval")
+	for claim: Dictionary in status.get("motion",[]):
+		var point := Vector2i(int(claim.position[0]),int(claim.position[1]))
+		var actual: Dictionary = value.world.object_shard_inspect_cell(point)
+		native_motion_readbacks += 1
+		check(actual.get("ok",false) and actual.get("owner","") == "World"
+			and int(actual.get("material",-1)) == 43 and int(actual.get("state_a",-1)) == 0
+			and int(actual.get("state_b",-1)) == 0 and int(actual.get("temperature",-1)) == 200,
+			"published claim has exact ambient RedBrick in the actual World")
+		check(value.world.stored_material_at(point.x,point.y) == 43
+			and value.world.rigid_body_id_at(point.x,point.y) == 0,
+			"published native matter is outside derived coherent occupancy")
 	return {"ok":true,"status":status,"interval_usec":elapsed}
 
 
@@ -78,6 +90,8 @@ func remember_transfer(case_id: String, receipt: Dictionary) -> void:
 	if check(receipt.get("accepted",false) and str(receipt.get("phase","")) == "Complete",
 		case_id + ": completed authoritative transfer"):
 		lifecycle_transfers.append({"case_id":case_id,"transfer":receipt.duplicate(true)})
+	else:
+		records.append({"case_id":case_id+"-failed-transfer","result":receipt.duplicate(true)})
 
 
 func repeated_release() -> void:
@@ -121,6 +135,12 @@ func repeated_release() -> void:
 		if not lifecycle_step(value,expected,3).ok:
 			close(value)
 			return
+	var second_shard: Dictionary = value.owner._find_material(second)
+	var second_inspection: Dictionary = value.owner._m5_operation("inspect",
+		value.owner._material_bodies[second].node,{"id":second,"generation":int(second_shard.generation)})
+	records.append({"case_id":"synthesis-lifecycle-repeat-second-frontier",
+		"inspection":second_inspection,"source":second_shard.duplicate(true),
+		"native":value.world.object_shard_status(),"motion":value.owner.m5_status()})
 	var second_transfer: Dictionary = value.owner.request_m5_transfer(second,true)
 	remember_transfer("synthesis-lifecycle-repeat-second",second_transfer)
 	if not second_transfer.get("accepted",false):
@@ -233,7 +253,10 @@ func credited_terrain_failure_and_replacement() -> void:
 		return
 	# Prepare a real non-retaining replacement before the transfer. Commit must
 	# preserve this token and the live Registry while committed custody is pending.
-	var token: int = bridge.prepare_liquid_default_demo(value.world,bridge.default_liquid_policy(),{})
+	# The replacement candidate has the existing default-demo extent and an
+	# explicit finite final region. The running owner keeps its admitted region.
+	var token: int = bridge.prepare_liquid_default_demo(value.world,bridge.default_liquid_policy(),
+		{"region":PackedInt32Array([0,0,1024,1024]),"simulation_window_enabled":false})
 	if not check(token > 0,"actual replacement candidate prepared"):
 		records.append({"case_id":"synthesis-lifecycle-replacement-preparation-failure",
 			"reason":bridge.get_last_error()})
@@ -247,6 +270,23 @@ func credited_terrain_failure_and_replacement() -> void:
 		return
 	check(int(interrupted.held_atoms) == 0 and interrupted.native_credit.size() == 9,
 		"credited material is not double-counted as held payload")
+	var pending_source: RigidBody2D = owner._material_bodies[id].node
+	var pending_rid: RID = pending_source.get_rid()
+	var retire_refusal: Dictionary = value.world.mechanical_owner_retire({"generation":owner._generation})
+	check(not retire_refusal.get("accepted",false),"native owner retirement refuses pending M5 custody")
+	owner.shutdown()
+	check(owner._material_retirement_pending,"pending shutdown reports retention to the scene owner")
+	var retained: bool = (owner._native_world == value.world and owner._initialized
+		and is_instance_valid(pending_source) and pending_source.is_inside_tree()
+		and pending_source.get_rid() == pending_rid
+		and PhysicsServer2D.body_get_shape_count(pending_rid) > 0)
+	if not check(retained,"pending shutdown retains actual source RID and native owner"):
+		records.append({"case_id":"synthesis-lifecycle-pending-shutdown-failure",
+			"native":value.world.object_shard_m5_status(),"retirement":retire_refusal})
+		bridge.discard_liquid_world(value.world,token)
+		held_fixtures.append(value)
+		return
+	check(owner.m5_status().get("pending",false),"refused shutdown leaves forward completion available")
 	var world_identity: String = str(interrupted.world_identity)
 	var before_hash: String = value.world.get_physical_state_hash()
 	var generation: int = value.world.get_liquid_policy_session_generation()
@@ -297,7 +337,8 @@ func credited_terrain_failure_and_replacement() -> void:
 		check(complete_material_counts(owner) == expected,"forward completion exact complete material census")
 		records.append({"case_id":"synthesis-lifecycle-postcredit-forward-completion",
 			"interruption":interrupted,"failed_physical_acknowledgement":failed,
-			"replacement_refused":true,"initial_material_counts":expected,
+			"replacement_refused":true,"pending_shutdown_retained_source":retained,
+			"native_retirement_refusal":retire_refusal,"initial_material_counts":expected,
 			"final_material_counts":complete_material_counts(owner)})
 	close(value)
 
@@ -441,6 +482,7 @@ func run() -> void:
 		"supplementary completed mechanical leases retired")
 	print("M5_SYNTHESIS_LIFECYCLE ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,
 		"failures":failures,"records":records,"completed_transfers":lifecycle_transfers,
+		"independent_native_motion_readbacks":native_motion_readbacks,
 		"scope":"supplementary actual same-World owner lifecycle; stationary ambient RedBrick",
 		"chemical_transformations_are_separate_observations":true,
 		"canonical_405_matched_cases":"NOT_RUN","disposition":"EXPERIMENTAL_DRAFT_HOLD"}))

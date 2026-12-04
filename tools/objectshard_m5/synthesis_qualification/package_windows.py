@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Build and independently exercise an exact-source Draft/HOLD M5 evaluator."""
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import zipfile
+
+import build_and_run as campaign
+ROOT=campaign.ROOT
+sys.path.insert(0,str(ROOT/'tools'))
+sys.path.insert(0,str(ROOT/'tools/rapier_synthesis'))
+import package_explore001_candidate as desktop
+import package_artifact_review as retained_artifact
+from package_wave_flow_candidate import omit_regenerated_imports
+# Load the retained helper by path: this file deliberately has the same
+# descriptive filename and must not accidentally import itself.
+import importlib.util
+_spec=importlib.util.spec_from_file_location('m5_retained_package',ROOT/'tools/rapier_synthesis/package_windows.py')
+retained=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(retained)
+inventory=retained.inventory;clean_generated_products=retained.clean_generated_products;checked=retained.checked
+AUDIT='docs/audits/objectshard-m5-debris-representation-synthesis-001'
+SCENE='res://object_shard_m5_synthesis.tscn'
+
+
+def launchers(output,source,console):
+    retained_artifact.write_launchers(output,source,console,SCENE)
+    old=output/'Start Physics Workshop.ps1'
+    script=old.read_text(encoding='utf-8')
+    replacements={
+        'Open Physics Workshop.cmd':'Open Destruction Laboratory.cmd',
+        'Start Physics Workshop.ps1':'Start Destruction Laboratory.ps1',
+        'godot/rapier_synthesis.tscn':'godot/object_shard_m5_synthesis.tscn',
+        'godot/scripts/rapier_synthesis_workshop.gd':'godot/scripts/object_shard_m5_synthesis_lab.gd',
+        '--rapier-synthesis-smoke':'--m5-synthesis-smoke',
+        'RAPIER_PACKAGE_':'M5_PACKAGE_',
+        'Physics workshop':'Destruction laboratory',
+    }
+    for a,b in replacements.items():script=script.replace(a,b)
+    old.unlink()
+    (output/'Start Destruction Laboratory.ps1').write_text(script,encoding='utf-8',newline='\r\n')
+    old=output/'Open Physics Workshop.cmd'
+    command=old.read_text(encoding='utf-8').replace('Start Physics Workshop.ps1','Start Destruction Laboratory.ps1')
+    old.unlink()
+    (output/'Open Destruction Laboratory.cmd').write_text(command,encoding='utf-8',newline='\r\n')
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--godot-archive',type=Path,required=True)
+    p.add_argument('--qualification',type=Path,required=True)
+    p.add_argument('--native-manifest',type=Path,required=True)
+    p.add_argument('--dependencies',type=Path,required=True)
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--zip',type=Path,required=True)
+    args=p.parse_args()
+    require=campaign.require;sha=campaign.digest
+    require(os.name=='nt','The actual Windows evaluator must be assembled and exercised on Windows')
+    identity=campaign.source();source=identity['commit']
+    q=json.loads(args.qualification.read_text(encoding='utf-8'))
+    require(q.get('schema')=='cybersand.m5.synthesis-engine-campaign.v1' and q.get('ok') is True and
+        q.get('platform')=='windows' and q.get('source')==source and q.get('tree')==identity['tree'],
+        'Passing exact-source complete Windows synthesis campaign required')
+    native=campaign.native_runtime.verify(ROOT,args.native_manifest.resolve(),'windows')
+    require(native['runtime_sha256']==q['native_runtime_sha256'],'Delivered native bytes differ from actual qualification')
+    supplement=json.loads((args.native_manifest.parent/'m5-source-inputs.json').read_text())
+    require(supplement==identity,'Compiled source input inventory differs from evaluator source')
+    runtime=json.loads((args.qualification.parent/'runtime-identity.json').read_text())
+    godot,engine=campaign.qualify.prepare_engine(args.godot_archive.resolve());console=Path(godot).resolve()
+    require(sha(console)==runtime['engine']['console_sha256'],'Packaged console engine differs from qualified engine')
+    gui=console.with_name(console.name.replace('_console.exe','.exe'))
+    require(gui.is_file(),'Official Windows GUI executable missing')
+    require(sha(gui)==runtime['engine']['runtime_sha256'],'Packaged GUI engine differs from qualified engine')
+    rapier_path=ROOT/'godot/addons/godot-rapier2d/runtime-provenance.windows.json'
+    rapier=json.loads(rapier_path.read_text())
+    require(sha(ROOT/rapier['artifact'])==q['rapier_runtime_sha256']==rapier['sha256'],
+        'Selected backend differs from qualified bytes')
+    output=args.output.resolve();archive=args.zip.resolve()
+    require(not output.exists() and not archive.exists(),'Preserve earlier package evidence: output paths must be new')
+    output.mkdir(parents=True);archive.parent.mkdir(parents=True,exist_ok=True)
+    names=['godot','examples/worldgen',AUDIT,'third_party/godot-runtime.lock.json',
+        'third_party/native-toolchain.lock.json','third_party/rapier-bvh-build.lock.json',
+        'third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch','THIRD_PARTY_NOTICES.md','LICENSE_STATUS.md']
+    desktop.stage_project_archive(desktop.committed_archive(names,root=ROOT),Path(native['library']).parent,output,root=ROOT)
+    omitted=omit_regenerated_imports(output)
+    target=output/'godot'/native['runtime_path']
+    require(sha(target)==native['runtime_sha256'],'Staged source-matched native DLL differs')
+    old=output/'godot/addons/cybersand_native/runtime-provenance.json'
+    if old.exists():old.rename(old.with_name('runtime-provenance.reference.json'))
+    for binary in (console,gui):shutil.copy2(binary,output/binary.name)
+    for name in ('LICENSE.txt','COPYRIGHT.txt'):
+        shutil.copy2(args.dependencies/'notices'/name,output/('Godot-'+name))
+    vc_sha=desktop.stage_vc_runtime(args.dependencies/'vc',output)
+    for name,path in [('hosted-qualification.json',args.qualification),('native-candidate.json',args.native_manifest),
+        ('native-build-custody.json',args.native_manifest.parent/'build-custody.json'),
+        ('native-source-inputs.json',args.native_manifest.parent/'m5-source-inputs.json')]:shutil.copy2(path,output/name)
+    guide=campaign.git('show',source+':'+AUDIT+'/owner-guide.md')
+    (output/'READ-ME.md').write_text(guide+'\n\nExact evaluator source: `'+source+'`; tree `'+identity['tree']+'`.\n',encoding='utf-8')
+    launchers(output,source,console.name)
+    baseline=inventory(output)
+    smoke=archive.parent/(archive.stem+'-package-evidence');smoke.mkdir(parents=True,exist_ok=False)
+    prefix=[str(output/console.name),'--headless','--audio-driver','Dummy','--path',str(output/'godot')]
+    rows=[checked(prefix+['--editor','--quit'],smoke/'staged-import.log',timeout=600),
+        checked(prefix+['--script','res://tests/test_object_shard_m5_synthesis.gd','--','--rapier-production-owned'],
+            smoke/'staged-authoritative-transfer.log','M5_SYNTHESIS_RESULT ',timeout=600),
+        checked(prefix+[SCENE,'--','--m5-synthesis-smoke','--rapier-production-owned'],smoke/'staged-laboratory.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)]
+    generated=clean_generated_products(output,baseline)
+    manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.synthesis-windows-evaluator.v1',
+        'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
+        'owner_physical_acceptance':False,'production_admission':False,
+        'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],
+        'vc_runtime_sha256':vc_sha,'qualification_sha256':sha(args.qualification),'packaged_smoke':rows,
+        'native_historical_provenance':'godot/addons/cybersand_native/runtime-provenance.reference.json',
+        'native_candidate_manifest':'native-candidate.json','omitted_regenerated_imports':omitted,
+        'generated_smoke_products':generated,'files_sha256':inventory(output)}
+    retained_artifact.write_manifest(output,manifest)
+    # Final archive review follows below; source identity is not inferred from
+    # a staging-directory execution alone.
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        for path in sorted(output.rglob('*')):
+            if path.is_file():z.write(path,Path(output.name)/path.relative_to(output))
+    extracted=smoke/'fresh-extraction';extracted.mkdir()
+    with zipfile.ZipFile(archive) as z:
+        require(z.testzip() is None,'Produced ZIP failed CRC verification');z.extractall(extracted)
+    review=extracted/output.name
+    require(inventory(review)==manifest['files_sha256'],'Independent extracted payload inventory differs')
+    command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(review/'Open Destruction Laboratory.cmd'),'-Smoke']
+    extracted_row=checked(command,smoke/'extracted-owner-launcher.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)
+    # This damaged extraction is external to the immutable produced archive.
+    dll=review/'godot'/native['runtime_path'];dll.rename(dll.with_suffix('.dll.removed'))
+    result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
+    (smoke/'missing-native-refusal.log').write_bytes(result.stdout)
+    require(result.returncode!=0 and b'M5_PACKAGE_REFUSED' in result.stdout and b'M5_PACKAGE_ENGINE_START' not in result.stdout,
+        'Delivered launcher failed the missing-native integrity refusal')
+    require(campaign.source()==identity,'Source changed during evaluator construction')
+    report={'schema':'cybersand.m5.synthesis-package-review.v1','ok':True,'source':source,'tree':identity['tree'],
+        'archive':archive.name,'archive_sha256':sha(archive),'archive_bytes':archive.stat().st_size,
+        'manifest_sha256':sha(output/retained_artifact.MANIFEST),'extracted_owner_launcher':extracted_row,
+        'missing_native_refused_before_engine':True,'physical_owner_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
+    campaign.write(smoke/'package-review.json',report)
+    print('M5_SYNTHESIS_PACKAGE '+json.dumps(report,sort_keys=True),flush=True)
+
+
+if __name__=='__main__':main()

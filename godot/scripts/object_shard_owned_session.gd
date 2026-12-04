@@ -27,6 +27,7 @@ var _m5_enabled: bool = false
 var _m5_pending: bool = false
 var _m5_source_id: int = 0
 var _m5_transaction: int = 0
+var _m5_micro_destination: RefCounted
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
@@ -181,6 +182,10 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 
 
 func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+	if _m5_micro_destination != null:
+		var compact_ready: Dictionary = _m5_micro_destination.validate_before_interval()
+		if not compact_ready.get("accepted",false):
+			return compact_ready
 	var synchronized: Dictionary = synchronize_population()
 	if not synchronized.get("accepted",false):
 		return synchronized
@@ -620,14 +625,18 @@ func m5_status() -> Dictionary:
 	return _native_world.object_shard_m5_status()
 
 
-func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = "") -> Dictionary:
+func request_m5_microfragment(id: int, stop_after: String = "") -> Dictionary:
+	return request_m5_transfer(id,false,stop_after,true)
+
+
+func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = "", compact: bool = false) -> Dictionary:
 	if not _material_boundary() or _m5_pending or not _native_world.has_method("object_shard_m5_action"):
 		return {"accepted":false,"reason":"m5_owner_boundary"}
 	var synced: Dictionary = synchronize_population(false)
 	if not synced.get("accepted",false) or not _read_material_frame() or not _material_bodies.has(id):
 		return {"accepted":false,"reason":"m5_source_missing","synchronization":synced}
 	var shard: Dictionary = _find_material(id)
-	var prepared: Dictionary = _m5_operation("prepare",_material_bodies[id].node,
+	var prepared: Dictionary = _m5_operation("prepare_micro" if compact else "prepare",_material_bodies[id].node,
 		{"id":id,"generation":int(shard.generation),"dynamic":dynamic})
 	if not prepared.get("ok",false):
 		return prepared
@@ -635,6 +644,37 @@ func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = ""
 	_m5_pending = true
 	_m5_source_id = id
 	_m5_transaction = int(prepared.transaction)
+	if compact:
+		if _m5_micro_destination == null:
+			_m5_micro_destination = preload("res://scripts/object_shard_microfragment_destination.gd").new()
+			var bound: Dictionary = _m5_micro_destination.initialize(self)
+			if not bound.get("accepted",false):
+				cancel_m5_preparation()
+				return bound
+		var capture: Dictionary = prepared.capture
+		var occupied := PackedInt32Array()
+		var width: int = int(capture.bounds[2])
+		for atom: Dictionary in capture.atoms:
+			occupied.append(int(atom.local_index) % width)
+			occupied.append(int(atom.local_index) / width)
+		var pose: Array = capture.proposed_pose
+		var mass: Array = capture.mass
+		var specification: Dictionary = {"transaction":_m5_transaction,
+			"reservation_generation":int(prepared.destination_generation),"destination_generation":int(prepared.destination_generation),
+			"geometry_revision":1,"material_revision":int(capture.material_revision),"completed_tick":int(prepared.tick),
+			"component_digest":str(capture.component_digest),"occupied":occupied,
+			"position":Vector2(pose[0],pose[1]),"rotation":float(pose[2]),
+			"velocity":Vector2(pose[3],pose[4]),"angular_velocity":float(pose[5]),
+			"mass":float(mass[0]),"com":Vector2(mass[1],mass[2]),"inertia":float(mass[3])}
+		var reserved: Dictionary = _m5_micro_destination.reserve_physics(specification)
+		if not reserved.get("accepted",false):
+			cancel_m5_preparation()
+			return reserved
+		var observed: Dictionary = _m5_operation("micro_reserved",_material_bodies[id].node,
+			{"destination_resource":_m5_micro_destination._slots[_m5_transaction].rid})
+		if not observed.get("ok",false):
+			cancel_m5_preparation()
+			return observed
 	if stop_after == "Prepared":
 		return prepared
 	return continue_m5_transfer(stop_after)
@@ -668,7 +708,15 @@ func continue_m5_transfer(stop_after: String = "") -> Dictionary:
 						return installed
 				receipt = _m5_operation("geometry",node)
 			"SourceGeometryInstalled":
-				receipt = _m5_operation("reserve_placement",node)
+				if str(status.get("destination","")) == "microfragment":
+					var slot: Dictionary = _m5_micro_destination._slots[_m5_transaction]
+					if not slot.installed:
+						var installed: Dictionary = _m5_micro_destination.install_physics(_m5_transaction,int(status.destination_generation))
+						if not installed.get("accepted",false):
+							return installed
+					receipt = _m5_operation("micro_install",node)
+				else:
+					receipt = _m5_operation("reserve_placement",node)
 			"DestinationReserved":
 				receipt = _m5_operation("commit_placement",node)
 			"WorldCommitted":
@@ -707,8 +755,13 @@ func cancel_m5_preparation() -> Dictionary:
 	if not _m5_pending or str(m5_status().get("phase","")) != "Prepared":
 		return {"accepted":false,"reason":"m5_precommit_only"}
 	var node: RigidBody2D = _material_bodies[_m5_source_id].node
+	var prior: Dictionary = m5_status()
 	var receipt: Dictionary = _m5_operation("cancel",node)
 	if receipt.get("ok",false):
+		if str(prior.get("destination","")) == "microfragment" and _m5_micro_destination != null and _m5_micro_destination._slots.has(_m5_transaction):
+			var retired: Dictionary = _m5_micro_destination.cancel_prepared(_m5_transaction,int(prior.destination_generation))
+			if not retired.get("accepted",false):
+				return retired
 		if not _read_material_frame():
 			return {"accepted":false,"reason":"m5_cancel_readback"}
 		PhysicsServer2D.body_set_space(node.get_rid(),_space)
@@ -737,6 +790,9 @@ func material_diagnostics() -> Dictionary:
 func shutdown() -> void:
 	if not _on_owner_thread():
 		return
+	if _m5_pending:
+		_material_retirement_pending = true
+		return # Keep source RID and the native owner available for forward completion.
 	_material_retirement_pending = true
 	super.shutdown()
 	_finish_material_retirement()
@@ -754,6 +810,12 @@ func _finish_material_retirement() -> void:
 	if (not _material_retirement_pending or _initialized or _stepping or _interval_dispatch
 		or _native_retirement_pending or _native_world != null):
 		return
+	if _m5_micro_destination != null:
+		var retired: Dictionary = _m5_micro_destination.close_after_owner_retirement()
+		if not retired.get("resources_retired",false):
+			_material_fault = "micro_resources_pending_whole_owner_retirement"
+			return
+		_m5_micro_destination = null
 	for record: Dictionary in _material_bodies.values():
 		if is_instance_valid(record.node):
 			record.node.free()

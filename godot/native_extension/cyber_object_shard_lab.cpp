@@ -378,7 +378,8 @@ Dictionary CyberObjectShardLab::constrain_motion(const Array& poses, const Strin
 }
 
 Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic_step,
-        const String& constraint_policy, const Array& owner_ids) {
+        const String& constraint_policy, const Array& owner_ids,
+        const os::MicrofragmentObservation* micro) {
     if (!owned()) return refusal("Fenced");
     if (poses.size() > static_cast<std::int64_t>(coordinator_->config().limits.max_shards) ||
         poses.size() > static_cast<std::int64_t>(os::OwnerReadback::kBodySlots)) return refusal("PoseCapacity");
@@ -413,7 +414,8 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
     }
     try {
         const auto samples = std::span(copied.data(), static_cast<std::size_t>(poses.size()));
-        const auto applied = semantic_step ? coordinator_->step(samples) : constraint_policy.is_empty() ?
+        const auto applied = micro ? coordinator_->accept_motion_with_micro(samples,*micro) :
+            semantic_step ? coordinator_->step(samples) : constraint_policy.is_empty() ?
             coordinator_->accept_motion(samples) : coordinator_->constrain_motion(samples,
                 constraint_policy=="previous_native_pose" ? os::MotionConstraintPolicy::PreviousNativePose :
                 constraint_policy=="previous_native_pose_group" ? os::MotionConstraintPolicy::PreviousNativePoseGroup :

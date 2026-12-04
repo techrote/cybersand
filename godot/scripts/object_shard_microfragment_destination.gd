@@ -373,8 +373,13 @@ func close_after_owner_retirement() -> Dictionary:
 	if (not is_instance_valid(owner) or not owner._on_owner_thread() or owner._initialized
 		or owner._stepping or owner._interval_dispatch or owner._native_world != null or owner._native_retirement_pending):
 		return _refuse("native_owner_retirement_required")
+	var native_retirement: Dictionary = owner._native_retirement_receipt.get("m5_micro_resource_retirement",{})
 	for slot: Dictionary in _slots.values():
-		PhysicsServer2D.free_rid(slot.rid)
+		# The native material owner releases its exact stored compact RID at
+		# acknowledged whole-owner retirement. Physical-only controls still
+		# release their own resources here. Pooled shape resources own no matter.
+		if not (native_retirement.get("body_freed",false) and str(native_retirement.get("resource_id","")) == str(slot.rid.get_id())):
+			PhysicsServer2D.free_rid(slot.rid)
 		_release_shapes(slot.shape_keys)
 	_slots.clear()
 	return {"accepted":true,"resources_retired":_slots.is_empty() and _shapes.is_empty(),

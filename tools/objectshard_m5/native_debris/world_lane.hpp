@@ -175,6 +175,12 @@ public:
         if(!admissible(c)||!cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(c.material)))
             return Admission::unsupported;
         claims_.insert(key(p));live_.push_back({++serial_,c,centre(p),v,false});
+        // Admission occurs at an already completed native frontier. Publish
+        // its exact occupied centre and inherited motion immediately, so the
+        // detached population and launch ledger describe the same frontier.
+        // Both vectors reserve the declared cap; this is bounded O(1), not a
+        // full-population copy for each admitted atom and not another tick.
+        published_.push_back(live_.back());
         ++stats_.admitted;stats_.launch_x+=v.x;stats_.launch_y+=v.y;return Admission::accepted;
     }
     // Adopt motion only after the common Coordinator has actually credited and

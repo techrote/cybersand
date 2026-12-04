@@ -18,12 +18,20 @@ import qualify
 import native_runtime
 from canonical import verify_capture
 from reduce_engine import reduce_report
-SCOPES = ["native/include", "native/src", "godot/native_extension", "godot/scripts",
-          "godot/tests", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
+from reduce_lifecycle import reduce_lifecycle
+from reduce_micro_control import reduce_control
+from reduce_micro_material import reduce_micro_report
+from reduce_inherited_motion import reduce_micro_inheritance
+from reduce_translating_native import reduce_translating_native
+from reduce_micro_lifecycle import reduce_micro_lifecycle
+from reduce_auxiliary import reduce_bounded, reduce_disabled
+SCOPES = ["native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
+          "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
           "tools/requirements-build.txt", "tools/toolchains/g++",
           "third_party/native-toolchain.lock.json", "third_party/godot-runtime.lock.json",
-          "godot/third_party/rapier2d.lock.json", ".github/workflows/objectshard-m5-synthesis.yml"]
+          "godot/third_party/rapier2d.lock.json", "tools/ci/native_candidate_identity.py",
+          "tools/rapier_production/native_runtime.py", ".github/workflows/objectshard-m5-synthesis.yml"]
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
@@ -33,6 +41,15 @@ def require(ok, detail):
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def verify_include_manifest(identity, manifest):
+    includes={path:sha for path,sha in identity["inputs"].items()
+              if path.endswith((".inc",".inl",".tpp")) and
+              path.startswith(("native/include/","native/src/","godot/native_extension/"))}
+    require(bool(includes),"Native include source inventory unexpectedly empty")
+    require(all(manifest.get("source_inputs",{}).get(path)==sha for path,sha in includes.items()),
+            "Native manifest omits or mismatches a compiled include source")
+    return sorted(includes)
 
 def write(path, value):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -100,7 +117,7 @@ def native(args):
     write(out/"canonical-capture-reduction.json",verify_capture(raw["capture"]))
     records.append(execute("original-reducer",[sys.executable,lab+"/reduce.py","--self-test"],out))
     records.append(execute("independent-oracle-controls",
-        [sys.executable,"-m","unittest","-v","test_canonical"],out,cwd=HERE))
+        [sys.executable,"-m","unittest","discover","-s",str(HERE),"-p","test_*.py","-v"],out,cwd=HERE))
     records.append(execute("common-registry",[sys.executable,HERE/"common_register.py",
         "--output",out/"common-405-register.json"],out))
     if mode=="msvc":
@@ -152,6 +169,7 @@ def build(args):
         "windows_toolchain_archive_sha256":os.environ["LLVM_MINGW_SHA256"] if target=="windows" else None}
     write(out/"toolchain.json",toolchain)
     manifest=native_runtime.create(ROOT,library,target,toolchain)
+    include_inputs=verify_include_manifest(identity,manifest)
     write(out/"native-candidate.json",manifest)
     verified=native_runtime.verify(ROOT,out/"native-candidate.json",target)
     require(source()==identity,"Source changed during native build")
@@ -160,6 +178,7 @@ def build(args):
         "native_manifest_sha256":digest(out/"native-candidate.json"),
         "m5_source_inputs_sha256":digest(out/"m5-source-inputs.json"),
         "native_runtime_sha256":verified["runtime_sha256"],"commands":records,
+        "compiled_include_inputs":include_inputs,
         "ok":True,"runtime_publication":False})
     print("M5_NATIVE_BUILD "+json.dumps({"platform":target,"source":identity["commit"],
         "tree":identity["tree"],"sha256":manifest["sha256"],"ok":True}),flush=True)
@@ -176,6 +195,7 @@ def engine(args):
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     identity=source();write(out/"source.json",identity)
     native_record=native_runtime.verify(ROOT,args.native_manifest.resolve(),args.platform)
+    verify_include_manifest(identity,native_record["manifest"])
     build_dir=args.native_manifest.resolve().parent
     supplemental=json.loads((build_dir/"m5-source-inputs.json").read_text())
     require(supplemental==identity,"Native supplemental M5 tool-header/source custody mismatch")
@@ -207,25 +227,54 @@ def engine(args):
     prefix=[godot,"--headless","--audio-driver","Dummy","--path",ROOT/"godot"]
     execute("import",[*prefix,"--editor","--quit"],out,600)
     results=[];errors=[]
-    for specification in args.test:
+    specifications=[(False,specification) for specification in args.test]
+    specifications += [(True,specification) for specification in args.scene]
+    for is_scene,specification in specifications:
         filename,marker=specification.split("=",1)
-        require(re.fullmatch(r"[a-zA-Z0-9_]+\.gd",filename) is not None and marker,"Invalid registered test")
-        path=ROOT/"godot/tests"/filename
+        suffix="tscn" if is_scene else "gd"
+        require(re.fullmatch(r"[a-zA-Z0-9_]+\."+suffix,filename) is not None and marker,"Invalid registered test")
+        require(not is_scene or filename=="object_shard_m5_synthesis.tscn", "Unregistered experimental scene")
+        path=ROOT/("godot" if is_scene else "godot/tests")/filename
         require(path.is_file(),"Registered engine test missing: "+filename)
         label=Path(filename).stem
-        row=qualify.execute(label,[str(x) for x in [*prefix,"--script","res://tests/"+filename,
-            "--","--rapier-production-owned"]],out,1200,marker=marker)
+        command=[*prefix,"res://"+filename,"--","--rapier-production-owned","--m5-synthesis-smoke"] if is_scene else \
+            [*prefix,"--script","res://tests/"+filename,"--","--rapier-production-owned"]
+        row=qualify.execute(label,[str(x) for x in command],out,1200,marker=marker)
         report=None;reduction=None
         try:
+            log_text=(out/(label+".log")).read_text(errors="replace")
+            observed=[line[len(marker)+1:] for line in log_text.splitlines() if line.startswith(marker+" ")]
+            if len(observed)==1:
+                report=json.loads(observed[0])
+                write(out/(label+".terminal.json"),report)
             require(row["status"]=="pass","Actual engine process failed")
-            report=terminal((out/(label+".log")).read_text(errors="replace"),marker)
-            write(out/(label+".terminal.json"),report)
+            report=terminal(log_text,marker)
             if marker=="M5_SYNTHESIS_RESULT":
                 reduction=reduce_report(report)
+            elif marker=="M5_MICRO_MATERIAL_RESULT":
+                reduction=reduce_micro_report(report)
+            elif marker=="M5_MICRO_INHERITANCE_RESULT":
+                reduction=reduce_micro_inheritance(report)
+            elif marker=="M5_SYNTHESIS_TRANSLATING":
+                reduction=reduce_translating_native(report)
+            elif marker=="M5_MICRO_LIFECYCLE_RESULT":
+                reduction=reduce_micro_lifecycle(report)
+            elif marker=="M5_SYNTHESIS_LIFECYCLE":
+                reduction=reduce_lifecycle(report)
+            elif marker=="M5_SYNTHESIS_BOUNDED":
+                reduction=reduce_bounded(report)
+            elif marker=="M5_SYNTHESIS_DISABLED":
+                reduction=reduce_disabled(report)
+            elif marker in ("M5_MICRO_SAME_SPACE_CONTROL","M5_MICRO_RAW_PHYSICS_CONTROL"):
+                reduction=reduce_control(report)
+            if reduction is not None:
                 write(out/(label+".independent-reduction.json"),reduction)
                 print("M5_INDEPENDENT_REDUCTION "+json.dumps(reduction,sort_keys=True),flush=True)
         except (ValueError,KeyError,TypeError,json.JSONDecodeError) as error:
             errors.append({"test":filename,"reason":str(error)})
+            if isinstance(report,dict):
+                print("M5_FAILURE_SUMMARY "+json.dumps({"test":filename,"ok":report.get("ok"),
+                    "checks":report.get("checks"),"failures":report.get("failures",[])},sort_keys=True),flush=True)
             print("M5_FAILURE_TAIL "+label+": "+str(error),flush=True)
             print((out/(label+".log")).read_text(errors="replace")[-12000:],flush=True)
         results.append({"test":filename,"test_sha256":digest(path),"process":row,"report":report,
@@ -251,6 +300,7 @@ def main():
     e.add_argument("--godot-archive",type=Path,required=True)
     e.add_argument("--native-manifest",type=Path,required=True)
     e.add_argument("--test",action="append",required=True);e.add_argument("--output",type=Path,required=True)
+    e.add_argument("--scene",action="append",default=[])
     args=parser.parse_args();{"native":native,"build":build,"engine":engine}[args.command](args)
 
 if __name__=="__main__": main()

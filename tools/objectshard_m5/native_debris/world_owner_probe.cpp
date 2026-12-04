@@ -34,6 +34,11 @@ void pending_frontier() {
     check(lane.adopt_material(world_id,1,{8,8},payload,{0,512})==Admission::invalid,"stale tick adoption");
     check(lane.adopt_material(world_id,0,{8,8},Cell{0,201,43,0},{0,512})==Admission::unsupported,"changed payload adoption");
     check(lane.adopt_material(world_id,0,{8,8},payload,{0,512})==Admission::accepted,"credited material motion adoption");
+    const auto admission=lane.completed();
+    check(admission.completed_tick==0 && admission.motion.size()==1,"same-frontier admission publication");
+    check(admission.motion.front().q==centre({8,8}) && admission.motion.front().v.x==0 &&
+        admission.motion.front().v.y==512,"admission publishes exact occupied centre and inherited velocity");
+    check(lane.stats().launch_y==512 && admission.stats.launch_y==512,"published admission launch ledger");
     check(world.physical_state_hash()==before,"motion adoption changes no material");
     check(lane.begin_interval(2),"begin motion interval");
     check(world.completed_tick_index()==0,"motion must not tick native World");

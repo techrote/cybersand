@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/precision_storage.hpp"
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -91,8 +92,8 @@ struct FragmentCapture {
     MassProperties mass{}; // relative to the captured (padded) bounds
     std::vector<FragmentAtom> atoms;
 };
-// Experimental admission vocabulary. Only ReferenceHold has a new storage
-// implementation; ordinary rigid admission retains the existing protocol.
+// Experimental admission vocabulary. Reference custody and one separately
+// budgeted microfragment use this Registry; ordinary rigid admission is unchanged.
 inline constexpr std::uint32_t kFragmentAdmissionVersion=1;
 enum class FragmentDestination : std::uint8_t { Rigid, NativeDebris, Microfragment, ReferenceHold, Deferred };
 enum class FragmentHoldStage : std::uint8_t { Empty, Reserved, CommittedHeld, Complete, Quarantined };
@@ -118,6 +119,45 @@ struct FragmentHold {
         return std::span<const FragmentAtom>{capture.atoms.data(),committed_atoms}.subspan(world_credited_atoms);
     }
 };
+
+// One experimental compact destination inside this Registry. This is not a
+// Shard slot and does not increase any ordinary coherent-body budget.
+// Physical resources and collision masks are derived and own zero atoms.
+inline constexpr std::uint32_t kMicrofragmentSlots = 1;
+inline constexpr std::uint32_t kMicrofragmentAtoms = 64;
+inline constexpr std::uint32_t kMicrofragmentShapes = 16;
+inline constexpr std::uint64_t kMicrofragmentGeometryRevision = 1;
+struct MicrofragmentResource {
+    std::uint64_t resource_id{}, space_id{}, owner_generation{}, destination_generation{};
+    bool operator==(const MicrofragmentResource&) const = default;
+};
+struct MicrofragmentObservation {
+    MicrofragmentResource resource{};
+    std::uint64_t transaction{}, reservation_generation{}, component_digest{}, geometry_revision{};
+    std::uint64_t completed_tick{}, physics_step{}, pose_serial{};
+    double x{}, y{}, rotation{}, vx{}, vy{}, angular_velocity{};
+    bool sleeping{};
+    bool operator==(const MicrofragmentObservation&) const = default;
+};
+struct MicrofragmentInstallation {
+    FragmentReservation reservation{};
+    MicrofragmentObservation observation{};
+    MassProperties mass{};
+    std::array<Rect, kMicrofragmentShapes> shapes{};
+    std::uint32_t shape_count{};
+};
+struct MicrofragmentCustody {
+    bool active{}, quarantined{};
+    FragmentCapture capture;
+    MicrofragmentInstallation installed{};
+    MicrofragmentObservation observation{}, rejected_observation{};
+    std::uint64_t completed_native_tick{}, last_completed_physics_step{};
+    std::uint32_t segments_since_tick{};
+    [[nodiscard]] std::span<const FragmentAtom> inventory() const noexcept {
+        return active ? std::span<const FragmentAtom>{capture.atoms} : std::span<const FragmentAtom>{};
+    }
+};
+
 struct Geometry {
     std::uint64_t revision{}, material_revision{}, topology_revision{};
     // shape_digest binds the exact rectangle cover AND unit-mass carrier
@@ -291,6 +331,7 @@ public:
     [[nodiscard]] Outcome rebuild_geometry(Handle handle, std::uint64_t semantic_tick) noexcept;
     [[nodiscard]] Counts inventory_counts() const noexcept;
     [[nodiscard]] const FragmentHold& fragment_hold() const noexcept { return fragment_hold_; }
+    [[nodiscard]] const MicrofragmentCustody& microfragment() const noexcept { return microfragment_; }
     [[nodiscard]] MemoryUsage memory_usage() const noexcept;
     // Explicit whole-session disposal. Returns exact disposed role counts; old
     // handles remain invalid even when their roster slots are reused.
@@ -306,10 +347,13 @@ private:
     [[nodiscard]] Outcome validate_fragment_capture(const FragmentCapture& capture,
         std::uint64_t tick) const noexcept;
     [[nodiscard]] Outcome reserve_fragment_hold(FragmentCapture&& capture, std::uint64_t transaction,
-        std::uint64_t occupancy_revision, std::uint64_t occupancy_world_token, FragmentReservation& result);
+        std::uint64_t occupancy_revision, std::uint64_t occupancy_world_token, FragmentReservation& result,
+        FragmentDestination destination = FragmentDestination::ReferenceHold);
     [[nodiscard]] Outcome commit_fragment_hold(const FragmentReservation& reservation, std::uint64_t tick) noexcept;
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome complete_fragment_hold(const FragmentReservation& reservation) noexcept;
+    [[nodiscard]] Outcome credit_microfragment(const MicrofragmentInstallation& installation) noexcept;
+    MicrofragmentCustody microfragment_{};
     FragmentHold fragment_hold_{};
     std::uint64_t fragment_hold_generation_{};
     Limits limits_{};
@@ -340,3 +384,4 @@ private:
 }
 
 } // namespace cybersand::object_shard
+

@@ -32,6 +32,10 @@ Coordinator incarnation. The exact completed native tick and stored material,
 state A/B, and numerical temperature must match. Refusal changes no material.
 Accepted adoption creates only a motion claim. It does not prove Registry debit,
 destination credit, canonical payload identity, or physical installation.
+The completed frontier publishes newly accepted claims immediately: detached
+motion and the launch ledger must describe the same population. Each admitted
+cell appends to reserved publication storage in bounded constant work. No full
+population copy per atom or additional native interval is involved.
 
 For one admitted native interval:
 
@@ -93,6 +97,40 @@ rotating rigid-body CCD implementation. Native material chemistry continues
 unchanged. Contact with coherent occupancy does not establish reciprocal
 mechanical impulse or calibrated fluid coupling.
 
+## Typed translating native destination
+
+`Coordinator::prepare_native_debris_hold` is separate from the original
+stationary `prepare_fragment_hold`. Its typed `NativeDebris` reservation cannot
+be substituted with a reference token. Both use the same factored Registry
+capture, canonical tuples, exact debit prefix, parent geometry mutation, native
+credit and installed-terrain acknowledgement.
+
+The new route admits zero-state RedBrick at numerical temperature 200, exact
+integer source coordinates, zero rotation/spin and finite linear velocity. The
+actual owner preflights all inherited velocities against the q256 cap before
+debit. It never repairs projection, rounds a fractional source pose, searches
+for nearby empty cells, or broadens hot/stateful/Wood/Steel eligibility.
+
+Completed native-destination geometry remains paused until exact capture-tick
+placement and retirement finish. Only its own placement may cross that hold;
+unrelated geometry, ordinary promotion, contact continuation and quarantine
+barriers remain closed. Placement preflights witness-generation capacity before
+the first native write and preserves successful-prefix quarantine on unexpected
+postcommit failure.
+
+The translating actual-engine specimen uses an existing owner velocity command,
+one actual Rapier/native interval, then a structural cut. An explicitly undamped
+source travels at 60 cells/second on each axis and releases nine cells at exact
+integer coordinates. Actual frozen velocity is separately observed as zero;
+authenticated completed source motion supplies destination launch and parent
+reactivation. A fractional-source control must refuse before material debit.
+
+Launch linear momentum, orbital angular momentum about the original physical
+COM, kinetic energy and q256 error use one gameplay mass unit per occupied cell,
+matching the coherent source. Admitted source spin is zero. Subsequent gravity,
+contact dissipation, clamping and revocation remain separate ledger terms. No
+matched trajectory, general rotational equivalence or calibrated SI claim follows.
+
 ## Reproduction and evidence scope
 
 Compile each probe with C++20 and the exact integrated `native/src/world.cpp`,
@@ -111,6 +149,12 @@ checking. Actual local World compilation was killed even with serial O0, no
 debug information, and aggressive GCC garbage collection. The executor then
 became unavailable with repeated 502 errors. The files were recovered through
 exact donor blobs and retained edits, including a final correction to admit the
-existing mechanical interval's full 1-through-16 segment domain. This recovered
-source still requires exact-source hosted native and actual-engine execution.
-Record those results separately in the synthesis qualification register.
+existing mechanical interval's full 1-through-16 segment domain. The recovered
+source subsequently passed 48,514 hosted MSVC owner checks at
+`effc51415787e1fd049848cc88e5d624f8cae50c`; immutable artifact and exact input
+readback are in the audit's `native-owner-msvc-effc5141.json`. This native proof
+does not establish G2–G4 or change the first actual-engine failure. Later source
+adds three immediate-admission publication checks and passed 48,517 local GCC
+diagnostic checks. Exact-source/platform campaigns and actual-engine dispositions
+remain in the synthesis qualification register. Donor results retain their
+original source and scope.

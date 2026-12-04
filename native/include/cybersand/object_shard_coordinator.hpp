@@ -195,6 +195,7 @@ struct Snapshot {
     std::span<const Shard> shards{};
     // Owner-local experimental readback; only inventory() is authoritative.
     const FragmentHold* fragment_hold{};
+    const MicrofragmentCustody* microfragment{};
     std::span<const BodyView> bodies{};
     Accounting accounting{};
     Metrics metrics{};
@@ -311,6 +312,19 @@ public:
     // Explicit native research lane. Not bound to ordinary runtime commands.
     // One inert reference holder, never an automatic demotion or dynamic body.
     [[nodiscard]] Outcome prepare_fragment_hold(Handle parent, FragmentReservation& result);
+    // Explicit material-preserving lattice destination. Exact integer release
+    // coordinates, zero rotation/spin and ambient zero-state RedBrick only.
+    // Finite inherited translation is retained in the physical receipt; the
+    // actual destination must reserve its motion capacity before calling.
+    [[nodiscard]] Outcome prepare_native_debris_hold(Handle parent, FragmentReservation& result);
+    // Experimental single-slot dry compact destination. Actual engine adapters
+    // construct these value receipts from owner-observed raw resources.
+    [[nodiscard]] Outcome prepare_microfragment_hold(Handle parent, FragmentReservation& result);
+    [[nodiscard]] Outcome admit_microfragment(const MicrofragmentInstallation& installation);
+    [[nodiscard]] Result accept_motion_with_micro(std::span<const PoseSample> poses,
+        const MicrofragmentObservation& observation);
+    [[nodiscard]] bool microfragment_active() const noexcept { return registry_.microfragment().active; }
+    [[nodiscard]] Outcome microfragment_domain() const;
     [[nodiscard]] Outcome acknowledge_fragment_hold(const FragmentPhysicalReceipt& receipt);
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome prepare_fragment_placement(const FragmentReservation& source, FragmentPlacementReservation& result);
@@ -350,6 +364,9 @@ private:
 public:
     static constexpr std::uint16_t kFirstMutableBodyId =
         World::kMaximumTransientBodies - OwnerReadback::kBodySlots + 1;
+    // Reserve one existing derived-geometry ID only while micro admission is
+    // live. Ordinary full-body IDs and every World capacity remain unchanged.
+    static constexpr std::uint16_t kMicrofragmentBodyId = kFirstMutableBodyId - 1;
     static constexpr int kStandaloneRelocationRadius = 8;
     static constexpr int kAttachedRelocationRadius = 64;
     static constexpr std::uint32_t kMaximumRelocationProbes = 1'048'576;
@@ -357,11 +374,18 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_;
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
+    std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
+    bool micro_cohort_dispatch_{};
+    std::array<World::TransientCompositionCell,kMicrofragmentAtoms*9U> micro_mask_scratch_{};
+    [[nodiscard]] Outcome build_microfragment_mask(const FragmentCapture& capture,
+        const MicrofragmentObservation& observation);
+    [[nodiscard]] Outcome merge_microfragment_occupancy();
+    [[nodiscard]] std::span<const World::TransientCompositionCell> effective_immutable_occupancy() const noexcept;
     World::TransientCompositionReceipt accepted_composition_{};
     std::uint64_t composed_material_revision_{};
     Registry registry_;
     struct FragmentHoldBarrier {
-        PoseSample source_pose{};
+        PoseSample source_pose{}, destination_pose{};
         World::TransientCompositionReceipt composition{};
         std::uint64_t watch_incarnation{}, watch_revision{};
         FragmentPhysicalReceipt frozen{}, installed{};
@@ -379,6 +403,9 @@ private:
     } fragment_placement_{};
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     [[nodiscard]] bool fragment_hold_pending() const noexcept;
+    [[nodiscard]] bool non_fragment_barrier_pending() const noexcept;
+    [[nodiscard]] Outcome prepare_grid_fragment_hold(Handle parent,
+        FragmentReservation& result, FragmentDestination destination);
     std::unique_ptr<Pending> pending_;
     std::vector<BodyView> bodies_;
     std::vector<BodyView> body_backup_;
@@ -505,3 +532,4 @@ private:
 };
 
 } // namespace cybersand::object_shard
+

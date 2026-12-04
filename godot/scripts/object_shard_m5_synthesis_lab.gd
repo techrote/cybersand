@@ -4,6 +4,7 @@ extends "res://scripts/object_shard_mechanical_workshop.gd"
 ## consumes its acknowledged snapshot; this scene owns no second simulation.
 var _static_release: Button
 var _moving_release: Button
+var _compact_release: Button
 var _m5_details: Label
 var _lab_smoke: bool = false
 var _lab_static_receipt: Dictionary = {}
@@ -12,6 +13,9 @@ var _lab_published_intervals: int = 0
 var _rate_started_usec: int = 0
 var _rate_started_tick: int = 0
 var _observed_rate: float = 0.0
+var _mixed_mode: bool = false
+var _display_micro: Dictionary = {}
+var _lab_mixed_receipt: Dictionary = {}
 
 
 func _ready() -> void:
@@ -55,17 +59,18 @@ func _make_ui() -> void:
 	heading.add_theme_color_override("font_color",Color("#86e2ca"))
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "EXPERIMENTAL · DRAFT / HOLD     16 coherent bodies · native RedBrick debris · one simulation"
+	subtitle.text = "EXPERIMENTAL · DRAFT / HOLD     16 full bodies · native RedBrick debris · 1 compact fragment · one simulation"
 	column.add_child(subtitle)
 	var controls := HBoxContainer.new()
 	controls.add_theme_constant_override("separation",10)
 	column.add_child(controls)
-	_button(controls,"New capacity tower",_replace_world)
+	_button(controls,"New capacity tower",func() -> void: _mixed_mode = false; _replace_world())
 	_pause_button = _button(controls,"Resume",_toggle_pause)
 	_button(controls,"Single interval",_single_interval)
 	_button(controls,"Cut selected",_split_selected)
 	_static_release = _button(controls,"Place as native material",func() -> void: _transfer_selected(false))
 	_moving_release = _button(controls,"Release moving debris",func() -> void: _transfer_selected(true))
+	_compact_release = _button(controls,"Release compact fragment",_transfer_compact)
 	var settings := HBoxContainer.new()
 	settings.add_theme_constant_override("separation",10)
 	column.add_child(settings)
@@ -74,6 +79,8 @@ func _make_ui() -> void:
 	timing.text = "Timing diagnostics"
 	timing.toggled.connect(func(enabled: bool) -> void: _diagnostics_enabled = enabled)
 	settings.add_child(timing)
+	_button(settings,"New mixed demonstration",_start_mixed)
+	_button(settings,"Complete pending transfer",_complete_pending)
 	_button(settings,"Ordinary material workshop",func() -> void: _leave_scene("res://object_shard_workshop.tscn"))
 	_status = Label.new()
 	column.add_child(_status)
@@ -129,7 +136,7 @@ func _replace_world() -> void:
 		_stop("Native terrain setup was refused.")
 		return
 	_owner = MaterialOwner.new()
-	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),0.0)
+	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),156.0 if _mixed_mode else 0.0)
 	if not admitted.get("accepted",false):
 		_stop("The material owner refused initialization.")
 		return
@@ -151,6 +158,7 @@ func _replace_world() -> void:
 		return
 	_static_release.disabled = not _owner.has_method("request_m5_transfer") or not _owner.m5_status().get("ok",false)
 	_moving_release.disabled = _static_release.disabled
+	_compact_release.disabled = _static_release.disabled or not _owner.has_method("request_m5_microfragment")
 	_notice.text = "Select a brick pair, cut its bridge, then choose a native release. Resume to follow debris. Parents are stationary for the admitted placement domain."
 	if _static_release.disabled:
 		_stop("This native runtime does not expose source-matched M5 transfer admission.")
@@ -177,6 +185,51 @@ func _transfer_selected(dynamic: bool) -> Dictionary:
 	return result
 
 
+func _start_mixed() -> void:
+	_mixed_mode = true
+	_replace_world()
+	if _stopped or _owner == null:
+		return
+	var ids: Array = _owner._material_bodies.keys()
+	ids.sort()
+	for index: int in range(2):
+		_selected = int(ids[index])
+		_split_selected()
+		if _stopped:
+			return
+	_selected = int(ids[0])
+	var compact: Dictionary = _transfer_compact()
+	_selected = int(ids[1])
+	var native: Dictionary = _transfer_selected(true) if compact.get("accepted",false) else {}
+	_lab_mixed_receipt = {"compact":compact,"native":native}
+	if not compact.get("accepted",false) or not native.get("accepted",false):
+		_notice.text = "Mixed demonstration held at its actual transfer boundary."
+		return
+	_notice.text = "Mixed World ready: sixteen full bodies, one compact fragment and native RedBrick debris. Resume to observe their shared motion and contact."
+	_present()
+
+
+func _transfer_compact() -> Dictionary:
+	_paused = true
+	_pause_button.text = "Resume"
+	var selected: Dictionary = _selected_shard()
+	if selected.is_empty() or _owner == null:
+		return {"accepted":false,"reason":"selected_transfer_unavailable"}
+	var result: Dictionary = _owner.request_m5_microfragment(int(selected.id))
+	_notice.text = "Compact RedBrick fragment admitted. Its exact material remains in the Registry. Resume or single-step." if result.get("accepted",false) else "Compact transfer held or refused: " + str(result.get("reason",result.get("outcome","unknown")))
+	_present()
+	return result
+
+
+func _complete_pending() -> void:
+	if _owner == null or not _owner._m5_pending:
+		_notice.text = "No pending transfer requires forward completion."
+		return
+	var result: Dictionary = _owner.continue_m5_transfer()
+	_notice.text = "Committed transfer completed." if result.get("accepted",false) else "Transfer remains held: " + str(result.get("reason",result.get("outcome","unknown")))
+	_present()
+
+
 func _present() -> void:
 	super._present()
 	if _owner == null or _stopped or not _frame.get("ok",false):
@@ -190,6 +243,13 @@ func _present() -> void:
 				coherent_brick += int(material == 43)
 		deferred += int(shard.get("fragment_deferred",false))
 	var m5: Dictionary = _owner.m5_status() if _owner.has_method("m5_status") else {}
+	_display_micro = m5.get("microfragment",{}).duplicate(true)
+	var selected: Dictionary = _selected_shard(_frame)
+	if not selected.is_empty():
+		_detail.text = "Body %d · %s\n%d coherent RedBrick cells\nMass %.2f · inertia %.2f\nVelocity (%.2f, %.2f) · spin %.3f\nGeometry %d / installed %d\nMaterial revision %d" % [
+			int(selected.id),"sleeping" if selected.sleeping else "active",int(selected.structural),
+			float(selected.mass),float(selected.inertia),float(selected.vx),float(selected.vy),float(selected.angular_velocity),
+			int(selected.geometry_revision),int(selected.applied_physics_revision),int(selected.material_revision)]
 	var elapsed: int = Time.get_ticks_usec() - _rate_started_usec
 	if elapsed >= 1000000:
 		_observed_rate = float(int(_frame.tick) - _rate_started_tick) * 1000000.0 / float(elapsed)
@@ -201,13 +261,36 @@ func _present() -> void:
 		_status.text += "   Last interval %.2f ms" % (float(_last_interval_usec) / 1000.0)
 	if m5.get("ok",false):
 		var debris: Dictionary = m5.get("debris",{})
-		_m5_details.text = "NATIVE DESTINATION\n\nPhase: %s\nMoving debris: %d\nDeposited cells: %s\nRevoked motion claims: %s\nCommitted transfer custody: %d cells\n\nWorld + coherent + custody: %d RedBrick cells\nTransaction %s · generation %s" % [
+		var compact: Dictionary = m5.get("microfragment",{})
+		var compact_cells: int = compact.get("inventory",[]).size()
+		_m5_details.text = "MATERIAL OWNERSHIP\n\nPhase: %s\nMoving debris: %d\nDeposited cells: %s\nRevoked motion claims: %s\nCommitted transfer custody: %d cells\n\nWorld + full + compact + custody: %d RedBrick cells\nTransaction %s · generation %s" % [
 			str(m5.get("phase","No transfer")),int(debris.get("active",0)),str(debris.get("deposited",0)),str(debris.get("revoked",0)),
-			int(m5.get("held_atoms",0)),native_brick + coherent_brick + int(m5.get("held_atoms",0)),
+			int(m5.get("held_atoms",0)),native_brick + coherent_brick + compact_cells + int(m5.get("held_atoms",0)),
 			str(m5.get("transaction",0)),str(m5.get("destination_generation",0))]
+		_m5_details.text += "\n\nCompact fragments: %d / 1\nCompact-owned RedBrick: %d cells\nCompact geometry limit: 16 exact rectangles" % [int(compact.get("active",false)),compact_cells]
 	else:
 		_m5_details.text = "No M5 owner status is available."
-	_m5_details.text += "\n\nCompact mechanical fragments await material admission. Managed edits may revoke moving debris claims; deposited material retains its identity.\n\nSpace: pause / resume\nPeriod: one native interval"
+	_m5_details.text += "\n\nCompact fragments remain active custody until whole-world disposal. Their dry-material domain refuses subsequent edits. Cut both parents before mixing destinations. Managed native edits may revoke debris motion.\n\nSpace: pause / resume\nPeriod: one native interval"
+	_overlay.queue_redraw()
+
+
+func _draw_selection() -> void:
+	super._draw_selection()
+	if not _display_micro.get("active",false):
+		return
+	var actual: Dictionary = _display_micro.get("physical",{})
+	if not actual.get("verified",false):
+		return
+	# The existing drawing surface consumes completed ownership and pose values.
+	# It never integrates, extrapolates or interpolates a mechanical resource.
+	var pose: Array = _display_micro.observation.pose
+	var width: int = int(_display_micro.bounds[2])
+	_overlay.draw_set_transform(_origin + Vector2(pose[0],pose[1]) * _scale,float(pose[2]),Vector2.ONE * _scale)
+	for atom: Dictionary in _display_micro.inventory:
+		var at: int = int(atom.local_index)
+		_overlay.draw_rect(Rect2(Vector2(at % width,at / width),Vector2.ONE),Color("#b75947"))
+	_overlay.draw_rect(Rect2(Vector2.ZERO,Vector2(_display_micro.bounds[2],_display_micro.bounds[3])),Color("#f0d77a"),false,0.35)
+	_overlay.draw_set_transform(Vector2.ZERO)
 
 
 func _process(delta: float) -> void:
@@ -253,12 +336,34 @@ func _run_lab_smoke() -> void:
 		_present()
 		if capture_enabled:
 			await _capture_smoke("m5-moving-native-debris")
+		_start_mixed()
+		if not _lab_mixed_receipt.get("compact",{}).get("accepted",false) or not _lab_mixed_receipt.get("native",{}).get("accepted",false):
+			problems.append("mixed_transfer")
+		else:
+			for index: int in range(120):
+				if not _step():
+					problems.append("mixed_continued_interval")
+					break
+			_present()
+			var counts: int = int(_frame.world_material_counts[43])
+			for shard: Dictionary in _frame.shards:
+				if shard.owns_inventory:
+					for material: int in shard.materials:
+						counts += int(material == 43)
+			var mixed_status: Dictionary = _owner.m5_status()
+			counts += mixed_status.get("microfragment",{}).get("inventory",[]).size()
+			counts += int(mixed_status.get("held_atoms",0))
+			if counts != 814 or not mixed_status.get("microfragment",{}).get("active",false):
+				problems.append("mixed_complete_material_census")
+		if capture_enabled:
+			await _capture_smoke("m5-mixed-destruction")
 	var final: Dictionary = _owner.m5_status() if _owner != null and _owner.has_method("m5_status") else {}
 	var bodies: int = _owner._material_bodies.size() if _owner != null else 0
 	var retired: bool = _retire_world()
 	problems.append_array(_failures)
 	print("M5_SYNTHESIS_LAB_RESULT ",JSON.stringify({"ok":problems.is_empty() and retired,"failures":problems,
 		"static_transfer":_lab_static_receipt,"dynamic_transfer":_lab_dynamic_receipt,"completed_intervals":_lab_published_intervals,
+		"mixed_transfer":_lab_mixed_receipt,
 		"full_body_count":bodies,"final_m5_status":final,"owner_retired":retired,"captures":_smoke_captures,
 		"scope":"experimental Workbench scene; no physical owner acceptance"}))
 	get_tree().quit(0 if problems.is_empty() and retired else 1)

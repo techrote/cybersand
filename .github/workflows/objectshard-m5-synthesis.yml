@@ -6,6 +6,7 @@ on:
       - 'native/**'
       - 'godot/native_extension/**'
       - 'godot/scripts/**'
+      - 'godot/object_shard_m5_synthesis.tscn'
       - 'godot/tests/test_object_shard*.gd'
       - 'tools/objectshard_m5/**'
       - '.github/workflows/objectshard-m5-synthesis.yml'
@@ -48,7 +49,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: m5-synthesis-native-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/m5-synthesis/
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
           retention-days: 90
           if-no-files-found: error
   native-msvc:
@@ -82,7 +85,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: m5-synthesis-native-msvc-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/m5-synthesis/
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
           retention-days: 90
           if-no-files-found: error
   linux-engine:
@@ -136,15 +141,28 @@ jobs:
             --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
+            --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
+            --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
+            --test test_object_shard_m5_micro_inherited_motion.gd=M5_MICRO_INHERITANCE_RESULT \
+            --test test_object_shard_m5_micro_lifecycle.gd=M5_MICRO_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_bounded.gd=M5_SYNTHESIS_BOUNDED \
+            --test test_object_shard_m5_disabled.gd=M5_SYNTHESIS_DISABLED \
+            --test test_object_shard_owned_session.gd=OBJECT_SHARD_OWNED_SESSION \
+            --test test_object_shard_owned_lifecycle.gd=OBJECT_SHARD_OWNED_LIFECYCLE \
+            --test test_object_shard_native_cancellation.gd=OBJECT_SHARD_NATIVE_CANCELLATION \
+            --test test_native_mechanical_interval.gd=NATIVE_MECHANICAL_INTERVAL \
             --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
             --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
+            --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
             --output build/m5-synthesis/linux-engine
       - name: Preserve Linux source build and actual-engine receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: m5-synthesis-linux-engine-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/m5-synthesis/
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
           retention-days: 90
           if-no-files-found: error
 
@@ -244,14 +262,50 @@ jobs:
             --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
+            --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
+            --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
+            --test test_object_shard_m5_micro_inherited_motion.gd=M5_MICRO_INHERITANCE_RESULT \
+            --test test_object_shard_m5_micro_lifecycle.gd=M5_MICRO_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_bounded.gd=M5_SYNTHESIS_BOUNDED \
+            --test test_object_shard_m5_disabled.gd=M5_SYNTHESIS_DISABLED \
+            --test test_object_shard_owned_session.gd=OBJECT_SHARD_OWNED_SESSION \
+            --test test_object_shard_owned_lifecycle.gd=OBJECT_SHARD_OWNED_LIFECYCLE \
+            --test test_object_shard_native_cancellation.gd=OBJECT_SHARD_NATIVE_CANCELLATION \
+            --test test_native_mechanical_interval.gd=NATIVE_MECHANICAL_INTERVAL \
             --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
             --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
+            --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
             --output build/m5-synthesis/windows-engine
+      - name: Capture portable Windows dependency custody after actual-engine qualification
+        shell: pwsh
+        run: |
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/m5-windows-dependencies"
+      - name: Assemble and independently extract the qualified experimental Windows evaluator
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/package_windows.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --dependencies "$RUNNER_TEMP/m5-windows-dependencies" \
+            --output "$RUNNER_TEMP/CyberSand-ObjectShard-M5-Synthesis-Windows-$GITHUB_SHA" \
+            --zip "build/m5-synthesis/windows-evaluator/CyberSand-ObjectShard-M5-Synthesis-Windows-$GITHUB_SHA.zip"
+      - name: Preserve evaluator archive and independent package evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-synthesis-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-synthesis/windows-evaluator/
+            !build/m5-synthesis/windows-evaluator/**/fresh-extraction/**
+          retention-days: 90
+          if-no-files-found: warn
       - name: Retain original actual Windows engine execution and runtime custody
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: m5-synthesis-windows-engine-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/m5-synthesis/
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
           retention-days: 90
           if-no-files-found: error

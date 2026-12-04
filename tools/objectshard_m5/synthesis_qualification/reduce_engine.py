@@ -77,15 +77,19 @@ def rectangle_rows(rows):
 
 
 def body(record, inventory, width, expected_pose, resource, instance, space,
-         revision, frozen):
+         revision, frozen, completed_motion=False):
     require(record.get("verified") is True and record.get("frozen") is frozen,
             "Incomplete actual body observation")
     for key, expected in (("resource_id", resource), ("instance_id", instance),
                           ("admitted_space_id", space), ("geometry_revision", revision),
                           ("space_id", 0 if frozen else space)):
         require(digest_value(record[key]) == expected, "Body identity mismatch: " + key)
-    for actual, expected in zip(vector(record["pose"], 6, "body pose"), expected_pose):
+    actual_expected = expected_pose[:3] + [0, 0, 0] if frozen and completed_motion else expected_pose
+    for actual, expected in zip(vector(record["pose"], 6, "body pose"), actual_expected):
         close(actual, expected, "source pose")
+    if completed_motion:
+        for actual, expected in zip(vector(record["completed_source_pose"], 6, "retained completed source motion"), expected_pose):
+            close(actual, expected, "authenticated completed source motion")
     mass, x, y, inertia = mass_properties(inventory, width)
     close(record["mass"], mass, "occupied mass")
     close(record["inertia"], inertia, "occupied inertia")
@@ -96,7 +100,7 @@ def body(record, inventory, width, expected_pose, resource, instance, space,
     return verify_exact_rectangles(inventory, width, rectangles)
 
 
-def reduce_transfer(record):
+def reduce_source_partition(record, motion_domain="stationary"):
     require(record.get("schema") == "cybersand.m5.actual-owner.v1" and
             record.get("ok") is True and record.get("phase") == "Complete" and
             record.get("pending") is False, "Completed actual-owner receipt required")
@@ -145,8 +149,13 @@ def reduce_transfer(record):
             digest_value(record["destination_generation"]) > 0 and
             digest_value(record["owner_generation"]) > 0, "Missing transaction identity")
     pose = vector(c["parent_pose"], 6, "captured parent pose")
-    require(all(pose[i] == 0 for i in (2, 3, 4, 5)), "Outside stationary grid-aligned domain")
-    grid_integer(pose[0], "parent x"); grid_integer(pose[1], "parent y")
+    require(motion_domain in ("stationary", "translating_native", "coherent_micro"), "Unregistered motion domain")
+    if motion_domain == "stationary":
+        require(all(pose[i] == 0 for i in (2, 3, 4, 5)), "Outside stationary grid-aligned domain")
+    if motion_domain == "translating_native":
+        require(pose[2] == pose[5] == 0, "Native moving domain forbids rotated or spinning projection")
+    if motion_domain != "coherent_micro":
+        grid_integer(pose[0], "parent x"); grid_integer(pose[1], "parent y")
     width = c["source_bounds"][2]
     for got, expected in zip(vector(c["parent_mass"], 4, "parent mass"), mass_properties(source_before, width)):
         close(got, expected, "captured parent mass")
@@ -154,12 +163,36 @@ def reduce_transfer(record):
     space = digest_value(record["physical_before"]["admitted_space_id"])
     require(min(resource, instance, space) > 0, "Missing actual physical identity")
     original_revision = digest_value(before["geometry_revision"])
+    moving = motion_domain != "stationary"
+    retained_pose = list(pose)
+    if moving:
+        old_mass, old_x, old_y, old_inertia = mass_properties(source_before, width)
+        new_mass, new_x, new_y, new_inertia = mass_properties(source_after, width)
+        cosine, sine = math.cos(pose[2]), math.sin(pose[2])
+        dx, dy = new_x-old_x, new_y-old_y
+        rx, ry = cosine*dx-sine*dy, sine*dx+cosine*dy
+        retained_pose[3] -= pose[5]*ry
+        retained_pose[4] += pose[5]*rx
     original = body(record["physical_before"], source_before, width, pose, resource,
-                    instance, space, original_revision, False)
+                    instance, space, original_revision, False, moving)
     body(record["physical_frozen"], source_before, width, pose, resource,
-         instance, space, original_revision, True)
-    retained = body(record["physical_after"], source_after, width, pose, resource,
-                    instance, space, digest_value(after["geometry_revision"]), True)
+         instance, space, original_revision, True, moving)
+    retained = body(record["physical_after"], source_after, width, retained_pose, resource,
+                    instance, space, digest_value(after["geometry_revision"]), True, moving)
+    return {"capture": c, "canonical": canonical, "before": before, "after": after,
+            "source_before": source_before, "source_after": source_after, "selected": selected,
+            "count": count, "tick": tick, "pose": pose, "width": width,
+            "resource": resource, "instance": instance, "space": space,
+            "original": original, "retained": retained, "retained_pose": retained_pose,
+            "motion_domain": motion_domain}
+
+
+def reduce_transfer(record, motion_domain="stationary"):
+    source = reduce_source_partition(record, motion_domain)
+    c, canonical, selected = source["capture"], source["canonical"], source["selected"]
+    count, tick, pose, width = (source[key] for key in ("count", "tick", "pose", "width"))
+    resource, space = source["resource"], source["space"]
+    original, retained = source["original"], source["retained"]
     credits = record["native_credit"]
     require(isinstance(credits, list) and len(credits) == count, "Incomplete native credit readback")
     observed_indices, positions = set(), set()
@@ -260,15 +293,20 @@ def reduce_report(report):
         require(row["initial_census"] == row["final_census"] == len(roster)*19-1,
                 "Complete authored RedBrick population census mismatch")
         if len(roster) == 16:
-            refusal=row["ordinary_rigid_refusal"]
-            require(refusal.get("outcome") in ("Busy","Capacity") and
+            refusal = row["ordinary_rigid_refusal"]
+            # prepare_next can finish its overall discovery scan as Busy after
+            # the exact parent was conservatively deferred for the full roster.
+            # Qualify the actual parent/counter/debit readback, not a fabricated
+            # top-level Capacity receipt.
+            require(refusal.get("outcome") in ("Busy", "Capacity") and
                     refusal.get("parent_fragment_deferred") is True and
                     refusal.get("parent_split_pending") is True and
-                    refusal.get("fragment_refusal_delta")==1 and refusal.get("full_body_count")==16 and
+                    refusal.get("fragment_refusal_delta") == 1 and
+                    refusal.get("full_body_count") == 16 and
                     digest_value(refusal["source_payload_before"]) ==
                     digest_value(refusal["source_payload_after"]) ==
                     digest_value(row["transfer"]["capture"]["parent_payload_digest"]),
-                    "Sixteen-body specimen lacks actual deferred rigid split and retained source")
+                    "Sixteen-body specimen lacks actual conservative rigid deferral")
         completed = integer(row["completed_intervals"], "completed intervals", 1, 1000000)
         after = row["after"]
         require(after["tick"] == reduced["native_tick"] + completed,

@@ -2,6 +2,8 @@
 // Experimental Main-only observer. Material stays in the existing Registry/World.
 #include "../../tools/objectshard_m5/native_debris/world_lane.hpp"
 #include <godot_cpp/classes/physics_server2d.hpp>
+#include <godot_cpp/classes/physics_direct_body_state2d.hpp>
+#include "cybersand/object_shard_microfragment.hpp"
 #include <godot_cpp/classes/rigid_body2d.hpp>
 #include <godot_cpp/classes/static_body2d.hpp>
 #include <godot_cpp/classes/thread.hpp>
@@ -18,7 +20,13 @@ struct ObjectShardM5State {
     std::uint64_t source_object{}, source_resource{}, native_generation{}, owner_generation{};
     RID space;
     bool dynamic{};
+    bool micro_destination{};
+    RID micro_resource;
+    std::uint64_t micro_pose_serial{};
+    Dictionary micro_installation;
+    Dictionary micro_resource_retirement;
     std::uint32_t motion_admitted{};
+    std::vector<m5_debris::Velocity> launch_velocities;
     Dictionary source_before, physical_before, physical_frozen, physical_after;
     Array native_credit, installed_terrain;
     std::unique_ptr<m5_debris::world_v2::Lane> debris;
