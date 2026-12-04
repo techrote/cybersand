@@ -1,0 +1,614 @@
+{
+  "schema": "cybersand.m5.checkpoint-g-independent-readback.v1",
+  "source": "0ae6baaeb3bda3b56491dfccf28cdd6902e45f56",
+  "tree": "901a43e023d3312e8863a2edac8b8fcde651e7af",
+  "campaign": 47429548662,
+  "native_modes": [
+    {
+      "mode": "normal",
+      "artifact": {
+        "id": 15892366970,
+        "archive_sha256": "af77d1c2f94fc446f72ec2ad91d13e3e9b120545cf8f6800b3549a8af576ce71",
+        "crc": "PASS"
+      },
+      "all_required_executions_pass": true,
+      "ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "ordinary_checks": 156778,
+      "coordinator_checks": 22004,
+      "native_owner_checks": 48517,
+      "original_reference_checks": 590,
+      "original_capture_checks": 203,
+      "additional_capture_checks": 36,
+      "independent_readback_sha256": "f415f7fd7a32fb876c58d42ca9545031203d25b0a7ee63c231772a3e81b4d590",
+      "compiler_frontiers": []
+    },
+    {
+      "mode": "sanitizer",
+      "artifact": {
+        "id": 15892377835,
+        "archive_sha256": "24f879b58bfc936238d2baa50b5995484251cf68399233559edd3dc250cdb3d6",
+        "crc": "PASS"
+      },
+      "all_required_executions_pass": true,
+      "ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "ordinary_checks": 156778,
+      "coordinator_checks": 22004,
+      "native_owner_checks": 48517,
+      "original_reference_checks": 590,
+      "original_capture_checks": 203,
+      "additional_capture_checks": 36,
+      "independent_readback_sha256": "d2c9d7a1e2f7f05d9cc870cae71678bddeed234c0c7318e9b15301b5b8d1346d",
+      "compiler_frontiers": []
+    },
+    {
+      "mode": "msvc",
+      "artifact": {
+        "id": 15892632011,
+        "archive_sha256": "f54b8b1dd290bad2d7108b10e8a8269fdf4da8335af79b146d2f2e141ae076cf",
+        "crc": "PASS"
+      },
+      "all_required_executions_pass": true,
+      "ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "ordinary_checks": 156778,
+      "coordinator_checks": 22004,
+      "native_owner_checks": 48517,
+      "original_reference_checks": 590,
+      "original_capture_checks": 203,
+      "additional_capture_checks": 36,
+      "independent_readback_sha256": "f2af35b7d7566358c66e7e8d123573fbc04ef73cd49b827a31a6df350d2953ab",
+      "compiler_frontiers": [
+        {
+          "stage": "compile-reference",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-original-capture",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-canonical-capture",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-micro-destination-contract",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-world",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-material_rules",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-scheduler_geometry",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-settled_world_discovery",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-object_shard",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-object_shard_coordinator",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-storage",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-contact",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-chemistry",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-coordinator",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-admission",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-external_fire",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-material_census",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-native-owner",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        }
+      ]
+    }
+  ],
+  "actual_engines": [
+    {
+      "platform": "linux",
+      "artifact": {
+        "id": 15891668112,
+        "archive_sha256": "70bb0957bd5c3a3b511b3f589bd54940c5775512ab33d7af34ce989cc819012f",
+        "crc": "PASS",
+        "members": 112
+      },
+      "native_runtime_sha256": "21083e0aa8692cd5a1e12ae20889906f89b79f60489b05138a689e870d36b5a8",
+      "native_runtime_bytes": 7620392,
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "compiled_include_files_verified": 37,
+      "rows": [
+        {
+          "test": "test_object_shard_m5_synthesis.gd",
+          "checks": 1890,
+          "process_pass": true,
+          "log_sha256": "f770e0929d70df734677d7ac7b8532a2cef26abfcd0457a38b5891e48315847e",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_lifecycle.gd",
+          "checks": 6026,
+          "process_pass": true,
+          "log_sha256": "c58ceca01137d1ec341b8a2e40f4f61670b6cc0686ca2bf47a8e8a150bc5041a",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_translating.gd",
+          "checks": 2513,
+          "process_pass": true,
+          "log_sha256": "30ed7a34063aa80b6ec68773067974d7340d878e425549dcc8635ffbdc9143e9",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_material.gd",
+          "checks": 2574,
+          "process_pass": true,
+          "log_sha256": "82fc9e85404126a893b7bc9c5df887cdc2e16c2919a3a0f0c9ac7f64d6c464ef",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_inherited_motion.gd",
+          "checks": 359,
+          "process_pass": true,
+          "log_sha256": "68d9ca18e1f0860c9e2bc130be40ce695c55d5085106af76af303d83d27a1f41",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_lifecycle.gd",
+          "checks": 697,
+          "process_pass": true,
+          "log_sha256": "6a8e0974d1887155640ea7dfe97af42df3bd4efac41d0483a506d981be8e5bf4",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_exact_geometry.gd",
+          "checks": 357,
+          "process_pass": true,
+          "log_sha256": "a86c857d13bd20699766e5df2db68dab84e999f474df43de91549380292bf04a",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_foreign_reset.gd",
+          "checks": 89,
+          "process_pass": true,
+          "log_sha256": "9819868015ff33c4565a53c6e4e5a6b300c9f6b40dfb0b57eb3068c952d9b723",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_partial_native_credit.gd",
+          "checks": 626,
+          "process_pass": true,
+          "log_sha256": "fb6a87818056fb20dd9e580d6a72bf4ddf2067b882fa0ac6f8a178726f22c7ed",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_material_eligibility.gd",
+          "checks": 598,
+          "process_pass": true,
+          "log_sha256": "5e06922045092cf0d8c7d46154b3f0a0740f6a09b1555a0f820b61a620b00fc6",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_terrain_capacity.gd",
+          "checks": 334,
+          "process_pass": true,
+          "log_sha256": "a78579a0152d34f94c0709cb80a977ef6a5883b262250afe9dfa466015e04b44",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_common_subset.gd",
+          "checks": 324,
+          "process_pass": true,
+          "log_sha256": "a03d45650cd3c53e418234fed33fb6abaef3bc83c2a115d4113234f852edc62a",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_cost_scopes.gd",
+          "checks": 2112,
+          "process_pass": true,
+          "log_sha256": "68e3802a11ba5094fddcf0425d9fd76f51eabc5de5f05edba76e1d38df5ce8fa",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_native_population.gd",
+          "checks": 99573,
+          "process_pass": true,
+          "log_sha256": "d396d4e66c9da218e2be332ce3e54cdfa8640ded99b20c29da5e656967d8c478",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_bounded.gd",
+          "checks": 5531,
+          "process_pass": true,
+          "log_sha256": "cdc933720cb036d6a64179f3a7fcf6a6f71101cfe40218ac7cc8eb8f21704d2e",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_disabled.gd",
+          "checks": 448,
+          "process_pass": true,
+          "log_sha256": "2969cfb8f9637c768648ce7a4bcb65fb288eba558eb6bb67ef09fd62a3feb65a",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_owned_session.gd",
+          "checks": 1099,
+          "process_pass": true,
+          "log_sha256": "f5db171d31ae7a65559ad3440d3a5dae017f82d532bd6634b5aebd6170b469a8",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_owned_lifecycle.gd",
+          "checks": 4580,
+          "process_pass": true,
+          "log_sha256": "5c13f9be3df4a83cdcac52a36ffe8b4a57267e1596087c258b850ab2bb4864ba",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_native_cancellation.gd",
+          "checks": 75,
+          "process_pass": true,
+          "log_sha256": "74ba20161a33c7368fa8594b533ba2fc17919c2c685d7e15e288a20855ffa260",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_native_mechanical_interval.gd",
+          "checks": 761,
+          "process_pass": true,
+          "log_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_microfragment_same_space.gd",
+          "checks": 1428,
+          "process_pass": true,
+          "log_sha256": "ac48f5014632c975931cd12aa978ea0ea7d1ef113f90417d01fa7c74bd282033",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_microfragment_raw_physics.gd",
+          "checks": 617,
+          "process_pass": true,
+          "log_sha256": "4adec9d9b0d16d78b9914b42785008f0d4d7e70a2c513174b56ea7a1ce6994c6",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "object_shard_m5_synthesis.tscn",
+          "checks": null,
+          "process_pass": true,
+          "log_sha256": "a9b1475e3cb8116ce47d9a01f1bcbb00637a74f79a224b5d15a4786806b371c7",
+          "independent_reduction_reproduced": false
+        }
+      ],
+      "source_runtime_custody": "PASS",
+      "complete_engine_campaign_pass": true,
+      "script_checks": 132611,
+      "actual_processes": 23,
+      "independent_reductions_reproduced": 18,
+      "independent_readback_sha256": "480155f5cbf90a73d63e36646ec4779b562fc9a51d93ab96d0cac9608a85f8e8",
+      "material_eligibility": {
+        "actual_predebit_refusals": 9,
+        "ambient_controls": 3,
+        "strict_independent_reduction": "PASS"
+      },
+      "common_cases": {
+        "original": 405,
+        "matched_execution": 0,
+        "partial_comparison": 3,
+        "physical_disposition": "INCONCLUSIVE"
+      }
+    },
+    {
+      "platform": "windows",
+      "artifact": {
+        "id": 15893557304,
+        "archive_sha256": "ccc17deb46d180823d50b988fec54f3f673129925bf7eccc0e27b31684844120",
+        "crc": "PASS",
+        "members": 105
+      },
+      "native_runtime_sha256": "95eaf1d8fa4f0e762938f9d5bafa202a6ecb247efaabee484a8f18ff07e16725",
+      "native_runtime_bytes": 8483328,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "compiled_include_files_verified": 37,
+      "rows": [
+        {
+          "test": "test_object_shard_m5_synthesis.gd",
+          "checks": 1890,
+          "process_pass": true,
+          "log_sha256": "7a36124dcb31d6a0c13b78d54e48f9df638631f3510cee3b0c1d58c868df47db",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_lifecycle.gd",
+          "checks": 6026,
+          "process_pass": true,
+          "log_sha256": "b3a0e6260d998863e20831d28b66d822c51a9beab7ef47657be48fcd6f5f0b81",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_translating.gd",
+          "checks": 2513,
+          "process_pass": true,
+          "log_sha256": "324cb154de7a1b978269f1cd4585b650946abcabe142515acccc70bc031a3431",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_material.gd",
+          "checks": 2574,
+          "process_pass": true,
+          "log_sha256": "d5dd70ea61cb3e036156e0c81a44e6c506715f22ea7ff0c79e474b56a4528630",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_inherited_motion.gd",
+          "checks": 359,
+          "process_pass": true,
+          "log_sha256": "1370df7f43cfb8984862204cb403bbae68be1dc01c632a9c1fbbf5b8751e54a1",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_lifecycle.gd",
+          "checks": 697,
+          "process_pass": true,
+          "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_exact_geometry.gd",
+          "checks": 357,
+          "process_pass": true,
+          "log_sha256": "647cda02605e522e2f322c33a9c65fee95ef7565253e22a6ed0d3e5577221b20",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_micro_foreign_reset.gd",
+          "checks": 89,
+          "process_pass": true,
+          "log_sha256": "07ab613227f57b56081b736b0074e08428d8899e0c00c235c3a5981563d1b139",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_partial_native_credit.gd",
+          "checks": 626,
+          "process_pass": true,
+          "log_sha256": "99ad3e515e2073293a9f7e54923027c43102201f42755602f2a10fd45e664cbd",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_material_eligibility.gd",
+          "checks": 598,
+          "process_pass": true,
+          "log_sha256": "db4ea74bee1eef1b915c171b5567bd2c108d45684b7253df3f509d1c074f32fd",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_terrain_capacity.gd",
+          "checks": 334,
+          "process_pass": true,
+          "log_sha256": "37fa5bcfdb0429b63cc66f20a3f8bee3c5e6e6c792beb4ee9588112f4e26e9a2",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_common_subset.gd",
+          "checks": 324,
+          "process_pass": true,
+          "log_sha256": "ab9f5548c5e4600f30d08e8941203905ad177e45f021c7d2f8afa2e990c4e066",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_cost_scopes.gd",
+          "checks": 2112,
+          "process_pass": true,
+          "log_sha256": "15f9e0c5ef8e06637fd65c0bdbacc6c057b2e3a88acd68ee949f31972b4676d2",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_native_population.gd",
+          "checks": 99573,
+          "process_pass": true,
+          "log_sha256": "9892b43ee7229fc5823bdae9b73b9996499de93b37bb92f1a2c8abc5d94ade25",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_bounded.gd",
+          "checks": 5531,
+          "process_pass": true,
+          "log_sha256": "c4f0ba7e11b24d08c2a21a3394ebdd6756ab962d9cbb55e12948f9b18634309a",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_m5_disabled.gd",
+          "checks": 448,
+          "process_pass": true,
+          "log_sha256": "42e466ce114c57f8a0587f3e1fea01061fc205bdb79a32e77864eada3f678114",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_owned_session.gd",
+          "checks": 1099,
+          "process_pass": true,
+          "log_sha256": "081faad5cd742471a2dee2843a5f4c369fdfb2c6167252b8673f6e81c83eba26",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_owned_lifecycle.gd",
+          "checks": 4580,
+          "process_pass": true,
+          "log_sha256": "3be2b9827a72c60ff3870cae459fff2e57265ddb8234da5b2fb1d4d2d0082038",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_native_cancellation.gd",
+          "checks": 75,
+          "process_pass": true,
+          "log_sha256": "c5900a6cf63676aa0708f18351b52c371b823dc2064f7c31d7dd1044c314d99a",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_native_mechanical_interval.gd",
+          "checks": 761,
+          "process_pass": true,
+          "log_sha256": "1263e300f836a3a15bebe0b16630d9057157ca0c09bded37ffa481f3cf52d33e",
+          "independent_reduction_reproduced": false
+        },
+        {
+          "test": "test_object_shard_microfragment_same_space.gd",
+          "checks": 1428,
+          "process_pass": true,
+          "log_sha256": "c1dc29271e00a03c7599766eeab60c50ccebab4ace41cae19d2dd007de5c8bd0",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "test_object_shard_microfragment_raw_physics.gd",
+          "checks": 617,
+          "process_pass": true,
+          "log_sha256": "4bfd0c1dafa8990b90cbb535c8b5363ce6b188833a5d64e7546481a7d3fee882",
+          "independent_reduction_reproduced": true
+        },
+        {
+          "test": "object_shard_m5_synthesis.tscn",
+          "checks": null,
+          "process_pass": true,
+          "log_sha256": "bf1e076e2973f77cdb6b1be0d785b0b638ca53cb44bfe1600e1c4a03d451ea80",
+          "independent_reduction_reproduced": false
+        }
+      ],
+      "source_runtime_custody": "PASS",
+      "complete_engine_campaign_pass": true,
+      "script_checks": 132611,
+      "actual_processes": 23,
+      "independent_reductions_reproduced": 18,
+      "independent_readback_sha256": "2a7713426ac9387ac15744b3c7ed45e9066547f6718175d76b35fbd499c3ef99",
+      "material_eligibility": {
+        "actual_predebit_refusals": 9,
+        "ambient_controls": 3,
+        "strict_independent_reduction": "PASS"
+      },
+      "common_cases": {
+        "original": 405,
+        "matched_execution": 0,
+        "partial_comparison": 3,
+        "physical_disposition": "INCONCLUSIVE"
+      }
+    }
+  ],
+  "independent_review": {
+    "critical_git_inputs": 17,
+    "each_oracle_matches_executed_source": true,
+    "binary_and_log_hashes_checked": true,
+    "every_stored_reduction_reproduced": true
+  },
+  "windows_evaluator": {
+    "status": "FAIL_AFTER_PASSING_ENGINE_CAMPAIGN",
+    "reason": "Actual graphical capture 1028x578 compared incorrectly with native client window 1028x749",
+    "root_independent_review": "checkpoint-g-package-failure.json"
+  },
+  "limitations": [
+    "Linux ASan/UBSan used detect_leaks=0; LeakSanitizer not exercised.",
+    "Linux ordinary test executable hashes are execution receipts; binaries were not retained in artifact.",
+    "MSVC native fixtures and LLVM-MinGW cross-built GDExtension are distinct builds.",
+    "Three original common fixtures remain partial comparisons; all 405 fully matched physical dispositions remain NOT_RUN.",
+    "No physical owner acceptance or production admission."
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

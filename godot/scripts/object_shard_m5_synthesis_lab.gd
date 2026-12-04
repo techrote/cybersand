@@ -44,13 +44,21 @@ func _ready() -> void:
 		_run_lab_smoke.call_deferred()
 
 
-func _display_observation() -> Dictionary:
+func _display_observation(read_rendered_texture: bool = false) -> Dictionary:
 	var window_pixels: Vector2i = get_window().size
 	var logical_size: Vector2 = get_viewport().get_visible_rect().size
 	var screen_pixels: Vector2i = Vector2i.ZERO
+	var rendered_pixels: Vector2i = Vector2i.ZERO
 	if DisplayServer.get_name() != "headless":
 		screen_pixels = DisplayServer.screen_get_size()
+		if read_rendered_texture:
+			var actual_texture: ViewportTexture = get_tree().root.get_texture()
+			if actual_texture != null:
+				var actual_image: Image = actual_texture.get_image()
+				if actual_image != null:
+					rendered_pixels = Vector2i(actual_image.get_width(),actual_image.get_height())
 	return {"window_pixels":[window_pixels.x,window_pixels.y],
+		"rendered_viewport_pixels":[rendered_pixels.x,rendered_pixels.y],
 		"logical_size":[logical_size.x,logical_size.y],
 		"screen_pixels":[screen_pixels.x,screen_pixels.y],
 		"configured_target":[int(ProjectSettings.get_setting("display/window/size/viewport_width")),
@@ -380,7 +388,7 @@ func _run_lab_smoke() -> void:
 	print("M5_SYNTHESIS_LAB_RESULT ",JSON.stringify({"ok":problems.is_empty() and retired,"failures":problems,
 		"scene_path":scene_file_path,"project_path":ProjectSettings.globalize_path("res://"),
 		"executable_path":OS.get_executable_path(),"display":DisplayServer.get_name(),
-		"display_observation":_display_observation(),
+		"display_observation":_display_observation(true),
 		"static_transfer":_lab_static_receipt,"dynamic_transfer":_lab_dynamic_receipt,"completed_intervals":_lab_published_intervals,
 		"mixed_transfer":_lab_mixed_receipt,
 		"full_body_count":bodies,"final_m5_status":final,"owner_retired":retired,"captures":_smoke_captures,

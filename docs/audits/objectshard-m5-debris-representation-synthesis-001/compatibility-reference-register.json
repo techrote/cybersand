@@ -1,0 +1,256 @@
+{
+  "schema": "cybersand.m5.compatibility-reference-register.v1",
+  "disposition": "READ_ONLY_COMPATIBILITY_DRAFT_HOLD",
+  "repository": "techrote/cybersand",
+  "authentication": {
+    "method": "Authenticated GitHub repository GETs for exact Git commits, current pull-request metadata, exact workflow run and all latest-attempt jobs",
+    "source_text_scope": "Principal separately inspected eight complete exact-ref #905 files and recorded their Git blobs in cumulative-adoption-map.md",
+    "runtime_scope": "This register authenticates source identities and hosted status metadata. It does not download or requalify cumulative runtime/archive bytes or relabel any historical scientific result."
+  },
+  "references": [
+    {
+      "role": "Frozen cumulative application and subsequently published delivery head",
+      "pull_request": {
+        "number": 895,
+        "url": "https://github.com/techrote/cybersand/pull/895",
+        "title": "Cumulative production admission closure: executable Workbench and qualified Windows delivery",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "updated_at": "2026-12-04T14:28:30Z",
+        "head": {
+          "source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+          "branch": "integration/cumulative-production-admission-closure-001"
+        },
+        "base": {
+          "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+          "branch": "integration/cumulative-mechanical-reconciliation-001"
+        },
+        "merge_commit_sha": "b11981f940576eaa3c27ab86965bf3db6cb8af74",
+        "merge_commit_semantics": "GitHub's open-PR merge reference; not a mainline merge or admitted application source"
+      },
+      "frozen_application": {
+        "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+        "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+        "url": "https://github.com/techrote/cybersand/commit/9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+        "parents": [
+          "934d2c302cf5bbbe4a84b49a8c732884aecc5f91"
+        ]
+      },
+      "observed_head": {
+        "source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+        "tree": "60054427e7f9d228dc77caedeb188ba4bd48a420",
+        "url": "https://github.com/techrote/cybersand/commit/8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+        "parents": [
+          "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+        ]
+      },
+      "relationship": "The observed #895 head directly names the frozen application source as its sole parent. The PR body identifies the same frozen application source and tree.",
+      "adoption": "Read-only compatibility reference. Do not replace the frozen M5 mechanical foundation with this cumulative implementation."
+    },
+    {
+      "role": "Cumulative admission recovery",
+      "pull_request": {
+        "number": 896,
+        "url": "https://github.com/techrote/cybersand/pull/896",
+        "title": "Cumulative production admission recovery: evidence, helper renewal and Windows delivery",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "updated_at": "2026-12-04T16:30:04Z",
+        "head": {
+          "source": "c35778c484d75c5224dd771217566db80700b88b",
+          "branch": "integration/cumulative-production-admission-recovery-002"
+        },
+        "base": {
+          "source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+          "branch": "integration/cumulative-production-admission-closure-001"
+        },
+        "merge_commit_sha": "de49a9a28f0ce4c775ce24577f3a15dbaa92a78a",
+        "merge_commit_semantics": "GitHub's open-PR merge reference; not a mainline merge or admitted application source"
+      },
+      "observed_head": {
+        "source": "c35778c484d75c5224dd771217566db80700b88b",
+        "tree": "e10f27961ea16409dcabe4eeb67381d84aa9c58b",
+        "url": "https://github.com/techrote/cybersand/commit/c35778c484d75c5224dd771217566db80700b88b",
+        "parents": [
+          "81346d384ef38841b174b6770d1b11286aec55da"
+        ]
+      },
+      "relationship": "The observed #896 PR base names the unchanged #895 head. Its current head and tree are distinct from the older frozen source still described near the top of its PR body.",
+      "adoption": "Preserve the original recovery and adverse evidence. No sibling material, native liquid, botanical or production-default mergedown."
+    },
+    {
+      "role": "Frozen cumulative delivery closure evaluator source",
+      "pull_request": {
+        "number": 905,
+        "url": "https://github.com/techrote/cybersand/pull/905",
+        "title": "Cumulative production delivery closure 003 — bounded provenance and CI recovery",
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "updated_at": "2026-12-04T17:13:45Z",
+        "head": {
+          "source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+          "branch": "integration/cumulative-production-delivery-closure-003"
+        },
+        "base": {
+          "source": "c35778c484d75c5224dd771217566db80700b88b",
+          "branch": "integration/cumulative-production-admission-recovery-002"
+        },
+        "merge_commit_sha": "53b5cc7e8b1dd7e44538bca72690da6638437c55",
+        "merge_commit_semantics": "GitHub's open-PR merge reference; not a mainline merge or admitted application source"
+      },
+      "frozen_application": {
+        "source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "tree": "435c3303c99f0e4d7e8eaa3a55399f87390ecd5e",
+        "url": "https://github.com/techrote/cybersand/commit/2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "parents": [
+          "2dec157486f8be8d6e78432428d0906bda705a48"
+        ]
+      },
+      "relationship": "The observed #905 head equals the frozen evaluator source. Its PR base names the observed #896 recovery head.",
+      "adoption": "Use the targeted adoption map for the later Renaissance refresh; the synthesis remains on its authenticated #908/M5 foundation."
+    }
+  ],
+  "qualification_reference": {
+    "run_id": 47384441140,
+    "url": "https://github.com/techrote/cybersand/actions/runs/47384441140",
+    "name": "Cumulative mechanical Workbench qualification and Windows evaluator",
+    "workflow_path": ".github/workflows/cumulative-mechanical-001.yml",
+    "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+    "head_branch": "integration/cumulative-production-delivery-closure-003",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T17:12:22Z",
+    "updated_at": "2026-12-04T17:52:34Z",
+    "total_jobs": 11,
+    "jobs": [
+      {
+        "id": 145220919682,
+        "name": "windows",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220919682",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:12:25Z",
+        "completed_at": "2026-12-04T17:37:21Z"
+      },
+      {
+        "id": 145220919949,
+        "name": "linux",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220919949",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:12:25Z",
+        "completed_at": "2026-12-04T17:31:49Z"
+      },
+      {
+        "id": 145220920117,
+        "name": "objectshard-native-contracts (objectshard-test)",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220920117",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:12:25Z",
+        "completed_at": "2026-12-04T17:14:05Z"
+      },
+      {
+        "id": 145220920160,
+        "name": "objectshard-native-contracts (cumulative-mechanical-test)",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220920160",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:14:07Z",
+        "completed_at": "2026-12-04T17:16:11Z"
+      },
+      {
+        "id": 145220920209,
+        "name": "mature-biology-capacity-linux (ubuntu-24.04, linux, https://github.com/godotengine/godot-builds/r...",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220920209",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:12:25Z",
+        "completed_at": "2026-12-04T17:14:41Z"
+      },
+      {
+        "id": 145220920248,
+        "name": "objectshard-native-contracts (objectshard-sanitize)",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220920248",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:12:25Z",
+        "completed_at": "2026-12-04T17:15:54Z"
+      },
+      {
+        "id": 145220920334,
+        "name": "mature-biology-capacity-windows (windows-2022, windows, https://github.com/godotengine/godot-buil...",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220920334",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:12:25Z",
+        "completed_at": "2026-12-04T17:14:53Z"
+      },
+      {
+        "id": 145220920393,
+        "name": "objectshard-native-contracts (cumulative-mechanical-sanitize)",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145220920393",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:15:57Z",
+        "completed_at": "2026-12-04T17:21:08Z"
+      },
+      {
+        "id": 145236876582,
+        "name": "windows-evaluator",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145236876582",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:37:26Z",
+        "completed_at": "2026-12-04T17:43:24Z"
+      },
+      {
+        "id": 145240661346,
+        "name": "windows-independent-registry",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145240661346",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:43:27Z",
+        "completed_at": "2026-12-04T17:50:19Z"
+      },
+      {
+        "id": 145240661420,
+        "name": "windows-independent-archive-review",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47384441140/job/145240661420",
+        "status": "completed",
+        "conclusion": "success",
+        "head_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "started_at": "2026-12-04T17:43:27Z",
+        "completed_at": "2026-12-04T17:52:33Z"
+      }
+    ],
+    "meaning": "All eleven registered latest-attempt jobs report completed/success at the exact frozen #905 source. These cumulative results do not qualify the new M5 implementation.",
+    "limits": [
+      "No raw eleven-job artifact population was independently reduced by this compact metadata authentication.",
+      "The PR body still describes an earlier in-progress state; current exact run and job metadata supersede that status only.",
+      "No mainline merge, Ready promotion, production default change, selected-backend migration or physical owner acceptance follows from this result."
+    ]
+  },
+  "adoption_map": "cumulative-adoption-map.md",
+  "synthesis_policy": {
+    "authoritative_foundation": "Principal #908 ownership source on shared frozen M5 mechanical foundation",
+    "broad_cumulative_merge": false,
+    "narrow_adopted_correction": "Existing global terrain ceiling preflight is attributed separately in cumulative-adoption-map.md; its limit remains 32768.",
+    "future_refresh": "OBJECTSHARD-M5-DESTRUCTION-RENAISSANCE-001 must reauthenticate the then-selected cumulative source and Claude handover, rebuild exact native extensions, and rerun affected native/actual-engine/evaluator gates."
+  }
+}

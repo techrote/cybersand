@@ -151,6 +151,7 @@ jobs:
             --test test_object_shard_m5_micro_foreign_reset.gd=M5_MICRO_FOREIGN_RESET_RESULT \
             --test test_object_shard_m5_partial_native_credit.gd=M5_PARTIAL_NATIVE_CREDIT_RESULT \
             --test test_object_shard_m5_material_eligibility.gd=M5_MATERIAL_ELIGIBILITY_RESULT \
+            --test test_object_shard_m5_acid_severance.gd=M5_ACID_SEVERANCE_RESULT \
             --test test_object_shard_m5_terrain_capacity.gd=M5_TERRAIN_CAPACITY_RESULT \
             --test test_object_shard_m5_common_subset.gd=M5_COMMON_SUBSET_RESULT \
             --test test_object_shard_m5_cost_scopes.gd=M5_COST_SCOPES_RESULT \
@@ -288,6 +289,7 @@ jobs:
             --test test_object_shard_m5_micro_foreign_reset.gd=M5_MICRO_FOREIGN_RESET_RESULT \
             --test test_object_shard_m5_partial_native_credit.gd=M5_PARTIAL_NATIVE_CREDIT_RESULT \
             --test test_object_shard_m5_material_eligibility.gd=M5_MATERIAL_ELIGIBILITY_RESULT \
+            --test test_object_shard_m5_acid_severance.gd=M5_ACID_SEVERANCE_RESULT \
             --test test_object_shard_m5_terrain_capacity.gd=M5_TERRAIN_CAPACITY_RESULT \
             --test test_object_shard_m5_common_subset.gd=M5_COMMON_SUBSET_RESULT \
             --test test_object_shard_m5_cost_scopes.gd=M5_COST_SCOPES_RESULT \

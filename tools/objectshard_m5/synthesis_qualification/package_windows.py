@@ -63,10 +63,15 @@ def review_windows_display(root,gui_name,evidence,manifest):
             path=Path(item['path']).resolve();campaign.require(path.parent==captures.resolve(),'Capture outside admitted directory')
             data=path.read_bytes();campaign.require(data[:8]==b'\x89PNG\r\n\x1a\n','Actual graphical capture is not PNG')
             size=struct.unpack('>II',data[16:24])
-            campaign.require(list(size)==observed.get('window_pixels') and
-                size==(item.get('width'),item.get('height')),'PNG, capture and actual window dimensions disagree')
+            campaign.require(list(size)==observed.get('rendered_viewport_pixels') and
+                size==(item.get('width'),item.get('height')),'PNG, capture and actual rendered viewport dimensions disagree')
+            window=observed.get('window_pixels',[])
+            campaign.require(len(window)==2 and all(type(x) is int and x>0 for x in window) and
+                size[0]<=window[0] and size[1]<=window[1],
+                'Actual rendered viewport does not fit the observed client window')
             # The hosted Windows desktop may constrain the physical window.
-            # Keep the real pixels and report that scope; never resize evidence
+            # Aspect-preserved content may also be smaller than that window.
+            # Keep the real pixels and report both; never resize evidence
             # or count this as a 1920x1080 owner-hardware observation.
             campaign.require(1024<=size[0]<=1920 and 576<=size[1]<=1080,
                 'Hosted graphical window is outside the reviewed display domain')

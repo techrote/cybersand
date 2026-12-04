@@ -50,7 +50,7 @@ is never an additional application step.
 | Simultaneous transfer admission | A fresh transfer refuses while previous native claims remain active. Explicit controlled editing revokes their motion and preserves their matter. |
 | Rest/wake | Natural deposit retires a claim. Support removal does not automatically wake or reaggregate native material. |
 | Other materials | Standalone lane supports ambient Wood/Steel, but authoritative integrated transfer does not yet admit them. |
-| Chemistry | Actual native Acid continues after deposition. No liquid-law change or calibrated fluid exchange is claimed. |
+| Chemistry | Existing native Acid can sever a coherent bridge; actual nine-cell native release and a second fresh severance after deposition are exercised separately. Earlier postdeposition Acid observations remain separately scoped. No liquid-law change or calibrated fluid exchange is claimed. |
 | Unsupported | Rotating/fractional sources, hot/stateful transfer, off-grid carriers, automatic bonding/wake, exact live save continuation, arbitrary mechanical relationships. |
 
 The finite contact candidate is a swept-square/staircase approximation, not
@@ -97,11 +97,23 @@ then reduced a separate case's combined RedBrick count from 128 to 71 over 120
 native intervals while its retained 64-cell coherent parent stayed unchanged.
 These population additions require their own subsequent hosted-source campaign.
 
-Acid observations are explicitly outside the closed-inventory transformation
-oracle. Complete before/after inventories and authored inputs are retained;
-unregistered chemistry is not made valid by relaxing conservation checks. The
-original 405 matched fixture cases remain NOT_RUN; these are separately named
-supplementary cases.
+The earlier postdeposition Acid observations remain explicitly outside the
+closed-inventory transformation oracle. Complete inventories and authored
+inputs are retained; unregistered chemistry is not accepted by relaxing
+conservation checks. The later `test_object_shard_m5_acid_severance.gd` adds two
+separately registered native Acid24/RedBrick bridge reactions, with no authored
+source erase. Each loses exactly one Acid and one coherent RedBrick through
+existing kernel accounting, releases nine exact atoms and naturally deposits
+them. The second freshly damages an untouched parent after the first deposit.
+Its narrow independent chemistry oracle, raw failures and exact local-runtime
+scope are recorded in `native-acid-severance.md` and
+`native-acid-severance-local.json`. The original 405 matched fixture cases remain
+NOT_RUN; these are separately named supplementary cases.
+
+Source birth/due/incarnation values are preserved in the canonical capture and
+transfer audit. Native destination placement establishes the native scheduler's
+own lifecycle. Audit lineage is not a persistent native cell identity, and
+postchemistry native due-time or lineage continuity is not claimed.
 
 ## Cost and publication evidence
 

@@ -4,7 +4,7 @@
 
 Extract the entire Windows archive into a short folder, such as **C:\\CyberSand-M5**, and double-click **Open Destruction Laboratory.cmd**. The launcher verifies the delivered files, imports the packaged project and opens the laboratory with Godot 4.7 Compatibility rendering and a 1920×1080 target. A smaller desktop may constrain the actual window; qualification records its real pixels separately. The package contains the engine, selected Rapier runtime, source-matched native extension and runtime dependency. No installed compiler, Python, Godot, Rust, Git or Git LFS is required for this route. Keep the manifest, launcher and application folders together. The engine launch path must be at most 240 characters; an overly deep extraction receives an explicit request to use a shorter folder.
 
-The intended physical evaluation machine is Windows 11, AMD Ryzen 5 5600X and NVIDIA TITAN RTX. Hosted execution and local diagnostic timings do not establish performance or visual acceptance on that machine. The hosted Windows desktop produced a 1028×578 window; the Linux software-rendered capture exercised 1920×1080. Neither substitutes for evaluation on the intended Windows machine. The archive manifest identifies the exact source/tree and compiled binaries; `hosted-qualification.json` states the automated scope actually completed.
+The intended physical evaluation machine is Windows 11, AMD Ryzen 5 5600X and NVIDIA TITAN RTX. Hosted execution and local diagnostic timings do not establish performance or visual acceptance on that machine. The hosted Windows desktop produced 1028×578 rendered content inside a 1028×749 client window; the Linux software-rendered capture exercised 1920×1080. Neither substitutes for evaluation on the intended Windows machine. The archive manifest identifies the exact source/tree and compiled binaries; `hosted-qualification.json` states the automated scope actually completed.
 
 ## Capacity relief
 
@@ -46,7 +46,7 @@ The native route admits ambient zero-state RedBrick at exact integer release coo
 
 Ordinary Structures remain disabled by default. Existing full-body, cell-area, shape and terrain limits remain unchanged. This package does not admit living matter, hot/stateful transfer, joint-dependent demotion, off-grid material carriers, automatic rubble welding, native liquid changes, thermodynamic energy continuity, exact live save reconstruction or general solved CCD. Existing adverse compact-shape and collision research remains applicable. The ordinary authored-start save contract is unchanged.
 
-The automated chemical specimen verifies existing Acid interaction after native deposition in a separate World without active compact custody. It does not establish a general chemistry adapter for compact fragments or a new closed-inventory transformation law.
+The separate automated chemical qualification includes genuine Acid severance of two full coherent parents in one sixteen-body World. The first released component deposits before the second fresh severance; the earlier deposit remains intact. Exactly two authored Acid cells and the two existing-kernel Acid/Brick consumptions are registered by a narrowly versioned chemistry oracle. A second specimen exercises Acid after native deposition. These are automated qualification routes without active compact custody; this interface does not provide an Acid-authoring button or a general compact-fragment chemistry adapter.
 
 ## Evaluation notes
 

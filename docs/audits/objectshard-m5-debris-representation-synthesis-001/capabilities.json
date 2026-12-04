@@ -28,7 +28,10 @@
   },
   "time": {
     "native_interval_seconds": "1/60",
-    "mechanical_segments_per_native_interval": [1, 16],
+    "mechanical_segments_per_native_interval": [
+      1,
+      16
+    ],
     "world_ticks_per_completed_native_interval": 1,
     "independently_stepped_destination_world": false,
     "pause_and_single_interval": true
@@ -43,7 +46,8 @@
     "unsupported_payload_action": "Refuse before destination reservation or source debit",
     "source_schedule_incarnation_and_lineage": "Authenticated in canonical capture and custody evidence; not a persistent native cell identity after destination scheduling",
     "mass_policy": "Unit occupied-square gameplay mass; not calibrated SI",
-    "thermodynamic_energy_conservation": "Not established by preservation of legacy numerical temperature"
+    "thermodynamic_energy_conservation": "Not established by preservation of legacy numerical temperature",
+    "physical_terrain_node_observation_limit": 256
   },
   "destinations": {
     "static_native": {
@@ -61,7 +65,10 @@
       "sparse_claim_storage_capacity": 4096,
       "projection": "Exact integer-grid placement, zero rotation and spin",
       "motion": "Finite completed source translation converted deterministically to q256",
-      "launch_velocity_per_axis_q_per_tick": [-2048, 2048],
+      "launch_velocity_per_axis_q_per_tick": [
+        -2048,
+        2048
+      ],
       "gravity_q_per_tick_squared": 9,
       "speed_cap_q_per_tick": 2048,
       "contact_model": "Experimental finite-cell swept-square/staircase candidate with provisional inelastic contact",
