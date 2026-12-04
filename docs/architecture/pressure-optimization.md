@@ -4,7 +4,7 @@ status: Current
 document-kind: design
 scope: Accepted-main LCB-002 cached and cached_dormant implementation — derived head and sealed-component caches, conservative motion certificates, execution identity, source-qualified cost and remaining product/platform boundaries
 canonical-for: [pressure-optimization, pressure-motion-certificates]
-last-reviewed: 2026-11-04
+last-reviewed: 2026-12-04
 related-documents: [pressure-flow-v1.md, liquid-solver-family-policy.md, liquid-state-transition-matrix.md, liquid-prepared-setup-and-receipts.md, ../reference/configuration-reference.md, ../reference/invariants.md, ../audits/2026-10-25-lcb002-pressure-variants.md, ../audits/2026-11-04-lcb201-pressure-idle-cost.md]
 ---
 
@@ -31,8 +31,10 @@ and `cached_dormant` (2), with the same physical parameters, material stages,
 gas identity and Water quantity law. Other material/family compatibility remains
 source-derived; unsupported requests refuse before session replacement.
 
-The production Water default remains `freemass_v1`. A cache miss or incomplete
-derived result executes the complete admitted pressure reference operator.
+The ordinary native `WorldConfig` Water policy remains `freemass_v1`. Desktop
+gameplay selects its Wave profile separately; the explicit `--workbench` launch
+configuration is described in the PF renaissance section below. A cache miss or
+incomplete derived result executes the complete admitted pressure reference operator.
 Reference capacity failure retains the failed-World quarantine contract. These
 variants never substitute FreeMass, a default material kernel or GDScript.
 The [pressure reference](pressure-flow-v1.md) owns the physical law; this page
@@ -314,9 +316,16 @@ See the [current-source transition audit](../audits/2026-11-07-pr405-current-mai
 
 ## PF renaissance candidate (PRESSUREFLOW-PERFORMANCE-RENAISSANCE-001, 2026-12-03)
 
-**Source state:** Draft/HOLD branch `claude/pressureflow-performance-renaissance-001`;
-not Current on main. The [dated evidence and optimization register](../audits/2026-12-03-pf-renaissance-001.md)
-owns measurements, rejected experiments and gaps.
+**Source state:** owner-authorized admission candidate
+[PR #920](https://github.com/techrote/cybersand/pull/920), branch
+`claude/pressureflow-performance-renaissance-001`. On 2026-12-04 the owner
+accepted the selected Water feel and authorized admission after reconciliation,
+source-matched runtime publication and all applicable final-head gates. This
+prepublication checkpoint does not claim a completed mainline merge. The
+[reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
+binds protected source and admission scope; the
+[original evidence and optimization register](../audits/2026-12-03-pf-renaissance-001.md)
+retain measurements, rejected experiments, adverse results and earlier gaps.
 
 Exact changes (physical hash streams equal to main for default configuration):
 
@@ -355,8 +364,9 @@ construction option; the adapter also accepts the three integers individually.
 
 ### Experimental alternate solvers (PF renaissance B1/B2, 2026-12-03)
 
-Both are opt-in `WorldConfig` modes on the Draft/HOLD branch, outside the save
-format and marked in the physical hash domain. Neither is PressureFlow-exact.
+Both are opt-in `WorldConfig` modes in the #920 candidate. Their construction
+options are outside the save format and marked in the physical hash domain.
+Neither is PressureFlow-exact; B1 remains a separate native-only experiment.
 
 - **B1 `bulk_pressure_pockets`** runs the `wave_flow_v1` strip-parallel engine
   on a gas-enabled PressureFlow Water policy (Wave admits the PF carrier only
@@ -400,7 +410,7 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   above it, and falling Water is left alone, so the stretch before a lip
   outruns the body and the surface draws down over the lip. Opt-in
   `pressure_bulk_inertia` (Workbench **PF bulk inertia**) keeps sideways
-  velocity up to `kBulkFlowCells` (3) cells per tick — each cell per tick above
+  velocity up to `kBulkFlowCells` (6) cells per tick — each cell per tick above
   one is a transport sweep over the runs of supported Water that fast —,
   smooths the body's pressure gradient over 8 cells inside Water (column heads
   under a ragged surface are cell-scale noise; within two cells of air, solids
@@ -432,10 +442,47 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   the bulk pass runs, and any material change clears a cell's fall speed, so
   a restored World continues identically. Inertia off is otherwise the
   previous B2.
-  On this Draft branch an owner launch (`--workbench`) starts PressureFlow
-  Water with PF bulk, Bulk ballistic pour and PF bulk inertia for testing.
+  The owner-approved `--workbench` launch starts PressureFlow Water
+  (`cached_dormant`) with PF bulk, Bulk ballistic pour 8, PF bulk inertia and
+  Ballistic Water capacity 32,768. Other entry points keep their existing
+  selected Water policy and gameplay profile.
   Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
   ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
   Water and lets Ballistic Water pass through falling streams.
   Owner-feedback revision and evidence: the
   [PF renaissance audit](../audits/2026-12-03-pf-renaissance-001.md#b2-owner-feedback-revision-2026-12-04-9d8306e75).
+
+### Configuration, continuation and admission limits
+
+The exact O1/O1b, O2 and P2a changes keep the ordinary PressureFlow law and
+matched physical hash stream. The larger default derived repair budget and
+execution-version 5 identities are intentional exact execution changes. The
+approximate gas options, B1 and B2 are separate physical-law choices; **Fast PF
+gas** remains off in the owner launch as well as ordinary construction.
+
+`World::World` in `native/src/world.cpp` refuses B2 without PressureFlow Water,
+with Wave/B1, or above 4×4 activity blocks per chunk. B2 bypasses the per-cell
+Water kernel and therefore omits its coherence, reactions and flow mixing.
+Native pool tasks own disjoint row bands or phased columns and call no Godot
+APIs; the serialized native owner applies their quantity and activity changes.
+These limits are unchanged by admission. Gas-on B2 is not a claim of exact
+trapped-air fidelity or a substitute for the ordinary PressureFlow reference.
+
+`WorldConfig`'s gas/B2 options are not serialized: construct a restore target
+with the same options. B2 fall speed and inertia parcel coyote state are saved
+and hashed. `World::pressure_bulk_falling` in `world_pressure_bulk.inc` uses
+covered-pass bits only during the pass; outside it, Ballistic Water observes
+saved fall speed/current cells. `World::reset_pressure_cell` clears stale fall
+speed when material changes. The retained pour tests restore every tenth tick
+through tick 100, with inertia both on and off. This scoped native continuation
+contract does not turn an authored starting-canvas save or ordinary CYSD1 into
+a complete application replay.
+
+The [configuration reference](../reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
+owns exact option ranges, launch overrides and the independent parcel/terrain
+capacities. The [Water Lab guide](../operations/workbench-water-lab.md#pressureflow-renaissance-controls)
+owns player controls. Historical same-machine measurements remain specific to
+their source, scene, compiler, workers and configuration; the selected final
+spike/restore correction deliberately retains the recorded cost trade-offs.
+Fresh Linux/Windows runtime and final-head gates must qualify the actual
+published source before mainline admission; older local DLL results do not.

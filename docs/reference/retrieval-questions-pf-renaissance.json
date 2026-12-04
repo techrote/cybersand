@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-04",
+  "purpose": "Supplementary PF renaissance source questions; reported separately from the unchanged frozen development set. No held-out or runtime acceptance claim.",
+  "questions": [
+    {
+      "id": "PF-REN-01",
+      "query": "Which PressureFlow renaissance optimizations are exact, and are Fast PF gas and PF bulk the same law?",
+      "canonical": [
+        "architecture/pressure-optimization.md"
+      ],
+      "facts": [
+        "O1/O1b, O2 and P2a preserve matched ordinary PressureFlow physical hash streams.",
+        "Fast PF gas deliberately approximates gas execution; B2 replaces the Water kernel with an alternate approximate bulk transport law. Both are separate choices, not exact optimization claims.",
+        "B1 is a separate native-only Wave plus PressureFlow gas experiment; Salva is not selected by these settings."
+      ],
+      "sources": [
+        "../native/src/world_pressure.inc",
+        "../native/src/world_pressure_bulk.inc",
+        "../native/include/cybersand/world.hpp"
+      ]
+    },
+    {
+      "id": "PF-REN-02",
+      "query": "What does a fresh explicit --workbench launch select for PF bulk, gas, ballistic pour and capacity?",
+      "canonical": [
+        "reference/configuration-reference.md",
+        "operations/workbench-water-lab.md"
+      ],
+      "facts": [
+        "The explicit owner launch selects PressureFlow cached_dormant, PF bulk, pour 8, inertia and Ballistic Water with 32,768 parcel slots; ordinary other entry points retain their selected gameplay profile.",
+        "Fast PF gas stays off with cadence 1, atmosphere 16,384 and recheck 0.",
+        "The 32,768 parcel slots are independent of the unchanged 32,768 terrain-rectangle presentation limit; ordinary native Ballistic capacity remains 4,096."
+      ],
+      "sources": [
+        "../godot/scripts/main.gd",
+        "../godot/scripts/shared_workbench.gd",
+        "../godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "../native/include/cybersand/ballistic_water.hpp"
+      ]
+    },
+    {
+      "id": "PF-REN-03",
+      "query": "Does saving a PF bulk World store its construction options, falling state and coyote time for exact restore?",
+      "canonical": [
+        "architecture/pressure-optimization.md",
+        "reference/configuration-reference.md"
+      ],
+      "facts": [
+        "Gas/B2 construction options enter the hash but are not serialized; restore requires the same configuration.",
+        "B2 fall speed and inertia parcel coyote state are saved and hashed; unsaved covered-pass bits are used only during the bulk pass and material changes clear stale fall speed.",
+        "Native scoped continuation differs from an authored starting-canvas recipe and ordinary CYSD1 application replay."
+      ],
+      "sources": [
+        "../native/src/world_pressure.inc",
+        "../native/src/world_pressure_bulk.inc",
+        "../native/tests/test_pf_renaissance.cpp"
+      ]
+    }
+  ]
+}
