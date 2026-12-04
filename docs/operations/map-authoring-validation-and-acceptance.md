@@ -405,10 +405,12 @@ python tools/ci/run_windows_godot_regressions.py `
 ```
 
 That [runner](../../tools/ci/run_windows_godot_regressions.py) verifies the
-checkout/runtime inputs and executes applicable headless cases, recording
-`windows-execution.json`. Windows cross-compilation, Windows headless execution,
-Linux software-rendered pixels, browser execution and target-GPU performance
-remain separate evidence scopes.
+checkout/runtime inputs and executes applicable headless and registered
+Architecture/Batch graphical cases, recording the actual case inventory in
+`windows-execution.json`. Other rendered cases remain explicitly outside its
+Windows scope. Windows cross-compilation, Windows headless execution, Windows
+graphical execution, Linux software-rendered pixels, browser execution and
+target-GPU performance remain separate evidence scopes.
 
 ## Hand off a concrete acceptance record
 

@@ -394,9 +394,14 @@ expectation and fixed observation rectangles belong to Deepworks.
 discovers those files; there is no separate map registry to invent.
 A `test_<map>_render.gd` suffix marks a graphical case. The
 [Windows harness](../../tools/ci/run_windows_godot_regressions.py) executes
-applicable headless cases and explicitly excludes display-dependent cases.
-Keep tests within the current 180-second case deadline or address a measured
-need through the established validation workflow.
+applicable headless cases and explicitly registered Architecture/Batch graphical
+cases; its source-derived inventory records other rendered cases as outside that
+platform's scope. Preserve those distinctions when registering a new map case.
+Read each resulting `Case.timeout` from `discover_cases()` and the shared
+[execution policy](../../tools/ci/execution_policy.py), including the original
+fixture, diagnostic and retirement allowances. Preserve the existing case
+budget; address a measured additional need through the established validation
+workflow rather than inheriting a historical fixed deadline.
 
 Add the new destination to launcher/navigation coverage. Direct-launch argument
 coverage also needs an explicit run with that argument; ordinary automatic
