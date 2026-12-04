@@ -22,6 +22,11 @@ var _material_gravity: float = MATERIAL_GRAVITY
 var _material_lifetime_started: bool = false
 var _material_retirement_pending: bool = false
 var _material_world_custody: World2D
+# Explicit M5 routing suppresses automatic re-promotion of rubble.
+var _m5_enabled: bool = false
+var _m5_pending: bool = false
+var _m5_source_id: int = 0
+var _m5_transaction: int = 0
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
@@ -81,6 +86,10 @@ func _read_material_frame() -> bool:
 
 
 func synchronize_population(discover: bool = true, maximum_operations: int = 256) -> Dictionary:
+	if _m5_pending:
+		return {"accepted":false,"reason":"m5_transfer_pending","custody":m5_status()}
+	if _m5_enabled:
+		discover = false
 	if not _material_boundary() or maximum_operations < 1 or maximum_operations > 512:
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
@@ -566,6 +575,12 @@ func _synchronize_reabsorption(value: Dictionary) -> Dictionary:
 
 
 func request_material_action(id: int, cell: int, operation: String) -> Dictionary:
+	if _m5_pending:
+		return {"accepted":false,"reason":"m5_transfer_pending"}
+	if _m5_enabled and operation != "inspect":
+		var fenced: Dictionary = _m5_operation("edit_barrier",null)
+		if not fenced.get("ok",false):
+			return fenced
 	if not _material_boundary() or operation not in ["erase","ignite","inspect","reabsorb"]:
 		return {"accepted":false,"reason":"material_action_boundary"}
 	if not _read_material_frame():
@@ -586,6 +601,124 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 	return _native_world.object_shard_workbench_action({"operation":operation,"position":position,"target":target,
 		"native_instance_id":_native_instance,"shard_session":_material_session,
 		"world_incarnation":_material_incarnation})
+
+
+func _m5_operation(operation: String, node: Object, extra: Dictionary = {}) -> Dictionary:
+	var request: Dictionary = {"native_instance_id":_native_instance,"owner_generation":_generation,
+		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
+	request.merge(extra,true)
+	var terrain: Array = []
+	if operation == "terrain":
+		for id: Variant in _material_terrain:
+			terrain.append({"id":int(id),"node":_material_terrain[id].node})
+	return _native_world.object_shard_m5_action(operation,request,node,terrain)
+
+
+func m5_status() -> Dictionary:
+	if not _on_owner_thread() or not _native_is_current() or not _native_world.has_method("object_shard_m5_status"):
+		return {"ok":false,"reason":"source_matched_m5_runtime_required"}
+	return _native_world.object_shard_m5_status()
+
+
+func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = "") -> Dictionary:
+	if not _material_boundary() or _m5_pending or not _native_world.has_method("object_shard_m5_action"):
+		return {"accepted":false,"reason":"m5_owner_boundary"}
+	var synced: Dictionary = synchronize_population(false)
+	if not synced.get("accepted",false) or not _read_material_frame() or not _material_bodies.has(id):
+		return {"accepted":false,"reason":"m5_source_missing","synchronization":synced}
+	var shard: Dictionary = _find_material(id)
+	var prepared: Dictionary = _m5_operation("prepare",_material_bodies[id].node,
+		{"id":id,"generation":int(shard.generation),"dynamic":dynamic})
+	if not prepared.get("ok",false):
+		return prepared
+	_m5_enabled = true
+	_m5_pending = true
+	_m5_source_id = id
+	_m5_transaction = int(prepared.transaction)
+	if stop_after == "Prepared":
+		return prepared
+	return continue_m5_transfer(stop_after)
+
+
+func continue_m5_transfer(stop_after: String = "") -> Dictionary:
+	if not _material_boundary() or not _m5_pending or not _material_bodies.has(_m5_source_id):
+		return {"accepted":false,"reason":"m5_pending_owner_required"}
+	var record: Dictionary = _material_bodies[_m5_source_id]
+	var node: RigidBody2D = record.node
+	for operation_index: int in range(6):
+		var status: Dictionary = m5_status()
+		var receipt: Dictionary = {}
+		match str(status.get("phase","")):
+			"Prepared":
+				node.freeze = true
+				node.collision_layer = 0
+				node.collision_mask = 0
+				record.active = false
+				var detached: Dictionary = _reconcile_material_members()
+				if not detached.get("accepted",false):
+					return detached
+				receipt = _m5_operation("frozen",node)
+			"CommittedHeld":
+				if not _read_material_frame():
+					return {"accepted":false,"reason":"m5_parent_readback"}
+				var shard: Dictionary = _find_material(_m5_source_id)
+				if int(record.revision) < int(shard.geometry_revision):
+					var installed: Dictionary = _install_material_geometry(shard)
+					if not installed.get("accepted",false):
+						return installed
+				receipt = _m5_operation("geometry",node)
+			"SourceGeometryInstalled":
+				receipt = _m5_operation("reserve_placement",node)
+			"DestinationReserved":
+				receipt = _m5_operation("commit_placement",node)
+			"WorldCommitted":
+				if not _read_material_frame():
+					return {"accepted":false,"reason":"m5_world_readback"}
+				var terrain: Dictionary = _install_material_terrain()
+				if not terrain.get("accepted",false):
+					return terrain
+				receipt = _m5_operation("terrain",node)
+			"Complete":
+				if not _read_material_frame():
+					return {"accepted":false,"reason":"m5_completion_readback"}
+				PhysicsServer2D.body_set_space(node.get_rid(),_space)
+				if PhysicsServer2D.body_get_space(node.get_rid()) != _space:
+					return {"accepted":false,"reason":"m5_parent_reattachment_readback"}
+				var activated: Dictionary = _activate_material_body(_find_material(_m5_source_id))
+				if not activated.get("accepted",false):
+					return activated
+				_m5_pending = false
+				status["accepted"] = true
+				status["full_body_count"] = _material_bodies.size()
+				status["active_full_body_count"] = roster_status().body_ids.size()
+				return status
+			_:
+				return {"accepted":false,"reason":"m5_unknown_phase","status":status}
+		if not receipt.get("ok",false):
+			# Preserve committed debit/credit. Never invent rollback or blind retry.
+			receipt["custody"] = m5_status()
+			return receipt
+		if not stop_after.is_empty() and str(receipt.get("phase","")) == stop_after:
+			return receipt
+	return {"accepted":false,"reason":"m5_forward_completion_deferred","custody":m5_status()}
+
+
+func cancel_m5_preparation() -> Dictionary:
+	if not _m5_pending or str(m5_status().get("phase","")) != "Prepared":
+		return {"accepted":false,"reason":"m5_precommit_only"}
+	var node: RigidBody2D = _material_bodies[_m5_source_id].node
+	var receipt: Dictionary = _m5_operation("cancel",node)
+	if receipt.get("ok",false):
+		if not _read_material_frame():
+			return {"accepted":false,"reason":"m5_cancel_readback"}
+		PhysicsServer2D.body_set_space(node.get_rid(),_space)
+		if PhysicsServer2D.body_get_space(node.get_rid()) != _space:
+			return {"accepted":false,"reason":"m5_cancel_reattachment_readback"}
+		var activated: Dictionary = _activate_material_body(_find_material(_m5_source_id))
+		if not activated.get("accepted",false):
+			return activated
+		_m5_pending = false
+	return receipt
 
 
 func material_snapshot(include_world: bool = false) -> Dictionary:

@@ -27,6 +27,7 @@
 #include <vector>
 
 namespace godot {
+struct ObjectShardM5State;
 
 class CyberNativeCellWorld final : public RefCounted {
     GDCLASS(CyberNativeCellWorld, RefCounted)
@@ -81,6 +82,10 @@ public:
     [[nodiscard]] Dictionary object_shard_ignite_shard(std::int64_t id,
         std::int64_t generation, std::int64_t cell);
     [[nodiscard]] bool object_shard_retire();
+    // Experimental Main-only physical observation. No caller-made receipt.
+    [[nodiscard]] Dictionary object_shard_m5_action(const String& operation,
+        const Dictionary& identity, Object* source_body, const Array& terrain_nodes);
+    [[nodiscard]] Dictionary object_shard_m5_status() const;
     [[nodiscard]] bool has_failed() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
     void emit_disc(std::int64_t centre_x, std::int64_t centre_y,
@@ -304,6 +309,7 @@ private:
     std::unique_ptr<cybersand::World> world_;
     // Destroy before any World replacement. Never owns or ticks another World.
     Ref<CyberObjectShardLab> shard_lab_;
+    std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     std::thread::id shard_owner_thread_{};
     bool shard_quarantined_{};
     std::vector<std::uint16_t> shard_gcr_mask_;

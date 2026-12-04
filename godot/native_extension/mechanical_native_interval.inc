@@ -35,6 +35,10 @@ bool CyberNativeCellWorld::mechanical_owner() const noexcept {
 bool CyberNativeCellWorld::mechanical_mutation_fenced() const noexcept {
     if (mechanical_.bound && !mechanical_owner()) return true;
     if (mechanical_.internal_operation || mechanical_.committing_tick) return false;
+    // Controlled edits revoke claims before mutation. Unmediated same-payload
+    // ABA is refused while claims or committed transfer custody remain.
+    if (object_shard_m5_ && (object_shard_m5_->pending() ||
+        (object_shard_m5_->debris && object_shard_m5_->debris->active()!=0))) return true;
     return mechanical_.phase == MechanicalPhase::Prepared ||
         mechanical_.phase == MechanicalPhase::AwaitingNativeTick ||
         mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Held;
@@ -254,6 +258,8 @@ Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& reque
 }
 
 Dictionary CyberNativeCellWorld::mechanical_interval_begin(const Dictionary& request) {
+    if (object_shard_m5_ && object_shard_m5_->pending())
+        return mechanical_result(false, "m5_transfer_pending");
     using namespace mechanical_interval_detail;
     if (!mechanical_owner()) return mechanical_result(false, "native_owner_thread");
     if (!world_ || world_->has_failed() || world_->is_tick_in_progress())
