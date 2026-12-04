@@ -319,6 +319,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Extracted inventory rejected' }
           python tools/package_workbench_production_002.py smoke --output . --evidence "$env:EVIDENCE/launcher"
           if ($LASTEXITCODE -ne 0) { throw 'Actual extracted launcher failed' }
+      - name: Execute actual installed owner navigation and close lifecycles
+        id: installed_owner_entry
+        # Preserve the unchanged A+B+C population after an additive failure.
+        # The terminal enforcement below keeps this a mandatory failing result.
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          python -m unittest discover -s tools/wb_production -p test_owner_entry.py
+          if ($LASTEXITCODE -ne 0) { throw 'Installed owner entry apparatus controls failed' }
+          python tools/wb_production/owner_entry.py --package-root . --expected-source $env:GITHUB_SHA --expected-tree '${{ needs.windows-source.outputs.application_tree }}' --launcher-evidence "$env:EVIDENCE/launcher" --output "$env:EVIDENCE/owner-entry"
+          if ($LASTEXITCODE -ne 0) { throw 'Actual installed owner entry lifecycle failed' }
       - name: Exercise every original A+B+C population from the actual installation
         shell: pwsh
         run: |
@@ -344,6 +356,13 @@ jobs:
           Set-Location $env:PACKAGE
           python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/populations/creative-headless/summary.json" --summary "$env:EVIDENCE/populations/creative-displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_architecture_collaborative_ui/collaborative-module-semantics.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
           if ($LASTEXITCODE -ne 0) { throw 'Independent original evidence replay failed' }
+      - name: Require successful installed owner lifecycle qualification
+        if: always()
+        shell: pwsh
+        env:
+          OWNER_ENTRY_OUTCOME: ${{ steps.installed_owner_entry.outcome }}
+        run: |
+          if ($env:OWNER_ENTRY_OUTCOME -ne 'success') { throw 'Installed owner lifecycle is failed, skipped or incomplete; original population evidence remains retained' }
       - name: Retain independent original receipts and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
