@@ -232,6 +232,7 @@ class ResolutionReceiptTests(unittest.TestCase):
         rejected = json.loads(self.receipt.read_text())
         self.assertEqual(rejected["status"], "failed")
         self.assertEqual(rejected["stage"], "artifact_selection")
+        self.assertEqual(rejected["job_prefix"], "")
         self.assertFalse(self.outputs.exists())
         self.assertEqual(self.run_cli(prefix="full-godot / "), 0)
         receipt = json.loads(self.receipt.read_text())

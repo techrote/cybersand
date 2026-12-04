@@ -257,7 +257,8 @@ def main(argv=None):
     receipt = {"schema": "godot-artifact-custody-v1", "status": "incomplete",
                "source_sha": os.environ.get("GITHUB_SHA"), "run_id": os.environ.get("GITHUB_RUN_ID"),
                "consumer_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"), "platform": args.platform,
-               "shard_count": args.shard_count, "stage": "source_admission"}
+               "shard_count": args.shard_count, "job_prefix": args.job_prefix,
+               "stage": "source_admission"}
     write_receipt(args.output, receipt)
     client = None
     stage = "source_admission"
