@@ -1,4 +1,4 @@
-# CyberSand Workbench — recovery evaluation
+# CyberSand Workbench — cumulative delivery closure
 
 **Extract the complete archive, then double-click Open Cumulative Workbench.cmd.**
 This opens the ordinary Workbench with its complete material palette. No separate
@@ -48,10 +48,31 @@ converted into a rigid body.
 
 ## Optional tools in the same Workbench
 
-**Structures / Mechanics…** is optional and starts off. Its scenarios, inspection,
-splitting and return-to-native actions are described in
-`Cumulative-Mechanics-Reference.md`. Use the ordinary native-only session above
-first. Existing size and body limits still apply.
+**Structures / Mechanics…** is optional and starts off. After the ordinary
+native-only exercise, select **Mechanical authoring canvas**, then **Load scene ·
+Structures off**. Reopen the panel, keep the actor-free World paused and choose
+**Enable Structures in this World**. A fresh World may complete one explicitly
+reported ordinary native interval first.
+
+Choose **Close panel · continue authoring** and paint Acid near one of the
+four Wood blocks. Advance with ordinary Play/Pause or **Single native interval**.
+Inspect a body, split it, apply an upward impulse, and observe corrosion of both
+grounded and detached material. Try a supported **Return selected to native**;
+a refusal must preserve material. Turn off click-to-inspect before painting.
+
+Compare **Timber and Acid**, **Timber over Lava and Water**, **Granular
+obstruction**, **Living landscape edge** and **Mixed material world · 1024 ×
+1024**. The last is a larger stress specimen, not the first playtest.
+For native Megaflora, leave Structures off and try the botanical landscapes
+with the full palette; compare growth, rest, cutting and return responsiveness.
+Do not interpret a short successful run as mature-forest throughput qualification.
+Every new scenario replaces the authored start and leaves Structures off.
+
+Native workers (1/2/4/6) apply to a fresh start. Mechanical segments (1–16)
+subdivide a completed native interval; FPS, native ticks/s and segments/s
+measure different work. The coherent cap is 16 bodies and presentation remains
+bounded to 32,768 rectangles. See `Cumulative-Mechanics-Reference.md` for
+the detailed scene and control reference.
 
 **Tools & settings → Reciprocal assembly…** opens the optional generation dock.
 Use it only when this recovery archive's delivery record confirms the renewed
@@ -59,6 +80,13 @@ helpers and their consumer qualification. A blocked proposal or disabled Apply
 is a retained outcome; a preview alone does not authorize a change. Saved
 generation evidence opens for inspection rather than restoring old transaction
 authority. The previous evaluator's helper limitation is retained below.
+
+Try the supported Art authoring/preview controls on a small authored canvas,
+including Undo and Save/Reopen. Preserve any explicit refusal; a proposal or
+preview is not an applied change. Use the supported Architecture scenes only
+after the ordinary exercise, and record route and reopen results separately.
+Long route throughput and full collaborative Art qualification are separately
+gated; this guide does not claim closure of either.
 
 Materials Lab can inspect the complete catalogue and use the shipped material
 laws. Compiling an edited native material definition requires the separate source
