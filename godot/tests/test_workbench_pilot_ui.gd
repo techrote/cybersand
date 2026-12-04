@@ -134,6 +134,10 @@ func test_roster() -> void:
 		"RFT fixed-budget admission still refuses a tuned 40 budget without replacing the owner")
 	ui._requested_response="LA-SELECTIVE"
 
+	# Q5 preserves a deliberately placed Free camera. Select the actual
+	# Follow mode before retaining the automatic reveal/handover assertions.
+	await pick(ui._camera,1)
+	check(ui._camera.selected == 1,"explicit Follow view owns automatic actor reveal")
 	# The placement model has no side effects on a pilot. Place a second,
 	# independently selectable flyer far outside the initial view.
 	await pick(ui._model,Fleet.index_for_id("needle"))
