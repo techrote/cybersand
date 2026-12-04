@@ -80,7 +80,14 @@ def entry_arguments(entry, owned):
     require(type(owned) is bool, "Invalid sealed ownership route")
     resource = "res://" + entry_source(entry).removeprefix("godot/")
     tail = [resource, "--quit-after", "6"] if entry.endswith(".tscn") else ["--script", resource]
-    return tail + (["--", "--rapier-production-owned"] if owned else [])
+    # Independently spell the new cumulative catalogue argument; do not import
+    # command construction from the delivered application under review.
+    user_arguments = ["--cumulative-materials"] if entry == "test_workbench_mechanical_material.gd" else []
+    if entry == "test_cumulative_mechanical_worker_lease.gd":
+        user_arguments = ["--all-segments"]
+    if owned:
+        user_arguments.append("--rapier-production-owned")
+    return tail + (["--"] + user_arguments if user_arguments else [])
 
 
 def local_name(name):

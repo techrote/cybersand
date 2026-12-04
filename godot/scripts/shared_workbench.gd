@@ -254,7 +254,7 @@ func _spin(row: Control, caption: String, field: SpinBox, low: float, high: floa
 	row.add_child(field)
 	return field
 
-func setup(controller: Control, recovery: Dictionary = {}) -> void:
+func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dictionary = {}) -> void:
 	host = controller
 	# No previous Art conversation or profile session is read at game startup.
 	_art_history_session = {"state":"no_session","source":"","error":""}
@@ -289,6 +289,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"New from generator…",func() -> void: _generated_dialog.open_new())
 	_button(row,"Reciprocal assembly…",open_reciprocal)
 	_button(row,"Materials Lab…",open_materials_lab)
+	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
 	_button(row,"Strata Theatre…",open_strata)
 	_button(row,"Water Lab…",water_lab.open)
 	engine_lab = preload("res://scripts/workbench_engine_lab.gd").new()
@@ -443,7 +444,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	actions.mount(self)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty(): new_canvas.call_deferred()
-	else: apply.call_deferred(recovery)
+	else: apply.call_deferred(recovery,false,0,false,false,
+		recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false)
 
 
 func _ensure_art_batches() -> Window:
@@ -963,6 +965,8 @@ func _refuse_flatten(reason: String) -> Dictionary:
 	return {"ok":false,"reason":reason}
 
 func request_flatten(capacity_bytes: int = 2048*2048*2) -> Dictionary:
+	if host != null and host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		return _refuse_flatten("Flatten cannot capture native coherent-material inventory. Save the authored start or restore it to turn Structures off.")
 	if actor_interaction != null: actor_interaction.cancel("flatten")
 	var layer_guard := strata_play_edit_reason()
 	if not layer_guard.is_empty(): return _refuse_flatten("Flatten changes Play material history. " + layer_guard)
@@ -1068,6 +1072,9 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false) -> bool:
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
+		return host.workbench_restart(candidate,generated_packet,material_baseline)
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
 	if busy(): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
@@ -1197,7 +1204,7 @@ func new_canvas() -> bool:
 	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy() if applied.is_empty() else PackedInt32Array(applied.liquid_policy)
 	var candidate := Setup.fresh(policy,size)
 	if not applied.is_empty(): candidate.rule_radius = int(applied.rule_radius)
-	if host.simulation_worker.has_failed(): return host.workbench_restart(candidate)
+	if host.simulation_worker.has_failed() or (host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active()): return host.workbench_restart(candidate)
 	return apply(candidate,false,0,false,false,{},{},applied.is_empty())
 
 func load_water_comparison(scene_id: String) -> bool:
@@ -1638,6 +1645,8 @@ func reset_selected() -> bool:
 
 func restore_start() -> bool:
 	if applied.is_empty(): return refuse("No starting setup is installed.")
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		return host.workbench_restart(applied,_generated_active,_material_baseline)
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
@@ -1750,6 +1759,8 @@ func save_setup() -> bool:
 			else "Saved starting setup · ") + _name.text
 	if host.simulation_worker.has_failed():
 		message += ". Native owner remains failed; restart the application and Load this start. Failed runtime state was not captured."
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		message += ". Authored start only: moving material, evolved chemistry and mechanical state are not captured; Structures reopens off."
 	if material_audition != null:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
@@ -1847,7 +1858,7 @@ func load_equipment_start(label: String, ballistic: bool = true, preset_label: S
 		candidate.rule_radius = maxi(int(candidate.rule_radius),int(checked.receipt.get("minimum_rule_radius",2)))
 	host.workbench_water_options["workbench_ballistic"] = ballistic
 	water_spray._ballistic.set_pressed_no_signal(ballistic)
-	if host.simulation_worker.has_failed(): return host.workbench_restart(candidate)
+	if host.simulation_worker.has_failed() or (host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active()): return host.workbench_restart(candidate)
 	if not apply(candidate): return false
 	message = "Loading %s (%s): V valve, [ ] choose valve, G drain, H nozzle, J/K aim." % [label,preset_label] + note
 	return true
@@ -1889,6 +1900,10 @@ func step_once() -> bool:
 	return true
 
 func paint(pos: Vector2i, material: int) -> bool:
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		var admitted: Dictionary = host.workbench_mechanics.brush_admission(pos,int(applied.get("brush",0)))
+		if not admitted.get("accepted",false):
+			return refuse(str(admitted.get("message",admitted.get("reason","Mechanical material edit refused."))))
 	var layer_guard := strata_play_edit_reason()
 	if not layer_guard.is_empty(): return refuse(layer_guard)
 	if paint_editor != null and paint_editor.recovery_required():
@@ -2188,6 +2203,8 @@ func _pick(pos: Vector2) -> void:
 
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
+			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return
 	# An external reciprocal job owns this source until it settles, including
 	# when its dock is hidden or territory painting is switched off. PAINT's

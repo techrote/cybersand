@@ -1,8 +1,11 @@
 {
   "version": 1,
-  "reviewed": "2026-12-03",
+  "reviewed": "2026-12-04",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/cumulative-mechanical-owner-evaluation.md",
+    "architecture/workbench-mechanical-material.md",
+    "architecture/cumulative-workbench-mechanics.md",
     "operations/workbench-production-002-evaluation.md",
     "systems/creative-workflow-modes.md",
     "operations/art-architecture-workflow-003-evaluation.md",

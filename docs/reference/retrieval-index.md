@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Cumulative mechanical reconciliation 001 — Draft/HOLD
+
+The [ordinary Workbench contract](../architecture/cumulative-workbench-mechanics.md) owns joined-worker custody, Structures enablement, authoring and retirement. The [material component](../architecture/workbench-mechanical-material.md) owns coherent admission and native continuity. The [owner route](../operations/cumulative-mechanical-owner-evaluation.md) describes six ordinary scenarios and authored-start persistence. PR #894 joins #892 cumulative native/material lineage with #886 implementation source. Fresh qualification and physical owner acceptance are distinct. CCD, general throughput, botanical maturity, coherent reconstruction and material-dependent mass remain open.
+
 ## Ordinary Workbench production 002
 
 Use the [portable Workbench owner routes](../operations/workbench-production-002-evaluation.md)

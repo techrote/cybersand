@@ -30,11 +30,24 @@ class Guards(unittest.TestCase):
         self.assertEqual(replay.entry_arguments("test_owned.gd", False), ["--script", "res://tests/test_owned.gd"])
         self.assertEqual(replay.entry_arguments("benchmark_object_shard_owned.gd", False),
                          ["--script", "res://tests/benchmark_object_shard_owned.gd"])
+        self.assertEqual(replay.entry_arguments("test_workbench_mechanical_material.gd", False),
+                         ["--script", "res://tests/test_workbench_mechanical_material.gd", "--", "--cumulative-materials"])
         for entry in ("res://main.tscn", "../main.tscn", "main.gd", "test_one.gd --quit", "scene.tscn/other", "scene\\name.tscn"):
             with self.subTest(entry=entry), self.assertRaises(ValueError):
                 replay.entry_arguments(entry, True)
         with self.assertRaises(ValueError):
             replay.entry_arguments("test_owned.gd", 1)
+
+    def test_cumulative_profile_cannot_select_prior_programme_artifact(self):
+        source, digest = "a" * 40, "b" * 64
+        row = {"id": 7, "name": "cumulative-mechanical-windows-evaluator-8-2", "expired": False,
+               "digest": "sha256:" + digest, "size_in_bytes": 123,
+               "workflow_run": {"id": 8, "head_sha": source}}
+        prefix = pin_current.PROFILES["cumulative-mechanical"][2]
+        pin_current.check_metadata(row, source, 8, 2, 7, digest, prefix)
+        row["name"] = "rapier-production-windows-evaluator-8-2"
+        with self.assertRaises(ValueError):
+            pin_current.check_metadata(row, source, 8, 2, 7, digest, prefix)
 
     def test_paths(self):
         for path in ("../escape", "/root", "C:drive", "a\\b", "NUL.txt", "a/COM1", "a/trailing.", "a/space ", "a//b"):

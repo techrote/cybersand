@@ -49,6 +49,9 @@ func _complete_workbench_exit(workbench_id: int, host_id: int) -> void:
 
 
 func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false) -> void:
+	if scene != null and scene.has_method("retire_workbench_mechanics_before_exit") \
+			and not scene.retire_workbench_mechanics_before_exit():
+		return
 	# A failed-session reload may have removed old Main but not yet entered
 	# its replacement. Navigation must cancel that pending recovery as well.
 	if (scene != null and scene.scene_file_path != "res://feature_launcher.tscn") \

@@ -24,6 +24,12 @@ import replay
 ROOT = Path(__file__).resolve().parents[2]
 INNER = "CyberSand-Production-Physics-Windows.zip"
 RECEIPT = "CyberSand-Production-Physics-Windows.json"
+PROFILES = {
+    "production-physics": (INNER, RECEIPT, "rapier-production-windows-evaluator"),
+    "cumulative-mechanical": ("CyberSand-Cumulative-Mechanical-001-Windows.zip",
+                              "CyberSand-Cumulative-Mechanical-001-Windows.json",
+                              "cumulative-mechanical-windows-evaluator"),
+}
 APPLICATION = "tools/rapier_production/qualify_application.py"
 # Retain #867's independently qualified official 4.7 engine identities. A
 # current artifact pin may select new application/native/backend bytes, but
@@ -46,13 +52,14 @@ def registry(source):
     return [list(row) for row in values[0]]
 
 
-def check_metadata(metadata, source, run_id, attempt, artifact_id, outer_sha256):
+def check_metadata(metadata, source, run_id, attempt, artifact_id, outer_sha256,
+                   artifact_prefix="rapier-production-windows-evaluator"):
     replay.require(type(artifact_id) is int and artifact_id > 0 and type(run_id) is int and run_id > 0
                    and type(attempt) is int and attempt > 0, "Invalid immutable delivery identity")
     replay.require(re.fullmatch("[0-9a-f]{40}", source) and re.fullmatch("[0-9a-f]{64}", outer_sha256),
                    "Invalid delivery source or digest")
     replay.require(metadata.get("id") == artifact_id and metadata.get("name") ==
-                   f"rapier-production-windows-evaluator-{run_id}-{attempt}"
+                   f"{artifact_prefix}-{run_id}-{attempt}"
                    and metadata.get("expired") is False and metadata.get("digest") == "sha256:" + outer_sha256
                    and type(metadata.get("size_in_bytes")) is int and 0 < metadata["size_in_bytes"] <= 512 * 1024**2
                    and metadata.get("workflow_run", {}).get("id") == run_id
@@ -60,14 +67,15 @@ def check_metadata(metadata, source, run_id, attempt, artifact_id, outer_sha256)
                    "Exact-attempt delivery metadata mismatch")
 
 
-def pin_from_archive(outer, metadata, source, tree, plan, inner_sha256):
+def pin_from_archive(outer, metadata, source, tree, plan, inner_sha256,
+                     inner_name=INNER, receipt_name=RECEIPT):
     replay.require(re.fullmatch("[0-9a-f]{64}", inner_sha256), "Invalid producer inner archive digest")
     replay.require(outer.stat().st_size == metadata["size_in_bytes"]
                    and replay.sha(outer) == metadata["digest"].removeprefix("sha256:"),
                    "Downloaded original artifact identity mismatch")
     with zipfile.ZipFile(outer) as bundle:
-        replay.require(replay.inventory(bundle, 512 * 1024**2) == {INNER, RECEIPT}, "Original artifact census differs")
-        delivery_raw, inner_raw = bundle.read(RECEIPT), bundle.read(INNER)
+        replay.require(replay.inventory(bundle, 512 * 1024**2) == {inner_name, receipt_name}, "Original artifact census differs")
+        delivery_raw, inner_raw = bundle.read(receipt_name), bundle.read(inner_name)
     replay.require(replay.digest(inner_raw) == inner_sha256, "Producer and downloaded evaluator digest differ")
     delivery = replay.strict_json(delivery_raw)
     replay.require(delivery.get("source") == source and delivery.get("tree") == tree
@@ -97,7 +105,7 @@ def pin_from_archive(outer, metadata, source, tree, plan, inner_sha256):
         return {"schema": "cybersand.production-extracted-replay-input.v1", "source": source, "tree": tree,
                 "run_id": metadata["workflow_run"]["id"], "artifact_id": metadata["id"],
                 "artifact_name": metadata["name"], "archive_bytes": metadata["size_in_bytes"],
-                "archive_sha256": metadata["digest"].removeprefix("sha256:"), "inner_name": INNER,
+                "archive_sha256": metadata["digest"].removeprefix("sha256:"), "inner_name": inner_name,
                 "inner_bytes": len(inner_raw), "inner_sha256": inner_sha256,
                 "delivery_sha256": replay.digest(delivery_raw), "manifest_sha256": replay.digest(manifest_raw),
                 "qualification_sha256": replay.digest(qualification_raw),
@@ -118,6 +126,7 @@ def main():
     parser.add_argument("--inner-sha256", required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", choices=sorted(PROFILES), default="production-physics")
     args = parser.parse_args()
     replay.require(git("rev-parse", "HEAD") == args.expected_source, "Replay preparation checkout differs")
     tree = git("rev-parse", "HEAD^{tree}")
@@ -136,7 +145,9 @@ def main():
     with get(endpoint) as response:
         metadata = replay.strict_json(response.read())
     replay.write(out / "original-artifact-metadata.json", metadata)
-    check_metadata(metadata, args.expected_source, args.run_id, args.run_attempt, args.artifact_id, args.outer_sha256)
+    inner_name, receipt_name, artifact_prefix = PROFILES[args.profile]
+    check_metadata(metadata, args.expected_source, args.run_id, args.run_attempt, args.artifact_id,
+                   args.outer_sha256, artifact_prefix)
     with get(replay.API + f"/actions/runs/{args.run_id}/attempts/{args.run_attempt}") as response:
         attempt = replay.strict_json(response.read())
     replay.require(attempt.get("id") == args.run_id and attempt.get("run_attempt") == args.run_attempt
@@ -149,7 +160,8 @@ def main():
             count += len(data)
             replay.require(count <= metadata["size_in_bytes"], "Original artifact exceeded declared bytes")
             stream.write(data)
-    spec = pin_from_archive(outer, metadata, args.expected_source, tree, registry(args.expected_source), args.inner_sha256)
+    spec = pin_from_archive(outer, metadata, args.expected_source, tree, registry(args.expected_source),
+                            args.inner_sha256, inner_name, receipt_name)
     replay.write(out / "input.json", spec)
     print(json.dumps({"pinned": True, "source": args.expected_source, "run_id": args.run_id,
                       "run_attempt": args.run_attempt, "artifact_id": args.artifact_id,

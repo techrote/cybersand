@@ -1,0 +1,83 @@
+# CyberSand cumulative mechanical Workbench
+
+Source commit: `{{SOURCE}}`. Exact tree and runtime identities are in `physics-package.json`.
+
+This candidate remains Draft/HOLD. Open the ordinary CyberSand Workbench using
+the supplied **Open Cumulative Workbench.cmd** launcher. Its primary functionality
+is in the normal Workbench; the separate engineering laboratories are optional.
+The source, runtime digests and actual executed platform receipts belong to the
+archive manifest. A hosted run does not establish physical owner acceptance.
+
+## Begin with the authoring canvas
+
+Open **Structures / Mechanics…**, select **Mechanical authoring canvas**, and
+select **Load scene · Structures off**. Reopen the panel after the scene installs.
+Keep the World paused and choose **Enable Structures in this World**. A fresh
+World first completes one explicitly reported ordinary native interval, because
+the material owner requires a completed native boundary.
+
+Choose **Close panel · continue authoring**. The normal palette, camera and paint
+tools remain available. Paint Sand, Water or Acid around the four Wood blocks.
+Use ordinary Play/Pause or reopen the panel for **Single native interval**. Each
+interval advances the native simulation once; **Mechanical segments** divides
+that interval into 1, 2, 4, 8 or 16 physical segments.
+
+The panel provides **Inspect first body**, a click-to-inspect mode, **Split
+selected**, **Upward impulse**, **Ignite Wood**, and **Return selected to native**.
+Return is admitted only for supported poses and unoccupied native destinations;
+a refusal retains the current material. The inspector reports identity, mass,
+inertia and geometry revision. Turn off click-to-inspect mode to resume painting.
+
+## Accessible scenarios
+
+| Scene | Owner observation |
+| --- | --- |
+| Timber and Acid | Native corrosion severs supported Wood and continues around detached material. |
+| Timber over Lava and Water | Wood contacts separate native liquid basins; ignition and limited liquid coupling remain distinct. |
+| Granular obstruction | Eight Wood blocks meet Sand and surrounding native edits. |
+| Living landscape edge | Native seeds and finite soil remain living material beside moving Wood. |
+| Mechanical authoring canvas | Four blocks provide a clear first paint, step, split and inspection exercise. |
+| Mixed material world · 1024 × 1024 | Twelve blocks share a larger cellular, liquid and botanical environment. |
+
+A scene selection replaces the authored start. It does not enable Structures
+implicitly. Full canvases larger than 1024 cells per side refuse this mode.
+Existing ordinary actor rosters, layered Strata documents and Persistent Areas
+are outside this admission route. The original body and geometry budgets remain
+binding; refused or deferred fragments are not silently deleted.
+
+## Save and end a session
+
+**Save authored start** stores the ordinary authored map and supported starting
+configuration. It excludes evolved chemistry, growth, motion and live coherent
+inventory. Reopening that start leaves Structures off. **Capture simulation
+state** and Flatten explicitly refuse unsupported coherent-state continuation.
+
+**End mechanics / Restore start…** requests confirmation before restoring the
+starting map in a fresh World with Structures off. This discards evolved motion,
+chemistry and growth while retaining the authored start and saved files. Restore,
+new canvas and another scenario use the same ordinary replacement lifecycle.
+Native worker changes apply to a fresh start; they do not mutate the live pool.
+
+Pause after a short run, inspect a body, split it, save the authored start,
+restore it and return to the menu. Then reopen the ordinary Workbench and close
+the application naturally. Record any crash, unresponsive control, stale image,
+missing material, failed replacement or abnormal process termination alongside
+the archive source and runtime digest.
+
+## Retained limits
+
+This evaluator does not establish complete vehicle migration, complete fluid
+coupling, native-material reconstruction, closure of the retained CCD failures,
+general owned/legacy performance parity, or botanical maturity contract closure.
+Living tissues remain native and are not admitted as coherent rigid inventory.
+Physical Windows owner acceptance is a separate required disposition.
+
+Extract the complete archive into a new folder. No installed Godot, compiler, Rust or Git LFS is required. The included engine uses Compatibility rendering at 1920×1080. Selected backend: addon 0.35.2 / Rapier2D 0.35.1 with the selected deferred-BVH correction.
+
+The coherent cap remains 16 bodies and presentation cap 32,768 rectangles. Native workers: 1/2/4/6 subject to host capacity. Native ticks/s, mechanical segments/s and rendered FPS are distinct.
+
+Original evidence retained 38 passing and 12 failing CCD cases, owned/legacy median ratios near 0.933 Linux and 0.931 Windows against 0.95, ordinary-material 0.949912 below 0.95, unresolved 8,192-tick maturity and forest obligations, and the full-law ThreadSanitizer spill timeout. This evaluator does not erase those observations.
+
+Other launchers: Open Ordinary Workbench.cmd; Open Compatibility Workbench.cmd; Open Physics Workshop.cmd; Open Collision Bench.cmd. Physics-Reference-Guide.md explains optional diagnostics. Open Cumulative Workbench.cmd -Smoke runs the shipped application witness; add -GraphicalSmoke for Compatibility rendering. Hosted success does not replace owner acceptance.
+
+Coherent mass currently follows the existing unit-per-carrier rule. Catalogue density values are transport priorities, not calibrated body mass. Material-dependent mass requires a separately reviewed physical policy.

@@ -110,6 +110,22 @@ epoch-clear-certificate-test: $(BUILD_DIR)/test_epoch_clear_certificate
 epoch-clear-certificate-sanitize: $(BUILD_DIR)/test_epoch_clear_certificate_sanitized
 	./$(BUILD_DIR)/test_epoch_clear_certificate_sanitized
 
+# Cumulative moving masks retain literal epoch and botanical dependency oracles.
+CUMULATIVE_MECHANICAL_VERIFY := -DCYBERSAND_EPOCH_CLEAR_VERIFY -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE \
+	-DCYBERSAND_NATIVE_WORK_PROFILE -DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE -DCYBERSAND_BOTANICAL_NOOP_CENSUS
+$(BUILD_DIR)/test_cumulative_mechanical_native: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_cumulative_mechanical_native.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CUMULATIVE_MECHANICAL_VERIFY) $(SIMULATION_SOURCES) native/tests/test_cumulative_mechanical_native.cpp -o $@
+
+$(BUILD_DIR)/test_cumulative_mechanical_native_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_cumulative_mechanical_native.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CUMULATIVE_MECHANICAL_VERIFY) $(SIMULATION_SOURCES) native/tests/test_cumulative_mechanical_native.cpp -o $@
+
+.PHONY: cumulative-mechanical-test cumulative-mechanical-sanitize
+cumulative-mechanical-test: $(BUILD_DIR)/test_cumulative_mechanical_native
+	./$(BUILD_DIR)/test_cumulative_mechanical_native
+
+cumulative-mechanical-sanitize: $(BUILD_DIR)/test_cumulative_mechanical_native_sanitized
+	./$(BUILD_DIR)/test_cumulative_mechanical_native_sanitized
+
 # Exact endpoint-bit invalidation, packed-byte ownership and optional allocation
 # refusal. The runtime mutation/trajectory oracles qualify integration separately.
 $(BUILD_DIR)/test_botanical_noop_cache: native/include/cybersand/botanical_noop_cache.hpp native/tests/test_botanical_noop_cache.cpp | $(BUILD_DIR)
@@ -660,7 +676,8 @@ clean:
 	rm -f $(OBJECTSHARD_BINARIES) $(OBJECTSHARD_SANITIZED)
 	rm -f $(addprefix $(BUILD_DIR)/, megaflora_work_profile test_native_work_profile \
 		test_botanical_noop_cache test_botanical_noop_cache_sanitized \
-		test_epoch_clear_certificate test_epoch_clear_certificate_sanitized)
+		test_epoch_clear_certificate test_epoch_clear_certificate_sanitized \
+		test_cumulative_mechanical_native test_cumulative_mechanical_native_sanitized)
 	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects $(BUILD_DIR)/objectshard-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)

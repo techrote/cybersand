@@ -469,6 +469,19 @@ func _install_material_terrain() -> Dictionary:
 	var chunks: Array = _material_frame.get("terrain_chunks",[])
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
 		return _material_hold("material_terrain_capacity")
+	# The ordinary bridge applies this global ceiling before installing any
+	# native terrain. Chunk-local limits cannot replace the shared bound when
+	# this owner is enabled in the ordinary Workbench. Preflight the complete
+	# successor so an oversized publication cannot partially replace colliders.
+	var total_rectangles: int = 0
+	for chunk: Dictionary in chunks:
+		var rectangles: PackedInt32Array = chunk.rectangles
+		if not _valid_material_rectangles(rectangles,4096):
+			return _material_hold("material_terrain_shapes")
+		total_rectangles += rectangles.size() / 4
+		if total_rectangles > MAX_HARD_SURFACE_RECTANGLES:
+			return _material_hold("material_terrain_global_capacity",{
+				"rectangle_count":total_rectangles,"rectangle_capacity":MAX_HARD_SURFACE_RECTANGLES})
 	var receipts: Array = []
 	var present: Dictionary = {}
 	for chunk: Dictionary in chunks:

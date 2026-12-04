@@ -88,7 +88,7 @@ Hosted qualification, extracted-archive checks and deliberate integrity-refusal 
 '''
 
 
-def write_launchers(output, source, console):
+def write_launchers(output, source, console, profile='production-physics'):
     ordinary = ('@echo off\nsetlocal\n'
         'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start Physics Workshop.ps1" -Workbench %*\n'
         'set "production_exit=%errorlevel%"\n'
@@ -99,11 +99,15 @@ def write_launchers(output, source, console):
         ordinary.replace('-Workbench %*', '-Workbench -Compatibility %*'), encoding='utf-8', newline='\r\n')
     (output/'Open Collision Bench.cmd').write_text(
         ordinary.replace('-Workbench %*', '-CollisionBench %*'), encoding='utf-8', newline='\r\n')
+    if profile == 'cumulative-mechanical':
+        (output/'Open Cumulative Workbench.cmd').write_text(
+            ordinary.replace('-Workbench %*', '-Workbench -CumulativeMechanical %*'),
+            encoding='utf-8', newline='\r\n')
     artifact.write_launchers(output, source, console, 'res://rapier_synthesis.tscn')
     path = output/'Start Physics Workshop.ps1'
     script = path.read_text()
     script = script.replace('param([switch]$Smoke, [switch]$GraphicalSmoke)',
-                            'param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Workbench, [switch]$Compatibility, [switch]$CollisionBench)')
+                            'param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Workbench, [switch]$Compatibility, [switch]$CollisionBench, [switch]$CumulativeMechanical)')
     original = '    if ($Smoke) {\n'
     branch = '''    if ($CollisionBench) {
         if ($Smoke) {
@@ -119,7 +123,15 @@ def write_launchers(output, source, console):
         $ownerArguments = @()
         if (-not $Compatibility) { $ownerArguments = @('--rapier-production-owned') }
         if ($Smoke) {
-            & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --script res://tests/test_rapier_production_workbench.gd -- @ownerArguments
+            if ($CumulativeMechanical) {
+                if ($GraphicalSmoke) {
+                    & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 --script res://tests/test_cumulative_mechanical_workbench.gd -- @ownerArguments
+                } else {
+                    & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --script res://tests/test_cumulative_mechanical_workbench.gd -- @ownerArguments
+                }
+            } else {
+                & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --script res://tests/test_rapier_production_workbench.gd -- @ownerArguments
+            }
         } else {
             & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 -- --workbench @ownerArguments
         }
@@ -142,6 +154,7 @@ def main():
     p.add_argument('--vc-runtime', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--zip', type=Path, required=True)
+    p.add_argument('--profile', choices=['production-physics', 'cumulative-mechanical'], default='production-physics')
     a = p.parse_args()
     admission.require(os.name=='nt', 'Windows evaluator must be assembled and executed on Windows')
     q = admission.strict_json(a.qualification)
@@ -163,11 +176,12 @@ def main():
     output.mkdir(parents=True); archive.parent.mkdir(parents=True,exist_ok=True)
     retained.desktop.verify_vc_runtime(a.vc_runtime)
     names=['godot','native','examples/worldgen','tools/rapier_production','tools/rapier_synthesis',
-        'tools/rapier_mechanical_consumers','tools/rapier_consumer_contracts','tools/ci',
+        'tools/rapier_mechanical_consumers','tools/rapier_consumer_contracts','tools/cumulative_mechanical','tools/ci',
         'tools/build_native_extension.sh','tools/build_native_extension_windows.sh','tools/build_pinned_godot_cpp.sh',
         'tools/requirements-build.txt','tools/toolchains','docs/architecture/rapier-owned-physics-sessions.md',
         'docs/operations/rapier-production-convergence.md','docs/operations/mechanical-consumer-convergence.md',
         'docs/architecture/mechanical-consumers.md','docs/architecture/mechanical-consumer-adapters.md',
+        'docs/architecture/workbench-mechanical-material.md',
         'third_party/godot-runtime.lock.json','third_party/native-toolchain.lock.json',
         'third_party/rapier-bvh-build.lock.json','third_party/patches','research/rapier-backend-repair-001',
         'THIRD_PARTY_NOTICES.md','LICENSE_STATUS.md']
@@ -202,8 +216,12 @@ def main():
     shutil.copy2(a.qualification,output/'hosted-qualification.json')
     shutil.copy2(a.rapier_build,output/'backend-build.json')
     shutil.copy2(a.native_build,output/'native-candidate.json')
-    (output/'READ-ME.md').write_text(owner_guide(source),encoding='utf-8')
-    write_launchers(output,source,console.name)
+    guide = owner_guide(source)
+    if a.profile == 'cumulative-mechanical':
+        guide = (ROOT/'tools/cumulative_mechanical/owner_guide.md').read_text(encoding='utf-8').replace('{{SOURCE}}', source)
+        (output/'Physics-Reference-Guide.md').write_text(owner_guide(source),encoding='utf-8')
+    (output/'READ-ME.md').write_text(guide,encoding='utf-8')
+    write_launchers(output,source,console.name,a.profile)
     baseline = retained.inventory(output)
     smoke_dir = archive.parent/(archive.stem+'-smoke')
     smoke_dir.mkdir(parents=True, exist_ok=False)
@@ -212,7 +230,8 @@ def main():
     for label,script,marker,owned in application.CASES:
         if label not in {'owned-contract','production-evaluator','collision-evaluator','collision-entry','native-application-points','semantic','evaluator','workbench-owned',
                          'mechanical-workshop-navigation','mechanical-consumer-workshop','objectshard-workshop',
-                         'mechanical-interval-lifecycle','objectshard-native-cancellation','objectshard-owned-continuity'}:
+                         'mechanical-interval-lifecycle','objectshard-native-cancellation','objectshard-owned-continuity',
+                         'cumulative-worker-lease','cumulative-material-continuity','cumulative-ordinary-workbench'}:
             continue
         command = base + application.application_cases.arguments(script, owned)
         smoke.append(retained.checked(command,smoke_dir/(label+'.log'),marker,timeout=600))
@@ -220,6 +239,9 @@ def main():
     manifest = {'schema':artifact.SCHEMA,'production_schema':'cybersand.rapier-production.windows-evaluator.v1',
         'source_commit':source,'source_tree':admission.git(ROOT,'rev-parse','HEAD^{tree}'),
         'disposition':'Draft/HOLD','owner_physical_acceptance':False,'scene':'res://rapier_synthesis.tscn',
+        'delivery_profile':a.profile,
+        'primary_launcher':'Open Cumulative Workbench.cmd' if a.profile=='cumulative-mechanical' else 'Open Physics Workshop.cmd',
+        'primary_scene':'res://main.tscn' if a.profile=='cumulative-mechanical' else 'res://rapier_synthesis.tscn',
         'engine':engine,'runtime':{'rapier':backend,'native':native},'vc_runtime_sha256':vc,
         'runtime_provenance_layout':provenance_layout,
         'qualification_sha256':admission.digest(a.qualification),'packaged_smoke':smoke,
@@ -233,13 +255,16 @@ def main():
                     str(output/'Open Compatibility Workbench.cmd'),'-Smoke'],'RAPIER_PRODUCTION_WORKBENCH_TEST'),
                 ('collision-bench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
                     str(output/'Open Collision Bench.cmd'),'-Smoke'],'RAPIER_COLLISION_BENCH')]
+    if a.profile == 'cumulative-mechanical':
+        launches.append(('cumulative-workbench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
+            str(output/'Open Cumulative Workbench.cmd'),'-Smoke'],'CUMULATIVE_MECHANICAL_WORKBENCH'))
     launcher_rows = []
     for label,command,marker in launches:
         row = qualify.execute(label,command,smoke_dir,600,marker)
         if row['status']=='pass':
             row['terminal_report'] = qualify.terminal_report((smoke_dir/(label+'.log')).read_text(errors='replace'),marker)
         admission.require(row['status']=='pass','Packaged owner entry point failed: '+label)
-        if label.endswith('workbench-launcher'):
+        if label in {'ordinary-workbench-launcher','compatibility-workbench-launcher'}:
             admission.require(row.get('terminal_report',{}).get('owned') is (label=='ordinary-workbench-launcher'),
                 'Packaged Workbench selected the wrong ownership route: '+label)
         launcher_rows.append(row)
@@ -260,7 +285,9 @@ def main():
     receipt = {'schema':'cybersand.rapier-production.evaluator-delivery.v1','source':source,
         'tree':manifest['source_tree'],'zip':archive.name,'bytes':archive.stat().st_size,'sha256':admission.digest(archive),
         'manifest_sha256':admission.digest(output/artifact.MANIFEST),'ok':True,'disposition':'Draft/HOLD',
-        'owner_physical_acceptance':False,'fresh_artifact_review_sha256':admission.digest(smoke_dir/'fresh-artifact-review.json'),
+        'owner_physical_acceptance':False,'delivery_profile':a.profile,
+        'primary_launcher':manifest['primary_launcher'],
+        'fresh_artifact_review_sha256':admission.digest(smoke_dir/'fresh-artifact-review.json'),
         'graphical_smoke_qualified':review['graphical']['qualified'],
         'default_owner_launch_qualified':review['default_owner']['qualified'],'graphical_scope':review['graphical_scope']}
     archive.with_suffix('.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')

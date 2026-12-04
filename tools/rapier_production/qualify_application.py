@@ -109,6 +109,9 @@ CASES = [
     ('material-delivery-owned', 'test_workbench_material_delivery_timing.gd', None, True),
     ('publication-owned', 'test_workbench_physics_publication.gd', None, True),
     ('mechanical-material-view-isolation', 'test_mechanical_material_view_isolation.gd', 'MECHANICAL_MATERIAL_VIEW_ISOLATION', False),
+    ('cumulative-worker-lease', 'test_cumulative_mechanical_worker_lease.gd', 'CUMULATIVE_MECHANICAL_WORKER_LEASE', False),
+    ('cumulative-material-continuity', 'test_workbench_mechanical_material.gd', 'WORKBENCH_MECHANICAL_MATERIAL', False),
+    ('cumulative-ordinary-workbench', 'test_cumulative_mechanical_workbench.gd', 'CUMULATIVE_MECHANICAL_WORKBENCH', True),
 ]
 
 
@@ -124,7 +127,8 @@ def inventory(root):
 def source_custody():
     result = qualify.source_custody(True)
     scopes = ('tools/rapier_production', 'tools/rapier_production_extracted', 'tools/rapier_mechanical_consumers',
-              'tools/rapier_consumer_contracts', 'research/rapier-backend-repair-001',
+              'tools/rapier_consumer_contracts', 'tools/cumulative_mechanical', 'research/rapier-backend-repair-001',
+              '.github/workflows/cumulative-mechanical-001.yml',
               '.github/workflows/mechanical-consumer-candidate.yml',
               '.github/workflows/rapier-production-backend.yml', '.github/workflows/rapier-production-native.yml',
               '.github/workflows/rapier-production-application.yml', '.github/workflows/rapier-production-campaigns.yml')

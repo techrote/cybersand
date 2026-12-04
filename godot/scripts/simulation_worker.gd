@@ -55,6 +55,21 @@ var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/nat
 var _world: Variant
 var _gameplay_water: bool
 
+# CMR-001: the ordinary owner may explicitly hand its joined native World to
+# the main-thread mechanical owner. This is one custody transfer, not a second
+# World or a second background loop. Retirement requires session replacement.
+var _mechanical_lease_id: int = 0
+var _mechanical_lease_active: bool = false
+var _mechanical_replacement_required: bool = false
+var _mechanical_lease_generation: int = -1
+var _mechanical_native_generation: int = -1
+var _mechanical_world_instance: int = 0
+var _mechanical_published_tick: int = -1
+var _mechanical_pump_started_usec: int = 0
+var _mechanical_publication_pending: bool = false
+var _mechanical_status_publication_pending: bool = false
+var _mechanical_lease_pause: bool = true
+
 func _init(gameplay_water: bool = false) -> void:
 	# Bounded identity generations must cover the same hard range as admission.
 	# These two packed arrays cost 64 KiB together, independent of live actors.
@@ -557,6 +572,10 @@ var _water_explicit_sink: int = 0
 
 func queue_lab(command: Dictionary) -> void:
 	_mutex.lock()
+	if _mechanical_lease_active:
+		_lab_status = "Scene replacement and generic single-step commands yield to the active mechanical owner."
+		_mutex.unlock()
+		return
 	if _persistent_lease and (not command.has("scenario_reset") or \
 			str(command.get("controlled_liquid_setup",{}).get("persistent_operation_id","")) != _persistent_operation_id \
 			or not _persistent_prepared_info.is_empty() or not _lab_request.is_empty() or _world_change_inflight):
@@ -1529,7 +1548,224 @@ func _activate_sampled_character(
 	)
 
 
+func _mechanical_admission_error_locked(expected_generation: int) -> String:
+	if _mechanical_lease_active or _mechanical_replacement_required:
+		return "This native owner already transferred mechanical custody; replace the session."
+	if not _running or _workbench_extent == Vector2i.ZERO:
+		return "Open an ordinary native Workbench before enabling structures."
+	if not _paused or not _frame_command_paused:
+		return "Pause the Workbench before enabling structures."
+	if _workbench_pause_ack_serial < _workbench_pause_request_serial:
+		return "Wait for the native owner to acknowledge Pause."
+	if expected_generation >= 0 and expected_generation != _world_generation:
+		return "The native World changed before mechanical enablement."
+	if _simulation_failed or not _workbench_refusal.is_empty():
+		return "The native World is held; reset it before enabling structures."
+	if _persistent_lease or _persistent_mode or not _resident_prefetch_request.is_empty():
+		return "Persistent Areas cannot transfer native custody to this mechanical mode."
+	if _paint_holds_slot_locked() or _art_holds_slot_locked() or _legacy_edits_pending_locked() \
+			or _material_capture_holds_slot_locked():
+		return "Wait for authoring and capture receipts before enabling structures."
+	if _world_change_inflight or _reset_requested or not _lab_request.is_empty() \
+			or not _prepared_physical_publication.is_empty():
+		return "Wait for the current World replacement before enabling structures."
+	if not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
+			or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
+			or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
+			or not _pending_player_environment_profile.is_empty():
+		return "Wait for the admitted actor or equipment commands to complete."
+	return ""
+
+
+func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id():
+		return {"accepted":false,"reason":"Mechanical custody belongs to the main thread."}
+	if not _thread.is_started():
+		return {"accepted":false,"reason":"Mechanical enablement requires a running desktop native owner to join."}
+	_mutex.lock()
+	var reason: String = _mechanical_admission_error_locked(expected_generation)
+	if not reason.is_empty():
+		_mutex.unlock()
+		return {"accepted":false,"reason":reason}
+	# Stop is published before joining. No mutable native pointer is returned
+	# until the previous owner and every native pool job have completed.
+	_running = false
+	_mutex.unlock()
+	if _thread.is_started(): _thread.wait_to_finish()
+	_mutex.lock()
+	_running = true # Logical owner stays available to the existing edit mailboxes.
+	reason = _mechanical_admission_error_locked(expected_generation)
+	if reason.is_empty() and (_actor_session.active() or _sampled_character_enabled \
+			or not _rigid_body_states.is_empty() or not _workbench_sample.get("states",PackedFloat64Array()).is_empty() \
+			or not _workbench_sample.get("bodies",[]).is_empty()):
+		reason = "Remove ordinary actors and controllers before enabling coherent structures (actors=%s, sampled=%s, generic=%d, Workbench=%d, states=%d)." % [
+			_actor_session.active(),_sampled_character_enabled,_rigid_body_states.size(),
+			_workbench_sample.get("bodies",[]).size(),_workbench_sample.get("states",PackedFloat64Array()).size()]
+	if reason.is_empty() and (_water_lab_active or (_micro_active and _scenario_host.fixed_execution())):
+		reason = "Registered experiments retain their own execution owner."
+	if reason.is_empty() and (bool(_workbench_source.receipt().get("armed",false)) or _workbench_equipment.configured):
+		reason = "Disarm native sources and equipment before enabling coherent structures."
+	if reason.is_empty() and (not is_instance_valid(_world) or not _world.is_class("CyberNativeCellWorld") \
+			or not _world.has_method(&"mechanical_interval_status") or _world.has_failed()):
+		reason = "The selected source-matched native mechanical runtime is unavailable."
+	if not reason.is_empty():
+		_mutex.unlock()
+		# A refused transfer returns custody to the same original loop. It does
+		# not reset the World, actor state, authored data or native tick.
+		var resumed: Error = _thread.start(Callable(self,"_worker_loop"))
+		if resumed != OK:
+			_mutex.lock()
+			_running = false
+			_mutex.unlock()
+		return {"accepted":false,"reason":reason,"native_owner_resumed":resumed == OK}
+	_mechanical_lease_id += 1
+	_mechanical_lease_active = true
+	_mechanical_replacement_required = true
+	_mechanical_lease_generation = _world_generation
+	_mechanical_native_generation = int(_world.get_liquid_policy_session_generation())
+	_mechanical_world_instance = _world.get_instance_id()
+	_mechanical_published_tick = int(_world.tick_index)
+	_mechanical_lease_pause = true
+	_mechanical_publication_pending = true
+	_mechanical_status_publication_pending = true
+	_published_physics_snapshot = null
+	_workbench_result = {}
+	_workbench_display = {}
+	_workbench_retired_response = {}
+	_workbench_consumed_sample = {}
+	_workbench_sample = {}
+	_workbench_prepared_sample = -1
+	_workbench_completed_sample = -1
+	var result: Dictionary = {"accepted":true,"reason":"Exclusive native custody transferred after join.",
+		"world":_world,"generation":_world_generation,"lease_id":_mechanical_lease_id,
+		"native_instance_id":_mechanical_world_instance,"native_tick":_mechanical_published_tick,
+		"workers":int(_world.get_worker_threads()),"replacement_required":true}
+	_mutex.unlock()
+	return result
+
+
+func _mechanical_frontier_error(lease_id: int) -> String:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return "mechanical_owner_thread"
+	if not _mechanical_lease_active or lease_id != _mechanical_lease_id: return "stale_mechanical_lease"
+	if _thread.is_started(): return "native_worker_still_running"
+	if not _running or _world_generation != _mechanical_lease_generation: return "native_owner_replaced"
+	if not is_instance_valid(_world) or _world.get_instance_id() != _mechanical_world_instance \
+			or int(_world.get_liquid_policy_session_generation()) != _mechanical_native_generation:
+		return "native_world_replaced"
+	if _world.has_failed(): return "native_world_failed"
+	var boundary: Dictionary = _world.mechanical_interval_status()
+	if str(boundary.get("phase","")) not in ["idle","complete","cancelled"]:
+		return "Complete the native mechanical interval before authoring or publication."
+	return ""
+
+
+func workbench_mechanical_pump(lease_id: int, paused: bool = true) -> Dictionary:
+	var reason: String = _mechanical_frontier_error(lease_id)
+	if not reason.is_empty(): return {"accepted":false,"reason":reason}
+	var before_revision: int = int(_world.revision)
+	var before_tick: int = int(_world.tick_index)
+	var before_pause: bool = _mechanical_lease_pause
+	var before_pause_ack: int = _workbench_pause_ack_serial
+	_mechanical_pump_started_usec = Time.get_ticks_usec()
+	_mutex.lock()
+	_paused = paused
+	_mechanical_lease_pause = paused
+	var paint_was_busy: bool = _paint_busy
+	var emissions: Array[Vector4i] = _pending_emissions
+	var cells: Array[Dictionary] = _pending_cell_emissions
+	_pending_emissions = []
+	_pending_cell_emissions = []
+	_legacy_edit_inflight = not emissions.is_empty() or not cells.is_empty()
+	var interest: Vector2i = _interest_center
+	var origin: Vector2i = _view_origin
+	var size: Vector2i = _view_size
+	var horizontal: int = _horizontal_buffer
+	var vertical: int = _vertical_buffer
+	var window: bool = _simulation_window_enabled
+	var cadence: bool = _cadence_lod_enabled
+	var adhesion: bool = _liquid_surface_adhesion_enabled
+	_mutex.unlock()
+	apply_world_execution_settings(_world, _micro_active and _scenario_host.fixed_interest(),
+		window,cadence,adhesion,interest,origin,size,horizontal,vertical)
+	if _micro_active: _scenario_host.apply_interest()
+	# Native paint_disc already uses the attached coherent-material coordinator
+	# and its quantity ledger. No raw cell array or second scene owner is used.
+	_apply_emissions(emissions,cells)
+	_consume_paint(paused)
+	_mutex.lock()
+	_legacy_edit_inflight = false
+	if paused and _frame_command_paused:
+		_workbench_pause_ack_serial = _workbench_pause_request_serial
+	_mechanical_status_publication_pending = _mechanical_status_publication_pending or paint_was_busy \
+		or _render_full_refresh_requested or before_pause != paused or before_pause_ack != _workbench_pause_ack_serial
+	_mutex.unlock()
+	var changed: bool = int(_world.revision) != before_revision
+	if _world.has_failed() or int(_world.tick_index) != before_tick:
+		return {"accepted":false,"reason":"Native authoring failed or advanced semantic time.","changed":changed}
+	return {"accepted":true,"changed":changed,"publication_required":changed or _mechanical_status_publication_pending,
+		"revision":int(_world.revision),
+		"native_tick":before_tick,"lease_id":lease_id}
+
+
+func workbench_mechanical_publish(lease_id: int, step_serial: int = 0) -> Dictionary:
+	var reason: String = _mechanical_frontier_error(lease_id)
+	if not reason.is_empty(): return {"accepted":false,"reason":reason}
+	var tick: int = int(_world.tick_index)
+	var advanced: bool = tick > _mechanical_published_tick
+	if tick < _mechanical_published_tick or tick > _mechanical_published_tick + 1:
+		return {"accepted":false,"reason":"A native mechanical publication skipped its semantic frontier."}
+	if step_serial > _workbench_step_serial and not advanced:
+		return {"accepted":false,"reason":"Single-step publication requires one completed native interval."}
+	if advanced:
+		# The native binding times its actual tick; the host pump is not a native start.
+		_last_native_tick_started_usec = -1
+		_last_native_tick_completed_usec = Time.get_ticks_usec()
+		_last_native_tick_world_generation = _world_generation
+		_last_native_tick_body_sample = -1
+		_last_native_tick_body_publication = -1
+		_last_native_tick_lateness_usec = 0
+		_mechanical_published_tick = tick
+		if step_serial > _workbench_step_serial: _workbench_step_serial = step_serial
+	var elapsed_ms: float = float(Time.get_ticks_usec() - _mechanical_pump_started_usec) / 1000.0 \
+		if _mechanical_pump_started_usec > 0 else 0.0
+	_publish_snapshot(elapsed_ms,_mechanical_lease_pause,_render_snapshot_interval_usec,
+		_mechanical_publication_pending)
+	_mechanical_publication_pending = false
+	_mechanical_status_publication_pending = false
+	return {"accepted":not _simulation_failed,"reason":"published" if not _simulation_failed else "native_world_failed",
+		"native_tick":tick,"native_advanced":advanced,"snapshot_serial":_snapshot_serial,
+		"step_serial":_workbench_step_serial,"lease_id":lease_id}
+
+
+func workbench_mechanical_status() -> Dictionary:
+	_mutex.lock()
+	var result: Dictionary = {"active":_mechanical_lease_active,"lease_id":_mechanical_lease_id,
+		"generation":_mechanical_lease_generation,"native_instance_id":_mechanical_world_instance,
+		"published_tick":_mechanical_published_tick,"paused":_mechanical_lease_pause,
+		"replacement_required":_mechanical_replacement_required}
+	_mutex.unlock()
+	return result
+
+
+func workbench_mechanical_release(lease_id: int) -> Dictionary:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id():
+		return {"accepted":false,"reason":"mechanical_owner_thread"}
+	_mutex.lock()
+	if not _mechanical_lease_active or lease_id != _mechanical_lease_id:
+		_mutex.unlock()
+		return {"accepted":false,"reason":"stale_mechanical_lease"}
+	_mechanical_lease_active = false
+	_running = false
+	_published_physics_snapshot = null
+	_mutex.unlock()
+	# The caller must retire its mechanical resources and replace the scene.
+	# This never erases coherent inventory or resumes a mechanically held World.
+	return {"accepted":true,"replacement_required":true,"reason":"Replace the session to resume ordinary native ownership."}
+
+
 func start_worker(spawn_position: Vector2) -> Error:
+	if _mechanical_lease_active or _mechanical_replacement_required:
+		return ERR_ALREADY_IN_USE
 	if _thread.is_started():
 		return OK
 	if _world.has_method(&"get_worker_threads"):
@@ -1554,6 +1790,8 @@ func start_worker(spawn_position: Vector2) -> Error:
 
 func stop_worker() -> void:
 	_mutex.lock()
+	_mechanical_lease_active = false
+	_mechanical_lease_generation = -1
 	_running = false
 	_published_physics_snapshot = null
 	_material_audition.refuse_pending("The native owner stopped before activation.","stopped")
@@ -1879,6 +2117,10 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 	var requested_usec: int = Time.get_ticks_usec() if _physics_causal_trace else 0
 	_mutex.lock()
 	var result := {"accepted":false,"status":"refused","reason":"workbench_identity"}
+	if _mechanical_lease_active:
+		result.reason = "mechanical_owner_active"
+		_mutex.unlock()
+		return result
 	if _persistent_lease:
 		result.reason = "persistent_area_frozen"
 		_mutex.unlock()
@@ -1973,14 +2215,14 @@ func _cancel_workbench_emission_locked() -> void:
 
 func queue_water_spray(settings: Dictionary) -> bool:
 	_mutex.lock()
-	var ok := not _persistent_lease and _water_spray_requests.size() < 8
+	var ok := not _mechanical_lease_active and not _persistent_lease and _water_spray_requests.size() < 8
 	if ok: _water_spray_requests.append(settings.duplicate(true))
 	_mutex.unlock()
 	return ok
 
 func queue_workbench_source(origin: Vector2i, material: int, command: String) -> bool:
 	_mutex.lock()
-	var ok := not _persistent_lease and _workbench_extent != Vector2i.ZERO and _prepared_physical_publication.is_empty() and _lab_request.is_empty() and _workbench_source_commands.size() < 8
+	var ok := not _mechanical_lease_active and not _persistent_lease and _workbench_extent != Vector2i.ZERO and _prepared_physical_publication.is_empty() and _lab_request.is_empty() and _workbench_source_commands.size() < 8
 	if ok:
 		ok = command in ["configure","burst","stream","stop"] and (command != "configure" or _workbench_source.valid(origin,material,_workbench_extent))
 	if ok: _workbench_source_commands.append({"command":command,"origin":origin,"material":material})
@@ -1994,7 +2236,7 @@ func queue_workbench_equipment(request: Dictionary) -> bool:
 	_mutex.lock()
 	# An extracted replacement is still in flight after _lab_request is cleared.
 	# Do not admit an old-World command that its commit would silently discard.
-	var ok := not _persistent_lease and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
+	var ok := not _mechanical_lease_active and not _persistent_lease and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
 		and _prepared_physical_publication.is_empty() \
 		and _lab_request.is_empty() and _workbench_equipment_commands.size() < 16 \
 		and str(request.get("command","")) in ["configure","valve","drain","nozzle","tune","stop","observe"]
@@ -2190,11 +2432,21 @@ func set_rigid_body_states(states: PackedFloat32Array, body_epoch: int = 0, effe
 	# of effect admission. A nonempty effects batch is queued wholly or refused;
 	# previously queued work is never replaced to make room for a newer batch.
 	_mutex.lock()
+	if _mechanical_lease_active:
+		_mutex.unlock()
+		return {"accepted":false,"status":"refused","reason":"mechanical_owner_active","requested":effects.size(),"queued":0,"refused":effects.size()}
 	if _persistent_lease or _persistent_mode or not _prepared_physical_frame_hold.is_empty():
 		var held: Dictionary = {"epoch":body_epoch,"status":"refused","reason":"prepared_owner_adoption_pending",
 			"requested":effects.size(),"queued":0,"refused":effects.size()}
 		_mutex.unlock()
 		return held
+	if _workbench_extent != Vector2i.ZERO and not _workbench_sample.is_empty():
+		# Native Workbench commit has already retired the old generic packet.
+		# Main may still display its predecessor until consuming the commit ACK;
+		# that old producer cannot refill this mailbox during the handoff gap.
+		_mutex.unlock()
+		return {"accepted":false,"epoch":body_epoch,"status":"refused","reason":"workbench_body_sample_required",
+			"requested":effects.size(),"queued":0,"refused":effects.size()}
 	_rigid_body_states = states.duplicate()
 	_rigid_body_epoch = body_epoch
 	_rigid_body_publication += 1
@@ -2276,6 +2528,12 @@ func set_physical_usable_state(frame: Dictionary, requests: Array = [], states: 
 	# This publication and its batch have one admission point. Identity changes
 	# retire older queued work; capacity never replaces another actor's request.
 	_mutex.lock()
+	if _mechanical_lease_active or (_workbench_extent != Vector2i.ZERO and not _workbench_sample.is_empty()):
+		var refused := {"frame_admitted":false,"status":"refused",
+			"reason":"mechanical_owner_active" if _mechanical_lease_active else "workbench_body_sample_required",
+			"requested":requests.size(),"queued":0,"refused":requests.size(),"pending":_physical_usable_inflight.size()}
+		_mutex.unlock()
+		return refused
 	var result := _set_physical_usable_state_locked(frame,requests,states)
 	_mutex.unlock()
 	return result
@@ -2650,7 +2908,8 @@ func persistent_request(request: Dictionary) -> Dictionary:
 	_mutex.lock()
 	var reason := ""
 	var retryable := false
-	if not _running: reason = "Native owner stopped."
+	if _mechanical_lease_active: reason = "Coherent material and mechanical state cannot be captured by the native-only area format."
+	elif not _running: reason = "Native owner stopped."
 	elif not _persistent_request.is_empty(): reason = "A persistent owner request is outstanding."
 	elif _persistent_lease and operation != _persistent_operation_id: reason = "Stale persistent operation identity."
 	elif kind not in ["begin","capture","freeze","resident_status","resident_advance","resident_capture","resident_release"] \
@@ -3025,7 +3284,8 @@ func _material_capture_error_locked(request: Dictionary) -> String:
 func material_capture_request(expected_generation: int, capacity_bytes: int = MATERIAL_CAPTURE_MAX_BYTES) -> Dictionary:
 	_mutex.lock()
 	var reason := ""
-	if _persistent_lease: reason = "The area continuation owner is frozen."
+	if _mechanical_lease_active: reason = "Coherent structures are not included in native-only capture; replace the session before saving or flattening."
+	elif _persistent_lease: reason = "The area continuation owner is frozen."
 	elif not _running or _workbench_extent == Vector2i.ZERO: reason = "The native Workbench is not ready."
 	elif _simulation_failed: reason = "The native owner failed."
 	elif expected_generation != _world_generation: reason = "Stale session/World generation; retry with the current canvas."
@@ -3195,7 +3455,8 @@ func art_queue(points: PackedInt32Array, material: int, scope: Rect2i, protected
 	_mutex.lock()
 	var reason := ""
 	var retryable := false
-	if _persistent_lease: reason = "The area continuation owner is frozen."
+	if _mechanical_lease_active: reason = "Agent construction is unsupported while coherent structures own the native World; ordinary Paint remains available."
+	elif _persistent_lease: reason = "The area continuation owner is frozen."
 	elif epoch != _art_epoch: reason = "Batch stopped or canvas replaced"
 	elif _material_capture_holds_slot_locked(): reason = "Wait for material capture and baseline adoption."
 	elif _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty() or _workbench_extent == Vector2i.ZERO: reason = "Canvas changing"
@@ -3503,6 +3764,10 @@ func queue_reset(
 	runtime_enclosure_recovery_enabled: bool = true
 ) -> void:
 	_mutex.lock()
+	if _mechanical_lease_active:
+		_lab_status = "Replace the session to reset an active coherent-material owner."
+		_mutex.unlock()
+		return
 	if _persistent_lease:
 		_mutex.unlock()
 		return
@@ -3527,6 +3792,8 @@ func queue_reset(
 
 
 func _material_audition_error_locked() -> String:
+	if _mechanical_lease_active:
+		return "Material profile replacement requires a fresh session while coherent structures are enabled."
 	if _persistent_mode or _persistent_lease:
 		return "Persistent areas retain the default material laws. Open the ordinary Workbench to audition a profile."
 	if not _running: return "The native owner is stopped."
@@ -3574,7 +3841,7 @@ func queue_player_environment_profile(profile: Dictionary) -> bool:
 	if not resolved.get("ok", false):
 		return false
 	_mutex.lock()
-	if _persistent_lease:
+	if _mechanical_lease_active or _persistent_lease:
 		_mutex.unlock()
 		return false
 	_construction_settings_revision += 1
@@ -4538,7 +4805,7 @@ func _publish_snapshot(
 		and acknowledged_render_serial >= _pending_render_snapshot_serial
 	):
 		_clear_pending_render_patches()
-	var workbench_physics: bool = _workbench_extent != Vector2i.ZERO
+	var workbench_physics: bool = _workbench_extent != Vector2i.ZERO and not _mechanical_lease_active
 	if not workbench_physics:
 		_mutex.lock()
 		_published_physics_snapshot = null
@@ -4784,6 +5051,10 @@ func _publish_snapshot(
 			"current":_water_current_integer if _water_lab_active else 0,
 		},
 	}
+	if _mechanical_lease_active:
+		snapshot.lab_context["mechanical_lease"] = {"active":true,"lease_id":_mechanical_lease_id,
+			"generation":_mechanical_lease_generation,"native_tick":_mechanical_published_tick,
+			"replacement_required":true}
 	if _workbench_extent != Vector2i.ZERO:
 		var response_usec := _coupling_response_time(snapshot)
 		if _workbench_display.get("coupling_only",false) and response_usec < 0:

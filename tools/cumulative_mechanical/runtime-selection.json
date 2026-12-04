@@ -1,0 +1,44 @@
+{
+  "schema": "cybersand.rapier-production.runtime-selection.v1",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "scope": "Cumulative Mechanical001 candidate selects new native builds at625f3d9fdc9421049db720d60a33baa0157efcfd from47254902002. Compiled and build inputs must independently match the application candidate. Backend selection retains corrected addon0.35.2/core0.35.1 at ec375537. Historical native publication records remain references, never relabelled. No production default or owner acceptance change.",
+  "platforms": {
+    "linux": {
+      "backend": {
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "run_id": 46987534903,
+        "artifact_id": 15662033718,
+        "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241",
+        "artifact_name": "rapier-production-backend-linux-46987534903-1",
+        "manifest_member": "backend/rapier-build.json"
+      },
+      "native": {
+        "source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+        "run_id": 47254902002,
+        "artifact_id": 15803624785,
+        "zip_sha256": "c8ea94e483c8d748b3d9b2590a32fcc052ae5e8f7099b5d410a7eb3485ad8713",
+        "artifact_name": "rapier-production-native-linux-47254902002-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "windows": {
+      "backend": {
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "run_id": 46987534903,
+        "artifact_id": 15663767459,
+        "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3",
+        "artifact_name": "rapier-production-backend-windows-46987534903-1",
+        "manifest_member": "backend/rapier-build.json"
+      },
+      "native": {
+        "source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+        "run_id": 47254902002,
+        "artifact_id": 15802564431,
+        "zip_sha256": "041fdf8815547f6f9d02a4f25466c4272ad99afdcc92d6687c2dd49266d24d29",
+        "artifact_name": "rapier-production-native-windows-47254902002-1",
+        "manifest_member": "native-candidate.json"
+      }
+    }
+  }
+}

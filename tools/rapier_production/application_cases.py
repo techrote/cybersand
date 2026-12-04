@@ -1,6 +1,13 @@
 """Exact commands and tracked entry paths for application registry rows."""
 from pathlib import PurePosixPath
 
+# This extra cumulative catalogue control is explicit and source-bound. The
+# retained mechanical registry commands keep their original argument vectors.
+ENTRY_USER_ARGUMENTS = {
+    'test_workbench_mechanical_material.gd': ['--cumulative-materials'],
+    'test_cumulative_mechanical_worker_lease.gd': ['--all-segments'],
+}
+
 
 def source_path(entry):
     if not isinstance(entry, str):
@@ -17,7 +24,10 @@ def arguments(entry, owned):
         raise ValueError('Malformed application ownership route')
     resource = 'res://' + source_path(entry).removeprefix('godot/')
     result = [resource, '--quit-after', '6'] if entry.endswith('.tscn') else ['--script', resource]
-    return result + (['--', '--rapier-production-owned'] if owned else [])
+    user_arguments = list(ENTRY_USER_ARGUMENTS.get(entry, ()))
+    if owned:
+        user_arguments.append('--rapier-production-owned')
+    return result + (['--'] + user_arguments if user_arguments else [])
 
 
 def matches(command, entry, owned):

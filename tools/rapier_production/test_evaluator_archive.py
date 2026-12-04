@@ -68,6 +68,21 @@ class EvaluatorCustody(unittest.TestCase):
         manifest = review.validate_archive(self.archive, self.write(), self.source, self.tree)
         self.assertEqual(manifest['source_tree'], self.tree)
 
+    def test_cumulative_profile_requires_sealed_ordinary_launcher(self):
+        self.manifest.update(delivery_profile='cumulative-mechanical',
+                             primary_launcher='Open Cumulative Workbench.cmd', primary_scene='res://main.tscn')
+        self.payload['Open Cumulative Workbench.cmd'] = b'synthetic nonexecutable launcher'
+        delivery = self.write()
+        with self.assertRaisesRegex(ValueError, 'Delivery profile'):
+            review.validate_archive(self.archive, delivery, self.source, self.tree)
+        delivery['delivery_profile'] = 'cumulative-mechanical'
+        review.validate_archive(self.archive, delivery, self.source, self.tree)
+        self.manifest['primary_scene'] = 'res://rapier_synthesis.tscn'
+        delivery = self.write()
+        delivery['delivery_profile'] = 'cumulative-mechanical'
+        with self.assertRaisesRegex(ValueError, 'ordinary Workbench'):
+            review.validate_archive(self.archive, delivery, self.source, self.tree)
+
     def test_wrong_source_or_tree_refused(self):
         delivery = self.write()
         for source, tree in [('3' * 40, self.tree), (self.source, '4' * 40)]:

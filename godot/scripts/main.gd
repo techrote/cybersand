@@ -97,6 +97,7 @@ var _workbench_same_frame = WorkbenchSameFrameContinuation.new()
 var _workbench_same_frame_requested: bool = OS.get_environment("CYBERSAND_DIAG_SAME_FRAME_CONTINUATION") == "1"
 var _workbench_same_frame_enabled: bool = _workbench_same_frame_requested and not _workbench_native_rendezvous_enabled
 var shared_workbench: Control
+var workbench_mechanics: Node
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
 var workbench_pose_trace = WorkbenchPoseTrace.new()
 var _owner_gameplay: OwnerGameplay
@@ -786,8 +787,32 @@ func _queue_failed_playable_restart() -> void:
 	_reload_failed_playable_scene.call_deferred(request)
 
 
-func workbench_restart(candidate: Dictionary) -> bool:
-	if shared_workbench == null or not simulation_worker.has_failed(): return false
+func workbench_mechanical_active() -> bool:
+	return workbench_mechanics != null and workbench_mechanics.owns_world()
+
+
+func retire_workbench_mechanics_before_exit() -> bool:
+	if not workbench_mechanical_active(): return true
+	var result: Dictionary = workbench_mechanics.shutdown()
+	if result.get("closed",false): return true
+	microscenario_error = "Mechanical retirement is not complete. The World is retained; retry Restore start or the confirmed exit after the current segment."
+	if shared_workbench != null: shared_workbench.refuse(microscenario_error)
+	return false
+
+
+func open_workbench_mechanics() -> void:
+	if shared_workbench == null: return
+	if workbench_mechanics == null:
+		workbench_mechanics = load("res://scripts/workbench_mechanical_controller.gd").new()
+		workbench_mechanics.name = "CumulativeWorkbenchMechanics"
+		add_child(workbench_mechanics)
+		workbench_mechanics.bind(self,shared_workbench)
+	workbench_mechanics.open_panel()
+
+
+func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
+		material_baseline: Dictionary = {}) -> bool:
+	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active()): return false
 	if _playable_recovery_queued or _playable_recovery_cancelled or not is_inside_tree() or get_tree().current_scene != self:
 		microscenario_error = "A scene change is already pending."
 		return false
@@ -822,7 +847,9 @@ func workbench_restart(candidate: Dictionary) -> bool:
 	for key: String in construction_keys:
 		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
-		"workbench_water_options":accepted_water})
+		"workbench_water_options":accepted_water,
+		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
+			"material_baseline":material_baseline.duplicate(true)}})
 	return true
 
 func cancel_playable_session_recovery() -> void:
@@ -839,6 +866,9 @@ func _reload_failed_playable_scene(request: Dictionary) -> void:
 	# leave a recovery envelope for an unrelated future launch in that case.
 	if _playable_recovery_cancelled or not _playable_recovery_queued \
 		or not is_inside_tree() or get_tree().current_scene != self: return
+	if not retire_workbench_mechanics_before_exit():
+		_playable_recovery_queued = false
+		return
 	var tree: SceneTree = get_tree()
 	tree.set_meta(PLAYABLE_RECOVERY_META, request.duplicate(true))
 	var error: Error = tree.reload_current_scene()
@@ -2367,7 +2397,7 @@ func _ready() -> void:
 	var feature: String = str(get_tree().get_meta("cybersand_feature", ""))
 	if feature == "shared_workbench":
 		shared_workbench = load("res://scripts/shared_workbench.gd").new()
-		shared_workbench.setup(self,recovery.get("workbench",{}))
+		shared_workbench.setup(self,recovery.get("workbench",{}),recovery.get("workbench_sources",{}))
 		_launcher_ready_progress("workbench_requested",true)
 		# These legacy launchers are normally hidden behind the Workbench. If a
 		# caller reveals either, refresh its text and enabled state immediately.
@@ -2398,6 +2428,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	if workbench_mechanics != null: workbench_mechanics.shutdown()
 	if _owner_gameplay != null:
 		RenderingServer.frame_post_draw.disconnect(_owner_gameplay.draw)
 		_owner_gameplay.close()
@@ -2433,6 +2464,7 @@ var _launcher_ready_progress_next_msec: int = 0
 
 func _process(delta: float) -> void:
 	_retry_physics_retirements()
+	if workbench_mechanics != null: workbench_mechanics.process_owner()
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
 	var causal_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if _pubpres_trace_enabled:
@@ -2475,7 +2507,7 @@ func _process(delta: float) -> void:
 	sync_player_presentation_position()
 	_update_playable_course_progress()
 	refresh_player_representation_button()
-	if shared_workbench == null or physical_actor_session == null:
+	if not workbench_mechanical_active() and (shared_workbench == null or physical_actor_session == null):
 		hard_surface_rebuild_cooldown = maxf(0.0, hard_surface_rebuild_cooldown - delta)
 		if hard_surface_rebuild_cooldown <= 0.0:
 			sync_hard_surface_colliders()
@@ -2606,6 +2638,9 @@ func _write_launcher_ready_receipt() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if workbench_mechanical_active():
+		workbench_mechanics.physics_tick()
+		return
 	if _flight_pacing: _service_held_flight_callback()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,
@@ -6187,6 +6222,7 @@ func _workbench_terrain_installed(snapshot: CyberSimulationSnapshot) -> bool:
 
 
 func sync_hard_surface_colliders(snapshot: CyberSimulationSnapshot = null) -> void:
+	if workbench_mechanical_active(): return
 	var started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if snapshot == null: snapshot = latest_snapshot
 	if (
@@ -6642,6 +6678,7 @@ func _record_workbench_presentation_sample(sample: Dictionary) -> void:
 
 
 func _publish_physical_body_state() -> void:
+	if workbench_mechanical_active(): return
 	if shared_workbench != null and microscenario_definition.get("id","") == CyberMicroScenarioContract.WORKBENCH_ID:
 		if physical_actor_session != null:
 			var sample: Dictionary = physical_actor_session.pack_workbench_sample()

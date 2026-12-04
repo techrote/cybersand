@@ -155,3 +155,64 @@ small fixture pass does not certify those larger requirements.
 Selected backend versions, ordinary Workbench compatibility, Structures default
 OFF, renderer defaults, material identities, native World authority, save formats
 and the 32,768 terrain/render rectangle bound are preserved.
+
+
+## Cumulative ordinary Workbench custody transfer — 4 December 2026
+
+The cumulative candidate adds an explicit `CyberSimulationWorker`
+`workbench_mechanical_acquire` boundary. Admission requires an ordinary paused,
+actor-free Workbench with completed authoring/capture requests and no active
+persistent-area or controlled-experiment owner. An unstarted owner refuses;
+admission does not silently choose or create a different threading mode.
+The original worker exits and
+joins before the same native World is lent to the main-thread mechanical owner.
+Native pool workers remain native-only. The returned lease binds the original
+World instance, native generation and Workbench generation; no replacement World
+or second simulation loop is created by enablement.
+
+Once native Workbench admission installs its session packet, generic body and
+equipment publications refuse. The original Main can still hold its predecessor
+display until it consumes the native commit acknowledgement; those late packets
+must not repopulate the retired generic mailbox. Existing Workbench actors keep
+their session/epoch-fenced `set_workbench_sample` route. Mechanical admission
+continues to reject any retained live actor or generic body state after joining.
+
+`workbench_mechanical_pump` consumes the existing ordinary brush and Paint
+mailboxes at an idle, completed or cleanly cancelled native interval frontier.
+It applies the existing view/execution settings and advances no native tick.
+The pump reports `changed` separately from `publication_required`: a pause
+acknowledgement or completed no-op paint needs a current immutable snapshot,
+without requiring a native geometry or roster rescan.
+Attached native brushes pass through the coherent-material coordinator's
+ordinary edit and quantity-accounting path. `workbench_mechanical_publish`
+retains ordinary immutable rendering and acknowledges a single-step serial only
+after one actual native semantic tick. Stale leases, the wrong thread, prepared
+or partial intervals, competing legacy physics publications and a second worker
+start refuse. Native ticks, solver segments and render publications remain
+distinct counters.
+
+Mechanical enablement is opt-in. The baseline worker path is unchanged when no
+lease is active. Native-only persistent capture, flattening, agent construction,
+material-profile replacement and generic scenario/reset commands explicitly
+refuse during the lease; ordinary Paint stays available within its existing
+paused-authoring contract. Native worker count remains that of the admitted
+World and changes through a fresh setup. Retirement does not erase material or
+resume a mechanically held World: the application retires the physical owner
+and replaces the session before ordinary background ownership resumes.
+
+`test_cumulative_mechanical_worker_lease.gd` executes the actual worker Thread,
+its join, ordinary queued material editing, the selected native/Rapier owner,
+1/4/16 segments, native pools of 1/4, single-step publication and stale/partial
+refusal. Its `--all-segments` option exhausts every admitted count from 1 to 16
+with both pools. This seam fixture is separate from the ordinary graphical application
+witness and from hosted/physical-owner platform acceptance.
+
+`test_cumulative_mechanical_native.cpp` exercises composed mechanical masks in
+the actual cumulative native World. It covers cellular and Wave execution,
+native pools of 1/2/4/6, moving occupancy across chunk and botanical support
+boundaries, sparse resident edits, two literal epoch wraps, overlap refusal and
+fresh-receipt recovery. Each native tick compares semantic and physical hashes
+and work counts against a one-worker reference. Literal epoch and botanical
+certificate verification modes remain active independent oracles. Mask-only
+publication is checked to advance no native tick; actual selected-engine
+segmentation remains the responsibility of the Godot fixture above.
