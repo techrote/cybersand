@@ -9,12 +9,14 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/rapier_synthesis"))
 import package_windows as retained
-from run_probes import identity, sha, MARKER, prepare_engine, terminal, native_runtime
+from run_probes import identity, sha, MARKER, prepare_engine, terminal, native_runtime, run
+from run_probes import source as source_custody, validate_ui, validate_captures
 
 MANIFEST = "salva-workbench-package.json"
 SEAL = "salva-workbench-package.sha256"
@@ -32,7 +34,7 @@ def checkout_head():
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
 def launchers(root, source):
-    script = r"""param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Salva, [switch]$OrdinarySmoke, [switch]$HybridSmoke)
+    script = r"""param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Salva, [switch]$OrdinarySmoke, [switch]$HybridSmoke, [switch]$PhysicsSmoke)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = $PSScriptRoot
@@ -72,7 +74,7 @@ try {
     if ($OrdinarySmoke) {
         & $engine --headless --audio-driver Dummy --path $project --script res://tests/test_rapier_production_workbench.gd -- --rapier-production-owned
     } elseif ($Smoke) {
-        $testScript = if ($HybridSmoke) { 'res://tests/test_workbench_hybrid_ui.gd' } else { 'res://tests/test_workbench_salva_ui.gd' }
+        $testScript = if ($HybridSmoke) { 'res://tests/test_workbench_hybrid_ui.gd' } elseif ($PhysicsSmoke) { 'res://tests/test_workbench_salva_physics.gd' } else { 'res://tests/test_workbench_salva_ui.gd' }
         if ($GraphicalSmoke) {
             & $engine --audio-driver Dummy --path $project --rendering-method gl_compatibility --resolution 1920x1080 --script $testScript
         } else {
@@ -104,14 +106,15 @@ def package(args):
     if os.name != "nt":
         raise RuntimeError("Windows package must be assembled on Windows")
     source = checkout_head()
+    current_source = source_custody()
     headless = json.loads((args.probes / "headless/receipt.json").read_text())
     graphical = json.loads((args.probes / "graphical/receipt.json").read_text())
-    for receipt in (headless, graphical):
-        if receipt["head"] != source or receipt["platform"] != "windows" or receipt["status"] != "PASS":
+    for receipt, expected_graphical in ((headless, False), (graphical, True)):
+        if (receipt["head"] != source or receipt["platform"] != "windows" or receipt["status"] != "PASS"
+                or receipt["graphical"] is not expected_graphical):
             raise ValueError("Passing exact-source Windows receipts required")
-        for path, digest in receipt["source"].items():
-            if sha(ROOT / path) != digest:
-                raise ValueError("Source changed after qualification: " + path)
+        if receipt["source"] != current_source:
+            raise ValueError("Complete committed source identity differs from qualification")
     engine, info = prepare_engine(args.engine_archive.resolve())
     candidate = native_runtime.verify(ROOT, args.native_manifest.resolve(), "windows")
     runtimes = identity(engine, info, args.native_manifest.resolve())
@@ -141,7 +144,9 @@ def package(args):
     performance = {}
     for label in ("performance-headless", "performance-graphical"):
         record = json.loads((args.probes / label / "receipt.json").read_text())
-        if record["head"] != source or record["runtime"] != runtimes or record["status"] not in {"PASS", "PARTIAL"}:
+        if (record["head"] != source or record["runtime"] != runtimes or record["source"] != current_source
+                or record["platform"] != "windows" or record["graphical"] != label.endswith("graphical")
+                or record["status"] not in {"PASS", "PARTIAL"}):
             raise ValueError("Source-bound measured Workbench performance required")
         performance[label] = record["status"]
         shutil.copy2(args.probes / label / "receipt.json", out / (label + ".json"))
@@ -171,7 +176,50 @@ def package(args):
     archive.with_suffix(".json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt))
 
+def verify_extracted_identity(extracted, manifest, evidence):
+    current = source_custody()
+    for label, graphical in (("headless", False), ("graphical", True)):
+        receipt = json.loads((extracted / (label + "-qualification.json")).read_text())
+        if (receipt.get("head") != manifest["source"] or receipt.get("status") != "PASS"
+                or receipt.get("platform") != "windows" or receipt.get("graphical") is not graphical
+                or receipt.get("source") != current or receipt.get("runtime") != manifest["runtime"]):
+            raise ValueError("Extracted qualification differs from independently checked source/runtime")
+    for path, digest in current.items():
+        if path in manifest["files_sha256"] and sha(extracted / path) != digest:
+            raise ValueError("Extracted committed input differs: " + path)
+    for name, key in ((ENGINE, "console_sha256"), (GUI, "runtime_sha256")):
+        if sha(extracted / name) != manifest["engine"][key]:
+            raise ValueError("Extracted actual engine identity differs: " + name)
+    if manifest["runtime"]["engine"] != {"launcher_sha256":manifest["engine"]["console_sha256"],
+            "runtime_sha256":manifest["engine"]["runtime_sha256"]}:
+        raise ValueError("Qualified and packaged engine identities differ")
+    backend_path = ROOT / "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+    backend = json.loads(backend_path.read_text())
+    declared = manifest["runtime"]["rapier"]
+    if (declared["manifest_sha256"] != sha(backend_path) or declared["sha256"] != backend["sha256"]
+            or declared["path"] != backend["artifact"] or sha(extracted / backend["artifact"]) != backend["sha256"]):
+        raise ValueError("Extracted mechanical runtime differs from the committed selection")
+    native_manifest = extracted / "native-candidate.json"
+    native = manifest["runtime"]["native"]
+    if (sha(native_manifest) != native["manifest_sha256"]
+            or sha(extracted / "godot/addons/cybersand_native/workbench-candidate.json") != native["manifest_sha256"]
+            or json.loads(native_manifest.read_text()) != manifest["native_candidate"]):
+        raise ValueError("Extracted native provenance is inconsistent")
+    # Re-run the source/toolchain/PE checks using extracted bytes. The reviewer
+    # needs no compiler and does not trust the packaging process's prior result.
+    with tempfile.TemporaryDirectory(prefix="native-identity-", dir=evidence) as directory:
+        stage = Path(directory)
+        shutil.copyfile(native_manifest, stage / "native-candidate.json")
+        shutil.copyfile(extracted / native["path"], stage / native_runtime.NAMES["windows"])
+        verified = native_runtime.verify(ROOT, stage / "native-candidate.json", "windows")
+        if verified["runtime_sha256"] != native["sha256"] or verified["runtime_size"] != native["bytes"]:
+            raise ValueError("Extracted native executable differs from its source-bound candidate")
+    return {"source_commit":manifest["source"],"committed_input_count":len(current),
+            "native_source_inputs_verified":True,"native_sha256":native["sha256"],
+            "mechanical_sha256":backend["sha256"],"engine":manifest["engine"]}
+
 def review(args):
+    if os.name != "nt": raise RuntimeError("Shipped Windows launchers must be reviewed on Windows")
     archive = args.zip.resolve()
     candidate = json.loads(archive.with_suffix(".json").read_text())
     if candidate["source"] != checkout_head() or candidate["sha256"] != sha(archive) or candidate["bytes"] != archive.stat().st_size:
@@ -192,10 +240,12 @@ def review(args):
             dest.write_bytes(z.read(name))
     manifest = json.loads((extracted / MANIFEST).read_text())
     baseline = manifest["files_sha256"]
-    if (manifest["source"] != candidate["source"] or sha(extracted / MANIFEST) != candidate["manifest_sha256"]
+    if (manifest.get("schema") != "cybersand-salva-workbench-windows-v1"
+            or manifest["source"] != candidate["source"] or sha(extracted / MANIFEST) != candidate["manifest_sha256"]
             or (extracted / SEAL).read_text().strip() != candidate["manifest_sha256"]
             or inventory(extracted) != baseline):
         raise ValueError("Extracted inventory differs")
+    extracted_identity = verify_extracted_identity(extracted, manifest, out)
     # The retained helper includes our two Salva metadata files; bind them too.
     retained_baseline = retained.inventory(extracted)
     rows = []
@@ -203,38 +253,37 @@ def review(args):
         ("workbench-headless", CMD, ["-Smoke"], MARKER),
         ("workbench-graphical", SALVA, ["-Smoke", "-GraphicalSmoke"], MARKER),
         ("workbench-hybrid-graphical", CMD, ["-Smoke", "-GraphicalSmoke", "-HybridSmoke"], "WORKBENCH_HYBRID_UI "),
+        ("workbench-physics-graphical", CMD, ["-Smoke", "-GraphicalSmoke", "-PhysicsSmoke"], "WORKBENCH_SALVA_PHYSICS "),
         ("ordinary-workbench", CMD, ["-Smoke", "-OrdinarySmoke"], "RAPIER_PRODUCTION_WORKBENCH_TEST ")]:
         artifacts = out / label
         artifacts.mkdir()
-        old_artifacts = os.environ.get("CYBERSAND_TEST_ARTIFACT_DIR")
-        os.environ["CYBERSAND_TEST_ARTIFACT_DIR"] = str(artifacts)
         cmd = [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", str(extracted / launcher), *flags]
-        try:
-            row = retained.checked(cmd, out / (label + ".log"), marker=None, timeout=600)
-        finally:
-            if old_artifacts is None: os.environ.pop("CYBERSAND_TEST_ARTIFACT_DIR", None)
-            else: os.environ["CYBERSAND_TEST_ARTIFACT_DIR"] = old_artifacts
-        text = (out / (label + ".log")).read_text(errors="replace")
+        row, text = run(cmd, out / (label + ".log"), timeout=600,
+            env=dict(os.environ, CYBERSAND_TEST_ARTIFACT_DIR=str(artifacts), GITHUB_SHA=manifest["source"]))
+        row["command"] = cmd
+        (out / (label + ".process.json")).write_text(json.dumps(row, indent=2)+"\n")
+        if row["exit"] or row["timed_out"] or re.search(r"^\s*(SCRIPT ERROR:|ERROR:|FATAL:)", text, re.M):
+            raise ValueError("Extracted launcher failed; original process log and receipt retained")
         record = terminal(text, marker)
-        if label.startswith("workbench"):
+        if label == "workbench-physics-graphical":
+            physical = json.loads((artifacts / "workbench-salva-physics.json").read_text())
+            if physical.get("ok") is not True or physical.get("failures") != 0 or physical.get("display") == "headless":
+                raise ValueError("Extracted Workbench physical witness failed or was not graphical")
+            validate_captures(physical, artifacts, True)
+        elif label.startswith("workbench"):
             ui = json.loads((artifacts / ("workbench-hybrid-ui.json" if "hybrid" in label else "workbench-salva-ui.json")).read_text())
-            if (ui["failures"] != 0 or len(ui["captures"]) != 3
-                    or ui["graphical"] != label.endswith("graphical")
-                    or ui["native_sha256"] != manifest["runtime"]["native"]["sha256"]
-                    or Path(ui["project_path"]).resolve() != (extracted / "godot").resolve()
-                    or Path(ui["executable_path"]).resolve() != (extracted / GUI).resolve()):
-                raise ValueError("Extracted launcher did not execute the actual integrated Workbench")
-            if ui["graphical"]:
-                for capture in ui["captures"]:
-                    image = artifacts / capture["screenshot"]
-                    if not image.is_file() or image.stat().st_size < 1000:
-                        raise ValueError("Extracted graphical application did not retain submitted pixels")
+            validate_ui(ui, manifest["source"], extracted / "godot", extracted / GUI,
+                manifest["runtime"]["native"]["sha256"], label.endswith("graphical"))
+            validate_captures(ui, artifacts, ui["graphical"])
         retained.clean_generated_products(extracted, retained_baseline)
         rows.append({"label": label, "process": row, "terminal": record, "natural_completion": True})
+    from review_owner_launch import review as review_owner_launch
+    rows.extend(review_owner_launch(extracted, out, manifest["source"], manifest["runtime"],
+        cleanup=lambda: retained.clean_generated_products(extracted, retained_baseline)))
     if inventory(extracted) != baseline:
         raise ValueError("Payload mutated after execution")
     receipt = dict(candidate, status="PASS", fresh_download=True, fresh_extraction=True,
-                   immutable_payload_verified=True, cases=rows)
+                   immutable_payload_verified=True, independent_identity=extracted_identity, cases=rows)
     (out / "review.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt))
 

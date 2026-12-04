@@ -72,7 +72,7 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	page.add_child(row)
 	jet_x = _spin(row,"New liquid velocity X",0.0)
 	jet_y = _spin(row,"Y",0.0)
-	_button(row,"Pour at X/Y",func() -> void: author_disc(Vector2i(bench.entered_position()),WATER,int(bench._brush.value)))
+	_button(row,"Pour at Workbench position",func() -> void: author_disc(Vector2i(bench.entered_position()),WATER,int(bench._brush.value))).tooltip_text = "Uses the ordinary Workbench placement X/Y fields. The adjacent X/Y values here are initial velocity."
 	_label(row,"Particle limit")
 	limit_field = SpinBox.new()
 	limit_field.min_value = 64
@@ -81,7 +81,7 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	limit_field.value = requested_limit
 	limit_field.value_changed.connect(func(value: float) -> void: set_population_limit(int(value)))
 	row.add_child(limit_field)
-	_label(page,"Velocity applies only to externally authored liquid. A painted quantity is never also added as native Water. Live particles and unfinished retirement block Save; Clear or reset first. Particle Undo, Fill and mixed clipboard conversion are unsupported.").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label(page,"Velocity applies only to externally authored liquid. A painted quantity is never also added as native Water. External particles block Save until cleared or reset; transferred Water must complete conservative return. Particle Undo, Fill and mixed clipboard conversion are unsupported.").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status = _label(page,"Native Water selected. Salva is inactive.")
 	status.name = "SalvaStatus"
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -485,8 +485,9 @@ func refresh() -> void:
 		int(_last_snapshot.get("count",0)),int(_last_snapshot.get("pending_retire",0)),float(_last_snapshot.get("radius",0.0)),
 		int(_last_snapshot.get("steps",0)),float(_last_snapshot.get("advanced_seconds",0.0)),
 		float(_last_snapshot.get("observation_usec",0))/1000.0,float(presentation.last_render_usec)/1000.0]
-	status.text += "\n%d solver segments in the last interval; %d completed solver segments in total." % [
-		int(_last_snapshot.get("solver_segments",0)),int(_last_snapshot.get("solver_segment_count",0))]
+	status.text += "\n%d solver segments in the last interval; %d since mechanical owner %d was admitted." % [
+		int(_last_snapshot.get("solver_segments",0)),int(_last_snapshot.get("solver_segment_count",0)),
+		int(_last_snapshot.get("owner_generation",-1))]
 	status.text += " Water preset: reference density %.1f; XSPH coefficient %.3f." % [
 		float(_last_snapshot.get("density",0.0)),float(_last_snapshot.get("xsph_viscosity",0.0))]
 	if host.rapier_bridge.pending_hard_surface_chunks() > 0:
@@ -506,6 +507,9 @@ func _refresh_hybrid_status() -> void:
 		int(native.get("escrow_quantity",0)),int(native.get("pending_retirement_quantity",0)),
 		str(native.get("balanced",false)),int(native.get("particle_units",0)),
 		str(state.get("last_receipt",{}).get("code","pending")),float(state.get("operation_usec",0))/1000.0]
+	var particle_receipt: Dictionary = state.get("last_particle_receipt",{})
+	if not particle_receipt.is_empty() and not particle_receipt.get("accepted",false):
+		hybrid_status.text += "\nLast particle request refused: "+_reason_text(str(particle_receipt.get("reason","Inspect the native ledger before retrying.")))
 	if not str(state.get("fault","")).is_empty(): hybrid_status.text += "\nOwnership held: "+str(state.fault)
 
 func diagnostic_line() -> String:
@@ -513,9 +517,10 @@ func diagnostic_line() -> String:
 	# This does not read live backend arrays or advance either simulation owner.
 	if not is_selected(): return ""
 	var transferred := int(_hybrid_state().get("particles",{}).get("count",0))
-	return "SALVA %d external + %d transferred · %d mechanical intervals / %.3fs · %d solver segments · last observation %.3fms / splat upload %.3fms" % [
+	return "SALVA %d external + %d transferred · %d intervals / %.3fs · %d solver segments in owner %d · last observation %.3fms / splat upload %.3fms" % [
 		int(_last_snapshot.get("count",0)),transferred,int(_last_snapshot.get("steps",0)),
 		float(_last_snapshot.get("advanced_seconds",0.0)),int(_last_snapshot.get("solver_segment_count",0)),
+		int(_last_snapshot.get("owner_generation",-1)),
 		float(_last_snapshot.get("observation_usec",0))/1000.0,
 		float(presentation.last_render_usec+hybrid_presentation.last_render_usec)/1000.0]
 
@@ -523,6 +528,7 @@ func _reason_text(reason: String) -> String:
 	match reason:
 		"terrain_not_committed": return "Native terrain is still being installed. Wait for the current terrain update."
 		"population_boundary_unavailable": return "Wait for the current mechanical step or particle retirement to complete."
+		"peer_particle_boundary_unavailable": return "Wait for the shared liquid step to finish, then retry this placement."
 		"particle_capacity": return "Particle capacity reached. Increase the limit or clear some liquid."
 		"occupied_or_capacity": return "The brush footprint is occupied by terrain, bodies or particles, or the particle limit was reached."
 		"clear_particle_liquid_and_complete_its_retirement_first": return "Clear the particle liquid and press Step to confirm its retirement before returning to native Water authoring."

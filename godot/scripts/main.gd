@@ -2610,12 +2610,29 @@ func _write_launcher_ready_receipt() -> void:
 		or _actor_reset_receipt != 0 or not _physical_terrain_ready):
 		_launcher_ready_frames = 0
 		return
+	var salva_state: Dictionary = workbench_salva.telemetry()
+	var salva_selected: bool = _workbench_salva_host.selected
+	if salva_selected and (not salva_state.enabled or not salva_state.same_workbench_space \
+		or not salva_state.mutation_ready or not str(salva_state.fault).is_empty()):
+		_launcher_ready_frames = 0
+		return
 	_launcher_ready_frames += 1
 	if _launcher_ready_frames < 2: return
+	var native_library := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
+	var mechanical_library := "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if OS.get_name() == "Windows" else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
 	var receipt := {"ok":true,"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
+		"executable_sha256":FileAccess.get_sha256(OS.get_executable_path()),
+		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_library),
+		"mechanical_sha256":FileAccess.get_sha256("res://addons/godot-rapier2d/bin/"+mechanical_library),
+		"physics_engine":ProjectSettings.get_setting("physics/2d/physics_engine",""),
 		"scene_path":scene_file_path,
 		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
+		"salva_requested":OS.get_cmdline_user_args().has("--salva-flow"),
+		"salva_selected":salva_selected,"salva_enabled":bool(salva_state.enabled),
+		"salva_same_workbench_space":bool(salva_state.same_workbench_space),
+		"salva_mutation_ready":bool(salva_state.mutation_ready),
+		"salva_radius":float(salva_state.radius),"particle_count":int(salva_state.count),
 		"workbench_installed":true,"world_generation":last_uploaded_world_generation,
 		"uploaded_revision":last_uploaded_revision,"snapshot_serial":latest_snapshot.serial,
 		"native_tick":latest_snapshot.tick_index,"pending_hard_chunks":0,
@@ -3164,6 +3181,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
 		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
 			match event.keycode:
+				KEY_F3: toggle_debug_statistics(event.shift_pressed)
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
 				KEY_R: shared_workbench.reset_selected()
 				KEY_PERIOD: shared_workbench.step_once()
@@ -3339,18 +3357,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_G:
 			set_glow_enabled(not glow_enabled)
 		KEY_F3:
-			if key_event.shift_pressed:
-				debug_stats_visible = not debug_stats_visible
-			else:
-				debug_stats_expanded = not debug_stats_expanded
-			$Layout/Help.visible = (
-				debug_stats_visible
-				and debug_stats_expanded
-				and not microscenario_hud_hidden
-			)
-			status_label.visible = debug_stats_visible and not microscenario_hud_hidden
-			if debug_stats_visible:
-				update_status()
+			toggle_debug_statistics(key_event.shift_pressed)
+
+
+func toggle_debug_statistics(visibility_only: bool = false) -> void:
+	if visibility_only: debug_stats_visible = not debug_stats_visible
+	else: debug_stats_expanded = not debug_stats_expanded
+	# Workbench already supplies its own compact authoring status and controls.
+	# F3 reveals the existing detailed counters without restoring legacy tools.
+	$Layout/Help.visible = shared_workbench==null and debug_stats_visible and debug_stats_expanded and not microscenario_hud_hidden
+	status_label.visible = debug_stats_visible and not microscenario_hud_hidden \
+		and (shared_workbench==null or debug_stats_expanded)
+	if debug_stats_visible: update_status()
 
 
 func select_paint_slot(slot: int) -> void:
@@ -8494,7 +8512,9 @@ func recording_status_for_hud() -> Dictionary:
 
 
 func update_status() -> void:
-	if shared_workbench != null: return
+	if shared_workbench != null and not debug_stats_expanded:
+		status_label.hide()
+		return
 	var sampling_requested: bool = debug_stats_visible and debug_stats_expanded \
 		and not microscenario_hud_hidden and _playable_course_controls_active()
 	if sampling_requested != _participation_sampling_requested:
@@ -8595,6 +8615,9 @@ func update_status() -> void:
 		recording_text,
 		run_text,
 	]
+	if shared_workbench != null:
+		status_label.text = status_label.text.get_slice("\n",0) \
+			+ "\nWorkbench · " + run_text + " · F3 details · Shift+F3 statistics"
 
 	if debug_stats_expanded:
 		var request_text: String = "Auto" if latest_snapshot.native_worker_request <= 0 else str(latest_snapshot.native_worker_request)

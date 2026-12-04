@@ -10,6 +10,8 @@ var monitor_wheel := false
 var maximum_omega := 0.0
 var current_stage := "startup"
 var last_progress := 0
+var qualification_marker := "WORKBENCH_SALVA_PHYSICS"
+var receipt_name := "workbench-salva-physics.json"
 
 func _process(_delta: float) -> bool:
 	if Time.get_ticks_msec()-last_progress>10000:
@@ -157,7 +159,7 @@ func finish() -> void:
 		"godot":Engine.get_version_info().string,"display":DisplayServer.get_name(),"captures":captures,
 		"global_rayon_threads":OS.get_environment("RAYON_NUM_THREADS"),
 		"scope":"actual Workbench native and mechanical witnesses; pointer/camera/submitted pixels have a separate gate"}
-	var file := FileAccess.open(output.path_join("workbench-salva-physics.json"),FileAccess.WRITE)
+	var file := FileAccess.open(output.path_join(receipt_name),FileAccess.WRITE)
 	if file!=null: file.store_string(JSON.stringify(result,"\t")+"\n")
-	print("WORKBENCH_SALVA_PHYSICS ",JSON.stringify(result))
+	print(qualification_marker+" ",JSON.stringify(result))
 	quit(0 if failures==0 else 1)

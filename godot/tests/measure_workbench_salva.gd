@@ -49,6 +49,20 @@ func clock() -> Dictionary:
 		"mechanical_intervals":host.rapier_bridge.manual_step_count(),"solver_segments":host.rapier_bridge.solver_segment_count(),
 		"mechanical_seconds":host.rapier_bridge.manual_step_count()*host.rapier_bridge.fixed_delta(),
 		"rendered_frames":Engine.get_frames_drawn(),"fluid_seconds":float(fluid.get("advanced_seconds",0.0))}
+func population_frontier(size: int, basin: int) -> Dictionary:
+	var snapshot: Dictionary = host.workbench_salva.snapshot()
+	var positions: PackedVector2Array = snapshot.get("positions",PackedVector2Array())
+	var outside_world := 0
+	var outside_basin := 0
+	var nonfinite := 0
+	for point: Vector2 in positions:
+		if not point.is_finite():
+			nonfinite += 1
+			continue
+		if not Rect2(0,0,size,size).has_point(point): outside_world += 1
+		if not Rect2(0,0,basin,basin).has_point(point): outside_basin += 1
+	return {"count":int(snapshot.get("count",0)),"observed_positions":positions.size(),
+		"outside_world":outside_world,"outside_basin":outside_basin,"nonfinite":nonfinite}
 func run() -> void:
 	output = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
 	if output.is_empty(): output = ProjectSettings.globalize_path("user://workbench-salva-profile")
@@ -76,6 +90,7 @@ func run() -> void:
 		"pid":OS.get_process_id(),"project_path":ProjectSettings.globalize_path("res://"),"executable_path":OS.get_executable_path(),
 		"target_wall_seconds":seconds if horizon=="dual_minimum" else 0.0,"target_intervals":intervals,
 		"horizon":horizon,"effective_rayon_num_threads":OS.get_environment("RAYON_NUM_THREADS"),
+		"operating_recommendations_eligible":false,
 		"physical_owner_acceptance":false}
 	var ready := FileAccess.open(output.path_join("profile-process.json"),FileAccess.WRITE)
 	ready.store_string(JSON.stringify(report)); ready.close()
@@ -92,7 +107,12 @@ func run() -> void:
 	var setup := Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(size,size))
 	setup.edits = [[8,8,12,basin-16,Setup.WALL],[basin-20,8,12,basin-16,Setup.WALL],[8,basin-20,basin-16,12,Setup.WALL]]
 	if native_water: setup.edits.append([basin-160,basin-120,112,80,Setup.WATER])
-	for index: int in range(bodies): setup.actors.append(Setup.instance(Setup.BARREL,index+1,Vector2(100+index*46,basin-70)))
+	var initial_columns: int = (basin-64)/8
+	var highest_initial_y: int = basin-28-((maxi(population,1)-1)/initial_columns)*8
+	var initial_body_y: int = mini(basin-70,highest_initial_y-32) if population>0 else basin-70
+	for index: int in range(bodies): setup.actors.append(Setup.instance(Setup.BARREL,index+1,Vector2(100+index*46,initial_body_y)))
+	report["initial_bodies"] = {"first_x":100,"spacing_x":46,"center_y":initial_body_y,
+		"minimum_vertical_separation_from_initial_liquid":32 if population>0 else null}
 	setup.next_id = bodies+1
 	if not bench.apply(setup) or not await wait_for(installed,"profile World installation"):
 		failures.append("profile setup refused"); await finish(); return
@@ -102,16 +122,22 @@ func run() -> void:
 			await finish(); return
 		host.workbench_salva.particle_limit = 8192
 		var points := PackedVector2Array()
-		var columns: int = (basin-64)/8
-		for index: int in range(population): points.append(Vector2(32+(index%columns)*8,32+(index/columns)*8))
-		if not points.is_empty() and points[-1].y>basin-40:
-			failures.append("population does not fit authored World"); await finish(); return
+		var columns: int = initial_columns
+		for index: int in range(population): points.append(Vector2(32+(index%columns)*8,basin-28-(index/columns)*8))
+		if not points.is_empty() and points[-1].y<24:
+			failures.append("population does not fit bottom-supported authored basin"); await finish(); return
+		report["initial_condition"] = {"kind":"bottom_supported_lattice","spacing":8,"columns":columns,
+			"floor_top_y":basin-20,"lowest_center_y":basin-28,"rows_extend_upward":true,
+			"highest_center_y":points[-1].y if not points.is_empty() else null,
+			"initial_velocity":[0,0],"same_local_basin_for_extent_comparisons":basin==512}
 		for start: int in range(0,points.size(),2048):
 			var batch := points.slice(start,mini(start+2048,points.size()))
 			var receipt: Dictionary = host.workbench_salva.admit(batch)
 			if not receipt.get("accepted",false) or int(receipt.get("admitted",0))!=batch.size():
 				failures.append("bounded admission: "+str(receipt)); await finish(); return
 	var before := clock()
+	report["warmup_begin"] = before
+	report["population_before_warmup"] = population_frontier(size,basin)
 	if host.paused and not bench.toggle_pause():
 		failures.append("existing Play control refused"); await finish(); return
 	var key := "mechanical_intervals" if population>0 or bodies>0 else "native_tick"
@@ -120,6 +146,7 @@ func run() -> void:
 	await measure(seconds,intervals,key,size,horizon)
 	await finish()
 func measure(seconds: float, intervals: int, key: String, size: int, horizon: String) -> void:
+	report["population_at_start"] = population_frontier(size,int(report.basin_extent))
 	var begin := clock()
 	var previous_usec := Time.get_ticks_usec()
 	var frames := PackedFloat64Array()
@@ -219,13 +246,25 @@ func measure(seconds: float, intervals: int, key: String, size: int, horizon: St
 			"solver":solver_ms,"observation":observation_ms,"presentation":presentation_ms})+"\n")
 		raw.close()
 	else: failures.append("retained performance samples could not be written")
-	var escaped := 0
-	for point: Vector2 in host.workbench_salva.snapshot().get("positions",PackedVector2Array()):
-		if not Rect2(0,0,size,size).has_point(point): escaped += 1
-	report["particles_outside_world"] = escaped
+	report["population_at_end"] = population_frontier(size,int(report.basin_extent))
+	report["particles_outside_world_before_warmup"] = report.population_before_warmup.outside_world
+	report["particles_outside_world_at_start"] = report.population_at_start.outside_world
+	report["particles_outside_world"] = report.population_at_end.outside_world
+	var ineligible: Array[String] = []
+	for frontier_name: String in ["population_before_warmup","population_at_start","population_at_end"]:
+		var frontier: Dictionary = report[frontier_name]
+		if int(frontier.count)!=int(report.population_requested) or int(frontier.observed_positions)!=int(report.population_requested):
+			ineligible.append(frontier_name+": population differs from requested count")
+		if int(frontier.nonfinite)>0 or int(frontier.outside_world)>0 or int(frontier.outside_basin)>0:
+			ineligible.append(frontier_name+": nonfinite or escaped particle observed")
+	if not failures.is_empty(): ineligible.append("measurement did not complete without failures")
+	report["operating_recommendations_eligible"] = ineligible.is_empty()
+	report["operating_recommendations_ineligible_reasons"] = ineligible
+	report["population_frontier_scope"] = "three bounded cached observations before warmup, at measurement start and at end; no continuous containment claim"
 	report["containment_qualified"] = false
 	if not host.paused: bench.toggle_pause()
 func finish() -> void:
+	if not failures.is_empty(): report["operating_recommendations_eligible"] = false
 	report["failures"] = failures
 	report["ok"] = failures.is_empty()
 	report["scope"] = "actual ordinary Workbench performance observation, not physical qualification"

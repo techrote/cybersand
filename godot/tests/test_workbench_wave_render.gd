@@ -46,8 +46,16 @@ func click(control: Button) -> bool:
 	var point := Vector2.ZERO
 	var ready := false
 	var hovered: Control
+	var scroll: Node = control.get_parent()
+	while scroll != null and not scroll is ScrollContainer: scroll = scroll.get_parent()
 	var deadline := Time.get_ticks_msec()+5000
 	while Time.get_ticks_msec() < deadline:
+		# Live readback can wrap after a Lab opens and move a formerly visible
+		# action below the scroll clip. Follow the current layout before each
+		# real pointer attempt; never emit the action signal as a fallback.
+		if scroll is ScrollContainer:
+			scroll.ensure_control_visible(control)
+			await process_frame
 		var bounds := control.get_global_rect()
 		point = bounds.get_center()
 		if window != root: point += Vector2(window.position)
@@ -57,7 +65,8 @@ func click(control: Button) -> bool:
 		root.push_input(motion,true)
 		await process_frame
 		hovered = window.gui_get_hovered_control()
-		if not control.disabled and bounds == control.get_global_rect() and (hovered == control or (hovered != null and control.is_ancestor_of(hovered))):
+		var inside_scroll: bool = not scroll is ScrollContainer or scroll.get_global_rect().encloses(bounds)
+		if not control.disabled and inside_scroll and bounds == control.get_global_rect() and (hovered == control or (hovered != null and control.is_ancestor_of(hovered))):
 			ready = true
 			break
 	if not expect(ready,"pointer over "+control.text+" (hit "+str(hovered)+")"): return false

@@ -24,6 +24,11 @@ open **Water Lab…**, then **Solvers & scenes**. **Water brush ownership** offe
 ordinary default. Selecting Salva preserves existing native Water and its
 selected native solver. It changes where subsequent Water authoring is owned.
 
+The optional **Open Workbench - Salva Flow.cmd** selects that capability in the
+same Workbench application. The evaluator sets `RAYON_NUM_THREADS=1` only if no
+value was already supplied. This is its measured portable profile; project
+defaults and the separate native and dedicated Rapier pools are unchanged.
+
 The adjacent **Particle controls** button opens the **Salva Flow** tab. It
 contains environment selection, particle clearing, inspection rendering,
 initial jet velocity, particle capacity and actual-owner readback. Selecting
@@ -41,9 +46,14 @@ particle where there is enough room.
 
 Each Water gesture creates externally authored liquid. It never also creates
 native Water and never debits a native reservoir. Occupied or over-capacity
-placements are refused and reported. Partially admitted gestures report their
+placements are refused and reported, including positions already occupied by
+the separately owned transferred population. Partially admitted gestures report their
 actual admitted count. Initial X/Y velocity applies only to newly authored
 liquid; it does not add an ongoing drive force.
+
+**Pour at Workbench position** uses the ordinary placement X/Y fields in the
+Workbench toolbar. The X/Y fields beside it in the Salva tab are initial
+velocity, not the placement coordinates.
 
 Select **Hard wall**, **Stone**, **Wood**, **Sand** or another ordinary native
 material to use the existing native authoring path. Native terrain remains
@@ -51,6 +61,18 @@ editable while fluid is present. With Water selected, Eraser or right-drag
 removes particles. Select a terrain material before right-dragging to remove
 terrain, including a retaining dam wall. Native collider commitment governs
 when a changed boundary participates in the next mechanical step.
+
+Use **Hard wall / Reinforced Concrete · 58** for retaining reservoirs. Mobile
+native Sand and Stone can coexist with particle Water, but reciprocal
+particle/grain coupling is not
+implemented; their presence does not make them Salva collision boundaries.
+
+Use at least eight cells of retaining terrain and prefer nine or more for
+pools at the selected radius. The measured dam/wheel recipes use eight-to-ten
+cell boundaries; the open/closed UI reservoirs use nine-cell walls. One-cell
+walls, large or unbounded drops into open reservoirs, and high-speed
+moving-body impacts are not qualified.
+This is a measured recipe envelope, not a universal collision guarantee.
 
 Particle Fill, clipboard conversion and particle Undo are not implemented.
 Native clipboard commands containing Water are refused while Salva owns Water
@@ -71,8 +93,8 @@ paused. Native terrain is committed before external particle seeds are added.
 | Hybrid Waterworks · experimental | Release explicitly accounted native Water through the fixed particle outlet above the wheel; return downstream particles to native capacity through the controls described below. |
 
 These are actual authored native terrains, not hidden hard-coded fluid walls.
-Painting or erasing them changes the shared collision geometry. Reload the
-chosen environment for a matched initial state. **Restore start** reconstructs
+Painting or erasing their hard surfaces changes the shared collision geometry.
+Reload the chosen environment for a matched initial state. **Restore start** reconstructs
 the native authored start; particle state is not part of the accepted native
 save schema.
 
@@ -110,6 +132,14 @@ individual particles** switches to separated diagnostic squares. No scene node
 is created per particle. Presentation quantization does not change solver
 positions. The native 32,768-rectangle limit is unchanged.
 
+Use the existing **F3** details to compare FPS, native computation, mechanical
+work, terrain collider updates and the Salva population/time line. **Shift+F3**
+shows or hides those diagnostics. Particle elapsed time is retained when an
+ordinary body edit reconstructs the shared owner; the solver segment counter
+is explicitly scoped to the current mechanical owner. Observation and splat
+upload costs are the last completed measurements, not repeated work charged
+to every unchanged frame.
+
 ## Experimental fixed-region Hybrid Waterworks
 
 Loading this environment explicitly selects mass8 FreeMass Water and disables
@@ -123,6 +153,12 @@ transactions. Each accepted radius-four particle represents 13,056 native
 quantity units, derived from nominal volume `3.2 × radius²` and 255 units per
 full native cell. Source quantity is reserved and debited before particle
 admission; refused admission is refunded through the transaction authority.
+An inlet occupied by either particle population refuses the whole transferred
+batch. Let existing liquid leave the outlet, or clear external liquid and
+acknowledge its retirement with **Step**, before requesting another batch.
+The panel reports the last particle refusal separately from the native refund
+receipt. Inspect its phase and quantity ledger until the refund is complete;
+occupied native refund capacity can retain quantity in escrow.
 The outlet is an explicit spatial transfer with zero initial velocity. It does
 not preserve native momentum or imply an invisible physical pipe.
 
@@ -179,7 +215,7 @@ has distinct ownership, and conservative exchange has its own admission gates.
 controls, native-backed authoring, actual particle advancement, terrain edits,
 camera changes, body placement, save refusal, deferred clearing and native
 return. A graphical run additionally reads and saves the submitted framebuffer;
-a headless run is explicitly marked non-graphical and uses menu signals where
-the dummy display cannot open a tall popup. Neither establishes physical
+a headless run is explicitly marked non-graphical while exercising the same
+bounded native menus and routed controls. Neither establishes physical
 Windows/NVIDIA owner acceptance. Preserve failed receipts and bind successful
 receipts to the precise source/runtime identities being evaluated.

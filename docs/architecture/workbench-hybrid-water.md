@@ -5,6 +5,7 @@ document-kind: reference
 scope: Bounded live native/particle quantity custody and nominal volume calibration
 canonical-for: [workbench-hybrid-water-contract]
 last-reviewed: 2026-12-04
+related-documents: [workbench-salva.md, workbench-salva-mechanics.md, ../operations/workbench-salva-evaluation.md]
 ---
 
 # Experimental Workbench Water exchange

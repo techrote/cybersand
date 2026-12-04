@@ -5,6 +5,7 @@ document-kind: reference
 scope: Opt-in Workbench particle ownership, shared mechanics and integration boundaries
 canonical-for: [workbench-salva-integration]
 last-reviewed: 2026-12-04
+related-documents: [workbench-hybrid-water.md, workbench-salva-mechanics.md, ../operations/workbench-salva-evaluation.md]
 ---
 
 # Experimental Salva in ordinary Workbench

@@ -42,7 +42,7 @@ func fresh() -> void:
 	var empty: Array[RigidBody2D] = []
 	check(owner.initialize_cohort(viewport.world_2d.space, empty, PackedVector2Array(), PackedInt64Array()) == OK, "actual empty owned cohort")
 	fluid = Salva.new()
-	fluid.mechanical_segments = int(OS.get_environment("SALVA_TEST_SEGMENTS")) if OS.has_environment("SALVA_TEST_SEGMENTS") else 8
+	fluid.mechanical_segments = int(OS.get_environment("SALVA_TEST_SEGMENTS")) if OS.has_environment("SALVA_TEST_SEGMENTS") else fluid.mechanical_segments
 	check(fluid.bind(board, owner, generation, Vector2i(512,512), 4.0).accepted, "same-world particle admission")
 	check(fluid.set_enabled(true).accepted, "Salva enabled")
 	install_terrain()

@@ -154,6 +154,15 @@ func exercise() -> void:
 		"rejected particle admission returns exact native debit without producing particles")
 	mark("blocked_inlet_refunded")
 	if not await convert_particles(2): return
+	var transferred_points: PackedVector2Array = host.salva_hybrid_snapshot().positions
+	var peer_refusal: Dictionary = host.workbench_salva.admit(PackedVector2Array([transferred_points[0]]))
+	expect(not peer_refusal.get("accepted",true) and str(peer_refusal.get("reason","")) == "occupied_or_capacity",
+		"external authoring refuses a coincident transferred particle before mutation")
+	expect(int(host.workbench_salva.telemetry().count) == 1 and int(hybrid().particles.count) == 2 \
+		and int(hybrid().native.particle_quantity) == 26112 and int(hybrid().native.escrow_quantity) == 0,
+		"inverse peer-spacing refusal leaves both populations and transferred quantity unchanged")
+	mark("external_peer_overlap_refused")
+	events.back()["admission_receipt"] = peer_refusal
 	expect(int(hybrid().native.particle_quantity) == 26112 and int(hybrid().native.escrow_quantity) == 0 and hybrid().native.balanced,
 		"admission moves exact native escrow into exclusive particle ownership")
 	expect(int(host.workbench_salva.telemetry().external_created) == 1 and int(hybrid().particles.external_created) == 0,
@@ -178,6 +187,18 @@ func exercise() -> void:
 	expect(phase() == "escrow" and int(hybrid().particles.count) == 0 and int(hybrid().native.escrow_quantity) == 26112 \
 		and int(hybrid().native.native_credited) == 13056 and hybrid().native.balanced,
 		"completed deletion plus unavailable destination remains exact recoverable escrow")
+	if not expect(host.salva_hybrid_retry_deposit(Rect2i(320,32,1,1)).get("accepted",false),
+		"one-cell recovery admits only its exact native capacity"): return
+	if not await until(func() -> bool: return phase() in ["escrow","ready","held"], "partial native recovery completes"): return
+	expect(phase() == "escrow" and int(hybrid().particles.count) == 0 \
+		and str(hybrid().last_receipt.code) == "partial_credit_retained" \
+		and int(hybrid().last_receipt.moved_quantity) == 255 \
+		and int(hybrid().native.native_credited) == 13311 \
+		and int(hybrid().native.escrow_quantity) == 25857 and hybrid().native.balanced,
+		"partial native credit preserves exact non-particle-multiple residual without readmission")
+	mark("partial_native_deposit")
+	expect(not bench._save_block_reason().is_empty() and not host._workbench_salva_host.replacement_allowed(false).is_empty(),
+		"partial recovery still blocks save and replacement until residual is returned")
 	if not expect(host.salva_hybrid_retry_deposit(Rect2i(352,216,64,32)).get("accepted",false), "explicit recovery to valid native capacity accepted"): return
 	if not await until(func() -> bool: return phase() == "ready", "escrow recovery completes"): return
 	expect(int(hybrid().native.escrow_quantity) == 0 and int(hybrid().native.native_credited) == 39168,
@@ -200,6 +221,7 @@ func exercise_replacement(setup: Dictionary) -> void:
 	if not await until(func() -> bool: return installed() and host.workbench_salva.is_enabled(), "replacement restores selected Salva owner"): return
 	if not await bind_hybrid(): return
 	expect(int(hybrid().native.native_debited) == 0 and int(hybrid().particles.count) == 0, "new generation begins an empty exact journal")
+	if not await exercise_peer_refund(): return
 	var pressure: Dictionary = bench._liquids._preset(2)
 	if not expect(pressure.get("ok",false), "existing native pressure policy remains available"): return
 	var pressure_setup := Setup.fresh(pressure.request,Vector2i(512,512))
@@ -218,6 +240,37 @@ func exercise_replacement(setup: Dictionary) -> void:
 		expect(stopped.get("completed",false), "joined native owner preserves executed receipt or explicitly refuses unexecuted command")
 		events.append({"label":"stopped_command_receipt","receipt":stopped})
 
+func exercise_peer_refund() -> bool:
+	if not await until(func() -> bool:
+		return bool(host.workbench_salva.telemetry().mutation_ready) and bool(hybrid().particles.mutation_ready),
+		"successor populations reach their common mutation boundary"): return false
+	var inlet := PackedVector2Array([Vector2(400,100)])
+	var external: Dictionary = host.workbench_salva.admit(inlet)
+	if not expect(external.get("accepted",false) and int(external.get("admitted",0)) == 1,
+		"fresh external particle occupies the explicit transfer inlet"): return false
+	if not expect(host.salva_hybrid_convert(SOURCE,inlet).get("accepted",false),
+		"peer-occupied inlet reaches native debit then actual backend preflight"): return false
+	if not await until(func() -> bool: return phase() in ["ready","escrow","held"],
+		"cross-population refusal and native refund settle"): return false
+	var state := hybrid()
+	expect(phase() == "ready" and not state.last_particle_receipt.get("accepted",true) \
+		and str(state.last_particle_receipt.get("reason","")) == "occupied_or_capacity" \
+		and int(state.native.native_debited) == 13056 and int(state.native.native_credited) == 13056 \
+		and int(state.native.escrow_quantity) == 0 and int(state.native.particle_quantity) == 0 \
+		and state.native.balanced and int(state.particles.count) == 0 \
+		and int(host.workbench_salva.telemetry().count) == 1,
+		"definite peer-spacing refusal refunds exact native debit without duplicated liquid")
+	mark("transferred_peer_overlap_refunded")
+	if not await convert_particles(1): return false
+	if not await advance(2): return false
+	if not await return_all(): return false
+	expect(int(hybrid().native.native_debited) == 26112 and int(hybrid().native.native_credited) == 26112 \
+		and int(hybrid().particles.count) == 0 and int(hybrid().native.escrow_quantity) == 0 \
+		and int(host.workbench_salva.telemetry().count) == 1 and hybrid().native.balanced,
+		"separated transfer and conservative return remain available after peer refusal")
+	mark("separated_transfer_after_peer_refusal")
+	return true
+
 func run() -> void:
 	output = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
 	if output.is_empty(): output = ProjectSettings.globalize_path("user://workbench-hybrid-water")
@@ -231,6 +284,8 @@ func run() -> void:
 	var receipt := {"schema":"cybersand.workbench.hybrid-water-qualification.v1","checks":checks,
 		"failures":failures,"events":events,"source_commit":OS.get_environment("GITHUB_SHA"),
 		"godot":Engine.get_version_info().string,"display":DisplayServer.get_name(),
+		"rayon_num_threads_env":OS.get_environment("RAYON_NUM_THREADS"),
+		"native_worker_request":int(ProjectSettings.get_setting("cybersand/native_worker_threads",0)),
 		"scope":"Actual ordinary Workbench; copied application API actions; continuously advancing native World; same-space selected Salva. No physical-owner or momentum qualification.",
 		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/" + ("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"))}
 	var source_hashes := {}

@@ -1,3 +1,13 @@
+---
+title: Workbench Salva mechanical qualification register
+status: Current
+document-kind: reference
+scope: Experimental shared-space mechanics, measured native terrain response and retained physical limitations; Draft/HOLD
+canonical-for: [workbench-salva-mechanical-qualification]
+last-reviewed: 2026-12-04
+related-documents: [workbench-salva.md, workbench-hybrid-water.md, ../operations/workbench-salva-evaluation.md]
+---
+
 # Workbench Salva mechanical qualification register
 
 Status: **Draft/HOLD**. The numerical gates below execute ordinary Workbench or explicitly identified component fixtures. They do not establish Windows owner acceptance. The integrated application and its native/mechanical runtimes still require the candidate's independent hosted and archive qualification.
@@ -41,7 +51,7 @@ Full numeric receipts, adverse outcomes and raw-log digests are retained in [mec
 
 | Witness | Scope and outcome |
 | --- | --- |
-| `test_workbench_salva_session.gd` | Real native geometry plus shared-space component lifecycle: 2,984 checks passed with XSPH 0.1 and eight segments. Covers gravity, deferred deletion, exact counts, pending-mutation refusal, value handoff, rebind, complete retirement, native shelf removal and matched dry/wet rotor. |
+| `test_workbench_salva_session.gd` | Real native geometry plus shared-space component lifecycle: 2,984 checks passed with XSPH 0.1 under both the selected four-segment profile and the eight-segment control. Covers gravity, deferred deletion, exact counts, pending-mutation refusal, value handoff, rebind, complete retirement, native shelf removal and matched dry/wet rotor. Selected-four gravity displacement was 123.521 pixels per half second; all 64 particles crossed below the removed shelf; dry angular velocity stayed zero and wet peak was 4.78657 radians/second. |
 | `test_workbench_salva_force_segments.gd` | 113 checks passed. Same force, offset force and impulse effects at 1, 4 and 8 segments; explicit backend-call counts and unchanged duration. |
 | `probe_workbench_salva_thin_terrain.gd` | Exact 60-particle owner-action lattice in a native 9-pixel basin. With four segments and XSPH 0.1, all particles remained contained for 600 intervals / 10 simulated seconds. Final Y range 148.75–164.34; late RMS speed 0.521 pixels/second. |
 | Closed high-speed control | The same basin with an authored native roof retained all 60 particles for 180 intervals after admission at `(600,600)`, the maximum visible velocity components. Four segments, XSPH 0.1, observed peak speed approximately 1494 pixels/second. |
@@ -58,6 +68,8 @@ The initial inviscid, one-segment shelf specimen did not retain every particle. 
 Matched genuine XSPH 0.1 retained the unchanged open fixture for 600 intervals at both four and eight segments. The eight-segment late RMS speed was 1.133 pixels/second. The product-facing choice is one measured experimental Water profile, not a catalogue of differentiated physical liquids.
 
 An early mass comparison found that both mass-2 and mass-20 16×16 bodies floated under the selected coefficient and gravity. It **failed** its intended sinking gate and remains adverse calibration evidence. It cannot support a floating-versus-sinking or native physical-mass claim. Any later actual Workbench specimen needs its own completed receipt.
+
+The subsequent **actual Workbench** load probe retained the sinking-to-floor failure. Two ordinary 8×14 passive barrels used the existing mass multipliers 1 and 64, a native removable support and a 704-particle reservoir. Their existing `reference_barrel` gravity scale remained **0.094**; the probe did not replace that model's gravity or add buoyancy. The particle population uses its space gravity, so these bodies do not provide a matched-gravity density calibration. After removing 1,408 native support cells, the light barrel settled near Y=301.25 and the heavier barrel near Y=396.42 after 16 simulated seconds. The native floor began at Y=420; the heavy barrel's expected contact centre was about Y=413. It remained above the floor, so deep immersion was observed but the intended floor-contact gate failed. A matched confirmed-fluid-retirement control then let both bodies fall onto that same native floor (centres Y=416.001 and Y=413.000). All 704 particles remained owned until explicit retirement; after retirement the backend returned to one segment per ordinary interval. This establishes actual fluid support and load-dependent immersion, **not qualified sinking, calibrated density, or a completed vessel model**. `probe_workbench_salva_floating_loads.gd` retains the failed assertion and is deliberately not part of a required passing CI suite. Its ordinary Workbench receipts are preserved alongside the earlier component adverse evidence.
 
 One immediate post-Pause gate plan was invalidated because the native authoring frontier changed before planning completed; no cells were edited. The qualified sequence uses the existing pause-request/acknowledgement serial and a native copy receipt before gate erasure. Invalidated and interrupted exploratory runs remain unqualified. The first force apparatus omitted dynamic roster revision and was correctly refused; the corrected test supplies the field without relaxing production validation.
 

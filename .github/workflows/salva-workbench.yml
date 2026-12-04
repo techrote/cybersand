@@ -7,12 +7,17 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: salva-workbench-${{ github.run_id }}
   cancel-in-progress: false
 env:
   GIT_LFS_SKIP_SMUDGE: '1'
   RAYON_NUM_THREADS: '1'
+  # Later application-only qualification reuses these immutable native bytes.
+  # Verification below requires identical complete native and build-tool inputs.
+  NATIVE_CANDIDATE_REUSE_RUN_ID: '47255345808'
+  NATIVE_CANDIDATE_REUSE_ATTEMPT: '1'
   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
@@ -33,7 +38,24 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Download the explicit source-authenticated native checkpoint
+        if: env.NATIVE_CANDIDATE_REUSE_RUN_ID != '0'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: salva-workbench-native-${{ matrix.target }}-${{ env.NATIVE_CANDIDATE_REUSE_RUN_ID }}-${{ env.NATIVE_CANDIDATE_REUSE_ATTEMPT }}
+          run-id: ${{ env.NATIVE_CANDIDATE_REUSE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: build/salva-workbench-native
+      - name: Verify reused native source, toolchain and immutable bytes
+        if: env.NATIVE_CANDIDATE_REUSE_RUN_ID != '0'
+        env:
+          TARGET_PLATFORM: ${{ matrix.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/rapier_production/native_runtime.py --manifest build/salva-workbench-native/native-candidate.json --platform "$TARGET_PLATFORM" > build/salva-workbench-native/reuse-verification.json
       - name: Prepare pinned native dependencies
+        if: env.NATIVE_CANDIDATE_REUSE_RUN_ID == '0'
         shell: bash
         run: |
           set -euo pipefail
@@ -45,7 +67,7 @@ jobs:
           git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
       - name: Prepare pinned Windows cross compiler
-        if: matrix.target == 'windows'
+        if: matrix.target == 'windows' && env.NATIVE_CANDIDATE_REUSE_RUN_ID == '0'
         shell: bash
         run: |
           set -euo pipefail
@@ -57,6 +79,7 @@ jobs:
             ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
           fi
       - name: Build exact native candidate and retain compiler custody
+        if: env.NATIVE_CANDIDATE_REUSE_RUN_ID == '0'
         env:
           TARGET_PLATFORM: ${{ matrix.target }}
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
@@ -121,6 +144,10 @@ jobs:
         if: matrix.suite == 'native-normal'
         shell: bash
         run: make hybrid-water-test 2>&1 | tee build/salva-workbench-core/hybrid-water.log
+      - name: Evaluator identity and launcher refusal controls
+        if: matrix.suite == 'native-normal'
+        shell: bash
+        run: python3 -m unittest discover -s tools/salva_workbench -p 'test_*.py' 2>&1 | tee build/salva-workbench-core/evaluator-controls.log
       - name: Sanitize bounded native hybrid transactions
         if: matrix.suite == 'asan-ubsan'
         shell: bash
@@ -303,6 +330,8 @@ jobs:
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -324,6 +353,7 @@ jobs:
             build/salva-reviewed/workbench-headless/
             build/salva-reviewed/workbench-graphical/
             build/salva-reviewed/workbench-hybrid-graphical/
+            build/salva-reviewed/workbench-physics-graphical/
           retention-days: 90
           if-no-files-found: error
 

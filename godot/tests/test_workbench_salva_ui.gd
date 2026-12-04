@@ -7,22 +7,23 @@ var action_receipts: Array[Dictionary] = []
 var closed_reservoir := not OS.get_cmdline_user_args().has("--salva-open-basin")
 var runtime_native_path := ""
 var runtime_native_sha256 := ""
+var failure_reasons: Array[String] = []
+var failure_state: Dictionary = {}
 
 func expect(ok: bool, reason: String) -> bool:
 	assertions += 1
 	if not ok:
 		failures += 1
+		failure_reasons.append(reason)
 		push_error("WORKBENCH_SALVA_UI: "+reason)
 	return ok
 
 func pick(picker: OptionButton, index: int) -> bool:
-	if DisplayServer.get_name() != "headless": return await super.pick(picker,index)
-	# Dummy DisplayServer cannot keep the tall native material popup open.
-	# Exercise its same selection signal, and record this scope explicitly.
-	picker.select(index)
-	picker.item_selected.emit(index)
-	await process_frame
-	return expect(picker.selected == index,"headless menu-signal routing: "+picker.get_item_text(index))
+	action_receipts.append({"action":"menu_request","picker":str(picker.get_path()),
+		"index":index,"caption":picker.get_item_text(index)})
+	# The ordinary material menu is bounded by the same popup policy as the
+	# model picker. Both real and dummy displays now exercise the real menu.
+	return await super.pick(picker,index)
 
 func fluid() -> Dictionary:
 	return host.workbench_salva.snapshot() if host != null and host.workbench_salva != null else {}
@@ -138,6 +139,7 @@ func exercise() -> void:
 	if not expect(bench.salva.is_enabled(),"Salva selects in ordinary Water controls"): return
 	if not await until(func() -> bool: return host.rapier_bridge.pending_hard_surface_chunks()==0,"initial native collision boundary commits before authoring"): return
 	if not await close_lab(): return
+	if not await routed_diagnostics(): return
 	if not await pick(bench.paint_editor.tools,3): return
 	if not await gesture(Vector2(76,76),Vector2(148,116)): return
 	var authored := int(fluid().get("count",0))
@@ -280,10 +282,66 @@ func renderer_identity() -> Dictionary:
 		"vendor":RenderingServer.get_video_adapter_vendor(),
 		"api_version":RenderingServer.get_video_adapter_api_version()}
 
+func source_revision() -> String:
+	# The shipped launcher authenticates this value against its sealed manifest.
+	# A review runner's checkout SHA may identify a later, different revision.
+	var packaged := OS.get_environment("CYBERSAND_SOURCE_REVISION")
+	return packaged if not packaged.is_empty() else OS.get_environment("GITHUB_SHA")
+
+func routed_diagnostics() -> bool:
+	var expanded: bool = host.debug_stats_expanded
+	var visible_before: bool = host.debug_stats_visible
+	for toggle_visibility: bool in [false,true,true,false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_F3
+		key.physical_keycode = KEY_F3
+		key.shift_pressed = toggle_visibility
+		for down: bool in [true,false]:
+			key.pressed = down
+			root.push_input(key,true)
+		await process_frame
+		if toggle_visibility: visible_before = not visible_before
+		else: expanded = not expanded
+		if not expect(host.debug_stats_expanded==expanded and host.debug_stats_visible==visible_before,
+			"routed F3 / Shift+F3 controls existing Workbench diagnostics"): return false
+		if expanded and visible_before:
+			if not expect(host.status_label.is_visible_in_tree() and host.status_label.text.contains("SALVA "),
+				"actual Workbench F3 diagnostics include completed particle ownership"): return false
+	return true
+
+func retain_failure_state(label: String) -> void:
+	if failures == 0: return
+	failure_state = {"reasons":failure_reasons.duplicate(),"root_size":str(root.size),
+		"graphical":DisplayServer.get_name()!="headless","screenshot":""}
+	if is_instance_valid(host):
+		failure_state["main_error"] = host.microscenario_error
+		failure_state["canvas"] = str(host.world_view.get_global_rect())
+		failure_state["camera"] = str(host.camera_origin)
+	if is_instance_valid(bench):
+		var popup: PopupMenu = bench._material.get_popup()
+		failure_state["workbench_message"] = bench.message
+		failure_state["material_menu"] = {"visible":popup.visible,"size":str(popup.size),
+			"position":str(popup.position),"max_size":str(popup.max_size),"items":popup.get_item_count()}
+		failure_state["water_lab"] = {"visible":lab().visible,"size":str(lab().size),
+			"position":str(lab().position),"tab":bench.water_lab.tabs.current_tab,
+			"hovered":str(lab().gui_get_hovered_control())}
+	if DisplayServer.get_name()=="headless": return
+	for frame: int in 2: await process_frame
+	await RenderingServer.frame_post_draw
+	var pixels := root.get_texture().get_image()
+	if pixels == null or pixels.is_empty():
+		failure_state["capture_error"] = "submitted framebuffer unavailable"
+		return
+	var filename := "workbench-"+label+"-failure.png"
+	var error := pixels.save_png(output.path_join(filename))
+	if error == OK: failure_state.screenshot = filename
+	else: failure_state["capture_error"] = error
+
 func finish() -> void:
 	var native_hash_after := FileAccess.get_sha256(runtime_native_path)
 	expect(not runtime_native_sha256.is_empty() and native_hash_after==runtime_native_sha256,"native payload remains unchanged throughout actual UI execution")
-	var receipt := {"schema":"workbench-salva-ui-v1","source_commit":OS.get_environment("GITHUB_SHA"),
+	await retain_failure_state("salva-ui")
+	var receipt := {"schema":"workbench-salva-ui-v1","source_commit":source_revision(),
 		"reservoir_geometry":"closed native roof" if closed_reservoir else "open native basin",
 		"project_path":ProjectSettings.globalize_path("res://"),"executable_path":OS.get_executable_path(),
 		"kind":"ordinary Workbench, routed pointer/menu controls, actual native/Rapier/Salva",
@@ -291,7 +349,8 @@ func finish() -> void:
 		"godot":Engine.get_version_info().string,"display":DisplayServer.get_name(),
 		"renderer":renderer_identity(),
 		"native_sha256":runtime_native_sha256,"native_sha256_after":native_hash_after,
-		"assertions":assertions,"failures":failures,"captures":captures,"actions":action_receipts}
+		"assertions":assertions,"failures":failures,"captures":captures,"actions":action_receipts,
+		"failure_state":failure_state}
 	var file := FileAccess.open(output.path_join("workbench-salva-ui.json"),FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(receipt,"\t")+"\n")

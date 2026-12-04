@@ -2,15 +2,6 @@ extends "res://tests/test_workbench_salva_ui.gd"
 
 # The shipped fixed-region environment is reached through its ordinary menu.
 # Transactions are requested through routed buttons, never a private World.
-func click(control: Button) -> bool:
-	if control != null:
-		var parent := control.get_parent()
-		while parent != null and not parent is ScrollContainer: parent = parent.get_parent()
-		if parent is ScrollContainer:
-			parent.ensure_control_visible(control)
-			await process_frame
-	return await super.click(control)
-
 func hybrid() -> Dictionary:
 	return host.salva_hybrid_state()
 
@@ -117,14 +108,16 @@ func exercise() -> void:
 func finish() -> void:
 	var native_hash_after := FileAccess.get_sha256(runtime_native_path)
 	expect(not runtime_native_sha256.is_empty() and native_hash_after==runtime_native_sha256,"native payload remains unchanged throughout actual Hybrid UI execution")
-	var receipt := {"schema":"workbench-hybrid-ui-v1","source_commit":OS.get_environment("GITHUB_SHA"),
+	await retain_failure_state("hybrid-ui")
+	var receipt := {"schema":"workbench-hybrid-ui-v1","source_commit":source_revision(),
 		"project_path":ProjectSettings.globalize_path("res://"),"executable_path":OS.get_executable_path(),
 		"scope":"Ordinary Workbench environment menu and routed transfer/return controls; live native World; exact quantity lattice. No physical-owner or momentum acceptance.",
 		"graphical":DisplayServer.get_name()!="headless","physical_owner_acceptance":false,
 		"godot":Engine.get_version_info().string,"display":DisplayServer.get_name(),
 		"renderer":renderer_identity(),
 		"native_sha256":runtime_native_sha256,"native_sha256_after":native_hash_after,
-		"assertions":assertions,"failures":failures,"captures":captures,"actions":action_receipts}
+		"assertions":assertions,"failures":failures,"captures":captures,"actions":action_receipts,
+		"failure_state":failure_state}
 	var file := FileAccess.open(output.path_join("workbench-hybrid-ui.json"),FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(receipt,"\t")+"\n")

@@ -1,0 +1,590 @@
+{
+  "cases": [
+    {
+      "case": "coincident-two-populations",
+      "derived_containment_observations": [
+        {
+          "bounds": [
+            -3506.042,
+            430.8367,
+            7924.459,
+            42148.95
+          ],
+          "contained": false,
+          "count": 64,
+          "outside_basin_final": 23,
+          "population": "first_points"
+        },
+        {
+          "bounds": [
+            -3506.042,
+            430.8367,
+            7924.459,
+            42148.95
+          ],
+          "contained": false,
+          "count": 64,
+          "outside_basin_final": 23,
+          "population": "second_points"
+        }
+      ],
+      "log_file": "peer-admission/salva-overlap-populations.log",
+      "log_sha256": "a9984efe0aa80637f63bfb73623f9a86f506e08f280ad5461cd208859190cfc4",
+      "natural_exit_code": 0,
+      "original_script": "peer-admission/salva-overlap-populations.gd",
+      "original_script_sha256": "e6a2a71a04066b4334428f44130803e937804c47aa6bed4139b71d710032008a",
+      "status": "adverse: derived containment fails although original API/count/finite assertions pass",
+      "terminal": {
+        "checks": 80412,
+        "failures": [],
+        "first": {
+          "accepted": true,
+          "admitted": 64,
+          "authority": "external",
+          "generation": 2,
+          "owner_generation": 1,
+          "population_revision": 1,
+          "reason": "admitted",
+          "refused_points": 0,
+          "requested": 64,
+          "transfer_token": ""
+        },
+        "first_final": {
+          "accepted": true,
+          "admission_usec": 740,
+          "advanced_seconds": 10.0000000000001,
+          "authority": "external",
+          "boundary_force_coefficient": 1e-05,
+          "count": 64,
+          "created": 64,
+          "density": 1000.0,
+          "enabled": true,
+          "external_created": 64,
+          "external_removed": 0,
+          "fault": "",
+          "fluid_allocated": true,
+          "generation": 2,
+          "handoff_particles": 0,
+          "last_retirement": {},
+          "mechanical_step": 600,
+          "mutation_ready": true,
+          "native_world_extent": "(512, 512)",
+          "observation_usec": 14,
+          "owner_generation": 1,
+          "particle_limit": 2048,
+          "particle_segment_requirement": 4,
+          "particle_volume": 51.2,
+          "pending_retire": 0,
+          "pending_terrain_chunks": 0,
+          "population_revision": 601,
+          "radius": 4.0,
+          "reason": "observation",
+          "refused": 0,
+          "removed": 0,
+          "same_workbench_space": true,
+          "solver_segment_count": 2400,
+          "solver_segments": 4,
+          "steps": 600,
+          "terrain_revision": 1,
+          "xsph_viscosity": 0.1
+        },
+        "first_points": "[(-2161.338, 37184.98), (-3506.042, 31865.72), (-1441.682, 30050.27), (-1377.75, 28750.34), (1633.743, 28750.35), (1697.67, 30050.27), (3762.048, 31865.72), (7924.459, 41332.32), (-2230.909, 39535.01), (-3211.896, 38964.95), (-2344.114, 37934.66), (-1247.339, 35465.52), (1503.355, 35465.5), (3542.548, 38334.53), (7580.71, 41676.19), (6520.88, 41132.97), (244.2664, 431.1067), (85.78296, 432.0277), (-1692.408, 39267.32), (-2695.758, 38485.07), (4097.201, 38648.47), (7112.406, 42144.09), (427.09, 431.4537), (405.8823, 432.0156), (352.381, 431.4418), (394.5033, 432.65), (286.6654, 431.9418), (171.3775, 431.3044), (7107.551, 42148.95), (-2497.493, 39419.28), (297.6779, 431.9968), (-1036.023, 33226.04), (264.5455, 432.8459), (74.64827, 432.4444), (234.1045, 431.1797), (308.8537, 432.4043), (181.7381, 432.0119), (383.6739, 431.2781), (458.3806, 432.618), (373.2994, 432.0475), (161.1961, 431.3279), (223.9085, 431.3099), (213.4977, 431.6501), (253.8904, 430.8924), (416.7454, 431.5953), (330.8632, 432.5322), (63.70065, 431.5969), (96.91914, 431.8973), (341.8488, 431.756), (129.3411, 431.5137), (107.7305, 431.7283), (275.6194, 432.0025), (362.7152, 431.4898), (447.7468, 431.0909), (437.5855, 431.942), (202.648, 432.2911), (118.3484, 432.2845), (139.8787, 431.9681), (41.81061, 430.8367), (150.7309, 431.6622), (192.1068, 431.1409), (319.6601, 431.5957), (469.7264, 431.3673), (52.82755, 432.3098)]",
+        "mean_corresponding_separation": 0.0,
+        "second": {
+          "accepted": true,
+          "admitted": 64,
+          "authority": "native_transfer",
+          "generation": 2,
+          "owner_generation": 1,
+          "population_revision": 1,
+          "reason": "admitted",
+          "refused_points": 0,
+          "requested": 64,
+          "transfer_token": "overlap-control"
+        },
+        "second_final": {
+          "accepted": true,
+          "admission_usec": 1197,
+          "advanced_seconds": 10.0000000000001,
+          "authority": "native_transfer",
+          "boundary_force_coefficient": 1e-05,
+          "count": 64,
+          "created": 64,
+          "density": 1000.0,
+          "enabled": true,
+          "external_created": 0,
+          "external_removed": 0,
+          "fault": "",
+          "fluid_allocated": true,
+          "generation": 2,
+          "handoff_particles": 0,
+          "last_retirement": {},
+          "mechanical_step": 600,
+          "mutation_ready": true,
+          "native_world_extent": "(512, 512)",
+          "observation_usec": 8,
+          "owner_generation": 1,
+          "particle_limit": 2048,
+          "particle_segment_requirement": 4,
+          "particle_volume": 51.2,
+          "pending_retire": 0,
+          "pending_terrain_chunks": 0,
+          "population_revision": 601,
+          "radius": 4.0,
+          "reason": "observation",
+          "refused": 0,
+          "removed": 0,
+          "same_workbench_space": true,
+          "solver_segment_count": 2400,
+          "solver_segments": 4,
+          "steps": 600,
+          "terrain_revision": 1,
+          "xsph_viscosity": 0.1
+        },
+        "second_points": "[(-2161.338, 37184.98), (-3506.042, 31865.72), (-1441.682, 30050.27), (-1377.75, 28750.34), (1633.743, 28750.35), (1697.67, 30050.27), (3762.048, 31865.72), (7924.459, 41332.32), (-2230.909, 39535.01), (-3211.896, 38964.95), (-2344.114, 37934.66), (-1247.339, 35465.52), (1503.355, 35465.5), (3542.548, 38334.53), (7580.71, 41676.19), (6520.88, 41132.97), (244.2664, 431.1067), (85.78296, 432.0277), (-1692.408, 39267.32), (-2695.758, 38485.07), (4097.201, 38648.47), (7112.406, 42144.09), (427.09, 431.4537), (405.8823, 432.0156), (352.381, 431.4418), (394.5033, 432.65), (286.6654, 431.9418), (171.3775, 431.3044), (7107.551, 42148.95), (-2497.493, 39419.28), (297.6779, 431.9968), (-1036.023, 33226.04), (264.5455, 432.8459), (74.64827, 432.4444), (234.1045, 431.1797), (308.8537, 432.4043), (181.7381, 432.0119), (383.6739, 431.2781), (458.3806, 432.618), (373.2994, 432.0475), (161.1961, 431.3279), (223.9085, 431.3099), (213.4977, 431.6501), (253.8904, 430.8924), (416.7454, 431.5953), (330.8632, 432.5322), (63.70065, 431.5969), (96.91914, 431.8973), (341.8488, 431.756), (129.3411, 431.5137), (107.7305, 431.7283), (275.6194, 432.0025), (362.7152, 431.4898), (447.7468, 431.0909), (437.5855, 431.942), (202.648, 432.2911), (118.3484, 432.2845), (139.8787, 431.9681), (41.81061, 430.8367), (150.7309, 431.6622), (192.1068, 431.1409), (319.6601, 431.5957), (469.7264, 431.3673), (52.82755, 432.3098)]"
+      }
+    },
+    {
+      "case": "matched-single-64",
+      "derived_containment_observations": [
+        {
+          "bounds": [
+            40.80962,
+            426.9029,
+            469.8944,
+            437.3075
+          ],
+          "contained": true,
+          "count": 64,
+          "outside_basin_final": 0,
+          "population": "first_points"
+        },
+        {
+          "bounds": [],
+          "contained": true,
+          "count": 0,
+          "outside_basin_final": 0,
+          "population": "second_points"
+        }
+      ],
+      "log_file": "peer-admission/salva-overlap-single-control.log",
+      "log_sha256": "323b77c1edb68575096985fa49af34da91cc0374c092cc60487f4307289cf2fa",
+      "natural_exit_code": 0,
+      "original_script": "peer-admission/salva-overlap-single-control.gd",
+      "original_script_sha256": "3c923c34468281297e94e8f5cc2f78df423d58928a03381ff83a772e53cd1f95",
+      "status": "single64 matched control retained",
+      "terminal": {
+        "checks": 42012,
+        "failures": [],
+        "first": {
+          "accepted": true,
+          "admitted": 64,
+          "authority": "external",
+          "generation": 2,
+          "owner_generation": 1,
+          "population_revision": 1,
+          "reason": "admitted",
+          "refused_points": 0,
+          "requested": 64,
+          "transfer_token": ""
+        },
+        "first_final": {
+          "accepted": true,
+          "admission_usec": 2603,
+          "advanced_seconds": 10.0000000000001,
+          "authority": "external",
+          "boundary_force_coefficient": 1e-05,
+          "count": 64,
+          "created": 64,
+          "density": 1000.0,
+          "enabled": true,
+          "external_created": 64,
+          "external_removed": 0,
+          "fault": "",
+          "fluid_allocated": true,
+          "generation": 2,
+          "handoff_particles": 0,
+          "last_retirement": {},
+          "mechanical_step": 600,
+          "mutation_ready": true,
+          "native_world_extent": "(512, 512)",
+          "observation_usec": 12,
+          "owner_generation": 1,
+          "particle_limit": 2048,
+          "particle_segment_requirement": 4,
+          "particle_volume": 51.2,
+          "pending_retire": 0,
+          "pending_terrain_chunks": 0,
+          "population_revision": 601,
+          "radius": 4.0,
+          "reason": "observation",
+          "refused": 0,
+          "removed": 0,
+          "same_workbench_space": true,
+          "solver_segment_count": 2400,
+          "solver_segments": 4,
+          "steps": 600,
+          "terrain_revision": 1,
+          "xsph_viscosity": 0.1
+        },
+        "first_points": "[(224.1246, 434.1955), (150.5557, 434.3513), (105.4526, 434.2487), (163.8758, 429.2249), (252.935, 429.051), (131.62, 434.1114), (311.5345, 436.6081), (418.379, 435.4717), (40.80962, 434.2683), (138.8958, 436.1277), (186.2781, 435.7684), (239.8137, 432.9565), (112.7378, 427.7009), (392.7448, 436.366), (319.8043, 433.7668), (438.0813, 437.3075), (120.5489, 436.0767), (99.93578, 428.8618), (209.5648, 434.9205), (285.5339, 426.9029), (67.64764, 433.5339), (216.8013, 434.3025), (355.6418, 433.9461), (469.8944, 435.7632), (282.2231, 433.8088), (158.6597, 434.5848), (178.919, 433.1371), (194.4518, 431.3034), (269.645, 427.6002), (348.8062, 433.9221), (362.5013, 433.8312), (400.9183, 435.2272), (459.259, 436.8146), (81.63232, 428.8587), (94.98672, 434.4171), (325.8743, 434.6732), (177.0392, 428.4451), (274.9222, 434.5606), (449.1002, 435.4452), (369.0989, 434.5336), (247.1152, 437.218), (47.92532, 431.9674), (169.7739, 434.7755), (201.3974, 436.8982), (230.8567, 433.7641), (304.0351, 434.2518), (333.4873, 435.5261), (291.1202, 434.2067), (54.78155, 436.5004), (87.06968, 434.8037), (75.19743, 436.2827), (145.459, 429.9243), (265.5927, 435.0116), (341.9023, 434.6181), (428.0107, 435.7765), (409.2989, 435.1741), (237.1363, 429.2026), (113.4502, 432.6322), (62.78315, 433.2343), (126.6492, 429.1788), (258.2126, 433.8881), (376.588, 436.162), (384.9168, 434.4378), (297.9972, 433.6791)]",
+        "mean_corresponding_separation": 0.0,
+        "second": {
+          "accepted": true,
+          "admitted": 0,
+          "reason": "no-second-population control"
+        },
+        "second_final": {
+          "accepted": true,
+          "admission_usec": 0,
+          "advanced_seconds": 10.0000000000001,
+          "authority": "native_transfer",
+          "boundary_force_coefficient": 1e-05,
+          "count": 0,
+          "created": 0,
+          "density": 1000.0,
+          "enabled": true,
+          "external_created": 0,
+          "external_removed": 0,
+          "fault": "",
+          "fluid_allocated": false,
+          "generation": 2,
+          "handoff_particles": 0,
+          "last_retirement": {},
+          "mechanical_step": 600,
+          "mutation_ready": true,
+          "native_world_extent": "(512, 512)",
+          "observation_usec": 1,
+          "owner_generation": 1,
+          "particle_limit": 2048,
+          "particle_segment_requirement": 4,
+          "particle_volume": 51.2,
+          "pending_retire": 0,
+          "pending_terrain_chunks": 0,
+          "population_revision": 600,
+          "radius": 4.0,
+          "reason": "observation",
+          "refused": 0,
+          "removed": 0,
+          "same_workbench_space": true,
+          "solver_segment_count": 2400,
+          "solver_segments": 4,
+          "steps": 600,
+          "terrain_revision": 1,
+          "xsph_viscosity": 0.1
+        },
+        "second_points": "[]"
+      }
+    },
+    {
+      "case": "separated-two-populations-deep-fall",
+      "log_file": "peer-admission/salva-peer-controls.log",
+      "log_sha256": "912dd832ae8488a81fe7339b85700d8ddeb5df94be69305c4a768a7d825aa0b8",
+      "natural_exit_code": 1,
+      "original_script": "peer-admission/salva-peers-deep-fall-original.gd",
+      "original_script_sha256": "5da954ec3afd2dc19ecf62ecc44f3957cb9652105f7ecdbfa7a535715089d74a",
+      "status": "adverse: original containment predicate fails",
+      "terminal": {
+        "checks": 4237,
+        "failures": [
+          "initially separated populations remain retained through600 full intervals"
+        ],
+        "ok": false,
+        "records": [
+          {
+            "all_contained": false,
+            "bounds": "[P: (-4366.676, -825.1204), S: (10300.89, 31878.5)]",
+            "case": "same_space_population_admission",
+            "duplicate_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 0,
+              "reason": "occupied_or_capacity"
+            },
+            "final_peer": {
+              "accepted": true,
+              "admission_usec": 465,
+              "advanced_seconds": 10.0166666666667,
+              "authority": "native_transfer",
+              "boundary_force_coefficient": 1e-05,
+              "count": 64,
+              "created": 64,
+              "density": 1000.0,
+              "enabled": true,
+              "external_created": 0,
+              "external_removed": 0,
+              "fault": "",
+              "fluid_allocated": true,
+              "generation": 2,
+              "handoff_particles": 0,
+              "last_retirement": {},
+              "mechanical_step": 601,
+              "mutation_ready": true,
+              "native_world_extent": "(512, 512)",
+              "observation_usec": 14,
+              "owner_generation": 1,
+              "particle_limit": 2048,
+              "particle_segment_requirement": 4,
+              "particle_volume": 51.2,
+              "pending_retire": 0,
+              "pending_terrain_chunks": 0,
+              "population_revision": 602,
+              "radius": 4.0,
+              "reason": "observation",
+              "refused": 3,
+              "removed": 0,
+              "same_workbench_space": true,
+              "solver_segment_count": 2404,
+              "solver_segments": 4,
+              "steps": 601,
+              "terrain_revision": 1,
+              "xsph_viscosity": 0.1
+            },
+            "first_escape": {
+              "bounds": "[P: (37.07526, 4.067287), S: (437.7473, 432.6437)]",
+              "interval": 66
+            },
+            "held_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 601,
+              "reason": "occupied_or_capacity"
+            },
+            "inverse_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 1,
+              "reason": "occupied_or_capacity"
+            },
+            "mixed_neighborhood_observed": true,
+            "pending_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 601,
+              "reason": "occupied_or_capacity"
+            },
+            "retained_intervals": 600,
+            "separated_population_counts": [
+              64,
+              64
+            ]
+          }
+        ],
+        "scope": "same-space component control; actual host refund qualification is separate"
+      }
+    },
+    {
+      "case": "matched-single-128-deep-fall",
+      "log_file": "peer-admission/salva-peers-matched-single.log",
+      "log_sha256": "61ef207e6b6cb447749c5703fab9ec953d84f3f7f19b694bbb7a9d0db13bf6a7",
+      "natural_exit_code": 1,
+      "original_script": "peer-admission/salva-peers-matched-single.gd",
+      "original_script_sha256": "84eb8879e262df5f2c04675f7958acc8c24b680ab574fe7ec6242441726a84d4",
+      "status": "adverse: exact128 single-population comparator also fails",
+      "terminal": {
+        "bounds": "[P: (-4357.322, -782.3638), S: (7563.633, 31264.36)]",
+        "failures": [
+          "all128 retained throughout600 full intervals"
+        ],
+        "final": {
+          "accepted": true,
+          "admission_usec": 1071,
+          "advanced_seconds": 10.0000000000001,
+          "authority": "external",
+          "boundary_force_coefficient": 1e-05,
+          "count": 128,
+          "created": 128,
+          "density": 1000.0,
+          "enabled": true,
+          "external_created": 128,
+          "external_removed": 0,
+          "fault": "",
+          "fluid_allocated": true,
+          "generation": 2,
+          "handoff_particles": 0,
+          "last_retirement": {},
+          "mechanical_step": 600,
+          "mutation_ready": true,
+          "native_world_extent": "(512, 512)",
+          "observation_usec": 18,
+          "owner_generation": 1,
+          "particle_limit": 2048,
+          "particle_segment_requirement": 4,
+          "particle_volume": 51.2,
+          "pending_retire": 0,
+          "pending_terrain_chunks": 0,
+          "population_revision": 601,
+          "radius": 4.0,
+          "reason": "observation",
+          "refused": 0,
+          "removed": 0,
+          "same_workbench_space": true,
+          "solver_segment_count": 2400,
+          "solver_segments": 4,
+          "steps": 600,
+          "terrain_revision": 1,
+          "xsph_viscosity": 0.1
+        },
+        "first_escape": {
+          "interval": 66,
+          "point": "(54.33466, 12.30787)"
+        }
+      }
+    },
+    {
+      "case": "bounded-two-populations",
+      "log_file": "peer-admission/salva-peer-controls-low-fall-qualified.log",
+      "log_sha256": "3d5e7b4d40970b70c17558ac7b9af8f4c28c8c2507bb86c8efdcc4f252746cb7",
+      "natural_exit_code": 0,
+      "script": "godot/tests/test_workbench_salva_peers.gd",
+      "script_sha256": "a34bc6b56801fe13be349d3b13539661a8ba6862f7f8ffa9c7e7f47e6b80a0ed",
+      "status": "PASS: separately specified bounded control; does not replace adverse deep-fall gates",
+      "terminal": {
+        "checks": 4242,
+        "failures": [],
+        "ok": true,
+        "records": [
+          {
+            "all_contained": true,
+            "bounds": "[P: (35.696, 276.5094), S: (439.8795, 163.3343)]",
+            "case": "same_space_population_admission",
+            "completed_intervals": 600,
+            "deep_fall_adverse_control": false,
+            "duplicate_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 0,
+              "reason": "occupied_or_capacity"
+            },
+            "final_peer": {
+              "accepted": true,
+              "admission_usec": 415,
+              "advanced_seconds": 10.0166666666667,
+              "authority": "native_transfer",
+              "boundary_force_coefficient": 1e-05,
+              "count": 64,
+              "created": 64,
+              "density": 1000.0,
+              "enabled": true,
+              "external_created": 0,
+              "external_removed": 0,
+              "fault": "",
+              "fluid_allocated": true,
+              "generation": 2,
+              "handoff_particles": 0,
+              "last_retirement": {},
+              "mechanical_step": 601,
+              "mutation_ready": true,
+              "native_world_extent": "(512, 512)",
+              "observation_usec": 11,
+              "owner_generation": 1,
+              "particle_limit": 2048,
+              "particle_segment_requirement": 4,
+              "particle_volume": 51.2,
+              "pending_retire": 0,
+              "pending_terrain_chunks": 0,
+              "population_revision": 602,
+              "radius": 4.0,
+              "reason": "observation",
+              "refused": 3,
+              "removed": 0,
+              "same_workbench_space": true,
+              "solver_segment_count": 2404,
+              "solver_segments": 4,
+              "steps": 601,
+              "terrain_revision": 1,
+              "xsph_viscosity": 0.1
+            },
+            "first_contact_distance": 5.46260786056519,
+            "first_contact_interval": 22,
+            "first_escape": {},
+            "floor_y": 440,
+            "foreign_generation_refusal": {
+              "accepted": false,
+              "generation": 3,
+              "owner_generation": 1,
+              "population_revision": 0,
+              "reason": "peer_particle_boundary_unavailable"
+            },
+            "held_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 601,
+              "reason": "occupied_or_capacity"
+            },
+            "initial_y": 340.0,
+            "inverse_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 1,
+              "reason": "occupied_or_capacity"
+            },
+            "mixed_neighborhood_observed": true,
+            "pending_refusal": {
+              "accepted": false,
+              "generation": 2,
+              "owner_generation": 1,
+              "population_revision": 601,
+              "reason": "occupied_or_capacity"
+            },
+            "separated_population_counts": [
+              64,
+              64
+            ]
+          }
+        ],
+        "scope": "same-space component control; actual host refund qualification is separate"
+      }
+    }
+  ],
+  "completed_cache_fence_and_fixture_commit": "d2844fbb1",
+  "correction_commit": "ebe5568b6",
+  "disposition": "Admission correction and bounded two-population contact qualified locally; high-energy open basin remains unqualified",
+  "interpretation": [
+    "Before correction, each service excluded only its own cached particles during admission. Identical points could enter a second authority; all quantities remained counted but the confined-volume initial state was unsupported.",
+    "Per-World2D WeakRefs now identify current same-space peers. Admission buckets include completed peer positions and rebound handoff positions, including particles awaiting acknowledged retirement. No new backend readback or per-step copy was added.",
+    "Faulted, prepared, stale-live-observation and foreign-generation peers refuse admission. Shutdown and handoff remove the old registry entry. External painting and native transfer still own separate quantity; transfer admission remains all-or-none.",
+    "The separated64+64 deep-fall specimen and its exact128 single-population comparator both first escape at interval66. This does not establish a uniquely cross-population cause. Both failed original containment predicates are retained; no solver setting or threshold was weakened.",
+    "The bounded lower-fall control begins at y340..396 rather than y80..136, with the same floor440. Both64-particle populations naturally approach within8px at interval22 and remain finite, counted and contained throughout600 full intervals. It establishes only that explicitly bounded regime.",
+    "High-energy open reservoirs, large unbounded falls and the physical fidelity of the retained ejection tails remain unqualified. Quantity preservation alone does not qualify hydrodynamic accuracy."
+  ],
+  "owner_physical_acceptance": false,
+  "profile": {
+    "basin_floor_y": 440,
+    "basin_wall_thickness": 12,
+    "density": 1000,
+    "global_rayon_threads": "1",
+    "interval_seconds": 0.016666666666666666,
+    "native_world": [
+      512,
+      512
+    ],
+    "radius": 4,
+    "shared_segments": 4,
+    "xsph_viscosity": 0.1
+  },
+  "runtime_custody_note": "These are local diagnostic controls. The selected engine/backend and native v3 were known in this worktree, but individual prelaunch hash frontiers were not retained for these invocations. The hashes below are post-control observations, not final archive custody.",
+  "runtime_observed_after_controls": {
+    "engine": {
+      "bytes": 144186224,
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "native": {
+      "bytes": 6223792,
+      "sha256": "12d442b9c2e673f20e741943024686f55616edfacd4872954361b74fa5d99755"
+    },
+    "rapier": {
+      "bytes": 117219088,
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    }
+  },
+  "schema": 1,
+  "scope": "Local actual-engine component controls using the selected shared-space fluid owner and real native hard-surface boundaries. Actual Workbench native debit/refund and Windows/graphical acceptance have separate receipts."
+}

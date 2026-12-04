@@ -1,0 +1,548 @@
+{
+  "schema": "cybersand.salva-workbench.mechanical-foundations.v1",
+  "checked_utc": "2026-12-04 02:58:26 UTC",
+  "integration_foundation": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+  "package_review_checkpoint": "fd3633736",
+  "scope": "Read-only GitHub PR/run authentication and selected-source inspection. Run conclusions do not imply new application or physical owner qualification.",
+  "pull_requests": [
+    {
+      "number": 825,
+      "url": "https://github.com/techrote/cybersand/pull/825",
+      "title": "RAPIER-RENAISSANCE-SYNTHESIS-001: owned physics architecture and qualification",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "branch": "integration/rapier-renaissance-synthesis-001",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "base_ref": "main",
+      "updated_at": "2026-12-01T22:14:06Z",
+      "head_is_ancestor_of_886": false
+    },
+    {
+      "number": 826,
+      "url": "https://github.com/techrote/cybersand/pull/826",
+      "title": "PHYSICS-COUPLING-LAB-001 \u2014 bounded matter/body experiments and accounting",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "branch": "research/physics-coupling-lab-001",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "base_ref": "main",
+      "updated_at": "2026-12-01T02:17:02Z",
+      "head_is_ancestor_of_886": false
+    },
+    {
+      "number": 856,
+      "url": "https://github.com/techrote/cybersand/pull/856",
+      "title": "RAPIER-BACKEND-REPAIR-001: selected 0.35.2 ownership, query, CCD and capture corrections [Draft/HOLD]",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "branch": "fix/rapier-backend-repair-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "base_ref": "main",
+      "updated_at": "2026-12-02T02:08:37Z",
+      "head_is_ancestor_of_886": false
+    },
+    {
+      "number": 857,
+      "url": "https://github.com/techrote/cybersand/pull/857",
+      "title": "RAPIER-STATE-CONTINUITY-001 \u2014 isolated semantic reconstruction and continuation lab [Draft/HOLD]",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "branch": "research/rapier-state-continuity-001",
+      "base": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "base_ref": "integration/rapier-renaissance-synthesis-001",
+      "updated_at": "2026-12-02T02:05:21Z",
+      "head_is_ancestor_of_886": false
+    },
+    {
+      "number": 858,
+      "url": "https://github.com/techrote/cybersand/pull/858",
+      "title": "[Draft/HOLD] RAPIER-JOINT-MACHINERY-001 \u2014 actuators, transmission, impact, native work and scaling laboratory",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "branch": "research/rapier-joint-machinery-001",
+      "base": "d21ebc4fcaa43fc83298b4ef7549246d12fe913c",
+      "base_ref": "research/pixeltanks-machinery-lab-001",
+      "updated_at": "2026-12-02T01:30:14Z",
+      "head_is_ancestor_of_886": false
+    },
+    {
+      "number": 863,
+      "url": "https://github.com/techrote/cybersand/pull/863",
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 \u2014 selected backend and production-owned mechanics",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "44a31859e10d270505d17a78d099d6088328581c",
+      "branch": "integration/rapier-production-convergence-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "base_ref": "main",
+      "updated_at": "2026-12-03T08:47:41Z",
+      "head_is_ancestor_of_886": true
+    },
+    {
+      "number": 886,
+      "url": "https://github.com/techrote/cybersand/pull/886",
+      "title": "[DRAFT/HOLD] Mechanical consumer convergence: authoritative native intervals and shared consumers",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "branch": "integration/rapier-mechanical-consumer-convergence-005",
+      "base": "44a31859e10d270505d17a78d099d6088328581c",
+      "base_ref": "integration/rapier-production-convergence-002",
+      "updated_at": "2026-12-04T00:40:09Z",
+      "head_is_ancestor_of_886": true
+    }
+  ],
+  "runs": [
+    {
+      "pr": 825,
+      "id": 46555907879,
+      "name": "Documentation and provenance",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46555907879",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:57:46Z"
+    },
+    {
+      "pr": 825,
+      "id": 46555907787,
+      "name": "Native source-scope advisory (report only)",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46555907787",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:47:23Z"
+    },
+    {
+      "pr": 825,
+      "id": 46555907892,
+      "name": "Native C++ validation",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46555907892",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:45:51Z"
+    },
+    {
+      "pr": 825,
+      "id": 46555907819,
+      "name": "GDExtension build and current Godot regression",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46555907819",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:45:51Z"
+    },
+    {
+      "pr": 825,
+      "id": 46555907906,
+      "name": "Architectural Generator A+B source qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46555907906",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:46:48Z"
+    },
+    {
+      "pr": 825,
+      "id": 46555902066,
+      "name": "Rapier synthesis source-bound qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46555902066",
+      "event": "push",
+      "updated_at": "2026-12-01T02:03:07Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557492083,
+      "name": "GDExtension build and current Godot regression",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557492083",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:58:23Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557491656,
+      "name": "Palette shader actual backend qualification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557491656",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:58:23Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557491906,
+      "name": "Native C++ validation",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557491906",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:58:31Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557491894,
+      "name": "Wave Flow native qualification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557491894",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:58:32Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557491595,
+      "name": "Native source-scope advisory (report only)",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557491595",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:59:23Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557491740,
+      "name": "Architectural Generator A+B source qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557491740",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T01:59:48Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557491739,
+      "name": "Documentation and provenance",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557491739",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T02:07:51Z"
+    },
+    {
+      "pr": 826,
+      "id": 46557491565,
+      "name": "Physics coupling laboratory",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46557491565",
+      "event": "pull_request",
+      "updated_at": "2026-12-01T02:12:24Z"
+    },
+    {
+      "pr": 856,
+      "id": 46792623700,
+      "name": "Documentation and provenance",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792623700",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:17:52Z"
+    },
+    {
+      "pr": 856,
+      "id": 46792623754,
+      "name": "Selected Rapier backend repair qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792623754",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:14:17Z"
+    },
+    {
+      "pr": 856,
+      "id": 46792623724,
+      "name": "GDExtension build and current Godot regression",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792623724",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:07:19Z"
+    },
+    {
+      "pr": 856,
+      "id": 46792623719,
+      "name": "Native C++ validation",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792623719",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:07:19Z"
+    },
+    {
+      "pr": 856,
+      "id": 46792623666,
+      "name": "Native source-scope advisory (report only)",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792623666",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:08:06Z"
+    },
+    {
+      "pr": 856,
+      "id": 46792623677,
+      "name": "Selected Rapier external resource qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792623677",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:12:39Z"
+    },
+    {
+      "pr": 857,
+      "id": 46792318378,
+      "name": "Documentation and provenance",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792318378",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:14:10Z"
+    },
+    {
+      "pr": 857,
+      "id": 46792318716,
+      "name": "GDExtension build and current Godot regression",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792318716",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:05:03Z"
+    },
+    {
+      "pr": 857,
+      "id": 46792318435,
+      "name": "Native C++ validation",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792318435",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:05:03Z"
+    },
+    {
+      "pr": 857,
+      "id": 46792318275,
+      "name": "Native source-scope advisory (report only)",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792318275",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:05:38Z"
+    },
+    {
+      "pr": 857,
+      "id": 46792318497,
+      "name": "Architectural Generator A+B source qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792318497",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T02:05:38Z"
+    },
+    {
+      "pr": 857,
+      "id": 46792310936,
+      "name": "Rapier state continuity source-bound laboratory",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46792310936",
+      "event": "push",
+      "updated_at": "2026-12-02T02:06:02Z"
+    },
+    {
+      "pr": 858,
+      "id": 46787521727,
+      "name": "RAPIER-JOINT-MACHINERY-001 exact-source qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46787521727",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T01:41:03Z"
+    },
+    {
+      "pr": 858,
+      "id": 46787521621,
+      "name": "Documentation and provenance",
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46787521621",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T01:29:37Z"
+    },
+    {
+      "pr": 858,
+      "id": 46787521563,
+      "name": "Native source-scope advisory (report only)",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46787521563",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T01:29:23Z"
+    },
+    {
+      "pr": 858,
+      "id": 46787521611,
+      "name": "Architectural Generator A+B source qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46787521611",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T01:29:15Z"
+    },
+    {
+      "pr": 858,
+      "id": 46787521699,
+      "name": "Native C++ validation",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46787521699",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T01:28:44Z"
+    },
+    {
+      "pr": 858,
+      "id": 46787521755,
+      "name": "GDExtension build and current Godot regression",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46787521755",
+      "event": "pull_request",
+      "updated_at": "2026-12-02T01:28:45Z"
+    }
+  ],
+  "pr858_documentation_failure": [
+    {
+      "id": 143141236045,
+      "name": "consistency",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Audit workflow inventory and scheduling policies",
+        "Retain machine-readable workflow inventory"
+      ]
+    }
+  ],
+  "selected_windows_backend": {
+    "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+    "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+    "bytes": 9985536,
+    "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "manifest_sha256": "dcfdc0bcee46b964387a4689ba92eb7ccec70020c3aaee67f91ef79f294c92fb",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "owner_physical_acceptance": false,
+    "mainline_promotion": false
+  },
+  "inheritance": [
+    {
+      "pr": 825,
+      "kind": "selectively adopted implementation and architecture",
+      "import_commit": "61f1d567d6d6ee541f79c691278118ee3132a46e",
+      "inherited": "CyberRapierOwnedSession, exclusive space lease, main-thread mechanical ownership, generation-fenced commands, detached completed observations, independent native/Rapier pools. Production successors strengthen validation and retirement.",
+      "sources": [
+        "godot/scripts/rapier_owned_session.gd",
+        "docs/architecture/rapier-owned-physics-sessions.md"
+      ],
+      "limits": "No inheritance of historical application qualification to a new Salva source; no global backend migration."
+    },
+    {
+      "pr": 826,
+      "kind": "research requirements; no isolated laboratory transplant",
+      "inherited": "Native ownership, freshness, external contact-band sampling, application-point torque and explicit transfer accounting remain requirements. #886 provides actual native interval/material seams.",
+      "sources": [
+        "docs/architecture/mechanical-consumers.md",
+        "docs/architecture/mechanical-consumer-adapters.md"
+      ],
+      "limits": "The donor uses neutral integration/constitutive proxies; its prescribed Water plane does not establish actual Salva buoyancy, reciprocal native momentum or Windows application behavior."
+    },
+    {
+      "pr": 856,
+      "kind": "six exact patch files selectively adopted then extended in selected production runtime",
+      "import_commit": "61f1d567d6d6ee541f79c691278118ee3132a46e",
+      "inherited": "Shape replacement owner refresh, permanent shape-owner retirement, demand-driven query view, pending capture refusal, CCD target invalidation and pending-island guards. Exact six patch payloads remain byte-identical at #886. Production readiness, contact publication, hook refresh and query reuse fixes are additive.",
+      "sources": [
+        "research/rapier-backend-repair-001/patches",
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+      ],
+      "limits": "Selected cumulative Windows DLL is the later production build, not the older donor candidate DLL. No universal thin-wall/dynamic-target CCD closure."
+    },
+    {
+      "pr": 857,
+      "kind": "continuity contract reviewed; isolated candidate not transplanted",
+      "inherited": "#863/#886 supply their own reusable bounded semantic reconstruction with fresh inactive preparation, authored mass/inertia/COM/motion, rectangle/circle compounds, supported pins/springs, pending-work refusal and old-owner preservation.",
+      "implementation_origin": "805c19b67",
+      "sources": [
+        "godot/scripts/rapier_semantic_reconstruction.gd",
+        "docs/architecture/rapier-owned-physics-sessions.md"
+      ],
+      "limits": "No native-material save or opaque solver cache claim. Salva positions/velocities handoff is a distinct in-memory contract and still refuses unresolved retirement."
+    },
+    {
+      "pr": 858,
+      "kind": "bounded shared actuation law adapted through #885/#886",
+      "inherited": "mechanical_finite_actuator.gd explicitly adapts the donor instantaneous work/effort law into generation/segment-fenced intentions. Sole owner integrates.",
+      "sources": [
+        "godot/scripts/mechanical_finite_actuator.gd",
+        "docs/architecture/mechanical-consumer-adapters.md"
+      ],
+      "limits": "No complete laboratory/PixelTanks migration. Finite rotary admissions are explicitly bounded; the Salva waterwheel is a passive real pin and receives no artificial actuator drive."
+    }
+  ],
+  "windows_package_review": {
+    "checkpoint": "fd3633736",
+    "identity_result": "Committed Windows provenance, selected LFS hash/size, .gdextension path, project Rapier2D selection and pinned Godot console identity agree. Committed archive stager validates materialized LFS payload exactly.",
+    "coverage_gap_found": "Review executed CMDs only with -Smoke; ordinary no-argument and preselected Salva owner branches were not distinct gates.",
+    "correction_commits": [
+      "ec8ed2e9854780bd1e2ed3535b8607f111137f3e",
+      "0e9e151ec"
+    ],
+    "correction": "Existing application readiness receipt extended with actual selected Salva readiness and engine/native/mechanical hashes. Separate module invokes both unmodified CMDs without arguments, uses child-scoped WM_CLOSE, requires natural joined exit, checks hashes before/after, and lets caller clean only admitted regenerated products. Windows execution remains a new hosted gate."
+  }
+}

@@ -1,0 +1,717 @@
+{
+  "backend_changed": false,
+  "campaign": 47255345808,
+  "campaign_url": "https://github.com/techrote/cybersand/actions/runs/47255345808",
+  "disposition": "HOLD: numerical mechanics pass; cumulative application qualification fails",
+  "fixture_source_sha256": {
+    "godot/scripts/workbench_salva_session.gd": "92a8e2b90b46bae060200e57d408a5b1606918cfef6b808b2f2e4bb6d3963a4c",
+    "godot/tests/test_workbench_salva_force_segments.gd": "cdfec8305f9e2b55f70ef48aa68d8d161c1430f6e0af12dc3b5a8385b476654b",
+    "godot/tests/test_workbench_salva_physics.gd": "b38ce23e2a84c9bbf3496389309709a6b8ba7718fac23618b98e0009280ffefd",
+    "godot/tests/test_workbench_salva_session.gd": "a820b3ccbc90d40be14ae361822f83eed9b258416d3e8f134ffb93477d861a20"
+  },
+  "limitations": [
+    "The source-specific salva-session component fixture explicitly requests eight segments. It is a passing eight-segment control, not evidence for the final four-segment default. The ordinary Workbench dam/waterwheel fixtures below use four segments.",
+    "All numerical mechanics results reviewed here are headless. Headless capture records contain no screenshots; graphical execution failed before its first capture.",
+    "Simulation intervals are reported separately from native semantic tick deltas. Asynchronous publication can include a native boundary before the first mechanical interval. No shortened simulated-time performance claim is made.",
+    "The selected boundary reaction coefficient is 1e-5; native physical mass equivalence and momentum/energy conservation are not qualified.",
+    "First-campaign runtime custody records bind candidate bytes at application entry. Later packaging changes add independent pre/post execution custody; this review does not backfill that newer guarantee into old evidence.",
+    "Windows passed all registered headless cases. Linux stopped after the hybrid UI pointer hit failure, so later ordinary regression cases did not execute on Linux in this run.",
+    "No portable evaluator archive was produced or independently reviewed by this failed campaign."
+  ],
+  "owner_physical_acceptance": false,
+  "platforms": {
+    "linux": {
+      "artifact": {
+        "bytes": 82029,
+        "id": 15804401454,
+        "independent_download_digest_verified": true,
+        "name": "salva-workbench-Linux-47255345808",
+        "sha256": "d5e784b73dfb4bd164974e02a9c88c2f0388047298dc01c655457fb115ef0430"
+      },
+      "cases": [
+        {
+          "checks": 2984,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "fdef3730ee90e32269f889f66c7c454180d8d687cf3bc4c66247cc731eeba282",
+          "name": "salva-session",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 136,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "99e2a845059b708dc97a285586e9c18264aef8d0cdbee204501c8c31cac19335",
+          "name": "salva-ui",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 134,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "1ccd1356722ed364866a3815352c7b8436b64ce9d5c423f0a216d30130606a94",
+          "name": "salva-open-basin",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 111,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "4755c8c3e6c520e7c32daf4e495fd97595ac71dec5fa18853e00cade84169ea9",
+          "name": "salva-physics",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 113,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "a186bf6cca777a13707de82d64142aee640d6b54bd554c12d2f651a95df0f148",
+          "name": "salva-force-segments",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 160,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "490a9ad7265e33783d65e4f24afc25d2d940018122fc1ae8070cd56a2ae2511e",
+          "name": "hybrid-water",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": null,
+          "exit_code": 1,
+          "failures": "Application failure; original terminal and UI receipt retained in artifact",
+          "log_sha256": "49674ad1b0999662e78c97d7e5a5c2341f4ceed0b8f59cd7b4313833c42fc95c",
+          "name": "hybrid-ui",
+          "natural_completion": true,
+          "status": "FAIL"
+        }
+      ],
+      "component_eight_segment_control": {
+        "checks": 2984,
+        "records": [
+          {
+            "actual_segment_requirement": 8,
+            "case": "gravity_retirement_handoff",
+            "gravity_displacement": 123.010374069214,
+            "initial_particles": 64,
+            "retired": 3,
+            "retirement_created": 64,
+            "retirement_final_count": 0,
+            "retirement_removed": 64
+          },
+          {
+            "below_removed_shelf": 63,
+            "case": "native_terrain_replacement",
+            "held_max_y": 256.052307128906,
+            "held_mean_y": 247.248271226883,
+            "native_ticks": 210,
+            "population": 64,
+            "released_mean_y": 424.17773270607,
+            "segments_per_interval": 8,
+            "terrain_revision_after": 5,
+            "terrain_revision_before": 4
+          },
+          {
+            "advanced_seconds": 2.0,
+            "angle": 0.0,
+            "backend_segments": 120,
+            "case": "dry_rotor",
+            "center_error": 0.0,
+            "peak_omega": 0.0,
+            "steps": 120
+          },
+          {
+            "advanced_seconds": 2.0,
+            "angle": -1.1170414686203,
+            "backend_segments": 960,
+            "case": "wet_rotor",
+            "center_error": 0.0,
+            "peak_omega": 4.4691424369812,
+            "steps": 120
+          }
+        ]
+      },
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "force_dispatch_controls": {
+        "checks": 113,
+        "controls": [
+          {
+            "duration": 0.05,
+            "observations": [
+              {
+                "angular": 0.333333343267441,
+                "linear": "(1.0, 0.0)",
+                "pose": "[X: (0.999985, 0.005556), Y: (-0.005556, 0.999985), O: (100.0167, 100.0)]"
+              },
+              {
+                "angular": -1.0,
+                "linear": "(2.0, 0.0)",
+                "pose": "[X: (0.999938, -0.011111), Y: (0.011111, 0.999938), O: (100.05, 100.0)]"
+              },
+              {
+                "angular": -0.666666626930237,
+                "linear": "(3.0, 0.0)",
+                "pose": "[X: (0.999753, -0.02222), Y: (0.02222, 0.999753), O: (100.1, 100.0)]"
+              }
+            ],
+            "segments": 1
+          },
+          {
+            "duration": 0.05,
+            "observations": [
+              {
+                "angular": 0.333333343267441,
+                "linear": "(1.0, 0.0)",
+                "pose": "[X: (0.999985, 0.005556), Y: (-0.005556, 0.999985), O: (100.0167, 100.0)]"
+              },
+              {
+                "angular": -1.0,
+                "linear": "(2.0, 0.0)",
+                "pose": "[X: (0.999938, -0.011111), Y: (0.011111, 0.999938), O: (100.05, 100.0)]"
+              },
+              {
+                "angular": -0.666666626930237,
+                "linear": "(3.0, 0.0)",
+                "pose": "[X: (0.999753, -0.02222), Y: (0.02222, 0.999753), O: (100.1001, 100.0)]"
+              }
+            ],
+            "segments": 4
+          },
+          {
+            "duration": 0.05,
+            "observations": [
+              {
+                "angular": 0.333333343267441,
+                "linear": "(1.0, 0.0)",
+                "pose": "[X: (0.999985, 0.005556), Y: (-0.005556, 0.999985), O: (100.0166, 100.0)]"
+              },
+              {
+                "angular": -1.0,
+                "linear": "(2.0, 0.0)",
+                "pose": "[X: (0.999938, -0.011111), Y: (0.011111, 0.999938), O: (100.05, 100.0)]"
+              },
+              {
+                "angular": -0.666666626930237,
+                "linear": "(3.0, 0.0)",
+                "pose": "[X: (0.999753, -0.02222), Y: (0.02222, 0.999753), O: (100.1001, 100.0)]"
+              }
+            ],
+            "segments": 8
+          }
+        ],
+        "failures": [],
+        "ok": true
+      },
+      "headless_status": "FAIL",
+      "ordinary_workbench_physics": {
+        "checks": 111,
+        "display": "headless",
+        "global_rayon_threads": "1",
+        "json_sha256": "63f0d5f9933df99193521dff22990cb9572d2bbf44200bb8fedc52b3894e7225",
+        "passed": true,
+        "records": [
+          {
+            "case": "ordinary_workbench_dam",
+            "native_edit": {
+              "cells": 1740,
+              "revision_after": 12028,
+              "revision_before": 10288
+            },
+            "particles": 272,
+            "released_downstream": 181,
+            "released_run": {
+              "actual_simulated_seconds": 2.99999999999999,
+              "backend_segments": 720,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 180,
+              "native_semantic_ticks": 181,
+              "peak_omega_rad_per_second": 35.9730606079102,
+              "population_after": 272,
+              "population_before": 272,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            },
+            "retained_beyond_gate": 0,
+            "retained_max_y": 212.45622253418,
+            "retained_run": {
+              "actual_simulated_seconds": 2.99999999999999,
+              "backend_segments": 720,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 180,
+              "native_semantic_ticks": 181,
+              "peak_omega_rad_per_second": 1.08448076907575e-11,
+              "population_after": 272,
+              "population_before": 272,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            }
+          },
+          {
+            "angle": -1.94040203094482,
+            "case": "ordinary_workbench_waterwheel",
+            "dry": {
+              "actual_simulated_seconds": 1.9999999999999933,
+              "backend_segments": 120,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 120,
+              "native_semantic_ticks": 121,
+              "peak_omega_rad_per_second": 0.0,
+              "population_after": 0,
+              "population_before": 0,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            },
+            "held": {
+              "actual_simulated_seconds": 2.0,
+              "backend_segments": 480,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 120,
+              "native_semantic_ticks": 121,
+              "peak_omega_rad_per_second": 0.0,
+              "population_after": 120,
+              "population_before": 120,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            },
+            "native_edit": {
+              "cells": 736,
+              "revision_after": 10368,
+              "revision_before": 9632
+            },
+            "particles": 120,
+            "pin_error": 0.0,
+            "wet": {
+              "actual_simulated_seconds": 3.9999999999999796,
+              "backend_segments": 960,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 240,
+              "native_semantic_ticks": 241,
+              "peak_omega_rad_per_second": 4.63335275650024,
+              "population_after": 120,
+              "population_before": 120,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            }
+          }
+        ]
+      },
+      "retained_application_failures": [
+        {
+          "assertions_before_natural_exit": 30,
+          "captures": 0,
+          "case": "hybrid-ui",
+          "failures": 1,
+          "graphical": false,
+          "messages": [
+            "ERROR: WORKBENCH_SALVA_UI: pointer over Transfer 8 (hit @HFlowContainer@1464:<HFlowContainer#262177561514>)"
+          ],
+          "native_sha256_after": "a39d61b52ef58000ae49588a372795d0b5b8139ea33edfb9051273f1049c5323",
+          "native_sha256_before": "a39d61b52ef58000ae49588a372795d0b5b8139ea33edfb9051273f1049c5323",
+          "receipt_sha256": "38856d8c15174ec07407539b9e85d3dbf6a37fac6ed83224e2cc8f36515778c9"
+        }
+      ],
+      "runtime": {
+        "native": {
+          "accepted_runtime_publication": false,
+          "build_source": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+          "bytes": 6363456,
+          "manifest_sha256": "c3ded729728de3de3fdcc7a830e0df2a30f36a11af78e52fd18000e9ead1482f",
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "sha256": "a39d61b52ef58000ae49588a372795d0b5b8139ea33edfb9051273f1049c5323",
+          "source_inputs_match": true
+        },
+        "rapier": {
+          "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "bytes": 117219088,
+          "manifest_sha256": "2b826c587557466ba28ee534254e8f48380e2e96a61b365c0296de7d629285da",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        }
+      }
+    },
+    "windows": {
+      "artifact": {
+        "bytes": 149484,
+        "id": 15805547010,
+        "independent_download_digest_verified": true,
+        "name": "salva-workbench-Windows-47255345808",
+        "sha256": "fd33a61ec1b40f14bdd54c69bc393970800f4947cd73a2768a00f7985cc92ceb"
+      },
+      "cases": [
+        {
+          "checks": 2984,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "6f7f336bca7817bca05ae2d85b5fe26cc4763e0ff6c4e6c7c13f59d3e1414f48",
+          "name": "salva-session",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 136,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "14ef7f342a79dace11281ae51852679667c55707ffe99107bc6a2860bd281ba7",
+          "name": "salva-ui",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 134,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "2037befc2290af7048d3a0326b9da9dd3feb7608b3b085a95c08195360de967c",
+          "name": "salva-open-basin",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 111,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "c860b4409ada63113cb857214bd2baf71bfa6e346999fdaa95da8bd3f27a4eaa",
+          "name": "salva-physics",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 113,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "ecdef688ea0006376f69ee9c5c867948644fca57ad9261ecab4112affacbd6de",
+          "name": "salva-force-segments",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 160,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "39f96b2c6d6845a221f2559828cbbf7cce53c462a32e3a7694a4497e37288fe2",
+          "name": "hybrid-water",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 193,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "f52ac9d0eecde49c87bbaddf82c363de2bb72bbdf74d845169b760dcbc69d598",
+          "name": "hybrid-ui",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 30,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "db2832fba54550d80df7cd9ea27ed871e1c90214b0722e3c80573c5f70c5cfcd",
+          "name": "ordinary-owned",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 26,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "ac1abfaceb187b599fe69e40755fee76a132931e010f1294ab2cf4f74545536d",
+          "name": "ordinary-input",
+          "natural_completion": true,
+          "status": "PASS"
+        },
+        {
+          "checks": 75,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "172851b663dc28667623ff96146586cccaa5d6157f70d45226c6c4167cb219a0",
+          "name": "ordinary-file-transaction",
+          "natural_completion": true,
+          "status": "PASS"
+        }
+      ],
+      "component_eight_segment_control": {
+        "checks": 2984,
+        "records": [
+          {
+            "actual_segment_requirement": 8,
+            "case": "gravity_retirement_handoff",
+            "gravity_displacement": 123.010374069214,
+            "initial_particles": 64,
+            "retired": 3,
+            "retirement_created": 64,
+            "retirement_final_count": 0,
+            "retirement_removed": 64
+          },
+          {
+            "below_removed_shelf": 63,
+            "case": "native_terrain_replacement",
+            "held_max_y": 256.052307128906,
+            "held_mean_y": 247.248271226883,
+            "native_ticks": 210,
+            "population": 64,
+            "released_mean_y": 424.17773270607,
+            "segments_per_interval": 8,
+            "terrain_revision_after": 5,
+            "terrain_revision_before": 4
+          },
+          {
+            "advanced_seconds": 2.0,
+            "angle": 0.0,
+            "backend_segments": 120,
+            "case": "dry_rotor",
+            "center_error": 0.0,
+            "peak_omega": 0.0,
+            "steps": 120
+          },
+          {
+            "advanced_seconds": 2.0,
+            "angle": -1.11706638336182,
+            "backend_segments": 960,
+            "case": "wet_rotor",
+            "center_error": 0.0,
+            "peak_omega": 4.46917200088501,
+            "steps": 120
+          }
+        ]
+      },
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "force_dispatch_controls": {
+        "checks": 113,
+        "controls": [
+          {
+            "duration": 0.05,
+            "observations": [
+              {
+                "angular": 0.333333343267441,
+                "linear": "(1.0, 0.0)",
+                "pose": "[X: (0.999985, 0.005556), Y: (-0.005556, 0.999985), O: (100.0167, 100.0)]"
+              },
+              {
+                "angular": -1.0,
+                "linear": "(2.0, 0.0)",
+                "pose": "[X: (0.999938, -0.011111), Y: (0.011111, 0.999938), O: (100.05, 100.0)]"
+              },
+              {
+                "angular": -0.666666626930237,
+                "linear": "(3.0, 0.0)",
+                "pose": "[X: (0.999753, -0.02222), Y: (0.02222, 0.999753), O: (100.1, 100.0)]"
+              }
+            ],
+            "segments": 1
+          },
+          {
+            "duration": 0.05,
+            "observations": [
+              {
+                "angular": 0.333333343267441,
+                "linear": "(1.0, 0.0)",
+                "pose": "[X: (0.999985, 0.005556), Y: (-0.005556, 0.999985), O: (100.0167, 100.0)]"
+              },
+              {
+                "angular": -1.0,
+                "linear": "(2.0, 0.0)",
+                "pose": "[X: (0.999938, -0.011111), Y: (0.011111, 0.999938), O: (100.05, 100.0)]"
+              },
+              {
+                "angular": -0.666666626930237,
+                "linear": "(3.0, 0.0)",
+                "pose": "[X: (0.999753, -0.02222), Y: (0.02222, 0.999753), O: (100.1001, 100.0)]"
+              }
+            ],
+            "segments": 4
+          },
+          {
+            "duration": 0.05,
+            "observations": [
+              {
+                "angular": 0.333333343267441,
+                "linear": "(1.0, 0.0)",
+                "pose": "[X: (0.999985, 0.005556), Y: (-0.005556, 0.999985), O: (100.0166, 100.0)]"
+              },
+              {
+                "angular": -1.0,
+                "linear": "(2.0, 0.0)",
+                "pose": "[X: (0.999938, -0.011111), Y: (0.011111, 0.999938), O: (100.05, 100.0)]"
+              },
+              {
+                "angular": -0.666666626930237,
+                "linear": "(3.0, 0.0)",
+                "pose": "[X: (0.999753, -0.02222), Y: (0.02222, 0.999753), O: (100.1001, 100.0)]"
+              }
+            ],
+            "segments": 8
+          }
+        ],
+        "failures": [],
+        "ok": true
+      },
+      "graphical_status": "FAIL",
+      "headless_status": "PASS",
+      "ordinary_workbench_physics": {
+        "checks": 111,
+        "display": "headless",
+        "global_rayon_threads": "1",
+        "json_sha256": "e8f0c87899c8d90e19c9380b7646128c4ef5f18d7fa4547783150587848d0429",
+        "passed": true,
+        "records": [
+          {
+            "case": "ordinary_workbench_dam",
+            "native_edit": {
+              "cells": 1740,
+              "revision_after": 12028,
+              "revision_before": 10288
+            },
+            "particles": 272,
+            "released_downstream": 181,
+            "released_run": {
+              "actual_simulated_seconds": 2.99999999999999,
+              "backend_segments": 720,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 180,
+              "native_semantic_ticks": 181,
+              "peak_omega_rad_per_second": 35.9730606079102,
+              "population_after": 272,
+              "population_before": 272,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            },
+            "retained_beyond_gate": 0,
+            "retained_max_y": 212.45622253418,
+            "retained_run": {
+              "actual_simulated_seconds": 2.99999999999999,
+              "backend_segments": 720,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 180,
+              "native_semantic_ticks": 181,
+              "peak_omega_rad_per_second": 1.08448076907575e-11,
+              "population_after": 272,
+              "population_before": 272,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            }
+          },
+          {
+            "angle": -1.51334404945374,
+            "case": "ordinary_workbench_waterwheel",
+            "dry": {
+              "actual_simulated_seconds": 1.9999999999999933,
+              "backend_segments": 120,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 120,
+              "native_semantic_ticks": 121,
+              "peak_omega_rad_per_second": 0.0,
+              "population_after": 0,
+              "population_before": 0,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            },
+            "held": {
+              "actual_simulated_seconds": 2.0,
+              "backend_segments": 480,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 120,
+              "native_semantic_ticks": 121,
+              "peak_omega_rad_per_second": 0.0,
+              "population_after": 120,
+              "population_before": 120,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            },
+            "native_edit": {
+              "cells": 736,
+              "revision_after": 10368,
+              "revision_before": 9632
+            },
+            "particles": 120,
+            "pin_error": 0.0,
+            "wet": {
+              "actual_simulated_seconds": 3.9999999999999796,
+              "backend_segments": 960,
+              "boundary_force_coefficient": 1e-05,
+              "mechanical_intervals": 240,
+              "native_semantic_ticks": 241,
+              "peak_omega_rad_per_second": 4.68495416641235,
+              "population_after": 120,
+              "population_before": 120,
+              "radius_native_cells": 4.0,
+              "reference_density": 1000.0,
+              "same_workbench_space": true,
+              "xsph_viscosity": 0.1
+            }
+          }
+        ]
+      },
+      "retained_application_failures": [
+        {
+          "assertions_before_natural_exit": 34,
+          "captures": 0,
+          "case": "salva-ui",
+          "failures": 1,
+          "graphical": true,
+          "messages": [
+            "ERROR: WORKBENCH_SALVA_UI: actual comparison menu opens"
+          ],
+          "native_sha256_after": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9",
+          "native_sha256_before": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9",
+          "receipt_sha256": "d12e1cf9dd8ec990c6acd18fdfc9b0c1d69a78802504cd6f309bc1ea2228db60"
+        }
+      ],
+      "runtime": {
+        "native": {
+          "accepted_runtime_publication": false,
+          "build_source": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a",
+          "bytes": 7509504,
+          "manifest_sha256": "fbece27e98c3e81b335369ec6623c5e83039c4e1d47f475b0010caf2bc630820",
+          "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+          "sha256": "bda634240e0fa2063160ed6dceb83e4bf9d41f0de90d49066beebec47718d0c9",
+          "source_inputs_match": true
+        },
+        "rapier": {
+          "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "bytes": 9985536,
+          "manifest_sha256": "dcfdc0bcee46b964387a4689ba92eb7ccec70020c3aaee67f91ef79f294c92fb",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      }
+    }
+  },
+  "review_scope": "Independent download, archive digest verification and source-specific numerical review of original Linux and Windows application artifacts. This receipt does not qualify a Windows evaluator or physical owner acceptance.",
+  "schema": 1,
+  "source_commit": "7fd9ac4255ff9ab1cc80c75375b500a395b5078a"
+}

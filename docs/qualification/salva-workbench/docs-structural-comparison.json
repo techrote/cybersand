@@ -1,0 +1,54 @@
+{
+  "candidate_source": "b47a923c4316e270f3d867a2ec2089e2767e3b36",
+  "baseline_source": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+  "current": {
+    "status": "failed",
+    "documents": 209,
+    "navigation_link_documents": 8,
+    "canonical_claims": 368,
+    "local_links": 4826,
+    "heading_anchors": 833,
+    "questions": 33,
+    "errors": [
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "baseline": {
+    "status": "failed",
+    "documents": 205,
+    "navigation_link_documents": 8,
+    "canonical_claims": 364,
+    "local_links": 4811,
+    "heading_anchors": 833,
+    "questions": 33,
+    "errors": [
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "introduced_errors": [],
+  "note": "Full source archives with LFS smudge disabled, no placeholder files. Original gate remains FAIL for inherited references outside repository."
+}

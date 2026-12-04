@@ -228,7 +228,9 @@ func _label(row: Control, caption: String) -> void:
 
 func _picker(row: Control, picker: OptionButton, names: Array, action: Callable = Callable()) -> void:
 	picker.focus_mode = Control.FOCUS_NONE
-	if picker in [_model,_roster,_instances]:
+	if picker in [_model,_roster,_instances,_material]:
+		# The native material catalogue is taller than the desktop. Keep its
+		# popup below the toolbar rather than over the opening mouse release.
 		picker.fit_to_longest_item = false
 		picker.clip_text = true
 		picker.custom_minimum_size.x = 190
@@ -398,7 +400,9 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	add_child(_flatten_confirmation)
 	_material.clear()
 	for material_id: int in host.simulation_worker.paint_materials():
-		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
+		var caption: String = host.material_name(material_id).capitalize()
+		if material_id == Setup.WALL: caption = "Hard wall / "+caption
+		_material.add_item("%s · %d" % [caption,material_id],material_id)
 	_brush.min_value = 0
 	_brush.tooltip_text = "Radius in cells. Zero paints one cell; [ and ] adjust width."
 	_liquids = host.playable_session_panel.policy_editor

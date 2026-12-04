@@ -3,6 +3,7 @@ extends RefCounted
 const RADIUS_SETTING := "physics/rapier/fluid/fluid_particle_radius_2d"
 const WORLD_RADIUS_META: StringName = &"cybersand_salva_particle_radius"
 const WORLD_BOUNDARY_FORCE_META: StringName = &"cybersand_salva_boundary_force_coefficient"
+const WORLD_ADMISSION_OWNERS_META: StringName = &"cybersand_salva_admission_owners"
 const MAX_PARTICLES := 8192
 const MAX_ADMISSION := 2048
 var particle_limit := 2048
@@ -105,7 +106,51 @@ func bind(parent: Node, bridge: CyberRapierOwnedSession, native_generation: int,
 	_removed = 0
 	_refused = 0
 	_terrain_revision = -1
+	_register_admission_owner()
 	return _receipt("bound")
+
+func _register_admission_owner() -> void:
+	var owners: Dictionary = _world.get_meta(WORLD_ADMISSION_OWNERS_META,{})
+	owners[get_instance_id()] = weakref(self)
+	_world.set_meta(WORLD_ADMISSION_OWNERS_META,owners)
+
+func _unregister_admission_owner() -> void:
+	if _world == null: return
+	var owners: Dictionary = _world.get_meta(WORLD_ADMISSION_OWNERS_META,{})
+	owners.erase(get_instance_id())
+	if owners.is_empty(): _world.remove_meta(WORLD_ADMISSION_OWNERS_META)
+	else: _world.set_meta(WORLD_ADMISSION_OWNERS_META,owners)
+
+# A Water authoring gesture and a native transfer are separate quantity owners,
+# but both occupy this same physical space. Read their completed cached points
+# only on admission; never add a second backend readback or a per-step copy.
+func _seed_occupied_positions(buckets: Dictionary, spacing: float) -> bool:
+	for point: Vector2 in _points: _bucket_insert(buckets,point,spacing)
+	var owners: Dictionary = _world.get_meta(WORLD_ADMISSION_OWNERS_META,{})
+	var stale: Array = []
+	for identity: Variant in owners:
+		var reference: WeakRef = owners[identity] as WeakRef
+		var peer: RefCounted = reference.get_ref() if reference != null else null
+		if peer == null:
+			stale.append(identity)
+			continue
+		if peer == self: continue
+		if peer._world != _world or peer._space != _space:
+			stale.append(identity)
+			continue
+		if not peer._binding_current() or peer._native_generation != _native_generation \
+				or not peer._fault.is_empty() or peer._prepared_step >= 0 \
+				or (not peer._points.is_empty() and peer._observed_step != _bridge.manual_step_count()):
+			return false
+		# Pending deletions remain occupied until their completed observation.
+		for point: Vector2 in peer._points: _bucket_insert(buckets,point,spacing)
+		# A newly rebound owner can still hold its value handoff before restore.
+		# Reserve those positions until the same synchronous handoff completes.
+		if not peer._handoff.is_empty() and peer._expected_count == 0:
+			for point: Vector2 in peer._handoff.positions: _bucket_insert(buckets,point,spacing)
+	for identity: Variant in stale: owners.erase(identity)
+	_world.set_meta(WORLD_ADMISSION_OWNERS_META,owners)
+	return true
 
 func set_enabled(value: bool) -> Dictionary:
 	if not _on_main_thread(): return _refuse("main_thread_required")
@@ -195,7 +240,7 @@ func _admit(requested: PackedVector2Array, velocity: Vector2, transfer_token: St
 	var admitted := PackedVector2Array()
 	var spacing: float = _radius * 1.75
 	var buckets: Dictionary = {}
-	for point: Vector2 in _points: _bucket_insert(buckets, point, spacing)
+	if not _seed_occupied_positions(buckets,spacing): return _refuse("peer_particle_boundary_unavailable")
 	var query := PhysicsShapeQueryParameters2D.new()
 	var query_shape := CircleShape2D.new()
 	query_shape.radius = _radius * 0.75
@@ -419,6 +464,7 @@ func take_handoff() -> Dictionary:
 	# this handoff does not masquerade as native absorption or particle deletion.
 	if is_instance_valid(_fluid): _fluid.free()
 	_release_segment_claim()
+	_unregister_admission_owner()
 	_fluid = null
 	_enabled = false
 	_parent = null
@@ -465,6 +511,7 @@ func shutdown(reason: String = "world_replacement") -> Dictionary:
 	# Explicit World replacement discards its generation, never a native return.
 	if is_instance_valid(_fluid): _fluid.free()
 	_release_segment_claim()
+	_unregister_admission_owner()
 	_fluid = null
 	_enabled = false
 	_parent = null

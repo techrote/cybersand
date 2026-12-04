@@ -92,6 +92,8 @@ def main():
     configs += [('particles-'+str(n),{'particles':n}) for n in populations]
     configs += [('bodies-and-native-water',{'particles':256,'bodies':3,'native-water':True})]
     if not args.graphical:
+        configs += [('sustained-'+str(n),{'particles':n,'rayon':1,
+            'horizon':'fixed_intervals','seconds':0,'intervals':3600}) for n in [1024,2048]]
         # Same 512-cell basin, particle coordinates and physical horizon;
         # only the authored native World extent changes in this group.
         configs += [('world-'+str(n),{'particles':256,'extent':n,'basin':512,
@@ -102,6 +104,9 @@ def main():
         # the same 600 full intervals after the same 30-interval warmup.
         configs += [('rayon-'+str(n),{'particles':512,'rayon':n,
             'horizon':'fixed_intervals','seconds':0,'intervals':600}) for n in ['auto',1,2,4]]
+    else:
+        configs += [('sustained-512',{'particles':512,'rayon':1,
+            'horizon':'fixed_intervals','seconds':0,'intervals':1800})]
     receipt = {'head':head(),'platform':PLATFORM,'graphical':args.graphical,'runtime':runtime,'engine':info,
                'source':custody,'cases':[],'status':'FAIL','owner_physical_acceptance':False}
     largest_failed = None
@@ -109,13 +114,14 @@ def main():
         config = dict(mode='salva',particles=256,extent=1024,seconds=10,intervals=120,workers=0)
         config.update(overrides)
         rayon = config.pop('rayon',None)
-        if label.startswith('particles-') and largest_failed is not None and config['particles']>largest_failed:
+        population_case = label.startswith(('particles-','sustained-'))
+        if population_case and largest_failed is not None and config['particles']>largest_failed:
             receipt['cases'].append({'name':label,'status':'NOT_RUN','reason':'Lower population did not complete bounded campaign','config':config})
             continue
         row = execute(engine,out/label,config,args.graphical,rayon)
         row['name'] = label
         receipt['cases'].append(row)
-        if label.startswith('particles-') and row['status']!='PASS': largest_failed = config['particles']
+        if population_case and row['status']!='PASS': largest_failed = config['particles']
         (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
         print(label,row['status'],flush=True)
     if source()!=custody or identity(engine,info,args.native_manifest.resolve())!=runtime: raise ValueError('Performance source/runtime changed')
