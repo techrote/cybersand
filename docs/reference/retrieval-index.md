@@ -10,6 +10,15 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Cumulative admission recovery 002 — Draft/HOLD
+
+The [recovery register](../audits/cumulative-production-admission-recovery-002/README.md)
+preserves #895's recovered final evidence and exact evaluator on successor #896.
+The [current owner route](../operations/cumulative-mechanical-owner-evaluation.md)
+remains the ordinary Workbench entry point. The [roadmap](status-and-roadmap.md)
+separates source-bound corrective qualification, original failures and pending
+physical owner acceptance. Historical audit evidence keeps its original scope.
+
 ## Cumulative mechanical reconciliation 001 — Draft/HOLD
 
 The [ordinary Workbench contract](../architecture/cumulative-workbench-mechanics.md) owns joined-worker custody, Structures enablement, authoring and retirement. The [material component](../architecture/workbench-mechanical-material.md) owns coherent admission and native continuity. The [owner route](../operations/cumulative-mechanical-owner-evaluation.md) describes six ordinary scenarios and authored-start persistence. PR #894 joins #892 cumulative native/material lineage with #886 implementation source. Fresh qualification and physical owner acceptance are distinct. CCD, general throughput, botanical maturity, coherent reconstruction and material-dependent mass remain open.

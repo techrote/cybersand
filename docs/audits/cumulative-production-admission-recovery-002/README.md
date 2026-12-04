@@ -5,6 +5,7 @@
 `8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8` and its published runtime tree
 `60054427e7f9d228dc77caedeb188ba4bd48a420`. The isolated recovery branch is
 `integration/cumulative-production-admission-recovery-002`.
+Its review remains [Draft PR #896](https://github.com/techrote/cybersand/pull/896).
 
 ## Recovered handover
 
@@ -42,6 +43,14 @@ has not occurred.
 
 ## Current corrective work
 
+The [complete original failure register](delivery/original-failure-register.json)
+retains all 16 application families, the exact eight candidate002 nonpasses,
+separate Art failures, original delivery corrections, native/scientific/performance
+obligations and rejected shader experiments. Its counts are independently bound
+to the [84-archive / 1,410-log custody record](delivery/independent-custody.json).
+The [native readback](native/original-native-readback.json) independently recovers
+the original native families and retains the literal Acid scheduling mismatch.
+
 The first actionable gap is the stale Linux/Windows reciprocal-generation helper
 build against current material definitions. Replacement requires actual builds,
 source/toolchain custody and consumer execution; manifest-only edits are excluded.
@@ -49,6 +58,32 @@ The remaining Art workflow needs current-runtime qualification after its origina
 checkout/runtime failures. Other original performance, scientific and application
 failures retain their original classifications until a causal correction and
 matched execution establish a narrower closure.
+
+The first recovery helper campaign at
+`6d561a70ab5600fa55ed0a1dabbff59d9dbe3771`,
+[run 47354869059](https://github.com/techrote/cybersand/actions/runs/47354869059),
+passed actual Linux and Windows native contracts but failed both consumer jobs.
+All nine recipes stopped at a real-pointer fixture routing error: the Reciprocal
+button belonged to a hidden tab. The [matched correction](application/RECIPROCAL-TAB-ROUTE.md)
+selects that tab through actual input before the unchanged button interaction;
+local create and fresh-process reopen passed 304 and 173 checks respectively.
+This does not replace the required actual graphical Linux/Windows campaign.
+
+The same campaign exposed newly generated Godot import descriptors in the source
+custody check. The [bounded correction](native/reciprocal-import-correction.json)
+preserves every preexisting source byte, admits only newly generated sidecars
+with an original backing resource, and retains their full hash inventory and
+bytes for [independent readback](delivery/helper-consumer-readback.md). Windows
+also retained an unresolved original 180-second input-integrity timeout; its next
+execution adds phase observations without extending that deadline.
+
+The next frozen qualification source includes
+[five original Windows application replays](application/FOCUSED-DIAGNOSTICS.md)
+and [matched original/observed Architecture routes](application/ARCHITECTURE-OBSERVATION.md).
+They retain the original populations, render settings, predicates and deadlines.
+Helper [publication](native/reciprocal-publication-contract.md) requires a
+separate explicit request, both actual consumer passes, original artifact
+readback and a four-file branch lease. No failed campaign can publish binaries.
 
 Preserve one authoritative native World and mechanical owner, eight-byte cells,
 the complete material catalogue, Godot 4.7 / Rapier addon 0.35.2 / Rapier2D 0.35.1,

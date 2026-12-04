@@ -21,6 +21,10 @@ from reciprocal_renewal import renewal
 
 ROOT = renewal.ROOT
 NATIVE_SOURCE = "934d2c302cf5bbbe4a84b49a8c732884aecc5f91"
+ARCHIVE_POLICY = "git-pointer-tar-v1"
+ARCHIVE_GIT_OPTIONS = ("-c", "filter.lfs.process=", "-c", "filter.lfs.smudge=",
+                       "-c", "filter.lfs.required=false", "-c", "core.autocrlf=false",
+                       "-c", "core.eol=lf", "-c", "tar.umask=0002")
 RUNTIMES = {
     "linux": {
         "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so":
@@ -40,11 +44,31 @@ shared = renewal.private("consumer_shared", "tools/swarm45/shared.py",
 legacy = shared.legacy
 
 
+def generated_sidecar(name, original):
+    """Only a new Godot sidecar for an original resource may be generated."""
+    return name not in original and any(
+        name.endswith(suffix) and name[:-len(suffix)] in original
+        for suffix in (".uid", ".import"))
+
+
 def inventory(directory, original=None):
     return {path.relative_to(directory).as_posix(): renewal.digest(path)
             for path in directory.rglob("*") if path.is_file()
             and ".godot" not in path.relative_to(directory).parts
-            and (original is None or path.suffix != ".uid" or path.relative_to(directory).as_posix() in original)}
+            and (original is None or not generated_sidecar(path.relative_to(directory).as_posix(), original))}
+
+
+def audit_stage(directory, original):
+    actual = inventory(directory)
+    generated = {name: digest for name, digest in actual.items() if generated_sidecar(name, original)}
+    protected = {name: digest for name, digest in actual.items() if name not in generated}
+    return {"schema": "cybersand.cumulative-recovery.reciprocal-source-audit.v1",
+            "status": "passed" if protected == original else "failed",
+            "files_sha256": protected, "generated_resource_sidecars_sha256": generated,
+            "added": {name: digest for name, digest in protected.items() if name not in original},
+            "changed": {name: {"before": original[name], "after": digest}
+                        for name, digest in protected.items() if name in original and digest != original[name]},
+            "removed": sorted(original.keys() - protected.keys())}
 
 
 def stage_project(source, review, bundle, destination):
@@ -54,8 +78,12 @@ def stage_project(source, review, bundle, destination):
                 "native/include", "native/src", "godot/native_extension")
     destination.mkdir(parents=True)
     archive = destination.parent / "original-source.tar"
-    subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar", source,
-                    "--output=" + str(archive), "godot"], check=True, timeout=120)
+    # git archive can otherwise apply the host's LFS smudge configuration,
+    # expanding unrelated platform libraries and producing a different tar.
+    # Preserve committed pointer bytes; install only the verified target below.
+    subprocess.run(["git", "-C", str(ROOT), *ARCHIVE_GIT_OPTIONS, "archive", "--format=tar", source,
+                    "--output=" + str(archive), "godot"], check=True, timeout=120,
+                   env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"})
     archive_digest = renewal.digest(archive)
     with tarfile.open(archive) as source_archive:
         source_archive.extractall(destination, filter="data")
@@ -72,7 +100,8 @@ def stage_project(source, review, bundle, destination):
     renewal.write(cli.parent / ("swarm004-runtime." + platform + ".json"), review["binding"])
     renewal.require(renewal.digest(cli) == review["binding"]["sha256"], "staged CLI differs")
     return {"source_commit": source, "source_tree": renewal.git("rev-parse", source + "^{tree}").decode().strip(),
-            "source_archive_sha256": archive_digest, "files_sha256": inventory(destination),
+            "source_archive_sha256": archive_digest, "source_archive_policy": ARCHIVE_POLICY,
+            "files_sha256": inventory(destination),
             "native_build_source": NATIVE_SOURCE, "selected_runtimes": RUNTIMES[platform],
             "candidate_helper": review["binding"]}
 
@@ -155,7 +184,14 @@ def execute(source, bundle, execution, engine, output):
                 "passed": bool(evidence["passed"] and len(reports) == len(modes) and all(row["passed"] for row in results)),
                 "native_outcome": {key: primary.get(key) for key in ("native_status", "native_can_apply", "native_work")}}
             renewal.write(output / "consumer.json", report)
-        report["source_stage_unchanged"] = inventory(stage, custody["files_sha256"]) == custody["files_sha256"]
+        source_audit = audit_stage(stage, custody["files_sha256"])
+        for name in source_audit["generated_resource_sidecars_sha256"]:
+            retained = output / "generated-imports" / name
+            retained.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(stage / name, retained)
+        renewal.write(output / "source-stage-after.json", source_audit)
+        report["source_stage_audit_sha256"] = renewal.digest(output / "source-stage-after.json")
+        report["source_stage_unchanged"] = source_audit["status"] == "passed"
         renewal.require(renewal.verify(source, bundle, execution) == review, "native renewal evidence changed during consumers")
         report["status"] = "passed" if (report["source_stage_unchanged"] and report["input_integrity_passed"]
             and set(report["examples"]) == set(legacy.EXAMPLES) and all(row["passed"] for row in report["processes"])

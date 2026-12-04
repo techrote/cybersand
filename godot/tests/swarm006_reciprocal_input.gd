@@ -317,15 +317,37 @@ func keyboard_case()->void:
 		item["idle_"+label+"_works"]=restored.cells==(baseline.cells if code==KEY_Z else painted.cells)
 		require(item["idle_"+label+"_works"],"ordinary idle Paint "+label+" remains functional")
 
+func progress_frontier(phase:String)->void:
+	# Read-only phase observations survive the unchanged outer watchdog. They
+	# add no frame, native operation, input event, retry or acceptance credit.
+	var row:Dictionary={"phase":phase,"elapsed_msec":Time.get_ticks_msec(),
+		"process_frames":Engine.get_process_frames(),"drawn_frames":Engine.get_frames_drawn(),
+		"checks":checks,"failure_count":failures.size(),"recorded_planes":planes.size()}
+	if host!=null:
+		row["paused"]=host.paused
+		row["native_tick"]=host.latest_snapshot.tick_index if host.latest_snapshot!=null else -1
+		row["worker_failed"]=host.simulation_worker.has_failed() if host.simulation_worker!=null else false
+	if panel!=null:
+		row["panel_phase"]=panel.phase;row["thread_pending"]=panel._thread!=null
+		row["child_pid"]=panel._pid
+	print("SWARM006_INPUT_PROGRESS ",JSON.stringify(row))
+
 func run()->void:
 	root.size=Vector2i(1920,1080);set_meta("cybersand_feature","shared_workbench")
 	if not require(not destination.is_empty(),"explicit evidence destination"):quit(1);return
 	DirAccess.make_dir_recursive_absolute(destination)
+	progress_frontier("startup_begin")
 	host=load("res://main.tscn").instantiate();root.add_child(host);bench=host.shared_workbench
 	if await until(settled,"native Workbench startup",120):
-		await numeric_case(false);await numeric_case(true);await gesture_case()
-		for kind:String in ["active","off","hidden"]:await busy_case(kind)
+		progress_frontier("startup_complete")
+		progress_frontier("shared_begin");await numeric_case(false);progress_frontier("shared_returned")
+		progress_frontier("independent_begin");await numeric_case(true);progress_frontier("independent_returned")
+		progress_frontier("gesture_begin");await gesture_case();progress_frontier("gesture_returned")
+		for kind:String in ["active","off","hidden"]:
+			progress_frontier("busy_"+kind+"_begin");await busy_case(kind);progress_frontier("busy_"+kind+"_returned")
+		progress_frontier("keyboard_begin")
 		await keyboard_case()
+		progress_frontier("keyboard_returned")
 	complete=observations.size()==7 and failures.is_empty()
 	require(complete,"all actual input integrity cases completed")
 	var report:Dictionary={"schema":1,"completed":complete,"checks":checks,"failures":failures,"cases":observations,

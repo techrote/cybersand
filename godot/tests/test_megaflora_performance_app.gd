@@ -6,6 +6,10 @@ const FIXTURE_PATH := "res://tests/fixtures/megaflora_performance_rest_cut.json"
 var performance: Dictionary = {}
 var samples: Array = []
 var fixture: Dictionary = {}
+var progress_rows: Array[Dictionary] = []
+var progress_phase := ""
+var progress_next_msec := 0
+var progress_phase_started_msec := 0
 
 func identity() -> Dictionary:
 	var observed: Dictionary = super.identity()
@@ -21,6 +25,27 @@ func native_sample(phase: String, acknowledgement_ms: float = 0.0) -> Dictionary
 		"moves":int(snapshot.moves_last_tick),"acknowledgement_ms":acknowledgement_ms,
 		"world_generation":int(worker.paint_state().generation)}
 
+func progress_observation(phase: String, force: bool = false) -> void:
+	# Preserve a bounded phase frontier even when the original outer watchdog
+	# censors the final result. These are published counters, not extra ticks,
+	# captures, pauses or replacement acceptance predicates.
+	var now := Time.get_ticks_msec()
+	if not force and phase==progress_phase and now<progress_next_msec: return
+	if phase!=progress_phase: progress_phase_started_msec = now
+	progress_phase = phase
+	progress_next_msec = now+10000
+	var row := native_sample(phase)
+	row.elapsed_msec = now
+	row.phase_elapsed_msec = now-progress_phase_started_msec
+	row.process_frames = Engine.get_process_frames()
+	row.rendered_frames = Engine.get_frames_drawn()
+	row.publication_serial = int(host.latest_snapshot.serial)
+	row.paused = host.paused
+	row.step_pending = bench.step_pending
+	row.worker_failed = worker.has_failed()
+	if progress_rows.size()<256: progress_rows.append(row)
+	print("MEGAFLORA_PERFORMANCE_PROGRESS ",JSON.stringify(row))
+
 func literal_step(phase: String, require_rest: bool = false) -> bool:
 	var before := int(worker.paint_state().tick)
 	var began := Time.get_ticks_usec()
@@ -29,6 +54,7 @@ func literal_step(phase: String, require_rest: bool = false) -> bool:
 		and int(worker.paint_state().tick)==before+1,"exact one-tick Step acknowledgement",90000): return false
 	var row := native_sample(phase,float(Time.get_ticks_usec()-began)/1000.0)
 	samples.append(row)
+	progress_observation(phase)
 	if require_rest:
 		return check(row.visited_cells==0 and row.scheduled_jobs==0 and row.eligible_cores==0 and row.moves==0,
 			"literal native rest tick: "+str(row.tick))
@@ -41,6 +67,7 @@ func play_window(phase: String, ticks: int, timeout_seconds: int) -> bool:
 	var last_sampled_tick := -1
 	var intervals: Array[float] = []
 	if not check(bench.toggle_pause() and not host.paused,"ordinary Play: "+phase): return false
+	progress_observation(phase,true)
 	while int(worker.paint_state().tick)<first+ticks and Time.get_ticks_usec()-began<timeout_seconds*1000000:
 		await process_frame
 		var now := Time.get_ticks_usec()
@@ -50,6 +77,7 @@ func play_window(phase: String, ticks: int, timeout_seconds: int) -> bool:
 		if int(host.latest_snapshot.tick_index)!=last_sampled_tick:
 			last_sampled_tick = int(host.latest_snapshot.tick_index)
 			if samples.size()<100000: samples.append(native_sample(phase))
+		progress_observation(phase)
 	var elapsed := float(Time.get_ticks_usec()-began)/1000000.0
 	if not await pause_ack(): return false
 	var completed := int(worker.paint_state().tick)-first
@@ -62,6 +90,7 @@ func play_window(phase: String, ticks: int, timeout_seconds: int) -> bool:
 		row.frame_ms_p95 = intervals[mini(intervals.size()-1,ceili(intervals.size()*0.95)-1)]
 		row.frame_ms_max = intervals.back()
 	measurements.append(row)
+	progress_observation(phase+"-window-ended",true)
 	return check(completed>=ticks and not worker.has_failed(),"complete ordinary Play window: "+phase)
 
 func install_fixture() -> bool:
@@ -82,6 +111,7 @@ func install_fixture() -> bool:
 	return not performance.seed_census.is_empty()
 
 func damage_and_recover() -> bool:
+	progress_observation("damage-readback",true)
 	var region := Rect2i(256,789,1536,3)
 	var before: PackedInt32Array = await capture(region)
 	if not check(before.size()==region.get_area(),"complete pre-cut material readback"): return false
@@ -207,6 +237,7 @@ func run() -> void:
 	var result := {"schema":"cybersand.megaflora-performance.app.v1","ok":failures.is_empty(),"checks":checks,"failures":failures,
 		"native_backend":native_backend,"source_identity":source_identity,"performance":performance,"frames":frames,
 		"samples":samples,"play_windows":measurements,"authored_transitions":authored_transitions,
+		"progress_observations":progress_rows,
 		"physical_owner_acceptance":false,"disposition":"Draft/HOLD"}
 	if not evidence.is_empty():
 		var file := FileAccess.open(evidence.path_join("megaflora-performance-app.json"),FileAccess.WRITE)

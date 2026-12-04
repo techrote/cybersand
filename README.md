@@ -1,6 +1,15 @@
 
 # CyberSand
 
+The **cumulative Workbench admission recovery — Draft/HOLD** continues
+[PR #895](https://github.com/techrote/cybersand/pull/895) in
+[PR #896](https://github.com/techrote/cybersand/pull/896). The
+[ordinary Workbench owner guide](docs/operations/cumulative-mechanical-owner-evaluation.md)
+and [recovered admission register](docs/audits/cumulative-production-admission-recovery-002/README.md)
+identify the independently extracted Windows evaluator, retained original
+failures and current corrective qualification. Physical owner acceptance and
+unrestricted production admission remain outstanding.
+
 The **Draft/HOLD ordinary Workbench production candidate** combines the independently
 reviewable persistence, ergonomics and recoverable creative components. Start with
 the [portable owner routes](docs/operations/workbench-production-002-evaluation.md)

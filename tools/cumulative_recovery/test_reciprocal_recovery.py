@@ -1,7 +1,10 @@
 """Recovery profile custody controls; synthetic records are reader tests only."""
 from importlib.util import module_from_spec, spec_from_file_location
+import io
 import os
 from pathlib import Path
+import subprocess
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -54,19 +57,60 @@ class RecoveryProfile(unittest.TestCase):
         self.assertNotIn(".github/workflows/material-performance-closure-004.yml", profile.renewal.BUILD_HELPERS)
         self.assertTrue(all((profile.ROOT / name).is_file() for name in profile.renewal.BUILD_HELPERS))
 
-    def test_source_inventory_permits_only_new_generated_uids(self):
+    def test_source_inventory_permits_only_new_sidecars_of_original_resources(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             (root / "source.gd").write_text("source")
+            (root / "image.png").write_bytes(b"source image")
+            (root / "tracked.png.import").write_text("original import")
             (root / "tracked.gd.uid").write_text("uid://original")
             original = consumer.inventory(root)
-            (root / "new.gd.uid").write_text("uid://generated")
+            (root / "source.gd.uid").write_text("uid://generated")
+            (root / "image.png.import").write_text("generated import")
             self.assertEqual(consumer.inventory(root, original), original)
+            audit = consumer.audit_stage(root, original)
+            self.assertEqual(audit["status"], "passed")
+            self.assertEqual(set(audit["generated_resource_sidecars_sha256"]),
+                             {"source.gd.uid", "image.png.import"})
+            (root / "unexpected.png.import").write_text("no original backing resource")
+            self.assertNotEqual(consumer.inventory(root, original), original)
+            (root / "unexpected.png.import").unlink()
+            (root / "tracked.png.import").write_text("changed import")
+            self.assertNotEqual(consumer.inventory(root, original), original)
+            (root / "tracked.png.import").write_text("original import")
             (root / "tracked.gd.uid").write_text("uid://changed")
             self.assertNotEqual(consumer.inventory(root, original), original)
             (root / "tracked.gd.uid").write_text("uid://original")
             (root / "untracked.gd").write_text("unexpected source")
             self.assertNotEqual(consumer.inventory(root, original), original)
+            self.assertIn("untracked.gd", consumer.audit_stage(root, original)["added"])
+
+    def test_canonical_archive_preserves_lfs_pointer_under_ambient_smudge(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            def git(*args, env=None):
+                return subprocess.check_output(["git", "-C", str(root), *args], env=env)
+            git("init", "-q")
+            git("config", "user.name", "Archive control")
+            git("config", "user.email", "archive@example.invalid")
+            git("lfs", "install", "--local")
+            (root / "godot").mkdir()
+            (root / ".gitattributes").write_text("godot/binary filter=lfs diff=lfs merge=lfs -text\n")
+            payload = b"original materialized LFS payload\n"
+            (root / "godot/binary").write_bytes(payload)
+            git("add", ".")
+            git("commit", "-qm", "source fixture")
+            pointer = git("show", "HEAD:godot/binary")
+            self.assertTrue(pointer.startswith(b"version https://git-lfs.github.com/spec/v1\n"))
+            ambient_env = dict(os.environ)
+            ambient_env.pop("GIT_LFS_SKIP_SMUDGE", None)
+            ambient = git("archive", "--format=tar", "HEAD", "godot", env=ambient_env)
+            canonical = git(*consumer.ARCHIVE_GIT_OPTIONS, "archive", "--format=tar", "HEAD", "godot",
+                            env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"})
+            with tarfile.open(fileobj=io.BytesIO(ambient)) as archive:
+                self.assertEqual(archive.extractfile("godot/binary").read(), payload)
+            with tarfile.open(fileobj=io.BytesIO(canonical)) as archive:
+                self.assertEqual(archive.extractfile("godot/binary").read(), pointer)
 
 
 if __name__ == "__main__":

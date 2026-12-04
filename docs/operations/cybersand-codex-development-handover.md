@@ -10,6 +10,21 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Cumulative production admission recovery 002 — 2026-12-04
+
+Continue [PR #896](https://github.com/techrote/cybersand/pull/896) on
+`integration/cumulative-production-admission-recovery-002`; preserve #895 at
+`8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8` and the independently reviewed
+candidate002 Windows archive. The [recovery register](../audits/cumulative-production-admission-recovery-002/README.md)
+links the recovered final native/application/delivery/principal records and the
+reproducible original evidence readers. Both named unpublished documentation
+checkpoints and the principal staging files survived; no new mergedown is needed.
+Current engineering targets actual current-source reciprocal helper builds and
+consumer qualification, remaining Art admission, and focused original-failure
+observations. Keep original workloads, deadlines, scientific obligations and
+Draft/HOLD. Publish new evaluator bytes only with their actual source-bound
+qualification; no merge, Ready, default promotion or physical acceptance claim.
+
 ## WORKBENCH-PRODUCTION-COMPLETION-002 — 2026-12-02
 
 Continue the #874 cumulative source on `integration/workbench-production-completion-002`.

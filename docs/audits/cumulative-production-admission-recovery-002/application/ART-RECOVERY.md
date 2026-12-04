@@ -91,6 +91,16 @@ manifest binding. Those controls do not execute or qualify an application.
 
 ## Remaining qualification
 
+The subsequent [complete local headless cohort](local-art-readback.json) at
+`27652940dd3b6b11601e9cd905d7460c72d5dc3d`, tree
+`8f194e3a346dfb580b54022a43cf084ddfacd32f`, passed all nine original fixtures and
+1,827 checks. The runner verified clean source before and after the campaign,
+with all original per-case deadlines retained. Summed process duration was
+142.511197 seconds. Every process exited naturally with zero failures. This
+receipt preserves each raw-log digest; the original raw files are local evidence,
+not a claimed GitHub artifact. The 24,591-byte original full receipt has SHA-256
+`52a8035cff856d9cf7683d0b1c0d386fc47414f162eae620436cab77b7823a6b`.
+
 Fresh complete headless/displayed collaborative Art, Windows installed evaluator,
 preview and capture outcomes remain required. This audit will receive a separate
 source-bound result checkpoint. Passing T2 Art cases or the 35-check local replay

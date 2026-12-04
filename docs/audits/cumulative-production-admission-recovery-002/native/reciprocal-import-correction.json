@@ -1,0 +1,134 @@
+{
+  "correction": "Permit a new .uid or .import only when its backing original resource exists in the source-stage inventory. Preexisting sidecars remain protected. Retain generated sidecar bytes, their hashes, complete final protected inventory and explicit added/changed/removed differences for independent readback.",
+  "disposition": "Draft/HOLD",
+  "failed_hosted_run": {
+    "linux_artifact_bytes": 30927473,
+    "linux_artifact_id": 15851616995,
+    "linux_artifact_sha256": "c5a5115ee6375c978c068a9b884c2c29e1b81e6f1006d90e9a081b50744efc9d",
+    "linux_job": 145116577156,
+    "original_failure": "Nine graphical recipes failed at real button opens one lazy inline dock; source_stage_unchanged was also false. No helper publication.",
+    "run_attempt": 1,
+    "run_id": 47354869059,
+    "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771"
+  },
+  "hosted_rerun_required": true,
+  "local_causal_replay": {
+    "added": {},
+    "changed": {},
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "final_audit_sha256": "47139ef609972e53f58c2d7ebf4342305aa82fce03868d8e40f86e5809050695",
+    "import_exit": 0,
+    "import_log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+    "new_import_sidecars": {
+      "godot/data/strata2/imports/alpha-cutout.png.import": "2073d433e81c694a21dbd3522894718b6d80529e6f0f439814b9de4dfc2cf25c",
+      "godot/data/strata2/imports/left-half-mask.png.import": "fd7a81adaa400e92ace5560e8293324bba539f0259ea1bf2f368e24db4de5cda",
+      "godot/data/strata2/reference-imports/asteroid-service-gallery.mask.png.import": "7a83e6764059f2d6e4ca1db2a737df8a23eaba1252cfbd10f9d8761d523149df",
+      "godot/data/strata2/reference-imports/asteroid-service-gallery.png.import": "cde59e5c151021c1b29fd30a9321b28d7e347606a3bd1af79fb96b477211f41d",
+      "godot/data/strata2/reference-imports/rocket-hangar-frame.mask.png.import": "3dcad61524fba55ad9403c1fdb8f4c2103c73570cbd68ffbb1fac486f6547f45",
+      "godot/data/strata2/reference-imports/rocket-hangar-frame.png.import": "ed482d338c3696084361aacc0bc92de31a774c1c2a14b324556acedf6866d8dc"
+    },
+    "new_uid_sidecars": 1220,
+    "protected_files": 1721,
+    "removed": [],
+    "scope": "Exact source archive, same verified Linux helper and selected U/Rapier libraries; editor import only. This does not qualify graphical recipes.",
+    "source_archive_sha256": "db3a8b6aaf1be21e83d7de064356829e1862001906215402463ef8f5bb5f3195",
+    "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+    "source_tree": "75bc9d6f5748ed8b456c730642bfd7bef5c357b4"
+  },
+  "other_blocker": "Graphical fixture actual input routing remains separately investigated by Workbench specialist. No assertion, recipe, workload, timeout or renderer is changed by this correction.",
+  "physical_owner_acceptance": false,
+  "reciprocal_research_acceptance": false,
+  "schema": "cybersand.cumulative-recovery.reciprocal-import-correction.v1",
+  "source_archive_correction": {
+    "canonical_tar_sha256": "db3a8b6aaf1be21e83d7de064356829e1862001906215402463ef8f5bb5f3195",
+    "original_difference": "Ambient Git LFS filters expanded17 unselected runtime/helper paths on the hosted runner. The local archive retained their pointer blobs. Canonical archive now disables smudge/process and fixes LF/archive modes.",
+    "original_hosted_archive_sha256": "841903671e5b06bdb46deb6ac17c1e6ff2dc462e29ad02ae7901a5190da8d2ad",
+    "original_lfs_pointer_population": {
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+        "bytes": 7747584,
+        "sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+      },
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+        "bytes": 6561184,
+        "sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+      },
+      "godot/addons/godot-rapier2d/bin/godot_rapier.wasm": {
+        "bytes": 2754113,
+        "sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so": {
+        "bytes": 10531096,
+        "sha256": "d8d71fd6f953972e6b650c1bf53b667433fe5a2461f21d221104d42c45251b86"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so": {
+        "bytes": 8077888,
+        "sha256": "70d5dfb0dc60b3276047a17bb9824750fa527f1b46759024e23459e232343cd2"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so": {
+        "bytes": 11996416,
+        "sha256": "93709c0b597f801f2a476bf50f4234639cc6f902746a5a7dfbc04ae0c8322467"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so": {
+        "bytes": 10838824,
+        "sha256": "fb05e284467399144698b77412196604d136886a164fa881d13e385429607909"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64": {
+        "bytes": 8836448,
+        "sha256": "38feab99c6b53e30aa7664afced37c1e11956999d930456fb6df0da552371d54"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64": {
+        "bytes": 9540432,
+        "sha256": "164927dce3772601f75a63a7f587acc0d4e59755598ccb453f21c8dac212c55c"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so": {
+        "bytes": 9872888,
+        "sha256": "021a237af3bd99170a7b220369295e69d78f0c57ab6cc8fc93dc9a79be203358"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so": {
+        "bytes": 10217600,
+        "sha256": "f4e7041aef2a508739688ea67b83802765c2249629288e5ff986079d75aab7f5"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so": {
+        "bytes": 12012020,
+        "sha256": "9e10814c3ede242b0dc95737aecec4837b9468d170e82a29dea5013614e242bd"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+        "bytes": 117219088,
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib": {
+        "bytes": 18692816,
+        "sha256": "7ad1dc7a59a2689f2248ad9f1961574851acae96d1a249b39f0ecd881528569b"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll": {
+        "bytes": 8677376,
+        "sha256": "b5de2d56a30cef7d7ef9a1afc7a0fa7e5f2c3e3c12fc31643b60a1729ee901c9"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll": {
+        "bytes": 8747008,
+        "sha256": "0e0de310bee74df67e1a5ff0532f51edd27338196c231c81817a938bee48a2ad"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+        "bytes": 9985536,
+        "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+      },
+      "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm": {
+        "bytes": 2751606,
+        "sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2"
+      },
+      "godot/tools/gentek_reciprocal": {
+        "bytes": 1554128,
+        "sha256": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206"
+      },
+      "godot/tools/gentek_reciprocal.exe": {
+        "bytes": 3283968,
+        "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+      }
+    },
+    "permitted_materialization": "Only the existing exact selected native and Rapier libraries and verified target helper; helper binding is the fourth explicit override. Other platform/runtime paths remain original pointer bytes.",
+    "real_lfs_archive_control": "A real Git/LFS fixture expands its object under ambient smudge, retains exact committed pointer under canonical flags, and passes.",
+    "source_archive_policy": "git-pointer-tar-v1",
+    "source_images_are_ordinary_git_blobs": true
+  }
+}
