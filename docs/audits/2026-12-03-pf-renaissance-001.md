@@ -259,6 +259,52 @@ apply (now including the pour readback), pressure, C2048, Rapier, policy and
 microscenario tests pass on DLL
 `de2485787abcc24b75920abb308eb7f39024c37a9f2a99d5421aecaeca22f0cd`.
 
+### B2 gravity and brink follow-up (2026-12-04)
+
+Owner feedback on DLL `de248578…`: a milder waterwall remained at the lip of
+the owner scene, and a large falling body of Water slid down as an upright
+wall ("not so subtle"); the owner asked for better gravity emulation of
+falling liquid. Cause: every B2 fall moved exactly one row per tick, so a
+falling body kept its shape and speed, and a pour's sideways speed (also at
+most one cell per tick) made it slant at about 45° as a curtain in front of
+the face. Changes, all inside B2:
+
+- **Accelerated falls.** A per-cell fall speed (`PressureChunk::fall`, one
+  byte, 1/16 cell per tick, allocated only in B2 Worlds) gains 1/16 cell per
+  tick² (Ballistic Water's gravity, rounded) up to 6 cells per tick (its cap).
+  A falling run (Water over open, resident Empty) moves as a unit: bottom-up,
+  its lowest cell checks its path and moves up to its speed in rows; the
+  cells above follow by the same shift into cells the run vacated (re-checked
+  for intervening diagonal falls). One rounding draw per tick keeps runs at
+  one speed level with each other. Lateral moves of falling Water hand their
+  speed to the cell they fill. The speed is hashed (Water cells only) and
+  serialized with the pressure sidecar.
+- **Landing splash.** A cell that stops after falling faster than two cells
+  per tick turns that speed into sideways flow, so pours spread where they
+  land instead of piling into cones.
+- **Brink spill.** A covered cell beside an open drop at atmospheric
+  pressure (Empty beside and below-beside, gas gauge ≤ 0) spills diagonally
+  out; the column above follows it down in the same sweep, so a face over a
+  lip draws down. Not into a pressurized gas pocket.
+- Falling Water no longer levels sideways in mid-air, and WCX-FR face release
+  skips B2 falling Water (it had shed parcels backwards from curtains and
+  falling bodies as if they held hydrostatic pressure).
+
+Evidence (bench `drop` scene added: a 80×300 free block over a floor, 512×1024):
+the block now falls intact, lands at about tick 145 instead of about tick 670 (one row per tick), and
+has spread to a low layer by tick 400. On the owner scene (1024², B2,
+6 workers) the pour drops as a near-vertical stream and the slanted curtain
+is gone; the basin drains faster. Bell probe after 600 ticks 85.6 k cells
+(86.8 k before; the pocket still holds). New native regression
+`bulk_falls_accelerate_and_stay_whole` (lowest row ≥ 139 at tick 50, block
+whole, landed pile ≤ 16 rows by tick 300, conserved, one and four workers
+agree). Cost, ABBA against the `a7c135251` build (LLVM-MinGW -O3, 6 workers,
+600 ticks, n=2, hashes differ by design): owner scene −6.7% mean, vessels
++0.0%, deep +4.6%, dam break +3.0% (an interior fast path skips the notch and
+brink tests when both cells diagonally below are filled). Still open: a landed body collapses at the one-cell-per-tick lateral
+cap (like the dam-break block), and the very first tick of a scene can still
+face-release before any fall speed exists.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

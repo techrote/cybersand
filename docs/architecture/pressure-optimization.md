@@ -384,7 +384,11 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   head/gas invalidation. Worker-count deterministic. It omits coherence,
   Water-kernel reactions and flow mixing. Workbench switch: **PF bulk**.
   Water in a falling run keeps its sideways velocity and never compresses or
-  compacts. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
+  compacts; it falls as a unit at a per-cell speed (`PressureChunk::fall`,
+  hashed and serialized) that gains gravity each tick up to Ballistic Water's
+  cap, and turns into a sideways splash on landing. A covered cell beside an
+  open drop at atmospheric pressure spills diagonally so faces over a lip
+  draw down; face release skips falling Water. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
   ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
   Water and lets Ballistic Water pass through falling streams.
   Owner-feedback revision and evidence: the
