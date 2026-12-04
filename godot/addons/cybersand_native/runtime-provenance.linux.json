@@ -2,7 +2,7 @@
   "acceptance": "This exact source-matched runtime passed Godot 4.7 import and the seven retained donor controls on actual Linux/Windows: PF bulk and Fast PF gas Workbench Apply/120-tick progress/return to exact PF, reference/cached/cached_dormant exact parity and gas invalidation, C2048 prepared admission, real Rapier coupling, pressure-reference quantity/restore/default/worker controls, liquid-policy refusals and the MicroScenario Workbench. Opt-in B2 and approximate gas are distinct from exact PressureFlow. Full Ready PR admission and fresh physical-PC execution remain separate.. Every required helper completed with no skips or errors.",
   "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
   "build_attempt": "1",
-  "build_commit": "bc9058ec3463dedb2fa211082784ca43b7dbd52e",
+  "build_commit": "f88d6ed082ead1ce80aee93b8774e81ee6dc43a9",
   "build_inputs": {
     ".gitattributes": "2f79196261f8f328519890fa1ee7c126d3a63253baeb52dac0cce2cbac0c985d",
     ".github/workflows/gdextension.yml": "c8c9d3bfc14dcd22d4135b161d8377d766ac6d904c9df69b07e02d196bb8c90e",
@@ -11,7 +11,7 @@
     "Makefile": "addf1a63b9d2dcd0bbdeff73f5699847d426f086f4978eb7580fb81c94951111",
     "build_windows_msvc.bat": "5ba00229f7393511170611f3f4d864fced744fd9cffbe00e3f151f6ac04e75df",
     "docs/audits/2026-12-03-pf-renaissance-001.md": "14b2ea38b9a966f7da450fd90d16dc00ccf8fbe8df59c1bebfa3c0b4818c26a1",
-    "docs/audits/2026-12-04-pf-production-reconciliation-001.md": "bd69b53a25ddbaeb5c016f2ba0af87724afdbd2ecdc3b847c58c0894a4a7f927",
+    "docs/audits/2026-12-04-pf-production-reconciliation-001.md": "ed2411d2e665971b005d72e0a14d63fd67bb920ca83ed5fc779b79db60046413",
     "examples/worldgen/architectural-three-style.json": "b875540d53c0c43309808383868c0ca20d0163185d6b75aa921ea4754361b0fa",
     "examples/worldgen/architectural/a-frame-hall.style.json": "1c62851c7c1eff93e49bf5a5a3c1122ed0e788b73e6b5a4d1f42af966fe9524c",
     "examples/worldgen/architectural/arched-viaduct.style.json": "9aee72a6511ce73b99f03f110ebce1e54dba57d2b90d475976cf144977809782",
@@ -1263,7 +1263,7 @@
     "godot/tests/test_workbench_running_workshop.gd": "b80fae59f2153106b6258f28269b87d49ba007b92a7f5747579809f40d548e6e",
     "godot/tests/test_workbench_same_frame_continuation.gd": "58bd856a73c76cd3ede124830fface3acf5e533459612557ff3253e68ec342a5",
     "godot/tests/test_workbench_same_frame_integration.gd": "b100a24309db33406ddb4b8e4ae6aaee5568821bca6b498ce1be6fec320f4296",
-    "godot/tests/test_workbench_sample_idle.gd": "08b676ea9010ba84ad4f83ffc1208e446486973643caac0edfd6238f85c9a59b",
+    "godot/tests/test_workbench_sample_idle.gd": "554598e0f9d6ad6894855ce9db82e5fc38a1f9c3a38909ed39a18474a8c0b87b",
     "godot/tests/test_workbench_spray_rearm.gd": "2b237251421b37004de9883c999b1a3cbb4f271fa0b6f6caf3d6a4886272e94d",
     "godot/tests/test_workbench_strata_document.gd": "ed1bfa3513810b9a282d46b779e98ac39e635072c22609e9163f31ce74c962b0",
     "godot/tests/test_workbench_strata_layers.gd": "010ea848cfa8216de63bacc7230f70f17bab56f26d2575dd9560d9bd4bbfd5e9",
@@ -1412,7 +1412,7 @@
     "tools/ci/godot_scheduling_profile.json": "b6c69784aba12b11b622ed337852ed5cf2c6e36ccb65d1fe92fdaf7085e882de",
     "tools/ci/godot_timeout_diagnostics.py": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
     "tools/ci/lcb001_shared_contract_runtime_publication.py": "513d33b3fa3b4e2aa3e2af5abc65a253566111e1d25d505d86834b04c25922bd",
-    "tools/ci/pf_renaissance_publish_request.json": "1d8c8ef9acb213b926f1d9796cb3dc9208fd0f0ebea8a0b0cc888d2762efc552",
+    "tools/ci/pf_renaissance_publish_request.json": "324bd7a63d37d15622c1a513c328c4d3a4da9e552c78e3ed59a4f4edd715a5a8",
     "tools/ci/pf_renaissance_runtime_publication.py": "7dad359a6aac00985c2a6f145203f865195defefbedea7a49ef94d4639eae533",
     "tools/ci/physical_progress_watchdog.py": "3e56def37106eabb44d8ce5e04eed82a431be66126cf7f365c0aac050cd3b379",
     "tools/ci/run_godot_regressions.py": "4dc9627f456b409b34b0fa82e1e0c68bce872cdbc4f1b7fd5055aaf9cfe79ed3",
@@ -1429,7 +1429,7 @@
   "schema_version": 1,
   "sha256": "81eb495389652d8e8807c7fb9ab49b55be5197c2428a0c7fcfd5c52660f8e2a2",
   "size": 5748112,
-  "source_commit": "bc9058ec3463dedb2fa211082784ca43b7dbd52e",
+  "source_commit": "f88d6ed082ead1ce80aee93b8774e81ee6dc43a9",
   "source_input_hash_kind": "SHA-256 of canonical Git blob bytes; CRLF working files normalize to LF",
   "source_inputs": {
     "godot/native_extension/cyber_demo_bridge.hpp": "8e09e35203218d2f48aa1f74c3caa9d7cfd26d6a7679823c8ca2ae307f1aaffe",
@@ -1549,12 +1549,12 @@
     "native/src/world_quantity.inc": "c1e3666e8c84fdfe13e314a020f97188be86154a6a53134a5fe6833bb20e98d2",
     "native/src/world_wave.inc": "9f9d3f802e8df52f4c8cd882af927f3c5ddd292dd3f7bbd793b6eaf1109815dc"
   },
-  "source_tree": "2d134c4187872a4f6b2c3df723aac55a0135ebe4",
+  "source_tree": "68295cc1240c085a0039d95302853b4b5e402915",
   "status": "validated-development-runtime",
   "toolchain": "Build host: GitHub-hosted Ubuntu 24.04; Linux x86_64 target\ngodot-cpp=101ae38034304346a46ea9ea84ae156d3e860496; SCons=4.10.1\ng++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nGNU ld (GNU Binutils for Ubuntu) 2.42\nbc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666  /home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a",
   "validated_platform": "Linux x86_64 Godot 4.7 (actual GitHub-hosted headless execution)",
-  "validation_output": "pf-renaissance-runtime-attempt-1-linux-47438245235/validation.json",
-  "validation_sha256": "4c6beec28afe32d749a0527bc3027b1c3140c16fdd784f8876ebb4802ab4f381",
+  "validation_output": "pf-renaissance-runtime-attempt-1-linux-47446784948/validation.json",
+  "validation_sha256": "d583a50dc042899bae7777b87c917643d8e9c50bb53fef03407655d01a3a3e49",
   "workflow_attempt": "1",
-  "workflow_run": "https://github.com/techrote/cybersand/actions/runs/47438245235"
+  "workflow_run": "https://github.com/techrote/cybersand/actions/runs/47446784948"
 }
