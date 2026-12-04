@@ -296,9 +296,9 @@ class AdmissionTests(unittest.TestCase):
         self.assertFalse(report["completed"])
 
     def test_lost_finalization_reserve_does_not_qualify_completed_child_footers(self):
-        # Four admission observations precede finalization. This synthetic clock
+        # Four admission/completion pairs precede finalization. This synthetic clock
         # jump tests accounting refusal, not a claim about application timing.
-        with mock.patch.object(subject.time, "monotonic", side_effect=[0, 0, 0, 0, 5200]):
+        with mock.patch.object(subject.time, "monotonic", side_effect=[0] * 8 + [5200]):
             status, report, calls = self.run_cohort(subject.scheduling.ExecutionBudget(6000, started=0))
         self.assertEqual(status, 1)
         self.assertEqual(len(calls), 3)

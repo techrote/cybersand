@@ -39,6 +39,8 @@ def verify_process(folder: Path, record: dict, name: str, *, graphical: bool = F
             and record.get("timeout_kind") is None and record.get("launch_error") is None
             and record.get("skip_messages") == [],
             "Process did not complete naturally and successfully: " + name)
+    require(finite_number(record.get("seconds")) and record["seconds"] >= 0,
+            "Process wall-time measurement is invalid: " + name)
     require(not graphical or record.get("requires_display") is True, "Graphical execution was not observed: " + name)
     path = evidence_path(folder, record.get("log"))
     require(sessions.digest(path) == record.get("log_sha256"), "Original process output changed: " + name)
@@ -169,22 +171,25 @@ def verify_budget(folder: Path, document: dict) -> None:
                           "admission": "full-case-watchdog-plus-readback-cleanup-and-terminal-reserve"},
             "Parent-budget execution envelope or final reserve changed")
 
-    # Remaining values are emitted to milliseconds. Permit only their combined
-    # rounding uncertainty; never reduce a child watchdog or metadata reserve.
+    # Admissions and completed intervals use the SAME parent monotonic clock.
+    # The separate perf_counter process durations are useful measurements but
+    # cannot establish a millisecond-exact decrement of a differently quantized
+    # Windows clock. Permit only serialization rounding on the common clock.
     tolerance = 0.003
-    previous_remaining, previous_process_seconds = expected_seconds, 0.0
+    previous_remaining = expected_seconds
     admissions = [(document.get("identity_admission"), "source-and-runtime-identity",
-                   values["godot_import_seconds"], False, 0.0),
+                   values["godot_import_seconds"], False, document.get("identity_budget_interval"), 0.0),
                   (document.get("preflight_admission"), "import",
                    document["preflight"].get("timeout_seconds"), False,
-                   document["preflight"].get("seconds"))]
+                   document.get("preflight_budget_interval"), document["preflight"].get("monotonic_seconds"))]
     admissions.extend((row.get("budget_admission"), row["evidence_directory"],
-                       row["process"].get("timeout_seconds"), True, row["process"].get("seconds"))
+                       row["process"].get("timeout_seconds"), True, row.get("parent_budget_interval"),
+                       row["process"].get("monotonic_seconds"))
                       for row in document["results"])
     cleanup = sessions.regressions.execution_policy.godot_process_cleanup_seconds()
-    for admission, stage, timeout, readback, process_seconds in admissions:
+    for admission, stage, timeout, readback, interval, process_seconds in admissions:
         require(isinstance(admission, dict) and finite_number(timeout) and timeout > 0
-                and finite_number(process_seconds) and process_seconds >= 0,
+                and isinstance(interval, dict) and finite_number(process_seconds) and process_seconds >= 0,
                 "Missing or invalid parent-budget process admission")
         required = timeout + cleanup + (values["operation_seconds"] if readback else 0) + reserve
         remaining = admission.get("remaining_seconds")
@@ -192,13 +197,20 @@ def verify_budget(folder: Path, document: dict) -> None:
                 and finite_number(admission.get("required_seconds")) and admission["required_seconds"] == required
                 and admission.get("terminal_reserve_seconds") == reserve
                 and finite_number(remaining) and remaining >= required
-                and remaining <= previous_remaining - previous_process_seconds + tolerance,
+                and remaining <= previous_remaining + tolerance,
                 "Parent-budget admission shortened, restarted, reordered or exceeded its allowance: " + stage)
-        previous_remaining, previous_process_seconds = remaining, process_seconds
+        completed = interval.get("completed_remaining_seconds")
+        require(set(interval) == {"clock", "stage", "started_remaining_seconds", "completed_remaining_seconds"}
+                and interval.get("clock") == "time.monotonic" and interval.get("stage") == stage
+                and interval.get("started_remaining_seconds") == remaining
+                and finite_number(completed) and 0 <= completed <= remaining
+                and completed <= remaining - process_seconds + tolerance,
+                "Parent-budget completed interval is missing, changed or inconsistent: " + stage)
+        previous_remaining = completed
     final = document.get("finalization_budget")
     require(isinstance(final, dict) and final.get("required_seconds") == reserve
             and finite_number(final.get("remaining_seconds")) and final["remaining_seconds"] >= reserve
-            and final["remaining_seconds"] <= previous_remaining - previous_process_seconds + tolerance,
+            and final["remaining_seconds"] <= previous_remaining + tolerance,
             "Parent-budget final evidence reserve is missing or contradictory")
 
 

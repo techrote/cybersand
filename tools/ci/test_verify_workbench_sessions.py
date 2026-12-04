@@ -58,8 +58,15 @@ class CampaignTests(unittest.TestCase):
                     "terminal_reserve_seconds": values["godot_metadata_seconds"]}
         self.document["identity_admission"] = admission("source-and-runtime-identity", 9000.0, False)
         self.document["preflight_admission"] = admission("import", 8999.0, False)
+        def interval(value):
+            return {"clock": "time.monotonic", "stage": value["stage"],
+                    "started_remaining_seconds": value["remaining_seconds"],
+                    "completed_remaining_seconds": value["remaining_seconds"] - 1.0}
+        self.document["identity_budget_interval"] = interval(self.document["identity_admission"])
+        self.document["preflight_budget_interval"] = interval(self.document["preflight_admission"])
         for i, row in enumerate(self.document["results"]):
             row["budget_admission"] = admission(row["evidence_directory"], 8998.0 - i, True)
+            row["parent_budget_interval"] = interval(row["budget_admission"])
         self.document["finalization_budget"] = {"remaining_seconds": 8996.0,
                                                  "required_seconds": values["godot_metadata_seconds"]}
 
@@ -108,7 +115,7 @@ class CampaignTests(unittest.TestCase):
                     "--script", "res://tests/" + name + ".gd"] if name != "import" else
                    ["godot", "--headless", "--path", self.identity["project_path"], "--editor", "--quit"])
         return {"name": name, "status": "passed", "natural_completion": True, "returncode": 0,
-                "diagnostic_error": False, "requires_display": graphical, "seconds": 1.0,
+                "diagnostic_error": False, "requires_display": graphical, "seconds": 1.0, "monotonic_seconds": 1.0,
                 "execution_policy": self.identity["execution_policy"], "timeout_seconds": 1200.0, "skip_messages": [],
                 "command": command,
                 "log": path.name, "log_sha256": subject.sessions.digest(path)}
@@ -149,6 +156,7 @@ class CampaignTests(unittest.TestCase):
             row["case"] = row["process"]["name"] = name
             row["evidence_directory"] = row["evidence_directory"].replace("test_session", name)
             row["budget_admission"]["stage"] = row["evidence_directory"]
+            row["parent_budget_interval"]["stage"] = row["evidence_directory"]
             row["process"]["command"][-1] = "res://tests/" + name + ".gd"
             path = self.folder / row["evidence_directory"] / "engine-lab.png"
             path.write_bytes(b"synthetic framebuffer identity")
@@ -211,11 +219,47 @@ class CampaignTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "Parent-budget admission"):
                 self.verify()
 
-    def test_original_process_wall_time_must_consume_parent_allowance(self):
-        self.document["results"][0]["process"]["seconds"] = 2.0
-        self.document["summary"] = subject.sessions.summarize(self.document)
+    def test_completed_parent_clock_interval_must_consume_its_allowance(self):
+        self.document["results"][0]["parent_budget_interval"]["completed_remaining_seconds"] -= 1.0
         with self.assertRaisesRegex(ValueError, "Parent-budget admission"):
             self.verify()
+
+    def test_parent_clock_does_not_infer_a_perf_counter_resolution(self):
+        # This 6ms difference reproduces the observed Windows clock mismatch.
+        # The common parent clock still consumes its complete recorded interval.
+        self.document["results"][0]["process"]["seconds"] = 1.006
+        self.document["summary"] = subject.sessions.summarize(self.document)
+        self.verify()
+
+    def test_long_actual_child_cannot_claim_zero_parent_consumption(self):
+        row = self.document["results"][0]
+        row["process"]["monotonic_seconds"] = 10.0
+        row["parent_budget_interval"]["completed_remaining_seconds"] = row["budget_admission"]["remaining_seconds"]
+        with self.assertRaisesRegex(ValueError, "completed interval"):
+            self.verify()
+
+    def test_same_clock_child_measurement_is_mandatory_and_finite(self):
+        original = copy.deepcopy(self.document)
+        for value in (None, True, float("nan"), -1.0):
+            self.document = copy.deepcopy(original)
+            self.document["results"][0]["process"]["monotonic_seconds"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "process admission"):
+                self.verify()
+
+    def test_missing_restarted_reordered_or_nonfinite_parent_interval_is_refused(self):
+        original = copy.deepcopy(self.document)
+        variants = (None, {"clock": "time.perf_counter"}, {"stage": "another-case"},
+                    {"started_remaining_seconds": 9999.0}, {"completed_remaining_seconds": 9999.0},
+                    {"completed_remaining_seconds": float("nan")}, {"completed_remaining_seconds": True})
+        for mutation in variants:
+            self.document = copy.deepcopy(original)
+            row = self.document["results"][0]
+            if mutation is None:
+                row.pop("parent_budget_interval")
+            else:
+                row["parent_budget_interval"].update(mutation)
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.verify()
 
     def test_final_metadata_reserve_cannot_be_erased_or_restarted(self):
         original = copy.deepcopy(self.document["finalization_budget"])
