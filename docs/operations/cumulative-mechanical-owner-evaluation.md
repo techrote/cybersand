@@ -53,6 +53,22 @@ Existing ordinary actor rosters, layered Strata documents and Persistent Areas
 are outside this admission route. The original body and geometry budgets remain
 binding; refused or deferred fragments are not silently deleted.
 
+## Material authoring scope
+
+The complete cumulative palette is available for ordinary painting, inspection,
+creative construction and authored-map saving. These controls use the shipped
+native runtime and need no installed Python or compiler.
+
+The Materials Lab can display the existing catalogue, inspect all 198 material
+slots and run built-in native experiments using the shipped material laws. It
+can also edit a draft material copy. **Validate**, **Build + check definition**,
+compiling and comparing edited native definitions, and built-definition export
+belong to the source development workflow. They
+require a development checkout, Python and a C++ compiler and are explicitly
+unavailable in this portable evaluator. A draft edit does not change the
+shipped native material laws or create a qualified new material. Use ordinary
+Workbench authoring for the dependency-free owner evaluation sequence below.
+
 ## Save and end a session
 
 **Save authored start** stores the ordinary authored map and supported starting

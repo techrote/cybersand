@@ -247,7 +247,7 @@ func _build_candidate(page: VBoxContainer) -> void:
 	var environment := _row(page)
 	var tools := CheckButton.new()
 	tools.text = "Choose build tools…"
-	tools.tooltip_text = "The launcher supplies these tools automatically. Open only to choose a different Python or C++ compiler."
+	tools.tooltip_text = "Source-definition authoring requires a full repository checkout and Python 3. Building definitions also requires a C++20 compiler. Choose executable paths available on this computer."
 	page.add_child(tools)
 	page.move_child(tools,page.get_child_count()-2)
 	environment.hide()
@@ -626,6 +626,8 @@ func _refresh_candidate_status() -> void:
 		"Compiled/tested — isolated native World":"Simulation completed — test only",
 		"Validated candidate":"Settings checked — ready to build"}
 	_candidate_label.text = labels.get(candidate_state,candidate_state)
+	if not FileAccess.file_exists(service.source_tool()):
+		_candidate_label.text = "Source-definition authoring needs the full repository checkout and its build tools. Catalogue inspection and native experiments with existing materials remain available."
 	if not candidate_digest.is_empty(): _candidate_label.text += "  ·  digest " + candidate_digest
 	if not candidate.is_empty():
 		_candidate_label.text += "\nTemplate %d → candidate %d / %s. No production activation." % [candidate.template_id,candidate.target_id,candidate.descriptor.name]

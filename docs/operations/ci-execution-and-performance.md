@@ -448,3 +448,14 @@ The audit's [admission plan](../audits/ci-qualification-renaissance-001/admissio
 records paired component benefits, measured CPU increases, provisional scheduling
 estimates and unresolved whole-workflow qualification. Neither the resource
 selector nor an advisory status/model report can grant behavioural success.
+
+## Matched shader diagnostic budget
+
+The admission-closure diagnostic retains its four original 600-second child
+process ceilings and adds two independent 600-second complete-finish capture
+probes, one for each sealed shader overlay. The six-child worst-case sum is
+60 minutes. Its 75-minute Windows parent job reserves another 15 minutes for
+checkout, download, extraction, exact custody verification, readback and artifact
+upload. This parent accounting preserves every child ceiling and the original
+60-second graphical application predicate. Each overlay remains explicitly
+diagnostic; success does not qualify a complete source-matched application.

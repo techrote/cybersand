@@ -49,6 +49,22 @@ Existing ordinary actor rosters, layered Strata documents and Persistent Areas
 are outside this admission route. The original body and geometry budgets remain
 binding; refused or deferred fragments are not silently deleted.
 
+## Material authoring scope
+
+The complete cumulative palette is available for ordinary painting, inspection,
+creative construction and authored-map saving. These controls use the shipped
+native runtime and need no installed Python or compiler.
+
+The Materials Lab can display the existing catalogue, inspect all 198 material
+slots and run built-in native experiments using the shipped material laws. It
+can also edit a draft material copy. **Validate**, **Build + check definition**,
+compiling and comparing edited native definitions, and built-definition export
+belong to the source development workflow. They
+require a development checkout, Python and a C++ compiler and are explicitly
+unavailable in this portable evaluator. A draft edit does not change the
+shipped native material laws or create a qualified new material. Use ordinary
+Workbench authoring for the dependency-free owner evaluation sequence below.
+
 ## Save and end a session
 
 **Save authored start** stores the ordinary authored map and supported starting
@@ -81,7 +97,7 @@ the remaining tissue to retire. This recovery does not close the original
 botanical maturity or forest contracts.
 Physical Windows owner acceptance is a separate required disposition.
 
-Extract the complete archive into a new folder. No installed Godot, compiler, Rust or Git LFS is required. The included engine uses Compatibility rendering at 1920×1080. Selected backend: addon 0.35.2 / Rapier2D 0.35.1 with the selected deferred-BVH correction.
+Extract the complete archive into a new folder. Ordinary Workbench operation requires no installed Godot, Git, Python, compiler, Rust or Git LFS. The included engine uses Compatibility rendering at 1920×1080. Selected backend: addon 0.35.2 / Rapier2D 0.35.1 with the selected deferred-BVH correction.
 
 The coherent cap remains 16 bodies and presentation cap 32,768 rectangles. Native workers: 1/2/4/6 subject to host capacity. Native ticks/s, mechanical segments/s and rendered FPS are distinct.
 
