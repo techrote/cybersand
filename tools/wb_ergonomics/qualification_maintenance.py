@@ -9,7 +9,10 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import common as c
+if __package__:
+    from . import common as c
+else:
+    import common as c
 
 CASES = (
     ("numeric-focus", "test_workbench_numeric_focus.gd", "WB_NUMERIC_FOCUS", None),

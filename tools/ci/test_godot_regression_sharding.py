@@ -1229,6 +1229,44 @@ def registered_cases():
 
 
 class ArchitectureContextTests(unittest.TestCase):
+    def test_workbench_restart_pairs_keep_real_fixture_and_refuse_missing_context(self):
+        from workbench_restart_context import PREF_SEED, PREF_REOPEN, CANVAS_SEED, CANVAS_REOPEN
+        names = {PREF_SEED, PREF_REOPEN, CANVAS_SEED, CANVAS_REOPEN}
+        cases = [case for case in subject.discover_cases() if case.name in names]
+        self.assertEqual({case.name for case in cases}, names)
+        self.assertTrue(all(case.requires_display and context.windows_applicable(case) for case in cases))
+        self.assertEqual({tuple(case.name for case in group) for group in context.scheduling_units(cases)},
+                         {(PREF_SEED, PREF_REOPEN), (CANVAS_SEED, CANVAS_REOPEN)})
+        with tempfile.TemporaryDirectory() as directory:
+            contexts = context.prepare_contexts(cases, Path(directory))
+            self.assertEqual(contexts[PREF_SEED], contexts[PREF_REOPEN])
+            self.assertEqual(contexts[CANVAS_SEED], contexts[CANVAS_REOPEN])
+            self.assertNotEqual(contexts[PREF_SEED]["APPDATA"], contexts[CANVAS_SEED]["APPDATA"])
+            for name in (PREF_REOPEN, CANVAS_REOPEN):
+                case = next(case for case in cases if case.name == name)
+                kwargs = subject.context_case_kwargs(case, contexts, [])
+                self.assertIsNone(kwargs["restart_writer"])
+                self.assertEqual(len(kwargs["failed_context_producers"]), 1)
+
+    def test_workbench_restart_passes_only_original_closed_writer_witnesses(self):
+        import workbench_restart_context as restart
+        writer = {"name": restart.PREF_SEED, "role": "case", "status": "passed", "pid": 42,
+                  "restart_evidence": {"restart_input": {"relative_path": restart.maintenance.PREFERENCES_SAVE,
+                                                        "sha256": "a" * 64}}}
+        self.assertEqual(restart.writer_witness(restart.PREF_REOPEN, writer),
+                         ["--wb-preferences-writer-pid=42", "--wb-preferences-sha256=" + "a" * 64])
+        self.assertEqual(restart.writer_witness(restart.PREF_REOPEN, {**writer, "status": "failed"}), [])
+        with self.assertRaises(ValueError):
+            restart.writer_witness(restart.CANVAS_REOPEN, writer)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                restart.prepare(restart.PREF_SEED, {}, None)
+            env = {"WB_RESTART_ROOT": directory}
+            args = restart.prepare(restart.PREF_SEED, env, None)
+            self.assertIn("--wb-preferences-phase=seed", args)
+            with self.assertRaises(FileExistsError):
+                restart.prepare(restart.PREF_SEED, env, None)
+
     def test_legacy_graphical_driver_flags_keep_the_exact_original_windows_command(self):
         flags = ("--rendering-driver", "opengl3_angle", "--script", "res://tests/test_water_presentation_render.gd")
         case = subject.Case("water-render", flags, 1200, 0, True)
