@@ -27,11 +27,12 @@ Full material planes and native request/result records are checked by the
 original validators. PNG readback additionally verifies complete decoded scanline
 lengths, beyond the original chunk CRC and completeness checks.
 
-Five local negative controls passed: changed or duplicated terminal reports;
+Six local negative controls passed: changed or duplicated terminal reports;
 changed process receipts, logs, deadlines and natural-exit claims; a PNG with
 valid CRCs but incomplete image rows; and a self-consistent stage claim that
 attempts to replace another source file; and an orphan generated sidecar or a
-changed protected file in the final audit. These synthetic reader controls are
+changed protected file in the final audit; and an old or ambient source archive
+policy. These synthetic reader controls are
 apparatus validation and do not count as product execution.
 
 At this checkpoint, run `47354869059` at source
@@ -45,3 +46,20 @@ assertion. The producer also recorded `source_stage_unchanged: false`.
 Both are retained blockers; no successful consumer qualification or helper
 publication is claimed here. Full research and physical owner acceptance remain
 outside this renewal.
+
+Independent readback before publication found ambient LFS expansion in the
+original source tar. At exact source `6d561a70ab5600fa55ed0a1dabbff59d9dbe3771`,
+the canonical pointer tar has SHA-256
+`db3a8b6aaf1be21e83d7de064356829e1862001906215402463ef8f5bb5f3195`;
+the original Linux producer recorded
+`841903671e5b06bdb46deb6ac17c1e6ff2dc462e29ad02ae7901a5190da8d2ad`.
+All 20 source LFS pointers are native/Rapier/helper binaries. Seventeen unselected
+binaries differ after the three permitted binary replacements because the hosted
+archive expanded their LFS payloads. PNG resources are ordinary Git blobs.
+
+The corrected collector and reader require `source_archive_policy` equal to
+`git-pointer-tar-v1`, explicitly disable LFS process/smudge filters and require
+`GIT_LFS_SKIP_SMUDGE=1`. They also pin LF conversion and tar modes. The reader
+compares the entire tar hash and every resulting source-file hash. Old stages
+with ambient filter settings cannot be relabelled as corrected qualification.
+Original failed artifacts remain unchanged.

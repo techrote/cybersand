@@ -77,10 +77,32 @@ bytes for [independent readback](delivery/helper-consumer-readback.md). Windows
 also retained an unresolved original 180-second input-integrity timeout; its next
 execution adds phase observations without extending that deadline.
 
-The next frozen qualification source includes
+The current frozen qualification source is
+`108592f32add50cfbc125168e8f1a1089f93b9be`, tree
+`3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef`. It includes
 [five original Windows application replays](application/FOCUSED-DIAGNOSTICS.md)
 and [matched original/observed Architecture routes](application/ARCHITECTURE-OBSERVATION.md).
 They retain the original populations, render settings, predicates and deadlines.
+The [helper campaign](https://github.com/techrote/cybersand/actions/runs/47361202591)
+has a successful Linux native/consumer job and Windows native build; actual
+Windows consumer qualification remains in progress at this checkpoint. The
+[application campaign](https://github.com/techrote/cybersand/actions/runs/47361203732)
+has successful original Pause and stock graphical presentation replays. Their
+[bounded readback](application/FRESH-WINDOWS-EARLY-READBACK.md) retains all 18/12
+checks, and the [principal independent artifact check](application/principal-early-windows-readback.json)
+confirms source, runtime, raw-log and receipt custody. Both original failures
+remain unresolved nonreproductions; first draw still took about 63 seconds.
+Remaining application cases and
+[Architecture](https://github.com/techrote/cybersand/actions/runs/47361202959)
+are in progress. Later results must supersede this explicitly dated checkpoint,
+not be inferred from its partial successes.
+
+The [original performance frontiers](application/ORIGINAL-PERFORMANCE-FRONTIERS.md)
+separate Water's paused graphical cost from native simulation and retain the
+botanical timeout frontiers. The [original mechanical cost readback](native/original-owned-legacy-cost.json)
+authenticates 64 selected vehicle/empty-control processes and exact paired
+physical traces, without closing the full performance population.
+
 Helper [publication](native/reciprocal-publication-contract.md) requires a
 separate explicit request, both actual consumer passes, original artifact
 readback and a four-file branch lease. No failed campaign can publish binaries.
