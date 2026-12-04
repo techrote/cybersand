@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "repository": "techrote/cybersand",
+  "generated_at_utc": "2026-12-04T17:57:02.980446+00:00",
+  "snapshot_atomic": false,
+  "completeness": "All contiguous REST pages through explicit empty terminal page; no duplicate records.",
+  "limitations": "Concurrent changes during pagination remain possible; reauthenticate selected heads and main before action.",
+  "accepted_main": {
+    "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "url": "https://github.com/techrote/cybersand/commit/7b991938a2b66e3d82e062873eac654eada02282"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "count": 30,
+      "sha256": "936cc288630d51e242213ed3cca97ba2d8e64c45c2b64ae55b09b320a4c0b5a7",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=1"
+    },
+    {
+      "page": 2,
+      "count": 30,
+      "sha256": "584905f8e43c99209ff9fe13edf19473e75b875e51ea07103d145115d8e0a66d",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=2"
+    },
+    {
+      "page": 3,
+      "count": 30,
+      "sha256": "053c680f786d6c3a7b4ba03a39812878719a735502ff89e725ffa2b88244113c",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=3"
+    },
+    {
+      "page": 4,
+      "count": 30,
+      "sha256": "9726a94d443631cb448a8de835c1a549aafe84953a9796a8943bb070b3ba2ca5",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=4"
+    },
+    {
+      "page": 5,
+      "count": 30,
+      "sha256": "2664c742c336973dc1814131ea75f91ab15550e1fe80e0dbb7b8833bb8a2c0bc",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=5"
+    },
+    {
+      "page": 6,
+      "count": 30,
+      "sha256": "0aa2b4d86b2b925dffbbea5fa4f9c49a440cc76313095fb91b6f92f56735c2aa",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=6"
+    },
+    {
+      "page": 7,
+      "count": 30,
+      "sha256": "59061b22f348c8e19dfc1dde2e01db2ca8a42d627cff1cccde45b5ed27d9dffb",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=7"
+    },
+    {
+      "page": 8,
+      "count": 30,
+      "sha256": "7b2dbcd766c41811c10d0be2320338d5c47ed6e3ebd3e65a79d0bc59838b73b3",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=8"
+    },
+    {
+      "page": 9,
+      "count": 30,
+      "sha256": "79af1200481c9d0dbdd4c37289a91ee98ba0e383c2730c6fbc466665a6a6210c",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=9"
+    },
+    {
+      "page": 10,
+      "count": 30,
+      "sha256": "924fb6a05e756c1c495424ed16818f149d99ca35f21cd486fa7956ca9d35c365",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=10"
+    },
+    {
+      "page": 11,
+      "count": 30,
+      "sha256": "45594537beb2c4bc16eb82e1fea8f5885998ed045b9b55ee9b90035f15383803",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=11"
+    },
+    {
+      "page": 12,
+      "count": 13,
+      "sha256": "c1af35ea92b5c55ec2719cf7d791524e25875c05c02736d233fba0c35d6ad29e",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=12"
+    },
+    {
+      "page": 13,
+      "count": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "url": "https://api.github.com/repos/techrote/cybersand/pulls?state=open&sort=created&direction=asc&per_page=30&page=13"
+    }
+  ],
+  "summary": {
+    "open_prs": 343,
+    "deeply_reviewed": 0,
+    "metadata_only": 343,
+    "classification_counts": {
+      "ACTIVE RESEARCH": 16,
+      "DEFERRED DEPENDENCY": 26,
+      "INSUFFICIENT EVIDENCE": 301
+    },
+    "programme_counts": {
+      "Actors, play and experimental control": 22,
+      "CI and developer infrastructure": 19,
+      "Cumulative production admission": 12,
+      "Documentation and knowledge": 13,
+      "Environmental vehicles": 12,
+      "Liquid solver and native performance": 17,
+      "Materials and botany": 9,
+      "Mechanical ownership and Rapier": 27,
+      "Native computation and presentation": 25,
+      "ObjectShard and coherent matter": 20,
+      "Thermodynamics": 3,
+      "Unassigned historical portfolio": 70,
+      "Web and browser runtime": 9,
+      "Workbench, authoring and content": 85
+    },
+    "verified_conditional_retirement_recommendations": 0,
+    "actual_prs_closed_by_this_tool": 0,
+    "merge_authorized": false,
+    "qualification_skip_authorized": false
+  }
+}
