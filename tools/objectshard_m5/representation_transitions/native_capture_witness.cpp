@@ -1,5 +1,6 @@
 // Read-only native Registry witness. No World debit, no physical adapter.
 #include "cybersand/object_shard.hpp"
+#include "transfer_contract.hpp"
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
