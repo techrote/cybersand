@@ -56,6 +56,13 @@ struct CoordinatorTestAccess {
         previous.swap(coordinator.relocations_);
         return previous;
     }
+    static auto remove_shard_occupancy_capacity(Coordinator& coordinator) {
+        decltype(coordinator.shard_occupancy_) previous;
+        previous.swap(coordinator.shard_occupancy_);return previous;
+    }
+    template<class T> static void restore_shard_occupancy_capacity(Coordinator& coordinator,T& previous) {
+        coordinator.shard_occupancy_.swap(previous);
+    }
     static World::TransientCompositionReceipt composition(const Coordinator& coordinator) {
         return coordinator.accepted_composition_;
     }
@@ -2386,7 +2393,9 @@ void m4_conservative_contact_keeps_native_terrain_live() {
     }
 }
 
-void m4_retained_native_terrain_edit_restores_stationary_coverage() {
+std::vector<ShardEditRequest> batch_witnesses(Coordinator& coordinator,Handle handle);
+
+void m4_retained_native_terrain_edits_keep_projected_custody() {
     const auto exercise=[](Coordinator& coordinator) {
         const auto initial_walls=owned_population(coordinator,Material::Wall);
         CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
@@ -2398,15 +2407,57 @@ void m4_retained_native_terrain_edit_restores_stationary_coverage() {
         CHECK(coordinator.accept_motion(poses).outcome==Outcome::Accepted);
         CHECK(coordinator.world().transient_obstacle_at(31,30)==0);
         CHECK(coordinator.world().get(31,30)==Material::Wall);
+        CHECK(coordinator.registry().find(promotion.shard)->counts().structural==1);
+        CHECK(owned_population(coordinator,Material::Wood)==1);
+        CHECK(coordinator.edit(10,10,{Material::Wall}).outcome==Outcome::Accepted);
         const auto tick=coordinator.world().completed_tick_index();
+        const auto revision=coordinator.world_material_revision();
+        const auto witness=coordinator.world_witness(31,30);
+        CHECK(coordinator.edit(31,30,empty()).outcome==Outcome::DestinationUnavailable);
+        CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::DestinationUnavailable);
+        CHECK(coordinator.edit(31,30,{Material::Water,255,0,200}).outcome==Outcome::DestinationUnavailable);
+        const std::array<WorldEditTarget,2> batch{{
+            {10,10,coordinator.inspect_world(10,10),coordinator.world_witness(10,10)},
+            {31,30,coordinator.inspect_world(31,30),witness}}};
+        const auto refusal=coordinator.act_on_world_batch(coordinator.m4_owner_readback().session,
+            coordinator.next_transaction(),revision,batch,ShardAction::Erase);
+        CHECK(refusal.result.outcome==Outcome::DestinationUnavailable && refusal.stats.changed_cells==0);
+        CHECK(coordinator.world_material_revision()==revision && coordinator.world_witness(31,30)==witness);
+        CHECK(coordinator.world().stored_material(10,10)==Material::Wall);
+        CHECK(coordinator.world().stored_material(31,30)==Material::Wall);
+
+        // A refused actual pose leaves a different scratch raster. Authoring
+        // must still protect the accepted contact, without reserving the
+        // attempted destination or requiring a whole-World scan per cell.
+        CHECK(coordinator.edit(35,30,{Material::Water,255,0,200}).outcome==Outcome::Accepted);
+        auto relocation_capacity=CoordinatorTestAccess::remove_relocation_capacity(coordinator);
+        auto refused_pose=next_poses(coordinator);refused_pose[0].x+=4.0;
+        CHECK(coordinator.accept_motion(refused_pose).outcome==Outcome::Capacity);
+        CoordinatorTestAccess::restore_relocation_capacity(coordinator,relocation_capacity);
+        CHECK(!coordinator.paused());
+        CHECK(coordinator.edit(31,30,empty()).outcome==Outcome::DestinationUnavailable);
+        CHECK(coordinator.edit(35,30,empty()).outcome==Outcome::Accepted);
+
+        // Only accepted physical movement releases the original footprint.
+        auto moved=next_poses(coordinator);moved[0].x+=4.0;
+        CHECK(coordinator.accept_motion(moved).outcome==Outcome::Accepted);
         CHECK(coordinator.edit(31,30,empty()).outcome==Outcome::Accepted);
+        auto returned=next_poses(coordinator);returned[0].x-=4.0;
+        CHECK(coordinator.accept_motion(returned).outcome==Outcome::Accepted);
         CHECK(coordinator.accept_motion(next_poses(coordinator)).outcome==Outcome::Accepted);
         CHECK(coordinator.world().stored_material(31,30)==Material::Empty);
         CHECK(coordinator.world().transient_obstacle_at(31,30)!=0);
         CHECK(coordinator.edit(31,30,{Material::Water,255,0,200}).outcome==Outcome::DestinationUnavailable);
         CHECK(coordinator.world().completed_tick_index()==tick);
         CHECK(owned_population(coordinator,Material::Wood)==1);
-        CHECK(owned_population(coordinator,Material::Wall)==initial_walls);
+        CHECK(owned_population(coordinator,Material::Wall)==initial_walls+1);
+        // Geometry retirement withdraws the accepted edit projection too.
+        CHECK(coordinator.act_on_shard_batch(batch_witnesses(coordinator,promotion.shard),
+            ShardAction::Erase).result.outcome==Outcome::Accepted);
+        CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Fenced);
+        install_geometry(coordinator);
+        CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
+        CHECK(coordinator.m4_owner_readback().active_count==0);
         check_population_balance(coordinator);
     };
     Coordinator standalone(small_config());
@@ -2417,6 +2468,86 @@ void m4_retained_native_terrain_edit_restores_stationary_coverage() {
     (void)owner.tick();
     Coordinator attached(owner,small_config());
     exercise(attached);
+}
+
+void m4_native_hard_retirement_preserves_stationary_edit_custody() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    owner.set(31,31,Material::Wall);
+    CHECK(owner.set_cell_state(31,30,Material::Wood,0,1));
+    Coordinator attached(owner,small_config());
+    for (const auto xy:std::array<std::pair<int,int>,3>{{{27,30},{28,30},{28,29}}})
+        CHECK(attached.edit(xy.first,xy.second,{Material::SteelPlate}).outcome==Outcome::Accepted);
+    const auto promotion=discover(attached);CHECK(promotion.outcome==Outcome::Accepted);
+    if (promotion.outcome!=Outcome::Accepted || !activate(attached,promotion.shard)) return;
+    CHECK(attached.registry().find(promotion.shard)->counts().structural==3);
+    auto poses=next_poses(attached);poses[0].x+=2.25;
+    CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+    CHECK(owner.transient_obstacle_at(31,30)==0 && owner.stored_material(31,30)==Material::Wood);
+    CHECK(attached.edit(31,30,empty()).outcome==Outcome::DestinationUnavailable);
+    for (unsigned tick=0;tick<2;++tick) {
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);
+        (void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        // The native burn law can retire its own authoritative hard cell, but
+        // host authoring cannot fill the body's footprint between intervals.
+        CHECK(attached.edit(31,30,{Material::Water,255,0,200}).outcome==Outcome::DestinationUnavailable);
+        CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+    }
+    CHECK(owner.stored_material(31,30)==Material::Empty);
+    CHECK(owner.transient_obstacle_at(31,30)>=Coordinator::kFirstMutableBodyId);
+    CHECK(owned_population(attached,Material::Wood)==0 && owned_population(attached,Material::SteelPlate)==3);
+    check_population_balance(attached);
+}
+
+void m4_reabsorption_release_refusal_keeps_accepted_edit_custody() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    CHECK(attached.edit(20,30,{Material::Wood}).outcome==Outcome::Accepted);
+    const auto returned=discover(attached);CHECK(returned.outcome==Outcome::Accepted);
+    if (returned.outcome!=Outcome::Accepted || !activate(attached,returned.shard)) return;
+    CHECK(attached.edit(28,30,{Material::SteelPlate}).outcome==Outcome::Accepted);
+    const auto retained=discover(attached);CHECK(retained.outcome==Outcome::Accepted);
+    if (retained.outcome!=Outcome::Accepted || !activate(attached,retained.shard)) return;
+    CHECK(attached.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
+    auto poses=next_poses(attached);
+    for (auto& pose:poses) if (pose.shard==retained.shard) pose.x+=2.25;
+    CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+    CHECK(owner.transient_obstacle_at(31,30)==0 && owner.stored_material(31,30)==Material::Wall);
+    const auto ack=[&](AckKind kind) {
+        const auto view=attached.snapshot(false).reabsorption;
+        return Acknowledgement{view.shard,view.transaction,view.body_generation,view.payload_digest,
+            view.geometry_revision,view.mask_digest,view.shape_digest,kind,
+            kind==AckKind::ReabsorptionComplete ? view.terrain : std::span<const TerrainReceipt>{}};
+    };
+    const auto prepare=[&] {
+        return attached.act_on_shard(batch_witnesses(attached,returned.shard).front(),ShardAction::Reabsorb);
+    };
+    const auto first=prepare();CHECK(first.outcome==Outcome::Accepted);
+    auto occupancy=CoordinatorTestAccess::remove_shard_occupancy_capacity(attached);
+    // The proposed mask has omitted the returning body, then the other real
+    // body exceeds the deliberately exhausted composition capacity. No native
+    // write or successful physical withdrawal may replace accepted custody.
+    CHECK(attached.acknowledge(ack(AckKind::ReabsorptionFrozen)).outcome==Outcome::Capacity);
+    CHECK(!attached.snapshot(false).reabsorption.world_committed);
+    CoordinatorTestAccess::restore_shard_occupancy_capacity(attached,occupancy);
+    CHECK(attached.cancel(first.transaction).outcome==Outcome::Cancelled);
+    CHECK(!attached.paused());
+    CHECK(attached.edit(20,30,empty()).outcome==Outcome::DestinationUnavailable);
+    CHECK(attached.edit(31,30,empty()).outcome==Outcome::DestinationUnavailable);
+    CHECK(attached.edit(35,30,{Material::Sand}).outcome==Outcome::Accepted);
+    CHECK(prepare().outcome==Outcome::Accepted);
+    CHECK(attached.acknowledge(ack(AckKind::ReabsorptionFrozen)).outcome==Outcome::Accepted);
+    CHECK(attached.acknowledge(ack(AckKind::ReabsorptionComplete)).outcome==Outcome::Accepted);
+    CHECK(attached.edit(20,30,empty()).outcome==Outcome::Accepted);
+    CHECK(attached.edit(31,30,empty()).outcome==Outcome::DestinationUnavailable);
+    CHECK(attached.m4_owner_readback().active_count==1);
+    check_population_balance(attached);
 }
 
 void m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses() {
@@ -4211,7 +4342,9 @@ int main() {
     m4_vacancy_pool_keeps_the_exact_radius_boundary();
     m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses();
     m4_conservative_contact_keeps_native_terrain_live();
-    m4_retained_native_terrain_edit_restores_stationary_coverage();
+    m4_retained_native_terrain_edits_keep_projected_custody();
+    m4_native_hard_retirement_preserves_stationary_edit_custody();
+    m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();
     m4_settled_reabsorption_preserves_world_and_waits_for_physical_retirement();
