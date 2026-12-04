@@ -643,3 +643,36 @@ jobs:
           path: evidence
           retention-days: 90
           if-no-files-found: error
+
+  cumulative-world-parity:
+    if: github.event_name == 'push' && github.ref_name == 'preflight/web-cumulative-native-material-convergence-003'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - name: Verify pinned toolchain
+        run: python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
+      - name: Execute native and standalone WASM World specimens
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          python3 tools/web/convergence_world_probe.py --profile "$WEB_PROFILE" --output evidence/world-parity.json
+      - name: Retain exact World observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-world-parity-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 90

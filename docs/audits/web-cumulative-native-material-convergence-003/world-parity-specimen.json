@@ -1,0 +1,6 @@
+{
+  "status": "UNBUILT",
+  "parent": "2ce3c519e6272f378709e18ff9c653acb8f5b01a",
+  "scope": "Focused shared native World parity added; 16 rows each, actual ordinary movement, finite botanical growth, mature rest/damage, save/restore continuation. Separate native optimized/sanitized and pinned Node WASM targets. No browser equivalence claim from standalone probe.",
+  "qualification": "NOT_RUN at publication. Browser growth witness separate; exact hosted results required."
+}
