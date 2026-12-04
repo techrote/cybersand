@@ -1,0 +1,199 @@
+diff --git a/src/dynamics/ccd/sweeps.rs b/src/dynamics/ccd/sweeps.rs
+--- a/src/dynamics/ccd/sweeps.rs
++++ b/src/dynamics/ccd/sweeps.rs
+@@ -19,6 +19,28 @@
+ use parry::query::{NonlinearRigidMotion, QueryDispatcher};
+ use parry::shape::{Shape, TypedShape};
+ 
++// CYBERSAND CCD003: diagnostic-only; no changed time-of-impact arithmetic.
++// One process-wide budget, shared by parallel sweep workers.
++#[cfg(feature = "std")]
++pub(super) fn causal_trace(args: core::fmt::Arguments<'_>) {
++    use core::sync::atomic::{AtomicUsize, Ordering};
++    use std::sync::OnceLock;
++    static ENABLED: OnceLock<bool> = OnceLock::new();
++    static COUNT: AtomicUsize = AtomicUsize::new(0);
++    if !*ENABLED.get_or_init(|| std::env::var_os("CYBERSAND_CCD_TRACE").is_some()) {
++        return;
++    }
++    let n = COUNT.fetch_add(1, Ordering::Relaxed);
++    if n < 30000 {
++        std::eprintln!("CYBERSAND_CCD_TRACE {} {}", n, args);
++    } else if n == 30000 {
++        std::eprintln!("CYBERSAND_CCD_TRACE_LIMIT_REACHED");
++    }
++}
++
++#[cfg(not(feature = "std"))]
++pub(super) fn causal_trace(_args: core::fmt::Arguments<'_>) {}
++
+ /// Is `rb` a *fixed* CCD target? A parentless collider (`rb == None`) and a
+ /// `Fixed` parent body are both fixed. Kinematic and dynamic parents are not.
+ fn is_fixed_target(rb: Option<&RigidBody>) -> bool {
+@@ -115,7 +137,11 @@
+     colliders: &'a ColliderSet,
+     aabb: Aabb,
+ ) -> impl Iterator<Item = (ColliderHandle, &'a Collider)> + 'a {
+-    bvh.leaves(move |node| node.aabb().intersects(&aabb))
++    bvh.leaves(move |node| {
++        let intersects = node.aabb().intersects(&aabb);
++        causal_trace(format_args!("BVH_QUERY_NODE bound={:?} intersects={}", node.aabb(), intersects));
++        intersects
++    })
+         .filter_map(move |leaf| {
+             // NOTE: do **not** recompute and check the latest collider AABB: checking only
+             //       against the one in the BVH is what makes the query conservative (the
+@@ -401,6 +427,11 @@
+         }
+     };
+ 
++    causal_trace(format_args!(
++        "PROXY_OUTPUT status={:?} fraction={} point={:?} normal={:?} target_pose={:?} max_fraction={} slop={} pseudo={}",
++        output.status, output.fraction, output.point, output.normal, target_pose,
++        max_fraction, linear_slop, is_pseudo
++    ));
+     if is_pseudo {
+         // Any genuine impact counts (initial overlaps are filtered later by the endpoint
+         // intersection re-check); `Separated` does not.
+@@ -433,6 +464,10 @@
+                 max_fraction,
+                 linear_slop,
+             );
++            causal_trace(format_args!(
++                "CORE_RETRY status={:?} fraction={} point={:?} normal={:?}",
++                output.status, output.fraction, output.point, output.normal
++            ));
+             if 0.0 < output.fraction && output.fraction < max_fraction {
+                 return Some(output.fraction);
+             }
+@@ -482,6 +517,7 @@
+         .ok()??;
+ 
+     let fraction = hit.time_of_impact / dt;
++    causal_trace(format_args!("NONLINEAR_HIT fraction={} dt={} target_pose={:?}", fraction, dt, target_pose));
+     if is_pseudo {
+         (fraction <= max_fraction).then_some(fraction)
+     } else {
+@@ -543,20 +579,34 @@
+         let start_aabb = co1.shape.compute_aabb(&start);
+         let end_aabb = co1.shape.compute_aabb(&end);
+         let swept_aabb = start_aabb.merged(&end_aabb);
++        causal_trace(format_args!(
++            "SWEEP_BEGIN body={:?} collider={:?} body_start={:?} body_end={:?} collider_start={:?} collider_end={:?} local_com={:?} local_pose={:?} bounds={:?} dt={} slop={} pre_solve={}",
++            handle, ch1, rb1.pos.position, end_body_pose, start, end, local_com,
++            parent1.pos_wrt_parent, swept_aabb, dt, linear_slop, pseudo_mode == PseudoHitMode::Ignore
++        ));
+ 
+         let mut handle_candidate = |ch2: ColliderHandle, co2: &Collider| {
+             if ch2 == *ch1 {
++                causal_trace(format_args!("CANDIDATE_REJECT source={:?} target={:?} reason=self", ch1, ch2));
+                 return;
+             }
+             let bh2 = co2.parent.map(|p| p.handle);
+             if bh2 == Some(handle) {
++                causal_trace(format_args!("CANDIDATE_REJECT source={:?} target={:?} reason=same_body", ch1, ch2));
+                 return; // Skip same body.
+             }
+             let rb2 = bh2.and_then(|h| bodies.get(h));
++            causal_trace(format_args!(
++                "CANDIDATE source={:?} target={:?} target_body={:?} target_collider_current={:?} target_body_start={:?} target_body_next={:?} target_cast_pose={:?}",
++                ch1, ch2, bh2, co2.pos.0, rb2.map(|b| b.pos.position),
++                rb2.map(|b| b.pos.next_position), target_collider_pose(co2, rb2)
++            ));
+             if !tier_allows(rb1, rb2) {
++                causal_trace(format_args!("CANDIDATE_REJECT source={:?} target={:?} reason=tier", ch1, ch2));
+                 return;
+             }
+             if !co1.flags.collision_groups.test(co2.flags.collision_groups) {
++                causal_trace(format_args!("CANDIDATE_REJECT source={:?} target={:?} reason=collision_groups", ch1, ch2));
+                 return;
+             }
+ 
+@@ -564,15 +614,18 @@
+                 || co2.is_sensor()
+                 || !co1.flags.solver_groups.test(co2.flags.solver_groups);
+             if is_pseudo && pseudo_mode == PseudoHitMode::Ignore {
++                causal_trace(format_args!("CANDIDATE_REJECT source={:?} target={:?} reason=pseudo_pre_solve", ch1, ch2));
+                 return;
+             }
+             if pair_filtered_out_by_hooks(
+                 hooks, bodies, colliders, co1, co2, *ch1, ch2, handle, bh2,
+             ) {
++                causal_trace(format_args!("CANDIDATE_REJECT source={:?} target={:?} reason=hooks", ch1, ch2));
+                 return;
+             }
+ 
+-            if let Some(hit_fraction) = cast_collider_pair(
++            causal_trace(format_args!("CAST_BEGIN source={:?} target={:?} bound={} pseudo={}", ch1, ch2, fraction, is_pseudo));
++            let result = cast_collider_pair(
+                 dispatcher,
+                 &fast,
+                 co2,
+@@ -581,7 +634,9 @@
+                 dt,
+                 linear_slop,
+                 is_pseudo,
+-            ) {
++            );
++            causal_trace(format_args!("CAST_END source={:?} target={:?} fraction={:?} prior_bound={}", ch1, ch2, result, fraction));
++            if let Some(hit_fraction) = result {
+                 if is_pseudo {
+                     pseudo_hits.push(PseudoHit {
+                         ch1: *ch1,
+@@ -597,7 +652,9 @@
+         match targets {
+             CcdTargets::FixedList(fixed) => {
+                 for (ch2, aabb2) in fixed {
+-                    if aabb2.intersects(&swept_aabb) {
++                    let intersects = aabb2.intersects(&swept_aabb);
++                    causal_trace(format_args!("FIXED_QUERY_BOUND source={:?} target={:?} bound={:?} intersects={}", ch1, ch2, aabb2, intersects));
++                    if intersects {
+                         handle_candidate(*ch2, &colliders[*ch2]);
+                     }
+                 }
+@@ -610,6 +667,7 @@
+         }
+     }
+ 
++    causal_trace(format_args!("SWEEP_END body={:?} selected_fraction={} pseudo_hits={}", handle, fraction, pseudo_hits.len()));
+     BodyContinuousResult {
+         handle,
+         fraction,
+diff --git a/src/dynamics/ccd/ccd_solver.rs b/src/dynamics/ccd/ccd_solver.rs
+--- a/src/dynamics/ccd/ccd_solver.rs
++++ b/src/dynamics/ccd/ccd_solver.rs
+@@ -81,6 +81,10 @@
+                         rb.mprops.max_extent(),
+                     )
+                 };
++                super::sweeps::causal_trace(format_args!(
++                    "ACTIVATION body={:?} include_forces={} moving_fast={} dt={} position={:?} next={:?}",
++                    handle, include_forces, moving_fast, dt, rb.pos.position, rb.pos.next_position
++                ));
+                 rb.ccd.ccd_active = moving_fast;
+                 ccd_active = ccd_active || moving_fast;
+             }
+@@ -145,6 +149,7 @@
+         });
+ 
+         let min_fraction = fractions.into_iter().fold(1.0, Real::min);
++        super::sweeps::causal_trace(format_args!("FIRST_IMPACT selected_fraction={} dt={}", min_fraction, dt));
+         (min_fraction < 1.0).then_some(min_fraction * dt)
+     }
+ 
+@@ -334,7 +339,15 @@
+                     &rb.pos.next_position,
+                     rb.mprops.local_mprops.local_com,
+                 );
++                super::sweeps::causal_trace(format_args!(
++                    "CLAMP_BEFORE body={:?} selected_fraction={} start={:?} next={:?} ccd_linvel={:?}",
++                    result.handle, result.fraction, rb.pos.position, rb.pos.next_position, rb.ccd_vels.linvel
++                ));
+                 rb.pos.next_position = sweep.transform_at(result.fraction);
++                super::sweeps::causal_trace(format_args!(
++                    "CLAMP_AFTER body={:?} next={:?} ccd_linvel={:?}",
++                    result.handle, rb.pos.next_position, rb.ccd_vels.linvel
++                ));
+             }
+         }
+     }

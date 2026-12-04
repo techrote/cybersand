@@ -42,6 +42,9 @@ ALLOWED = {
     "docs/audits/rapier-ccd-causal-correction-003/README.md",
     "tools/rapier_ccd_forensics/engine_identity.py",
     "tools/rapier_ccd_forensics/test_engine_identity.py",
+    "research/rapier-ccd-causal-correction-003/rapier-0.35.1-ccd-causal-trace.patch",
+    "research/rapier-ccd-causal-correction-003/marked_segment_trace.gd",
+    "research/rapier-ccd-causal-correction-003/README.md",
 }
 
 

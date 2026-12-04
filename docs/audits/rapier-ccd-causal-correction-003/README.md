@@ -39,3 +39,9 @@ Both failed s1 transverse cases follow their freely predicted motion to within 0
 Offline reducer SHA-256 d75d2810c47660473561063593a232553cc2d1e3a03fa6cfa7bedbc8b6c1dddf; JSON output SHA-256 91c9e9cc8e699483dc66fb9971710643e3e134e1d137617f177b09f10916c89f. Full local outputs are retained with this conversation. No raw-core causal classification is promoted.
 
 The first publication did not expose a dedicated Windows workflow run in the commit's returned run registry. The same Windows-only workflow is therefore installed at the existing predecessor workflow path on this successor branch only. No predecessor branch changes.
+
+## Diagnostic source increment (uncompiled)
+
+Authenticated the exact upstream sweep and CCD solver blobs. The addon Cargo.lock at 172c66f5a88bf1164c2b8cf2d775ed889edefd75 (blob c9167daa0752a1fd98b8bbbc64fcd351fa43e592) resolves Rapier2D 0.35.1, Parry2D 0.30.2, glamx 0.3.0 and Godot Rust 0.5.5. Retained producer receipt records resolved lock SHA-256 6711ce94ea78d86e20cdd5b3eb4f5c38499811afe3627f883d26fc370f6eb; no new Cargo execution has occurred.
+
+Published [diagnostic-only patch and marked fixture](../../../research/rapier-ccd-causal-correction-003/README.md). The exact source transform was generated and diff reconstruction checked. No selected runtime was changed. No fresh compiler or actual trace run; fixed-circle and crossing internal causal classes remain unresolved. The diagnostic patch must be applied and qualified against the selected patched crate, not adopted as a corrective physical candidate.
