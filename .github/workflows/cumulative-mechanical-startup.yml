@@ -1,19 +1,25 @@
-name: Cumulative first Windows archive startup diagnosis
+name: Cumulative Windows archive startup observations
 on:
   push:
-    branches: [integration/cumulative-mechanical-reconciliation-001]
+    branches: [integration/cumulative-mechanical-reconciliation-001, qualification/cumulative-production-admission-startup-001]
     paths:
       - '.github/workflows/cumulative-mechanical-startup.yml'
       - 'tools/cumulative_mechanical/diagnose_first_archive.py'
+      - 'tools/cumulative_mechanical/evaluator-startup-request.json'
+      - 'tools/cumulative_mechanical/measure_evaluator_startup.py'
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: cumulative-archive-startup-${{ github.run_id }}
+  cancel-in-progress: false
 env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUTF8: '1'
 jobs:
   original-immutable-archive:
+    if: github.ref == 'refs/heads/integration/cumulative-mechanical-reconciliation-001'
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -38,5 +44,68 @@ jobs:
         with:
           name: cumulative-first-archive-startup-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/original-startup-diagnosis/evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  current-evaluator-cold-warm:
+    if: github.ref == 'refs/heads/qualification/cumulative-production-admission-startup-001'
+    runs-on: windows-2022
+    # Two original 600-second processes, two bounded 47-second observers,
+    # 600-second acquisition and 15 minutes for checkouts/readback/artifacts.
+    timeout-minutes: 50
+    steps:
+      - name: Configure exact Windows checkout before either source is materialized
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate observer custody controls and preserve the immutable request
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tools/cumulative_mechanical -p 'test_measure_evaluator_startup.py' -v
+          python - <<'PYREQUEST'
+          import importlib.util, json, os, shutil
+          from pathlib import Path
+          script = Path('tools/cumulative_mechanical/measure_evaluator_startup.py')
+          spec = importlib.util.spec_from_file_location('observer', script)
+          module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+          request = Path('tools/cumulative_mechanical/evaluator-startup-request.json')
+          value = module.validate_request(json.loads(request.read_text(encoding='utf-8')))
+          destination = Path(os.environ['RUNNER_TEMP']) / 'cumulative-startup-observer'
+          destination.mkdir(exist_ok=False)
+          shutil.copyfile(script, destination / script.name)
+          shutil.copyfile(request, destination / 'request.json')
+          with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as output:
+              output.write('source=' + value['source'] + '\n')
+          PYREQUEST
+      - name: Materialize the exact delivered application source for retained validators
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.request.outputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Observe unchanged primary graphical launcher cold then warm
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python "$RUNNER_TEMP/cumulative-startup-observer/measure_evaluator_startup.py" \
+            --root "$GITHUB_WORKSPACE" \
+            --request "$RUNNER_TEMP/cumulative-startup-observer/request.json" \
+            --output build/current-evaluator-startup
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-evaluator-cold-warm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/current-evaluator-startup/evidence/
           if-no-files-found: error
           retention-days: 90

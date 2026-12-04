@@ -1,0 +1,12 @@
+{
+  "schema": "cybersand.cumulative-admission.evaluator-startup-request.v1",
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+  "run_id": 47327522673,
+  "run_attempt": 1,
+  "artifact_id": 15839839109,
+  "outer_sha256": "2fc56158947429b912abe11e38fb0516647a05d6ed89e6157ebc3a48d9436c18",
+  "inner_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false
+}
