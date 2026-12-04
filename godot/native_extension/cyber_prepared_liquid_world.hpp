@@ -428,6 +428,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         config->inertial_signed_vertical = options.get("workbench_inertial_signed", false);
         config->ballistic_water.face_release = config->ballistic_water.enabled &&
             static_cast<bool>(options.get("workbench_face_release", false));
+        // PF bulk inertia (Draft): a torrent off an open face needs room for
+        // its Ballistic Water. At the default 4096 the pool saturates and the
+        // refused launches fall as grid strands that stack into spikes where
+        // the torrent lands.
+        if (config->pressure_bulk_inertia && config->ballistic_water.enabled)
+            config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
         config->wave_flow.enabled = options.get("workbench_wave_flow", false);
         if (config->wave_flow.enabled && config->transport_policy.configured) {
             if (!prepared_liquid_detail::is_workbench_baseline_transport(config->transport_policy))

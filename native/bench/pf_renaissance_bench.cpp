@@ -17,6 +17,7 @@
 //   w=W h=H (synthetic extent) csv=PATH (per-tick rows) fine=0|1 ballistic=0|1
 //   pour=0..32 (B2 ballistic pour) inertia=0|1 (B2 inertia) gasdump=1 (dump: trapped gas in red)
 //   framedir=DIR frameevery=N (PGM + parcels every N ticks)
+//   bcap=N facerel=0|1 (Ballistic Water capacity, WCX face release)
 #include "cybersand/world.hpp"
 #include <algorithm>
 #include <array>
@@ -203,8 +204,8 @@ WorldConfig make_config(const Args& a, int w, int h) {
     }
     if (a.num("ballistic", 1) != 0) {
         cfg.ballistic_water.enabled = true;
-        cfg.ballistic_water.capacity = 8192;
-        cfg.ballistic_water.face_release = true;
+        cfg.ballistic_water.capacity = static_cast<std::uint32_t>(a.num("bcap", 8192));
+        cfg.ballistic_water.face_release = a.num("facerel", 1) != 0;
     }
 #ifndef PF_RENAISSANCE_BASELINE  // main before the renaissance has no gas-mode fields
     cfg.pressure_gas_cadence = static_cast<std::uint8_t>(a.num("gascad", 1));
