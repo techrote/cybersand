@@ -1,0 +1,203 @@
+#pragma once
+// Opt-in research lane. The World owns all material; this object owns only
+// motion leases. All calls require one exclusive external World owner.
+#include "lab.hpp"
+#include "cybersand/world.hpp"
+#include "cybersand/material_rules.hpp"
+#include <chrono>
+#include <unordered_set>
+
+namespace m5_debris::world_v2 {
+enum class Contact { point, finite };
+inline int floor_q(int q) noexcept { return q >= 0 ? q/Q : -((-q+Q-1)/Q); }
+inline Pos floor_cell(Pos p) noexcept { return {floor_q(p.x),floor_q(p.y)}; }
+// Strict positive overlap: boundary-only tangency is not penetration.
+// Inputs are bounded integer q256 coordinates, displacement <= 9 cells.
+inline bool overlaps_sweep(Pos a, Pos b, Pos obstacle) noexcept {
+    double enter=0, leave=1;
+    auto axis=[&](int start,int end,int cell){
+        const int lo=cell*Q-Q/2, hi=(cell+1)*Q+Q/2, d=end-start;
+        if(!d) return start>lo && start<hi;
+        double u=double(lo-start)/d, v=double(hi-start)/d;
+        if(u>v) std::swap(u,v);
+        enter=std::max(enter,u); leave=std::min(leave,v);
+        return enter<leave;
+    };
+    return axis(a.x,b.x,obstacle.x)&&axis(a.y,b.y,obstacle.y)&&enter<leave;
+}
+template<class Blocked>
+bool finite_clear(Pos a,Pos b,Blocked&& blocked) {
+    for(int y=floor_q(std::min(a.y,b.y)-Q/2);y<=floor_q(std::max(a.y,b.y)+Q/2);++y)
+        for(int x=floor_q(std::min(a.x,b.x)-Q/2);x<=floor_q(std::max(a.x,b.x)+Q/2);++x)
+            if(overlaps_sweep(a,b,{x,y})&&blocked({x,y})) return false;
+    return true;
+}
+// Conservative snapped-centre prefix, not a fractional-position rigid square.
+// A candidate centre is usable only if its entire straight swept square from
+// the original centre is clear. No obstacle inflation in actual World storage.
+template<class Blocked>
+Hit finite_prefix(Pos from,Pos to,Blocked&& blocked) {
+    const int dx=to.x-from.x,dy=to.y-from.y;
+    const int n=std::max(std::abs(dx),std::abs(dy));
+    Pos last=from;
+    auto nearest=[](int num,int den){return num>=0?(num+den/2)/den:-((-num+den/2)/den);};
+    for(int i=1;i<=n;++i){
+        Pos next{from.x+nearest(dx*i,n),from.y+nearest(dy*i,n)};
+        if(!finite_clear(centre(from),centre(next),blocked))return {last,true};
+        last=next;
+    }
+    return {last,false};
+}
+struct Stats {
+    std::uint64_t admitted{},deposited{},revoked{},contacts{},queries{},relocations{},intervals{};
+    std::uint64_t motion_ns{},native_ns{},publication_ns{};
+};
+struct Observation {
+    std::uint64_t world{},session{},completed_tick{};
+    std::vector<Piece> motion; // value-only; never material credit
+    Stats stats{};
+};
+class Lane {
+    cybersand::World& w_;
+    const std::uint64_t world_,session_;
+    const int width_,height_;
+    const std::size_t cap_;
+    Contact contact_;
+    std::uint64_t tick_,revision_,serial_{};
+    std::vector<Piece> live_,published_;
+    std::unordered_set<std::uint64_t> claims_;
+    Stats stats_{};
+    bool held_{};
+    using Clock=std::chrono::steady_clock;
+    static std::uint64_t ns(Clock::time_point start){
+        return std::uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count());
+    }
+    bool inside(Pos p)const noexcept{return p.x>=0&&p.y>=0&&p.x<width_&&p.y<height_;}
+    std::uint64_t key(Pos p)const noexcept{return std::uint64_t(p.y)*std::uint64_t(width_)+std::uint64_t(p.x);}
+    bool masked(Pos p)const{return w_.transient_obstacle_at(p.x,p.y)!=0;}
+    Cell read(Pos p)const{return {w_.stored_state_a(p.x,p.y),w_.stored_temperature(p.x,p.y),
+        static_cast<std::uint8_t>(w_.stored_material(p.x,p.y)),w_.stored_state_b(p.x,p.y)};}
+    void revoke_all() noexcept {
+        stats_.revoked+=live_.size(); live_.clear();claims_.clear();published_.clear();
+    }
+    bool identity() noexcept {
+        if(held_||w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
+            w_.completed_tick_index()!=tick_){held_=true;revoke_all();return false;}
+        return true;
+    }
+    bool fence() noexcept {
+        if(!identity())return false;
+        const auto now=w_.hard_surface_revision();
+        if(now!=revision_){
+            const bool empty=live_.empty();revoke_all();revision_=now;return empty;
+        }
+        return true;
+    }
+    bool current(const Piece& p)const {
+        const auto c=floor_cell(p.q);
+        return inside(c)&&!masked(c)&&read(c)==p.cell;
+    }
+    void prune(bool deposits) {
+        std::size_t out=0;
+        for(auto p:live_){
+            if(!current(p)){claims_.erase(key(floor_cell(p.q)));++stats_.revoked;}
+            else if(deposits&&p.parked){claims_.erase(key(floor_cell(p.q)));++stats_.deposited;}
+            else live_[out++]=p;
+        }
+        live_.resize(out);
+    }
+    bool blocked(Pos p,Pos source) {
+        ++stats_.queries;
+        return !inside(p)||(p!=source&&(masked(p)||read(p).material!=0));
+    }
+    bool relocate(Pos a,Pos b,const Cell& expected) {
+        if(!inside(a)||!inside(b)||masked(a)||masked(b)||read(a)!=expected||read(b).material!=0||
+            !claims_.contains(key(a))||claims_.contains(key(b)))return false;
+        if(!w_.relocate_stored_cell(a.x,a.y,b.x,b.y))return false;
+        // Native hard-surface movement is an actual revision-producing mutation.
+        if(read(b)!=expected||read(a).material!=0||revision_==UINT64_MAX||
+            w_.hard_surface_revision()!=revision_+1)return false;
+        revision_=w_.hard_surface_revision();
+        auto node=claims_.extract(key(a));node.value()=key(b);
+        if(!claims_.insert(std::move(node)).inserted)return false;
+        ++stats_.relocations;return true;
+    }
+public:
+    Lane(cybersand::World& w,std::uint64_t session,int width,int height,std::size_t cap,Contact contact):
+        w_(w),world_(w.material_audition_world_id()),session_(session),width_(width),height_(height),
+        cap_(cap),contact_(contact),tick_(w.completed_tick_index()),revision_(w.hard_surface_revision()){
+        if(!world_||!session||width<1||height<1||width>4096||height>4096||cap>65536||
+            w.has_failed()||w.is_tick_in_progress())throw std::invalid_argument("World lane envelope");
+        live_.reserve(cap);published_.reserve(cap);claims_.reserve(cap);
+    }
+    Lane(const Lane&)=delete; Lane& operator=(const Lane&)=delete;
+    bool held()const noexcept{return held_;}
+    std::size_t active()const noexcept{return live_.size();}
+    const Stats& stats()const noexcept{return stats_;}
+    std::size_t storage_lower_bound()const noexcept {
+        return (live_.capacity()+published_.capacity())*sizeof(Piece)+
+            claims_.bucket_count()*sizeof(void*)+claims_.size()*sizeof(std::uint64_t);
+    }
+    // ALL other exclusive owner edit paths must fence before editing.
+    // Hard-surface revision additionally catches unmediated hard/empty ABA.
+    // There is no general hard-to-hard or same-state mutation serial in World.
+    bool before_external_edit() noexcept {
+        if(!identity())return false;revoke_all();return true;
+    }
+    Admission admit(Pos p,Velocity v){
+        if(!fence())return Admission::held;
+        if(live_.size()==cap_||serial_==UINT64_MAX)return Admission::capacity;
+        if(!inside(p)||v.x < -speed_cap||v.x>speed_cap||v.y < -speed_cap||v.y>speed_cap)
+            return Admission::invalid;
+        if(masked(p)||claims_.contains(key(p)))return Admission::occupied;
+        auto c=read(p);
+        if(!admissible(c)||!cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(c.material)))
+            return Admission::unsupported;
+        claims_.insert(key(p));live_.push_back({++serial_,c,centre(p),v,false});
+        ++stats_.admitted;return Admission::accepted;
+    }
+    // The lane itself executes exactly one successful native tick. No call
+    // from an active native worker, no external tick/edits between phases.
+    bool advance(unsigned segments=1) {
+        if(!(segments==1||segments==2||segments==4||segments==8||segments==16)||!fence())return false;
+        try{
+            auto start=Clock::now();prune(false);
+            for(auto& p:live_){
+                const Pos origin=p.q,source=floor_cell(p.q);
+                p.v.y=std::min(p.v.y+gravity,speed_cap);
+                Pos dest=source;bool hit=false;
+                for(unsigned s=1;s<=segments&&!hit;++s){
+                    const Pos target{origin.x+p.v.x*int(s)/int(segments),origin.y+p.v.y*int(s)/int(segments)};
+                    auto obstacle=[&](Pos c){return blocked(c,source);};
+                    const auto r=contact_==Contact::finite?
+                        finite_prefix(floor_cell(p.q),floor_cell(target),obstacle):
+                        sweep(p.q,target,obstacle);
+                    dest=r.last;hit=r.blocked;
+                    if(!inside(floor_cell(target))&&!hit){hit=true;}
+                    p.q=hit?centre(dest):target;
+                }
+                if(dest!=source&&!relocate(source,dest,p.cell)){
+                    held_=true;w_.quarantine_external_coupling();revoke_all();return false;
+                }
+                if(hit){p.v={};p.parked=true;++stats_.contacts;}
+            }
+            stats_.motion_ns=ns(start);start=Clock::now();
+            (void)w_.tick();stats_.native_ns=ns(start);
+            if(w_.has_failed()||w_.completed_tick_index()!=tick_+1){
+                held_=true;revoke_all();return false;
+            }
+            ++tick_;++stats_.intervals;start=Clock::now();
+            if(w_.hard_surface_revision()!=revision_){revoke_all();revision_=w_.hard_surface_revision();}
+            else prune(true);
+            published_=live_;stats_.publication_ns=ns(start);
+            return true;
+        }catch(...){held_=true;w_.quarantine_external_coupling();revoke_all();return false;}
+    }
+    Observation completed()const {
+        if(held_||w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
+            w_.completed_tick_index()!=tick_||w_.hard_surface_revision()!=revision_)
+            throw std::logic_error("stale motion observation");
+        return {world_,session_,tick_,published_,stats_};
+    }
+};
+} // namespace m5_debris::world_v2
