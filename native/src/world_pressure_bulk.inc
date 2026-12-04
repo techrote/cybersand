@@ -77,6 +77,7 @@ struct World::PressureBulkState {
         std::vector<std::uint8_t> face;   // open-face cells found in sweep 0 (edge zones)
         std::vector<std::uint8_t> fast;   // supported Water leaving sweep 0 faster than k cells per tick
         std::vector<std::int64_t> head_sum;     // prefix sums of the row's samples (smoothed gradient)
+        std::vector<std::int32_t> edge_dist;    // distance to the nearest open face inside an edge zone
         std::vector<std::int32_t> head_from, head_to;  // the sampled run (between solids) holding each cell
         std::vector<Chunk*> chunk;
         std::vector<std::size_t> index;
@@ -95,6 +96,7 @@ struct World::PressureBulkState {
     // the run's shift this tick and the row whose cell would continue it.
     struct Carry { std::int64_t next_y = 0; std::int32_t shift = 0; std::uint8_t speed = 0; };
     std::vector<std::vector<Carry>> carry;           // per column task
+    std::vector<std::vector<std::int8_t>> blob;      // per column task: face column peeling out (+-1), inertia only
     // Sideways velocity cap in cells per tick (flow up to kFlowCells *
     // kFlowScale); also the PressureFlow restore bound for B2 Worlds.
     static constexpr std::int32_t kFlowCells = PressureFlowParameters::kBulkFlowCells;
@@ -230,6 +232,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
     if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
     if (state.falling.size() < state.column_tasks.size()) state.falling.resize(state.column_tasks.size());
     if (state.carry.size() < state.column_tasks.size()) state.carry.resize(state.column_tasks.size());
+    if (state.blob.size() < state.column_tasks.size()) state.blob.resize(state.column_tasks.size());
     const auto slot_of = [&](ChunkCoord coord) -> std::size_t {
         const auto it = std::lower_bound(state.slots.begin(), state.slots.end(), coord, [](const auto& s, const ChunkCoord& c) {
             return s.coord.x != c.x ? s.coord.x < c.x : s.coord.y < c.y;
@@ -324,6 +327,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // same shift into cells the run vacated (or the checked path).
         auto& carry = state.carry[task_index];
         carry.assign(static_cast<std::size_t>(size), {});
+        auto& blob = state.blob[task_index];
+        blob.assign(static_cast<std::size_t>(size), 0);
         const auto move_cell = [&](const Ref& from, const Ref& to, std::uint8_t speed) {
             const auto mass = static_cast<std::int64_t>(from.slot->chunk->cells[from.at].state_a_value());
             auto& from_side = from.slot->chunk->pressure->cells[from.at];
@@ -403,9 +408,24 @@ void World::advance_pressure_bulk(TickStats& stats) {
             for (std::int32_t ly = size; ly-- > 0;) {
                 for (std::int32_t lx = 0; lx < size; ++lx) {
                     const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
-                    if (slot.chunk->cells[at].material_value() != Material::Water || !processable(slot, lx, ly)) continue;
+                    auto& peel = blob[static_cast<std::size_t>(lx)];
+                    if (slot.chunk->cells[at].material_value() != Material::Water || !processable(slot, lx, ly)) { peel = 0; continue; }
                     const auto x = origin_x + lx, y = origin_y + ly;
-                    if (masked(x, y)) continue;
+                    if (masked(x, y)) { peel = 0; continue; }
+                    // Blob release (inertia): once a face cell has spilled over an
+                    // open drop this sweep, the face column above it peels off with
+                    // it, outward and down, as one falling body, instead of only
+                    // one cell per column per tick starting to fall.
+                    const auto open_air = [&](std::int64_t ax, std::int64_t ay) {
+                        if (material_at(ax, ay) != Material::Empty || masked(ax, ay)) return false;
+                        const auto* open_chunk = find_chunk(address(ax, ay).chunk);
+                        return open_chunk != nullptr &&
+                               pressure_->gauge_of_label(open_chunk->pressure->cells[address(ax, ay).index].gas) <= 0;
+                    };
+                    if (peel != 0) {
+                        if (open_air(x + peel, y) && open_air(x + peel, y + 1) && fall(lx, ly, peel)) continue;
+                        peel = 0;
+                    }
                     {
                         using B = PressureBulkState;
                         auto& carried = carry[static_cast<std::size_t>(lx)];
@@ -488,7 +508,11 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             if (open_chunk == nullptr) continue;
                             const auto label = open_chunk->pressure->cells[address(x + d, y + 1).index].gas;
                             if (pressure_->gauge_of_label(label) > 0) continue;
-                            if (fall(lx, ly, d)) { spilled = true; break; }
+                            if (fall(lx, ly, d)) {
+                                spilled = true;
+                                if (inertia) peel = static_cast<std::int8_t>(d);
+                                break;
+                            }
                         }
                         if (spilled) continue;
                         // A covered cell only drops sideways into a notch (an Empty cell
@@ -768,9 +792,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // kEdgeSweeps extra sideways moves per tick (up to 1 + kEdgeSweeps cells
         // per tick there), so the last stretch before a lip runs faster than the
         // body behind it and the surface draws down over the lip.
-        constexpr std::size_t kEdgeZone = 16;
+        // With inertia the zone's extra moves taper linearly from full at the
+        // face to none at the zone's end, so approach speed ramps up smoothly
+        // instead of stepping at the zone boundary (a second wall).
+        const std::size_t kEdgeZone = inertia ? 48 : 16;
         // With inertia the faster body needs fewer extra edge moves.
-        const int kEdgeSweeps = inertia ? 2 : 6;
+        const int kEdgeSweeps = inertia ? 4 : 6;
         // Inertia: supported Water keeps up to kFastCells cells per tick of
         // sideways velocity; each cell per tick above one is one more transport
         // sweep over the runs of Water that fast (sweep 0 moves at most one).
@@ -869,6 +896,22 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             zone_hi = std::min(width, last + kEdgeZone + 1);
                             next_zone = zone_hi;
                             zone_sweeps = 0;
+                            if (inertia) {
+                                auto& dist = scratch.edge_dist;
+                                if (dist.size() < width) dist.resize(width);
+                                constexpr std::int32_t kFar = 1 << 20;
+                                std::int64_t near = -kFar;
+                                for (auto q = zone_lo; q < zone_hi; ++q) {
+                                    if (face[q] != 0U) near = static_cast<std::int64_t>(q);
+                                    dist[q] = static_cast<std::int32_t>(std::min<std::int64_t>(kFar, static_cast<std::int64_t>(q) - near));
+                                }
+                                near = kFar + static_cast<std::int64_t>(width);
+                                for (auto q = zone_hi; q-- > zone_lo;) {
+                                    if (face[q] != 0U) near = static_cast<std::int64_t>(q);
+                                    dist[q] = std::min<std::int32_t>(dist[q], static_cast<std::int32_t>(
+                                        std::min<std::int64_t>(kFar, near - static_cast<std::int64_t>(q))));
+                                }
+                            }
                         }
                         ++zone_sweeps;
                         lo = zone_lo; hi = zone_hi;
@@ -1134,8 +1177,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         } else {
                             // One cell per sweep at most; a fast-level sweep moves the
                             // excess over its level.
-                            const auto magnitude = std::clamp<std::int64_t>((flow < 0 ? -flow : flow) - level * P::kFlowScale,
-                                                                            0, P::kFlowScale);
+                            auto magnitude = std::clamp<std::int64_t>((flow < 0 ? -flow : flow) - level * P::kFlowScale,
+                                                                      0, P::kFlowScale);
+                            if (extra && level == 0 && inertia) {
+                                const auto reach = static_cast<std::int64_t>(kEdgeZone);
+                                magnitude = magnitude * std::max<std::int64_t>(0, reach - scratch.edge_dist[i]) / reach;
+                            }
                             const auto numerator = magnitude * mass;
                             want = numerator / P::kFlowScale;
                             if ((numerator % P::kFlowScale) * 256 >
@@ -1308,7 +1355,13 @@ void World::advance_pressure_bulk(TickStats& stats) {
                                                                     lip.face ? 0 : static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
                                                                     std::numeric_limits<std::uint32_t>::max(), true);
                 bulk_face_spawn_ = false;
-                if (result.outcome == BallisticLaunchOutcome::Launched) ++state.lip_launches;
+                if (result.outcome == BallisticLaunchOutcome::Launched) {
+                    ++state.lip_launches;
+                    // Coyote time (inertia): a thrown face blob or peeled sheet flies
+                    // gravity-free for a few ticks, clearing the edge before it falls.
+                    if (inertia)
+                        ballistic_parcels_.back().coyote_left = lip.face ? P::kBulkCoyoteFace : P::kBulkCoyoteSheet;
+                }
             }
         }
     }

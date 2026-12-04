@@ -311,10 +311,11 @@ void bulk_transport_keeps_bodies_whole_and_transmits() {
 // B2 ballistic pour: sideways-moving falling-stream Water leaves as Ballistic
 // Water. Grid plus in-flight Water is conserved, worker counts agree, and the
 // option is refused without bulk transport.
-std::unique_ptr<World> pour_scene(std::uint32_t workers, std::uint8_t pour) {
+std::unique_ptr<World> pour_scene(std::uint32_t workers, std::uint8_t pour, bool inertia = false) {
     auto config = base_config(2, workers);
     config.pressure_bulk_transport = true;
     config.pressure_bulk_ballistic_pour = pour;
+    config.pressure_bulk_inertia = inertia;
     config.ballistic_water.enabled = true;
     config.ballistic_water.capacity = 4096;
     auto w = std::make_unique<World>(config);
@@ -469,11 +470,40 @@ void bulk_inertia_carries_water_over_the_edge() {
     check(fast, "bulk inertia never moved Water faster than one cell per tick");
     // Without inertia this shelf keeps about 6192 cells at tick 120.
     const auto left = one->water_quantity(shelf) / 255U;
-    check(left <= 6050U, "bulk inertia drained no faster (" + std::to_string(left) + " cells left)");
+    check(left <= 5800U, "bulk inertia drained no faster (" + std::to_string(left) + " cells left)");
     bool refused = false;
     try { auto c = base_config(2, 1); c.pressure_bulk_inertia = true; World w(c); }
     catch (const std::invalid_argument&) { refused = true; }
     check(refused, "bulk inertia accepted without bulk transport");
+}
+
+// Inertia with ballistic pour: open faces throw Ballistic Water with coyote
+// time and face columns peel off as blobs. Grid plus in-flight Water stays
+// exact, workers agree, and a save taken while coyote parcels fly restores
+// to the same continuation.
+void bulk_inertia_pour_conserves_and_restores() {
+    auto one = pour_scene(1, 8, true), four = pour_scene(4, 8, true);
+    const auto total = [](const World& w) {
+        return w.water_quantity({0, 0, 128, 128}) + w.ballistic_water_snapshot().in_flight_quantity;
+    };
+    const auto water = total(*one);
+    std::unique_ptr<World> restored;
+    for (int tick = 1; tick <= 160; ++tick) {
+        (void)one->tick(); (void)four->tick();
+        if (restored != nullptr) {
+            (void)restored->tick();
+            check(one->physical_state_hash() == restored->physical_state_hash(),
+                  "restored inertia pour diverged at tick " + std::to_string(tick));
+        }
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "inertia pour differs between one and four workers at tick " + std::to_string(tick));
+        check(total(*one) == water, "inertia pour changed grid plus in-flight Water at tick " + std::to_string(tick));
+        if (tick == 40) {
+            check(one->ballistic_parcel_count() > 0U, "inertia pour had no Water in flight to save");
+            restored = World::restore_physical_state(one->config(), one->save_physical_state());
+        }
+    }
+    check(one->ballistic_water_snapshot().ledger.launched_parcels > 50U, "inertia pour launched no face or stream Water");
 }
 } // namespace
 
@@ -487,4 +517,5 @@ void test_pf_renaissance_gas_modes() {
     bulk_falls_accelerate_and_stay_whole();
     bulk_open_face_draws_down();
     bulk_inertia_carries_water_over_the_edge();
+    bulk_inertia_pour_conserves_and_restores();
 }

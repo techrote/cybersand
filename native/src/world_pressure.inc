@@ -229,7 +229,8 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
         auto parcel = origin;
         // A retained crest adopts the new owner's flight law on Workbench Apply.
         const auto grace = config_.wave_flow.enabled && config_.wave_flow.spill.enabled
-            ? config_.wave_flow.spill.coyote_ticks : 0;
+            ? config_.wave_flow.spill.coyote_ticks
+            : (config_.pressure_bulk_inertia ? static_cast<int>(PressureFlowParameters::kBulkCoyoteFace) : 0);
         parcel.coyote_left = static_cast<std::uint8_t>(std::min<int>(parcel.coyote_left, grace));
         parcel.age = 0;
         parcel.source_body = 0;
@@ -2296,6 +2297,7 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             hash_integer(hash, p.x); hash_integer(hash, p.y); hash_integer(hash, p.vx); hash_integer(hash, p.vy);
             hash_integer(hash, p.quantity); hash_integer(hash, p.age); hash_integer(hash, p.source_body);
             hash_integer(hash, p.contacts); hash_integer(hash, p.deferrals);
+            if (config_.pressure_bulk_inertia) hash_integer(hash, p.coyote_left);
         }
         if (!quiescent) {
             const auto& l = ballistic_ledger_;
@@ -2748,6 +2750,7 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         for (const auto& p : ballistic_parcels_) {
             out.put(p.x); out.put(p.y); out.put(p.vx); out.put(p.vy); out.put(p.quantity); out.put(p.age);
             out.put(p.source_body); out.put(p.contacts); out.put(p.deferrals);
+            if (config_.pressure_bulk_inertia) out.put(p.coyote_left);  // B2 inertia coyote time
         }
         const auto& l = ballistic_ledger_;
         for (const auto v : {l.launched_parcels, l.launched_quantity, l.injected_parcels, l.injected_quantity,
@@ -3137,6 +3140,10 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             p.vx = in.get<std::int32_t>(); p.vy = in.get<std::int32_t>();
             p.quantity = in.get<std::uint32_t>(); p.age = in.get<std::uint32_t>();
             p.source_body = in.get<std::uint16_t>(); p.contacts = in.get<std::uint8_t>(); p.deferrals = in.get<std::uint8_t>();
+            if (w.config_.pressure_bulk_inertia) {
+                p.coyote_left = in.get<std::uint8_t>();
+                if (p.coyote_left > PressureFlowParameters::kBulkCoyoteFace) refuse_state("ballistic parcel coyote time out of range");
+            }
             if (p.source_body > kMaximumTransientBodies) refuse_state("ballistic parcel body identity out of range");
             w.ballistic_parcels_.push_back(p);
         }
