@@ -393,7 +393,13 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   stiffness unchanged), and deep Water (≥ 4 rows of head) beside open
   atmospheric Empty or a sheet already falling over a lip leaves at its
   Torricelli speed (capped at one cell per tick), so open faces draw down and
-  pours leave a lip as a thrown sheet. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
+  pours leave a lip as a thrown sheet. Opt-in `pressure_bulk_substeps = 2`
+  (Workbench **PF bulk fast spread**) runs the covered and row passes twice
+  per tick before gravity, each moving at most one cell with the head counted
+  once, so Water moves up to two cells per tick sideways with the same
+  gravity and deep lips draw down; roughly doubles B2's cost where Water
+  moves. On this Draft branch an owner launch (`--workbench`) stages PF bulk
+  and fast spread by default for testing. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
   ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
   Water and lets Ballistic Water pass through falling streams.
   Owner-feedback revision and evidence: the

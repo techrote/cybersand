@@ -354,6 +354,44 @@ before) because sideways motion stays capped at one cell per tick; the owner
 may judge whether the faster but streakier 2-cells-per-tick variant is worth
 its cost.
 
+### B2 fast spread and owner test default (2026-12-04)
+
+Owner feedback on DLL `d8b4f14b…`: the waterwall at the tank lip was "still
+present", and future handovers should open with the water setting under test.
+Lip row dumps on the owner scene show the tank's lower layer already at the
+one-cell-per-tick cap everywhere, so the lip column must stay deep to pass the
+flow (surface drawdown is bounded by about u_cap²/2g). With **Bulk ballistic
+pour** the falling sheet becomes a clean arc but the body still stands square
+to the lip. Three passes per tick are unstable (slits); two are stable and
+remove the wall.
+
+- **`pressure_bulk_substeps` (1 or 2, default 1; Workbench PF bulk fast
+  spread).** Two passes run the covered and row passes twice before gravity
+  (covered/airborne bits re-derived, ballistic-pour launches and band
+  accumulators folded after each pass). Each pass moves at most one cell and
+  counts the head once instead of 4×, giving the same half-Ballistic gravity
+  with a two-cells-per-tick limit; the open-face Torricelli speed is per pass.
+  Validated (1..2, needs bulk transport), hashed when 2, carried through the
+  Godot construction options, retained-setup equality, Workbench restart/apply
+  keys and microscenario host.
+- **Owner test default (Draft branch only).** A `--workbench` launch stages
+  `pressure_bulk_transport = true` and `pressure_bulk_substeps = 2`, so a
+  PressureFlow setup (the owner's water-silly) runs PF bulk with fast spread
+  without toggling. Other launches, including the Godot tests, are unchanged
+  (headless probe: absent without `--workbench`, true/2 with it). Revert or
+  obtain owner approval before any merge.
+
+Evidence: owner scene at tick 400 the surface curves down into the lip; at
+tick 900 a step of about 12 rows remains (one pass: about 68 rows). One pass
+is hash-identical to `1f6529228` (ledge stream `004e022aff2b412b`). New native
+regression `bulk_two_passes_spread_faster` (100-row shelf ≤ 5800 cells left at
+tick 120, one pass 6089; conserved; one and four workers agree; restore at tick
+60 continues; 0, 3 and two passes without bulk transport refuse). Native
+193/193 (WSL g++-13 -O2); Godot 7/7 against DLL `2528a268…`. Cost, ABBA (4
+workers, hashes differ by design; this host was slower than in earlier runs):
+one pass vs `1f6529228` vessels +0.3%; two passes vs one: owner scene +56%
+(15.5 → 24.3 ms; exact PF 17.1 ms), vessels +44%, deep +35%, dam break +35%.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |
