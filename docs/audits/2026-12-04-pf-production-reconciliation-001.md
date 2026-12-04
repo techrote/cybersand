@@ -381,3 +381,114 @@ only with that new build/execution evidence and updated source-bound manifests.
 The full applicable campaign remains mandatory. At this checkpoint sequence 2
 and mainline admission are still pending; no sequence 1 success is transferred
 to a changed input set.
+
+## Causal sample-idle pause receipt before publication sequence 3
+
+GDExtension run [47441583728](https://github.com/techrote/cybersand/actions/runs/47441583728),
+attempt 1, Linux shard 7 job
+[145424850377](https://github.com/techrote/cybersand/actions/runs/47441583728/job/145424850377)
+failed `test_workbench_sample_idle` at its historical wake-reason assertion.
+Artifact `15898442565` preserves the original 41 checks and one failure,
+`pause interrupts through ordinary request`. The real requested pause serial was
+acknowledged; the subsequent `last_wake` assertion failed. The fixture did not
+execute its later no-body/World-retirement/stop phase, so this is incomplete
+admission evidence, not an accepted lifecycle result. The principal retained
+the original failure and returned the PR to Draft
+([status](https://github.com/techrote/cybersand/pull/920#issuecomment-7426949284)).
+The original ZIP is 118,776 bytes, SHA-256
+`eb9fc47c17e3d9a6c2dfbf55dafe3a270ffe18a89f75f9650a76df272d8458e2`.
+
+The actual checkout was `3891d1ee2d4fcc6e86c27399b5e6c93c047265b0`, tree
+`cbbb4296ea0f210373cd77e6e187f3389d67d985`. Final PR head
+`c9be78dcd15b8d196ce180e06398891f623d45db` has that same tree. The hosted process used pinned
+Godot 4.7 stable, build `5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88`, Linux/headless.
+The original artifact digest remains in the immutable PR evidence register.
+
+The fixture and worker are byte-identical on accepted main
+`7b991938a2b66e3d82e062873eac654eada02282`, donor
+`568159cffe399e75d92832d42d15ff65a6bbbcfe`, and the failed candidate:
+
+| Source | SHA-256 on all three revisions |
+|---|---|
+| `godot/tests/test_workbench_sample_idle.gd` | `08b676ea9010ba84ad4f83ffc1208e446486973643caac0edfd6238f85c9a59b` |
+| `godot/scripts/simulation_worker.gd` | `f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5` |
+
+Inherited source identity does not exempt a required gate. Source review found
+that the worker sets `active` before checking pending owner work, while
+`last_wake` and the completed-wait count update only if an actual sleep occurred.
+A pause admitted after entry but before the first sleep can therefore be
+acknowledged correctly while the previous completed wait's reason remains.
+An earlier trace wake or heartbeat can also complete between observing `active`
+and posting the pause. Observing `active` does not bind a later historical
+`last_wake` to that challenge.
+The original artifact does not trace the exact scheduling interleaving; this is
+source-established causality, not a newly measured scheduler trace.
+
+The principal selected a fixture-only correction. Authenticated implementation
+commit `1d08f66a28785075346d608209d4773392909fa5`, tree `4341b3e42dca373e66362cbb4ef23eb840d8fd17`, exists before this
+audit entry. Its exact changed path is
+`godot/tests/test_workbench_sample_idle.gd`; production worker and native source
+remain unchanged. The pause challenge now requires a fresh request serial, an
+exact matching acknowledgement, a newer paused snapshot, and unchanged native
+and Rapier ticks. Historical wake information remains an observation. All other
+upload/edit/view/trace, paused-paint, resume, no-body evolution, World replacement
+and stop/join controls remain strict. The causal pause assertion proves actual
+owner command service without extra physical progress; it makes no sub-heartbeat
+latency or performance claim. Existing resync `owner_work`, bounded-wait and
+heartbeat controls remain unchanged.
+
+Independent review confirms that the correction is confined to this pause
+challenge and its recorded observations. The corrected fixture SHA-256 is
+`554598e0f9d6ad6894855ce9db82e5fc38a1f9c3a38909ed39a18474a8c0b87b`.
+An isolated Linux diagnostic executed all 58 checks with zero failures, including
+the later no-body, World-retirement and stop phase. Its pause receipt records
+request 1 to 2, exact ACK 2, snapshot serial 426 to 427, paused state true, native
+tick 3 to 3, Rapier tick 3 to 3, and idle active true to false.
+
+This local diagnostic used Godot 4.7.2 stable
+`ed1daf0bf001b61586d9930840f2f1394092c079`; it does not replace pinned hosted 4.7
+qualification. Actual native bytes were SHA-256
+`81eb495389652d8e8807c7fb9ab49b55be5197c2428a0c7fcfd5c52660f8e2a2`
+(5,748,112 bytes); Rapier was
+`566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a`
+(117,275,416 bytes). The receipt labels its source as
+`local-c9be78dc-fixture-554598e0`; this is a local diagnostic label, not a Git
+commit. Its fixture bytes independently match the actual committed correction.
+The positive receipt SHA-256 is
+`b9d7df245f7ed3751d2519819b3d2266dca0d8aa5ee0269215ffb9818569956c`.
+
+A separate real-fixture adverse control replaced only the observed post-service
+ACK with prior serial 1 against fresh request 2. The new causal assertion rejected
+it with exit 1 and the sole expected failure; production owner state remained
+unchanged. This diagnostic mutation is not proposed source. Its receipt SHA-256
+is `05e9409a10961c33eb1e0e2d2b11ad3871a7a2984bcd43bd167e969fef1f78e0`.
+
+No unchanged-source rerun was used to bypass the attribution defect. Canonical
+release and CI execution policies retain assertion failures and incomplete
+readbacks as failures; attempt custody preserves attempts without waiving broken
+predicates. No source from another programme was changed, and this correction
+changes no PressureFlow law, Water selection, production default or native
+physical acceptance threshold.
+
+Scoped prepublication checks on the authenticated correction plus this audit
+passed: documentation 199 documents/355 canonical claims/33 frozen questions,
+4,712 local links/848 anchors, zero errors or warnings; material compatibility
+27 protected paths/66 retained reviewed transitions; historical M11 integrity
+18 records/28 hashes. Frozen retrieval remains 19/33 at rank 1, 31/33 within
+rank 5, MRR 0.7273; retrieval hits are not answer correctness. The four #920
+transitions retain implementation ancestor
+`fac5e44a38f7f2dcef4794e362ba37478fd80e0b`. No new protected-source transition
+or physical-owner testing is claimed. Whitespace checks passed. The full
+repository identity checker also passed with all 20 runtime files materialized;
+this does not replace publication equivalence for the changed BUILD_EXACT
+inputs described below.
+
+The sample-idle fixture and this audit are `BUILD_EXACT` inputs. Sequence 2
+publication remains valid evidence for its immutable build source
+`bc9058ec3463dedb2fa211082784ca43b7dbd52e`, not for this later source. The complete
+source-sensitive increment must be committed before request sequence 3. Real
+rebuilds, target-OS execution, manifests, committed LFS availability and independent
+readback remain required even if native payload bytes are unchanged. Final Ready
+qualification must execute at the resulting stable source/tree. At this audit
+freeze, sequence 3 publication and final qualification are pending; their actual
+completion belongs in PR metadata.
