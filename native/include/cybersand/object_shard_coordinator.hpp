@@ -35,6 +35,15 @@ struct PoseSample {
     double x{}, y{}, rotation{}, vx{}, vy{}, angular_velocity{};
     bool sleeping{};
 };
+// Exclusive owner observation at an accepted native frontier. No RID,
+ // mutable World alias or permission to commit is exported.
+struct FragmentCandidate {
+    FragmentCapture capture;
+    PoseSample parent_pose{}, proposed_pose{};
+    MassProperties parent_mass{};
+    std::uint64_t watch_incarnation{}, watch_revision{};
+    World::TransientCompositionReceipt composition{};
+};
 enum class MotionConstraintPolicy : std::uint8_t {
     PreviousNativePose, StaticTerrainMonotoneUpward, PreviousNativePoseGroup
 };
@@ -275,6 +284,9 @@ public:
     // prepared inventory. Reset/owner destruction remains explicit disposal.
     [[nodiscard]] bool can_detach() const noexcept;
     [[nodiscard]] Result detach();
+    // Experimental read-only extraction, independent of destination capacity.
+    // Invoke only on the exclusive native owner, never across workers.
+    [[nodiscard]] Outcome inspect_fragment(Handle parent, FragmentCandidate& result);
     [[nodiscard]] Result prepare_next();
     [[nodiscard]] Result acknowledge(const Acknowledgement& receipt);
     [[nodiscard]] Result cancel(std::uint64_t transaction);

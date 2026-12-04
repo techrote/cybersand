@@ -103,6 +103,7 @@ struct Coordinator::Pending {
     Handle shard{};
     Handle source_parent{};
     std::uint64_t parent_material_revision{}, parent_geometry_revision{}, parent_pose_serial{}, parent_payload_digest{};
+    std::uint64_t parent_topology_revision{}, parent_world_incarnation{};
     std::uint64_t source_mask_digest{}, source_shape_digest{}, source_body_generation{}, action_fingerprint{};
     std::uint64_t transaction{}, payload_digest{}, captured_tick{}, watch_incarnation{}, watch_revision{};
     std::vector<Captured> cells;
@@ -847,13 +848,50 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     return Outcome::Accepted;
 }
 
+Outcome Coordinator::inspect_fragment(Handle parent_handle, FragmentCandidate& result) {
+    result={};
+    if (!attached_ || !world_) return Outcome::Unsupported;
+    if (paused() || owner_tick_admitted_ || world_->is_tick_in_progress()) return Outcome::Busy;
+    if (world_->has_failed() || world_->completed_tick_index()==0 ||
+        world_->object_shard_mutations_->exhausted()) return Outcome::Quarantined;
+    const auto* parent=registry_.find(parent_handle); const auto* physical=body(parent_handle);
+    if (!parent || !physical || !physical->has_body ||
+        physical->pose.shard!=parent_handle || physical->pose.body_generation!=physical->body_generation ||
+        physical->pose.geometry_revision!=parent->geometry().revision) return Outcome::Stale;
+    FragmentCandidate candidate;
+    const auto ready=registry_.capture_fragment(parent_handle,world_->completed_tick_index(),candidate.capture);
+    if (ready!=Outcome::Accepted) return ready;
+    candidate.watch_incarnation=world_->object_shard_mutations_->incarnation();
+    candidate.watch_revision=world_->object_shard_mutations_->revision();
+    candidate.composition=accepted_composition_;
+    candidate.parent_pose=physical->pose; candidate.parent_mass=parent->geometry().mass;
+    candidate.proposed_pose=physical->pose;
+    candidate.proposed_pose.shard={}; candidate.proposed_pose.body_generation=0;
+    candidate.proposed_pose.geometry_revision=0; candidate.proposed_pose.pose_serial=0;
+    const auto dx=static_cast<double>(candidate.capture.bounds.x-parent->bounds().x);
+    const auto dy=static_cast<double>(candidate.capture.bounds.y-parent->bounds().y);
+    const auto cs=std::cos(physical->pose.rotation),sn=std::sin(physical->pose.rotation);
+    candidate.proposed_pose.x+=cs*dx-sn*dy; candidate.proposed_pose.y+=sn*dx+cs*dy;
+    const auto com_dx=dx+candidate.capture.mass.com_x-candidate.parent_mass.com_x;
+    const auto com_dy=dy+candidate.capture.mass.com_y-candidate.parent_mass.com_y;
+    const auto world_dx=cs*com_dx-sn*com_dy,world_dy=sn*com_dx+cs*com_dy;
+    candidate.proposed_pose.vx-=physical->pose.angular_velocity*world_dy;
+    candidate.proposed_pose.vy+=physical->pose.angular_velocity*world_dx;
+    result=std::move(candidate);
+    return Outcome::Accepted;
+}
+
 Outcome Coordinator::capture_fragment(Handle parent_handle) {
-    auto* parent=registry_.find(parent_handle);auto* parent_body=body(parent_handle);
-    if (!parent || !parent_body || !parent_body->has_body) return Outcome::Stale;
+    FragmentCandidate candidate;
+    const auto captured=inspect_fragment(parent_handle,candidate);
+    if (captured!=Outcome::Accepted) return captured;
+    // The actual common extraction has already succeeded. Rigid admission is
+    // only one possible consumer; this checkpoint still defers other carriers.
     auto slot=std::find_if(bodies_.begin(),bodies_.end(),[](const auto& value){return value.shard.id==0;});
     if (slot==bodies_.end()) return Outcome::Capacity;
+    auto* parent=registry_.find(parent_handle);auto* parent_body=body(parent_handle);
     Handle child_handle;
-    const auto ready=registry_.prepare_fragment(parent_handle,world_->completed_tick_index(),child_handle);
+    const auto ready=registry_.stage_fragment(candidate.capture,world_->completed_tick_index(),child_handle);
     if (ready!=Outcome::Accepted) return ready;
     const auto* child=registry_.find(child_handle);
     pending_->fragment_fences.clear();
@@ -884,22 +922,18 @@ Outcome Coordinator::capture_fragment(Handle parent_handle) {
     pending_->parent_material_revision=parent->material_revision();
     pending_->parent_geometry_revision=parent->geometry().revision;
     pending_->parent_pose_serial=parent_body->pose.pose_serial;
-    pending_->parent_payload_digest=parent->payload_digest();
+    pending_->parent_payload_digest=candidate.capture.payload_digest;
+    pending_->parent_topology_revision=candidate.capture.topology_revision;
+    pending_->parent_world_incarnation=candidate.capture.world_incarnation;
+    pending_->source_mask_digest=candidate.capture.mask_digest;
+    pending_->source_shape_digest=candidate.capture.shape_digest;
+    pending_->source_body_generation=candidate.parent_pose.body_generation;
     pending_->cells.clear();pending_->terrain.clear();pending_->acknowledgements={};
     *slot={};slot->shard=child_handle;slot->source_parent=parent_handle;
     slot->transaction=pending_->transaction;slot->body_generation=child_handle.generation;
-    const auto dx=static_cast<double>(child->bounds().x-parent->bounds().x);
-    const auto dy=static_cast<double>(child->bounds().y-parent->bounds().y);
-    const auto cs=std::cos(parent_body->pose.rotation),sn=std::sin(parent_body->pose.rotation);
-    slot->pose=parent_body->pose;slot->pose.shard=child_handle;
+    slot->pose=candidate.proposed_pose;slot->pose.shard=child_handle;
     slot->pose.body_generation=child_handle.generation;slot->pose.pose_serial=0;
     slot->pose.geometry_revision=child->geometry().revision;
-    slot->pose.x+=cs*dx-sn*dy;slot->pose.y+=sn*dx+cs*dy;
-    const auto com_dx=dx+child->geometry().mass.com_x-parent->geometry().mass.com_x;
-    const auto com_dy=dy+child->geometry().mass.com_y-parent->geometry().mass.com_y;
-    const auto world_dx=cs*com_dx-sn*com_dy,world_dy=sn*com_dx+cs*com_dy;
-    slot->pose.vx-=parent_body->pose.angular_velocity*world_dy;
-    slot->pose.vy+=parent_body->pose.angular_velocity*world_dx;
     slot->previous_pose=slot->pose;
     pause_started_ns_=now_ns();pause_calls_=0;
     return Outcome::Accepted;
@@ -1251,7 +1285,14 @@ bool Coordinator::validate_prepared() const noexcept {
     if (pending_->source_parent.id) {
         const auto* parent=registry_.find(pending_->source_parent);const auto* physical=body(pending_->source_parent);
         return shard && parent && physical && physical->has_body && parent->phase()==Phase::Active &&
+            parent->world_incarnation()==pending_->parent_world_incarnation &&
             parent->material_revision()==pending_->parent_material_revision &&
+            parent->topology_revision()==pending_->parent_topology_revision &&
+            parent->geometry().mask_digest==pending_->source_mask_digest &&
+            parent->geometry().shape_digest==pending_->source_shape_digest &&
+            physical->body_generation==pending_->source_body_generation &&
+            physical->pose.body_generation==pending_->source_body_generation &&
+            physical->pose.geometry_revision==pending_->parent_geometry_revision &&
             parent->geometry().revision==pending_->parent_geometry_revision &&
             parent->applied_physics_revision()==pending_->parent_geometry_revision &&
             physical->pose.pose_serial==pending_->parent_pose_serial &&

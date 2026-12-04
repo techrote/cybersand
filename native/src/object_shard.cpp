@@ -477,7 +477,9 @@ Outcome Registry::finish_preparation(Handle handle) noexcept {
     return shard->rebuild_geometry(scratch_, shard->captured_tick_);
 }
 
-Outcome Registry::prepare_fragment(Handle parent_handle, std::uint64_t tick, Handle& child_handle) {
+Outcome Registry::capture_fragment(Handle parent_handle, std::uint64_t tick, FragmentCapture& result) {
+    result = {};
+    if (tick == kNever) return Outcome::Invalid;
     auto* parent=find(parent_handle);
     if (!parent) return Outcome::Stale;
     if (parent->phase_!=Phase::Active || !parent->authoritative_ || parent->geometry_dirty_ ||
@@ -545,14 +547,71 @@ Outcome Registry::prepare_fragment(Handle parent_handle, std::uint64_t tick, Han
     if (max_y+1<height) ++max_y;
     const Bounds bounds{parent->bounds_.x+min_x,parent->bounds_.y+min_y,
         static_cast<std::uint16_t>(max_x-min_x+1),static_cast<std::uint16_t>(max_y-min_y+1)};
-    const auto prepared=prepare(bounds,tick,child_handle);
+    FragmentCapture capture;
+    capture.source=parent_handle; capture.source_bounds=parent->bounds_; capture.bounds=bounds;
+    capture.world_incarnation=parent->world_incarnation_; capture.captured_tick=tick;
+    capture.material_revision=parent->material_revision_; capture.topology_revision=parent->topology_revision_;
+    capture.geometry_revision=parent->geometry_.revision; capture.mask_digest=parent->geometry_.mask_digest;
+    capture.shape_digest=parent->geometry_.shape_digest; capture.payload_digest=parent->payload_digest();
+    capture.component_root=child_root;
+    try {
+        std::size_t count=0;
+        for (std::uint32_t at=0;at<area;++at)
+            if (parent->occupied(at) && scratch_.labels_[at]==child_root) ++count;
+        capture.atoms.reserve(count);
+        for (std::uint32_t at=0;at<area;++at) if (parent->occupied(at) && scratch_.labels_[at]==child_root) {
+            const auto local=(at/width-min_y)*bounds.width+at%width-min_x;
+            capture.atoms.push_back({at,local,parent->payload(at),parent->role(at),parent->schedule_[at]});
+        }
+    } catch (const std::bad_alloc&) { return Outcome::Capacity; }
+    // Same unit-square gameplay mass policy as Shard::rebuild_geometry.
+    auto& mass=capture.mass;
+    for (const auto& atom:capture.atoms) {
+        if (atom.role!=Role::Structural && atom.role!=Role::Cargo) continue;
+        mass.mass+=1.0;
+        mass.com_x+=static_cast<double>(atom.local_index%bounds.width)+0.5;
+        mass.com_y+=static_cast<double>(atom.local_index/bounds.width)+0.5;
+    }
+    if (mass.mass!=0.0) {
+        mass.com_x/=mass.mass; mass.com_y/=mass.mass;
+        for (const auto& atom:capture.atoms) {
+            if (atom.role!=Role::Structural && atom.role!=Role::Cargo) continue;
+            const auto dx=static_cast<double>(atom.local_index%bounds.width)+0.5-mass.com_x;
+            const auto dy=static_cast<double>(atom.local_index/bounds.width)+0.5-mass.com_y;
+            mass.inertia+=dx*dx+dy*dy+1.0/6.0;
+        }
+    }
+    result=std::move(capture);
+    return Outcome::Accepted;
+}
+
+Outcome Registry::prepare_fragment(Handle parent_handle, std::uint64_t tick, Handle& child_handle) {
+    FragmentCapture capture;
+    const auto captured=capture_fragment(parent_handle,tick,capture);
+    if (captured!=Outcome::Accepted) return captured;
+    return stage_fragment(capture,tick,child_handle);
+}
+
+Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t tick, Handle& child_handle) {
+    const auto* parent=find(capture.source);
+    if (!parent || capture.world_incarnation!=world_incarnation_ ||
+        capture.world_incarnation!=parent->world_incarnation_ || capture.captured_tick!=tick ||
+        capture.source_bounds!=parent->bounds_ ||
+        capture.material_revision!=parent->material_revision_ ||
+        capture.topology_revision!=parent->topology_revision_ ||
+        capture.geometry_revision!=parent->geometry_.revision ||
+        capture.mask_digest!=parent->geometry_.mask_digest ||
+        capture.shape_digest!=parent->geometry_.shape_digest ||
+        capture.payload_digest!=parent->payload_digest()) return Outcome::Stale;
+    if (parent->phase_!=Phase::Active || !parent->authoritative_ || parent->geometry_dirty_ ||
+        parent->applied_physics_revision_!=parent->geometry_.revision) return Outcome::Fenced;
+    const auto prepared=prepare(capture.bounds,tick,child_handle);
     if (prepared!=Outcome::Accepted) return prepared;
     auto* child=find(child_handle);
-    for (std::uint32_t at=0;at<area;++at) if (parent->occupied(at) && scratch_.labels_[at]==child_root) {
-        const auto local=(at/width-min_y)*bounds.width+at%width-min_x;
-        const auto copied=child->set_cell(local,parent->payload(at),parent->role(at),tick);
+    for (const auto& atom:capture.atoms) {
+        const auto copied=child->set_cell(atom.local_index,atom.payload,atom.role,tick);
         if (copied!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return copied;}
-        child->schedule_[local]=parent->schedule_[at];
+        child->schedule_[atom.local_index]=atom.schedule;
     }
     const auto ready=child->rebuild_geometry(scratch_,tick);
     if (ready!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return ready;}

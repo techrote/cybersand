@@ -73,6 +73,23 @@ struct MassProperties {
     // local lattice origin, and square-cell intrinsic inertia is 1/6.
     double mass{}, com_x{}, com_y{}, inertia{};
 };
+// Experimental M5 capture is a detached, nonauthoritative value. It may
+// describe an island when every rigid slot is occupied; it reserves nothing.
+struct FragmentAtom {
+    std::uint32_t source_index{}, local_index{};
+    Payload payload{};
+    Role role{};
+    CellSchedule schedule{};
+};
+struct FragmentCapture {
+    Handle source{};
+    Bounds source_bounds{}, bounds{};
+    std::uint64_t world_incarnation{}, captured_tick{}, material_revision{},
+        topology_revision{}, geometry_revision{}, mask_digest{}, shape_digest{}, payload_digest{};
+    std::uint32_t component_root{}; // one plus the row-major structural seed
+    MassProperties mass{}; // relative to the captured (padded) bounds
+    std::vector<FragmentAtom> atoms;
+};
 struct Geometry {
     std::uint64_t revision{}, material_revision{}, topology_revision{};
     // shape_digest binds the exact rectangle cover AND unit-mass carrier
@@ -98,6 +115,7 @@ struct StructuralEditTiming {
 };
 
 class Registry;
+class Coordinator;
 class GeometryScratch;
 
 class Shard {
@@ -213,6 +231,10 @@ public:
     // cargo carriers, without taking inventory from its current owner. The
     // largest island remains with the parent. Captured clocks and lattice
     // coordinates survive the later exclusive parent-to-child transfer.
+    // Exclusive owner only. Success returns a copy of the exact island and
+    // source fence; no owner allocation or inventory mutation takes place.
+    [[nodiscard]] Outcome capture_fragment(Handle parent, std::uint64_t semantic_tick,
+        FragmentCapture& result);
     [[nodiscard]] Outcome prepare_fragment(Handle parent, std::uint64_t semantic_tick,
         Handle& child);
     [[nodiscard]] Outcome commit_fragment(Handle parent, Handle child,
@@ -247,6 +269,11 @@ public:
         std::uint64_t new_world_incarnation, Counts& disposed) noexcept;
 
 private:
+    friend class Coordinator;
+    // Only the exclusive Coordinator and the legacy rigid wrapper may stage
+    // their own fresh capture. External copies confer no transfer authority.
+    [[nodiscard]] Outcome stage_fragment(const FragmentCapture& capture,
+        std::uint64_t semantic_tick, Handle& child);
     Limits limits_{};
     std::uint64_t session_{}, world_incarnation_{}, next_id_{};
     std::vector<Shard> shards_;

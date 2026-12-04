@@ -56,6 +56,8 @@ std::optional<Capture> capture(const Shard& s) {
         c.items.push_back({i,s.payload(i),s.role(i),s.schedule(i)});
     return c;
 }
+unsigned integrated_checks=0;
+void check_integrated(bool ok){++integrated_checks;if(!ok){std::cerr<<"FAIL integrated capture "<<integrated_checks<<"\n";std::exit(1);}}
 unsigned checks=0;
 void check(bool ok){++checks;if(!ok){std::cerr<<"FAIL native Registry witness "<<checks<<"\n";std::exit(1);}}
 void activate(Registry& r,Handle h){
@@ -93,10 +95,32 @@ int main(){
     Handle child;check(r.prepare_fragment(parent,2,child)==Outcome::Capacity);
     auto c=capture(*p);check(c.has_value());check(!c->items.empty());
     check(p->payload_digest()==digest&&r.inventory_counts().total()==total);
+    FragmentCapture actual;
+    check_integrated(r.capture_fragment(parent,2,actual)==Outcome::Accepted);
+    check_integrated(actual.source==parent && actual.world_incarnation==p->world_incarnation());
+    check_integrated(actual.material_revision==c->material && actual.topology_revision==c->topology &&
+        actual.geometry_revision==c->geometry && actual.mask_digest==c->mask &&
+        actual.shape_digest==c->shape && actual.payload_digest==c->digest);
+    check_integrated(actual.atoms.size()==c->items.size() && actual.captured_tick==2);
+    for(std::size_t i=0;i<actual.atoms.size();++i){
+        const auto& a=actual.atoms[i];const auto& b=c->items[i];
+        check_integrated(a.source_index==b.index && a.payload==b.payload && a.role==b.role);
+        check_integrated(a.schedule.incarnation==b.schedule.incarnation &&
+            a.schedule.birth_tick==b.schedule.birth_tick && a.schedule.next_due_tick==b.schedule.next_due_tick);
+        check_integrated(actual.bounds.x+a.local_index%actual.bounds.width==
+            p->bounds().x+a.source_index%p->bounds().width &&
+            actual.bounds.y+a.local_index/actual.bounds.width==
+            p->bounds().y+a.source_index/p->bounds().width);
+    }
+    check_integrated(p->payload_digest()==digest && r.inventory_counts().total()==total);
     auto* blocker=r.find(blockers.back());check(blocker->set_cell(0,{Material::Empty,0,0,200},Role::Empty,2)==Outcome::Accepted);
     check(r.rebuild_geometry(blockers.back(),2)==Outcome::Accepted);check(r.retire(blockers.back())==Outcome::Accepted);
     check(r.prepare_fragment(parent,3,child)==Outcome::Accepted);
     const auto* legacy=r.find(child);check(legacy!=nullptr);
+    check_integrated(actual.bounds==legacy->bounds());
+    const auto& m=legacy->geometry().mass;
+    check_integrated(m.mass==actual.mass.mass && m.com_x==actual.mass.com_x &&
+        m.com_y==actual.mass.com_y && m.inertia==actual.mass.inertia);
     const auto pb=p->bounds(), cb=legacy->bounds();
     unsigned found=0;
     for(std::size_t i=0;i<legacy->area();++i)if(legacy->occupied(i)){
@@ -109,4 +133,26 @@ int main(){
     check(found==c->items.size());check(r.cancel_precommit(child)==Outcome::Cancelled);
     check(p->payload_digest()==digest);check(r.inventory_counts().total()==total-1);
     std::cout<<"native Registry capture checks="<<checks<<"; no actual World or physics mutation\n";
+    // Exercise the actual legacy debit path following the common extraction.
+    check_integrated(r.prepare_fragment(parent,3,child)==Outcome::Accepted);
+    check_integrated(r.reserve_physics(child)==Outcome::Accepted);
+    check_integrated(p->set_due(actual.atoms.front().source_index,100)==Outcome::Accepted);
+    check_integrated(r.commit_fragment(parent,child,3)==Outcome::Stale);
+    check_integrated(r.inventory_counts().total()==total-1 && !r.find(child)->owns_inventory());
+    check_integrated(r.cancel_precommit(child)==Outcome::Cancelled);
+    check_integrated(r.capture_fragment(parent,3,actual)==Outcome::Accepted);
+    check_integrated(r.prepare_fragment(parent,3,child)==Outcome::Accepted);
+    check_integrated(r.reserve_physics(child)==Outcome::Accepted);
+    check_integrated(r.commit_fragment(parent,child,3)==Outcome::Accepted);
+    check_integrated(r.inventory_counts().total()==total-1 && r.find(child)->owns_inventory());
+    for(const auto& a:actual.atoms){
+        const auto* dest=r.find(child);const auto& clock=dest->schedule(a.local_index);
+        check_integrated(!p->occupied(a.source_index) && dest->payload(a.local_index)==a.payload &&
+            dest->role(a.local_index)==a.role && clock.birth_tick==a.schedule.birth_tick &&
+            clock.next_due_tick==a.schedule.next_due_tick && clock.incarnation==a.schedule.incarnation);
+    }
+    check_integrated(r.commit_fragment(parent,child,3)!=Outcome::Accepted);
+    check_integrated(r.inventory_counts().total()==total-1);
+    std::cout<<"integrated Registry capture and rigid debit checks="<<integrated_checks
+        <<"; actual World and physical acknowledgements NOT_RUN\n";
 }

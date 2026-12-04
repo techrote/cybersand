@@ -1,9 +1,11 @@
 name: ObjectShard M5 transition research controls
 on:
   push:
-    branches: [research/objectshard-m5-representation-transitions-lab-001]
+    branches: [research/objectshard-m5-representation-transitions-lab-001, research/objectshard-m5-transition-integration-002]
     paths:
       - 'tools/objectshard_m5/representation_transitions/**'
+      - 'native/include/cybersand/object_shard*.hpp'
+      - 'native/src/object_shard*.cpp'
       - '.github/workflows/objectshard-m5-transition-research.yml'
   workflow_dispatch:
 permissions:
@@ -17,6 +19,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         mode: [normal, sanitizer]
     steps:
@@ -46,6 +49,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         mode: [normal, sanitizer]
     steps:
