@@ -64,7 +64,7 @@ def main():
                     result=run(cmd)
                     rows=result.stdout.splitlines()
                     record["runs"].append({"workers":count,"rows":rows,"stderr":result.stderr,"elapsed_seconds":time.monotonic()-start})
-                    if len(rows)!=16 or any(len(row.split(","))!=11 for row in rows):
+                    if len(rows)!=17 or any(len(row.split(","))!=11 for row in rows):
                         raise ValueError("Incomplete fixed-width World observations")
                     if baseline is None:
                         baseline=rows
