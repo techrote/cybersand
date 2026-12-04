@@ -137,7 +137,7 @@ struct WorldConfig {
     // PressureFlowParameters::kBulkFlowCells cells per tick (extra transport
     // sweeps for Water that fast), body pressure gradient smoothed over 8
     // cells inside Water, open faces launched (with ballistic pour) at their
-    // Bernoulli speed, two edge-zone moves instead of six. Needs
+    // Bernoulli speed, four tapered edge-zone sweeps instead of six. Needs
     // pressure_bulk_transport. Hash domain, not serialized.
     bool pressure_bulk_inertia = false;
 };

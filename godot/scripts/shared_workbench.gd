@@ -1177,10 +1177,10 @@ func new_canvas() -> bool:
 	if host.simulation_worker.has_failed(): return host.workbench_restart(candidate)
 	return apply(candidate,false,0,false,false,{},{},applied.is_empty())
 
-# PF renaissance Draft/HOLD branch only (owner test default, 2026-12-04): an
-# owner launch (--workbench) starts with PressureFlow Water (cached_dormant, as
-# the owner's water-silly setup), which main.gd pairs with PF bulk and Bulk
-# ballistic pour. Revert or obtain owner approval before any merge.
+# Owner-approved launch configuration (2026-12-04): --workbench starts with
+# PressureFlow Water (cached_dormant, as in the owner's water-silly setup).
+# main.gd pairs it with PF bulk, ballistic pour 8 and inertia. Other entry
+# points and an already applied Water policy retain their selected law.
 func _owner_test_policy(base: PackedInt32Array) -> PackedInt32Array:
 	if not OS.get_cmdline_user_args().has("--workbench"): return base
 	for choice: Dictionary in _liquids.bridge.liquid_policy_assignment_choices(base, Setup.WATER):

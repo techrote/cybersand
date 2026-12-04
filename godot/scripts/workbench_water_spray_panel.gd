@@ -311,7 +311,7 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 		host.workbench_water_options["pressure_gas_cadence"] = 4 if on else 1
 		host.workbench_water_options["pressure_gas_atmosphere_recheck"] = 8 if on else 0)
 	_pf_bulk.text = "PF bulk"
-	_pf_bulk.tooltip_text = "Experimental (PF renaissance B2): keep PressureFlow's pressure field and air pockets but move Water with a fast bulk transport instead of the per-cell PressureFlow kernel. About 1.5-2.5x faster on large moving Water; behaviour differs in detail (Water no longer reacts or mixes through its own kernel). Needs PressureFlow Water. Staged until Apply solver / tuning."
+	_pf_bulk.tooltip_text = "Experimental (PF renaissance B2): keep PressureFlow's pressure field and air pockets but move Water with bulk transport instead of the per-cell PressureFlow kernel. This is an approximate alternate transport law; Water no longer reacts or mixes through its own kernel. Needs PressureFlow Water. Staged until Apply solver / tuning."
 	_pf_bulk.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_transport",false))
 	_pf_bulk.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_transport"] = on)
 	_pf_pour.text = "Bulk ballistic pour"
@@ -319,7 +319,7 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_pour.button_pressed = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0)) > 0
 	_pf_pour.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_ballistic_pour"] = 8 if on else 0)
 	_pf_inertia.text = "PF bulk inertia"
-	_pf_inertia.tooltip_text = "Experimental, with PF bulk: Water keeps sideways momentum up to 3 cells per tick and is pushed by its smoothed body pressure, so heaps level and sloshes carry Water over edges; with Bulk ballistic pour, open faces throw Water out at their pressure speed. Off = the previous PF bulk. Staged until Apply solver / tuning."
+	_pf_inertia.tooltip_text = "Experimental, with PF bulk: Water keeps sideways momentum up to 6 cells per tick and is pushed by its smoothed body pressure, so heaps level and sloshes carry Water over edges; with Bulk ballistic pour, open faces throw Water out at their pressure speed. Off = the previous PF bulk. Staged until Apply solver / tuning."
 	_pf_inertia.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_inertia",false))
 	_pf_inertia.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_inertia"] = on)
 	_fine.text = "Fine cores"

@@ -2209,12 +2209,10 @@ func _ready() -> void:
 				defaults.workbench_wave_spill_full_face = false
 			if defaults.get("workbench_face_release") == true or defaults.get("workbench_inertial_signed") == true:
 				defaults.workbench_wave_flow = false
-			# PF renaissance Draft/HOLD branch only (owner test default,
-			# 2026-12-04): an owner launch (--workbench) opens with PressureFlow
-			# Water (shared_workbench.gd), PF bulk, Bulk ballistic pour and PF bulk
-			# inertia, so the
-			# settings under test run without toggling. Revert or obtain owner
-			# approval before any merge.
+			# Owner-approved launch configuration (2026-12-04): --workbench
+			# opens PressureFlow Water (shared_workbench.gd) with PF bulk,
+			# ballistic pour 8 and inertia. Other entry points retain the
+			# gameplay defaults; recovery and explicit selections remain above.
 			if OS.get_cmdline_user_args().has("--workbench"):
 				defaults.merge({"pressure_bulk_transport": true, "pressure_bulk_ballistic_pour": 8, "pressure_bulk_inertia": true}, false)
 				defaults.workbench_ballistic = true
