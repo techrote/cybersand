@@ -1,0 +1,93 @@
+name: ObjectShard M5 native debris World v2 (scoped research)
+on:
+  push:
+    branches: [research/objectshard-m5-native-debris-world-002]
+    paths:
+      - 'tools/objectshard_m5/native_debris/**'
+      - 'tools/objectshard_m5/representation_transitions/**'
+      - '.github/workflows/objectshard-m5-native-debris-world.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [optimized, sanitized]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Exact-source isolated and World probes
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          g++ --version
+          python3 tools/ci/check_ci_provider_policy.py
+          mkdir -p build/m5-debris
+          flags=(-std=c++20 -g -pthread -Inative/include)
+          if [ "$MODE" = sanitized ]; then
+            flags+=(-O1 -fsanitize=address,undefined -fno-omit-frame-pointer)
+          else
+            flags+=(-O2)
+          fi
+          src=tools/objectshard_m5/native_debris
+          git rev-parse HEAD 'HEAD^{tree}' > build/m5-debris/source.txt
+          python3 tools/objectshard_m5/representation_transitions/fixtures.py > build/m5-debris/fixtures.json
+          for unit in world material_rules scheduler_geometry settled_world_discovery; do
+            g++ "${flags[@]}" -c "native/src/$unit.cpp" -o "build/m5-debris/$unit.o"
+          done
+          for probe in world_v2_probe carrier_probe; do
+            g++ "${flags[@]}" "$src/$probe.cpp" build/m5-debris/*.o -o "build/m5-debris/$probe"
+          done
+          population=65536
+          if [ "$MODE" = sanitized ]; then population=4096; fi
+          timeout 480 build/m5-debris/world_v2_probe "$population" | tee build/m5-debris/world-v2.jsonl
+          timeout 180 build/m5-debris/carrier_probe | tee build/m5-debris/carrier.jsonl
+      - name: Retain scoped results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-debris-world-v2-linux-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-debris/*.jsonl
+            build/m5-debris/*.json
+            build/m5-debris/source.txt
+          if-no-files-found: warn
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: MSVC isolated and World probes
+        shell: cmd
+        run: |
+          git rev-parse HEAD
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          mkdir build\m5-debris
+          set SRC=tools\objectshard_m5\native_debris
+          git rev-parse HEAD "HEAD^{tree}" > build\m5-debris\source.txt || exit /b 1
+          python tools\objectshard_m5\representation_transitions\fixtures.py > build\m5-debris\fixtures.json || exit /b 1
+          cl /nologo /std:c++20 /EHsc /O2 /MD /Inative\include /Fe:build\m5-debris\world-v2.exe "%SRC%\world_v2_probe.cpp" native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp || exit /b 1
+          build\m5-debris\world-v2.exe 4096 > build\m5-debris\world-v2.jsonl || exit /b 1
+          cl /nologo /std:c++20 /EHsc /O2 /MD /Inative\include /Fe:build\m5-debris\carrier.exe "%SRC%\carrier_probe.cpp" native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp || exit /b 1
+          build\m5-debris\carrier.exe > build\m5-debris\carrier.jsonl || exit /b 1
+      - name: Retain scoped results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-debris-world-v2-windows-msvc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-debris/*.jsonl
+            build/m5-debris/*.json
+            build/m5-debris/source.txt
+          if-no-files-found: warn
