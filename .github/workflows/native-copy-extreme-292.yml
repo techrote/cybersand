@@ -2,7 +2,7 @@ name: Native #292 signed-copy endpoint regression (paired red / green)
 
 on:
   push:
-    branches: [main]
+    branches: [main, diagnostic/material-closure-004-native-checkout]
     paths:
       - 'native/src/world.cpp'
       - 'native/src/world_ballistic.inc'
