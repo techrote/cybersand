@@ -405,12 +405,15 @@ python tools/ci/run_windows_godot_regressions.py `
 ```
 
 That [runner](../../tools/ci/run_windows_godot_regressions.py) verifies the
-checkout/runtime inputs and executes applicable headless and registered
-Architecture/Batch graphical cases, recording the actual case inventory in
-`windows-execution.json`. Other rendered cases remain explicitly outside its
-Windows scope. Windows cross-compilation, Windows headless execution, Windows
-graphical execution, Linux software-rendered pixels, browser execution and
-target-GPU performance remain separate evidence scopes.
+checkout/runtime inputs and selects applicable headless and graphical cases using
+`windows_applicable()` in the [qualification context](../../tools/ci/_architecture_campaign_context.py).
+The registered graphical set includes publication and Workbench controls as well
+as Architecture/Batch cases. Read the exact `applicable_cases` and
+`out_of_scope_graphical_cases` from `windows-execution.json`; a new rendered case
+is outside Windows coverage unless that source explicitly admits it. Windows
+cross-compilation, Windows headless execution, Windows graphical execution, Linux
+software-rendered pixels, browser execution and target-GPU performance remain
+separate evidence scopes.
 
 ## Hand off a concrete acceptance record
 

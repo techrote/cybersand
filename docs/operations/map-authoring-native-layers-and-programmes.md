@@ -394,9 +394,12 @@ expectation and fixed observation rectangles belong to Deepworks.
 discovers those files; there is no separate map registry to invent.
 A `test_<map>_render.gd` suffix marks a graphical case. The
 [Windows harness](../../tools/ci/run_windows_godot_regressions.py) executes
-applicable headless cases and explicitly registered Architecture/Batch graphical
-cases; its source-derived inventory records other rendered cases as outside that
-platform's scope. Preserve those distinctions when registering a new map case.
+applicable headless cases and the graphical population explicitly admitted by
+`windows_applicable()` in the [qualification context](../../tools/ci/_architecture_campaign_context.py).
+That source-bound set includes registered publication and Workbench controls as
+well as Architecture/Batch cases. A `_render` suffix alone does not admit a new
+case on Windows. Preserve the actual `applicable_cases` and
+`out_of_scope_graphical_cases` inventory when registering a new map case.
 Read each resulting `Case.timeout` from `discover_cases()` and the shared
 [execution policy](../../tools/ci/execution_policy.py), including the original
 fixture, diagnostic and retirement allowances. Preserve the existing case
