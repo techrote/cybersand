@@ -106,7 +106,7 @@ int main(){
         const auto& a=it->schedule;const auto& b=legacy->schedule(i);
         check(a.incarnation==b.incarnation&&a.birth_tick==b.birth_tick&&a.next_due_tick==b.next_due_tick);++found;
     }
-    check(found==c->items.size());check(r.cancel_precommit(child)==Outcome::Accepted);
+    check(found==c->items.size());check(r.cancel_precommit(child)==Outcome::Cancelled);
     check(p->payload_digest()==digest);check(r.inventory_counts().total()==total-1);
     std::cout<<"native Registry capture checks="<<checks<<"; no actual World or physics mutation\n";
 }
