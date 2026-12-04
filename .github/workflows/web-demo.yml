@@ -86,7 +86,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Source-bound material catalogue controls
-        run: node --test tools/web/test_material_catalogue_identity.mjs
+        run: node --test tools/web/test_material_catalogue_identity.mjs tools/web/test_contender_launch_diagnostics.mjs
       - name: Restore pinned compiler and templates
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
         with:
@@ -407,6 +407,99 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: web-extended-chromium-threaded-${{ matrix.scenario }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  convergence-contender-firefox-threaded:
+    if: github.event_name == 'push' && github.ref_name == 'preflight/web-desktop-convergence-002'
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        scenario: [persistence-adversarial]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-threaded-${{ github.sha }}
+          path: downloaded
+      - name: Execute independent ordinary feature route in Windows Firefox
+        env:
+          WEB_SCENARIO: ${{ matrix.scenario }}
+        run: |
+          python -m zipfile -e downloaded/CyberSand-Web-threaded.zip extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $scenarioArguments = @('--directory', 'extracted/CyberSand-Web-threaded', '--browser', 'firefox', '--headed', '--scenario', $env:WEB_SCENARIO, '--skip-native-probe', '--timeout-seconds', '1200', '--output', "evidence/extended-firefox-threaded-$env:WEB_SCENARIO", '--observation-note', 'Independent ordinary feature route; exact-source native probes and basic brush/file coverage are supplied by the separate core browser jobs.')
+          if ($env:WEB_SCENARIO -in @('tools', 'advanced-tools', 'envelopes', 'engine-capture', 'wave-visual')) { $scenarioArguments += '--skip-core-interaction' }
+          python tools/web_browser_smoke.py @scenarioArguments
+      - name: Retain exact source, original feature results and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-extended-firefox-threaded-${{ matrix.scenario }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  convergence-contender-chromium-compat:
+    if: github.event_name == 'push' && github.ref_name == 'preflight/web-desktop-convergence-002'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        scenario: [persistence-adversarial]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-compat-${{ github.sha }}
+          path: downloaded
+      - name: Execute independent ordinary feature route in Linux Chromium
+        env:
+          WEB_SCENARIO: ${{ matrix.scenario }}
+        shell: bash
+        run: |
+          python3 -m zipfile -e downloaded/CyberSand-Web-compat.zip extracted
+          scenario_args=()
+          case "$WEB_SCENARIO" in tools|advanced-tools|envelopes|engine-capture|wave-visual) scenario_args+=(--skip-core-interaction);; esac
+          python3 tools/web_browser_smoke.py --directory extracted/CyberSand-Web-compat --browser chromium \
+            --scenario "$WEB_SCENARIO" --skip-native-probe --timeout-seconds 1200 \
+            --output "evidence/extended-chromium-compat-$WEB_SCENARIO" \
+            --observation-note 'Independent ordinary feature route; exact-source native probes and basic brush/file coverage are supplied by the separate core browser jobs.' \
+            "${scenario_args[@]}"
+      - name: Retain exact source, original feature results and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-extended-chromium-compat-${{ matrix.scenario }}-${{ github.run_attempt }}
           path: evidence
           retention-days: 90
           compression-level: 0

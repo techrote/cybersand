@@ -1,0 +1,61 @@
+{
+  "source": "7ccc63e1cfec781b1cd13ba5f681de92a12138f6",
+  "tree": "aa9f3359f4456c58cbaa7d80c921d7a9be46726e",
+  "scope": "Exact published header and C++ fixture; standalone execution; not World or browser application parity",
+  "local": {
+    "compiler": "GCC 14.2.0",
+    "header_git_blob": "6e95195226f0ed6b019db267552fb219398ac7fa",
+    "fixture_git_blob": "0b652b6f86eaee4a52de6bd71f12a3782203b14e",
+    "digest_csv_sha256": "f3268a502f7796ac899103b45dc261bd88e5c05ed06e94c78a08e4d7a7a875a2",
+    "results": [
+      {
+        "target": "native",
+        "flags": "-std=c++20 -O2 -Wall -Wextra",
+        "vectors": 60,
+        "hardware_accelerated": true,
+        "sha256": "72f933c9bc48804cdfb37438f916d0f5c75ac3a47675f400d4851f1c1adbbee0"
+      },
+      {
+        "target": "native Emscripten macro guard only",
+        "flags": "-std=c++20 -O2 -D__EMSCRIPTEN__ -Wall -Wextra",
+        "vectors": 60,
+        "hardware_accelerated": false,
+        "sha256": "be75cefb233ae408d14eea2469d4e822b60fde738aa151a8a0e20983ddb25f42"
+      },
+      {
+        "target": "native ASan/UBSan",
+        "flags": "-std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer",
+        "vectors": 60,
+        "sha256": "165d5e0822a637090516333e5490fcb0dc5b06a945ac7b2de9a08e2d3f3b9f3b"
+      }
+    ]
+  },
+  "hosted": {
+    "run": 47381689524,
+    "sha_oracle_steps": {
+      "compat": "success",
+      "threaded": "success"
+    },
+    "full_campaign": "in_progress at observation"
+  },
+  "original_firefox": {
+    "run": 46808848188,
+    "job": 143215578689,
+    "artifact": 15571275604,
+    "archive_sha256": "d1659d2f762d81c191f7311772c35fc69d7645c146c18ed3713677ad5a7f628d",
+    "archive_bytes": 2284832,
+    "zip_entries": 21,
+    "crc": "PASS",
+    "original_checks_passed": 9,
+    "original_launcher_timeout_ms": 120000,
+    "classification": "prelaunch stall after observed downloads; root cause unknown",
+    "rerun_request": "accepted; outcome unverified"
+  },
+  "diagnostics_mock_tests": {
+    "command": "node --test test_contender_launch_diagnostics.mjs",
+    "passed": 3,
+    "helper_blob": "2d13ec7d2f7b5fae9b9dad25e4fb7e29ebd7ea84",
+    "test_blob": "38bab6a39f25222d466e88a316cd8df7851dee5d",
+    "scope": "mock page event and terminal observation controls only"
+  }
+}

@@ -220,10 +220,22 @@ try {
   page.on('pageerror',error=>{report.page_errors.push({text:error.stack||String(error),elapsed_ms:performance.now()-started});save();});
   page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure()}));
   await context.addInitScript(()=>{
-    window.__cybersandBrowser={raf:[],workers_created:0,workers_active:0,worker_errors:[],worker_create_events:[],memory_samples:[]};
+    window.__cybersandBrowser={raf:[],workers_created:0,workers_active:0,worker_errors:[],worker_create_events:[],memory_samples:[],worker_constructor_attempts:0,worker_constructor_exceptions:0,worker_constructor_events:[]};
     const OriginalWorker=window.Worker;
     window.Worker=class extends OriginalWorker{
-      constructor(...args){super(...args);window.__cybersandBrowser.workers_created++;window.__cybersandBrowser.workers_active++;
+      constructor(...args){
+        const observer=window.__cybersandBrowser;
+        observer.worker_constructor_attempts++;
+        const event={time_ms:performance.now(),outcome:'attempted'};
+        if(observer.worker_constructor_events.length<64)observer.worker_constructor_events.push(event);
+        try {super(...args);} catch(error){
+          observer.worker_constructor_exceptions++;
+          event.outcome='exception';
+          event.error=String(error).slice(0,320);
+          throw error;
+        }
+        event.outcome='constructed';
+        window.__cybersandBrowser.workers_created++;window.__cybersandBrowser.workers_active++;
         window.__cybersandBrowser.worker_create_events.push({time_ms:performance.now(),name:args[1]?.name??'',
           native_probe_terminal:window.cybersandNativeProbe?.terminal??false,
           residency_probe_terminal:window.cybersandResidencyProbe?.terminal??false,memory_probe_terminal:window.cybersandMemoryProbe?.terminal??false});
