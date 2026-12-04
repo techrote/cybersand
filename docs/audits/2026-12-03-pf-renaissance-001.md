@@ -392,6 +392,50 @@ workers, hashes differ by design; this host was slower than in earlier runs):
 one pass vs `1f6529228` vessels +0.3%; two passes vs one: owner scene +56%
 (15.5 → 24.3 ms; exact PF 17.1 ms), vessels +44%, deep +35%, dam break +35%.
 
+### B2 edge zones; fast spread withdrawn (2026-12-04)
+
+Owner feedback on DLL `2528a268…`: the launch default was not the setting
+under test, the waterwall remained, and with PF gas + PF bulk + Bulk ballistic
+pour + fast spread the native World failed at tick 347 with "pressure gas
+compartment capacity exhausted" over a spiky hump in the tank. Findings:
+(1) a `--workbench` launch still opened with Wave Water, so the staged PF bulk
+keys never applied; (2) two full sideways passes open voids inside the body
+(bench, gas on, tick 347: 149 compartments with fast spread vs 6 without), so
+`pressure_bulk_substeps` (`c5666fcc8`) is **withdrawn** — config, validation,
+hash, Godot plumbing, switch and test removed; (3) the lip wall is bounded by
+the sideways speed only in the last stretch before the lip.
+
+Changes, all inside B2:
+
+- **Edge zones.** In each row band, sweep 0 marks open faces (the open-face
+  rule fired and the open side stays open four cells out, so slits and holes
+  in a churning body do not count). Each zone (16 cells either side; faces
+  within two zone widths share one) then gets six transport-only sweeps over
+  just its cells: supported Water moves again at its velocity, never across
+  the zone's ends (a first version leaked Water there and was fixed before any
+  evaluation used it), never out of a cell with Water above it (rechecked live
+  except on a band's first row, which keeps the start-of-tick bit for
+  worker-count determinism), and falling Water is left alone (shoving sheets
+  and splashes sideways trapped air). Scratch clears cover only the zone.
+- **Owner test default (Draft branch only).** A `--workbench` launch now
+  starts the first canvas with PressureFlow `cached_dormant` Water (the water-
+  silly law), Wave off, Ballistic Water on, PF bulk and Bulk ballistic pour 8
+  (headless probe confirmed the native construction options). Revert or
+  obtain owner approval before any merge.
+
+Evidence (LLVM-MinGW -O3): owner scene with ballistic pour, tick 400: the
+surface curves down into the lip and the sheet arcs clear (lip top y 326 vs
+upstream 298–217; previous build a flat 294 face); tick 900: lip 332 vs
+upstream 301–254. Gas on + pour, compartments at ticks 347/600/1200: 91/15/32
+(previous build 6/19/48; capacity 1024). Ledge and the one/six-worker stream
+agree; Water conserved. Native 193/193 (WSL g++-13 -O2; `bulk_open_face_draws_down`
+unchanged thresholds hold: 3223 cells, far column 29); Godot 7/7 against DLL
+`80bca8c1…` in a separate project copy (the owner's Godot held the usual
+copy). Cost, ABBA against `1f6529228` (n=2, 4 workers): vessels +14.1%, deep
++0.4%, dam break +6.4%, stress-canvas +8.3%, bell +10.5%, owner scene +11.5%
+(+30.9% with ballistic pour, where more Water now pours and flies). Still open:
+a short step remains at the lip of a deep tank late in a drain.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |
