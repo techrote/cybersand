@@ -170,6 +170,10 @@ func run() -> void:
 	host = current_scene
 	bench = host.shared_workbench
 	if not await until(installed,"ordinary Workbench starts"): await finish(); return
+	# Q5 places Water Lab on the ordinary Tools & settings page.
+	bench.workspace_layout.set_collapsed(false)
+	bench.workspace_layout.tabs.current_tab = 2
+	for frame: int in 2: await process_frame
 	layout("1280×800 first open")
 	if not await open_lab(0): await finish(); return
 	if not await pick(bench.water_spray._studio_solver,1): await finish(); return
