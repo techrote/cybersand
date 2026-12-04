@@ -224,3 +224,160 @@ facerel=0 ticks=1200 warmup=0 workers=6 verify=10 ledger=1`, plus `framedir` and
 `frameevery=10`; the paired controls change only workers to 1 or add `gas=1`.
 These exact checks establish prepublication source readiness. Source-matched
 runtimes and the final Ready-head campaign remain outstanding at this checkpoint.
+
+## 4 December sequence 1 publication and bounded apparatus reconciliation
+
+Sequence 1 actually published at
+`17795d337ad7de4d34d09a8a2cd7ca908ef02638`, sole parent
+`1ea5f570791923786747e4543cee0fff8b6633d4`, publication tree
+`05b5cc1aec6f7fed63e73f36d2dd9c42fe4b39e7`.
+[Publisher run 47429908791, attempt 1](https://github.com/techrote/cybersand/actions/runs/47429908791)
+completed all seven jobs. The independent readback authenticated 116 native
+inputs and 1,418 build inputs, the exact two native pointers and two manifests,
+and the actual committed LFS bodies:
+
+| Platform | Actual bytes | SHA-256 |
+|---|---:|---|
+| Linux x86-64 | 5,748,112 | `81eb495389652d8e8807c7fb9ab49b55be5197c2428a0c7fcfd5c52660f8e2a2` |
+| Windows x86-64 | 7,020,032 | `cb210e62d75a17d2b156968d31e33021bb7e0d59e63dd325f8be51788b8e83a7` |
+
+The Ready qualification head was
+`7b75f73fc37f684d1ee83eb5438cf365579dd9f1`; actual hosted synthetic checkout
+`3fc546162edb84498263561ca5e88086556dffde` has accepted main
+`7b991938a2b66e3d82e062873eac654eada02282` and that head as its two parents,
+with the same publication tree. These are distinct source, publication and
+qualification identities; no mainline merge is claimed.
+
+[Documentation run 47433246060, attempt 1](https://github.com/techrote/cybersand/actions/runs/47433246060),
+job `145391719556`, completed all 29 steps successfully. Its actual checkout
+log independently confirms the synthetic source above and the pinned companion
+`6a58311982941b75f46e22109a0829e5acb83c7e`. Readback confirms 20/20 materialized
+runtimes, 27 protected sources and 66 transitions, 239/239 material tests
+(440.231 seconds), 555 successful unittest cases across 14 populations, and
+M11's 18 historical records/28 source hashes. The workflow inventory contains
+all 154 tracked workflows. Native catalogue parity retains its metadata-only
+scope: 132 slots, 131 valid IDs, 56 pair rules; no World/Godot execution is
+claimed by that parity artifact. Frozen retrieval remains 19/33 at 1 and 31/33
+at 5 (MRR 0.7273); the existing 165-question challenge set records 127/165 at 1
+and 163/165 at 5 (MRR 0.8642). These retrieval hits are not answer correctness.
+Git LFS integrity and whitespace pass.
+
+The four authenticated evidence artifacts are workflow inventory `15895766754`,
+soliding inventory `15895185651`, material parity `15895807032`, and retrieval
+`15894682348`. The decoded job-log SHA-256 is
+`77698c426ce2875ce9b105c87cc3a9dc56a2dbe8a522d6ea74cb007d71fe7c92`.
+These successes belong to their exact tested source. The following apparatus
+corrections make a second publication and fresh final campaign necessary.
+
+### Original failures and corrected owner-launch apparatus
+
+The original donor GDExtension campaign
+[47429897126, attempt 1](https://github.com/techrote/cybersand/actions/runs/47429897126)
+belongs to donor head `568159cffe399e75d92832d42d15ff65a6bbbcfe`; its actual
+synthetic source is `ada791bbdea7b7e5f5db5066393d69731f8660d0`, tree
+`74b2466642aeba425985a94a26490fcfc4cf7b6e`. Retained failing jobs
+[145383189818](https://github.com/techrote/cybersand/actions/runs/47429897126/job/145383189818)
+and [145384301198](https://github.com/techrote/cybersand/actions/runs/47429897126/job/145384301198)
+are original failure evidence, not waived or relabeled successes.
+
+`test_persistent_areas_ordinary_launcher.gd` supplies the actual `--workbench`
+argument but still required the older Wave launch configuration. This conflicted
+with the explicitly accepted owner launch, while the test continued to install
+its native World and complete 13 native ticks. The correction now checks the
+actual selected PressureFlow `cached_dormant` assignment, PF bulk, pour 8,
+inertia, Ballistic Water with exactly 32,768 slots, no Wave overlay and ordinary
+exact gas settings. It retains the gameplay-options API's Wave default and all
+existing lifecycle, preparation receipt, edit/readback, navigation and control
+availability predicates. The ordinary unflagged route remains covered by the
+existing `test_workbench_wave.gd` case. No gameplay default or native solver is
+changed to satisfy a test.
+
+The two initial apparatus changes are committed at
+`a8b22b363e30091327348eb6fd12cd071e51f080`; their exact adverse-population
+consumer/fixture follow-up is committed at
+`6015e0b68b08dac0fb0eee793f4cc92766f2a5db`, tree
+`4aaae06fcec056d5b56e77213efd0b5d2cd1ae7e`. This cumulative four-file checkpoint
+changes only the launcher test, `tools/ci/verify_play_life011.py`,
+`tools/ci/run_godot_regressions.py`, and
+`tools/ci/test_godot_regression_sharding.py`. Specialist A independently reviewed
+the committed bytes. The protected native paths and the selected native test
+population remain unchanged, so the existing four `fac5e44a...` transition
+records remain valid; no additional protected-source transition is introduced.
+
+A's corrected-launcher local diagnostic completes 112 checks with zero failures
+and 13 actual native ticks using the published Linux native object above and
+pinned Rapier. Its Godot executable was `4.7.2.stable.official.ed1daf0bf`, so this
+is diagnostic evidence rather than the required pinned hosted Godot 4.7 gate.
+The run-log SHA-256 is
+`0abbb8ac43dfc231bb7559512ac1a70be8811082465abf007143144559bd1b56`.
+An additional local unflagged-Wave diagnostic was host-killed with exit 137
+before test observations; no pass or product failure is inferred from it.
+The actual pinned hosted controls remain required after republication.
+
+### LIFE011 independent receipt expectation
+
+The donor Windows shard-3 artifact `15892528423`, archive SHA-256
+`01e849846344ba6aff2b64ccd1901dc53c93b7e5a73e7fdbffc287b591a09160`,
+retains its original `native_state_extensions` rejection. The independently
+reconstructed PressureFlow optimization digest still used the retired repair
+budget `4 << 20`, whereas the selected native `PressureOptimizationConfig`
+default is `1 << 28`. This is an apparatus expectation mismatch, not a change
+to the selected physical law or permission to trust a caller-provided digest.
+
+The corrected reader continues to require exact equality against its own
+six-little-endian-u64 reconstruction. It preserves execution version 5,
+variant 1/2, index capacity 4,096, gas member capacity `1 << 20`, and gas
+invalidation budget `4 << 20`; only the source-backed repair-budget constant
+changes to `1 << 28`. The resulting cached and dormant digests match the
+retained native build/reset observations:
+
+- Cached: `8c5b8dd9fa36196f5131a2b0657972dc098423003351ddfa04514f24619f6039`.
+- Dormant: `5d98cf05119be678333ebadc0d6a0055a511805136f5502f6dd5d80554e3e3d6`.
+
+Re-reading the original Windows trialsbike record now verifies all eight
+presets and 591 assertions, including eight constructions/eight resets,
+72 completed nonneutral physical samples and the existing owner/generation,
+refusal and retirement obligations. All 37 prior adverse controls remain;
+the additional stale-repair-budget control raises the exact required population
+to 38. Both the runner's consumer and its synthetic test fixture now require
+38. A separately substituted the retired digest at cached/dormant build/reset
+boundaries: all four substitutions remain strictly rejected for
+`native_state_extensions`. These are source-specific record verification and
+negative controls, not fresh Windows physical execution.
+
+Further readback of the same original donor campaign classified Windows shard
+24, job `145383192995` (`material_lab_workbench_integration`), and Windows
+shard 25, job `145383193108` (`material_lab_world`), as the missing
+`world.cpp` transition already recorded and validated above. This diagnosis
+does not claim that those target-OS cases have passed a fresh campaign.
+Linux shard 21, job `145384303698`, retains the same LIFE011 budget mismatch
+for jetbarrel. Its actual artifact `15894431621`, archive SHA-256
+`93dc1fb3df84aac995366c26ac46228e872cb21949e2d2e1449ce8ba0478af14`,
+replays through the corrected strict reader with 591 assertions, eight cohorts
+and all 38 adverse controls; the original verifier failure is retained.
+No additional native or product correction follows from those three findings.
+
+The helper suite discovers 104 sharding cases: 103 pass and the existing
+Windows-only process-observation case is skipped on Linux. All 11 local play
+execution tests pass. The platform-specific skip is not a Windows qualification
+claim. No thresholds, process-observation obligations, old negative controls,
+source identity, native state-extension equality or lifecycle predicates are
+weakened.
+
+### Sequence 2 custody boundary
+
+The corrected launcher, changed regression runner and this audit affect the
+publisher's exact build-input contract. Sequence 1 remains an authenticated
+historical publication for its own source; it cannot qualify the corrected
+input set. Its original failures, successful jobs and artifacts remain
+available rather than being overwritten by a retry claim. The native solver,
+Water selection, ordinary gameplay defaults and four protected transitions
+are unchanged by these apparatus corrections.
+
+Request sequence 2 must perform a real rebuild and execution at the new frozen
+source, followed by committed LFS/provenance verification and a new Ready-head
+qualification event. Identical rebuilt binary hashes, if produced, are valid
+only with that new build/execution evidence and updated source-bound manifests.
+The full applicable campaign remains mandatory. At this checkpoint sequence 2
+and mainline admission are still pending; no sequence 1 success is transferred
+to a changed input set.
