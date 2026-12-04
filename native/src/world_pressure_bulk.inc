@@ -55,11 +55,14 @@ struct World::PressureBulkState {
     };
     struct Task { std::size_t first = 0, count = 0; std::int32_t first_row = 0, last_row = 0; };
     // Ballistic pour: sideways-moving falling-stream Water leaves as Ballistic Water.
-    struct Lip { std::int64_t x = 0, y = 0; std::int32_t flow = 0; std::int8_t step = 0; };
+    // flow: launch velocity in flow units; face: an open face's horizontal
+    // Torricelli/Bernoulli jet (no initial fall speed).
+    struct Lip { std::int64_t x = 0, y = 0; std::int32_t flow = 0; std::int8_t step = 0; bool face = false; };
     static constexpr std::size_t kLipMaxPerTask = 32;  // WorldConfig bound
     static constexpr std::int32_t kLipMinFlow = 64;    // 1/16 cell per tick sideways
     struct RowScratch {
         std::vector<Lip> lips;                // lip-release candidates, in row order
+        std::size_t face_lips = 0;            // of which open-face launches (own budget)
         std::vector<Acc> acc;                 // per chunk position along the row
         std::vector<std::size_t> slot_at;     // chunk position -> slot index
         std::vector<std::int64_t> sample;     // PF gradient sample per cell
@@ -72,6 +75,9 @@ struct World::PressureBulkState {
         std::vector<std::uint8_t> drop;   // the falling run's lowest cell (no levelling)
         std::vector<std::uint8_t> fall;   // fall speed before the pass
         std::vector<std::uint8_t> face;   // open-face cells found in sweep 0 (edge zones)
+        std::vector<std::uint8_t> fast;   // supported Water leaving sweep 0 faster than k cells per tick
+        std::vector<std::int64_t> head_sum;     // prefix sums of the row's samples (smoothed gradient)
+        std::vector<std::int32_t> head_from, head_to;  // the sampled run (between solids) holding each cell
         std::vector<Chunk*> chunk;
         std::vector<std::size_t> index;
     };
@@ -89,6 +95,9 @@ struct World::PressureBulkState {
     // the run's shift this tick and the row whose cell would continue it.
     struct Carry { std::int64_t next_y = 0; std::int32_t shift = 0; std::uint8_t speed = 0; };
     std::vector<std::vector<Carry>> carry;           // per column task
+    // Sideways velocity cap in cells per tick (flow up to kFlowCells *
+    // kFlowScale); also the PressureFlow restore bound for B2 Worlds.
+    static constexpr std::int32_t kFlowCells = PressureFlowParameters::kBulkFlowCells;
     static constexpr std::int32_t kFallUnit = 16;    // fall speed units per cell per tick
     static constexpr std::int32_t kFallGravity = 1;  // per tick (~0.06 cells / tick^2, as Ballistic Water)
     static constexpr std::int32_t kFallMax = 96;     // 6 cells per tick (Ballistic Water's cap)
@@ -210,10 +219,13 @@ void World::advance_pressure_bulk(TickStats& stats) {
     }
     if (state.scratch.size() < state.row_tasks.size()) {
         state.scratch.resize(state.row_tasks.size());
-        for (auto& rs : state.scratch) rs.lips.reserve(PressureBulkState::kLipMaxPerTask);
+        for (auto& rs : state.scratch) rs.lips.reserve(2 * PressureBulkState::kLipMaxPerTask);
     }
     const auto lip_per_task = static_cast<std::size_t>(config_.pressure_bulk_ballistic_pour);
     const bool lip_release = lip_per_task != 0U && config_.ballistic_water.enabled;
+    // Owner option: sideways inertia (up to kFlowCells per tick), smoothed body
+    // pressure gradient, Bernoulli face launches and fewer edge moves.
+    const bool inertia = config_.pressure_bulk_inertia;
     if (state.runs.size() < state.column_tasks.size()) state.runs.resize(state.column_tasks.size());
     if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
     if (state.falling.size() < state.column_tasks.size()) state.falling.resize(state.column_tasks.size());
@@ -432,7 +444,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             // Landing: the impact speed turns sideways (a splash), so
                             // a pour spreads where it lands instead of piling up.
                             auto& side_cell = slot.chunk->pressure->cells[at];
-                            const auto splash = std::min<std::int64_t>(P::kFlowScale,
+                            const auto splash = std::min<std::int64_t>((inertia ? B::kFlowCells : 1) * P::kFlowScale,
                                 (static_cast<std::int64_t>(speed_here) - B::kFallUnit) * P::kFlowScale / (4 * B::kFallUnit));
                             const auto dir = side_cell.flow != 0 ? (side_cell.flow > 0 ? 1 : -1) : deterministic_direction(x, y);
                             if (splash > (side_cell.flow < 0 ? -side_cell.flow : side_cell.flow))
@@ -748,6 +760,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
         const auto& task = state.row_tasks[task_index];
         auto& scratch = state.scratch[task_index];
         scratch.lips.clear();
+        scratch.face_lips = 0;
         // Open faces: Water with at least kFaceHead rows of head beside open
         // Empty (or a falling sheet) leaves at its Torricelli speed.
         constexpr std::int64_t kFaceHead = 4;
@@ -756,11 +769,25 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // per tick there), so the last stretch before a lip runs faster than the
         // body behind it and the surface draws down over the lip.
         constexpr std::size_t kEdgeZone = 16;
-        constexpr int kEdgeSweeps = 6;
+        // With inertia the faster body needs fewer extra edge moves.
+        const int kEdgeSweeps = inertia ? 2 : 6;
+        // Inertia: supported Water keeps up to kFastCells cells per tick of
+        // sideways velocity; each cell per tick above one is one more transport
+        // sweep over the runs of Water that fast (sweep 0 moves at most one).
+        // (pressure_bulk_inertia; otherwise one cell per tick).
+        const std::int64_t kFastCells = inertia ? PressureBulkState::kFlowCells : 1;
+        const std::int64_t kFast = kFastCells * P::kFlowScale;
         // Head (and air gauge) units count kHeadScale times in the sideways
         // push, so the body spreads with half Ballistic Water's gravity (the
         // PF constants give about 1/8); overfill stiffness keeps its weight.
         constexpr std::int64_t kHeadScale = 4;
+        // Sideways pressure gradient over kGradRadius cells each side (1: the
+        // PressureFlow stencil). Column heads under a ragged surface jump from
+        // cell to cell; connected Water's pressure is smooth, so a wider window
+        // lets the body's real slope drive it instead of cell-scale noise. The
+        // window stops at solids and unresident cells (never across a wall).
+        // pressure_bulk_inertia only; otherwise the stencil.
+        const std::int64_t kGradRadius = inertia ? 8 : 1;
         // Lay out the task's chunks along x; gaps between slots stay solid.
         const auto first_slot = state.by_row[task.first];
         const auto last_slot = state.by_row[task.first + task.count - 1];
@@ -798,32 +825,54 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 if (s != std::numeric_limits<std::size_t>::max() && (state.slots[s].processable & row_mask) != 0U &&
                     ((state.slots[s].water_rows >> (ly / block)) & 1U) != 0U) any_work = true;
             if (!any_work) continue;
-            // Sweep 0 covers the row; then each edge zone (cells within
-            // kEdgeZone of the open faces sweep 0 found; faces closer than two
-            // zone widths share one) gets kEdgeSweeps transport-only sweeps.
+            // Sweep 0 covers the row. Then, per level k = 1 .. kFastCells - 1,
+            // one transport sweep over each run of supported Water that left
+            // sweep 0 faster than k cells per tick (moving only its excess over
+            // k); then each edge zone (cells within kEdgeZone of the open faces
+            // sweep 0 found; faces closer than two zone widths share one) gets
+            // kEdgeSweeps transport-only sweeps.
             auto& face = scratch.face;
             face.assign(width, 0);
-            bool any_face = false;
-            std::size_t next_zone = 0, zone_lo = 0, zone_hi = 0;
+            auto& fast = scratch.fast;
+            fast.assign(width, 0);
+            bool any_face = false, any_fast = false;
+            std::size_t next_zone = 0, zone_lo = 0, zone_hi = 0, next_run = 0;
             int zone_sweeps = kEdgeSweeps;
+            std::int64_t level = 0;  // > 0: fast-level sweep; 0 in sweep 0 and zone sweeps
             for (int sweep = 0;; ++sweep) {
                 const bool extra = sweep > 0;
                 std::size_t lo = 0, hi = width;
                 if (extra) {
-                    if (!any_face) break;
-                    if (zone_sweeps >= kEdgeSweeps) {
-                        while (next_zone < width && face[next_zone] == 0U) ++next_zone;
-                        if (next_zone >= width) break;
-                        auto last = next_zone;
-                        for (auto j = next_zone; j < width && j <= last + 2 * kEdgeZone; ++j)
-                            if (face[j] != 0U) last = j;
-                        zone_lo = next_zone > kEdgeZone ? next_zone - kEdgeZone : 0;
-                        zone_hi = std::min(width, last + kEdgeZone + 1);
-                        next_zone = zone_hi;
-                        zone_sweeps = 0;
+                    bool picked = false;
+                    if (level == 0 && sweep == 1) level = any_fast ? 1 : kFastCells;
+                    while (!picked && level > 0 && level < kFastCells) {
+                        while (next_run < width && fast[next_run] < level) ++next_run;
+                        if (next_run >= width) { ++level; next_run = 0; continue; }
+                        auto last = next_run;
+                        while (last + 1 < width && (fast[last + 1] >= level || (last + 2 < width && fast[last + 2] >= level)))
+                            last += fast[last + 1] >= level ? 1 : 2;
+                        lo = next_run > 0 ? next_run - 1 : 0;
+                        hi = std::min(width, last + 2);
+                        next_run = hi;
+                        picked = true;
                     }
-                    ++zone_sweeps;
-                    lo = zone_lo; hi = zone_hi;
+                    if (!picked) {
+                        level = 0;
+                        if (!any_face || kEdgeSweeps == 0) break;
+                        if (zone_sweeps >= kEdgeSweeps) {
+                            while (next_zone < width && face[next_zone] == 0U) ++next_zone;
+                            if (next_zone >= width) break;
+                            auto last = next_zone;
+                            for (auto j = next_zone; j < width && j <= last + 2 * kEdgeZone; ++j)
+                                if (face[j] != 0U) last = j;
+                            zone_lo = next_zone > kEdgeZone ? next_zone - kEdgeZone : 0;
+                            zone_hi = std::min(width, last + kEdgeZone + 1);
+                            next_zone = zone_hi;
+                            zone_sweeps = 0;
+                        }
+                        ++zone_sweeps;
+                        lo = zone_lo; hi = zone_hi;
+                    }
                 }
                 const auto c_lo = lo / static_cast<std::size_t>(size);
                 const auto c_hi = (hi - 1) / static_cast<std::size_t>(size) + 1;
@@ -884,7 +933,25 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         }
                     }
                 }
-                // Proposals: PF velocity update from the prepared head field.
+                if (!extra && kGradRadius > 1) {
+                auto& sum = scratch.head_sum;
+                auto& from = scratch.head_from;
+                auto& to = scratch.head_to;
+                sum.assign(width + 1, 0);
+                from.assign(width, 0);
+                to.assign(width, 0);
+                // Water only: air (and its gauge) stays with the short stencil.
+                const auto ok = [&](std::size_t q) {
+                    return scratch.kind[q] == 2 && scratch.sample_ok[q] != 0U && scratch.gap[q] == 0U;
+                };
+                for (std::size_t q = 0; q < width; ++q) {
+                    sum[q + 1] = sum[q] + (ok(q) ? scratch.sample[q] : 0);
+                    from[q] = static_cast<std::int32_t>(q > 0 && ok(q) && ok(q - 1) ? from[q - 1] : static_cast<std::int32_t>(q));
+                }
+                for (std::size_t q = width; q-- > 0;)
+                    to[q] = static_cast<std::int32_t>(q + 1 < width && ok(q) && ok(q + 1) ? to[q + 1] : static_cast<std::int32_t>(q + 1));
+            }
+            // Proposals: PF velocity update from the prepared head field.
                 if (extra) {
                     // Outside the zone nothing moves in this sweep.
                     if (lo > 0) { scratch.dir[lo - 1] = 0; scratch.out[lo - 1] = 0; }
@@ -909,11 +976,34 @@ void World::advance_pressure_bulk(TickStats& stats) {
                     // Water (sheets, splashes) sideways would trap air pockets.
                     if (extra && (scratch.air[i] != 0U ||
                                   (ly + 1 < task.last_row && material_at(x, y + 1) == Material::Empty))) continue;
+                    if (level > 0 && fast[i] < level) continue;  // only Water this fast moves again
                     std::int64_t flow = scratch.flow[i];
+                    bool face_launched = false;
                     // Array stencil equal to pressure_lateral_gradient; the generic
                     // path near a gap or the row edge (non-resident reads as 0).
                     std::int64_t gradient = 0;
-                    if (i < 2 || i + 2 >= width || scratch.gap[i - 2] != 0U || scratch.gap[i - 1] != 0U ||
+                    // Smoothed only inside Water: within two cells of air, a face,
+                    // a solid or an unresident cell the PressureFlow stencil keeps
+                    // faces and gas-pocket gauges sharp.
+                    const auto interior = [&] {
+                        if (i < 2 || i + 2 >= width) return false;
+                        for (std::size_t q = i - 2; q <= i + 2; ++q)
+                            if (scratch.kind[q] != 2 || scratch.sample_ok[q] == 0U || scratch.gap[q] != 0U) return false;
+                        return true;
+                    };
+                    if (kGradRadius > 1 && interior()) {
+                        // Means over up to kGradRadius sampled cells each side;
+                        // gradient = 3 (left - right) / separation, the PF scale.
+                        const auto own = scratch.sample[i];
+                        const auto l0 = std::max<std::int64_t>(scratch.head_from[i], static_cast<std::int64_t>(i) - kGradRadius);
+                        const auto r1 = std::min<std::int64_t>(scratch.head_to[i], static_cast<std::int64_t>(i) + 1 + kGradRadius);
+                        const auto nl = static_cast<std::int64_t>(i) - l0, nr = r1 - static_cast<std::int64_t>(i) - 1;
+                        const auto& sum = scratch.head_sum;
+                        const auto left = nl > 0 ? (sum[i] - sum[static_cast<std::size_t>(l0)]) / nl : own;
+                        const auto right = nr > 0 ? (sum[static_cast<std::size_t>(r1)] - sum[i + 1]) / nr : own;
+                        const auto separation = std::max<std::int64_t>(1, ((nl + 1) + (nr + 1)) / 2);
+                        gradient = 3 * (left - right) / separation;
+                    } else if (i < 2 || i + 2 >= width || scratch.gap[i - 2] != 0U || scratch.gap[i - 1] != 0U ||
                         scratch.gap[i + 1] != 0U || scratch.gap[i + 2] != 0U) {
                         gradient = pressure_lateral_gradient(x, y) * kHeadScale;
                     } else {
@@ -946,7 +1036,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         // Open face: deep Water beside open Empty at atmospheric
                         // pressure, or beside a sheet already falling over a lip
                         // (which carries no pressure either), leaves at its
-                        // Torricelli speed (one cell per tick at most), so the face
+                        // Torricelli speed (up to kFastCells per tick), so the face
                         // drains faster than the body behind refills it and the
                         // surface draws down toward the edge instead of standing as
                         // a wall.
@@ -962,15 +1052,18 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             // per tick^2), d in rows of head, v in flow units.
                             const auto square = scratch.sample[i] * (36 * P::kFlowScale * P::kFlowScale / 256) /
                                                 (kHeadScale * maximum);
-                            std::int64_t speed = P::kFlowScale;
+                            std::int64_t speed = kFast;
                             if (square < speed * speed) {
-                                std::int64_t low = 0, high = P::kFlowScale;  // integer square root
+                                std::int64_t low = 0, high = kFast;  // integer square root
                                 while (low < high) {
                                     const auto mid = (low + high + 1) / 2;
                                     if (mid * mid <= square) low = mid; else high = mid - 1;
                                 }
                                 speed = low;
                             }
+                            // Arriving momentum toward the face (a slosh) adds to the
+                            // jet: v^2 = 2 g d + u^2 (Bernoulli).
+                            const auto arriving = (flow < 0) == (way < 0) ? flow : std::int64_t{0};
                             if (speed > (flow < 0 ? -flow : flow) || (flow < 0) != (way < 0)) flow = way * speed;
                             // An edge zone only for a real edge: open four cells out
                             // (slits and holes in a churning body are not lips).
@@ -983,6 +1076,21 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             if (edge) {
                                 face[i] = 1;
                                 any_face = true;
+                                // Face launch (with Bulk ballistic pour): the face cell
+                                // leaves as Ballistic Water thrown horizontally at its
+                                // Bernoulli speed, so the edge empties as fast as the
+                                // body arrives and a slosh carries over the lip.
+                                if (inertia && lip_release && scratch.over[i] == 0 && scratch.face_lips < lip_per_task) {
+                                    const auto total = square + arriving * arriving;
+                                    std::int64_t low = 0, high = 6 * P::kFlowScale;
+                                    while (low < high) {
+                                        const auto mid = (low + high + 1) / 2;
+                                        if (mid * mid <= total) low = mid; else high = mid - 1;
+                                    }
+                                    scratch.lips.push_back({x, y, static_cast<std::int32_t>(way * low), static_cast<std::int8_t>(way), true});
+                                    ++scratch.face_lips;
+                                    face_launched = true;
+                                }
                             }
                         }
                     }
@@ -993,7 +1101,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         if (loss_numerator % 256 > static_cast<std::int64_t>(deterministic_random(x, y, 231U))) ++loss;
                         loss = std::min(magnitude, loss + P::kFriction);
                         flow += flow < 0 ? loss : -loss;
-                        flow = std::clamp<std::int64_t>(flow, -P::kFlowScale, P::kFlowScale);
+                        flow = std::clamp<std::int64_t>(flow, -kFast, kFast);
                     }
                     const auto mass = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i];
                     std::int64_t want = 0;
@@ -1016,7 +1124,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             flow = 0; step = 0;  // contact loss against a solid or unowned cell
                         } else if (!extra && lip_release && in_air && scratch.over[i] == 0 &&
                                    (flow < 0 ? -flow : flow) >= PressureBulkState::kLipMinFlow &&
-                                   scratch.lips.size() < lip_per_task) {
+                                   scratch.lips.size() - scratch.face_lips < lip_per_task) {
                             // Falling Water moving sideways: this whole cell leaves as
                             // Ballistic Water after the pass, so a pour over a lip turns
                             // into accelerating arcs (a band picks at most lip_per_task per
@@ -1024,7 +1132,10 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             scratch.lips.push_back({x, y, static_cast<std::int32_t>(flow), step});
                             step = 0;
                         } else {
-                            const auto magnitude = flow < 0 ? -flow : flow;
+                            // One cell per sweep at most; a fast-level sweep moves the
+                            // excess over its level.
+                            const auto magnitude = std::clamp<std::int64_t>((flow < 0 ? -flow : flow) - level * P::kFlowScale,
+                                                                            0, P::kFlowScale);
                             const auto numerator = magnitude * mass;
                             want = numerator / P::kFlowScale;
                             if ((numerator % P::kFlowScale) * 256 >
@@ -1046,6 +1157,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             break;
                         }
                     }
+                    if (face_launched) want = 0;  // leaves as Ballistic Water after the pass
                     if (covered) want = std::min(want, mass - 1);  // never open an interior void
                     scratch.flow[i] = static_cast<std::int32_t>(flow);
                     scratch.proposed[i] = 0;
@@ -1101,7 +1213,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 auto& handed = scratch.handed;
                 if (extra) std::fill(handed.begin() + static_cast<std::ptrdiff_t>(lo), handed.begin() + static_cast<std::ptrdiff_t>(hi), 0); else handed.assign(width, 0);
                 for (std::size_t i = lo; i < hi; ++i) {
-                    if (scratch.kind[i] != 2 || scratch.dir[i] == 0 || scratch.proposed[i] <= scratch.out[i]) continue;
+                    // Extra sweeps only transport: a refused extra move keeps its
+                    // velocity (sweep 0 already applied contact loss this tick).
+                    if ((extra && inertia) || scratch.kind[i] != 2 || scratch.dir[i] == 0 || scratch.proposed[i] <= scratch.out[i]) continue;
                     const auto flow = static_cast<std::int64_t>(scratch.flow[i]);
                     const auto slowed = flow * scratch.out[i] / scratch.proposed[i];
                     const auto kept = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i] - scratch.out[i];
@@ -1141,8 +1255,19 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         acc.moved += static_cast<std::uint64_t>(received);
                         if (total_before == 0 && after > 0) chunk->pressure->fall[at] = fall_in;
                     }
-                    if (after > 0) chunk->pressure->cells[at].flow =
-                        static_cast<std::int16_t>(std::clamp<std::int64_t>(momentum / after, -P::kFlowScale, P::kFlowScale));
+                    if (after > 0) {
+                        const auto velocity = std::clamp<std::int64_t>(momentum / after, -kFast, kFast);
+                        chunk->pressure->cells[at].flow = static_cast<std::int16_t>(velocity);
+                        // Supported Water (not falling at the pass start) moving
+                        // faster than one cell per tick gets fast-level sweeps.
+                        if (!extra && scratch.kind[i] == 2 && scratch.air[i] == 0U) {
+                            const auto speed = velocity < 0 ? -velocity : velocity;
+                            if (speed > P::kFlowScale) {
+                                fast[i] = static_cast<std::uint8_t>(std::min<std::int64_t>(kFastCells - 1, (speed - 1) / P::kFlowScale));
+                                any_fast = true;
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -1178,9 +1303,11 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 const auto vx = static_cast<std::int32_t>(std::clamp<std::int64_t>(
                     static_cast<std::int64_t>(lip.flow) * BallisticWaterConfig::kQ / P::kFlowScale,
                     -config_.ballistic_water.max_speed_q, config_.ballistic_water.max_speed_q));
+                bulk_face_spawn_ = lip.face;  // the face cell itself launches in place
                 const auto result = launch_ballistic_water_internal(lip.x, lip.y, spawn_x, spawn_y, vx,
-                                                                    static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
+                                                                    lip.face ? 0 : static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
                                                                     std::numeric_limits<std::uint32_t>::max(), true);
+                bulk_face_spawn_ = false;
                 if (result.outcome == BallisticLaunchOutcome::Launched) ++state.lip_launches;
             }
         }

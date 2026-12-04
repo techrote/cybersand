@@ -18,6 +18,9 @@ struct PressureFlowParameters {
     static constexpr std::uint16_t kVersion = 1;
     // Velocity fixed point: |flow| == kFlowScale moves the whole cell quantity per tick.
     static constexpr std::int32_t kFlowScale = 1024;
+    // PF bulk (B2) with pressure_bulk_inertia only: sideways velocity up to
+    // this many cells per tick (flow up to kBulkFlowCells * kFlowScale).
+    static constexpr std::int32_t kBulkFlowCells = 3;
     // Gas regions larger than this many Empty cells are the vented atmosphere.
     static constexpr std::uint32_t kCompartmentVolumeLimit = 16384;
     static constexpr std::size_t kCompartmentCapacity = 1024;

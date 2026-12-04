@@ -212,7 +212,7 @@ BallisticLaunchResult World::admit_ballistic_spawn(std::int64_t spawn_x, std::in
         }();
     // PF bulk (B2) only: the World converts its own falling-stream Water in place.
     const bool bulk_spawn = internal && config_.pressure_bulk_ballistic_pour != 0U && material == Material::Water &&
-                            pressure_bulk_falling(cx, cy);
+                            (bulk_face_spawn_ || pressure_bulk_falling(cx, cy));
     if (!falling_spawn && !bulk_spawn && material != Material::Empty &&
         MaterialRules::descriptor(material).state != MaterialState::Gas) {
         result.outcome = BallisticLaunchOutcome::InvalidRequest;

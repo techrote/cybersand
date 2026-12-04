@@ -133,6 +133,13 @@ struct WorldConfig {
     // Water passes through falling streams. Needs pressure_bulk_transport;
     // inert without ballistic_water. Hash domain, not serialized.
     std::uint8_t pressure_bulk_ballistic_pour = 0;
+    // B2 inertia (experimental): sideways velocity up to
+    // PressureFlowParameters::kBulkFlowCells cells per tick (extra transport
+    // sweeps for Water that fast), body pressure gradient smoothed over 8
+    // cells inside Water, open faces launched (with ballistic pour) at their
+    // Bernoulli speed, two edge-zone moves instead of six. Needs
+    // pressure_bulk_transport. Hash domain, not serialized.
+    bool pressure_bulk_inertia = false;
 };
 
 struct WorkerPoolDiagnostics {
@@ -759,6 +766,9 @@ private:
     std::uint64_t completed_tick_index_ = 0;
     std::uint8_t update_epoch_ = 0;
     bool tick_in_progress_ = false;
+    // PF bulk (B2) face launch in progress: the resting face cell itself is the
+    // spawn cell (it empties as it launches). Set only by advance_pressure_bulk.
+    bool bulk_face_spawn_ = false;
     bool tick_failed_ = false;
     std::uint64_t tick_chunk_allocations_ = 0;
     std::uint64_t tick_temperature_field_allocations_ = 0;

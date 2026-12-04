@@ -363,6 +363,10 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         const auto pour = static_cast<std::int64_t>(options.get("pressure_bulk_ballistic_pour", 0));
         if (pour < 0 || pour > 32) throw std::invalid_argument("pressure_bulk_ballistic_pour outside 0..32");
         config->pressure_bulk_ballistic_pour = config->pressure_bulk_transport ? static_cast<std::uint8_t>(pour) : 0U;
+        if (options.has("pressure_bulk_inertia") && options["pressure_bulk_inertia"].get_type() != Variant::BOOL)
+            throw std::invalid_argument("pressure_bulk_inertia must be boolean");
+        config->pressure_bulk_inertia = config->pressure_bulk_transport &&
+            static_cast<bool>(options.get("pressure_bulk_inertia", false));
         config->workbench_parallel_pressure_heads = workbench;
         // Bound the finite reservation, halo, eligible chunks and active task list.
         // Ordinary controlled/demo replacements keep their established limits.

@@ -17,6 +17,7 @@ var _pf_c2048 := CheckButton.new()
 var _pf_fast_gas := CheckButton.new()
 var _pf_bulk := CheckButton.new()
 var _pf_pour := CheckButton.new()
+var _pf_inertia := CheckButton.new()
 var _face := CheckButton.new()
 var _fine := CheckButton.new()
 var _wave := CheckButton.new()
@@ -317,10 +318,14 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_pour.tooltip_text = "Experimental, with PF bulk and Ballistic Water: Water falling off an edge while moving sideways turns into Ballistic Water (up to 8 cells per 16-row band per tick). It then accelerates under gravity and lands, instead of falling one cell per tick; Ballistic Water also passes through falling streams. Staged until Apply solver / tuning."
 	_pf_pour.button_pressed = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0)) > 0
 	_pf_pour.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_ballistic_pour"] = 8 if on else 0)
+	_pf_inertia.text = "PF bulk inertia"
+	_pf_inertia.tooltip_text = "Experimental, with PF bulk: Water keeps sideways momentum up to 3 cells per tick and is pushed by its smoothed body pressure, so heaps level and sloshes carry Water over edges; with Bulk ballistic pour, open faces throw Water out at their pressure speed. Off = the previous PF bulk. Staged until Apply solver / tuning."
+	_pf_inertia.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_inertia",false))
+	_pf_inertia.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_inertia"] = on)
 	_fine.text = "Fine cores"
 	_fine.tooltip_text = "32-cell scheduling cores (default 64). Changes deterministic update geometry. Staged until Apply solver / tuning or an explicit Load."
 	_fine.toggled.connect(func(on: bool) -> void: _construction("workbench_fine_cores", on))
-	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _pf_fast_gas, _pf_bulk, _pf_pour, _fine]:
+	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _pf_fast_gas, _pf_bulk, _pf_pour, _pf_inertia, _fine]:
 		toggle.focus_mode = Control.FOCUS_NONE
 		row.add_child(toggle)
 	for spec: Array in SPINS:
@@ -780,7 +785,7 @@ func _update_wave_controls() -> void:
 	_face.disabled = spill_on
 	# These settings belong to the non-Wave laws and stay staged for returning
 	# to them. Wave tuning never rewrites their stored numeric values.
-	for toggle: CheckButton in [_signed,_pf_gas,_pf_c2048,_pf_fast_gas,_pf_bulk,_pf_pour]:
+	for toggle: CheckButton in [_signed,_pf_gas,_pf_c2048,_pf_fast_gas,_pf_bulk,_pf_pour,_pf_inertia]:
 		toggle.disabled = enabled
 	if _workbench != null and _workbench._liquids != null:
 		_workbench._liquids.normalize_water.disabled = enabled

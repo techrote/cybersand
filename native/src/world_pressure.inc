@@ -2326,6 +2326,7 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             hash_integer(hash, std::uint64_t{0x6761732d61746d6fULL} ^ config_.pressure_gas_atmosphere_cells);
         if (config_.bulk_pressure_pockets) hash_integer(hash, std::uint64_t{0x62756c6b2d706f63ULL});
         if (config_.pressure_bulk_transport) hash_integer(hash, std::uint64_t{0x62756c6b2d747270ULL});
+        if (config_.pressure_bulk_inertia) hash_integer(hash, std::uint64_t{0x62756c6b2d696e72ULL});
         if (config_.pressure_bulk_ballistic_pour != 0U && config_.ballistic_water.enabled)
             hash_integer(hash, std::uint64_t{0x62756c6b2d706f00ULL} ^ config_.pressure_bulk_ballistic_pour);
         if (config_.pressure_gas_atmosphere_recheck >= 2U && pressure_->parameters.gas_enabled)
@@ -2985,9 +2986,10 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 if (side.overfill != 0U && (material != Material::Water || cell.state_a_value() != maximum_water ||
                                             side.overfill > maximum_water))
                     refuse_state("overfill outside its invariant");
-                if (side.flow != 0 && (material != Material::Water ||
-                                       side.flow > PressureFlowParameters::kFlowScale ||
-                                       side.flow < -PressureFlowParameters::kFlowScale))
+                // PF bulk (B2) keeps up to kBulkFlowCells cells per tick sideways.
+                const auto flow_limit = PressureFlowParameters::kFlowScale *
+                                        (w.config_.pressure_bulk_transport ? PressureFlowParameters::kBulkFlowCells : 1);
+                if (side.flow != 0 && (material != Material::Water || side.flow > flow_limit || side.flow < -flow_limit))
                     refuse_state("flow outside its invariant");
                 if (side.gas != 0U && material != Material::Empty) refuse_state("gas label on a non-Empty cell");
                 if (side.gas != 0U && side.gas != kAtmosphereLabel && side.gas != kVacuumLabel) {

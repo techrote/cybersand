@@ -395,9 +395,10 @@ void bulk_falls_accelerate_and_stay_whole() {
 // open lip must not hold a full-height wall there. The face leaves at its
 // Torricelli speed (one cell per tick at most), the body behind spreads with
 // half Ballistic Water's gravity, and the drawdown reaches the far wall.
-std::unique_ptr<World> ledge_scene(std::uint32_t workers, int depth = 50) {
+std::unique_ptr<World> ledge_scene(std::uint32_t workers, int depth = 50, bool inertia = false) {
     auto config = base_config(2, workers);
     config.pressure_bulk_transport = true;
+    config.pressure_bulk_inertia = inertia;
     auto w = std::make_unique<World>(config);
     const RectI64 extent{0, 0, 192, 160};
     w->reserve_region(extent);
@@ -436,6 +437,44 @@ void bulk_open_face_draws_down() {
     check(far <= 45, "the drawdown never reached the far wall (" + std::to_string(far) + " rows)");
 }
 
+
+// Owner feedback (2026-12-04, ADAPTIVE-SPILL-HYDRODYNAMICS-001): Water should
+// carry sideways inertia to an edge. With pressure_bulk_inertia a deep shelf
+// drains faster than without, Water exceeds one cell per tick sideways, and
+// that state stays exact across workers, quantity and save/restore.
+void bulk_inertia_carries_water_over_the_edge() {
+    auto one = ledge_scene(1, 100, true), four = ledge_scene(4, 100, true);
+    const RectI64 all{0, 0, 192, 152}, shelf{40, 0, 116, 120};
+    const auto water = one->water_quantity(all);
+    std::unique_ptr<World> restored;
+    bool fast = false;
+    for (int tick = 1; tick <= 120; ++tick) {
+        (void)one->tick(); (void)four->tick();
+        if (restored != nullptr) {
+            (void)restored->tick();
+            check(one->physical_state_hash() == restored->physical_state_hash(),
+                  "restored bulk inertia diverged at tick " + std::to_string(tick));
+        }
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "bulk inertia differs between one and four workers at tick " + std::to_string(tick));
+        check(one->water_quantity(all) == water, "bulk inertia changed the Water quantity at tick " + std::to_string(tick));
+        for (int y = 0; y < 152 && !fast; ++y)
+            for (int x = 0; x < 192 && !fast; ++x) {
+                const auto flow = one->pressure_cell(x, y).flow;
+                fast = flow > PressureFlowParameters::kFlowScale || flow < -PressureFlowParameters::kFlowScale;
+            }
+        // Save/restore while Water may hold more than one cell per tick of velocity.
+        if (tick == 60) restored = World::restore_physical_state(one->config(), one->save_physical_state());
+    }
+    check(fast, "bulk inertia never moved Water faster than one cell per tick");
+    // Without inertia this shelf keeps about 6192 cells at tick 120.
+    const auto left = one->water_quantity(shelf) / 255U;
+    check(left <= 6050U, "bulk inertia drained no faster (" + std::to_string(left) + " cells left)");
+    bool refused = false;
+    try { auto c = base_config(2, 1); c.pressure_bulk_inertia = true; World w(c); }
+    catch (const std::invalid_argument&) { refused = true; }
+    check(refused, "bulk inertia accepted without bulk transport");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
@@ -447,4 +486,5 @@ void test_pf_renaissance_gas_modes() {
     bulk_ballistic_pour_conserves();
     bulk_falls_accelerate_and_stay_whole();
     bulk_open_face_draws_down();
+    bulk_inertia_carries_water_over_the_edge();
 }

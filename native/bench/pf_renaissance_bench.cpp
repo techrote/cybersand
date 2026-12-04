@@ -15,7 +15,8 @@
 //   data=DIR workers=N ticks=T warmup=W gas=0|1 variant=0|1|2|fm c2048=0|1
 //   bodies=0|1 edits=0|1 camera=0|1 verify=K (hash every K ticks; 0=final only)
 //   w=W h=H (synthetic extent) csv=PATH (per-tick rows) fine=0|1 ballistic=0|1
-//   pour=0..32 (B2 ballistic pour) gasdump=1 (dump: trapped gas in red)
+//   pour=0..32 (B2 ballistic pour) inertia=0|1 (B2 inertia) gasdump=1 (dump: trapped gas in red)
+//   framedir=DIR frameevery=N (PGM + parcels every N ticks)
 #include "cybersand/world.hpp"
 #include <algorithm>
 #include <array>
@@ -222,6 +223,7 @@ WorldConfig make_config(const Args& a, int w, int h) {
     if (variant == "b2") {
         cfg.pressure_bulk_transport = true;
         cfg.pressure_bulk_ballistic_pour = static_cast<std::uint8_t>(a.num("pour", 0));
+        cfg.pressure_bulk_inertia = a.num("inertia", 0) != 0;
     }
 #endif
     if (variant != "fm" && variant != "wave") {
@@ -353,6 +355,29 @@ int main(int argc, char** argv) {
                     << static_cast<std::uint64_t>(g) << ',' << static_cast<std::uint64_t>(hd) << ',' << stats.visited_cells << ','
                     << stats.moved_cells << ',' << stats.active_chunks_after << ',' << stats.active_blocks_after << ','
                     << stats.worker_threads_observed << '\n';
+            if (a.kv.count("framedir") && t % static_cast<int>(a.num("frameevery", 15)) == 0) {
+                // framedir=DIR frameevery=N: PGM per N ticks (0 Empty, 1 solid,
+                // 2..255 Water mass) plus in-flight Ballistic Water positions.
+                const auto maximum = static_cast<int>(cfg.water_experiment_policy.maximum());
+                std::vector<unsigned char> g(static_cast<std::size_t>(scene.width) * static_cast<std::size_t>(scene.height), 0);
+                for (int y = 0; y < scene.height; ++y)
+                    for (int x = 0; x < scene.width; ++x) {
+                        const auto m = world.get(x, y);
+                        g[static_cast<std::size_t>(y) * static_cast<std::size_t>(scene.width) + static_cast<std::size_t>(x)] =
+                            m == kEmpty ? 0 : m == kWater ? static_cast<unsigned char>(2 + 253 * std::min<int>(world.liquid_mass(x, y), maximum) / maximum) : 1;
+                    }
+                char name[64];
+                std::snprintf(name, sizeof name, "/native_%04d", static_cast<int>(t));
+                std::ofstream img(a.get("framedir", "") + name + ".pgm", std::ios::binary);
+                img << "P5\n" << scene.width << ' ' << scene.height << "\n255\n";
+                img.write(reinterpret_cast<const char*>(g.data()), static_cast<std::streamsize>(g.size()));
+                std::vector<BallisticParcel> parcels(world.ballistic_parcel_count());
+                (void)world.copy_ballistic_parcels(parcels);
+                std::ofstream pp(a.get("framedir", "") + name + ".parcels");
+                for (const auto& parcel : parcels)
+                    pp << static_cast<double>(parcel.x) / BallisticWaterConfig::kQ << ' ' << static_cast<double>(parcel.y) / BallisticWaterConfig::kQ
+                       << ' ' << parcel.quantity << '\n';
+            }
             if ((verify > 0 && t % verify == 0) || t == total) {
                 const auto h = world.physical_state_hash();
                 stream.add(h);
