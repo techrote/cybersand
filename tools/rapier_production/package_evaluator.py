@@ -262,7 +262,7 @@ def main():
     for label,command,marker in launches:
         row = qualify.execute(label,command,smoke_dir,600,marker)
         if row['status']=='pass':
-            row['terminal_report'] = qualify.terminal_report((smoke_dir/(label+'.log')).read_text(errors='replace'),marker)
+            row['terminal_report'] = qualify.terminal_report((smoke_dir/(label+'.log')).read_text(encoding='utf-8', errors='replace'),marker)
         admission.require(row['status']=='pass','Packaged owner entry point failed: '+label)
         if label in {'ordinary-workbench-launcher','compatibility-workbench-launcher'}:
             admission.require(row.get('terminal_report',{}).get('owned') is (label=='ordinary-workbench-launcher'),

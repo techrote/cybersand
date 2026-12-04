@@ -173,6 +173,15 @@ func physical_sample_mapping() -> void:
 	check(Camera.screen_to_cell(Vector2(349.01,100.01),first)
 		== Camera.screen_to_cell(Vector2(349.99,100.99),first),
 		"all pointer positions inside one physical pixel address its one fragment sample")
+	# Retain the exact 960x720 root-stretch boundary exposed by the full
+	# cumulative campaign. A literal fractional point and an integer OS mouse
+	# coordinate on the other side of it address different framebuffer pixels.
+	# Main's generic geometry API must not assume the former was an OS event.
+	var recorded := Transform2D(Vector2(3.16666674613953,0),Vector2(0,3.16666674613953),Vector2(24,131))
+	check(Camera.screen_to_cell(Vector2(498.999969482422,406.112487792969),recorded) == Vector2i(149,87),
+		"recorded near-integer literal point retains its containing physical pixel")
+	check(Camera.screen_to_cell(Vector2(499,406.112487792969),recorded) == Vector2i(150,87),
+		"recorded integer OS pixel is a distinct reconstruction control")
 	for dpi: float in [1.0,1.25,1.5,2.0]:
 		var screen := Transform2D(Vector2(dpi,0),Vector2(0,dpi),Vector2(93,57))
 		var fitted := Rect2(13.7,9.7,600,320)

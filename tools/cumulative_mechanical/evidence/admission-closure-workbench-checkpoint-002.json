@@ -1,0 +1,209 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "date_utc": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "scope": "Additional exact-source Linux actual-engine checkpoint; retains all earlier records and failures. Not full Windows, extracted Windows or physical owner acceptance.",
+  "source": "343e9a95fd4e5243b3f74cbad1592f203efecc87",
+  "tree": "c925778215d9f4f2f6ea83f5a49255391c03787a",
+  "source_inputs_match": true,
+  "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+  "native_bytes": 6557000,
+  "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+  "native_manifest_sha256": "da0d42b02c6bbd0b581d0fc979836db775e709f8aef718414f9920098528a193",
+  "runtime_identity_readback_sha256": "c6c4e0c8e5b7a4464fd68ad396c797a9207a3081ee23596a690e07828bb6dece",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "executions": [
+    {
+      "name": "test_material_lab_ui",
+      "fixture_sha256": "374c59aaa77c6cff19f9f93c53eee3342565cc8fecb486136dd2ec7b438dce05",
+      "mode": "headless; original registered mode",
+      "checks": 234,
+      "status": "passed",
+      "natural_completion": true,
+      "seconds": 670.21,
+      "returncode": 0,
+      "diagnostic_error": false,
+      "timeout_seconds": 3940.0,
+      "log_sha256": "b508c00b9d54104712c09978126f128d0ec75dc8f2a0d1c40124d85fcedf3101",
+      "receipt_sha256": "9635d842966eb9c224c9d8d7b4886a762247beb9f6bdd434deb680d67c80a3f5",
+      "operation_acceptance_seconds": 110,
+      "candidate_compile_seconds": 300,
+      "authored_receipts": [
+        {
+          "path": "corrupt-world-case.json",
+          "bytes": 19078,
+          "sha256": "c53dd76c502a03ddb1b17b277d679fa38395917f66c31c4333a34ea461241d10"
+        },
+        {
+          "path": "malformed-preset.json",
+          "bytes": 39,
+          "sha256": "664444b8242230a37566adfbe817783f962ecd90fb684a22a59d65bffcb9988b"
+        },
+        {
+          "path": "material-198-105441834/candidate-catalogue.json",
+          "bytes": 231562,
+          "sha256": "d90c9d284b22678f384a125346f16085bbbb8c3166bf5dbb801b7e8af6b6b12a"
+        },
+        {
+          "path": "material-198-105441834/generated/inspection.json",
+          "bytes": 258494,
+          "sha256": "fb8c6b213c9862481bc00ad932794f79bf1923060eb0465909d3aeb3f22aa2ab"
+        },
+        {
+          "path": "material-198-105441834/generated/manifest.json",
+          "bytes": 881,
+          "sha256": "eb79b8562eeab0bca17c1a8262a86ea4be4472f73f16acb50d263e3b0ec80fea"
+        },
+        {
+          "path": "material-198-105441834/native-receipt.json",
+          "bytes": 10329,
+          "sha256": "24d8107608cd3e64c3851001aeb0422f9e88365c1cfa88bca477655024bd56a3"
+        },
+        {
+          "path": "material-198-105441834/preset.json",
+          "bytes": 1106,
+          "sha256": "00932d47a62ca864ae5b97564faf0039183e3a9d2fe41c5d68ceb142e21e57a8"
+        },
+        {
+          "path": "material-23-372242049/candidate-catalogue.json",
+          "bytes": 231194,
+          "sha256": "ab5d7a304bbc4eccb471a6f848565b5361ed67bb86d3e9c5cb4e962eb0e52533"
+        },
+        {
+          "path": "material-23-372242049/generated/inspection.json",
+          "bytes": 256055,
+          "sha256": "921c094a6ef88de47030f9952a555817a89a5e37a63c0703975edf35d623436b"
+        },
+        {
+          "path": "material-23-372242049/generated/manifest.json",
+          "bytes": 877,
+          "sha256": "e2d70cde1ca29836d87670b10e5e2d7695f2e6b1c8f47ef67699366bb476f40a"
+        },
+        {
+          "path": "material-23-372242049/native-receipt.json",
+          "bytes": 13540,
+          "sha256": "7575b3f55ec4067e65cc36612c87b7755e5ed39c643af9c80145383293fe734d"
+        },
+        {
+          "path": "material-23-372242049/preset.json",
+          "bytes": 1988,
+          "sha256": "9bb32bb4ef5392ed07061cc9a461c9b2657900398de373c26fc76d7a015f0e0f"
+        },
+        {
+          "path": "powder-198.json",
+          "bytes": 1106,
+          "sha256": "00932d47a62ca864ae5b97564faf0039183e3a9d2fe41c5d68ceb142e21e57a8"
+        },
+        {
+          "path": "pressure-flow-test.json",
+          "bytes": 4113,
+          "sha256": "586153575a708470ce36c5adab0ab8150467598a1436c47f1b50776a0b742b32"
+        },
+        {
+          "path": "retained-salt-world-case.json",
+          "bytes": 19812,
+          "sha256": "9cc6b2ac4600de7920de0aa8660df9f6c9358a0e8d6a38053b5f4723db4fe168"
+        },
+        {
+          "path": "salt-water-600-test.json",
+          "bytes": 4110,
+          "sha256": "b7dd3d39cce733a0548f4b59cdaaa3b4305bfd274124a7935c185446f821d3cd"
+        },
+        {
+          "path": "salt-water-test.json",
+          "bytes": 4570,
+          "sha256": "4046fd364328d966bda05eddf0d5da4c1334f3c165cca56521952fa4b109d859"
+        },
+        {
+          "path": "ui-native-receipt.json",
+          "bytes": 14072,
+          "sha256": "3e5d4c85975a28e141b8e0a6cc89a9c7963b3601749da95192de3fd0469e8e36"
+        },
+        {
+          "path": "ui-retained-salt-world-receipt.json",
+          "bytes": 328127,
+          "sha256": "369a2bc1a9f19bff6a7307a024b7ef0a853295e91d2c2204e992a75e526f7f23"
+        }
+      ],
+      "covered": [
+        "Exact native catalogue and mounted Workbench scaling lease",
+        "Validate, import and export through actual Python source-authoring tools",
+        "Isolated actual C++ candidate compilation and native-world reaction/accounting",
+        "Worker comparison and retained salt-world execution",
+        "Wrong response binding, corrupt state and unsafe declaration refusals"
+      ],
+      "portable_scope": "Source-definition compilation requires full source checkout and build tools; bundled native catalogue, ordinary painting and supported authored-map persistence remain distinct."
+    },
+    {
+      "name": "cumulative-mechanical ordinary Workbench graphical core",
+      "fixture_sha256": "4a88490a50a9d5c6acc7e340f1615820c70bb7cc4ad054d4f874bcde464ca8a9",
+      "status": "passed",
+      "checks": 126,
+      "natural_completion": true,
+      "seconds": 60.553,
+      "returncode": 0,
+      "receipt_sha256": "c0025f31626eebf4ff25fb92e672ed48ee807ffeef53695034afae00f1b83a6d",
+      "log_sha256": "b74b5a54820a8669d83e001ccbc4e98f47b999016cd7876534b9da9ab53eed81",
+      "display": "X11",
+      "renderer": "gl_compatibility",
+      "graphics_host": "Linux Xorg dummy, Mesa llvmpipe software renderer, 1920x1080",
+      "captures": [
+        {
+          "specimen": "cumulative-mechanical-authoring",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "b86c197756d738885d63e6043da1c3f39d54600581ffd1f7361c46727154a1ba"
+        },
+        {
+          "specimen": "cumulative-mechanical-fragments",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "7a23a2ecffd978f45a7fc859c6c7048efd59f508e979a7390b96cb97e5a6c1eb"
+        },
+        {
+          "specimen": "cumulative-mechanical-controls",
+          "width": 780,
+          "height": 620,
+          "sha256": "329ea4718f143cb033830f0dc7e946aaf5154c3ea21446e81e11c5cd8e747ac0"
+        },
+        {
+          "specimen": "cumulative-mechanical-inspector",
+          "width": 780,
+          "height": 620,
+          "sha256": "e5160891ace40a288a0e741cd9d98c19f55055d0e0734c4fce56c80acaef0b02"
+        }
+      ],
+      "first_main_ready_ms": 11959,
+      "first_render_submission_ms": 21602,
+      "first_render_return_ms": 39820,
+      "first_render_call_ms": 18218,
+      "second_render_call_ms": 117,
+      "original_initialization_deadline_seconds": 60,
+      "timing_scope": "Single observed launch on shared host; cache state uncontrolled, not matched shader performance or owner NVIDIA acceptance."
+    }
+  ],
+  "owner_physical_acceptance": false,
+  "windows_execution": false,
+  "production_admitted": false,
+  "native_build_tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+  "matched_inputs_current_source": "343e9a95fd4e5243b3f74cbad1592f203efecc87",
+  "matched_inputs_current_tree": "c925778215d9f4f2f6ea83f5a49255391c03787a",
+  "native_original_artifact": {
+    "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "run_id": 47307671197,
+    "artifact_id": 15827772604,
+    "zip_sha256": "e260abc3901f9cb00e9bd06f7114a0e876159783385287f5ed984c83a9fe4a3d",
+    "artifact_name": "rapier-production-native-linux-47307671197-1",
+    "manifest_member": "native-candidate.json",
+    "bytes": 2544921,
+    "run_attempt": 1
+  },
+  "native_source_input_count": 150,
+  "native_build_input_count": 6,
+  "report_revision": 2,
+  "report_correction": "The verifier candidate_source is the tested application source, not the native producer source; actual native build source/tree are read from the original manifest. No execution observation changed."
+}

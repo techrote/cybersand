@@ -1312,6 +1312,13 @@ func _fault_flight_step(reason: String) -> void:
 func complete_step() -> void:
 	if not _active:
 		return
+	# Quarantine is an authority/lifetime boundary, not a simulated-time update.
+	# Retire already accepted work even when no new integration can complete.
+	# The subsequent completion guard still prevents duplicate semantic time.
+	for index: int in range(_rigs.size()):
+		if not str(_rigs[index].fault).is_empty() and not _commands[index].is_empty():
+			cancel_input(index, epoch, StringName(str(_definitions[index].producer)))
+			_fallback_reasons[index] = "fault"
 	# Every rig family must observe a new actual integration before completion.
 	if bridge.manual_step_count() <= _ambient_completed_physics_step:
 		last_error = "physics_step_not_completed"

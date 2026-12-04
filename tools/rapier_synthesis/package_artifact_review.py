@@ -220,7 +220,7 @@ def review(archive, package, manifest, gui_name, evidence, cleanup):
                 else:
                     target.write_bytes(originals[target] + b"\n# changed artifact control\n")
                 row = qualify.execute(kind, launch_command(destination), evidence, 30, cwd=cwd)
-                text = (evidence / (kind + ".log")).read_text(errors="replace")
+                text = (evidence / (kind + ".log")).read_text(encoding='utf-8', errors="replace")
                 valid = (row.get("returncode") == 2 and not row.get("timed_out")
                          and "RAPIER_PACKAGE_REFUSED " in text and message in text
                          and "RAPIER_PACKAGE_ENGINE_START" not in text and "Godot Engine v" not in text)
@@ -248,7 +248,7 @@ def review(archive, package, manifest, gui_name, evidence, cleanup):
             changed["files_sha256"]["godot/scripts/rapier_synthesis_workshop.gd"] = sha(workshop)
             write_manifest(destination, changed)
             row = qualify.execute("engine-exit-23", launch_command(destination), evidence, 240, cwd=cwd)
-            control_text = (evidence / "engine-exit-23.log").read_text(errors="replace")
+            control_text = (evidence / "engine-exit-23.log").read_text(encoding='utf-8', errors="replace")
             try:
                 terminal = qualify.terminal_report(control_text, "RAPIER_PACKAGE_EXIT_CONTROL")
             except ValueError as error:
@@ -275,7 +275,7 @@ def review(archive, package, manifest, gui_name, evidence, cleanup):
 
         graphical = qualify.execute("fresh-zip-graphical-launch", launch_command(destination, True),
                                     evidence, 120, "RAPIER_SYNTHESIS_WORKSHOP_SMOKE", cwd=cwd)
-        graph_text = (evidence / "fresh-zip-graphical-launch.log").read_text(errors="replace")
+        graph_text = (evidence / "fresh-zip-graphical-launch.log").read_text(encoding='utf-8', errors="replace")
         graphic_ok = graphical["status"] == "pass" and verify_launched_paths(graphical, destination, gui_name)
         unsupported = (window_close.unsupported_renderer(graph_text) and graphical.get("joined")
                        and not graphical.get("timed_out") and "RAPIER_PACKAGE_ENGINE_START" in graph_text

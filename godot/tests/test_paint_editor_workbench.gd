@@ -262,8 +262,22 @@ func author() -> void:
 	if not await until(ready,"512 blank installed"): return
 	bench._set_view(Vector2.ZERO,Vector2i(480,270))
 	await process_frame
-	check(editor.get_parent()==bench and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
-	check(bench._material.item_count==164,"complete native palette without reserved10")
+	check(bench.is_ancestor_of(editor) and editor.is_inside_tree()
+		and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
+	# The production workspace reparents this toolbar into its shelf, and the
+	# cumulative catalogue appends material IDs. Verify the exact native
+	# population instead of the predecessor's item count (which includes UI
+	# separators and predates Megaflora).
+	var palette_ids := PackedInt32Array()
+	var palette_names_match := true
+	for index: int in bench._material.item_count:
+		if bench._material.get_popup().is_item_separator(index): continue
+		var material_id: int = bench._material.get_item_id(index)
+		palette_ids.append(material_id)
+		palette_names_match = palette_names_match and bench._material.get_item_text(index) == \
+			"%s · %d" % [host.material_name(material_id).capitalize(),material_id]
+	check(palette_ids == host.simulation_worker.paint_materials() and not palette_ids.has(10)
+		and palette_names_match,"complete native palette without reserved10")
 	bench._brush.value=0
 	await gesture("Rectangle",Vector2i(40,40),Vector2i(47,47),58)
 	check(editor.last_receipt.get("status")=="completed","native completion")

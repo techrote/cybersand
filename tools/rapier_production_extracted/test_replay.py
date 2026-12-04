@@ -49,6 +49,37 @@ class Guards(unittest.TestCase):
         with self.assertRaises(ValueError):
             pin_current.check_metadata(row, source, 8, 2, 7, digest, prefix)
 
+    def test_source_named_admission_preserves_exact_cumulative_artifact_census(self):
+        source = "a" * 40
+        inner, receipt, prefix = pin_current.delivery_names("cumulative-mechanical", source, True)
+        self.assertEqual(inner, "CyberSand-Cumulative-Production-Admission-001-Windows-" + source + ".zip")
+        self.assertEqual(receipt, inner[:-4] + ".json")
+        self.assertEqual(prefix, pin_current.PROFILES["cumulative-mechanical"][2])
+        self.assertEqual(pin_current.delivery_names("cumulative-mechanical", source),
+                         pin_current.PROFILES["cumulative-mechanical"])
+        for profile, invalid_source in (("production-physics", source),
+                                        ("cumulative-mechanical", source[:12]),
+                                        ("cumulative-mechanical", "../" + source),
+                                        ("unknown", source)):
+            with self.subTest(profile=profile, source=invalid_source), self.assertRaises(ValueError):
+                pin_current.delivery_names(profile, invalid_source, True)
+
+    def test_receipt_cannot_relabel_a_predecessor_archive(self):
+        source, tree = "a" * 40, "b" * 40
+        inner, receipt, _ = pin_current.delivery_names("cumulative-mechanical", source, True)
+        payload = b"archive payload is never opened after receipt refusal"
+        delivery = {"source": source, "tree": tree, "zip": pin_current.PROFILES['cumulative-mechanical'][0],
+                    "sha256": replay.digest(payload), "bytes": len(payload), "ok": True,
+                    "owner_physical_acceptance": False, "disposition": "Draft/HOLD"}
+        with tempfile.TemporaryDirectory() as folder:
+            outer = Path(folder) / 'original.zip'
+            with zipfile.ZipFile(outer, 'w') as bundle:
+                bundle.writestr(inner, payload)
+                bundle.writestr(receipt, json.dumps(delivery))
+            metadata = {"size_in_bytes": outer.stat().st_size, "digest": "sha256:" + replay.sha(outer)}
+            with self.assertRaisesRegex(ValueError, 'Delivery source or qualification differs'):
+                pin_current.pin_from_archive(outer, metadata, source, tree, [], replay.digest(payload), inner, receipt)
+
     def test_paths(self):
         for path in ("../escape", "/root", "C:drive", "a\\b", "NUL.txt", "a/COM1", "a/trailing.", "a/space ", "a//b"):
             with self.subTest(path=path), self.assertRaises(ValueError):

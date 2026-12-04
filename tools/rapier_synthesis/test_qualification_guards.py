@@ -2,8 +2,11 @@
 import copy
 from contextlib import redirect_stderr, redirect_stdout
 import io
+import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -86,6 +89,61 @@ class QualificationGuards(unittest.TestCase):
                 row = qualify.execute(name, [sys.executable, "-c", code], Path(temp), timeout, marker)
                 self.assertEqual(row["status"], status)
                 self.assertTrue(row["joined"])
+
+    def test_actual_utf8_child_terminal_remains_exact_under_cp1252_default(self):
+        marker = "RAPIER_SYNTHESIS_WORKSHOP_SMOKE"
+        terminal = {"ok": True, "checks": 3, "failures": [],
+                    "status": "Capture cancelled · Two crests · 512² · 樹"}
+        payload = (marker + " " + json.dumps(terminal, ensure_ascii=False) + "\n").encode("utf-8")
+        original_read_text = Path.read_text
+
+        def cp1252_default(path, encoding=None, errors=None):
+            return original_read_text(path, encoding=encoding or "cp1252", errors=errors)
+
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            out = Path(temp)
+            # The process writes actual UTF-8 bytes. Only the observer's omitted
+            # encoding is made Windows-like; no log or report is normalized.
+            with patch.object(Path, "read_text", cp1252_default):
+                row = qualify.execute("utf8", [sys.executable, "-c",
+                    "import sys; sys.stdout.buffer.write(" + repr(payload) + ")"], out, 5, marker)
+            self.assertEqual(row["status"], "pass")
+            self.assertEqual(row["returncode"], 0)
+            self.assertTrue(row["joined"])
+            self.assertEqual((out / "utf8.log").read_bytes(), payload)
+            self.assertEqual(row["log_sha256"], hashlib.sha256(payload).hexdigest())
+            self.assertEqual(row["terminal_report"], terminal)
+            actual = json.loads((out / "utf8.process.json").read_text(encoding="utf-8"))
+            self.assertEqual(actual["terminal_report"], terminal)
+            # The original wrong-locale interpretation is observably distinct;
+            # it cannot inherit the new exact UTF-8 report.
+            self.assertNotEqual(qualify.terminal_report(payload.decode("cp1252"), marker), terminal)
+
+    def test_utf8_terminal_survives_a_real_non_utf8_python_locale(self):
+        marker = "RAPIER_SYNTHESIS_WORKSHOP_SMOKE"
+        terminal = {"ok": True, "status": "Capture cancelled · 512²"}
+        payload = (marker + " " + json.dumps(terminal, ensure_ascii=False) + "\n").encode("utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            script = "\n".join([
+                "import json, locale, sys",
+                "from pathlib import Path",
+                "sys.path.insert(0, " + repr(str(Path(qualify.__file__).parent)) + ")",
+                "import qualify",
+                "out = Path(" + repr(temp) + ")",
+                "payload = " + repr(payload),
+                "(out / 'source.log').write_bytes(payload)",
+                "legacy = (out / 'source.log').read_text(errors='replace')",
+                "row = qualify.execute('locale', [sys.executable, '-c', 'import sys; sys.stdout.buffer.write(' + repr(payload) + ')'], out, 5, " + repr(marker) + ")",
+                "print(json.dumps({'encoding': locale.getpreferredencoding(False), 'legacy': legacy, 'row': row}))",
+            ])
+            result = subprocess.run([sys.executable, "-c", script], capture_output=True, timeout=15,
+                env={**os.environ, "LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCE_C_LOCALE": "0"})
+            self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", errors="replace"))
+            observed = json.loads(result.stdout.splitlines()[-1])
+            self.assertNotEqual(observed["legacy"], payload.decode("utf-8"))
+            self.assertEqual(observed["row"]["status"], "pass")
+            self.assertEqual(observed["row"]["terminal_report"], terminal)
+            self.assertEqual((Path(temp) / "locale.log").read_bytes(), payload)
 
     def test_explicit_unrelated_cwd_with_spaces_is_used(self):
         with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):

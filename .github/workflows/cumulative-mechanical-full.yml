@@ -2,7 +2,7 @@ name: Cumulative mechanical complete native and Godot qualification
 
 on:
   push:
-    branches: [integration/cumulative-mechanical-reconciliation-001]
+    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
     paths:
       - 'tools/cumulative_mechanical/full-campaign.json'
       - '.github/workflows/cumulative-mechanical-full.yml'
@@ -78,6 +78,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         scene: [botanical-monument-512x512, botanical-forest-512x512, botanical-fungal-512x512]
     steps:

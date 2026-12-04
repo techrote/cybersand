@@ -20,6 +20,10 @@ CONVERGENCE_MISSION = "MATERIAL-RENAISSANCE-CONVERGENCE-002"
 PERFORMANCE_CLOSURE_MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
 NATIVE_CONVERGENCE_MISSION = "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002"
 MECHANICAL_CONVERGENCE_MISSION = "CUMULATIVE-MECHANICAL-RECONCILIATION-001"
+ADMISSION_CLOSURE_MISSION = "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001"
+# Renderer source admission is exclusive to this later programme. It cannot
+# reopen any earlier botanical, native-law or descriptor scope.
+PALETTE_ADMISSION_PATHS = frozenset(("godot/shaders/material_palette.gdshader",))
 CUMULATIVE_ONLY_PATHS = frozenset(("native/src/world_pressure.inc", "native/src/world_quantity.inc"))
 # Literal rule fragments introduced by the 004 computational boundary. Their
 # admission remains exclusive to that mission; historical scopes stay frozen.
@@ -41,7 +45,7 @@ ALLOWED_PATHS = frozenset((
     "native/include/cybersand/megaflora_work_census.hpp",
     "native/include/cybersand/native_work_profile.hpp",
     "native/include/cybersand/botanical_noop_cache.hpp",
-)) | ORDINARY_DISPATCH_PATHS | CUMULATIVE_ONLY_PATHS
+)) | ORDINARY_DISPATCH_PATHS | CUMULATIVE_ONLY_PATHS | PALETTE_ADMISSION_PATHS
 ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
                          "native/include/cybersand/native_work_profile.hpp",
                          "native/include/cybersand/botanical_noop_cache.hpp")) | ORDINARY_DISPATCH_PATHS
@@ -49,7 +53,7 @@ ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
 # the old descriptor, species, Wave, or carrier contracts. New computation
 # paths still require a deliberate, separately reviewed scope change here.
 MISSION_PATHS = {
-    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS - CUMULATIVE_ONLY_PATHS,
+    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS - CUMULATIVE_ONLY_PATHS - PALETTE_ADMISSION_PATHS,
     CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                   "native/src/world_megaflora.inc",
                                   "native/include/cybersand/botanical_noop_cache.hpp")),
@@ -63,9 +67,11 @@ MISSION_PATHS = {
                                           "native/src/world_wave.inc")) | CUMULATIVE_ONLY_PATHS,
     MECHANICAL_CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                               "native/src/world_base_kernels.inc", "native/src/world_quantity.inc")),
+    ADMISSION_CLOSURE_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
-                 NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4}
+                 NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
+                 ADMISSION_CLOSURE_MISSION: 5}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -144,6 +150,41 @@ TRANSITIONS += (
 )
 
 
+# The pre-existing e5 shader change is reviewed here without rewriting its
+# original failed qualification. Exact hash custody is not graphical acceptance.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+     "from_lf_sha256": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+     "to_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+     "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
+     "mission": ADMISSION_CLOSURE_MISSION},
+)
+
+
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+     "from_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+     "to_lf_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+     "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
+     "mission": ADMISSION_CLOSURE_MISSION},
+)
+
+
+# Restore the original selected dispatch after the retained Windows experiments.
+# This inverse route authenticates exact existing bytes, not the unselected
+# runtime-loop or noise specimens and not a new graphical performance claim.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "f6a7291d4c2fd398867ea0b30e60ebfe71884061",
+     "from_lf_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+     "to_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+     "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
+     "mission": ADMISSION_CLOSURE_MISSION},
+)
+
+
 def admitted(root: Path, repository: Path, successor: dict, guard, *, transitions=None) -> dict:
     """Authenticate the complete frozen inventory, then a narrow exact chain."""
     def require(ok, why):
@@ -179,7 +220,7 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
         require(isinstance(entry, dict) and set(entry) == FIELDS, where + "exact fields required")
         name, commit, record = entry["path"], entry["source_commit"], entry["record"]
         require(isinstance(name, str) and name in ALLOWED_PATHS and name in expected,
-                where + "path is outside reviewed botanical/scheduling computation")
+                where + "path is outside explicitly reviewed computation")
         mission = entry["mission"]
         require(isinstance(mission, str) and mission in MISSION_PATHS, where + "wrong mission")
         require(name in MISSION_PATHS[mission], where + "path is outside this mission's reviewed scope")

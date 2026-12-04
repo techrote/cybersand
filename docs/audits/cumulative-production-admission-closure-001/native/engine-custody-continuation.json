@@ -1,0 +1,526 @@
+{
+  "schema": "cybersand.cumulative-admission.U-native-critical-readback.v1",
+  "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638",
+  "native_correction_commit": "879d00288a1c4c66033e22f311220ee6cd20dc44",
+  "native_manifest_sha256": "37b18f893f362ca56b7d7ae3dbcb587b99c2017d053e5331049ef503e6b99f3b",
+  "records": {
+    "biology": {
+      "report_sha256": "4a2a79873ca462c4ebd391166ec5aed60f47bbb3b595727515251250afe4163d",
+      "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "native": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+      "engine": {
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_source_inputs_verified": 150,
+      "source_and_project_unchanged": true,
+      "rows": [
+        {
+          "joined": true,
+          "label": "import",
+          "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 16.3820398150001,
+          "status": "pass",
+          "timeout_seconds": 600
+        },
+        {
+          "joined": true,
+          "label": "mature-biology-capacity",
+          "log_sha256": "8eed5a2f3307fd7797ad6688cfea47d8ead9ff06bd684169cb3719014f046974",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 99.93155168200065,
+          "status": "pass",
+          "timeout_seconds": 1200
+        }
+      ],
+      "checks": 24389,
+      "failures": [],
+      "all43_observations_unchanged_from_T": true,
+      "excluded_comparison_field_names": [
+        "native_instance_id",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "seconds",
+        "worst_ms"
+      ],
+      "original_fixture_sha256": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+      "key_observations": [
+        {
+          "case": "original_8192_tick_observation",
+          "contract": "Retained original horizon; later hazard settling does not close its maturity obligation.",
+          "eligible": 13,
+          "jobs": 13,
+          "moves": 129,
+          "rest": false,
+          "scanned": 17272,
+          "tick": 8192
+        },
+        {
+          "case": "separate_mature_hazard_preflight",
+          "eligible": 0,
+          "growth_ticks": 8192,
+          "jobs": 0,
+          "moves": 0,
+          "rest_controls": 16,
+          "scanned": 0,
+          "seconds": 20.870692,
+          "settling_ticks": 593,
+          "tick": 8801
+        },
+        {
+          "all_wood": 7204,
+          "case": "severe_cut_continuation",
+          "living_above_blocker": 0,
+          "living_below_blocker": 1782,
+          "promoted_living": 0,
+          "promoted_wood": 0,
+          "world_tick_delta_wood": 7204
+        },
+        {
+          "case": "separate_native_hazard_control",
+          "final_tick": 10849,
+          "initial_tick": 8801,
+          "living_above_blocker": 0,
+          "native": {
+            "eligible": 10,
+            "jobs": 10,
+            "moves": 89,
+            "scanned": 7679,
+            "tick": 10849
+          },
+          "scope": "same real matured checkpoint and botanical/Water/Sand edits; no mechanical objects or masks"
+        }
+      ],
+      "full_terminal_sha256": "5238cac2e8aefeec8370cffbf288a0f450faa227cfe86c3ad9321387f1949cc7",
+      "original_observation_count": 43
+    },
+    "seams": {
+      "report_sha256": "c263505b160e737ae8ed62db8488458733e1638e7eab02c9bc47bb73ad80987d",
+      "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "native": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+      "engine": {
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_source_inputs_verified": 150,
+      "source_and_project_unchanged": true,
+      "rows": [
+        {
+          "joined": true,
+          "label": "import",
+          "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+          "returncode": 0,
+          "seconds": 16.832807807999416,
+          "status": "pass",
+          "timeout_seconds": 600
+        },
+        {
+          "joined": true,
+          "label": "native-mechanical-interval",
+          "log_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7",
+          "returncode": 0,
+          "seconds": 1.629027094999401,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 761,
+            "failures": [],
+            "record_count": 10,
+            "canonical_json_sha256": "2ec35aa94cc0bbf7b4a4a71909cd5185b23c902341f47afa85a6dfdfd6d6619f"
+          }
+        },
+        {
+          "joined": true,
+          "label": "objectshard-owned-continuity",
+          "log_sha256": "234f8a742d5b0c38956c72ed158b1913ffa1c3d7010a2da61799dd8f661b606d",
+          "returncode": 0,
+          "seconds": 6.185587975998715,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 1099,
+            "failures": [],
+            "record_count": 10,
+            "canonical_json_sha256": "cc4fb968c5b7bcc16742745a74a9efdbbe22957e950b64511165235b9c52a49b"
+          }
+        },
+        {
+          "joined": true,
+          "label": "objectshard-owned-chemistry",
+          "log_sha256": "fbf9c9a185d714d5a5321e5a1c17bc4bf343f0859845074c43b1e1a653f52dd2",
+          "returncode": 0,
+          "seconds": 9.121921319998364,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 2072,
+            "failures": [],
+            "record_count": 4,
+            "canonical_json_sha256": "25935fd80b351959422c1d18d95ca564ef4dea3cd7d5703cdae2ce9b2d6d1665"
+          }
+        },
+        {
+          "joined": true,
+          "label": "objectshard-native-cancellation",
+          "log_sha256": "6400879004422e0623b9291242e5a0c98ae841c92a120137c1115597dd40c4a3",
+          "returncode": 0,
+          "seconds": 0.9705854339990765,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 75,
+            "failures": [],
+            "record_count": 4,
+            "canonical_json_sha256": "37eb204c8d040c6acfcaf5c6dae19de0863e65e0cd04bed91ac010dc16958246"
+          }
+        },
+        {
+          "independent_readback": {
+            "actual_exit_code": 0,
+            "application_checks": 76771,
+            "errors": [],
+            "expected_profiles": 32,
+            "observed_profiles": 32,
+            "ok": true,
+            "reader_checks": 113892,
+            "schema": "cybersand-object-shard-performance-readback-v1",
+            "scope": "Evidence completeness and arithmetic; no latency threshold or host/owner-machine equivalence claim.",
+            "stdout_sha256": "c2d23ee609dc745d364acee72e41d6250040a34d6448c52f65dfdf65cba794a5"
+          },
+          "joined": true,
+          "label": "objectshard-material-populations",
+          "log_sha256": "c2d23ee609dc745d364acee72e41d6250040a34d6448c52f65dfdf65cba794a5",
+          "returncode": 0,
+          "seconds": 85.05096318199867,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 76771,
+            "failures": [],
+            "record_count": 0,
+            "canonical_json_sha256": "bfb08e438cc7044e9cd632df55a7e592f80fd4be7ce4c280efe107b92a69d4fd"
+          }
+        },
+        {
+          "joined": true,
+          "label": "mechanical-interval-lifecycle",
+          "log_sha256": "316839da6699d30b03a8afc1512b931b7284ebdb2915f543fe8d9839899ca20f",
+          "returncode": 0,
+          "seconds": 1.1721386230001372,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 121,
+            "failures": [],
+            "record_count": 7,
+            "canonical_json_sha256": "5f611b9855c59a597077bbbe4cac468b4cea9c3d41cd0a53acf5228c974c2f14"
+          }
+        },
+        {
+          "joined": true,
+          "label": "mechanical-consumer-segments",
+          "log_sha256": "0f83dfdfaa94a70d7397f9ef496d23c58a785a04007776d2e9c973047e413e7f",
+          "returncode": 0,
+          "seconds": 1.1731705969996256,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 324,
+            "failures": [],
+            "record_count": 0,
+            "canonical_json_sha256": "83437069e5f79d49f9cdb1deb181c2fd35a9be10e2cf703c56e9c774e8911c6d"
+          }
+        },
+        {
+          "joined": true,
+          "label": "cumulative-worker-lease",
+          "log_sha256": "ac6ff2bc85a970970eefa0ded11a4c683b1cd80b8d7b84d7024295a10cb1fecb",
+          "returncode": 0,
+          "seconds": 5.274634584000523,
+          "status": "pass",
+          "timeout_seconds": 600,
+          "terminal": {
+            "ok": true,
+            "checks": 2330,
+            "failures": [],
+            "record_count": 32,
+            "canonical_json_sha256": "0af618812003c1a47cf68e1be019b7843cf42bedaa93dce1d932e1b12ee1e858"
+          }
+        }
+      ],
+      "all_segments": {
+        "native_workers": [
+          1,
+          4
+        ],
+        "segment_range": [
+          1,
+          16
+        ],
+        "cases": 32,
+        "native_intervals": 160,
+        "mechanical_segments": 1360,
+        "actual_native_thread_join_all": true
+      }
+    },
+    "independent_B_original_lifecycle": {
+      "scope": "B independently staged and verified U source/runtime; A independently read original natural-exit/log/terminal/custody predicate",
+      "process": {
+        "name": "test_object_shard_owned_lifecycle",
+        "execution_policy": {
+          "schema_version": 1,
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "watchdogs": {
+            "main_ack_seconds": 600.0,
+            "graphical_case_seconds": 1200.0,
+            "godot_import_seconds": 1200.0,
+            "operation_seconds": 300.0,
+            "complex_fixture_seconds": 3600.0,
+            "hosted_job_minutes": 180.0,
+            "diagnostic_capture_seconds": 30.0,
+            "terminate_grace_seconds": 10.0,
+            "native_suite_seconds": 7200.0,
+            "native_compile_seconds": 3600.0,
+            "native_case_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "aggregate_headroom_seconds": 600.0,
+            "ordinary_case_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_setup_seconds": 4200.0,
+            "godot_metadata_seconds": 900.0
+          },
+          "advisories": {
+            "warning_ratio": 1.5,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "minimum_baseline_samples": 3,
+            "drift_window": 5,
+            "drift_ratio": 1.2
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+        },
+        "natural_completion": true,
+        "resources": {
+          "scope": "direct_process_only",
+          "available": true,
+          "cpu_seconds": 2.74,
+          "peak_rss_bytes": 282947584
+        },
+        "role": "case",
+        "status": "passed",
+        "seconds": 2.851,
+        "diagnostic_seconds": 0.0,
+        "timeout_seconds": 1200.0,
+        "timeout_kind": null,
+        "returncode": 0,
+        "diagnostic_error": false,
+        "launch_error": null,
+        "capture_error": null,
+        "skip_messages": [],
+        "requires_display": false,
+        "command": [
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/b768da0f1685/cybersand-workbench-qualified/godot",
+          "--script",
+          "res://tests/test_object_shard_owned_lifecycle.gd"
+        ],
+        "log": "test_object_shard_owned_lifecycle.log",
+        "log_sha256": "6af36365e6ccfa4d56168ba7495642aee165b43a827031ae984b781c0dda7395",
+        "pid": 193,
+        "engine_process": null,
+        "timeout_diagnostics": null,
+        "timeout_diagnostic_error": null,
+        "last_progress": null,
+        "last_heartbeat": null,
+        "diagnostics": null
+      },
+      "checks": 4580,
+      "failures": [],
+      "original_obstruction_record": {
+        "after_vy": 76.8286361694336,
+        "after_y": 113.540634155273,
+        "before_y": 98.0017929077148,
+        "body_id": 1,
+        "case": "terrain_obstruction_release",
+        "native_tick": 189,
+        "protected_contact_edit": {
+          "detail": "accepted",
+          "generation": 0,
+          "id": 0,
+          "ok": false,
+          "outcome": "DestinationUnavailable",
+          "phase": "Empty",
+          "session": 0,
+          "transaction": 0
+        }
+      },
+      "full_terminal_sha256": "735cf19f5a5fe05058ae008c1ef0514befd9c3329b2db83b223558cd8d621afb"
+    }
+  },
+  "disposition": "Draft/HOLD",
+  "full_U_registry_and_Windows_pending": true,
+  "physical_owner_acceptance": false,
+  "retained_original_failure": "T complete99 lifecycle FAIL remains historical; U closes Linux original predicate without removing native biology correction",
+  "T_strict_biology": {
+    "linux": {
+      "receipt_sha256": "71090e909fff4bf3026d08cb8324301884a5dcfa0cb44ddcb556b7c07a057670",
+      "fixture_sha256": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+      "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+      "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "engine": {
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "source_and_project_unchanged": true,
+      "checks": 24389,
+      "failures": [],
+      "processes": [
+        {
+          "joined": true,
+          "label": "import",
+          "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 11.351356444000004,
+          "status": "pass",
+          "timeout_seconds": 600
+        },
+        {
+          "joined": true,
+          "label": "mature-biology-capacity",
+          "log_sha256": "d1c9ae196aca2c5a17076437813a1e3da23a0f09d94de2cf4ed896ca2b4bef50",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 39.22096196000001,
+          "status": "pass",
+          "timeout_seconds": 1200
+        }
+      ],
+      "key_observations": {
+        "original_8192_tick_observation": {
+          "case": "original_8192_tick_observation",
+          "contract": "Retained original horizon; later hazard settling does not close its maturity obligation.",
+          "eligible": 13,
+          "jobs": 13,
+          "moves": 129,
+          "rest": false,
+          "scanned": 17272,
+          "tick": 8192
+        },
+        "severe_cut_continuation": {
+          "case": "severe_cut_continuation",
+          "all_wood": 7204,
+          "living_above_blocker": 0
+        },
+        "separate_native_hazard_control": {
+          "case": "separate_native_hazard_control",
+          "final_tick": 10849,
+          "initial_tick": 8801,
+          "living_above_blocker": 0,
+          "native": {
+            "eligible": 10,
+            "jobs": 10,
+            "moves": 89,
+            "scanned": 7679,
+            "tick": 10849
+          },
+          "scope": "same real matured checkpoint and botanical/Water/Sand edits; no mechanical objects or masks"
+        }
+      }
+    },
+    "windows": {
+      "receipt_sha256": "8332985a9f6f941995d5bcdb70f609960b4c58338562d609c5a6d19ebb10eab7",
+      "fixture_sha256": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+      "native_sha256": "31604dd7be5dd157e287fa7f66b6aa9188736b9bf259c82271f920987c1a2159",
+      "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "engine": {
+        "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "source_and_project_unchanged": true,
+      "checks": 24389,
+      "failures": [],
+      "processes": [
+        {
+          "joined": true,
+          "label": "import",
+          "log_sha256": "fdf1a9bf75435cc2094832e821cdf3f5288badff87b25cafa983ecc41fec32e0",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 16.139999999999986,
+          "status": "pass",
+          "timeout_seconds": 600
+        },
+        {
+          "joined": true,
+          "label": "mature-biology-capacity",
+          "log_sha256": "8f802a7e3cd05ab39e8a33ea7faf1d259c7ac3a89f1862ded4596e6d3d054dad",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 44.172000000000025,
+          "status": "pass",
+          "timeout_seconds": 1200
+        }
+      ],
+      "key_observations": {
+        "original_8192_tick_observation": {
+          "case": "original_8192_tick_observation",
+          "contract": "Retained original horizon; later hazard settling does not close its maturity obligation.",
+          "eligible": 13,
+          "jobs": 13,
+          "moves": 129,
+          "rest": false,
+          "scanned": 17272,
+          "tick": 8192
+        },
+        "severe_cut_continuation": {
+          "case": "severe_cut_continuation",
+          "all_wood": 7204,
+          "living_above_blocker": 0
+        },
+        "separate_native_hazard_control": {
+          "case": "separate_native_hazard_control",
+          "final_tick": 10849,
+          "initial_tick": 8801,
+          "living_above_blocker": 0,
+          "native": {
+            "eligible": 10,
+            "jobs": 10,
+            "moves": 89,
+            "scanned": 7679,
+            "tick": 10849
+          },
+          "scope": "same real matured checkpoint and botanical/Water/Sand edits; no mechanical objects or masks"
+        }
+      }
+    },
+    "cross_platform_comparison": {
+      "excluded_field_names": [
+        "native_instance_id",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "seconds",
+        "worst_ms"
+      ],
+      "remaining_differences": []
+    }
+  },
+  "complete_external_readback_sha256": "8cda2838bbb34ae444044b1ef79258e6ce5a7507314fb1e1ddc813a6a620140f"
+}

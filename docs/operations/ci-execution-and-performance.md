@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-04
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -111,6 +111,68 @@ logs and required independent PLAY readbacks. The existing Windows coverage
 reader derives its complete plan from the same source.
 
 ## Early Documentation admission
+
+### Cumulative candidate checkout and scheduling repair
+
+The 2026-12-04 cumulative admission candidate declares the previously implicit
+matrix bounds without changing their populations: one job for each strict
+mature-biology platform, three botanical comparison scenes, four AMD renewal
+allocations and two extended forest controls. The original
+[Documentation failure](https://github.com/techrote/cybersand/actions/runs/47272344481/job/144837731290)
+retains all five missing-`max-parallel` violations. The scheduling checker,
+independent-matrix behavior, watchdogs and scientific requirements are unchanged.
+
+The signed-copy Windows job now configures `core.longpaths=true` and exact LF
+checkout before `actions/checkout` executes, matching the cumulative application
+and production-native jobs. The original
+[MSVC checkout failure](https://github.com/techrote/cybersand/actions/runs/47272344499/job/144837731745)
+contains sixteen filename-length failures in retained Megaflora evidence and
+does not establish an MSVC semantic result. No evidence paths are removed.
+Successful checkout, compilation and complete execution are separate successor
+requirements. [Successor run 47303881589](https://github.com/techrote/cybersand/actions/runs/47303881589)
+checked out `efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3`, compiled with actual
+Windows MSVC and passed all seventeen original signed-copy/C ABI cases. Its
+Linux candidate ASan and UBSan jobs also passed. These results close that
+checkout defect and its signed-copy execution requirement; the broader native
+families and runtime builds retain their separate gates.
+
+[Draft documentation run 47304049473](https://github.com/techrote/cybersand/actions/runs/47304049473)
+passed the complete 193-workflow inventory, thirteen scheduling controls,
+actionlint and documentation checks. Its later bounded-builder control exposed
+a stale synthetic project: it omitted the three integrated ObjectShard
+translation units, so the real build helper refused missing inputs before the
+intended compiler failure and produced no compilation receipt. The corrected
+fixture supplies all nineteen translation units and checks twenty ordered
+compile/link records, the injected compiler diagnostic, retained old runtime
+on failure, atomic successful replacement and executable output. The full
+fourteen-test compiler/process suite and ten capacity controls pass locally.
+The original documentation run remains failed; all stages skipped after that
+failure still require a complete successor run.
+
+The cumulative application workflow now assembles the Windows evaluator in a
+fresh dependent job. It downloads the immutable artifact ID produced by this
+attempt's Windows qualification job, reauthenticates the complete application
+receipt, source custody, engine and both runtime manifests, and repeats every
+original package/launcher check. The producer must pass its process-memory,
+complete application, donor, ordinary comparison/readback, interval, cold-input
+and graphical steps before packaging is admitted. Both independent Windows
+consumers depend on the resulting package; no original population is removed.
+
+The former 90-minute Linux and 120-minute combined Windows parents were shorter
+than their five explicit child wall allowances alone (60 + 30 + 40 + 60 + 20 =
+210 minutes). The corrected application parents allow 300 minutes: 210 for
+those unchanged campaigns, 30 for the two catalogues/eight original cold-input
+processes and retirement, 45 for acquisition/readback/artifacts, and 15 headroom.
+The separate 300-minute package parent allows 220 for the seventeen ten-minute
+smokes and five ten-minute launchers, 20 for import/retained archive controls,
+45 for acquisition/dependencies/assembly/artifacts, and 15 headroom. The
+independent graphical review allows 150 minutes for its retained 110-minute
+process/consumer population plus 30 acquisition/artifact minutes and 10
+headroom. The independent registry retains its existing 100-minute parent and
+70-minute internal wall allowance. Every job remains within the six-hour hosted
+limit. These are containment budgets, not measured startup or performance
+acceptance. All child watchdogs, the cumulative witness's 60-second startup
+predicate and scientific limits remain unchanged.
 
 CI-OPT-002 moves the existing documentation and published-runtime identity checks
 ahead of native-compiling LCB and material-catalogue checks in the
@@ -386,3 +448,14 @@ The audit's [admission plan](../audits/ci-qualification-renaissance-001/admissio
 records paired component benefits, measured CPU increases, provisional scheduling
 estimates and unresolved whole-workflow qualification. Neither the resource
 selector nor an advisory status/model report can grant behavioural success.
+
+## Matched shader diagnostic budget
+
+The admission-closure diagnostic retains its four original 600-second child
+process ceilings and adds two independent 600-second complete-finish capture
+probes, one for each sealed shader overlay. The six-child worst-case sum is
+60 minutes. Its 75-minute Windows parent job reserves another 15 minutes for
+checkout, download, extraction, exact custody verification, readback and artifact
+upload. This parent accounting preserves every child ceiling and the original
+60-second graphical application predicate. Each overlay remains explicitly
+diagnostic; success does not qualify a complete source-matched application.

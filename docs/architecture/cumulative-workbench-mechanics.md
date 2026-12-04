@@ -16,6 +16,47 @@ palette, camera, render publication and restart controls. Opening the panel
 creates no simulation World and changes no production default. Qualification
 belongs to the exact cumulative candidate, not to its independently tested donors.
 
+## Admission-closure application boundaries
+
+The production-admission successor is [draft PR #895](https://github.com/techrote/cybersand/pull/895),
+based on the unchanged #894 head `e5a3cd523fac560fc42b2d56e0c3beac807309e7`.
+Its first native/infrastructure checkpoint is
+`efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3`, tree
+`79d99762f2e4a23d6fe0b3be70fbc887e562e82b`. This is a corrective engineering
+candidate, not production admission or physical owner acceptance.
+
+Newly authored reference bodies and actor parts explicitly install their initial
+sleep state before bridge acquisition. The selected backend's unpopulated active
+list can report a new body asleep even while its authored `RigidBody2D.sleeping`
+is false. Preserving that cached value during acquisition prevented real gravity
+integration. This correction belongs only to construction; acquiring an existing
+body still preserves its authoritative sleeping state, including reconstruction.
+
+Fault quarantine retires accepted commands, pending edges and the faulted actor's
+effects before the completed-physics guard. Retirement does not consume or invent
+a simulation step. The guard still refuses duplicate semantic completion, repeated
+quarantine is idempotent, and unaffected actors retain their own authority.
+
+Three qualification corrections retain separate historical failure records:
+
+- The exact Water display-basis specimen now supplies both the nonzero local COM
+  and COM-relative proxy geometry required by the current native packet contract.
+  Exact basis/origin preservation and mismatched-origin/COM refusal remain checked;
+  missing or inconsistent local COM adds explicit negative controls.
+- The native rendezvous fixture records the original stalled publication's clocks
+  before its later repeated-response control replaces worker status. Admission
+  counts and bounded waits are assessed against that original real interval.
+- The desktop-interest fixture's distant Scooper has been a powered hoverboard
+  since the fixture's introducing commit `ac2a1269`. Its neutral bounded actuator
+  deliberately opposes gravity. The already-present distant passive barrel is the
+  free-fall control; Scooper additionally requires finite state, actual completed
+  physical steps and its running hover actuator. Pause still cancels that actuator.
+
+Local focused executions use pinned Godot 4.7 and the recorded preceding cumulative
+native/selected backend bytes. They diagnose application boundaries; fresh
+source-matched hosted runtime/application campaigns and independent extracted
+Windows execution remain mandatory before delivery claims.
+
 ## Ownership and admission
 
 `workbench_mechanical_controller.gd` obtains the existing worker's exclusive
@@ -306,3 +347,36 @@ results are retained in
 `tools/cumulative_mechanical/evidence/palette-dispatch-cold-qualification.tar.gz`
 with a companion per-member SHA-256 manifest. Duplicate image payloads use internal
 tar hardlinks while preserving every original logical path and digest.
+
+## Admission-closure presentation and overlap checkpoint
+
+The successor retains the original failed Windows observations. The repaired
+matched diagnostic at run `47303881673` finally executed both primary routes,
+but the earlier switch transformation did not improve the hosted Windows first
+draw: 53.601 seconds for the original shader and 55.034 seconds for the switched
+shader. Those are successful diagnostic executions with a negative performance
+finding, not closure of the later extracted graphical application failure.
+
+The next bounded shader correction selects the exact original argument tuple for
+nine exclusive building materials before making one pure `cell_field` call. It
+retains the kernel, all finish arithmetic, all material identities, the complete
+catalogue and the existing full/bounded selector. The compiler can now reuse one
+3-by-3 site-search body instead of inlining nine copies. No shader quality setting,
+renderer default or application deadline changes. The retained transformation and
+equality receipts are `admission-palette-cell-field-transformation.json` and
+`admission-palette-cell-field-equivalence.json` in the cumulative evidence folder.
+
+Actual pinned Godot 4.7 OpenGL execution on Linux compared all 198 IDs at condition
+bytes 0, 128 and 255 in both variants and reran the unchanged 1,274-check crossfade
+fixture. All 38 raw frames (10,846,208 bytes) were byte-identical; all six processes
+completed naturally. The unchanged compile guard passed 31 checks. This supports
+local visual equivalence, while Windows ANGLE compilation, complete source-bound
+application qualification and physical owner GPU performance remain separate
+requirements. The single matched Linux timing pair is diagnostic, including its
+slower total crossfade process observation; it is not a general performance claim.
+
+The native overlap correction also avoids reading three unused state/temperature
+fields for Empty or retained hard-surface cells before displacement planning. It
+uses the same authoritative stored-material lookup as the full payload accessor
+and reads the complete payload for every movable carrier. Both changes preserve
+material custody and the hard-terrain exclusion needed for botanical retirement.

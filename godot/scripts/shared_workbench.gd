@@ -436,6 +436,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	_status.theme_changed.connect(_update_status_minimum_height)
+	_update_status_minimum_height()
 	workspace_layout = preload("res://scripts/workbench_workspace_layout.gd").new()
 	add_child(workspace_layout)
 	workspace_layout.mount(self)
@@ -1498,6 +1500,16 @@ func _water_identity(context: Dictionary) -> String:
 	return "pending"
 
 
+func _update_status_minimum_height() -> void:
+	# Status text refreshes independently of native publication and can wrap
+	# from one line to two after a selection, edit or owner receipt. Reserve
+	# both lines so that this ordinary update cannot move the canvas/camera
+	# between two otherwise identical submitted frames. Recompute from the
+	# effective theme so accessibility text scaling keeps its actual metrics.
+	var font: Font = _status.get_theme_font("font")
+	var line_height: float = font.get_height(_status.get_theme_font_size("font_size"))
+	_status.custom_minimum_size.y = ceilf(line_height * 2.0 + _status.get_theme_constant("line_spacing"))
+
 func _details_visibility_changed() -> void:
 	_details_scroll.visible = _details.visible
 	if is_instance_valid(host):
@@ -2100,7 +2112,7 @@ func _camera_world_input(event: InputEvent, exposed_window_route: bool = false) 
 	if wheel:
 		if event.pressed and host.view_content_rect().has_point(event.position):
 			zoom_by(-1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1,event.position,event.shift_pressed)
-			if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
+			if paint_editor != null: paint_editor.cursor = host.world_cell_from_pointer_position(event.position)
 		return true
 	if (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE) == 0:
 		_pan = false
@@ -2114,7 +2126,7 @@ func _camera_world_input(event: InputEvent, exposed_window_route: bool = false) 
 	if area.has_area():
 		var sensitivity: float = camera_navigation.pan_sensitivity if camera_navigation != null else 1.0
 		_set_view(Vector2(host.camera_origin)-event.relative*Vector2(host.current_view_size)/area.size*sensitivity,host.current_view_size)
-	if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
+	if paint_editor != null: paint_editor.cursor = host.world_cell_from_pointer_position(event.position)
 	return true
 
 func _input(event: InputEvent) -> void:
@@ -2239,7 +2251,7 @@ func _world_input(event: InputEvent) -> void:
 		_drag_button = event.button_index if event.pressed else 0
 		_last_cell = Vector2i(-1,-1)
 	elif not event is InputEventMouseMotion: return
-	var pos: Vector2i = host.world_cell_from_local_point(event.position, true)
+	var pos: Vector2i = host.world_cell_from_pointer_position(event.position, true)
 	if pos.x < 0: return
 	if _drag_button == 0 or pos == _last_cell: return
 	_last_cell = pos
@@ -2300,7 +2312,7 @@ func _process(_delta: float) -> void:
 		_reload_rollback.clear()
 	if Time.get_ticks_msec()-_last_status_ms < 150: return
 	_last_status_ms = Time.get_ticks_msec()
-	var cursor: Vector2i = host.world_cell_from_local_point(host.world_view.get_local_mouse_position(), true)
+	var cursor: Vector2i = host.world_cell_from_pointer_position(host.world_view.get_local_mouse_position(), true)
 	var context: Dictionary = host.tower_context
 	var source: Dictionary = context.get("workbench_source",{})
 	if _stream_was_active and not source.get("stream_enabled",false):

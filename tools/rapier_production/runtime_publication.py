@@ -42,6 +42,8 @@ PROVENANCE = {
 PUBLICATION_FILES = sorted(path for group in (RUNTIMES, PROVENANCE)
                            for variants in group.values() for path in variants.values())
 APPLICATION = 'tools/rapier_production/qualify_application.py'
+DEFAULT_SELECTION = 'tools/rapier_production/runtime-selection.json'
+SELECTION_PATHS = frozenset((DEFAULT_SELECTION, 'tools/cumulative_mechanical/runtime-selection.json'))
 GODOT = '4.7.stable.official.5b4e0cb0f'
 require = admission.require
 
@@ -275,6 +277,36 @@ def verify_application_record(root, qualified, platform):
     return source
 
 
+def source_selection(root, source, path, expected_sha256):
+    """Authenticate an explicitly selected, committed programme selection."""
+    require(isinstance(path, str) and path in SELECTION_PATHS,
+            'Runtime selection is outside the reviewed programme paths')
+    sha_value(expected_sha256, 'source runtime selection')
+    raw = admission.blob(root, source, path)
+    require(admission.sha(raw) == expected_sha256, 'Runtime selection changed before actual qualification')
+    selected = payload(raw)
+    require(isinstance(selected, dict)
+        and selected.get('schema') == 'cybersand.rapier-production.runtime-selection.v1'
+        and selected.get('disposition') == 'Draft/HOLD'
+        and selected.get('owner_physical_acceptance') is False, 'Runtime selection disposition differs')
+    return selected
+
+
+def verify_selection_binding(root, source, binding, platform, kind, custody):
+    require(isinstance(binding, dict) and set(binding) == {'path', 'sha256'},
+            'Exact runtime selection source binding required')
+    selected = source_selection(root, source, binding['path'], binding['sha256'])['platforms'][platform]
+    require(set(selected) == {'backend', 'native'}, 'Both selected runtime kinds are required')
+    row, metadata = selected[kind], custody['original_artifact']
+    require(row.get('source') == metadata['workflow_run']['head_sha']
+        and row.get('run_id') == metadata['workflow_run']['id']
+        and row.get('artifact_id') == metadata['id'] and row.get('artifact_name') == metadata['name']
+        and row.get('zip_sha256') == metadata['digest'][7:], 'Published runtime differs from source-selected artifact')
+    if 'manifest_member' in row:
+        require(row['manifest_member'] == custody['original_manifest_member'],
+                'Published manifest differs from source-selected member')
+
+
 def publication_frontier(root, qualified_source, head=None):
     head = head or admission.git(root, 'rev-parse', 'HEAD')
     changed = set(admission.git(root, 'diff', '--name-only', qualified_source, head).splitlines())
@@ -323,6 +355,8 @@ def _verify_provenance(root, manifest, platform, kind, installed=True):
             'Original build manifest archive binding differs')
     qualified = manifest.get('application_qualification', {})
     qualified_source = verify_application_record(root, qualified, platform)
+    if 'runtime_selection' in manifest:
+        verify_selection_binding(root, qualified_source, manifest['runtime_selection'], platform, kind, custody)
     runtime = qualified['runtimes'][kind]
     require(runtime['sha256'] == manifest['sha256'] and runtime['size'] == manifest['size']
         and runtime['build_source'] == source and runtime['build_tree'] == manifest['source_tree']
@@ -605,9 +639,11 @@ def application_from_archive(root, outer, metadata, member, platform):
     return q, evidence
 
 
-def prepare(root, archive_path, metadata, platform, output, member='application/application-qualification.json'):
+def prepare(root, archive_path, metadata, platform, output, member='application/application-qualification.json',
+            selection_path=DEFAULT_SELECTION):
     root, output = Path(root).resolve(), Path(output).resolve()
     require(platform in RUNTIMES['native'] and not output.exists(), 'Preparation requires a new review directory')
+    require(selection_path in SELECTION_PATHS, 'Runtime selection is outside the reviewed programme paths')
     require(not output.is_relative_to(root) or output.is_relative_to(root / 'build'),
             'Review output must be outside source or under build/')
     outer = OriginalArchive(archive_path)
@@ -621,10 +657,9 @@ def prepare(root, archive_path, metadata, platform, output, member='application/
     require(acquisition.get('schema') == 'cybersand.rapier-production.artifact-acquisition.v1'
         and acquisition.get('ok') is True and acquisition.get('platform') == platform
         and set(acquisition.get('archives', {})) == {'backend', 'native'}, 'Original runtime acquisition incomplete')
-    selection = 'tools/rapier_production/runtime-selection.json'
-    require(acquisition.get('selection_sha256') == admission.sha(admission.blob(root, source, selection)),
-            'Runtime selection changed before actual qualification')
-    selected = payload(admission.blob(root, source, selection))['platforms'][platform]
+    selection_binding = {'path': selection_path, 'sha256': acquisition.get('selection_sha256')}
+    selected = source_selection(root, source, selection_path, selection_binding['sha256'])['platforms'][platform]
+    require(set(selected) == {'backend', 'native'}, 'Both selected runtime kinds are required')
     manifests = {}
     for kind in ('backend', 'native'):
         row = acquisition['archives'][kind]
@@ -642,6 +677,7 @@ def prepare(root, archive_path, metadata, platform, output, member='application/
             'build_record_canonical_sha256': json_hash(record), 'build_custody': custody,
             'godot_version': evidence['engine']['version'], 'godot_sha256': evidence['engine']['sha256'],
             'application_qualification': evidence, 'preparation_frontier': frontier,
+            'runtime_selection': selection_binding,
             'qualification_scope': 'Recorded application source only; subsequent application changes require fresh qualification.'}
         if kind == 'native':
             # Compatibility with existing hosted-development consumers. This
@@ -662,6 +698,7 @@ def prepare(root, archive_path, metadata, platform, output, member='application/
     receipt = {'schema': 'cybersand.rapier-production.publication-preparation.v1', 'ok': True,
         'platform': platform, 'disposition': 'Draft/HOLD', 'owner_physical_acceptance': False,
         'original_artifact': metadata, 'frontier': frontier, 'manifests_sha256': files,
+        'runtime_selection': selection_binding,
         'runtime_paths_modified': False, 'publication_performed': False}
     (output / 'preparation-receipt.json').write_text(json.dumps(receipt, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     return receipt
@@ -674,11 +711,13 @@ def main():
     parser.add_argument('--application-archive', type=Path, required=True)
     parser.add_argument('--artifact-metadata', type=Path, required=True, help='Unmodified GitHub artifact metadata object')
     parser.add_argument('--qualification-member', default='application/application-qualification.json')
+    parser.add_argument('--runtime-selection', choices=sorted(SELECTION_PATHS), default=DEFAULT_SELECTION,
+                        help='Exact committed programme selection used by the original acquisition')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     try:
         receipt = prepare(args.root, args.application_archive, admission.strict_json(args.artifact_metadata),
-                          args.platform, args.output, args.qualification_member)
+                          args.platform, args.output, args.qualification_member, args.runtime_selection)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
         parser.exit(2, 'Runtime publication preparation refused: ' + str(error) + '\n')
     print(json.dumps(receipt, sort_keys=True))

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tools/rapier_synthesis"))
 import package_artifact_review as artifact
 import package_windows as packaging
 import qualify
+import startup_process_observer
 
 SOURCE = "2a76b5781edf9ee91b5769811c6bf72981fe2322"
 ARCHIVE_SHA = "115bb48085371a0a25dceebc3498c30aa9405faf96beed50926fc0bb0dee14fc"
@@ -24,6 +25,10 @@ ARCHIVE_SHA = "115bb48085371a0a25dceebc3498c30aa9405faf96beed50926fc0bb0dee14fc"
 
 def write(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def run_process(label, command, out, timeout, marker=None, cwd=None):
+    return startup_process_observer.execute(qualify, label, command, out, timeout, marker, cwd=cwd)
 
 
 def main() -> int:
@@ -77,8 +82,8 @@ def main() -> int:
                        str(extracted / "Open Cumulative Workbench.cmd"),"-Smoke"]
             if graphical:
                 command.append("-GraphicalSmoke")
-            result = qualify.execute(label, command, evidence, 600, "CUMULATIVE_MECHANICAL_WORKBENCH", cwd=cwd)
-            log = (evidence / (label + ".log")).read_text(errors="replace")
+            result = run_process(label, command, evidence, 600, "CUMULATIVE_MECHANICAL_WORKBENCH", cwd=cwd)
+            log = (evidence / (label + ".log")).read_text(encoding='utf-8', errors="replace")
             phases = [line for line in log.splitlines() if line.startswith(("WORKBENCH_LAUNCH_PROGRESS ","WORKBENCH_LAUNCH_READY ","CUMULATIVE_MECHANICAL_WORKBENCH "))]
             record["rows"].append({"graphical":graphical,"process":result,"phase_observations":phases,
                                    "ready_receipt":json.loads(ready.read_text()) if ready.is_file() else None})

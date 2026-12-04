@@ -326,6 +326,10 @@ private:
     std::uint64_t admission_calls_{};
     bool admission_resource_valid_{};
     std::vector<std::uint16_t> proposed_mask_;
+    // Complete accepted physical projection, including retained native hard
+    // terrain omitted from the source-freeze proxy. Scratch proposed_mask_ can
+    // contain a refused pose, so authoring may only consult this committed list.
+    std::vector<std::uint32_t> accepted_edit_occupancy_;
     // Attached-only sparse traversal, bounded by the same raster capacity as
     // shard_occupancy_. The standalone Lab retains its historical allocation.
     std::vector<std::uint32_t> proposed_indices_;
@@ -399,6 +403,7 @@ private:
     [[nodiscard]] Result finish(Result result) noexcept;
     [[nodiscard]] bool resident(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool immutable_occupied(std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] bool protected_world_edit(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool owned_material_at(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] BodyView* body(Handle handle) noexcept;
     [[nodiscard]] const BodyView* body(Handle handle) const noexcept;

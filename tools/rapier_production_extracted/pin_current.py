@@ -40,6 +40,19 @@ OFFICIAL_ENGINE = {
 }
 
 
+def delivery_names(profile, source, source_named=False):
+    """Select the exact delivered census without a latest-artifact lookup."""
+    replay.require(profile in PROFILES, "Unknown evaluator delivery profile")
+    inner, receipt, prefix = PROFILES[profile]
+    if source_named:
+        replay.require(profile == "cumulative-mechanical"
+                       and re.fullmatch("[0-9a-f]{40}", source),
+                       "Source-named admission archive requires the exact cumulative source")
+        stem = "CyberSand-Cumulative-Production-Admission-001-Windows-" + source
+        inner, receipt = stem + ".zip", stem + ".json"
+    return inner, receipt, prefix
+
+
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args]).decode().strip()
 
@@ -79,6 +92,7 @@ def pin_from_archive(outer, metadata, source, tree, plan, inner_sha256,
     replay.require(replay.digest(inner_raw) == inner_sha256, "Producer and downloaded evaluator digest differ")
     delivery = replay.strict_json(delivery_raw)
     replay.require(delivery.get("source") == source and delivery.get("tree") == tree
+                   and delivery.get("zip") == inner_name
                    and delivery.get("sha256") == inner_sha256 and delivery.get("bytes") == len(inner_raw)
                    and delivery.get("ok") is True and delivery.get("owner_physical_acceptance") is False
                    and delivery.get("disposition") == "Draft/HOLD", "Delivery source or qualification differs")
@@ -127,6 +141,8 @@ def main():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile", choices=sorted(PROFILES), default="production-physics")
+    parser.add_argument("--source-named", action="store_true",
+                        help="Require the cumulative admission archive named for the complete expected source")
     args = parser.parse_args()
     replay.require(git("rev-parse", "HEAD") == args.expected_source, "Replay preparation checkout differs")
     tree = git("rev-parse", "HEAD^{tree}")
@@ -145,7 +161,7 @@ def main():
     with get(endpoint) as response:
         metadata = replay.strict_json(response.read())
     replay.write(out / "original-artifact-metadata.json", metadata)
-    inner_name, receipt_name, artifact_prefix = PROFILES[args.profile]
+    inner_name, receipt_name, artifact_prefix = delivery_names(args.profile, args.expected_source, args.source_named)
     check_metadata(metadata, args.expected_source, args.run_id, args.run_attempt, args.artifact_id,
                    args.outer_sha256, artifact_prefix)
     with get(replay.API + f"/actions/runs/{args.run_id}/attempts/{args.run_attempt}") as response:

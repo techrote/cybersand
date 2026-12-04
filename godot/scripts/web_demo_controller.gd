@@ -911,7 +911,7 @@ func _report_tick_failure() -> void:
 	ui.message("Simulation stopped. " + recovery + str(native_world.get_last_tick_error()))
 
 func _world_pointer() -> Vector2i:
-	return world_cell_from_local_point(world_view.get_local_mouse_position())
+	return world_cell_from_pointer_position(world_view.get_local_mouse_position())
 
 func queue_brush_mutation(
 		world_x: int,

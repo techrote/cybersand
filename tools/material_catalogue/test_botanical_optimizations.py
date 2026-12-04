@@ -38,9 +38,10 @@ class OptimizationCustody(unittest.TestCase):
         self.storage = "native/include/cybersand/precision_storage.hpp"
         self.catalogue = "materials/catalogue/catalogue.json"
         self.wave = "native/src/world_wave.inc"
+        self.shader = "godot/shaders/material_palette.gdshader"
         self.before = {self.path: b"original scheduling\n", self.header: b"original World metadata\n",
                        self.storage: b"eight-byte cell\n", self.catalogue: b"unchanged descriptor rows\n",
-                       self.wave: b"original Wave laws\n"}
+                       self.wave: b"original Wave laws\n", self.shader: b"original material presentation\n"}
         for name, data in self.before.items():
             self.write(name, data)
         self.base = self.commit("frozen botanical control")
@@ -175,6 +176,31 @@ class OptimizationCustody(unittest.TestCase):
             self.assertNotIn(name, optimization.MISSION_PATHS[optimization.MECHANICAL_CONVERGENCE_MISSION])
         prior_mission = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
         self.refuse([*entries, prior_mission])
+
+    def test_admission_shader_route_is_exact_and_preserves_previous_mission_scopes(self):
+        shader = self.successor_entry(self.shader, mission=optimization.ADMISSION_CLOSURE_MISSION)
+        entries = [self.entry, shader]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], optimization.ADMISSION_CLOSURE_MISSION)
+        self.assertFalse(result["runtime_execution"])
+        for mission, paths in optimization.MISSION_PATHS.items():
+            if mission != optimization.ADMISSION_CLOSURE_MISSION:
+                self.assertNotIn(self.shader, paths)
+                self.refuse([self.entry, {**shader, "mission": mission}])
+        self.assertEqual(optimization.MISSION_PATHS[optimization.ADMISSION_CLOSURE_MISSION],
+                         frozenset((self.shader,)))
+        self.refuse([self.entry, {**shader, "from_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**shader, "to_lf_sha256": "0" * 64}])
+        self.write(self.shader, b"unreviewed visual law change\n")
+        self.refuse(entries)
+
+    def test_admission_cannot_change_native_laws_or_resume_an_older_mission(self):
+        self.refuse([{**self.entry, "mission": optimization.ADMISSION_CLOSURE_MISSION}])
+        for name in (self.path, self.header, self.wave, self.storage, self.catalogue):
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.ADMISSION_CLOSURE_MISSION])
+        shader = self.successor_entry(self.shader, mission=optimization.ADMISSION_CLOSURE_MISSION)
+        old = self.successor_entry(mission=optimization.MECHANICAL_CONVERGENCE_MISSION)
+        self.refuse([self.entry, shader, old])
 
     def test_cumulative_wave_registration_cannot_erase_a_bad_historical_wave_transition(self):
         bad_legacy = self.successor_entry(self.wave, mission=optimization.MISSION)

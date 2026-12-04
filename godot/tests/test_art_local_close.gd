@@ -120,8 +120,11 @@ func run() -> void:
 	# The process owns one new audit; an ordinary reused profile may already
 	# contain older sessions. Preserve them byte-for-byte instead of treating
 	# them as extra logs created by this request owner.
-	for name: String in DirAccess.get_files_at("user://art-traffic"):
-		prior_audits[name] = FileAccess.get_sha256("user://art-traffic/" + name)
+	# A new profile has no audit directory until its first real request.
+	# Absence is the valid empty baseline, not an engine filesystem error.
+	if DirAccess.dir_exists_absolute("user://art-traffic"):
+		for name: String in DirAccess.get_files_at("user://art-traffic"):
+			prior_audits[name] = FileAccess.get_sha256("user://art-traffic/" + name)
 	root.size = Vector2i(1280,900)
 	set_meta("cybersand_feature","shared_workbench")
 	check(not OS.get_environment("WB_ART_CLOSE_ENDPOINT").is_empty(),"test uses a local fixture endpoint")

@@ -4,6 +4,7 @@ Use the existing maintenance qualification's independent restart verifiers; do
 not substitute a seed-only pass, fixture-only reload or same-process simulation.
 """
 import json
+import ntpath
 from pathlib import Path, PureWindowsPath
 import shutil
 import sys
@@ -24,6 +25,72 @@ CASES = {
     CANVAS_REOPEN: ("canvas", "canvas-reopen", maintenance.CANVAS_SAVE, "saved-start.json"),
 }
 DONOR_CASES = {row[0]: row for row in maintenance.CASES}
+ENGINE_PROCESS_SCHEMA = "cybersand.workbench.engine-process.v1"
+
+
+def engine_executable(launcher):
+    return launcher[:-len("_console.exe")] + ".exe"
+
+
+class WindowsEngineObserver:
+    """Keep the console job owner, independently identify its pinned engine child."""
+    def __init__(self, launcher, reader=None):
+        if reader is None:
+            from windows_process_reader import WindowsReader
+            reader = WindowsReader()
+        self.reader = reader
+        self.launcher = launcher
+        self.engine = engine_executable(launcher)
+        self.result = {"schema": ENGINE_PROCESS_SCHEMA, "available": False, "errors": []}
+
+    def sample(self, launcher_pid):
+        if self.result["available"] or self.result["errors"]:
+            return
+        try:
+            inventory = self.reader.inventory()
+            parent = inventory.get(launcher_pid)
+            if parent is None:
+                return
+            children = [row for row in inventory.values() if row["parent_pid"] == launcher_pid
+                        and row["image_name"].casefold() == ntpath.basename(self.engine).casefold()]
+            if not children:
+                return
+            if len(children) != 1:
+                raise ValueError("Ambiguous engine children of original console process")
+            parent = self.reader.identity(parent)
+            child = self.reader.identity(children[0])
+            candidate = {"schema": ENGINE_PROCESS_SCHEMA, "available": True, "errors": [],
+                         "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+                         "launcher_pid": launcher_pid, "launcher_start_id": parent["start_id"],
+                         "launcher_executable": parent["executable"],
+                         **{key: child[key] for key in ("pid", "parent_pid", "start_id", "executable")}}
+            engine_pid({"pid": launcher_pid, "command": [self.launcher], "engine_process": candidate})
+            self.result = candidate
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+            self.result["errors"].append(type(error).__name__ + ": " + str(error))
+
+
+def engine_pid(record):
+    """The engine identity must come from the OS observer, never the fixture alone."""
+    pid = record["pid"]
+    command = record.get("command", [])
+    if not command or not command[0].casefold().endswith("_console.exe"):
+        return pid
+    witness = record.get("engine_process", {})
+    valid = (isinstance(witness, dict) and witness.get("schema") == ENGINE_PROCESS_SCHEMA
+             and witness.get("available") is True and not witness.get("errors")
+             and witness.get("observation") == "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW"
+             and witness.get("launcher_pid") == pid and witness.get("parent_pid") == pid
+             and type(witness.get("pid")) is int and witness["pid"] > 0 and witness["pid"] != pid
+             and type(witness.get("launcher_start_id")) is int and witness["launcher_start_id"] > 0
+             and type(witness.get("start_id")) is int and witness["start_id"] >= witness["launcher_start_id"]
+             and isinstance(witness.get("launcher_executable"), str)
+             and ntpath.normcase(witness["launcher_executable"]) == ntpath.normcase(command[0])
+             and isinstance(witness.get("executable"), str)
+             and ntpath.normcase(witness["executable"]) == ntpath.normcase(engine_executable(command[0])))
+    if not valid:
+        raise ValueError("Missing or invalid independently observed Windows engine identity")
+    return witness["pid"]
 
 
 def registered(name):
@@ -47,7 +114,7 @@ def writer_witness(name, writer):
     saved = evidence["restart_input"]
     if saved["relative_path"] != CASES[name][2]:
         raise ValueError("Restart writer input path mismatch")
-    pid = writer["pid"]
+    pid = engine_pid(writer)
     digest = saved["sha256"]
     if type(pid) is not int or pid <= 0 or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
         raise ValueError("Invalid original writer identity")
@@ -91,7 +158,7 @@ def donor_row(name, record, root, original):
             raise ValueError("Restart persisted receipt differs from original process footer")
     if not record.get("requires_display") or record.get("returncode") != 0 or not record.get("natural_completion"):
         raise ValueError("Restart lacks successful original graphical process")
-    return {"passed": True, "summary": result, "process": {"pid": record["pid"], "argv": record["command"]}}
+    return {"passed": True, "summary": result, "process": {"pid": engine_pid(record), "argv": record["command"]}}
 
 
 def check_saved(name, evidence, root, source_shard):

@@ -280,15 +280,19 @@ func exact_body_basis_checks() -> void:
 	# A native rigid rotation need not bit-round-trip through atan2 and sin.
 	pose.x.y += 0.0000000149
 	var local := Vector2(2.5,-1.25)
+	var local_com := Vector2(0.5,0.25)
+	# The owner publishes geometry relative to COM, while display poses retain
+	# the exact body origin/basis. Exercise that complete current packet contract.
+	var proxy_from_com := local-local_com
 	var centre := pose*local
-	var com := pose*Vector2(0.5,0.25)
+	var com := pose*local_com
 	var states := PackedFloat64Array([1,centre.x,centre.y,pose.get_rotation(),4,2,0,0,0,1,17,1,com.x,com.y,0.5,1.0/60.0,4])
 	worker._world = world
 	world.packet = {"valid":true,"session":4,"epoch":2,"sample_tick":8,
-		"rows":[{"id":1,"instance_id":56,"generation":2,"com":com,"sample":17}]}
+		"rows":[{"id":1,"instance_id":56,"generation":2,"com":com,"local_com":local_com,"sample":17}]}
 	worker._workbench_consumed_sample = {"session":4,"epoch":2,"states":states,
-		"bodies":[{"first_proxy":1,"instance_id":56,"generation":2}],
-		"geometry":PackedFloat64Array([local.x,local.y,4,2]),"display_poses":[pose]}
+		"bodies":[{"first_proxy":1,"instance_id":56,"generation":2,"local_com":local_com}],
+		"geometry":PackedFloat64Array([proxy_from_com.x,proxy_from_com.y,4,2]),"display_poses":[pose]}
 	worker._capture_workbench_result()
 	check(worker._workbench_display.get("instances",{}).get(56,{}).get("pose") == pose,
 		"consumed proxy coordinates and force COM retain the exact sampled body basis and origin")
@@ -299,6 +303,14 @@ func exact_body_basis_checks() -> void:
 	world.packet.rows[0].com += Vector2.RIGHT
 	worker._capture_workbench_result()
 	check(worker._workbench_display.is_empty(),"a different returned native force COM cannot bind a sampled display transform")
+	world.packet.rows[0].com = com
+	world.packet.rows[0].local_com += Vector2.RIGHT
+	worker._capture_workbench_result()
+	check(worker._workbench_display.is_empty(),"a different local COM cannot reinterpret the consumed geometry")
+	world.packet.rows[0].local_com = local_com
+	worker._workbench_consumed_sample.bodies[0].erase("local_com")
+	worker._capture_workbench_result()
+	check(worker._workbench_display.is_empty(),"missing nonzero local COM has no sampled display authority")
 
 
 func coverage_cache_checks() -> void:

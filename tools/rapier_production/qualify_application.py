@@ -205,7 +205,7 @@ def main():
         row = qualify.execute(label, command, out, min(600, remaining), marker, cwd=ROOT)
         if marker and row['status'] == 'pass':
             try:
-                log_text = (out / (label+'.log')).read_text(errors='replace')
+                log_text = (out / (label+'.log')).read_text(encoding='utf-8', errors='replace')
                 row['terminal_report'] = qualify.terminal_report(log_text, marker)
                 if label == 'objectshard-material-populations':
                     row['independent_readback'] = verify_object_shard_performance.verify(log_text, row['returncode'])

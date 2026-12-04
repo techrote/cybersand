@@ -1,0 +1,194 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "checkpoint": "008",
+  "observed_utc": "2026-12-04T11:32:04.813365+00:00",
+  "scope": "Independent focused corrective checkpoints; full cumulative and physical Windows admission remain separate.",
+  "historical_failures_preserved": true,
+  "pixel_boundary": {
+    "original_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "corrective_source": "f62bca4ef1697b289faad1279fd4c82b0fe2e230",
+    "corrective_tree": "d7329dca6d210ddee9fda27818f5501c495ead43",
+    "files": [
+      {
+        "path": "godot/scripts/main.gd",
+        "sha256": "fffabb222400df563b0fe492a4b9fe27d98f2dc626689ee80370675a8b3ee9ad",
+        "worktree_exact": true
+      },
+      {
+        "path": "godot/scripts/shared_workbench.gd",
+        "sha256": "8361f86b28b13462be82aae46a8a45253c586f603f8bfc3d4c717f68825e0bbb",
+        "worktree_exact": true
+      },
+      {
+        "path": "godot/scripts/web_demo_controller.gd",
+        "sha256": "44cd6b92e3899f0db4a41a40b6ab7ce594c3661048025c6eb77f4836ed1dfcf1",
+        "worktree_exact": true
+      },
+      {
+        "path": "godot/scripts/workbench_actor_interaction.gd",
+        "sha256": "ce37f54b5a7b5958efd4656f37f05a9059803454d98c13f6961c90878676955b",
+        "worktree_exact": true
+      },
+      {
+        "path": "godot/scripts/workbench_mechanical_controller.gd",
+        "sha256": "4c245109c1b882332a99106386a69640d2cc25e641ca41c38110f9ef34487dfe",
+        "worktree_exact": true
+      },
+      {
+        "path": "godot/scripts/workbench_paint_editor_controller.gd",
+        "sha256": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+        "worktree_exact": true
+      },
+      {
+        "path": "godot/tests/test_native_pixel_camera.gd",
+        "sha256": "569d7487dca672932293e0ae09a40db4f9ef2283577006ab49c7e1f80a970db3",
+        "worktree_exact": true
+      },
+      {
+        "path": "godot/tests/test_native_pixel_scrolling_render.gd",
+        "sha256": "00c60dba6f601628f105acef00a01e7d023d2445e59890ade04e4535eb7fd614",
+        "worktree_exact": true
+      }
+    ],
+    "first_divergence": {
+      "root_window": [
+        960,
+        720
+      ],
+      "physical_point": [
+        498.999969482422,
+        406.112487792969
+      ],
+      "literal_cell": [
+        149,
+        87
+      ],
+      "old_generic_snap_cell": [
+        150,
+        87
+      ]
+    },
+    "correction": "Separate literal fractional local coordinates from explicit OS pointer reconstruction. All13 production pointer callsites preserve2ULP reconstruction; both APIs share submitted mapping/bounds. Original1728 assertions/sample5 unchanged plus2 numerical boundary controls; native OS fixture3 API calls updated without expectedpixel or control changes.",
+    "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "observations": [
+      {
+        "directory": "frozen-T-native-pixel-reproduction",
+        "checks": 1728,
+        "failed_checks": 2,
+        "seconds": 15.193600806,
+        "original_timeout_seconds": 3940,
+        "mode": "headless",
+        "returncode": 1,
+        "natural_completion": true,
+        "log": {
+          "path": "workbench-evidence/frozen-T-native-pixel-reproduction/process.log",
+          "bytes": 37742,
+          "sha256": "65aede43ff01b004276e006ec6425a1983a881e1d003f69ce3cb8c828fda495c"
+        }
+      },
+      {
+        "directory": "pixel-boundary-corrected-headless",
+        "checks": 1730,
+        "failed_checks": 0,
+        "seconds": 13.3861865,
+        "original_timeout_seconds": 3940,
+        "mode": "headless",
+        "returncode": 0,
+        "natural_completion": true,
+        "log": {
+          "path": "workbench-evidence/pixel-boundary-corrected-headless/process.log",
+          "bytes": 36818,
+          "sha256": "2cad3f1373ebe3ab2c6c1e9295c7d6b71a65b44ebad23b7a8da7fa6b13dd4dca"
+        }
+      },
+      {
+        "directory": "pixel-boundary-corrected-graphical",
+        "checks": 1730,
+        "failed_checks": 0,
+        "seconds": 23.898,
+        "original_timeout_seconds": 3940,
+        "mode": "X11/Mesa llvmpipe",
+        "returncode": 0,
+        "natural_completion": true,
+        "log": {
+          "path": "workbench-evidence/pixel-boundary-corrected-graphical/process.log",
+          "bytes": 37112,
+          "sha256": "8441f37b1ba5b7bcdfd50b5e78e411745b67719c82174317e6d2769d9505ef7a"
+        }
+      },
+      {
+        "directory": "pixel-boundary-native-scrolling",
+        "checks": 307,
+        "failed_checks": 0,
+        "seconds": 48.051,
+        "original_timeout_seconds": 1200,
+        "mode": "X11/Mesa llvmpipe",
+        "returncode": 0,
+        "natural_completion": true,
+        "log": {
+          "path": "workbench-evidence/pixel-boundary-native-scrolling/process.log",
+          "bytes": 55561,
+          "sha256": "04ac2ea679a7b82a18994dc3b44ecef1935a74a26a94bd2103126560ed08079e"
+        }
+      }
+    ],
+    "graphical_process_status_custody": "Actual run_local_graphical.py terminal sessions96207 and29848; raw log/Xorg files retained. Headless process.json retained. Tests used exactcommitted correction bytes before commitcreation.",
+    "mouse_controls": {
+      "actual_gui_localized_cases": 24,
+      "corrected_zero_difference_frames": 6,
+      "discriminating_historical_broken_frames": 3
+    },
+    "windows_successor_execution": "NOT-RUN"
+  },
+  "U_lifecycle": {
+    "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+    "tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638",
+    "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+    "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+    "native_manifest_sha256": "37b18f893f362ca56b7d7ae3dbcb587b99c2017d053e5331049ef503e6b99f3b",
+    "strict_native_input_count": 150,
+    "strict_build_input_count": 6,
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "original_fixture_unchanged": true,
+    "checks": 4580,
+    "failed_checks": 0,
+    "status": "passed",
+    "returncode": 0,
+    "natural_completion": true,
+    "seconds": 2.851,
+    "timeout_seconds": 1200.0,
+    "log": {
+      "path": "workbench-evidence/U-objectshard-lifecycle/test_object_shard_owned_lifecycle.log",
+      "bytes": 8973,
+      "sha256": "6af36365e6ccfa4d56168ba7495642aee165b43a827031ae984b781c0dda7395"
+    },
+    "runner_receipt": {
+      "path": "workbench-evidence/U-objectshard-lifecycle/focused-results.json",
+      "bytes": 2418,
+      "sha256": "7660cdf34b9c76a4dcc34054703718106bebc8a780110ff1c14913599fac1380"
+    },
+    "terrain_release": {
+      "after_vy": 76.8286361694336,
+      "after_y": 113.540634155273,
+      "before_y": 98.0017929077148,
+      "body_id": 1,
+      "case": "terrain_obstruction_release",
+      "native_tick": 189,
+      "protected_contact_edit": {
+        "detail": "accepted",
+        "generation": 0,
+        "id": 0,
+        "ok": false,
+        "outcome": "DestinationUnavailable",
+        "phase": "Empty",
+        "session": 0,
+        "transaction": 0
+      }
+    },
+    "scope": "Accepted projected edit footprint correction. OriginalT Linux/Windows4580/1 retained; fullUregistry andWindows gates separate."
+  }
+}

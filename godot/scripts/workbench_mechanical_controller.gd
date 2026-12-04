@@ -326,7 +326,7 @@ func select_first() -> void:
 func world_input(event: InputEvent) -> bool:
 	if not active() or _pick == null or not _pick.button_pressed: return false
 	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT or not event.pressed: return false
-	var cell: Vector2i = host.world_cell_from_local_point(event.position,true)
+	var cell: Vector2i = host.world_cell_from_pointer_position(event.position,true)
 	if cell.x < 0: return false
 	inspect(cell)
 	return true
@@ -421,7 +421,12 @@ func _refresh_controls() -> void:
 	# retired, fenced native World an ordinary running Workbench after refusal.
 	var entry: Button = bench.workspace_layout._buttons.get("Structures / Mechanics…")
 	if entry != null:
-		entry.text = ("Structures HELD / Mechanics…" if held or replacement_required else "Structures ON / Mechanics…") if owns_world() or replacement_required else "Structures / Mechanics…"
+		# Every acquired lease requires replacement after retirement. While its
+		# current owner is healthy, that future fence is not a held operation.
+		if owns_world():
+			entry.text = "Structures HELD / Mechanics…" if held else "Structures ON / Mechanics…"
+		else:
+			entry.text = "Structures HELD / Mechanics…" if replacement_required else "Structures / Mechanics…"
 	_status.text = "Structures %s\nNative intervals %d · mechanical segments %d · requested segments/interval %d" % [state,completed_intervals,completed_segments,segment_count]
 	var selected: Dictionary = material.body_summary(selected_id) if material != null and owns_world() and selected_id > 0 else {}
 	_inspector.text = "Select a material body to inspect it."

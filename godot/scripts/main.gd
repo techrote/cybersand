@@ -2326,6 +2326,11 @@ func _ready() -> void:
 	var body_sizes: PackedVector2Array = PackedVector2Array()
 	body_sizes.resize(rigid_bodies.size())
 	body_sizes.fill(TEST_RIGID_BODY_SIZE)
+	# The scene has just constructed these reference bodies. Publish their
+	# authored sleep choice before adapter acquisition; the backend's initial
+	# active-list cache is not yet a completed observation of that choice.
+	for body: RigidBody2D in rigid_bodies:
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, body.sleeping)
 	rapier_start_error = rapier_bridge.initialize(
 		get_viewport().world_2d.space,
 		rigid_bodies,
@@ -7337,7 +7342,7 @@ func _publish_workbench_keyboard() -> void:
 	var aim: Vector2 = Vector2(observed.get("aim",Vector2.RIGHT))
 	var pointer := world_view.get_local_mouse_position()
 	var frame := workbench_presentation_frame
-	if world_cell_from_local_point(pointer,true).x >= 0 and shared_workbench._submitted_pick_frame_valid(frame):
+	if world_cell_from_pointer_position(pointer,true).x >= 0 and shared_workbench._submitted_pick_frame_valid(frame):
 		var root_body: int = physical_actor_session.bridge.actor_body_index(slot)
 		var pose: Variant = frame.poses.get(root_body)
 		if pose is Transform2D:
@@ -7588,10 +7593,26 @@ func _world_view_pointer_screen_position(local: Vector2, screen: Transform2D) ->
 
 func world_cell_from_local_point(local: Vector2, use_submitted_mapping: bool = false) -> Vector2i:
 	if not local.is_finite(): return Vector2i(-1, -1)
+	var screen: Transform2D = _world_view_screen_transform()
+	# A supplied fractional local coordinate is literal geometry. It need not
+	# originate at an integer OS mouse pixel, so preserve its containing pixel.
+	return _world_cell_from_screen_point(screen * local, screen, use_submitted_mapping)
+
+
+func world_cell_from_pointer_position(local: Vector2, use_submitted_mapping: bool = false) -> Vector2i:
+	if not local.is_finite(): return Vector2i(-1, -1)
+	var screen: Transform2D = _world_view_screen_transform()
+	# Native mouse input has already crossed Godot's viewport/Control inverses.
+	# Retain its bounded integer-pixel round-trip repair only at that boundary.
+	return _world_cell_from_screen_point(_world_view_pointer_screen_position(local, screen),
+		screen, use_submitted_mapping)
+
+
+func _world_cell_from_screen_point(physical: Vector2, input_screen: Transform2D,
+		use_submitted_mapping: bool) -> Vector2i:
 	if workbench_presentation_submission_enabled() and not workbench_presentation_frame.has("camera_mapping"):
 		return Vector2i(-1,-1)
 	var content: Rect2 = view_content_rect()
-	var input_screen: Transform2D = _world_view_screen_transform()
 	var screen: Transform2D = input_screen
 	var mapping: Transform2D = presentation_camera_screen_transform()
 	if (use_submitted_mapping or workbench_presentation_submission_enabled()) \
@@ -7603,7 +7624,7 @@ func world_cell_from_local_point(local: Vector2, use_submitted_mapping: bool = f
 		mapping = workbench_presentation_frame.camera_mapping
 	# The content bound belongs to the submitted image; event-local coordinates
 	# belong to the current transform. Keep those two mappings distinct.
-	var sample_position := _world_view_pointer_screen_position(local, input_screen).floor() + Vector2(0.5, 0.5)
+	var sample_position := physical.floor() + Vector2(0.5, 0.5)
 	if not PixelCamera.content_contains_screen_sample(sample_position, content, screen): return Vector2i(-1, -1)
 	var cell := Vector2i(PixelCamera.screen_to_world(sample_position, mapping).floor())
 	return cell if Rect2i(Vector2i.ZERO, world_extent).has_point(cell) else Vector2i(-1, -1)
@@ -7712,7 +7733,7 @@ func update_brush_preview() -> void:
 	):
 		brush_preview.visible = false
 		return
-	var world_cell: Vector2i = world_cell_from_local_point(
+	var world_cell: Vector2i = world_cell_from_pointer_position(
 		world_view.get_local_mouse_position()
 	)
 	var points: PackedVector2Array = brush_outline_points(world_cell)
@@ -7783,7 +7804,7 @@ func handle_painting() -> void:
 	if actor_prototype_panel != null and actor_prototype_panel.visible: return
 	if microscenario_panel != null and microscenario_panel.modal_open(): return
 	if tower_profile_panel != null and tower_profile_panel.visible: return
-	var world_cell: Vector2i = world_cell_from_local_point(
+	var world_cell: Vector2i = world_cell_from_pointer_position(
 		world_view.get_local_mouse_position()
 	)
 	if world_cell.x < 0:

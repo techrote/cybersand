@@ -51,7 +51,7 @@ def main():
         if marker and row['status'] == 'pass':
             try:
                 row['terminal_report'] = qualify.terminal_report(
-                    (out / (label + '.log')).read_text(errors='replace'), marker)
+                    (out / (label + '.log')).read_text(encoding='utf-8', errors='replace'), marker)
             except ValueError as error:
                 row.update(status='fail', terminal_error=str(error))
             application.write(out / (label + '.process.json'), row)

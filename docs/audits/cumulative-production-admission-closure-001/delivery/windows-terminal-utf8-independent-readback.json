@@ -1,0 +1,53 @@
+{
+  "scope": "Independent read of retained original Windows artifact; original bytes and producer receipt remain unchanged.",
+  "artifact_sha256": "ef30927c57286c4284cac04a85fdd37ffe6bc0373539b9d4707752d3792d9056",
+  "mismatches": [
+    {
+      "member": "application/application-qualification.json",
+      "label": "cumulative-session-native",
+      "raw_log_sha256": "ad930ea1762471876b78cff3efbc95725a77435abf205b277f4c8e1ad5ab442b",
+      "log_hash_matches": true,
+      "legacy_cp1252_equals_stored": true,
+      "differences": [
+        {
+          "path": ".observations[3].status",
+          "utf8": "Capture cancelled \u00b7 Workbench paused, changed owner or started a replacement.",
+          "stored": "Capture cancelled \u00c2\u00b7 Workbench paused, changed owner or started a replacement."
+        }
+      ]
+    },
+    {
+      "member": "application/application-qualification.json",
+      "label": "cumulative-navigation-status",
+      "raw_log_sha256": "07e3ca539ba2a21f0d3f2f07222dcd2528000a52a902c56d1d5639c0d243abdb",
+      "log_hash_matches": true,
+      "legacy_cp1252_equals_stored": true,
+      "differences": [
+        {
+          "path": ".observations.water_status",
+          "utf8": "Two crests \u00b7 512\u00b2 \u00b7 Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances.",
+          "stored": "Two crests \u00c2\u00b7 512\u00c2\u00b2 \u00c2\u00b7 Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances."
+        }
+      ]
+    },
+    {
+      "member": "application/application-qualification.json",
+      "label": "cumulative-instance-selection",
+      "raw_log_sha256": "a187d5707179a1e40706822fd568118648c01725ed62dbd78dade6b7d0a8b0e1",
+      "log_hash_matches": true,
+      "legacy_cp1252_equals_stored": true,
+      "differences": [
+        {
+          "path": ".observations[0].message",
+          "utf8": "Refused \u00b7 Wait for owner acknowledgement.",
+          "stored": "Refused \u00c2\u00b7 Wait for owner acknowledgement."
+        },
+        {
+          "path": ".observations[2].message",
+          "utf8": "Refused \u00b7 Wait for owner acknowledgement.",
+          "stored": "Refused \u00c2\u00b7 Wait for owner acknowledgement."
+        }
+      ]
+    }
+  ]
+}

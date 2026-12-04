@@ -19,6 +19,60 @@ def metadata(source, digest='e' * 64, size=100, identity=7):
         'workflow_run': {'id': 8, 'head_sha': source}}
 
 
+class RuntimeSelectionControls(unittest.TestCase):
+    def setUp(self):
+        self.fixture = test_native_admission.NativeAdmission()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.root, self.git = self.fixture.root, self.fixture.git
+        source = self.git('rev-parse', 'HEAD')
+        self.metadata = metadata(source, identity=93)
+        row = {'source': source, 'run_id': 8, 'artifact_id': 93,
+               'artifact_name': self.metadata['name'], 'zip_sha256': 'e' * 64,
+               'manifest_member': 'native-candidate.json'}
+        self.selection = {'schema': 'cybersand.rapier-production.runtime-selection.v1',
+                          'disposition': 'Draft/HOLD', 'owner_physical_acceptance': False,
+                          'platforms': {'linux': {'native': row, 'backend': row}}}
+        self.path = 'tools/cumulative_mechanical/runtime-selection.json'
+        for path, content in ((self.path, self.selection), (publication.DEFAULT_SELECTION,
+                              {**self.selection, 'scope': 'different retained programme'})):
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(content) + '\n')
+        self.git('add', 'tools')
+        self.git('commit', '-qm', 'exact source selection control')
+        self.source = self.git('rev-parse', 'HEAD')
+        self.binding = {'path': self.path, 'sha256': publication.admission.digest(self.root / self.path)}
+        self.custody = {'original_artifact': self.metadata, 'original_manifest_member': 'native-candidate.json'}
+
+    def check(self):
+        publication.verify_selection_binding(self.root, self.source, self.binding, 'linux', 'native', self.custody)
+
+    def test_cumulative_selection_binds_original_artifact_and_preserves_legacy_default(self):
+        self.check()
+        self.assertEqual(publication.DEFAULT_SELECTION, 'tools/rapier_production/runtime-selection.json')
+        self.assertEqual(publication.source_selection(self.root, self.source, self.path,
+                         self.binding['sha256']), self.selection)
+
+    def test_path_substitution_wrong_digest_and_unreviewed_paths_refused(self):
+        for path in (publication.DEFAULT_SELECTION, '../runtime-selection.json', 'tools/other/selection.json'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                publication.source_selection(self.root, self.source, path, self.binding['sha256'])
+        with self.assertRaises(ValueError):
+            publication.source_selection(self.root, self.source, self.path, '0' * 64)
+
+    def test_source_selection_reads_committed_bytes_and_rejects_swapped_runtime_custody(self):
+        (self.root / self.path).write_text('{"local": "unqualified replacement"}')
+        self.check()  # Historical committed selection remains authoritative.
+        self.custody['original_manifest_member'] = 'research/native-candidate.json'
+        with self.assertRaisesRegex(ValueError, 'source-selected member'):
+            self.check()
+        self.custody['original_manifest_member'] = 'native-candidate.json'
+        self.custody['original_artifact']['id'] = 94
+        with self.assertRaisesRegex(ValueError, 'source-selected artifact'):
+            self.check()
+
+
 class PublicationControls(unittest.TestCase):
     def setUp(self):
         self.native = test_native_admission.NativeAdmission()

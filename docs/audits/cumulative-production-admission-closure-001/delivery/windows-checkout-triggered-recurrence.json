@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand.cumulative-admission.windows-checkout-recurrence.v1",
+  "source": "1119164b0d32359881d77755fe4e327288c19267",
+  "original_failures": [
+    {
+      "run_id": 47316695191,
+      "job_id": 144985462036,
+      "workflow": "world-art-preview.yml/windows-angle",
+      "classification": "CHECKOUT FAIL; application NOT-RUN",
+      "filename_too_long_count": 16
+    },
+    {
+      "run_id": 47316694974,
+      "job_id": 144985461164,
+      "workflow": "world-art-capture.yml/windows-angle",
+      "classification": "CHECKOUT FAIL; application NOT-RUN",
+      "filename_too_long_count": 16
+    },
+    {
+      "run_id": 47316694985,
+      "job_id": 144986525946,
+      "workflow": "art-session-logging.yml/windows",
+      "classification": "CHECKOUT FAIL; application NOT-RUN",
+      "filename_too_long_count": 16
+    }
+  ],
+  "repair": "Set global core.longpaths=true and core.autocrlf=false before each first applicable Windows checkout; retain all original evidence paths and subsequent steps.",
+  "fresh_windows_result": "NOT-RUN",
+  "other_historical_windows_workflows": "Not expanded by this repair; only the three independently observed triggered source routes."
+}

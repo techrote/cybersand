@@ -1,0 +1,189 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "checkpoint": 6,
+  "scope": "Additional original creative and WorldArt campaign readback plus fresh native Art session specimen; no full creative admission claim",
+  "observed_utc": "2026-12-04",
+  "source_campaigns": [
+    {
+      "run_id": 47316695191,
+      "total_jobs": 2,
+      "jobs": [
+        {
+          "id": 144985462036,
+          "name": "windows-angle",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+          ]
+        },
+        {
+          "id": 144985462522,
+          "name": "linux-opengl-llvmpipe",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47316694974,
+      "total_jobs": 2,
+      "jobs": [
+        {
+          "id": 144985460873,
+          "name": "linux-opengl-llvmpipe",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 144985461164,
+          "name": "windows-angle",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47316694985,
+      "total_jobs": 4,
+      "jobs": [
+        {
+          "id": 144985462355,
+          "name": "Identify separately registered mergedown campaign",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 144986134236,
+          "name": "Verify application qualification source",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 144986525946,
+          "name": "Windows 4.7 collaborative Art and installed evaluator",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Checkout exact source"
+          ]
+        },
+        {
+          "id": 144986526090,
+          "name": "Linux 4.7 native and displayed collaborative Art",
+          "source": "1119164b0d32359881d77755fe4e327288c19267",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Execute session isolation and native regressions"
+          ]
+        }
+      ]
+    }
+  ],
+  "original_failed_artifacts": [
+    {
+      "source": "b92f41d514490c63129e0b3313385f7a05f6c4c6",
+      "run_id": 47313408549,
+      "attempt": 1,
+      "job_id": 144975088319,
+      "artifact_id": 15831235827,
+      "archive_path": "workbench-evidence/creative-b92-original/original-artifact.zip",
+      "archive_bytes": 369374,
+      "archive_sha256": "85bb4e5cdd8b81326fac63c3386439d339d9d8a08923b03296dc20120acfef06",
+      "case": "test_art_session_log",
+      "raw_case_log_bytes": 47162265,
+      "raw_case_log_sha256": "73cc10bf38d8fb08351c5a2ce174dff18227d4ef10810928aba26fd32f28bec0",
+      "first_errors": [
+        "SCRIPT ERROR: Parse Error: Static function \"precise_delay_usec()\" not found in base \"GDScriptNativeClass\".",
+        "SCRIPT ERROR: Parse Error: Static function \"precise_delay_usec()\" not found in base \"GDScriptNativeClass\".",
+        "SCRIPT ERROR: Parse Error: Static function \"precise_delay_usec()\" not found in base \"GDScriptNativeClass\".",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts."
+      ],
+      "terminal_summary_present": false,
+      "actual_native_digest_recorded": false,
+      "expected_committed_native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "classification": "Stale committed native runtime lacks application-required precise_delay_usec; subsequent Nil errors are consequences",
+      "process_exit_code": "Not present in retrieved artifact; failed hosted step retained, no natural-completion claim"
+    },
+    {
+      "source": "1119164b0d32359881d77755fe4e327288c19267",
+      "run_id": 47316694985,
+      "attempt": 1,
+      "job_id": 144986526090,
+      "artifact_id": 15832486122,
+      "archive_path": "workbench-evidence/creative-111-original/original-artifact.zip",
+      "archive_bytes": 370245,
+      "archive_sha256": "b76e38de2b108a4fae1873137964ddfc3ec9363cf8f13a0ba3a106763ebcc336",
+      "case": "test_art_session_log",
+      "raw_case_log_bytes": 47303473,
+      "raw_case_log_sha256": "2524b4c5a835e215b78d4d651b4cef0b5b6ec98bf2791c3cce3cb450002912b1",
+      "first_errors": [
+        "SCRIPT ERROR: Parse Error: Static function \"precise_delay_usec()\" not found in base \"GDScriptNativeClass\".",
+        "SCRIPT ERROR: Parse Error: Static function \"precise_delay_usec()\" not found in base \"GDScriptNativeClass\".",
+        "SCRIPT ERROR: Parse Error: Static function \"precise_delay_usec()\" not found in base \"GDScriptNativeClass\".",
+        "SCRIPT ERROR: Compile Error: Failed to compile depended scripts."
+      ],
+      "terminal_summary_present": false,
+      "actual_native_digest_recorded": false,
+      "expected_committed_native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "classification": "Stale committed native runtime lacks application-required precise_delay_usec; subsequent Nil errors are consequences",
+      "process_exit_code": "Not present in retrieved artifact; failed hosted step retained, no natural-completion claim"
+    }
+  ],
+  "fresh_unchanged_fixture": {
+    "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+    "tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+    "fixture": "godot/tests/test_art_session_log.gd",
+    "fixture_sha256": "efd5bd332b725539b46745e50e0e6501d4f4d8784154574f48f6e271207946c0",
+    "fixture_identical_to_failed_b92": true,
+    "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "mode": "headless Linux",
+    "checks": 35,
+    "failures": 0,
+    "natural_completion": true,
+    "returncode": 0,
+    "elapsed_seconds": 23.385,
+    "focused_runner_watchdog_seconds": 1200,
+    "original_ancillary_workflow_watchdog_seconds": 240,
+    "finished_within_both_budgets": true,
+    "log_path": "workbench-evidence/fresh-art-session-runtime/test_art_session_log.log",
+    "log_sha256": "a493c4661219c8c89639697fb0c7dbeef27b8852ea565c82d419e03f65e0e24a",
+    "runner_receipt_sha256": "e8564e5eaa38b8f875c6dc02fe90dff5d3d2d3c910fab213f76d4a11e7f9e433"
+  },
+  "remedy": "Supply gated, qualified, exact-source native runtime publication using existing provenance. Do not remove application API call or substitute predecessor bytes.",
+  "remaining": [
+    "Fresh source-matched full creative campaign and Windows execution remain required.",
+    "Later original Art cases were not reached after first fixture parser failure; no claim that they pass.",
+    "Windows checkout corrections are separate and do not alone close native/application execution."
+  ],
+  "sixteen_family_final_campaign_map": {
+    "path": "workbench-evidence/original-application-fresh-campaign-map.json",
+    "sha256": "f758bdd5f279f40b425bea84fa728061f42f5a8b1ab0499e7e2cd817f09f5737",
+    "scope": "Predicted1119164b assignments; refresh from final hosted execution plan and source before readback"
+  }
+}

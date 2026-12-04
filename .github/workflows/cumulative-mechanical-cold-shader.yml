@@ -1,7 +1,7 @@
 name: Cumulative matched Windows cold shader diagnosis
 on:
   push:
-    branches: [integration/cumulative-mechanical-reconciliation-001]
+    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
     paths:
       - '.github/workflows/cumulative-mechanical-cold-shader.yml'
       - 'tools/cumulative_mechanical/diagnose_shader_startup.py'
@@ -16,7 +16,10 @@ env:
 jobs:
   cold-primary-route:
     runs-on: windows-2022
-    timeout-minutes: 45
+    # Six independent unchanged 600-second children: four launches and two
+    # complete-finish frame probes (60 minutes), plus 15 for setup/readback/artifacts.
+    # The application 60-second graphical predicate remains unchanged.
+    timeout-minutes: 75
     steps:
       - name: Admit existing repository path lengths
         run: git config --global core.longpaths true

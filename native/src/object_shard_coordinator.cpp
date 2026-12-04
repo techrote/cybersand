@@ -146,6 +146,8 @@ Coordinator::Coordinator(Config config, World* owner_world)
     discovery_ = std::make_unique<ComponentDiscovery>(config_.world_bounds, config_.limits, attached_);
     component_.reserve(config_.limits.max_area);
     proposed_mask_.resize(area); materials_.resize(area);
+    accepted_edit_occupancy_.reserve(attached_
+        ? std::min<std::size_t>(area, config_.limits.max_total_area * 4U) : area);
     reserved_destinations_.resize(area);ingress_exclusion_.resize(area);
     // Each occupied source index is visited once per mask transaction. A
     // finite World can therefore request at most one relocation per cell.
@@ -301,6 +303,14 @@ bool Coordinator::immutable_occupied(std::int64_t x, std::int64_t y) const noexc
         });
     return found!=immutable_occupancy_.end() && found->x==x && found->y==y;
 }
+bool Coordinator::protected_world_edit(std::int64_t x, std::int64_t y) const noexcept {
+    if (world_->transient_obstacle_at(x,y)) return true;
+    if (!resident(x,y)) return false;
+    const auto bounds=config_.world_bounds;
+    const auto index=static_cast<std::uint32_t>(
+        static_cast<std::size_t>(y-bounds.y)*bounds.width+static_cast<std::size_t>(x-bounds.x));
+    return std::binary_search(accepted_edit_occupancy_.begin(),accepted_edit_occupancy_.end(),index);
+}
 Payload Coordinator::inspect_world(std::int64_t x, std::int64_t y) const noexcept {
     if (!world_) return {};
     return {world_->stored_material(x,y), world_->stored_state_a(x,y), world_->stored_state_b(x,y), world_->stored_temperature(x,y)};
@@ -425,7 +435,7 @@ Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
     if (!coherent_payload(value) || (value.material==Material::Water &&
         (value.state_a==0 || value.state_a>world_->config().water_experiment_policy.maximum() ||
          value.state_b>world_->config().water_experiment_policy.coherence_ticks()))) return finish({Outcome::Unsupported});
-    if (world_->transient_obstacle_at(x,y)) return finish({Outcome::DestinationUnavailable});
+    if (protected_world_edit(x,y)) return finish({Outcome::DestinationUnavailable});
     if (inspect_world(x,y) == value) return finish({Outcome::Accepted,{},0,Phase::Empty,"unchanged World cell"});
     // All cell/temperature storage is reserved at construction.
     const auto before=world_->stored_material(x,y);
@@ -708,7 +718,7 @@ BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint6
     for (std::size_t at=0;at<targets.size();++at) {
         const auto& r=targets[at];ordered[at]=static_cast<std::uint32_t>(at);
         if (!resident(r.x,r.y)) return done(Outcome::NotResident,"World batch crosses residency boundary");
-        if (world_->transient_obstacle_at(r.x,r.y) || owned_material_at(r.x,r.y))
+        if (protected_world_edit(r.x,r.y) || owned_material_at(r.x,r.y))
             return done(Outcome::DestinationUnavailable,"World batch intersects protected physical or visible material ownership");
         if (world_witness(r.x,r.y)!=r.witness || inspect_world(r.x,r.y)!=r.expected)
             return done(Outcome::Stale,"World cell witness changed");
@@ -1735,8 +1745,12 @@ Outcome Coordinator::reconcile_overlap() {
         const auto at=attached_ ? static_cast<std::size_t>(proposed_indices_[entry]) : entry;
         if (!proposed_mask_[at]) continue;
         const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
+        // Most occupied raster cells are empty native space or retained hard
+        // terrain. Neither requires a relocation payload; read state and
+        // temperature only for an actual movable native carrier.
+        const auto material=world_->stored_material(x,y);
+        if (material==Material::Empty || MaterialRules::is_hard_surface(material)) continue;
         const auto payload=inspect_world(x,y);
-        if (payload.material==Material::Empty || MaterialRules::is_hard_surface(payload.material)) continue;
         if (relocations_.size()==relocations_.capacity())
             return reject(Outcome::Capacity,"displacement_plan","relocation_inventory_capacity",at,true);
         bool found=false;
@@ -1816,6 +1830,14 @@ Outcome Coordinator::reconcile_overlap() {
             // The derived collision union stays occupied; GCR receives that
             // cell's contact ID. This never changes either material inventory.
             if (immutable_occupied(x,y)) {++overlaps;continue;}
+            // A conservative body raster can share a contact cell with native
+            // hard terrain. That terrain was deliberately retained above and
+            // remains the material/source authority; a mutable Wall proxy must
+            // not freeze its biological dependencies or other native laws.
+            // Keep proposed_mask_ complete for displacement and body geometry.
+            // A later native edit/conversion invalidates the composition witness
+            // and the next owner boundary reserves or relocates the new carrier.
+            if (MaterialRules::is_hard_surface(world_->stored_material(x,y))) continue;
             if (shard_occupancy_.size() >= shard_occupancy_.capacity())
                 return reject(Outcome::Capacity,"occupancy_plan","shard_occupancy_capacity",at,false);
             shard_occupancy_.push_back({
@@ -1852,6 +1874,9 @@ Outcome Coordinator::reconcile_overlap() {
         world_->clear_transient_obstacles();
         for (std::size_t at=0;at<proposed_mask_.size();++at) if (proposed_mask_[at]) {
             const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
+            // The standalone owner uses the same native-terrain authority as
+            // the attached owner; only movable carriers need the body proxy.
+            if (MaterialRules::is_hard_surface(world_->stored_material(x,y))) continue;
             if (!world_->set_transient_obstacle(x,y,proposed_mask_[at])) return Outcome::Quarantined;
             ++metrics_.mask_cells;
         }
@@ -1886,6 +1911,17 @@ Outcome Coordinator::reconcile_overlap() {
     if (attached_) {
         accepted_composition_=composed;
         composed_material_revision_=world_material_revision();
+    }
+    // Publish edit custody only after both the full physical projection and
+    // every planned native relocation commit. Failed proposals remain scratch;
+    // apply_poses may restore the prior poses without rebuilding their raster.
+    // Storage was reserved at construction, so publication cannot allocate.
+    if (attached_) {
+        accepted_edit_occupancy_.assign(proposed_indices_.begin(),proposed_indices_.end());
+    } else {
+        accepted_edit_occupancy_.clear();
+        for (std::size_t at=0;at<proposed_mask_.size();++at)
+            if (proposed_mask_[at]) accepted_edit_occupancy_.push_back(static_cast<std::uint32_t>(at));
     }
     return Outcome::Accepted;
 }
@@ -2881,6 +2917,7 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     for (auto& r:receipts_) r={};
     for (auto& t:terrain_) {t.identity={};t.rectangles.clear();}
     exposures_.clear();ingress_fences_.clear();ingress_proposals_.clear();quarantined_=false;pause_calls_=0;
+    accepted_edit_occupancy_.clear();
     clear_motion_contacts();
     std::fill(fire_opportunities_.begin(),fire_opportunities_.end(),0);fire_opportunity_tick_=0;
     ingress_fences_backup_.clear();
@@ -2912,7 +2949,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     const auto memory=registry_.memory_usage();
     metrics_.world_bytes=world_->resident_cell_bytes();
     metrics_.coordinator_bytes=sizeof(Coordinator)+sizeof(Pending)+materials_.capacity()+proposed_mask_.capacity()*sizeof(std::uint16_t)+
-        (proposed_indices_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
+        (proposed_indices_.capacity()+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
         discovery_->storage_bytes()+
         component_.capacity()*sizeof(std::uint32_t)+exposures_.capacity()*sizeof(Exposure)+
         (ingress_fences_.capacity()+ingress_fences_backup_.capacity()+motion_contacts_.fences.capacity())*sizeof(PocketFence)+

@@ -53,6 +53,22 @@ Existing ordinary actor rosters, layered Strata documents and Persistent Areas
 are outside this admission route. The original body and geometry budgets remain
 binding; refused or deferred fragments are not silently deleted.
 
+## Material authoring scope
+
+The complete cumulative palette is available for ordinary painting, inspection,
+creative construction and authored-map saving. These controls use the shipped
+native runtime and need no installed Python or compiler.
+
+The Materials Lab can display the existing catalogue, inspect all 198 material
+slots and run built-in native experiments using the shipped material laws. It
+can also edit a draft material copy. **Validate**, **Build + check definition**,
+compiling and comparing edited native definitions, and built-definition export
+belong to the source development workflow. They
+require a development checkout, Python and a C++ compiler and are explicitly
+unavailable in this portable evaluator. A draft edit does not change the
+shipped native material laws or create a qualified new material. Use ordinary
+Workbench authoring for the dependency-free owner evaluation sequence below.
+
 ## Save and end a session
 
 **Save authored start** stores the ordinary authored map and supported starting
@@ -78,4 +94,12 @@ This evaluator does not establish complete vehicle migration, complete fluid
 coupling, native-material reconstruction, closure of the retained CCD failures,
 general owned/legacy performance parity, or botanical maturity contract closure.
 Living tissues remain native and are not admitted as coherent rigid inventory.
+The original cumulative candidate retained disconnected living foliage under a
+sleeping mechanical body. This successor corrects the native support and wake
+interaction: the unchanged strict support-cut specimen passed with the fresh
+Linux runtime, without the old lifting workaround. The original failure is
+retained as historical evidence. Windows qualification is recorded separately
+in the platform receipts; no Windows or physical owner result is inferred from
+that Linux observation. This correction does not close the original 8,192-tick
+botanical maturity or forest contracts.
 Physical Windows owner acceptance is a separate required disposition.
