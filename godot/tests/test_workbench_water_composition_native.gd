@@ -522,6 +522,12 @@ func settled_framebuffer_layout(slot: int) -> bool:
 	var draws := 0
 	var last_atomic_serial := -1
 	var atomic_serials: Array[int] = []
+	var last_layout: Dictionary = {}
+	# Control reconstructs its size through float32 offsets. At this fixture's
+	# fixed 1280px extent, two float32 ulps are 1/4096px. The actual 596px-high
+	# layout reads 953.600036621094 for a 953.599975585938 request. This bound
+	# applies only to that setter/readback join, never to pixel or image identity.
+	const CONTROL_SIZE_ROUNDOFF_PX: float = 1.0/4096.0
 	while Time.get_ticks_msec() < deadline:
 		await RenderingServer.frame_post_draw
 		draws += 1
@@ -537,11 +543,20 @@ func settled_framebuffer_layout(slot: int) -> bool:
 		var overlay: Control = host.physical_actor_overlay
 		var content: Rect2 = host.view_content_rect()
 		var current: Dictionary = framebuffer_identity(slot)
-		var matches: bool = frame.get("screen_transform") == host._world_view_screen_transform() \
-			and frame.get("content_rect") == content and frame.get("view_size") == host.current_view_size \
-			and overlay.position == content.position and overlay.size == content.size \
-			and overlay._origin == frame.get("camera_origin") \
-			and overlay._view_size == Vector2(host.current_view_size)
+		var size_error: Vector2 = (overlay.size-content.size).abs()
+		var predicates := {
+			"screen":frame.get("screen_transform") == host._world_view_screen_transform(),
+			"content":frame.get("content_rect") == content,
+			"view":frame.get("view_size") == host.current_view_size,
+			"position":overlay.position == content.position,
+			"size_readback":size_error.x <= CONTROL_SIZE_ROUNDOFF_PX and size_error.y <= CONTROL_SIZE_ROUNDOFF_PX,
+			"origin":overlay._origin == frame.get("camera_origin"),
+			"overlay_view":overlay._view_size == Vector2(host.current_view_size)}
+		var matches: bool = not predicates.values().has(false)
+		last_layout = {"predicates":predicates,"size_error_pixels":[size_error.x,size_error.y],
+			"size_readback_bound_pixels":CONTROL_SIZE_ROUNDOFF_PX,
+			"requested_size":[content.size.x,content.size.y],"actual_size":[overlay.size.x,overlay.size.y],
+			"same_complete_identity":current == previous}
 		if matches:
 			stable_draws = stable_draws+1 if current == previous else 1
 		else:
@@ -550,8 +565,11 @@ func settled_framebuffer_layout(slot: int) -> bool:
 		if stable_draws >= 2:
 			lifecycle.append({"stage":stage+"_settled_layout","observed_post_draws":draws,
 				"stable_observations":stable_draws,"atomic_submission_serials":atomic_serials,
-				"identity":current.duplicate(true)})
+				"layout":last_layout.duplicate(true),"identity":current.duplicate(true)})
 			return true
+	lifecycle.append({"stage":stage+"_unsettled_layout","observed_post_draws":draws,
+		"stable_observations":stable_draws,"atomic_submission_serials":atomic_serials,
+		"layout":last_layout.duplicate(true),"identity":previous.duplicate(true)})
 	return false
 
 func framebuffer_visibility(label: String, requested_slot: int = -1) -> void:
