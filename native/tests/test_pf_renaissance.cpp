@@ -395,9 +395,10 @@ void bulk_falls_accelerate_and_stay_whole() {
 // open lip must not hold a full-height wall there. The face leaves at its
 // Torricelli speed (one cell per tick at most), the body behind spreads with
 // half Ballistic Water's gravity, and the drawdown reaches the far wall.
-std::unique_ptr<World> ledge_scene(std::uint32_t workers) {
+std::unique_ptr<World> ledge_scene(std::uint32_t workers, std::uint8_t substeps = 1, int depth = 50) {
     auto config = base_config(2, workers);
     config.pressure_bulk_transport = true;
+    config.pressure_bulk_substeps = substeps;
     auto w = std::make_unique<World>(config);
     const RectI64 extent{0, 0, 192, 160};
     w->reserve_region(extent);
@@ -405,7 +406,7 @@ std::unique_ptr<World> ledge_scene(std::uint32_t workers) {
     fill(*w, 0, 152, 192, 8, Material::Wall);
     fill(*w, 40, 120, 120, 4, Material::Wall);   // shelf, open at x = 40
     fill(*w, 156, 40, 4, 80, Material::Wall);    // far wall
-    fill(*w, 40, 70, 116, 50, Material::Water);  // 50 rows deep
+    fill(*w, 40, 120 - depth, 116, depth, Material::Water);
     return w;
 }
 
@@ -435,6 +436,40 @@ void bulk_open_face_draws_down() {
     for (int y = 0; y < 120; ++y) far += one->get(150, y) == Material::Water ? 1 : 0;
     check(far <= 45, "the drawdown never reached the far wall (" + std::to_string(far) + " rows)");
 }
+
+// Owner option (2026-12-04): two sideways passes per tick (PF bulk fast
+// spread) carry a deep shelf's Water to the lip faster than one pass can.
+void bulk_two_passes_spread_faster() {
+    auto one = ledge_scene(1, 2, 100), four = ledge_scene(4, 2, 100);
+    const RectI64 all{0, 0, 192, 152}, shelf{40, 0, 116, 120};
+    const auto water = one->water_quantity(all);
+    std::unique_ptr<World> restored;
+    for (int tick = 1; tick <= 120; ++tick) {
+        (void)one->tick(); (void)four->tick();
+        if (restored != nullptr) {
+            (void)restored->tick();
+            check(one->physical_state_hash() == restored->physical_state_hash(),
+                  "restored two-pass bulk diverged at tick " + std::to_string(tick));
+        }
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "two-pass bulk differs between one and four workers at tick " + std::to_string(tick));
+        check(one->water_quantity(all) == water, "two-pass bulk changed the Water quantity at tick " + std::to_string(tick));
+        if (tick == 60) restored = World::restore_physical_state(one->config(), one->save_physical_state());
+    }
+    // One pass keeps about 6089 cells on this shelf at tick 120.
+    const auto left = one->water_quantity(shelf) / 255U;
+    check(left <= 5800U, "two passes spread no faster than one (" + std::to_string(left) + " cells left)");
+    for (const std::uint8_t bad : {std::uint8_t{0}, std::uint8_t{3}}) {
+        bool refused = false;
+        try { auto c = base_config(2, 1); c.pressure_bulk_transport = true; c.pressure_bulk_substeps = bad; World w(c); }
+        catch (const std::invalid_argument&) { refused = true; }
+        check(refused, "bulk substeps " + std::to_string(bad) + " accepted");
+    }
+    bool refused = false;
+    try { auto c = base_config(2, 1); c.pressure_bulk_substeps = 2; World w(c); }
+    catch (const std::invalid_argument&) { refused = true; }
+    check(refused, "bulk substeps accepted without bulk transport");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
@@ -446,4 +481,5 @@ void test_pf_renaissance_gas_modes() {
     bulk_ballistic_pour_conserves();
     bulk_falls_accelerate_and_stay_whole();
     bulk_open_face_draws_down();
+    bulk_two_passes_spread_faster();
 }

@@ -133,6 +133,12 @@ struct WorldConfig {
     // Water passes through falling streams. Needs pressure_bulk_transport;
     // inert without ballistic_water. Hash domain, not serialized.
     std::uint8_t pressure_bulk_ballistic_pour = 0;
+    // B2 sideways passes per tick (experimental, 1 or 2). Two passes let
+    // Water move up to two cells per tick sideways with half Ballistic Water's
+    // gravity, so open faces and lips draw down instead of standing as walls;
+    // about twice the sideways cost where Water moves. Needs
+    // pressure_bulk_transport. Hash domain, not serialized.
+    std::uint8_t pressure_bulk_substeps = 1;
 };
 
 struct WorkerPoolDiagnostics {

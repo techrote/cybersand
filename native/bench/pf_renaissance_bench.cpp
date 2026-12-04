@@ -15,6 +15,7 @@
 //   data=DIR workers=N ticks=T warmup=W gas=0|1 variant=0|1|2|fm c2048=0|1
 //   bodies=0|1 edits=0|1 camera=0|1 verify=K (hash every K ticks; 0=final only)
 //   w=W h=H (synthetic extent) csv=PATH (per-tick rows) fine=0|1 ballistic=0|1
+//   pour=0..32 sub=1|2 (B2 ballistic pour, sideways passes per tick)
 #include "cybersand/world.hpp"
 #include <algorithm>
 #include <array>
@@ -221,6 +222,7 @@ WorldConfig make_config(const Args& a, int w, int h) {
     if (variant == "b2") {
         cfg.pressure_bulk_transport = true;
         cfg.pressure_bulk_ballistic_pour = static_cast<std::uint8_t>(a.num("pour", 0));
+        cfg.pressure_bulk_substeps = static_cast<std::uint8_t>(a.num("sub", 1));
     }
 #endif
     if (variant != "fm" && variant != "wave") {

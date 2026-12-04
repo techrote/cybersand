@@ -213,6 +213,11 @@ void World::advance_pressure_bulk(TickStats& stats) {
     }
     const auto lip_per_task = static_cast<std::size_t>(config_.pressure_bulk_ballistic_pour);
     const bool lip_release = lip_per_task != 0U && config_.ballistic_water.enabled;
+    // Sideways passes per tick. With two, each pass moves at most one cell and
+    // the head push counts once (instead of 4x), so Water spreads with the
+    // same half-Ballistic gravity at twice the speed limit.
+    const auto substeps = static_cast<std::int64_t>(config_.pressure_bulk_substeps);
+    const std::int64_t kHeadScale = substeps == 1 ? 4 : 1;
     if (state.runs.size() < state.column_tasks.size()) state.runs.resize(state.column_tasks.size());
     if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
     if (state.falling.size() < state.column_tasks.size()) state.falling.resize(state.column_tasks.size());
@@ -751,9 +756,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // Empty (or a falling sheet) leaves at its Torricelli speed.
         constexpr std::int64_t kFaceHead = 4;
         // Head (and air gauge) units count kHeadScale times in the sideways
-        // push, so the body spreads with half Ballistic Water's gravity (the
-        // PF constants give about 1/8); overfill stiffness keeps its weight.
-        constexpr std::int64_t kHeadScale = 4;
+        // push (one pass), so the body spreads with half Ballistic Water's
+        // gravity (the PF constants give about 1/8); overfill stiffness keeps
+        // its weight. Two passes give the same gravity with a scale of 1.
         // Lay out the task's chunks along x; gaps between slots stay solid.
         const auto first_slot = state.by_row[task.first];
         const auto last_slot = state.by_row[task.first + task.count - 1];
@@ -904,9 +909,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         const auto way = left && right ? (flow != 0 ? (flow < 0 ? -1 : 1) : deterministic_direction(x, y))
                                                        : (left ? -1 : 1);
                         // v^2 = 2 g d with Ballistic Water's gravity (18/256 cell
-                        // per tick^2), d in rows of head, v in flow units.
+                        // per tick^2), d in rows of head, v in flow units per pass.
                         const auto square = scratch.sample[i] * (36 * P::kFlowScale * P::kFlowScale / 256) /
-                                            (kHeadScale * maximum);
+                                            (kHeadScale * maximum * substeps * substeps);
                         std::int64_t speed = P::kFlowScale;
                         if (square < speed * speed) {
                             std::int64_t low = 0, high = P::kFlowScale;  // integer square root
@@ -1089,25 +1094,49 @@ void World::advance_pressure_bulk(TickStats& stats) {
     // first, then gravity refills what it vacated and overfill relays to the
     // free surface, all within the tick, so the next head preparation sees a
     // compact body without stale overfill.
-    run(state.column_tasks.size(), covered_task);
-    run(state.row_tasks.size(), row_task);
-    // Owner: ballistic pour in band order (each band picked at most
-    // lip_per_task cells). A launch carries the cell's sideways velocity and its
-    // one-cell-per-tick fall; gravity accelerates it from there.
-    if (lip_release) {
+    for (std::int64_t pass = 0; pass < substeps; ++pass) {
+        if (pass > 0) {
+            // Re-derive covered/airborne bits from the moved Water.
+            std::fill(state.covered.begin(), state.covered.end(), 0U);
+            std::fill(state.airborne.begin(), state.airborne.end(), 0U);
+            std::fill(state.dropping.begin(), state.dropping.end(), 0U);
+            std::fill(state.chasm.begin(), state.chasm.end(), 0U);
+        }
+        run(state.column_tasks.size(), covered_task);
+        run(state.row_tasks.size(), row_task);
+        // Owner: ballistic pour in band order (each band picked at most
+        // lip_per_task cells). A launch carries the cell's sideways velocity and its
+        // one-cell-per-tick fall; gravity accelerates it from there.
+        if (lip_release) {
+            for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
+                for (const auto& lip : state.scratch[t].lips) {
+                    if (material_at(lip.x, lip.y) != Material::Water) continue;
+                    std::int64_t spawn_x = 0, spawn_y = 0;
+                    if (!BallisticWaterConfig::spawn_cell_center_q(lip.x, 0, spawn_x) ||
+                        !BallisticWaterConfig::spawn_cell_center_q(lip.y, 0, spawn_y)) continue;
+                    const auto vx = static_cast<std::int32_t>(std::clamp<std::int64_t>(
+                        static_cast<std::int64_t>(lip.flow) * BallisticWaterConfig::kQ / P::kFlowScale,
+                        -config_.ballistic_water.max_speed_q, config_.ballistic_water.max_speed_q));
+                    const auto result = launch_ballistic_water_internal(lip.x, lip.y, spawn_x, spawn_y, vx,
+                                                                        static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
+                                                                        std::numeric_limits<std::uint32_t>::max(), true);
+                    if (result.outcome == BallisticLaunchOutcome::Launched) ++state.lip_launches;
+                }
+            }
+        }
+        // Fold the bands' accumulators into their slots (each pass resets them).
         for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
-            for (const auto& lip : state.scratch[t].lips) {
-                if (material_at(lip.x, lip.y) != Material::Water) continue;
-                std::int64_t spawn_x = 0, spawn_y = 0;
-                if (!BallisticWaterConfig::spawn_cell_center_q(lip.x, 0, spawn_x) ||
-                    !BallisticWaterConfig::spawn_cell_center_q(lip.y, 0, spawn_y)) continue;
-                const auto vx = static_cast<std::int32_t>(std::clamp<std::int64_t>(
-                    static_cast<std::int64_t>(lip.flow) * BallisticWaterConfig::kQ / P::kFlowScale,
-                    -config_.ballistic_water.max_speed_q, config_.ballistic_water.max_speed_q));
-                const auto result = launch_ballistic_water_internal(lip.x, lip.y, spawn_x, spawn_y, vx,
-                                                                    static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
-                                                                    std::numeric_limits<std::uint32_t>::max(), true);
-                if (result.outcome == BallisticLaunchOutcome::Launched) ++state.lip_launches;
+            const auto& scratch = state.scratch[t];
+            for (std::size_t c = 0; c < scratch.slot_at.size(); ++c) {
+                const auto s = scratch.slot_at[c];
+                if (s == std::numeric_limits<std::size_t>::max()) continue;
+                auto& slot = state.slots[s];
+                const auto& acc = scratch.acc[c];
+                slot.non_empty_delta += acc.non_empty_delta;
+                slot.overfill_delta += acc.overfill_delta;
+                slot.moved += acc.moved;
+                slot.any_changed = slot.any_changed || acc.any_changed;
+                slot.any_live = slot.any_live || acc.any_live;
             }
         }
     }
@@ -1117,20 +1146,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
     }
 
     // ---- Owner reduction: ledger, counts, render dirt, activity, head inputs.
-    for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
-        const auto& scratch = state.scratch[t];
-        for (std::size_t c = 0; c < scratch.slot_at.size(); ++c) {
-            const auto s = scratch.slot_at[c];
-            if (s == std::numeric_limits<std::size_t>::max()) continue;
-            auto& slot = state.slots[s];
-            const auto& acc = scratch.acc[c];
-            slot.non_empty_delta += acc.non_empty_delta;
-            slot.overfill_delta += acc.overfill_delta;
-            slot.moved += acc.moved;
-            slot.any_changed = slot.any_changed || acc.any_changed;
-            slot.any_live = slot.any_live || acc.any_live;
-        }
-    }
     for (auto& slot : state.slots)
         for (const auto& acc : slot.edge) {
             slot.non_empty_delta += acc.non_empty_delta;
