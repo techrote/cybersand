@@ -302,6 +302,23 @@ def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool,
                   "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
                   "godot_cpp_library_sha256": sha256(libs[0]), "native_inputs": inputs_before}
         manifest_path(artifact).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    else:
+        if inputs_before != native_inputs():
+            raise RuntimeError("Native inputs changed while compiling the editor extension")
+        if data[:4] != b"\x7fELF":
+            raise RuntimeError("Editor extension is not a Linux ELF binary")
+        record = {
+            "schema_version": 1, "kind": "source-built-linux-editor-extension",
+            "source_commit": source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
+            "source_tree": output(["git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"]),
+            "godot_version": GODOT_VERSION, "godot_cpp_commit": CPP_REV, "scons": SCONS_VERSION,
+            "compiler": output([command[0], "--version"]).splitlines()[0],
+            "artifact": "godot/addons/cybersand_native/bin/" + artifact.name,
+            "sha256": sha256(artifact), "size": len(data),
+            "godot_cpp_library_sha256": sha256(libs[0]), "native_inputs": inputs_before,
+            "scope": "disposable Web export editor runtime; not desktop publication or qualification",
+        }
+        manifest_path(artifact).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return artifact
 
 def stage_project(library: Path, native_library: Path | None, cellular_only: bool, threaded: bool) -> Path:
@@ -316,7 +333,21 @@ def stage_project(library: Path, native_library: Path | None, cellular_only: boo
     binaries = stage / "addons/cybersand_native/bin"
     shutil.copy2(library, binaries / library.name)
     if native_library:
-        shutil.copy2(native_library, binaries / native_library.name)
+        receipt = json.loads(manifest_path(native_library).read_text(encoding="utf-8"))
+        if (receipt.get("kind") != "source-built-linux-editor-extension" or
+            receipt.get("sha256") != sha256(native_library) or
+            receipt.get("native_inputs") != native_inputs() or
+            receipt.get("source_commit") != output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]) or
+            receipt.get("source_tree") != output(["git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"])):
+            raise RuntimeError("Native editor extension does not match the actual export source")
+        installed = binaries / native_library.name
+        shutil.copy2(native_library, installed)
+        if sha256(installed) != receipt["sha256"]:
+            raise RuntimeError("Staged native editor extension changed during installation")
+        # Replace only the disposable Linux receipt. Do not relabel the retained
+        # repository desktop binary or its historical qualification evidence.
+        (binaries.parent / "runtime-provenance.linux.json").write_text(
+            json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     # The Web application uses the same launcher, Workbench and navigation as
     # desktop. The old web_main scene is retained only as historical apparatus.
     project = (stage / "project.godot").read_text(encoding="utf-8")
@@ -390,13 +421,17 @@ def main() -> None:
     parser.add_argument("--source-commit", help="Base commit of a source snapshot without Git history")
     parser.add_argument("--native-cpp", type=Path, help="Separate native godot-cpp checkout for --native-tests")
     parser.add_argument("--native-tests", action="store_true")
+    parser.add_argument("--source-matched-editor", action="store_true",
+                        help="Build and attest the staged Linux editor extension from the exact Web source")
     args = parser.parse_args()
     if not args.cpp or not args.cpp.is_dir():
         parser.error("Set GODOT_CPP_ROOT or --cpp to the pinned godot-cpp checkout")
     if args.compile_only and args.export_only:
         parser.error("Choose either --compile-only or --export-only")
-    if args.native_tests and (not args.native_cpp or args.native_cpp.resolve() == args.cpp.resolve()):
-        parser.error("--native-tests requires a separate --native-cpp checkout")
+    if (args.native_tests or args.source_matched_editor) and (not args.native_cpp or args.native_cpp.resolve() == args.cpp.resolve()):
+        parser.error("Source-matched editor or native tests require a separate --native-cpp checkout")
+    if args.source_matched_editor and args.source_commit:
+        parser.error("Source-matched editor qualification requires a Git checkout, not a snapshot label")
     if args.source_commit and not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
         parser.error("--source-commit must be a full Git commit ID")
     checkout_commit = verify_source_commit(args.source_commit)
@@ -418,7 +453,7 @@ def main() -> None:
         library = compile_extension(args.cpp.resolve(), libs, "web", threaded,
                                     args.source_commit or checkout_commit)
     native_library = None
-    if args.native_tests:
+    if args.native_tests or args.source_matched_editor:
         native_library = compile_extension(args.native_cpp.resolve(), libs, "linux", True,
                                            args.source_commit or checkout_commit)
     if checkout_commit is not None:
@@ -502,6 +537,13 @@ def main() -> None:
                 "rapier": "disabled" if args.cellular_only else "0.35.2",
                 "rapier_sha256": None if args.cellular_only else artifact["sha256"],
                 "water_runtime": web_runtime_identity}
+    identity["editor_runtime"] = (
+        json.loads(manifest_path(native_library).read_text(encoding="utf-8"))
+        if native_library else {
+            "kind": "retained-editor-binary-not-source-matched",
+            "sha256": sha256(stage / "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"),
+            "scope": "not evidence of source-matched desktop native behavior",
+        })
     identity["browser_shell"] = install_browser_shell(output_dir, identity)
     write_goblin_entry(output_dir, identity, exported_native)
     (output_dir / "build-info.json").write_text(json.dumps(identity, indent=2) + "\n")
