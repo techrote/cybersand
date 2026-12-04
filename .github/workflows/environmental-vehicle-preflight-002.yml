@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/environmental-vehicle-preflight-002.yml'
       - 'godot/scripts/environmental_native_occupancy.gd'
+      - 'godot/scripts/pixelflyers/flight_model.gd'
       - 'godot/tests/test_environmental_vehicle_*'
       - 'tools/rapier_production/qualify_environmental_*'
   workflow_dispatch:

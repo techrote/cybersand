@@ -203,8 +203,27 @@ static func validate(value: Dictionary) -> String:
 
 func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		dt: float, material: Dictionary = {}) -> Dictionary:
+	return _advance(motion, controls, atmosphere, dt, material, false)
+
+
+# Explicit opt-in for the selected native interval (1/60 s, 1..16 solver
+# segments). Keep the ordinary donor's duration admission unchanged.
+# Both routes use the identical aerodynamic/actuator integration with actual dt;
+# no model update is repeated or credited with more elapsed time than consumed.
+func advance_mechanical_segment(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
+		dt: float, segment_count: int, material: Dictionary = {}) -> Dictionary:
+	if segment_count < 1 or segment_count > 16 or not is_finite(dt) \
+		or absf(dt - (1.0 / 60.0) / segment_count) > 1e-12:
+		var start_usec: int = Time.get_ticks_usec()
+		reset()
+		return _empty("flight mechanical segment duration or count", start_usec)
+	return _advance(motion, controls, atmosphere, dt, material, true)
+
+
+func _advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
+		dt: float, material: Dictionary, mechanical_segment: bool) -> Dictionary:
 	var start_usec: int = Time.get_ticks_usec()
-	var invalid: String = _validate_step(motion, controls, atmosphere, dt, material)
+	var invalid: String = _validate_step(motion, controls, atmosphere, dt, material, mechanical_segment)
 	if not invalid.is_empty():
 		reset()
 		return _empty(invalid, start_usec)
@@ -443,11 +462,13 @@ func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: 
 	return {"force": force, "torque": torque, "control_scale": control_scale}
 
 
-func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary, dt: float, material: Dictionary) -> String:
+func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary, dt: float,
+		material: Dictionary, mechanical_segment: bool = false) -> String:
 	if _profile.is_empty():
 		return "unconfigured flight model"
-	if not is_finite(dt) or dt < 1.0 / 600.0 or dt > 1.0 / 20.0:
-		return "flight step outside 1/600..1/20 seconds"
+	var minimum: float = (1.0 / 960.0 - 1e-12) if mechanical_segment else 1.0 / 600.0
+	if not is_finite(dt) or dt < minimum or dt > 1.0 / 20.0:
+		return "flight mechanical segment outside supported duration" if mechanical_segment else "flight step outside 1/600..1/20 seconds"
 	for key: String in ["position", "velocity"]:
 		if not motion.get(key) is Vector2 or not Vector2(motion[key]).is_finite():
 			return "invalid motion " + key
