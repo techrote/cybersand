@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/rapier_synthesis"))
 from qualify import prepare_engine, execute, terminal_report
+from engine_identity import inspect_engine
 
 BASE = "d52688eb2e49079019db66ac81abf7cedc80ed3e"
 AUDIT = ROOT / "docs/audits/rapier-ccd-forensics-002"
@@ -37,6 +38,10 @@ ALLOWED = {
     "tools/rapier_ccd_forensics/replay.py",
     "godot/tests/test_ccd_forensics_segment_trace.gd",
     ".github/workflows/rapier-ccd-forensics-002.yml",
+    ".github/workflows/rapier-ccd-causal-correction-003.yml",
+    "docs/audits/rapier-ccd-causal-correction-003/README.md",
+    "tools/rapier_ccd_forensics/engine_identity.py",
+    "tools/rapier_ccd_forensics/test_engine_identity.py",
 }
 
 
@@ -152,10 +157,12 @@ def main():
     for path, sha in backend["source_inputs"].items():
         require(digest(ROOT / path) == sha, f"backend input changed {path}")
     engine, identity = prepare_engine(args.godot_archive.resolve())
-    require(identity.get("runtime_sha256", identity.get("binary_sha256")) == expected_engine, "engine identity")
+    custody = inspect_engine(engine, identity, platform, expected_engine)
+    write(out / "engine-custody.json", custody)
+    require(custody["accepted"], "engine identity: " + "; ".join(custody["errors"]))
     report = {"schema": "cybersand.ccd-forensics-002.replay.v1", "source": source,
               "tree": git("rev-parse", "HEAD^{tree}"), "base": BASE, "platform": platform,
-              "engine": identity, "backend_sha256": expected_backend, "native_sha256": expected_native,
+              "engine": identity, "engine_custody": custody, "backend_sha256": expected_backend, "native_sha256": expected_native,
               "backend_build": BACKEND_BUILD, "fresh_backend_build": False, "owner_physical_acceptance": False,
               "original_fixture_sha256": digest(ROOT / ORIGINAL),
               "diagnostic_fixture_sha256": digest(ROOT / TRACE), "processes": [], "complete": False}
@@ -179,6 +186,8 @@ def main():
             "runtime identity changed during execution")
     require(digest(ROOT / ORIGINAL) == report["original_fixture_sha256"] and digest(ROOT / TRACE) == report["diagnostic_fixture_sha256"],
             "fixture changed during execution")
+    require(inspect_engine(engine, identity, platform, expected_engine) == custody,
+            "engine identity changed during execution")
     report["complete"] = True
     write(out / "replay.json", report)
     print(json.dumps(report["comparison"], allow_nan=False))
