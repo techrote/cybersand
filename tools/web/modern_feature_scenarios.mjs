@@ -560,16 +560,53 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
   await waitState(()=>window.cybersand.actors?.workbench_bodies?.length>0);
   await setPaused(false);
   await clickControl(/^Engine Lab/);
-  await clickControl(/^Trace poses: manual$/);
-  await waitState(()=>window.cybersand.engine_capture?.kind==='pose_trace'&&
-    window.cybersand.engine_capture.active===true);
-  const poseArmed=await snapshot('engine-pose-active-before-explicit-pause');
-  await setPaused(true);
-  const posePaused=await snapshot('engine-pose-explicitly-paused');
+  // The original Chromium receipt spent 8.487 s between armed and paused
+  // full snapshots, despite only 6.930 s remaining at the armed observation.
+  // Do not put full-state transfer, GL queries, disk report writes, duplicate
+  // control waits or another observer round trip in the wall-clock input path.
+  // The actual Pause button is still clicked with ordinary mouse input.
+  const poseInputStarted=performance.now();
+  await hostClickControl(/^Trace poses: manual$/);
+  const armedHandle=await page.waitForFunction(()=>{
+    const s=window.cybersand,c=s?.engine_capture;
+    if(c?.kind!=='pose_trace'||c.active!==true||s.main_paused!==false||s.native?.paused!==false)return false;
+    const button=s.controls?.find(row=>/Play \/ Pause/.test(row.text)&&!row.disabled);
+    const canvas=document.querySelector('canvas')?.getBoundingClientRect();
+    const vp=s.viewport;
+    if(!button?.rect||!canvas||!vp?.[0]||!vp?.[1])return false;
+    const r=button.rect,clip=button.clip_rect||[0,0,...vp];
+    const left=Math.max(0,r[0],clip[0]),top=Math.max(0,r[1],clip[1]);
+    const right=Math.min(vp[0],r[0]+r[2],clip[0]+clip[2]);
+    const bottom=Math.min(vp[1],r[1]+r[3],clip[1]+clip[3]);
+    if(right<=left||bottom<=top||canvas.width<=0||canvas.height<=0)return false;
+    return {main_paused:s.main_paused,native:{paused:s.native.paused,tick:s.native.tick,generation:s.native.generation},
+      process_frames:s.process_frames,engine_capture:c,uptime_ms:s.uptime_ms,
+      pause_button:{text:button.text,path:button.path,rect:r,clip_rect:clip,
+        x:canvas.left+(left+right)/2*canvas.width/vp[0],
+        y:canvas.top+(top+bottom)/2*canvas.height/vp[1]}};
+  },null,limit(30000));
+  const poseArmed=await armedHandle.jsonValue();
+  const pauseIssued=performance.now();
+  await page.mouse.click(poseArmed.pause_button.x,poseArmed.pause_button.y);
+  // Return the first observed fresh dual-owner acknowledgement itself, not
+  // a later full snapshot. A capture already inactive here is still a failure.
+  const pausedHandle=await page.waitForFunction(frame=>{
+    const s=window.cybersand;
+    if(!s||s.process_frames<=frame||s.main_paused!==true||s.native?.paused!==true)return false;
+    return {main_paused:s.main_paused,native:{paused:s.native.paused,tick:s.native.tick,generation:s.native.generation},
+      process_frames:s.process_frames,engine_capture:s.engine_capture,uptime_ms:s.uptime_ms};
+  },poseArmed.process_frames,limit(60000));
+  const posePaused=await pausedHandle.jsonValue();
+  const pauseAcknowledged=performance.now();
+  await armedHandle.dispose();await pausedHandle.dispose();
+  report.engine_pose_pause_sequence={scope:'Read-only minimal owner witnesses; ordinary mouse input; unchanged ten-second capture deadline',
+    armed:poseArmed,paused:posePaused,
+    arm_to_input_ms:pauseIssued-poseInputStarted,input_to_ack_ms:pauseAcknowledged-pauseIssued};
   check('engine-pose-remains-active-after-explicit-pause',
-    posePaused.main_paused&&posePaused.native.paused&&posePaused.engine_capture.active===true&&
-    posePaused.engine_capture.started_usec===poseArmed.engine_capture.started_usec,
-    {clock:posePaused.engine_capture,native_tick:posePaused.native.tick});
+    posePaused.main_paused&&posePaused.native.paused&&posePaused.engine_capture?.active===true&&
+    posePaused.engine_capture.started_usec===poseArmed.engine_capture.started_usec&&
+    posePaused.native.generation===poseArmed.native.generation,
+    {clock:posePaused.engine_capture,native_tick:posePaused.native.tick,sequence:report.engine_pose_pause_sequence});
   await waitState(()=>window.cybersand.engine_capture?.kind==='pose_trace'&&
     window.cybersand.engine_capture.active===false&&
     window.cybersand.engine_capture.completion_reason==='deadline');
