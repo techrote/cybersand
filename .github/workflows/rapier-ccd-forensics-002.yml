@@ -1,0 +1,80 @@
+name: CCD Forensics 002 - retained runtime replay
+
+on:
+  push:
+    branches: [research/rapier-ccd-forensics-002]
+    paths:
+      - 'tools/rapier_ccd_forensics/**'
+      - 'godot/tests/test_ccd_forensics_segment_trace.gd'
+      - '.github/workflows/rapier-ccd-forensics-002.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify historical register with independent analytic reference
+        run: |
+          mkdir -p build/ccd-forensics
+          node tools/rapier_ccd_forensics/reference.mjs docs/audits/rapier-mechanical-consumer-convergence-005/segment-collision-development-001.json build/ccd-forensics/reference.json
+      - name: Download pinned engine archive
+        run: curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+      - name: Replay original matrix and independent trace on retained exact runtime
+        run: python tools/rapier_ccd_forensics/replay.py --godot-archive "$RUNNER_TEMP/godot.zip" --output build/ccd-forensics
+      - name: Preserve original and supplemental results even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ccd-forensics-retained-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/ccd-forensics/
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify historical register with independent analytic reference
+        run: |
+          mkdir -p build/ccd-forensics
+          node tools/rapier_ccd_forensics/reference.mjs docs/audits/rapier-mechanical-consumer-convergence-005/segment-collision-development-001.json build/ccd-forensics/reference.json
+      - name: Download pinned engine archive
+        run: curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+      - name: Replay original matrix and independent trace on retained exact runtime
+        run: python tools/rapier_ccd_forensics/replay.py --godot-archive "$RUNNER_TEMP/godot.zip" --output build/ccd-forensics
+      - name: Preserve original and supplemental results even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ccd-forensics-retained-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/ccd-forensics/
+          if-no-files-found: error
+          retention-days: 90
