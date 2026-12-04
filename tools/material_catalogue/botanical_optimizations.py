@@ -172,6 +172,19 @@ TRANSITIONS += (
 )
 
 
+# Restore the original selected dispatch after the retained Windows experiments.
+# This inverse route authenticates exact existing bytes, not the unselected
+# runtime-loop or noise specimens and not a new graphical performance claim.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "f6a7291d4c2fd398867ea0b30e60ebfe71884061",
+     "from_lf_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+     "to_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+     "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
+     "mission": ADMISSION_CLOSURE_MISSION},
+)
+
+
 def admitted(root: Path, repository: Path, successor: dict, guard, *, transitions=None) -> dict:
     """Authenticate the complete frozen inventory, then a narrow exact chain."""
     def require(ok, why):

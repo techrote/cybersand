@@ -40,7 +40,11 @@ remain separate observations. Source admission makes no runtime or performance
 claim. The failed current-source guard in Documentation run `47304951917`
 remains a historical failure; this review closes its missing admission route.
 
-## Exclusive cellular-field call selection
+## Retained shared cellular-field experiment
+
+This implementation was selected at the historical checkpoint below and later
+removed from the application by the exact restoration recorded in the next
+section. Its original visual and adverse Windows timing observations remain.
 
 Implementation commit: `b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0`.
 
@@ -73,6 +77,42 @@ and original crossfade captures. Six graphical processes completed naturally
 with status zero. The original 1,274 crossfade assertions and 31 compile guards
 remain unchanged. These observations support this bounded rendering change;
 they are not Windows startup, owner GPU or complete application acceptance.
+
+## Exact restoration for the admission candidate
+
+Selection commit: `f6a7291d4c2fd398867ea0b30e60ebfe71884061`.
+The application again contains the exact switch shader
+`ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32`.
+This inverse transition removes the shared-kernel shader
+`305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc`.
+Its predecessor and target are complete authenticated source files, and the
+restored file is byte-identical to the retained e5 implementation. No original
+shader arithmetic, material identity, renderer default or scientific contract
+changes in this restoration. Both preceding transitions remain in the exact
+ordered source chain.
+
+Independent source review uses the same nine-call transformation in reverse:
+
+```sh
+python3 tools/material_catalogue/palette_source_review.py --kind cell-field --original-source f6a7291d4c2fd398867ea0b30e60ebfe71884061 --candidate-source b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0
+```
+
+The argument order deliberately compares the restored original calls with the
+retained shared-call implementation. Its exact tuple and whole-file checks are
+unchanged. The source guard separately requires this restoration commit to be
+in ordered ancestry and admits only the two exact hashes above.
+
+The shared-call experiment had no Windows startup benefit: its retained matched
+control/candidate first RenderingServer intervals were 76.486/85.835 seconds.
+The unselected default-one cellular-loop specimen recorded 62.865/63.019 seconds,
+with both graphical initialization predicates failing. The unselected noise-loop
+specimen then recorded 45.415/212.538 seconds; the control passed and the noise
+candidate failed the unchanged graphical predicate. These original failures
+are retained in the [delivery evidence](delivery/README.md), including the
+[noise process and resource readback](delivery/cold-noise-adverse-readback.json).
+Neither unselected specimen receives a source-admission route. The control
+observation is a shader overlay on the earlier archive, so this restoration
+still requires complete current-source application and extraction execution.
 
 ## Graphical and scientific limits
 

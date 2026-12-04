@@ -2,7 +2,7 @@ name: Cumulative mechanical Workbench qualification and Windows evaluator
 
 on:
   push:
-    branches: [integration/cumulative-mechanical-reconciliation-001]
+    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
     paths:
       - 'tools/cumulative_mechanical/campaign.json'
       - '.github/workflows/cumulative-mechanical-001.yml'

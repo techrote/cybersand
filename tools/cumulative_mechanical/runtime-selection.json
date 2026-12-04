@@ -2,7 +2,7 @@
   "schema": "cybersand.rapier-production.runtime-selection.v1",
   "disposition": "Draft/HOLD",
   "owner_physical_acceptance": false,
-  "scope": "Cumulative Mechanical001 candidate selects exact native builds at6a21e6276a58725e108f93ba3768777f4208bd15 from47267723795. All five native Linux, ASan/UBSan, Windows MSVC and GDExtension jobs completed successfully. Compiled and build inputs must independently match the application candidate. Backend selection retains corrected addon0.35.2/core0.35.1 at ec375537. Historical native publication records retain their original identities. No production default or owner acceptance change.",
+  "scope": "Cumulative Production Admission Closure001 selects exact source-matched native builds at b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0 from producer47307671197 attempt1. All five Linux normal, ASan/UBSan, Windows MSVC and Linux/Windows extension-build jobs passed; independent original receipt readback is retained. Compiled and build inputs must independently match the eventual application source. The bounded hard-terrain/body-mask correction and read-only relocation-payload scan optimization are implemented in this native candidate. Backend remains selected addon0.35.2/core0.35.1 with deferred-BVH correction at ec375537. Historical qualification, failed startup/scientific predicates, runtime publication and physical owner acceptance remain separate; no production default or mainline change.",
   "platforms": {
     "linux": {
       "backend": {
@@ -14,11 +14,11 @@
         "manifest_member": "backend/rapier-build.json"
       },
       "native": {
-        "source": "6a21e6276a58725e108f93ba3768777f4208bd15",
-        "run_id": 47267723795,
-        "artifact_id": 15810565328,
-        "zip_sha256": "ec726239a65229ec6cab61bc1d9620a83d8ddd4a32eac60de4dbb68d18bdf910",
-        "artifact_name": "rapier-production-native-linux-47267723795-1",
+        "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+        "run_id": 47307671197,
+        "artifact_id": 15827772604,
+        "zip_sha256": "e260abc3901f9cb00e9bd06f7114a0e876159783385287f5ed984c83a9fe4a3d",
+        "artifact_name": "rapier-production-native-linux-47307671197-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -32,13 +32,18 @@
         "manifest_member": "backend/rapier-build.json"
       },
       "native": {
-        "source": "6a21e6276a58725e108f93ba3768777f4208bd15",
-        "run_id": 47267723795,
-        "artifact_id": 15809603191,
-        "zip_sha256": "34b956b93694b0e0899693c87a581fab9ac0a177c96329bfc7b4a3e69f448722",
-        "artifact_name": "rapier-production-native-windows-47267723795-1",
+        "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+        "run_id": 47307671197,
+        "artifact_id": 15827887322,
+        "zip_sha256": "03428589d1d2e5ed9e4351cabf0791fff90f52da636b8d455d49667d8889014d",
+        "artifact_name": "rapier-production-native-windows-47307671197-1",
         "manifest_member": "native-candidate.json"
       }
     }
+  },
+  "historical_predecessor": {
+    "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+    "selection_sha256": "08668c3efd3ce6654aa393a4ff1ecaeda52f569ef73629614bcc8cf1a0ca593f",
+    "scope": "Cumulative Mechanical001 candidate selects exact native builds at6a21e6276a58725e108f93ba3768777f4208bd15 from47267723795. All five native Linux, ASan/UBSan, Windows MSVC and GDExtension jobs completed successfully. Compiled and build inputs must independently match the application candidate. Backend selection retains corrected addon0.35.2/core0.35.1 at ec375537. Historical native publication records retain their original identities. No production default or owner acceptance change."
   }
 }
