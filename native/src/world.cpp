@@ -1,4 +1,5 @@
 #include "cybersand/world.hpp"
+#include "cybersand/experimental_thermal.hpp"
 #include "cybersand/precision_storage.hpp"
 #include "cybersand/water_normalization.hpp"
 #include <exception>
@@ -1937,6 +1938,7 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
                        std::uint16_t state_a_value, std::uint8_t state_b_value,
                        JobEffects* effects, bool external, bool reaction_product,
                        QuantityCause quantity_cause) {
+    if (experimental_thermal_) throw std::logic_error("non-transport material write not admitted in thermal experiment");
     if (material == Material::Water &&
         (state_a_value == 0U ||
          (wave_ == nullptr && state_a_value > config_.water_experiment_policy.maximum()) ||
@@ -2997,6 +2999,7 @@ void World::apply_pending_explosions(TickStats& stats) {
 void World::clear() {
     if (physics_totals_ != nullptr) *physics_totals_ = {};
     if (tick_in_progress_) throw std::logic_error("cannot clear during a world tick");
+    if (experimental_thermal_) throw std::logic_error("experimental thermal owner requires explicit retirement");
     // Acquire a fresh token before destructive work. Pending transactions from
     // the previous scene can never configure this cleared World.
     const auto new_material_world_id = allocate_material_audition_world_id();
@@ -3082,6 +3085,10 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
         return;
     }
 
+    if (experimental_thermal_) {
+        if (effects != nullptr) throw std::logic_error("parallel thermal movement not admitted");
+        experimental_thermal_->check_move(from_x,from_y,to_x,to_y,source_material,destination_material,swap);
+    }
     const auto non_empty_delta = [](Material before, Material after) -> std::int64_t {
         if (before == Material::Empty && after != Material::Empty) return 1;
         if (before != Material::Empty && after == Material::Empty) return -1;
@@ -3131,6 +3138,7 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
     source.cells[source_address.index] =
         swap ? destination_cell : Chunk::Cell::for_material(Material::Empty);
     source.cells[source_address.index].set_epoch(update_epoch_);
+    if (experimental_thermal_) experimental_thermal_->commit_move(from_x,from_y,to_x,to_y);
 
     if (granular_arrival_enabled_) {
         const auto dx=to_x-from_x,dy=to_y-from_y;
@@ -5144,6 +5152,7 @@ TickStats World::tick() {
         }
         stats.chunk_allocations = tick_chunk_allocations_;
         stats.temperature_field_allocations = tick_temperature_field_allocations_;
+        if (experimental_thermal_) experimental_thermal_->advance(*this);
         completed_tick_index_ = tick_index_;
         tick_in_progress_ = false;
         if (settled_discovery_ != nullptr && config_.settled_discovery_tick_budget != 0)

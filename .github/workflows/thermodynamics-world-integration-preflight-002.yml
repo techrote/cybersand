@@ -1,0 +1,146 @@
+name: Thermodynamics World integration preflight (research only)
+on:
+  push:
+    branches: [research/thermodynamics-world-integration-preflight-002]
+    paths:
+      - 'tools/thermodynamics_preflight/**'
+      - 'native/**'
+      - '.github/workflows/thermodynamics-world-integration-preflight-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  linux-standalone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Build and qualify standalone operators
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=build/thermodynamics-preflight
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/checkout.txt"
+          sha256sum tools/thermodynamics_preflight/* > "$out/source.sha256"
+          g++ --version > "$out/compiler.txt"
+          g++ -std=c++20 -O3 -pthread -Wall -Wextra -Wpedantic tools/thermodynamics_preflight/lab.cpp -o "$out/lab"
+          g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic tools/thermodynamics_preflight/transport_test.cpp -o "$out/transport"
+          "$out/lab" | tee "$out/fixtures.csv"
+          "$out/transport" | tee "$out/transport-fixtures.csv"
+          "$out/lab" --bench > "$out/benchmark.csv"
+          "$out/lab" --image "$out/maze.ppm"
+          g++ -std=c++20 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer tools/thermodynamics_preflight/lab.cpp -o "$out/lab-san"
+          g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tools/thermodynamics_preflight/transport_test.cpp -o "$out/transport-san"
+          "$out/lab-san" | tee "$out/sanitizer.csv"
+          "$out/transport-san" | tee "$out/transport-sanitizer.csv"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thermal-linux-research
+          path: |
+            build/thermodynamics-preflight/*.csv
+            build/thermodynamics-preflight/*.txt
+            build/thermodynamics-preflight/*.sha256
+            build/thermodynamics-preflight/*.ppm
+          if-no-files-found: error
+  windows-standalone:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Compile and execute MSVC standalone operators
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          mkdir build\thermodynamics-preflight
+          git rev-parse HEAD > build\thermodynamics-preflight\checkout.txt
+          cl /nologo /EHsc /std:c++20 /O2 /W4 tools\thermodynamics_preflight\lab.cpp /Fe:build\thermodynamics-preflight\lab.exe
+          if errorlevel 1 exit /b 1
+          cl /nologo /EHsc /std:c++20 /O2 /W4 tools\thermodynamics_preflight\transport_test.cpp /Fe:build\thermodynamics-preflight\transport.exe
+          if errorlevel 1 exit /b 1
+          build\thermodynamics-preflight\lab.exe > build\thermodynamics-preflight\fixtures.csv
+          if errorlevel 1 exit /b 1
+          build\thermodynamics-preflight\transport.exe > build\thermodynamics-preflight\transport-fixtures.csv
+          if errorlevel 1 exit /b 1
+          build\thermodynamics-preflight\lab.exe --bench > build\thermodynamics-preflight\benchmark.csv
+          if errorlevel 1 exit /b 1
+          type build\thermodynamics-preflight\fixtures.csv
+          type build\thermodynamics-preflight\transport-fixtures.csv
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thermal-windows-research
+          path: |
+            build/thermodynamics-preflight/*.csv
+            build/thermodynamics-preflight/*.txt
+          if-no-files-found: error
+  native-world-witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Compile and run actual World two-cell net transfer witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=build/thermal-world-witness
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/checkout.txt"
+          g++ --version > "$out/compiler.txt"
+          git ls-files -z native/include native/src tools/thermodynamics_preflight | xargs -0 sha256sum > "$out/sources.sha256"
+          flags=(-std=c++20 -O1 -g -pthread -I native/include)
+          objects=()
+          for unit in world material_rules scheduler_geometry settled_world_discovery; do
+            g++ "${flags[@]}" -c "native/src/$unit.cpp" -o "$out/$unit.o" 2>&1 | tee "$out/build-$unit.log"
+            objects+=("$out/$unit.o")
+          done
+          g++ "${flags[@]}" tools/thermodynamics_preflight/world_witness.cpp "${objects[@]}" -o "$out/witness" 2>&1 | tee "$out/build-witness.log"
+          "$out/witness" | tee "$out/world-witness.csv"
+          g++ "${flags[@]}" tools/thermodynamics_preflight/world_integration.cpp "${objects[@]}" -o "$out/integrated" 2>&1 | tee "$out/build-integrated.log"
+          "$out/integrated" | tee "$out/world-integrated.csv"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thermal-native-world-research
+          path: |
+            build/thermal-world-witness/*.csv
+            build/thermal-world-witness/*.txt
+            build/thermal-world-witness/*.sha256
+            build/thermal-world-witness/*.log
+          if-no-files-found: error
+
+  windows-native-world:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Build actual native World and execute integrated fixtures
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          mkdir build\thermal-native-msvc
+          git rev-parse HEAD > build\thermal-native-msvc\checkout.txt
+          cl /nologo /EHsc /std:c++20 /O2 /I native\include /c native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp
+          if errorlevel 1 exit /b 1
+          cl /nologo /EHsc /std:c++20 /O2 /I native\include tools\thermodynamics_preflight\world_integration.cpp world.obj material_rules.obj scheduler_geometry.obj settled_world_discovery.obj /Fe:build\thermal-native-msvc\integrated.exe
+          if errorlevel 1 exit /b 1
+          build\thermal-native-msvc\integrated.exe > build\thermal-native-msvc\world-integrated.csv
+          if errorlevel 1 exit /b 1
+          type build\thermal-native-msvc\world-integrated.csv
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thermal-native-msvc
+          path: |
+            build/thermal-native-msvc/*.csv
+            build/thermal-native-msvc/*.txt
+          if-no-files-found: error

@@ -31,6 +31,8 @@ namespace cybersand {
 
 class RenderSnapshotExchange;
 class PreparedWorldBuilder;
+struct ExperimentalThermalDomain;
+class ExperimentalThermalWorld;
 
 enum class SimulationBackend : std::uint8_t {
     SerialInPlace = 0,
@@ -575,6 +577,7 @@ private:
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
         std::optional<LiquidStateProjection> projection) const;
     friend class PreparedWorldBuilder;
+    friend class ExperimentalThermalWorld;
     friend class RenderSnapshotExchange;
 
     struct Chunk;
@@ -599,6 +602,8 @@ private:
     };
 
     WorldConfig config_;
+    // Allocated only by the exclusive experimental owner; ordinary Cell unchanged.
+    std::unique_ptr<ExperimentalThermalDomain> experimental_thermal_;
     std::unique_ptr<MaterialAuditionState> material_audition_;
     MaterialAuditionWorldToken material_audition_world_id_;
     std::uint64_t material_audition_revision_ = 0;
