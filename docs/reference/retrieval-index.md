@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Cumulative mechanical reconciliation 001 — Draft/HOLD
+
+The [ordinary Workbench contract](../architecture/cumulative-workbench-mechanics.md) owns joined-worker custody, Structures enablement, authoring and retirement. The [material component](../architecture/workbench-mechanical-material.md) owns coherent admission and native continuity. The [owner route](../operations/cumulative-mechanical-owner-evaluation.md) describes six ordinary scenarios and authored-start persistence. PR #894 joins #892 cumulative native/material lineage with #886 implementation source. Fresh qualification and physical owner acceptance are distinct. CCD, general throughput, botanical maturity, coherent reconstruction and material-dependent mass remain open.
+
 ## Ordinary Workbench production 002
 
 Use the [portable Workbench owner routes](../operations/workbench-production-002-evaluation.md)
@@ -51,6 +55,22 @@ are additive. Existing frozen questions, historical source locks and predecessor
 runtime results retain their own scope. PR #813 remains Draft/HOLD with hosted
 Windows, integrated performance and physical owner acceptance pending at this
 checkpoint.
+
+## Mechanical consumer convergence
+
+For sole ownership, dynamic cohorts, native leases, segmented time and partial
+completion, read the [mechanical consumer contract](../architecture/mechanical-consumers.md).
+For application-point transformations, command planning reads, finite actuators
+and environmental adapter scope, read the [shared adapter contract](../architecture/mechanical-consumer-adapters.md).
+The [qualification runbook](../operations/mechanical-consumer-convergence.md)
+owns source-bound delivery and the separate physical owner decision.
+[Focused questions](retrieval-questions-mechanical-consumers.json) supplement
+the unchanged frozen evaluation set.
+
+## Rapier production completion
+
+The [production runbook](../operations/rapier-production-convergence.md) owns source/runtime selection, mandatory qualification, explicit limitations and physical owner acceptance. The [owned-session contract](../architecture/rapier-owned-physics-sessions.md) owns command, completed observation, native response and reconstruction semantics. [Completion questions](retrieval-questions-rapier-completion.json) are additive to the unchanged frozen evaluation set; original negative evidence remains separately attributed.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

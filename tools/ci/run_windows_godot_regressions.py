@@ -22,7 +22,10 @@ ROOT = runner.ROOT
 PROVENANCE = "godot/addons/cybersand_native/runtime-provenance.json"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
-RAPIER_SHA256 = "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+# Selected production-repair runtime at ec375537, authenticated again through
+# the committed override manifest and canonical LFS pointer below. Historical
+# readback tools retain their original runtime pins.
+RAPIER_SHA256 = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
 GODOT_VERSION = "4.7.stable.official.5b4e0cb0f"
 GODOT_SHA512 = (
     "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e"
@@ -320,6 +323,10 @@ def main() -> int:
             godot, report["godot_identity"] = prepare_godot(args.godot_archive.resolve())
             report["godot_version"] = report["godot_identity"]["version"]
         os.environ["CYBERSAND_SOURCE_REVISION"] = source
+        # verify_retained_runtime above has already authenticated these bytes
+        # against the source-built candidate or retained provenance. Preserve
+        # that independent expected digest for the original botanical fixtures.
+        os.environ.update(runner.native_qualification_environment(report["cybersand_runtime"]["sha256"], source))
         execute_cases(str(godot), output, report, cases,
                       shard_count=args.shard_count, shard_index=args.shard_index, budget=budget)
         with metadata_budget():

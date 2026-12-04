@@ -4,7 +4,10 @@ The schema-5 identity checkpoint and its original byte-level law tests remain
 frozen. This separate owner-authorised route admits only reviewed source bytes
 in botanical computation and World scheduling. It cannot change material rows,
 cell carriers, liquid laws, generated capabilities or historical evidence.
-Runtime equivalence and performance still require independent execution.
+The separately named cumulative routes below also authenticate the native
+performance join and coherent-material ownership hooks. Their explicit source
+scopes do not broaden any earlier mission. Runtime equivalence and performance
+still require independent execution; source admission is not scientific closure.
 """
 from __future__ import annotations
 
@@ -15,6 +18,9 @@ BASE_SOURCE = "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
 MISSION = "MEGAFLORA-PERFORMANCE-001"
 CONVERGENCE_MISSION = "MATERIAL-RENAISSANCE-CONVERGENCE-002"
 PERFORMANCE_CLOSURE_MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
+NATIVE_CONVERGENCE_MISSION = "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002"
+MECHANICAL_CONVERGENCE_MISSION = "CUMULATIVE-MECHANICAL-RECONCILIATION-001"
+CUMULATIVE_ONLY_PATHS = frozenset(("native/src/world_pressure.inc", "native/src/world_quantity.inc"))
 # Literal rule fragments introduced by the 004 computational boundary. Their
 # admission remains exclusive to that mission; historical scopes stay frozen.
 ORDINARY_DISPATCH_PATHS = frozenset((
@@ -35,7 +41,7 @@ ALLOWED_PATHS = frozenset((
     "native/include/cybersand/megaflora_work_census.hpp",
     "native/include/cybersand/native_work_profile.hpp",
     "native/include/cybersand/botanical_noop_cache.hpp",
-)) | ORDINARY_DISPATCH_PATHS
+)) | ORDINARY_DISPATCH_PATHS | CUMULATIVE_ONLY_PATHS
 ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
                          "native/include/cybersand/native_work_profile.hpp",
                          "native/include/cybersand/botanical_noop_cache.hpp")) | ORDINARY_DISPATCH_PATHS
@@ -43,7 +49,7 @@ ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
 # the old descriptor, species, Wave, or carrier contracts. New computation
 # paths still require a deliberate, separately reviewed scope change here.
 MISSION_PATHS = {
-    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS,
+    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS - CUMULATIVE_ONLY_PATHS,
     CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                   "native/src/world_megaflora.inc",
                                   "native/include/cybersand/botanical_noop_cache.hpp")),
@@ -53,8 +59,13 @@ MISSION_PATHS = {
     # independent final-source execution are still mandatory for every byte.
     PERFORMANCE_CLOSURE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                          "native/include/cybersand/megaflora_work_census.hpp")) | ORDINARY_DISPATCH_PATHS,
+    NATIVE_CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
+                                          "native/src/world_wave.inc")) | CUMULATIVE_ONLY_PATHS,
+    MECHANICAL_CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
+                                              "native/src/world_base_kernels.inc", "native/src/world_quantity.inc")),
 }
-MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2}
+MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
+                 NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -119,6 +130,19 @@ TRANSITIONS: tuple[dict, ...] = (
     {'path': 'native/src/world_water_rule.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': 'e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
 )
 
+# Exact cumulative implementation checkpoints; original transitions above remain frozen.
+TRANSITIONS += (
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': '7794b15d44966b255e98065a5b36f49c29bd1f88', 'from_lf_sha256': '9944741399fab74528e3165bfff6672ad26226b3e75d1d6e1fccd7ca2e3e2af3', 'to_lf_sha256': '9e0041ef3d8afa74aa3cefe0c7b3c3729dfa64a8ca7b19828d11016434c145b8', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002'},
+    {'path': 'native/src/world.cpp', 'source_commit': '7794b15d44966b255e98065a5b36f49c29bd1f88', 'from_lf_sha256': '360505adfb17e2c665076008872df7770befae647fddf9c382ae070206a3cb8a', 'to_lf_sha256': '5bbd171ed83498bf97ba991a1a68a95a7464e1a01686578a5fe6dd64e3a7c93a', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002'},
+    {'path': 'native/src/world_pressure.inc', 'source_commit': '7794b15d44966b255e98065a5b36f49c29bd1f88', 'from_lf_sha256': 'afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04', 'to_lf_sha256': 'e7c7980c490ccf1bbc9019b2be45dbff3bcf16e3670412d458710438c4c58ec6', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002'},
+    {'path': 'native/src/world_quantity.inc', 'source_commit': '7794b15d44966b255e98065a5b36f49c29bd1f88', 'from_lf_sha256': '4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489', 'to_lf_sha256': '7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002'},
+    {'path': 'native/src/world_wave.inc', 'source_commit': '7794b15d44966b255e98065a5b36f49c29bd1f88', 'from_lf_sha256': '9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f', 'to_lf_sha256': 'b76e05837703c5d1977ad0dcfe7105e938db3974fdda5c551a7e4beffdc408dd', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': '625f3d9fdc9421049db720d60a33baa0157efcfd', 'from_lf_sha256': '9e0041ef3d8afa74aa3cefe0c7b3c3729dfa64a8ca7b19828d11016434c145b8', 'to_lf_sha256': 'c1eb17e7bbc4bad3b9491057bbea486013f524d5afa7879b229a29937f8d59d2', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-MECHANICAL-RECONCILIATION-001'},
+    {'path': 'native/src/world.cpp', 'source_commit': '625f3d9fdc9421049db720d60a33baa0157efcfd', 'from_lf_sha256': '5bbd171ed83498bf97ba991a1a68a95a7464e1a01686578a5fe6dd64e3a7c93a', 'to_lf_sha256': '41b910937856bc42692bc4d126f372078cc8d7e38c4b5b213b3faee1b04ae488', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-MECHANICAL-RECONCILIATION-001'},
+    {'path': 'native/src/world_base_kernels.inc', 'source_commit': '625f3d9fdc9421049db720d60a33baa0157efcfd', 'from_lf_sha256': '27791b071532d55026a5ba647238e8b1e103ecacf215a0b3d90983abeedaf8d0', 'to_lf_sha256': 'a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-MECHANICAL-RECONCILIATION-001'},
+    {'path': 'native/src/world_quantity.inc', 'source_commit': '625f3d9fdc9421049db720d60a33baa0157efcfd', 'from_lf_sha256': '7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97', 'to_lf_sha256': '1c8e5742eafd6540a8d31521ac1d4c3ce9531c08e062d1bb63a9a7fb102cc027', 'record': 'docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md', 'mission': 'CUMULATIVE-MECHANICAL-RECONCILIATION-001'},
+)
+
 
 def admitted(root: Path, repository: Path, successor: dict, guard, *, transitions=None) -> dict:
     """Authenticate the complete frozen inventory, then a narrow exact chain."""
@@ -149,6 +173,7 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
 
     latest = BASE_SOURCE
     latest_mission = MISSION
+    legacy_wave_source = BASE_SOURCE
     for index, entry in enumerate(records):
         where = f"transition {index}: "
         require(isinstance(entry, dict) and set(entry) == FIELDS, where + "exact fields required")
@@ -179,6 +204,8 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
         expected[name] = entry["to_lf_sha256"]
         latest = commit
         latest_mission = mission
+        if name == "native/src/world_wave.inc" and MISSION_ORDER[mission] < MISSION_ORDER[NATIVE_CONVERGENCE_MISSION]:
+            legacy_wave_source = commit
 
     current = {}
     for name, digest in sorted(expected.items()):
@@ -194,8 +221,12 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
     wave = "native/src/world_wave.inc"
     if wave in current:
         original_wave = guard._retained_file(repository, BASE_SOURCE, wave)
-        require(guard.sha(current[wave]) == guard.sha(original_wave) or wave_invalidation_only(original_wave, current[wave]),
+        legacy_wave = guard._retained_file(repository, legacy_wave_source, wave)
+        require(guard.sha(legacy_wave) == guard.sha(original_wave) or wave_invalidation_only(original_wave, legacy_wave),
                 "Wave source permits only the exact coordinator botanical invalidation seam")
+        if MISSION_ORDER[latest_mission] < MISSION_ORDER[NATIVE_CONVERGENCE_MISSION]:
+            require(guard.sha(current[wave]) == guard.sha(original_wave) or wave_invalidation_only(original_wave, current[wave]),
+                    "Wave source permits only the exact coordinator botanical invalidation seam")
     return {"source_commit": latest, "base_source_commit": BASE_SOURCE,
             "mission": latest_mission, "disposition": "Draft/HOLD", "transitions": list(records),
             "input_count": len(current), "sources": current, "runtime_execution": False}

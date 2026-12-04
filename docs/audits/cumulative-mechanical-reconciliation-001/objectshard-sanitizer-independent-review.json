@@ -1,0 +1,25 @@
+{
+  "address_or_undefined_sanitizer_diagnostics": [],
+  "checks": {
+    "admission": 28092,
+    "chemistry": 7778,
+    "contact": 81255,
+    "coordinator": 19963,
+    "retained_unlabelled_suite_1": 7261,
+    "retained_unlabelled_suite_2": 22,
+    "storage": 13672
+  },
+  "disposition": "Draft/HOLD",
+  "failures": 0,
+  "leak_checking": false,
+  "raw": {
+    "gzip_sha256": "096b7c76553ee555411edf8cd23251c9c719f830d26d0721f6a3c860f4dc5bbc",
+    "original_bytes": 18702,
+    "original_sha256": "dba89101f448dd25a815ad6b01ae1ce1b45b09ae3c69b11cef49412989037629",
+    "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/objectshard-seven-suites-sanitized.log.gz"
+  },
+  "retained_failed_leak_attempt": "Original leak-enabled execution failed because LeakSanitizer cannot finalize under ptrace; not a leak-clean result.",
+  "schema": "cybersand.cmr001.sanitizer-independent-review.v1",
+  "scope": "A independently read B actual seven-suite ASan/UBSan original log, not an additional A execution.",
+  "status": "PASS_RECEIPT_REVIEW"
+}

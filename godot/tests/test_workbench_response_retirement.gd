@@ -93,6 +93,10 @@ func establish() -> bool:
 			"torque_multiplier":1.0,"boost_multiplier":2.0}}]
 	if not check(session.configure(roster,stage.get_world_2d().space,EPOCH),
 			"actual_workbench_physical_owner_configures"): return false
+	var expected_owned: bool = OS.get_cmdline_user_args().has("--rapier-production-owned")
+	check(session.bridge.production_owner_active()==expected_owned,
+		"actual_mechanical_owner_matches_requested_route")
+	observations["production_owned"] = session.bridge.production_owner_active()
 	first_sample = session.pack_workbench_sample()
 	if not check(not first_sample.is_empty() and first_sample.states.size()>10
 			and first_sample.bodies.size()==session.bodies().size(),"actual_rid_sample_has_complete_owner_map"): return false
@@ -519,7 +523,8 @@ func finish() -> void:
 	await process_frame
 	normal_cleanup = stopped and closed and not is_instance_valid(host) and not is_instance_valid(session)
 	check(normal_cleanup,"ordinary_native_and_physical_cleanup_completes")
-	var record := {"schema":"workbench-response-retirement-v1","checks":checks,"failures":failures,
+	var record := {"schema":"workbench-response-retirement-v1","ok":failures.is_empty() and normal_cleanup,
+		"checks":checks,"failures":failures,
 		"headless":DisplayServer.get_name()=="headless","observations":observations,
 		"normal_cleanup":normal_cleanup}
 	print("WB_RESPONSE_RETIREMENT ",JSON.stringify(Registry._json_value(record)))

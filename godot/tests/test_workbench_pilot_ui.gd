@@ -231,7 +231,14 @@ func run() -> void:
 			await process_frame
 			if check(ui._roster.is_visible_in_tree() and ui._model.is_visible_in_tree(),
 					"Actors & sources exposes the original pilot and placement controls"):
-				await test_roster()
+				# Production deliberately preserves Free camera on selection.
+				# This suite requires automatic visibility after remote placement
+				# and pilot handover, so choose the admitted Follow contract using
+				# the same actual picker route as the roster and placement controls.
+				check(ui._camera.selected == 0,"blank Workbench preserves Free camera default")
+				await pick(ui._camera,1)
+				if check(ui._camera.selected == 1,"real camera picker selects Follow selected"):
+					await test_roster()
 	main.queue_free()
 	await process_frame
 	await process_frame

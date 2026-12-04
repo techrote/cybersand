@@ -220,6 +220,7 @@ Dictionary CyberNativeCellWorld::get_material_audition_state() const try {
 }
 
 Dictionary CyberNativeCellWorld::apply_material_audition(const Dictionary& request) {
+    if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
     bool activated = false;
     std::uint64_t activated_world = 0, activated_revision = 0;
     try {

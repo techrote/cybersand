@@ -36,6 +36,12 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [Draft PR #815](operations/production-convergence-closeout.md) implements the accepted Wave, polling, epoch and resident-World portfolio on accepted main. Exact-source qualification, source-matched runtimes and owner physical acceptance remain separate gates; no merge is authorized.
 
 
+**Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
+
+**Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.
+
+**Rapier production convergence and completion — Draft/HOLD:** [selected backend, owned Workbench transactions, bounded reconstruction and downstream adoption](operations/rapier-production-convergence.md). [Principal PR #863](https://github.com/techrote/cybersand/pull/863) requires physical Windows owner acceptance.
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Megaflora — landscape-scale candidate

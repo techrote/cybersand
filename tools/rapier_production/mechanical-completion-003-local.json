@@ -1,0 +1,1795 @@
+{
+  "apparatus_history": [
+    {
+      "log_name": "membership-before.log",
+      "reason": "typed Array assignment error; corrected before recording comparable source results",
+      "sha256": "f359cd998fda6f1ea9cc7b09d0c5ab809e2953d5a7bc75ed09edc4c4c4fbb1ec",
+      "status": "invalid apparatus"
+    },
+    {
+      "log_name": "native-property-before.log",
+      "reason": "untyped drives Array prevented native specimen execution; corrected before source comparison",
+      "sha256": "f9f62c8c72ce43f90c0c91257b8134367431a9f15d5cf93c29796d7f23a4a872",
+      "status": "invalid apparatus"
+    },
+    {
+      "log_name": "native-property-after.log",
+      "reason": "inverse-mass getters alone did not distinguish static body mode; explicit mode snapshot/comparison added",
+      "sha256": "bf3e4476488af51a62d146be2c0d342b297316727fc620fbae56a7a0c7575f74",
+      "status": "failed corrective candidate"
+    }
+  ],
+  "cases": [
+    {
+      "after": {
+        "engine_diagnostics": false,
+        "log_name": "membership-final-source.log",
+        "log_sha256": "d9341234dd556bddc756d2ec0277d2932fdc4a8e03bed04b667c31c43022e543",
+        "returncode": 0,
+        "terminal": {
+          "checks": 43,
+          "failures": [],
+          "ok": true,
+          "witnesses": [
+            {
+              "case": "owned/foreign",
+              "initial_error": 30,
+              "retry": {
+                "accepted": true,
+                "applied_sequence": 0,
+                "command_count": 0,
+                "command_latency_usec": 0,
+                "generation": 1,
+                "publication_usec": 9,
+                "published_sequence": 0,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "owned/mixed",
+              "initial_error": 30,
+              "retry": {
+                "accepted": true,
+                "applied_sequence": 0,
+                "command_count": 0,
+                "command_latency_usec": 0,
+                "generation": 2,
+                "publication_usec": 7,
+                "published_sequence": 0,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "moved/owned",
+              "next_step": 1,
+              "refused": {
+                "accepted": false,
+                "expected_sequence": 1,
+                "generation": 3,
+                "reason": "retired_body",
+                "target_step": 1
+              }
+            },
+            {
+              "case": "compatibility/foreign",
+              "initial_error": 30,
+              "retry": {
+                "accepted": true,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "compatibility/mixed",
+              "initial_error": 30,
+              "retry": {
+                "accepted": true,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "moved/compatibility",
+              "next_step": 1,
+              "refused": {
+                "accepted": false,
+                "reason": "retired_body"
+              }
+            }
+          ]
+        }
+      },
+      "before": {
+        "engine_diagnostics": false,
+        "log_name": "membership-before-final.log",
+        "log_sha256": "960503871434bc9ab3a3e1e95172c2bf72bc28de49e41ede9b44dd3f384b6308",
+        "terminal": {
+          "checks": 43,
+          "failures": [
+            "compatibility/foreign:foreign membership refuses before acquisition",
+            "compatibility/foreign:refusal grants no stepping authority",
+            "compatibility/foreign:refusal spends no lease/generation",
+            "compatibility/foreign:invalid registration cannot mutate foreign material or CCD",
+            "compatibility/mixed:foreign membership refuses before acquisition",
+            "compatibility/mixed:refusal grants no stepping authority",
+            "compatibility/mixed:refusal spends no lease/generation",
+            "compatibility/mixed:invalid registration cannot mutate foreign material or CCD",
+            "moved/compatibility:membership loss retires before integration"
+          ],
+          "ok": false,
+          "witnesses": [
+            {
+              "case": "owned/foreign",
+              "initial_error": 30,
+              "retry": {
+                "accepted": true,
+                "applied_sequence": 0,
+                "command_count": 0,
+                "command_latency_usec": 0,
+                "generation": 1,
+                "publication_usec": 7,
+                "published_sequence": 0,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "owned/mixed",
+              "initial_error": 30,
+              "retry": {
+                "accepted": true,
+                "applied_sequence": 0,
+                "command_count": 0,
+                "command_latency_usec": 0,
+                "generation": 2,
+                "publication_usec": 7,
+                "published_sequence": 0,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "moved/owned",
+              "next_step": 1,
+              "refused": {
+                "accepted": false,
+                "expected_sequence": 1,
+                "generation": 3,
+                "reason": "retired_body",
+                "target_step": 1
+              }
+            },
+            {
+              "case": "compatibility/foreign",
+              "initial_error": 0,
+              "retry": {
+                "accepted": true,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "compatibility/mixed",
+              "initial_error": 0,
+              "retry": {
+                "accepted": true,
+                "reason": "stepped",
+                "step": 1
+              }
+            },
+            {
+              "case": "moved/compatibility",
+              "next_step": 1,
+              "refused": {
+                "accepted": true,
+                "reason": "stepped",
+                "step": 1
+              }
+            }
+          ]
+        }
+      },
+      "case": "membership"
+    },
+    {
+      "after": {
+        "engine_diagnostics": false,
+        "log_name": "native-property-final-source.log",
+        "log_sha256": "25037b7956c24c4a15f03d22a522fedb787783664c9e70bca620f71f535ab75b",
+        "returncode": 0,
+        "terminal": {
+          "checks": 305,
+          "failures": [],
+          "ok": true,
+          "records": [
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            }
+          ]
+        }
+      },
+      "before": {
+        "engine_diagnostics": false,
+        "log_name": "native-property-before-valid.log",
+        "log_sha256": "de530a1fdd4f35cf1159ace4f0ee7eca685bac29c821a9393402f39b76f7332e",
+        "terminal": {
+          "checks": 305,
+          "failures": [
+            "mass/ownedfalse/angle0.000:only current physical properties receive native delivery",
+            "mass/ownedfalse/angle0.000:stale properties have explicit refusal",
+            "mass/ownedfalse/angle0.000:refused response cannot alter linear/angular motion",
+            "mass/ownedfalse/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "mass/ownedfalse/angle0.000:restored properties receive exactly one physical response",
+            "inertia/ownedfalse/angle0.000:only current physical properties receive native delivery",
+            "inertia/ownedfalse/angle0.000:stale properties have explicit refusal",
+            "inertia/ownedfalse/angle0.000:refused response cannot alter linear/angular motion",
+            "inertia/ownedfalse/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "inertia/ownedfalse/angle0.000:restored properties receive exactly one physical response",
+            "com/ownedfalse/angle0.000:only current physical properties receive native delivery",
+            "com/ownedfalse/angle0.000:stale properties have explicit refusal",
+            "com/ownedfalse/angle0.000:refused response cannot alter linear/angular motion",
+            "com/ownedfalse/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "com/ownedfalse/angle0.000:restored properties receive exactly one physical response",
+            "static/ownedfalse/angle0.000:only current physical properties receive native delivery",
+            "static/ownedfalse/angle0.000:stale properties have explicit refusal",
+            "static/ownedfalse/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "static/ownedfalse/angle0.000:restored properties receive exactly one physical response",
+            "mass/ownedfalse/angle1.571:only current physical properties receive native delivery",
+            "mass/ownedfalse/angle1.571:stale properties have explicit refusal",
+            "mass/ownedfalse/angle1.571:refused response cannot alter linear/angular motion",
+            "mass/ownedfalse/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "mass/ownedfalse/angle1.571:restored properties receive exactly one physical response",
+            "inertia/ownedfalse/angle1.571:only current physical properties receive native delivery",
+            "inertia/ownedfalse/angle1.571:stale properties have explicit refusal",
+            "inertia/ownedfalse/angle1.571:refused response cannot alter linear/angular motion",
+            "inertia/ownedfalse/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "inertia/ownedfalse/angle1.571:restored properties receive exactly one physical response",
+            "com/ownedfalse/angle1.571:only current physical properties receive native delivery",
+            "com/ownedfalse/angle1.571:stale properties have explicit refusal",
+            "com/ownedfalse/angle1.571:refused response cannot alter linear/angular motion",
+            "com/ownedfalse/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "com/ownedfalse/angle1.571:restored properties receive exactly one physical response",
+            "static/ownedfalse/angle1.571:only current physical properties receive native delivery",
+            "static/ownedfalse/angle1.571:stale properties have explicit refusal",
+            "static/ownedfalse/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "static/ownedfalse/angle1.571:restored properties receive exactly one physical response",
+            "mass/ownedtrue/angle0.000:only current physical properties receive native delivery",
+            "mass/ownedtrue/angle0.000:stale properties have explicit refusal",
+            "mass/ownedtrue/angle0.000:refused response cannot alter linear/angular motion",
+            "mass/ownedtrue/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "mass/ownedtrue/angle0.000:restored properties receive exactly one physical response",
+            "inertia/ownedtrue/angle0.000:only current physical properties receive native delivery",
+            "inertia/ownedtrue/angle0.000:stale properties have explicit refusal",
+            "inertia/ownedtrue/angle0.000:refused response cannot alter linear/angular motion",
+            "inertia/ownedtrue/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "inertia/ownedtrue/angle0.000:restored properties receive exactly one physical response",
+            "com/ownedtrue/angle0.000:only current physical properties receive native delivery",
+            "com/ownedtrue/angle0.000:stale properties have explicit refusal",
+            "com/ownedtrue/angle0.000:refused response cannot alter linear/angular motion",
+            "com/ownedtrue/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "com/ownedtrue/angle0.000:restored properties receive exactly one physical response",
+            "static/ownedtrue/angle0.000:only current physical properties receive native delivery",
+            "static/ownedtrue/angle0.000:stale properties have explicit refusal",
+            "static/ownedtrue/angle0.000:refusal preserves unconsumed sample for exact-property retry",
+            "static/ownedtrue/angle0.000:restored properties receive exactly one physical response",
+            "mass/ownedtrue/angle1.571:only current physical properties receive native delivery",
+            "mass/ownedtrue/angle1.571:stale properties have explicit refusal",
+            "mass/ownedtrue/angle1.571:refused response cannot alter linear/angular motion",
+            "mass/ownedtrue/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "mass/ownedtrue/angle1.571:restored properties receive exactly one physical response",
+            "inertia/ownedtrue/angle1.571:only current physical properties receive native delivery",
+            "inertia/ownedtrue/angle1.571:stale properties have explicit refusal",
+            "inertia/ownedtrue/angle1.571:refused response cannot alter linear/angular motion",
+            "inertia/ownedtrue/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "inertia/ownedtrue/angle1.571:restored properties receive exactly one physical response",
+            "com/ownedtrue/angle1.571:only current physical properties receive native delivery",
+            "com/ownedtrue/angle1.571:stale properties have explicit refusal",
+            "com/ownedtrue/angle1.571:refused response cannot alter linear/angular motion",
+            "com/ownedtrue/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "com/ownedtrue/angle1.571:restored properties receive exactly one physical response",
+            "static/ownedtrue/angle1.571:only current physical properties receive native delivery",
+            "static/ownedtrue/angle1.571:stale properties have explicit refusal",
+            "static/ownedtrue/angle1.571:refusal preserves unconsumed sample for exact-property retry",
+            "static/ownedtrue/angle1.571:restored properties receive exactly one physical response"
+          ],
+          "ok": false,
+          "records": [
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 2,
+              "case": "mass/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "inertia/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "com/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.80749998986721
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "static/ownedfalse/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 2,
+              "case": "mass/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "inertia/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "com/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.712499991059303
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "static/ownedfalse/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 2,
+              "case": "mass/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "inertia/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "com/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.80749998986721
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "static/ownedtrue/angle0.000",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 2,
+              "case": "mass/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "inertia/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "com/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.712499991059303
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "static/ownedtrue/angle1.571",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            }
+          ]
+        }
+      },
+      "case": "native-properties"
+    },
+    {
+      "after": {
+        "engine_diagnostics": false,
+        "log_name": "mass-publication-final-source.log",
+        "log_sha256": "f541ea76e1cf8b900b011a6fd4a7025cfa797030d8a5d0ab62eed7c5b7c662f7",
+        "returncode": 0,
+        "terminal": {
+          "checks": 330,
+          "failures": [],
+          "mass_callback_revisions": 1,
+          "mass_revisions": 8,
+          "ok": true,
+          "scope": "authoritative completed mass observation; raw changes do not grant native response authority"
+        }
+      },
+      "before": {
+        "engine_diagnostics": true,
+        "log_name": "mass-publication-before.log",
+        "log_sha256": "756896d0fc07d14fb865734ecd57f2c0ca8d46177f14e770c9aa9e45a6c7c3fa",
+        "terminal": {
+          "checks": 330,
+          "failures": [
+            "sleeping external transform body 0 field 6 matches actual completed server state",
+            "sleeping external transform body 1 field 6 matches actual completed server state",
+            "sleeping external transform body 2 field 6 matches actual completed server state",
+            "contact turn 0 body 0 field 6 matches actual completed server state",
+            "contact turn 0 body 1 field 6 matches actual completed server state",
+            "contact turn 0 body 2 field 6 matches actual completed server state",
+            "sleep/wake turn 0 body 0 field 6 matches actual completed server state",
+            "sleep/wake turn 0 body 1 field 6 matches actual completed server state",
+            "sleep/wake turn 0 body 2 field 6 matches actual completed server state",
+            "sleep/wake turn 1 body 0 field 6 matches actual completed server state",
+            "sleep/wake turn 1 body 1 field 6 matches actual completed server state",
+            "sleep/wake turn 1 body 2 field 6 matches actual completed server state",
+            "sleep/wake turn 2 body 0 field 6 matches actual completed server state",
+            "sleep/wake turn 2 body 1 field 6 matches actual completed server state",
+            "sleep/wake turn 2 body 2 field 6 matches actual completed server state",
+            "sleep/wake turn 3 body 0 field 6 matches actual completed server state",
+            "sleep/wake turn 3 body 1 field 6 matches actual completed server state",
+            "sleep/wake turn 3 body 2 field 6 matches actual completed server state",
+            "sleep/wake turn 4 body 0 field 6 matches actual completed server state",
+            "sleep/wake turn 4 body 1 field 6 matches actual completed server state",
+            "sleep/wake turn 4 body 2 field 6 matches actual completed server state",
+            "sleep/wake turn 5 body 0 field 6 matches actual completed server state",
+            "sleep/wake turn 5 body 1 field 6 matches actual completed server state",
+            "sleep/wake turn 5 body 2 field 6 matches actual completed server state"
+          ],
+          "mass_callback_revisions": 1,
+          "mass_revisions": 8,
+          "ok": false,
+          "scope": "authoritative completed mass observation; raw changes do not grant native response authority"
+        }
+      },
+      "case": "mass-publication"
+    }
+  ],
+  "date": "2026-12-02",
+  "disposition": "Draft/HOLD",
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "limitations": [
+    "Local exact selected Linux runtime only; final cumulative Linux and Windows execution remains separate.",
+    "No physical owner acceptance.",
+    "Raw shape/scale mutations bypassing prepared replacement remain unsupported.",
+    "This mechanical safeguard does not provide reciprocal energy conservation or arbitrary native material transfer."
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "predecessor_source": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+  "regressions": [
+    {
+      "case": "owned",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_owned_session.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 0.6157882679999602,
+      "log_name": "owned-regression.log",
+      "log_sha256": "e44da5b392b44d226e9a3a66bb0a338753e3b6854a1bcb95fe0873193a180150",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 78,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "leases",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_production_leases.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 0.48050889299975097,
+      "log_name": "leases-regression.log",
+      "log_sha256": "75ffcc6d8539f8e9d4b5578d538598ede7d5ffe24188e81afedbac4ee28d259e",
+      "returncode": 0,
+      "terminal": {
+        "checks": 161,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "publication",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_publication_frontier.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 0.4230048019999231,
+      "log_name": "publication-regression.log",
+      "log_sha256": "d5d7b9abf983ef926d577aec12f24b5b0f05d1101ed16b1fa11ab4037c8479f4",
+      "returncode": 0,
+      "terminal": {
+        "checks": 321,
+        "failures": [],
+        "ok": true,
+        "scope": "actual completed server state, sleeping edits, query-flush mutation and detached observations"
+      }
+    },
+    {
+      "case": "ownership",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_production_ownership.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 0.4707776040004319,
+      "log_name": "ownership-regression.log",
+      "log_sha256": "518892cf46b03e8c63d09454d3a667e0393339b63c09535275e11655b8c8176c",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 100,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "structural",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_structural_transactions.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 0.4693912310003725,
+      "log_name": "structural-regression.log",
+      "log_sha256": "c89529781a3526cdb6b4dcdcf753bfeb94d344566f8e8e3e46d498b10b2e6a1b",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 93,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "semantic",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_semantic_reconstruction.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 2.939459729000191,
+      "log_name": "semantic-regression.log",
+      "log_sha256": "8ee1cb4bfe7159b8c63f5fb22a6a8473c0492732298de4b7ae6c65c41fa32ff0",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 2356,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "native-com",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_production_native_com.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 5.4564177379998,
+      "log_name": "native-com-regression.log",
+      "log_sha256": "cb3b51fd7d620a4ffb80f992d488c2e6914814bdf5196b26c1c11702f8a0e974",
+      "returncode": 0,
+      "terminal": {
+        "checks": 825,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "native-points",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_native_application_points.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 3.4570057460005046,
+      "log_name": "native-points-regression.log",
+      "log_sha256": "a44114bf04c678259894bedeb62c923ccdf1ed6b5492fe1176b5c8e73f17d46a",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 404,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "compatibility-retirement",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_compatibility_retirement.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 0.5655238669996834,
+      "log_name": "compatibility-retirement-regression.log",
+      "log_sha256": "61b5a9b2cd201bb136184b72dd4584c31a9b7ce1b01fa5987806f1f436eb202c",
+      "returncode": 0,
+      "terminal": {
+        "checks": 13,
+        "failures": [],
+        "ok": true
+      }
+    },
+    {
+      "case": "workbench-legacy",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_production_workbench.gd"
+      ],
+      "diagnostics": false,
+      "duration_sec": 13.766691280000487,
+      "log_name": "workbench-legacy-regression.log",
+      "log_sha256": "5ffc1711e90dcb749e35e9ce8c57371eca449bb2790ee90250282b2584873002",
+      "returncode": 0,
+      "terminal": {
+        "checks": 15,
+        "failures": [],
+        "ok": true,
+        "scope": "actual ordinary Workbench native worker, articulated owners, replacement and shutdown"
+      }
+    },
+    {
+      "case": "workbench-owned",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_rapier_production_workbench.gd",
+        "--",
+        "--rapier-production-owned"
+      ],
+      "diagnostics": false,
+      "duration_sec": 12.577627702999962,
+      "log_name": "workbench-owned-regression.log",
+      "log_sha256": "2b4ae984757ec8296d134636434888e0825cee289daed3cc69766f4dfc85d444",
+      "returncode": 0,
+      "terminal": {
+        "checks": 27,
+        "failures": [],
+        "ok": true,
+        "scope": "actual ordinary Workbench native worker, articulated owners, replacement and shutdown"
+      }
+    }
+  ],
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
+  },
+  "schema": "cybersand.rapier-production.mechanical-completion-003.v1",
+  "source_scope": "listed local working-tree corrections on predecessor; exact SHA256 inputs below",
+  "source_sha256": {
+    "godot/scripts/rapier_owned_session.gd": "8ff2f3ff63257c6e969b9069a5d8616d199927d52b30ada1ffe0b12b5088147a",
+    "godot/scripts/rapier_physics_bridge.gd": "7703c9bea941a06537fd17fc08f65dd68dc9e1f9ba24a70ff5115278e2459d6b",
+    "godot/scripts/workbench_physics_bridge.gd": "cd641f0554a374a256927f3ac79cd9483d3901f69a4f463affccbed12bd38549",
+    "godot/tests/test_rapier_mass_publication.gd": "5231707d3730101ccbe3299ce7bab9561048077326cb1d66fa8deb7e0420d197",
+    "godot/tests/test_rapier_native_property_frontier.gd": "6953f583957f455331d093d97923ce33a0a4153dd4a81d094af7e5e9f5318db3",
+    "godot/tests/test_rapier_production_membership.gd": "8124ae93ac1b4a23a5d332fb4663061e1f9777728d175153cb7752e473533a79",
+    "godot/tests/test_rapier_publication_frontier.gd": "f620f6abbda50d4c6a8088cbe5379d523e6879d6634d05b446c5da885870ed8c"
+  },
+  "validation": {
+    "diff_check": "passed",
+    "docs": "passed",
+    "historical_m11_integrity": "passed; 18 records and 28 source hashes",
+    "repository_identity": "passed; desktop libraries materialized",
+    "retrieval": {
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7247,
+      "questions": 33,
+      "sha256": "5c030623a48c15c93fcfcf62a19d24b0002d5ea535e46838429b5c92fb7e0ec4"
+    }
+  }
+}

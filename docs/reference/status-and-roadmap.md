@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Cumulative mechanical reconciliation 001 — Draft/HOLD
+
+The [ordinary Workbench contract](../architecture/cumulative-workbench-mechanics.md) owns joined-worker custody, Structures enablement, authoring and retirement. The [material component](../architecture/workbench-mechanical-material.md) owns coherent admission and native continuity. The [owner route](../operations/cumulative-mechanical-owner-evaluation.md) describes six ordinary scenarios and authored-start persistence. PR #894 joins #892 cumulative native/material lineage with #886 implementation source. Fresh qualification and physical owner acceptance are distinct. CCD, general throughput, botanical maturity, coherent reconstruction and material-dependent mass remain open.
+
 ## Ordinary Workbench production completion 002 — 2026-12-02
 
 The cumulative Draft/HOLD successor builds directly on #874 and preserves #871,
@@ -107,6 +111,38 @@ row retains 94.3084% against its unchanged 95% gate. Closing documentation is
 `b9f3e0f579a63b286a9cbf77968578debb0988c0`; earlier lane-local evidence keeps its scope. Physical owner acceptance is pending; no merge
 or Ready promotion is authorized. The dated Materials Lab and experimental-ID
 entries below retain their original checkpoint scope.
+
+## Mechanical consumer convergence — 2026-12-03
+
+**Implemented opt-in successor / Draft/HOLD with source-specific qualification:**
+[PR #886](https://github.com/techrote/cybersand/pull/886) adds a leased dynamic
+mechanical roster, actual native World interval operations, scene-backed
+ObjectShard continuation and shared environmental consumer adapters. The
+[mechanical contract](../architecture/mechanical-consumers.md) separates native
+semantic ticks from bounded solver segments and refuses invented rollback.
+The [qualification runbook](../operations/mechanical-consumer-convergence.md)
+keeps local diagnostics, pinned builds, complete application qualification,
+runtime publication and physical owner acceptance separately attributable.
+Complete individual vehicle applications and arbitrary constrained actuation
+remain outside this shared-adapter admission. Ordinary defaults are preserved.
+
+## Rapier production admission — 2026-12-03
+
+**Implemented narrow corrections / final qualification pending:** the existing
+#863 candidate selects authenticated current native/backend archives, recognizes
+its complete-provenance/native-only observation contract, preserves retired
+native-prepared identity and executes the representative consumer interfaces.
+The [production runbook](../operations/rapier-production-convergence.md#production-admission-successor--3-december-2026)
+keeps actual physical failures, incomplete populations, performance targets,
+unsupported consumer operations and physical-owner acceptance separate.
+
+## Rapier production convergence — 2026-12-02
+
+**Implemented opt-in candidate / Draft/HOLD:** [production adoption](../operations/rapier-production-convergence.md) records selected 0.35.x corrections, Workbench transaction admission, value wrenches, independent resource retirement and bounded semantic reconstruction. Source/platform evidence and unresolved CCD/publication findings remain explicit. Physical Windows acceptance and promotion are pending.
+
+Completion-003 retains the same Draft PR and adds source-bound [admission evidence](../../tools/rapier_production/completion-admission-register.json), strict current MSVC Job retirement, cross-World contact isolation, native property/roster frontiers and bounded owner diagnostics. The production runbook distinguishes passed candidate campaigns from pending final runtime publication, independently extracted Windows execution and physical owner acceptance.
+
+The native body preparation successor bounds clearing and traversal by the highest admitted identity while retaining all 4,097 storage slots and sparse identity semantics. Local identical-state comparisons support fresh pinned desktop qualification; their GCC 14.2 build and compiler contention do not establish release performance. Actual scene-entry qualification now covers collision-bench staging after the SceneTree root finishes attachment; fresh extracted Windows execution remains required.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

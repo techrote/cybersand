@@ -792,6 +792,33 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# Mechanical consumer M4 join: opt-in material ownership hooks, equivalent
+# extracted lifecycle formulas, and the separately demonstrated ordinary Acid
+# pending-reaction wake correction. This is not a blanket trace-equivalence claim.
+MECHANICAL_DONOR_TRANSITIONS = ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+    "to_lf_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
+    "source_commit": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+    "record": "docs/audits/rapier-mechanical-consumer-convergence-005/material-world-transition.md",
+    "issue": 840, "pr": 886},)
+
+
+# The same selected source adds a bounded, const stored-material census. Its
+# original quantity code is byte-identical outside that single added function.
+MECHANICAL_DONOR_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5",
+    "source_commit": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+    "record": "docs/audits/rapier-mechanical-consumer-convergence-005/material-world-transition.md",
+    "issue": 840, "pr": 886},)
+
+# #886 and #815 fork from the same World checkpoint. Authenticate the complete
+# donor branch separately; concatenating the branches invents an impossible
+# from-hash chain. The actual cumulative source union is admitted by the exact
+# schema-5 reconciliation route, not by pretending either fork was the other.
+MECHANICAL_DONOR_REVIEW_CHAIN = (*REVIEWED_TRANSITIONS, *MECHANICAL_DONOR_TRANSITIONS)
+
+
 # Keep unusual script-owned Object keys outside the pure value reuse lifetime.
 REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "from_lf_sha256": "4e97c1d67ef87b8a610024c71837a506ff13d95181179bbc7bd8e17cd361241a",
@@ -1043,17 +1070,26 @@ def _is_ancestor(repository: Path, older: str, newer: str) -> bool:
     return result.returncode == 0
 
 
-def admitted_transitions(lock: dict, transitions, repository: Path = ROOT) -> dict[str, str]:
+def admitted_transitions(lock: dict, transitions, repository: Path = ROOT,
+                         *, as_of: str | None = None) -> dict[str, str]:
     """Authenticate reviewed transitions; return each moved path's admitted LF hash.
 
     Every rule fails closed. Nothing here can change the lock, a baseline hash,
-    an identity input or a path without a committed review record.
+    an identity input or a path without a committed review record. A historical
+    view still authenticates every later transition, but returns only targets
+    already present at that exact retained checkpoint.
     """
     if not isinstance(transitions, (tuple, list)):
         raise CompatibilityError("REVIEWED_TRANSITIONS: expected an ordered sequence")
     admitted = {entry["path"]: entry["lf_sha256"] for entry in lock["source_locks"]}
     base_commit: dict[str, str] = {}
     targets: dict[str, str] = {}
+    historical: dict[str, str] = {}
+    if as_of is not None and (not isinstance(as_of, str)
+            or not re.fullmatch(r"[0-9a-f]{40}", as_of)
+            or not _is_ancestor(repository, BASELINE, as_of)
+            or not _is_ancestor(repository, as_of, "HEAD")):
+        raise CompatibilityError("reviewed historical view requires a full retained checkpoint")
     for index, entry in enumerate(transitions):
         where = f"REVIEWED_TRANSITIONS[{index}]"
         if not isinstance(entry, dict) or set(entry) != TRANSITION_FIELDS:
@@ -1103,7 +1139,9 @@ def admitted_transitions(lock: dict, transitions, repository: Path = ROOT) -> di
                 raise CompatibilityError(f"{where}: record {record} does not name {fact}")
         admitted[name] = targets[name] = entry["to_lf_sha256"]
         base_commit[name] = commit
-    return targets
+        if as_of is not None and _is_ancestor(repository, commit, as_of):
+            historical[name] = entry["to_lf_sha256"]
+    return historical if as_of is not None else targets
 
 
 def native_capability_consumers(root: Path) -> list[str]:
@@ -1832,11 +1870,17 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
             raise CompatibilityError(f"{path}: /{key}: differs from immutable {BASELINE}; "
                                      "do not refresh away a compatibility failure")
     reviewed = REVIEWED_TRANSITIONS if transitions is None else transitions
-    targets = admitted_transitions(actual_lock, reviewed, baseline_repository)
     successor = None
     authored = root / "materials/catalogue/catalogue.json"
-    if authored.is_file():
-        schema = _catalogue_json(authored.read_bytes()).get("schema_version")
+    schema = _catalogue_json(authored.read_bytes()).get("schema_version") if authored.is_file() else None
+    # The schema successors replay #807's frozen predecessor. Later valid
+    # World transitions cannot retroactively become that predecessor's bytes.
+    # Authenticate the entire chain before selecting its historical view.
+    targets = admitted_transitions(actual_lock, reviewed, baseline_repository,
+        as_of=RENAISSANCE_PREDECESSOR if schema in (2, 3, 4, 5) else None)
+    if transitions is None:
+        admitted_transitions(actual_lock, MECHANICAL_DONOR_REVIEW_CHAIN, baseline_repository)
+    if schema is not None:
         if schema == 5:
             import botanical_successor
             successor = botanical_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
@@ -1891,6 +1935,8 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
             "capability_digest": capability_digest(current["docs/reference/liquid-solver-capability-matrix.json"]),
             "fallback_slush_density": actual_lock["fallback_source_facts"]["slush_density"],
             "reviewed_transitions": copy.deepcopy(list(reviewed)),
+            "reviewed_donor_forks": (copy.deepcopy(list(MECHANICAL_DONOR_TRANSITIONS))
+                                      if transitions is None else []),
             "production_cutover": capability_route is not None,
             "generated_native_consumer": capability_route, "identity_successor": successor,
             "runtime_execution": False}

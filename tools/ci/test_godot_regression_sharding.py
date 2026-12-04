@@ -132,6 +132,151 @@ class ArtDurabilityDiagnosticTests(unittest.TestCase):
                 self.assertEqual((output / record["log"]).read_text(), original)
 
 
+class SourceBuiltRuntimeQualificationTests(unittest.TestCase):
+    """Artifact tamper controls; these small ELF headers are not engine evidence."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.artifact = self.root / "build-artifact"
+        self.installed = self.root / "installed"
+        self.artifact.mkdir()
+        self.installed.mkdir()
+        self.source = "a" * 40
+        self.native, self.rapier = (self.installed / path.name for path in subject.runtime_paths("linux"))
+        for binary, body in ((self.native, b"native compiled control"), (self.rapier, b"backend compiled control")):
+            binary.write_bytes(b"\x7fELF" + body)
+            (self.artifact / binary.name).write_bytes(binary.read_bytes())
+        (self.artifact / "source-sha.txt").write_text(self.source + "\n")
+        self.manifest = self.artifact / "runtime.sha256"
+        self.manifest.write_text("".join(subject.sha256(binary) + "  " + binary.name + "\n"
+                                         for binary in (self.native, self.rapier)))
+
+    def verify(self):
+        return subject.verify_source_built_runtime(self.artifact, self.source, self.native, self.rapier)
+
+    def test_separate_build_artifact_binds_source_manifest_and_installed_libraries(self):
+        result = self.verify()
+        self.assertEqual(result["source_sha"], self.source)
+        self.assertEqual(result["manifest_sha256"], subject.sha256(self.manifest))
+        self.assertEqual(result["native_sha256"], subject.sha256(self.artifact / self.native.name))
+        self.assertEqual(result["rapier_sha256"], subject.sha256(self.artifact / self.rapier.name))
+        self.assertEqual(result["authority"], "same-run-build-artifact")
+
+    def test_wrong_build_source_refuses_even_when_every_binary_matches(self):
+        (self.artifact / "source-sha.txt").write_text("b" * 40 + "\n")
+        with self.assertRaisesRegex(RuntimeError, "build source differs"):
+            self.verify()
+
+    def test_installed_or_artifact_byte_substitution_refuses(self):
+        for directory in (self.installed, self.artifact):
+            for name in (self.native.name, self.rapier.name):
+                with self.subTest(directory=directory.name, binary=name):
+                    path = directory / name
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"stale or substituted")
+                    with self.assertRaisesRegex(RuntimeError, "separate fresh build manifest"):
+                        self.verify()
+                    path.write_bytes(original)
+
+    def test_manifest_must_have_exact_unique_canonical_entries(self):
+        original = self.manifest.read_text()
+        first, second = original.splitlines()
+        controls = {
+            "missing": first + "\n",
+            "duplicate": original + first + "\n",
+            "unexpected": original + "c" * 64 + "  unrelated.so\n",
+            "directory": original.replace(self.native.name, "../" + self.native.name),
+            "malformed": "unparseable\n" + original,
+            "blank": original + "\n",
+        }
+        for name, value in controls.items():
+            with self.subTest(name=name):
+                self.manifest.write_text(value)
+                with self.assertRaises(RuntimeError):
+                    self.verify()
+        self.manifest.write_text(first.replace("  ", " *", 1) + "\n" + second + "\n")
+        self.assertEqual(self.verify()["native_sha256"], subject.sha256(self.native))
+
+    def test_self_consistent_lfs_pointer_is_not_an_executable_runtime(self):
+        for path in (self.native, self.artifact / self.native.name):
+            path.write_bytes(b"version https://git-lfs.github.com/spec/v1\noid sha256:control\n")
+        self.manifest.write_text(subject.sha256(self.native) + "  " + self.native.name + "\n"
+                                 + subject.sha256(self.rapier) + "  " + self.rapier.name + "\n")
+        with self.assertRaisesRegex(RuntimeError, "not an ELF binary"):
+            self.verify()
+
+    def test_authenticated_pin_reaches_actual_child_without_restricting_scene_population(self):
+        binding = self.verify()
+        qualified = subject.native_qualification_environment(binding["native_sha256"], self.source)
+        self.assertEqual(set(qualified), {"MEGAFLORA_EXPECTED_NATIVE_SHA256", "MEGAFLORA_SOURCE_SHA"})
+        command = [sys.executable, "-c", "import json,os; print(json.dumps({key:os.environ.get(key) for key in "
+                   "('MEGAFLORA_EXPECTED_NATIVE_SHA256','MEGAFLORA_SOURCE_SHA','MEGAFLORA_APP_SCENES')}))"]
+        output = self.root / "child"
+        output.mkdir()
+        environment = {**os.environ, **qualified}
+        environment.pop("MEGAFLORA_APP_SCENES", None)
+        with mock.patch.object(subject, "case_command", return_value=command), redirect_stdout(io.StringIO()):
+            record, failed = subject.run_case("unused", fake("external_native_pin_control", 1), output,
+                                              "case", env=environment)
+        self.assertFalse(failed)
+        observed = json.loads((output / record["log"]).read_text())
+        self.assertEqual(observed["MEGAFLORA_EXPECTED_NATIVE_SHA256"], binding["native_sha256"])
+        self.assertEqual(observed["MEGAFLORA_SOURCE_SHA"], self.source)
+        self.assertIsNone(observed["MEGAFLORA_APP_SCENES"])
+
+    def test_unqualified_digest_or_source_cannot_be_forwarded(self):
+        valid = subject.sha256(self.native)
+        for digest, source in (("", self.source), (valid.upper(), self.source), (valid, ""),
+                               (valid, "a" * 39), (valid, "not-a-commit")):
+            with self.subTest(digest=digest, source=source), self.assertRaises(RuntimeError):
+                subject.native_qualification_environment(digest, source)
+
+    def test_megaflora_observations_use_per_case_artifacts_without_selecting_scenes(self):
+        binding = self.verify()
+        environment = {**os.environ, **subject.native_qualification_environment(
+            binding["native_sha256"], self.source)}
+        environment.pop("MEGAFLORA_APP_SCENES", None)
+        environment["MEGAFLORA_APP_EVIDENCE_DIR"] = "unrelated-prior-case"
+        command = [sys.executable, "-c", "import json,os; print(json.dumps({key:os.environ.get(key) for key in "
+                   "('MEGAFLORA_APP_EVIDENCE_DIR','MEGAFLORA_EXPECTED_NATIVE_SHA256',"
+                   "'MEGAFLORA_SOURCE_SHA','MEGAFLORA_APP_SCENES')}))"]
+        for name in ("test_megaflora_app", "test_megaflora002_app",
+                     "test_megaflora_performance_app", "test_material_convergence_legacy_app"):
+            with self.subTest(name=name):
+                output = self.root / name
+                output.mkdir()
+                with mock.patch.object(subject, "case_command", return_value=command), redirect_stdout(io.StringIO()):
+                    record, failed = subject.run_case("unused", fake(name, 1), output, "case", env=environment)
+                self.assertFalse(failed)
+                observed = json.loads((output / record["log"]).read_text())
+                self.assertEqual(observed["MEGAFLORA_APP_EVIDENCE_DIR"],
+                                 str((output / (name + "-artifacts")).resolve()))
+                self.assertEqual(observed["MEGAFLORA_EXPECTED_NATIVE_SHA256"], binding["native_sha256"])
+                self.assertEqual(observed["MEGAFLORA_SOURCE_SHA"], self.source)
+                self.assertIsNone(observed["MEGAFLORA_APP_SCENES"])
+        self.assertEqual(environment["MEGAFLORA_APP_EVIDENCE_DIR"], "unrelated-prior-case")
+
+
+class ProcessCompletionTests(unittest.TestCase):
+    @unittest.skipIf(sys.platform == "win32", "POSIX signal-exit control requires a POSIX process")
+    def test_assertions_before_signal_death_never_become_natural_completion(self):
+        commands = [(0, "import sys; print('CONTROL_ASSERTIONS_COMPLETED',flush=True); sys.exit(0)"),
+                    (17, "import sys; print('CONTROL_REFUSAL_COMPLETED',flush=True); sys.exit(17)"),
+                    (-9, "import os,signal; print('CONTROL_ASSERTIONS_COMPLETED',flush=True); os.kill(os.getpid(),signal.SIGKILL)")]
+        for expected, program in commands:
+            with self.subTest(returncode=expected), tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+                output = Path(directory)
+                with mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", program]):
+                    record, failed = subject.run_case("unused", fake("completion_control", 1), output, "case")
+                self.assertEqual(record["returncode"], expected)
+                self.assertEqual(record["natural_completion"], expected >= 0)
+                self.assertEqual(failed, expected != 0)
+                self.assertEqual(record["status"], "passed" if expected == 0 else "failed")
+                self.assertIn("COMPLETED", (output / record["log"]).read_text())
+
+
 class ShardingTests(unittest.TestCase):
     def test_runtime_identity_follows_host_platform(self):
         windows_runtime, windows_rapier = subject.runtime_paths("win32")
@@ -1077,7 +1222,7 @@ class Life011ReadbackTests(unittest.TestCase):
         self.assertGreater(kwargs["timeout"], 0)
         self.assertLessEqual(kwargs["timeout"], subject.execution_policy.watchdog_seconds("operation_seconds"))
         result = dict(self.contract.required_values, source_revision=self.source, rig="acrobat")
-        result["adverse_controls"] = [{"name": str(i), "rejected_for": "controlled"} for i in range(37)]
+        result["adverse_controls"] = [{"name": str(i), "rejected_for": "controlled"} for i in range(43)]
         for field, argument in (("process_sha256", "--process-json"), ("log_sha256", "--log"),
                                 ("result_sha256", "--result")):
             result[field] = subject.sha256(Path(command[command.index(argument) + 1]))
@@ -1132,6 +1277,7 @@ class Life011ReadbackTests(unittest.TestCase):
 
     def test_missing_or_duplicate_adverse_control_is_refused(self):
         for mutate in (lambda value: value["adverse_controls"].pop(),
+                       lambda value: value.update(adverse_controls=value["adverse_controls"][:37]),
                        lambda value: value["adverse_controls"].__setitem__(1, value["adverse_controls"][0])):
             with self.subTest(mutation=mutate):
                 result = self.alter_evidence(mutate)
@@ -1229,6 +1375,18 @@ def registered_cases():
 
 
 class ArchitectureContextTests(unittest.TestCase):
+    def test_megaflora_performance_uses_real_display_and_original_experiment(self):
+        case = next(case for case in subject.discover_cases()
+                    if case.name == "test_megaflora_performance_app")
+        self.assertTrue(case.requires_display)
+        self.assertTrue(context.windows_applicable(case))
+        self.assertEqual(case.timeout, subject.execution_policy.watchdog_seconds("graphical_case_seconds"))
+        for platform in ("linux", "win32"):
+            command = subject.case_command("godot", case, platform)
+            self.assertNotIn("--headless", command)
+            self.assertIn("res://tests/test_megaflora_performance_app.gd", command)
+            self.assertEqual(command[command.index("--rendering-method") + 1], "gl_compatibility")
+
     def test_workbench_restart_pairs_keep_real_fixture_and_refuse_missing_context(self):
         from workbench_restart_context import PREF_SEED, PREF_REOPEN, CANVAS_SEED, CANVAS_REOPEN
         names = {PREF_SEED, PREF_REOPEN, CANVAS_SEED, CANVAS_REOPEN}

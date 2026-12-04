@@ -1,0 +1,3372 @@
+{
+  "after": {
+    "log_sha256": "462523fae855f46ce70f3ba77db24f9c2d3c2649234183cd6c8009548d493743",
+    "marker": "RAPIER_NATIVE_ROSTER_ADMISSION",
+    "script_errors": 0,
+    "terminal": {
+      "cases": [
+        {
+          "case": "late_geometry/ownedfalse",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "late_body/ownedfalse",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "zero_size/ownedfalse",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "duplicate_id/ownedfalse",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "mixed_response/ownedfalse",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "nonfinite_budget/ownedfalse",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "zero_epoch/ownedfalse",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "retained_values/ownedfalse",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_definition/ownedfalse",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_rigs/ownedfalse",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_bodies/ownedfalse",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_reentrant/ownedfalse",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "late_geometry/ownedtrue",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "late_body/ownedtrue",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "zero_size/ownedtrue",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "duplicate_id/ownedtrue",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "mixed_response/ownedtrue",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "nonfinite_budget/ownedtrue",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "zero_epoch/ownedtrue",
+          "members": 2,
+          "refused": 30,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "retained_values/ownedtrue",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_definition/ownedtrue",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_rigs/ownedtrue",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_bodies/ownedtrue",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_reentrant/ownedtrue",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        }
+      ],
+      "checks": 277,
+      "failures": [],
+      "ok": true
+    }
+  },
+  "apparatus_history": [
+    {
+      "log_sha256": "64300c66d7ddb5075cab9d42021d095c5351cbc053e10ef00c4f84accbfa23e7",
+      "name": "native-roster-before.log",
+      "reason": "Initial fixture passed an untyped literal Array to a dynamically invoked Array[bool] method, aborting before retry; preserved separately from complete predecessor execution.",
+      "status": "CONTROL_INVALID"
+    }
+  ],
+  "before": {
+    "log_sha256": "46756ed1ab5f7f5b76e0e9b798a3ea26252ec04f3b53bce9ede572fa68a97bc2",
+    "marker": "RAPIER_NATIVE_ROSTER_ADMISSION",
+    "script_errors": 0,
+    "terminal": {
+      "cases": [
+        {
+          "case": "late_geometry/ownedfalse",
+          "members": 3,
+          "refused": 30,
+          "retry": 0,
+          "steps": 0
+        },
+        {
+          "case": "late_body/ownedfalse",
+          "members": 3,
+          "refused": 30,
+          "retry": 0,
+          "steps": 0
+        },
+        {
+          "case": "zero_size/ownedfalse",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "duplicate_id/ownedfalse",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "mixed_response/ownedfalse",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "nonfinite_budget/ownedfalse",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "zero_epoch/ownedfalse",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "retained_values/ownedfalse",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_definition/ownedfalse",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_rigs/ownedfalse",
+          "members": 1,
+          "refused": -1,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "callout_bodies/ownedfalse",
+          "members": 0,
+          "refused": -1,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "callout_reentrant/ownedfalse",
+          "members": 4,
+          "refused": -1,
+          "retry": 0,
+          "steps": 0
+        },
+        {
+          "case": "late_geometry/ownedtrue",
+          "members": 3,
+          "refused": 30,
+          "retry": 0,
+          "steps": 0
+        },
+        {
+          "case": "late_body/ownedtrue",
+          "members": 3,
+          "refused": 30,
+          "retry": 0,
+          "steps": 0
+        },
+        {
+          "case": "zero_size/ownedtrue",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "duplicate_id/ownedtrue",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "mixed_response/ownedtrue",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "nonfinite_budget/ownedtrue",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "zero_epoch/ownedtrue",
+          "members": 2,
+          "refused": 0,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "retained_values/ownedtrue",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_definition/ownedtrue",
+          "members": 2,
+          "refused": -1,
+          "retry": 0,
+          "steps": 1
+        },
+        {
+          "case": "callout_rigs/ownedtrue",
+          "members": 1,
+          "refused": -1,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "callout_bodies/ownedtrue",
+          "members": 0,
+          "refused": -1,
+          "retry": 30,
+          "steps": 0
+        },
+        {
+          "case": "callout_reentrant/ownedtrue",
+          "members": 4,
+          "refused": -1,
+          "retry": 0,
+          "steps": 0
+        }
+      ],
+      "checks": 137,
+      "failures": [
+        "late_geometry/ownedfalse: refusal preserves every private roster and global session field",
+        "late_geometry/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "late_body/ownedfalse: refusal preserves every private roster and global session field",
+        "late_body/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "zero_size/ownedfalse: malformed complete roster refuses",
+        "zero_size/ownedfalse: refusal preserves every private roster and global session field",
+        "zero_size/ownedfalse: refused preparation grants no sample authority",
+        "zero_size/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "duplicate_id/ownedfalse: malformed complete roster refuses",
+        "duplicate_id/ownedfalse: refusal preserves every private roster and global session field",
+        "duplicate_id/ownedfalse: refused preparation grants no sample authority",
+        "duplicate_id/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "mixed_response/ownedfalse: malformed complete roster refuses",
+        "mixed_response/ownedfalse: refusal preserves every private roster and global session field",
+        "mixed_response/ownedfalse: refused preparation grants no sample authority",
+        "mixed_response/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "nonfinite_budget/ownedfalse: malformed complete roster refuses",
+        "nonfinite_budget/ownedfalse: refusal preserves every private roster and global session field",
+        "nonfinite_budget/ownedfalse: refused preparation grants no sample authority",
+        "nonfinite_budget/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "zero_epoch/ownedfalse: malformed complete roster refuses",
+        "zero_epoch/ownedfalse: refusal preserves every private roster and global session field",
+        "zero_epoch/ownedfalse: refused preparation grants no sample authority",
+        "zero_epoch/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "retained_values/ownedfalse: authoritative sample retains detached admitted geometry",
+        "retained_values/ownedfalse: both corrected members receive actual native response",
+        "retained_values/ownedfalse: retry continues through one actual mechanical turn",
+        "callout_definition/ownedfalse: callback cannot rewrite input identity or consume an extra session",
+        "callout_definition/ownedfalse: authoritative sample retains detached admitted geometry",
+        "callout_definition/ownedfalse: both corrected members receive actual native response",
+        "callout_definition/ownedfalse: retry continues through one actual mechanical turn",
+        "callout_rigs/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "callout_rigs/ownedfalse: callback cannot rewrite input identity or consume an extra session",
+        "callout_bodies/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "callout_bodies/ownedfalse: callback cannot rewrite input identity or consume an extra session",
+        "callout_reentrant/ownedfalse: corrected roster can retry without duplicated prefix members",
+        "callout_reentrant/ownedfalse: callback cannot rewrite input identity or consume an extra session",
+        "callout_reentrant/ownedfalse: nested roster admission explicitly refuses",
+        "late_geometry/ownedtrue: refusal preserves every private roster and global session field",
+        "late_geometry/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "late_body/ownedtrue: refusal preserves every private roster and global session field",
+        "late_body/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "zero_size/ownedtrue: malformed complete roster refuses",
+        "zero_size/ownedtrue: refusal preserves every private roster and global session field",
+        "zero_size/ownedtrue: refused preparation grants no sample authority",
+        "zero_size/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "duplicate_id/ownedtrue: malformed complete roster refuses",
+        "duplicate_id/ownedtrue: refusal preserves every private roster and global session field",
+        "duplicate_id/ownedtrue: refused preparation grants no sample authority",
+        "duplicate_id/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "mixed_response/ownedtrue: malformed complete roster refuses",
+        "mixed_response/ownedtrue: refusal preserves every private roster and global session field",
+        "mixed_response/ownedtrue: refused preparation grants no sample authority",
+        "mixed_response/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "nonfinite_budget/ownedtrue: malformed complete roster refuses",
+        "nonfinite_budget/ownedtrue: refusal preserves every private roster and global session field",
+        "nonfinite_budget/ownedtrue: refused preparation grants no sample authority",
+        "nonfinite_budget/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "zero_epoch/ownedtrue: malformed complete roster refuses",
+        "zero_epoch/ownedtrue: refusal preserves every private roster and global session field",
+        "zero_epoch/ownedtrue: refused preparation grants no sample authority",
+        "zero_epoch/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "retained_values/ownedtrue: authoritative sample retains detached admitted geometry",
+        "retained_values/ownedtrue: both corrected members receive actual native response",
+        "retained_values/ownedtrue: retry continues through one actual mechanical turn",
+        "callout_definition/ownedtrue: callback cannot rewrite input identity or consume an extra session",
+        "callout_definition/ownedtrue: authoritative sample retains detached admitted geometry",
+        "callout_definition/ownedtrue: both corrected members receive actual native response",
+        "callout_definition/ownedtrue: retry continues through one actual mechanical turn",
+        "callout_rigs/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "callout_rigs/ownedtrue: callback cannot rewrite input identity or consume an extra session",
+        "callout_bodies/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "callout_bodies/ownedtrue: callback cannot rewrite input identity or consume an extra session",
+        "callout_reentrant/ownedtrue: corrected roster can retry without duplicated prefix members",
+        "callout_reentrant/ownedtrue: callback cannot rewrite input identity or consume an extra session",
+        "callout_reentrant/ownedtrue: nested roster admission explicitly refuses"
+      ],
+      "ok": false
+    }
+  },
+  "before_bridge_sha256": "fa96aaca55b8fcf3607be14d022e09dad519d63fe54cf5929a08e56f10d1d013",
+  "date": "2026-12-02",
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "implementation": [
+    "Private complete roster preparation commits atomically after native-compatible identity, epoch, response, budget, layout and rectangle checks",
+    "A failed late member neither retains a prefix nor consumes its session identity; corrected retry remains usable",
+    "Detached admitted rectangle values close caller-array alias redirection of native occupancy",
+    "Nested preparation refuses ERR_BUSY; definition/rig/body arrays and primitive IDs survive callback mutation",
+    "Generation, initialization, global allocator and actual body-space membership are rechecked at commit"
+  ],
+  "independent_review": "Specialist C identified callback mutation and reentrancy risks in the first private-array implementation; additive actual rig callbacks reproduce and close these boundaries.",
+  "owner_physical_acceptance": false,
+  "platform": "Linux",
+  "predecessor_source": "9cda14f25e8e5009e2230ac9ed46f2697333c3a6",
+  "regressions": [
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-property",
+      "log_sha256": "9cd299dc5de28e29deb1e0bf2c253c81c168877023aa71dec59b6d89673d12c0",
+      "marker": "RAPIER_NATIVE_PROPERTY_FRONTIER",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "checks": 581,
+        "failures": [],
+        "ok": true,
+        "records": [
+          {
+            "applied": 2,
+            "case": "unchanged/ownedfalse/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedfalse/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedfalse/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedfalse/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "static/ownedfalse/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 2,
+            "case": "unchanged/ownedfalse/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedfalse/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedfalse/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedfalse/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 2,
+            "case": "unchanged/ownedfalse/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedfalse/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedfalse/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedfalse/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "static/ownedfalse/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 2,
+            "case": "unchanged/ownedfalse/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedfalse/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedfalse/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedfalse/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 2,
+            "case": "unchanged/ownedtrue/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedtrue/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedtrue/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedtrue/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "static/ownedtrue/angle0.000/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 2,
+            "case": "unchanged/ownedtrue/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedtrue/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedtrue/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedtrue/angle0.000/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.332499995827675
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 2,
+            "case": "unchanged/ownedtrue/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedtrue/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedtrue/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedtrue/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 1,
+            "case": "static/ownedtrue/angle1.571/frozenfalse",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 2
+          },
+          {
+            "applied": 2,
+            "case": "unchanged/ownedtrue/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 1,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 73,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 1
+          },
+          {
+            "applied": 1,
+            "case": "mass/ownedtrue/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "inertia/ownedtrue/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          },
+          {
+            "applied": 1,
+            "case": "com/ownedtrue/angle1.571/frozentrue",
+            "receipt": {
+              "accepted": true,
+              "bodies": [
+                {
+                  "id": 1,
+                  "refusal": "mass_properties",
+                  "sample": 1
+                },
+                {
+                  "age": 0,
+                  "correction": "(0.0, 0.0)",
+                  "id": 2,
+                  "impulse": "(0.0, -0.19)",
+                  "instance_id": 74,
+                  "sample": 1,
+                  "torque": -0.427499994635582
+                }
+              ],
+              "refusal": "",
+              "snapshot": 1
+            },
+            "steps": 3
+          }
+        ]
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-points",
+      "log_sha256": "a44114bf04c678259894bedeb62c923ccdf1ed6b5492fe1176b5c8e73f17d46a",
+      "marker": "RAPIER_NATIVE_APPLICATION_POINTS",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "assertions": 404,
+        "couples": [
+          {
+            "actual_omega": 0.0422222204506397,
+            "expected_torque": 1.14,
+            "gain": 0.19,
+            "label": "opposing_force_couple/gain0.19",
+            "linear_impulse": [
+              0.0,
+              0.0
+            ],
+            "radius": 8.3639612197876,
+            "torque": 1.13999998569489
+          },
+          {
+            "actual_omega": 0.487179487943649,
+            "expected_torque": 13.1538461538462,
+            "gain": 16.0,
+            "label": "opposing_force_couple/gain16.00",
+            "linear_impulse": [
+              -3.0,
+              0.0
+            ],
+            "radius": 8.3639612197876,
+            "torque": 13.1538461538462
+          }
+        ],
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "ok": true,
+        "platform": "Linux",
+        "specimens": [
+          {
+            "actual_omega": 0.0211111102253199,
+            "angle": 0.0,
+            "angular_matches": true,
+            "destination": [
+              47,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": 0.569999992847443,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset-3/angle0.000/positive",
+            "native_torque": 0.569999992847443,
+            "offset": -3,
+            "quantity": 64,
+            "source": [
+              47,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0,
+            "angle": 0.0,
+            "angular_matches": true,
+            "destination": [
+              50,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": 0.0,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset0/angle0.000/positive",
+            "native_torque": 0.0,
+            "offset": 0,
+            "quantity": 64,
+            "source": [
+              50,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": -0.0211111102253199,
+            "angle": 0.0,
+            "angular_matches": true,
+            "destination": [
+              53,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": -0.569999992847443,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset3/angle0.000/positive",
+            "native_torque": -0.569999992847443,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0211111102253199,
+            "angle": 1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              47,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": 0.569999992847443,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset-3/angle1.571/positive",
+            "native_torque": 0.569999992847443,
+            "offset": -3,
+            "quantity": 64,
+            "source": [
+              47,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0,
+            "angle": 1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              50,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": 0.0,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset0/angle1.571/positive",
+            "native_torque": 0.0,
+            "offset": 0,
+            "quantity": 64,
+            "source": [
+              50,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": -0.0211111102253199,
+            "angle": 1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              53,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": -0.569999992847443,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset3/angle1.571/positive",
+            "native_torque": -0.569999992847443,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0211111102253199,
+            "angle": -1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              47,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": 0.569999992847443,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset-3/angle-1.571/positive",
+            "native_torque": 0.569999992847443,
+            "offset": -3,
+            "quantity": 64,
+            "source": [
+              47,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0,
+            "angle": -1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              50,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": 0.0,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset0/angle-1.571/positive",
+            "native_torque": 0.0,
+            "offset": 0,
+            "quantity": 64,
+            "source": [
+              50,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": -0.0211111102253199,
+            "angle": -1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              53,
+              55
+            ],
+            "displaced": 0,
+            "expected_torque": -0.569999992847443,
+            "impulse": [
+              0.0,
+              -0.189999997615814
+            ],
+            "label": "boundary/offset3/angle-1.571/positive",
+            "native_torque": -0.569999992847443,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              55
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0411111116409302,
+            "angle": 0.0,
+            "angular_matches": true,
+            "destination": [
+              47,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": 1.11000001430511,
+            "impulse": [
+              0.0,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset-3/angle0.000/positive",
+            "native_torque": 1.11000001430511,
+            "offset": -3,
+            "quantity": 64,
+            "source": [
+              47,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0,
+            "angle": 0.0,
+            "angular_matches": true,
+            "destination": [
+              50,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": 0.0,
+            "impulse": [
+              0.0,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset0/angle0.000/positive",
+            "native_torque": 0.0,
+            "offset": 0,
+            "quantity": 64,
+            "source": [
+              50,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": -0.0411111116409302,
+            "angle": 0.0,
+            "angular_matches": true,
+            "destination": [
+              53,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": -1.11000001430511,
+            "impulse": [
+              0.0,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset3/angle0.000/positive",
+            "native_torque": -1.11000001430511,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0411111116409302,
+            "angle": 1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              47,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": 1.11000001430511,
+            "impulse": [
+              7.86805021135706e-09,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset-3/angle1.571/positive",
+            "native_torque": 1.10999998283291,
+            "offset": -3,
+            "quantity": 64,
+            "source": [
+              47,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": -1.16563703134176e-09,
+            "angle": 1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              50,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": -3.14722008454282e-08,
+            "impulse": [
+              7.86805021135706e-09,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset0/angle1.571/positive",
+            "native_torque": -3.14722008454282e-08,
+            "offset": 0,
+            "quantity": 64,
+            "source": [
+              50,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": -0.0200000032782555,
+            "angle": 1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              53,
+              56
+            ],
+            "displaced": 1,
+            "expected_torque": -0.540000081062317,
+            "impulse": [
+              7.86805021135706e-09,
+              -0.180000007152557
+            ],
+            "label": "displacement/offset3/angle1.571/positive",
+            "native_torque": -0.540000052929873,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0200000032782555,
+            "angle": -1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              47,
+              56
+            ],
+            "displaced": 1,
+            "expected_torque": 0.540000081062317,
+            "impulse": [
+              -7.86805021135706e-09,
+              -0.180000007152557
+            ],
+            "label": "displacement/offset-3/angle-1.571/positive",
+            "native_torque": 0.540000052929873,
+            "offset": -3,
+            "quantity": 64,
+            "source": [
+              47,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 1.16563703134176e-09,
+            "angle": -1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              50,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": 3.14722008454282e-08,
+            "impulse": [
+              -7.86805021135706e-09,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset0/angle-1.571/positive",
+            "native_torque": 3.14722008454282e-08,
+            "offset": 0,
+            "quantity": 64,
+            "source": [
+              50,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": -0.0411111116409302,
+            "angle": -1.5707963267949,
+            "angular_matches": true,
+            "destination": [
+              53,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": -1.11000001430511,
+            "impulse": [
+              -7.86805021135706e-09,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset3/angle-1.571/positive",
+            "native_torque": -1.10999998283291,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              54
+            ],
+            "treatment": "positive"
+          },
+          {
+            "actual_omega": 0.0,
+            "angle": 0.0,
+            "angular_matches": false,
+            "destination": [
+              53,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": -1.11000001430511,
+            "impulse": [
+              0.0,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset3/angle0.000/drop_torque",
+            "native_torque": 0.0,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              54
+            ],
+            "treatment": "drop_torque"
+          },
+          {
+            "actual_omega": 0.0411111116409302,
+            "angle": 0.0,
+            "angular_matches": false,
+            "destination": [
+              53,
+              55
+            ],
+            "displaced": 1,
+            "expected_torque": -1.11000001430511,
+            "impulse": [
+              0.0,
+              -0.370000004768372
+            ],
+            "label": "displacement/offset3/angle0.000/mirror_torque",
+            "native_torque": 1.11000001430511,
+            "offset": 3,
+            "quantity": 64,
+            "source": [
+              53,
+              54
+            ],
+            "treatment": "mirror_torque"
+          }
+        ],
+        "test_sha256": "7b0039002fb01d47e5d2fb520fb8385b68e591849e7c7b66359320ca99a1555d"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-com",
+      "log_sha256": "cb3b51fd7d620a4ffb80f992d488c2e6914814bdf5196b26c1c11702f8a0e974",
+      "marker": "RAPIER_PRODUCTION_NATIVE_COM_TEST",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "checks": 825,
+        "failures": [],
+        "ok": true,
+        "records": [
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset-3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset-3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": 0.0299074072390795,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": 0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset-3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": 0.80749998986721
+          },
+          {
+            "actual_angular": 0.0299074072390795,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": 0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset-3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": 0.80749998986721
+          },
+          {
+            "actual_angular": -0.0123148141428828,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": -0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": -0.332499995827675
+          },
+          {
+            "actual_angular": -0.0123148141428828,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": -0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": -0.332499995827675
+          },
+          {
+            "actual_angular": 0.0123148141428828,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": 0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset-3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": 0.332499995827675
+          },
+          {
+            "actual_angular": 0.0123148141428828,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": 0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset-3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": 0.332499995827675
+          },
+          {
+            "actual_angular": -0.0299074072390795,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": -0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": -0.80749998986721
+          },
+          {
+            "actual_angular": -0.0299074072390795,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": -0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": -0.80749998986721
+          },
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset-3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset-3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": 0.0263888873159885,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": 0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset-3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": 0.712499991059303
+          },
+          {
+            "actual_angular": 0.0263888873159885,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": 0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset-3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": 0.712499991059303
+          },
+          {
+            "actual_angular": -0.0158333331346512,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": -0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": -0.427499994635582
+          },
+          {
+            "actual_angular": -0.0158333331346512,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": -0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": -0.427499994635582
+          },
+          {
+            "actual_angular": 0.0158333331346512,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": 0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset-3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": 0.427499994635582
+          },
+          {
+            "actual_angular": 0.0158333331346512,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": 0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset-3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": 0.427499994635582
+          },
+          {
+            "actual_angular": -0.0263888873159885,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": -0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset3/compoundfalse/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": -0.712499991059303
+          },
+          {
+            "actual_angular": -0.0263888873159885,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": -0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset3/compoundtrue/ownedfalse/dropfalse",
+            "owned": false,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": -0.712499991059303
+          },
+          {
+            "actual_angular": 0.0,
+            "compound": true,
+            "drop_torque": true,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": -0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset3/compoundtrue/ownedfalse/droptrue",
+            "owned": false,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": 0.0
+          },
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset-3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset-3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(0.0, 0.0)/offset3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": 0.0299074072390795,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": 0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset-3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": 0.80749998986721
+          },
+          {
+            "actual_angular": 0.0299074072390795,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": 0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset-3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": 0.80749998986721
+          },
+          {
+            "actual_angular": -0.0123148141428828,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": -0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": -0.332499995827675
+          },
+          {
+            "actual_angular": -0.0123148141428828,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.75, 49.75)",
+            "expected_torque": -0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(1.25, -0.75)/offset3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.75, 49.75)",
+            "reported_torque": -0.332499995827675
+          },
+          {
+            "actual_angular": 0.0123148141428828,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": 0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset-3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": 0.332499995827675
+          },
+          {
+            "actual_angular": 0.0123148141428828,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": 0.332499980926514,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset-3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": 0.332499995827675
+          },
+          {
+            "actual_angular": -0.0299074072390795,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": -0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": -0.80749998986721
+          },
+          {
+            "actual_angular": -0.0299074072390795,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.25, 51.25)",
+            "expected_torque": -0.807500004768372,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle0.000/com(-1.25, 0.75)/offset3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.25, 51.25)",
+            "reported_torque": -0.80749998986721
+          },
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset-3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": 0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": 0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset-3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": 0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": -0.0211111102253199,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(50.5, 50.5)",
+            "expected_torque": -0.569999992847443,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(0.0, 0.0)/offset3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(50.5, 50.5)",
+            "reported_torque": -0.569999992847443
+          },
+          {
+            "actual_angular": 0.0263888873159885,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": 0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset-3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": 0.712499991059303
+          },
+          {
+            "actual_angular": 0.0263888873159885,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": 0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset-3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": 0.712499991059303
+          },
+          {
+            "actual_angular": -0.0158333331346512,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": -0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": -0.427499994635582
+          },
+          {
+            "actual_angular": -0.0158333331346512,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": -0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": -0.427499994635582
+          },
+          {
+            "actual_angular": 0.0158333331346512,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": 0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset-3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": 0.427499994635582
+          },
+          {
+            "actual_angular": 0.0158333331346512,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": 0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset-3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": 0.427499994635582
+          },
+          {
+            "actual_angular": -0.0263888873159885,
+            "compound": false,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": -0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset3/compoundfalse/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": -0.712499991059303
+          },
+          {
+            "actual_angular": -0.0263888873159885,
+            "compound": true,
+            "drop_torque": false,
+            "expected_com": "(49.75, 49.25)",
+            "expected_torque": -0.712499976158142,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(-1.25, 0.75)/offset3/compoundtrue/ownedtrue/dropfalse",
+            "owned": true,
+            "reported_com": "(49.75, 49.25)",
+            "reported_torque": -0.712499991059303
+          },
+          {
+            "actual_angular": 0.0,
+            "compound": true,
+            "drop_torque": true,
+            "expected_com": "(51.25, 51.75)",
+            "expected_torque": -0.427500009536743,
+            "impulse": "(0.0, -0.19)",
+            "label": "angle1.571/com(1.25, -0.75)/offset3/compoundtrue/ownedtrue/droptrue",
+            "owned": true,
+            "reported_com": "(51.25, 51.75)",
+            "reported_torque": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-native-compat",
+      "log_sha256": "503ffb7b9eb3a15bc00708b193a4e9f81bf13230b1344dfbbeb2d61e64aecf1d",
+      "marker": "RAPIER_NATIVE_REPLACEMENT",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "checks": 660,
+        "failures": [],
+        "ok": true,
+        "owned": false,
+        "records": [
+          {
+            "bodies": 1,
+            "cycle": 0,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 4,
+            "native_tick": 1,
+            "payload_sha256": "75578e68efe56914f90dda6b8cb5c3fcb6f1aabe298f4de2714f6a380cd1daec",
+            "session": 2
+          },
+          {
+            "bodies": 2,
+            "cycle": 1,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 5,
+            "native_tick": 1,
+            "payload_sha256": "6029df3115dfc1625ddd3ff54335449609ed6c119cb17c47d6677f28cb5cde9b",
+            "session": 3
+          },
+          {
+            "bodies": 1,
+            "cycle": 2,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 6,
+            "native_tick": 1,
+            "payload_sha256": "24e9cca6bec8dfa21bc26b82d56d97d41490463e1f62dc7ffc32653c9207551e",
+            "session": 4
+          },
+          {
+            "bodies": 1,
+            "cycle": 3,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 7,
+            "native_tick": 1,
+            "payload_sha256": "8e1410cc75b13cb5776c923305163a9319ce8cc36fbd21de3be6c7663880da15",
+            "session": 5
+          },
+          {
+            "bodies": 2,
+            "cycle": 4,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 8,
+            "native_tick": 1,
+            "payload_sha256": "5fe71101b5a6c8ac0233171c47164d3e8a04f15da811b2a00670e96f3546fd68",
+            "session": 6
+          },
+          {
+            "bodies": 1,
+            "cycle": 5,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 9,
+            "native_tick": 1,
+            "payload_sha256": "5256bfe0de2742674cb05fe5e97596abb3ed5b126d6b2dc6af05e7223f196940",
+            "session": 7
+          },
+          {
+            "bodies": 1,
+            "cycle": 6,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 10,
+            "native_tick": 1,
+            "payload_sha256": "b82a986fd982d6d49ae382b3c4b4d75169deb79c212ef85e68589760aadd36d8",
+            "session": 8
+          },
+          {
+            "bodies": 2,
+            "cycle": 7,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 11,
+            "native_tick": 1,
+            "payload_sha256": "5ceb4e8dcb1ae5f509a3e36922d09f8c220e737d091725c5091225b39bdce5f7",
+            "session": 9
+          },
+          {
+            "bodies": 1,
+            "cycle": 8,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 12,
+            "native_tick": 1,
+            "payload_sha256": "9dcb3c740d61e0db25e008fae119475d32ab1fd8d30c569114c56cac0de1725c",
+            "session": 10
+          },
+          {
+            "bodies": 1,
+            "cycle": 9,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 13,
+            "native_tick": 1,
+            "payload_sha256": "f3e58e73d0b9e56bf347187f3cd1140b13c58eb52e90e654116f8f84897c6327",
+            "session": 11
+          },
+          {
+            "bodies": 2,
+            "cycle": 10,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 14,
+            "native_tick": 1,
+            "payload_sha256": "bcd6515fb8beab54fbab65b68eac02841ef6d43267a8b68dfca42c22a287b331",
+            "session": 12
+          },
+          {
+            "bodies": 1,
+            "cycle": 11,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 15,
+            "native_tick": 1,
+            "payload_sha256": "9050f325babe792ca985bec32b23df45a2928ff2e57c1475aeeab14cca93e047",
+            "session": 13
+          }
+        ],
+        "retired_rows": [
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          }
+        ],
+        "scope": "extracted shared native/Workbench lifecycle; cell-retaining reset, not full coupled save or ObjectShard integration",
+        "temperature_scope": "exact stored bytes; ambient fixture, no heat-law proof",
+        "worker_scope": "production collection on worker thread; ordinary scheduler qualification is separate"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-native-owned",
+      "log_sha256": "28120e32909dced4b3cf6d46dd75512886fe1b0101f75a90ecefca6f8a1ec857",
+      "marker": "RAPIER_NATIVE_REPLACEMENT",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "checks": 698,
+        "failures": [],
+        "ok": true,
+        "owned": true,
+        "records": [
+          {
+            "bodies": 1,
+            "cycle": 0,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 4,
+            "native_tick": 1,
+            "payload_sha256": "75578e68efe56914f90dda6b8cb5c3fcb6f1aabe298f4de2714f6a380cd1daec",
+            "session": 2
+          },
+          {
+            "bodies": 2,
+            "cycle": 1,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 5,
+            "native_tick": 1,
+            "payload_sha256": "6029df3115dfc1625ddd3ff54335449609ed6c119cb17c47d6677f28cb5cde9b",
+            "session": 3
+          },
+          {
+            "bodies": 1,
+            "cycle": 2,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 6,
+            "native_tick": 1,
+            "payload_sha256": "24e9cca6bec8dfa21bc26b82d56d97d41490463e1f62dc7ffc32653c9207551e",
+            "session": 4
+          },
+          {
+            "bodies": 1,
+            "cycle": 3,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 7,
+            "native_tick": 1,
+            "payload_sha256": "8e1410cc75b13cb5776c923305163a9319ce8cc36fbd21de3be6c7663880da15",
+            "session": 5
+          },
+          {
+            "bodies": 2,
+            "cycle": 4,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 8,
+            "native_tick": 1,
+            "payload_sha256": "5fe71101b5a6c8ac0233171c47164d3e8a04f15da811b2a00670e96f3546fd68",
+            "session": 6
+          },
+          {
+            "bodies": 1,
+            "cycle": 5,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 9,
+            "native_tick": 1,
+            "payload_sha256": "5256bfe0de2742674cb05fe5e97596abb3ed5b126d6b2dc6af05e7223f196940",
+            "session": 7
+          },
+          {
+            "bodies": 1,
+            "cycle": 6,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 10,
+            "native_tick": 1,
+            "payload_sha256": "b82a986fd982d6d49ae382b3c4b4d75169deb79c212ef85e68589760aadd36d8",
+            "session": 8
+          },
+          {
+            "bodies": 2,
+            "cycle": 7,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 11,
+            "native_tick": 1,
+            "payload_sha256": "5ceb4e8dcb1ae5f509a3e36922d09f8c220e737d091725c5091225b39bdce5f7",
+            "session": 9
+          },
+          {
+            "bodies": 1,
+            "cycle": 8,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 12,
+            "native_tick": 1,
+            "payload_sha256": "9dcb3c740d61e0db25e008fae119475d32ab1fd8d30c569114c56cac0de1725c",
+            "session": 10
+          },
+          {
+            "bodies": 1,
+            "cycle": 9,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 13,
+            "native_tick": 1,
+            "payload_sha256": "f3e58e73d0b9e56bf347187f3cd1140b13c58eb52e90e654116f8f84897c6327",
+            "session": 11
+          },
+          {
+            "bodies": 2,
+            "cycle": 10,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 14,
+            "native_tick": 1,
+            "payload_sha256": "bcd6515fb8beab54fbab65b68eac02841ef6d43267a8b68dfca42c22a287b331",
+            "session": 12
+          },
+          {
+            "bodies": 1,
+            "cycle": 11,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 15,
+            "native_tick": 1,
+            "payload_sha256": "9050f325babe792ca985bec32b23df45a2928ff2e57c1475aeeab14cca93e047",
+            "session": 13
+          }
+        ],
+        "retired_rows": [
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          }
+        ],
+        "scope": "extracted shared native/Workbench lifecycle; cell-retaining reset, not full coupled save or ObjectShard integration",
+        "temperature_scope": "exact stored bytes; ambient fixture, no heat-law proof",
+        "worker_scope": "production collection on worker thread; ordinary scheduler qualification is separate"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-structural-native",
+      "log_sha256": "69ef0ed6b2095a85ece20c140d70e46d39ac344fef9d509e020373afe49fc0a3",
+      "marker": "RAPIER_STRUCTURAL_NATIVE_CONTINUATION",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "checks": 167,
+        "failures": [],
+        "ok": true,
+        "scope": "explicit authored split; retained native cells, fresh epoch and real continued response; no complete save or arbitrary topology claim",
+        "turns": [
+          {
+            "bodies": 1,
+            "epoch": 1,
+            "generation": 1,
+            "native_applied": 1,
+            "native_tick": 0,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 2,
+            "generation": 2,
+            "native_applied": 2,
+            "native_tick": 1,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 3,
+            "generation": 4,
+            "native_applied": 0,
+            "native_tick": 1,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 4,
+            "generation": 5,
+            "native_applied": 0,
+            "native_tick": 1,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 5,
+            "generation": 6,
+            "native_applied": 0,
+            "native_tick": 1,
+            "physics_step": 1
+          }
+        ]
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-workbench-compat",
+      "log_sha256": "3dbeb2059fb7e21621abc5e9f6cd2d82fba17a6f842de3213a262eaf65689042",
+      "marker": "RAPIER_PRODUCTION_WORKBENCH_TEST",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "checks": 15,
+        "controls": [],
+        "elapsed_msec": 8207,
+        "failures": [],
+        "ok": true,
+        "owned": false,
+        "phases": [
+          {
+            "elapsed_usec": 1144074,
+            "frame_ms": 6.94444444444444,
+            "label": "coupled progression",
+            "memory_static_bytes": 239912665,
+            "native_ticks": 35,
+            "passed": true,
+            "rapier_ticks": 36,
+            "requested_rapier_ticks": 36,
+            "upload_ms": 0.178
+          },
+          {
+            "elapsed_usec": 413943,
+            "frame_ms": 6.94444444444444,
+            "label": "replacement progression",
+            "memory_static_bytes": 239185289,
+            "native_ticks": 12,
+            "passed": true,
+            "rapier_ticks": 12,
+            "requested_rapier_ticks": 12,
+            "upload_ms": 0.236
+          }
+        ],
+        "scope": "actual ordinary Workbench native worker, articulated owners, replacement and shutdown"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "roster-final-workbench-owned",
+      "log_sha256": "b0112683fcc47509b27b594bf3aa93fe9738d8892301c410cacea5260e935e7d",
+      "marker": "RAPIER_PRODUCTION_WORKBENCH_TEST",
+      "returncode": 0,
+      "script_errors": 0,
+      "terminal": {
+        "checks": 27,
+        "controls": [
+          {
+            "before": {
+              "publications": 97,
+              "responses": 36,
+              "step": 36,
+              "tick": 36
+            },
+            "commands": {
+              "accepted_sequence": 1,
+              "completed_step": 36,
+              "dispatched_sequence": 0,
+              "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+              "generation": 1,
+              "published_sequence": 0,
+              "published_step": 36,
+              "retained_count": 1,
+              "retired": false
+            },
+            "kind": "preflight_refusal",
+            "turn": {
+              "accepted": false,
+              "manual_step": 36,
+              "phase": "preflight",
+              "reason": "qualification_refusal"
+            }
+          },
+          {
+            "before": {
+              "publications": 98,
+              "responses": 37,
+              "step": 37,
+              "tick": 37
+            },
+            "kind": "integration_omission",
+            "turn": {
+              "accepted": false,
+              "manual_step": 37,
+              "manual_step_before": 37,
+              "outcome": {
+                "accepted": true,
+                "applied_sequence": 1,
+                "command_count": 1,
+                "command_latency_usec": 23903,
+                "generation": 1,
+                "publication_usec": 77,
+                "published_sequence": 1,
+                "reason": "stepped",
+                "step": 37
+              },
+              "phase": "quarantined",
+              "reason": "physical_step_not_completed"
+            }
+          }
+        ],
+        "elapsed_msec": 6219,
+        "failures": [],
+        "ok": true,
+        "owned": true,
+        "phases": [
+          {
+            "elapsed_usec": 1182775,
+            "frame_ms": 6.886,
+            "label": "coupled progression",
+            "memory_static_bytes": 239773189,
+            "native_ticks": 36,
+            "passed": true,
+            "rapier_ticks": 36,
+            "requested_rapier_ticks": 36,
+            "upload_ms": 0.327
+          },
+          {
+            "elapsed_usec": 353271,
+            "frame_ms": 6.66666666666667,
+            "label": "replacement progression",
+            "memory_static_bytes": 239180317,
+            "native_ticks": 12,
+            "passed": true,
+            "rapier_ticks": 12,
+            "requested_rapier_ticks": 12,
+            "upload_ms": 0.176
+          }
+        ],
+        "scope": "actual ordinary Workbench native worker, articulated owners, replacement and shutdown"
+      }
+    }
+  ],
+  "remaining_qualification": [
+    "Hosted final-source Linux and Windows application gates",
+    "Physical Windows owner acceptance"
+  ],
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
+  },
+  "schema": "cybersand.rapier-production.native-roster-admission-003.v1",
+  "scope": "24 cases across owned and compatibility routes; real native Water response and one mechanical turn after admitted corrections; preparation changes only, no added per-step getter cost",
+  "source_sha256": {
+    "godot/scripts/workbench_physics_bridge.gd": "3bae1db4974e3dc9954752860b01cefb8efd6d56269c5aca172137a341a1e2fa",
+    "godot/tests/test_rapier_native_roster_admission.gd": "7f56fb37f6cef54d47490b12f6e0b40f15e7009b3daf48dbf7ddc76e07742461"
+  }
+}

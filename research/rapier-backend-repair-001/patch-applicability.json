@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "addon_base": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+  "core_version": "0.35.1",
+  "addon_sources": {
+    "src/rapier_wrapper/physics_world.rs": "9f87c45dd24d67a5d8c1f97c89e9c134710226a2",
+    "src/rapier_wrapper/query.rs": "debf40a5a6376971612294a7613dd11f5fb018f9",
+    "src/servers/rapier_physics_server_impl.rs": "3bda2d705f0d8e81101e5d043f7465189ce12f0a",
+    "src/servers/rapier_physics_server_extra.rs": "68c9ac4bd3f1b3990297ded36978622e8fb34464",
+    "src/spaces/rapier_space.rs": "b701bd2cc55b1fef6a456a70370ce7dc0ae765c0",
+    "src/nodes/state_manager.rs": "6eb0879cba28ce0c0d2938bc4d75069cab74f31d"
+  },
+  "core_tag_sources": {
+    "src/dynamics/ccd/ccd_solver.rs": "ee5cd9b0776b56c753da04f0b54e94727e9915f5",
+    "src/pipeline/physics_pipeline/substep.rs": "75b86d03e3d77ac4748def38227c61c8f09ea046",
+    "src/dynamics/joint/impulse_joint/impulse_joint_set.rs": "c9974b330f0b361b585ff906abeb29309d2d1754",
+    "src/dynamics/joint/multibody_joint/multibody_joint_set.rs": "7f18b0d9bc46286a0b9aaa109f94fcf44f400d93"
+  },
+  "patches": [
+    "addon-0.35.2-query-view.patch",
+    "rapier-0.35.1-ccd-invalidation.patch",
+    "rapier-0.35.1-pending-island-guard.patch",
+    "addon-0.35.2-pending-capture-guard.patch"
+  ],
+  "scope": "Draft/HOLD, isolated candidate; exact Git source patch hunk preparation only; no runtime proof yet"
+}

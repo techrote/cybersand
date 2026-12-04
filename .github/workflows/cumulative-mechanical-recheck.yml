@@ -1,0 +1,43 @@
+name: Cumulative mechanical exact-source native and Godot recheck
+
+on:
+  push:
+    branches: [integration/cumulative-mechanical-reconciliation-001]
+    paths:
+      - 'tools/cumulative_mechanical/recheck-campaign.json'
+      - '.github/workflows/cumulative-mechanical-recheck.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: cumulative-mechanical-recheck-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  full-native:
+    uses: ./.github/workflows/native.yml
+  full-godot:
+    name: full-godot
+    uses: ./.github/workflows/gdextension.yml
+    with:
+      custody_job_prefix: 'full-godot / '
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Authenticate current protected native sources
+        run: python3 tools/material_catalogue/compatibility.py --check
+      - name: Retain exact supplemental outcome controls
+        if: always()
+        run: python3 -m unittest discover -s tools/cumulative_mechanical -p 'test_*.py' -v
