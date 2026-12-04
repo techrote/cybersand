@@ -16,6 +16,7 @@ const GROUPS := [
 	["transport","Transport & spray","Ballistic Water, inertial motion, face release, gas and fine scheduling are law-specific. Spray and jets are separate live effects."],
 	["equipment","Equipment","Operate valves, drains and nozzles, or create a reusable equipment start. These devices are saved with the authored canvas."],
 	["advanced","Advanced policy","Per-material liquid assignments, normalization and comparison policy. These are construction requests, not a second simulation."],
+	["salva","Salva Flow","Experimental particle Water in the ordinary Workbench. Native terrain, mechanical bodies, camera and simulation controls are shared. Native Water remains independently owned."],
 ]
 
 func build(workbench: Control) -> void:

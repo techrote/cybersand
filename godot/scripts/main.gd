@@ -9,6 +9,8 @@ const PhysicalTrial = preload("res://scripts/physical_actor_trial.gd")
 const PhysicalCatalog = preload("res://scripts/physical_actor_catalog.gd")
 const PhysicalSession = preload("res://scripts/physical_actor_session.gd")
 const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
+const WorkbenchSalvaSession = preload("res://scripts/workbench_salva_session.gd")
+const WorkbenchSalvaHost = preload("res://scripts/workbench_salva_host.gd")
 const WorkbenchPresentationCoherence = preload("res://scripts/workbench_presentation_coherence.gd")
 const WorkbenchWaterComposition = preload("res://scripts/workbench_water_composition.gd")
 const WorkbenchMaterialTimeline = preload("res://scripts/workbench_material_timeline.gd")
@@ -96,6 +98,18 @@ var _workbench_same_frame = WorkbenchSameFrameContinuation.new()
 var _workbench_same_frame_requested: bool = OS.get_environment("CYBERSAND_DIAG_SAME_FRAME_CONTINUATION") == "1"
 var _workbench_same_frame_enabled: bool = _workbench_same_frame_requested and not _workbench_native_rendezvous_enabled
 var shared_workbench: Control
+var workbench_salva = WorkbenchSalvaSession.new()
+var _workbench_salva_host = WorkbenchSalvaHost.new()
+
+func salva_set_enabled(enabled: bool) -> Dictionary:
+	return _workbench_salva_host.set_enabled(enabled)
+
+func salva_wants_world_radius() -> float:
+	return _workbench_salva_host.requested_radius()
+
+func salva_diagnostics() -> Dictionary:
+	return _workbench_salva_host.diagnostics()
+
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
 var workbench_pose_trace = WorkbenchPoseTrace.new()
 var _owner_gameplay: OwnerGameplay
@@ -895,6 +909,10 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {}) -> bool:
 	if shared_workbench == null: return false
+	var salva_refusal: String = _workbench_salva_host.replacement_allowed(preserve_cells)
+	if not salva_refusal.is_empty():
+		microscenario_error = salva_refusal
+		return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
 		if not refused.is_empty():
@@ -1021,6 +1039,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	pending_microscenario_apply.workbench = candidate.duplicate(true)
 	pending_microscenario_apply.workbench_resume = resume_play
 	pending_microscenario_apply.workbench_adopt_authored_law = adopt_authored_law
+	pending_microscenario_apply.salva_preserve = preserve_cells
 	return true
 
 # Optional GEN-006 host hooks. They keep construction-source identity separate
@@ -1271,6 +1290,7 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 	return true
 
 func _microscenario_installed(definition: Dictionary) -> void:
+	_workbench_salva_host.before_world_install(bool(pending_microscenario_apply.get("salva_preserve", false)))
 	_liquid_tower_active = false
 	_liquid_water_active = false
 	microscenario_error = ""
@@ -2168,6 +2188,7 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	_workbench_salva_host.configure(self)
 	_launcher_ready_progress("main_ready_begin",true)
 	if not _launcher_ready_receipt.is_empty():
 		RenderingServer.frame_pre_draw.connect(func() -> void: _launcher_ready_progress("first_render_submission",true),CONNECT_ONE_SHOT)
@@ -2386,6 +2407,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	_workbench_salva_host.close()
 	if _owner_gameplay != null:
 		RenderingServer.frame_post_draw.disconnect(_owner_gameplay.draw)
 		_owner_gameplay.close()
@@ -2445,6 +2467,7 @@ func _process(delta: float) -> void:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	consume_worker_snapshot()
+	_workbench_salva_host.pump()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
@@ -2752,6 +2775,7 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 		and _actor_reset_receipt == 0
 		and pending_microscenario_apply.is_empty()
 		and (physical_actor_session == null or _physical_terrain_ready)
+		and _workbench_salva_host.allow_mechanical_step()
 	):
 		if lockstep_coupling_enabled and shared_workbench == null:
 			# Peek (not consume) the newest completion; rendering still takes it in _process.
@@ -2780,6 +2804,11 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				_cadence_physics_hold("owned_turn_preflight", physics_snapshot)
 				return
 		var manual_step_before: int = rapier_bridge.manual_step_count()
+		if _workbench_salva_host.selected:
+			var fluid_admission: Dictionary = _workbench_salva_host.before_step(physics_snapshot, single_step)
+			if not fluid_admission.get("accepted", false):
+				_cadence_physics_hold(str(fluid_admission.get("reason", "salva_pending")), physics_snapshot)
+				return
 		var cadence_step_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active else 0
 		if _pubpres_trace_enabled and shared_workbench != null and physical_actor_session != null:
 			_pubpres_packet_observed("transaction_entry", Time.get_ticks_usec(), physics_snapshot,
@@ -2813,6 +2842,8 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				microscenario_error = "Owned physics turn did not complete; replace the World to recover"
 				if physical_actor_session != null: physical_actor_session.set_suspended(true)
 				return
+		if _workbench_salva_host.selected:
+			_workbench_salva_host.after_step(physics_snapshot, single_step)
 		if physical_actor_session != null:
 			var before_completed_tick: int = physical_actor_session.tick
 			physical_actor_session.complete_step()

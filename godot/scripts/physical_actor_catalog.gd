@@ -9,6 +9,8 @@ const Sampled = preload("res://scripts/actor_rig_catalog.gd")
 const Player = preload("res://scripts/player_actor_catalog.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
 const PASSIVE_BARREL: StringName = &"reference_barrel"
+const FluidMachines = preload("res://scripts/workbench_fluid_machines.gd")
+const SALVA_WATERWHEEL: StringName = &"salva_waterwheel"
 const VERSION: int = 1
 const MAX_PARTS: int = 8
 const SET_IDS: Array[StringName] = [&"setA", &"setB", &"setF", &"setY", &"setU", &"setV", &"setX", &"setP", &"set4LY"]
@@ -31,7 +33,7 @@ const EXTRA_NAMES: Dictionary = {
 
 
 static func has_rig(rig_id: StringName) -> bool:
-	return rig_id in RIG_IDS or rig_id in Flight.IDS or rig_id == PASSIVE_BARREL
+	return rig_id in RIG_IDS or rig_id in Flight.IDS or rig_id in [PASSIVE_BARREL, SALVA_WATERWHEEL]
 
 
 static func rigs_in_set(set_id: StringName) -> Array[StringName]:
@@ -58,6 +60,7 @@ static func set_for(rig_id: StringName) -> StringName:
 
 
 static func name_for(rig_id: StringName) -> String:
+	if rig_id == SALVA_WATERWHEEL: return "Waterwheel (passive)"
 	if rig_id in Flight.IDS:
 		return str(rig_id).trim_prefix("4ly_").capitalize()
 	if Player.has_rig(rig_id):
@@ -70,6 +73,7 @@ static func definition(rig_id: StringName) -> Dictionary:
 
 
 static func entry(rig_id: StringName) -> Dictionary:
+	if rig_id == SALVA_WATERWHEEL: return FluidMachines.waterwheel()
 	if rig_id == PASSIVE_BARREL:
 		# Independent instance of Main/TestBody1, with no pilot, usable or mount.
 		return {"id":rig_id, "name":"Passive barrel", "equipment_preparation":"none",

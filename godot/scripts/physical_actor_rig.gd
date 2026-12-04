@@ -47,6 +47,8 @@ var gripped: bool = false
 var _definition: Dictionary = {}
 var _profile: Dictionary = {}
 var _parts: Array[RigidBody2D] = []
+var _world_pin: PinJoint2D
+var _world_anchor: StaticBody2D
 var _sizes: PackedVector2Array = PackedVector2Array()
 var _part_defs: Array = []
 var _joints: Array[Dictionary] = []
@@ -346,7 +348,7 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		var expected: Dictionary = ReviewFleet.definition(review_fleet_index)
 		expected["equipment_managed"]=true
 		if definition!=expected: return ERR_INVALID_DATA
-	elif definition.parts.any(func(part: Dictionary) -> bool: return str(part.get("shape","rectangle"))=="rectangle_union"):
+	elif not (workbench_physical and definition.get("id") == Catalog.SALVA_WATERWHEEL) and definition.parts.any(func(part: Dictionary) -> bool: return str(part.get("shape","rectangle"))=="rectangle_union"):
 		# Other actor owners must explicitly select the matching compound native
 		# publication path before they may construct a compound body.
 		return ERR_UNAVAILABLE
@@ -481,6 +483,23 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 			_parts[b].add_collision_exception_with(_parts[a])
 	for joint: Dictionary in _definition.get("joints", []):
 		_create_joint(joint, origin, starting_angle)
+	if rig_id == Catalog.SALVA_WATERWHEEL:
+		# Fixed support belongs to this same authored actor and physical World.
+		# It has no collider, mass contribution, motor, or artificial drive.
+		_world_anchor = StaticBody2D.new()
+		_world_anchor.name = "WaterwheelFixedSupport"
+		_world_anchor.position = to_local(origin)
+		_world_anchor.collision_layer = 0
+		_world_anchor.collision_mask = 0
+		add_child(_world_anchor)
+		_world_pin = PinJoint2D.new()
+		_world_pin.name = "WaterwheelAxle"
+		_world_pin.position = to_local(origin)
+		_world_pin.softness = 0.0
+		add_child(_world_pin)
+		_world_pin.node_a = _world_pin.get_path_to(_world_anchor)
+		_world_pin.node_b = _world_pin.get_path_to(_parts[0])
+		_world_pin.disable_collision = true
 	for mount: Dictionary in _definition.get("mounts", []):
 		var instance: Dictionary = mount.duplicate(true)
 		instance["attached"] = true
@@ -497,7 +516,7 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	_tick = 0
 	_effect_sequence = 0
 	_tool_cooldown = 0.0
-	_power_enabled = rig_id != &"reference_barrel"
+	_power_enabled = rig_id not in [&"reference_barrel", Catalog.SALVA_WATERWHEEL]
 	_coast_mode = false
 	_previous_buttons = Vector3i.ZERO
 	_smoothed_move = Vector2.ZERO
@@ -2112,6 +2131,10 @@ func close() -> void:
 		if joint.has("guide_node") and is_instance_valid(joint.guide_node):
 			joint.guide_node.free()
 	_joints.clear()
+	if is_instance_valid(_world_pin): _world_pin.free()
+	if is_instance_valid(_world_anchor): _world_anchor.free()
+	_world_pin = null
+	_world_anchor = null
 	for part: RigidBody2D in _parts:
 		if is_instance_valid(part):
 			part.free()

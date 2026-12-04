@@ -63,6 +63,14 @@ $(BUILD_DIR):
 $(BUILD_DIR)/tests: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
 
+# Optional exact-quantity transfer contract; no production solver/schema change.
+$(BUILD_DIR)/test_hybrid_water_exchange: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_hybrid_water_exchange.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread $(SIMULATION_SOURCES) native/tests/test_hybrid_water_exchange.cpp -o $@
+
+.PHONY: hybrid-water-test
+hybrid-water-test: $(BUILD_DIR)/test_hybrid_water_exchange
+	./$(BUILD_DIR)/test_hybrid_water_exchange
+
 $(BUILD_DIR)/benchmark: $(SIMULATION_SOURCES) $(CORE_HEADERS) $(BENCH_SOURCES) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) $(SIMULATION_SOURCES) $(BENCH_SOURCES) -o $@
 

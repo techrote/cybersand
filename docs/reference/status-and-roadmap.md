@@ -10,6 +10,15 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Salva Workbench integration — 2026-12-04
+
+**Experimental implementation / qualification in progress / Draft/HOLD:** the
+[ordinary Workbench integration](../architecture/workbench-salva.md) joins particle
+authoring to the current mechanical owner and actual native terrain. It preserves
+native solver choices and existing defaults. Live hybrid transfer, integrated
+physical qualification and independently extracted Windows delivery remain
+separate gates; isolated Genesis results do not qualify this application.
+
 ## Mechanical consumer convergence — 2026-12-03
 
 **Implemented opt-in successor / Draft/HOLD with source-specific qualification:**

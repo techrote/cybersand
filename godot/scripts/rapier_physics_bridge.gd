@@ -195,6 +195,13 @@ func is_initialized() -> bool:
 	return _initialized
 
 
+func physics_space() -> RID:
+	# This main-thread binding does not grant another stepping route.
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized:
+		return RID()
+	return _space
+
+
 func fixed_delta() -> float:
 	var tick_rate: float = float(
 		ProjectSettings.get_setting(

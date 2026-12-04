@@ -147,6 +147,10 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::water_experiment_erase_rect);
     ClassDB::bind_method(D_METHOD("water_experiment_observation", "origin", "size"),
                          &CyberNativeCellWorld::water_experiment_observation);
+    ClassDB::bind_method(D_METHOD("hybrid_water_exchange", "request"),
+                         &CyberNativeCellWorld::hybrid_water_exchange);
+    ClassDB::bind_method(D_METHOD("hybrid_water_status"),
+                         &CyberNativeCellWorld::hybrid_water_status);
     ClassDB::bind_method(D_METHOD("get_physical_state_hash"), &CyberNativeCellWorld::get_physical_state_hash);
     ClassDB::bind_method(D_METHOD("get_physical_state_hash_version"),
                          &CyberNativeCellWorld::get_physical_state_hash_version);
@@ -3493,5 +3497,6 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
 #include "mechanical_native_interval.inc"
+#include "hybrid_water_exchange.inc"
 
 }  // namespace godot

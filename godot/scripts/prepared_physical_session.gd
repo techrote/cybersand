@@ -4,6 +4,7 @@ extends RefCounted
 # no scene node, RID or PhysicsServer object crosses the cellular worker boundary.
 const Session = preload("res://scripts/physical_actor_session.gd")
 const Coupling = preload("res://scripts/rigid_body_coupling.gd")
+const SalvaSession = preload("res://scripts/workbench_salva_session.gd")
 const MIN_FROZEN_PHYSICS_FRAMES: int = 2
 var viewport: SubViewport
 var session: CyberPhysicalActorSession
@@ -39,9 +40,16 @@ func prepare(parent: Node, definitions: Array, epoch: int) -> bool:
 	viewport.size = Vector2i(2,2)
 	viewport.disable_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	viewport.world_2d = World2D.new()
+	var salva_radius: float = float(parent.call("salva_wants_world_radius")) if parent.has_method("salva_wants_world_radius") else 0.0
+	viewport.world_2d = SalvaSession.create_workbench_world(salva_radius) if salva_radius > 0.0 else World2D.new()
+	if viewport.world_2d == null:
+		last_error = "Workbench fluid world construction refused"
+		viewport.free()
+		viewport = null
+		return false
 	parent.add_child(viewport)
 	session = Session.new()
+	session.production_owned_override = salva_radius > 0.0
 	session.name = "PreparedPhysicalActors"
 	session.visible = false
 	viewport.add_child(session)

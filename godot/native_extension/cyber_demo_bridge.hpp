@@ -504,6 +504,8 @@ public:
         try {
             if (adapter.is_null() || !adapter->world_ || !adapter->workbench_)
                 throw std::invalid_argument("Material baseline capture requires an installed native Workbench");
+            if (adapter->hybrid_water_capture_refused())
+                throw std::invalid_argument("Return particle Water and hybrid transfer escrow before saving native materials");
             const auto extent = adapter->extent_;
             const auto length = cybersand::material_baseline::byte_count(extent.x, extent.y);
             PackedByteArray cells;
@@ -1035,6 +1037,8 @@ public:
             return bytes;
         }
         try {
+            if (adapter->hybrid_water_capture_refused())
+                throw std::invalid_argument("Return particle Water and hybrid transfer escrow before exporting a native level");
             bytes.resize(static_cast<std::int64_t>(cybersand::demo::kPayloadBytes));
             cybersand::demo::copy_level(*adapter->world_,
                 {bytes.ptrw(), static_cast<std::size_t>(bytes.size())});
@@ -1056,6 +1060,8 @@ public:
             return bytes;
         }
         try {
+            if (adapter->hybrid_water_capture_refused())
+                throw std::invalid_argument("Return particle Water and hybrid transfer escrow before exporting native physical state");
             const auto saved = adapter->world_->save_physical_state();
             bytes.resize(static_cast<std::int64_t>(saved.size()));
             std::copy(saved.begin(), saved.end(), bytes.ptrw());
