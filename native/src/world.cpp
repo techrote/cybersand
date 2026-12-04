@@ -3087,7 +3087,8 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
 
     if (experimental_thermal_) {
         if (effects != nullptr) throw std::logic_error("parallel thermal movement not admitted");
-        experimental_thermal_->check_move(from_x,from_y,to_x,to_y,source_material,destination_material,swap);
+        experimental_thermal_->check_move(from_x,from_y,to_x,to_y,source_material,destination_material,
+                                          source_cell.state_a_value(),destination_cell.state_a_value(),swap);
     }
     const auto non_empty_delta = [](Material before, Material after) -> std::int64_t {
         if (before == Material::Empty && after != Material::Empty) return 1;
@@ -3327,6 +3328,12 @@ std::uint16_t World::transfer_water(std::int64_t from_x, std::int64_t from_y,
             config_.water_experiment_policy.maximum() - destination_mass);
     const auto amount = std::min({requested, source_mass, capacity});
     if (amount == 0) return 0;
+    ExperimentalThermalDomain::PreparedTransfer thermal_transfer{};
+    if (experimental_thermal_) {
+        if (effects != nullptr) throw std::logic_error("parallel FreeMass thermal transfer not admitted");
+        thermal_transfer=experimental_thermal_->prepare_transfer(
+            from_x,from_y,to_x,to_y,source_mass,destination_mass,amount);
+    }
 
     record_physics(PhysicsEvent::TransferCount, Material::Water, Material::Empty, to_x-from_x, to_y-from_y, effects);
     const auto source_after = static_cast<std::uint16_t>(source_mass - amount);
@@ -3355,6 +3362,7 @@ std::uint16_t World::transfer_water(std::int64_t from_x, std::int64_t from_y,
         source_cell.set_state_a(source_after);
     }
     source_cell.set_epoch(update_epoch_);
+    if (experimental_thermal_) experimental_thermal_->commit_transfer(thermal_transfer);
 
     const auto source_delta = source_becomes_empty ? std::int64_t{-1} : std::int64_t{0};
     const auto destination_delta = destination_was_empty ? std::int64_t{1} : std::int64_t{0};
@@ -5140,6 +5148,7 @@ TickStats World::tick() {
     tick_temperature_field_allocations_ = 0;
     try {
         TickStats stats{};
+        if (experimental_thermal_) experimental_thermal_->begin_stage();
         switch (config_.backend) {
             case SimulationBackend::SerialInPlace:
                 stats = tick_serial();

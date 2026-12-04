@@ -101,10 +101,57 @@ static void rest_extreme(){
     for(int i=0;i<64;++i){(void)b.tick();ledger(b);}
     for(int y=1;y<4;++y)for(int x=1;x<4;++x)check(std::abs(temp(b,x,y))<=256,"extreme gradient bound");
 }
+static void gross_freemass(){
+    // Actual serial native order: C (bottom) has no outlet, B fills 64 units
+    // into C, A fills the newly opened 64-unit inventory at B. B has exactly
+    // zero net quantity change but receives hot material and exports cold.
+    constexpr int ox=30,oy=29,w=3,h=5;
+    auto s=chamber(w,h);
+    s[4]={Material::Water,100,64};
+    s[7]={Material::Water,-50,128};
+    s[10]={Material::Water,-50,191};
+    Lab a(ox,oy,w,h,s);
+    World control(Lab::native_config());
+    control.reserve_region({ox-32,oy-32,w+64,h+64});
+    control.set_simulation_region(RectI64{ox,oy,w,h});
+    for(int j=0;j<h;++j)for(int i=0;i<w;++i) {
+        const auto seed=s[j*w+i];
+        if(seed.material==Material::Water)
+            check(control.set_cell_state(ox+i,oy+j,seed.material,seed.water_quantity,0),"control authored quantity");
+        else if(seed.material!=Material::Empty)control.set(ox+i,oy+j,seed.material);
+    }
+    check(a.quantity(31,30)==64 && a.quantity(31,31)==128 &&
+          a.quantity(31,32)==191,"initial native FreeMass quantities");
+    (void)a.tick();(void)control.tick();ledger(a);
+    check(a.native_hash()==control.state_hash(),"FreeMass native trajectory unchanged");
+    check(a.quantity(31,30)==0 && a.quantity(31,31)==128 &&
+          a.quantity(31,32)==255,"actual zero-net intermediate quantity");
+    check(a.material(31,30)==Material::Empty && a.energy(31,30)==0,"full drain");
+    check(a.partial_transfers()==2 && a.gross_quantity()==128,"gross actual receipts");
+    const auto rr=a.last_receipts();
+    check(rr.size()==2 && !a.receipt_dropped(),"bounded receipts complete");
+    check(rr[0].ax==31 && rr[0].ay==31 && rr[0].by==32 &&
+          rr[0].amount==64 && rr[0].donor_before==128 &&
+          rr[0].receiver_before==191 && rr[0].energy==-3200*Lab::scale,
+          "signed cold accepted cross-chunk transfer");
+    check(rr[1].ax==31 && rr[1].ay==30 && rr[1].by==31 &&
+          rr[1].amount==64 && rr[1].donor_before==64 &&
+          rr[1].receiver_before==64 && rr[1].energy==6400*Lab::scale,
+          "hot accepted transfer into zero-net intermediate");
+    check(temp(a,31,31)>24 && temp(a,31,31)<25,"actual post-conduction mixed temperature");
+    std::cout<<"gross_freemass,"<<a.quantity(31,31)<<','<<rr[0].amount<<','<<rr[1].amount<<','
+             <<rr[0].energy<<','<<rr[1].energy<<','<<temp(a,31,31)<<','<<a.total()<<'\n';
+    (void)a.tick();(void)control.tick();ledger(a);
+    check(a.partial_transfers()==2 && a.last_receipts().empty(),"capacity refusal produced no energy receipt");
+    check(a.native_hash()==control.state_hash(),"second FreeMass native trajectory unchanged");
+}
 static void refusal(){
     auto s=chamber(4,4);s[5]={Material::Water,0};bool refused=false;
     try{Lab a(0,0,4,4,s);}catch(const std::invalid_argument&){refused=true;}
-    check(refused,"Water refused");
+    check(refused,"zero-quantity Water refused");
+    s[5]={Material::Water,0,256};refused=false;
+    try{Lab a(0,0,4,4,s);}catch(const std::invalid_argument&){refused=true;}
+    check(refused,"unsupported Wave-range quantity refused");
     s[5]={Material::Empty,1};refused=false;
     try{Lab a(0,0,4,4,s);}catch(const std::invalid_argument&){refused=true;}
     check(refused,"Empty energy refused");
@@ -113,7 +160,7 @@ static void refusal(){
     check(refused,"unsealed chamber refused");
 }
 int main(){
-    try{rod();composite();transport();rest_extreme();refusal();
+    try{rod();composite();transport();rest_extreme();gross_freemass();refusal();
         std::cout<<"world_thermal_assertions,"<<assertions<<",PASS\n";return 0;
     }catch(const std::exception& e){
         std::cerr<<"world_thermal_assertions,"<<assertions<<",FAIL,"<<e.what()<<'\n';return 1;

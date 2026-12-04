@@ -144,3 +144,34 @@ jobs:
             build/thermal-native-msvc/*.csv
             build/thermal-native-msvc/*.txt
           if-no-files-found: error
+
+  linux-native-sanitizers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Actual World ASan and UBSan
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=build/thermal-native-sanitizers
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/checkout.txt"
+          flags=(-std=c++20 -O1 -g0 -pthread -fsanitize=address,undefined -fno-omit-frame-pointer -I native/include)
+          objects=()
+          for unit in world material_rules scheduler_geometry settled_world_discovery; do
+            g++ "${flags[@]}" -c "native/src/$unit.cpp" -o "$out/$unit.o" 2>&1 | tee "$out/build-$unit.log"
+            objects+=("$out/$unit.o")
+          done
+          g++ "${flags[@]}" tools/thermodynamics_preflight/world_integration.cpp "${objects[@]}" -o "$out/integrated"
+          "$out/integrated" 2>&1 | tee "$out/world-integrated.csv"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thermal-native-sanitizers
+          path: |
+            build/thermal-native-sanitizers/*.csv
+            build/thermal-native-sanitizers/*.txt
+            build/thermal-native-sanitizers/*.log
+          if-no-files-found: error

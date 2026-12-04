@@ -2,6 +2,7 @@
 // Opt-in serial research domain; no production thermal or persistence law.
 #include "cybersand/world.hpp"
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <limits>
 #include <memory>
@@ -13,14 +14,27 @@ namespace cybersand {
 struct ThermalSeed {
     Material material = Material::Empty;
     int temperature = 0; // experimental units, reference zero, not SI
+    std::uint16_t water_quantity = 0; // explicit 1..255 for FreeMass Water
 };
 
 struct ExperimentalThermalDomain {
     using I = std::int64_t;
     static constexpr I scale = I{1} << 24;
-    static constexpr I max_energy = I{4} * 256 * scale;
+    static constexpr I max_energy = I{255} * 256 * scale;
     static constexpr I budget = I{1} << 55;
-    struct Record { I energy = 0; Material witness = Material::Empty; };
+    struct Record {
+        I energy=0; Material witness=Material::Empty; std::uint16_t quantity=0;
+    };
+    struct Receipt {
+        std::int64_t ax=0,ay=0,bx=0,by=0;
+        std::uint16_t amount=0,donor_before=0,receiver_before=0;
+        I energy=0;
+    };
+    struct PreparedTransfer {
+        std::size_t a=0,b=0;
+        Record after_a{},after_b{};
+        Receipt receipt{};
+    };
     const std::int64_t x0,y0;
     const int width,height;
     std::vector<Record> records;
@@ -28,8 +42,16 @@ struct ExperimentalThermalDomain {
     I initial=0,sources=0,sinks=0;
     std::uint64_t steps=0,moves=0;
     std::size_t nonzero_faces=0;
+    std::uint64_t partial_transfers=0,gross_quantity=0;
+    std::array<Receipt,64> receipts{};
+    std::size_t receipt_count=0,receipt_dropped=0;
 
-    static int capacity(Material m) {
+    static int capacity(Material m,std::uint16_t quantity) {
+        if(m==Material::Water) {
+            if(!quantity || quantity>255)throw std::invalid_argument("FreeMass quantity outside admitted range");
+            return quantity;
+        }
+        if(quantity!=(m==Material::Empty?0U:1U))throw std::logic_error("invalid whole-owner quantity");
         switch(m) {
             case Material::Empty:return 0;
             case Material::Wall:case Material::Glass:return 1;
@@ -44,10 +66,12 @@ struct ExperimentalThermalDomain {
             case Material::Glass:return 2;
             case Material::Sand:return 1;
             case Material::Metal:return 8;
+            case Material::Water:return 4;
             default:throw std::invalid_argument("unsupported thermal material");
         }
     }
-    static I limit(Material m) { return I{capacity(m)}*256*scale; }
+    static int capacity(const Record& r){return capacity(r.witness,r.quantity);}
+    static I limit(const Record& r){return I{capacity(r)}*256*scale;}
     static std::size_t checked_size(std::int64_t x,std::int64_t y,int w,int h,std::size_t n) {
         if(x < -1000000 || x > 1000000 || y < -1000000 || y > 1000000 ||
            w<3 || w>512 || h<3 || h>512 ||
@@ -60,12 +84,17 @@ struct ExperimentalThermalDomain {
       :x0(x),y0(y),width(w),height(h),
        records(checked_size(x,y,w,h,seeds.size())),delta(records.size()) {
         for(int j=0;j<h;++j)for(int i=0;i<w;++i) {
-            auto k=local(i,j);auto s=seeds[k];int c=capacity(s.material);
+            auto k=local(i,j);auto s=seeds[k];
+            if(s.material!=Material::Water && s.water_quantity)
+                throw std::invalid_argument("Water quantity on non-Water seed");
+            const auto quantity=static_cast<std::uint16_t>(
+                s.material==Material::Water?s.water_quantity:s.material==Material::Empty?0:1);
+            int c=capacity(s.material,quantity);
             if(s.temperature < -256 || s.temperature > 256 ||
                (!c && s.temperature!=0) ||
                ((i==0 || j==0 || i==w-1 || j==h-1) && s.material!=Material::Wall))
                 throw std::invalid_argument("invalid thermal seed or unsealed boundary");
-            records[k]={I{c}*s.temperature*scale,s.material};
+            records[k]={I{c}*s.temperature*scale,s.material,quantity};
             initial+=records[k].energy;
         }
     }
@@ -86,7 +115,7 @@ struct ExperimentalThermalDomain {
         I sum=0;for(const auto& c:records)sum+=c.energy;return sum;
     }
     I temperature_quanta(std::size_t i) const {
-        const auto& c=records.at(i);int cap=capacity(c.witness);
+        const auto& c=records.at(i);int cap=capacity(c);
         if(!cap)throw std::logic_error("Empty has no material temperature");
         return c.energy/cap;
     }
@@ -94,7 +123,8 @@ struct ExperimentalThermalDomain {
         for(int j=0;j<height;++j)for(int i=0;i<width;++i) {
             const auto& c=records[local(i,j)];
             if(world.stored_material(x0+i,y0+j)!=c.witness ||
-               c.energy < -limit(c.witness) || c.energy > limit(c.witness))
+               (c.witness==Material::Water && world.stored_state_a(x0+i,y0+j)!=c.quantity) ||
+               c.energy < -limit(c) || c.energy > limit(c))
                 throw std::logic_error("thermal custody mismatch");
         }
         if(total()!=initial+sources-sinks)throw std::logic_error("thermal ledger mismatch");
@@ -102,11 +132,13 @@ struct ExperimentalThermalDomain {
     // The native tuple remains material authority. The record's material ID is
     // a custody witness, not a second mutable material grid.
     void check_move(std::int64_t ax,std::int64_t ay,std::int64_t bx,std::int64_t by,
-                    Material a,Material b,bool swap) const {
+                    Material a,Material b,std::uint16_t native_a,std::uint16_t native_b,bool swap) const {
         if(!interior(ax,ay) || !interior(bx,by) || (ax==bx && ay==by) ||
            a==Material::Empty || a==Material::Wall || b==Material::Wall ||
            (!swap && b!=Material::Empty) ||
            records[index(ax,ay)].witness!=a || records[index(bx,by)].witness!=b ||
+           (a==Material::Water && records[index(ax,ay)].quantity!=native_a) ||
+           (b==Material::Water && records[index(bx,by)].quantity!=native_b) ||
            moves==std::numeric_limits<std::uint64_t>::max())
             throw std::logic_error("unsupported or stale native thermal move");
     }
@@ -115,21 +147,58 @@ struct ExperimentalThermalDomain {
                   records[local(static_cast<int>(bx-x0),static_cast<int>(by-y0))]);
         ++moves;
     }
+    void begin_stage() noexcept {receipt_count=0;receipt_dropped=0;}
+    // FreeMass is serial in-place: each accepted operation spends the current
+    // donor inventory. Later operations may re-export received material,
+    // matching actual serial semantics, not simultaneous Wave semantics.
+    PreparedTransfer prepare_transfer(std::int64_t ax,std::int64_t ay,
+        std::int64_t bx,std::int64_t by,std::uint16_t source_mass,
+        std::uint16_t destination_mass,std::uint16_t amount) const {
+        if(!interior(ax,ay)||!interior(bx,by)||(ax==bx&&ay==by) ||
+           !amount || amount>source_mass || source_mass>255 || destination_mass>255 ||
+           amount>255-destination_mass ||
+           partial_transfers==std::numeric_limits<std::uint64_t>::max() ||
+           gross_quantity>std::numeric_limits<std::uint64_t>::max()-amount)
+            throw std::logic_error("thermal FreeMass transfer outside admitted domain");
+        const auto ai=index(ax,ay),bi=index(bx,by);
+        const auto a=records[ai],b=records[bi];
+        if(a.witness!=Material::Water || a.quantity!=source_mass ||
+           b.witness!=(destination_mass?Material::Water:Material::Empty) ||
+           b.quantity!=destination_mass)
+            throw std::logic_error("stale thermal FreeMass donor/receiver");
+        // Signed truncation toward zero. Full drain transfers every quantum.
+        const I e=(a.energy/source_mass)*amount+(a.energy%source_mass)*amount/source_mass;
+        const auto am=static_cast<std::uint16_t>(source_mass-amount);
+        const auto bm=static_cast<std::uint16_t>(destination_mass+amount);
+        const Record aa{a.energy-e,am?Material::Water:Material::Empty,am};
+        const Record bb{b.energy+e,Material::Water,bm};
+        if(aa.energy < -limit(aa) || aa.energy > limit(aa) ||
+           bb.energy < -limit(bb) || bb.energy > limit(bb) ||
+           aa.energy+bb.energy!=a.energy+b.energy)
+            throw std::logic_error("thermal FreeMass energy outside admitted bound");
+        return {ai,bi,aa,bb,{ax,ay,bx,by,amount,source_mass,destination_mass,e}};
+    }
+    void commit_transfer(const PreparedTransfer& p) noexcept {
+        records[p.a]=p.after_a;records[p.b]=p.after_b;
+        ++partial_transfers;gross_quantity+=p.receipt.amount;
+        if(receipt_count<receipts.size())receipts[receipt_count++]=p.receipt;
+        else ++receipt_dropped;
+    }
     bool heat(std::size_t i,I q) {
         auto& c=records.at(i);
         if(c.witness==Material::Empty || q < -2*max_energy || q > 2*max_energy)return false;
         I next=c.energy+q;
-        if(next < -limit(c.witness) || next > limit(c.witness))return false;
+        if(next < -limit(c) || next > limit(c))return false;
         if((q>=0 && sources>budget-q) || (q<0 && sinks>budget+q))return false;
         c.energy=next;if(q>=0)sources+=q;else sinks-=q;return true;
     }
-    // Harmonic interface conductance, immutable E, dt=1/32. C<=4, K<=8,
-    // |E|<=2^34 and numerator <2^44; all products fit signed int64.
+    // Harmonic interface conductance, immutable E, dt=1/32. C<=255, K<=8,
+    // |E|<2^40 and numerator <2^56; all products fit signed int64.
     // Four-face stability: dt*sum(G)/C<=1; truncation toward zero.
     static I exchange(const Record& a,const Record& b) {
         int ka=conductivity(a.witness),kb=conductivity(b.witness);
         if(!ka || !kb)return 0;
-        I ca=capacity(a.witness),cb=capacity(b.witness);
+        I ca=capacity(a),cb=capacity(b);
         return (a.energy*cb-b.energy*ca)*(2*ka*kb)/(32*ca*cb*(ka+kb));
     }
     void advance(const World& world) {
@@ -149,7 +218,7 @@ struct ExperimentalThermalDomain {
         I sum=0;
         for(std::size_t i=0;i<records.size();++i) {
             I next=records[i].energy+delta[i];
-            if(next < -limit(records[i].witness) || next > limit(records[i].witness))
+            if(next < -limit(records[i]) || next > limit(records[i]))
                 throw std::logic_error("thermal step outside bound");
             sum+=next;
         }
@@ -160,7 +229,7 @@ struct ExperimentalThermalDomain {
 };
 
 // Exclusive actual-World owner: no mutable escape, no arbitrary paint, save,
-// phase/reaction, liquid, parcel or mechanical admission. Fresh authored
+// phase/reaction, non-FreeMass liquid, parcel or mechanical admission. Fresh authored
 // chambers only. Native legacy T remains unchanged and is not the E authority.
 class ExperimentalThermalWorld {
     World world_;
@@ -180,12 +249,20 @@ public:
     }
     ExperimentalThermalWorld(std::int64_t x,std::int64_t y,int w,int h,
                              std::span<const ThermalSeed> seeds):world_(native_config()) {
+        const auto water=world_.liquid_solver_policy().assignment(static_cast<std::uint16_t>(Material::Water));
+        if(!water || water->family!=LiquidSolverFamily::FreeMassV1 ||
+           world_.wave_ || world_.pressure_ || world_.whole_cell_water_enabled() ||
+           world_.ballistic_water_enabled() || world_.config().water_experiment_policy.maximum()!=255)
+            throw std::logic_error("thermal experiment requires serial 8-bit FreeMass");
         auto d=std::make_unique<ExperimentalThermalDomain>(x,y,w,h,seeds);
         world_.reserve_region({x-32,y-32,w+64,h+64});
         world_.set_simulation_region(RectI64{x,y,w,h});
         for(int j=0;j<h;++j)for(int i=0;i<w;++i) {
-            auto m=seeds[d->local(i,j)].material;
-            if(m!=Material::Empty)world_.set(x+i,y+j,m);
+            const auto s=seeds[d->local(i,j)];
+            if(s.material==Material::Water) {
+                if(!world_.set_cell_state(x+i,y+j,s.material,s.water_quantity,0))
+                    throw std::logic_error("native authored Water refused");
+            } else if(s.material!=Material::Empty)world_.set(x+i,y+j,s.material);
         }
         d->verify(world_);world_.experimental_thermal_=std::move(d);
     }
@@ -208,6 +285,16 @@ public:
     Material material(std::int64_t x,std::int64_t y) const {
         (void)state().index(x,y);return world_.stored_material(x,y);
     }
+    std::uint16_t quantity(std::int64_t x,std::int64_t y) const {
+        const auto& d=state();const auto& c=d.records[d.index(x,y)];
+        return c.witness==Material::Water?world_.stored_state_a(x,y):c.quantity;
+    }
+    std::uint64_t partial_transfers() const{return state().partial_transfers;}
+    std::uint64_t gross_quantity() const{return state().gross_quantity;}
+    std::span<const ExperimentalThermalDomain::Receipt> last_receipts() const {
+        const auto& d=state();return {d.receipts.data(),d.receipt_count};
+    }
+    std::size_t receipt_dropped() const{return state().receipt_dropped;}
     I energy(std::int64_t x,std::int64_t y) const {
         const auto& d=state();return d.records[d.index(x,y)].energy;
     }
