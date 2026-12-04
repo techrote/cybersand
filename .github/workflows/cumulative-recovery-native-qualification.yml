@@ -56,11 +56,28 @@ jobs:
         run: |
           set -euo pipefail
           family_seconds="$(python3 tools/ci/native_execution_policy.py family-seconds tsan)"
-          python3 tools/ci/run_timed_command.py \
-            --policy-key native_suite_seconds --label native-family-tsan \
-            --timeout-seconds "$family_seconds" \
-            --output-dir build/native-parallel/tsan/family -- \
-            bash tools/ci/run_native_family.sh tsan build/native-parallel/tsan
+          # Preserve the original first failing command and log-capture exits,
+          # including watchdog124, exactly as the reusable native.yml wrapper.
+          set +e
+          (
+            set -euo pipefail
+            echo "source_sha=$GITHUB_SHA suite=tsan run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"
+            echo "compiler=$(g++-13 --version | head -n 1)"
+            python3 tools/ci/run_timed_command.py \
+              --policy-key native_suite_seconds --label native-family-tsan \
+              --timeout-seconds "$family_seconds" \
+              --output-dir build/native-parallel/tsan/family -- \
+              bash tools/ci/run_native_family.sh tsan build/native-parallel/tsan
+            echo "Native family passed: tsan"
+          ) 2>&1 | tee build/native-parallel/tsan/run.log
+          original_status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${original_status[0]}" > build/native-parallel/tsan/family-exit-code.txt
+          printf '%s\n' "${original_status[1]}" > build/native-parallel/tsan/log-capture-exit-code.txt
+          if [ "${original_status[0]}" -ne 0 ]; then
+            exit "${original_status[0]}"
+          fi
+          exit "${original_status[1]}"
       - name: Retain original family outcome and source fingerprints
         if: always()
         env:
