@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -266,7 +267,8 @@ def receipt_controls():
                     "qualification_overlay_paths": sorted((DRIVER, WORKFLOW, BUDGET_HELPER)),
                     "execution_policy": policy, "driver_sha256": "c" * 64},
                     "tested_inputs": {FIXTURE: FIXTURE_SHA256, "app.gd": "d" * 64,
-                                      "helper.ps1": hashlib.sha256(b"original\r\n").hexdigest()},
+                                      "helper.ps1": hashlib.sha256(b"original\r\n").hexdigest(),
+                                      "godot/data/control.png": "6" * 64},
                     "checkout_identity": {"core_autocrlf": "false", "core_eol": "lf",
                         "attributes": {".gitattributes": "5" * 64},
                         "checkout_transforms": [{"path": "helper.ps1", "eol": "crlf"}]},
@@ -293,6 +295,17 @@ def receipt_controls():
         raw = (MARKER + json.dumps(EXPECTED) + "\n").encode()
         originals = {"import.log": b"Godot import completed\n", CASE_NAME + ".log": raw,
                      "parent-budget.json": parent_raw, "parent-budget.api-response.json": api_raw}
+        sidecars = {FIXTURE + ".uid": b"uid://original123\n",
+                    "godot/data/control.png.import": (b'[remap]\nimporter="texture"\ntype="CompressedTexture2D"\n'
+                        b'uid="uid://texture123"\npath="res://.godot/imported/control.png-' + b'0' * 32
+                        + b'.ctex"\n[deps]\nsource_file="res://data/control.png"\ndest_files=["res://.godot/imported/control.png-'
+                        + b'0' * 32 + b'.ctex"]\n[params]\n')}
+        generated = {}
+        for name, data in sidecars.items():
+            owner, kind = generated_resource(name, contract)
+            generated[name] = {"source_path": owner, "source_sha256": contract["tested_inputs"][owner],
+                               "kind": kind, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            originals["generated-imports/" + name] = data
         reserve = execution_policy.watchdog_seconds("godot_metadata_seconds")
         report = {"schema_version": 2, "supplemental_only": True, "required_gates_waived": [],
                   "platform": platform, "identity": deepcopy(contract["identity"]), "run_id": "123", "run_attempt": "2",
@@ -301,6 +314,7 @@ def receipt_controls():
                   "tested_inputs": deepcopy(contract["tested_inputs"]), "tested_inputs_after": deepcopy(contract["tested_inputs"]),
                   "runtime": deepcopy(contract["runtime"]), "runtime_after": deepcopy(contract["runtime"]),
                   "engine": deepcopy(engine), "engine_after": deepcopy(engine),
+                  "generated_imports": deepcopy(generated), "generated_imports_after_case": deepcopy(generated),
                   "raw_import_descriptors_before": {"icon.import": "2" * 64},
                   "raw_import_descriptors_after": {"icon.import": "3" * 64},
                   "source_after": {"source_sha": source, "source_tree": "b" * 40}, "producer_paths": paths,
@@ -351,6 +365,13 @@ def receipt_controls():
             ("same_forged_input_before_after", lambda x: [x[k].update({"app.gd": "0" * 64}) for k in ("tested_inputs", "tested_inputs_after")]),
             ("wrong_explicit_CRLF_checkout", lambda x: [x[k].update({"helper.ps1": hashlib.sha256(b"original\n").hexdigest()}) for k in ("tested_inputs", "tested_inputs_after")]),
             ("changed_checkout_attribute_contract", lambda x: x["checkout_identity"].update(core_eol="native")),
+            ("generated_uid_changed_after_import", lambda x: x["generated_imports_after_case"][FIXTURE + ".uid"].update(sha256="0" * 64)),
+            ("generated_uid_missing", lambda x: [x[k].pop(FIXTURE + ".uid") for k in ("generated_imports", "generated_imports_after_case")]),
+            ("generated_nonfixture_member_missing", lambda x: [x[k].pop("godot/data/control.png.import") for k in ("generated_imports", "generated_imports_after_case")]),
+            ("generated_import_wrong_source", lambda x: [x[k]["godot/data/control.png.import"].update(source_path="godot/data/other.png") for k in ("generated_imports", "generated_imports_after_case")]),
+            ("generated_import_forged_bytes", lambda x: [x[k]["godot/data/control.png.import"].update(sha256="0" * 64) for k in ("generated_imports", "generated_imports_after_case")]),
+            ("untracked_script_not_a_sidecar", lambda x: [x[k].update({"godot/scripts/untracked.gd": {"unsupported": True}}) for k in ("generated_imports", "generated_imports_after_case")]),
+            ("untracked_native_not_a_sidecar", lambda x: [x[k].update({"godot/addons/untracked.dll": {"unsupported": True}}) for k in ("generated_imports", "generated_imports_after_case")]),
             ("same_forged_runtime_before_after", lambda x: [x[k].update(native_provenance_sha256="0" * 64) for k in ("runtime", "runtime_after")]),
             ("omitted_committed_input", lambda x: [x[k].pop("app.gd") for k in ("tested_inputs", "tested_inputs_after")]),
             ("forged_engine_hash", lambda x: x["engine"].update(runtime_sha256="0" * 64)),
@@ -399,6 +420,60 @@ def receipt_controls():
                 rejected.append(platform + ":" + name)
                 continue
             raise ValueError("Full-receipt adverse control incorrectly passed: " + platform + ":" + name)
+        texture = "godot/data/control.png.import"
+        sidecar_changes = [
+            ("generated_uid_is_source_code", FIXTURE + ".uid", b"extends Node\n"),
+            ("generated_uid_extra_line", FIXTURE + ".uid", b"uid://original123\nextra\n"),
+            ("generated_wrong_importer", texture, sidecars[texture].replace(b'importer="texture"', b'importer="script"')),
+            ("generated_foreign_source_asset", texture, sidecars[texture].replace(b'res://data/control.png', b'res://data/other.png')),
+            ("generated_cache_escape", texture, sidecars[texture].replace(b'res://.godot/imported/', b'res://scripts/')),
+            ("generated_duplicate_source_field", texture, sidecars[texture] + b'source_file="res://data/control.png"\n'),
+            ("generated_non_utf8_import", texture, b"\xff"),
+        ]
+        for name, relative, data in sidecar_changes:
+            adverse, altered = deepcopy(report), deepcopy(originals)
+            altered["generated-imports/" + relative] = data
+            for key in ("generated_imports", "generated_imports_after_case"):
+                adverse[key][relative].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+            try:
+                validate_receipt(adverse, altered, contract, engine, platform, context)
+            except ValueError:
+                negatives += 1
+                rejected.append(platform + ":" + name)
+                continue
+            raise ValueError("Generated sidecar adverse control incorrectly passed: " + name)
+        extra_original = deepcopy(originals)
+        extra_original["generated-imports/godot/unexpected.gd"] = b"extends Node\n"
+        try:
+            validate_receipt(report, extra_original, contract, engine, platform, context)
+        except ValueError:
+            negatives += 1
+            rejected.append(platform + ":unexpected_generated_artifact_member")
+        else:
+            raise ValueError("Unexpected generated artifact member incorrectly passed")
+        with tempfile.TemporaryDirectory(prefix="backlog-input-readback-control-") as temporary:
+            folder = Path(temporary)
+            for name, data in sidecars.items():
+                target = folder / "generated-imports" / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            require(generated_originals(folder, generated, contract)
+                    == {"generated-imports/" + name: data for name, data in sidecars.items()},
+                    "Complete generated artifact inventory did not read back")
+            positives += 1
+            missing = deepcopy(generated)
+            missing.pop("godot/data/control.png.import")
+            for name, manifest in (("artifact_nonfixture_member_omitted", missing),
+                                   ("artifact_unexpected_member", generated)):
+                if name == "artifact_unexpected_member":
+                    (folder / "generated-imports" / "unexpected.txt").write_bytes(b"unexpected\n")
+                try:
+                    generated_originals(folder, manifest, contract)
+                except ValueError:
+                    negatives += 1
+                    rejected.append(platform + ":" + name)
+                    continue
+                raise ValueError("Generated artifact inventory adverse control incorrectly passed: " + name)
     return {"positive_controls": positives, "negative_controls": negatives, "rejected_controls": rejected}
 
 
@@ -572,6 +647,111 @@ def extracted_engine_identity(binary, identity, platform):
     return result
 
 
+def generated_resource(name, contract):
+    require(isinstance(name, str) and name.startswith("godot/") and "\\" not in name
+            and ".." not in PurePosixPath(name).parts, "Unexpected generated resource path")
+    if name.endswith(".uid"):
+        source, kind = name[:-4], "uid"
+        require(Path(source).suffix in {".gd", ".gdshader", ".gdextension"}, "Unknown generated UID owner")
+    elif name.endswith(".import"):
+        source, kind = name[:-7], "image_import"
+        require(Path(source).suffix in {".png", ".svg", ".jpg", ".jpeg", ".webp"}, "Unknown generated image import owner")
+    else:
+        raise ValueError("An untracked script, native library or unknown execution input appeared: " + name)
+    require(source in contract["tested_inputs"] and name not in contract["tested_inputs"],
+            "Generated sidecar has no exact committed source owner")
+    return source, kind
+
+
+def generated_import_observation(contract, output, *, capture=False):
+    names = list(filter(None, git("ls-files", "-z", "--others", "--exclude-standard", "--", *SCOPES).split("\0")))
+    observation = {}
+    for name in sorted(names):
+        try:
+            source, kind = generated_resource(name, contract)
+        except ValueError as error:
+            observation[name] = {"unsupported": str(error)}
+            continue
+        path = ROOT / name
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 65536:
+            observation[name] = {"unsupported": "Generated sidecar is not a bounded regular file"}
+            continue
+        raw = path.read_bytes()
+        observation[name] = {"source_path": source, "source_sha256": contract["tested_inputs"][source],
+                             "kind": kind, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        if capture:
+            target = output / "generated-imports" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+    return observation
+
+
+def validate_generated_imports(manifest, originals, contract):
+    require(isinstance(manifest, dict) and FIXTURE + ".uid" in manifest,
+            "Original import must retain the tested script's generated UID and complete sidecar inventory")
+    require({name for name in originals if name.startswith("generated-imports/")}
+            == {"generated-imports/" + name for name in manifest},
+            "Generated artifact inventory differs from its complete post-import manifest")
+    for name, row in manifest.items():
+        source, kind = generated_resource(name, contract)
+        require(isinstance(row, dict) and set(row) == {"source_path", "source_sha256", "kind", "bytes", "sha256"}
+                and row["source_path"] == source and row["source_sha256"] == contract["tested_inputs"][source]
+                and row["kind"] == kind and type(row["bytes"]) is int and 0 < row["bytes"] <= 65536,
+                "Generated import is not bound to its committed source owner")
+        key = "generated-imports/" + name
+        require(key in originals, "Generated import bytes are missing from the immutable artifact")
+        raw = originals[key]
+        require(len(raw) == row["bytes"] and hashlib.sha256(raw).hexdigest() == row["sha256"],
+                "Generated import bytes differ from the original post-import input")
+        if kind == "uid":
+            require(re.fullmatch(rb"uid://[a-z0-9]+\r?\n?", raw) is not None,
+                    "Generated UID contains unsupported content")
+        else:
+            text = raw.decode("utf-8")
+            lines = [line.strip() for line in text.splitlines()]
+            require([line for line in lines if line.startswith("[") and line.endswith("]")]
+                    == ["[remap]", "[deps]", "[params]"], "Unexpected generated texture-import sections")
+            fields = {}
+            for key in ("importer", "type", "uid", "path", "source_file", "dest_files"):
+                values = [line.split("=", 1)[1] for line in lines if line.startswith(key + "=")]
+                require(len(values) == 1, "Generated texture-import field is missing or duplicated")
+                fields[key] = json.loads(values[0])
+            require(fields["importer"] == "texture" and fields["type"] == "CompressedTexture2D"
+                    and isinstance(fields["uid"], str) and re.fullmatch(r"uid://[a-z0-9]+", fields["uid"]),
+                    "Generated image descriptor is not an ordinary texture import")
+            destination = r"res://\.godot/imported/" + re.escape(Path(source).name) + r"-[0-9a-f]{32}\.ctex"
+            require(isinstance(fields["path"], str) and re.fullmatch(destination, fields["path"])
+                    and fields["dest_files"] == [fields["path"]], "Generated texture import escapes its cache owner")
+            require(fields["source_file"] == "res://" + source[len("godot/"):],
+                    "Generated import descriptor addresses another source asset")
+
+
+def generated_originals(output, manifest, contract):
+    require(isinstance(manifest, dict), "Missing generated import manifest")
+    directory = output / "generated-imports"
+    require(directory.is_dir() and not directory.is_symlink(), "Missing or linked generated import directory")
+    expected = set()
+    for name in manifest:
+        generated_resource(name, contract)
+        expected.add("generated-imports/" + name)
+    actual = set()
+    for path in directory.rglob("*"):
+        require(not path.is_symlink(), "Generated artifact contains a symbolic link")
+        if path.is_file():
+            actual.add(path.relative_to(output).as_posix())
+        else:
+            require(path.is_dir(), "Generated artifact contains a nonregular member")
+    require(actual == expected, "Generated artifact regular-file inventory differs from its manifest")
+    result = {}
+    for name in manifest:
+        generated_resource(name, contract)
+        path = output / "generated-imports" / name
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size <= 65536,
+                "Generated artifact member is absent or exceeds its bound")
+        result["generated-imports/" + name] = path.read_bytes()
+    return result
+
+
 def profile_environment(output, name, source):
     profile = output / (name + "-userdata")
     profile.mkdir()
@@ -711,6 +891,9 @@ def validate_receipt(report, originals, contract, engine, platform, run_context)
             "Runtime differs from exact committed LFS/provenance identities")
     require(report.get("engine") == engine and report.get("engine_after") == engine,
             "Engine differs from independently pinned ZIP members or changed during execution")
+    require(report.get("generated_imports") == report.get("generated_imports_after_case"),
+            "Generated import inputs changed during the original case")
+    validate_generated_imports(report.get("generated_imports"), originals, contract)
     for stage in ("before", "after"):
         raw_descriptors = report.get("raw_import_descriptors_" + stage, {})
         require(set(raw_descriptors) == set(contract["raw_import_descriptors"])
@@ -764,6 +947,7 @@ def verify_output(output, expected_source, platform, archive):
                         parse_constant=reject_constant)
     originals = {name: (output / name).read_bytes() for name in
                  ("import.log", CASE_NAME + ".log", "parent-budget.json", "parent-budget.api-response.json")}
+    originals.update(generated_originals(output, report.get("generated_imports"), contract))
     require(os.environ.get("GITHUB_ACTIONS") == "true", "Readback requires explicit current hosted run identity")
     run_context = {"repository": os.environ.get("GITHUB_REPOSITORY"),
                    "run_id": int(os.environ["GITHUB_RUN_ID"]), "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"])}
@@ -849,6 +1033,15 @@ def execute(archive, expected_source, output, platform, parent_path):
             report["tested_inputs_after"] = after
             report["source_drift"] = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
             require(not report["source_drift"], "Execution inputs changed during original process")
+            generated = generated_import_observation(contract, output, capture=role == "preflight")
+            if role == "preflight":
+                report["generated_imports"] = generated
+                write_report(output, report)
+                validate_generated_imports(generated, generated_originals(output, generated, contract), contract)
+            else:
+                report["generated_imports_after_case"] = generated
+                write_report(output, report)
+                require(generated == report["generated_imports"], "Generated import inputs changed during original case")
         report["runtime_after"] = runtime_identity()
         report["runtime_drift"] = report["runtime_after"] != report["runtime"]
         require(not report["runtime_drift"], "Runtime identity changed during qualification")
@@ -860,8 +1053,8 @@ def execute(archive, expected_source, output, platform, parent_path):
         require(report["source_after"] == {"source_sha": expected_source,
                                             "source_tree": report["identity"]["source_tree"]},
                 "Source commit/tree changed during execution")
-        require(git("ls-files", "--others", "--exclude-standard", "--", *SCOPES) == "",
-                "An untracked execution input appeared during qualification")
+        require(generated_import_observation(contract, output) == report["generated_imports"],
+                "An untracked execution input changed after the original case")
         require(budget.remaining() >= budget.terminal_reserve, "Terminal evidence allowance exhausted")
         report["parent_budget_final_monotonic"] = time.monotonic()
         report["parent_budget_final_remaining_seconds"] = budget.seconds - (report["parent_budget_final_monotonic"] - budget.started)

@@ -1,7 +1,7 @@
 name: Backlog original input fixture graphical qualification
 on:
   push:
-    branches: [qualification/mainline-backlog-input-corrected-001]
+    branches: [qualification/mainline-backlog-input-import-001]
 permissions:
   contents: read
   actions: read
