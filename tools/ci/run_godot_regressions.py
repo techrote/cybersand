@@ -587,7 +587,7 @@ LIFE011_READBACK = ReadbackContract(
      ("fresh_observation_admissions", 8), ("unsupported_oil_refusals", 8),
      ("inertial_radius_refusals", 3), ("waits", 75),
      ("graphical_qualification", False), ("physical_device_qualification", False)),
-    (("adverse_controls", 37),), arguments=("--platform", "{platform}"),
+    (("adverse_controls", 38),), arguments=("--platform", "{platform}"),
     source_inputs=("godot/tests/play_life011_solver_case.gd",
                    "godot/scripts/liquid_comparison_panel.gd",
                    "godot/tests/test_play_life011_{rig}.gd",
