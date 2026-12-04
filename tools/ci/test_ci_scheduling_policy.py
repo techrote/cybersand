@@ -163,7 +163,11 @@ class SchedulingPolicyTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         workflow = yaml.load((root / '.github/workflows/cumulative-production-published-runtime.yml').read_text(),
                              Loader=WorkflowLoader)
-        self.assertEqual(workflow['on']['push']['branches'], ['integration/cumulative-production-admission-closure-001'])
+        self.assertEqual(workflow['on']['push']['branches'], [
+            'integration/cumulative-production-admission-closure-001',
+            'integration/cumulative-production-admission-recovery-002',
+            'integration/cumulative-production-delivery-closure-003',
+        ])
         paths = workflow['on']['push']['paths']
         self.assertEqual(len(paths), 8)
         self.assertEqual(len(set(paths)), 8)

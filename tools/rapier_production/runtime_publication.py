@@ -52,6 +52,17 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
 
 
+MAX_MANIFEST_BYTES = 2 * 1024 * 1024  # Match the unchanged Godot publication observer.
+
+
+def compact_manifest_bytes(manifest):
+    """Serialize all provenance, without weakening the bounded reader."""
+    raw = canonical(manifest) + b'\n'
+    require(len(raw) <= MAX_MANIFEST_BYTES, 'Complete runtime provenance exceeds observer byte capacity')
+    require(payload(raw) == manifest, 'Runtime provenance changed during compact serialization')
+    return raw
+
+
 def json_hash(value):
     return admission.sha(canonical(value))
 
@@ -692,7 +703,7 @@ def prepare(root, archive_path, metadata, platform, output, member='application/
     files = {}
     for kind, manifest in manifests.items():
         name = kind + '-' + platform + '.json'
-        raw = json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False).encode() + b'\n'
+        raw = compact_manifest_bytes(manifest)
         (output / name).write_bytes(raw)
         files[name] = admission.sha(raw)
     receipt = {'schema': 'cybersand.rapier-production.publication-preparation.v1', 'ok': True,
