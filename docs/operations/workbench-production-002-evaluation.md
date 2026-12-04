@@ -91,8 +91,15 @@ workflows. Save and Apply remain separate operations.
 A refused save should retain the prior complete file and explain what failed;
 correct the ordinary cause and retry. File replacement verifies closed application
 bytes. It is not a claim about surviving power loss or physical-media durability.
-Return to the launcher and open another Workbench, then close normally. Record the
-route and diagnostics if an operation stalls or leaves misleading status.
+Choose **Workspace → Feature launcher… [F2]**, then confirm **Return without saving**.
+Open another Workbench from the launcher and repeat with **F2** before closing
+normally. Save any authored work first; returning does not implicitly save it.
+Record the route and diagnostics if an operation stalls or leaves misleading status.
+
+In Engine Lab, **Save worker request for next Workbench session** stores an explicit
+request. The current worker stays unchanged. Return to the launcher and reopen
+Workbench to apply it; a later launch from **Open Workbench.cmd** applies the same
+saved request. Keep **0 = automatic** unless you deliberately want another request.
 
 ## Offline Art, proposal recovery and geometry notebook
 
