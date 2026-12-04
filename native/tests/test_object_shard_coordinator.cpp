@@ -3292,6 +3292,21 @@ void m5_full_roster_reference_hold_preserves_inventory() {
     CHECK(c.prepare_fragment_hold(parent,first)==Outcome::Accepted);
     CHECK(c.registry().fragment_hold().inventory().empty() && shard->payload_digest()==before_digest);
     CHECK(c.begin_owner_world_tick().outcome!=Outcome::Accepted);
+    // Real identical-payload ABA under the exclusive-owner test seam, not just
+    // a malformed receipt. Preserve exact clock and payload; revision changes.
+    auto* mutable_parent=CoordinatorTestAccess::registry(c).find(parent);
+    const auto aba_index=candidate.capture.atoms[0].source_index;
+    const auto aba_payload=mutable_parent->payload(aba_index);
+    const auto aba_clock=mutable_parent->schedule(aba_index);
+    auto modified=aba_payload;++modified.state_a;
+    CHECK(mutable_parent->set_cell(aba_index,modified,Role::Structural,tick)==Outcome::Accepted);
+    CHECK(mutable_parent->set_cell(aba_index,aba_payload,Role::Structural,tick)==Outcome::Accepted);
+    CHECK(mutable_parent->set_due(aba_index,aba_clock.next_due_tick)==Outcome::Accepted);
+    CHECK(shard->payload_digest()==before_digest);
+    FragmentPhysicalReceipt aba{first,FragmentPhysicalKind::SourceFrozen,1,tick,
+        before_digest,shard->geometry().mask_digest,shard->geometry().shape_digest,candidate.parent_pose};
+    CHECK(c.acknowledge_fragment_hold(aba)==Outcome::Stale);
+    CHECK(c.registry().fragment_hold().inventory().empty() && shard->payload_digest()==before_digest);
     CHECK(c.cancel_fragment_hold(first)==Outcome::Cancelled);
     CHECK(c.prepare_fragment_hold(parent,token)==Outcome::Accepted);
     CHECK(token.generation!=first.generation && token.transaction!=first.transaction);
@@ -3360,7 +3375,14 @@ void m5_full_roster_reference_hold_preserves_inventory() {
     CHECK(held.inventory().size()==9 && c.paused());
     auto stale_placement=placement;++stale_placement.watch_incarnation;
     CHECK(c.commit_fragment_placement(stale_placement)==Outcome::Stale);
+    // The actual native World target performs an identical-payload ABA.
+    CHECK(owner.set_cell_state(x,y,Material::RedBrick,0,0));
+    CHECK(owner.set_cell_state(x,y,Material::Empty,0,0));
+    CHECK(c.inspect_world(x,y).material==Material::Empty);
+    CHECK(c.commit_fragment_placement(placement)==Outcome::Stale);
+    CHECK(held.inventory().size()==9 && c.paused());
     CHECK(c.cancel_fragment_placement(placement)==Outcome::Cancelled);
+    CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
     CHECK(c.prepare_fragment_placement(token,placement)==Outcome::Accepted);
     CHECK(c.commit_fragment_placement(placement)==Outcome::Accepted);
     CHECK(held.inventory().empty() && c.paused());
@@ -3439,6 +3461,38 @@ void m4_fragmentation_is_exact_staged_and_conserves_rigid_velocity() {
     const auto source_schedule=parent->schedule(observed_cell);const auto source_payload=parent->payload(observed_cell);
     const auto original_digest=parent->payload_digest();const auto original_geometry=parent->geometry();
     const auto source_pose=attached.m4_owner_readback().bodies[0].pose;
+    FragmentCandidate extracted;
+    CHECK(attached.inspect_fragment(prepared.shard,extracted)==Outcome::Accepted);
+    CHECK(extracted.capture.atoms.size()==30);
+    CHECK(extracted.parent_pose==source_pose);
+    // Independent unit-square, cell-resolved kinematic oracle. Integrate
+    // original and resulting lattice cells about the same fixed world COM,
+    // including each square's intrinsic inertia (not calibrated density).
+    struct MechanicalTotals { double mass{}, px{}, py{}, angular{}, kinetic{}; };
+    const auto cs0=std::cos(source_pose.rotation),sn0=std::sin(source_pose.rotation);
+    const double ox=source_pose.x+cs0*original_geometry.mass.com_x-sn0*original_geometry.mass.com_y;
+    const double oy=source_pose.y+sn0*original_geometry.mass.com_x+cs0*original_geometry.mass.com_y;
+    const auto integrate=[&](MechanicalTotals& out,const Shard& shard,const PoseSample& pose) {
+        const auto cs=std::cos(pose.rotation),sn=std::sin(pose.rotation);
+        const auto mass=shard.geometry().mass;
+        const auto mx=pose.x+cs*mass.com_x-sn*mass.com_y;
+        const auto my=pose.y+sn*mass.com_x+cs*mass.com_y;
+        for (std::uint32_t i=0;i<shard.area();++i) if (shard.structural(i)||shard.role(i)==Role::Cargo) {
+            const auto lx=static_cast<double>(i%shard.bounds().width)+.5;
+            const auto ly=static_cast<double>(i/shard.bounds().width)+.5;
+            const auto x=pose.x+cs*lx-sn*ly,y=pose.y+sn*lx+cs*ly;
+            const auto vx=pose.vx-pose.angular_velocity*(y-my);
+            const auto vy=pose.vy+pose.angular_velocity*(x-mx);
+            ++out.mass;out.px+=vx;out.py+=vy;
+            out.angular+=(x-ox)*vy-(y-oy)*vx+pose.angular_velocity/6.;
+            out.kinetic+=.5*(vx*vx+vy*vy)+pose.angular_velocity*pose.angular_velocity/12.;
+        }
+    };
+    MechanicalTotals before_motion;
+    integrate(before_motion,*parent,source_pose);
+    FragmentReservation moving_hold;
+    CHECK(attached.prepare_fragment_hold(prepared.shard,moving_hold)==Outcome::Unsupported);
+    CHECK(parent->payload_digest()==original_digest);
     const auto staged=attached.prepare_next();CHECK(staged.outcome==Outcome::Accepted);
     const auto* child=attached.registry().find(staged.shard);
     CHECK(child && !child->owns_inventory() && parent->payload_digest()==original_digest);
@@ -3481,6 +3535,19 @@ void m4_fragmentation_is_exact_staged_and_conserves_rigid_velocity() {
     }
     CHECK(std::abs(px-original_geometry.mass.mass*source_pose.vx)<1e-9);
     CHECK(std::abs(py-original_geometry.mass.mass*source_pose.vy)<1e-9);
+    MechanicalTotals after_motion;
+    for (std::size_t i=0;i<proof.copied_count;++i) {
+        const auto& physical=proof.bodies[i];const auto* shard=attached.registry().find(physical.shard);
+        integrate(after_motion,*shard,physical.pose);
+    }
+    CHECK(after_motion.mass==before_motion.mass);
+    CHECK(std::abs(after_motion.px-before_motion.px)<1e-9);
+    CHECK(std::abs(after_motion.py-before_motion.py)<1e-9);
+    CHECK(std::abs(after_motion.angular-before_motion.angular)<1e-9);
+    CHECK(std::abs(after_motion.kinetic-before_motion.kinetic)<1e-9);
+    std::printf("M5_MOVING_RIGID_ORACLE mass=%.0f linear_residual=%.12g angular_residual=%.12g kinetic_residual=%.12g physical_receipts=SYNTHETIC\n",
+        after_motion.mass,std::hypot(after_motion.px-before_motion.px,after_motion.py-before_motion.py),
+        std::abs(after_motion.angular-before_motion.angular),std::abs(after_motion.kinetic-before_motion.kinetic));
     CHECK(attached.metrics().fragments==1);
     check_population_balance(attached);
     CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();

@@ -897,7 +897,17 @@ Outcome Coordinator::prepare_fragment_hold(Handle parent_handle,FragmentReservat
     const auto captured=inspect_fragment(parent_handle,candidate);
     if (captured!=Outcome::Accepted) return captured;
     // Reference storage has no chemistry, cargo, dynamics or pocket service.
-    // Admit only the explicitly authored inert RedBrick fixture vocabulary.
+    // Admit only the explicitly authored inert, stationary grid-aligned
+    // RedBrick fixture vocabulary. Moving releases require a real destination
+    // which can assume their inherited motion; never silently discard it.
+    const auto& source_pose=candidate.parent_pose;
+    if (source_pose.vx!=0. || source_pose.vy!=0. || source_pose.angular_velocity!=0. ||
+        source_pose.rotation!=0. || !std::isfinite(source_pose.x) || !std::isfinite(source_pose.y) ||
+        source_pose.x!=std::floor(source_pose.x) || source_pose.y!=std::floor(source_pose.y))
+        return Outcome::Unsupported;
+    const auto source_bounds=candidate.capture.source_bounds;
+    if (pending_conflict({static_cast<std::int64_t>(source_pose.x),static_cast<std::int64_t>(source_pose.y),
+            source_bounds.width,source_bounds.height})) return Outcome::PendingEvent;
     // This is not a production material/size selection rule.
     for (const auto& atom:candidate.capture.atoms)
         if (atom.role!=Role::Structural || atom.payload.material!=Material::RedBrick)
@@ -941,6 +951,7 @@ Outcome Coordinator::acknowledge_fragment_hold(const FragmentPhysicalReceipt& re
         receipt.completed_tick!=hold.reservation.captured_tick ||
         world_->object_shard_mutations_->incarnation()!=barrier.watch_incarnation ||
         world_->object_shard_mutations_->revision()!=barrier.watch_revision ||
+        world_->object_shard_mutations_->exhausted() ||
         !world_->transient_composition_current(barrier.composition)) return Outcome::Stale;
     auto* parent=registry_.find(hold.reservation.source);auto* physical=body(hold.reservation.source);
     if (!parent || !physical || !physical->has_body || physical->body_generation!=receipt.pose.body_generation ||
@@ -952,6 +963,9 @@ Outcome Coordinator::acknowledge_fragment_hold(const FragmentPhysicalReceipt& re
         if (hold.stage!=FragmentHoldStage::Reserved || physical->geometry_pending ||
             physical->pose!=barrier.source_pose || receipt.pose!=barrier.source_pose)
             return Outcome::Stale;
+        const auto bounds=hold.capture.source_bounds;
+        if (pending_conflict({static_cast<std::int64_t>(receipt.pose.x),static_cast<std::int64_t>(receipt.pose.y),
+                bounds.width,bounds.height})) return Outcome::PendingEvent;
         const auto old_mass=parent->geometry().mass;
         const auto committed=registry_.commit_fragment_hold(receipt.reservation,receipt.completed_tick);
         if (committed!=Outcome::Accepted) {
