@@ -169,7 +169,10 @@ jobs:
       run:
         shell: bash
     steps:
-      - run: git config --global core.autocrlf false
+      - name: Preserve source-authenticated archive line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
@@ -250,7 +253,10 @@ jobs:
       run:
         shell: bash
     steps:
-      - run: git config --global core.autocrlf false
+      - name: Preserve source-authenticated archive line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
@@ -328,7 +334,10 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
-      - run: git config --global core.autocrlf false
+      - name: Preserve source-authenticated archive line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
@@ -362,7 +371,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Preserve exact source line endings
-        run: git config --global core.autocrlf false
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
