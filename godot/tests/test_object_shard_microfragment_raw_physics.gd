@@ -13,6 +13,9 @@ class PhysicalOwner:
 	var _material_incarnation: int = 1
 	var _material_gravity: float = 156.0
 	var _native_retirement_pending: bool = false
+	# Empty because this control has no native-owned compact material or body.
+	# The helper therefore releases every physical-only resource itself.
+	var _native_retirement_receipt: Dictionary = {}
 	var _interval_dispatch: bool = false
 	func _native_is_current() -> bool:
 		return _native_world != null

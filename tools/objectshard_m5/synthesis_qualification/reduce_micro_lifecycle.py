@@ -1,7 +1,7 @@
 """Independent committed-custody, physical-fault and forward-completion oracle."""
 from canonical import digest_value, require, verify_exact_rectangles
 from reduce_engine import atoms, close, grid_integer, mass_properties, reduce_source_partition, vector
-from reduce_micro_material import inventory, reduce_micro_transfer
+from reduce_micro_material import inventory, reduce_micro_transfer, reduce_compact_disposal
 
 
 def partition(before, after, source):
@@ -80,16 +80,17 @@ def reduce_micro_lifecycle(report):
     census = inventory(mutated["inventory"])
     require(census["micro"] == mutated_source["capture"]["atoms"] and not census["held"],
             "Active mutation census disagrees with authoritative compact inventory")
-    for case in (recovered["case_id"], mutated["case_id"]):
-        disposal = rows[case+"-disposal"]
-        require(disposal["raw_resources_empty"] is True and disposal["retained_micro_atoms_before"] == 9 and
-                disposal["natural_material_retirement"] is False,
-                "Explicit whole-owner disposal relabelled as natural compact material retirement")
+    retirements = [reduce_compact_disposal(rows[recovered["case_id"]+"-disposal"], source["capture"],
+                    reduced["actual_physical"]["resource"], source["space"], completed["owner_generation"],
+                    recovered["final"]["tick"], len(recovered["actual_installation"]["shapes"])),
+                   reduce_compact_disposal(rows[mutated["case_id"]+"-disposal"], mutated_source["capture"],
+                    installation["resource_id"], mutated_source["space"], transfer["owner_generation"],
+                    retained["tick"], len(installation["shapes"]))]
     return {"schema": "cybersand.m5.micro-lifecycle-reduction.v1", "ok": True, "recovery": reduced,
             "active_fault": {"case_id": mutated["case_id"], "derived_mass_before": mass,
                 "derived_mass_after": mutated["actual_mutated_mass"], "actual_advance_refusal": "PASS",
                 "replacement_refusal": "PASS", "retained_authoritative_atoms": len(census["micro"]),
                 "native_time_advanced": 0, "helper_owns_material": False,
                 "complete_inventory_scope": "Initial all-material partition exported; unchanged final census additionally asserted by fixture"},
-            "natural_micro_material_retirement": False, "physical_resource_retirement": "Explicit whole-owner disposal only",
+            "natural_micro_material_retirement": False, "physical_resource_retirement": retirements,
             "common_405_matched_cases": "NOT_RUN", "source_runtime_custody": "Requires external exact-source manifests"}

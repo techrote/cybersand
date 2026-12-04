@@ -101,11 +101,31 @@ def reduce_micro_transfer(record, actual, motion_domain="stationary"):
                     "budget": {"slots": 1, "atoms": 64, "shapes": 16}, "initial_parent_motion": motion_domain.upper()}
 
 
+def reduce_compact_disposal(disposal, capture, resource, space, owner_generation, tick, shape_count):
+    require(disposal.get("raw_resources_empty") is True and disposal.get("natural_material_retirement") is False and
+            disposal.get("retained_micro_atoms_before") == len(capture["atoms"]),
+            "Whole-owner disposal must preserve material until explicit World disposal")
+    retirement = disposal["resource_retirement"]
+    require(retirement.get("body_freed") is True and retirement.get("natural_material_retirement") is False and
+            retirement.get("scope") == "explicit_whole_owner_disposal" and retirement["shape_count"] == shape_count,
+            "Actual compact physical retirement is missing or relabelled as material retirement")
+    for key, expected in (("resource_id", resource), ("space_id", space), ("owner_generation", owner_generation),
+                          ("completed_tick", tick)):
+        require(digest_value(retirement[key]) == digest_value(expected), "Physical retirement identity mismatch: "+key)
+    require(atoms(disposal["inventory_after_physical_retirement"]) == capture["atoms"],
+            "Physical resource retirement erased or changed authoritative compact material")
+    return {"actual_body_resource_freed": str(resource), "exact_material_atoms_retained_until_world_disposal": len(capture["atoms"]),
+            "native_tick": tick, "natural_material_retirement": False, "scope": "Explicit whole-owner disposal"}
+
+
 def reduce_micro_report(report):
     require(report.get("ok") is True and report.get("failures") == [], "Actual micro-material campaign failed")
     expected = {"M5-supp-actual-micro-material-001", "M5-supp-actual-micro-native-mixed-001"}
     rows = [r for r in report["records"] if "micro_transfer" in r]
     require(len(rows) == 2 and {r["case_id"] for r in rows} == expected, "Missing actual micro and mixed specimens")
+    all_rows = {r["case_id"]: r for r in report["records"]}
+    require(len(all_rows) == len(report["records"]) == 4 and set(all_rows) == expected | {x+"-disposal" for x in expected},
+            "Missing or duplicate actual compact disposal record")
     result = []
     for row in rows:
         transfer = row["micro_transfer"]
@@ -187,9 +207,9 @@ def reduce_micro_report(report):
                        ordinary_refusal_scope="Not used as independent full-rigid capacity proof",
                        natural_material_retirement=False, final_material_custody="ACTIVE_SLOT_RETAINED")
         result.append(reduced)
-    disposal = [r for r in report["records"] if str(r["case_id"]).endswith("-disposal")]
-    require(len(disposal) == 2 and all(r.get("raw_resources_empty") is True and r.get("natural_material_retirement") is False
-            and r.get("retained_micro_atoms_before") == 9 for r in disposal), "Explicit whole-owner disposal receipt incomplete")
+    disposal = [all_rows[case+"-disposal"] for case in expected]
+    require(all(r.get("raw_resources_empty") is True and r.get("natural_material_retirement") is False
+                and r.get("retained_micro_atoms_before") == 9 for r in disposal), "Whole-owner disposal observation incomplete")
     return {"schema": "cybersand.m5.micro-material-independent-reduction.v1", "ok": True,
             "records": result, "G5": "PASS_SCOPED_ONE_AUTHORITATIVE_COMPACT_SLOT",
             "G6": "PASS_SCOPED_SAME_WORLD_FULL_MICRO_NATIVE_DESTRUCTION",

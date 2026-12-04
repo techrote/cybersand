@@ -81,6 +81,8 @@ class EngineOracleTests(unittest.TestCase):
             lambda r: r["native_credit"][0].update(x=25),
             lambda r: r["native_credit"][0].update(native_occupancy=True),
             lambda r: r.update(held_atoms=9),
+            lambda r: r.update(held_atoms=False),
+            lambda r: r.update(held_atoms=[]),
             lambda r: r.update(committed_atoms=9),
             lambda r: r.update(tick=2),
             lambda r: r["physical_before"].update(space_id="999"),

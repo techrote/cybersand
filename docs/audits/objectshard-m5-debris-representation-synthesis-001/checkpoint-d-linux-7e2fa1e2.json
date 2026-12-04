@@ -1,0 +1,273 @@
+{
+  "schema": "cybersand.m5.checkpoint-d-independent-readback.v1",
+  "source": "7e2fa1e242107afa9079c2030f2dc4ffcfff6edc",
+  "tree": "43571bcdd130a74b79459488b09b5ddee81d90de",
+  "campaign": 47415181860,
+  "platform": "linux",
+  "artifact": {
+    "id": 15885491654,
+    "archive_sha256": "0915f84e90a67736bd2b625b525879daa401504f5b40e6000ff7282867d50d92",
+    "crc": "PASS",
+    "members": 71
+  },
+  "source_runtime_custody": "PASS",
+  "native_runtime_sha256": "ed56e90077b67fefe3b01aafd5135782d7eb38644a93af1cc06e08a07d5e861b",
+  "native_runtime_bytes": 7607304,
+  "native_toolchain": {
+    "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+    "platform": "linux",
+    "scons": "4.10.1",
+    "toolchain_drift": false,
+    "windows_toolchain_archive_sha256": null
+  },
+  "engine": {
+    "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+    "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "compiled_include_files_verified": 37,
+  "independent_critical_git_inputs": [
+    {
+      "path": "native/src/world.cpp",
+      "git_blob": "b5cd503654123ea384cb2af3d854dde75e1c0cae",
+      "encoding": "utf-8",
+      "content_bytes": 300444,
+      "local_blob": "b5cd503654123ea384cb2af3d854dde75e1c0cae",
+      "local_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
+      "manifest_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": "native/src/object_shard.cpp",
+      "git_blob": "3bb77a6f4c274ee5831bb18678cde9e3cdee08d2",
+      "encoding": "utf-8",
+      "content_bytes": 51913,
+      "local_blob": "3bb77a6f4c274ee5831bb18678cde9e3cdee08d2",
+      "local_sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777",
+      "manifest_sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "git_blob": "9da11340da2c7c5a8ea82dec964d0f8734995ef6",
+      "encoding": "utf-8",
+      "content_bytes": 216653,
+      "local_blob": "9da11340da2c7c5a8ea82dec964d0f8734995ef6",
+      "local_sha256": "4d27443fd7fa6891c485855dbe904906d9e4371943cd8ef4e2922c65780119ba",
+      "manifest_sha256": "4d27443fd7fa6891c485855dbe904906d9e4371943cd8ef4e2922c65780119ba",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "git_blob": "7ff179a273d91b37d7a931daeddd95ac6b851ecc",
+      "encoding": "utf-8",
+      "content_bytes": 33656,
+      "local_blob": "7ff179a273d91b37d7a931daeddd95ac6b851ecc",
+      "local_sha256": "9ba8b6d611c9385e6ea9254f3c6842abcf2bd78a21ef9d96f9fdf77198f55426",
+      "manifest_sha256": "9ba8b6d611c9385e6ea9254f3c6842abcf2bd78a21ef9d96f9fdf77198f55426",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_readback.inc",
+      "git_blob": "6fadd62e9bf46907617fe7d2a114cf4d8638dc5f",
+      "encoding": "utf-8",
+      "content_bytes": 5444,
+      "local_blob": "6fadd62e9bf46907617fe7d2a114cf4d8638dc5f",
+      "local_sha256": "34d5b4b0f12d1bc157b06c5020b0613517e801c4eec531324d3d7fecf68d833a",
+      "manifest_sha256": "34d5b4b0f12d1bc157b06c5020b0613517e801c4eec531324d3d7fecf68d833a",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "git_blob": "e33047bd6517983773cb7c0f13b23f3b4ac6353b",
+      "encoding": "utf-8",
+      "content_bytes": 1669,
+      "local_blob": "e33047bd6517983773cb7c0f13b23f3b4ac6353b",
+      "local_sha256": "adf4cd1a92061b392d9e836ebdc69fe103253a48b1f5e2bc2b6eb9f89572e2ab",
+      "manifest_sha256": "adf4cd1a92061b392d9e836ebdc69fe103253a48b1f5e2bc2b6eb9f89572e2ab",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "git_blob": "38faf17afd41d3d1806ebd55186ea44ac1351904",
+      "encoding": "utf-8",
+      "content_bytes": 38358,
+      "local_blob": "aa97e5583b40d5130d443d0b84a46fcd1e81dddf",
+      "local_sha256": "38da928eb927f1d8bf220b4ab2bbba4f02552d1247084d1e1cd5780a5cce9df4",
+      "manifest_sha256": "7161215292a01486c8cda5e6701ab70cb514ef4c93c7b46b0830e2494be56042",
+      "git_bytes_match_local": false,
+      "source_manifest_match": true,
+      "remote_git_blob": "38faf17afd41d3d1806ebd55186ea44ac1351904",
+      "remote_sha256": "7161215292a01486c8cda5e6701ab70cb514ef4c93c7b46b0830e2494be56042",
+      "local_current_difference": "Subsequent authenticated #905 terrain-capacity increment"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "git_blob": "453f0719672b9c7b80d67258709c75c1594a4d28",
+      "encoding": "utf-8",
+      "content_bytes": 15042,
+      "local_blob": "453f0719672b9c7b80d67258709c75c1594a4d28",
+      "local_sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5",
+      "manifest_sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": ".github/workflows/objectshard-m5-synthesis.yml",
+      "git_blob": "b781b6e960d9d1707c5fe9f048be574b589ceefb",
+      "encoding": "utf-8",
+      "content_bytes": 16074,
+      "local_blob": "b781b6e960d9d1707c5fe9f048be574b589ceefb",
+      "local_sha256": "d68953c1da6532df2f4e17212ef59678ed60f4b3d17faae8f2a7ef29633c8038",
+      "manifest_sha256": "d68953c1da6532df2f4e17212ef59678ed60f4b3d17faae8f2a7ef29633c8038",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "git_blob": "32aa8faa1ddf5c1cb6db24b073fbf31167eb6973",
+      "encoding": "utf-8",
+      "content_bytes": 19046,
+      "local_blob": "32aa8faa1ddf5c1cb6db24b073fbf31167eb6973",
+      "local_sha256": "da06a8a9aac64dca1b2df55dc43611c6c322d543ce11488937caa6ab4dcdc04c",
+      "manifest_sha256": "da06a8a9aac64dca1b2df55dc43611c6c322d543ce11488937caa6ab4dcdc04c",
+      "git_bytes_match_local": true,
+      "source_manifest_match": true
+    }
+  ],
+  "rows": [
+    {
+      "test": "test_object_shard_m5_synthesis.gd",
+      "process_pass": true,
+      "checks": 1890,
+      "log_sha256": "ccb31607140acb598403ab732749df96996edd28438ed5af7ffd1c8f4bf1d1a4",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_m5_lifecycle.gd",
+      "process_pass": true,
+      "checks": 6026,
+      "log_sha256": "44afe5864e9b7a7c2410ad99c12fc3152edd6382e35d0e6cfa696adec2064cef",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_m5_translating.gd",
+      "process_pass": true,
+      "checks": 2513,
+      "log_sha256": "5baf21109a98338d26c1acd162677a372951b446b95dda79dbc610df19ce67d7",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_m5_micro_material.gd",
+      "process_pass": true,
+      "checks": 2574,
+      "log_sha256": "075e0121e3bd37e00ca30b105018f4016f2c9976f7812b1c7bfd8819a25d9603",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_m5_micro_inherited_motion.gd",
+      "process_pass": true,
+      "checks": 359,
+      "log_sha256": "72ab09f72f679e29bc9f2d102a895442a50b65636bc4e2755b04c3be5f99cbff",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_m5_micro_lifecycle.gd",
+      "process_pass": true,
+      "checks": 697,
+      "log_sha256": "043836a123a88461dedee79c286c5366047501f90af40cfd3fa03a0728a8c14c",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_m5_bounded.gd",
+      "process_pass": true,
+      "checks": 5531,
+      "log_sha256": "e1846815502f3d3132b15e2bd3bec364cfe02a94d108f86ac4edb12188de9072",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_m5_disabled.gd",
+      "process_pass": true,
+      "checks": 448,
+      "log_sha256": "2969cfb8f9637c768648ce7a4bcb65fb288eba558eb6bb67ef09fd62a3feb65a",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_owned_session.gd",
+      "process_pass": true,
+      "checks": 1099,
+      "log_sha256": "21a2d9022800a405badf0403520cd274033aa820d2e37195d96233da1a02d9a5",
+      "independent_reduction_reproduced": false
+    },
+    {
+      "test": "test_object_shard_owned_lifecycle.gd",
+      "process_pass": true,
+      "checks": 4580,
+      "log_sha256": "5c13f9be3df4a83cdcac52a36ffe8b4a57267e1596087c258b850ab2bb4864ba",
+      "independent_reduction_reproduced": false
+    },
+    {
+      "test": "test_object_shard_native_cancellation.gd",
+      "process_pass": true,
+      "checks": 75,
+      "log_sha256": "74ba20161a33c7368fa8594b533ba2fc17919c2c685d7e15e288a20855ffa260",
+      "independent_reduction_reproduced": false
+    },
+    {
+      "test": "test_native_mechanical_interval.gd",
+      "process_pass": true,
+      "checks": 761,
+      "log_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7",
+      "independent_reduction_reproduced": false
+    },
+    {
+      "test": "test_object_shard_microfragment_same_space.gd",
+      "process_pass": true,
+      "checks": 1428,
+      "log_sha256": "c4b773756a78ed56781840cfe947248e382e4c505e874e7ef5daf923cc5f53f5",
+      "independent_reduction_reproduced": true
+    },
+    {
+      "test": "test_object_shard_microfragment_raw_physics.gd",
+      "process_pass": false,
+      "checks": 617,
+      "log_sha256": "4072bb46d599af614282104621ddbfc621b7781b7be902c9aa7a1eb07bbbc655",
+      "independent_reduction_reproduced": false
+    },
+    {
+      "test": "object_shard_m5_synthesis.tscn",
+      "process_pass": true,
+      "checks": null,
+      "log_sha256": "4806ba3ad7d4315d3497dbc8068883c020b77c3ebbf6d81e460ba761af8114b0",
+      "independent_reduction_reproduced": false
+    }
+  ],
+  "complete_campaign_pass": false,
+  "preserved_failure": [
+    {
+      "reason": "Actual engine process failed",
+      "test": "test_object_shard_microfragment_raw_physics.gd"
+    }
+  ],
+  "scoped_actual_gates": {
+    "G1": "PASS_SCOPED_ORIGINAL_OWNER_TESTS",
+    "G2_G3_G4": "PASS",
+    "G5_G6": "PASS_ONE_COMPACT_SLOT",
+    "nonzero_native_inheritance": "PASS_BOUNDED_TRANSLATION",
+    "compact_inheritance": "PASS_BOUNDED_TRANSLATION_ROTATION",
+    "disabled_mode": "PASS_NATIVE_CONTROL",
+    "windows_evaluator": "NOT_RUN_COMPLETE_ENGINE_CAMPAIGN_FAILED"
+  },
+  "common_405_matched_cases": "NOT_RUN",
+  "physical_owner_acceptance": false,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

@@ -2,7 +2,7 @@
 import copy
 import unittest
 from test_engine_oracle import synthetic_transfer
-from reduce_micro_material import reduce_micro_transfer
+from reduce_micro_material import reduce_micro_transfer, reduce_compact_disposal
 
 
 def synthetic_micro():
@@ -24,6 +24,24 @@ def synthetic_micro():
 
 
 class MicroMaterialOracleTests(unittest.TestCase):
+    def test_physical_retirement_preserves_material_authority(self):
+        r, a = synthetic_micro()
+        source, reduced = reduce_micro_transfer(r, a)
+        disposal = {"raw_resources_empty": True, "natural_material_retirement": False,
+            "retained_micro_atoms_before": 9, "inventory_after_physical_retirement": copy.deepcopy(r["capture"]["atoms"]),
+            "resource_retirement": {"body_freed": True, "natural_material_retirement": False,
+                "scope": "explicit_whole_owner_disposal", "resource_id": "500", "space_id": "100",
+                "owner_generation": "1", "completed_tick": "1", "shape_count": 1}}
+        def check(value): return reduce_compact_disposal(value, source["capture"], 500, 100, 1, 1, 1)
+        self.assertEqual(check(disposal)["exact_material_atoms_retained_until_world_disposal"], 9)
+        for mutate in (lambda d: d["inventory_after_physical_retirement"].pop(),
+                       lambda d: d["resource_retirement"].update(resource_id="501"),
+                       lambda d: d["resource_retirement"].update(body_freed=False),
+                       lambda d: d["resource_retirement"].update(completed_tick="2"),
+                       lambda d: d["resource_retirement"].update(natural_material_retirement=True)):
+            changed = copy.deepcopy(disposal); mutate(changed)
+            with self.assertRaises(ValueError): check(changed)
+
     def test_credit_value_proof_and_adverse_controls(self):
         r, a = synthetic_micro()
         self.assertEqual(reduce_micro_transfer(r, a)[1]["atoms"], 9)

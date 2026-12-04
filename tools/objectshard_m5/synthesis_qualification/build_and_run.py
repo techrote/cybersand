@@ -24,17 +24,26 @@ from reduce_micro_material import reduce_micro_report
 from reduce_inherited_motion import reduce_micro_inheritance
 from reduce_translating_native import reduce_translating_native
 from reduce_micro_lifecycle import reduce_micro_lifecycle
+from reduce_micro_geometry import reduce_micro_geometry
+from reduce_terrain_capacity import reduce_terrain_capacity
+from reduce_common_subset import reduce_common_subset
+from reduce_cost_scopes import reduce_cost_scopes
+from reduce_native_population import reduce_native_population
+from reduce_micro_foreign_reset import reduce_micro_foreign_reset
+from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
-SCOPES = ["native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
+SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
           "tools/requirements-build.txt", "tools/toolchains/g++",
           "third_party/native-toolchain.lock.json", "third_party/godot-runtime.lock.json",
           "godot/third_party/rapier2d.lock.json", "tools/ci/native_candidate_identity.py",
-          "tools/rapier_production/native_runtime.py", ".github/workflows/objectshard-m5-synthesis.yml"]
+          "tools/rapier_production/native_runtime.py", "tools/rapier_production/run_msvc.py",
+          "tools/rapier_synthesis/qualify.py", ".github/workflows/objectshard-m5-synthesis.yml"]
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
+OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census")
 
 def require(ok, detail):
     if not ok: raise ValueError(detail)
@@ -92,6 +101,14 @@ def compile_native(label, command, out):
     require(code==0,label+" compiler failed")
     return json.loads((out/label/"compiler-process.json").read_text())
 
+def execute_native(label, binary, out, timeout=1800):
+    before=digest(binary)
+    row=execute(label,[binary],out,timeout)
+    require(digest(binary)==before,"Native executable changed during execution: "+label)
+    row["binary_sha256"]=before
+    row["binary_size"]=Path(binary).stat().st_size
+    return row
+
 def native(args):
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     identity=source();write(out/"source.json",identity)
@@ -108,11 +125,12 @@ def native(args):
     for name,files in [
         ("reference",[lab+"/reference.cpp"]),
         ("original-capture",[lab+"/native_capture_witness.cpp","native/src/object_shard.cpp"]),
-        ("canonical-capture",["tools/objectshard_m5/synthesis_qualification/capture_witness.cpp","native/src/object_shard.cpp"])]:
+        ("canonical-capture",["tools/objectshard_m5/synthesis_qualification/capture_witness.cpp","native/src/object_shard.cpp"]),
+        ("micro-destination-contract",["tools/objectshard_m5/microfragment_convergence/destination_test.cpp"])]:
         binary=out/(name+suffix)
         command=[compiler,*flags,*files]+(["/Fe:"+str(binary)] if mode=="msvc" else ["-o",str(binary)])
         records.append(compile_native("compile-"+name,command,out))
-        records.append(execute(name,[binary],out))
+        records.append(execute_native(name,binary,out))
     raw=json.loads((out/"canonical-capture.log").read_text(encoding="utf-8"))
     write(out/"canonical-capture-reduction.json",verify_capture(raw["capture"]))
     records.append(execute("original-reducer",[sys.executable,lab+"/reduce.py","--self-test"],out))
@@ -121,32 +139,42 @@ def native(args):
     records.append(execute("common-registry",[sys.executable,HERE/"common_register.py",
         "--output",out/"common-405-register.json"],out))
     if mode=="msvc":
-        binary=out/"coordinator.exe"
-        records.append(compile_native("compile-coordinator",
-            [compiler,*flags,"native/tests/test_object_shard_coordinator.cpp",*OBJECT,"/Fe:"+str(binary)],out))
-        records.append(execute("coordinator",[binary],out))
+        objects=out/"objectshard-objects";objects.mkdir(exist_ok=True)
+        object_files=[]
+        for path in OBJECT:
+            obj=objects/(Path(path).stem+".obj")
+            records.append(compile_native("compile-core-"+Path(path).stem,
+                [compiler,*flags,"/c",path,"/Fo:"+str(obj)],out))
+            object_files.append(obj)
+        for name in OBJECT_TESTS:
+            binary=out/(name+".exe")
+            records.append(compile_native("compile-"+name,
+                [compiler,*flags,"native/tests/test_object_shard_"+name+".cpp",*object_files,"/Fe:"+str(binary)],out))
+            records.append(execute_native(name,binary,out))
         owner=out/"native-owner.exe"
         records.append(compile_native("compile-native-owner",
-            [compiler,*flags,"tools/objectshard_m5/native_debris/world_owner_probe.cpp",*WORLD,"/Fe:"+str(owner)],out))
+            [compiler,*flags,"tools/objectshard_m5/native_debris/world_owner_probe.cpp",*object_files[:len(WORLD)],"/Fe:"+str(owner)],out))
     else:
-        target="build/test_object_shard_coordinator"+("_sanitized" if mode=="sanitizer" else "")
+        targets=["build/test_object_shard_"+name+("_sanitized" if mode=="sanitizer" else "") for name in OBJECT_TESTS]
         objects=ROOT/"build/objectshard-objects"
         if mode=="sanitizer":objects/="sanitized"
-        world_objects=[objects/(Path(p).stem+".o") for p in WORLD]
+        object_files=[objects/(Path(p).stem+".o") for p in OBJECT]
+        world_objects=object_files[:len(WORLD)]
         # Explicit goals retain the implicit-rule products needed by the
         # second actual-World witness. Do not depend on discarded intermediates.
-        records.append(execute("compile-coordinator",["make","-j1","CXX="+compiler,target,
-            *[p.relative_to(ROOT) for p in world_objects]],out,3600))
-        records.append(execute("coordinator",[ROOT/target],out))
-        require(all(p.is_file() for p in world_objects),"Make did not retain actual World object files")
+        records.append(execute("compile-objectshard-tests",["make","-j1","CXX="+compiler,*targets,
+            *[p.relative_to(ROOT) for p in object_files]],out,3600))
+        for name,target in zip(OBJECT_TESTS,targets):
+            records.append(execute_native(name,ROOT/target,out))
+        require(all(p.is_file() for p in object_files),"Make did not retain exact-mode ObjectShard objects")
         owner=out/"native-owner"
         records.append(compile_native("compile-native-owner",[compiler,*flags,
             "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
             *world_objects,"-o",owner],out))
-    records.append(execute("native-owner",[owner],out,1200))
+    records.append(execute_native("native-owner",owner,out,1200))
     require(source()==identity,"Native source changed during execution")
     summary={"schema":"cybersand.m5.synthesis-native-campaign.v1","source":identity["commit"],
-        "tree":identity["tree"],"mode":mode,"ok":True,"records":records,
+        "tree":identity["tree"],"mode":mode,"ok":True,"records":records,"ordinary_objectshard_tests":list(OBJECT_TESTS),
         "scope":"Native Registry/World and value oracles; synthetic physical receipts",
         "actual_engine":"NOT_RUN_IN_THIS_JOB"}
     write(out/"native-campaign.json",summary)
@@ -259,6 +287,23 @@ def engine(args):
                 reduction=reduce_translating_native(report)
             elif marker=="M5_MICRO_LIFECYCLE_RESULT":
                 reduction=reduce_micro_lifecycle(report)
+            elif marker=="M5_MICRO_EXACT_GEOMETRY_RESULT":
+                reduction=reduce_micro_geometry(report)
+            elif marker=="M5_TERRAIN_CAPACITY_RESULT":
+                reduction=reduce_terrain_capacity(report)
+            elif marker=="M5_COST_SCOPES_RESULT":
+                reduction=reduce_cost_scopes(report)
+            elif marker=="M5_SYNTHESIS_NATIVE_POPULATION":
+                reduction=reduce_native_population(report)
+            elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
+                reduction=reduce_micro_foreign_reset(report)
+            elif marker=="M5_COMMON_SUBSET_RESULT":
+                reduction=reduce_common_subset(report)
+                write(out/"common-405-execution-register.json",annotate_partial(reduction,{
+                    "source":identity["commit"],"tree":identity["tree"],"platform":args.platform,
+                    "native_runtime_sha256":native_record["runtime_sha256"],"log_sha256":row["log_sha256"],
+                    "test":filename,"workflow_run":os.environ.get("GITHUB_RUN_ID"),
+                    "workflow_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}))
             elif marker=="M5_SYNTHESIS_LIFECYCLE":
                 reduction=reduce_lifecycle(report)
             elif marker=="M5_SYNTHESIS_BOUNDED":

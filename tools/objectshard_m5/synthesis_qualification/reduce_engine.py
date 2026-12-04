@@ -139,8 +139,9 @@ def reduce_source_partition(record, motion_domain="stationary"):
     count = len(selected)
     # Completed terrain acknowledgement resets the retired native holder.
     # Actual tuples prove debit/credit; reset counters do not prove that history.
-    require(record["held_atoms"] == record["committed_atoms"] ==
-            record["world_credited_atoms"] == 0, "Retired holder was not cleared")
+    require(all(integer(record[key], "retired custody count "+key, 0, 256) == 0
+                for key in ("held_atoms", "committed_atoms", "world_credited_atoms")),
+            "Retired holder was not cleared")
     tick = grid_integer(record["tick"], "completed native tick")
     require(tick == digest_value(c["captured_tick"]),
             "Immediate completed transfer receipt required; continuation is a separate observation")

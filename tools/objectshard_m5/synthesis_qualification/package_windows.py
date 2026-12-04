@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+import struct
 
 import build_and_run as campaign
 ROOT=campaign.ROOT
@@ -25,6 +26,52 @@ retained=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(retaine
 inventory=retained.inventory;clean_generated_products=retained.clean_generated_products;checked=retained.checked
 AUDIT='docs/audits/objectshard-m5-debris-representation-synthesis-001'
 SCENE='res://object_shard_m5_synthesis.tscn'
+
+
+def review_windows_display(root,gui_name,evidence,manifest):
+    """Keep actual display/WM_CLOSE separate from the mandatory headless gate."""
+    from package_window_close import run as default_owner, unsupported_renderer
+    cwd=evidence/'unrelated-working-directory';cwd.mkdir()
+    captures=evidence/'windows-captures'
+    command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(root/'Open Destruction Laboratory.cmd'),'-Smoke','-GraphicalSmoke']
+    previous=os.environ.get('CYBERSAND_PRODUCTION_CAPTURE')
+    os.environ['CYBERSAND_PRODUCTION_CAPTURE']=str(captures)
+    try:
+        graphic=campaign.qualify.execute('extracted-graphical-launch',command,evidence,600,
+            'M5_SYNTHESIS_LAB_RESULT',cwd=cwd)
+    finally:
+        if previous is None:os.environ.pop('CYBERSAND_PRODUCTION_CAPTURE',None)
+        else:os.environ['CYBERSAND_PRODUCTION_CAPTURE']=previous
+    text=(evidence/'extracted-graphical-launch.log').read_text(errors='replace')
+    qualified=graphic['status']=='pass' and retained_artifact.verify_launched_paths(graphic,root,gui_name)
+    unavailable=(unsupported_renderer(text) and graphic.get('joined') and not graphic.get('timed_out')
+        and 'M5_PACKAGE_ENGINE_START' in text and 'SCRIPT ERROR:' not in text)
+    campaign.require(qualified or unavailable,'Extracted graphical route failed without an explicit unavailable-renderer diagnosis')
+    pictures=[]
+    if qualified:
+        report=campaign.terminal(text,'M5_SYNTHESIS_LAB_RESULT')
+        campaign.require(report.get('display')!='headless','Graphical package witness unexpectedly headless')
+        for item in report.get('captures',[]):
+            path=Path(item['path']).resolve();campaign.require(path.parent==captures.resolve(),'Capture outside admitted directory')
+            data=path.read_bytes();campaign.require(data[:8]==b'\x89PNG\r\n\x1a\n','Actual graphical capture is not PNG')
+            size=struct.unpack('>II',data[16:24]);campaign.require(size==(1920,1080),'Actual graphical capture dimensions')
+            pictures.append({'case':item['case'],'file':path.name,'bytes':len(data),'sha256':campaign.digest(path),
+                'width':size[0],'height':size[1]})
+        campaign.require(len(pictures)==4,'Missing actual Windows scene captures')
+    clean_generated_products(root,manifest['files_sha256'])
+    owner=default_owner(root,cwd,gui_name,SCENE,evidence,timeout=120,
+        launcher='Open Destruction Laboratory.cmd',ready_marker='OBJECT_SHARD_M5_LAB_READY',
+        label='extracted-default-owner',required_ready={'experimental':True})
+    owner_text=(evidence/'extracted-default-owner.log').read_text(errors='replace')
+    owner_unavailable=(unsupported_renderer(owner_text) and owner.get('joined') and not owner.get('forced_cleanup')
+        and not owner.get('error') and 'M5_PACKAGE_ENGINE_START' in owner_text and 'SCRIPT ERROR:' not in owner_text)
+    campaign.require(owner.get('ok') or owner_unavailable,'Default extracted owner launcher failed its actual READY/WM_CLOSE route')
+    clean_generated_products(root,manifest['files_sha256'])
+    result={'graphical':{'qualified':qualified,'renderer_unavailable':unavailable,'process':graphic},
+        'default_owner':{'qualified':owner.get('ok',False),'renderer_unavailable':owner_unavailable,'process':owner},
+        'captures':pictures,'scope':'Hosted Compatibility window/capture/close; owner Windows 11 GPU acceptance remains pending'}
+    campaign.write(evidence/'windows-display-review.json',result)
+    return result
 
 
 def launchers(output,source,console):
@@ -130,6 +177,10 @@ def main():
     require(inventory(review)==manifest['files_sha256'],'Independent extracted payload inventory differs')
     command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(review/'Open Destruction Laboratory.cmd'),'-Smoke']
     extracted_row=checked(command,smoke/'extracted-owner-launcher.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)
+    require(retained_artifact.verify_launched_paths(extracted_row,review,gui.name),
+        'Extracted launcher did not identify its own actual engine/project')
+    clean_generated_products(review,manifest['files_sha256'])
+    display=review_windows_display(review,gui.name,smoke,manifest)
     # This damaged extraction is external to the immutable produced archive.
     dll=review/'godot'/native['runtime_path'];dll.rename(dll.with_suffix('.dll.removed'))
     result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
@@ -140,6 +191,7 @@ def main():
     report={'schema':'cybersand.m5.synthesis-package-review.v1','ok':True,'source':source,'tree':identity['tree'],
         'archive':archive.name,'archive_sha256':sha(archive),'archive_bytes':archive.stat().st_size,
         'manifest_sha256':sha(output/retained_artifact.MANIFEST),'extracted_owner_launcher':extracted_row,
+        'windows_display_review':display,
         'missing_native_refused_before_engine':True,'physical_owner_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
     campaign.write(smoke/'package-review.json',report)
     print('M5_SYNTHESIS_PACKAGE '+json.dumps(report,sort_keys=True),flush=True)

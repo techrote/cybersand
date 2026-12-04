@@ -36,6 +36,8 @@ func _ready() -> void:
 	_replace_world()
 	_layout()
 	print("OBJECT_SHARD_M5_LAB_READY ",JSON.stringify({"ok":not _stopped,"scene":scene_file_path,
+		"scene_path":scene_file_path,"project_path":ProjectSettings.globalize_path("res://"),
+		"executable_path":OS.get_executable_path(),"display":DisplayServer.get_name(),
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"experimental":true}))
 	if _lab_smoke:
 		_run_lab_smoke.call_deferred()
@@ -362,6 +364,8 @@ func _run_lab_smoke() -> void:
 	var retired: bool = _retire_world()
 	problems.append_array(_failures)
 	print("M5_SYNTHESIS_LAB_RESULT ",JSON.stringify({"ok":problems.is_empty() and retired,"failures":problems,
+		"scene_path":scene_file_path,"project_path":ProjectSettings.globalize_path("res://"),
+		"executable_path":OS.get_executable_path(),"display":DisplayServer.get_name(),
 		"static_transfer":_lab_static_receipt,"dynamic_transfer":_lab_dynamic_receipt,"completed_intervals":_lab_published_intervals,
 		"mixed_transfer":_lab_mixed_receipt,
 		"full_body_count":bodies,"final_m5_status":final,"owner_retired":retired,"captures":_smoke_captures,

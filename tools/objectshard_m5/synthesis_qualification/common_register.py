@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -37,6 +38,32 @@ def register():
             for case in cases
         ],
     }
+
+
+def annotate_partial(reduction, provenance):
+    """Attach executed partial observations; never alter original matched status."""
+    if (reduction.get("schema") != "cybersand.m5.common-partial-reduction.v1" or reduction.get("ok") is not True or
+            reduction.get("matched_executions") != 0 or reduction.get("physical_disposition") != "INCONCLUSIVE"):
+        raise ValueError("Only independently reduced explicit partial executions are admissible")
+    for key, length in (("source",40),("tree",40),("native_runtime_sha256",64),("log_sha256",64)):
+        if not re.fullmatch("[0-9a-f]{"+str(length)+"}",str(provenance.get(key,""))):
+            raise ValueError("Missing actual execution provenance: "+key)
+    if provenance.get("platform") not in ("linux","windows"): raise ValueError("Unknown execution platform")
+    result=register(); rows={x["case_id"]:x for x in result["cases"]};seen=set()
+    for pair in reduction["pairs"]:
+        case=pair["case_id"]
+        if (case not in rows or case in seen or pair["fixture_sha256"] != rows[case]["fixture_sha256"] or
+                pair["execution_disposition"] != "PARTIAL_COMPARISON" or pair["matched_status"] != "NOT_RUN" or
+                pair["physical_disposition"] != "INCONCLUSIVE"):
+            raise ValueError("Partial case identity or scope changed")
+        seen.add(case)
+        rows[case].update(execution_status="PARTIAL_COMPARISON",physical_disposition="INCONCLUSIVE",
+            representations={"rigid":"PARTIAL_COMPARISON","micro":"PARTIAL_COMPARISON","debris":"NOT_RUN"},
+            evidence=[{**provenance,"paired_native_intervals":pair["intervals"],"input_deviations":pair["input_deviations"]}])
+    if len(seen)!=reduction["partial_original_ids"]: raise ValueError("Partial case population differs")
+    result.update(schema="cybersand.m5.synthesis-common-case-register.v2",partial_comparison_cases=len(seen),
+                  source_runtime_scope="Exact engine wrapper provenance; complete campaign disposition remains separate")
+    return result
 
 
 def main():

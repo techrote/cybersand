@@ -37,7 +37,11 @@ def synthetic_inheritance():
            "angular_momentum_residual": 0, "kinetic_energy_residual": 0, "initial_kinetic_energy": 0}
     return {"ok": True, "failures": [], "records": [row,
             {"case_id": row["case_id"]+"-disposal", "raw_resources_empty": True,
-             "retained_micro_atoms_before": 9, "natural_material_retirement": False}]}
+             "retained_micro_atoms_before": 9, "natural_material_retirement": False,
+             "inventory_after_physical_retirement": copy.deepcopy(transfer["capture"]["atoms"]),
+             "resource_retirement": {"body_freed": True, "natural_material_retirement": False,
+                 "scope": "explicit_whole_owner_disposal", "resource_id": "500", "space_id": "100",
+                 "owner_generation": "1", "completed_tick": "13", "shape_count": 1}}]}
 
 
 class InheritedMotionOracleTests(unittest.TestCase):

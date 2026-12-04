@@ -483,6 +483,18 @@ func _install_material_terrain() -> Dictionary:
 	var chunks: Array = _material_frame.get("terrain_chunks",[])
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
 		return _material_hold("material_terrain_capacity")
+	# Preserve the existing global terrain ceiling before any physical mutation.
+	# Selected from #905 source 2268eb67; this is the same declared production
+	# limit, not a larger experimental terrain budget.
+	var total_rectangles: int = 0
+	for chunk: Dictionary in chunks:
+		var rectangles: PackedInt32Array = chunk.rectangles
+		if not _valid_material_rectangles(rectangles,4096):
+			return _material_hold("material_terrain_shapes")
+		total_rectangles += rectangles.size() / 4
+		if total_rectangles > MAX_HARD_SURFACE_RECTANGLES:
+			return _material_hold("material_terrain_global_capacity",{
+				"rectangle_count":total_rectangles,"rectangle_capacity":MAX_HARD_SURFACE_RECTANGLES})
 	var receipts: Array = []
 	var present: Dictionary = {}
 	for chunk: Dictionary in chunks:
