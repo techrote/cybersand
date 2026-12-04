@@ -1445,7 +1445,9 @@ class WorkbenchRestartContextTests(unittest.TestCase):
                   "test_art_owner_evaluator_early_close"}
         selected = [case for case in subject.discover_cases() if case.name in helper.NAMES | owners]
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory)
+            # Match the production context's canonical path, including Windows
+            # temporary-directory aliases. All containment checks remain exact.
+            output = Path(directory).resolve()
             contexts = context.prepare_contexts(selected, output)
             for env in contexts.values():
                 for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME"):
