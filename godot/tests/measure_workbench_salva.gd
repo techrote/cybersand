@@ -55,14 +55,37 @@ func population_frontier(size: int, basin: int) -> Dictionary:
 	var outside_world := 0
 	var outside_basin := 0
 	var nonfinite := 0
+	var visible_in_view := 0
+	var visible_in_framebuffer := 0
+	var view := Rect2(Vector2(host.camera_origin).floor(),Vector2(host.current_view_size))
+	var canvas_rect: Rect2 = host.world_view.get_global_rect()
+	var texture := root.get_texture()
+	var framebuffer_size: Vector2i = Vector2i(texture.get_size()) if texture != null else Vector2i.ZERO
+	var framebuffer := Rect2(Vector2.ZERO,Vector2(framebuffer_size))
+	var canvas_to_framebuffer: Transform2D = root.get_stretch_transform()*root.global_canvas_transform
 	for point: Vector2 in positions:
 		if not point.is_finite():
 			nonfinite += 1
 			continue
 		if not Rect2(0,0,size,size).has_point(point): outside_world += 1
 		if not Rect2(0,0,basin,basin).has_point(point): outside_basin += 1
+		var canvas: Vector2 = bench.salva.presentation.get_global_transform_with_canvas() \
+			* bench.salva.presentation.world_to_local(point.floor()+Vector2(0.5,0.5))
+		if view.has_point(point) and canvas_rect.has_point(canvas):
+			visible_in_view += 1
+			if framebuffer.has_point(canvas_to_framebuffer*canvas): visible_in_framebuffer += 1
+	var viewport: Rect2 = root.get_visible_rect()
 	return {"count":int(snapshot.get("count",0)),"observed_positions":positions.size(),
-		"outside_world":outside_world,"outside_basin":outside_basin,"nonfinite":nonfinite}
+		"outside_world":outside_world,"outside_basin":outside_basin,"nonfinite":nonfinite,
+		"visible_in_view":visible_in_view,
+		"visible_in_framebuffer":visible_in_framebuffer if report.graphical else null,
+		"submitted_population":bench.salva.presentation.presented_count,
+		"camera_origin":[host.camera_origin.x,host.camera_origin.y],
+		"view_size":[host.current_view_size.x,host.current_view_size.y],
+		"window_size":[root.size.x,root.size.y],"framebuffer_size":[framebuffer_size.x,framebuffer_size.y],
+		"logical_viewport_rect":[viewport.position.x,viewport.position.y,viewport.size.x,viewport.size.y],
+		"canvas_to_framebuffer":str(canvas_to_framebuffer),
+		"committed_view_size":str(host.workbench_presentation_frame.get("view_size",Vector2i.ZERO))}
 func run() -> void:
 	output = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
 	if output.is_empty(): output = ProjectSettings.globalize_path("user://workbench-salva-profile")
@@ -95,6 +118,10 @@ func run() -> void:
 	var ready := FileAccess.open(output.path_join("profile-process.json"),FileAccess.WRITE)
 	ready.store_string(JSON.stringify(report)); ready.close()
 	root.size = Vector2i(1920,1080)
+	report["requested_window_size"] = [1920,1080]
+	report["renderer"] = {"method":RenderingServer.get_current_rendering_method(),
+		"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),
+		"vendor":RenderingServer.get_video_adapter_vendor(),"api_version":RenderingServer.get_video_adapter_api_version()}
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
 	root.add_child(host)
@@ -116,6 +143,9 @@ func run() -> void:
 	setup.next_id = bodies+1
 	if not bench.apply(setup) or not await wait_for(installed,"profile World installation"):
 		failures.append("profile setup refused"); await finish(); return
+	# The ordinary environment camera frames the same local basin in every
+	# World-size control. It does not alter the native active region or physics.
+	bench._set_view(Vector2.ZERO,Vector2i(basin,basin))
 	if mode == "salva":
 		host.salva_set_enabled(true)
 		if not await wait_for(func() -> bool: return host.workbench_salva.is_enabled() and host.rapier_bridge.pending_hard_surface_chunks()==0,"shared Salva owner"):
@@ -135,6 +165,12 @@ func run() -> void:
 			var receipt: Dictionary = host.workbench_salva.admit(batch)
 			if not receipt.get("accepted",false) or int(receipt.get("admitted",0))!=batch.size():
 				failures.append("bounded admission: "+str(receipt)); await finish(); return
+	if not await wait_for(func() -> bool:
+		return host.workbench_presentation_frame.get("view_size",Vector2i.ZERO)==Vector2i(basin,basin) \
+			and host.workbench_presentation_frame.get("camera_requested",Vector2.INF)==Vector2.ZERO \
+			and bench.salva.presentation.presented_count==population,
+		"local basin camera and detached population presentation committed before warmup"):
+		await finish(); return
 	var before := clock()
 	report["warmup_begin"] = before
 	report["population_before_warmup"] = population_frontier(size,basin)
@@ -144,6 +180,7 @@ func run() -> void:
 	if not await wait_for(func() -> bool: return int(clock()[key])-int(before[key])>=30,"30 completed warmup intervals",120):
 		await finish(); return
 	await measure(seconds,intervals,key,size,horizon)
+	if report.graphical: await capture_final_frame()
 	await finish()
 func measure(seconds: float, intervals: int, key: String, size: int, horizon: String) -> void:
 	report["population_at_start"] = population_frontier(size,int(report.basin_extent))
@@ -257,12 +294,37 @@ func measure(seconds: float, intervals: int, key: String, size: int, horizon: St
 			ineligible.append(frontier_name+": population differs from requested count")
 		if int(frontier.nonfinite)>0 or int(frontier.outside_world)>0 or int(frontier.outside_basin)>0:
 			ineligible.append(frontier_name+": nonfinite or escaped particle observed")
+		if int(frontier.visible_in_view)!=int(report.population_requested) or int(frontier.submitted_population)!=int(report.population_requested):
+			ineligible.append(frontier_name+": authored population not fully presented in the local basin view")
+		if report.graphical and (int(frontier.visible_in_framebuffer)!=int(report.population_requested) \
+			or frontier.framebuffer_size[0]<=0 or frontier.framebuffer_size[1]<=0):
+			ineligible.append(frontier_name+": population not fully projected into a valid framebuffer")
 	if not failures.is_empty(): ineligible.append("measurement did not complete without failures")
 	report["operating_recommendations_eligible"] = ineligible.is_empty()
 	report["operating_recommendations_ineligible_reasons"] = ineligible
 	report["population_frontier_scope"] = "three bounded cached observations before warmup, at measurement start and at end; no continuous containment claim"
 	report["containment_qualified"] = false
 	if not host.paused: bench.toggle_pause()
+func capture_final_frame() -> void:
+	var pause_serial: int = host.simulation_worker.workbench_pause_request_serial()
+	if not await wait_for(func() -> bool:
+		return host.paused and host.latest_snapshot.paused \
+			and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1))>=pause_serial \
+			and (host.physical_actor_session==null or host.physical_actor_session._suspended),
+		"ordinary native and mechanical Pause acknowledgement before final framebuffer",30): return
+	for frame: int in 3: await process_frame
+	await RenderingServer.frame_post_draw
+	var pixels := root.get_texture().get_image()
+	if pixels==null or pixels.is_empty():
+		failures.append("final submitted framebuffer unavailable"); return
+	var filename := "profile-final-frame.png"
+	if pixels.save_png(output.path_join(filename))!=OK:
+		failures.append("final submitted framebuffer could not be retained"); return
+	report["final_frame"] = {"file":filename,"size":[pixels.get_width(),pixels.get_height()],
+		"mechanical_intervals":host.rapier_bridge.manual_step_count(),
+		"scope":"one framebuffer after timed measurement and ordinary Pause acknowledgement; no readback inside measurement"}
+	if host.rapier_bridge.manual_step_count()!=int(report.end.mechanical_intervals):
+		failures.append("mechanical owner advanced after the retained measurement endpoint")
 func finish() -> void:
 	if not failures.is_empty(): report["operating_recommendations_eligible"] = false
 	report["failures"] = failures
