@@ -117,3 +117,24 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python "$env:LAB/reduce.py" --self-test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  windows-coordinator:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Enable long paths before checkout
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: MSVC actual attached World Coordinator (synthetic physical receipts)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          git rev-parse HEAD 'HEAD^{tree}'
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC not located' }
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          $command = 'call "' + $vcvars + '" && cl /nologo /std:c++20 /EHsc /O2 /bigobj /I native/include native/tests/test_object_shard_coordinator.cpp native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/src/object_shard.cpp native/src/object_shard_coordinator.cpp /Fe:m5-coordinator.exe && m5-coordinator.exe'
+          & cmd.exe /d /c $command
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
