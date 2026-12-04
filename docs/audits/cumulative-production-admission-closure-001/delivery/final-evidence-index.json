@@ -1,0 +1,142 @@
+{
+  "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "application_tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+  "disposition": "Draft/HOLD",
+  "observer_tree": "724715084321205c52c1262a1701c8be5857fa2b",
+  "original_sources": [
+    {
+      "artifact": 15839839109,
+      "attempt": 1,
+      "inner_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+      "outer_sha256": "2fc56158947429b912abe11e38fb0516647a05d6ed89e6157ebc3a48d9436c18",
+      "role": "immutable owner ZIP and original producer qualification",
+      "run": 47327522673,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47327522673/artifacts/15839839109"
+    },
+    {
+      "artifact": 15841525955,
+      "attempt": 1,
+      "job": 145037913222,
+      "role": "complete independent extracted99 registry",
+      "run": 47327522673,
+      "sha256": "1618bea91d32d553e32f20aafe82669d645eadcfb5700010991a08d1bcdac180"
+    },
+    {
+      "artifact": 15842032665,
+      "attempt": 1,
+      "job": 145048401836,
+      "role": "complete corrected independent graphical review of same immutable ZIP",
+      "run": 47335119954,
+      "sha256": "c95f582dcf33f8d5b28b3539de5ea92f095a90382f062e3f1f06562b6fb99eb3"
+    },
+    {
+      "artifact": 15842335560,
+      "attempt": 1,
+      "job": 145048401933,
+      "role": "actual committed R Windows12+12 gate after external fixture-only correction",
+      "run": 47335119954,
+      "sha256": "6e6819959655ff1a096127d7fe951e8e04b50a1a59695b670ea8511e8319a1c0"
+    },
+    {
+      "artifact": 15840745524,
+      "attempt": 1,
+      "job": 145039896981,
+      "role": "actual committed R Linux12+12 gate",
+      "run": 47332635060,
+      "sha256": "b6b5dd847cc7376b8b23a03e4a121f6b89ba899cf3604e22f1e46724867be44f"
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "principal_published_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "principal_tree": "60054427e7f9d228dc77caedeb188ba4bd48a420",
+  "production_admitted": false,
+  "qualification_observer_source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+  "records": [
+    {
+      "bytes": 21418,
+      "file": "final-windows-closure-register.json",
+      "original_retained_path": "c_windows_evidence/final-windows-closure-register.json",
+      "sha256": "48fef8f65c3bf2b5fc883df56cc55b480c0708898d68ba888a4086ad7bd7497d"
+    },
+    {
+      "bytes": 7712,
+      "file": "final-windows-closure-register.md",
+      "original_retained_path": "c_windows_evidence/final-windows-closure-register.md",
+      "sha256": "155951a15ba1e0a1dad007472fc8e7717d88a7f04797d8e2ad12d8c970f13874"
+    },
+    {
+      "bytes": 1942,
+      "file": "final-apparatus-source-review.json",
+      "original_retained_path": "c_windows_evidence/D3-qualified-apparatus-independent-source-review.json",
+      "sha256": "b5a15277226937da2ba98c82e30e4ef042579c919e37fea22404434321ba2c5b"
+    },
+    {
+      "bytes": 59370,
+      "file": "final-published-windows.json",
+      "original_retained_path": "c_windows_evidence/D3-R-windows-committed-runtime-independent-readback.json",
+      "sha256": "e1acc2ab8e075ede858be58678ca60905bc80bd04fa9470f472202bd422d494e"
+    },
+    {
+      "bytes": 18059,
+      "file": "final-extracted-review.json",
+      "original_retained_path": "c_windows_evidence/D3-independent-delivery-readback.json",
+      "sha256": "5b39e1bc0f8ca56df4e9d9ae1458399842b27f0db88c26f3b6687159c6e87e20"
+    },
+    {
+      "bytes": 1975,
+      "file": "final-extracted-visual.json",
+      "original_retained_path": "c_windows_evidence/D3-cumulative-visual-independent-readback.json",
+      "sha256": "38861409d1be7410144f39457f0ba3ecbc8aa85bd3c7ad8e1fe0a36b2e38a1a0"
+    },
+    {
+      "bytes": 21581,
+      "file": "final-measured-performance-handover.json",
+      "original_retained_path": "c_windows_evidence/T2-measured-performance-handover.json",
+      "sha256": "557549b31496aee1b21bc2608a9b367f75e575af6943dee12962c4bf10450edf"
+    },
+    {
+      "bytes": 7130,
+      "file": "final-runtime-publication.json",
+      "original_retained_path": "c_windows_evidence/R-publication-independent-readback.json",
+      "sha256": "8db2819412a18b0ed22b1a3e106ae069c98ee9a389319d2e219ad1ac0301778c"
+    },
+    {
+      "bytes": 3447,
+      "file": "final-published-linux.json",
+      "original_retained_path": "c_windows_evidence/R-linux-committed-runtime-independent-readback.json",
+      "sha256": "ef65361ee00801948935cbdf9356e46428c230bf7f1293ddb69eab65cafeecfa"
+    },
+    {
+      "bytes": 1288,
+      "file": "final-extracted-registry.json",
+      "original_retained_path": "c_windows_evidence/T2-extracted-registry-independent-readback.json",
+      "sha256": "8fd6e0420698e9fab65e6308ab72cfc00a03f5b900bd4138d1cfadc7d88fbbba"
+    },
+    {
+      "bytes": 3133,
+      "file": "final-archive-identity.json",
+      "original_retained_path": "c_windows_evidence/T2-delivered-archive-independent-readback.json",
+      "sha256": "4a600f0ea3279d3423953b192ead0fd99d5124e65d3c4d636e6808010b7d30ee"
+    },
+    {
+      "bytes": 1521,
+      "file": "original-policy-failure.json",
+      "original_retained_path": "c_windows_evidence/original-policy-failure-register.json",
+      "sha256": "5427bf4c035d5da67590978c234f8e1620fd3d9238e3806176cc35ae4c6413bd"
+    },
+    {
+      "bytes": 1531,
+      "file": "final-owned-legacy-performance.json",
+      "original_retained_path": "c_windows_evidence/T2-owned-legacy-independent-summary.json",
+      "sha256": "604622fd853675cd31504af1631cd5d6d4046c34e600e61970091b5efb16036a"
+    },
+    {
+      "bytes": 4396,
+      "file": "final-docs-policy.json",
+      "original_retained_path": "c_windows_evidence/T2-docs-independent-readback.json",
+      "sha256": "f65c41e4ebff1457fd8611488e14820c17d937b5d3c58e09189c4a8038e149c5"
+    }
+  ],
+  "schema": "cybersand.cumulative-admission.final-windows-evidence-index.v1",
+  "source_boundary": "This is an audit-only documentation successor on the qualification branch. It does not modify the immutable T2 archive, principal R publication, original executed D3 observer, production defaults, original failed results or any acceptance predicate."
+}

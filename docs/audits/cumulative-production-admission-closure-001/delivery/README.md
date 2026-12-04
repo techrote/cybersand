@@ -1,4 +1,55 @@
-# Delivery and qualification checkpoint
+# Delivery and qualification evidence
+
+## Final T2 archive and published R
+
+The **same immutable cumulative Windows ZIP** now has complete independent
+extracted execution. [D3 qualification 47335119954, attempt 1](https://github.com/techrote/cybersand/actions/runs/47335119954)
+passed the full archive review: 27 joined processes, 17 positive natural-zero
+executions, nine deliberate integrity refusals and one exact engine-exit-23
+control. All ten graphical routes qualified; all fifteen 1920x1080 captures,
+raw process receipts and final 2,806-file immutable inventory were independently
+checked. The primary ordinary Workbench graphical witness passed 125 checks;
+its no-argument launcher reached READY and closed naturally through WM_CLOSE.
+The separate complete extracted 99-case registry also passed.
+
+[Download the original artifact](https://github.com/techrote/cybersand/actions/runs/47327522673/artifacts/15839839109).
+It contains `CyberSand-Cumulative-Production-Admission-001-Windows-9c80df0d4db2a2ce9b74885b5ee097030e82531f.zip`
+and its original receipt. The inner ZIP is 109,621,073 bytes with SHA-256
+`5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4`.
+Its application source is `9c80df0d4db2a2ce9b74885b5ee097030e82531f`, tree
+`b1460de6784da98757ac67146b5b12cd247cc1bf`. The original producer run retains
+its first independent review failure; the ZIP was not replaced. D3 corrects
+the reviewer capture IDs and executes every original remaining route.
+
+Principal development branch R is `8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8`,
+tree `60054427e7f9d228dc77caedeb188ba4bd48a420`. It contains only the qualified
+runtime/provenance publication over T2. Actual committed-runtime twelve-case
+headless and twelve-case graphical gates passed on Linux and Windows.
+The external Windows fixture correction and full archive review remain bound
+to separate observer D3, `7cfdb4af57761a3df820eccfca1f568afeee2693`.
+No application-source frontier exception or principal branch change was used.
+
+**Draft/HOLD remains binding.** The same current archive's separate cold/warm
+campaign retained a failed cold Main initialization predicate and a passing
+warm witness. Complete T2 Godot regression retained eight failed/timed-out
+cases across both platforms. Original maturity, forest, AMD, mechanical
+performance, CCD, full-law TSan spill and physical owner obligations remain.
+This independently executed evaluator does not establish production admission.
+
+The final source-bound records are:
+
+- [Windows closure register](final-windows-closure-register.md) and [complete JSON](final-windows-closure-register.json).
+- [Exact evidence index and original artifact identities](final-evidence-index.json).
+- [Complete independent graphical review](final-extracted-review.json), [visual readback](final-extracted-visual.json), [extracted registry](final-extracted-registry.json) and [archive identity](final-archive-identity.json).
+- [Runtime publication transaction](final-runtime-publication.json), [committed Linux execution](final-published-linux.json) and [committed Windows execution](final-published-windows.json).
+- [External apparatus source review](final-apparatus-source-review.json), [original policy errors](original-policy-failure.json) and [final documentation qualification](final-docs-policy.json).
+- [Complete mechanical performance summary](final-owned-legacy-performance.json) and [measured successor workloads](final-measured-performance-handover.json).
+
+## Retained earlier checkpoints
+
+The following entries preserve the earlier observed states. Their historical
+unresolved classifications are not silently rewritten by the final successors.
+
 
 This is the independent infrastructure and runtime readback at the
 2026-12-04 admission-closure checkpoint. The successor remains **Draft/HOLD**.
