@@ -6,6 +6,7 @@ on:
       - 'tools/objectshard_m5/representation_transitions/**'
       - 'native/include/cybersand/object_shard*.hpp'
       - 'native/src/object_shard*.cpp'
+      - 'native/tests/test_object_shard_coordinator.cpp'
       - '.github/workflows/objectshard-m5-transition-research.yml'
   workflow_dispatch:
 permissions:
@@ -69,6 +70,29 @@ jobs:
           fi
           g++ "${flags[@]}" "$LAB/native_capture_witness.cpp" native/src/object_shard.cpp -o /tmp/m5-native-registry
           /tmp/m5-native-registry
+  linux-coordinator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [normal, sanitizer]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual attached World Coordinator (synthetic physical receipts)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          target=build/test_object_shard_coordinator
+          if [ "${{ matrix.mode }}" = sanitizer ]; then
+            target="${target}_sanitized"
+          fi
+          make -j2 "$target"
+          ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 "./$target"
   windows-msvc:
     runs-on: windows-2022
     timeout-minutes: 15
