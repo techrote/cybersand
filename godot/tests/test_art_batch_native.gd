@@ -13,10 +13,28 @@ func check(ok: bool, label: String) -> void:
 	if not ok: failures += 1; push_error(label)
 func until(test: Callable, label: String) -> bool:
 	var deadline := Time.get_ticks_msec()+90000
-	while not test.call() and Time.get_ticks_msec()<deadline: await process_frame
+	var next_diagnostic := Time.get_ticks_msec()
+	while not test.call() and Time.get_ticks_msec()<deadline:
+		if label == "blank native workbench ready" and Time.get_ticks_msec() >= next_diagnostic:
+			print_ready_diagnostic()
+			next_diagnostic = Time.get_ticks_msec() + 10000
+		await process_frame
+	if label == "blank native workbench ready":
+		print_ready_diagnostic()
 	var ok: bool = test.call()
 	check(ok,label+(" / "+main.microscenario_error if main!=null and not ok else ""))
 	return ok
+func print_ready_diagnostic() -> void:
+	print("ART_READY_DIAGNOSTIC ", JSON.stringify({
+		"ticks_msec": Time.get_ticks_msec(),
+		"display": DisplayServer.get_name(),
+		"native_class": ClassDB.class_exists("CyberNativeCellWorld"),
+		"process_frames": Engine.get_process_frames(),
+		"applied_keys": wb.applied.keys(),
+		"busy": wb.busy(),
+		"pending_keys": main.pending_microscenario_apply.keys(),
+		"microscenario_error": main.microscenario_error
+	}))
 func installed() -> bool:
 	return not wb.applied.is_empty() and not wb.busy() and main.pending_microscenario_apply.is_empty()
 func cell(x: int,y: int) -> int: return main.image.get_pixel(x,y).r8
