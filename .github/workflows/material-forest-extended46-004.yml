@@ -1,0 +1,95 @@
+name: Material closure high-worker forest supplement 004
+on:
+  push:
+    branches: [qualification/material-closure-004-extended-forest-46]
+    paths:
+      - '.github/workflows/material-forest-extended46-004.yml'
+      - 'native/bench/megaflora_extended_controls_46.cpp'
+      - 'tools/megaflora_performance/extended_controls_46*.py'
+      - 'tools/megaflora_performance/test_extended_controls_46.py'
+permissions:
+  contents: read
+concurrency:
+  group: material-forest-extended46-004-${{ github.run_id }}
+  cancel-in-progress: false
+
+# A separately registered observation of original censored controls. Native
+# candidate S, the unchanged M2 control, the workload and the 600-second
+# candidate feasibility ceiling are frozen. This cannot grant publication or
+# replace any original Q/R/S result or the frozen S controller decision.
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  registration:
+    name: Authenticate fixed native sources and supplemental observation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate fixed observation and bounded workflow inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/registration
+          python3 -m venv .ci-audit
+          .ci-audit/bin/python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-ci-audit.txt > evidence/registration/pinned-dependency.log 2>&1
+          .ci-audit/bin/python -c 'import yaml; assert yaml.__version__ == "6.0.2"; print(yaml.__version__)' > evidence/registration/yaml-version.txt
+          .ci-audit/bin/python tools/ci/test_ci_scheduling_policy.py > evidence/registration/scheduling-tests.log 2>&1
+          .ci-audit/bin/python tools/ci/check_ci_scheduling_policy.py --output evidence/registration/workflow-inventory.json
+          python3 tools/ci/check_ci_provider_policy.py > evidence/registration/provider-policy.json
+          python3 tools/megaflora_performance/test_extended_controls_46.py > evidence/registration/observer-tests.log 2>&1
+          git rev-parse HEAD HEAD^{tree} > evidence/registration/observer-source.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: material-closure-004-forest46-registration-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/registration/
+          if-no-files-found: error
+          retention-days: 90
+
+  extended-controls:
+    name: Original forest extended observation workers ${{ matrix.workers }}
+    needs: registration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        workers: [4, 6]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Execute unchanged source pair and full ABBA workload
+        shell: bash
+        env:
+          NATIVE_WORKERS: ${{ matrix.workers }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 tools/megaflora_performance/extended_controls_46.py --candidate-ref 382be4d1f4459edb1d66ae48d7010be0e64c6ec6 --apparatus-ref "$GITHUB_SHA" --output evidence/extended46 --compiler g++-13 --workers "$NATIVE_WORKERS" --blocks 1 > evidence/controller.log 2>&1
+      - name: Independently replay original source, binary, work and timing evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/megaflora_performance/extended_controls_46_review.py --report evidence/extended46/report.json --repository . --apparatus-ref "$GITHUB_SHA" --output evidence/extended46/independent-review.json > evidence/independent-review.log 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: material-closure-004-forest46-workers-${{ matrix.workers }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
