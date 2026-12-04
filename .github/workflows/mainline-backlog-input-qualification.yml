@@ -1,0 +1,171 @@
+name: Backlog original input fixture graphical qualification
+on:
+  push:
+    branches: [qualification/mainline-backlog-input-001]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: backlog-input-fixture-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.longpaths
+  GIT_CONFIG_VALUE_1: 'true'
+jobs:
+  linux:
+    name: Original 95 graphical assertions on Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      artifact_id: ${{ steps.evidence.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate apparatus and materialize exact Linux runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 2984294998fe4de5ca42fe2f016890f6706ceb0d
+          python tools/ci/check_ci_provider_policy.py
+          python tools/ci/run_backlog_input_fixture.py --self-test
+          git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libxrandr2 libxinerama1 libxcursor1 libxi6 libasound2t64
+      - name: Collect the actual Linux parent deadline
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python tools/ci/workbench_session_budget.py --parent-minutes 180 --output build/backlog-input-linux-parent.json
+      - name: Execute the original complete displayed fixture
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/backlog-input-linux.zip"
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 --output "$archive" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          xvfb-run -a -s '-screen 0 1920x1080x24 -ac -nolisten tcp' python tools/ci/run_backlog_input_fixture.py --godot-archive "$archive" --expected-source-sha "$GITHUB_SHA" --expected-platform linux --parent-budget build/backlog-input-linux-parent.json --output build/backlog-input-linux
+      - name: Retain original Linux evidence and failures
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backlog-input-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/backlog-input-linux/
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    name: Original 95 graphical assertions on Windows
+    runs-on: windows-2022
+    timeout-minutes: 180
+    outputs:
+      artifact_id: ${{ steps.evidence.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate apparatus and materialize exact Windows runtime
+        shell: pwsh
+        run: |
+          git fetch --no-tags --depth=1 origin 2984294998fe4de5ca42fe2f016890f6706ceb0d
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen input candidate identity is unavailable' }
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Literal provider policy failed' }
+          python tools/ci/run_backlog_input_fixture.py --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'Original fixture receipt controls failed' }
+          git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Exact Windows runtime materialization failed' }
+      - name: Collect the actual Windows parent deadline
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/ci/workbench_session_budget.py --parent-minutes 180 --output build/backlog-input-windows-parent.json
+          if ($LASTEXITCODE -ne 0) { throw 'Actual hosted Windows parent observation failed' }
+      - name: Execute the original complete displayed fixture
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'backlog-input-windows.zip'
+          curl.exe --fail --location --retry 2 --connect-timeout 20 --max-time 300 --output $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned official Godot acquisition failed' }
+          python tools/ci/run_backlog_input_fixture.py --godot-archive $archive --expected-source-sha $env:GITHUB_SHA --expected-platform win32 --parent-budget build/backlog-input-windows-parent.json --output build/backlog-input-windows
+          if ($LASTEXITCODE -ne 0) { throw 'Original complete displayed Windows fixture failed; retain its evidence' }
+      - name: Retain original Windows evidence and failures
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backlog-input-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/backlog-input-windows/
+          if-no-files-found: error
+          retention-days: 90
+  independent-readback:
+    name: Independently replay both original graphical receipts
+    needs: [linux, windows]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Retrieve immutable Linux artifact by ID
+        if: always()
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.linux.outputs.artifact_id || '0' }}
+          merge-multiple: true
+          path: original/linux
+      - name: Retrieve immutable Windows artifact by ID
+        if: always()
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows.outputs.artifact_id || '0' }}
+          merge-multiple: true
+          path: original/windows
+      - name: Acquire independently pinned engine archives for readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 2984294998fe4de5ca42fe2f016890f6706ceb0d
+          mkdir -p "$RUNNER_TEMP/input-readback-engines"
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 --output "$RUNNER_TEMP/input-readback-engines/linux.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 --output "$RUNNER_TEMP/input-readback-engines/windows.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+      - name: Require both complete original 95 populations
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p readback
+          set +e
+          python tools/ci/run_backlog_input_fixture.py --verify-output original/linux --expected-source-sha "$GITHUB_SHA" --expected-platform linux --godot-archive "$RUNNER_TEMP/input-readback-engines/linux.zip" > readback/linux.log 2>&1
+          linux_status=$?
+          python tools/ci/run_backlog_input_fixture.py --verify-output original/windows --expected-source-sha "$GITHUB_SHA" --expected-platform win32 --godot-archive "$RUNNER_TEMP/input-readback-engines/windows.zip" > readback/windows.log 2>&1
+          windows_status=$?
+          set -e
+          cat readback/linux.log readback/windows.log
+          test "$linux_status" -eq 0 && test "$windows_status" -eq 0
+      - name: Retain independent readback and adverse output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backlog-input-readback-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: readback/
+          if-no-files-found: error
+          retention-days: 90
