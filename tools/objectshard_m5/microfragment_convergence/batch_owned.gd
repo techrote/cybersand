@@ -47,7 +47,7 @@ class Shadow:
 				PhysicsServer2D.shape_set_data(shape,data)
 				shapes[data] = shape
 			var local_pose: Transform2D = PhysicsServer2D.body_get_shape_transform(source,i)
-			PhysicsServer2D.body_add_shape(dst,shapes[data],local_pose,PhysicsServer2D.body_is_shape_disabled(source,i))
+			PhysicsServer2D.body_add_shape(dst,shapes[data],local_pose,false)
 			if not Transform2D(PhysicsServer2D.body_get_shape_transform(dst,i)).is_equal_approx(local_pose):
 				PhysicsServer2D.free_rid(dst)
 				return RID()
@@ -93,6 +93,9 @@ class Shadow:
 				if record.revision == previous.revision:
 					continue
 			var node: StaticBody2D = record.node
+			for child: Node in node.get_children():
+				if child is CollisionShape2D and (child.disabled or child.one_way_collision):
+					return reject("unsupported_terrain_shape_policy")
 			var new_rid: RID = copy_body(node.get_rid())
 			if not new_rid.is_valid():
 				return reject("terrain_clone")
@@ -127,6 +130,9 @@ class Shadow:
 			var source_id: int = int(ids[i]) if population == 0 else int(ids[0])
 			var record: Dictionary = owner._material_bodies[source_id]
 			var source: RigidBody2D = record.node
+			for child: Node in source.get_children():
+				if child is CollisionShape2D and (child.disabled or child.one_way_collision):
+					return reject("unsupported_body_shape_policy")
 			var override_pose: Variant = null
 			if population > 0:
 				override_pose = Transform2D(0.0,Vector2(20 + (i % 16)*6,215.8 - floori(float(i)/16)*3.2))
