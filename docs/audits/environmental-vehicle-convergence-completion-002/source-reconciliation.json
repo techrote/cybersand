@@ -1,0 +1,380 @@
+{
+  "schema": "cybersand.environmental-vehicle-preflight.source-reconciliation.v1",
+  "disposition": "Draft/HOLD",
+  "classification": "PARTIAL — TARGETED IMPLEMENTATION REQUIRED",
+  "qualified_source": "267c8e4a3cc3dba11be3382ca2b284f8a4b7a860",
+  "qualified_tree": "3bbed7b08a91da1e7f232950edf14f39f433057d",
+  "principal_donors": [
+    {
+      "pr": 891,
+      "role": "environmental preflight",
+      "head": "acccbdfc9294c61c40e3f0721081fd17bb3ee3d8",
+      "observed_pr_base": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 886,
+      "role": "mechanical consumers",
+      "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "observed_pr_base": "44a31859e10d270505d17a78d099d6088328581c",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 863,
+      "role": "selected Rapier",
+      "head": "44a31859e10d270505d17a78d099d6088328581c",
+      "observed_pr_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 885,
+      "role": "mechanical contracts",
+      "head": "1ac591e5ec40742d4d6806df577b0ce13d3726f9",
+      "observed_pr_base": "44a31859e10d270505d17a78d099d6088328581c",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 816,
+      "role": "marine",
+      "head": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "observed_pr_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 860,
+      "role": "tracked",
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "observed_pr_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 861,
+      "role": "aerial",
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "observed_pr_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 851,
+      "role": "ObjectShard",
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "observed_pr_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 894,
+      "role": "cumulative reconciliation",
+      "head": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "observed_pr_base": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 895,
+      "role": "frozen cumulative",
+      "head": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "observed_pr_base": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    },
+    {
+      "pr": 896,
+      "role": "protected active recovery",
+      "head": "108592f32add50cfbc125168e8f1a1089f93b9be",
+      "observed_pr_base": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "scope": "PR metadata authentication; not fresh complete donor qualification"
+    }
+  ],
+  "supporting_donors": [
+    {
+      "pr": 818,
+      "role": "tracked genesis",
+      "head": "efb81e15cd0924641a8635500d431eaddd5bc838",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 829,
+      "role": "track",
+      "head": "27c29d97586a46f79909aaaaec9075670a47b47a",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 831,
+      "role": "machinery",
+      "head": "d21ebc4fcaa43fc83298b4ef7549246d12fe913c",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 832,
+      "role": "terramechanics",
+      "head": "b0b7afca6c696c4dffa62f9294d906233494bca1",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 820,
+      "role": "flight genesis",
+      "head": "807b1756fbacfca257a6ee7120e61f70b06b3bf7",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 828,
+      "role": "atmosphere",
+      "head": "0de20eb8f9fe10a4347bb39a6935f4e1b6f2db78",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 833,
+      "role": "airframe",
+      "head": "91bf50c5aacf6b1bb03afe262fd7c210b0fee6b4",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 826,
+      "role": "native coupling",
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 857,
+      "role": "continuity",
+      "head": "e0e67d195b9773f8afc9db8e2a734d27c72fd027",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 858,
+      "role": "joint machinery",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 869,
+      "role": "vehicle scout",
+      "head": "80901977aa3e60293961b250584b05c232efc9e1",
+      "scope": "PR head readback only"
+    },
+    {
+      "pr": 893,
+      "role": "Salva reference only",
+      "head": "d13cab99655798dae0a95be142a3885e9cd1b4ef",
+      "scope": "PR head readback only"
+    }
+  ],
+  "comparison": {
+    "base_886": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+    "head_895": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+    "merge_base": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+    "ahead": 546,
+    "behind": 1,
+    "compare_file_list_truncated": true,
+    "path_blob_comparison": [
+      {
+        "path": "godot/scripts/mechanical_interval_session.gd",
+        "original_891_blob": "29ea6679cc0061dda715ab00e7e374ec7e5b515a",
+        "cumulative_895_blob": "29ea6679cc0061dda715ab00e7e374ec7e5b515a",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/mechanical_consumer_adapter.gd",
+        "original_891_blob": "831f76ec352f8dab3bbc4d5f2ce4d9b5aa26605e",
+        "cumulative_895_blob": "831f76ec352f8dab3bbc4d5f2ce4d9b5aa26605e",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/mechanical_consumer_commands.gd",
+        "original_891_blob": "358ab491257d656f64dbf7b9d33be7c2d97e4737",
+        "cumulative_895_blob": "358ab491257d656f64dbf7b9d33be7c2d97e4737",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/mechanical_environmental_forces.gd",
+        "original_891_blob": "c72af9d8974a15574728303db6c440ee91567e3b",
+        "cumulative_895_blob": "c72af9d8974a15574728303db6c440ee91567e3b",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/native_extension/mechanical_native_interval.inc",
+        "original_891_blob": "6f36812ca4a2d6f7b28c519fc1f467a3ea1954e6",
+        "cumulative_895_blob": "6f36812ca4a2d6f7b28c519fc1f467a3ea1954e6",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/native_extension/workbench_granular_coupling.inc",
+        "original_891_blob": "19388a04f4b0807089d7c5246c5a89b7c5862aaf",
+        "cumulative_895_blob": "19388a04f4b0807089d7c5246c5a89b7c5862aaf",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/mechanical_material_consumer_owner.gd",
+        "original_891_blob": "dce8789a116392c3dc452a20d83d832aad6bcafb",
+        "cumulative_895_blob": "dce8789a116392c3dc452a20d83d832aad6bcafb",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/workbench_physics_bridge.gd",
+        "original_891_blob": "89d27eac7d66864d9164dbea127acadf0bf4ca28",
+        "cumulative_895_blob": "89d27eac7d66864d9164dbea127acadf0bf4ca28",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/rapier_owned_session.gd",
+        "original_891_blob": "b28a8be0a0554dc9f55f7f04bc464b8328440386",
+        "cumulative_895_blob": "b28a8be0a0554dc9f55f7f04bc464b8328440386",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/rapier_semantic_reconstruction.gd",
+        "original_891_blob": "72d4b1899f6214523c620a0ac27130506e67a34d",
+        "cumulative_895_blob": "72d4b1899f6214523c620a0ac27130506e67a34d",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/tests/support/mechanical_consumer_fixture.gd",
+        "original_891_blob": "5922f4136526a618610784901ae8d74cc7b5b35c",
+        "cumulative_895_blob": "5922f4136526a618610784901ae8d74cc7b5b35c",
+        "status": "identical blob",
+        "owner": "principal"
+      },
+      {
+        "path": "godot/scripts/object_shard_owned_session.gd",
+        "original_891_blob": "2411160a710074a77ec01e2469a791e5d6c4fdeb",
+        "cumulative_895_blob": "cb7a2306c73964cfb66eb0ff6f701b86d58f8bc5",
+        "status": "divergent; preserve cumulative implementation and inspect integration",
+        "owner": "principal"
+      }
+    ],
+    "cumulative_engine_execution": "NOT-RUN",
+    "note": "Matching seam blobs alone do not establish matching native source or application semantics."
+  },
+  "source_roles": {
+    "mechanical_qualified_application": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+    "mechanical_runtime_publication": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+    "mechanical_publication_run": 47233146435,
+    "mechanical_publication_observed_status": "success",
+    "boat_application_historical_register": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+    "tank_application_historical_register": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+    "flyer_application_historical_register": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+    "cumulative_application": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+    "cumulative_runtime_publication": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+    "backend_build": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "backend_run": 46987534903,
+    "preflight_native_build": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+    "preflight_native_run": 47210660408,
+    "cumulative_native_build": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+    "cumulative_native_run": 47323908455,
+    "cumulative_native_selection_blob": "83756ff3acfca58ee7a04e2115ab300362b2f3d7"
+  },
+  "partition": {
+    "A": {
+      "donors": [
+        816
+      ],
+      "paths": [
+        "marine-specific controller, profile, compartment and scenario files; new isolated marine adapter and tests"
+      ],
+      "protected": [
+        "shared native interval, World, ownership, runtime selection"
+      ]
+    },
+    "B": {
+      "donors": [
+        860,
+        818,
+        829,
+        831,
+        832
+      ],
+      "paths": [
+        "tracked-specific traction, terrain adapter, machinery and scenario files; new isolated land adapter and tests"
+      ],
+      "protected": [
+        "native terrain mutation ABI, shared ownership, runtime selection"
+      ]
+    },
+    "C": {
+      "donors": [
+        861,
+        820,
+        828,
+        833
+      ],
+      "paths": [
+        "pixelflyers flight/atmosphere/airframe and scenario files; new isolated air adapter and tests"
+      ],
+      "protected": [
+        "shared interval and native coherent material custody, runtime selection"
+      ]
+    },
+    "principal": {
+      "paths": [
+        "shared seams in comparison, environmental_vehicle_batch.gd, environmental_native_occupancy.gd, Workbench integration, native bridge, CI and runtime identity"
+      ],
+      "rule": "single writer for shared paths; specialist proposal before shared API changes"
+    }
+  },
+  "remaining": [
+    {
+      "id": "P0-01",
+      "priority": "P0",
+      "owner": "principal",
+      "state": "NOT-RUN",
+      "task": "Frozen #895 source union then completed #896 refresh; preserve full projected edit custody distinct from contact/transport masks"
+    },
+    {
+      "id": "P0-02",
+      "priority": "P0",
+      "owner": "principal",
+      "state": "PARTIAL",
+      "task": "Actual native reciprocal response; after native completion authenticate once-only event packet, deliver at next interval first segment; nonzero contact and conservation witness. Never replay stale packet or apply per segment"
+    },
+    {
+      "id": "P0-03",
+      "priority": "P0",
+      "owner": "principal",
+      "state": "PARTIAL",
+      "task": "Same-World coherent/ordinary ownership: no second owner or duplicate occupancy; geometry mutation and retirement with generation fences"
+    },
+    {
+      "id": "P1-A",
+      "priority": "P1",
+      "owner": "A",
+      "state": "PARTIAL",
+      "task": "Marine donor migration, native Water contact and measured exchange, compartment/pump accounting, anchor and voyage custody"
+    },
+    {
+      "id": "P1-B",
+      "priority": "P1",
+      "owner": "B",
+      "state": "PARTIAL",
+      "task": "Virtual traction using native terrain support and correct collision refresh; granular load and slip, conservative relocation and one machinery actuator"
+    },
+    {
+      "id": "P1-C",
+      "priority": "P1",
+      "owner": "C",
+      "state": "PARTIAL",
+      "task": "Shared atmospheric sampling, zero-wind and damage controls, airframe geometry/COM/inertia and native fragment custody"
+    },
+    {
+      "id": "P1-L",
+      "priority": "P1",
+      "owner": "principal",
+      "state": "NOT-RUN",
+      "task": "Regional participation at 1024x1024, 1024x8192 and 2048x4096, lifecycle and supported capture or explicit refusal"
+    },
+    {
+      "id": "P2-W",
+      "priority": "P2",
+      "owner": "principal",
+      "state": "NOT-DELIVERED",
+      "task": "Ordinary Workbench mixed scene and source-matched extracted portable Windows evaluation, owner physical acceptance separate"
+    }
+  ]
+}
