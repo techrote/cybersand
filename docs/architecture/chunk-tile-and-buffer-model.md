@@ -108,9 +108,15 @@ declare bounded behavior in [material definitions](../../native/include/cybersan
 
 Activity and render dirtiness are distinct. Sleeping blocks eliminate rule
 scans; dirty chunk bounds track needed visual publication and remain until
-successful capture. The compact epoch prevents accidental repeated cell work
-and incurs a full loaded-cell epoch clear on wrap. Normal sparse work claims
-must account for that periodic exception. Detailed wake/sleep behavior belongs
+successful capture. The compact epoch prevents accidental repeated cell work. At wrap, a conservative
+chunk certificate clears only chunks whose cell epochs may be nonzero. Every
+stored epoch still becomes literal zero; untouched chunks retain that certificate
+until an existing mutation witness invalidates it. Fresh and restored chunks start
+uncertified. The flag is one boolean per chunk and adds no persistent cell bytes; storage
+accounting includes the actual compiler-specific `sizeof(Chunk)`. The
+[epoch-reset implementation and qualification](../operations/megaflora/performance-native-scheduling.md)
+describe its bounds and exact-state tests. A recently active chunk may still pay
+one complete chunk sweep at its next wrap. Detailed wake/sleep behavior belongs
 in [activity tracking](../systems/activity-dirty-regions-and-waking.md).
 
 ## Are simulation tiles double buffered?

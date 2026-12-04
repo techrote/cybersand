@@ -1,0 +1,49 @@
+{
+  "all_37_mandatory_flags_preserved": true,
+  "all_45_original_identities_preserved": true,
+  "all_seven_original_blockers_preserved": true,
+  "checkpoint_scope": "interim 11:13 source-bound snapshot, not final publication input",
+  "every_embedded_historical_requirement_unchanged": true,
+  "observed_at": "2026-12-03T11:18:02.288856+00:00",
+  "physical_owner_acceptance": false,
+  "publication_authorized": false,
+  "reviewed_inputs": {
+    "historical-admission-register.json": {
+      "bytes": 65037,
+      "sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd"
+    },
+    "qualification/closure-checkpoint-1113.json": {
+      "bytes": 133998,
+      "sha256": "3199cdcba3c76b8e62eafe8fb93e9bde99dbcba24e89a76a10b21d1eaf86d7bb"
+    },
+    "qualification/principal-execution-register-1113.json": {
+      "bytes": 43508,
+      "sha256": "27cb15445a68ca0f1c9d6b64c27fa3d434f347cb6d74d94943777f2492f134ca"
+    },
+    "qualification/reviewed-findings-1113.json": {
+      "bytes": 17502,
+      "sha256": "2c72a86aa5af1e95bee94083f1c6ee0a979f109202de484b8b3abac6d8bd3c23"
+    }
+  },
+  "schema": "cybersand.material-closure-003.scientific-register-checkpoint-review.v1",
+  "scientific_statuses": {
+    "amd-mature-rest-coverage": "passed",
+    "botanical-original-costs": "failed",
+    "final-largest-amd-candidate-window-completion": "incomplete",
+    "largest-forest-literal-state-and-supported-restore": "passed",
+    "matched-botanical-forest-8192x1024": "failed",
+    "original-early-cut-rest-precondition": "failed",
+    "original-largest-candidate-single-worker": "passed",
+    "renewed-monumental-native-preservation": "passed",
+    "renewed-native-world-residency": "passed"
+  },
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "scientific-classifications-verified-with-wording-recommendations",
+  "status_changes_recommended": [],
+  "wording_recommendations": [
+    "Add independently reviewed failed-cost reason: all18 extent/family results fit unchanged600; the two original early-cut guards fail",
+    "Add independently reviewed largest reason: all8 candidates and4/6-worker controls complete;1/2-worker controls remain censored",
+    "Identify early-cut unchanged control as complete M2 source867b31f and preserve valid M1 source19f98 inception",
+    "Link canonical proposal for the358-fewer-update recovery-horizon change; the new2,005-site late-cut observation does not satisfy original early maturity"
+  ]
+}

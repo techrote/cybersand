@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.evidence-segmented-archive.v1",
+  "original_commit": "3bd1dc1bc1ab482ac297d44f140bb5ea4582b401",
+  "original_tree": "edf1ed5352ca611d6ce0e3f104a357e227fcfe62",
+  "original_native_parent": "5eb18cb3c217a26fe336eb7ccbedc5b1422faa50",
+  "public_native_parent": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+  "original": {
+    "repository_path": "docs/operations/megaflora/performance-002/evidence/raw-payloads.tar.gz",
+    "bytes": 14271216,
+    "sha256": "3ffbbdbd5ed8b557477cdc005d6f7e6c2aa2f941648f34909e77012dac80abd6",
+    "git_blob_sha": "c27788b8d455daf663623797e8b693d3ea6f2b9f"
+  },
+  "parts": [
+    {
+      "ordinal": 1,
+      "file": "raw-payloads.tar.gz.part-001",
+      "bytes": 5242880,
+      "sha256": "26959715f32f947e09d78acbe6d7f5a0bb6d369c50c455ca78666c30d992a4c0",
+      "git_blob_sha": "cccf81e38fd63afb140a4f5f156941aef4589a94"
+    },
+    {
+      "ordinal": 2,
+      "file": "raw-payloads.tar.gz.part-002",
+      "bytes": 5242880,
+      "sha256": "05c017f6d600dfadac03044ce649b48c434dca645363fabdb0a5724e970f3d0e",
+      "git_blob_sha": "681241e1c26ce3866fc5950f8b9ecacdc319ca43"
+    },
+    {
+      "ordinal": 3,
+      "file": "raw-payloads.tar.gz.part-003",
+      "bytes": 3785456,
+      "sha256": "495002a153a3416b1f3746432946fcd4c112bd17bad9c4b54d80363893f71656",
+      "git_blob_sha": "2f7a945b431826cdfef1b960a1366bef59614b12"
+    }
+  ],
+  "storage_only": true,
+  "reason": "The immutable GitHub blob base64 request for 14271216 bytes exceeded the MCP 16 MiB request-body limit. Ordered raw byte segments reconstruct the exact original archive; all other original files remain byte-for-byte unchanged.",
+  "reconstruction": "python3 docs/operations/megaflora/performance-002/evidence/reconstruct_raw_payloads.py",
+  "verification": "python3 tools/megaflora_performance/experiments/frontier-residency/materialize_evidence.py docs/operations/megaflora/performance-002/evidence"
+}

@@ -264,7 +264,9 @@ not an equivalence guarantee; a common production order remains undecided.
 
 Source: [World `begin_tick`, `tick_phased`, `finish_tick`, `tick`](../../native/src/world.cpp).
 
-1. Increment tick and compact update epoch; clear all cell epochs at wrap.
+1. Increment tick and compact update epoch; clear potentially nonzero cell epochs
+   at wrap. A conservative chunk certificate skips only chunks already proven
+   to contain zero epochs; the stored result is the same literal all-zero reset.
    Reset change observations and apply phased interest transitions in the same
    metadata pass, then apply queued external explosions in enqueue
    order before gathering active work. Event-written cells carry this epoch

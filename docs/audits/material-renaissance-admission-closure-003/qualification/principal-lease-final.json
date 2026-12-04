@@ -1,0 +1,24 @@
+{
+  "schema": "cybersand.material-closure.final-pr-lease.v1",
+  "observed_at": "2026-12-03 12:44:10 UTC",
+  "repository": "techrote/cybersand",
+  "pr_number": 876,
+  "pr_url": "https://github.com/techrote/cybersand/pull/876",
+  "pr_draft": true,
+  "pr_merged": false,
+  "pr_state": "open",
+  "head_ref": "integration/material-renaissance-convergence-002",
+  "head_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "base_ref": "main",
+  "base_source": "7b991938a2b66e3d82e062873eac654eada02282",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "expected_principal_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "expected_accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "source_lease_preserved": true,
+  "main_unchanged": true,
+  "read_api_urls": [
+    "https://api.github.com/repos/techrote/cybersand/pulls/876",
+    "https://api.github.com/repos/techrote/cybersand/branches/main"
+  ]
+}
+

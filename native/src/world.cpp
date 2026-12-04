@@ -2,12 +2,17 @@
 #include "cybersand/bit_rows.hpp"
 #include "cybersand/fnv_zero_run.hpp"
 #include "cybersand/precision_storage.hpp"
+#include "cybersand/botanical_noop_cache.hpp"
 #include "cybersand/water_normalization.hpp"
 #include <exception>
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
+#include "cybersand/megaflora.hpp"
+#include "cybersand/megaflora_woody.hpp"
+#include "cybersand/megaflora_colonies.hpp"
+#include "cybersand/megaflora_fungal.hpp"
 #include "cybersand/render_snapshot.hpp"
 
 #include "render_snapshot_internal.hpp"
@@ -32,6 +37,20 @@
 
 namespace cybersand {
 namespace {
+
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+using NativeProfileClock = std::chrono::steady_clock;
+[[nodiscard]] std::uint64_t native_profile_elapsed(NativeProfileClock::time_point started) noexcept {
+    return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        NativeProfileClock::now() - started).count());
+}
+struct NativePhaseTimer {
+    std::uint64_t& total;
+    NativeProfileClock::time_point started = NativeProfileClock::now();
+    explicit NativePhaseTimer(std::uint64_t& destination) noexcept : total(destination) {}
+    ~NativePhaseTimer() { total += native_profile_elapsed(started); }
+};
+#endif
 
 std::uint16_t quantity_kernel_rule(RuleKernel kernel) noexcept;
 std::uint64_t allocate_material_audition_world_id();
@@ -72,6 +91,18 @@ std::uint64_t allocate_discovery_incarnation() {
 // non-reacting neighbours before MaterialRules::pair_reaction (same answer as
 // its own first test; interaction_rules.hpp is unchanged).
 constexpr auto kPairPartners = cybersand::InteractionRules::build_partner_sets();
+
+// MaterialRules::descriptor delegates to the same immutable definition. Keep
+// only its kernel byte in this shared projection so every source-cell dispatch
+// avoids an out-of-line descriptor call and a larger descriptor-table read.
+// All 256 byte values, including reserved and out-of-range identities, retain
+// material_definition's exact kernel selection. No World or cell state is added.
+constexpr auto kMaterialKernels = [] {
+    std::array<RuleKernel, 256> result{};
+    for (std::size_t value = 0; value < result.size(); ++value)
+        result[value] = material_definition(static_cast<Material>(value)).kernel;
+    return result;
+}();
 [[nodiscard]] inline bool may_pair_react(cybersand::Material source, cybersand::Material target) noexcept {
     const auto s = static_cast<std::uint8_t>(source);
     const auto t = static_cast<std::uint8_t>(target);
@@ -213,6 +244,7 @@ struct World::PressureChunk {
         if (dormant) rest_certificate.resize(count);
     }
     std::vector<Cell> cells;
+
     std::vector<std::int32_t> head;
     std::vector<std::uint32_t> visit;
     std::vector<std::int32_t> base_head;
@@ -241,8 +273,8 @@ struct World::Chunk {
           activity_blocks(static_cast<std::size_t>(activity_blocks_per_axis) *
                           static_cast<std::size_t>(activity_blocks_per_axis)) {}
 
-    // Four-byte hot cell: byte material ID, two material-specific state
-    // registers, and one update epoch. Temperature remains an optional
+    // Eight-byte PrecisionStorage hot cell: material ID, two material-specific
+    // registers (including 16-bit state_a), and update epoch. Temperature remains an optional
     // structure-of-arrays field rather than consuming every resident cell.
     std::vector<Cell> cells;
     std::unique_ptr<std::vector<std::int16_t>> temperatures;
@@ -260,6 +292,14 @@ struct World::Chunk {
     // stale earlier bound only adds work; it must never hide a required wake.
     // Only the owner writes it, including the barrier merge of worker effects.
     std::uint64_t earliest_interaction_tick = 0;
+    // Conservative derived certificate: false proves that every stored epoch
+    // is zero. Fresh/restored chunks start uncertified. Owner-side tick entry
+    // harvests the existing serialized mutation witness; workers never write
+    // this shared header. The certificate changes no cell/hash/save bytes.
+    bool epochs_may_be_nonzero = true;
+    // Owner-only derived proof: all activity blocks are inactive, unchanged,
+    // and have no pending deadline. Fresh/restored chunks start uncertified.
+    bool resting_metadata_certified = false;
     std::uint32_t quiet_ticks = 0;
     bool dirty = false;
     std::int32_t dirty_min_x = 0;
@@ -269,6 +309,23 @@ struct World::Chunk {
     // Independent from render dirty bounds. Bits name 64x64 collider tiles
     // within an aligned storage chunk using a fixed 16-wide local tile grid.
     std::array<std::uint64_t, kHardSurfaceDirtyWordCount> hard_surface_dirty_tiles{};
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Keep optional botanical storage after the ordinary scheduling metadata:
+    // dormant/ordinary Worlds should not fetch additional cache-header lines.
+    // Packed source bytes are used only when source-core alignment proves
+    // exclusive ownership; custom geometries retain one byte per source cell.
+    detail::BotanicalNoopCache botanical_noop;
+    bool botanical_cache_populated = false;
+    bool botanical_cache_requested = false;
+
+    // Coordinator-only best-effort preparation. A missing cache is always a
+    // literal kernel evaluation, never a certificate. Do not allocate in the
+    // noexcept worker task or turn optional acceleration into a failed World.
+    bool prepare_botanical_cache(bool packed) noexcept {
+        botanical_cache_requested = false;
+        return botanical_noop.prepare(cells.size(), packed);
+    }
+#endif
 };
 
 struct World::Address {
@@ -280,6 +337,11 @@ struct World::Address {
 
 // Read-only per-cell view of the source chunk. Pointers stay stable across a
 // phased job; cell values are deliberately NOT cached because kernels mutate them.
+struct World::BotanicalEvaluation {
+    bool write_attempted = false;
+    bool temporal_safe = false;
+};
+
 struct World::KernelReadCursor {
     const World& world;
     const Chunk* chunk;
@@ -331,6 +393,12 @@ struct World::KernelReadCursor {
 
 struct World::JobEffects {
     quantity_ledger_detail::JobDelta quantity{};
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    bool botanical_cache_created = false;
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
+#endif
     struct ChunkEffect {
         ChunkCoord chunk;
         std::int32_t minimum_x = 0;
@@ -465,6 +533,12 @@ struct World::JobEffects {
     }
 
     void reset() noexcept {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        botanical_cache_created = false;
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+        botanical_cache_hits = botanical_cache_certifications = 0;
+#endif
         quantity = {};
         inertial = {};
         pf_overfill_converted = 0;
@@ -1982,6 +2056,13 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
         case RuleKernel::Spark:
         case RuleKernel::MoltenGlass:
         case RuleKernel::Foam:
+        case RuleKernel::RenaissanceExotic:
+        case RuleKernel::LivingPlant:
+        case RuleKernel::LivingSpore:
+        case RuleKernel::LivingCritter:
+        case RuleKernel::ArtisticMatter:
+        case RuleKernel::LivingLaboratory:
+        case RuleKernel::Megaflora:
             return true;
     }
     return false;
@@ -2140,6 +2221,11 @@ void World::mark_cell_dirty(Chunk& chunk, std::int32_t local_x, std::int32_t loc
 
 void World::wake_cell_neighborhood(std::int64_t x, std::int64_t y,
                                    bool reconcile_discovery) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Direct authoring, state/temperature edits, serial moves and mask changes
+    // already publish here. Phased effects are invalidated in their merge.
+    invalidate_botanical_noops(x, y, x, y);
+#endif
     const auto centre = address(x, y);
     const auto block_x = centre.local_x / config_.activity_block_size;
     const auto block_y = centre.local_y / config_.activity_block_size;
@@ -2235,6 +2321,7 @@ void World::schedule_interaction_wake(std::int64_t x, std::int64_t y, std::uint6
         if (due != 0 && (chunk->earliest_interaction_tick == 0 ||
                          due < chunk->earliest_interaction_tick))
             chunk->earliest_interaction_tick = due;
+        chunk->resting_metadata_certified = false;
         if (settled_discovery_ != nullptr) {
             (void)settled_discovery_->schedule_deadline(
                 discovery_parent_key(a.chunk, index), due);
@@ -2329,7 +2416,7 @@ bool World::set_cell_state(std::int64_t x, std::int64_t y, Material material,
         ((wave_ == nullptr && state_a_value > config_.water_experiment_policy.maximum()) ||
          state_b_value > config_.water_experiment_policy.coherence_ticks()))
         throw std::invalid_argument("experimental Water state out of domain");
-    if (material != Material::Water && state_a_value > 255)
+    if (material != Material::Water && !megaflora::is_flora(material) && state_a_value > 255)
         throw std::invalid_argument("non-Water byte state out of domain");
     if (tick_failed_) return false;
     if (!valid_material(static_cast<std::uint16_t>(material))) {
@@ -3101,6 +3188,10 @@ void World::clear() {
     completed_tick_index_ = 0;
     applied_core_region_.reset();
     update_epoch_ = 0;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    botanical_cache_ever_populated_ = false;
+    botanical_serial_cache_requested_ = false;
+#endif
     tick_in_progress_ = false;
     tick_chunk_allocations_ = 0;
     tick_temperature_field_allocations_ = 0;
@@ -3652,784 +3743,59 @@ bool World::update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffec
     return try_lateral(Material::Water, x, y, -direction, false, effects) || changed;
 }
 
+// update_cell's constant-time range test must cover exactly the case labels
+// shared by the two dispatchers below. Keep this manifest explicit: inserting
+// an enum value into the ordinary range must fail compilation until its rule
+// and admission are reviewed, rather than reaching the base default false.
+static_assert([] {
+    constexpr std::array kernels{
+        RuleKernel::None, RuleKernel::Sand, RuleKernel::Water, RuleKernel::Gas,
+        RuleKernel::Cloner, RuleKernel::Fire, RuleKernel::Combustible,
+        RuleKernel::Lava, RuleKernel::Ice, RuleKernel::Plant, RuleKernel::Acid,
+        RuleKernel::Stone, RuleKernel::Dust, RuleKernel::Mite, RuleKernel::Oil,
+        RuleKernel::Rocket, RuleKernel::Fungus, RuleKernel::Seed,
+        RuleKernel::YieldingLiquid, RuleKernel::Steam, RuleKernel::Gunpowder,
+        RuleKernel::Coal, RuleKernel::Metal, RuleKernel::Cement, RuleKernel::Spark,
+        RuleKernel::MoltenGlass, RuleKernel::Foam,
+    };
+    for (std::size_t index = 0; index < kernels.size(); ++index)
+        if (static_cast<std::size_t>(kernels[index]) != index) return false;
+    return static_cast<std::size_t>(RuleKernel::Foam) + 1U == kernels.size() &&
+        static_cast<std::size_t>(RuleKernel::RenaissanceExotic) == kernels.size();
+}(), "ordinary kernel boundary changed: review the shared cases and dispatch range");
+
+// Original material kernels use a separate function in this translation unit.
+// The general dispatcher still owns extended material kernels
+// and explicit recursive entries. Shared literal fragments preserve every rule,
+// pair ordering, stateless random input, solver selection and quantity event.
+bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
+                                    std::int64_t x, std::int64_t y,
+                                    JobEffects* effects, const KernelReadCursor& cursor) {
+#include "world_rule_prelude.inc"
+    switch (kernel) {
+#include "world_base_kernels.inc"
+        default:
+            return false;
+    }
+    return false;
+}
+
 bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                                std::int64_t x, std::int64_t y,
-                               JobEffects* effects, const KernelReadCursor& cursor) {
-    if (pressure_ != nullptr && source_material != Material::Water &&
-        MaterialRules::descriptor(source_material).state == MaterialState::Liquid) {
-        auto& work = effects != nullptr && effects->pressure_work != nullptr
-            ? *effects->pressure_work : pressure_->optimization;
-        ++work.other_liquid_calls;
-    }
-
-    const auto material = source_material;
-    const auto direction = deterministic_direction(x, y);
-    const auto neighbour = [this, x, y](std::size_t index) {
-        const auto offset = kMooreNeighbours[index % kMooreNeighbours.size()];
-        return std::pair{x + offset.x, y + offset.y};
-    };
-    const auto find_neighbour = [this, x, y, &cursor](auto predicate)
-        -> std::optional<std::pair<std::int64_t, std::int64_t>> {
-        for (const auto offset : kMooreNeighbours) {
-            const auto target_x = x + offset.x;
-            const auto target_y = y + offset.y;
-            if (predicate(cursor.visible(target_x, target_y), target_x, target_y)) {
-                return std::pair{target_x, target_y};
-            }
-        }
-        return std::nullopt;
-    };
-    // Transport remains full-rate, while secondary work occupies spatially
-    // staggered temporal lanes. Pending compact pairs and Ice contacts retain
-    // a wake deadline; a short-lived contact may intentionally be missed.
-    // Stable phases avoid whole material fields pulsing in lockstep.
-    const auto temporal_lane_due = [this, x, y](std::uint64_t period,
-                                                 std::uint32_t stream) {
-        return tick_index_ % period == temporal_lane_phase(x, y, period, stream);
-    };
-    const bool contact_chemistry_due = temporal_lane_due(4U, 190U);
-    const bool lifecycle_due = temporal_lane_due(2U, 191U);
-    const bool thermal_change_due = temporal_lane_due(4U, 192U);
-    const bool slow_lifecycle_due = temporal_lane_due(8U, 193U);
-    const auto slow_interaction_due = [&temporal_lane_due](std::uint32_t stream) {
-        return temporal_lane_due(120U, stream);
-    };
-    const auto ignite = [this, effects, &cursor](std::int64_t target_x, std::int64_t target_y,
-                                        std::uint8_t duration) {
-        const auto target = cursor.visible(target_x, target_y);
-        if (target == Material::Dust || target == Material::Seed) {
-            return write_cell(target_x, target_y, Material::Fire, duration, 0, effects);
-        }
-        if (target == Material::Gunpowder) {
-            return write_cell(target_x, target_y, Material::Fire, duration, 0, effects);
-        }
-        if (!is_combustible(target)) return false;
-        const auto burn = std::max(state_b(target_x, target_y), duration);
-        return write_cell(target_x, target_y, target, state_a(target_x, target_y), burn,
-                          effects);
-    };
-    const auto fall_as_powder = [this, material, x, y, direction, effects]() {
-        if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-        if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-        return try_move(material, x, y, x - direction, y + 1, true, effects);
-    };
-    const auto flow_as_yielding_liquid =
-        [this, material, x, y, direction, effects](std::uint32_t random_stream) {
-            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x - direction, y + 1, true, effects)) return true;
-            const auto viscosity = material_audition_effective_viscosity(material);
-            const auto mobility = static_cast<std::uint16_t>(256U - viscosity);
-            if (deterministic_random(x, y, random_stream) >= mobility) return false;
-            if (!lateral_due(material,x,y,effects)) return false;
-            if (try_lateral(material,x,y,direction,false,effects)) return true;
-            if (config_.transport_policy.configured &&
-                config_.transport_policy.horizontal_for(static_cast<std::uint8_t>(material)) == 1) return false;
-            return try_lateral(material,x,y,-direction,false,effects);
-        };
-
-    if (contact_chemistry_due && MaterialRules::has_pair_reactions(material)) {
-        const auto start = deterministic_random(x, y, 200U);
-        const auto probability_roll = deterministic_random(x, y, 201U);
-        for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
-            const auto [target_x, target_y] = neighbour(start + step);
-            const auto target = cursor.visible(target_x, target_y);
-            if (!may_pair_react(material, target)) continue;
-            const auto reaction =
-                material_audition_pair_reaction(material, target, probability_roll);
-            if (!reaction.has_value()) continue;
-            const auto& source_definition =
-                MaterialRules::descriptor(reaction->source_product);
-            const auto& target_definition =
-                MaterialRules::descriptor(reaction->target_product);
-            const auto source_state_a = reaction->source_product == Material::Water
-                ? config_.water_experiment_policy.maximum()
-                : static_cast<std::uint16_t>(source_definition.initial_state_a);
-            const auto target_state_a = reaction->target_product == Material::Water
-                ? config_.water_experiment_policy.maximum()
-                : static_cast<std::uint16_t>(target_definition.initial_state_a);
-            bool changed = write_cell(
-                target_x, target_y, reaction->target_product,
-                target_state_a, target_definition.initial_state_b,
-                effects, false, true, {QuantityKind::PairReaction, reaction->rule_index});
-            changed = write_cell(
-                          x, y, reaction->source_product,
-                          source_state_a,
-                          source_definition.initial_state_b, effects, false, true,
-                          {QuantityKind::PairReaction, reaction->rule_index}) ||
-                      changed;
-            record_quantity_pair_event(reaction->rule_index, effects);
-            return changed;
-        }
-    }
-
-    const auto write_kernel_cell = [&](std::int64_t wx, std::int64_t wy, Material product,
-        std::uint16_t a, std::uint8_t b, JobEffects* job) {
-        return write_cell(wx, wy, product, a, b, job, false, false,
-            {QuantityKind::KernelConversion, quantity_kernel_rule(kernel)});
-    };
+                               JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                               , BotanicalEvaluation* botanical_evaluation
+#endif
+                               ) {
+#include "world_rule_prelude.inc"
 
     switch (kernel) {
-        case RuleKernel::None:
-            return false;
-
-        case RuleKernel::Sand:
-            return fall_as_powder();
-
-        case RuleKernel::Water:
-            // Stage 1 chemistry above is shared; only motion/quantity (stage 3)
-            // differs. No fallback: each candidate selects its actual law.
-            if (pressure_ != nullptr) return update_water_pressure(x, y, effects);
-            if (water_cellular_yield_) return update_water_cellular_yield(x, y, effects);
-            if (inertial_family(Material::Water)) return update_inertial(material,x,y,effects);
-            return update_water(x, y, effects);
-
-        case RuleKernel::YieldingLiquid: {
-            // Viscosity affects only lateral yield. Gravity and density exchange
-            // remain responsive, while paste/slush deliberately retain stable
-            // heap-capable behaviour unavailable to free-leveling Water.
-            if (inertial_family(material)) return update_inertial(material,x,y,effects);
-            return flow_as_yielding_liquid(91U);
-        }
-
-        case RuleKernel::Steam: {
-            const auto lifetime = state_a(x, y);
-            if (lifetime <= 1U) {
-                return write_kernel_cell(x, y, Material::Water,
-                                  config_.water_experiment_policy.maximum(), 0, effects);
-            }
-            bool changed = write_kernel_cell(x, y, Material::Steam,
-                                      static_cast<std::uint8_t>(lifetime - 1U), 0,
-                                      effects);
-            if (try_move(material, x, y, x, y - 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y - 1, true, effects)) return true;
-            if (try_move(material, x, y, x - direction, y - 1, true, effects)) return true;
-            return try_move(material, x, y, x + direction, y, false, effects) || changed;
-        }
-
-        case RuleKernel::Foam: {
-            const auto lifetime = state_a(x, y);
-            if (lifetime <= 1U) {
-                return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
-            }
-            bool changed = write_kernel_cell(x, y, Material::Foam,
-                                      static_cast<std::uint8_t>(lifetime - 1U), 0,
-                                      effects);
-            if (try_move(material, x, y, x, y - 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y - 1, true, effects)) return true;
-            if (try_move(material, x, y, x - direction, y - 1, true, effects)) return true;
-            return try_move(material, x, y, x + direction, y, false, effects) || changed;
-        }
-
-        case RuleKernel::Gas: {
-            bool changed = false;
-            if (slow_lifecycle_due) {
-                auto lifetime = state_a(x, y);
-                if (lifetime == 0U) {
-                    lifetime = MaterialRules::descriptor(material).initial_state_a;
-                }
-                std::uint8_t smoke_neighbours = 0;
-                for (const auto offset : kMooreNeighbours) {
-                    smoke_neighbours += static_cast<std::uint8_t>(
-                        cursor.visible(x + offset.x, y + offset.y) == Material::Smoke);
-                }
-                // Dense clouds thin from within twice as quickly, producing a
-                // slow collapsing-bubble texture without a separate gas field.
-                const auto decay = static_cast<std::uint8_t>(
-                    smoke_neighbours >= 5U ? 2U : 1U);
-                if (lifetime <= decay) {
-                    return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
-                }
-                changed = write_kernel_cell(
-                    x, y, material, static_cast<std::uint8_t>(lifetime - decay), 0,
-                    effects);
-            }
-            if (try_move(material, x, y, x, y - 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y - 1, true, effects)) return true;
-            if (try_move(material, x, y, x - direction, y - 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y, false, effects)) return true;
-            keep_cell_active(x, y, effects);
-            return changed;
-        }
-
-        case RuleKernel::Fire: {
-            bool changed = false;
-            if (slow_interaction_due(10U)) {
-                const auto sample_index = deterministic_random(x, y, 10U);
-                const auto [sample_x, sample_y] = neighbour(sample_index);
-                changed = ignite(sample_x, sample_y, 240) || changed;
-            }
-
-            const auto lifetime = state_a(x, y);
-            if (lifetime <= 1U) {
-                const auto& smoke = MaterialRules::descriptor(Material::Smoke);
-                return write_kernel_cell(x, y, Material::Smoke, smoke.initial_state_a,
-                                  smoke.initial_state_b, effects) ||
-                       changed;
-            }
-            changed = write_kernel_cell(x, y, Material::Fire,
-                                 static_cast<std::uint8_t>(lifetime - 1U), 0, effects) ||
-                      changed;
-
-            const auto drift = kMooreNeighbours[static_cast<std::size_t>(
-                deterministic_random(x, y, 11U) % kMooreNeighbours.size())];
-            if (drift.y <= 0 && cursor.visible(x + drift.x, y + drift.y) == Material::Empty) {
-                move_cell(x, y, x + drift.x, y + drift.y, false, effects);
-                return true;
-            }
-            return changed;
-        }
-
-        case RuleKernel::Combustible: {
-            const auto burn = state_b(x, y);
-            if (burn == 0U) return false;
-            if (!lifecycle_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
-            if (find_neighbour([](Material candidate, auto, auto) {
-                    return candidate == Material::Water;
-                })) {
-                return write_kernel_cell(x, y, material, state_a(x, y), 0, effects);
-            }
-            if (burn <= 1U) return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
-
-            bool changed = write_kernel_cell(x, y, material, state_a(x, y),
-                                      static_cast<std::uint8_t>(burn - 1U), effects);
-            if ((burn & 7U) == 0U) {
-                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 12U));
-                if (cursor.visible(target_x, target_y) == Material::Empty) {
-                    changed = write_kernel_cell(target_x, target_y, Material::Fire, 32, 0, effects) ||
-                              changed;
-                }
-            }
-            return changed;
-        }
-
-        case RuleKernel::Gunpowder:
-            if (lifecycle_due && find_neighbour([](Material candidate, auto, auto) {
-                    return is_hot(candidate);
-                })) {
-                return write_kernel_cell(x, y, Material::Fire, 64, 0, effects);
-            }
-            return fall_as_powder();
-
-        case RuleKernel::Coal: {
-            auto burn = state_b(x, y);
-            if (burn == 0U) {
-                if (lifecycle_due && find_neighbour([](Material candidate, auto, auto) {
-                        return is_hot(candidate);
-                    })) {
-                    return write_kernel_cell(x, y, Material::Coal, state_a(x, y), 160,
-                                      effects);
-                }
-                return fall_as_powder();
-            }
-            if (!lifecycle_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
-            if (find_neighbour([](Material candidate, auto, auto) {
-                    return candidate == Material::Water || candidate == Material::Brine;
-                })) {
-                return write_kernel_cell(x, y, Material::Coal, state_a(x, y), 0, effects);
-            }
-            if (burn <= 1U) return write_kernel_cell(x, y, Material::Dust, 0, 0, effects);
-            bool changed = write_kernel_cell(x, y, Material::Coal, state_a(x, y),
-                                      static_cast<std::uint8_t>(burn - 1U), effects);
-            if ((burn & 7U) == 0U) {
-                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 121U));
-                if (cursor.visible(target_x, target_y) == Material::Empty) {
-                    const auto emission = (burn & 15U) == 0U ? Material::Fire : Material::Smoke;
-                    const auto& definition = MaterialRules::descriptor(emission);
-                    changed = write_kernel_cell(target_x, target_y, emission,
-                                         definition.initial_state_a,
-                                         definition.initial_state_b, effects) ||
-                              changed;
-                }
-            }
-            return changed;
-        }
-
-        case RuleKernel::Metal: {
-            const auto charge = state_b(x, y);
-            if (charge == 0U) return false;
-            if (!lifecycle_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
-            bool changed = false;
-            const auto start = deterministic_random(x, y, 122U);
-            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
-                const auto [target_x, target_y] = neighbour(start + step);
-                if (cursor.visible(target_x, target_y) == Material::Metal &&
-                    state_b(target_x, target_y) == 0U) {
-                    changed = write_kernel_cell(target_x, target_y, Material::Metal, 0,
-                                         static_cast<std::uint8_t>(charge / 2U), effects) ||
-                              changed;
-                    break;
-                }
-            }
-            if ((charge & 3U) == 0U) {
-                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 123U));
-                if (cursor.visible(target_x, target_y) == Material::Water) {
-                    changed = write_kernel_cell(target_x, target_y, Material::Steam, 90, 0,
-                                         effects) ||
-                              changed;
-                }
-            }
-            changed = write_kernel_cell(x, y, Material::Metal, 0,
-                                 static_cast<std::uint8_t>(charge - 1U), effects) ||
-                      changed;
-            return changed;
-        }
-
-        case RuleKernel::Cement: {
-            auto cure = state_a(x, y);
-            bool changed = false;
-            if (lifecycle_due) {
-                bool touches_air = false;
-                bool touches_water = false;
-                bool touches_concrete = false;
-                for (const auto offset : kMooreNeighbours) {
-                    const auto candidate = cursor.visible(x + offset.x, y + offset.y);
-                    touches_air = touches_air || candidate == Material::Empty;
-                    touches_water = touches_water || candidate == Material::Water ||
-                                    candidate == Material::Brine;
-                    touches_concrete = touches_concrete || candidate == Material::Concrete;
-                }
-                if (touches_air || touches_water || touches_concrete) {
-                    const auto cure_rate = static_cast<std::uint8_t>(
-                        touches_water ? 4U : (touches_concrete ? 2U : 1U));
-                    if (cure <= cure_rate) {
-                        return write_kernel_cell(x, y, Material::Concrete, 0, 0, effects);
-                    }
-                    cure = static_cast<std::uint8_t>(cure - cure_rate);
-                    changed = write_kernel_cell(x, y, Material::Cement, cure, 0, effects);
-                }
-            }
-            return flow_as_yielding_liquid(124U) || changed;
-        }
-
-        case RuleKernel::Spark: {
-            if (const auto metal = find_neighbour([](Material candidate, auto, auto) {
-                    return candidate == Material::Metal;
-                })) {
-                bool changed = write_kernel_cell(metal->first, metal->second, Material::Metal, 0,
-                                          24, effects);
-                changed = write_kernel_cell(x, y, Material::Empty, 0, 0, effects) || changed;
-                return changed;
-            }
-            const auto [sample_x, sample_y] = neighbour(deterministic_random(x, y, 125U));
-            if (ignite(sample_x, sample_y, 48)) {
-                (void)write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
-                return true;
-            }
-            const auto lifetime = state_a(x, y);
-            if (lifetime <= 1U) return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
-            bool changed = write_kernel_cell(x, y, Material::Spark,
-                                      static_cast<std::uint8_t>(lifetime - 1U), 0,
-                                      effects);
-            const auto drift = kMooreNeighbours[static_cast<std::size_t>(
-                deterministic_random(x, y, 126U) % kMooreNeighbours.size())];
-            if (drift.y <= 0 && cursor.visible(x + drift.x, y + drift.y) == Material::Empty) {
-                move_cell(x, y, x + drift.x, y + drift.y, false, effects);
-                return true;
-            }
-            return changed;
-        }
-
-        case RuleKernel::MoltenGlass: {
-            auto cooling = state_a(x, y);
-            bool changed = false;
-            if (thermal_change_due) {
-                const auto cooling_before = cooling;
-                if (find_neighbour([](Material candidate, auto, auto) {
-                        return candidate == Material::Fire || candidate == Material::Lava ||
-                               candidate == Material::MoltenGlass;
-                    })) {
-                    cooling = 180;
-                } else if (cooling != 0U) {
-                    --cooling;
-                }
-                if (cooling == 0U) {
-                    return write_kernel_cell(x, y, Material::Glass, 0, 0, effects);
-                }
-                if (cooling != cooling_before) {
-                    changed = write_kernel_cell(x, y, Material::MoltenGlass, cooling, 0,
-                                         effects);
-                }
-            }
-            return flow_as_yielding_liquid(127U) || changed;
-        }
-
-        case RuleKernel::Lava: {
-            bool changed = false;
-            if (contact_chemistry_due) {
-                const auto sample_index = deterministic_random(x, y, 20U);
-                const auto [sample_x, sample_y] = neighbour(sample_index);
-                const auto sampled = cursor.visible(sample_x, sample_y);
-                if (sampled == Material::Ice) {
-                    changed = write_kernel_cell(sample_x, sample_y, Material::Water,
-                                         config_.water_experiment_policy.maximum(), 0, effects);
-                } else {
-                    changed = ignite(sample_x, sample_y, 64);
-                }
-            }
-            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x - direction, y + 1, true, effects)) return true;
-            if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,true,effects)) return true;
-            return changed;
-        }
-
-        case RuleKernel::Ice: {
-            if (!thermal_change_due) return false;
-            if (find_neighbour([](Material candidate, auto, auto) {
-                    return is_hot(candidate);
-                })) {
-                return write_kernel_cell(x, y, Material::Water,
-                                  config_.water_experiment_policy.maximum(), 0, effects);
-            }
-            if (!temporal_lane_due(16U, 192U)) return false;
-            const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 30U));
-            if (cursor.visible(target_x, target_y) != Material::Water) return false;
-            return write_kernel_cell(target_x, target_y, Material::Ice, 0, 0, effects);
-        }
-
-        case RuleKernel::Acid: {
-            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-            if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,true,effects)) return true;
-
-            if (!lifecycle_due) return false;
-            const auto strength = state_a(x, y);
-            const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 40U));
-            const auto target = cursor.visible(target_x, target_y);
-            if (target == Material::Empty || target == Material::Wall ||
-                target == Material::Acid) {
-                return false;
-            }
-            const auto remaining = strength > 24U
-                                       ? static_cast<std::uint8_t>(strength - 24U)
-                                       : std::uint8_t{0};
-            bool changed = write_kernel_cell(target_x, target_y, Material::Empty, 0, 0, effects);
-            changed = write_kernel_cell(x, y, remaining == 0U ? Material::Empty : Material::Acid,
-                                 remaining, 0, effects) ||
-                      changed;
-            return changed;
-        }
-
-        case RuleKernel::Stone:
-            if (state_b(x, y) == 0U && cursor.visible(x - 1, y - 1) == Material::Stone &&
-                cursor.visible(x + 1, y - 1) == Material::Stone) {
-                return false;
-            }
-            return try_move(material, x, y, x, y + 1, true, effects);
-
-        case RuleKernel::Dust:
-            if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
-                    return is_hot(candidate);
-                })) {
-                return write_kernel_cell(x, y, Material::Fire, 40, 0, effects);
-            }
-            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-            return try_move(material, x, y, x - direction, y + 1, true, effects);
-
-        case RuleKernel::Oil: {
-            auto burn = state_b(x, y);
-            bool changed = false;
-            if (burn == 0U && contact_chemistry_due &&
-                find_neighbour([this](Material candidate, auto target_x,
-                                      auto target_y) {
-                    return is_hot(candidate) ||
-                           (candidate == Material::Oil && state_b(target_x, target_y) != 0U);
-                })) {
-                burn = 64;
-                changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), burn, effects);
-            }
-            if (burn != 0U && lifecycle_due) {
-                if (find_neighbour([](Material candidate, auto, auto) {
-                        return candidate == Material::Water;
-                    })) {
-                    burn = 0;
-                    changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), 0, effects) ||
-                              changed;
-                } else if (burn <= 1U) {
-                    return write_kernel_cell(x, y, Material::Empty, 0, 0, effects) || changed;
-                } else {
-                    burn = static_cast<std::uint8_t>(burn - 1U);
-                    changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), burn, effects) ||
-                              changed;
-                    if ((burn & 3U) == 0U) {
-                        const auto [target_x, target_y] =
-                            neighbour(deterministic_random(x, y, 50U));
-                        if (cursor.visible(target_x, target_y) == Material::Empty) {
-                            changed = write_kernel_cell(target_x, target_y, Material::Fire, 32, 0,
-                                                 effects) ||
-                                      changed;
-                        }
-                    }
-                }
-            }
-            // Wave moves Water in bulk, so the Oil cell schedules this local
-            // density exchange. Use the ordinary downward Water swap to carry
-            // both complete tuples and stamp the lifted Oil for this tick.
-            if (wave_ != nullptr && cursor.visible(x, y - 1) == Material::Water) {
-                // The scheduled Oil is selected. Its immediate upper neighbour
-                // can only be outside the region across the top edge.
-                const auto upper = address(x, y - 1);
-                const bool water_already_moved =
-                    find_chunk(upper.chunk)->cells[upper.index].epoch_value() == update_epoch_;
-                const bool water_paused = selected_core_region_ &&
-                    scheduler_geometry_.core_for_cell(x, y - 1).y < selected_core_region_->min_y;
-                if (water_already_moved || water_paused) {
-                    keep_cell_active(x, y, effects);
-                } else if (try_move(Material::Water, x, y - 1, x, y, true, effects)) {
-                    return true;
-                }
-            }
-            if (try_move(material, x, y, x, y + 1, false, effects)) return true;
-            if (try_move(material, x, y, x + direction, y + 1, false, effects)) return true;
-            if (try_move(material, x, y, x - direction, y + 1, false, effects)) return true;
-            // Once afloat, an Oil cell needs a lower opening to spread.
-            // Random level moves on Water keep stirring a resting slick.
-            if (wave_) {
-                const auto support = cursor.visible(x, y + 1);
-                if (support == Material::Water ||
-                    (support == Material::Oil && config_.maximum_rule_radius >= 2 &&
-                     cursor.visible(x, y + 2) == Material::Water)) {
-                    return changed;
-                }
-            }
-            if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,false,effects)) return true;
-            return changed;
-        }
-
-        case RuleKernel::Cloner: {
-            if (!contact_chemistry_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
-            auto captured = state_b(x, y);
-            if (!valid_material(captured) || captured == static_cast<std::uint8_t>(Material::Empty) ||
-                captured == static_cast<std::uint8_t>(Material::Wall) ||
-                captured == static_cast<std::uint8_t>(Material::Cloner)) {
-                const auto start = deterministic_random(x, y, 60U);
-                for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
-                    const auto [target_x, target_y] = neighbour(start + step);
-                    const auto candidate = cursor.visible(target_x, target_y);
-                    if (candidate == Material::Empty || candidate == Material::Wall ||
-                        candidate == Material::Cloner) {
-                        continue;
-                    }
-                    captured = static_cast<std::uint8_t>(candidate);
-                    return write_kernel_cell(x, y, Material::Cloner, state_a(x, y), captured,
-                                      effects);
-                }
-                return false;
-            }
-
-            const auto start = deterministic_random(x, y, 61U);
-            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
-                const auto [target_x, target_y] = neighbour(start + step);
-                if (cursor.visible(target_x, target_y) != Material::Empty) continue;
-                const auto cloned = static_cast<Material>(captured);
-                const auto& definition = MaterialRules::descriptor(cloned);
-                const auto initial_state_a = cloned == Material::Water
-                    ? config_.water_experiment_policy.maximum()
-                    : static_cast<std::uint16_t>(definition.initial_state_a);
-                return write_kernel_cell(target_x, target_y, cloned, initial_state_a,
-                                  definition.initial_state_b, effects);
-            }
-            return false;
-        }
-
-        case RuleKernel::Plant:
-        case RuleKernel::Fungus: {
-            if (state_b(x, y) != 0U) {
-                return update_rule_kernel(RuleKernel::Combustible, material, x, y, effects, cursor);
-            }
-            if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
-                    return is_hot(candidate);
-                })) {
-                return write_kernel_cell(x, y, material, state_a(x, y), 48, effects);
-            }
-
-            const auto energy = state_a(x, y);
-            if (energy == 0U) return false;
-            if (!contact_chemistry_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
-            const auto start = deterministic_random(
-                x, y, kernel == RuleKernel::Plant ? 70U : 71U);
-            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
-                const auto [target_x, target_y] = neighbour(start + step);
-                const auto target = cursor.visible(target_x, target_y);
-                const bool eligible =
-                    kernel == RuleKernel::Plant
-                        ? (target == Material::Empty || target == Material::Water ||
-                           target == Material::Fungus)
-                        : (target == Material::Empty || is_timber(target));
-                if (!eligible) continue;
-
-                const auto child_energy = static_cast<std::uint8_t>((energy - 1U) / 2U);
-                const auto parent_energy = static_cast<std::uint8_t>(energy - 1U - child_energy);
-                bool changed = write_kernel_cell(target_x, target_y, material, child_energy, 0,
-                                          effects);
-                changed = write_kernel_cell(x, y, material, parent_energy, 0, effects) || changed;
-                return changed;
-            }
-            return false;
-        }
-
-        case RuleKernel::Mite: {
-            std::size_t nearby_mites = 0;
-            for (const auto offset : kMooreNeighbours) {
-                const auto candidate = cursor.visible(x + offset.x, y + offset.y);
-                if (candidate == Material::Mite) ++nearby_mites;
-                if (candidate == Material::Fire || candidate == Material::Lava ||
-                    candidate == Material::Water || candidate == Material::Oil) {
-                    return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
-                }
-            }
-            if (nearby_mites >= 5U) {
-                return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
-            }
-
-            if (try_move(material, x, y, x, y + 1, false, effects)) return true;
-            const auto heading = state_a(x, y) == 255U ? -1 : 1;
-            const auto target_x = x + heading;
-            const auto target = cursor.visible(target_x, y);
-            if (target == Material::Empty) {
-                move_cell(x, y, target_x, y, false, effects);
-                return true;
-            }
-            const bool edible_target = target == Material::Plant || is_timber(target) ||
-                                         target == Material::Seed ||
-                                         target == Material::Dust;
-            if (edible_target && !contact_chemistry_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
-            if (edible_target) {
-                bool changed = write_kernel_cell(target_x, y, Material::Mite, state_a(x, y),
-                                          state_b(x, y), effects);
-                changed = write_kernel_cell(x, y, Material::Empty, 0, 0, effects) || changed;
-                return changed;
-            }
-            if (cursor.visible(x, y + 1) == Material::Ice &&
-                try_move(material, x, y, target_x, y, false, effects)) {
-                return true;
-            }
-            if ((deterministic_random(x, y, 80U) & 3U) == 0U &&
-                try_move(material, x, y, target_x, y - 1, false, effects)) {
-                return true;
-            }
-            const auto reversed = state_a(x, y) == 255U ? std::uint8_t{1} : std::uint8_t{255};
-            return write_kernel_cell(x, y, Material::Mite, reversed, state_b(x, y), effects);
-        }
-
-        case RuleKernel::Rocket: {
-            auto flight = state_a(x, y);
-            auto payload = state_b(x, y);
-            if (!valid_material(payload) || payload == static_cast<std::uint8_t>(Material::Empty) ||
-                payload == static_cast<std::uint8_t>(Material::Wall) ||
-                payload == static_cast<std::uint8_t>(Material::Cloner) ||
-                payload == static_cast<std::uint8_t>(Material::Rocket)) {
-                payload = static_cast<std::uint8_t>(Material::Sand);
-            }
-
-            if (flight == 0U) {
-                if (find_neighbour([](Material candidate, auto, auto) {
-                        return is_hot(candidate);
-                    }) ||
-                    temperature(x, y) > static_cast<std::int32_t>(config_.ambient_temperature) +
-                                            400) {
-                    flight = static_cast<std::uint8_t>(
-                        deterministic_random(x, y, 90U) % kMooreNeighbours.size() + 1U);
-                    return write_kernel_cell(x, y, Material::Rocket, flight, payload, effects);
-                }
-
-                const auto start = deterministic_random(x, y, 91U);
-                for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
-                    const auto [target_x, target_y] = neighbour(start + step);
-                    const auto candidate = cursor.visible(target_x, target_y);
-                    if (candidate == Material::Empty || candidate == Material::Wall ||
-                        candidate == Material::Cloner || candidate == Material::Rocket) {
-                        continue;
-                    }
-                    payload = static_cast<std::uint8_t>(candidate);
-                    break;
-                }
-                (void)write_kernel_cell(x, y, Material::Rocket, 0, payload, effects);
-                if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-                if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-                return try_move(material, x, y, x - direction, y + 1, true, effects);
-            }
-
-            const auto offset = kMooreNeighbours[static_cast<std::size_t>(flight - 1U)];
-            const auto target_x = x + static_cast<std::int64_t>(offset.x) * 2;
-            const auto target_y = y + static_cast<std::int64_t>(offset.y) * 2;
-            const auto target = cursor.visible(target_x, target_y);
-            if (target == Material::Empty || target == Material::Fire ||
-                target == Material::Smoke) {
-                const auto payload_material = static_cast<Material>(payload);
-                const auto& payload_definition = MaterialRules::descriptor(payload_material);
-                const auto payload_state_a = payload_material == Material::Water
-                    ? config_.water_experiment_policy.maximum()
-                    : static_cast<std::uint16_t>(payload_definition.initial_state_a);
-                bool changed = write_kernel_cell(target_x, target_y, Material::Rocket, flight, payload,
-                                          effects);
-                changed = write_kernel_cell(x, y, payload_material,
-                                     payload_state_a,
-                                     payload_definition.initial_state_b, effects) ||
-                          changed;
-                return changed;
-            }
-            return write_kernel_cell(x, y, Material::Fire, 24, 0, effects);
-        }
-
-        case RuleKernel::Seed: {
-            if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
-                    return is_hot(candidate);
-                })) {
-                return write_kernel_cell(x, y, Material::Fire, 24, 0, effects);
-            }
-
-            auto stage = state_a(x, y);
-            auto germinated = state_b(x, y);
-            if (germinated == 0U) {
-                const auto support = cursor.visible(x, y + 1);
-                if (support == Material::Sand || support == Material::Plant ||
-                    support == Material::Fungus) {
-                    if (!contact_chemistry_due) {
-                        keep_cell_active(x, y, effects);
-                        return false;
-                    }
-                    return write_kernel_cell(x, y, Material::Seed, 8, 1, effects);
-                }
-                if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-                if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-                return try_move(material, x, y, x - direction, y + 1, true, effects);
-            }
-
-            if (!contact_chemistry_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
-            if (stage == 0U) return write_kernel_cell(x, y, Material::Plant, 16, 0, effects);
-            bool changed = false;
-            if ((stage & 1U) == 0U && cursor.visible(x, y - 1) == Material::Empty) {
-                changed = write_kernel_cell(x, y - 1, Material::Plant,
-                                     static_cast<std::uint8_t>(stage / 2U), 0, effects);
-            }
-            --stage;
-            changed = write_kernel_cell(x, y, Material::Seed, stage, germinated, effects) || changed;
-            return changed;
-        }
+#include "material_renaissance_exotic.inc"
+#include "world_living_kernels.inc"
+#include "material_renaissance002_artistic.inc"
+#include "material_renaissance002_living.inc"
+#include "world_megaflora.inc"
+#include "world_base_kernels.inc"
     }
     return false;
 }
@@ -4438,11 +3804,13 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
                                            std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor) noexcept {
     const bool has_pair_reactions = MaterialRules::has_pair_reactions(material);
     const bool is_ice = material == Material::Ice;
-    if (!has_pair_reactions && !is_ice) return;
+    const bool is_molten_glass = material == Material::MoltenGlass;
+    if (!has_pair_reactions && !is_ice && !is_molten_glass) return;
 
     bool pair_pending = false;
     bool melt_pending = false;
     bool freeze_pending = false;
+    bool molten_heat = false;
     for (const auto offset : kMooreNeighbours) {
         // The visible neighbour is the contact authority, including body masks.
         const auto target = cursor.visible(x + offset.x, y + offset.y);
@@ -4451,10 +3819,16 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
             pair_pending = may_pair_react(material, target) &&
                            MaterialRules::pair_reaction(material, target, 0U).has_value();
         }
+        if (is_molten_glass) {
+            // Match the existing MoltenGlass law exactly: Spark and stored
+            // temperature are not heat sources for this countdown.
+            molten_heat = molten_heat || target == Material::Fire ||
+                          target == Material::Lava || target == Material::MoltenGlass;
+        }
         if (is_ice) {
             melt_pending = melt_pending || is_hot(target);
             freeze_pending = freeze_pending || target == Material::Water;
-        } else if (pair_pending) {
+        } else if (pair_pending && !is_molten_glass) {
             break;
         }
     }
@@ -4472,7 +3846,117 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     } else if (freeze_pending) {
         schedule_next_lane(16U, 192U);
     }
+    // A cold countdown (including zero awaiting conversion), or a hot value
+    // not yet reset to 180, has a pending semantic change. Retain only its
+    // existing four-tick lane using the coalesced block deadline. Hot-180 fixed
+    // points still rest; ordinary edits/unmasking/re-entry already wake them.
+    if (is_molten_glass && (!molten_heat || state_a(x, y) != 180U)) {
+        schedule_next_lane(4U, 192U);
+    }
 }
+
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+void World::invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
+                                      std::int64_t max_x, std::int64_t max_y) noexcept {
+    if (!botanical_cache_ever_populated_) return;
+    // Expand the published mutation by the botanical read radius, including
+    // neighbouring storage chunks. No worker calls this shared invalidation.
+    if (min_x != std::numeric_limits<std::int64_t>::min()) --min_x;
+    if (min_y != std::numeric_limits<std::int64_t>::min()) --min_y;
+    if (max_x != std::numeric_limits<std::int64_t>::max()) ++max_x;
+    if (max_y != std::numeric_limits<std::int64_t>::max()) ++max_y;
+    const auto first = address(min_x, min_y), last = address(max_x, max_y);
+    for (auto cy = first.chunk.y; cy <= last.chunk.y; ++cy) {
+        for (auto cx = first.chunk.x; cx <= last.chunk.x; ++cx) {
+            auto* chunk = find_chunk({cx, cy});
+            if (chunk == nullptr || !chunk->botanical_cache_populated) continue;
+            const auto left = cx == first.chunk.x ? first.local_x : 0;
+            const auto right = cx == last.chunk.x ? last.local_x : config_.chunk_size - 1;
+            const auto top = cy == first.chunk.y ? first.local_y : 0;
+            const auto bottom = cy == last.chunk.y ? last.local_y : config_.chunk_size - 1;
+            for (auto y = top; y <= bottom; ++y) {
+                const auto begin = static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size) +
+                    static_cast<std::size_t>(left);
+                const auto count = static_cast<std::size_t>(right - left + 1);
+                chunk->botanical_noop.invalidate(begin, count);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+                botanical_cache_invalidated_slots_ += count;
+#endif
+            }
+        }
+    }
+}
+
+bool World::botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept {
+    if (effects == nullptr) return true; // Serial writes invalidate immediately.
+    if (effects->overflow || effects->activity_overflow) return false;
+    // Earlier writes in THIS job have not reached the coordinator. They must
+    // veto a hit now, not only at the later phase barrier. Bounding boxes can
+    // conservatively veto untouched cells; they cannot miss a recorded write.
+    for (std::size_t i = 0; i < effects->chunk_count; ++i) {
+        const auto& dirty = effects->chunks[i];
+        const auto dx = dirty.chunk.x - source.chunk.x;
+        const auto dy = dirty.chunk.y - source.chunk.y;
+        if (dx < -1 || dx > 1 || dy < -1 || dy > 1) continue;
+        const auto left = dx * config_.chunk_size + dirty.minimum_x;
+        const auto right = dx * config_.chunk_size + dirty.maximum_x;
+        const auto top = dy * config_.chunk_size + dirty.minimum_y;
+        const auto bottom = dy * config_.chunk_size + dirty.maximum_y;
+        if (source.local_x + 1 < left || source.local_x - 1 > right ||
+            source.local_y + 1 < top || source.local_y - 1 > bottom) continue;
+        CYBERSAND_BOTANICAL_COUNT(CertificateBoxOverlaps, 1);
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_EPOCH_VETO)
+        // A job's bounding box can span many unchanged botanical sources.
+        // Ordinary cell writes and transport stamp both changed endpoints with
+        // the current epoch. Check that existing radius-one witness only after
+        // a conservative box intersects. This does not alter visitation, rules,
+        // mutation recording or the coordinator's complete invalidation.
+        // Optional pressure/inertial sidecars can publish mutations without a
+        // cell stamp; retain the original box veto for either backend.
+        if (pressure_ == nullptr && !inertial_enabled_) {
+            CYBERSAND_BOTANICAL_COUNT(CertificateEpochScans, 1);
+            const auto* chunk = find_chunk(source.chunk);
+            if (chunk == nullptr) return false;
+            const auto width = config_.chunk_size;
+            const bool interior = source.local_x > 0 && source.local_y > 0 &&
+                source.local_x < width - 1 && source.local_y < width - 1;
+            if (interior) {
+                const auto* cell = &chunk->cells[source.index];
+                for (const auto offset : kMooreNeighbours)
+                    if ((cell + static_cast<std::ptrdiff_t>(offset.y) * width + offset.x)->
+                        epoch_value() == update_epoch_) return false;
+            } else {
+                const auto x = source.chunk.x * width + source.local_x;
+                const auto y = source.chunk.y * width + source.local_y;
+                for (const auto offset : kMooreNeighbours) {
+                    const auto target = address(x + offset.x, y + offset.y);
+                    const auto* neighbour = find_chunk(target.chunk);
+                    if (neighbour != nullptr && neighbour->cells[target.index].epoch_value() ==
+                        update_epoch_) return false;
+                }
+            }
+            CYBERSAND_BOTANICAL_COUNT(CertificateEpochReleases, 1);
+            return true;
+        }
+#endif
+        return false;
+    }
+    return true;
+}
+
+bool World::botanical_cacheable(const KernelReadCursor& cursor, Material material) const noexcept {
+    // Aquatic displacement also depends on prepared destination/temperature
+    // storage. Leave that family on the literal kernel in this first experiment.
+    if (megaflora::is_aquatic(material) || material == Material::MarshReed ||
+        MaterialRules::has_pair_reactions(material)) return false;
+    for (const auto offset : kMooreNeighbours) {
+        const auto neighbour = cursor.visible(cursor.source_x + offset.x, cursor.source_y + offset.y);
+        if (is_hot(neighbour) || neighbour == Material::Acid || neighbour == Material::ToxicSludge)
+            return false; // Hot/chemical no-ops retain a future temporal opportunity.
+    }
+    return true;
+}
+#endif
 
 bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     const auto source_address = address(x, y);
@@ -4487,9 +3971,69 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     // the bounded body/cell overlap path. It must not execute a cellular kernel
     // using the body occupancy proxy as source or contact authority.
     if (transient_obstacle_at(x, y) != 0U) return false;
-    const auto& definition = MaterialRules::descriptor(material);
+    const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
-    const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    const bool botanical = kernel == RuleKernel::Megaflora;
+    const bool cache_resident = botanical && !source_chunk->botanical_noop.empty();
+    if (cache_resident && source_chunk->botanical_noop.contains(source_address.index) &&
+        botanical_cache_clean(source_address, effects)) {
+#if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
+        BotanicalEvaluation observed;
+        if (update_rule_kernel(kernel, material, x, y, effects, cursor, &observed) ||
+            observed.write_attempted || !botanical_cacheable(cursor, material)) std::terminate();
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+        if (effects != nullptr) ++effects->botanical_cache_hits;
+        else ++botanical_serial_cache_hits_;
+#endif
+        return false;
+    }
+    if (cache_resident) source_chunk->botanical_noop.reset(source_address.index);
+    BotanicalEvaluation observed;
+#endif
+    const bool changed =
+#if !defined(CYBERSAND_DISABLE_ORDINARY_DISPATCH)
+        kernel <= RuleKernel::Foam ?
+            update_base_rule_kernel(kernel, material, x, y, effects, cursor) :
+#endif
+        update_rule_kernel(kernel, material, x, y, effects, cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        , botanical ? &observed : nullptr
+#endif
+        );
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // The kernel has already classified every radius-one contact. Its result
+    // remains fresh only when no botanical write was even attempted. Temporal
+    // and aquatic exclusions retain the original literal eligibility rule.
+    const bool cacheable = botanical && !changed && !observed.write_attempted &&
+        observed.temporal_safe && !megaflora::is_aquatic(material) &&
+        material != Material::MarshReed && !MaterialRules::has_pair_reactions(material);
+#if defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE)
+    if (botanical && !changed && !observed.write_attempted &&
+        cacheable != botanical_cacheable(cursor, material)) std::terminate();
+#endif
+    if (cacheable && !source_chunk->botanical_noop.allocation_refused()) {
+        if (cache_resident) source_chunk->botanical_noop.set(source_address.index);
+        if (effects != nullptr) {
+            effects->botanical_cache_created = true;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+            if (cache_resident) ++effects->botanical_cache_certifications;
+#endif
+        } else {
+            if (cache_resident) {
+                botanical_cache_ever_populated_ = true;
+                source_chunk->botanical_cache_populated = true;
+            } else {
+                source_chunk->botanical_cache_requested = true;
+                botanical_serial_cache_requested_ = true;
+            }
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+            if (cache_resident) ++botanical_serial_cache_certifications_;
+#endif
+        }
+    }
+#endif
     // Source writes/motion already keep their block active. A neighbour-only
     // success can leave this source unchanged, so the kernel result alone is
     // insufficient to decide whether its next opportunity survives sleep.
@@ -4500,9 +4044,20 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 }
 
 void World::begin_tick(TickStats& stats) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    botanical_serial_cache_hits_ = botanical_serial_cache_certifications_ = 0;
+    botanical_cache_invalidated_slots_ = 0;
+#endif
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativePhaseTimer begin_timer(stats.native_work.begin_ns);
+#endif
     ++tick_index_;
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
-    if (update_epoch_ == 0) {
+    const bool epoch_wrapped = update_epoch_ == 0;
+    if (epoch_wrapped) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer epoch_timer(stats.native_work.epoch_clear_ns);
+#endif
         const auto in_directory = [this](ChunkCoord coord) noexcept {
             // Convert before subtracting: legal sparse coordinates can be
             // farther apart than the signed range. Match find_chunk membership.
@@ -4529,13 +4084,15 @@ void World::begin_tick(TickStats& stats) {
                 const auto& c = *static_cast<EpochContext*>(raw);
                 const auto first = c.size * task / c.tasks, last = c.size * (task + 1U) / c.tasks;
                 for (auto i = first; i < last; ++i)
-                    if (c.directory[i] != nullptr)
-                        for (auto& cell : c.directory[i]->cells) cell.set_epoch(0);
+                    if (auto* chunk = c.directory[i]; chunk != nullptr &&
+                        (chunk->epochs_may_be_nonzero || chunk->changed_this_tick))
+                        for (auto& cell : chunk->cells) cell.set_epoch(0);
             };
             parallel_->pool->dispatch(context.tasks, &context, clear_slice);
             for (auto& [coord, chunk] : chunks_) {
                 if (in_directory(coord)) continue;
-                for (auto& cell : chunk->cells) cell.set_epoch(0);
+                if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick)
+                    for (auto& cell : chunk->cells) cell.set_epoch(0);
             }
 #if defined(CYBERSAND_EPOCH_CLEAR_VERIFY)
             std::size_t in_window = 0, listed = 0;
@@ -4552,8 +4109,26 @@ void World::begin_tick(TickStats& stats) {
         } else {
             for (auto& [coord, chunk] : chunks_) {
                 (void)coord;
-                for (auto& cell : chunk->cells) cell.set_epoch(0);
+                if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick)
+                    for (auto& cell : chunk->cells) cell.set_epoch(0);
             }
+        }
+        for (auto& [coord, chunk] : chunks_) {
+            (void)coord;
+            if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick) {
+                chunk->epochs_may_be_nonzero = false;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                ++stats.native_work.epoch_clear_chunks;
+                stats.native_work.epoch_clear_cells += chunk->cells.size();
+#endif
+            }
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            else ++stats.native_work.epoch_skip_chunks;
+#endif
+#if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
+            for (const auto& cell : chunk->cells)
+                if (cell.epoch_value() != 0U) std::terminate();
+#endif
         }
         update_epoch_ = 1;
     }
@@ -4563,6 +4138,20 @@ void World::begin_tick(TickStats& stats) {
     active_chunk_scratch_.clear();
     const auto previous_core_region = applied_core_region_;
     const bool coverage_transition = selected_core_region_ != previous_core_region;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    if (coverage_transition) {
+        botanical_cache_ever_populated_ = false;
+        for (auto& [coord, chunk] : chunks_) {
+            (void)coord;
+            if (!chunk->botanical_cache_populated) continue;
+            chunk->botanical_noop.invalidate_all();
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+            botanical_cache_invalidated_slots_ += chunk->cells.size();
+#endif
+            chunk->botanical_cache_populated = false;
+        }
+    }
+#endif
     const bool transition =
         config_.backend == SimulationBackend::PhasedInPlace && coverage_transition;
     // Requested and applied inclusion are independently generation-witnessed.
@@ -4576,14 +4165,24 @@ void World::begin_tick(TickStats& stats) {
         if (outcome == soliding::DiscoveryOutcome::Accepted)
             reconcile_discovery_inclusion();
     }
-    // Region changes visit every block; otherwise sleeping chunks need no
-    // metadata work until their conservative earliest deadline is due.
-    // Coalesced/equivalent windows do not repeatedly wake blocks.
+    // Preserve ordered resident traversal and deadline skipping. Harvest the
+    // previous epoch-write witness before any resting-chunk fast path.
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    stats.native_work.metadata_chunks += chunks_.size();
+#endif
     refresh_resident_order();
     for (auto& [coord, chunk] : resident_order_) {
+        if (!epoch_wrapped && chunk->changed_this_tick)
+            chunk->epochs_may_be_nonzero = true;
         if (!transition && !chunk->active && !chunk->changed_this_tick &&
             (chunk->earliest_interaction_tick == 0 ||
              chunk->earliest_interaction_tick > tick_index_)) {
+#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+            if (chunk->resting_metadata_certified)
+                for (const auto& block : chunk->activity_blocks)
+                    if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                        std::terminate();
+#endif
 #if defined(CYBERSAND_VERIFY_ACTIVITY_SUMMARIES)
             for (const auto& block : chunk->activity_blocks) {
                 if (block.changed_this_tick || block.active ||
@@ -4646,16 +4245,34 @@ void World::begin_tick(TickStats& stats) {
     // dirty-region, and sleep accounting for this tick. Event-written cells
     // carry the current epoch and therefore begin material simulation on the
     // following tick instead of receiving an accidental double update.
-    apply_pending_explosions(stats);
-    // BW-001 parcels advance serially at the same boundary: deposits are
-    // visible to pressure preparation and simulate from the next tick.
-    advance_ballistic_water();
+    {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer event_timer(stats.native_work.events_ns);
+#endif
+        apply_pending_explosions(stats);
+        // BW-001 parcels advance serially at the same boundary: deposits are
+        // visible to pressure preparation and simulate from the next tick.
+        advance_ballistic_water();
+    }
     // Serial, deterministic gas topology and head preparation. It may wake
     // sleeping blocks, so it precedes the active-chunk list for this tick.
-    if (pressure_ != nullptr) prepare_pressure_tick();
+    if (pressure_ != nullptr) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer pressure_timer(stats.native_work.pressure_ns);
+#endif
+        prepare_pressure_tick();
+    }
     // Bulk strip-parallel Water rounds; they may wake blocks for other materials.
-    if (wave_ != nullptr) advance_wave_flow(stats);
+    if (wave_ != nullptr) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer wave_timer(stats.native_work.wave_ns);
+#endif
+        advance_wave_flow(stats);
+    }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    stats.native_work.metadata_chunks += chunks_.size();
+#endif
     // Events and Wave growth above may have admitted chunks since the metadata
     // pass. Rebuild the same-order view before collecting active residents.
     refresh_resident_order();
@@ -4721,16 +4338,57 @@ void World::refresh_resident_order() {
 }
 
 void World::finish_tick(TickStats& stats) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Serial requests alone need this cold-header walk. In particular, ordinary
+    // and phased dormant Worlds do not read every chunk's optional cache tail.
+    if (botanical_serial_cache_requested_) {
+        const bool packed = detail::BotanicalNoopCache::packed_geometry(
+            config_.chunk_size, config_.scheduling_core_size, config_.worker_threads);
+        for (auto& [coord, chunk] : chunks_) {
+            (void)coord;
+            if (chunk->botanical_cache_requested) (void)chunk->prepare_botanical_cache(packed);
+        }
+        botanical_serial_cache_requested_ = false;
+    }
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    stats.botanical_cache_hits += botanical_serial_cache_hits_;
+    stats.botanical_cache_certifications += botanical_serial_cache_certifications_;
+    stats.botanical_cache_invalidated_slots = botanical_cache_invalidated_slots_;
+#endif
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativePhaseTimer finish_timer(stats.native_work.finish_ns);
+    stats.native_work.metadata_chunks += chunks_.size();
+#endif
     refresh_resident_order();
     for (auto& [coord, chunk] : resident_order_) {
-        if (!chunk->active) {
-            // Every block activation also marks its owning chunk, including
-            // pressure row wakes at the owner barrier. Only the epilogue remains.
 #if defined(CYBERSAND_VERIFY_ACTIVITY_SUMMARIES)
+        if (!chunk->active)
             for (const auto& block : chunk->activity_blocks)
                 if (block.active) std::terminate();
 #endif
+        if (!chunk->active) {
+            // Native's inactive fast path is valid even with a future deadline.
+            // That lower-bound summary is not the stronger material certificate.
+            // Only establish the latter after a complete inactive metadata check.
+            if (chunk->changed_this_tick || chunk->earliest_interaction_tick != 0) {
+                chunk->resting_metadata_certified = false;
+            } else if (!chunk->resting_metadata_certified) {
+                chunk->resting_metadata_certified =
+                    std::all_of(chunk->activity_blocks.begin(), chunk->activity_blocks.end(),
+                        [](const Chunk::ActivityBlock& block) {
+                            return !block.active && !block.changed_this_tick && block.next_interaction_tick == 0;
+                        });
+            }
             chunk->quiet_ticks = config_.sleep_after_quiet_ticks;
+#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+            if (chunk->resting_metadata_certified) {
+                for (const auto& block : chunk->activity_blocks)
+                    if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                        std::terminate();
+                if (chunk->quiet_ticks != config_.sleep_after_quiet_ticks) std::terminate();
+            }
+#endif
             if (chunk->dirty) ++stats.dirty_chunks;
             continue;
         }
@@ -4759,6 +4417,12 @@ void World::finish_tick(TickStats& stats) {
         }
         chunk->active = any_active_block;
         chunk->quiet_ticks = any_active_block ? 0 : config_.sleep_after_quiet_ticks;
+        chunk->resting_metadata_certified = !any_active_block &&
+            chunk->earliest_interaction_tick == 0 &&
+            std::all_of(chunk->activity_blocks.begin(), chunk->activity_blocks.end(),
+                [](const Chunk::ActivityBlock& block) {
+                    return !block.active && !block.changed_this_tick && block.next_interaction_tick == 0;
+                });
         if (chunk->active) ++stats.active_chunks_after;
         if (chunk->dirty) ++stats.dirty_chunks;
     }
@@ -4767,6 +4431,9 @@ void World::finish_tick(TickStats& stats) {
 TickStats World::tick_serial() {
     TickStats stats{};
     begin_tick(stats);
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    const auto execute_started = NativeProfileClock::now();
+#endif
     std::sort(active_chunk_scratch_.begin(), active_chunk_scratch_.end(),
               [this](const ChunkCoord& left, const ChunkCoord& right) {
         if (left.y != right.y) return left.y > right.y;
@@ -4784,11 +4451,17 @@ TickStats World::tick_serial() {
                 const auto index = static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size) +
                                    static_cast<std::size_t>(local_x);
                 const auto& cell = chunk->cells[index];
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                ++stats.native_work.scanned_cells;
+#endif
                 if (cell.epoch_value() == update_epoch_ ||
                     !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }
                 ++stats.visited_cells;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+#endif
                 const auto world_x = coord.x * config_.chunk_size + local_x;
                 const auto world_y = coord.y * config_.chunk_size + local_y;
                 if (update_cell(world_x, world_y)) {
@@ -4798,6 +4471,11 @@ TickStats World::tick_serial() {
         }
     }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    stats.native_work.execute_ns = native_profile_elapsed(execute_started);
+    stats.native_work.job_sum_ns = stats.native_work.execute_ns;
+    stats.native_work.job_max_ns = stats.native_work.execute_ns;
+#endif
     finish_tick(stats);
     return stats;
 }
@@ -4859,6 +4537,9 @@ void World::gather_active_cores() {
 }
 
 void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativePhaseTimer job_timer(stats.native_work.job_sum_ns);
+#endif
     const auto end_x = rect.x + rect.width;
     const auto end_y = rect.y + rect.height;
     const auto first_address = address(rect.x, rect.y);
@@ -4877,11 +4558,17 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
                     static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size) +
                     static_cast<std::size_t>(local_x);
                 const auto& cell = chunk->cells[index];
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                ++stats.native_work.scanned_cells;
+#endif
                 if (cell.epoch_value() == update_epoch_ ||
                     !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }
                 ++stats.visited_cells;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+#endif
                 const auto world_x = first_address.chunk.x * config_.chunk_size + local_x;
                 if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
             }
@@ -4898,11 +4585,17 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
             auto* chunk = find_chunk(source.chunk);
             if (chunk == nullptr || !chunk->active) continue;
             const auto& cell = chunk->cells[source.index];
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            ++stats.native_work.scanned_cells;
+#endif
             if (cell.epoch_value() == update_epoch_ ||
                 !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                 continue;
             }
             ++stats.visited_cells;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+#endif
             if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
         }
     }
@@ -5035,6 +4728,12 @@ void World::merge_job_effects(const JobEffects& effects) {
     // so an activity wake cannot create a second revision for the same mutation.
     for (std::size_t effect_index = 0; effect_index < effects.chunk_count; ++effect_index) {
         const auto& effect = effects.chunks[effect_index];
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        const auto botanical_x = effect.chunk.x * config_.chunk_size;
+        const auto botanical_y = effect.chunk.y * config_.chunk_size;
+        invalidate_botanical_noops(botanical_x + effect.minimum_x, botanical_y + effect.minimum_y,
+            botanical_x + effect.maximum_x, botanical_y + effect.maximum_y);
+#endif
         invalidate_pressure_input(effect.chunk, effect.minimum_x, effect.minimum_y,
                                   effect.maximum_x, effect.maximum_y, effects.pressure_gas_changed);
         auto* chunk = find_chunk(effect.chunk);
@@ -5145,8 +4844,10 @@ void World::merge_job_effects(const JobEffects& effects) {
         }
         const auto due = effects.activity_deadlines[index];
         if (due != 0 &&
-            (block.next_interaction_tick == 0 || due < block.next_interaction_tick))
+            (block.next_interaction_tick == 0 || due < block.next_interaction_tick)) {
             block.next_interaction_tick = due;
+            chunk->resting_metadata_certified = false;
+        }
         if (due != 0 && (chunk->earliest_interaction_tick == 0 ||
                          due < chunk->earliest_interaction_tick))
             chunk->earliest_interaction_tick = due;
@@ -5260,7 +4961,12 @@ void World::merge_job_effects(const JobEffects& effects) {
 TickStats World::tick_phased() {
     TickStats stats{};
     begin_tick(stats);
-    gather_active_cores();
+    {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer gather_timer(stats.native_work.gather_ns);
+#endif
+        gather_active_cores();
+    }
     stats.scheduled_cores = active_core_scratch_.size();
     if (parallel_ == nullptr || parallel_->results.size() < active_core_scratch_.size()) {
         throw std::logic_error("phased scheduler scratch capacity is unavailable");
@@ -5270,6 +4976,9 @@ TickStats World::tick_phased() {
     for (std::uint8_t pass = 0; pass < SchedulerGeometry::kPhaseCount; ++pass) {
         const auto phase = static_cast<std::uint8_t>(
             (first_phase + pass) % SchedulerGeometry::kPhaseCount);
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        const auto prepare_started = NativeProfileClock::now();
+#endif
         parallel_->phase_job_indices.clear();
         for (std::size_t core_index = 0; core_index < active_core_scratch_.size(); ++core_index) {
             const auto core = active_core_scratch_[core_index];
@@ -5283,6 +4992,10 @@ TickStats World::tick_phased() {
             ++stats.phase_jobs[phase];
         }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        stats.native_work.prepare_ns += native_profile_elapsed(prepare_started);
+        const auto execute_started = NativeProfileClock::now();
+#endif
         struct DispatchContext {
             World* world;
             ParallelState* parallel;
@@ -5309,12 +5022,53 @@ TickStats World::tick_phased() {
             }
         }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        const auto phase_elapsed = native_profile_elapsed(execute_started);
+        stats.native_work.execute_ns += phase_elapsed;
+        stats.native_work.phase_execute_ns[phase] += phase_elapsed;
+        const auto merge_started = NativeProfileClock::now();
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        const bool packed = detail::BotanicalNoopCache::packed_geometry(
+            config_.chunk_size, config_.scheduling_core_size, config_.worker_threads);
+        // Prepare and publish EVERY source chunk with new flags or storage
+        // requests before any job's invalidation. Workers own existing source
+        // bytes, never vector allocation or these shared summaries. A missing
+        // cache remains a literal evaluation until this owner barrier.
+        for (const auto core_index : parallel_->phase_job_indices) {
+            if (!parallel_->results[core_index].effects.botanical_cache_created) continue;
+            const auto core_rect = scheduler_geometry_.core_rect(active_core_scratch_[core_index]);
+            const auto first = address(core_rect.x, core_rect.y);
+            const auto last = address(core_rect.x + core_rect.width - 1, core_rect.y + core_rect.height - 1);
+            for (auto cy = first.chunk.y; cy <= last.chunk.y; ++cy)
+                for (auto cx = first.chunk.x; cx <= last.chunk.x; ++cx)
+                    if (auto* chunk = find_chunk({cx, cy});
+                        chunk != nullptr && chunk->prepare_botanical_cache(packed)) {
+                        botanical_cache_ever_populated_ = true;
+                        chunk->botanical_cache_populated = true;
+                    }
+        }
+#endif
         for (const auto core_index : parallel_->phase_job_indices) {
             const auto& result = parallel_->results[core_index];
             stats.visited_cells += result.stats.visited_cells;
             stats.moved_cells += result.stats.moved_cells;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+            stats.botanical_cache_hits += result.effects.botanical_cache_hits;
+            stats.botanical_cache_certifications += result.effects.botanical_cache_certifications;
+#endif
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            stats.native_work.scanned_cells += result.stats.native_work.scanned_cells;
+            stats.native_work.botanical_visits += result.stats.native_work.botanical_visits;
+            stats.native_work.job_sum_ns += result.stats.native_work.job_sum_ns;
+            stats.native_work.job_max_ns = std::max(stats.native_work.job_max_ns,
+                result.stats.native_work.job_sum_ns);
+#endif
             merge_job_effects(result.effects);
         }
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        stats.native_work.merge_ns += native_profile_elapsed(merge_started);
+#endif
     }
 
     finish_tick(stats);
@@ -5408,6 +5162,9 @@ std::size_t World::current_resident_storage_bytes() const noexcept {
     for (const auto& [coord, chunk] : chunks_) {
         (void)coord;
         result += sizeof(Chunk) + chunk->cells.capacity() * sizeof(Chunk::Cell);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        result += chunk->botanical_noop.capacity();
+#endif
         result += chunk->activity_blocks.capacity() * sizeof(Chunk::ActivityBlock);
         if (chunk->temperatures)
             result += sizeof(*chunk->temperatures) + chunk->temperatures->capacity() * sizeof(std::int16_t);
@@ -5439,12 +5196,22 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
     const auto cells=static_cast<std::size_t>(config_.chunk_size)*static_cast<std::size_t>(config_.chunk_size);
     const auto activity_axis=(config_.chunk_size+config_.activity_block_size-1)/config_.activity_block_size;
     const auto activity=static_cast<std::size_t>(activity_axis)*static_cast<std::size_t>(activity_axis);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    const auto botanical_bytes = detail::BotanicalNoopCache::reservation_bytes(cells,
+        detail::BotanicalNoopCache::packed_geometry(
+            config_.chunk_size, config_.scheduling_core_size, config_.worker_threads));
+#endif
     // Reserve all optional admitted cell arrays even when a particular area's
     // initial temperature field or granular witness has not allocated them.
     for (const auto& [coord,chunk]:chunks_) {
         (void)coord;
         if (!chunk->temperatures) result+=sizeof(std::vector<std::int16_t>)+cells*sizeof(std::int16_t);
         if (!chunk->granular_arrivals) result+=sizeof(std::vector<std::uint64_t>)+cells*sizeof(std::uint64_t);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        // Lazy residency changes actual owned bytes, not worst-case admission.
+        // Account for a future botanical cache in every currently empty slot.
+        if (chunk->botanical_noop.empty()) result += botanical_bytes;
+#endif
     }
     const auto missing=config_.maximum_chunk_count>chunks_.size()?config_.maximum_chunk_count-chunks_.size():0;
     const auto order_missing = config_.maximum_chunk_count > resident_order_.capacity()
@@ -5453,6 +5220,10 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
     result+=missing*(sizeof(Chunk)+cells*(sizeof(Chunk::Cell)+sizeof(std::int16_t)+sizeof(std::uint64_t))+
         activity*sizeof(Chunk::ActivityBlock)+2*sizeof(std::vector<std::uint8_t>)+
         sizeof(decltype(chunks_)::value_type)+6*sizeof(void*));
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Include the same bounded representation for every missing chunk.
+    result += missing * botanical_bytes;
+#endif
     // Growth headroom for finite-area coordinate/hash indexing and allocator
     // size rounding is explicit. Thread stacks and host values remain separate.
     result+=1024U*1024U;
@@ -5886,7 +5657,14 @@ void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::
                     0xffU);
                 if (threshold >= mass) material = Material::Empty;
             }
-            const auto colour = MaterialRules::descriptor(material).rgba;
+            auto colour = MaterialRules::descriptor(material).rgba;
+            if (megaflora::is_flora(material)) {
+                const auto a=static_cast<std::uint8_t>(stored_state_a(world_x,world_y));
+                const auto b=stored_state_b(world_x,world_y);
+                if(megaflora::is_woody(material)) colour=megaflora::woody_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+                else if(megaflora::is_colony(material)) colour=megaflora::colony_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+                else colour=megaflora::fungal_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+            }
             const auto offset = static_cast<std::size_t>(column) * 4U;
             std::copy(colour.begin(), colour.end(), output + offset);
         }

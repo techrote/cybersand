@@ -1,0 +1,8 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+FUNGAL_START_ROUTE {"brush":2,"descriptor_brush":0,"descriptor_material":180,"error":"","extent":[2048,1024],"id":"megaflora002-fungal-undercity","material":2}
+FUNGAL_START_ROUTE {"brush":2,"descriptor_brush":0,"descriptor_material":197,"error":"","extent":[2048,1024],"id":"megaflora002-alien-biosphere","material":2}
+FUNGAL_START_ROUTE {"brush":2,"descriptor_brush":0,"descriptor_material":185,"error":"","extent":[1024,1024],"id":"megaflora002-lantern-grotto","material":2}
+FUNGAL_PROVIDER_SHA256 edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3

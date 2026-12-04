@@ -1,0 +1,3 @@
+
+*.part-* -text -diff
+*.parts.json -text

@@ -40,9 +40,9 @@ BUILD_TIMEOUT = 180
 EXECUTE_TIMEOUT = 60
 
 _MATERIAL_ADAPTER = """// EXTERNAL MATERIALS LAB TEST ONLY: generated definitions own this fixture.
-inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions = [] {
-    static_assert(material_catalogue_shadow::kMaterialDefinitions.size() == 132);
-    std::array<MaterialDefinition, 132> out{};
+inline constexpr std::array<MaterialDefinition, 198> kMaterialDefinitions = [] {
+    static_assert(material_catalogue_shadow::kMaterialDefinitions.size() == 198);
+    std::array<MaterialDefinition, 198> out{};
     for (std::size_t index = 0; index < out.size(); ++index) {
         const auto& row = material_catalogue_shadow::kMaterialDefinitions[index];
         out[index] = {row.name, static_cast<MaterialState>(row.state), row.density,
@@ -86,8 +86,8 @@ def _source_changes(before: dict, after: dict) -> str:
 def admit(candidate: Any, scenario: Any = None) -> tuple[dict, dict, dict]:
     """Reject unsupported consumers before invoking a compiler."""
     normalized, catalogue, _changes = lab.expand_candidate(candidate)
-    if normalized["target_id"] == 132:
-        lab.fail("/target_id", "World tests retain the 132 allocated native slots. Synthetic 132 is supported by Compile descriptor test only; it is not admitted to a World.")
+    if normalized["target_id"] == 198:
+        lab.fail("/target_id", "World tests retain the 198 allocated native slots. Synthetic 198 is supported by Compile descriptor test only; it is not admitted to a World.")
     native = lab.baseline()["native"]
     material_id = normalized["target_id"]
     for key in ("hard_surface", "granular_support"):
@@ -99,7 +99,7 @@ def admit(candidate: Any, scenario: Any = None) -> tuple[dict, dict, dict]:
         scenario = {"first": material_id, "second": 3, "seed": 2, "ticks": 120, "workers": 1}
     lab.fields(scenario, SCENARIO_FIELDS, "/scenario")
     for key in ("first", "second"):
-        selected = lab.integer(scenario[key], 0, 131, "/scenario/" + key)
+        selected = lab.integer(scenario[key], 0, 197, "/scenario/" + key)
         if selected == 10:
             lab.fail("/scenario/" + key, "reserved invalid ID 10 cannot be placed")
     if material_id not in (scenario["first"], scenario["second"]):
@@ -151,7 +151,7 @@ def _stage(directory: Path, source: dict[str, bytes], catalogue: dict, *, candid
     if candidate:
         for name, declaration, replacement in (
             ("native/include/cybersand/material.hpp",
-             "inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{", _MATERIAL_ADAPTER),
+             "inline constexpr std::array<MaterialDefinition, 198> kMaterialDefinitions{{", _MATERIAL_ADAPTER),
             ("native/include/cybersand/interaction_rules.hpp",
              "inline constexpr std::array<PairInteractionRule, 56> kPairInteractionRules{{", _PAIR_ADAPTER),
         ):
@@ -171,13 +171,14 @@ def _stage(directory: Path, source: dict[str, bytes], catalogue: dict, *, candid
             # Legacy candidates retain the original World source byte-for-byte.
             header = directory / "generated/lab-reaction-effects.hpp"
             header.write_bytes(reaction_effects.header(definition, catalogue["native"]))
-            path = directory / "native/src/world.cpp"
-            before = path.read_bytes()
-            after = reaction_effects.stage_world(before.decode("utf-8")).encode("utf-8")
-            path.write_bytes(after)
-            transformations.append({"path": "native/src/world.cpp",
-                "before_sha256": _sha256(before), "after_sha256": _sha256(after),
-                "kind": "external-endpoint-effects-v2"})
+            names = (reaction_effects.WORLD_SOURCE, reaction_effects.SHARED_PRELUDE,
+                     reaction_effects.SHARED_PAIR)
+            originals = {name: (directory / name).read_bytes() for name in names if name in source}
+            for name, after in reaction_effects.stage_world_sources(originals).items():
+                (directory / name).write_bytes(after)
+                transformations.append({"path": name,
+                    "before_sha256": _sha256(originals[name]), "after_sha256": _sha256(after),
+                    "kind": "external-endpoint-effects-v2"})
     files = {path.relative_to(directory).as_posix(): _sha256(path.read_bytes())
              for path in sorted(directory.rglob("*")) if path.is_file()}
     return {"files_sha256": files, "digest": lab.digest(files), "transformations": transformations,

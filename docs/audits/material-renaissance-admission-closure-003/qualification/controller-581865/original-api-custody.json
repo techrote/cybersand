@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand.material-closure.controller-custody.v1",
+  "observed_at": "2026-12-03T12:22:24Z",
+  "artifact": {
+    "id": 15717910015,
+    "node_id": "MDg6QXJ0aWZhY3QxNTcxNzkxMDAxNQ==",
+    "name": "material-convergence-002-admission-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "size_in_bytes": 15246,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15717910015",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15717910015/zip",
+    "expired": false,
+    "digest": "sha256:3dc13ba2a44199b9553c7f13e606682b5b04cec39d350a4f1ce5399b271259c3",
+    "created_at": "2026-12-03T12:15:32Z",
+    "updated_at": "2026-12-03T12:15:32Z",
+    "expires_at": "2027-03-03T08:25:30Z",
+    "workflow_run": {
+      "id": 47066389080,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5"
+    }
+  },
+  "job": {
+    "id": 144243703338,
+    "run_id": 47066389080,
+    "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+    "head_branch": "integration/material-renaissance-convergence-002",
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47066389080",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUHiL-88AAAAhlZg-Kg",
+    "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/144243703338",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144243703338",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-03T12:14:32Z",
+    "started_at": "2026-12-03T12:14:35Z",
+    "completed_at": "2026-12-03T12:15:35Z",
+    "name": "Cumulative source-bound material admission register",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-03T12:14:36Z",
+        "completed_at": "2026-12-03T12:14:38Z"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-03T12:14:38Z",
+        "completed_at": "2026-12-03T12:15:28Z"
+      },
+      {
+        "name": "Collect every original execution and enforce current-source gates",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 3,
+        "started_at": "2026-12-03T12:15:28Z",
+        "completed_at": "2026-12-03T12:15:31Z"
+      },
+      {
+        "name": "Retain the admission register including failures and skipped requirements",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-03T12:15:31Z",
+        "completed_at": "2026-12-03T12:15:32Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-03T12:15:32Z",
+        "completed_at": "2026-12-03T12:15:32Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-03T12:15:32Z",
+        "completed_at": "2026-12-03T12:15:33Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/144243703338",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000184212,
+    "runner_name": "GitHub Actions 1000184212",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "publisher_job": {
+    "id": 144244313382,
+    "run_id": 47066389080,
+    "workflow_name": "MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation",
+    "head_branch": "integration/material-renaissance-convergence-002",
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47066389080",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUHiL-88AAAAhlaGNJg",
+    "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/144244313382",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144244313382",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-03T12:15:36Z",
+    "started_at": "2026-12-03T12:15:36Z",
+    "completed_at": "2026-12-03T12:15:35Z",
+    "name": "Publish qualified cumulative development runtimes under source lease",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/144244313382",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": null,
+    "runner_name": null,
+    "runner_group_id": null,
+    "runner_group_name": null
+  },
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "run_id": 47066389080,
+  "run_attempt": 1,
+  "decoded_log_scope": "GitHub job-log tool UTF-8 text response; original admission artifact bytes are retained separately.",
+  "snapshot": "../principal-snapshot-1222.json"
+}
+

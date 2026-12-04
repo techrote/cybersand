@@ -263,7 +263,7 @@ func author() -> void:
 	bench._set_view(Vector2.ZERO,Vector2i(480,270))
 	await process_frame
 	check(editor.get_parent()==bench and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
-	check(bench._material.item_count==131,"complete native palette without reserved10")
+	check(bench._material.item_count==164,"complete native palette without reserved10")
 	bench._brush.value=0
 	await gesture("Rectangle",Vector2i(40,40),Vector2i(47,47),58)
 	check(editor.last_receipt.get("status")=="completed","native completion")

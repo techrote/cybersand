@@ -1,0 +1,2 @@
+# Preserve original hosted artifact bytes, including any CRLF logs.
+** -text whitespace=cr-at-eol

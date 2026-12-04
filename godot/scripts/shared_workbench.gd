@@ -4,6 +4,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const WaterComparisonScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
+const MaterialHelp = preload("res://scripts/material_renaissance_help.gd")
 const PaintEditor = preload("res://scripts/workbench_paint_editor_controller.gd")
 const ArtBatchPanel = preload("res://scripts/art_batch_panel.gd")
 const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
@@ -372,7 +373,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,2048,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),512,Setup.MAX_CANVAS_SIDE,64,2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
@@ -405,7 +406,14 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	add_child(_flatten_confirmation)
 	_material.clear()
 	for material_id: int in host.simulation_worker.paint_materials():
+		if material_id == 132: _material.add_separator("Industrial & energetic")
+		if material_id == 139: _material.add_separator("Programmable matter")
+		if material_id == 150: _material.add_separator("Living flora")
+		if material_id == 157: _material.add_separator("Living critters")
+		if material_id == 161: _material.add_separator("Experimental laboratory")
 		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
+		var play_help: String = MaterialHelp.for_material(material_id)
+		if not play_help.is_empty(): _material.set_item_tooltip(_material.item_count-1,play_help)
 	_brush.min_value = 0
 	_brush.tooltip_text = "Radius in cells. Zero paints one cell; [ and ] adjust width."
 	_liquids = host.playable_session_panel.policy_editor
@@ -1378,6 +1386,9 @@ func installed(candidate: Dictionary) -> void:
 		_name.text = "materials-" + _pending_material_demo
 		_select_camera_mode(2)
 		set_camera(2)
+		if scene.has("selected_material") and paint_editor != null:
+			_brush.value = int(scene.get("brush",2))
+			paint_editor.select_material(int(scene.selected_material))
 		message = "%s · %s" % [str(scene.get("label","Material audition")),str(scene.get("help",""))]
 		_pending_material_demo = ""
 	if not _pending_ambient_example.is_empty():

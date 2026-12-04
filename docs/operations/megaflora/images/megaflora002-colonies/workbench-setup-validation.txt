@@ -1,0 +1,9 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+MEGAFLORA_START megaflora002-prehistoric-understory extent=[2048, 1024] rectangles=130 seeds=61
+MEGAFLORA_START megaflora002-overgrown-cloister extent=[2048, 1024] rectangles=209 seeds=60
+MEGAFLORA_START megaflora002-wetland-mosaic extent=[2048, 1024] rectangles=246 seeds=108
+MEGAFLORA_START megaflora002-shoreline-kelp extent=[2048, 1024] rectangles=75 seeds=28
+MEGAFLORA_STARTS_RESULT {"checks":2292,"failures":[],"ok":true}

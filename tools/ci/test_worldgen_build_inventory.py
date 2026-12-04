@@ -31,6 +31,14 @@ class MakeCleanTests(unittest.TestCase):
         products = {name for name, recipe in re.findall(
             r"^\$\(BUILD_DIR\)/([^/\s:%]+):[^\n]*\n((?:\t[^\n]*\n)+)",
             makefile, re.MULTILINE) if " -o $@" in recipe}
+        # The Renaissance suites use pattern rules, which the direct-target
+        # inventory above deliberately excludes. Seed every explicit suite
+        # product independently of the clean recipe or its variable expansion.
+        self.assertIn("$(BUILD_DIR)/test_material_renaissance_%:", makefile)
+        self.assertIn("$(BUILD_DIR)/test_material_renaissance_%_sanitized:", makefile)
+        products.update(f"test_material_renaissance_{suite}{suffix}"
+                        for suite in ("quality", "exotic", "living", "persistence")
+                        for suffix in ("", "_sanitized"))
         self.assertTrue({"tests", "test_wave_flow", "test_workbench_authoring_patch",
                          "test_generation_planes", "test_megatruss_station"} <= products)
         for output_dir in ("build", "custom-build"):

@@ -1,0 +1,20 @@
+{
+  "kind": "header-only planner exhaustive state checks with UndefinedBehaviorSanitizer",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "-I",
+    "native/include",
+    "native/tests/test_megaflora_fungal_planner.cpp"
+  ],
+  "native_core_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+  "source_sha256": "cb1c41b74e3d888ab30e25a45c786988f3be9eacea627808269a4d7b7c9107a6",
+  "fungal_header_sha256": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5",
+  "binary_sha256": "9359a6e133800402b75cbf8a55691c4c81e1c744d546b6b2df4feb79a8d114b4",
+  "log_sha256": "949f689a6ed6b02019078069719ae9e5608e35ca763ddce5dd50727d6a1e918a"
+}

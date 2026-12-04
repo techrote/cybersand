@@ -155,7 +155,7 @@ func inspect(id: int, applied_policy: Dictionary = {}) -> Dictionary:
 		rows.append(_row("Fallback density (comparison)", 1100, 1100, "cell_world.gd::_material_density", "Source-derived fallback fact, not native behavior or parity qualification", "Read-only; separate fallback implementation", "GDScript source comparison"))
 		notes.append("Slush native density is 1080. The separate GDScript fallback uses 1100; these are intentionally not conflated.")
 	if id == 36:
-		notes.append("H1: isolated MoltenGlass cooling may lose a future visit at quiet threshold 3. #395 is an unmerged repair candidate. Mutual heating and generic yielding rest remain current behavior.")
+		notes.append("Material Renaissance fixes isolated MoltenGlass cooling: a pending cold deadline keeps its next thermal visit, so an isolated unheated cell can reach Glass. Neighboring hot materials can still reset the countdown; this is not a general heat-flow model. Generic yielding rest remains unchanged.")
 	if d.kernel_name in ["YieldingLiquid", "Cement", "MoltenGlass"]:
 		notes.append("Generic yielding-liquid movement can rest after a failed stochastic lateral draw. The descriptor does not promise perpetual retries.")
 	if id == 33:
@@ -195,8 +195,8 @@ func _solver(d: Dictionary, applied_policy: Dictionary) -> Dictionary:
 
 func _viscosity_row(d: Dictionary, solver: Dictionary, applied_policy: Dictionary) -> Dictionary:
 	var value: int = int(d.viscosity_index)
+	var candidate_edit: bool = d.kernel_name in ["YieldingLiquid", "Cement", "MoltenGlass"] or (d.kernel_name == "RenaissanceExotic" and d.lateral_flow_name == "CellularYield")
 	if solver.family == "inertial_cellular_v1":
-		var candidate_edit: bool = d.kernel_name in ["YieldingLiquid", "Cement", "MoltenGlass"]
 		return _row("Viscosity index", value, "Ineffective while the inertial family is selected", solver.consumer,
 			"IN uses its own damping parameter. Candidate descriptor edits apply only to the template's ordinary CellularYield path, not this IN assignment." if candidate_edit else "IN uses its own validated damping parameter, not descriptor viscosity.",
 			SOURCE_COMPILE if candidate_edit else WORLD_POLICY)
@@ -213,7 +213,7 @@ func _viscosity_row(d: Dictionary, solver: Dictionary, applied_policy: Dictionar
 		return _row("Viscosity index", value, water_viscosity, "World::update_water_cellular_yield", "Separate Water policy parameter; descriptor value is not the controlling value", WORLD_POLICY)
 	if int(d.id) == 3:
 		return _row("Viscosity index", value, value, "MaterialRules::apply_lateral_viscosity", "Scales FreeMass lateral transfer; PressureFlow uses it only in its fallback lateral path", TEMPLATE_HELD)
-	if d.kernel_name in ["YieldingLiquid", "Cement", "MoltenGlass"]:
+	if candidate_edit:
 		return _row("Viscosity index", value, value, "World::update_rule_kernel::flow_as_yielding_liquid", "Lateral attempt probability (256-index)/256 after vertical/diagonal moves; Mercury diagnostic override requires World readback", SOURCE_COMPILE)
 	return _row("Viscosity index", value, "Consumer not qualified", solver.consumer, "No Lab v1 editable viscosity contract for this kernel", "Unsupported")
 

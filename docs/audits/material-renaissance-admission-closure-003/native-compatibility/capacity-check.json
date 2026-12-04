@@ -1,0 +1,54 @@
+{
+  "source_commit": "b2ef00fe3edc56726d612bb6f924bdc10927ad40",
+  "source_tree": "29661c3811034382214946d9661498c40d98c562",
+  "scope": "Changed upstream heap-owned test fixture on Linux only; no Windows or performance claim",
+  "commands": [
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "3,4",
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-I",
+        "/workspace/scratch/53dd52080383/material-native-aux/native/include",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_NATIVE_WORK_PROFILE",
+        "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+        "-DCYBERSAND_PRESSURE_SETUP_CAPACITY_STANDALONE",
+        "/workspace/scratch/53dd52080383/material-native-aux/build/world.o",
+        "/workspace/scratch/53dd52080383/material-native-aux/build/material_rules.o",
+        "/workspace/scratch/53dd52080383/material-native-aux/build/scheduler_geometry.o",
+        "/workspace/scratch/53dd52080383/material-native-aux/build/settled_world_discovery.o",
+        "/workspace/scratch/53dd52080383/material-native-aux/native/tests/test_pressure_setup_capacity.cpp",
+        "-o",
+        "/workspace/scratch/53dd52080383/material-native-aux/build/test_pressure_setup_capacity"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.101588362999792,
+      "watchdog_seconds": 600,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "3,4",
+        "/workspace/scratch/53dd52080383/material-native-aux/build/test_pressure_setup_capacity"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.671011637000447,
+      "watchdog_seconds": 600,
+      "log_sha256": "0ad62a7d1730a97a5d24c7268eb31622ada96d8a79a27a26d715924f3f02cff5"
+    }
+  ],
+  "status": "passed"
+}

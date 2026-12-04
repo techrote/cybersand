@@ -1,0 +1,44 @@
+[
+  {
+    "bytes": 343418,
+    "path": "ticks.csv",
+    "retained_as": "ticks.csv.gz",
+    "retained_sha256": "31833605be4fd49d038317cf80cac2f2d9eb1dbf27dcc1e4d20e960b9bbacb06",
+    "sha256": "3725c4cbd511e4389406f294261c3075e7a0e3118f80603dbec74424de1832c2"
+  },
+  {
+    "bytes": 0,
+    "path": "events.jsonl",
+    "retained_as": "events.jsonl.gz",
+    "retained_sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 12685,
+    "path": "snapshots.jsonl",
+    "retained_as": "snapshots.jsonl.gz",
+    "retained_sha256": "f70ee90cbee8837d9fcb096ca7f534a96c96dac77762eec48ca6ee9314df77f0",
+    "sha256": "9d42a56928abb5526a348931ca1fd03978ed0da51d0319d39fe0744955f265af"
+  },
+  {
+    "bytes": 786447,
+    "path": "tick-256.ppm",
+    "retained_as": "tick-256.ppm.gz",
+    "retained_sha256": "842f08b2dc3918a84ac058232458f03e9da840dd805ce160b0541d642a8f34b9",
+    "sha256": "123c27e85199a9e3ff4e1ff321855ec7367fd610509cd5a366b7bfcdf8bf8f73"
+  },
+  {
+    "bytes": 786447,
+    "path": "tick-8192.ppm",
+    "retained_as": "tick-8192.ppm.gz",
+    "retained_sha256": "b5164dbc2ffaf7be058baad4f351c397f957d59784c1f51721b70b21ec019a12",
+    "sha256": "45498963fdb8e65d468c853411b3273da84c5262b06b26820c8e09486d275db9"
+  },
+  {
+    "bytes": 786447,
+    "path": "tick-0.ppm",
+    "retained_as": "tick-0.ppm.gz",
+    "retained_sha256": "eea3be8b95958c8abf6dea5e8c25308989e45b05eb91e9e47b8e3247cab7d48f",
+    "sha256": "adaa9ef1f244306fb6cfca42f6bb0a345c8ea78a91908ee607c98474dd6ea77c"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "original_bytes": 33686061,
+  "original_name": "artifact-15592616841.zip",
+  "original_sha256": "839dce9a69a283b0c56dfd6cff5e2949018fe0e0c7d3dca88f74e699d5c38e6a",
+  "part_bytes": 4194304,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0001",
+      "sha256": "707ff055c41a439ba83dba365139f6c27e38736a72bf6f58f8f58440e060c15c"
+    },
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0002",
+      "sha256": "11bd970de3c28a1345480dd1b29734565983f4106f67f23f368682622f0d561f"
+    },
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0003",
+      "sha256": "2537096bfe89b637aaccb6f136db580ad8ff12c04a565a98ea3d7687a34b88ff"
+    },
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0004",
+      "sha256": "c746bca6171cbb2cfebdee2e76b5bf122f65b3e140495e6b895ebc5ee7424c5e"
+    },
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0005",
+      "sha256": "28b8b7ece5b369e0408af83fd34431469d1ccab367dcda74998fa3ec79a33412"
+    },
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0006",
+      "sha256": "5e64b9877e0ad5c373fd01f6b4cefc2bf2388864f7ed6ffe0ed13dd4712cf071"
+    },
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0007",
+      "sha256": "cd481aa4b87fc1d7a69c3479e3c607c0b0f1f2e35b76a871934039efeca54708"
+    },
+    {
+      "bytes": 4194304,
+      "file": "artifact-15592616841.zip.part-0008",
+      "sha256": "668de279cae4e8a3f747e8ee330780bc4c308ae202ebbf46633727ae6feb2bf3"
+    },
+    {
+      "bytes": 131629,
+      "file": "artifact-15592616841.zip.part-0009",
+      "sha256": "1786cfa93ce6f4dab9b256fe7113bf1aafa08f25e89d95724c29a2695d384b2e"
+    }
+  ],
+  "schema": "cybersand.megaflora-performance.multipart-archive.v1",
+  "scope": "Transport representation only; concatenated original archive bytes are unchanged."
+}

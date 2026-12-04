@@ -1,0 +1,178 @@
+{
+  "schema": "cybersand.material-renaissance-002.receipt-audit-independent-review",
+  "date": "2026-12-01",
+  "disposition": "PASS_READ_ONLY_RECEIPT_AUDIT_WITH_PRODUCTION_HOLDS_UNCHANGED",
+  "original_runtime_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "original_runtime_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "original_runtime_run": 46552888724,
+  "audit_source": "3e7452deba46e208ecc38a71e8c17599716918ee",
+  "audit_run_id": 46563715133,
+  "audit_job_id": 142357324158,
+  "audit_artifact": {
+    "id": 15447332145,
+    "bytes": 28980,
+    "sha256": "312ea6e7480667b4dd2f0437a2d81f4a9131cf46163076eb158b887374113b5e"
+  },
+  "complete_replay_report_git_blob": "a158e148a159c0180e85bf004046d03c8dac66aa",
+  "complete_replay_report_custody": "Complete JSON emitted by the authenticated job log, lexically reindented without changing tokens or values. Original artifact separately retained.",
+  "guard_blobs": {
+    "tools/material_renaissance_002/qualification.py": "cf62c920cfdaac76418f3da60028bc3f691ccb9c",
+    "tools/material_renaissance_002/test_delivery.py": "fc418ae2766bd06b9358a4fcc5242912d9db6e5f"
+  },
+  "guard_tests": {
+    "exit_code": 0,
+    "log_sha256": "9eefc62e7a34d23ee0ad4cf020455d79b7002d15b8a8cf091175abebdd1eafa3",
+    "methods": 39
+  },
+  "audit_harness_failures": [],
+  "replays": [
+    {
+      "role": "linux",
+      "prefix": "evidence/headless/renaissance/laboratory/",
+      "status": "passed",
+      "platform": "Linux",
+      "display": "headless",
+      "graphical": false,
+      "gallery_checks": 186,
+      "successor_ramcache_checks": 605,
+      "authored_replacements": 7,
+      "native_witnesses": 6,
+      "before_frames": 0,
+      "after_frames": 0,
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "completed_ticks": {
+        "mr002-capillary-orchard": 1025,
+        "mr002-crystal-garden": 1025,
+        "mr002-foam-foundry": 1024,
+        "mr002-boundary-atelier": 1024,
+        "mr002-nutrient-conservatory": 1024,
+        "mr002-remembering-arbor": 1024
+      },
+      "crystal_seeded_after": {
+        "122": 13380,
+        "161": 15660
+      }
+    },
+    {
+      "role": "linux",
+      "prefix": "evidence/graphical/renaissance/laboratory/",
+      "status": "passed",
+      "platform": "Linux",
+      "display": "X11",
+      "graphical": true,
+      "gallery_checks": 234,
+      "successor_ramcache_checks": 605,
+      "authored_replacements": 7,
+      "native_witnesses": 6,
+      "before_frames": 6,
+      "after_frames": 6,
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "completed_ticks": {
+        "mr002-capillary-orchard": 1039,
+        "mr002-crystal-garden": 1035,
+        "mr002-foam-foundry": 1034,
+        "mr002-boundary-atelier": 1036,
+        "mr002-nutrient-conservatory": 1033,
+        "mr002-remembering-arbor": 1037
+      },
+      "crystal_seeded_after": {
+        "122": 13575,
+        "161": 15465
+      }
+    },
+    {
+      "role": "windows_evidence",
+      "prefix": "windows/renaissance/laboratory/",
+      "status": "passed",
+      "platform": "Windows",
+      "display": "Windows",
+      "graphical": true,
+      "gallery_checks": 234,
+      "successor_ramcache_checks": 605,
+      "authored_replacements": 7,
+      "native_witnesses": 6,
+      "before_frames": 6,
+      "after_frames": 6,
+      "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "completed_ticks": {
+        "mr002-capillary-orchard": 1040,
+        "mr002-crystal-garden": 1035,
+        "mr002-foam-foundry": 1038,
+        "mr002-boundary-atelier": 1043,
+        "mr002-nutrient-conservatory": 1039,
+        "mr002-remembering-arbor": 1036
+      },
+      "crystal_seeded_after": {
+        "122": 13575,
+        "161": 15465
+      }
+    },
+    {
+      "role": "windows_evidence",
+      "prefix": "relocated-package/renaissance/laboratory/",
+      "status": "passed",
+      "platform": "Windows",
+      "display": "Windows",
+      "graphical": true,
+      "gallery_checks": 234,
+      "successor_ramcache_checks": 605,
+      "authored_replacements": 7,
+      "native_witnesses": 6,
+      "before_frames": 6,
+      "after_frames": 6,
+      "native_sha256": "8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e",
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "completed_ticks": {
+        "mr002-capillary-orchard": 1042,
+        "mr002-crystal-garden": 1033,
+        "mr002-foam-foundry": 1043,
+        "mr002-boundary-atelier": 1035,
+        "mr002-nutrient-conservatory": 1037,
+        "mr002-remembering-arbor": 1035
+      },
+      "crystal_seeded_after": {
+        "122": 13535,
+        "161": 15505
+      }
+    }
+  ],
+  "conclusions": [
+    "The two hardened Python files were overlaid in a disposable audit worktree based on exact original 76d source and dependencies; original source checkout remained clean.",
+    "All original launch argv/script/mode, actual platform/engine/display, bounded temperature, native generation/request, framebuffer publication and successor RAMCACHE contracts passed.",
+    "The nested inherited probe hash and the successor top-level probe hash remain distinct and were not conflated.",
+    "Every scene advanced at least 1024 real native ticks. Whole-application final ticks differ between modes/extractions; these receipts are not an exact-tick cross-platform final-state parity test.",
+    "Crystal outcomes correspond to their recorded observation ticks: 13380 Quartz at 1025 ticks, 13575 at 1035, and 13535 at 1033. Every observation conserves 29040 tracked bath cells and leaves the unseeded control unchanged.",
+    "The separate exact-tick native worker-parity and continuation evidence retains its own scope; this audit does not rerun it.",
+    "The complementary frozen 76d custody audit passed original Windows native, inherited 391 and successor 605 receipts, both independent extractions, source inputs, executable hashes and the full delivered ZIP inventory.",
+    "Delivered performance status remains HOLD_FOR_TAIL_REVIEW; registered_performance_eligible, runtime_publication_eligible and production_promotion remain false, and owner_acceptance remains PENDING."
+  ],
+  "complementary_custody": {
+    "status": "PASS_ORIGINAL_WINDOWS_AND_RELOCATED_CUSTODY",
+    "report_sha256": "b2676ab95c9e01146124f4ef46a22ce87dbf192cf66199dce2cd41cf76b48e61",
+    "continued_capsule_sha256": "a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b",
+    "owner_inner_zip": {
+      "name": "CyberSand-Material-Renaissance-002-Windows.zip",
+      "bytes": 1431624528,
+      "sha256": "3b35d561d97c3f674c14f1996a5ff3bbd8400f52fe3b573fc415b34092b0dbaf",
+      "package_manifest_sha256": "89fabbd37130edab2e4f0fa409ae77cb7ef110a80e43aca13335a8cbabe504a3",
+      "inventory_files": 25988
+    },
+    "original_owner_artifact_id": 15445999094,
+    "original_owner_artifact_sha256": "90292799713279a8c866662914036dced4ab084623c2e07c337effbe71d62854",
+    "performance_disposition": "HOLD_FOR_TAIL_REVIEW",
+    "owner_acceptance": "PENDING"
+  },
+  "limitations": [
+    "No native/Godot/compiler execution or benchmark rerun occurred during this audit.",
+    "The immutable portable evaluator retains original 76d source/verifiers. Closing hardened Python verifiers were applied externally and do not establish a newly executed runtime source.",
+    "The hosted Windows and Linux results do not establish physical Windows 11/Ryzen 5 5600X/TITAN RTX/1920x1080 owner acceptance.",
+    "The original #813 performance failure, both subsequent tail-review holds, lost local raw evidence and all other documented material/policy limits remain unchanged."
+  ]
+}

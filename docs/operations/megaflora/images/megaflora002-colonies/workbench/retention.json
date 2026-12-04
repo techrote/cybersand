@@ -1,0 +1,122 @@
+{
+  "scope": "partial three-scene software-rendered Linux development gallery; not pinned hosted qualification or physical Windows acceptance",
+  "status": "passed",
+  "checks": 789,
+  "physical_windows_acceptance": false,
+  "source_base_commit": "f15bf6dd008192678fbba2e34576e7acba4f19ab",
+  "native_sha256": "90d393dc9d3e10f500909c1062fa2984615ba52baa991f4de64d10d9fd7fafb6",
+  "runtime_manifest": "development-runtime.json",
+  "source_and_execution": "execution.json",
+  "readback": "frames/megaflora-app-readback.json",
+  "retained_sha256": {
+    "app.log": "119ccd7a23ba735aab02bf44501ed028832ec06d85af9386c78b03dea9032749",
+    "development-runtime.json": "e1ad1a33d8b0d1bdcddfdbf3d3ea5c5ad25f0828b5c238a2221650ad1d5317ca",
+    "display/display.txt": "65e8b0beeffdc57c1deffbae02b1e5ba03266972da63d2b3837d2e396432c6eb",
+    "display/xorg-server.log": "17b7ce0110ddf93db71de89f149c91160a462c5327d79d6415f8cc9d72ce486a",
+    "display/xorg.log": "2412c9294ea31f66601d16083fdf777d02df219f1067fe2edaa38556b322e288",
+    "frames/megaflora-app-readback.json": "1d3a9c654d887c4646ed86c9beb5b7f450cc569aa226da5b2217449025e7762f",
+    "frames/megaflora002-prehistoric-understory-before.png": "507341dff5a171f3175ca3ad343c9a490a1071a36dc41f2a885bc020886c3d60",
+    "frames/megaflora002-prehistoric-understory.png": "4fd421f9697656a2d5bb6b1bf7229495cc0d0a8574b4cee395c4d09d23b3cf29",
+    "frames/megaflora002-shoreline-kelp-before.png": "7281fee1c9c89446f5f9d44ee1e0df4f8f683e89df4a5f8a06600ddd14f09fd3",
+    "frames/megaflora002-shoreline-kelp.png": "bd39074d00ba205fec4098e9240d0820f74ef2998e5c7285bf76f4bfc9b423c3",
+    "frames/megaflora002-wetland-mosaic-before.png": "c7cfa6ec8f28bd91293de5e4890e4297dfca1d5ce184d39b585c77b4e41b29dd",
+    "frames/megaflora002-wetland-mosaic.png": "c2788bd744cc2c31792a6182b41c6f1ba465c8ded852e91c53cc865024292951",
+    "execution.json": "7ac107de556ec36f976a4ae26e393e376ddbd1fc466d83407489e604afd6bce6"
+  },
+  "derived": {
+    "file": "overview.png",
+    "sha256": "1c5f57ea224a2e32b3f30f1530657f5f87679be974559378e0a90d20d95f621b",
+    "placements": [
+      {
+        "source": "frames/megaflora002-prehistoric-understory-before.png",
+        "source_sha256": "507341dff5a171f3175ca3ad343c9a490a1071a36dc41f2a885bc020886c3d60",
+        "source_size": [
+          1600,
+          900
+        ],
+        "destination": [
+          16,
+          106,
+          800,
+          450
+        ],
+        "transform": "full frame; nearest-neighbor resize to 50%; no crop"
+      },
+      {
+        "source": "frames/megaflora002-prehistoric-understory.png",
+        "source_sha256": "4fd421f9697656a2d5bb6b1bf7229495cc0d0a8574b4cee395c4d09d23b3cf29",
+        "source_size": [
+          1600,
+          900
+        ],
+        "destination": [
+          832,
+          106,
+          800,
+          450
+        ],
+        "transform": "full frame; nearest-neighbor resize to 50%; no crop"
+      },
+      {
+        "source": "frames/megaflora002-wetland-mosaic-before.png",
+        "source_sha256": "c7cfa6ec8f28bd91293de5e4890e4297dfca1d5ce184d39b585c77b4e41b29dd",
+        "source_size": [
+          1600,
+          900
+        ],
+        "destination": [
+          16,
+          592,
+          800,
+          450
+        ],
+        "transform": "full frame; nearest-neighbor resize to 50%; no crop"
+      },
+      {
+        "source": "frames/megaflora002-wetland-mosaic.png",
+        "source_sha256": "c2788bd744cc2c31792a6182b41c6f1ba465c8ded852e91c53cc865024292951",
+        "source_size": [
+          1600,
+          900
+        ],
+        "destination": [
+          832,
+          592,
+          800,
+          450
+        ],
+        "transform": "full frame; nearest-neighbor resize to 50%; no crop"
+      },
+      {
+        "source": "frames/megaflora002-shoreline-kelp-before.png",
+        "source_sha256": "7281fee1c9c89446f5f9d44ee1e0df4f8f683e89df4a5f8a06600ddd14f09fd3",
+        "source_size": [
+          1600,
+          900
+        ],
+        "destination": [
+          16,
+          1078,
+          800,
+          450
+        ],
+        "transform": "full frame; nearest-neighbor resize to 50%; no crop"
+      },
+      {
+        "source": "frames/megaflora002-shoreline-kelp.png",
+        "source_sha256": "bd39074d00ba205fec4098e9240d0820f74ef2998e5c7285bf76f4bfc9b423c3",
+        "source_size": [
+          1600,
+          900
+        ],
+        "destination": [
+          832,
+          1078,
+          800,
+          450
+        ],
+        "transform": "full frame; nearest-neighbor resize to 50%; no crop"
+      }
+    ]
+  }
+}

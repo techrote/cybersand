@@ -1,0 +1,5 @@
+path,complete,cut_tick,cut_cells,active_blocks_before_cut,direct_edit_block_wakes,before_128_ticks,before_128_rest_ticks,before_128_visits,after_128_ticks,after_128_visits,final_consecutive_rest_ticks,total_block_wakes,total_block_sleeps,instrumentation_enabled
+comparisons/predecessor/w1/rested-cut-recovery-2048x1024,True,8192,1411,0,,128,128,0,128,6049525,7672,,,False
+comparisons/predecessor/w4/rested-cut-recovery-2048x1024,True,8192,1411,0,,128,128,0,128,6049525,7672,,,False
+scale/w1/botanical-rested-cut-recovery-2048x1024,True,32768,2670,0,,128,128,0,128,8764763,15694,,,False
+wake-observer/botanical-rested-cut-recovery-2048x1024,True,32768,2670,0,50,128,128,0,128,8764763,15694,7923,8297,True
