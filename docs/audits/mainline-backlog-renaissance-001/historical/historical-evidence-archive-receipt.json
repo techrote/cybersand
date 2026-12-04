@@ -1,0 +1,7 @@
+{
+  "archive": "/workspace/scratch/3a93e8a33082/historical-evidence-checkpoint-001.tar.gz",
+  "bytes": 3544202,
+  "sha256": "236a1d678cc65a51992ec44ee737c4c26795ba07f9e912b435bfcfa232af10e8",
+  "member_files_verified": 119,
+  "scope": "Actual independent compressed-member readback against refreshed local hashes; this is historical engineering evidence, not a Windows executable evaluator or remote hosted-artifact requalification."
+}

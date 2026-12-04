@@ -9,12 +9,15 @@
       "original_head": "5f287b9af7bbe7af13778fd41515208d55b1b717",
       "successor": {
         "pr": 914,
-        "head": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
-        "tree": "88532e0a0f41da77c4a0e57204b56d617e167ecb",
-        "qualified_local_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+        "head": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
         "branch": "admission/backlog-historical-recovery-001",
         "url": "https://github.com/techrote/cybersand/pull/914",
-        "state": "Draft/HOLD"
+        "state": "Draft/HOLD",
+        "prior_qualified_local_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+        "qualification_status": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "classification": "ADMISSION READY",
+        "qualification_proof": "proof/map-corrected-terminal-qualification.json"
       },
       "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
       "confidence": "high",
@@ -28,10 +31,10 @@
         "path": "proof/source-comparison-186.json",
         "sha256": "453f699d55328f2166e283f3d7c420045e3a658ba7757f07a313f92a45bf899b"
       },
-      "reason": "Four focused map guides, ten separate questions and useful exhibit-card planning record projected onto current main; source limits and watchdog commands reconciled, actual resulting-source documentation qualification executed.",
+      "reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
       "unique_residual_disposition": "Current navigation retained with additive routes; old broad AGENTS/status/corpus rewrites deliberately not reapplied. Original captures and failed mechanisms remain historical.",
       "original_failure_evidence": "Retain original Deepworks helper false-pass, Stone outlet repair and platform-limited captures; guidance is not map/runtime qualification.",
-      "required_acceptance_dependency": "Accept exact published #914 after Documentation and owner editorial/software approval; then consider #186/#187 together for archival closure.",
+      "required_acceptance_dependency": "Owner acceptance of corrected #914 source979c18c9f14cfa49d890c793d241cdc53f1e43f6/tree89f109aacf69ac35720f15437dd41e3b36cbb5e2, qualified through protected-input-equivalent overlaycdfa/run47405209379; verify original historical artifact retention before closure. Earlier8413/5443/6341 results retain original source.",
       "artifact_retention_requirements": [
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
@@ -41,19 +44,30 @@
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #186 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
       "branch_must_remain_available": true,
-      "automatic_action_performed": false
+      "automatic_action_performed": false,
+      "manual_review": {
+        "path": "proof/map-manual-answer-review.json",
+        "git_blob": "bce513cabe7327ad64fd646044a856decd8cc2b0",
+        "correction_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "correction_tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+        "qualification": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "context_limit": "MAPGUIDE10 retrieves the canonical acceptance chapter at rank 3, but that returned chunk ends at the Windows runner introduction before the corrected complete platform paragraph. The source guide contains the reviewed qualifier; a complete answer must follow the linked source or retrieve its next section. Canonical top-five coverage is not complete standalone answer coverage."
+      }
     },
     {
       "original_pr": 187,
       "original_head": "fa05be4e8c0e492a500862c7ab91863ada3c90e4",
       "successor": {
         "pr": 914,
-        "head": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
-        "tree": "88532e0a0f41da77c4a0e57204b56d617e167ecb",
-        "qualified_local_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+        "head": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
         "branch": "admission/backlog-historical-recovery-001",
         "url": "https://github.com/techrote/cybersand/pull/914",
-        "state": "Draft/HOLD"
+        "state": "Draft/HOLD",
+        "prior_qualified_local_source": "8413d3a6beef990c132561be1e9bf869a4628220",
+        "qualification_status": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "classification": "ADMISSION READY",
+        "qualification_proof": "proof/map-corrected-terminal-qualification.json"
       },
       "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
       "confidence": "high",
@@ -67,10 +81,10 @@
         "path": "proof/source-comparison-187.json",
         "sha256": "d8f9941bb5cc9e4008686e74df7152dc377fd0bfd91056a816377e1aaf0722bf"
       },
-      "reason": "Four focused map guides, ten separate questions and useful exhibit-card planning record projected onto current main; source limits and watchdog commands reconciled, actual resulting-source documentation qualification executed.",
+      "reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
       "unique_residual_disposition": "Current navigation retained with additive routes; old broad AGENTS/status/corpus rewrites deliberately not reapplied. Original captures and failed mechanisms remain historical.",
       "original_failure_evidence": "Retain original Deepworks helper false-pass, Stone outlet repair and platform-limited captures; guidance is not map/runtime qualification.",
-      "required_acceptance_dependency": "Accept exact published #914 after Documentation and owner editorial/software approval; then consider #186/#187 together for archival closure.",
+      "required_acceptance_dependency": "Owner acceptance of corrected #914 source979c18c9f14cfa49d890c793d241cdc53f1e43f6/tree89f109aacf69ac35720f15437dd41e3b36cbb5e2, qualified through protected-input-equivalent overlaycdfa/run47405209379; verify original historical artifact retention before closure. Earlier8413/5443/6341 results retain original source.",
       "artifact_retention_requirements": [
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
@@ -80,7 +94,15 @@
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #187 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
       "branch_must_remain_available": true,
-      "automatic_action_performed": false
+      "automatic_action_performed": false,
+      "manual_review": {
+        "path": "proof/map-manual-answer-review.json",
+        "git_blob": "bce513cabe7327ad64fd646044a856decd8cc2b0",
+        "correction_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "correction_tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+        "qualification": "Complete corrected-source Documentation, materialized provenance and additive ten-question execution passed through reviewed overlaycdfa/run47405209379; explicit owner editorial/software decision remains.",
+        "context_limit": "MAPGUIDE10 retrieves the canonical acceptance chapter at rank 3, but that returned chunk ends at the Windows runner introduction before the corrected complete platform paragraph. The source guide contains the reviewed qualifier; a complete answer must follow the linked source or retrieve its next section. Canonical top-five coverage is not complete standalone answer coverage."
+      }
     },
     {
       "original_pr": 454,
@@ -135,7 +157,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-624.json",
@@ -149,7 +172,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #624 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -173,7 +197,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-664.json",
@@ -187,7 +212,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #664 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -211,7 +237,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-666.json",
@@ -225,7 +252,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #666 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -249,7 +277,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-667.json",
@@ -263,7 +292,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #667 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -287,7 +317,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-668.json",
@@ -301,7 +332,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #668 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -325,7 +357,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-669.json",
@@ -339,7 +372,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #669 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -363,7 +397,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-670.json",
@@ -377,7 +412,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #670 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -401,7 +437,8 @@
         "exact_advanced_implementation_retention",
         "CLASSIC_class_body_inventory_and_repair_review",
         "shared_catalogue_and_contract_review",
-        "accepted_691_source_and_execution_record"
+        "accepted_691_source_and_execution_record",
+        "native_original_distinctness_expanded_72_to_80_and_oracle_repair_predicates_reviewed"
       ],
       "evidence_file": {
         "path": "proof/source-comparison-671.json",
@@ -415,7 +452,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Preserve source-reconciliation.json; classic-repaired-oracle.json/.cpp; megablock-repaired-parent-oracle.json; classic-review-repair-oracle.json/.cpp and independent checker; complete classic-review-repair-captures.zip LFS payload, not only its pointer. Preserve original donor galleries, compiler/cache failures, historical 615828 reports and repaired-parent reports distinctly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #671 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -524,7 +562,8 @@
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Keep original private owner setup private and outside repository/hosted public artifacts. Preserve only authorized public synthetic fixtures, read-only source and non-sensitive identity metadata publicly."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #709 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
@@ -584,29 +623,34 @@
       "confidence": "high",
       "proof_types": [
         "complete_87_path_comparison_no_missing_paths",
-        "seven_exact_core_GDScript_owners",
-        "retained_native_lifetime_test_scope",
-        "current_durability_and_predictive_contract",
+        "eight_exact_core_native_and_GDScript_files",
+        "two_byte_identical_native_resident_accounting_function_bodies",
+        "remaining_controller_native_wrapper_and_original_test_contract_semantic_review",
         "accepted_main_entrypoint_745"
       ],
       "evidence_file": {
         "path": "proof/ancestor-scope-734.json",
         "sha256": "e106dbfd9aa6b2c1807392fcae8d4c223d4c84c2d9a114294a2929de50be9af8"
       },
-      "reason": "Accepted#745 preserves native HOT residency, bounded asynchronous durability and predictive preparation. Seven original cache/clock/connectivity/recovery/store/worker/writeback scripts are exact; native ownership and test contracts remain represented.",
-      "unique_residual_disposition": "No independent pending capability in original scope. Later Workbench integration adds ownership/refusal fences. Broader#194/GEN006 actor/streaming ambitions remain unfinished and separate.",
-      "original_failure_evidence": "Retain candidate4/5 path-spelling failures, candidate6 final identity refusal after101 passing Windows rows, skipped publication and retirement-unproven process evidence.",
+      "reason": "Accepted #745 preserves native HOT residency, bounded asynchronous durability and predictive preparation. Seven original cache/clock/connectivity/recovery/store/worker/writeback scripts and the native resident-owner header are exact. Both native resident-accounting function bodies are exact. Remaining wrappers and tests preserve original ownership, refusal and cleanup obligations.",
+      "unique_residual_disposition": "No independent pending capability in original #734 scope. Later controller changes preserve cache/durable transactions while adding busy authoring/refusal fences; native continuation tests retain original corruption, clock and boundary refusals. Broader #194/GEN006 actor and streaming ambitions remain unfinished and separate. No whole-World simulation invariance claim.",
+      "original_failure_evidence": "Retain candidate 4/5 path-spelling failures, candidate 6 final identity refusal after101 passing Windows rows, skipped publication and retirement-unproven process evidence.",
       "required_acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
       "artifact_retention_requirements": [
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Retain candidate 4/5 Windows path-spelling failures, candidate 6 full 101-row pass followed by strict source-identity verifier failure, skipped publisher/evaluator and unproven process retirement. Candidate 7 correction and accepted #745 evidence remain separately source-bound."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #734 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",
       "branch_must_remain_available": true,
-      "automatic_action_performed": false
+      "automatic_action_performed": false,
+      "additional_proof": {
+        "path": "proof/ramcache-semantic-retention.json",
+        "git_blob": "9e7871f15d3e5e6af619b803bad50335f1f0292b"
+      }
     },
     {
       "original_pr": 755,
@@ -669,14 +713,15 @@
         "sha256": "a358f0abfad2b4c663027fb53400c505f96993bfec1e6675a138c8be067e1cb1"
       },
       "reason": "Six original changed functions exact, including gesture blocking, pilot status and close/focus. Main retains gesture-neutralization branch; later additions are EngineLab routing and submitted-pointer aiming. Native displacement predicate remains.",
-      "unique_residual_disposition": "No corrective behavior missing. Test runs before autonomous terrain collision and observes48 actual ticks with same positive displacement requirement; acceptance predicate not weakened.",
+      "unique_residual_disposition": "No identified missing corrective input/focus behavior. The accepted test moves its probe before autonomous terrain collision and observes 48 actual ticks instead of 24, preserving the positive-displacement threshold. This does not establish the former 24-tick timing outcome; retain original timing/failure evidence. Retirement is selective adoption, not exact test equivalence.",
       "original_failure_evidence": "Retain ineffective-pilot owner finding, idle Grab/Place suppression, active-grab cancellation and later terrain-collision diagnosis.",
       "required_acceptance_dependency": "Named successor already merged into authenticated accepted main; owner must explicitly approve archival closure and confirm source/evidence retention. No new feature admission inferred.",
       "artifact_retention_requirements": [
         "Retain this exact original branch/head and complete referenced source history; do not delete the branch.",
         "Retain original raw success, failure, cancellation and incomplete logs, source/runtime manifests and independent review records.",
         "Before closing, confirm hosted artifacts remain accessible or preserve immutable copies with byte hashes; this archaeology did not download every historical artifact.",
-        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale."
+        "Link accepted successor, this source proof and deliberately superseded behavior in the closure rationale.",
+        "Retain the original 24-tick fixture and evidence separately from accepted 48-tick actual-state observation. This disposition does not establish an unchanged 24-tick response-time obligation."
       ],
       "artifact_availability_review": "Source and dated repository evidence inspected; complete remote artifact freshness/expiry not independently established.",
       "recommended_closure_rationale": "Useful scope of #760 is represented by the named accepted or explicitly pending successor under the recorded source proof; retain this PR as historical engineering evidence with failures and branch identity intact.",

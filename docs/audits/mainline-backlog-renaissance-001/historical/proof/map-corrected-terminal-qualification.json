@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "reviewer": "Specialist C independent API, immutable ZIP and source/context readback; principal and A separately verified the artifact.",
+  "candidate": {
+    "pr": 914,
+    "source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+    "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+    "state": "Draft/HOLD",
+    "classification": "ADMISSION READY",
+    "owner_action": "Explicit editorial/software admission; no merge or Ready action performed."
+  },
+  "executed_route": {
+    "source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+    "tree": "524274b86054f5a906498751bebb9a9980c0528f",
+    "parent": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+    "branch": "qualification/mainline-backlog-docs-corrected-001",
+    "run": 47405209379,
+    "attempt": 1,
+    "job_id": 145293832133,
+    "event": "push",
+    "conclusion": "success",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47405209379",
+    "completed_at": "2026-12-04T19:20:52Z"
+  },
+  "source_transfer": {
+    "proof": "proof/map-corrected-workflow-peer-review.json",
+    "method": "The only execution overlay is the existing Documentation workflow: one permitted branch-route entry and additive focused retrieval execution/retention. Removing those additions reproduces the candidate workflow byte-for-byte. Original commands, required predicates, 240-minute parent budget, source inputs and full materialized provenance remain. No runtime or scientific qualification is inferred.",
+    "exact_candidate_head_execution_claimed": false
+  },
+  "original_gates": {
+    "all_job_steps": "success; none skipped",
+    "materialized_runtime_provenance": "Actual check_repository.py --require-materialized executed; unmaterialized_runtime_files is empty.",
+    "frozen_retrieval": {
+      "questions": 33,
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7222
+    },
+    "supplementary_retrieval": {
+      "questions": 165,
+      "canonical_hit_at_1": 127,
+      "canonical_hit_at_k": 163,
+      "mrr_at_k": 0.8642
+    },
+    "limits": "These are documentation and repository/provenance checks, not fresh map or application execution."
+  },
+  "additive_retrieval": {
+    "fixture_sha256": "791559a6badb507556e1ba49f565c25d721018cd50b204123d8c4e3935fced59",
+    "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+    "ids": [
+      "MAPGUIDE01",
+      "MAPGUIDE02",
+      "MAPGUIDE03",
+      "MAPGUIDE04",
+      "MAPGUIDE05",
+      "MAPGUIDE06",
+      "MAPGUIDE07",
+      "MAPGUIDE08",
+      "MAPGUIDE09",
+      "MAPGUIDE10"
+    ],
+    "summary": {
+      "questions": 10,
+      "canonical_hit_at_1": 8,
+      "canonical_hit_at_k": 10,
+      "mrr_at_k": 0.8833,
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+    },
+    "minimum_score_gate": false,
+    "manual_context_review": "Reviewed the actual corrected-source returned canonical sections and expected facts. Native-clock events, map dimensions, plane authority, repaired Stone/false-pass evidence, frozen visibility witnesses, 18/34 image scope and 240 manual ticks retain their reviewed source meaning.",
+    "answer_sufficiency_limit": "MAPGUIDE10 retrieves the canonical acceptance chapter at rank 3, but that returned chunk ends at the Windows runner introduction before the corrected complete platform paragraph. The source guide contains the reviewed qualifier; a complete answer must follow the linked source or retrieve its next section. Canonical top-five coverage is not complete standalone answer coverage."
+  },
+  "corrected_source_corpus_readback": [
+    {
+      "path": "docs/operations/map-authoring-native-layers-and-programmes.md",
+      "git_blob": "7ed1e24b39fc2c42691aae8f8033125bd7b1c99b",
+      "bytes": 23948,
+      "sha256": "8c1fee08b0a43d65394720d739d77aad6138ec2de76192f9ac67d52ed7f26674",
+      "matches_executed_corpus": true
+    },
+    {
+      "path": "docs/operations/map-authoring-validation-and-acceptance.md",
+      "git_blob": "d9d2394764a34c560d9fa904e64b58f92b6106dd",
+      "bytes": 22196,
+      "sha256": "e9440be7e72b6d804850aca93ca52036a929af6fa5f752b0b4444a12a2c291ae",
+      "matches_executed_corpus": true
+    }
+  ],
+  "artifact": {
+    "id": 15879989163,
+    "name": "backlog-map-retrieval-cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3-47405209379-1",
+    "bytes": 93763,
+    "sha256": "7609faa0c0043b8e961adc7f8e135923245ab22fcd82ee4fad5ce191f70ccc28",
+    "expires_at": "2027-03-04T19:08:50Z",
+    "crc_all_members_pass": true,
+    "members": [
+      {
+        "path": "map-authoring.contexts.md",
+        "bytes": 145716,
+        "sha256": "8721ed837827c32e366f9b1ecc7341feee4f8ec31c5662e7f74e82462c04f838"
+      },
+      {
+        "path": "map-authoring.json",
+        "bytes": 204954,
+        "sha256": "dccbdae7b38b7e979aef5051913d58c782aaa39020d1b5080913782a3ab9fbcb"
+      },
+      {
+        "path": "inputs.sha256",
+        "bytes": 215,
+        "sha256": "a956973663b142c2b72d22f8a60aebaf7df3ba6a11ade9c1faf8fa443cccfdec"
+      },
+      {
+        "path": "source-commit.txt",
+        "bytes": 41,
+        "sha256": "fe7b90dca9cab9133c3b084468f8535c6a7262442545f63f1c5f13337b7df658"
+      },
+      {
+        "path": "source-tree.txt",
+        "bytes": 41,
+        "sha256": "370a467830f714207f87b41a8cf50a7fbca1320822fcb62290126c3a921270bc"
+      }
+    ],
+    "local_archive": "/workspace/scratch/3a93e8a33082/evidence/map-corrected-current/original-map-retrieval.zip",
+    "public_url": "https://github.com/techrote/cybersand/actions/runs/47405209379/artifacts/15879989163"
+  },
+  "raw_receipts": [
+    {
+      "path": "historical-evidence/map-corrected-terminal-authentication.json",
+      "bytes": 51321,
+      "sha256": "1b55e25675756dd40c2e02fdcc632c8c4f9765af26d0066c40511d6adbc7569f"
+    },
+    {
+      "path": "historical-evidence/map-corrected-source-blobs.json",
+      "bytes": 47481,
+      "sha256": "907c28f91bf443b822f921049165841f833445078a66edc597c979fa3238555d"
+    },
+    {
+      "path": "evidence/ci/corrected-docs-145293832133.log",
+      "bytes": 363325,
+      "sha256": "9dfe3c388bba6dce41d8c1f4cb153e86641290afd43e20bb96f2d6f1845858a2"
+    }
+  ],
+  "prior_source_retention": "8413 local, 5443 PR-event and 6341 full-route outcomes remain separately source-bound. Original Draft provenance skip, initial SIGKILL and the two prose corrections remain in candidate-qualification.json.",
+  "remaining": [
+    "Explicit owner editorial/software admission of unchanged candidate979c/tree89.",
+    "Before retiring #186/#187, owner acceptance and original historical artifact accessibility or immutable preservation.",
+    "No claim of complete standalone top-five answers, new maps, rendering, browser or target-machine qualification."
+  ]
+}

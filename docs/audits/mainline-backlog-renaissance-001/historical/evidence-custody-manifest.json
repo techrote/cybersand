@@ -1,6 +1,7 @@
 {
+  "schema_version": 2,
   "source_directory": "/workspace/scratch/3a93e8a33082/historical-evidence",
-  "policy": "Retain originals outside Git. This manifest is a byte inventory, not archive extraction or remote availability proof.",
+  "policy": "Raw generated logs remain outside Git. This complete refreshed inventory follows executor recovery; it establishes local bytes, not independent historical hosted-artifact extraction. Remote-only A logs and future campaign results are outside this directory and require their own custody.",
   "files": [
     {
       "path": "accepted-main-entrypoints.json",
@@ -93,6 +94,11 @@
       "sha256": "159d679c8bacf1d23ead086e973eaca6a56a60cb79a0ef71895378e203cc3de3"
     },
     {
+      "path": "convert_review.py",
+      "bytes": 5071,
+      "sha256": "d2110eed426d89dc72ff36df0a92e3ee4f3739bcceb81d02c2c8066c44a3ce79"
+    },
+    {
       "path": "family-ancestry.json",
       "bytes": 12185,
       "sha256": "2ebcbe160573f1dc5ecbfda59dbd297c533150a2c65dac77405647f8db55ebbc"
@@ -101,6 +107,11 @@
       "path": "feature-launcher-current-main.log",
       "bytes": 854,
       "sha256": "c0cc3fcc49e3ea69b1849ae7aa6a957a0c13e19709552e2b1b3a48eb59acee54"
+    },
+    {
+      "path": "finalize_historical_review.py",
+      "bytes": 8418,
+      "sha256": "65eafe6470575de4142da5a81ed1da5491772b2f47f89b1af3877b011e7ad715"
     },
     {
       "path": "function-retention-710.diff",
@@ -181,6 +192,11 @@
       "path": "input-test-runtime-readback.json",
       "bytes": 565,
       "sha256": "1bea77183841011344cfd6680fc1c3c18cdb2555edc5b43ef8d8e6b435dd9d5b"
+    },
+    {
+      "path": "input-test-successor-comparison.json",
+      "bytes": 3459,
+      "sha256": "06635bd5250d3f4be1233cb30ae9978b1a413bf5bfd745dd3086a886d4b8324b"
     },
     {
       "path": "map-delivery-check_docs.py.txt",
@@ -283,6 +299,11 @@
       "sha256": "1c1ad60795938862e64b11fdf9512e201ca591106fec90a451e29bb4ccd14fe5"
     },
     {
+      "path": "map-published-documentation-run.json",
+      "bytes": 25282,
+      "sha256": "fb6e5cf55466ffdb4cd55747c72d7f3b2cb24854763f6faf3e4498160f2e4dcb"
+    },
+    {
       "path": "map-qualification-initial.json",
       "bytes": 5585,
       "sha256": "c385f6f11afadc2502253c7b26ac6a4c0507f083eeb367b9e82a17ae0a06952f"
@@ -381,6 +402,11 @@
       "path": "readme-main.md",
       "bytes": 16533,
       "sha256": "c8e76bf53c6ee974f5f2d8d8d44651cab03515dd3f68ca563769f07bf8a2c846"
+    },
+    {
+      "path": "remote-authentication-checkpoint.json",
+      "bytes": 67089,
+      "sha256": "6e626fc5cc1fb244c8eb0b4f5308ef5710988ce7170ec4fa412f5aab4b5f1c2e"
     },
     {
       "path": "selected-pr-metadata.json",
@@ -561,6 +587,16 @@
       "path": "window-runtime-readback.json",
       "bytes": 2958,
       "sha256": "8959d7e086882e28c501e1d5ec5e31cd3b8a399d4dab094b2fe61085059fbcb8"
+    },
+    {
+      "path": "window-web-guard-pure-fixture.log",
+      "bytes": 94,
+      "sha256": "208a340ebe2b2ecc4bc6925342fcb07665525475d96378f46137fff16fadd607"
+    },
+    {
+      "path": "window-web-guard-qualification.json",
+      "bytes": 1196,
+      "sha256": "a0fd466a95b519da21365990e7607cf8b91562387a90aa0d7a3fc925a80cb818"
     }
   ]
 }

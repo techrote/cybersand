@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "candidate_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+  "candidate_tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+  "executed_source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+  "executed_tree": "524274b86054f5a906498751bebb9a9980c0528f",
+  "run_id": 47405209379,
+  "attempt": 1,
+  "conclusion": "success",
+  "url": "https://github.com/techrote/cybersand/actions/runs/47405209379",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Check out pinned companion workspace documentation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Check out current source and complete audited history",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Validate active CI provider policy",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Test CI provider policy checker",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Validate Actions syntax with pinned actionlint",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Audit workflow inventory and scheduling policies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Retain machine-readable workflow inventory",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Validate current documentation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Validate dependency pins and published runtime provenance",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Verify read-only CI coordination and publication custody contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Verify soliding object reuse and original compiler contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Retain soliding build contract evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Check LCB capability matrix is source-derived",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Check LCB policy wire/hash contract vectors",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15
+    },
+    {
+      "name": "Check native LCB setup and run receipt canonical vectors",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16
+    },
+    {
+      "name": "Check material catalogue shadow compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Check LCB scenario definitions and registry are source-derived",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18
+    },
+    {
+      "name": "Verify retained M11 records against their audited Git revision",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    },
+    {
+      "name": "Test validation failure contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20
+    },
+    {
+      "name": "Test soliding evidence integrity contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21
+    },
+    {
+      "name": "Test coupled-lockstep evidence reducer contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22
+    },
+    {
+      "name": "Evaluate current retrieval routes",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23
+    },
+    {
+      "name": "Evaluate the recovered map authoring retrieval questions",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 24
+    },
+    {
+      "name": "Retain the additive map retrieval evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25
+    },
+    {
+      "name": "Validate Git LFS objects and whitespace",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26
+    },
+    {
+      "name": "Retain retrieval evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27
+    },
+    {
+      "name": "Retain material catalogue parity evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28
+    },
+    {
+      "name": "Post Check out current source and complete audited history",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 55
+    },
+    {
+      "name": "Post Check out pinned companion workspace documentation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 56
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 57
+    }
+  ],
+  "source_invariance": {
+    "changed_paths": [
+      ".github/workflows/documentation.yml"
+    ],
+    "change_scope": "One branch route and two additive retrieval/custody steps; no original command, job budget, application or runtime input changed.",
+    "original_steps_preserved": true,
+    "original_job_minutes": 240,
+    "parsed_entire_workflow_equality_after_exact_additions_removed": true,
+    "removed_additive_steps": [
+      "Evaluate the recovered map authoring retrieval questions",
+      "Retain the additive map retrieval evidence"
+    ]
+  },
+  "retrieval_readback": {
+    "artifact": 15879989163,
+    "bytes": 93763,
+    "sha256": "7609faa0c0043b8e961adc7f8e135923245ab22fcd82ee4fad5ce191f70ccc28",
+    "zip_crc": "pass",
+    "source_file_verified": true,
+    "tree_file_verified": true,
+    "fixture_sha256": "791559a6badb507556e1ba49f565c25d721018cd50b204123d8c4e3935fced59",
+    "questions": 10,
+    "canonical_hit_at_1": 8,
+    "canonical_hit_at_5": 10,
+    "mrr_at_5": 0.8833
+  },
+  "answer_correctness_scope": "Separate ten-question manual source review and two corrected paragraphs recorded in historical/proof/map-manual-answer-review.json. Retrieval ranking alone is not answer correctness.",
+  "physical_evaluation_required": false,
+  "owner_action": "Editorial admission approval; Draft/HOLD remains."
+}

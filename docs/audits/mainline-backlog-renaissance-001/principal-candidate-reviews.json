@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "number": 880,
+      "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "classification": "TARGETED CORRECTION REQUIRED",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Q5 ordinary application and original package evidence is authenticated. The evaluator mounts Main without current_scene and quits on first host retirement; Menu/F2/reopen and saved worker-preference application require corrected observer and fresh installed-package qualification.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/historical/proof/workbench-independent-review.json"
+      ],
+      "known_blockers": [
+        "Owner-evaluator lifecycle correction",
+        "Fresh installed Windows package qualification",
+        "Owner physical evaluation"
+      ],
+      "retirement": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "latest_meaningful_executed_source": "d22128df5ee785d6b08e5515467a26228d8b7da1"
+    },
+    {
+      "number": 879,
+      "head": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "classification": "INTEGRATION DONOR",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Original45/45 Linux and Windows execution remains valid at its qualified source. Useful session interfaces are integrated into3313 with actual Q5 conflict reconciliation; successor qualification and budget custody remain outstanding.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CHECKPOINT-D.md"
+      ],
+      "known_blockers": [
+        "Corrected combined-source full session gate",
+        "Successor owner admission before retirement"
+      ],
+      "retirement": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+      "latest_meaningful_executed_source": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1"
+    },
+    {
+      "number": 884,
+      "head": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+      "classification": "INTEGRATION DONOR",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Original79 apparatus controls do not establish application completion. Combined3313 executes92 controls, but full Windows session reducer refuses different-clock accounting despite45/45 natural exits. Same-parent-clock production/replay correction is active.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CHECKPOINT-D.md"
+      ],
+      "known_blockers": [
+        "Same-parent-clock receipt correction and adverse controls",
+        "Fresh complete session campaign"
+      ],
+      "retirement": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "e9e52801dda9e5397c50d8a750182f11443bbf3b",
+      "latest_meaningful_executed_source": "e9e52801dda9e5397c50d8a750182f11443bbf3b"
+    },
+    {
+      "number": 913,
+      "head": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "classification": "TARGETED CORRECTION REQUIRED",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Actual integrated source has successful full Docs, budget apparatus, Native, Art and scoped Palette campaigns. Full GDE refused22 failed process records across12 fixtures; Windows session45/45 naturally passed but budget replay failed. Owner-wrapper and retained-fixture corrections are active; no product admission claim.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/full-source-failure-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/water-restoration-independent-diagnosis.json",
+        "docs/audits/mainline-backlog-renaissance-001/historical/proof/workbench-independent-review.json"
+      ],
+      "known_blockers": [
+        "Owner evaluator lifecycle",
+        "Explicit writer/reopen process and persistent-store context",
+        "Current-tab/layout/camera fixture reconciliation",
+        "Water fresh-status and settled-layout witness",
+        "Windows liquid-host abnormal retirement",
+        "Same-parent-clock budget receipts",
+        "Fresh full gates and installed Windows package",
+        "Owner physical evaluation"
+      ],
+      "retirement": null,
+      "principal_predecessor": 880,
+      "latest_meaningful_implementation_source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "latest_meaningful_executed_source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6"
+    },
+    {
+      "number": 914,
+      "head": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+      "classification": "ADMISSION READY",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Corrected map-authoring guides passed full materialized Documentation/provenance and exact additive10-question retrieval. Separate manual source review corrected stale platform/deadline prose. Owner editorial decision remains.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/map-corrected-independent-qualification.json",
+        "docs/audits/mainline-backlog-renaissance-001/historical/proof/map-manual-answer-review.json"
+      ],
+      "known_blockers": [],
+      "retirement": null,
+      "latest_meaningful_implementation_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+      "latest_meaningful_executed_source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+      "required_gates": [
+        "Full Documentation and runtime provenance",
+        "Additive map retrieval"
+      ],
+      "gate_scope_review": "Documentation-only protected application/runtime inputs unchanged. Qualifier adds one route and two additive steps; whole parsed workflow equals candidate after removing those additions. Original gates and240-minute budget retained. Manual content review is separate from ranking.",
+      "qualification": [
+        {
+          "name": "Full Documentation and runtime provenance",
+          "source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+          "source_relation": "unchanged-input-proof",
+          "input_invariance_evidence": "docs/audits/mainline-backlog-renaissance-001/map-corrected-independent-qualification.json",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47405209379"
+        },
+        {
+          "name": "Additive map retrieval",
+          "source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+          "source_relation": "unchanged-input-proof",
+          "input_invariance_evidence": "docs/audits/mainline-backlog-renaissance-001/map-corrected-independent-qualification.json",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47405209379"
+        }
+      ],
+      "physical_evaluation_required": false,
+      "owner_action": "Editorial admission approval; preserve Draft/HOLD until explicit owner action."
+    },
+    {
+      "number": 915,
+      "head": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472",
+      "classification": "ADMISSION READY",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Report-only portfolio verifier passed31 independent controls and exact published-source full Documentation, including actual materialized runtime provenance. No bypass or mutation authority.",
+      "evidence": [
+        "https://github.com/techrote/cybersand/actions/runs/47399204211"
+      ],
+      "known_blockers": [],
+      "retirement": null,
+      "latest_meaningful_implementation_source": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472",
+      "latest_meaningful_executed_source": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472",
+      "required_gates": [
+        "Full Documentation and portfolio controls"
+      ],
+      "gate_scope_review": "Software-only reporting tool, canonical documentation and31-control workflow registration. Exact-head full Documentation executes original provenance/retrieval obligations; no application change or physical acceptance applicable.",
+      "qualification": [
+        {
+          "name": "Full Documentation and portfolio controls",
+          "source": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47399204211"
+        }
+      ],
+      "physical_evaluation_required": false,
+      "owner_action": "Software admission approval; ordinary merge procedure after main reauthentication."
+    },
+    {
+      "number": 918,
+      "head": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Four-line input-ordering residual projected exactly onto main. Exact-tree local execution passed90 headless assertions; five graphical assertions and both-platform graphical qualification remain unestablished. Two terminated graphical attempts remain incomplete.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/historical/proof/input-test-successor-comparison.json",
+        "https://github.com/techrote/cybersand/pull/918"
+      ],
+      "known_blockers": [
+        "Fresh complete95-assertion graphical execution on Linux and Windows"
+      ],
+      "retirement": null,
+      "principal_predecessor": 328,
+      "latest_meaningful_implementation_source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+      "latest_meaningful_executed_source": "71fe29f94096f73640de4b1e71effb9a0be6535f"
+    },
+    {
+      "number": 919,
+      "head": "4c328d68c70376a3922236802ee685eb747ead95",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "confidence": "high",
+      "review_scope": "actual-resulting-source-execution",
+      "classification_reason": "Exact five-file window-placement recovery includes Web no-op guard. Fourteen pure controls passed on exact tree; prior launcher/player executions precede guard and retain original scope. Application/Windows package and physical evaluation remain.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/historical/proof/window-exact-tree-recovery.json",
+        "https://github.com/techrote/cybersand/pull/919"
+      ],
+      "known_blockers": [
+        "Fresh application and Windows graphical qualification",
+        "Source-matched portable evaluator",
+        "Owner physical evaluation"
+      ],
+      "retirement": null,
+      "principal_predecessor": 327,
+      "latest_meaningful_implementation_source": "4c328d68c70376a3922236802ee685eb747ead95",
+      "latest_meaningful_executed_source": "9590bb62d77a33fedc684f85298ed212c350d0cd"
+    }
+  ]
+}
