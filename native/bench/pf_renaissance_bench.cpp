@@ -141,6 +141,18 @@ Scene synthetic(const std::string& name, int w, int h) {
                 box(s, x0 + rw / 2 - 2, y0 + 4, x0 + rw / 2 + 2, y0 + rh - 4 - fill - 8, W);
             }
         s.edit = {16 + 96 / 2, 64 + 2};
+    } else if (name == "wall") {
+        // Waterwall: a tall open-sided block of Water standing on the floor
+        // (WAVE-WATERWALL-001 "reservoir"); probe = the source footprint.
+        box(s, 4, h - 8 - 160, 204, h - 8, Wt);
+        s.probe = {4, 0, 200, h - 8};
+    } else if (name == "falls") {
+        // Platform-edge waterfall into a basin (WAVE-WATERWALL-001 "falls");
+        // probe = the platform water.
+        box(s, 4, 200, 224, 204, W);
+        box(s, 4, 140, 224, 200, Wt);
+        box(s, 380, h - 68, 384, h - 8, W);
+        s.probe = {4, 0, 220, 200};
     } else if (name == "bell") {
         // Diving bell: an inverted container whose trapped air is pushed on by
         // a deep pool. With air-pocket pressure the inside level stays well

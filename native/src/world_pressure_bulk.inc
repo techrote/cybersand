@@ -5,7 +5,9 @@
 // gas gauges, unchanged) drives a bulk, conservative Water transport that
 // replaces the per-cell PressureFlow kernel. Each tick:
 //   covered pass  (per chunk column, read-only) which Water cells have Water
-//                 directly above them, and which block rows hold Water;
+//                 directly above them, which block rows hold Water, and which
+//                 Water is in a falling run (keeps its velocity, never
+//                 compresses or compacts, so a pour stays one stream);
 //   row pass      (per chunk row band) every Water cell updates its PF velocity
 //                 from the same head-gradient stencil and constants (plus an
 //                 overfill stiffness head), proposes one lateral transfer, and
@@ -58,6 +60,8 @@ struct World::PressureBulkState {
         std::vector<std::int64_t> room, handed;
         std::vector<std::int8_t> dir;
         std::vector<std::uint8_t> kind;   // 0 solid, 1 Empty, 2 Water
+        std::vector<std::uint8_t> air;    // Water in a falling run (never compresses)
+        std::vector<std::uint8_t> drop;   // the falling run's lowest cell (no levelling)
         std::vector<Chunk*> chunk;
         std::vector<std::size_t> index;
     };
@@ -65,11 +69,12 @@ struct World::PressureBulkState {
     std::vector<std::size_t> by_row;               // slot indices sorted by (y, x)
     std::vector<Task> column_tasks, row_tasks;
     std::vector<std::size_t> column_parity[2];     // column task indices by chunk-x parity
-    std::vector<std::uint64_t> changed, live, covered; // per slot x words
+    std::vector<std::uint64_t> changed, live, covered, airborne, dropping; // per slot x words
     std::vector<RowScratch> scratch;               // per row task
     struct RunEnd { std::size_t slot = 0; std::int32_t ly = -1; };  // ly < 0: no open run
     std::vector<std::vector<RunEnd>> runs;         // per column task: compaction write cell per x
     std::vector<std::vector<std::int64_t>> pending; // per column task: overfill carried up each x
+    std::vector<std::vector<std::uint8_t>> falling;  // per column task: falling-run sweep state per x
     std::size_t words = 0;
     std::uint64_t ticks = 0, moved_units = 0;
 };
@@ -90,6 +95,8 @@ void World::reserve_pressure_bulk() {
     state.changed.reserve(config_.maximum_chunk_count * state.words);
     state.live.reserve(config_.maximum_chunk_count * state.words);
     state.covered.reserve(config_.maximum_chunk_count * state.words);
+    state.airborne.reserve(config_.maximum_chunk_count * state.words);
+    state.dropping.reserve(config_.maximum_chunk_count * state.words);
 }
 
 void World::advance_pressure_bulk(TickStats& stats) {
@@ -127,6 +134,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
     state.changed.assign(slot_count * words, 0U);
     state.live.assign(slot_count * words, 0U);
     state.covered.assign(slot_count * words, 0U);
+    state.airborne.assign(slot_count * words, 0U);
+    state.dropping.assign(slot_count * words, 0U);
     // Processable blocks: active and inside the selected cores.
     for (auto& slot : state.slots) {
         if (!slot.chunk->active) continue;
@@ -165,6 +174,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
     if (state.scratch.size() < state.row_tasks.size()) state.scratch.resize(state.row_tasks.size());
     if (state.runs.size() < state.column_tasks.size()) state.runs.resize(state.column_tasks.size());
     if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
+    if (state.falling.size() < state.column_tasks.size()) state.falling.resize(state.column_tasks.size());
     const auto slot_of = [&](ChunkCoord coord) -> std::size_t {
         const auto it = std::lower_bound(state.slots.begin(), state.slots.end(), coord, [](const auto& s, const ChunkCoord& c) {
             return s.coord.x != c.x ? s.coord.x < c.x : s.coord.y < c.y;
@@ -346,6 +356,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // and a write cell only ever gains visible quantity. A body mask or a
         // sleeping block ends the run.
         {
+            constexpr std::int32_t kFallingRun = -2;  // RunEnd::ly inside a falling run
             auto& runs = state.runs[task_index];
             runs.assign(static_cast<std::size_t>(size), {});
             for (auto k = task.count; k-- > 0;) {
@@ -373,7 +384,17 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             run.ly = -1;
                             continue;
                         }
-                        if (run.ly < 0) { run = {slot_index, ly}; continue; }
+                        if (run.ly == kFallingRun) continue;
+                        if (run.ly < 0) {
+                            // A run resting on Empty is falling: it keeps its shape.
+                            // (The world's edge or a body below is support.)
+                            const auto bx = origin_x + lx, by = origin_y + ly + 1;
+                            if (find_chunk(address(bx, by).chunk) != nullptr && material_at(bx, by) == Material::Empty &&
+                                !masked(bx, by))
+                                run.ly = kFallingRun;
+                            else run = {slot_index, ly};
+                            continue;
+                        }
                         auto& side = slot.chunk->pressure->cells[at];
                         auto visible = static_cast<std::int64_t>(cell.state_a_value());
                         auto over = static_cast<std::int64_t>(side.overfill);
@@ -483,6 +504,10 @@ void World::advance_pressure_bulk(TickStats& stats) {
                                 if (cell_ref.slot->chunk->cells[cell_ref.at].material_value() != Material::Empty) continue;
                                 if (below.slot->chunk->cells[below.at].material_value() == Material::Empty) continue;
                                 const auto wx = cell_ref.slot->coord.x * size + cx, wy = origin_y + row;
+                                // Never above both neighbouring surfaces (no growing spike).
+                                if (material_at(wx - 1, wy) == Material::Empty && material_at(wx + 1, wy) == Material::Empty &&
+                                    material_at(wx - 1, wy + 1) == Material::Empty && material_at(wx + 1, wy + 1) == Material::Empty)
+                                    continue;
                                 if (masked(wx, wy)) continue;
                                 if (pressure_->gauge_of_label(cell_ref.slot->chunk->pressure->cells[cell_ref.at].gas) >
                                     quantity) continue;
@@ -545,6 +570,42 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 }
             }
         }
+        // Airborne: Water in a falling run, i.e. a touching run of Water whose
+        // lowest cell has open, resident Empty below. Such Water neither
+        // compresses, compacts nor changes its sideways velocity. Dropping: the
+        // run's lowest cell, which also never levels sideways.
+        // Bottom-up per x: 0 support, 1 open Empty, 2 falling Water.
+        auto& below = state.falling[task_index];
+        below.assign(static_cast<std::size_t>(size), 0);
+        for (auto k = task.count; k-- > 0;) {
+            const auto slot_index = task.first + k;
+            auto& slot = state.slots[slot_index];
+            if (k + 1 == task.count || state.slots[slot_index + 1].coord.y != slot.coord.y + 1) {
+                // The row under this chunk: open only if resident Empty.
+                const auto* lower = find_chunk({slot.coord.x, slot.coord.y + 1});
+                for (std::int32_t lx = 0; lx < size; ++lx) {
+                    const auto bx = slot.coord.x * size + lx, by = (slot.coord.y + 1) * size;
+                    below[static_cast<std::size_t>(lx)] =
+                        lower != nullptr && lower->cells[static_cast<std::size_t>(lx)].material_value() == Material::Empty &&
+                        !masked(bx, by) ? 1 : 0;
+                }
+            }
+            for (std::int32_t ly = size; ly-- > 0;) {
+                for (std::int32_t lx = 0; lx < size; ++lx) {
+                    const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
+                    auto& state_below = below[static_cast<std::size_t>(lx)];
+                    const auto material = slot.chunk->cells[at].material_value();
+                    const bool body = masked(slot.coord.x * size + lx, slot.coord.y * size + ly);
+                    if (material == Material::Water && !body) {
+                        if (state_below == 1) bit_set(state.dropping, slot_index, at);
+                        state_below = state_below != 0 ? 2 : 0;
+                        if (state_below == 2) bit_set(state.airborne, slot_index, at);
+                    } else {
+                        state_below = material == Material::Empty && !body ? 1 : 0;
+                    }
+                }
+            }
+        }
     };
 
     // ---- Pass 2: rows. ----
@@ -558,6 +619,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
         const auto width = static_cast<std::size_t>((state.slots[last_slot].coord.x - state.slots[first_slot].coord.x + 1) * size);
         for (auto* v : {&scratch.mass, &scratch.over, &scratch.flow, &scratch.out, &scratch.proposed}) v->assign(width, 0);
         scratch.dir.assign(width, 0);
+        scratch.air.assign(width, 0);
+        scratch.drop.assign(width, 0);
         scratch.kind.assign(width, 0);
         scratch.chunk.assign(width, nullptr);
         scratch.index.assign(width, 0);
@@ -614,6 +677,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
                     const auto material = cell.material_value();
                     const bool masked = has_masks && obstacle_at(first_x + static_cast<std::int64_t>(i), y) != 0U;
                     scratch.kind[i] = masked ? 0 : material == Material::Empty ? 1 : material == Material::Water ? 2 : 0;
+                    scratch.air[i] = scratch.kind[i] == 2 && bit_test(state.airborne, s, at) != 0U ? 1 : 0;
+                    scratch.drop[i] = scratch.kind[i] == 2 && bit_test(state.dropping, s, at) != 0U ? 1 : 0;
                     scratch.mass[i] = scratch.kind[i] == 2 ? static_cast<std::int32_t>(cell.state_a_value()) : 0;
                     scratch.over[i] = scratch.kind[i] == 2 ? static_cast<std::int32_t>(slot.chunk->pressure->cells[at].overfill) : 0;
                     scratch.flow[i] = scratch.kind[i] == 2 ? slot.chunk->pressure->cells[at].flow : 0;
@@ -664,7 +729,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 }
                 const auto band = std::max<std::int64_t>(1, ((flow == 0 ? P::kStartDeadBand255 : P::kMovingDeadBand255) *
                                                              maximum + 127) / 255);
-                if (gradient > band || gradient < -band) {
+                // Water in a falling run keeps the sideways velocity it left with
+                // (heads and friction mean nothing in mid-air), so a pour stays a
+                // coherent stream; its lowest cell does not level sideways.
+                const bool falling = scratch.drop[i] != 0U;
+                const bool in_air = scratch.air[i] != 0U;
+                if (!in_air && (gradient > band || gradient < -band)) {
                     const auto scale = maximum * P::kAccelDenominator;
                     const auto numerator = gradient * P::kAccelNumerator;
                     auto delta = numerator / scale;
@@ -673,7 +743,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                     if ((remainder < 0 ? -remainder : remainder) * 256 > roll * scale) delta += remainder < 0 ? -1 : 1;
                     flow += delta;
                 }
-                if (flow != 0) {
+                if (flow != 0 && !in_air) {
                     const auto magnitude = flow < 0 ? -flow : flow;
                     const auto loss_numerator = magnitude * (256 - P::kRetain);
                     auto loss = loss_numerator / 256;
@@ -702,7 +772,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         if ((numerator % P::kFlowScale) * 256 >
                             static_cast<std::int64_t>(deterministic_random(x, y, 232U)) * P::kFlowScale) ++want;
                     }
-                } else if (!covered) {
+                } else if (!covered && !falling) {
                     // Resting surface skin: the FreeMass 3/4 levelling rule.
                     const auto side = static_cast<std::int8_t>(deterministic_direction(x, y));
                     for (const auto s2 : {side, static_cast<std::int8_t>(-side)}) {
@@ -739,7 +809,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
             // already knows its own accepted rightward outflow; leftward
             // transfers then resolve left-to-right.
             const auto overfill_room = [&](std::size_t t) {
-                return scratch.kind[t] == 2 ? maximum - static_cast<std::int64_t>(scratch.over[t]) : std::int64_t{0};
+                // Falling Water never compresses (nothing below to push against).
+                return scratch.kind[t] == 2 && scratch.air[t] == 0U ? maximum - static_cast<std::int64_t>(scratch.over[t])
+                                                                     : std::int64_t{0};
             };
             auto& room = scratch.room;
             room.assign(width, 0);
