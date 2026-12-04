@@ -145,7 +145,7 @@ func run() -> void:
 	check(retired.get("resources_retired",false),"actual_whole_owner_resource_retirement")
 	view.free()
 	print("M5_MICRO_SAME_SPACE_CONTROL ",JSON.stringify({"case_id":"M5-supp-same-owner-raw-physics-001",
-		"status":"PASS" if failures.is_empty() else "FAIL","checks":checks,"failures":failures,"completed_intervals":completed,
+		"ok":failures.is_empty(),"status":"PASS" if failures.is_empty() else "FAIL","checks":checks,"failures":failures,"completed_intervals":completed,
 		"actual_full_body_contact":full_contact,"actual_native_terrain_contact":terrain_contact,"translation_observed":moved,
 		"installation_expected":{"occupied":[0,0,1,0,0,1,0,2],"mass":4.0,"inertia":25.0 / 6.0,"com":[0.75,1.25],"pose":[104.0,150.0,0.0],"velocity":[0.0,0.0,0.0]},
 		"installation_actual":installed.get("physical_evidence",{}),

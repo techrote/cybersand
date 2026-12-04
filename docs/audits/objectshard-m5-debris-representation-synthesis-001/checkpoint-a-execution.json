@@ -1,0 +1,234 @@
+{
+  "schema": "cybersand.m5.synthesis-checkpoint.v1",
+  "source": "effc51415787e1fd049848cc88e5d624f8cae50c",
+  "tree": "cdf87ab364780cc0dc7875d7213cdf4de9413e79",
+  "parent": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+  "run": 47404569242,
+  "write_set": [
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eaf8a1fbdce44837d0f5e059818436ba0a95fa73"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb07febbf6a1a00b8a7458b3b01b25ce6e561a0c"
+    },
+    {
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7820151524e171bbddfdcc2debe9b4da1e912c98"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98f237a5617acb06404cc9105081f5d9cfaf3eab"
+    },
+    {
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "becb355e911a23dc8cb591c18b39815038cda1a1"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ab3494d161da3ffdd00b0a31e58e84073044030"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_synthesis.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26ed4d2da16b7ad44853543ec1eb63434411655f"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a8a8c2fe3a9cbd0a112e6840915d22f35934a23"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/lab.hpp",
+      "sha": "ff986776666eee1b40ed156eec10a9c77634f327",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "sha": "b3e16712a1428451465ffd90b98e03dd70c2670c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+      "sha": "e3f32491c9e817abbfb54bcf09eac1d5350d564e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "sha": "f53a3e1e99ff51bd215d0ad81a4ad53d27c1eb56",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/synthesis-integration.md",
+      "sha": "2012baf6150fbd3bc4e788d5ba52cb5489b20e9f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "godot/scripts/object_shard_microfragment_destination.gd",
+      "sha": "b2a2e2efb8910bfbf40a9adc26b99d2f7713edab",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "godot/tests/test_object_shard_microfragment_raw_physics.gd",
+      "sha": "6ab725aa4e6dd95e158699acc80f8e538ddd8f99",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "godot/tests/test_object_shard_microfragment_same_space.gd",
+      "sha": "15c038bbc7fc23f34237b7d14cea8010e787f6ea",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "godot/scripts/object_shard_m5_synthesis_lab.gd",
+      "sha": "fafff260bd7314a37b64df11c3dba60269834473",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "godot/object_shard_m5_synthesis.tscn",
+      "sha": "664d3457c9d59633b0855d0eddbdc3083993bebf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/microfragment-local-control-recovery.json",
+      "sha": "90f0bae80225653f7a7bd29f5af14d34f13ac674",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/objectshard-m5-synthesis.yml",
+      "sha": "f1adcea962823e1d9d819b646f5814d8d28bf36d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "sha": "4fd7500cc8dd0fa0617849e4d2a6d603924d3fa1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/canonical.py",
+      "sha": "40304a1bb1a147ecd5e7dc9455c568e420c15dc4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_canonical.py",
+      "sha": "4b8ecd0ec59daccbe583c4264b1f94e0664dc780",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/capture_witness.cpp",
+      "sha": "a8e3b783de46bb5b6448af1657e6d0cc27fc9631",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/common_register.py",
+      "sha": "9a865f7c1e97b23b0fdf47e912e1487796e34b7a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_engine.py",
+      "sha": "77559a516bb02e0ea7c60d1badf47703cea8ece6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/source-selection.json",
+      "sha": "b0b8b0314af3932acebd185123393cb98488f321",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/common-405-register.json",
+      "sha": "d1ca107a4caf17785d637ad314ca5e217f26081a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/qualification-checkpoint.md",
+      "sha": "6d3a58af5a2692f61ffff81ed91466e1eb4b64a8",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "independent_original_readback_run": 47406390924,
+  "native": {
+    "msvc": "PASS",
+    "linux_optimized": "COORDINATOR_PASS; native-owner link failed missing intermediate objects",
+    "linux_sanitizer": "COORDINATOR_PASS; native-owner link failed missing intermediate objects"
+  },
+  "runtime": {
+    "linux_sha256": "4bb74684f734733243dde0027da79368bede696f00d9edcda37f6ea0940bfc1f",
+    "windows_sha256": "552329069e49755519710ad4d5c9918173940a474033c4e3fb7c2539613767b2",
+    "source_matched_builds": "PASS"
+  },
+  "engine": {
+    "authoritative_transfer": "FAIL: stale_owner_identity before preparation, exact high-bit ObjectID rejected by counter parser",
+    "actual_sixteen_body_rosters": "OBSERVED; no material transfer PASS",
+    "compact_raw": "617 physical checks PASS; missing terminal ok field rejected by wrapper; G5 NOT_RUN",
+    "compact_same_space": "1428 checks,180 actual intervals PASS; missing terminal ok field; zero authoritative micro material"
+  },
+  "gate_disposition": "G2-G4 NOT_QUALIFIED; first execution failures retained",
+  "original_log_identities": [
+    {
+      "path": "m5-synthesis-native-normal-47404569242-1/native-normal/compile-native-owner.log",
+      "size": 579,
+      "sha256": "625958b384673172e635e701cd830ddaf18a82caa2c685b49371825e30e16e88",
+      "truncated": false
+    },
+    {
+      "path": "m5-synthesis-windows-engine-47404569242-1/windows-engine/engine-campaign.json",
+      "size": 4231,
+      "sha256": "cef85e77468ffbf823fca1f1fa91a368bb49e515888d65e1fd181df4c3bca175",
+      "truncated": false
+    },
+    {
+      "path": "m5-synthesis-windows-engine-47404569242-1/windows-engine/test_object_shard_m5_synthesis.log",
+      "size": 7005,
+      "sha256": "bc18181e087fbdf4a03423f5e007648e67a4b21dda598e6dea8db8da0f9093dc",
+      "truncated": false
+    },
+    {
+      "path": "m5-synthesis-windows-engine-47404569242-1/windows-engine/test_object_shard_microfragment_raw_physics.log",
+      "size": 3950,
+      "sha256": "e007726ab90ffb5acba81b927d6e44a7bc68bdbd136297d1330a3acd33a0664d",
+      "truncated": false
+    },
+    {
+      "path": "m5-synthesis-windows-engine-47404569242-1/windows-engine/test_object_shard_microfragment_same_space.log",
+      "size": 2711,
+      "sha256": "d2ab2bc63abccc1f7fe4f3441363de9ad073b3d8d75f2b83995bea646f4f8dc6",
+      "truncated": false
+    }
+  ],
+  "draft": true
+}

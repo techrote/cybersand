@@ -186,8 +186,12 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         return refuse("mechanical_interval_pending");
     auto& c=*shard_lab_->coordinator_;const auto proof=c.m4_owner_readback();
     std::uint64_t native{},generation{},world_id{};
-    if(!mechanical_interval_detail::integer(identity,"native_instance_id",native,true)||
-        !mechanical_interval_detail::integer(identity,"owner_generation",generation,true)||
+    // Godot RefCounted ObjectIDs use the high uint64 bit. Variant carries the
+    // exact signed int64 bit pattern; numeric-counter bounds do not apply.
+    if(!identity.has("native_instance_id")||identity["native_instance_id"].get_type()!=Variant::INT)
+        return refuse("native_object_identity_type");
+    native=static_cast<std::uint64_t>(static_cast<std::int64_t>(identity["native_instance_id"]));
+    if(!mechanical_interval_detail::integer(identity,"owner_generation",generation,true)||
         !mechanical_interval_detail::integer(identity,"world_incarnation",world_id,true)||
         native!=get_instance_id()||generation!=mechanical_.generation||world_id!=proof.world_incarnation)
         return refuse("stale_owner_identity");

@@ -140,8 +140,28 @@ func specimen(count: int, dynamic: bool, interruption: String = "", workers: int
 		return
 	var ordinary: Dictionary = {}
 	if count == 16:
+		var before_probe: Dictionary = owner.material_snapshot()
 		ordinary = value.world.object_shard_prepare_next()
-		check(str(ordinary.get("outcome","")) == "Capacity","ordinary seventeenth rigid admission refuses at actual sixteen")
+		var after_probe: Dictionary = owner.material_snapshot()
+		ordinary["fragment_refusal_delta"] = int(after_probe.metrics.fragment_refusals) - int(before_probe.metrics.fragment_refusals)
+		ordinary["full_body_count"] = owner.roster_status().body_ids.size()
+		for shard: Dictionary in before_probe.shards:
+			if int(shard.id) == id:
+				ordinary["source_payload_before"] = str(shard.payload_digest)
+		for shard: Dictionary in after_probe.shards:
+			if int(shard.id) == id:
+				ordinary["parent_fragment_deferred"] = bool(shard.fragment_deferred)
+				ordinary["parent_split_pending"] = bool(shard.split_pending)
+				ordinary["source_payload_after"] = str(shard.payload_digest)
+		# prepare_next may finish its later native discovery with Busy. The
+		# actual split refusal is the per-parent deferred flag and counter.
+		check(str(ordinary.get("outcome","")) in ["Busy","Capacity"]
+			and ordinary.get("parent_fragment_deferred",false)
+			and ordinary.get("parent_split_pending",false)
+			and int(ordinary.fragment_refusal_delta) == 1
+			and int(ordinary.full_body_count) == 16
+			and ordinary.source_payload_before == ordinary.source_payload_after,
+			"ordinary full-rigid split actually deferred at installed sixteen")
 	var before_tick: int = value.world.get_tick_index()
 	var before: int = census(owner)
 	var transfer: Dictionary = owner.request_m5_transfer(id,dynamic,interruption)
@@ -160,7 +180,7 @@ func specimen(count: int, dynamic: bool, interruption: String = "", workers: int
 	if not check(transfer.get("accepted",false) and str(transfer.get("phase","")) == "Complete",
 		label+":actual authoritative transfer completed"):
 		records.append({"case_id":label,"failure":transfer,"status":owner.m5_status(),
-			"physical_roster":value.physical})
+			"physical_roster":value.physical,"ordinary_rigid_refusal":ordinary})
 		close(value)
 		return
 	transfer = transfer.duplicate(true)

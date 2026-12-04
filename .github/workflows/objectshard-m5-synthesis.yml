@@ -135,6 +135,7 @@ jobs:
             --platform linux --godot-archive "$RUNNER_TEMP/godot.zip" \
             --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
+            --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
             --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
             --output build/m5-synthesis/linux-engine
@@ -242,6 +243,7 @@ jobs:
             --platform windows --godot-archive "$RUNNER_TEMP/godot.zip" \
             --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
+            --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
             --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
             --output build/m5-synthesis/windows-engine

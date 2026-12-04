@@ -153,7 +153,7 @@ func run() -> void:
 	check(disposal.get("resources_retired",false),"real_resource_disposal")
 	view.free()
 	print("M5_MICRO_RAW_PHYSICS_CONTROL ",JSON.stringify({"case_id":"M5-supp-raw-same-owner-physical-001",
-		"status":"PASS" if failures.is_empty() else "FAIL","checks":checks,"failures":failures,
+		"ok":failures.is_empty(),"status":"PASS" if failures.is_empty() else "FAIL","checks":checks,"failures":failures,
 		"actual_body_contact":body_contact,"actual_terrain_contact":terrain_contact,"actual_translation":moved,
 		"installation_expected":{"occupied":[0,0,1,0,0,1,0,2],"mass":4.0,"inertia":25.0 / 6.0,"com":[0.75,1.25],"pose":[104.0,150.0,0.0],"velocity":[0.0,0.0,0.0]},
 		"installation_actual":installed.get("physical_evidence",{}),

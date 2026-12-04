@@ -260,8 +260,15 @@ def reduce_report(report):
         require(row["initial_census"] == row["final_census"] == len(roster)*19-1,
                 "Complete authored RedBrick population census mismatch")
         if len(roster) == 16:
-            require(row["ordinary_rigid_refusal"].get("outcome") == "Capacity",
-                    "Sixteen-body specimen lacks ordinary rigid capacity refusal")
+            refusal=row["ordinary_rigid_refusal"]
+            require(refusal.get("outcome") in ("Busy","Capacity") and
+                    refusal.get("parent_fragment_deferred") is True and
+                    refusal.get("parent_split_pending") is True and
+                    refusal.get("fragment_refusal_delta")==1 and refusal.get("full_body_count")==16 and
+                    digest_value(refusal["source_payload_before"]) ==
+                    digest_value(refusal["source_payload_after"]) ==
+                    digest_value(row["transfer"]["capture"]["parent_payload_digest"]),
+                    "Sixteen-body specimen lacks actual deferred rigid split and retained source")
         completed = integer(row["completed_intervals"], "completed intervals", 1, 1000000)
         after = row["after"]
         require(after["tick"] == reduced["native_tick"] + completed,
