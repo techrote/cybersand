@@ -1735,8 +1735,12 @@ Outcome Coordinator::reconcile_overlap() {
         const auto at=attached_ ? static_cast<std::size_t>(proposed_indices_[entry]) : entry;
         if (!proposed_mask_[at]) continue;
         const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
+        // Most occupied raster cells are empty native space or retained hard
+        // terrain. Neither requires a relocation payload; read state and
+        // temperature only for an actual movable native carrier.
+        const auto material=world_->stored_material(x,y);
+        if (material==Material::Empty || MaterialRules::is_hard_surface(material)) continue;
         const auto payload=inspect_world(x,y);
-        if (payload.material==Material::Empty || MaterialRules::is_hard_surface(payload.material)) continue;
         if (relocations_.size()==relocations_.capacity())
             return reject(Outcome::Capacity,"displacement_plan","relocation_inventory_capacity",at,true);
         bool found=false;
