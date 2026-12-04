@@ -86,9 +86,36 @@ struct FragmentCapture {
     Bounds source_bounds{}, bounds{};
     std::uint64_t world_incarnation{}, captured_tick{}, material_revision{},
         topology_revision{}, geometry_revision{}, mask_digest{}, shape_digest{}, payload_digest{};
+    std::uint64_t component_digest{}; // canonical exact atom tuples, indices and clocks
     std::uint32_t component_root{}; // one plus the row-major structural seed
     MassProperties mass{}; // relative to the captured (padded) bounds
     std::vector<FragmentAtom> atoms;
+};
+// Experimental admission vocabulary. Only ReferenceHold has a new storage
+// implementation; ordinary rigid admission retains the existing protocol.
+inline constexpr std::uint32_t kFragmentAdmissionVersion=1;
+enum class FragmentDestination : std::uint8_t { Rigid, NativeDebris, Microfragment, ReferenceHold, Deferred };
+enum class FragmentHoldStage : std::uint8_t { Empty, Reserved, CommittedHeld, Complete, Quarantined };
+struct FragmentReservation {
+    std::uint32_t version{kFragmentAdmissionVersion};
+    FragmentDestination destination{FragmentDestination::Deferred};
+    Handle source{};
+    std::uint64_t transaction{}, generation{}, world_incarnation{}, captured_tick{};
+    std::uint64_t payload_digest{}, component_digest{}, geometry_revision{}, occupancy_revision{}, occupancy_world_token{};
+    std::uint32_t reserved_atoms{};
+    bool operator==(const FragmentReservation&) const = default;
+};
+// One bounded in-flight/reference custody record IN the existing Registry.
+// A reservation is never inventory. Only the successful debit prefix owns
+// material. This inert holder has no contact, chemistry or deposition model.
+struct FragmentHold {
+    FragmentHoldStage stage{FragmentHoldStage::Empty};
+    FragmentReservation reservation{};
+    FragmentCapture capture{};
+    std::uint32_t committed_atoms{};
+    [[nodiscard]] std::span<const FragmentAtom> inventory() const noexcept {
+        return {capture.atoms.data(),committed_atoms};
+    }
 };
 struct Geometry {
     std::uint64_t revision{}, material_revision{}, topology_revision{};
@@ -262,6 +289,7 @@ public:
     [[nodiscard]] Outcome retire(Handle handle) noexcept;
     [[nodiscard]] Outcome rebuild_geometry(Handle handle, std::uint64_t semantic_tick) noexcept;
     [[nodiscard]] Counts inventory_counts() const noexcept;
+    [[nodiscard]] const FragmentHold& fragment_hold() const noexcept { return fragment_hold_; }
     [[nodiscard]] MemoryUsage memory_usage() const noexcept;
     // Explicit whole-session disposal. Returns exact disposed role counts; old
     // handles remain invalid even when their roster slots are reused.
@@ -274,6 +302,15 @@ private:
     // their own fresh capture. External copies confer no transfer authority.
     [[nodiscard]] Outcome stage_fragment(const FragmentCapture& capture,
         std::uint64_t semantic_tick, Handle& child);
+    [[nodiscard]] Outcome validate_fragment_capture(const FragmentCapture& capture,
+        std::uint64_t tick) const noexcept;
+    [[nodiscard]] Outcome reserve_fragment_hold(FragmentCapture&& capture, std::uint64_t transaction,
+        std::uint64_t occupancy_revision, std::uint64_t occupancy_world_token, FragmentReservation& result);
+    [[nodiscard]] Outcome commit_fragment_hold(const FragmentReservation& reservation, std::uint64_t tick) noexcept;
+    [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
+    [[nodiscard]] Outcome complete_fragment_hold(const FragmentReservation& reservation) noexcept;
+    FragmentHold fragment_hold_{};
+    std::uint64_t fragment_hold_generation_{};
     Limits limits_{};
     std::uint64_t session_{}, world_incarnation_{}, next_id_{};
     std::vector<Shard> shards_;

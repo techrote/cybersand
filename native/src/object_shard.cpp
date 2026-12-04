@@ -564,6 +564,18 @@ Outcome Registry::capture_fragment(Handle parent_handle, std::uint64_t tick, Fra
             capture.atoms.push_back({at,local,parent->payload(at),parent->role(at),parent->schedule_[at]});
         }
     } catch (const std::bad_alloc&) { return Outcome::Capacity; }
+    capture.component_digest=kHashOffset;
+    hash_value(capture.component_digest,capture.component_root);
+    for (const auto& atom:capture.atoms) {
+        auto& hash=capture.component_digest;
+        hash_value(hash,atom.source_index);hash_value(hash,atom.local_index);
+        hash_value(hash,static_cast<std::uint8_t>(atom.payload.material));
+        hash_value(hash,atom.payload.state_a);hash_value(hash,atom.payload.state_b);
+        hash_value(hash,static_cast<std::uint16_t>(atom.payload.temperature));
+        hash_value(hash,static_cast<std::uint8_t>(atom.role));
+        hash_value(hash,atom.schedule.incarnation);hash_value(hash,atom.schedule.birth_tick);
+        hash_value(hash,atom.schedule.next_due_tick);
+    }
     // Same unit-square gameplay mass policy as Shard::rebuild_geometry.
     auto& mass=capture.mass;
     for (const auto& atom:capture.atoms) {
@@ -592,7 +604,7 @@ Outcome Registry::prepare_fragment(Handle parent_handle, std::uint64_t tick, Han
     return stage_fragment(capture,tick,child_handle);
 }
 
-Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t tick, Handle& child_handle) {
+Outcome Registry::validate_fragment_capture(const FragmentCapture& capture, std::uint64_t tick) const noexcept {
     const auto* parent=find(capture.source);
     if (!parent || capture.world_incarnation!=world_incarnation_ ||
         capture.world_incarnation!=parent->world_incarnation_ || capture.captured_tick!=tick ||
@@ -605,6 +617,12 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
         capture.payload_digest!=parent->payload_digest()) return Outcome::Stale;
     if (parent->phase_!=Phase::Active || !parent->authoritative_ || parent->geometry_dirty_ ||
         parent->applied_physics_revision_!=parent->geometry_.revision) return Outcome::Fenced;
+    return Outcome::Accepted;
+}
+
+Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t tick, Handle& child_handle) {
+    const auto valid=validate_fragment_capture(capture,tick);
+    if (valid!=Outcome::Accepted) return valid;
     const auto prepared=prepare(capture.bounds,tick,child_handle);
     if (prepared!=Outcome::Accepted) return prepared;
     auto* child=find(child_handle);
@@ -615,6 +633,97 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
     }
     const auto ready=child->rebuild_geometry(scratch_,tick);
     if (ready!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return ready;}
+    return Outcome::Accepted;
+}
+
+Outcome Registry::reserve_fragment_hold(FragmentCapture&& capture,std::uint64_t transaction,
+        std::uint64_t occupancy_revision,std::uint64_t occupancy_world_token,FragmentReservation& result) {
+    result={};
+    if (fragment_hold_.stage!=FragmentHoldStage::Empty) return Outcome::Capacity;
+    if (!transaction || !occupancy_revision || !occupancy_world_token || capture.atoms.empty())
+        return Outcome::Invalid;
+    if (capture.atoms.size()>16'384 || capture.atoms.size()>limits_.max_area) return Outcome::Capacity;
+    if (fragment_hold_generation_==kNever) return Outcome::GenerationExhausted;
+    const auto valid=validate_fragment_capture(capture,capture.captured_tick);
+    if (valid!=Outcome::Accepted) return valid;
+    FragmentReservation token;
+    token.destination=FragmentDestination::ReferenceHold;token.source=capture.source;
+    token.transaction=transaction;token.generation=++fragment_hold_generation_;
+    token.world_incarnation=capture.world_incarnation;token.captured_tick=capture.captured_tick;
+    token.payload_digest=capture.payload_digest;token.component_digest=capture.component_digest;
+    token.geometry_revision=capture.geometry_revision;token.occupancy_revision=occupancy_revision;
+    token.occupancy_world_token=occupancy_world_token;
+    token.reserved_atoms=static_cast<std::uint32_t>(capture.atoms.size());
+    fragment_hold_.reservation=token;fragment_hold_.capture=std::move(capture);
+    fragment_hold_.committed_atoms=0;fragment_hold_.stage=FragmentHoldStage::Reserved;
+    ++construction_allocations_;
+    peak_retained_bytes_=std::max(peak_retained_bytes_,memory_usage().retained_bytes);
+    result=token;
+    return Outcome::Accepted;
+}
+
+Outcome Registry::cancel_fragment_hold(const FragmentReservation& reservation) noexcept {
+    if (fragment_hold_.reservation!=reservation || fragment_hold_.stage==FragmentHoldStage::Empty)
+        return Outcome::Stale;
+    if (fragment_hold_.stage!=FragmentHoldStage::Reserved) return Outcome::Fenced;
+    fragment_hold_={};
+    return Outcome::Cancelled;
+}
+
+Outcome Registry::commit_fragment_hold(const FragmentReservation& reservation,std::uint64_t tick) noexcept {
+    auto& hold=fragment_hold_;
+    if (hold.stage!=FragmentHoldStage::Reserved || hold.reservation!=reservation) return Outcome::Stale;
+    const auto valid=validate_fragment_capture(hold.capture,tick);
+    if (valid!=Outcome::Accepted) return valid;
+    auto* parent=find(hold.capture.source);
+    const auto count=hold.capture.atoms.size();
+    if (parent->material_revision_>kNever-count || parent->topology_revision_>kNever-count ||
+        parent->geometry_.revision==kNever) return Outcome::GenerationExhausted;
+    const Payload empty{Material::Empty,0,0,limits_.ambient_temperature};
+    std::fill_n(scratch_.seen_.begin(),parent->area(),std::uint8_t{0});
+    std::uint32_t structures=0;
+    for (const auto& atom:hold.capture.atoms) {
+        const auto at=atom.source_index;
+        if (at>=parent->area() || scratch_.seen_[at] || !parent->occupied(at)) return Outcome::Invalid;
+        const auto& clock=parent->schedule_[at];
+        if (parent->payload(at)!=atom.payload || parent->role(at)!=atom.role ||
+            clock.incarnation!=atom.schedule.incarnation || clock.birth_tick!=atom.schedule.birth_tick ||
+            clock.next_due_tick!=atom.schedule.next_due_tick) return Outcome::Stale;
+        const auto admitted=parent->validate_cell_write(at,empty,Role::Empty,tick);
+        if (admitted!=Outcome::Accepted) return admitted;
+        scratch_.seen_[at]=1;
+        if (atom.role==Role::Structural) ++structures;
+    }
+    if (!structures || structures>=parent->counts_.structural) return Outcome::Invalid;
+    const auto cover=parent->build_shape_cover(scratch_,parent->area(),
+        std::span<const std::uint8_t>(scratch_.seen_.data(),parent->area()));
+    if (cover!=Outcome::Accepted) return cover;
+    // Reserved vector already contains the exact tuples. Each successful
+    // source debit extends the authoritative prefix, with no allocation or
+    // callback between debit and credit. Never roll back a committed prefix.
+    hold.stage=FragmentHoldStage::CommittedHeld;
+    for (const auto& atom:hold.capture.atoms) {
+        if (parent->set_cell(atom.source_index,empty,Role::Empty,tick)!=Outcome::Accepted) {
+            parent->phase_=Phase::Quarantined;hold.stage=FragmentHoldStage::Quarantined;
+            return Outcome::Quarantined;
+        }
+        ++hold.committed_atoms;
+    }
+    if (parent->rebuild_geometry(scratch_,tick)!=Outcome::Accepted) {
+        parent->phase_=Phase::Quarantined;hold.stage=FragmentHoldStage::Quarantined;
+        return Outcome::Quarantined;
+    }
+    return Outcome::Accepted;
+}
+
+Outcome Registry::complete_fragment_hold(const FragmentReservation& reservation) noexcept {
+    auto& hold=fragment_hold_;
+    if (hold.stage!=FragmentHoldStage::CommittedHeld || hold.reservation!=reservation)
+        return Outcome::Stale;
+    const auto* parent=find(reservation.source);
+    if (!parent || parent->geometry_dirty_ || parent->applied_physics_revision_!=parent->geometry_.revision ||
+        hold.committed_atoms!=hold.capture.atoms.size()) return Outcome::Fenced;
+    hold.stage=FragmentHoldStage::Complete;
     return Outcome::Accepted;
 }
 
@@ -828,6 +937,7 @@ Counts Registry::inventory_counts() const noexcept {
         counts.products += shard.counts_.products;
         counts.cargo += shard.counts_.cargo;
     }
+    for (const auto& atom:fragment_hold_.inventory()) adjust(counts,atom.role,true);
     return counts;
 }
 MemoryUsage Registry::memory_usage() const noexcept {
@@ -841,6 +951,8 @@ MemoryUsage Registry::memory_usage() const noexcept {
         result.live_bytes += current.live_bytes;
         result.retained_bytes += current.retained_bytes;
     }
+    result.live_bytes+=live(fragment_hold_.capture.atoms);
+    result.retained_bytes+=retained(fragment_hold_.capture.atoms);
     result.construction_allocations = construction_allocations_;
     result.peak_bytes = std::max(peak_retained_bytes_, result.retained_bytes);
     return result;
@@ -848,6 +960,7 @@ MemoryUsage Registry::memory_usage() const noexcept {
 Outcome Registry::reset(std::uint64_t new_session, std::uint64_t new_world, Counts& disposed) noexcept {
     if (new_session <= session_ || new_world == 0) return Outcome::Stale;
     disposed = inventory_counts();
+    fragment_hold_={};
     for (auto& shard : shards_) { shard.clear_inventory(); shard.phase_ = Phase::Retired; }
     session_ = new_session;
     world_incarnation_ = new_world;
