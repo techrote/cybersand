@@ -38,7 +38,9 @@ EXPECTED = {"assertions": 95, "failures": 0, "accepted_sessions": 5,
             "physical_gamepad_qualified": False, "rendered_pacing_measured": False,
             "human_feel_qualified": False,
             "real_host": "main.tscn+CyberSimulationWorker+main-thread-Rapier"}
-SCOPES = tuple(dict.fromkeys(("godot", "native", "examples", "third_party", "tools/ci", WORKFLOW,
+SCOPES = tuple(dict.fromkeys((".gitattributes", "tools/.gitattributes", "materials/.gitattributes",
+                              ".github/.gitattributes", ".github/workflows/.gitattributes",
+                              "godot", "native", "examples", "third_party", "tools/ci", WORKFLOW,
                               *regression.INPUT_SCOPES)))
 NORMALIZED_IMPORTS = frozenset({
     "godot/addons/godot-rapier2d/Radial2D.svg.import",
@@ -105,6 +107,60 @@ def committed_files(source):
     return {name: content[oid] for name, oid in paths.items()}
 
 
+def checkout_files(files):
+    """Reconstruct the exact pinned Git checkout representation, not a loose text comparison."""
+    require(git("config", "--get", "core.autocrlf") == "false"
+            and git("config", "--get", "core.eol") == "lf", "Checkout must pin autocrlf=false and eol=lf")
+    info = Path(git("rev-parse", "--git-path", "info/attributes"))
+    info = info if info.is_absolute() else ROOT / info
+    require(not info.exists() or not info.read_bytes().strip(), "Uncommitted repository attributes are not permitted")
+    names = sorted(files)
+    attribute_paths = [p for p in names if Path(p).name == ".gitattributes"]
+    require(".gitattributes" in attribute_paths
+            and git("diff", "--cached", "--name-only", "HEAD", "--", *attribute_paths) == "",
+            "Checkout attributes must match the exact committed source")
+    environment = dict(os.environ, GIT_ATTR_NOSYSTEM="1")
+    raw = subprocess.check_output(["git", "-c", "core.attributesFile=" + os.devnull,
+            "check-attr", "--cached", "-z", "--stdin", "text", "eol", "filter"],
+            input=("\0".join(names) + "\0").encode(), cwd=ROOT, env=environment, timeout=300)
+    fields = raw.decode().split("\0")
+    require(fields.pop() == "" and len(fields) == len(names) * 9, "Incomplete committed attribute inventory")
+    attributes = {}
+    for index in range(0, len(fields), 3):
+        name, key, value = fields[index:index + 3]
+        require(name in files and key not in attributes.setdefault(name, {}), "Duplicate or unknown attribute record")
+        attributes[name][key] = value
+    result, changed = {}, []
+    for name, data in files.items():
+        row = attributes[name]
+        require(set(row) == {"text", "eol", "filter"}
+                and row["filter"] in {"unspecified", "unset", "lfs"}, "Unsupported committed checkout filter")
+        if row["filter"] == "lfs":
+            require(LFS_POINTER.fullmatch(data) is not None, "LFS input must retain its exact committed pointer")
+            value = data
+        elif row["eol"] == "crlf":
+            value = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        elif row["eol"] == "lf" or row["text"] == "set":
+            value = data.replace(b"\r\n", b"\n")
+        else:
+            # core.eol=lf leaves the frozen LF/auto population byte-exact.
+            # Existing CRLF blobs under text=auto remain indexed as such;
+            # binary auto inputs are never normalized by this verifier.
+            require(row["eol"] in {"unspecified", "unset"}
+                    and row["text"] in {"auto", "unspecified", "unset"}, "Unsupported source checkout attributes")
+            value = data
+        result[name] = value
+        if value != data:
+            changed.append({"path": name, "attributes": row,
+                            "committed_sha256": hashlib.sha256(data).hexdigest(),
+                            "checkout_sha256": hashlib.sha256(value).hexdigest()})
+    identity = {"core_autocrlf": "false", "core_eol": "lf",
+                "attributes": {p: hashlib.sha256(raw).hexdigest() for p, raw in files.items()
+                               if Path(p).name == ".gitattributes"},
+                "checkout_transforms": sorted(changed, key=lambda item: item["path"])}
+    return result, identity
+
+
 def committed_contract(source, platform):
     require(platform in {"linux", "win32"}, "Expected an original qualified platform")
     require(re.fullmatch(r"[0-9a-f]{40}", source) is not None, "Expected exact source SHA")
@@ -115,6 +171,7 @@ def committed_contract(source, platform):
     require(git("rev-parse", source + ":" + BUDGET_HELPER) == BUDGET_HELPER_BLOB,
             "Actual parent-clock helper differs from authenticated original")
     files = committed_files(source)
+    checkout, checkout_identity = checkout_files(files)
     require(hashlib.sha256(files[FIXTURE]).hexdigest() == FIXTURE_SHA256, "Frozen fixture bytes changed")
     native, rapier = (path.relative_to(ROOT).as_posix() for path in regression.runtime_paths(platform))
     libraries = {}
@@ -123,7 +180,7 @@ def committed_contract(source, platform):
         require(match is not None, "Selected runtime lacks a canonical committed LFS identity")
         libraries[relative] = {"sha256": match[1].decode(), "bytes": int(match[2])}
     inputs = {}
-    for name, raw in files.items():
+    for name, raw in checkout.items():
         if name in libraries:
             inputs[name] = libraries[name]["sha256"]
         else:
@@ -150,7 +207,7 @@ def committed_contract(source, platform):
                          "candidate_sha": CANDIDATE, "candidate_tree": CANDIDATE_TREE,
                          "fixture_sha256": FIXTURE_SHA256, "qualification_overlay_paths": sorted(changed),
                          "execution_policy": policy, "driver_sha256": hashlib.sha256(files[DRIVER]).hexdigest()},
-            "tested_inputs": inputs,
+            "tested_inputs": inputs, "checkout_identity": checkout_identity,
             "runtime": {"libraries": libraries,
                         "native_provenance_sha256": hashlib.sha256(files[provenance]).hexdigest(),
                         "native_source_inputs": manifest["source_inputs"]},
@@ -208,7 +265,11 @@ def receipt_controls():
                     "fixture_sha256": FIXTURE_SHA256,
                     "qualification_overlay_paths": sorted((DRIVER, WORKFLOW, BUDGET_HELPER)),
                     "execution_policy": policy, "driver_sha256": "c" * 64},
-                    "tested_inputs": {FIXTURE: FIXTURE_SHA256, "app.gd": "d" * 64},
+                    "tested_inputs": {FIXTURE: FIXTURE_SHA256, "app.gd": "d" * 64,
+                                      "helper.ps1": hashlib.sha256(b"original\r\n").hexdigest()},
+                    "checkout_identity": {"core_autocrlf": "false", "core_eol": "lf",
+                        "attributes": {".gitattributes": "5" * 64},
+                        "checkout_transforms": [{"path": "helper.ps1", "eol": "crlf"}]},
                     "runtime": {"libraries": {"runtime.so" if platform == "linux" else "runtime.dll":
                                               {"sha256": "e" * 64, "bytes": 1024}},
                                 "native_provenance_sha256": "f" * 64, "native_source_inputs": {"native.cpp": "1" * 64}},
@@ -235,6 +296,7 @@ def receipt_controls():
         reserve = execution_policy.watchdog_seconds("godot_metadata_seconds")
         report = {"schema_version": 2, "supplemental_only": True, "required_gates_waived": [],
                   "platform": platform, "identity": deepcopy(contract["identity"]), "run_id": "123", "run_attempt": "2",
+                  "checkout_identity": deepcopy(contract["checkout_identity"]),
                   "status": "passed", "completed": True, "source_drift": [], "runtime_drift": False,
                   "tested_inputs": deepcopy(contract["tested_inputs"]), "tested_inputs_after": deepcopy(contract["tested_inputs"]),
                   "runtime": deepcopy(contract["runtime"]), "runtime_after": deepcopy(contract["runtime"]),
@@ -287,6 +349,8 @@ def receipt_controls():
         changes = [
             ("swapped_platform", lambda x: x.update(platform="win32" if platform == "linux" else "linux")),
             ("same_forged_input_before_after", lambda x: [x[k].update({"app.gd": "0" * 64}) for k in ("tested_inputs", "tested_inputs_after")]),
+            ("wrong_explicit_CRLF_checkout", lambda x: [x[k].update({"helper.ps1": hashlib.sha256(b"original\n").hexdigest()}) for k in ("tested_inputs", "tested_inputs_after")]),
+            ("changed_checkout_attribute_contract", lambda x: x["checkout_identity"].update(core_eol="native")),
             ("same_forged_runtime_before_after", lambda x: [x[k].update(native_provenance_sha256="0" * 64) for k in ("runtime", "runtime_after")]),
             ("omitted_committed_input", lambda x: [x[k].pop("app.gd") for k in ("tested_inputs", "tested_inputs_after")]),
             ("forged_engine_hash", lambda x: x["engine"].update(runtime_sha256="0" * 64)),
@@ -634,6 +698,8 @@ def validate_receipt(report, originals, contract, engine, platform, run_context)
             and report.get("required_gates_waived") == [], "Unexpected qualification scope")
     require(report.get("platform") == platform, "Receipt does not belong to the expected platform")
     require(report.get("identity") == identity, "Source-bound receipt identity mismatch")
+    require(report.get("checkout_identity") == contract["checkout_identity"],
+            "Committed checkout attribute contract changed")
     require(report.get("status") == "passed" and report.get("completed") is True
             and report.get("source_drift") == [] and report.get("runtime_drift") is False,
             "Incomplete or changed-source qualification")
@@ -726,6 +792,7 @@ def execute(archive, expected_source, output, platform, parent_path):
         report["stage"] = "source_runtime_readback"
         contract = committed_contract(expected_source, platform)
         report["identity"] = source_identity(contract)
+        report["checkout_identity"] = contract["checkout_identity"]
         before = snapshot()
         report["tested_inputs"] = before
         require(before == contract["tested_inputs"], "Materialized execution inputs differ from exact committed identities")
