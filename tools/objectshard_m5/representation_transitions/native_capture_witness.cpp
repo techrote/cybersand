@@ -2,6 +2,7 @@
 #include "cybersand/object_shard.hpp"
 #include "transfer_contract.hpp"
 #include <algorithm>
+#include <array>
 #include <cstdlib>
 #include <iostream>
 #include <optional>
@@ -72,21 +73,29 @@ int main(){
     Limits limits;limits.max_shards=16;limits.max_area=16384;limits.max_total_area=65536;limits.max_shapes=512;
     Registry r(limits);Handle parent;check(r.prepare({20,30,8,3},1,parent)==Outcome::Accepted);
     auto* p=r.find(parent);check(p!=nullptr);
-    for(auto i:{0,1,2,6,7})check(p->set_cell(i,{Material::Wood,static_cast<std::uint16_t>(i),0,200},Role::Structural,1)==Outcome::Accepted);
-    check(p->set_cell(14,{Material::Sand,0,0,205},Role::Cargo,1)==Outcome::Accepted);
-    check(p->set_cell(15,{Material::Fire,0,3,500},Role::Product,1)==Outcome::Accepted);
+    for(auto i:{0,1,2,3,4,5,6,7})check(p->set_cell(i,{Material::Wood,static_cast<std::uint16_t>(i),0,200},Role::Structural,1)==Outcome::Accepted);
     activate(r,parent);
+    // Ordinary admission accepts only structural inventory. Populate cargo and
+    // product roles after activation and sever via real Registry batch erasure.
+    const std::array<std::uint32_t,3> cut{3,4,5};
+    check(r.erase_structural_batch(parent,cut,2)==Outcome::Accepted);
+    check(p->set_cell(14,{Material::Sand,0,0,205},Role::Cargo,2)==Outcome::Accepted);
+    check(p->set_cell(15,{Material::Fire,0,3,500},Role::Product,2)==Outcome::Accepted);
+    check(r.rebuild_geometry(parent,2)==Outcome::Accepted);
+    const auto& changed=p->geometry();
+    check(p->acknowledge_geometry(changed.revision,changed.mask_digest,changed.shape_digest)==Outcome::Accepted);
+    check(changed.split_pending && changed.islands==2);
     std::vector<Handle> blockers;
     for(int i=0;i<15;++i){Handle h;check(r.prepare({100+i*2,30,1,1},1,h)==Outcome::Accepted);
         check(r.find(h)->set_cell(0,{Material::Wood,0,0,200},Role::Structural,1)==Outcome::Accepted);
         activate(r,h);blockers.push_back(h);}
     p=r.find(parent);const auto total=r.inventory_counts().total();const auto digest=p->payload_digest();
-    Handle child;check(r.prepare_fragment(parent,1,child)==Outcome::Capacity);
+    Handle child;check(r.prepare_fragment(parent,2,child)==Outcome::Capacity);
     auto c=capture(*p);check(c.has_value());check(!c->items.empty());
     check(p->payload_digest()==digest&&r.inventory_counts().total()==total);
     auto* blocker=r.find(blockers.back());check(blocker->set_cell(0,{Material::Empty,0,0,200},Role::Empty,2)==Outcome::Accepted);
     check(r.rebuild_geometry(blockers.back(),2)==Outcome::Accepted);check(r.retire(blockers.back())==Outcome::Accepted);
-    check(r.prepare_fragment(parent,2,child)==Outcome::Accepted);
+    check(r.prepare_fragment(parent,3,child)==Outcome::Accepted);
     const auto* legacy=r.find(child);check(legacy!=nullptr);
     const auto pb=p->bounds(), cb=legacy->bounds();
     unsigned found=0;
