@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Independent B source review only; no local GDScript parse or runtime execution",
+  "application_base_commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+  "fixture_path": "godot/tests/test_workbench_engine_lab_session_native.gd",
+  "original_sha256": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+  "proposed_blob": "3d4e47ad7dfe478377bd7ab07e451a6d9cc0cfee",
+  "proposed_bytes": 22125,
+  "proposed_sha256": "8922aaf682066e66d88a59e583af0ede8741c77be5872b05fd81548e6eff316e",
+  "disposition": "No source-review blocker identified for bounded diagnostic observation",
+  "exact_diff": {
+    "original_chars": 16961,
+    "new_chars": 22125,
+    "whole_source_equal_after_only_declared_diagnostic_removal": true,
+    "original_check_tokens": 44,
+    "new_check_tokens": 44,
+    "original_timeout": true,
+    "new_timeout": true,
+    "original_real_timer_references": 4,
+    "new_real_timer_references": 4,
+    "new_readiness_tags": 2
+  },
+  "ownership_checks": [
+    "At most four new observation rows, covering begin and outcome for the two existing Main readiness waits.",
+    "Rows contain copied numbers, booleans, null and bounded strings from current Main/SharedWorkbench/already-consumed snapshot state.",
+    "No worker query, callback registration, extra yield, request retry, native/render readback or retained Object reference is introduced.",
+    "Original predicate and deadline-first return semantics remain unchanged; return-time state is separately labelled and cannot turn late readiness into success.",
+    "Original 90-second wait, all functional check call sites and ten-second capture windows remain intact.",
+    "All referenced Main state fields are declared in the frozen source."
+  ],
+  "limits": [
+    "Local execution environment unavailable: no parser, compilation or application execution was performed for this diagnostic change.",
+    "Any diagnostic run is separate from the original failed campaign and must retain its actual source/runtime/outcome.",
+    "The added observations may explain which application stage is unready; they do not implement or qualify a readiness correction."
+  ],
+  "nonblocking_suggestion": "A copied current host request serial would further distinguish an unsubmitted request from a refused/cleared request. Existing pending/context/error fields already provide substantial discrimination."
+}

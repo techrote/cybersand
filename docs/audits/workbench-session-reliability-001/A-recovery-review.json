@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "reviewer": "Specialist A",
+  "reviewed_utc": "2026-12-03T01:06:08.164222+00:00",
+  "scope": "Independent recovered-source inspection and original hosted artifact replay; no new Godot or test process.",
+  "recovered_source": {
+    "commit": "ce91cca1febd4f559cdfa271bf857e4f52b178ff",
+    "tree": "b1216e501bdaf41c862eb6193a5cc68ad19a8a55",
+    "verified_file_sha256": {
+      "godot/scripts/workbench_engine_lab.gd": "aad6b5ce3587889d154de4062d2bfc0a13ceb155dc862af32f627e7d8b75fcbc",
+      "godot/tests/test_workbench_session_preferences.gd": "3b95a34b1f1f94ccb6cec865e88d6c5cee1acb61ece7428ce684e17ee8c9fee7",
+      "godot/tests/test_workbench_engine_lab_session_native.gd": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+      "godot/scripts/shared_workbench.gd": "f939ce1a5eaa0c6681fd9081157b61349533389d16b4dd920a503762442fcb29",
+      "tools/ci/run_workbench_sessions.py": "689d62d289b99f2fe889f9a168033465a151231c7da6072062c363415ea41a0f",
+      "tools/ci/verify_workbench_sessions.py": "aa9fc0bc9d5f43b69f0c1a4137b01d69c9c3e50a20c9b88b2cfbb3d58646b2c6",
+      "tools/ci/test_verify_workbench_sessions.py": "c703d6f46c4e94a0b1fa2229e60e9c752118eb3f102c4fe36610f2795914b974"
+    },
+    "all_files_match_preserved_hashes_and_commit": true,
+    "assertion_preservation": [
+      {
+        "fixture": "godot/tests/test_workbench_engine_lab_session_native.gd",
+        "hosted_sha256": "d38dffb739a43fa02ee3b27d9ba4c74c83c9ad08d73c692b624a7ea97e2b6268",
+        "recovered_sha256": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+        "original_declared_calls": 29,
+        "recovered_declared_calls": 43,
+        "original_calls_removed_or_changed": 0
+      },
+      {
+        "fixture": "godot/tests/test_workbench_session_preferences.gd",
+        "hosted_sha256": "da1603c3172d43aed1e66bcdccea40e8838d50eaff4281033136b4147ec66393",
+        "recovered_sha256": "3b95a34b1f1f94ccb6cec865e88d6c5cee1acb61ece7428ce684e17ee8c9fee7",
+        "original_declared_calls": 31,
+        "recovered_declared_calls": 45,
+        "original_calls_removed_or_changed": 0
+      }
+    ],
+    "fresh_cumulative_runtime_qualification_claimed": false
+  },
+  "hosted_cohorts": {
+    "linux": {
+      "artifact_id": 15668989675,
+      "archive": "/workspace/scratch/5cadb9262b0e/artifacts/hosted-47001643868-attempt-1/linux-artifact-15668989675.zip",
+      "archive_bytes": 15045205,
+      "archive_sha256": "5c1aed22430474d1675a8ad026f90fbd338efd94c5ce38c0e901b1b88a9e2322",
+      "source_commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+      "source_tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402",
+      "run_id": "47001643868",
+      "run_attempt": "1",
+      "campaign_id": "6c5ed7de8b854e0da2895cc1df4cc8e5",
+      "report_sha256": "d7c2d8aa3a007a36346127fbfe4a014b50f6fa476d7474360f2e77b041f6d44c",
+      "identity_sha256": "dab8afe0c7ae26bb18a6154d1dd4ae4f7b144340dcd74358b92b94ddc378cbb2",
+      "declared_status": "failed",
+      "graphical": true,
+      "complete": true,
+      "planned_processes": 45,
+      "original_logs_and_contexts_replayed": 45,
+      "checks": 2172,
+      "assertion_failures": 2,
+      "natural_completions": 45,
+      "natural_zero_exits": 43,
+      "unsuccessful_exits": 2,
+      "preflight_exit": 0,
+      "engine": {
+        "files": {
+          "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+        },
+        "path": "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native": {
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "size": 5633848,
+        "source_inputs_verified": 115
+      },
+      "rapier": {
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "size": 117275416,
+        "source_inputs_verified": 4
+      },
+      "native_session_processes": [
+        {
+          "repeat": 1,
+          "checks": 28,
+          "failures": [
+            "ordinary pause cancels the measurement without a mixed report"
+          ],
+          "exit": 1,
+          "natural_completion": true,
+          "display": "X11",
+          "whole_process_seconds": 17.168,
+          "log_sha256": "41994a717beabeb69b1de320c0cf0e38d1365c616a1a92227eeef5ccdb00debb",
+          "phase_context_sha256": "4a46a242e31834277f64eec60b6a08546fa14be3d8cb99003894d00b651cdc69",
+          "saved_report_sha256": "4bee6af879217b353ef6f8c7c9381c7536811690bb31a91726ec30eb484c68f2",
+          "capture_seconds": 9.88115,
+          "native_ticks": 589.0,
+          "rapier_steps": 0.0,
+          "pause_operands_recorded": false,
+          "vsync": {
+            "entry": 0,
+            "observed": 0,
+            "phase": "session_vsync_request",
+            "requested": 1
+          }
+        },
+        {
+          "repeat": 2,
+          "checks": 28,
+          "failures": [
+            "ordinary pause cancels the measurement without a mixed report"
+          ],
+          "exit": 1,
+          "natural_completion": true,
+          "display": "X11",
+          "whole_process_seconds": 17.235,
+          "log_sha256": "a622c6feccba6fc0db1d15a656045f1251c7444c938a7f5454302b90725e854a",
+          "phase_context_sha256": "fc15c5de4a3b7ed03a6ad92f8692736ca074ed532525b20815153b568c6b8264",
+          "saved_report_sha256": "7267691bc716256aacc842a3af748c8aeb82e470b608e34c3fb56dead243104d",
+          "capture_seconds": 10.000162,
+          "native_ticks": 600.0,
+          "rapier_steps": 0.0,
+          "pause_operands_recorded": false,
+          "vsync": {
+            "entry": 0,
+            "observed": 0,
+            "phase": "session_vsync_request",
+            "requested": 1
+          }
+        },
+        {
+          "repeat": 3,
+          "checks": 28,
+          "failures": [],
+          "exit": 0,
+          "natural_completion": true,
+          "display": "X11",
+          "whole_process_seconds": 17.371,
+          "log_sha256": "51a8b7021a5c44d92168ac6aa7ba32e90c7ff84f5830ac3777f59622ecfe7bbd",
+          "phase_context_sha256": "500eedae2fcf9a4ff5b09c9c110b73d3e2bf7be168de96bca50d86b2e4774929",
+          "saved_report_sha256": "4c00ca3cb45793bbed8cf5ff1df6ea6a68edf7a517b8c12c5f111712e9be16d8",
+          "capture_seconds": 9.992077,
+          "native_ticks": 595.0,
+          "rapier_steps": 0.0,
+          "pause_operands_recorded": false,
+          "vsync": {
+            "entry": 0,
+            "observed": 0,
+            "phase": "session_vsync_request",
+            "requested": 1
+          }
+        }
+      ]
+    },
+    "windows": {
+      "artifact_id": 15671218824,
+      "archive": "/workspace/scratch/5cadb9262b0e/artifacts/hosted-47001643868-attempt-1/windows-artifact-15671218824.zip",
+      "archive_bytes": 20365764,
+      "archive_sha256": "f9572460a9c6f3acc7b951cadd77b0821d709e3bbbfc2beb93ba153b5131670f",
+      "source_commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+      "source_tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402",
+      "run_id": "47001643868",
+      "run_attempt": "1",
+      "campaign_id": "66da6026ee8041779b0c5bcc6de963bb",
+      "report_sha256": "bef85782127e92fb6f4782d0af3871a7388d33be3aed6e0f9206523ca3cc57a3",
+      "identity_sha256": "a2eed8b3660de48909b4ede1b0d5c49d3db00e931cba07e80ce8ed7e291cbd9d",
+      "declared_status": "passed",
+      "graphical": true,
+      "complete": true,
+      "planned_processes": 45,
+      "original_logs_and_contexts_replayed": 45,
+      "checks": 2181,
+      "assertion_failures": 0,
+      "natural_completions": 45,
+      "natural_zero_exits": 45,
+      "unsuccessful_exits": 0,
+      "preflight_exit": 0,
+      "engine": {
+        "files": {
+          "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+        },
+        "path": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native": {
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "provenance": "D:\\a\\cybersand\\cybersand\\godot\\addons\\cybersand_native\\runtime-provenance.json",
+        "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "size": 6901760,
+        "source_inputs_verified": 115
+      },
+      "rapier": {
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "path": "godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "provenance": "D:\\a\\cybersand\\cybersand\\godot\\addons\\godot-rapier2d\\runtime-provenance.windows.json",
+        "provenance_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+        "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "size": 9987072,
+        "source_inputs_verified": 4
+      },
+      "native_session_processes": [
+        {
+          "repeat": 1,
+          "checks": 29,
+          "failures": [],
+          "exit": 0,
+          "natural_completion": true,
+          "display": "Windows",
+          "whole_process_seconds": 86.077,
+          "log_sha256": "34433cc97c7d2ffdc979a4b62ffe0692bd8a8a36e233c7031cd3931b1481d3d6",
+          "phase_context_sha256": "7e6d1dcf653e92ef186abc5b05076b7fca342fde6f28990bb22986c19fc93e7f",
+          "saved_report_sha256": "01d5778ba00d80b2b783966413da95942198be4ecea52126b6565cd4d182f9e0",
+          "capture_seconds": 10.00391,
+          "native_ticks": 515.0,
+          "rapier_steps": 0.0,
+          "pause_operands_recorded": false,
+          "vsync": {
+            "entry": 1,
+            "observed": 0,
+            "phase": "session_vsync_request",
+            "requested": 0
+          }
+        },
+        {
+          "repeat": 2,
+          "checks": 29,
+          "failures": [],
+          "exit": 0,
+          "natural_completion": true,
+          "display": "Windows",
+          "whole_process_seconds": 55.542,
+          "log_sha256": "7a544123f51a01b8c22bba824d3a513629744e92dedf51ceb5780f34949bdfc6",
+          "phase_context_sha256": "72c05f519c6d08e69b20664287655cbf3437a9f962f309cac27f476754ac513a",
+          "saved_report_sha256": "0e70c0556fc92fd964f9404004ef26ae912fa78c99588aa62de5162ff97936d5",
+          "capture_seconds": 10.011021,
+          "native_ticks": 456.0,
+          "rapier_steps": 0.0,
+          "pause_operands_recorded": false,
+          "vsync": {
+            "entry": 1,
+            "observed": 0,
+            "phase": "session_vsync_request",
+            "requested": 0
+          }
+        },
+        {
+          "repeat": 3,
+          "checks": 29,
+          "failures": [],
+          "exit": 0,
+          "natural_completion": true,
+          "display": "Windows",
+          "whole_process_seconds": 58.535,
+          "log_sha256": "f07153e935c1dc7175973c857678311064a42db09a694f103c9eee1e1547e7c4",
+          "phase_context_sha256": "f8360cf3c14b4701577b0ee467634cc1ce9e7d05cc522f2ea3b7a31b66699dc7",
+          "saved_report_sha256": "399437f5edf8335a0536cfae8b35134c51d75065d59bb3ea687c3c7a2ed662f8",
+          "capture_seconds": 10.02258,
+          "native_ticks": 508.0,
+          "rapier_steps": 0.0,
+          "pause_operands_recorded": false,
+          "vsync": {
+            "entry": 1,
+            "observed": 0,
+            "phase": "session_vsync_request",
+            "requested": 0
+          }
+        }
+      ]
+    }
+  },
+  "cross_platform_source_identity": {
+    "linux_inputs": 2849,
+    "windows_inputs": 2849,
+    "common_paths": 2849,
+    "identical_hashes": 2724,
+    "only_linux": [],
+    "only_windows": [],
+    "native_fixture_sha256": "d38dffb739a43fa02ee3b27d9ba4c74c83c9ad08d73c692b624a7ea97e2b6268",
+    "engine_lab_sha256": "2ffb3fa2127bdd47feb92576d75c0b2ec413bb4d109c0cdef23665575b4ee918",
+    "different_input_count": 125,
+    "difference_map_sha256": "6e4df56a312fc9b9690ca0169b8cd57293014a4bf7d55969cfdb80d0f95f3b71",
+    "verified_linux_lf_windows_crlf_count": 124,
+    "line_ending_example_paths": [
+      "godot/.godot/.gdignore",
+      "godot/addons/cybersand_native/cybersand_native.gdextension.uid",
+      "godot/addons/godot-rapier2d/LICENSE",
+      "godot/addons/godot-rapier2d/Radial2D.svg",
+      "godot/addons/godot-rapier2d/THIRDPARTY.txt",
+      "godot/addons/godot-rapier2d/custom_nodes/rapier_animatable_body_2d.gd.uid"
+    ],
+    "verified_platform_materialization": [
+      {
+        "path": "godot/tools/gentek_reciprocal.exe",
+        "linux_input": "Committed LFS pointer",
+        "linux_sha256": "81913a0ed51c9bdcd1ed38822a8e545bdce6ebe5c08c94f78b761d2e91402486",
+        "windows_input": "Materialized declared LFS object",
+        "windows_sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d",
+        "declared_object_bytes": 3283968
+      }
+    ],
+    "unexplained_input_differences": 0,
+    "replay_method": "Compared each differing hash against the exact frozen a148 Git blob, its LF/CRLF checkout forms, or its declared LFS object identity. Original complete maps remain in both archived identity records."
+  },
+  "native41_original_evidence_loss": {
+    "preserved_summary": "docs/audits/workbench-session-reliability-001/native-active-capture-local.json",
+    "summary_sha256": "0e568463f5ddfe5d90bd6dea02e4055ed299651039373e94f54d92c10a467b89",
+    "fixture_sha256": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+    "original_directory": "/dev/shm/workbench-session-a/native-active-exit",
+    "original_raw_available_after_reset": false,
+    "recorded_attempts": [
+      "first development fixture: 40 checks, two assertion failures, natural exit 1",
+      "incomplete corrected fixture: missing terminal and exit; original Pause assertion appeared in partial log",
+      "complete retained rerun: 41 checks, zero failures, natural exit 0 on frozen a148 production plus the test-only fixture delta"
+    ],
+    "qualification_limit": "Summary and hashes survive. Original local logs, complete input ledgers and saved native reports were lost in the environment reset. The recovered41-check fixture requires fresh exact-source execution. No original raw file was reconstructed or relabelled."
+  },
+  "screenshot_review": {
+    "original_helper": "f898f9716a8a578b4b1503dc4d7258e0b19abc5e",
+    "required_capture_correction": "2a06e2d1b",
+    "recovered_integration": "b97138d5a292e1f44529b1dc0ce080c2d2493d27",
+    "original_godot_assertions_unchanged": true,
+    "result": "Graphical Engine Lab capture is restricted to its phase/profile and bound to source, fixture, runtime and attempt. The later preserved reducer requires the capture declaration; the first helper alone allowed omitted capture metadata to waive image evidence.",
+    "python_tests_run_by_this_reviewer": false,
+    "test_limitation": "Optional replay did not launch: source preflight first detected a newer reducer, then executor transport recovery failed before process creation."
+  },
+  "interpretation": [
+    "Frozen a148 Windows:45 phases,2181checks,zero assertion failures,45 natural zero exits. Frozen a148 Linux:45 phases,2172checks,two Pause assertion failures,43 natural zero exits.",
+    "Native comparison: three Windows processes at29checks each,0/3failing; three Linux processes at28checks each,2/3failing. The additional Windows assertion checks its VSync request. Keep platform denominators separate.",
+    "The 2849 source-input paths match:2724 have identical hashes,124 differ only by verified checkout line endings, and one Windows-only Gentek executable is a materialized declared LFS object while Linux retains its pointer. Actual platform inputs are preserved, not called byte-identical.",
+    "All six native reports contain an approximately ten-second capture and zero Rapier steps in blank native Worlds; mechanical interactions are not qualified by these observations.",
+    "The original Pause predicate combines inactive capture with visible cancellation feedback. Neither platform recorded its operands; the two Linux failures cannot be attributed to capture state or overwritten text from these logs.",
+    "Windows used ANGLE/Microsoft Basic Render Driver; Linux used X11/Mesa llvmpipe. These are hosted graphical observations, not physical owner acceptance or a comparative performance benchmark.",
+    "Recovered feedback source and native41 fixture postdate a148. Restored byte identity cannot turn earlier hosted evidence into fresh cumulative qualification.",
+    "The screenshot-required reducer is a newer contract. Interpret a148 using its original registered contract; do not invent image evidence or apply later-source qualification labels."
+  ],
+  "disposition": "Draft/HOLD: preserved Windows functional success, Linux failures retained, fresh cumulative source qualification required."
+}

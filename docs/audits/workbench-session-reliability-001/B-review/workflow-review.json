@@ -1,0 +1,22 @@
+{
+  "schema": "workbench-session-b-workflow-review-v1",
+  "scope": "Source review only; no Windows, Godot, hosted workflow or archive execution by this reviewer.",
+  "reviewed_checkout_head": "58651fd0725320e39431c38ab850df463269b1df",
+  "source_inputs": {
+    ".github/workflows/workbench-session-reliability.yml": "d5c95959d73dfe6b68100d97c5d3d8bb58466b26942715702eb35af02c958183",
+    "tools/ci/verify_workbench_session_launcher.py": "9dacc2fc9036667a36f06cf42c3205e31a0401503d9400e3306c5006117bd96b",
+    "tools/package_workbench_sessions.py": "40df95ec71a6639e9dcb6d94780d536349caec7a7d3e35e9f2f47026a1719340",
+    "tools/ci/bounded_campaign_process.py": "824469d1fcb45bc136e81d874da39398c071d06aa195d769b995c345fe4c1c46",
+    "tools/ci/stage_windows_vc_runtime.ps1": "8b953e58bdd909a47c0f5ce9966c5843bfc0af2dc7b90436676d51c7062910d7"
+  },
+  "findings": [
+    "Existing process-owner tests now use their required --output CLI on both platforms.",
+    "PowerShell preserves tested exit status before reading the retained stdout log.",
+    "Pinned prepare_godot output directory agrees with the dependency staging path.",
+    "Package production, manifest/archive outputs and upload require successful Linux qualification and successful prior Windows steps.",
+    "Delivery uses the exact producer artifact ID and separately supplied archive and manifest hashes.",
+    "Actual shipped launcher verification keeps the default renderer, an unrelated working directory and an extraction path containing spaces.",
+    "Root process outcome and owned-descendant refusal are retained; no forced successful exit is introduced."
+  ],
+  "conclusion": "No additional concrete Windows platform blocker found in this source review. Actual Windows and downloaded package qualification remain required."
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "disposition": "Scoped apparatus checks passed on Linux and Windows; complete application campaign under the new guard remains pending.",
+  "correction_scope": "Parent-time admission and incomplete-work reporting only. Existing child watchdogs, fixture assertions, scientific measurement windows, dependencies and application source remain unchanged.",
+  "qualified_apparatus_source": {
+    "commit": "e9e52801dda9e5397c50d8a750182f11443bbf3b",
+    "tree": "f890683438c5d8f52b5ec244d8493570c481c396",
+    "workflow": ".github/workflows/workbench-session-budget-qualification.yml",
+    "workflow_sha256": "fb13a400bfa0d9081f2748d27daf1dceb3856d00cae10ac44053d29530a98d1a",
+    "reviewed_budget_revision": 2,
+    "reviewed_files_identical": 7,
+    "source_comparison_passed": true
+  },
+  "successful_campaign": {
+    "run_id": 47031590821,
+    "run_attempt": 1,
+    "result": "success",
+    "platforms": [
+      {
+        "platform": "linux",
+        "job_id": 143997490303,
+        "job_result": "success",
+        "decoded_original_log": {
+          "bytes": 30677,
+          "sha256": "e0285db4aed3a455f000438c1907958ba0353b829b01239d964c0b9d58584fb7"
+        },
+        "unit_tests": {
+          "executed": 79,
+          "passed": 79,
+          "failed": 0
+        },
+        "existing_process_owner_tests": {
+          "discovered": 11,
+          "executed": 8,
+          "passed": 8,
+          "skipped": 3,
+          "note": "Existing benign process-ownership controls; separate from Godot/application execution."
+        },
+        "real_reporting_only_cli": {
+          "application_executions": 0,
+          "exit": 1,
+          "incomplete": 45,
+          "planned": 45,
+          "runtime_identification": false
+        },
+        "live_parent_clock": {
+          "admission": {
+            "admitted": true,
+            "remaining_seconds": 10781.508,
+            "required_seconds": 5380,
+            "terminal_reserve_seconds": 900
+          },
+          "application_executions": 0,
+          "job_id": 143997490303,
+          "largest_registered_timeout_seconds": 3940,
+          "parent_minutes": 180,
+          "receipt_sha256": "793a35a63cd61669f0c97a660a01fb983035dc8858afb19e918a6c8ec07a88dc",
+          "remaining_seconds": 10781.507781758
+        },
+        "credential_scope": "Collector uses a step-scoped read-only token; next-step source assertion confirmed GITHUB_TOKEN absent.",
+        "original_api_response": "Collector retained bounded original bytes and Date; source-matched load_budget replay completed successfully in the hosted job."
+      },
+      {
+        "platform": "windows",
+        "job_id": 143997653109,
+        "job_result": "success",
+        "decoded_original_log": {
+          "bytes": 36316,
+          "sha256": "f3b2bc2c06a61bcb63ab3e78aa7dfb130688726920e3715b23ed3ba62db027cf"
+        },
+        "unit_tests": {
+          "executed": 79,
+          "passed": 79,
+          "failed": 0
+        },
+        "existing_process_owner_tests": {
+          "discovered": 11,
+          "executed": 11,
+          "passed": 11,
+          "skipped": 0,
+          "note": "Existing benign process-ownership controls; separate from Godot/application execution."
+        },
+        "real_reporting_only_cli": {
+          "application_executions": 0,
+          "exit": 1,
+          "incomplete": 45,
+          "planned": 45,
+          "runtime_identification": false
+        },
+        "live_parent_clock": {
+          "admission": {
+            "admitted": true,
+            "remaining_seconds": 10765.016,
+            "required_seconds": 5380,
+            "terminal_reserve_seconds": 900
+          },
+          "application_executions": 0,
+          "job_id": 143997653109,
+          "largest_registered_timeout_seconds": 3940,
+          "parent_minutes": 180,
+          "receipt_sha256": "9cb979f4d761c03237eb1cd2af76cbf98e669331ad455630b8b522de71c75507",
+          "remaining_seconds": 10765.016
+        },
+        "credential_scope": "Collector uses a step-scoped read-only token; next-step source assertion confirmed GITHUB_TOKEN absent.",
+        "original_api_response": "Collector retained bounded original bytes and Date; source-matched load_budget replay completed successfully in the hosted job."
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15684135581,
+        "name": "workbench-budget-apparatus-linux-e9e52801dda9e5397c50d8a750182f11443bbf3b-47031590821-1",
+        "bytes": 19795,
+        "declared_github_digest": "sha256:ff6bc2ef21f1c8f3e8790c2c7ff8c0cf1b766e399c938029381771d0f3181928",
+        "independently_downloaded_by_this_review": false
+      },
+      {
+        "id": 15683273305,
+        "name": "workbench-budget-apparatus-windows-e9e52801dda9e5397c50d8a750182f11443bbf3b-47031590821-1",
+        "bytes": 24410,
+        "declared_github_digest": "sha256:9e4cdce4cfa8111cc508bdeca8497ec224f5f9e2cd61cdcb9e8507aca9843ec6",
+        "independently_downloaded_by_this_review": false
+      }
+    ]
+  },
+  "preserved_initial_failure": {
+    "source_commit": "f8ff6dd0062d0dedae4c56fba5ae206fb1280c1e",
+    "source_tree": "183105c9e9ceb0dec5d30f750c239490e1eba03e",
+    "run_id": 47031362463,
+    "run_attempt": 1,
+    "result": "failure",
+    "deficiency": "New apparatus workflow used runs-on: ${{ matrix.os }}; the existing repository provider policy requires a literal hosted runner name.",
+    "corrected_by": "Two literal ubuntu-24.04/windows-2022 jobs, sequential needs and always(), with no policy change.",
+    "unit_tests_executed": 0,
+    "live_parent_observations": 0,
+    "godot_processes": 0,
+    "original_decoded_logs": [
+      {
+        "job_id": 143996728772,
+        "platform": "windows parent-budget apparatus",
+        "bytes": 19120,
+        "sha256": "76eea75ab7b5e87b7c6343178d3c45630a2ec7c95f4ece4fa4d345aca61e946a",
+        "provider_exit": 1
+      },
+      {
+        "job_id": 143996729356,
+        "platform": "linux parent-budget apparatus",
+        "bytes": 17541,
+        "sha256": "34dcf66737a3f6648870cba7231124ee24ae87d04aa2ffc65e0cd15d69c6bcc3",
+        "provider_exit": 1
+      }
+    ],
+    "declared_artifacts": [
+      {
+        "id": 15683367946,
+        "bytes": 496,
+        "digest": "sha256:5cc5ec4a76c6682a001551db29e6313d48b15aad0ee802716ebca60832c07419"
+      },
+      {
+        "id": 15682044889,
+        "bytes": 498,
+        "digest": "sha256:48cc550f92707c76284aea61a70f35d65bcd8eaadcd4d59b073de75872f7f6ef"
+      }
+    ],
+    "reviewer_accountability": "B's initial workflow source review missed the literal runs-on policy constraint. Both original provider rejections are retained; they are not helper-test passes or application failures."
+  },
+  "arithmetic": {
+    "canonical_parent_minutes": 180,
+    "previous_private_parent_minutes": 90,
+    "long_registered_child_seconds": 3940,
+    "readback_seconds": 300,
+    "cleanup_seconds": 240,
+    "final_evidence_seconds": 900,
+    "long_child_admission_seconds": 5380,
+    "ordinary_child_admission_seconds": 2640,
+    "import_admission_seconds": 2340,
+    "admission_never_shrinks_child_watchdog": true
+  },
+  "independent_review_scope": [
+    "Read exact source/run/attempt metadata, the two original successful job logs and the two original failed job logs through the GitHub connector; independently SHA-256 hashed their decoded UTF-8 bytes.",
+    "Verified all seven reviewed budget revision2 blobs equal the executed source tree.",
+    "Replayed original unittest, existing process-owner, reporting-only CLI and live clock summary records. Successful live load_budget execution is supported by the checked source and original hosted logs.",
+    "This review did not download or extract the small unit artifacts and did not independently reconstruct their API response bodies. The bodies are retained in the declared hosted artifacts.",
+    "No raw logs, archives or API responses are committed in this receipt."
+  ],
+  "limits": [
+    "This is apparatus qualification, not an executed Godot session cohort under the new budget guard. The earlier cc27 application cohort did not contain this code.",
+    "The ordinary independent campaign reducer refuses incomplete campaigns but does not independently authenticate/recompute all parent-budget receipts and decisions.",
+    "Package and downloaded-launcher parent accounting is unchanged and remains a separate obligation.",
+    "Linux's three Windows-specific process-owner controls were skipped explicitly; no skip is counted as an executed pass.",
+    "The exact-source workflow's provider check passed after correction. This review makes no new actionlint execution claim.",
+    "No physical-owner acceptance, production runtime publication, Ready promotion or mainline merge is implied."
+  ]
+}

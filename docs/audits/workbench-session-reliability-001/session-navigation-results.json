@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "lane": "A",
+  "scope": "ordinary application session navigation and completion status",
+  "base_head": "7b991938a2b66e3d82e062873eac654eada02282",
+  "platform": "Linux x86_64 headless",
+  "runtime": {
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "source_change": "none"
+  },
+  "executions": [
+    {
+      "arm": "baseline",
+      "base_head": "7b991938a2b66e3d82e062873eac654eada02282",
+      "source_delta": "unchanged application plus new comparative fixture",
+      "inputs_sha256": {
+        "godot/scripts/feature_launcher.gd": "61bea9d568ba4c1828c6e934b2736d9d2e804907a41201ab3013d92b7509296d",
+        "godot/scripts/feature_navigation.gd": "f4cc2418691bb20eea5f4ded3c55a55ef7514fb6355cb807febbb26750534b07",
+        "godot/scripts/shared_workbench.gd": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+        "godot/tests/test_workbench_navigation_status.gd": "e54e1c51bf0fb831fba357a11b1d81521ba18ee040968cf1530acdb6fb64eccd"
+      },
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/5cadb9262b0e/lane-a/godot",
+        "--script",
+        "res://tests/test_workbench_navigation_status.gd"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_seconds": 8.63495715099998,
+      "watchdog_seconds": 1200.0,
+      "log_sha256": "0e74e1214eba8727efc55180676e4f426a6986455fb97bc064396797135538df",
+      "terminal_evidence": [
+        "WORKBENCH_NAVIGATION_STATUS_RESULT {\"checks\":7,\"failures\":2,\"observations\":{\"menu_return_usec\":125437,\"session_selection_present_after_menu\":true,\"water_install_usec\":468787,\"water_status\":\"Choose a flyer to pilot, or use Place model to add an independent body.\"},\"physical_input_qualified\":false,\"real_native_workbench\":true}",
+        "WORKBENCH_NAVIGATION_STATUS: 7 checks, 2 failures"
+      ],
+      "recorded_utc": "2026-12-02T23:23:06.220040+00:00"
+    },
+    {
+      "arm": "candidate",
+      "base_head": "7b991938a2b66e3d82e062873eac654eada02282",
+      "source_delta": "three application maintenance files plus new comparative fixture",
+      "inputs_sha256": {
+        "godot/scripts/feature_launcher.gd": "d3ea6b9920a49c89b633e974a181fe37cc3d8871fd08806ac74bf65490d5c5f9",
+        "godot/scripts/feature_navigation.gd": "44af652494eb89888475c821d9e47eef52590c160aa91910c240e5d1c46f1f93",
+        "godot/scripts/shared_workbench.gd": "afdf2df24aee34443364ba6cd71b3d0139c5b3a6d83d710cba69d3cc9b8f3489",
+        "godot/tests/test_workbench_navigation_status.gd": "e54e1c51bf0fb831fba357a11b1d81521ba18ee040968cf1530acdb6fb64eccd"
+      },
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/5cadb9262b0e/lane-a/godot",
+        "--script",
+        "res://tests/test_workbench_navigation_status.gd"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 7.666820395001196,
+      "watchdog_seconds": 1200.0,
+      "log_sha256": "69961bef88a4b0ec2c7cc0a84094fbd9cfc2bea573350abd3d3881593e15848b",
+      "terminal_evidence": [
+        "WORKBENCH_NAVIGATION_STATUS_RESULT {\"checks\":7,\"failures\":0,\"observations\":{\"menu_return_usec\":119627,\"session_selection_present_after_menu\":false,\"water_install_usec\":663264,\"water_status\":\"Two crests \u00b7 512\u00b2 \u00b7 Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances.\"},\"physical_input_qualified\":false,\"real_native_workbench\":true}",
+        "WORKBENCH_NAVIGATION_STATUS: 7 checks, 0 failures"
+      ],
+      "recorded_utc": "2026-12-02T23:23:13.889417+00:00"
+    },
+    {
+      "case": "test_feature_launcher",
+      "base_head": "7b991938a2b66e3d82e062873eac654eada02282",
+      "inputs_sha256": {
+        "godot/scripts/feature_launcher.gd": "d3ea6b9920a49c89b633e974a181fe37cc3d8871fd08806ac74bf65490d5c5f9",
+        "godot/scripts/feature_navigation.gd": "44af652494eb89888475c821d9e47eef52590c160aa91910c240e5d1c46f1f93",
+        "godot/scripts/shared_workbench.gd": "afdf2df24aee34443364ba6cd71b3d0139c5b3a6d83d710cba69d3cc9b8f3489",
+        "godot/tests/test_feature_launcher.gd": "77555de23ce2372f11ceecc9bf858a5370117f03fe9200d27313b9b7df054a0c"
+      },
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/5cadb9262b0e/lane-a/godot",
+        "--script",
+        "res://tests/test_feature_launcher.gd"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 9.571134402998723,
+      "watchdog_seconds": 1200.0,
+      "log_sha256": "94652df92d3ded2166877155994fb4684c5d5521899c917c457d1d007bb1938c",
+      "terminal_evidence": [
+        "Feature launcher: 43 assertions, 0 failures"
+      ],
+      "recorded_utc": "2026-12-02T23:23:45.339999+00:00"
+    }
+  ],
+  "additional_development_execution": {
+    "case": "test_workbench_session_navigation",
+    "exit_code": 0,
+    "source_application_hashes": {
+      "godot/scripts/feature_launcher.gd": "d3ea6b9920a49c89b633e974a181fe37cc3d8871fd08806ac74bf65490d5c5f9",
+      "godot/scripts/feature_navigation.gd": "44af652494eb89888475c821d9e47eef52590c160aa91910c240e5d1c46f1f93",
+      "godot/scripts/shared_workbench.gd": "afdf2df24aee34443364ba6cd71b3d0139c5b3a6d83d710cba69d3cc9b8f3489"
+    },
+    "fixture_sha256": "4127131dc059973317983cd6196e72d6dd4055e89ede93a9d849aed6cca83f9e",
+    "log_sha256": "0a2a3331d72e51b5d70150b49f496103f6aac0c144dc7761ffcf86bfa79eb282",
+    "terminal_evidence": [
+      "WORKBENCH_SESSION_NAVIGATION_RESULT {\"checks\":31,\"failures\":0,\"physical_input_qualified\":false,\"real_native_workbench\":true,\"rows\":[{\"launch_usec\":6279525,\"launcher_entries\":1,\"return_usec\":89468,\"route\":\"menu\",\"workbench_entries\":1,\"worker_joined\":true},{\"launch_usec\":1928918,\"launcher_entries\":1,\"return_usec\":84711,\"route\":\"f2\",\"workbench_entries\":1,\"worker_joined\":true}],\"scene_refusal_controls\":\"ordinary Error return overrides\"}",
+      "WORKBENCH_SESSION_NAVIGATION: 31 checks, 0 failures"
+    ],
+    "external_watchdog": "not applied to initial smoke; bounded fixture waits used existing main_ack_seconds policy",
+    "qualification": "development smoke; independent controlled runner repeats separately"
+  },
+  "limitations": [
+    "One comparative execution per arm; no process-exit reliability or speed improvement inferred.",
+    "Error-return controls override only the supported scene-change call; no engine failure is induced.",
+    "Windows, actual graphical input, physical owner evaluation and evaluator packaging are not established by these records.",
+    "Original plain-text logs are retained outside Git and are not replaced by this evidence reduction."
+  ],
+  "source_checks": {
+    "git_diff_check": "PASS",
+    "historical_m11": "PASS: 18 records and 28 source hashes; no working-tree comparison",
+    "retrieval_eval_exit_code": 0,
+    "check_docs": "HOLD: 6 absent companion-workspace expected-fact files",
+    "check_repository": "HOLD: same 6 absent companion-workspace expected-fact files",
+    "missing_companion_sources": [
+      "../../SOURCE-PROVENANCE.json",
+      "../../docs/WEB_THREADING.md",
+      "../../tools/dev.py",
+      "../../docs/LOCAL_DEVELOPMENT.md",
+      "../../validation/browser-results.json"
+    ]
+  }
+}

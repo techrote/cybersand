@@ -306,6 +306,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Batch Lab…",open_batch_lab)
 	_button(row,"Architecture…",open_architecture_lab)
 	_button(row,"Details",func() -> void: _details.visible = not _details.visible)
+	var navigation := get_node("/root/FeatureNavigation")
+	navigation.navigation_failed.connect(refuse)
 	row = _row(self)
 	_picker(row,_tool,TOOL_NAMES)
 	_tool.item_selected.connect(func(_index: int) -> void: _cancel())
@@ -317,7 +319,11 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_model.tooltip_text = "Model for Place at X/Y, cursor placement, and Replace selected. Use Pilot to switch immediately."
 	_button(row,"Place at X/Y",func() -> void: place(model_choice(),entered_position()))
 	_label(row,"Instance")
-	_picker(row,_instances,[],func(i: int) -> void: select_instance(_instances.get_item_id(i)))
+	_picker(row,_instances,[],func(i: int) -> void:
+		# OptionButton changes before this callback. A refused request must
+		# continue to display the instance owned by the admitted setup.
+		if not select_instance(_instances.get_item_id(i)):
+			_instances.select(_instances.get_item_index(selected_id())))
 	_button(row,"Focus",func() -> void: camera_navigation.focus_inspected())
 	_button(row,"Replace with model",replace_selected)
 	_button(row,"Remove",remove_selected)
@@ -1327,12 +1333,9 @@ func installed(candidate: Dictionary) -> void:
 	if not applied.source.is_empty():
 		host.workbench_source(Vector2i(applied.source[0],applied.source[1]),int(applied.source[2]),"configure")
 	if not _pending_water_comparison.is_empty():
-		var scene := WaterComparisonScenes.description(_pending_water_comparison)
 		_name.text = "water-" + _pending_water_comparison
 		_select_camera_mode(2)
 		set_camera(2)
-		message = "%s · %s" % [str(scene.get("label","Water comparison")),str(scene.get("help",""))]
-		_pending_water_comparison = ""
 	equipment.installed(applied)
 	for i: int in 3:
 		host.world_shader.set_shader_parameter("rigid_body_data_%d" % i,Vector4(-1000,-1000,0,0))
@@ -1360,6 +1363,11 @@ func installed(candidate: Dictionary) -> void:
 			"Choose a flyer to pilot, or use Place model to add an independent body.")
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{}).get("workbench_conversion",{})
 	message += _inventory_report(receipt,rounded_on_apply)
+	if not _pending_water_comparison.is_empty():
+		var scene := WaterComparisonScenes.description(_pending_water_comparison)
+		message = "%s · %s" % [str(scene.get("label","Water comparison")),str(scene.get("help",""))]
+		message += _inventory_report(receipt,rounded_on_apply)
+		_pending_water_comparison = ""
 	if _pending_actor_workshop:
 		_pending_actor_workshop = false
 		_name.text = Setup.MIXED_ACTOR_LABEL

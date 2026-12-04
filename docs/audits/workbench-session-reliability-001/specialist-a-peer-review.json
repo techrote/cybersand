@@ -1,0 +1,87 @@
+{
+  "reviewer": "Specialist A",
+  "reviewed_commit": "dc55837a46e0819cb8a9e30e6e89cccabf41ed73",
+  "scope": "Existing raw stdout hashes and exact terminal JSON receipts only; not a rerun or independent OS process-exit observation",
+  "results": [
+    {
+      "log": "sessions-01.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_SESSION_RESULT"
+      ]
+    },
+    {
+      "log": "sessions-02.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_SESSION_RESULT"
+      ]
+    },
+    {
+      "log": "session-native-01.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_SESSION_NATIVE_RESULT"
+      ]
+    },
+    {
+      "log": "session-native-02.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_SESSION_NATIVE_RESULT"
+      ]
+    },
+    {
+      "log": "engine-lab-01.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_RESULT"
+      ]
+    },
+    {
+      "log": "pose-trace-01.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "POSE_TRACE_RESULT"
+      ]
+    },
+    {
+      "log": "comparison/baseline.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_RESTART_COMPARISON"
+      ]
+    },
+    {
+      "log": "comparison/candidate.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_RESTART_COMPARISON"
+      ]
+    },
+    {
+      "log": "comparison/baseline-registered.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_RESTART_COMPARISON"
+      ]
+    },
+    {
+      "log": "comparison/candidate-registered.log",
+      "sha256_verified": true,
+      "receipt_markers": [
+        "ENGINE_LAB_RESTART_COMPARISON"
+      ]
+    }
+  ],
+  "reviewed_source_sha256": {
+    "godot/scripts/workbench_engine_lab.gd": "4dd5b8ec5e6bf33bb1ec26064aa20dc36e69d4abb7039062f6fcf4ca92cbcc57",
+    "godot/tests/test_workbench_engine_lab_sessions.gd": "d1fdf212f7909b3930c86d62807fe75b65fdcf59b84562da826e661e2bbe6c2f",
+    "godot/tests/test_workbench_engine_lab_session_native.gd": "0c4f7ecd610371ac62404e9ee576e1a27c33ff6dd2d84b0ea7ed65264e9289c8",
+    "godot/tests/engine_lab_session_restart_probe.gd": "edbdf989599d6cf5c9f9c9d62d45f6041b19c93806f331675e69199d286e4863"
+  },
+  "source_hashes_verified_against_committed_files": true,
+  "accepted_main_engine_lab_sha256": "e45112831610c7d1996e4044ea3c6a2a370ff8ad41fe22ccde0b3956f9c24ecf",
+  "baseline_hashes_verified_against_accepted_main": true,
+  "code_review": "No merge blocker identified in request-owned Timer retirement, serial-fenced completion, session-bound cancellation, or mounted-session global restoration. Combined final-source qualification is required."
+}

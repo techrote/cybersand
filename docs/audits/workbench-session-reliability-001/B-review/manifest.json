@@ -1,0 +1,47 @@
+{
+  "schema": "workbench-session-b-review-evidence-v1",
+  "original_files": [
+    {
+      "path": "B-review/package-review-confirmation.json",
+      "bytes": 1347,
+      "sha256": "8189ea5e935fe9629a0ba61a8f358aa46dc1babaa682e062ab4261be8d53708a",
+      "original_local_path": "/dev/shm/workbench-session-b/package-review-confirmation.json"
+    },
+    {
+      "path": "B-review/process-owner-review.json",
+      "bytes": 1497,
+      "sha256": "34d2266da1ce95ee6d69a12cd021e124c5e0e0e2f6c277cbee1b4628d11b817a",
+      "original_local_path": "/dev/shm/workbench-session-b/process-owner-review.json"
+    },
+    {
+      "bytes": 810,
+      "sha256": "3f0c8bfda38857224c447ecbe75b5184d308f5a2bc7fdab5ead67dba8e6ffddf",
+      "original_local_path": "/dev/shm/workbench-session-b/package-owner-unit-tests.log",
+      "retention": "Original log retained externally; not committed under repository policy."
+    },
+    {
+      "bytes": 6503,
+      "sha256": "63f0d7f9cfb12381528559cb0395363709995d7ade73d24698e9f908e2ca3dd5",
+      "original_local_path": "/dev/shm/workbench-session-b/bounded-owner-review.log",
+      "retention": "Original log retained externally; not committed under repository policy."
+    },
+    {
+      "path": "B-review/process-owner-original-results.json",
+      "bytes": 9471,
+      "sha256": "d0c376e4af49fb324a44e1c14cc48d89fae1412d3e4b6428ee1097485bba2a4d",
+      "original_local_path": "/dev/shm/workbench-session-b/owner-review-001/results.json"
+    },
+    {
+      "bytes": 811,
+      "sha256": "1fd5e7c345043865f3c582b842e7c57595d2556bdb3c806fe27dedbd4a98ecee",
+      "original_local_path": "/dev/shm/workbench-session-b/windows-path-correction-tests.log",
+      "retention": "Original log retained externally; not committed under repository policy."
+    }
+  ],
+  "original_evidence_directory": "/dev/shm/workbench-session-b",
+  "external_archive": {
+    "path": "/dev/shm/workbench-session-b/delivery-review-originals.zip",
+    "bytes": 5788,
+    "sha256": "59c264fcd15ba9e0022e7f130f4f92f9cdfa7b3decfcc149c68fee486c69037f"
+  }
+}

@@ -1,0 +1,1193 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "classification": "HOLD — CUMULATIVE QUALIFICATION FAILED",
+  "scope": "Three fixed complete fifteen-phase graphical session matrices per platform, source a148.",
+  "source": {
+    "commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+    "tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402"
+  },
+  "workflow": {
+    "run_id": 47001643868,
+    "run_attempt": 1,
+    "url": "https://github.com/techrote/cybersand/actions/runs/47001643868",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-03T00:14:41Z",
+    "updated_at": "2026-12-03T00:58:05Z"
+  },
+  "source_matched_verifier": {
+    "source_commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+    "path": "tools/ci/verify_workbench_sessions.py",
+    "sha256": "c23bf6af49afb8affd2470a955770b6430d573ef7bb07647ff6b9ae4f52cc975"
+  },
+  "platforms": {
+    "linux": {
+      "job_id": 143895609721,
+      "job_conclusion": "failure",
+      "platform": "linux",
+      "campaign_id": "6c5ed7de8b854e0da2895cc1df4cc8e5",
+      "completed": true,
+      "runner_status": "failed",
+      "inputs_unchanged": true,
+      "graphical": true,
+      "artifact": {
+        "artifact_id": 15668989675,
+        "archive": "/workspace/scratch/5cadb9262b0e/artifacts/hosted-47001643868-attempt-1/linux-artifact-15668989675.zip",
+        "bytes": 15045205,
+        "sha256": "5c1aed22430474d1675a8ad026f90fbd338efd94c5ce38c0e901b1b88a9e2322",
+        "crc_checked": true,
+        "members": 585,
+        "expanded_bytes": 62889496,
+        "extraction": "/tmp/workbench-session-a148-linux"
+      },
+      "report_sha256": "d7c2d8aa3a007a36346127fbfe4a014b50f6fa476d7474360f2e77b041f6d44c",
+      "identity_sha256": "dab8afe0c7ae26bb18a6154d1dd4ae4f7b144340dcd74358b92b94ddc378cbb2",
+      "manifest_sha256": "18f7b3207de29a45fe1cc4ad4e5a43ab0be41fdfce34bf9a03ec53df0acd01ea",
+      "processes": {
+        "planned_processes": 45,
+        "recorded_phases": 45,
+        "executed_processes": 45,
+        "natural_zero_exits": 43,
+        "unsuccessful_exits": 2,
+        "phase_statuses": {
+          "failed": 2,
+          "passed": 43
+        },
+        "complete_and_passed": false
+      },
+      "functional_checks": 2172,
+      "functional_failures": 2,
+      "per_phase": {
+        "test_feature_launcher/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            43,
+            43,
+            43
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            27.551,
+            11.36,
+            11.278
+          ],
+          "peak_rss_bytes": [
+            930041856,
+            null,
+            712458240
+          ]
+        },
+        "test_workbench_session_navigation/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            31,
+            31,
+            31
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            6.863,
+            7.096,
+            7.061
+          ],
+          "peak_rss_bytes": [
+            null,
+            926834688,
+            null
+          ]
+        },
+        "test_workbench_navigation_status/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            7,
+            7,
+            7
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            5.538,
+            5.638,
+            5.726
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_instance_selection/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            31,
+            31,
+            31
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            12.859,
+            13.156,
+            12.958
+          ],
+          "peak_rss_bytes": [
+            1143820288,
+            1147572224,
+            1142554624
+          ]
+        },
+        "test_workbench_canvas/author": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            199,
+            199,
+            199
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            105.426,
+            106.709,
+            105.284
+          ],
+          "peak_rss_bytes": [
+            null,
+            1343094784,
+            1376661504
+          ]
+        },
+        "test_workbench_canvas/reopen": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            23,
+            23,
+            23
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            7.393,
+            7.837,
+            7.566
+          ],
+          "peak_rss_bytes": [
+            1018679296,
+            1019678720,
+            null
+          ]
+        },
+        "test_workbench_generator_installed/author": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            17,
+            17,
+            17
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            21.382,
+            21.867,
+            22.151
+          ],
+          "peak_rss_bytes": [
+            874704896,
+            874782720,
+            871796736
+          ]
+        },
+        "test_workbench_generator_installed/reopen": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            18,
+            18,
+            18
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            21.747,
+            22.169,
+            21.384
+          ],
+          "peak_rss_bytes": [
+            866217984,
+            863703040,
+            863498240
+          ]
+        },
+        "test_feature_worker_preference/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            31,
+            31,
+            31
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            2.273,
+            2.274,
+            2.139
+          ],
+          "peak_rss_bytes": [
+            454266880,
+            453013504,
+            449794048
+          ]
+        },
+        "test_workbench_session_preferences/unit": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            107,
+            107,
+            107
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            2.41,
+            2.511,
+            2.409
+          ],
+          "peak_rss_bytes": [
+            483139584,
+            483565568,
+            483155968
+          ]
+        },
+        "test_workbench_session_preferences/write": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            30,
+            30,
+            30
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            1.638,
+            1.771,
+            1.671
+          ],
+          "peak_rss_bytes": [
+            473198592,
+            471752704,
+            472145920
+          ]
+        },
+        "test_workbench_session_preferences/read": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            7,
+            7,
+            7
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            1.537,
+            1.671,
+            1.638
+          ],
+          "peak_rss_bytes": [
+            443760640,
+            444100608,
+            442523648
+          ]
+        },
+        "test_workbench_engine_lab/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            112,
+            112,
+            112
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            8.049,
+            8.268,
+            8.269
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_engine_lab_session_native/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 1,
+          "checks_per_execution": [
+            28,
+            28,
+            28
+          ],
+          "functional_failures_per_execution": [
+            1,
+            1,
+            0
+          ],
+          "seconds": [
+            17.168,
+            17.235,
+            17.371
+          ],
+          "peak_rss_bytes": [
+            901775360,
+            904003584,
+            898375680
+          ]
+        },
+        "test_workbench_engine_lab_sessions/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            40,
+            40,
+            40
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            0.634,
+            0.634,
+            0.634
+          ],
+          "peak_rss_bytes": [
+            288133120,
+            288129024,
+            288296960
+          ]
+        }
+      },
+      "failed_executions": [
+        {
+          "repeat": 1,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "returncode": 1,
+          "natural_completion": true,
+          "checks": 28,
+          "failures": [
+            "ordinary pause cancels the measurement without a mixed report"
+          ],
+          "display": "X11",
+          "source": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+          "evidence_directory": "repeat-001/test_workbench_engine_lab_session_native/exercise",
+          "log_sha256": "41994a717beabeb69b1de320c0cf0e38d1365c616a1a92227eeef5ccdb00debb",
+          "phase_context_sha256": "4a46a242e31834277f64eec60b6a08546fa14be3d8cb99003894d00b651cdc69"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "returncode": 1,
+          "natural_completion": true,
+          "checks": 28,
+          "failures": [
+            "ordinary pause cancels the measurement without a mixed report"
+          ],
+          "display": "X11",
+          "source": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+          "evidence_directory": "repeat-002/test_workbench_engine_lab_session_native/exercise",
+          "log_sha256": "a622c6feccba6fc0db1d15a656045f1251c7444c938a7f5454302b90725e854a",
+          "phase_context_sha256": "fc15c5de4a3b7ed03a6ad92f8692736ca074ed532525b20815153b568c6b8264"
+        }
+      ],
+      "native_session_observations": [
+        {
+          "repeat": 1,
+          "checks": 28,
+          "failures": [
+            "ordinary pause cancels the measurement without a mixed report"
+          ],
+          "display": "X11",
+          "benchmark_elapsed_seconds": 9.88115,
+          "benchmark_wall_seconds": 10.048228,
+          "completed_capture_status": "completed",
+          "counts": {
+            "native_ticks": 589.0,
+            "physics_frames": 464.0,
+            "process_frames": 58.0,
+            "rapier_steps": 0.0,
+            "render_uploaded_serial": 0.0
+          },
+          "report_sha256": "4bee6af879217b353ef6f8c7c9381c7536811690bb31a91726ec30eb484c68f2",
+          "transitions": [
+            {
+              "elapsed_usec": 4356535,
+              "host": 90160760303,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 131970,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 991921,
+              "host": 338211898932,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "checks": 28,
+          "failures": [
+            "ordinary pause cancels the measurement without a mixed report"
+          ],
+          "display": "X11",
+          "benchmark_elapsed_seconds": 10.000162,
+          "benchmark_wall_seconds": 10.172184,
+          "completed_capture_status": "completed",
+          "counts": {
+            "native_ticks": 600.0,
+            "physics_frames": 456.0,
+            "process_frames": 57.0,
+            "rapier_steps": 0.0,
+            "render_uploaded_serial": 0.0
+          },
+          "report_sha256": "7267691bc716256aacc842a3af748c8aeb82e470b608e34c3fb56dead243104d",
+          "transitions": [
+            {
+              "elapsed_usec": 4312117,
+              "host": 90160760303,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 135154,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 1023726,
+              "host": 338362893876,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ]
+        },
+        {
+          "repeat": 3,
+          "checks": 28,
+          "failures": [],
+          "display": "X11",
+          "benchmark_elapsed_seconds": 9.992077,
+          "benchmark_wall_seconds": 10.170782,
+          "completed_capture_status": "completed",
+          "counts": {
+            "native_ticks": 595.0,
+            "physics_frames": 472.0,
+            "process_frames": 59.0,
+            "rapier_steps": 0.0,
+            "render_uploaded_serial": 0.0
+          },
+          "report_sha256": "4c00ca3cb45793bbed8cf5ff1df6ea6a68edf7a517b8c12c5f111712e9be16d8",
+          "transitions": [
+            {
+              "elapsed_usec": 4377439,
+              "host": 90160760303,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 138779,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 1009287,
+              "host": 338346116683,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ]
+        }
+      ],
+      "engine": {
+        "files": {
+          "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+        },
+        "path": "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native": {
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "size": 5633848,
+        "source_inputs_verified": 115
+      },
+      "rapier": {
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "size": 117275416,
+        "source_inputs_verified": 4
+      },
+      "import": {
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 9.947,
+        "log_sha256": "cd72c2417d8de5c5bc124bf2abe8e9664c7c64cb623f8a9147c24d4d6a7c465e"
+      },
+      "independent_reduction": {
+        "result": "rejected",
+        "reason": "Session campaign is incomplete or unsuccessful",
+        "classification": "The original failed matrix remains a qualification failure."
+      },
+      "all_original_log_and_context_hashes_replayed": true,
+      "decoded_job_log": {
+        "utf8_bytes": 37557,
+        "sha256": "6ddf12115c7b3a839dd4f12cd55522ab1bcec160adfc166d0a0d0364177852bc",
+        "hash_scope": "UTF-8 encoding of the complete connector-decoded original job log, not the binary GitHub log archive."
+      }
+    },
+    "windows": {
+      "job_id": 143901824905,
+      "job_conclusion": "success",
+      "platform": "win32",
+      "campaign_id": "66da6026ee8041779b0c5bcc6de963bb",
+      "completed": true,
+      "runner_status": "passed",
+      "inputs_unchanged": true,
+      "graphical": true,
+      "artifact": {
+        "artifact_id": 15671218824,
+        "archive": "/workspace/scratch/5cadb9262b0e/artifacts/hosted-47001643868-attempt-1/windows-artifact-15671218824.zip",
+        "bytes": 20365764,
+        "sha256": "f9572460a9c6f3acc7b951cadd77b0821d709e3bbbfc2beb93ba153b5131670f",
+        "crc_checked": true,
+        "members": 1423,
+        "expanded_bytes": 67065105,
+        "extraction": "/tmp/workbench-session-a148-windows"
+      },
+      "report_sha256": "bef85782127e92fb6f4782d0af3871a7388d33be3aed6e0f9206523ca3cc57a3",
+      "identity_sha256": "a2eed8b3660de48909b4ede1b0d5c49d3db00e931cba07e80ce8ed7e291cbd9d",
+      "manifest_sha256": "18f7b3207de29a45fe1cc4ad4e5a43ab0be41fdfce34bf9a03ec53df0acd01ea",
+      "processes": {
+        "planned_processes": 45,
+        "recorded_phases": 45,
+        "executed_processes": 45,
+        "natural_zero_exits": 45,
+        "unsuccessful_exits": 0,
+        "phase_statuses": {
+          "passed": 45
+        },
+        "complete_and_passed": true
+      },
+      "functional_checks": 2181,
+      "functional_failures": 0,
+      "per_phase": {
+        "test_feature_launcher/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            43,
+            43,
+            43
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            35.209,
+            37.305,
+            44.849
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_session_navigation/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            31,
+            31,
+            31
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            33.83,
+            37.113,
+            51.042
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_navigation_status/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            7,
+            7,
+            7
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            33.385,
+            36.245,
+            44.722
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_instance_selection/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            31,
+            31,
+            31
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            48.004,
+            52.348,
+            54.121
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_canvas/author": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            199,
+            199,
+            199
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            204.536,
+            161.854,
+            169.995
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_canvas/reopen": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            23,
+            23,
+            23
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            10.325,
+            10.653,
+            10.502
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_generator_installed/author": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            17,
+            17,
+            17
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            70.717,
+            73.595,
+            69.985
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_generator_installed/reopen": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            18,
+            18,
+            18
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            26.608,
+            28.396,
+            25.144
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_feature_worker_preference/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            31,
+            31,
+            31
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            3.654,
+            4.034,
+            3.966
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_session_preferences/unit": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            107,
+            107,
+            107
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            4.337,
+            4.375,
+            4.308
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_session_preferences/write": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            30,
+            30,
+            30
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            2.041,
+            2.036,
+            1.947
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_session_preferences/read": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            7,
+            7,
+            7
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            1.947,
+            1.849,
+            1.857
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_engine_lab/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            114,
+            114,
+            114
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            74.779,
+            45.01,
+            48.294
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_engine_lab_session_native/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            29,
+            29,
+            29
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            86.077,
+            55.542,
+            58.535
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test_workbench_engine_lab_sessions/exercise": {
+          "executions": 3,
+          "natural_zero_exits": 3,
+          "checks_per_execution": [
+            40,
+            40,
+            40
+          ],
+          "functional_failures_per_execution": [
+            0,
+            0,
+            0
+          ],
+          "seconds": [
+            2.429,
+            2.403,
+            2.383
+          ],
+          "peak_rss_bytes": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "failed_executions": [],
+      "native_session_observations": [
+        {
+          "repeat": 1,
+          "checks": 29,
+          "failures": [],
+          "display": "Windows",
+          "benchmark_elapsed_seconds": 10.00391,
+          "benchmark_wall_seconds": 10.07975,
+          "completed_capture_status": "completed",
+          "counts": {
+            "native_ticks": 515.0,
+            "physics_frames": 951.0,
+            "process_frames": 132.0,
+            "rapier_steps": 0.0,
+            "render_uploaded_serial": 0.0
+          },
+          "report_sha256": "01d5778ba00d80b2b783966413da95942198be4ecea52126b6565cd4d182f9e0",
+          "transitions": [
+            {
+              "elapsed_usec": 71635047,
+              "host": 90815071728,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 248084,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 1131775,
+              "host": 405706646892,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "checks": 29,
+          "failures": [],
+          "display": "Windows",
+          "benchmark_elapsed_seconds": 10.011021,
+          "benchmark_wall_seconds": 10.087007,
+          "completed_capture_status": "completed",
+          "counts": {
+            "native_ticks": 456.0,
+            "physics_frames": 955.0,
+            "process_frames": 135.0,
+            "rapier_steps": 0.0,
+            "render_uploaded_serial": 0.0
+          },
+          "report_sha256": "0e70c0556fc92fd964f9404004ef26ae912fa78c99588aa62de5162ff97936d5",
+          "transitions": [
+            {
+              "elapsed_usec": 41600318,
+              "host": 90798294512,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 243760,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 961572,
+              "host": 374853338602,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ]
+        },
+        {
+          "repeat": 3,
+          "checks": 29,
+          "failures": [],
+          "display": "Windows",
+          "benchmark_elapsed_seconds": 10.02258,
+          "benchmark_wall_seconds": 10.094514,
+          "completed_capture_status": "completed",
+          "counts": {
+            "native_ticks": 508.0,
+            "physics_frames": 958.0,
+            "process_frames": 141.0,
+            "rapier_steps": 0.0,
+            "render_uploaded_serial": 0.0
+          },
+          "report_sha256": "399437f5edf8335a0536cfae8b35134c51d75065d59bb3ea687c3c7a2ed662f8",
+          "transitions": [
+            {
+              "elapsed_usec": 44747262,
+              "host": 90815071728,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 234697,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 906684,
+              "host": 378896647693,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ]
+        }
+      ],
+      "engine": {
+        "files": {
+          "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+        },
+        "path": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native": {
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "path": "godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "provenance": "D:\\a\\cybersand\\cybersand\\godot\\addons\\cybersand_native\\runtime-provenance.json",
+        "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "size": 6901760,
+        "source_inputs_verified": 115
+      },
+      "rapier": {
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "path": "godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "provenance": "D:\\a\\cybersand\\cybersand\\godot\\addons\\godot-rapier2d\\runtime-provenance.windows.json",
+        "provenance_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+        "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "size": 9987072,
+        "source_inputs_verified": 4
+      },
+      "import": {
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 9.153,
+        "log_sha256": "0d3166f46f760613085cb5b8c0ff1fa0ba23b9a759783bfd6c01d922184f736f"
+      },
+      "independent_reduction": {
+        "result": "passed",
+        "classification": "Complete source-matched graphical matrix qualified."
+      },
+      "all_original_log_and_context_hashes_replayed": true,
+      "decoded_job_log": {
+        "utf8_bytes": 51016,
+        "sha256": "b13fdf8c10628ea2c25d52c2c2f91ee13cafe7960b60b02b530a492e5c7d5310",
+        "hash_scope": "UTF-8 encoding of the complete connector-decoded original job log, not the binary GitHub log archive."
+      }
+    }
+  },
+  "delivery": {
+    "job_id": 143916739601,
+    "status": "skipped",
+    "portable_build": "skipped because Linux qualification failed",
+    "archive_created": false,
+    "shipped_launcher_executions": 0,
+    "physical_owner_acceptance": false
+  },
+  "interpretation": [
+    "Linux completed all45 fixture processes; its two exit1 failures remain failed qualification. Windows completed45/45 natural-zero executions on the same application/tool source.",
+    "Both Linux failures were the compound assertion ordinary pause cancels the measurement without a mixed report. Original receipts do not record its capture-state and cancellation-text operands separately, so the responsible operand in those executions remains unestablished.",
+    "The source has a status-loss path: ordinary refresh can replace the cancellation Label after capture retirement. Later durable-feedback corrections are separate source and require fresh qualification.",
+    "Per-case repeated results are retained separately. Different fixtures and platforms are not pooled into a reliability probability.",
+    "Whole-process duration and supported direct-process memory readings are observations; they do not establish a performance improvement or a live-resource leak. Missing resource readings remain null.",
+    "The current source has no enabled Engine Lab screenshot hook; later capture infrastructure is not retroactive visual evidence.",
+    "Native and Rapier binaries retain their original build identities; no new engine, native or dependency build is claimed.",
+    "The original artifacts survived on GitHub and were re-downloaded after a local environment restart. The two archive digests matched the previously retained GitHub identities.",
+    "Hosted Windows matrix success is not shipped-package execution or physical owner acceptance. No evaluator archive was built in this run."
+  ]
+}

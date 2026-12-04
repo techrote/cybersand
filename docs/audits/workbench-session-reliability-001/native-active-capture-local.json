@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "disposition": "Draft/HOLD; additional native application coverage observed locally; cumulative follow-on qualification remains required",
+  "scope": "Test-only active capture → ordinary F2 → reopened native Workbench; original full ten-second benchmark and all27 headless assertions retained.",
+  "source_binding": {
+    "local_base_commit": "745e3e024a848d9340f550ff812190e9b7eb991d",
+    "local_base_tree": "937952adfeb3ec3422170df13a31bd842e773a56",
+    "frozen_production_commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+    "tracked_godot_tree_equal_to_frozen_before_fixture_delta": true,
+    "production_changed": false,
+    "fixture": "godot/tests/test_workbench_engine_lab_session_native.gd",
+    "final_fixture_sha256": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+    "original_fixture_sha256": "d38dffb739a43fa02ee3b27d9ba4c74c83c9ad08d73c692b624a7ea97e2b6268",
+    "final_fixture_diff": "99 inserted lines, zero deleted lines against the original27-check native fixture.",
+    "complete_project_input_count": 1474,
+    "complete_attempts_differ_only_in_fixture": true,
+    "runtime_sha256": {
+      "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    },
+    "explicit_exclusion": "Root action-status feedback source revisions after frozen a148 were not imported into either complete local run."
+  },
+  "supported_observation": {
+    "callback": "Node.tree_exiting after the script _exit_tree; copied primitive values and dictionaries only",
+    "callback_documentation": "https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-signal-tree-exiting",
+    "timer_observer": "WeakRef observes normal owned Timer destruction; a timeout signal increments a primitive counter only. No manual timeout emission or Timer interval changes.",
+    "wait": "A naturally completed successor ten-second benchmark also crosses the retired Timer original deadline."
+  },
+  "attempts": [
+    {
+      "id": "first-development-fixture",
+      "started_utc": "2026-12-03T00:18:47.330888+00:00",
+      "checks": 40,
+      "failures": [
+        "successor result carries only its admitted request and owner",
+        "successor observes its full native interval instead of an obsolete early completion"
+      ],
+      "exit_code": 1,
+      "natural_process_completion": true,
+      "timed_out": false,
+      "elapsed_seconds": 30.331112887997733,
+      "fixture_sha256": "3603ae707d3038bc9d9180581cca9ed39caa13cdfe3b1f79c4baacbdc74af8b1",
+      "inputs_unchanged_through_completion": true,
+      "classification": "Failed qualification: two new assertions read abbreviated UI result as if it were the saved report. Production unchanged. Original log and fixture retained.",
+      "error_lines": [
+        "ERROR: ENGINE_LAB_SESSION_NATIVE: successor result carries only its admitted request and owner",
+        "ERROR: ENGINE_LAB_SESSION_NATIVE: successor observes its full native interval instead of an obsolete early completion"
+      ]
+    },
+    {
+      "id": "incomplete-corrected-fixture",
+      "classification": "HOLD — incomplete execution and unknown process outcome; not qualification",
+      "exit_code": null,
+      "natural_process_completion": null,
+      "terminal_receipt_present": false,
+      "complete_input_manifest_present": false,
+      "fixture_sha256_at_recovery": "8c85db565ef74d65c4355deb3e91b3c94fe804523b9426d73855f9ef23368c5a",
+      "observed_assertion_errors": [
+        "ordinary pause cancels the measurement without a mixed report"
+      ],
+      "cause": "Unknown. A pre-existing compound Pause assertion appears in the partial log; its operands were not recorded. No attribution to the separate feedback defect or to application exit is made."
+    },
+    {
+      "started_utc": "2026-12-03T00:27:51.231874+00:00",
+      "command": [
+        "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/5cadb9262b0e/lane-a/godot",
+        "--script",
+        "res://tests/test_workbench_engine_lab_session_native.gd"
+      ],
+      "cwd": "/tmp",
+      "environment": {
+        "XDG_DATA_HOME": "/dev/shm/workbench-session-a/native-active-exit/retained-rerun-profile/data",
+        "XDG_CONFIG_HOME": "/dev/shm/workbench-session-a/native-active-exit/retained-rerun-profile/config",
+        "GODOT_SILENCE_ROOT_WARNING": "1"
+      },
+      "exit_code": 0,
+      "natural_process_completion": true,
+      "timed_out": false,
+      "elapsed_seconds": 28.6399593189999,
+      "inputs_unchanged_through_completion": true,
+      "log_sha256": "a6a70749b09de52972eb5b7691f6d1aaf07c4d0c2db97e5e530a6fe506418b42",
+      "error_lines": [],
+      "id": "complete-retained-rerun",
+      "checks": 41,
+      "failures": [],
+      "fixture_sha256": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+      "watchdog_seconds": 1200,
+      "internal_watchdog_ms": 90000,
+      "display": "headless",
+      "phase_records": [
+        {
+          "elapsed_usec": 6116912,
+          "host": 89573557741,
+          "phase": "first_workbench_ready",
+          "world_generation": 2
+        },
+        {
+          "capturing": false,
+          "phase": "ordinary_pause_cancel",
+          "result": {
+            "capture_request": 1.0,
+            "capture_status": "cancelled",
+            "reason": "Workbench paused, changed owner or started a replacement.",
+            "session_identity": {
+              "actor_session": 0.0,
+              "host": 89573557741.0,
+              "pilot": 0.0,
+              "request_serial": 1.0,
+              "world_generation": 2.0
+            }
+          },
+          "status": "Capture cancelled · Workbench paused, changed owner or started a replacement.",
+          "timer_present": false
+        },
+        {
+          "phase": "uninterrupted_native_benchmark",
+          "report_path": "/dev/shm/workbench-session-a/native-active-exit/retained-rerun-profile/data/godot/app_userdata/Cyber Sand Reference Sandbox/engine-lab-2026-12-03T00-28-07-6411956-manual.json",
+          "report_sha256": "aab676afde9dd5809feb801201a4f9c2ab2c820c4e4b4819639c7a7f07e8b29e",
+          "wall_seconds": 10.009099,
+          "report_excerpt": {
+            "schema": "engine-lab-001-actual-clock-v1",
+            "capture_status": "completed",
+            "capture_request": 3.0,
+            "session_identity": {
+              "actor_session": 0.0,
+              "host": 89573557741.0,
+              "pilot": 0.0,
+              "request_serial": 1.0,
+              "world_generation": 2.0
+            },
+            "elapsed_seconds": 9.997095,
+            "counts": {
+              "native_ticks": 596.0,
+              "physics_frames": 970.0,
+              "process_frames": 827.0,
+              "rapier_steps": 0.0,
+              "render_uploaded_serial": 0.0
+            }
+          }
+        },
+        {
+          "capturing_after_exit": false,
+          "counters_empty_after_exit": true,
+          "exit_callbacks": 1,
+          "owner": {
+            "actor_session": 0,
+            "host": 89573557741,
+            "pilot": 0,
+            "request_serial": 1,
+            "world_generation": 2
+          },
+          "owner_empty_after_exit": true,
+          "phase": "active_capture_exit",
+          "polling_after_exit": false,
+          "report": {
+            "capture_request": 5.0,
+            "capture_status": "cancelled",
+            "reason": "Workbench session closed.",
+            "session_identity": {
+              "actor_session": 0.0,
+              "host": 89573557741.0,
+              "pilot": 0.0,
+              "request_serial": 1.0,
+              "world_generation": 2.0
+            }
+          },
+          "request": 5,
+          "started_usec": 16421461,
+          "timeout_deliveries": 0,
+          "timer_present_after_exit": false
+        },
+        {
+          "elapsed_usec": 115328,
+          "fps": 71,
+          "phase": "returned_to_launcher",
+          "physics_hz": 73
+        },
+        {
+          "elapsed_usec": 1703679,
+          "host": 352841639418,
+          "phase": "second_workbench_ready",
+          "world_generation": 2
+        },
+        {
+          "owner": {
+            "actor_session": 0,
+            "host": 352841639418,
+            "pilot": 0,
+            "request_serial": 1,
+            "world_generation": 2
+          },
+          "phase": "successor_after_cancelled_capture",
+          "report_path": "/dev/shm/workbench-session-a/native-active-exit/retained-rerun-profile/data/godot/app_userdata/Cyber Sand Reference Sandbox/engine-lab-2026-12-03T00-28-19-18240690-manual.json",
+          "report_sha256": "64f24e0dc24b5abb72ec8ba9a5e638a0c1dd05c8a76774c343ee0f8ce3a0092a",
+          "request": 1,
+          "retired_elapsed_usec": 11819262,
+          "retired_timeout_deliveries": 0,
+          "report_excerpt": {
+            "schema": "engine-lab-001-actual-clock-v1",
+            "capture_status": "completed",
+            "capture_request": 1.0,
+            "session_identity": {
+              "actor_session": 0.0,
+              "host": 352841639418.0,
+              "pilot": 0.0,
+              "request_serial": 1.0,
+              "world_generation": 2.0
+            },
+            "elapsed_seconds": 9.98516,
+            "counts": {
+              "native_ticks": 593.0,
+              "physics_frames": 729.0,
+              "process_frames": 705.0,
+              "rapier_steps": 0.0,
+              "render_uploaded_serial": 0.0
+            }
+          }
+        }
+      ],
+      "terminal_receipt": "Complete original terminal result retained in the hashed raw receipt; records here omit repeated full report settings."
+    }
+  ],
+  "original_evidence": {
+    "directory": "/dev/shm/workbench-session-a/native-active-exit",
+    "files": [
+      {
+        "name": "candidate.log",
+        "bytes": 7381,
+        "sha256": "b7fb3e07a21991ba5c05551de02426d5cf9a5c9ef7225bc753badaaae71ccda4"
+      },
+      {
+        "name": "candidate.json",
+        "bytes": 190833,
+        "sha256": "62c65359e6cd1f6dd614d0c591e3c966bf4689c7c5687cdf726f1f6d9809f34b"
+      },
+      {
+        "name": "first-attempt-fixture.gd",
+        "bytes": 16067,
+        "sha256": "3603ae707d3038bc9d9180581cca9ed39caa13cdfe3b1f79c4baacbdc74af8b1"
+      },
+      {
+        "name": "corrected-fixture.log",
+        "bytes": 579,
+        "sha256": "a5ff252d0706e1873309372d64747fd77113e60c814a473008ca3c27d399f1fb"
+      },
+      {
+        "name": "corrected-fixture-incomplete.json",
+        "bytes": 1198,
+        "sha256": "02eedb6a7900342be0bb452e80adb43e58d2a1e9c887332d64b49cbac8234625"
+      },
+      {
+        "name": "incomplete-attempt-fixture.gd",
+        "bytes": 16624,
+        "sha256": "8c85db565ef74d65c4355deb3e91b3c94fe804523b9426d73855f9ef23368c5a"
+      },
+      {
+        "name": "retained-rerun.log",
+        "bytes": 10218,
+        "sha256": "a6a70749b09de52972eb5b7691f6d1aaf07c4d0c2db97e5e530a6fe506418b42"
+      },
+      {
+        "name": "retained-rerun.json",
+        "bytes": 196211,
+        "sha256": "8def29b793a900bfc597004dcae3888b519f3782f618a4b5e554d9c610efb66c"
+      },
+      {
+        "name": "retained-rerun-started.json",
+        "bytes": 180244,
+        "sha256": "f6044f9cdc2992fe2febaae1311c60b7dad2a3964945113b7d6ba830147d5f09"
+      },
+      {
+        "name": "initial-runner.py",
+        "bytes": 3395,
+        "sha256": "2c6f669f11bf49e301adb7fcc561fcf3103a335c5217cb70c6a916a12e6e464a"
+      },
+      {
+        "name": "run_fixture.py",
+        "bytes": 3469,
+        "sha256": "dad1ba2aae1b28bb67446ea44c9ff2cdee8ac4f8ab64daf041d8578181f342c9"
+      }
+    ]
+  },
+  "limitations": [
+    "One complete41-check final-fixture Linux headless process; no graphical or Windows qualification of the added coverage.",
+    "Original40-check failure and incomplete attempt remain negative evidence and are not counted as successful qualification.",
+    "No claim that the separate action-status correction explains the incomplete Pause assertion; final-source cumulative execution remains necessary.",
+    "Both benchmark Worlds are ordinary blank canvases with no mechanical actor session and zero Rapier steps.",
+    "No process-exit reliability-rate or transition-performance improvement claim.",
+    "No descendant inventory was collected by the small local comparison runner; source-qualified committed campaign runner remains the hosted admission path.",
+    "The frozen a148 hosted campaign does not include these new fixture assertions."
+  ],
+  "maintenance_checks": {
+    "git_diff_check": "passed",
+    "documentation": {
+      "exit_code": 1,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "new_errors": []
+    },
+    "repository": {
+      "exit_code": 1,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "new_runtime_errors": []
+    },
+    "m11": {
+      "exit_code": 0,
+      "records_checked": 18,
+      "source_hashes_checked": 28,
+      "scope": "historical integrity only"
+    },
+    "retrieval": {
+      "exit_code": 0,
+      "scope": "lexical routing only; not answer correctness"
+    },
+    "log_sha256": {
+      "check-docs.log": "0ff0ec6880ff8c895b6932c6d7cdb9b65a5101862f0ed03fe7ee617f38aa1d0a",
+      "check-m11.log": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "check-repository.log": "999371ef70a0eb00172c0eac4a0119c827b22e967e42fb7027e89bf9ae8e4a67",
+      "retrieval.log": "21183880960c574782fd038bac75557d55cb30da7be80f07cb49fd621c5c6a79"
+    }
+  }
+}

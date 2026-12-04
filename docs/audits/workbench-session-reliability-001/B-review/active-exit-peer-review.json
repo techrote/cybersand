@@ -1,0 +1,25 @@
+{
+  "schema": "workbench-session-b-active-exit-review-v1",
+  "reviewed_commit": "3e351d7fd22fc3e2b6ce28c424a49e4884627fd7",
+  "original_evidence_directory": "/dev/shm/workbench-session-a/native-active-exit",
+  "original_files_hash_verified": 11,
+  "complete_input_count": 1474,
+  "changed_input_between_complete_attempts": [
+    "godot/tests/test_workbench_engine_lab_session_native.gd"
+  ],
+  "final_fixture_matches_commit": true,
+  "first_development_fixture": {
+    "checks": 40,
+    "failures": 2,
+    "natural_exit": 1
+  },
+  "incomplete_attempt": "No terminal footer; unknown natural process outcome. Compound Pause operands absent. Not qualified.",
+  "final_fixture": {
+    "checks": 41,
+    "failures": 0,
+    "natural_exit": 0
+  },
+  "source_review": "Existing 27 assertions retained. Supported tree_exiting observation copies scalar/dictionary state after normal exit; WeakRef observes Timer destruction. Successor receives a full natural interval and no old timeout delivery.",
+  "scope": "Independent read-only source/original receipt replay; no added execution. Both local benchmark Worlds are blank and contain no mechanical actors.",
+  "conclusion": "No blocker found for this additive fixture. Earlier failed/incomplete attempts remain distinct; final local headless result does not qualify Windows or graphical behavior."
+}

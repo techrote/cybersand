@@ -6,7 +6,7 @@ status: Current
 scope: Current resource owners, mutation windows, publication retirement and allocation limits; proposed resources are explicitly separated
 keywords: [ownership, lifetime, chunks, immutable lease, render handoff, body mask, queue]
 related-documents: [simulation-tick-and-threading.md, rendering-and-gameplay-bridges.md, ../reference/interfaces-and-message-contracts.md, ../reference/invariants.md]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-02
 ---
 
 # Data ownership and lifetimes
@@ -71,6 +71,31 @@ source generation/semantic identity, serial/lifetime and native fences precede
 adoption. Refusal retains old World/player/graph/receipt/record/cursors; successful
 body-free change closes the old graph after commit. No duplicate live World,
 physics rebind or Godot API crosses a native worker boundary.
+
+## Engine Lab measurement and session ownership
+
+The [Engine Lab](../../godot/scripts/workbench_engine_lab.gd) owns one optional
+measurement request at a time. Its scene-owned one-shot Timer and monotonically
+increasing request number retire together. Stop or Cancel prevents an earlier
+completion from finishing a later request. Capture observations retain copied
+host, World, request and selected-actor identities, not native Worlds or bodies.
+Ordinary pause, replacement, pilot selection and scene exit cancel the request;
+an interrupted clock measurement does not publish a combined rate. A cancelled
+pose trace closes its existing host observers and retains a cancellation event
+in its partial output. Idle Engine Lab windows add no per-frame capture observer.
+
+FPS, VSync and physics callback cadence are current-Workbench-session overrides.
+The mounted window records their observed entry values and restores them through
+the existing Engine and render dispatch interfaces on scene exit. Hiding the
+panel retains the current session's changes. An unmounted helper owns no global
+settings. Worker preferences retain their separate explicit-save contract.
+
+The [request regression](../../godot/tests/test_workbench_engine_lab_sessions.gd)
+uses the production Window and real Godot Timers with copied host observations.
+The [native session regression](../../godot/tests/test_workbench_engine_lab_session_native.gd)
+uses ordinary Workbench controls, Pause, F2 and a second native World. These
+focused tests supplement the existing native and graphical Engine Lab suites;
+their source-bound execution results remain distinct from physical owner acceptance.
 
 ## Explicit imported-level ownership
 

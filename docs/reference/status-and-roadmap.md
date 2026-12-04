@@ -49,6 +49,17 @@ merge remain owner-pending. #790's separate wizard programme and live AutoArt ar
 deferred. Generic camera/toolbar, ObjectShard and the parallel performance work
 remain outside this mission.
 
+## Workbench session maintenance — 2026-12-02
+
+**Implemented candidate / Draft/HOLD:** the [session reliability contract](../operations/workbench-session-reliability.md)
+unifies Menu/F2 navigation, validates the existing saved worker preference,
+preserves advanced-rate displays and owns Engine Lab captures and temporary
+settings within their Workbench session. The [qualification register](../audits/workbench-session-reliability-001/README.md)
+records actual source-specific results and remaining platform/package gates.
+It introduces no native, dependency, material or persistence-format change.
+Historical unsuccessful exits are not investigated or claimed corrected by this
+ordinary application maintenance candidate.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.

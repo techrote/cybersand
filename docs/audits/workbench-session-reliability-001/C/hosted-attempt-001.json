@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "classification": "HOLD — QUALIFICATION OR ENVIRONMENT LIMITATION",
+  "scope": "First hosted campaign; qualification setup failed before any Godot application execution.",
+  "repository": "techrote/cybersand",
+  "source": {
+    "commit": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+    "tree": "71684fa0a3513201604c2e358ae5b3798cdf1450",
+    "branch": "maintenance/workbench-session-reliability-001"
+  },
+  "workflow": {
+    "id": 438966950,
+    "path": ".github/workflows/workbench-session-reliability.yml",
+    "run_id": 46999911850,
+    "run_number": 1,
+    "run_attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-03T00:02:27Z",
+    "updated_at": "2026-12-03T00:03:23Z",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46999911850"
+  },
+  "application_denominators": {
+    "linux": {"planned_repeats": 3, "planned_fixture_processes": 42, "executed_fixture_processes": 0, "engine_import_processes": 0, "successful_fixture_processes": 0, "observed_functional_checks": 0},
+    "windows": {"planned_repeats": 3, "planned_fixture_processes": 42, "executed_fixture_processes": 0, "engine_import_processes": 0, "successful_fixture_processes": 0, "observed_functional_checks": 0},
+    "interpretation": "No application success or failure rate is defined by this attempt. Setup failures are not completed application processes."
+  },
+  "jobs": [
+    {
+      "id": 143889358538,
+      "platform": "linux",
+      "name": "Linux ordinary sessions with Compatibility rendering",
+      "conclusion": "failure",
+      "failed_step": "Validate apparatus and retrieve unchanged Linux runtimes",
+      "session_apparatus": {"declared_tests": 61, "passed": 61, "failed": 0, "errors": 0},
+      "owned_process_apparatus": {"declared_tests": 11, "passed": 0, "skipped": 3, "error_records": 15},
+      "diagnosis": {
+        "command": "python3 -m unittest discover -s tools/ci -p test_bounded_campaign_process.py",
+        "error": "AttributeError: 'ActualProcessTests' object has no attribute 'output'",
+        "explanation": "The pre-existing actual-process suite initializes its output directory through its custom command-line entry point. Unittest discovery bypassed that setup.",
+        "required_invocation": "python3 tools/ci/test_bounded_campaign_process.py --output <new evidence directory>",
+        "correction_owner": "Principal; workflow invocation only."
+      },
+      "engine_and_application_steps": "skipped",
+      "artifact_preservation": "success"
+    },
+    {
+      "id": 143889572699,
+      "platform": "win32",
+      "name": "Windows ordinary sessions and portable evaluator",
+      "conclusion": "failure",
+      "failed_step": "Validate apparatus and retrieve unchanged Windows runtimes",
+      "session_apparatus": {"declared_tests": 61, "passed": 60, "failed": 1, "errors": 0},
+      "diagnosis": {
+        "test": "RuntimeTests.test_engine_and_console_companion_are_bound_and_rechecked",
+        "file": "tools/ci/test_workbench_sessions.py",
+        "explanation": "The synthetic expectation used an unresolved 8.3 temporary-directory path, while the production identity helper correctly returned the canonical long path.",
+        "required_correction": "Resolve command and companion paths in the expected test keys; preserve production engine identity behavior.",
+        "correction_owner": "Specialist B",
+        "local_correction_commit": "f0879ef4238cfc90101fedf35df07969b9d2c8d5",
+        "hosted_correction_qualification": "not executed in this attempt"
+      },
+      "engine_application_and_package_steps": "skipped",
+      "artifact_preservation": "success"
+    },
+    {
+      "id": 143889832437,
+      "name": "Downloaded archive and actual shipped Windows launcher",
+      "conclusion": "skipped",
+      "archive_downloads": 0,
+      "shipped_launcher_executions": 0
+    }
+  ],
+  "artifact_metadata": [
+    {
+      "id": 15667934040,
+      "name": "workbench-sessions-linux-abed743f898a41c9c7c912efae9bb38010bf3ffe-46999911850-1",
+      "size_in_bytes": 189,
+      "sha256": "ec50ea9441358fceb6410f48b941562a46ae6fdf49300aa9de1bf15f95779f6b",
+      "created_at": "2026-12-03T00:02:49Z",
+      "workflow_run_id": 46999911850,
+      "head_sha": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46999911850/artifacts/15667934040"
+    },
+    {
+      "id": 15667599139,
+      "name": "workbench-sessions-windows-abed743f898a41c9c7c912efae9bb38010bf3ffe-46999911850-1",
+      "size_in_bytes": 6217,
+      "sha256": "a6f44b18206d6189607c92b47b4983743d84c37087b40de30c80e547c20b6e2b",
+      "created_at": "2026-12-03T00:03:20Z",
+      "workflow_run_id": 46999911850,
+      "head_sha": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46999911850/artifacts/15667599139"
+    }
+  ],
+  "artifact_custody": "These identities were read from the GitHub artifact API. Independent downloaded-archive verification is separate and is not asserted here.",
+  "decoded_job_logs": {
+    "hash_scope": "SHA-256 of the UTF-8 encoding of the complete connector-decoded job log, not the binary GitHub log archive.",
+    "linux": {"job_id": 143889358538, "utf8_bytes": 34977, "sha256": "bcab59314ee6da73dbc2c0df33b05d99ec144ca7164c037569f6c264b70dc65a", "response_file_sha256": "414c9c6e7ad531f889299e6060be21fa4e4c172545c4c7fde358968b2cd6d27f"},
+    "windows": {"job_id": 143889572699, "utf8_bytes": 23684, "sha256": "ea6085e935ea45da0d6364fd738eb5bd9437884aea8dfe5a7e26c0bc34e9ea17", "response_file_sha256": "b41717486941c8c2da5a66d6bc1e5df031be6f39d7f882a58b5ceff73712a76c"},
+    "retained_workspace_directory": "/dev/shm/workbench-session-c-hosted/46999911850",
+    "metadata_intake_sha256": "56dab09431864e93c3ae3e48249b91bd639c28d170f4313b9947647cea475b2b"
+  },
+  "boundaries": [
+    "The original failed attempt is retained without rerunning or rewriting it.",
+    "Local Linux results at fb25592ff remain source-specific and are not relabelled as hosted results for abed743f.",
+    "These setup failures do not indicate a Godot, native, Rapier or application-source defect.",
+    "Graphical Windows qualification, portable archive construction, actual shipped-launcher execution and physical owner acceptance remain unestablished."
+  ],
+  "follow_up": "Review the two narrow apparatus corrections, retain setup logs as artifacts, publish a new source checkpoint, and execute a new bounded campaign under principal coordination."
+}

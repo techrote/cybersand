@@ -43,6 +43,18 @@ the parallel #791/#792 ergonomics and Claude performance ownership. #790 and liv
 AutoArt remain deferred; merge, genuine-model acceptance and physical input need
 the owner's later decision.
 
+## Workbench session reliability — 2026-12-02
+
+The independent `maintenance/workbench-session-reliability-001` candidate starts
+from accepted main `7b991938a2b66e3d82e062873eac654eada02282` and remains Draft/HOLD.
+Read the [session guide](workbench-session-reliability.md) for settings ownership,
+navigation and cancellable Engine Lab measurements, then the
+[mission record](../audits/workbench-session-reliability-001/README.md) for actual
+functional qualification and delivery status. Active physics, native, material,
+vehicle, authoring and Web programmes retain their branches and authorities.
+No merge, Ready promotion, shared runtime publication or physical acceptance is
+authorized by this maintenance checkpoint.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

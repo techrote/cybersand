@@ -1,0 +1,78 @@
+{
+  "schema": "workbench-session-b-texture-feedback-review-v1",
+  "scope": "Read-only source and original receipt replay; no additional execution.",
+  "comparisons": [
+    {
+      "source_commit": "6e915d7eb5eff744a72d5b2c3b699afa159f3167",
+      "report": "/dev/shm/workbench-session-root/feedback-retry-baseline/session-results.json",
+      "report_sha256": "1d8b13cce358a9ac590fc23f80d178614505dd16125ec8bbdb37c620b131c16e",
+      "phases": [
+        {
+          "phase": "unit",
+          "assertions": 121,
+          "failures": [
+            "successful ordinary texture retry replaces its obsolete refusal"
+          ],
+          "natural_exit": 1,
+          "log": "/dev/shm/workbench-session-root/feedback-retry-baseline/repeat-001/test_workbench_session_preferences/unit/test_workbench_session_preferences.log",
+          "log_sha256": "4d7fecc7451e0a6156469a091ecbe508c2dead86899cb7a2f17900a4bfff3c9b",
+          "phase_context_sha256": "d9d64567f078d820bb364c5f8c71ce90c3fe6fc930533e524d0d7fce8dcb7908"
+        },
+        {
+          "phase": "write",
+          "executed": false
+        },
+        {
+          "phase": "read",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "source_commit": "e93eb319d5710393b5ac1c939c124481182523cf",
+      "report": "/dev/shm/workbench-session-root/feedback-retry-candidate-002/session-results.json",
+      "report_sha256": "c8911301da9e5ec304fc41c0f0cbd75fba184054a94e52bc01f3f38ae42ff71c",
+      "phases": [
+        {
+          "phase": "unit",
+          "assertions": 121,
+          "failures": [],
+          "natural_exit": 0,
+          "log": "/dev/shm/workbench-session-root/feedback-retry-candidate-002/repeat-001/test_workbench_session_preferences/unit/test_workbench_session_preferences.log",
+          "log_sha256": "11696149403b03316e93c4e3a333e2d729fb964b90d4fdc739a2f7360c3a8e2b",
+          "phase_context_sha256": "29979e09af03dd50d5875154adcdd25e8529b789ea2212fb0954d733bc7219ba"
+        },
+        {
+          "phase": "write",
+          "assertions": 30,
+          "failures": [],
+          "natural_exit": 0,
+          "log": "/dev/shm/workbench-session-root/feedback-retry-candidate-002/repeat-001/test_workbench_session_preferences/write/test_workbench_session_preferences.log",
+          "log_sha256": "294c7b809e298196e83ef69538dffdcb74af3650a525df3f35e343bc219ec779",
+          "phase_context_sha256": "183e22f165781129a4599b35192078e354565d02e3d8addab04887bc4db7abd1"
+        },
+        {
+          "phase": "read",
+          "assertions": 7,
+          "failures": [],
+          "natural_exit": 0,
+          "log": "/dev/shm/workbench-session-root/feedback-retry-candidate-002/repeat-001/test_workbench_session_preferences/read/test_workbench_session_preferences.log",
+          "log_sha256": "3c984c806f6cf071a1e85b522cebededf1c79bd1a86ba6af63fc4267eb6d28e0",
+          "phase_context_sha256": "4e6b8631fcd7c19955ce6b287c9474928519b90a50706e489287b2ebda274415"
+        }
+      ]
+    }
+  ],
+  "inputs": 2849,
+  "matched": 2848,
+  "changed": [
+    "godot/scripts/workbench_engine_lab.gd"
+  ],
+  "fixture_and_runtime_unchanged": true,
+  "wrong_path_attempt": {
+    "report": "/dev/shm/workbench-session-root/feedback-retry-candidate/session-results.json",
+    "sha256": "ff1550b45e9adff5131a43352da6396e73b9e2a5f3c16145a8e81e0e4b801565",
+    "fixture_processes": 0
+  },
+  "assessment": "No blocker: only successful ordinary texture request admission replaces the refusal. Requested/Active remain authoritative. This does not establish the cause of the earlier graphical compound Pause failure."
+}
