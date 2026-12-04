@@ -1,4 +1,5 @@
 import {performance} from 'node:perf_hooks';
+import {monitorContenderLaunch} from './contender_launch_diagnostics.mjs';
 
 // Exercise real product entry, refusal, save and retry actions in two independent
 // WASM VMs that share one browser origin. Observation never writes application
@@ -63,6 +64,7 @@ export async function runPersistenceAdversarialScenarios({
   await capture('02-exclusive-owner-saved', page);
 
   const contender = await context.newPage();
+  const launchMonitor = monitorContenderLaunch(contender, report);
   const contenderConsole = [], contenderErrors = [];
   contender.on('console', message => {
     const item = {type: message.type(), text: message.text(),
@@ -82,8 +84,16 @@ export async function runPersistenceAdversarialScenarios({
   for (const key of ['web_native_test', 'web_residency_test', 'web_memory_test'])
     contenderUrl.searchParams.delete(key);
   setPhase('persistent-contending-tab');
-  await contender.goto(contenderUrl.toString(), {waitUntil: 'load', timeout: bound()});
-  await launcher(contender);
+  try {
+    launchMonitor.mark('navigation-attempt');
+    await contender.goto(contenderUrl.toString(), {waitUntil: 'load', timeout: bound()});
+    launchMonitor.mark('navigation-returned');
+    await launcher(contender);
+  } catch (error) {
+    await launchMonitor.finish('launcher-failed');
+    throw error;
+  }
+  await launchMonitor.finish('launcher-ready');
   await clickControl(/^Persistent areas/, contender);
   await terminal(contender);
   const refused = await snapshot('contender-open-refused', contender);
