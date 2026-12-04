@@ -74,6 +74,22 @@ material costs. Integrated hosted Windows and performance qualification remain
 pending at this checkpoint; predecessor or lane-local passes do not qualify the
 union. Explicit physical owner acceptance is still required. Keep Draft/HOLD;
 do not merge, mark Ready or infer acceptance from implementation completion.
+
+## Rapier production admission — 2026-12-03
+
+RAPIER-PRODUCTION-ADMISSION-004 continues #863 on the existing integration branch.
+The [admission evidence](../audits/rapier-production-admission-004/README.md) binds
+current runtime selection, native-response retirement and actual consumer
+witnesses. Final source/runtime and extracted-package qualification remain
+explicit gates; a matching build is not a qualified application. The full native,
+Workbench, material and vehicle feature stacks remain separate. Keep Draft/HOLD.
+
+## Rapier production convergence — 2026-12-02
+
+Continue the single [production branch and Draft/HOLD PR #863](rapier-production-convergence.md). Preserve accepted-main maintenance, Godot 4.7 / addon 0.35.2 / Rapier2D 0.35.1, the cooperative BVH correction, Structures default OFF and original failed evidence. Candidate overlays require source/runtime custody; physical Windows acceptance is unavailable to hosted automation.
+
+Completion-003 retains the same Draft PR and adds source-bound [admission evidence](../../tools/rapier_production/completion-admission-register.json), strict current MSVC Job retirement, cross-World contact isolation, native property/roster frontiers and bounded owner diagnostics. The production runbook distinguishes passed candidate campaigns from pending final runtime publication, independently extracted Windows execution and physical owner acceptance.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

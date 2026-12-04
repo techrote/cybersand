@@ -1,0 +1,189 @@
+name: Rapier production selected-backend qualification
+
+on:
+  push:
+    branches: [integration/rapier-production-convergence-002]
+    paths:
+      # A production runtime selection requires fresh final-source qualification.
+      - 'tools/rapier_production/runtime-selection.json'
+      - 'research/rapier-backend-repair-001/**'
+      - 'third_party/rapier-bvh-build.lock.json'
+      - 'third_party/patches/**'
+      - '.github/workflows/rapier-production-backend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rapier-production-backend-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned Rust and independently verified Godot
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes libclang-dev clang
+          curl --fail --location --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          python - <<'PYENGINE'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          print(identity)
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Build selected backend with cumulative production corrections
+        id: build
+        run: python research/rapier-backend-repair-001/build.py --variant production-repair --workspace "$RUNNER_TEMP/rapier" --output build/rapier-production/backend --godot "$GODOT_BIN"
+      - name: Run unchanged 162-observation boundary oracle
+        run: python research/rapier-backend-repair-001/run.py --godot "$GODOT_BIN" --library "build/rapier-production/backend/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --output build/rapier-production/original-162 --label production-repair --library-origin source-build --expect boundary-repair
+      - name: Run analytical mass, query reuse and CCD applicability witnesses
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/production_run.py --godot "$GODOT_BIN" --library "build/rapier-production/backend/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --output build/rapier-production/production-supplement --variant production-repair --workers 1,4 --repeat 2
+      - name: Verify compound geometry ownership beyond registered handles
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
+      - name: Verify pair-contact World identity and read-only observation
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/cross_space_contact.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/contact-space-isolation
+      - name: Verify scoped runtime timeout and descendant retirement controls
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/one_way_process_controls.py --output build/rapier-production/one-way-process-controls
+      - name: Verify live one-way mutation and shared-child isolation
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/one_way_mutation.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/one-way-mutation
+      - name: Store qualified runtime content without moving any Git branch
+        run: |
+          python - <<'PYOBJECT'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          folder = Path('build/rapier-production/backend')
+          record = json.loads((folder / 'rapier-build.json').read_text())
+          name = 'libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' if record['platform'] == 'windows' else 'libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+          library = folder / name
+          digest = hashlib.sha256(library.read_bytes()).hexdigest()
+          assert digest == record['artifacts'][name]
+          assert record['source_sha'] == subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          subprocess.run(['git', 'lfs', 'install', '--local'], check=True, timeout=60)
+          with library.open('rb') as stream:
+              pointer = subprocess.check_output(['git', 'lfs', 'clean', 'godot/addons/godot-rapier2d/bin/' + name], stdin=stream, timeout=120)
+          expected = ('version https://git-lfs.github.com/spec/v1\noid sha256:' + digest + '\nsize ' + str(library.stat().st_size) + '\n').encode()
+          assert pointer == expected
+          (folder.parent / 'candidate-lfs-pointer.txt').write_bytes(pointer)
+          subprocess.run(['git', 'lfs', 'push', '--object-id', 'origin', digest], check=True, timeout=600)
+          assert hashlib.sha256(library.read_bytes()).hexdigest() == digest
+          print(json.dumps({'stored_object':digest, 'branch_moved':False, 'runtime_promoted':False}))
+          PYOBJECT
+      - name: Preserve original source-exact builds and all observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-backend-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned Rust and independently verified Godot
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          curl --fail --location --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PYENGINE'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          print(identity)
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Build selected backend with cumulative production corrections
+        id: build
+        run: python research/rapier-backend-repair-001/build.py --variant production-repair --workspace "$RUNNER_TEMP/rapier" --output build/rapier-production/backend --godot "$GODOT_BIN"
+      - name: Run unchanged 162-observation boundary oracle
+        run: python research/rapier-backend-repair-001/run.py --godot "$GODOT_BIN" --library "build/rapier-production/backend/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" --output build/rapier-production/original-162 --label production-repair --library-origin source-build --expect boundary-repair
+      - name: Run analytical mass, query reuse and CCD applicability witnesses
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/production_run.py --godot "$GODOT_BIN" --library "build/rapier-production/backend/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" --output build/rapier-production/production-supplement --variant production-repair --workers 1,4 --repeat 2
+      - name: Verify compound geometry ownership beyond registered handles
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
+      - name: Verify pair-contact World identity and read-only observation
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/cross_space_contact.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/contact-space-isolation
+      - name: Verify scoped runtime timeout and descendant retirement controls
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/one_way_process_controls.py --output build/rapier-production/one-way-process-controls
+      - name: Verify live one-way mutation and shared-child isolation
+        if: always() && steps.build.outcome == 'success'
+        run: python research/rapier-backend-repair-001/one_way_mutation.py --godot "$GODOT_BIN" --backend build/rapier-production/backend --expected-build-source "$GITHUB_SHA" --output build/rapier-production/one-way-mutation
+      - name: Store qualified runtime content without moving any Git branch
+        run: |
+          python - <<'PYOBJECT'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          folder = Path('build/rapier-production/backend')
+          record = json.loads((folder / 'rapier-build.json').read_text())
+          name = 'libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' if record['platform'] == 'windows' else 'libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+          library = folder / name
+          digest = hashlib.sha256(library.read_bytes()).hexdigest()
+          assert digest == record['artifacts'][name]
+          assert record['source_sha'] == subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          subprocess.run(['git', 'lfs', 'install', '--local'], check=True, timeout=60)
+          with library.open('rb') as stream:
+              pointer = subprocess.check_output(['git', 'lfs', 'clean', 'godot/addons/godot-rapier2d/bin/' + name], stdin=stream, timeout=120)
+          expected = ('version https://git-lfs.github.com/spec/v1\noid sha256:' + digest + '\nsize ' + str(library.stat().st_size) + '\n').encode()
+          assert pointer == expected
+          (folder.parent / 'candidate-lfs-pointer.txt').write_bytes(pointer)
+          subprocess.run(['git', 'lfs', 'push', '--object-id', 'origin', digest], check=True, timeout=600)
+          assert hashlib.sha256(library.read_bytes()).hexdigest() == digest
+          print(json.dumps({'stored_object':digest, 'branch_moved':False, 'runtime_promoted':False}))
+          PYOBJECT
+      - name: Preserve original source-exact builds and all observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-backend-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production/
+          retention-days: 90
+          if-no-files-found: error
+

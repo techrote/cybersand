@@ -7,6 +7,8 @@
 #include <exception>
 
 #include "cybersand/material_rules.hpp"
+#include "cybersand/material_lifecycle.hpp"
+#include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
 #include "cybersand/megaflora.hpp"
@@ -120,9 +122,7 @@ constexpr auto kMaterialKernels = [] {
 [[nodiscard]] constexpr std::uint64_t temporal_lane_phase(
     std::int64_t x, std::int64_t y, std::uint64_t period,
     std::uint32_t stream) noexcept {
-    return mix64(static_cast<std::uint64_t>(x) * 0x9e3779b185ebca87ULL ^
-                 std::rotl(static_cast<std::uint64_t>(y), 23) ^
-                 static_cast<std::uint64_t>(stream) * 0xa0761d6478bd642fULL) % period;
+    return material_lifecycle::lane_phase(x, y, period, stream);
 }
 
 void hash_byte(std::uint64_t& hash, std::uint8_t byte) noexcept {
@@ -258,6 +258,8 @@ struct World::PressureChunk {
 
 struct World::Chunk {
     using Cell = detail::PrecisionStorage;
+    // Owner metadata for the optional bounded mutation observer; not cell state.
+    ChunkCoord coordinate{};
 
     struct ActivityBlock {
         std::uint64_t next_interaction_tick = 0;
@@ -715,6 +717,13 @@ struct World::ParallelState {
 };
 
 struct World::TransientObstacleState {
+    // Immutable lifetime token shared by moves of this World, never derived
+    // from an address that may be recycled by a later World replacement.
+    TransientObstacleState() noexcept {
+        static std::atomic<std::uint64_t> next_token{1};
+        world_token = next_token.fetch_add(1, std::memory_order_relaxed);
+    }
+    std::uint64_t world_token{};
     RectI64 region{};
     std::vector<std::uint16_t> body_ids;
     std::vector<std::size_t> occupied_indices;
@@ -722,6 +731,10 @@ struct World::TransientObstacleState {
     // Sized before mask reconfiguration; rebuilt by the exclusive Wave owner.
     // Keeping offsets avoids forming an unrepresentable global end coordinate.
     std::vector<std::uint64_t> wave_column_first_row, wave_column_last_row;
+    // A successfully composed mask is one source-bound occupancy publication.
+    // Legacy clear/set calls deliberately do not impersonate this receipt.
+    std::uint64_t composition_revision{};
+    bool composition_live{}, composing{};
     std::uint16_t body_high_water = 0;
     std::array<std::atomic<std::uint64_t>, kMaximumTransientBodies + 1U> contacts{};
     std::array<std::atomic<std::int64_t>, kMaximumTransientBodies + 1U> impulse_x{};
@@ -971,6 +984,24 @@ World::~World() {
 }
 World::World(World&&) noexcept = default;
 World& World::operator=(World&&) noexcept = default;
+
+void World::enable_object_shard_mutation_watch(RectI64 bounds) {
+    require_healthy();
+    if (tick_in_progress_ || object_shard_mutations_ != nullptr ||
+        bounds.width <= 0 || bounds.height <= 0 || bounds.width > 1024 || bounds.height > 1024 ||
+        bounds.x < std::numeric_limits<std::int64_t>::min() + 1024 ||
+        bounds.y < std::numeric_limits<std::int64_t>::min() + 1024 ||
+        bounds.x > std::numeric_limits<std::int64_t>::max() - bounds.width - 1024 ||
+        bounds.y > std::numeric_limits<std::int64_t>::max() - bounds.height - 1024)
+        throw std::invalid_argument("invalid ObjectShard mutation-watch admission");
+    auto journal = std::make_unique<object_shard::MutationJournal>(bounds.x, bounds.y,
+        static_cast<std::uint32_t>(bounds.width), static_cast<std::uint32_t>(bounds.height));
+    for (auto& [coordinate, chunk] : chunks_) chunk->coordinate = coordinate;
+    for (auto y = bounds.y; y < bounds.y + bounds.height; ++y)
+        for (auto x = bounds.x; x < bounds.x + bounds.width; ++x)
+            journal->observe(x, y, stored_material(x, y));
+    object_shard_mutations_ = std::move(journal);
+}
 
 void World::initialize_settled_discovery() {
     // Replacement is retire-first: construction below may allocate or exhaust the
@@ -1793,6 +1824,7 @@ World::Chunk& World::ensure_chunk(ChunkCoord coord) {
     // grows geometrically for direct edits; reserve_region admits it in bulk.
     reserve_resident_order(chunks_.size() + 1U);
     auto chunk = std::make_unique<Chunk>(config_.chunk_size, config_.activity_block_size);
+    chunk->coordinate = coord;
     if (pressure_ != nullptr) {
         chunk->pressure = std::make_unique<PressureChunk>(chunk->cells.size(), pressure_->cache != nullptr,
             pressure_->cache != nullptr && pressure_->cache->dormant);
@@ -2009,12 +2041,7 @@ std::uint8_t World::state_b(std::int64_t x, std::int64_t y) const noexcept {
 
 std::uint8_t World::deterministic_random(std::int64_t x, std::int64_t y,
                                          std::uint32_t stream) const noexcept {
-    return static_cast<std::uint8_t>(
-        mix64(static_cast<std::uint64_t>(x) * 0x9e3779b185ebca87ULL ^
-              std::rotl(static_cast<std::uint64_t>(y), 23) ^
-              tick_index_ * 0xd6e8feb86659fd93ULL ^
-              static_cast<std::uint64_t>(stream) * 0xa0761d6478bd642fULL) &
-        0xffU);
+    return material_lifecycle::random(tick_index_, x, y, stream);
 }
 
 bool World::rule_is_active(Material material, std::uint16_t state_a_value,
@@ -2099,6 +2126,8 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     // Any admitted non-transport write retires provenance, including no-op paint.
     if (chunk->granular_arrivals) (*chunk->granular_arrivals)[target.index] = 0;
     const auto before = cell.material_value();
+    if (object_shard_mutations_ && (before==Material::Acid || material==Material::Acid))
+        object_shard_mutations_->invalidate_acid(x,y);
     if (effects == nullptr && (external || reaction_product || before != material)) reset_wave_cell(x, y);
     const auto old_overfill = chunk->pressure == nullptr ? std::uint16_t{0}
         : chunk->pressure->cells[target.index].overfill;
@@ -2189,6 +2218,13 @@ void World::mark_hard_surface_dirty(const Address& target) noexcept {
 }
 
 void World::mark_cell_dirty(Chunk& chunk, std::int32_t local_x, std::int32_t local_y) {
+    if (object_shard_mutations_ != nullptr) {
+        const auto x = chunk.coordinate.x * config_.chunk_size + local_x;
+        const auto y = chunk.coordinate.y * config_.chunk_size + local_y;
+        const auto at = static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size) +
+            static_cast<std::size_t>(local_x);
+        object_shard_mutations_->observe(x, y, chunk.cells[at].material_value());
+    }
     wake_wave_chunk(chunk);
     if (chunk.pressure != nullptr)
         invalidate_pressure_input(chunk.pressure->coordinate, local_x, local_y, local_x, local_y, false);
@@ -2352,6 +2388,8 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
     reset_wave_cell(x, y);
     if (chunk.granular_arrivals) (*chunk.granular_arrivals)[target.index] = 0;
     const auto previous_material = chunk.cells[target.index].material_value();
+    if (object_shard_mutations_ && (previous_material==Material::Acid || material==Material::Acid))
+        object_shard_mutations_->invalidate_acid(x,y);
     const auto previous_overfill = chunk.pressure == nullptr ? std::uint16_t{0}
         : chunk.pressure->cells[target.index].overfill;
     const auto new_visible = previous_material == material ? chunk.cells[target.index].state_a_value()
@@ -2474,6 +2512,7 @@ std::size_t World::transient_occupancy_capacity() const noexcept {
 }
 
 void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy) {
+    if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
     require_healthy();
     if (region.width <= 0 || region.height <= 0) {
         throw std::invalid_argument("transient obstacle dimensions must be positive");
@@ -2510,9 +2549,125 @@ void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occu
         region, soliding::ProducerReason::TransientMask, 0);
 }
 
+World::TransientCompositionReceipt World::compose_transient_obstacles(
+    std::span<const TransientCompositionCell> immutable_gcr,
+    std::span<const TransientCompositionCell> mutable_shards,
+    std::uint16_t first_shard_body_id) {
+    TransientCompositionReceipt receipt{};
+    // The one World owner must call this only between ticks, after collecting
+    // *both* sources. Nothing is written during admission, including on overlap.
+    if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
+    auto& state = *transient_obstacles_;
+    receipt.world_token = state.world_token;
+    receipt.revision = state.composition_revision;
+    receipt.completed_tick = completed_tick_index();
+    if (tick_failed_ || tick_in_progress_) {
+        receipt.outcome = TransientCompositionOutcome::Held;
+        return receipt;
+    }
+    // A rejected attempted update is not a licence to consume an old contact
+    // mask. Leave its cells untouched, but fence the prior successful receipt.
+    state.composition_live = false;
+    if (state.world_token == 0 || first_shard_body_id < 2 || first_shard_body_id > kMaximumTransientBodies ||
+        state.region.width <= 0 || state.region.height <= 0 ||
+        state.composition_revision == std::numeric_limits<std::uint64_t>::max())
+        return receipt;
+    const auto count = immutable_gcr.size() + mutable_shards.size();
+    if (count < immutable_gcr.size() || count > state.occupied_indices.capacity()) {
+        receipt.outcome = TransientCompositionOutcome::Capacity;
+        return receipt;
+    }
+    // Every input is row-major strictly increasing. This admits a streaming
+    // merge and detects cross-domain overlap with no heap allocation or full
+    // canvas scan on the ordinary owner thread.
+    const auto index_of = [&](const TransientCompositionCell& cell) -> std::size_t {
+        return (static_cast<std::size_t>(static_cast<std::uint64_t>(cell.y) -
+                static_cast<std::uint64_t>(state.region.y)) *
+                static_cast<std::size_t>(state.region.width)) +
+               static_cast<std::size_t>(static_cast<std::uint64_t>(cell.x) -
+                static_cast<std::uint64_t>(state.region.x));
+    };
+    const auto valid_cell = [&](const TransientCompositionCell& cell, bool shard) {
+        if (cell.body_id == 0 || cell.body_id > kMaximumTransientBodies ||
+            (shard ? cell.body_id < first_shard_body_id
+                   : cell.body_id >= first_shard_body_id) ||
+            cell.x < state.region.x || cell.y < state.region.y) return false;
+        const auto dx = static_cast<std::uint64_t>(cell.x) - static_cast<std::uint64_t>(state.region.x);
+        const auto dy = static_cast<std::uint64_t>(cell.y) - static_cast<std::uint64_t>(state.region.y);
+        return dx < static_cast<std::uint64_t>(state.region.width) &&
+               dy < static_cast<std::uint64_t>(state.region.height);
+    };
+    const auto valid_list = [&](std::span<const TransientCompositionCell> cells, bool shard) {
+        std::size_t previous{};
+        bool first = true;
+        for (const auto& cell : cells) {
+            if (!valid_cell(cell, shard)) return false;
+            const auto index = index_of(cell);
+            if (!first && index <= previous) return false;
+            previous = index;
+            first = false;
+        }
+        return true;
+    };
+    if (!valid_list(immutable_gcr, false) || !valid_list(mutable_shards, true))
+        return receipt;
+    std::size_t g = 0, s = 0;
+    while (g < immutable_gcr.size() && s < mutable_shards.size()) {
+        const auto gi = index_of(immutable_gcr[g]);
+        const auto si = index_of(mutable_shards[s]);
+        if (gi == si) {
+            receipt.outcome = TransientCompositionOutcome::Overlap;
+            return receipt;
+        }
+        gi < si ? ++g : ++s;
+    }
+    state.composing = true;
+    try {
+        clear_transient_obstacles();
+        for (const auto& cell : immutable_gcr)
+            if (!set_transient_obstacle(cell.x, cell.y, cell.body_id)) {
+                state.composing = false;
+                quarantine_external_coupling();
+                receipt.outcome = TransientCompositionOutcome::Quarantined;
+                return receipt;
+            }
+        for (const auto& cell : mutable_shards)
+            if (!set_transient_obstacle(cell.x, cell.y, cell.body_id)) {
+                state.composing = false;
+                quarantine_external_coupling();
+                receipt.outcome = TransientCompositionOutcome::Quarantined;
+                return receipt;
+            }
+    } catch (...) {
+        state.composing = false;
+        quarantine_external_coupling();
+        receipt.outcome = TransientCompositionOutcome::Quarantined;
+        return receipt;
+    }
+    state.composing = false;
+    state.composition_live = true;
+    receipt.revision = ++state.composition_revision;
+    receipt.gcr_cells = immutable_gcr.size();
+    receipt.shard_cells = mutable_shards.size();
+    receipt.outcome = TransientCompositionOutcome::Applied;
+    return receipt;
+}
+
+bool World::transient_composition_current(
+    const TransientCompositionReceipt& receipt) const noexcept {
+    const auto& state = *transient_obstacles_;
+    return !tick_failed_ && state.composition_live &&
+        receipt.outcome == TransientCompositionOutcome::Applied &&
+        receipt.world_token != 0 && receipt.world_token == state.world_token &&
+        receipt.completed_tick == completed_tick_index() && receipt.revision != 0 &&
+        receipt.revision == state.composition_revision;
+}
+
 void World::clear_transient_obstacles() {
     require_healthy();
+    if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
     auto& state = *transient_obstacles_;
+    state.composition_live = false;
     const auto width = state.region.width;
     if (width > 0) {
         for (const auto index : state.occupied_indices) {
@@ -2562,6 +2717,10 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
                                    std::uint16_t body_id) {
     if (tick_failed_) return false;
     auto& state = *transient_obstacles_;
+    if (!state.composing) {
+        state.composition_live = false;
+        if (object_shard_mutations_) object_shard_mutations_->end_owner_chemistry_tick();
+    }
     if (body_id == 0U || body_id > kMaximumTransientBodies ||
         state.region.width <= 0 || state.region.height <= 0 ||
         x < state.region.x || y < state.region.y) {
@@ -3167,6 +3326,7 @@ void World::clear() {
     material_audition_.reset();
     material_audition_revision_ = 0;
     material_audition_world_id_.value = new_material_world_id;
+    if (object_shard_mutations_ != nullptr) object_shard_mutations_->reset_empty();
 
     // Retire every observation before destructive World reset begins. reset() is
     // allocation-free; if replacement construction later throws, discovery stays
@@ -3292,6 +3452,10 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
         std::swap(a,b);
         if (!inertial_family(source_material)) b = {};
         if (!inertial_family(swap ? destination_material : Material::Empty)) a = {};
+    }
+    if (object_shard_mutations_ && (source_material==Material::Acid || destination_material==Material::Acid)) {
+        object_shard_mutations_->invalidate_acid(from_x,from_y);
+        object_shard_mutations_->invalidate_acid(to_x,to_y);
     }
     destination.cells[destination_address.index] = source_cell;
     record_physics(!tick_in_progress_ ? PhysicsEvent::BodyDisplacement :
@@ -3805,12 +3969,14 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     const bool has_pair_reactions = MaterialRules::has_pair_reactions(material);
     const bool is_ice = material == Material::Ice;
     const bool is_molten_glass = material == Material::MoltenGlass;
-    if (!has_pair_reactions && !is_ice && !is_molten_glass) return;
+    const bool is_acid = material == Material::Acid;
+    if (!has_pair_reactions && !is_ice && !is_molten_glass && !is_acid) return;
 
     bool pair_pending = false;
     bool melt_pending = false;
     bool freeze_pending = false;
     bool molten_heat = false;
+    bool acid_pending = false;
     for (const auto offset : kMooreNeighbours) {
         // The visible neighbour is the contact authority, including body masks.
         const auto target = cursor.visible(x + offset.x, y + offset.y);
@@ -3825,10 +3991,20 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
             molten_heat = molten_heat || target == Material::Fire ||
                           target == Material::Lava || target == Material::MoltenGlass;
         }
+        if (is_acid && !acid_pending) {
+            // A trapped source can miss several deterministic samples before
+            // selecting its susceptible neighbour. Keep the ordinary lifecycle
+            // deadline, not the whole block awake forever. Mutable shard masks
+            // may hide such a target; immutable actor masks/true World Wall do not.
+            acid_pending = material_lifecycle::acid_susceptible(target) ||
+                (target==Material::Wall && object_shard_mutations_ &&
+                 object_shard_mutations_->acid_mask_candidate(
+                     transient_obstacle_at(x+offset.x,y+offset.y),tick_index_));
+        }
         if (is_ice) {
             melt_pending = melt_pending || is_hot(target);
             freeze_pending = freeze_pending || target == Material::Water;
-        } else if (pair_pending && !is_molten_glass) {
+        } else if (pair_pending && !is_molten_glass && (!is_acid || acid_pending)) {
             break;
         }
     }
@@ -3841,6 +4017,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
         schedule_interaction_wake(x, y, tick_index_ + period - elapsed, effects);
     };
     if (pair_pending) schedule_next_lane(4U, 190U);
+    if (acid_pending) schedule_next_lane(2U, 191U);
     if (melt_pending) {
         schedule_next_lane(4U, 192U);
     } else if (freeze_pending) {
@@ -4739,6 +4916,15 @@ void World::merge_job_effects(const JobEffects& effects) {
         auto* chunk = find_chunk(effect.chunk);
         if (chunk == nullptr) {
             throw std::logic_error("job effect references missing chunk");
+        }
+        if (object_shard_mutations_ != nullptr) {
+            for (auto y = effect.minimum_y; y <= effect.maximum_y; ++y)
+                for (auto x = effect.minimum_x; x <= effect.maximum_x; ++x) {
+                    const auto at = static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size) +
+                        static_cast<std::size_t>(x);
+                    object_shard_mutations_->observe(effect.chunk.x * config_.chunk_size + x,
+                        effect.chunk.y * config_.chunk_size + y, chunk->cells[at].material_value());
+                }
         }
         wake_wave_chunk(*chunk);
         if (!hard_surface_full_refresh_required_) {

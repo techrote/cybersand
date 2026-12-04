@@ -1,0 +1,349 @@
+{
+  "classification": "negative hypothesis: no production defect reproduced",
+  "finding": "All16 added cases already returned ERR_INVALID_DATA without script diagnostics, preserved roster and allocator, retried healthy values, delivered actual native Water response and completed one mechanical step. No production correction selected.",
+  "fixture_sha256": "604e69872a4c27dc97fc2f797586f778b18da2f26bd131e9e594bb84cc8822f8",
+  "hypothesis": "Freed Object values in built-in schema slots might raise like Object-class is tests and make the typed configuration helper appear successful.",
+  "log_sha256": "8011599a9cca886696978d1241804b9b20ca61603623972a58caa205b07839f6",
+  "owner_physical_acceptance": false,
+  "production_bridge_sha256": "2ff6f680d4edd1308e70d0718c12888ca763f66cb5a8284110ee81c645dcb335",
+  "raw_stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_NATIVE_ROSTER_LIFETIME {\"checks\":453,\"failures\":[],\"ok\":true,\"records\":[{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":0},\"case\":\"bodies_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_self/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_rig/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_rig/ownedfalse\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part_queued/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part_queued/ownedfalse\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"case\":\"expired_value/definition/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/options/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/response/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/bodies/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/rectangles/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/rectangle/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/center/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/size/ownedfalse\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":2},\"case\":\"unchanged/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":-1,\"returned\":0,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":0},\"case\":\"bodies_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_self/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_rig/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_rig/ownedtrue\",\"configuring\":false,\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"bodies_part_queued/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"calls\":{\"bodies\":1,\"rectangles\":1},\"case\":\"rectangles_part_queued/ownedtrue\",\"configuring\":false,\"members\":0,\"retried\":-1,\"returned\":30,\"steps\":0},{\"case\":\"expired_value/definition/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/options/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/response/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/bodies/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/rectangles/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/rectangle/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/center/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1},{\"case\":\"expired_value/size/ownedtrue\",\"members\":2,\"retried\":0,\"returned\":30,\"steps\":1}]}\n",
+  "runtime_receipt": "mechanical-roster-lifetime-003-local.json",
+  "schema": "cybersand.rapier-production.mechanical-roster-values.v1",
+  "scope": "Same18 callback cases plus8 stale value-slot cases under each route; local pinned Godot4.7 and selected Linux runtime.",
+  "source": "e3d3c1412658c029c4bf5dd4d5e51b4dc8478b0d",
+  "terminal": {
+    "checks": 453,
+    "failures": [],
+    "ok": true,
+    "records": [
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 2
+        },
+        "case": "unchanged/ownedfalse",
+        "configuring": false,
+        "members": 2,
+        "retried": -1,
+        "returned": 0,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 0
+        },
+        "case": "bodies_self/ownedfalse",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_self/ownedfalse",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "bodies_part/ownedfalse",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_part/ownedfalse",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "bodies_rig/ownedfalse",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_rig/ownedfalse",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "bodies_part_queued/ownedfalse",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_part_queued/ownedfalse",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "case": "expired_value/definition/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/options/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/response/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/bodies/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/rectangles/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/rectangle/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/center/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/size/ownedfalse",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 2
+        },
+        "case": "unchanged/ownedtrue",
+        "configuring": false,
+        "members": 2,
+        "retried": -1,
+        "returned": 0,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 0
+        },
+        "case": "bodies_self/ownedtrue",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_self/ownedtrue",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "bodies_part/ownedtrue",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_part/ownedtrue",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "bodies_rig/ownedtrue",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_rig/ownedtrue",
+        "configuring": false,
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "bodies_part_queued/ownedtrue",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "calls": {
+          "bodies": 1,
+          "rectangles": 1
+        },
+        "case": "rectangles_part_queued/ownedtrue",
+        "configuring": false,
+        "members": 0,
+        "retried": -1,
+        "returned": 30,
+        "steps": 0
+      },
+      {
+        "case": "expired_value/definition/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/options/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/response/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/bodies/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/rectangles/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/rectangle/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/center/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      },
+      {
+        "case": "expired_value/size/ownedtrue",
+        "members": 2,
+        "retried": 0,
+        "returned": 30,
+        "steps": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/rapier_synthesis",
+    "-p",
+    "test_qualification_guards.py",
+    "-v"
+  ],
+  "elapsed_seconds": 0.5669003030000113,
+  "head": "deb53e5ed02b1ef84f311dc3ce89256fbe72519e",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "log_sha256": "6bc82b5e08cd10acb72b1bd60e3d22cb98b7add39a5809d10563ea5fceca7761",
+  "ok": true,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "returncode": 0,
+  "schema": "cybersand-rapier-synthesis-qualification-guards/v1",
+  "scope": "Artificial trace controls and real bounded child processes; no Godot or physics qualification",
+  "source_sha256": {
+    ".github/workflows/rapier-synthesis-001.yml": "fda3fdf62dd8d59501e89199ae5bc696f1f58dd1f8f3b0d003a9bbb50307e7b3",
+    "tools/rapier_synthesis/capture_workshop.py": "e6cdaccdbdb1762d4cca8a2df175f17f881fd50fc5fcdf3e284d7641f816c600",
+    "tools/rapier_synthesis/package_windows.py": "abdb2c6eb5d68190b887cded4240144a9709d18abbeed3a3231122eb4e7ca744",
+    "tools/rapier_synthesis/qualify.py": "305ab6ae6e8bc52f3a47ae04409ba977762a645da667ad03c61afb6a6254e9e4",
+    "tools/rapier_synthesis/run_workloads.py": "fce7b1ca86e6b44c14bf8717f0823ead27e77a6b78ea9ca7dc8320e35a81d895",
+    "tools/rapier_synthesis/test_qualification_guards.py": "f77a31b8f557ba34b49693bad0dd89f12c13bcac9d28ebbd2ee800e643a06f6f",
+    "tools/rapier_synthesis/workloads.json": "711c9ba77dec7e97867f2da1a89b5bca35fd2496fa157ee1f5391bf51dbc1039"
+  }
+}

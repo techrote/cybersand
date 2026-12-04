@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.rapier-completion.graphical-review.v1",
+  "source": "c07c30354b8872d24eb703e33126b0103bd2edf5",
+  "run_id": 46977726467,
+  "artifact_id": 15658446293,
+  "zip_sha256": "d2b267d06d5cd647cd5c3cf1d29eb934e8ecb8d9782ba81a9ab0427729ab73f8",
+  "zip_crc_verified": true,
+  "host": "hosted Windows; not owner hardware",
+  "images": [
+    {
+      "path": "graphical-images/physics-workshop-water.png",
+      "sha256": "235867a62faafc2fe69fb6cf627fcac3130fc8d537aae8b2b422dc4a9aff9b33",
+      "width": 1920,
+      "height": 1080,
+      "visually_reviewed": true
+    },
+    {
+      "path": "graphical-images/ordinary-workbench.png",
+      "sha256": "a286238d21c4c3509d788fa214873e005c173d204be01b58dc4ce81027b86f7d",
+      "width": 1920,
+      "height": 1080,
+      "visually_reviewed": true
+    },
+    {
+      "path": "graphical-images/collision-bench-2.png",
+      "sha256": "9eb9969f5106c980d7754b56eb08ca1db210c090031dc8a47ba51789231fdb71",
+      "width": 1920,
+      "height": 1080,
+      "visually_reviewed": true
+    }
+  ],
+  "observations": [
+    "Three inspected1920x1080 captures show readable controls within the viewport.",
+    "Water body is visible after real fixture motion; manual stepping left the status label at0/0 until its bounded UI refresh. The capture fixture now refreshes and asserts180/180.",
+    "Moving-target collision capture labels the selected-runtime failure as an observed limitation.",
+    "Ordinary Workbench renders its mixed actor scene. Capture FPS is not a physical-machine performance result."
+  ],
+  "owner_physical_acceptance": false,
+  "fresh_final_source_graphics": "required"
+}

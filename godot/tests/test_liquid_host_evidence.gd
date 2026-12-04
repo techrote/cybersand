@@ -41,19 +41,35 @@ func run() -> void:
 	expect(runtime.editor_hint == Engine.is_editor_hint() and runtime.platform == OS.get_name(),"host collects actual execution mode")
 	expect(runtime.path_file == observed and runtime.extension_config.status == "observed" and not runtime.extension_config.reloadable,
 		"host retains native values and actual extension configuration")
-	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(runtime.publication_manifest.path))
+	var publication_present: bool = FileAccess.file_exists(runtime.publication_manifest.path)
+	var manifest_path: String = runtime.publication_manifest.path
+	if not publication_present:
+		# The sealed candidate evaluator deliberately labels older publication
+		# manifests as references. That is an unavailable publication observation,
+		# never permission to attach the older declaration to the candidate bytes.
+		manifest_path = _packaged_reference_manifest(runtime)
+		expect(not manifest_path.is_empty(),"absent publication is permitted only by exact sealed candidate/reference custody")
+		if manifest_path.is_empty(): finish();return
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
 	var declared_hash: String = str(manifest.get("sha256",""))
-	expect(runtime.publication_manifest.status == "observed" and declared_hash.length() == 64
-		and runtime.publication_manifest.declared_artifact_sha256 == declared_hash
-		and runtime.publication_manifest.artifact_matches_current_path_file == (declared_hash == FileAccess.get_sha256(path)),
-		"publication match follows independently read manifest and actual current path bytes")
+	if publication_present:
+		expect(runtime.publication_manifest.status == "observed" and declared_hash.length() == 64
+			and runtime.publication_manifest.declared_artifact_sha256 == declared_hash
+			and runtime.publication_manifest.artifact_matches_current_path_file == (declared_hash == FileAccess.get_sha256(path)),
+			"publication match follows independently read manifest and actual current path bytes")
+	else:
+		expect(runtime.publication_manifest.status == "unavailable"
+			and not runtime.publication_manifest.artifact_matches_current_path_file
+			and not runtime.publication_manifest.has("declared_artifact_sha256")
+			and not runtime.publication_manifest.has("script_status"),
+			"candidate package reports absent publication without borrowing historical reference identity")
 	# Both publication states are valid observations. Neither grants loaded-module
 	# or executed-script identity; fixtures alter only the copied path observation.
 	var fixture := FixturePathBridge.new()
 	fixture.values = observed.duplicate(true)
 	fixture.values.current_file_sha256 = declared_hash
 	var matching: Dictionary = Evidence.runtime_observation(fixture)
-	expect(matching.publication_manifest.artifact_matches_current_path_file
+	expect(matching.publication_manifest.artifact_matches_current_path_file == publication_present
 		and matching.mapped_module_binding == "unverified" and matching.source_execution_binding == "unverified",
 		"matching path publication never upgrades loaded-module or executed-script binding")
 	fixture.values.current_file_sha256 = ("0" if declared_hash != "0".repeat(64) else "1").repeat(64)
@@ -66,16 +82,28 @@ func run() -> void:
 	expect(not Evidence.runtime_observation(fixture).publication_manifest.artifact_matches_current_path_file,
 		"a matching hash without a current path-file observation cannot qualify publication match")
 	var declared_scripts: Dictionary = Evidence.resource_script_observations(manifest)
-	expect(runtime.publication_manifest.script_status == declared_scripts.script_status
-		and runtime.publication_manifest.resource_script_observations == declared_scripts.resource_script_observations,
-		"actual manifest determines bounded script observations without inventing an absent input map")
+	if publication_present:
+		expect(runtime.publication_manifest.script_status == declared_scripts.script_status
+			and runtime.publication_manifest.resource_script_observations == declared_scripts.resource_script_observations,
+			"actual manifest determines bounded script observations without inventing an absent input map")
+	else:
+		expect(not runtime.publication_manifest.has("resource_script_observations"),
+			"historical reference controls do not become observations of a missing publication")
 	if manifest.get("kind") == "source-matched-pubpres-mainline-draft-runtime":
 		expect(manifest.get("schema_version") == 1 and not manifest.has("build_inputs")
 			and manifest.get("source_inputs") is Dictionary and not manifest.source_inputs.is_empty()
 			and manifest.get("native_input_binding",{}).get("schema") == "pubpres-native-identical-input-reuse-v1"
-			and runtime.publication_manifest.script_status == "not_declared_native_only"
-			and runtime.publication_manifest.resource_script_observations.is_empty(),
+			and declared_scripts.script_status == "not_declared_native_only"
+			and declared_scripts.resource_script_observations.is_empty(),
 			"actual retained PUBPRES native-only publication has explicit qualified absence, never helper-to-helper agreement alone")
+	elif manifest.get("kind") == "source-matched-rapier-production-native-draft-runtime":
+		expect(manifest.get("schema") == "cybersand.rapier-production.runtime-provenance.v1"
+			and not manifest.has("build_inputs") and manifest.get("build_record") is Dictionary
+			and manifest.get("source_inputs") == manifest.build_record.get("source_inputs")
+			and declared_scripts.script_status == "not_declared_native_only"
+			and declared_scripts.resource_script_observations.is_empty(),
+			"actual production native-only publication retains complete build custody without promising script observation")
+		_check_production_native_refusals(manifest)
 	else:
 		var resource_paths: Array[String] = []
 		for key: Variant in manifest.get("build_inputs",{}):
@@ -83,11 +111,11 @@ func run() -> void:
 		resource_paths.sort()
 		var expected_count: int = mini(resource_paths.size(),Evidence.MAX_SCRIPT_INPUTS)
 		var expected_status: String = "capacity_refused" if resource_paths.size() > Evidence.MAX_SCRIPT_INPUTS else "observed"
-		expect(not resource_paths.is_empty() and runtime.publication_manifest.script_status == expected_status
-			and runtime.publication_manifest.resource_script_observations.size() == expected_count,
+		expect(not resource_paths.is_empty() and declared_scripts.script_status == expected_status
+			and declared_scripts.resource_script_observations.size() == expected_count,
 			"actual script-promising publication retains the exact bounded prefix and truthful capacity status")
 		var resource_index: int = 0
-		for item: Dictionary in runtime.publication_manifest.resource_script_observations:
+		for item: Dictionary in declared_scripts.resource_script_observations:
 			expect(resource_index < resource_paths.size() and item.path == resource_paths[resource_index]
 				and item.status == "observed" and item.declared_sha256 == manifest.build_inputs.get(item.path)
 				and item.raw_file_sha256 == FileAccess.get_sha256("res://"+item.path.trim_prefix("godot/")),
@@ -157,7 +185,7 @@ func run() -> void:
 	var receipt: Dictionary = world.get_applied_liquid_construction_receipt()
 	fixture.values.status = "path_file_observed"
 	var matching_record: Dictionary = Evidence.collect(fixture,receipt)
-	expect(matching_record.ok and matching_record.evidence.snapshot().runtime.publication_manifest.artifact_matches_current_path_file
+	expect(matching_record.ok and matching_record.evidence.snapshot().runtime.publication_manifest.artifact_matches_current_path_file == publication_present
 		and not matching_record.evidence.snapshot().host_eligible_for_full_matched_evidence,
 		"even a matching publication record cannot grant full-host evidence")
 	var native_bytes: PackedByteArray = receipt.canonical_bytes.duplicate()
@@ -224,6 +252,49 @@ func run() -> void:
 	await controlled_probe(runtime,evidence)
 	finish()
 
+func _json_object(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path): return {}
+	var parser := JSON.new()
+	if parser.parse(FileAccess.get_file_as_string(path)) != OK or not parser.data is Dictionary: return {}
+	return parser.data
+
+func _packaged_reference_manifest(runtime: Dictionary) -> String:
+	var folder: String = ProjectSettings.globalize_path("res://").trim_suffix("/").get_base_dir()
+	var package_path: String = folder.path_join("physics-package.json")
+	var seal_path: String = folder.path_join("physics-package.sha256")
+	if not FileAccess.file_exists(package_path) or not FileAccess.file_exists(seal_path): return ""
+	if FileAccess.get_sha256(package_path) != FileAccess.get_file_as_string(seal_path).strip_edges(): return ""
+	var package: Dictionary = _json_object(package_path)
+	if package.get("production_schema") != "cybersand.rapier-production.windows-evaluator.v1" \
+		or package.get("disposition") != "Draft/HOLD" or package.get("owner_physical_acceptance") != false: return ""
+	if not Evidence._hex_identity(package.get("source_commit"),40) or not Evidence._hex_identity(package.get("source_tree"),40): return ""
+	var files: Variant = package.get("files_sha256")
+	var runtimes: Variant = package.get("runtime")
+	if not files is Dictionary or not runtimes is Dictionary or not runtimes.get("native") is Dictionary: return ""
+	var native: Dictionary = runtimes.native
+	var candidate: Dictionary = _json_object(folder.path_join("native-candidate.json"))
+	if candidate.get("schema") != "cybersand.rapier-production.native-candidate.v1" \
+		or candidate.get("accepted_runtime_publication") != false or native.get("manifest") != candidate: return ""
+	var platform: String = "linux" if OS.get_name() == "Linux" else "windows"
+	var library: String = "addons/cybersand_native/bin/" + ("libcybersand_native.linux.x86_64.so" if platform == "linux" else "cybersand_native.windows.x86_64.dll")
+	if candidate.get("platform") != platform or native.get("runtime_path") != library \
+		or native.get("runtime_sha256") != candidate.get("sha256") or native.get("runtime_size") != candidate.get("size") \
+		or native.get("manifest_sha256") != FileAccess.get_sha256(folder.path_join("native-candidate.json")): return ""
+	if candidate.get("sha256") != runtime.path_file.get("current_file_sha256") \
+		or candidate.get("size") != runtime.path_file.get("current_file_size"): return ""
+	var ordinary: String = runtime.publication_manifest.path
+	var reference: String = ordinary.get_basename() + ".reference.json"
+	var reference_relative: String = "godot/" + reference.trim_prefix("res://")
+	if files.has("godot/" + ordinary.trim_prefix("res://")) or not FileAccess.file_exists(reference): return ""
+	for relative: String in [reference_relative,"native-candidate.json","godot/" + library,
+			"godot/tests/test_liquid_host_evidence.gd","hosted-qualification.json"]:
+		if files.get(relative) != FileAccess.get_sha256(folder.path_join(relative)): return ""
+	var qualification: Dictionary = _json_object(folder.path_join("hosted-qualification.json"))
+	if qualification.get("source") != package.source_commit or qualification.get("ok") != true \
+		or qualification.get("complete") != true or qualification.get("complete_case_registry") != true \
+		or package.get("qualification_sha256") != files.get("hosted-qualification.json"): return ""
+	return reference
+
 func controlled_probe(runtime: Dictionary, evidence: RefCounted) -> void:
 	# An external test launcher supplies a process barrier, observes this exact
 	# process's OS modules, then releases it. This never upgrades the host value.
@@ -241,6 +312,44 @@ func controlled_probe(runtime: Dictionary, evidence: RefCounted) -> void:
 	while not FileAccess.file_exists(folder.path_join("release")) and Time.get_ticks_msec() < deadline:
 		await process_frame
 	expect(FileAccess.file_exists(folder.path_join("release")),"external module observation completed at the explicit process barrier")
+
+func _check_production_native_refusals(manifest: Dictionary) -> void:
+	var original_raw: String = manifest.build_custody.original_manifest_text
+	var original: Variant = JSON.parse_string(original_raw)
+	expect(original is Dictionary and original == manifest.build_record
+		and original_raw.sha256_text() == manifest.build_custody.original_manifest_sha256,
+		"actual production manifest preserves independently parsed original build bytes and digest")
+	for mutation: String in ["copied_kind","source","tree","binary","input_hash","input_type","missing_inputs",
+			"script_input","missing_record","missing_custody","original_bytes","original_hash","original_record",
+			"original_member","build_input","build_scripts","promised_type","owner_acceptance"]:
+		var malformed: Dictionary = manifest.duplicate(true)
+		match mutation:
+			"copied_kind": malformed = {"kind":manifest.kind,"schema":manifest.schema,"schema_version":1}
+			"source": malformed.source_commit = "1".repeat(40)
+			"tree": malformed.source_tree = "1".repeat(40)
+			"binary": malformed.build_record.sha256 = "1".repeat(64)
+			"input_hash": malformed.source_inputs[malformed.source_inputs.keys()[0]] = "1".repeat(64)
+			"input_type": malformed.source_inputs = []
+			"missing_inputs": malformed.erase("source_inputs")
+			"script_input": malformed.source_inputs["godot/tests/test_liquid_host_evidence.gd"] = "1".repeat(64)
+			"missing_record": malformed.erase("build_record")
+			"missing_custody": malformed.erase("build_custody")
+			"original_bytes": malformed.build_custody.original_manifest_text += "\n"
+			"original_hash": malformed.build_custody.original_manifest_sha256 = "1".repeat(64)
+			"original_record":
+				var changed: Dictionary = original.duplicate(true)
+				changed.source_commit = "1".repeat(40)
+				var raw: String = JSON.stringify(changed)
+				malformed.build_custody.original_manifest_text = raw
+				malformed.build_custody.original_manifest_sha256 = raw.sha256_text()
+				malformed.build_custody.files_sha256[malformed.build_custody.original_manifest_member] = raw.sha256_text()
+			"original_member": malformed.build_custody.original_manifest_member = "absent.json"
+			"build_input": malformed.build_record.build_inputs[malformed.build_record.build_inputs.keys()[0]] = "not-a-digest"
+			"build_scripts": malformed.build_record.build_inputs["godot/tests/test_liquid_host_evidence.gd"] = "1".repeat(64)
+			"promised_type": malformed.build_inputs = null
+			"owner_acceptance": malformed.owner_physical_acceptance = true
+		expect(Evidence.resource_script_observations(malformed).script_status in ["missing_or_invalid_input_map","invalid_input_map"],
+			"inconsistent production native-only custody refuses: " + mutation)
 
 func finish() -> void:
 	print("LIQUID_HOST_EVIDENCE: %d assertions, %d failures" % [assertions,failures])

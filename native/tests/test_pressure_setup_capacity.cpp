@@ -180,6 +180,8 @@ void default_recipe_and_nonpressure() {
 }
 
 void c2048_capacity_contract() {
+    // Keep independent large World fixtures off the bounded MSVC debug stack.
+    // Their lifetimes, policies, limits and every original assertion are unchanged.
     // No silent opt-in: a high budget is legal only with gas-enabled PF Water.
     {
         auto invalid = std::make_unique<WorldConfig>();

@@ -1,0 +1,122 @@
+{
+  "schema": "cybersand.rapier-production.historical-campaign-anchors.v1",
+  "historical_verdicts_changed": false,
+  "owner_physical_acceptance": false,
+  "datasets": [
+    {
+      "name": "original-835",
+      "run_id": 46575011283,
+      "lab_source": "2527391887398b44346f02ca399ce6850a69c232",
+      "expected_counts": {
+        "PASS": 383,
+        "DEGRADED": 7,
+        "FAIL": 26,
+        "CONTROL_DETECTED": 162,
+        "CONTROL_INVALID": 42
+      },
+      "artifacts": [
+        {
+          "id": 15452158570,
+          "name": "rapier-adversarial-linux-direct-46575011283-1",
+          "sha256": "4f33b840c17a78f4f8ebae2abbbf9db6e4d7fac1ce1e29706041d212393b11db",
+          "bytes": 14154484
+        },
+        {
+          "id": 15452094654,
+          "name": "rapier-adversarial-windows-owned-46575011283-1",
+          "sha256": "db64664e75deb557ef2e7a1d4ece874c496b18ee0c531b11a142100b3b21831c",
+          "bytes": 15322639
+        },
+        {
+          "id": 15451727726,
+          "name": "rapier-adversarial-linux-owned-46575011283-1",
+          "sha256": "0743056cb962a2f0720aeac0ec746ea23c90327cda996b83a81457931bb051b2",
+          "bytes": 14900161
+        },
+        {
+          "id": 15451343419,
+          "name": "rapier-adversarial-windows-direct-46575011283-1",
+          "sha256": "567d8ced8083c97ab61192b16caebb5e8069deb450168cb602a150521e557e5c",
+          "bytes": 14350073
+        }
+      ],
+      "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+    },
+    {
+      "name": "closure-854-full",
+      "run_id": 46780619623,
+      "lab_source": "d1b2bda31d282c2ce10a4fbeadf8ed86d3981830",
+      "expected_counts": {
+        "PASS": 477,
+        "DEGRADED": 25,
+        "FAIL": 42,
+        "CONTROL_DETECTED": 204,
+        "CONTROL_INVALID": 42
+      },
+      "artifacts": [
+        {
+          "id": 15557807223,
+          "name": "rapier-adversarial-windows-direct-46780619623-1",
+          "sha256": "dfce091a57b55e3103dbb5d047237c61eabd26991517036839fd1450b38a1e94",
+          "bytes": 17421736
+        },
+        {
+          "id": 15557582288,
+          "name": "rapier-adversarial-windows-owned-46780619623-1",
+          "sha256": "f83a157e7ef29858878fce17523de9bba19d32b2939ee3fa95f3410becdf65d7",
+          "bytes": 22969307
+        },
+        {
+          "id": 15557047186,
+          "name": "rapier-adversarial-linux-direct-46780619623-1",
+          "sha256": "9492ac1e330c598c6c53f87419cda89dec80d0783b489f0d3dbbce2a73eca39b",
+          "bytes": 17365528
+        },
+        {
+          "id": 15556703934,
+          "name": "rapier-adversarial-linux-owned-46780619623-1",
+          "sha256": "d774b01dcc2a005918020f498cadb5daf517510937352e14e48c32032bfc5e45",
+          "bytes": 22602572
+        }
+      ],
+      "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+    },
+    {
+      "name": "closure-854-cold",
+      "run_id": 46784262807,
+      "lab_source": "c6c5a7c50bf7ec787e2fbf28c8facc0e4809e16e",
+      "expected_counts": {
+        "PASS": 72,
+        "FAIL": 16,
+        "CONTROL_DETECTED": 44
+      },
+      "artifacts": [
+        {
+          "id": 15558566264,
+          "name": "rapier-adversarial-windows-owned-46784262807-1",
+          "sha256": "511fe3278118f75296b27761dedd1d72c1d26e99310d2232faf2b65d0977cef1",
+          "bytes": 1385056
+        },
+        {
+          "id": 15558561234,
+          "name": "rapier-adversarial-linux-owned-46784262807-1",
+          "sha256": "e3e379197eee87cbb586152f08198ebe059952e623cf4a5556867ef1c48bcd55",
+          "bytes": 1335349
+        },
+        {
+          "id": 15558486415,
+          "name": "rapier-adversarial-windows-direct-46784262807-1",
+          "sha256": "22ca24061563d46e43f954692105084d4599b8d403b9c10d9d307aec4ef6fb78",
+          "bytes": 648999
+        },
+        {
+          "id": 15558393181,
+          "name": "rapier-adversarial-linux-direct-46784262807-1",
+          "sha256": "812816a347cc5ea4ad16736a9a1283fc6d973b83f56f56038745c2801f4b93b9",
+          "bytes": 635547
+        }
+      ],
+      "target_source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+    }
+  ]
+}

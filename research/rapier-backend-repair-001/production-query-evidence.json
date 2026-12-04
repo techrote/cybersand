@@ -1,0 +1,176 @@
+{
+  "schema": "rapier-query-reuse-abba/v1",
+  "ok": true,
+  "order": [
+    "boundary-repair",
+    "production-repair",
+    "production-repair",
+    "boundary-repair"
+  ],
+  "apparatus_source": "e5646fd5883b374889f3fc578c4c3f431c2b194b",
+  "runner_sha256": "287185c994eba866dfe34182f98a8a5be07af453c6a72c59b2b7ecef0b94606e",
+  "backend_build_source": "98a07013f5d90cfe115669290ad273c1511df9b6",
+  "library_sha256": {
+    "boundary-repair": "0ef754be0cc5f59033254fc0a988b4709bd4cab090472f63cffb1b4128e5d54a",
+    "production-repair": "902f32a576defb153ef659783a69825dc1e3fc7a1d2cdd4f71ac015bd6e48baf"
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "distributions": {
+    "32": {
+      "boundary-repair": {
+        "processes": 4,
+        "first_refresh": {
+          "samples": 96,
+          "min_us": 6,
+          "p50_us": 8.0,
+          "p95_us": 14,
+          "p99_us": 165,
+          "max_us": 165,
+          "sum_us": 996,
+          "zero_resolution_samples": 0
+        },
+        "unchanged_refresh": {
+          "samples": 768,
+          "min_us": 5,
+          "p50_us": 6.0,
+          "p95_us": 7,
+          "p99_us": 30,
+          "max_us": 77,
+          "sum_us": 5237,
+          "zero_resolution_samples": 0
+        }
+      },
+      "production-repair": {
+        "processes": 4,
+        "first_refresh": {
+          "samples": 96,
+          "min_us": 7,
+          "p50_us": 9.0,
+          "p95_us": 16,
+          "p99_us": 21,
+          "max_us": 21,
+          "sum_us": 940,
+          "zero_resolution_samples": 0
+        },
+        "unchanged_refresh": {
+          "samples": 768,
+          "min_us": 0,
+          "p50_us": 1.0,
+          "p95_us": 1,
+          "p99_us": 2,
+          "max_us": 35,
+          "sum_us": 571,
+          "zero_resolution_samples": 268
+        }
+      }
+    },
+    "256": {
+      "boundary-repair": {
+        "processes": 4,
+        "first_refresh": {
+          "samples": 96,
+          "min_us": 49,
+          "p50_us": 61.0,
+          "p95_us": 123,
+          "p99_us": 174,
+          "max_us": 174,
+          "sum_us": 6700,
+          "zero_resolution_samples": 0
+        },
+        "unchanged_refresh": {
+          "samples": 768,
+          "min_us": 42,
+          "p50_us": 48.0,
+          "p95_us": 84,
+          "p99_us": 140,
+          "max_us": 176,
+          "sum_us": 43136,
+          "zero_resolution_samples": 0
+        }
+      },
+      "production-repair": {
+        "processes": 4,
+        "first_refresh": {
+          "samples": 96,
+          "min_us": 51,
+          "p50_us": 63.0,
+          "p95_us": 101,
+          "p99_us": 176,
+          "max_us": 176,
+          "sum_us": 6454,
+          "zero_resolution_samples": 0
+        },
+        "unchanged_refresh": {
+          "samples": 768,
+          "min_us": 0,
+          "p50_us": 1.0,
+          "p95_us": 1,
+          "p99_us": 2,
+          "max_us": 3,
+          "sum_us": 511,
+          "zero_resolution_samples": 275
+        }
+      }
+    },
+    "1024": {
+      "boundary-repair": {
+        "processes": 4,
+        "first_refresh": {
+          "samples": 96,
+          "min_us": 230,
+          "p50_us": 270.5,
+          "p95_us": 415,
+          "p99_us": 1951,
+          "max_us": 1951,
+          "sum_us": 29278,
+          "zero_resolution_samples": 0
+        },
+        "unchanged_refresh": {
+          "samples": 768,
+          "min_us": 209,
+          "p50_us": 234.0,
+          "p95_us": 364,
+          "p99_us": 440,
+          "max_us": 591,
+          "sum_us": 194985,
+          "zero_resolution_samples": 0
+        }
+      },
+      "production-repair": {
+        "processes": 4,
+        "first_refresh": {
+          "samples": 96,
+          "min_us": 242,
+          "p50_us": 287.0,
+          "p95_us": 467,
+          "p99_us": 667,
+          "max_us": 667,
+          "sum_us": 30929,
+          "zero_resolution_samples": 0
+        },
+        "unchanged_refresh": {
+          "samples": 768,
+          "min_us": 0,
+          "p50_us": 1.0,
+          "p95_us": 2,
+          "p99_us": 4,
+          "max_us": 7,
+          "sum_us": 640,
+          "zero_resolution_samples": 235
+        }
+      }
+    }
+  },
+  "scope": "Isolated explicit query refresh cost under matched fixed collider populations. Not coupled application throughput. Microsecond resolution; automatic selected-addon pool sizing.",
+  "fixture_source_sha256": {
+    "probe.gd": "92eadd8628884b730063ab87aeee34d0a56d700f035e0254d560fec8556478f7",
+    "production_probe.gd": "67bfe06ecaa45b94add3381478639ab631dbd0b746d7b2f70405342ef3d3d235",
+    "production_run.py": "03d7405b2821faa4f6474a0060973cf6b2aa32ecdf7a10e1b67bee6582f6b336",
+    "project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+    "backend.gdextension": "b68bfee574e612953978c80bd581e34b693442fd08b6bc37270e2f6f3a503685"
+  },
+  "raw_campaign_sha256": "8b72c68ea51f56a7809541a41e58399ae4517cd6497bef883f193772a8db1d28",
+  "raw_processes": 24,
+  "first_refresh_observations": 576,
+  "unchanged_refresh_observations": 4608
+}

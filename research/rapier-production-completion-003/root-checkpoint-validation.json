@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.rapier-production.root-completion-checkpoint.v1",
+  "scope": "Local source and retained historical documentation integrity, not final desktop runtime acceptance",
+  "documentation": "passed",
+  "m11": {
+    "status": "passed",
+    "records": 18,
+    "source_hashes": 28,
+    "scope": "historical only"
+  },
+  "strict_repository": {
+    "status": "failed",
+    "reason": "Both committed backend provenances still describe predecessor production-applicability inputs; mandatory final publication remains pending.",
+    "report_sha256": "c50db4c8f3df45e32ac117d1ab26cad69e024a3ca949af861041bfefcfc5ca22"
+  },
+  "frozen_retrieval": {
+    "questions": 33,
+    "canonical_hit_at_1": 19,
+    "canonical_hit_at_k": 31,
+    "mrr_at_k": 0.7247,
+    "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+  },
+  "additive_retrieval": {
+    "questions": 5,
+    "canonical_hit_at_1": 5,
+    "canonical_hit_at_k": 5,
+    "mrr_at_k": 1.0,
+    "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+  },
+  "expected_fact_review": {
+    "status": "passed",
+    "scope": "Five additive top-ranked chunks reviewed against their stated facts and linked current implementation or exact-source evidence; canonical hits alone are not counted as fact validation.",
+    "original_q2_problem": "The first lexical result was the related contact-load limitation and omitted inclusive observation costs. Added a canonical cost-and-cadence subsection; the unchanged question now retrieves that exact factual passage first."
+  },
+  "owner_physical_acceptance": false
+}

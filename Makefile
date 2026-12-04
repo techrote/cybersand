@@ -15,6 +15,35 @@ GENERATION_OPT_THREADED_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worl
 GENERATION_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/sanitized/%.o,$(GENERATION_SOURCES))
 GENERATION_SAN_THREADED_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/sanitized-threaded/%.o,$(GENERATION_SOURCES))
 CORE_HEADERS := $(wildcard native/include/cybersand/*.hpp native/include/cybersand/*.h native/src/*.hpp native/src/*.inc)
+OBJECTSHARD_SOURCES := $(SIMULATION_SOURCES) native/src/object_shard.cpp native/src/object_shard_coordinator.cpp
+OBJECTSHARD_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/%.o,$(OBJECTSHARD_SOURCES))
+OBJECTSHARD_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/sanitized/%.o,$(OBJECTSHARD_SOURCES))
+OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census
+OBJECTSHARD_BINARIES := $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
+OBJECTSHARD_SANITIZED := $(addsuffix _sanitized,$(OBJECTSHARD_BINARIES))
+
+$(BUILD_DIR)/objectshard-objects/%.o: native/src/%.cpp $(CORE_HEADERS)
+	mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -c $< -o $@
+
+$(OBJECTSHARD_BINARIES): $(BUILD_DIR)/test_object_shard_%: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_OBJECTS) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $< $(OBJECTSHARD_OBJECTS) -o $@
+
+.PHONY: objectshard-test
+objectshard-test: $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
+	@set -e; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$$name; done
+
+$(BUILD_DIR)/objectshard-objects/sanitized/%.o: native/src/%.cpp $(CORE_HEADERS)
+	mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer -c $< -o $@
+
+$(OBJECTSHARD_SANITIZED): $(BUILD_DIR)/test_object_shard_%_sanitized: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_SAN_OBJECTS) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer $< $(OBJECTSHARD_SAN_OBJECTS) -o $@
+
+.PHONY: objectshard-sanitize
+objectshard-sanitize: $(addsuffix _sanitized,$(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS)))
+	@set -e; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$${name}_sanitized; done
+
 TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_physical_hash_oracle.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
 TEST_HEADERS := $(wildcard native/tests/*.inc native/tests/*.hpp)
 # WB800-06A: the main native test binaries compare every production physical
@@ -305,10 +334,10 @@ RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RE
 RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
 .PHONY: material-renaissance-test material-renaissance-sanitize
 
-$(BUILD_DIR)/test_material_renaissance_%: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+$(RENAISSANCE_BINARIES): $(BUILD_DIR)/test_material_renaissance_%: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
 
-$(BUILD_DIR)/test_material_renaissance_%_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+$(RENAISSANCE_SANITIZED): $(BUILD_DIR)/test_material_renaissance_%_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
 
 material-renaissance-test: $(RENAISSANCE_BINARIES)
@@ -628,7 +657,11 @@ clean:
 		worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_sanitized test_epoch_wrap_tsan \
 		test_wave_mask_extremes test_wave_mask_extremes_sanitized test_wave_mask_extremes_tsan)
 	rm -f $(RENAISSANCE_BINARIES) $(RENAISSANCE_SANITIZED)
-	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects
+	rm -f $(OBJECTSHARD_BINARIES) $(OBJECTSHARD_SANITIZED)
+	rm -f $(addprefix $(BUILD_DIR)/, megaflora_work_profile test_native_work_profile \
+		test_botanical_noop_cache test_botanical_noop_cache_sanitized \
+		test_epoch_clear_certificate test_epoch_clear_certificate_sanitized)
+	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects $(BUILD_DIR)/objectshard-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -Werror $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o native/tests/test_generation_typed.cpp -o $@

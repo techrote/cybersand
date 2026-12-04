@@ -123,12 +123,12 @@ class CyberDemoBridge final : public RefCounted {
         candidate->set_liquid_surface_adhesion_enabled(adapter.liquid_surface_adhesion_enabled_);
         candidate->set_simulation_region(adapter.world_->simulation_region());
         // All fallible allocation and validation precede these no-throw swaps.
+        adapter.retire_shard_for_world_replacement();
         adapter.world_.swap(candidate);
         adapter.render_exchange_.swap(exchange);
         adapter.retire_liquid_construction_identity();
         ++adapter.liquid_policy_session_generation_;
-        adapter.current_bodies_.fill({});
-        adapter.previous_bodies_.fill({});
+        adapter.reset_body_states();
         adapter.clear_observations();
         adapter.raster_indices_.clear();
         adapter.last_stats_ = {};
