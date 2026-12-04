@@ -2418,6 +2418,8 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             hash_integer(hash, temperature);
             hash_integer(hash, side.overfill);
             hash_integer(hash, side.flow);
+            if (chunk->pressure != nullptr && !chunk->pressure->fall.empty() && material == Material::Water)
+                hash_integer(hash, chunk->pressure->fall[index]);
             hash_integer(hash, side.gas);
             if (inertial_enabled_) {
                 hash_integer(hash,motion.vx); hash_integer(hash,motion.vy);
@@ -2677,10 +2679,15 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         if (chunk.temperatures != nullptr)
             for (const auto value : *chunk.temperatures) out.put(value);
         if (chunk.pressure != nullptr) {
-            for (const auto& side : chunk.pressure->cells) {
+            const bool bulk_fall = !chunk.pressure->fall.empty();
+            for (std::size_t index = 0; index < chunk.pressure->cells.size(); ++index) {
+                const auto& side = chunk.pressure->cells[index];
                 out.put(side.overfill);
                 out.put(side.flow);
                 out.put(side.gas);
+                // PF bulk fall speed; stale values under non-Water cells mean nothing.
+                if (bulk_fall) out.put(chunk.cells[index].material_value() == Material::Water
+                                           ? chunk.pressure->fall[index] : std::uint8_t{0});
             }
         }
         if (chunk.inertial != nullptr) for (const auto& s:*chunk.inertial) {
@@ -2970,6 +2977,11 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 side.gas = in.get<std::uint32_t>();
                 const auto& cell = chunk.cells[index];
                 const auto material = cell.material_value();
+                if (!chunk.pressure->fall.empty()) {
+                    chunk.pressure->fall[index] = in.get<std::uint8_t>();
+                    if (chunk.pressure->fall[index] != 0U && material != Material::Water)
+                        refuse_state("fall speed on a non-Water cell");
+                }
                 if (side.overfill != 0U && (material != Material::Water || cell.state_a_value() != maximum_water ||
                                             side.overfill > maximum_water))
                     refuse_state("overfill outside its invariant");

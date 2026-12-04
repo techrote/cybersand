@@ -347,6 +347,50 @@ void bulk_ballistic_pour_conserves() {
     catch (const std::invalid_argument&) { refused = true; }
     check(refused, "ballistic pour accepted without bulk transport");
 }
+// B2 owner feedback (2026-12-04): falling Water must accelerate under
+// gravity (a free block must not slide down one row per tick like a wall),
+// stay whole while it falls, and spread after it lands.
+std::unique_ptr<World> drop_scene(std::uint32_t workers) {
+    auto config = base_config(2, workers);
+    config.pressure_bulk_transport = true;
+    auto w = std::make_unique<World>(config);
+    const RectI64 extent{0, 0, 64, 256};
+    w->reserve_region(extent);
+    w->configure_transient_obstacles(extent);
+    fill(*w, 0, 248, 64, 8, Material::Wall);
+    fill(*w, 24, 8, 16, 32, Material::Water);
+    return w;
+}
+
+void bulk_falls_accelerate_and_stay_whole() {
+    auto one = drop_scene(1), four = drop_scene(4);
+    const RectI64 all{0, 0, 64, 248};
+    const auto water = one->water_quantity(all);
+    const auto lowest = [](const World& w) {
+        for (int y = 247; y >= 0; --y)
+            for (int x = 0; x < 64; ++x) if (w.get(x, y) == Material::Water) return y;
+        return -1;
+    };
+    for (int tick = 1; tick <= 300; ++tick) {
+        (void)one->tick(); (void)four->tick();
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "bulk fall differs between one and four workers at tick " + std::to_string(tick));
+        check(one->water_quantity(all) == water, "bulk fall changed the Water quantity at tick " + std::to_string(tick));
+        if (tick == 50) {
+            // One row per tick would put the block's lowest row at 89.
+            check(lowest(*one) >= 39 + 100, "falling Water did not accelerate (lowest row " +
+                  std::to_string(lowest(*one)) + ")");
+            int cells = 0;
+            for (int y = 0; y < 248; ++y)
+                for (int x = 0; x < 64; ++x) cells += one->get(x, y) == Material::Water ? 1 : 0;
+            check(cells >= 16 * 32 - 8, "the falling block broke up (" + std::to_string(cells) + " cells)");
+        }
+    }
+    int top = 248;
+    for (int y = 0; y < 248 && top == 248; ++y)
+        for (int x = 0; x < 64; ++x) if (one->get(x, y) == Material::Water) { top = y; break; }
+    check(248 - top <= 16, "the landed block still stands " + std::to_string(248 - top) + " rows tall");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
@@ -356,4 +400,5 @@ void test_pf_renaissance_gas_modes() {
     bulk_transport_conserves_and_resists();
     bulk_transport_keeps_bodies_whole_and_transmits();
     bulk_ballistic_pour_conserves();
+    bulk_falls_accelerate_and_stay_whole();
 }

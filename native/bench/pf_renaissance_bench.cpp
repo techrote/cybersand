@@ -153,6 +153,11 @@ Scene synthetic(const std::string& name, int w, int h) {
         box(s, 4, 140, 224, 200, Wt);
         box(s, 380, h - 68, 384, h - 8, W);
         s.probe = {4, 0, 220, 200};
+    } else if (name == "drop") {
+        // A tall free block of Water released in mid-air over a floor;
+        // probe = the block's starting footprint.
+        box(s, 200, 40, 280, 340, Wt);
+        s.probe = {200, 0, 80, 360};
     } else if (name == "bell") {
         // Diving bell: an inverted container whose trapped air is pushed on by
         // a deep pool. With air-pocket pressure the inside level stays well

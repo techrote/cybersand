@@ -198,6 +198,9 @@ struct World::PressureChunk {
     std::vector<std::uint32_t> visit;
     std::vector<std::int32_t> base_head;
     std::vector<std::uint8_t> rest_certificate;
+    // PF bulk (B2) only: downward speed of falling Water, 1/16 cell per tick
+    // (0 = at rest); empty in every other World.
+    std::vector<std::uint8_t> fall;
     std::size_t column_group = std::numeric_limits<std::size_t>::max();
     std::size_t row_group = std::numeric_limits<std::size_t>::max();
     ChunkCoord coordinate{};
@@ -1700,6 +1703,7 @@ World::Chunk& World::ensure_chunk(ChunkCoord coord) {
         chunk->pressure = std::make_unique<PressureChunk>(chunk->cells.size(), pressure_->cache != nullptr,
             pressure_->cache != nullptr && pressure_->cache->dormant);
         chunk->pressure->coordinate = coord;
+        if (config_.pressure_bulk_transport) chunk->pressure->fall.assign(chunk->cells.size(), 0U);
         if (pressure_->cache != nullptr) pressure_->cache->cold();
     }
     if (inertial_enabled_) chunk->inertial = std::make_unique<std::vector<InertialSlot>>(chunk->cells.size());
