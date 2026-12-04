@@ -257,6 +257,84 @@ claim exact save continuation and does not require a native state rewrite.
 The complete original receipts and source/runtime identities are retained in
 `docs/audits/cumulative-mechanical-reconciliation-001/specialist-b-mature-biology-capacity-qualification.json`.
 
+### Natural dead-Wood continuation
+
+The separate `test_workbench_mechanical_biology_return.gd` inherits the complete
+strict mature fixture, including its failed crown-retirement assertion, then
+continues after the physical-unmask control. A supported settled six-cell Steel
+body returns into the same native World and releases exactly one ownership slot.
+Existing bounded discovery then admits a seventy-cell native Wood component
+whose depleted `state_a=255` was produced by the original biological law. No
+living material is admitted, and the fixed sixteen-body ceiling is retained.
+
+The initially interlocked Wood moves only 0.00365 cells during sixty-four gravity
+intervals. A distinct ordinary-authoring control removes 204 surrounding native
+Wood cells, with an explicit occupancy refusal preserving one protected cell.
+The existing finite Pulse then produces 27.61 cells of actual displacement.
+Further structural editing removes exactly six coherent Wood cells. Existing
+ignition creates accounted Fire products; the original 512-interval observation
+still has no consumed Wood, with a live countdown of 22. Actual Fire exposure can
+renew the shared combustion countdown, so this fixed horizon is not proof of a
+completed burn. The separate continuation witnesses the first actual Wood debit
+after 556 intervals, with twenty total owned Fire emissions. This does not claim
+that the whole body has burned away.
+
+The selected physical backend witnesses each material change: unit-carrier mass
+is 70 on admission, 64 after the cut and 63 after the first burned cell. COM and
+inertia are independently compared with surviving carrier moments and queried
+back from the actual physics server after each installed geometry revision.
+Eight retained Fire/Smoke products at the last observation have zero rigid mass
+under the unchanged carrier policy. This evidence does not supply the separately
+unfulfilled material-density policy.
+
+These are continued physical and chemical controls within the original World,
+not a reconstruction of coherent material. The strict inherited failure still
+causes natural exit one. The optional continuation is not part of the successful
+portable-application case registry, and it does not replace the unchanged
+731-interval Acid/Wood sequence or the original botanical maturity horizon.
+
+### Supplemental execution budget
+
+Run the strict base fixture with the selected Godot 4.7 executable and the
+source-matched native and repaired Rapier libraries staged by
+`tools/cumulative_mechanical/run_biology_capacity.py`. The direct fixture command
+is `Godot --headless --audio-driver Dummy --path <staged-godot-project> --script
+res://tests/test_workbench_mechanical_biology_capacity.gd`; the optional dead-Wood
+continuation substitutes `test_workbench_mechanical_biology_return.gd`.
+
+Measured development Linux runs of the larger optional continuation used about
+110–133 seconds wall time and at most 252,740 KiB process RSS. These measurements
+include native seed growth, the mechanical campaign and the independent native
+hazard control, but exclude editor import and source staging. They are
+observations on this host, not portable upper bounds. The source-bound runner
+allows 600 seconds for import and 1,200 seconds for the fixture. Reserve additional
+memory for the editor, staged files and operating system; a one-GiB process
+allowance exceeds the observed peak but is not a qualified universal ceiling.
+
+### Same-frontier occupancy reuse review
+
+This optimization remains an **isolated, unadmitted proposal**. Its actual
+sixteen-body workload retained adverse inclusive timing despite lower occupancy
+cost, so correctness qualification is not permission to include it in the
+cumulative runtime. The following contract describes that separately reviewable
+candidate, not the admitted production behavior.
+
+The candidate skips identical clear/restamp only within the same completed native
+tick. Every new native interval retains literal wake and contact opportunities.
+Full admission, exact coordinate/body identity, fresh composition revisions,
+chemistry-claim retirement and contact/ballistic accumulator resets remain in
+force. The rejected cross-tick prototype lost blocked-Sand contacts and is not
+an admitted optimization. In particular, this change does not remove the mature
+mixed specimen's persistent per-native-tick work or its masked-crown limitation.
+
+The independent `test_transient_composition_discovery.cpp` enables the opt-in
+settled-discovery observer. Across repeated publications, real native edits
+between segments and final empty-roster retirement, it compares complete native
+and physical hashes, accounting, tile coverage, live occupancy and classified
+payload against literal clear/restamp. Redundant mask witnesses fall from 3,073
+to 193 while these semantic observations remain equal. Observer revisions and
+work counters intentionally avoid the skipped no-change mutations.
+
 ## Inspector observation cost
 
 `body_summary(id)` returns detached completed scalar identity, mass, COM,

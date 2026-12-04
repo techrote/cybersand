@@ -320,3 +320,65 @@ throughput gap, original Material Renaissance AMD threshold failure, forest or
 8,192-tick maturity obligations, full-law TSan spill timeout, unsupported native
 material reconstruction, full vehicle migration or Salva integration. Root
 qualification and final owner delivery retain their own exact-source evidence.
+
+## Same-frontier occupancy proposal: held outside the cumulative candidate
+
+The isolated native proposal at `27ec7a088b44e01afddf4befa24430ecebd2e270`
+compares already-admitted occupancy and reuses an identical raster only within
+one completed native tick. Every new native interval still performs the original
+wake and invalidation. Full admission, fresh receipt revisions, prior chemistry
+claim retirement, and contact/granular/arrival/ballistic resets remain mandatory.
+The rejected broader cross-native shortcut lost blocked-Sand contacts: the
+literal control produced 288 contacts across 96 ticks, the rejected version 48,
+with divergence from tick 17. That failed experiment remains in the capsule.
+
+The narrower candidate passed the unchanged 63,606-check native seam and a new
+173,222-check comparison against literal clear/restamp. The latter compares full
+native state, physical activity and epochs, the quantity ledger, and every
+contact/wrench/arrival channel at 1/2/4/16 segments, one/four workers, and cellular
+and Wave laws. Native edits within a repeated frontier, rejected publications,
+and retirement are included. Specialist B independently reproduced it and added
+18,796 settled-discovery checks. Live occupancy, classified payload and coverage
+match; redundant mask witness counts deliberately fall from 3,073 to 193.
+
+A fresh development extension (`a62ea1bb4e6efbb98c6514105f6039989c1073a8dac7f2f726867216d49986a0`)
+passed actual selected-Rapier chemistry (2,072), lifecycle (4,580), material flight
+(40,420), expanded-material ecosystem (392), retirement (45), and ordinary
+Workbench (122) checks. The full worker sweep was initially externally killed
+with exit -9 and no assertion receipt. A separately reviewable fixture-only
+cleanup releases already-stopped Worlds from its emergency-cleanup roster; all
+32 cases and 2,330 assertions then passed with natural exit 0. This does not erase
+the killed run. Two extension compiler kills and a sanitizer compiler kill are
+also retained; the proposal has no successful sanitizer execution claim.
+
+The unchanged strict mature-biology campaign produced the same 24,901 assertions
+and the same one masked-crown failure, with natural exit 1. All recorded
+non-timing observations match Specialist B's original execution; only fifteen
+timing fields differ. The original 8,192-tick maturity observation and the later,
+separate hazard preflight remain distinct. This optimization does not repair
+biological suspension beneath coherent occupancy.
+
+The proposal is **HOLD and excluded from cumulative source and runtime**. Twelve
+actual ABBA processes preserve all 97 physical/material trajectory frames, but
+inclusive candidate/control p50 ratios are adverse: 1.362 (one body/one segment),
+1.084 (four/four), and 1.312 (sixteen/sixteen). A bounded follow-up uses two
+long-lived processes with separately authenticated libraries and alternates
+complete intervals. All 64 corresponding states match. Occupancy-phase ratios
+improve to 0.787 and 0.795; inclusive ratios are 0.889 and 1.041. The capacity
+case remains adverse. No additional timing repeats were used to chase admission.
+All raw intervals are retained, and 832 p50/p95/p99/worst values were independently
+recomputed. The source patch, rejected prototype, exact build inputs, all failed
+attempts, and original receipts are in the verified 350-entry capsule referenced
+by `transient-composition-proposal-held.json`.
+
+## Independent presentation-dispatch source review
+
+Specialist C's `53600a152e29495e7e2b0fd8c24034042c8b2722` changes the building
+and flair dispatchers from conditional chains to switch statements. An independent
+balanced-block/token comparison verifies all 51 building IDs and all 50 flair IDs
+retain exactly the original arithmetic. Every case block terminates with a break;
+grouped cases, identity defaults, the single return, and shared burn tail remain
+correct. All tokens outside the two functions are unchanged. This review makes
+no Windows FXC or driver execution claim; graphical and ANGLE evidence retain
+separate authority. See `palette-switch-independent-review.json` and its archived
+independent comparison script.

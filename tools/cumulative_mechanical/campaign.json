@@ -1,11 +1,11 @@
 {
   "schema": "cybersand.cumulative-mechanical-001.campaign.v1",
-  "campaign": "candidate-001",
+  "campaign": "candidate-002",
   "disposition": "Draft/HOLD",
   "physical_owner_acceptance": false,
-  "scope": "All82 original mechanical application rows plus3 cumulative ownership/material/ordinary-Workbench rows. Original donor replay, interval and comparison populations, thresholds and custody gates retained. Fresh cumulative native inputs and selected backend. Independently extracted primary ordinary application graphical execution required.",
+  "scope": "All82 original mechanical application rows plus17 cumulative ownership, material, lifecycle, session, mixed-consumer and ordinary-Workbench rows. Original donor replay, interval/comparison populations, thresholds and custody gates retained. Source-matched fresh native inputs and selected backend. Independently extracted primary ordinary application graphical execution required. Separate strict mature-biology jobs preserve actual failures and do not enter this success registry. Native mask optimization remains an unadmitted research proposal.",
   "retained_application_cases": 82,
-  "cumulative_application_cases": 3,
+  "cumulative_application_cases": 17,
   "original_material_sequence_intervals": 731,
   "original_material_sequence_segments": 2924,
   "native_workers": [
@@ -17,8 +17,19 @@
   "mechanical_segments": [
     1,
     2,
+    3,
     4,
+    5,
+    6,
+    7,
     8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
     16
   ]
 }

@@ -39,7 +39,7 @@ No hidden warm-up loop or direct native tick is performed inside admission.
 ## Time, authoring and presentation
 
 One completed interval advances native semantic time by 1/60 second exactly once.
-Mechanical segments subdivide that interval; the panel exposes 1, 2, 4, 8 and 16.
+Mechanical segments subdivide that interval; the panel exposes every integer from 1 through 16.
 Ordinary Play/Pause and Step use the same owner. Held or partially committed
 turns pause and require explicit replacement, rather than uncommitted retry.
 
@@ -214,3 +214,95 @@ Actual pinned625/native/Rapier runs with the primary `--rapier-production-owned`
 A second isolated cold import/headless sequence passed in 16.96/13.01 seconds. Its first graphical invocation was blocked by a stale X-server lock before application entry (retained as an environment failure). Starting a separately verified display then exercised the still-fresh shader cache, same headless-created user profile and primary owned launch argument: **68 checks PASS, natural exit 0 in 39.62 seconds**, with both required 1920×1080 images. Main began at engine time 6.631 s, Workbench request completed at 11.272 s, first draw submission/return occurred at 11.471/31.508 s. Sampled peak resident memory was 974,744 KiB. The exact 60-second startup allowance was unchanged. This bounded Linux control demonstrates a real first-draw cost and successful profile reuse; it does not close the independent Windows ANGLE failure. The first inconclusive signal-9 control remains preserved. Receipts and resource samples are under `/tmp/cmr-c-cold-start-002/`, final process/log suffix `cold-graphical-display-fixed`, with the two original captures in `captures/`.
 
 The inherited `test_workbench_water_composition_native.gd` was also rerun completely unchanged with the registered presentation selectors. On pinned625/native and the selected engine/backend under X11/Mesa it passed **197 checks, natural exit 0 in 418.32 seconds**, including all five initialized/completed/rewet/restored/multipart framebuffer controls and their exact label/mapping/owner/pose/material identity and same-pixel assertions. The original #892 restored-control failure did not reproduce in this local cohort; no causal fix or Windows closure is inferred. The manual invocation omitted its optional artifact-output environment variable, so its passing pixel assertions are recorded in the terminal log but full JSON/PNG output is not claimed. The original hosted route retains that artifact requirement. Logs, selectors and process receipt: `/tmp/cmr-c-water-composition-qualified-002/`.
+
+
+## Retained local execution capsule
+
+The original Specialist C development logs, process reports, input identities and
+selected actual framebuffer images are retained in
+`tools/cumulative_mechanical/evidence/specialist-c-local-evidence-001.tar.gz`.
+Its companion JSON inventories every member by byte count and SHA-256. It retains
+the original exit 139, killed/inconclusive processes, stale-display setup failure,
+reused-profile Art failure and corrected follow-on executions. The capsule's
+assembly commit is not represented as the source of every older experiment;
+individual recorded source identities and missing source metadata remain visible.
+Final hosted source-bound qualification and physical Windows owner acceptance are
+separate obligations. The archive is a durable copy of the receipts previously
+referenced by temporary local paths in this document.
+
+### Independent mature-biology inspection
+
+Specialist C independently replayed Specialist B's unchanged
+`test_workbench_mechanical_biology_capacity.gd` from checkpoint `81e93985e9`, using
+the pinned cumulative native runtime and selected Rapier backend listed above.
+The actual engine completed 24,901 checks, retained exactly one strict
+crown-retirement failure and exited naturally with status 1. No script error was
+observed. Original logs and the exact copied fixture/component hashes are included
+in the capsule as `cmr-c-biology-review-001.log`,
+`cmr-c-biology-review-summary.json` and `cmr-c-biology-review-inputs.json`.
+
+The independent source inspection found consistent ownership across the same
+mature native checkpoint, 16 admitted Steel bodies, deferred seventeenth body,
+Draining-slot acknowledgement, exact material ledger, generation-fenced retired
+commands and final retirement. Living materials are never directly admitted as
+coherent cargo. The original 8,192-tick growth observation remains separate from
+later settling; the latter does not establish the original maturity contract.
+
+Ten unsupported native crown cells remain under sleeping coherent-body masks
+following the prescribed trunk severance. The matched native-only continuation
+clears the crown, and a separately recorded finite physical displacement clears
+the masked cells without writing native biological state. That recovery does not
+convert the original strict failure into a pass. The occupied-cell biological law
+and its scientific threshold are unchanged. This remains a mixed biology/mechanics
+limitation for owner and subsequent production reconciliation.
+
+
+## Cold presentation compilation investigation
+
+The original cold graphical startup retained a long synchronous first draw. The
+local actual-Main controls independently isolate the palette: suppressing only
+its CanvasItem draw left the glow/vapour pipeline active and produced a 1.493-second
+first draw, versus 32.407 seconds with all presentation enabled. Suppressing both
+produced 0.391 seconds. The palette-only control was killed before a first-draw
+receipt and remains inconclusive; it is not used as supporting timing evidence.
+These controls are diagnostic-only and never application admission results.
+
+The bounded correction replaces two deep constant-ID if/else chains with scoped
+switches. All 101 original ID/flair case values, arithmetic bodies, default behavior,
+single function exits and shared burn tails remain intact. The actual full versus
+ANGLE-bounded crossfade selector is unchanged. No effects, material finish,
+rendering quality setting or startup deadline is reduced. The transformation
+receipt identifies every original branch body by SHA-256.
+
+The unchanged compile guard passed 31 checks and the original bounded crossfade
+protocol passed 1,274 checks. Its nine retained before/after frames were byte-identical.
+A separate complete-current-finish diagnostic covers all 198 catalogue IDs in
+16-cell blocks and four-cell horizontal/vertical bars at condition bytes 0, 128
+and 255. Both full and explicitly selected bounded variants produced twelve
+byte-identical matched raw framebuffer comparisons, covering 614,400 full pixels.
+These additional frames do not replace or expand the original 132-slot crossfade
+protocol; each retains its own scope.
+
+Fresh-cache Linux observations, in interleaved original/bounded,
+corrected/bounded, corrected/full, original/full order, were:
+
+| Actual shader variant | Original first draw/readback | Corrected first draw/readback |
+|---|---:|---:|
+| Full crossfade | 19.037 s | 15.797 s |
+| Explicit bounded crossfade on native OpenGL | 9.420 s | 9.460 s |
+
+The bounded Linux measurement is essentially unchanged. These are single matched
+source-sheet observations including draw/readback, not compiler-only measurements
+or evidence of Windows ANGLE improvement. The corrected actual-Main diagnostic
+also completed naturally with all presentation enabled, a 14.840-second first draw
+and the original 60-second observation bound. The earlier original Windows failure
+remains binding until the same applicable Windows route is rerun successfully.
+
+`probe_palette_dispatch.gd` produces source-bound raw frames for external equality
+comparison, and `probe_cumulative_workbench_startup.gd` records actual presentation
+phases. Neither is a replacement for the ordinary application qualification.
+Original logs, process reports, source inputs, complete images and comparison
+results are retained in
+`tools/cumulative_mechanical/evidence/palette-dispatch-cold-qualification.tar.gz`
+with a companion per-member SHA-256 manifest. Duplicate image payloads use internal
+tar hardlinks while preserving every original logical path and digest.

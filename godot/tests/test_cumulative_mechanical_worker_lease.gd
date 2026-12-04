@@ -74,6 +74,7 @@ func run_refused_handoff(resume_succeeds: bool) -> void:
 		check(after.last_tick_error.contains("restart failed"),"failed restart exposes its host error")
 		check(not worker._world.has_failed(),"thread restart failure does not fabricate native corruption")
 	worker.stop_worker()
+	live_workers.erase(worker)
 
 func run_case(workers: int, segments: int) -> void:
 	var label: String = "workers%d/segments%d" % [workers,segments]
@@ -176,6 +177,9 @@ func run_case(workers: int, segments: int) -> void:
 	check(worker.start_worker(Vector2.ZERO) != OK,label + ":retired World cannot restart original Thread")
 	worker.stop_worker()
 	view.free()
+	# Keep only unfinished fixtures in the emergency-cleanup roster. Retaining
+	# every already-retired World made the 32-case sweep grow with case count.
+	live_workers.erase(worker)
 	completed_cases += 1
 
 func run() -> void:

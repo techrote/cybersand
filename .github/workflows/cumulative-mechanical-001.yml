@@ -20,6 +20,142 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
 
 jobs:
+  mature-biology-capacity-linux:
+    # Preserve this strict supplemental failure independently of the successful
+    # application registry. Its outcome remains visible and blocks any claim of
+    # complete botanical/mechanical reconciliation, while a scoped evaluator
+    # can still be packaged with the explicit limitation.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux
+            engine_url: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+            native: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+            backend: godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source and long evidence paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify original failed-outcome and process controls
+        run: python -m unittest discover -s tools/cumulative_mechanical -p 'test_biology_capacity_receipts.py' -v
+      - name: Prepare exact engine and retained runtime provenance
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot-biology.zip" '${{ matrix.engine_url }}'
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          engine, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot-biology.zip')
+          selection = json.loads(Path('tools/cumulative_mechanical/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as target:
+              target.write('GODOT_BIN=' + str(engine) + '\n')
+              target.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['${{ matrix.platform }}']['backend']['source'] + '\n')
+          PY
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/cumulative-biology/lfs \
+            --include '${{ matrix.native }}' --include '${{ matrix.backend }}'
+      - name: Fetch authenticated selected runtime archives
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/cumulative_mechanical/runtime-selection.json --platform '${{ matrix.platform }}' --output build/cumulative-biology/candidates
+      - name: Execute unchanged strict mature biology and capacity experiment
+        run: |
+          python tools/cumulative_mechanical/run_biology_capacity.py --godot "$GODOT_BIN" \
+            --rapier-build build/cumulative-biology/candidates/backend/backend/rapier-build.json \
+            --native-build build/cumulative-biology/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/cumulative-biology/execution
+      - name: Preserve original biological failures and runtime custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-mature-biology-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-biology/
+          retention-days: 90
+          if-no-files-found: error
+
+  mature-biology-capacity-windows:
+    # Preserve this strict supplemental failure independently of the successful
+    # application registry. Its outcome remains visible and blocks any claim of
+    # complete botanical/mechanical reconciliation, while a scoped evaluator
+    # can still be packaged with the explicit limitation.
+    runs-on: windows-2022
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: windows
+            engine_url: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+            native: godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+            backend: godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source and long evidence paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify original failed-outcome and process controls
+        run: python -m unittest discover -s tools/cumulative_mechanical -p 'test_biology_capacity_receipts.py' -v
+      - name: Prepare exact engine and retained runtime provenance
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot-biology.zip" '${{ matrix.engine_url }}'
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          engine, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot-biology.zip')
+          selection = json.loads(Path('tools/cumulative_mechanical/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as target:
+              target.write('GODOT_BIN=' + str(engine) + '\n')
+              target.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['${{ matrix.platform }}']['backend']['source'] + '\n')
+          PY
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/cumulative-biology/lfs \
+            --include '${{ matrix.native }}' --include '${{ matrix.backend }}'
+      - name: Fetch authenticated selected runtime archives
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection tools/cumulative_mechanical/runtime-selection.json --platform '${{ matrix.platform }}' --output build/cumulative-biology/candidates
+      - name: Execute unchanged strict mature biology and capacity experiment
+        run: |
+          python tools/cumulative_mechanical/run_biology_capacity.py --godot "$GODOT_BIN" \
+            --rapier-build build/cumulative-biology/candidates/backend/backend/rapier-build.json \
+            --native-build build/cumulative-biology/candidates/native/native-candidate.json \
+            --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
+            --output build/cumulative-biology/execution
+      - name: Preserve original biological failures and runtime custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-mature-biology-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-biology/
+          retention-days: 90
+          if-no-files-found: error
+
   objectshard-native-contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
