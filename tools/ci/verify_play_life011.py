@@ -36,6 +36,9 @@ MATERIALS = [3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36]
 # Pressure optimization execution identity (#201 P1 raised it from 3 to 4, PF renaissance O1b to 5); it
 # must equal native kPressureOptimizationExecutionVersion.
 PRESSURE_OPTIMIZATION_EXECUTION = 5
+# PF renaissance O1 raises the default repair budget to 2^28 cells. Keep
+# this independent receipt expectation explicit; it is not read from evidence.
+PRESSURE_HEAD_REPAIR_CELL_BUDGET = 1 << 28
 FAMILIES = {1: "freemass_v1", 2: "cellular_yield_v1",
             3: "pressure_flow_v1", 4: "inertial_cellular_v1"}
 VARIANTS = {0: "reference", 1: "cached", 2: "cached_dormant"}
@@ -195,7 +198,8 @@ def check_applied(value: dict, request: dict, platform: str, rig: str) -> None:
         optimization = None
         if preset in (3, 4):
             optimization = hashlib.sha256(b"cybersand-pressure-optimization-v1-identity-v1"
-                + struct.pack("<6Q", PRESSURE_OPTIMIZATION_EXECUTION, preset - 2, 4096, 4 << 20, 1 << 20, 4 << 20)).hexdigest()
+                + struct.pack("<6Q", PRESSURE_OPTIMIZATION_EXECUTION, preset - 2, 4096,
+                              PRESSURE_HEAD_REPAIR_CELL_BUDGET, 1 << 20, 4 << 20)).hexdigest()
         extensions.append({"extension_digest": optimization, "extension_identity_version": 1 if optimization else 0,
                            "family": 3, "state_contract_version": 1})
     if preset >= 5:
@@ -481,6 +485,9 @@ def adverse_controls(record: dict, source: str, fixture_hash: str, preset_hash: 
         ("wrong_assignment", "requested_applied_assignment", lambda r: r["cohorts"][0]["build"]["policy"]["assignments"][0].update(applied_family="pressure_flow_v1")),
         ("missing_material", "material_inventory", lambda r: r["cohorts"][0]["build"]["policy"]["assignments"].pop()),
         ("wrong_variant", "requested_applied_assignment", lambda r: r["cohorts"][3]["build"]["policy"]["assignments"][0].update(applied_variant="reference")),
+        ("stale_pressure_repair_budget", "native_state_extensions", lambda r: r["cohorts"][3]["build"]["receipt"]["solver_state_extensions"][0].update(
+            extension_digest=hashlib.sha256(b"cybersand-pressure-optimization-v1-identity-v1"
+                + struct.pack("<6Q", PRESSURE_OPTIMIZATION_EXECUTION, 1, 4096, 4 << 20, 1 << 20, 4 << 20)).hexdigest())),
         ("wrong_generation", "applied_world_generation", lambda r: r["cohorts"][0]["build"]["receipt"].update(session_generation=999)),
         ("wrong_geometry", "applied_construction_setup", lambda r: r["cohorts"][5]["build"]["policy"].update(maximum_rule_radius=2)),
         ("caller_inertial_claim", "applied_inertial_parameters", lambda r: r["cohorts"][5]["build"]["policy"]["family_parameters"]["inertial_cellular_v1"].update(readback_source="caller")),
