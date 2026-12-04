@@ -8938,6 +8938,8 @@ func material_name(material_id: int) -> String:
 		CyberCellWorld.LED_WHITE:
 			return "LED white"
 		_:
-			if material_id >= CyberCellWorld.FIRST_BUILDING_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
+			if material_id >= CyberCellWorld.FIRST_BUILDING_MATERIAL and material_id <= CyberCellWorld.LAST_BUILDING_MATERIAL:
 				return CyberCellWorld.BUILDING_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_BUILDING_MATERIAL]
+			if material_id >= CyberCellWorld.FIRST_RENAISSANCE_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
+				return CyberCellWorld.RENAISSANCE_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_RENAISSANCE_MATERIAL]
 			return "material-%d" % material_id

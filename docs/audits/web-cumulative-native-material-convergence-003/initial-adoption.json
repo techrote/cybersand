@@ -1,0 +1,26 @@
+{
+  "status": "UNBUILT / DRAFT HOLD",
+  "parent": "5f67d6730e51877ecb129b69272855b5e83ebf7a",
+  "parent_tree": "8523c7a7fd24ff59426e0a0987f1dd13e5f76778",
+  "native_material_donor": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+  "donor_tree": "baa6053d24f0122d42e41c987c6cd8d16e65f",
+  "native_subtree": "2a9b22404b03f8e9b5a9187e6eaf0a1f661e9c02",
+  "godot_subtree": "0598e2c7de89f73a9493ef9ee2e1f62336cdfaff",
+  "material_subtree": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+  "native_performance_reference": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+  "cumulative_reference": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "design_choices": [
+    "Adopt #887 native subtree with only predecessor exact SHA-256 header retained; no #895 ObjectShard or production mechanics.",
+    "Three-way merge material naming, inspector, Workbench and shader. Keep existing Web edits and reject one donor overlap at Workbench canvas extent. Preserve 2048-side Web cap and unchanged rectangle cap. Larger material landscapes may refuse admission.",
+    "Retain predecessor Godot runtime binary and pinned Web dependencies, do not claim it is a source-matched native editor. Newly compiled WASM module required; host-native editor provenance remains open.",
+    "Independent browser material paint and botanical witness; no deadline relaxation or qualification claim."
+  ],
+  "deferred": [
+    "#878 overlapping native performance and prepared World convergence",
+    "larger browser landscapes",
+    "PressureFlow and complete 31-species browser qualification",
+    "source-matched native editor and independent evaluator extraction",
+    "matched native/Node WASM World probe"
+  ],
+  "qualification": "NOT_RUN at tree construction"
+}

@@ -3,7 +3,7 @@ name: Web Workbench build and browser qualification
 on:
   workflow_dispatch:
   push:
-    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002]
+    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002, preflight/web-cumulative-native-material-convergence-003]
     paths:
       - .github/workflows/web-demo.yml
       - .github/web-renaissance-run.json
@@ -611,6 +611,29 @@ jobs:
           reports = sorted(path for path in Path('browser-evidence').rglob('report.json') if path.parent.name in names)
           subprocess.run(['python3', 'tools/web/compare_native_probes.py', *map(str, reports),
                           '--require-browser-matrix', '--output', 'evidence/native-cross-browser-parity.json'], check=True)
+          PY
+      - name: Compare expanded material browser specimen across engines and profiles
+        if: github.event_name == 'push' && github.ref_name == 'preflight/web-cumulative-native-material-convergence-003'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          names = {'chromium-compat', 'chromium-threaded', 'firefox-compat', 'firefox-threaded'}
+          reports = sorted(p for p in Path('browser-evidence').rglob('report.json') if p.parent.name in names)
+          results = []
+          for p in reports:
+              r = json.loads(p.read_bytes())
+              s = r['native_probe']['material_sample']
+              assert s['ok'] is True and s['completed'] == 768 and s['saved_start_equal'] is True, str(p)
+              assert s['initial'] == [1, 1] and len(s['checkpoints']) == 6, str(p)
+              assert s['checkpoints'][-1]['oak'] > 1 and s['checkpoints'][-1]['spire'] > 1, str(p)
+              results.append({'report':str(p),'sample':s})
+          assert len(results) == 4 and {Path(r['report']).parent.name for r in results} == names
+          first = results[0]['sample']
+          for item in results[1:]:
+              for k in ('initial','checkpoints','completed','saved_start_sha256','saved_start_equal'):
+                  assert item['sample'][k] == first[k], (item['report'],k)
+          Path('evidence/expanded-material-cross-browser.json').write_text(json.dumps(results,indent=2)+'\n')
           PY
       - name: Retain exact native authority comparison
         if: always()
