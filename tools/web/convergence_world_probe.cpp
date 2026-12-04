@@ -87,5 +87,20 @@ void prepared(unsigned workers){
     check(std::holds_alternative<ConstructionRefusal>(rejected)&&owned->physical_state_hash()==live,"invalid candidate altered retained World");
     std::cerr<<"prepared_us setup="<<timing.setup_us<<" install="<<timing.install_us<<" capture="<<timing.capture_us<<" ledger="<<timing.ledger_us<<'\n';
 }
+
+void wave_hash(unsigned workers){
+    auto cfg=config(workers);cfg.wave_flow.enabled=true;cfg.wave_flow.substeps=1;
+    World w(cfg);setup(w);rect(w,2,100,64,130,Material::Water);rect(w,66,215,185,15,Material::Water);
+    row("wave-hash",0,w);
+    bool nonzero=false;
+    for(unsigned t=1;t<=24;++t){tick(w);(void)w.physical_state_hash();
+        if(t%8==0){for(int y=1;y<side-1&&!nonzero;++y)for(int x=1;x<side-1&&!nonzero;++x)nonzero=w.wave_flow_flux(x,y)!=0;}}
+    check(nonzero,"Wave hash fixture never exercised nonzero flux");
+    row("wave-hash",24,w);
 }
-int main(int argc,char**argv)try{check(argc==2,"explicit workers required");const unsigned workers=static_cast<unsigned>(std::stoul(argv[1]));check(workers==1||workers==4,"worker count refused");ordinary(workers);growth(workers);damage(workers);prepared(workers);std::cerr<<"observed_workers="<<observed<<'\n';if(workers==4)check(observed>1,"parallel participation absent");return 0;}catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}
+}
+int main(int argc,char**argv)try{check(argc==2,"explicit workers required");const unsigned workers=static_cast<unsigned>(std::stoul(argv[1]));check(workers==1||workers==4,"worker count refused");ordinary(workers);growth(workers);damage(workers);prepared(workers);wave_hash(workers);
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+check(physical_state_hash_oracle_checks()>0,"hash oracle inactive");std::cerr<<"physical_hash_oracle_checks="<<physical_state_hash_oracle_checks()<<'\n';
+#endif
+std::cerr<<"observed_workers="<<observed<<'\n';if(workers==4)check(observed>1,"parallel participation absent");return 0;}catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}

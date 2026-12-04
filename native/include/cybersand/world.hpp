@@ -227,6 +227,12 @@ struct PlayerMaterialFieldResult {
 
 class PrecisionProbe;
 
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+// Test builds only: count of production physical/liquid comparison hashes that
+// were compared with the per-byte oracle (any difference aborts).
+[[nodiscard]] std::uint64_t physical_state_hash_oracle_checks() noexcept;
+#endif
+
 class World {
     friend class PrecisionProbe;
 public:
@@ -610,8 +616,16 @@ public:
     void copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const;
 
 private:
+    // Writes the canonical physical-state byte stream into Sink (see
+    // world_pressure.inc). Production uses the exact zero-run accumulator.
+    template <class Sink>
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
+        Sink hash, std::optional<LiquidStateProjection> projection) const;
+    // Regression oracle only: the same stream evaluated by the original serial
+    // per-byte FNV-1a. Never a production decision input.
+    [[nodiscard]] std::uint64_t physical_state_hash_oracle(
         std::optional<LiquidStateProjection> projection) const;
+    friend class PhysicalStateHashOracle;
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;
 
