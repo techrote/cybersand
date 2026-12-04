@@ -141,3 +141,38 @@ substitutes the actual application source and archive name, seals the generated
 guide, and records its committed template hash. This preparation is not a new
 delivered evaluator: successful source-bound Windows qualification, extraction
 and independent review must produce the actual new receipt first.
+
+The [recovery delivery reader](verify_recovery_delivery.py) is prepared for those
+three original artifacts. It independently verifies the outer and inner archives,
+every sealed payload, the exact committed guide and native helper definition,
+all original review receipts, complete decoded capture rows and all 99 extracted
+registry commands and terminal records. [Four counterexamples](delivery-reader-controls.json)
+were rejected after successfully reading the retained 27 review processes,
+15 captures and 100 registry processes. The [reproduction controls](check_delivery_reader_controls.py)
+alter only in-memory views of preserved evidence: they cannot modify the
+original archives or start an engine. Recovery package execution remains pending
+until the new artifacts exist and the complete reader passes.
+
+## Fresh supplemental qualification at the delivery source
+
+[The original supplemental readback](fresh-supplemental-readback.json) binds run
+`47368876158`, attempt 1, to application source
+`c6fb494a5a67a055866bac5604774aaf503e8267` and tree
+`fc0c201eec0c8d7182eb47e692efbfe03e42840f`. Both platforms pass all **24,389**
+strict mature-biology checks. The independent reader hashes their original
+process logs and selected native/backend binaries, matches the native's 150
+source inputs and six build inputs to this application source, and retains
+the unchanged 600/1,200-second process deadlines.
+
+Both originals also retain the failed original 8,192-tick rest predicate:
+17,272 scanned cells, 13 jobs and 129 moves. The separate 593-tick settling
+plus 16 rest-control ticks reach tick 8,801; that later state does not close
+the original maturity obligation. Local continuation timings remain diagnostics.
+
+All four original native contract jobs also pass: ObjectShard normal and
+sanitized configurations each retain 150,967 checks across six test groups;
+cumulative mechanical normal and sanitized configurations each retain 63,606
+checks. These supplement the retained full native/scientific obligations.
+[The reader](verify_recovery_supplements.py) and [API metadata](fresh-qualification-initial-metadata.json)
+make this readback reproducible directly from the six original ZIPs, without
+extracting their large runtime populations or starting an engine.

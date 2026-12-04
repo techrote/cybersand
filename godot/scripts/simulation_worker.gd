@@ -3754,6 +3754,21 @@ func _consume_paint(local_paused: bool) -> void:
 	_mutex.unlock()
 
 
+func _service_paused_capture_before(deadline_usec: int) -> void:
+	# A read-only capture does not advance semantic time. Use the remainder of
+	# this already scheduled owner turn instead of sleeping between each bounded
+	# slice. Every slice re-enters the unchanged source/cancellation checks. Do
+	# not service edits, a new request or a second World through this path.
+	while Time.get_ticks_usec() < deadline_usec:
+		_mutex.lock()
+		var continuing: bool = _running and _paused and _paint_busy \
+			and _paint_pending.is_empty() and _paint_owner != null \
+			and str(_paint_owner.command.get("kind", "")) == "capture"
+		_mutex.unlock()
+		if not continuing: return
+		_consume_paint(true)
+
+
 func queue_paint(
 	world_x: int,
 	world_y: int,
@@ -4480,6 +4495,8 @@ func _worker_loop() -> void:
 		# Failure must still retire a queued author operation with a receipt.
 		if _simulation_failed: _consume_art()
 		_consume_paint(local_paused)
+		if local_paused and not _simulation_failed:
+			_service_paused_capture_before(next_tick_usec + local_pixel_interval_usec)
 		if _world.has_method(&"has_failed") and _world.has_failed():
 			_simulation_failed = true
 		_mutex.lock()

@@ -50,7 +50,17 @@ func run() -> void:
 		manifest_path = _packaged_reference_manifest(runtime)
 		expect(not manifest_path.is_empty(),"absent publication is permitted only by exact sealed candidate/reference custody")
 		if manifest_path.is_empty(): finish();return
-	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+	elif runtime.publication_manifest.get("status","") != "observed":
+		# A truthful bounded-reader refusal is an immediate failing observation.
+		# Do not access fields that only a successfully parsed publication owns,
+		# or leave this SceneTree alive until its unchanged outer watchdog.
+		expect(false,"present publication was not observed: "+str(runtime.publication_manifest.get("status","missing")))
+		finish();return
+	var parsed_manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+	if not parsed_manifest is Dictionary:
+		expect(false,"independently read publication/reference is not a valid JSON object")
+		finish();return
+	var manifest: Dictionary = parsed_manifest
 	var declared_hash: String = str(manifest.get("sha256",""))
 	if publication_present:
 		expect(runtime.publication_manifest.status == "observed" and declared_hash.length() == 64
@@ -83,8 +93,8 @@ func run() -> void:
 		"a matching hash without a current path-file observation cannot qualify publication match")
 	var declared_scripts: Dictionary = Evidence.resource_script_observations(manifest)
 	if publication_present:
-		expect(runtime.publication_manifest.script_status == declared_scripts.script_status
-			and runtime.publication_manifest.resource_script_observations == declared_scripts.resource_script_observations,
+		expect(runtime.publication_manifest.get("script_status","") == declared_scripts.script_status
+			and runtime.publication_manifest.get("resource_script_observations") == declared_scripts.resource_script_observations,
 			"actual manifest determines bounded script observations without inventing an absent input map")
 	else:
 		expect(not runtime.publication_manifest.has("resource_script_observations"),
