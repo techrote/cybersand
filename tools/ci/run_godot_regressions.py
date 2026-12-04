@@ -831,7 +831,8 @@ def context_case_kwargs(case: Case, contexts: dict, results: list[dict]) -> dict
 def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              env: dict[str, str] | None = None,
              failed_context_producers: tuple[str, ...] = (),
-             restart_writer: dict | None = None) -> tuple[dict, bool]:
+             restart_writer: dict | None = None,
+             observe_process_tree: bool = False) -> tuple[dict, bool]:
     log_path = output_dir / (case.name + ".log")
     snapshot_path = output_dir / (case.name + ".timeout-diagnostics.txt")
     command = case_command(godot, case)
@@ -874,13 +875,28 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     resources = {"available": False, "scope": "direct_process_only"}
     engine_observer = None
     engine_observer_error = None
+    tree_observer = None
+    tree_observer_error = None
+    tree_interval = None
+    tree_case_offset = None
+    tree_next_sample = 0.0
     def observe_resources(observed_pid):
-        nonlocal resources
+        nonlocal resources, tree_next_sample, tree_observer_error
         observation = execution_telemetry.observe_process(observed_pid)
         if observation["available"]:
             resources = observation
         if engine_observer is not None:
             engine_observer.sample(observed_pid)
+        if tree_observer is not None:
+            now = time.monotonic()
+            if now >= tree_next_sample:
+                try:
+                    tree_observer.sample()
+                    tree_next_sample = now + tree_interval
+                except Exception as error:
+                    # The observer cannot suppress the original monitor or cleanup.
+                    tree_observer_error = type(error).__name__ + ": " + str(error)
+                    tree_next_sample = math.inf
     # Let graphical fixtures retain their raw captures beside the process log.
     # This is per-process test evidence, never production-frame instrumentation.
     process_env = dict(os.environ if env is None else env)
@@ -953,6 +969,20 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                 command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=process_env, **options,
             )
             pid = process.pid
+            if observe_process_tree:
+                # Explicit diagnostic opt-in. Keep the original command,
+                # monitor, deadline, termination and acceptance predicates.
+                # Bind descendants by OS creation identity; launcher counters
+                # never substitute for the actual Windows engine's counters.
+                try:
+                    import strata_process_metrics as tree_metrics
+                    tree_interval = max(tree_metrics.SAMPLE_SECONDS,
+                                        case.timeout / (tree_metrics.MAX_SAMPLES - 3))
+                    tree_started = time.monotonic()
+                    tree_case_offset = time.perf_counter() - started
+                    tree_observer = tree_metrics.ProcessTree(pid, tree_started)
+                except (OSError, RuntimeError, ValueError, ImportError) as error:
+                    tree_observer_error = type(error).__name__ + ": " + str(error)
             if (sys.platform == "win32" and restart_context.registered(case.name)
                     and command[0].casefold().endswith("_console.exe")):
                 try:
@@ -1020,6 +1050,19 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         failed = True
         if status == "passed":
             status = "failed"
+    tree_resources = None
+    if observe_process_tree:
+        tree_resources = (tree_observer.receipt() if tree_observer is not None else
+                          {"available": False, "observation_errors": [tree_observer_error or "process_not_started"]})
+        if tree_observer is not None and tree_observer_error:
+            tree_resources["observation_errors"].append(tree_observer_error)
+        tree_resources.update(schema="cybersand.cumulative-recovery.process-tree-observation.v1",
+                              sample_interval_seconds=tree_interval,
+                              sample_clock_origin="Sampler construction after subprocess launch",
+                              case_elapsed_at_sampler_origin_seconds=tree_case_offset,
+                              observer_wall_seconds_scope="Sampling only; excludes import, constructor and receipt construction",
+                              original_acceptance_unchanged=True,
+                              scope="Observed launched process and OS-bound descendants; CPU lower bounds and sampled working sets, no GPU attribution")
     record = {
         "name": case.name,
         "execution_policy": execution_policy.identity(),
@@ -1054,6 +1097,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "last_heartbeat": diagnostics.last_progress(output),
         "diagnostics": case.name + "-diagnostics" if (output_dir / (case.name + "-diagnostics")).exists() else None,
     }
+    if observe_process_tree:
+        record["process_tree_resources"] = tree_resources
     if failed_context_producers:
         record.update(process_status=process_status, failed_context_producers=list(failed_context_producers))
     if not failed and restart_context.registered(case.name):

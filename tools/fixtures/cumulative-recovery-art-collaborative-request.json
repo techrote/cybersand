@@ -1,0 +1,9 @@
+{
+  "schema": "cybersand.cumulative-recovery.art-collaborative-request.v1",
+  "prior_failed_run": 47368876069,
+  "scope": "Complete original collaborative workflow on both platforms",
+  "preserve_original_workloads_and_deadlines": true,
+  "reason": "Repair the shipped guide's unavailable relative audit link; retain every original packaging and application gate",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false
+}

@@ -35,6 +35,8 @@ def main() -> int:
     parser.add_argument("--case", required=True, choices=CASES)
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--observe-process-tree", action="store_true",
+                        help="Retain bounded read-only CPU/RSS samples of the original process and descendants")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -90,7 +92,8 @@ def main() -> int:
         report["results"].append(record)
         save()
         if not failed:
-            record, failed = runner.run_case(str(engine), case, output, "case", env=environment)
+            record, failed = runner.run_case(str(engine), case, output, "case", env=environment,
+                                           observe_process_tree=args.observe_process_tree)
             report["results"].append(record)
             save()
         else:

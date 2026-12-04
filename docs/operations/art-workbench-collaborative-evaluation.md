@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Draft/HOLD collaborative Art, source-specific evaluator and physical owner acceptance
 canonical-for: [art-workbench-collaborative-evaluation]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-04
 related-documents: [art-workbench-final-evaluation.md, ../systems/workbench-art-providers.md, ../systems/workbench-direct-art-batches.md, ../systems/art-native-context-proposals.md]
 ---
 
@@ -630,8 +630,8 @@ the complete application workload and original deadlines still apply.
 The cumulative recovery branch can request the three existing Art workflows by
 changing `tools/fixtures/cumulative-admission-art-request.json`. Other recovery
 documentation pushes do not request this additional campaign. Historical failures
-and the recovered-source disposition are recorded in the
-[4 December recovery audit](../audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md).
+and the recovered-source disposition are recorded in the optional online
+[4 December recovery audit](https://github.com/techrote/cybersand/blob/c6fb494a5a67a055866bac5604774aaf503e8267/docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md).
 
 The successor package wrapper requires fresh source-matched headless and
 displayed Windows receipts and the full-qualification source decision. It
