@@ -1816,6 +1816,14 @@ Outcome Coordinator::reconcile_overlap() {
             // The derived collision union stays occupied; GCR receives that
             // cell's contact ID. This never changes either material inventory.
             if (immutable_occupied(x,y)) {++overlaps;continue;}
+            // A conservative body raster can share a contact cell with native
+            // hard terrain. That terrain was deliberately retained above and
+            // remains the material/source authority; a mutable Wall proxy must
+            // not freeze its biological dependencies or other native laws.
+            // Keep proposed_mask_ complete for displacement and body geometry.
+            // A later native edit/conversion invalidates the composition witness
+            // and the next owner boundary reserves or relocates the new carrier.
+            if (MaterialRules::is_hard_surface(world_->stored_material(x,y))) continue;
             if (shard_occupancy_.size() >= shard_occupancy_.capacity())
                 return reject(Outcome::Capacity,"occupancy_plan","shard_occupancy_capacity",at,false);
             shard_occupancy_.push_back({
@@ -1852,6 +1860,9 @@ Outcome Coordinator::reconcile_overlap() {
         world_->clear_transient_obstacles();
         for (std::size_t at=0;at<proposed_mask_.size();++at) if (proposed_mask_[at]) {
             const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
+            // The standalone owner uses the same native-terrain authority as
+            // the attached owner; only movable carriers need the body proxy.
+            if (MaterialRules::is_hard_surface(world_->stored_material(x,y))) continue;
             if (!world_->set_transient_obstacle(x,y,proposed_mask_[at])) return Outcome::Quarantined;
             ++metrics_.mask_cells;
         }

@@ -176,6 +176,7 @@ def verify(outer, work):
     require(inner.stat().st_size == SPEC["inner_bytes"] and sha(inner) == SPEC["inner_sha256"],
             "Inner evaluator identity mismatch")
     require(delivery["source"] == SPEC["source"] and delivery["tree"] == SPEC["tree"]
+            and delivery.get("zip") == SPEC["inner_name"]
             and delivery["sha256"] == SPEC["inner_sha256"] and delivery["bytes"] == SPEC["inner_bytes"]
             and delivery["manifest_sha256"] == SPEC["manifest_sha256"] and delivery["ok"] is True
             and delivery["owner_physical_acceptance"] is False and delivery["disposition"] == "Draft/HOLD",

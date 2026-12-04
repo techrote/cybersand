@@ -232,7 +232,8 @@ at every completed interval. No living ID is promoted. The 255 authored Steel
 carriers become 237 solely through the three-cell split and explicit fifteen-cell
 body retirement.
 
-The strict mixed crown-retirement assertion currently **fails**: ten unsupported
+The strict mixed crown-retirement assertion in the original cumulative
+observations **failed**: ten unsupported
 native foliage cells remain above the complete trunk blocker while sleeping
 coherent-body raster masks cover their source cells. Their recorded parents are
 Empty and unmasked. An independent World restored from the same pre-mechanical
@@ -256,6 +257,32 @@ intervals. This recovery does not change the initial strict failure, does not
 claim exact save continuation and does not require a native state rewrite.
 The complete original receipts and source/runtime identities are retained in
 `docs/audits/cumulative-mechanical-reconciliation-001/specialist-b-mature-biology-capacity-qualification.json`.
+
+### Admission-closure native contact correction
+
+The successor corrects the ownership disagreement in `Coordinator::reconcile_overlap`.
+The conservative mechanical raster still reserves the complete body geometry for
+collision, displacement and accounting. Where a raster contact cell contains
+retained native hard terrain, that terrain remains the native source and
+collision authority; the coordinator no longer overlays it with a mutable Wall
+proxy. This keeps existing botanical support and retirement laws executable.
+Immutable actor occupancy and the native World source-mask rules are unchanged.
+
+Native conversion or authoring invalidates the accepted composition witness.
+The next owner boundary displaces any resulting movable carrier with its exact
+payload and restores mechanical occupancy over the vacated cell, even when the
+body pose is stationary. The focused native regression retains the original
+terminal BroadOak tuple, tests supported rest followed by parent severance with
+one and four workers, checks exact Dust and Steel quantities, rejects stale
+composition reuse, and verifies Water exclusion after the contact cell retires.
+Both attached and standalone owners also exercise explicit hard-terrain removal
+and immediate stationary occupancy restoration without advancing native time.
+
+This is a bounded native ownership correction. It does not alter the original
+8,192-tick maturity contract, coherent biological admission, body budgets, or
+the strict cumulative selected-engine fixture. Original failed executions remain
+failed; fresh source-matched selected-engine and Windows executions are separate
+admission gates.
 
 ### Natural dead-Wood continuation
 

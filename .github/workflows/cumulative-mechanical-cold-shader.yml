@@ -1,7 +1,7 @@
 name: Cumulative matched Windows cold shader diagnosis
 on:
   push:
-    branches: [integration/cumulative-mechanical-reconciliation-001]
+    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
     paths:
       - '.github/workflows/cumulative-mechanical-cold-shader.yml'
       - 'tools/cumulative_mechanical/diagnose_shader_startup.py'

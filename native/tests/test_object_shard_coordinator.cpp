@@ -3,6 +3,7 @@
 #include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/material_lifecycle.hpp"
+#include "cybersand/megaflora.hpp"
 
 #include <algorithm>
 #include <array>
@@ -54,6 +55,9 @@ struct CoordinatorTestAccess {
         decltype(coordinator.relocations_) previous;
         previous.swap(coordinator.relocations_);
         return previous;
+    }
+    static World::TransientCompositionReceipt composition(const Coordinator& coordinator) {
+        return coordinator.accepted_composition_;
     }
     static void force_dense_overlap_scratch(Coordinator& coordinator) {
         coordinator.reserved_destinations_dense_=true;
@@ -2308,6 +2312,113 @@ void m4_attached_owner_one_world_native_material_and_mask() {
     CHECK(owner.completed_tick_index() == before_physics_tick + 1);
 }
 
+void m4_conservative_contact_keeps_native_terrain_live() {
+    namespace mf=megaflora;
+    for (const unsigned workers:{1U,4U}) {
+        WorldConfig wc;
+        wc.worker_threads=workers;wc.parallel_job_threshold=1;
+        wc.chunk_size=32;wc.activity_block_size=wc.scheduling_core_size=16;
+        wc.sleep_after_quiet_ticks=4;
+        World owner(wc);
+        const RectI64 domain{0,0,128,96};
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+        owner.set(31,33,Material::Wall);
+        CHECK(owner.set_cell_state(31,32,Material::BroadOak,0,mf::encode(mf::Role::Anchor,1,0)));
+        CHECK(owner.set_cell_state(31,31,Material::BroadOak,0,mf::encode(mf::Role::Stem,4,0)));
+        // The exact terminal foliage tuple retained by the original mixed
+        // mature-BroadOak failure: downward parent, exhausted growth credit.
+        CHECK(owner.set_cell_state(31,30,Material::BroadOak,0,229));
+        for (unsigned tick=0;tick<16;++tick) (void)owner.tick();
+        Coordinator attached(owner,small_config());
+        CHECK(attached.edit(28,30,{Material::SteelPlate}).outcome==Outcome::Accepted);
+        const auto promotion=discover(attached);CHECK(promotion.outcome==Outcome::Accepted);
+        if (promotion.outcome!=Outcome::Accepted || !activate(attached,promotion.shard)) return;
+        auto poses=next_poses(attached);poses[0].x+=2.25;
+        CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        CHECK(owner.transient_obstacle_at(31,30)==0);
+        CHECK(owner.get(31,30)==Material::BroadOak);
+        CHECK(owner.transient_obstacle_at(30,30)>=Coordinator::kFirstMutableBodyId);
+        // Repeated stationary publications may not invent support loss while
+        // the real native parent still exists, or mutate the retained tissue.
+        const auto interval=[&] {
+            const auto tick=owner.completed_tick_index();
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);
+            (void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            CHECK(owner.completed_tick_index()==tick+1);
+            check_population_balance(attached);
+        };
+        for (unsigned tick=0;tick<16;++tick) {
+            interval();
+            CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+            CHECK(attached.inspect_world(31,30)==(Payload{Material::BroadOak,0,229,200}));
+        }
+        CHECK(attached.edit(31,31,empty()).outcome==Outcome::Accepted);
+        CHECK(attached.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+        const auto before=CoordinatorTestAccess::composition(attached);
+        interval();
+        // The original law, not a new damage model, retires unsupported leaf
+        // tissue into one exact native Dust carrier in this one native tick.
+        CHECK(owner.stored_material(31,30)==Material::Dust);
+        CHECK(owned_population(attached,Material::BroadOak)==1);
+        CHECK(owned_population(attached,Material::Dust)==1);
+        CHECK(!owner.transient_composition_current(before));
+        const auto reused=attached.metrics().composed_reuses;
+        CHECK(attached.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+        CHECK(attached.metrics().composed_reuses==reused);
+        CHECK(owner.transient_composition_current(CoordinatorTestAccess::composition(attached)));
+        CHECK(owner.stored_material(31,30)==Material::Empty);
+        CHECK(owner.transient_obstacle_at(31,30)>=Coordinator::kFirstMutableBodyId);
+        CHECK(owned_population(attached,Material::Dust)==1);
+        CHECK(owned_population(attached,Material::SteelPlate)==1);
+        // Once terrain has retired the unchanged physical body must reserve
+        // the cell again. Water cannot leak through a stale omitted mask.
+        CHECK(attached.edit(31,29,{Material::Water,255,0,200}).outcome==Outcome::Accepted);
+        for (unsigned tick=0;tick<16;++tick) {
+            interval();
+            CHECK(owner.stored_material(31,30)!=Material::Water);
+            CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+            CHECK(owner.transient_obstacle_at(31,30)>=Coordinator::kFirstMutableBodyId);
+            CHECK(owner.water_quantity(domain)==255);
+        }
+        check_population_balance(attached);
+    }
+}
+
+void m4_retained_native_terrain_edit_restores_stationary_coverage() {
+    const auto exercise=[](Coordinator& coordinator) {
+        const auto initial_walls=owned_population(coordinator,Material::Wall);
+        CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
+        CHECK(coordinator.edit(28,30,{Material::Wood}).outcome==Outcome::Accepted);
+        const auto promotion=discover(coordinator);
+        CHECK(promotion.outcome==Outcome::Accepted);
+        if (promotion.outcome!=Outcome::Accepted || !activate(coordinator,promotion.shard)) return;
+        auto poses=next_poses(coordinator);poses[0].x+=2.25;
+        CHECK(coordinator.accept_motion(poses).outcome==Outcome::Accepted);
+        CHECK(coordinator.world().transient_obstacle_at(31,30)==0);
+        CHECK(coordinator.world().get(31,30)==Material::Wall);
+        const auto tick=coordinator.world().completed_tick_index();
+        CHECK(coordinator.edit(31,30,empty()).outcome==Outcome::Accepted);
+        CHECK(coordinator.accept_motion(next_poses(coordinator)).outcome==Outcome::Accepted);
+        CHECK(coordinator.world().stored_material(31,30)==Material::Empty);
+        CHECK(coordinator.world().transient_obstacle_at(31,30)!=0);
+        CHECK(coordinator.edit(31,30,{Material::Water,255,0,200}).outcome==Outcome::DestinationUnavailable);
+        CHECK(coordinator.world().completed_tick_index()==tick);
+        CHECK(owned_population(coordinator,Material::Wood)==1);
+        CHECK(owned_population(coordinator,Material::Wall)==initial_walls);
+        check_population_balance(coordinator);
+    };
+    Coordinator standalone(small_config());
+    exercise(standalone);
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    exercise(attached);
+}
+
 void m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses() {
     WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
     World owner(wc);
@@ -4099,6 +4210,8 @@ int main() {
     m4_sequential_constraints_keep_exact_responsible_body_and_one_history();
     m4_vacancy_pool_keeps_the_exact_radius_boundary();
     m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses();
+    m4_conservative_contact_keeps_native_terrain_live();
+    m4_retained_native_terrain_edit_restores_stationary_coverage();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();
     m4_settled_reabsorption_preserves_world_and_waits_for_physical_retirement();

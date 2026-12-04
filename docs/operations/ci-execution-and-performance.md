@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-04
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -111,6 +111,52 @@ logs and required independent PLAY readbacks. The existing Windows coverage
 reader derives its complete plan from the same source.
 
 ## Early Documentation admission
+
+### Cumulative candidate checkout and scheduling repair
+
+The 2026-12-04 cumulative admission candidate declares the previously implicit
+matrix bounds without changing their populations: one job for each strict
+mature-biology platform, three botanical comparison scenes, four AMD renewal
+allocations and two extended forest controls. The original
+[Documentation failure](https://github.com/techrote/cybersand/actions/runs/47272344481/job/144837731290)
+retains all five missing-`max-parallel` violations. The scheduling checker,
+independent-matrix behavior, watchdogs and scientific requirements are unchanged.
+
+The signed-copy Windows job now configures `core.longpaths=true` and exact LF
+checkout before `actions/checkout` executes, matching the cumulative application
+and production-native jobs. The original
+[MSVC checkout failure](https://github.com/techrote/cybersand/actions/runs/47272344499/job/144837731745)
+contains sixteen filename-length failures in retained Megaflora evidence and
+does not establish an MSVC semantic result. No evidence paths are removed.
+Successful checkout, compilation and complete execution are separate successor
+requirements. Local parsing of all 193 workflows and all twelve scheduling
+controls passes with these declarations; hosted Windows verification remains
+pending at this implementation checkpoint.
+
+The cumulative application workflow now assembles the Windows evaluator in a
+fresh dependent job. It downloads the immutable artifact ID produced by this
+attempt's Windows qualification job, reauthenticates the complete application
+receipt, source custody, engine and both runtime manifests, and repeats every
+original package/launcher check. The producer must pass its process-memory,
+complete application, donor, ordinary comparison/readback, interval, cold-input
+and graphical steps before packaging is admitted. Both independent Windows
+consumers depend on the resulting package; no original population is removed.
+
+The former 90-minute Linux and 120-minute combined Windows parents were shorter
+than their five explicit child wall allowances alone (60 + 30 + 40 + 60 + 20 =
+210 minutes). The corrected application parents allow 300 minutes: 210 for
+those unchanged campaigns, 30 for the two catalogues/eight original cold-input
+processes and retirement, 45 for acquisition/readback/artifacts, and 15 headroom.
+The separate 300-minute package parent allows 220 for the seventeen ten-minute
+smokes and five ten-minute launchers, 20 for import/retained archive controls,
+45 for acquisition/dependencies/assembly/artifacts, and 15 headroom. The
+independent graphical review allows 150 minutes for its retained 110-minute
+process/consumer population plus 30 acquisition/artifact minutes and 10
+headroom. The independent registry retains its existing 100-minute parent and
+70-minute internal wall allowance. Every job remains within the six-hour hosted
+limit. These are containment budgets, not measured startup or performance
+acceptance. All child watchdogs, the cumulative witness's 60-second startup
+predicate and scientific limits remain unchanged.
 
 CI-OPT-002 moves the existing documentation and published-runtime identity checks
 ahead of native-compiling LCB and material-catalogue checks in the

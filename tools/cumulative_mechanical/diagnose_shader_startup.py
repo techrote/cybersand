@@ -7,6 +7,7 @@ qualification of the complete later application. Original failures remain FAIL.
 """
 from __future__ import annotations
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -23,6 +24,52 @@ CANDIDATE_SHADER_SHA = "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def assemble_diagnostic_variant(extracted: Path, manifest: dict, candidate: bytes,
+                                source: str) -> dict:
+    """Seal the deliberate one-file experiment before its strict launcher runs.
+
+    ``source_commit`` continues to identify the original archive baseline. The
+    separate diagnostic identity records the one committed overlay; this mixed
+    source specimen is never a source-matched later Workbench evaluator.
+    """
+    baseline = manifest["files_sha256"]
+    if manifest["source_commit"] != original.SOURCE or baseline.get(SHADER) != ORIGINAL_SHADER_SHA:
+        raise ValueError("Diagnostic baseline differs from the registered original")
+    for name, expected in baseline.items():
+        if digest((extracted / name).read_bytes()) != expected:
+            raise ValueError("Diagnostic baseline payload differs: " + name)
+    manifest_bytes = (extracted / original.artifact.MANIFEST).read_bytes()
+    seal_bytes = (extracted / original.artifact.SEAL).read_bytes()
+    if seal_bytes.decode("utf-8").strip() != digest(manifest_bytes):
+        raise ValueError("Diagnostic baseline manifest seal differs")
+    identity = {
+        "schema": "cybersand.cmr001.authenticated-shader-overlay.v1",
+        "baseline_archive_sha256": original.ARCHIVE_SHA,
+        "baseline_source_commit": original.SOURCE,
+        "baseline_manifest_sha256": digest(manifest_bytes),
+        "overlay_source_commit": source,
+        "overlay_path": SHADER,
+        "original_sha256": ORIGINAL_SHADER_SHA,
+        "overlay_sha256": digest(candidate),
+        "complete_source_matched_application": False,
+        "owner_evaluator": False,
+    }
+    identity["identity_sha256"] = digest(json.dumps(identity, sort_keys=True,
+                                                    separators=(",", ":")).encode("utf-8"))
+    changed = copy.deepcopy(manifest)
+    changed["diagnostic_variant"] = identity
+    changed["files_sha256"][SHADER] = digest(candidate)
+    (extracted / SHADER).write_bytes(candidate)
+    # The original strict launcher validates this complete new sealed inventory.
+    # Do not skip verification or silently edit a qualified archive after launch.
+    original.artifact.write_manifest(extracted, changed)
+    return changed
+
+
+def metadata_digests(extracted: Path) -> dict[str, str]:
+    return {name: digest((extracted / name).read_bytes()) for name in original.artifact.METADATA}
 
 
 def main() -> int:
@@ -78,10 +125,14 @@ def main() -> int:
             if baseline[SHADER] != ORIGINAL_SHADER_SHA:
                 raise ValueError("Original shader differs from the registered control")
             if arm == "candidate":
-                (extracted / SHADER).write_bytes(candidate)
-                baseline[SHADER] = digest(candidate)
+                manifest = assemble_diagnostic_variant(extracted, manifest, candidate, source)
+                baseline = dict(manifest["files_sha256"])
+            sealed_metadata = metadata_digests(extracted)
             arm_record = {"name":arm, "sealed_original_payload_verified":True,
-                          "modified_diagnostic_extraction":arm == "candidate", "rows":[]}
+                          "modified_diagnostic_extraction":arm == "candidate",
+                          "diagnostic_variant":manifest.get("diagnostic_variant"),
+                          "launch_manifest_sha256":sealed_metadata[original.artifact.MANIFEST],
+                          "launch_metadata_sha256":sealed_metadata, "rows":[]}
             record["arms"].append(arm_record)
             os.environ.update({"APPDATA":str(out / arm / "profile/Roaming"),
                                "LOCALAPPDATA":str(out / arm / "profile/Local"),
@@ -106,6 +157,8 @@ def main() -> int:
                 # This verifies that the one registered replacement is still the
                 # only changed sealed input, then removes fresh import products.
                 original.packaging.clean_generated_products(extracted, baseline)
+                if metadata_digests(extracted) != sealed_metadata:
+                    raise ValueError("Diagnostic package metadata changed during execution")
             arm_record["ok"] = all(r["process"]["status"] == "pass" and r["process"]["returncode"] == 0
                                    for r in arm_record["rows"])
         record["candidate_arm_ok"] = record["arms"][1]["ok"]

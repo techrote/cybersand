@@ -1,6 +1,10 @@
-# CyberSand cumulative mechanical Workbench
+# CyberSand cumulative production admission Workbench
 
 Source commit: `{{SOURCE}}`. Exact tree and runtime identities are in `physics-package.json`.
+
+The delivered ZIP is `CyberSand-Cumulative-Production-Admission-001-Windows-{{SOURCE}}.zip`.
+Its adjacent JSON receipt records the byte count and SHA-256. Keep that receipt
+with the archive when comparing checkpoints or reporting a result.
 
 This candidate remains Draft/HOLD. Open the ordinary CyberSand Workbench using
 the supplied **Open Cumulative Workbench.cmd** launcher. Its primary functionality

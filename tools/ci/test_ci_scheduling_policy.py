@@ -159,6 +159,39 @@ class SchedulingPolicyTests(unittest.TestCase):
                     self.assertGreater(child_minutes, 0)
                     self.assertGreaterEqual(int(job['timeout-minutes']), child_minutes + 10)
 
+    def test_cumulative_campaigns_fit_before_separately_gated_packaging(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = yaml.load((root / '.github/workflows/cumulative-mechanical-001.yml').read_text(),
+                             Loader=WorkflowLoader)
+        jobs = workflow['jobs']
+        required = {'process_memory', 'application', 'donor_replay', 'ordinary_comparison',
+                    'ordinary_readback', 'intervals', 'cold_direct', 'cold_owned', 'graphical'}
+        for name in ('linux', 'windows'):
+            job = jobs[name]
+            steps = {step['id']: step for step in job['steps'] if 'id' in step}
+            self.assertTrue(required <= set(steps))
+            scripts = '\n'.join(step.get('run', '') for step in job['steps'])
+            declared_seconds = sum(int(value) for value in re.findall(r'--wall-budget\s+(\d+)', scripts))
+            self.assertGreater(declared_seconds, 0)
+            # Separate catalogues and eight unchanged 180-second cold inputs,
+            # including process retirement, fit in the 30-minute reservation.
+            # Source acquisition, readback/artifacts and headroom retain 60m.
+            self.assertGreaterEqual(int(job['timeout-minutes']) * 60, declared_seconds + 90 * 60)
+            self.assertLessEqual(int(job['timeout-minutes']), 360)
+            self.assertNotIn('package_evaluator.py', scripts)
+        package = jobs['windows-evaluator']
+        self.assertEqual(package['needs'], 'windows')
+        self.assertEqual(package['if'], "always() && needs.windows.result == 'success'")
+        self.assertGreaterEqual(int(package['timeout-minutes']), 300)
+        self.assertLessEqual(int(package['timeout-minutes']), 360)
+        downloads = [step for step in package['steps'] if step.get('uses', '').startswith('actions/download-artifact@')]
+        self.assertEqual(len(downloads), 1)
+        self.assertEqual(downloads[0]['with']['artifact-ids'], '${{ needs.windows.outputs.qualification_artifact_id }}')
+        for name in ('windows-independent-archive-review', 'windows-independent-registry'):
+            self.assertEqual(jobs[name]['needs'], 'windows-evaluator')
+            self.assertEqual(jobs[name]['if'], "always() && needs.windows-evaluator.outputs.packaged == 'success'")
+        self.assertGreaterEqual(int(jobs['windows-independent-archive-review']['timeout-minutes']), 150)
+
 
 if __name__ == '__main__':
     unittest.main()
