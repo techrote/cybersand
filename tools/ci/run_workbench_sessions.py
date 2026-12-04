@@ -26,6 +26,7 @@ import uuid
 
 import native_candidate_identity
 import run_godot_regressions as regressions
+import workbench_session_budget as parent_budget
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path(__file__).with_name("workbench_session_cases.json")
@@ -294,7 +295,7 @@ def summarize(report: dict) -> dict:
         "natural_zero_exits": sum(row["process"].get("natural_completion") is True
                                   and row["process"].get("returncode") == 0 for row in executed),
         "unsuccessful_exits": sum(row["process"].get("returncode") not in (None, 0) for row in executed),
-        "complete_and_passed": len(rows) == report["planned_processes"] and all(
+        "complete_and_passed": report.get("completed") is True and len(rows) == report["planned_processes"] and all(
             row["status"] == "passed" for row in rows),
         "duration_seconds": {name: {"samples": len(values), "minimum": min(values),
                                     "median": statistics.median(values), "maximum": max(values)}
@@ -353,6 +354,32 @@ def execute_phase(godot: Path, spec: dict, phase: dict, case: regressions.Case,
     return row
 
 
+def planned_phase_rows(selected: list[dict], repeats: int) -> list[dict]:
+    return [{"repeat": repeat, "case": spec["name"], "phase": phase["id"],
+             "families": spec["families"]}
+            for repeat in range(1, repeats + 1) for spec in selected for phase in spec["phases"]]
+
+
+def incomplete_budget(report: dict, planned: list[dict], reason: str,
+                      admission: dict | None = None) -> None:
+    report.update(completed=False, status="failed", incomplete_reason=reason,
+                  disposition="HOLD - parent allowance did not qualify all planned work")
+    if admission is not None:
+        report["aggregate_admission"] = admission
+    for phase in planned[len(report["results"]):]:
+        report["results"].append({**phase, "executed": False, "status": "incomplete",
+                                  "reason": reason})
+
+
+def admit_process(budget, timeout: float, report: dict, planned: list[dict],
+                  stage: str, *, readback: bool = True) -> dict:
+    admission = {**budget.admission(timeout, readback=readback), "stage": stage}
+    if not admission["admitted"]:
+        incomplete_budget(report, planned, "aggregate_execution_budget_exhausted", admission)
+        raise RuntimeError("Full child watchdog, cleanup and final evidence do not fit the remaining parent")
+    return admission
+
+
 def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> int:
     output = args.output.resolve()
     if output.exists() and any(output.iterdir()):
@@ -366,13 +393,33 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
               "results": [], "identity": {}, "completed": False}
     destination = output / "session-results.json"
     write_json(destination, report)
+    planned = planned_phase_rows(selected, args.repeat)
     try:
+        if getattr(args, "parent_budget_failed", False):
+            incomplete_budget(report, planned, "parent_observation_step_failed")
+            raise RuntimeError("Parent observation step failed; no engine process was admitted")
+        try:
+            budget, budget_identity = parent_budget.load_budget(getattr(args, "parent_budget", None))
+        except (OSError, ValueError) as error:
+            incomplete_budget(report, planned, "parent_budget_unavailable")
+            raise ValueError("Cannot establish the parent execution allowance") from error
+        report["parent_budget"] = {"identity": budget_identity, "execution": budget.metadata(),
+                                   "started_monotonic": budget.started}
+        import_timeout = regressions.execution_policy.watchdog_seconds("godot_import_seconds")
+        # Source/runtime identification includes a bounded --version probe.
+        # Require the larger import allowance before any engine invocation.
+        report["identity_admission"] = admit_process(
+            budget, import_timeout, report, planned, "source-and-runtime-identity", readback=False)
         cases = {case.name: selected_execution_case(case, args.graphical) for case in regressions.discover_cases()}
         for spec in selected:
             if spec["name"] not in cases:
                 raise ValueError("Session manifest references missing registered fixture: " + spec["name"])
         identity = identify(args.godot.resolve(), allow_worktree=args.allow_worktree,
                             native_provenance=args.native_provenance)
+        receipt = budget_identity.get("receipt")
+        if receipt is not None and receipt["context"]["source_commit"] != identity["source_commit"]:
+            incomplete_budget(report, planned, "parent_budget_source_mismatch")
+            raise ValueError("Parent observation and tested Git source differ")
         identity["campaign_id"] = report["campaign_id"]
         identity["engine_lab_capture"] = {"output_directory": str(output)} if args.graphical else None
         report["identity"] = identity
@@ -382,8 +429,9 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
         preflight_profile = preflight / "profile"
         preflight_profile.mkdir()
         env = phase_environment(preflight_profile, {"environment": {}}, manifest, identity["source_commit"])
-        case = regressions.Case("import", ("--editor", "--quit"),
-                                regressions.execution_policy.watchdog_seconds("godot_import_seconds"), 3.0)
+        case = regressions.Case("import", ("--editor", "--quit"), import_timeout, 3.0)
+        report["preflight_admission"] = admit_process(
+            budget, case.timeout, report, planned, "import", readback=False)
         with (preflight / "runner.txt").open("w", encoding="utf-8") as log, contextlib.redirect_stdout(log):
             record, failed = regressions.run_case(str(args.godot.resolve()), case, preflight, "preflight", env=env)
         report["preflight"] = record
@@ -400,8 +448,8 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                 for phase in spec["phases"]:
                     row = {"repeat": repeat, "case": spec["name"], "phase": phase["id"],
                            "families": spec["families"], "executed": False, "status": "blocked"}
-                    report["results"].append(row)
                     if not prior_phase_passed:
+                        report["results"].append(row)
                         row["reason"] = "An earlier phase did not qualify the shared saved state."
                         write_json(destination, report)
                         continue
@@ -409,6 +457,10 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                     env = phase_environment(profile, phase, manifest, identity["source_commit"])
                     env.update(capture_environment(identity, spec, phase, repeat))
                     context = phase_context(identity, spec, phase, repeat, profile, output, env)
+                    row["budget_admission"] = admit_process(
+                        budget, cases[spec["name"]].timeout, report, planned,
+                        f"repeat-{repeat:03d}/{spec['name']}/{phase['id']}")
+                    report["results"].append(row)
                     row.update(execute_phase(args.godot.resolve(), spec, phase, cases[spec["name"]],
                                              phase_directory, env, context=context))
                     row["evidence_directory"] = phase_directory.relative_to(output).as_posix()
@@ -417,6 +469,12 @@ def execute(args: argparse.Namespace, manifest: dict, selected: list[dict]) -> i
                     record = row["process"]
                     print(f"{row['status'].upper()} {repeat}/{args.repeat} {spec['name']}/{phase['id']}: "
                           f"exit={record['returncode']}, {record['seconds']:.3f}s", flush=True)
+        remaining = budget.remaining()
+        report["finalization_budget"] = {"remaining_seconds": round(remaining, 3),
+                                         "required_seconds": budget.terminal_reserve}
+        if remaining < budget.terminal_reserve:
+            incomplete_budget(report, planned, "aggregate_metadata_reserve_exhausted")
+            raise RuntimeError("Insufficient parent reserve to qualify final source and evidence checks")
         report["inputs_unchanged"] = inputs_unchanged(identity)
         if not report["inputs_unchanged"]:
             raise ValueError("Source/runtime inputs changed during the session cohort")
@@ -444,6 +502,9 @@ def main() -> int:
     parser.add_argument("--graphical", action="store_true", help="Use actual Compatibility rendering; display is required")
     parser.add_argument("--allow-worktree", action="store_true", help="Record actual modified inputs for local development")
     parser.add_argument("--native-provenance", type=Path, help="Explicit independently built native candidate manifest")
+    parser.add_argument("--parent-budget", type=Path, help="Current-attempt hosted job observation; required on GitHub Actions")
+    parser.add_argument("--parent-budget-failed", action="store_true",
+                        help="Record all planned work incomplete after a failed collector; never invoke the engine")
     parser.add_argument("--list", action="store_true", help="Show selected cases without running them")
     args = parser.parse_args()
     try:
