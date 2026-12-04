@@ -1,0 +1,155 @@
+{
+  "schema": "cybersand.environmental-vehicle-preflight.evidence.v1",
+  "source": "267c8e4a3cc3dba11be3382ca2b284f8a4b7a860",
+  "tree": "3bbed7b08a91da1e7f232950edf14f39f433057d",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "first_run": {
+    "id": 47365581113,
+    "source": "97d1aa5e075f0433464bf4a108689bf82cbb1577",
+    "tree": "8ba53375f60fefc3b826c6dce87110087741e18f",
+    "status": "2 native jobs pass; 2 engine jobs fail",
+    "original": {
+      "checks_each": 922,
+      "failures_each": 3
+    },
+    "occupancy": {
+      "checks_each": 1447,
+      "failures_each": 4
+    },
+    "reason": "flight model rejects required 1/960 s",
+    "artifacts": [
+      {
+        "platform": "linux",
+        "id": 15857555215,
+        "sha256": "0fc9fe0046a184cebeb3e592521c0147f65a4421f786fa32c3e6d1bfae7d9fca"
+      },
+      {
+        "platform": "windows",
+        "id": 15855834142,
+        "sha256": "b1c4d903f1b8156f0f66d5cb9b5a089ae76f923fa821043f195b2e7bf5503127"
+      }
+    ]
+  },
+  "corrected_run": {
+    "id": 47366383825,
+    "attempt": 1,
+    "all_jobs_pass": true,
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "backend_addon": "0.35.2",
+    "rapier_core": "0.35.1",
+    "backend_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "native_source": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+    "native_source_inputs_match": true,
+    "artifacts": [
+      {
+        "platform": "linux",
+        "id": 15856853450,
+        "sha256": "380a4f0e26c20b81bf98c2242c52c9d90e747b1258fd94e426c10d34daac737b",
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+        "native_sha256": "55b4387e1f62c46f68a0ef0b27fa9509e9c92ca2cb9e4bdaa1d4c824f43f594d"
+      },
+      {
+        "platform": "windows",
+        "id": 15857800410,
+        "sha256": "5a70f194ee7cb8953d5d6c2890dfe37e83b83efa031bca421d90b97bc4c71f01",
+        "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "native_sha256": "fe88c44f8dbaa8c5870789c9d69d6c766565b1dbfefb16f33949f18a4706b6f3"
+      },
+      {
+        "platform": "linux native optimized",
+        "id": 15855429785,
+        "sha256": "48791ac12b633c6a523fe513dd804c7b33a6ecb296467fa13b0fb36bc0fcb4ea",
+        "returncode": 0,
+        "natural_completion": true,
+        "elapsed_seconds": 37.436634218
+      },
+      {
+        "platform": "linux native ASan/UBSan",
+        "id": 15857036418,
+        "sha256": "e580e95787095ebdc790e8e5b0efe322288e9ca7212a0c3fd8cd98d716fa4169",
+        "returncode": 0,
+        "natural_completion": true,
+        "elapsed_seconds": 115.468957777
+      }
+    ],
+    "engine_original_checks_each": 2002,
+    "engine_occupancy_checks_each": 3256,
+    "engine_assertions_total": 10516,
+    "engine_failures": 0,
+    "engine_imports_returncode": 0,
+    "engine_fixture_returncode": 0,
+    "engine_immutable_project_unchanged": true,
+    "occupancy_cases": [
+      {
+        "segments": 1,
+        "wet": true,
+        "steps": 6,
+        "ms_linux": 21.703,
+        "ms_windows": 39.07,
+        "native_ticks": 6,
+        "occupancy_commits": 6,
+        "native_contact_rows": 0,
+        "support_before": 18,
+        "support_after": 0,
+        "linear_error_max": 0
+      },
+      {
+        "segments": 2,
+        "wet": true,
+        "steps": 12,
+        "ms_linux": 32.622,
+        "ms_windows": 56.415,
+        "native_ticks": 6,
+        "occupancy_commits": 12,
+        "native_contact_rows": 0,
+        "support_before": 36,
+        "support_after": 0,
+        "linear_error_max": 0
+      },
+      {
+        "segments": 4,
+        "wet": true,
+        "steps": 24,
+        "ms_linux": 51.158,
+        "ms_windows": 95.55,
+        "native_ticks": 6,
+        "occupancy_commits": 24,
+        "native_contact_rows": 0,
+        "support_before": 72,
+        "support_after": 0,
+        "linear_error_max": 0
+      },
+      {
+        "segments": 16,
+        "wet": true,
+        "steps": 96,
+        "ms_linux": 177.066,
+        "ms_windows": 332.162,
+        "native_ticks": 6,
+        "occupancy_commits": 96,
+        "native_contact_rows": 0,
+        "support_before": 288,
+        "support_after": 0,
+        "linear_error_max": 0
+      },
+      {
+        "segments": 4,
+        "wet": false,
+        "steps": 24,
+        "ms_linux": 42.75,
+        "ms_windows": 80.812,
+        "native_ticks": 6,
+        "occupancy_commits": 24,
+        "native_contact_rows": 0,
+        "support_before": 72,
+        "support_after": 0,
+        "linear_error_max": 0
+      }
+    ],
+    "scope": "Actual engine representative mixed immutable occupancy and authored-ray native gating only. No native reciprocal delivery, actual contact rows, material conservation or full vehicle migration established."
+  },
+  "historical_artifact_retention_days": 90
+}

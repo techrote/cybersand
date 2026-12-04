@@ -196,7 +196,7 @@ func _case(segments: int, wet: bool) -> void:
 			var air: Dictionary = {"valid": true, "density": 1.2, "wind": Vector2(wind, -0.5),
 				"surface_samples": [{"id": "main_wing", "density": 1.2, "wind": Vector2(wind, -0.5)},
 					{"id": "tail", "density": 1.19, "wind": Vector2(wind - 1, -0.25)}]}
-			var model: Dictionary = flight.advance(motion, {"thrust": 0.45, "torque": 0.01, "assistance": "manual"}, air, delta)
+			var model: Dictionary = flight.advance_mechanical_segment(motion, {"thrust": 0.45, "torque": 0.01, "assistance": "manual"}, air, delta, segments)
 			var marine: Dictionary = {"id": 101, "controller": marine_model, "mount": mount, "gravity": Vector2.ZERO}
 			var tracked: Dictionary = {"id": 202, "contacts": contacts, "belt": 4.0,
 				"ratings": {"spring_stiffness": 40.0, "spring_damping": 4.0, "traction_stiffness": 8.0, "traction": 0.6, "load_limit": 20.0}}
