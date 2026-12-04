@@ -1,4 +1,5 @@
 name: Material closure high-worker forest supplement 004
+# Explicit supplemental observation request 1; original Q/R/S records remain fixed.
 on:
   push:
     branches: [qualification/material-closure-004-extended-forest-46]
