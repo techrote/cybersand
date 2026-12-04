@@ -625,6 +625,73 @@ cost per cell drained falls. Each band's lip list now reserves room for
 stream plus face lips (5x the 32-lip bound) so pour up to 32 does not grow it
 during a tick.
 
+### Spout and drain spikes (2026-12-04)
+
+Owner (DLL `86116d7e…`, water-silly-adv): "spout spikes" (a tall thin column
+with a fountain over drains and where the waterfall lands) and "drain spikes"
+(narrow slits down from the tank surface that kill surface waves).
+Apparatus: bench `framedir` with new `framefrom`/`frameto`/`parcelvel` and
+`ledger=1` (Ballistic ledger counters); frames every 10 ticks, 6 workers.
+Metrics over ticks 120–900 of the upper tank and the right drain: slits =
+surface columns ≥ 5 rows deeper than the surface three columns either side;
+holes = Empty cells below the tank surface; stalk = tallest column over the
+drain above the 15-column median surface.
+
+- **Spout spikes, cause.** Ballistic Water passes through falling Water.
+  A parcel that lands while inside a falling stream (the waterfall, or a
+  drain's column, which counts as falling from the pipe up through the pool)
+  had no room within the deposit radius, so its remainder climbed the Water
+  column, up to 64 cells, to the first free cell: a one-cell column grew about
+  12 rows per tick, and its sides then launched as Torricelli faces (the
+  fountain). 212 k of 581 k deposit writes in 600 ticks went this way.
+  Face launches beside a drain's falling column (counted as open) fed it.
+- **Fix.** In inertia Worlds that remainder joins the full Water it hit as
+  overfill (at most one cell's worth per cell, as the relay allows; the relay
+  vents it at the lowest nearby surface with its no-spike rule), and a real
+  open face needs open air or a falling run eight cells out with true air
+  within the first four. Column writes 212 k → 10.7 k (of 344 k writes in
+  1,200 ticks, gas on); stalk 20.5 → 2.1 rows (before the drain work 1.8);
+  the small-scene regression goes from a 60-row spike to 4.
+- **Drain spikes, cause.** Not face launches (they stay with launches off):
+  the 16x push across the whole body pulled the surface apart into slits.
+  A 16x push only within 160 cells of a real open face, tapering to 8x, keeps
+  most of the drain gain.
+- **Save/restore (found by the inertia pour test, pre-existing since Bulk
+  ballistic pour).** A World saved at ticks 10, 20, 30 or 50 of the pour scene
+  diverged on its next tick, with and without inertia (`90bc645d0` and
+  `1cba552d6` too; the test's single restore at tick 40 happened to pass).
+  Ballistic Water advances before the bulk pass and asked whether Water is
+  falling from last tick's covered-pass bits, which are not saved; and a cell
+  emptied or filled outside the bulk pass kept a stale fall speed, which is
+  saved only for Water. Now the covered bits answer only while the bulk pass
+  runs; otherwise the query reads the current cells (Water down to open,
+  resident Empty within 96 cells), and every material change clears the fall
+  speed. Plain PF bulk without pour also changes hash (stale fall speeds).
+  Regression: the pour scene restores at every tenth tick to 100, inertia on
+  and off.
+- Rejected: launching only into Empty (stalks gone, but the drain lost most of
+  its gain: lip faces sit beside the falling sheet); spawning face parcels one
+  cell out (no change); full eight-row drop checks (fewer launches, slits
+  unchanged); 3–4 cells per tick (no change); a rule stopping cells from
+  leaving a narrow gap (no change: whole runs separate); for the restore fix,
+  using only saved fall speeds outside the pass (drain 18.9 → 21.1 k cells
+  left at 20 s).
+
+Results (slits / holes / stalk / upper tank left at 20 s): before the drain
+work 1.05 / 25 / 1.8 / 27.8 k; `1cba552d6` 5.11 / 232 / 20.5 / 15.8 k; this
+change 2.15 / 38 / 2.1 / 18.9 k; wave height (surface std) 1.86 → 2.20.
+water-silly discharge 103% → 94% of the free-overfall value (before 50%),
+18.8 k cells left at 20 s (before 27.6 k), wall2 6.7. One/six workers agree;
+gas on runs 1,200 ticks.
+
+Cost vs `1cba552d6` (ABBA ×2, pinned LLVM-MinGW -O3, inertia on, mean
+ms/tick): vessels +18.3%, deep +15.6%, bell +11.0%, dambreak +5.6%,
+stress-canvas +5.4% (4 workers); water-silly-adv with pour 8 −2.2% (6
+workers). Water far from an open face is pushed half as hard, so it keeps
+moving longer (deep: +7% active blocks); the face scan (skipping chunk
+segments the row pass did not read, distances only in rows with a face, a
+taper table) is the rest. The push is still twice that before the drain work.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

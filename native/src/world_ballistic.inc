@@ -392,6 +392,42 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
         }
         try_cell(cx + offset[0], cy + offset[1]);
     }
+    if (remaining != 0U && config_.pressure_bulk_inertia) {
+        // PF bulk inertia: what a landing parcel cannot place around its cell
+        // (it arrived inside a falling stream, or the body is full) joins the
+        // full Water it hit as overfill. The bulk relay carries that up its run
+        // and vents it at the lowest nearby surface, instead of the remainder
+        // climbing a falling stream or a drain column as a spike.
+        const auto put_over = [&](std::int64_t tx, std::int64_t ty) {
+            if (remaining == 0U || obstacle_at(tx, ty) != 0U) return;
+            const auto target = address(tx, ty);
+            auto* chunk = find_chunk(target.chunk);
+            if (chunk == nullptr || chunk->pressure == nullptr) return;
+            auto& cell = chunk->cells[target.index];
+            if (cell.material_value() != Material::Water || cell.state_a_value() < maximum) return;
+            auto& side = chunk->pressure->cells[target.index];
+            const auto room = side.overfill < maximum ? maximum - side.overfill : 0U;  // the relay's per-cell bound
+            const auto amount = std::min<std::uint32_t>(remaining, room);
+            if (amount == 0U) return;
+            const auto over = static_cast<std::uint16_t>(side.overfill + amount);
+            record_quantity_transition(Material::Water, cell.state_a_value(), side.overfill, Material::Water,
+                                       cell.state_a_value(), over, nullptr, {}, false);
+            side.overfill = over;
+            cell.set_epoch(update_epoch_);
+            invalidate_pressure_input(target.chunk, target.local_x, target.local_y, target.local_x, target.local_y, false);
+            chunk->changed_this_tick = true;
+            mark_cell_dirty(*chunk, target.local_x, target.local_y);
+            wake_cell_neighborhood(tx, ty);
+            remaining -= amount;
+            ++l.deposit_writes;
+            quantity_.water_ballistic -= amount;
+            l.deposited_quantity += amount;
+            l.deposit_px += ballistic_checked_product(amount, parcel.vx);
+            l.deposit_py += ballistic_checked_product(amount, parcel.vy);
+        };
+        if (merge != nullptr) put_over(merge->first, merge->second);
+        put_over(cx, cy);
+    }
     if (remaining != 0U) {
         // Bulk Water can flow into a parcel's cell (parcels never occupy cells).
         // An engulfed parcel displaces upward through its own unmasked Water

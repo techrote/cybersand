@@ -79,6 +79,8 @@ struct World::PressureBulkState {
         std::vector<std::uint8_t> fall;   // fall speed before the pass
         std::vector<std::uint8_t> face;   // open-face cells found in sweep 0 (edge zones)
         std::vector<std::uint8_t> fast;   // supported Water leaving sweep 0 faster than k cells per tick
+        std::vector<std::uint8_t> push;   // distance (capped) to the nearest real open face, sweep 0
+        bool push_any = false;            // this row has a real open face (else push is unset)
         std::vector<std::int64_t> head_sum;     // prefix sums of the row's samples (smoothed gradient)
         std::vector<std::int32_t> edge_dist;    // distance to the nearest open face inside an edge zone
         std::vector<std::int32_t> head_from, head_to;  // the sampled run (between solids) holding each cell
@@ -108,6 +110,9 @@ struct World::PressureBulkState {
     static constexpr std::int32_t kFallMax = 96;     // 6 cells per tick (Ballistic Water's cap)
     std::size_t words = 0;
     std::uint64_t ticks = 0, moved_units = 0, lip_launches = 0;
+    // The falling-run bits describe this tick only while its pass runs (they
+    // are never saved); outside it only the saved fall speeds count.
+    bool bits_current = false;
 };
 
 void World::reserve_pressure_bulk() {
@@ -135,11 +140,30 @@ bool World::pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept
     if (pressure_bulk_ == nullptr) return false;
     const auto& state = *pressure_bulk_;
     const auto at = address(x, y);
-    // Moved by gravity in the last column pass (current), or in a falling run
-    // when the last covered pass ran.
+    // Moved by gravity in the last column pass (saved), or in a falling run
+    // (as this tick's covered pass found it while the bulk pass runs, else
+    // read from the current cells).
     if (const auto* chunk = find_chunk(at.chunk);
         chunk != nullptr && chunk->pressure != nullptr && chunk->pressure->fall[at.index] != 0U)
         return true;
+    if (!state.bits_current) {
+        // Outside the bulk pass (Ballistic Water advances before it): a falling
+        // run read from the current cells, Water down to open, resident Empty
+        // within kFallingWalk cells. Last tick's covered bits are not saved, so
+        // reading them here made a restored World diverge.
+        constexpr std::int64_t kFallingWalk = 96;
+        const bool masks = !transient_obstacles_->occupied_indices.empty();
+        for (std::int64_t k = 1; k <= kFallingWalk; ++k) {
+            if (masks && obstacle_at(x, y + k) != 0U) return false;
+            const auto below = address(x, y + k);
+            const auto* chunk = find_chunk(below.chunk);
+            if (chunk == nullptr) return false;
+            const auto m = chunk->cells[below.index].material_value();
+            if (m == Material::Empty) return true;
+            if (m != Material::Water) return false;
+        }
+        return false;
+    }
     const auto it = std::lower_bound(state.slots.begin(), state.slots.end(), at.chunk, [](const auto& slot, const ChunkCoord& c) {
         return slot.coord.x != c.x ? slot.coord.x < c.x : slot.coord.y < c.y;
     });
@@ -153,6 +177,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
     using P = PressureFlowParameters;
     auto& state = *pressure_bulk_;
     ++state.ticks;
+    // Ballistic Water advances before this pass and must not read last tick's
+    // unsaved falling-run bits (a restored World has none): see bits_current.
+    struct BitsScope {
+        bool& flag;
+        ~BitsScope() { flag = false; }
+    } bits_scope{state.bits_current};
     const auto size = config_.chunk_size;
     const auto stride = static_cast<std::size_t>(size);
     const auto block = config_.activity_block_size;
@@ -796,6 +826,17 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // Open faces: Water with at least kFaceHead rows of head beside open
         // Empty (or a falling sheet) leaves at its Torricelli speed.
         constexpr std::int64_t kFaceHead = 4;
+        // Real open faces: open air (or a falling sheet) this many cells out.
+        constexpr std::int64_t kFaceOpenCells = 8;
+        // Full sideways push within this many cells of a real open face (inertia),
+        // tapering to half: kPushTaper[distance] in sixteenths.
+        constexpr std::int64_t kPushReach = 160;
+        static constexpr auto kPushTaper = [] {
+            std::array<std::int64_t, 256> t{};
+            for (std::size_t d = 0; d < t.size(); ++d)
+                t[d] = 8 + 8 * std::max<std::int64_t>(0, kPushReach - static_cast<std::int64_t>(d)) / kPushReach;
+            return t;
+        }();
         // Edge zones: Water within kEdgeZone cells of an open face gets
         // kEdgeSweeps extra sideways moves per tick (up to 1 + kEdgeSweeps cells
         // per tick there), so the last stretch before a lip runs faster than the
@@ -1004,6 +1045,72 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 for (std::size_t q = width; q-- > 0;)
                     to[q] = static_cast<std::int32_t>(q + 1 < width && ok(q) && ok(q + 1) ? to[q + 1] : static_cast<std::int32_t>(q + 1));
             }
+                // Real open faces (inertia): supported Water beside open air that
+                // stays open kFaceOpenCells cells out (Empty at atmospheric pressure
+                // or a falling run), with true air within the first four, so a thin
+                // sheet over a lip counts but a slit in a churning body, or a
+                // drain's falling column beside a pool, does not.
+                const auto air_cell = [&](std::size_t n) { return scratch.kind[n] == 1 && scratch.sample[n] <= 0; };
+                const auto real_face = [&](std::size_t i, std::int64_t way) {
+                    bool air = false;
+                    for (std::int64_t k = 1; k <= kFaceOpenCells; ++k) {
+                        const auto n = static_cast<std::int64_t>(i) + k * way;
+                        if (n < 0 || n >= static_cast<std::int64_t>(width)) return false;
+                        const auto u = static_cast<std::size_t>(n);
+                        if (!air_cell(u) && !(scratch.kind[u] == 2 && scratch.air[u] != 0U)) return false;
+                        if (k <= 4 && air_cell(u)) air = true;
+                    }
+                    return air;
+                };
+                if (!extra && inertia) {
+                    // Each cell's distance (capped at 255) to the nearest real open
+                    // face with kFaceHead rows of head, for the sideways push below.
+                    // Only processable faces count (as for launches), so the result
+                    // never depends on which neighbouring chunks were read.
+                    auto& near = scratch.push;
+                    if (near.size() < width) near.resize(width);
+                    const auto threshold = kFaceHead * kHeadScale * maximum;
+                    const auto open_cell = [&](std::size_t n) {
+                        return air_cell(n) || (scratch.kind[n] == 2 && scratch.air[n] != 0U);
+                    };
+                    bool any = false;
+                    std::int32_t since = 255;
+                    const auto seg = static_cast<std::size_t>(size);
+                    // Segments the row pass did not read hold no Water here (kind 0):
+                    // skip them, only counting their width.
+                    const auto read = [&](std::size_t c) { return works(c) || (c > 0 && works(c - 1)) || works(c + 1); };
+                    for (std::size_t i = 0; i < width; ++i) {
+                        if (i % seg == 0 && !read(i / seg)) {
+                            since = std::min<std::int32_t>(255, since + static_cast<std::int32_t>(seg));
+                            i += seg - 1;
+                            continue;
+                        }
+                        bool f = false;
+                        if (scratch.kind[i] == 2 && scratch.air[i] == 0U && scratch.sample[i] >= threshold &&
+                            ((i > 0 && open_cell(i - 1) && real_face(i, -1)) ||
+                             (i + 1 < width && open_cell(i + 1) && real_face(i, 1)))) {
+                            const auto s = slot_at[i / static_cast<std::size_t>(size)];
+                            f = s != std::numeric_limits<std::size_t>::max() &&
+                                processable(state.slots[s], static_cast<std::int32_t>(i % static_cast<std::size_t>(size)), ly);
+                        }
+                        any = any || f;
+                        since = f ? 0 : std::min<std::int32_t>(255, since + 1);
+                        near[i] = static_cast<std::uint8_t>(since);
+                    }
+                    scratch.push_any = any;
+                    if (any) {
+                        since = 255;
+                        for (std::size_t i = width; i-- > 0;) {
+                            if (i % seg == seg - 1 && !read(i / seg)) {
+                                since = std::min<std::int32_t>(255, since + static_cast<std::int32_t>(seg));
+                                i -= seg - 1;
+                                continue;
+                            }
+                            since = near[i] == 0U ? 0 : std::min<std::int32_t>(255, since + 1);
+                            near[i] = static_cast<std::uint8_t>(std::min<std::int32_t>(near[i], since));
+                        }
+                    }
+                }
                 if (!extra && inertia && lip_release) {
                     // Face launches (inertia, with Bulk ballistic pour), before any
                     // proposal: an open face cell with at least kFaceHead rows of
@@ -1037,13 +1144,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         const std::int64_t flow = scratch.flow[i];
                         const auto way = left && right ? (flow != 0 ? (flow < 0 ? -1 : 1) : deterministic_direction(x, y))
                                                        : (left ? -1 : 1);
-                        bool edge = true;  // open four cells out: a real edge
-                        for (std::int64_t k = 2; k <= 4 && edge; ++k) {
-                            const auto beyond = static_cast<std::int64_t>(i) + k * way;
-                            edge = beyond >= 0 && beyond < static_cast<std::int64_t>(width) &&
-                                   open_side(static_cast<std::size_t>(beyond));
-                        }
-                        if (!edge) continue;
+                        if (!real_face(i, way)) continue;
                         // A launch only over a real drop: the open side stays open for
                         // kDropRows rows below (not a heap or slosh front inside a
                         // basin, whose throws would land back in the same pool).
@@ -1153,6 +1254,13 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         const auto c = r1 ? scratch.sample[i + 1] : own;
                         const auto d = r2 ? scratch.sample[i + 2] : c;
                         gradient = (b + a - c - d) / 2;
+                    }
+                    if (inertia && !extra) {
+                        // The full push (kHeadScale 16) only near a real open face,
+                        // tapering to half kPushReach cells away: the body runs at the
+                        // lip, while far from it the strong push pulled the surface
+                        // apart into slits that killed the waves.
+                        gradient = scratch.push_any ? gradient * kPushTaper[scratch.push[i]] / 16 : gradient / 2;
                     }
                     const auto band = std::max<std::int64_t>(1, ((flow == 0 ? P::kStartDeadBand255 : P::kMovingDeadBand255) *
                                                                  maximum + 127) / 255);
@@ -1413,6 +1521,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
     // free surface, all within the tick, so the next head preparation sees a
     // compact body without stale overfill.
     run(state.column_tasks.size(), covered_task);
+    state.bits_current = true;
     if (inertia && lip_release) {
         const auto live = ballistic_parcels_.size();
         const auto free_slots = live < config_.ballistic_water.capacity ? config_.ballistic_water.capacity - live : 0U;

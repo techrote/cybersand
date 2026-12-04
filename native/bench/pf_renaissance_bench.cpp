@@ -16,7 +16,7 @@
 //   bodies=0|1 edits=0|1 camera=0|1 verify=K (hash every K ticks; 0=final only)
 //   w=W h=H (synthetic extent) csv=PATH (per-tick rows) fine=0|1 ballistic=0|1
 //   pour=0..32 (B2 ballistic pour) inertia=0|1 (B2 inertia) gasdump=1 (dump: trapped gas in red)
-//   framedir=DIR frameevery=N (PGM + parcels every N ticks)
+//   framedir=DIR frameevery=N (PGM + parcels every N ticks) [framefrom=A frameto=B parcelvel=1]
 //   bcap=N facerel=0|1 (Ballistic Water capacity, WCX face release)
 #include "cybersand/world.hpp"
 #include <algorithm>
@@ -358,7 +358,8 @@ int main(int argc, char** argv) {
                     << static_cast<std::uint64_t>(g) << ',' << static_cast<std::uint64_t>(hd) << ',' << stats.visited_cells << ','
                     << stats.moved_cells << ',' << stats.active_chunks_after << ',' << stats.active_blocks_after << ','
                     << stats.worker_threads_observed << '\n';
-            if (a.kv.count("framedir") && t % static_cast<int>(a.num("frameevery", 15)) == 0) {
+            if (a.kv.count("framedir") && t % static_cast<int>(a.num("frameevery", 15)) == 0 &&
+                t >= a.num("framefrom", 0) && t <= a.num("frameto", 1LL << 40)) {
                 // framedir=DIR frameevery=N: PGM per N ticks (0 Empty, 1 solid,
                 // 2..255 Water mass) plus in-flight Ballistic Water positions.
                 const auto maximum = static_cast<int>(cfg.water_experiment_policy.maximum());
@@ -377,9 +378,14 @@ int main(int argc, char** argv) {
                 std::vector<BallisticParcel> parcels(world.ballistic_parcel_count());
                 (void)world.copy_ballistic_parcels(parcels);
                 std::ofstream pp(a.get("framedir", "") + name + ".parcels");
-                for (const auto& parcel : parcels)
+                for (const auto& parcel : parcels) {
                     pp << static_cast<double>(parcel.x) / BallisticWaterConfig::kQ << ' ' << static_cast<double>(parcel.y) / BallisticWaterConfig::kQ
-                       << ' ' << parcel.quantity << '\n';
+                       << ' ' << parcel.quantity;
+                    if (a.num("parcelvel", 0) != 0)
+                        pp << ' ' << static_cast<double>(parcel.vx) / BallisticWaterConfig::kQ << ' '
+                           << static_cast<double>(parcel.vy) / BallisticWaterConfig::kQ;
+                    pp << '\n';
+                }
             }
             if ((verify > 0 && t % verify == 0) || t == total) {
                 const auto h = world.physical_state_hash();
@@ -415,6 +421,13 @@ int main(int argc, char** argv) {
                   << " tps=" << (measured_wall > 0 ? static_cast<double>(samples.size()) / (measured_wall / 1e9) : 0)
                   << " wall_s=" << wall << " stream=" << hex(stream.v)
                   << " final_hash=" << hex(world.physical_state_hash()) << '\n';
+        if (a.num("ledger", 0) != 0) {
+            const auto l = world.ballistic_water_snapshot().ledger;
+            std::cout << "LEDGER launched=" << l.launched_parcels << " deposited=" << l.deposited_parcels
+                      << " writes=" << l.deposit_writes << " column=" << l.column_deposits << " deferred=" << l.deferred_deposits
+                      << " forced=" << l.forced_deposits << " refused=" << l.refused_launches << " entries=" << l.surface_entries
+                      << " terrain=" << l.terrain_contacts << '\n';
+        }
         if (a.kv.count("dump")) {
             // Binary PPM of the final cells: Water shaded by mass, walls grey.
             // In-flight Ballistic Water is drawn pale over the cells.

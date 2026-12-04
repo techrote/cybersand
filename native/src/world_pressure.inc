@@ -365,6 +365,9 @@ void World::reset_pressure_cell(Chunk& chunk, std::size_t index, Material before
         }
     }
     state = {};
+    // PF bulk fall speed belongs to the Water that left (it is saved only for
+    // Water cells, so a stale value would not survive a restore).
+    if (!chunk.pressure->fall.empty()) chunk.pressure->fall[index] = 0;
     if (after == Material::Empty && !external) state.gas = kVacuumLabel;
 }
 

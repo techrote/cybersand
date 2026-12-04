@@ -417,9 +417,20 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   cell and up to three cells behind it leave the grid at once as one
   overpacked parcel (`kBulkOverpack`; parcel quantity up to four cells in
   such Worlds), so the body flows into the gap that sweep; each band takes at
-  most 4x pour launches and only its share of free parcel slots. Inertia also
-  uses a 16x head push and up to six cells per tick (`kBulkFlowCells`), and
-  the Workbench raises Ballistic capacity to 32,768. Off is exactly the
+  most 4x pour launches and only its share of free parcel slots. A real open
+  face needs open air (or a falling run) eight cells out with true air within
+  the first four (`kFaceOpenCells`): a thin sheet over a lip counts, a slit in
+  the body or a drain's falling column beside a pool does not. Inertia also
+  uses up to six cells per tick (`kBulkFlowCells`) and a 16x head push within
+  160 cells of a real open face, tapering to 8x beyond (`kPushReach`), and the
+  Workbench raises Ballistic capacity to 32,768. A landing parcel's remainder
+  that finds no room within the deposit radius joins the full Water it hit as
+  overfill (the relay vents it at the lowest nearby surface) instead of
+  climbing its Water column. Ballistic Water asks whether Water is falling
+  from saved state only (fall speed, or the current cells: Water down to open
+  Empty within 96 cells); the covered pass's falling bits answer only while
+  the bulk pass runs, and any material change clears a cell's fall speed, so
+  a restored World continues identically. Inertia off is otherwise the
   previous B2.
   On this Draft branch an owner launch (`--workbench`) starts PressureFlow
   Water with PF bulk, Bulk ballistic pour and PF bulk inertia for testing.

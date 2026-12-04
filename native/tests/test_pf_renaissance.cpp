@@ -11,6 +11,7 @@
 //    diving bell, restore continuity and refusals.
 #include "cybersand/world.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <memory>
@@ -505,6 +506,89 @@ void bulk_inertia_pour_conserves_and_restores() {
     }
     check(one->ballistic_water_snapshot().ledger.launched_parcels > 50U, "inertia pour launched no face or stream Water");
 }
+
+// Ballistic pour restores at any tick, with and without inertia. Parcels
+// advance before the bulk pass, so they may not read last tick's unsaved
+// falling-run bits, and a cell that loses its Water also loses its saved-only-
+// for-Water fall speed. (Restores at ticks 10, 20, 30 and 50 diverged at once.)
+void bulk_pour_restores_at_any_tick() {
+    for (const bool inertia : {false, true}) {
+        auto w = pour_scene(1, 8, inertia);
+        std::unique_ptr<World> restored;
+        int restored_at = 0;
+        for (int tick = 1; tick <= 110; ++tick) {
+            (void)w->tick();
+            if (restored != nullptr) {
+                (void)restored->tick();
+                check(w->physical_state_hash() == restored->physical_state_hash(),
+                      std::string(inertia ? "inertia" : "plain") + " pour restored at tick " + std::to_string(restored_at) +
+                          " diverged at tick " + std::to_string(tick));
+            }
+            if (tick % 10 == 0 && tick <= 100) {
+                restored = World::restore_physical_state(w->config(), w->save_physical_state());
+                restored_at = tick;
+            }
+        }
+    }
+}
+
+// Owner feedback (2026-12-04): with inertia and ballistic pour, a pool over a
+// drain grew a tall one-cell spike and a fountain over the drain, and the
+// waterfall's landing grew a spout. Parcels passing through falling Water
+// landed inside it and their remainder climbed the falling column. Now that
+// remainder joins the Water it hit as overfill, and a drain's falling column
+// beside a pool is not an open face. Exact across workers and quantity.
+std::unique_ptr<World> drain_scene(std::uint32_t workers) {
+    auto config = base_config(2, workers);
+    config.pressure_bulk_transport = true;
+    config.pressure_bulk_ballistic_pour = 8;
+    config.pressure_bulk_inertia = true;
+    config.ballistic_water.enabled = true;
+    config.ballistic_water.capacity = 4096;
+    auto w = std::make_unique<World>(config);
+    const RectI64 extent{0, 0, 128, 128};
+    w->reserve_region(extent);
+    w->configure_transient_obstacles(extent);
+    fill(*w, 0, 120, 128, 8, Material::Wall);    // lower basin floor
+    fill(*w, 0, 0, 2, 120, Material::Wall);
+    fill(*w, 126, 0, 2, 120, Material::Wall);
+    fill(*w, 2, 70, 124, 4, Material::Wall);     // upper pool floor ...
+    fill(*w, 61, 70, 6, 4, Material::Empty);     // ... with a six-cell drain
+    fill(*w, 2, 40, 124, 30, Material::Water);
+    return w;
+}
+
+void bulk_inertia_drain_keeps_surface() {
+    auto one = drain_scene(1), four = drain_scene(4);
+    const auto total = [](const World& w) {
+        return w.water_quantity({0, 0, 128, 128}) + w.ballistic_water_snapshot().in_flight_quantity;
+    };
+    const auto water = total(*one);
+    int worst = 0;
+    for (int tick = 1; tick <= 300; ++tick) {
+        (void)one->tick(); (void)four->tick();
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "inertia drain differs between one and four workers at tick " + std::to_string(tick));
+        check(total(*one) == water, "inertia drain changed grid plus in-flight Water at tick " + std::to_string(tick));
+        // Tallest Water over the drain above the pool surface 20+ cells away.
+        int ref = 0, n = 0;
+        for (const int x : {30, 35, 40, 88, 93, 98})
+            for (int y = 0; y < 70; ++y)
+                if (one->get(x, y) == Material::Water) { ref += y; ++n; break; }
+        if (n == 0) continue;
+        ref /= n;
+        for (int x = 54; x < 74; ++x)
+            for (int y = 0; y < 70; ++y)
+                if (one->get(x, y) == Material::Water) { worst = std::max(worst, ref - y); break; }
+    }
+    // Before: a 60-row spike, and a third of all deposit writes climbed a column.
+    check(worst <= 12, "a spike stood " + std::to_string(worst) + " rows over the drain");
+    const auto l = one->ballistic_water_snapshot().ledger;
+    check(l.deposit_writes > 1000U, "inertia drain deposited too little Ballistic Water to judge");
+    check(l.column_deposits * 20U < l.deposit_writes,
+          "landing Water still climbed columns (" + std::to_string(l.column_deposits) + " of " +
+              std::to_string(l.deposit_writes) + " writes)");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
@@ -518,4 +602,6 @@ void test_pf_renaissance_gas_modes() {
     bulk_open_face_draws_down();
     bulk_inertia_carries_water_over_the_edge();
     bulk_inertia_pour_conserves_and_restores();
+    bulk_pour_restores_at_any_tick();
+    bulk_inertia_drain_keeps_surface();
 }
