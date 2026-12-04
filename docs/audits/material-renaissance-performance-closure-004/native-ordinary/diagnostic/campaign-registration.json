@@ -1,0 +1,366 @@
+{
+  "allocation_policy": "Four fixed ubuntu-24.04 allocations; execute each actual AMD host, retain Intel as UNSUPPORTED, never redraw.",
+  "allocations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "build_process_timeout_seconds": 1800,
+  "hosted_compiler": "g++-13",
+  "limitations": [
+    "CPU clocks bracket probe calls outside the unchanged native elapsed timer; no subtraction or gate replacement.",
+    "Normal/observer links share identical native object files, while their complete ELF layouts may differ.",
+    "Existing candidate profile changes native generated code and TickStats; its timings are separate diagnostics.",
+    "Overlapping job durations are not CPU utilization or worker wait time; individual worker CPU/wait clocks remain unavailable.",
+    "Local Intel observations cannot explain a particular AMD hosted failure or supply AMD acceptance.",
+    "Snapshot calibration precedes World construction and measures the probe itself; it is not subtracted from observations.",
+    "Whole-child CPU includes construction, warmup, output and teardown; only per-tick bracket clocks localize CPU work.",
+    "Original timing tuple digests and per-tick work are retained; independent native literal suites remain the separate semantic authority."
+  ],
+  "measured_ticks": 128,
+  "physical_owner_acceptance": false,
+  "prior_Q_R_failures_retained": true,
+  "process_timeout_seconds": 120,
+  "production_admission_eligible": false,
+  "redraw_allowed": false,
+  "scene": "active_liquids",
+  "schedule": [
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 0,
+      "position": 0,
+      "variant": "control-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 1,
+      "position": 1,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 2,
+      "position": 2,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 3,
+      "position": 3,
+      "variant": "control-cpu",
+      "workers": 4
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 4,
+      "position": 0,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 5,
+      "position": 1,
+      "variant": "control-cpu",
+      "workers": 4
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 6,
+      "position": 2,
+      "variant": "control-cpu",
+      "workers": 4
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 7,
+      "position": 3,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 8,
+      "position": 0,
+      "variant": "control-plain",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 9,
+      "position": 1,
+      "variant": "control-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 10,
+      "position": 2,
+      "variant": "control-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 11,
+      "position": 3,
+      "variant": "control-plain",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 12,
+      "position": 0,
+      "variant": "candidate-plain",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 13,
+      "position": 1,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 14,
+      "position": 2,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 15,
+      "position": 3,
+      "variant": "candidate-plain",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 16,
+      "position": 0,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 17,
+      "position": 1,
+      "variant": "candidate-profile",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 18,
+      "position": 2,
+      "variant": "candidate-profile",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 19,
+      "position": 3,
+      "variant": "candidate-cpu",
+      "workers": 4
+    },
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 20,
+      "position": 0,
+      "variant": "control-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 21,
+      "position": 1,
+      "variant": "candidate-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 22,
+      "position": 2,
+      "variant": "candidate-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "source-cpu",
+      "index": 23,
+      "position": 3,
+      "variant": "control-cpu",
+      "workers": 1
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 24,
+      "position": 0,
+      "variant": "candidate-cpu",
+      "workers": 1
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 25,
+      "position": 1,
+      "variant": "control-cpu",
+      "workers": 1
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 26,
+      "position": 2,
+      "variant": "control-cpu",
+      "workers": 1
+    },
+    {
+      "block": 1,
+      "comparison": "source-cpu",
+      "index": 27,
+      "position": 3,
+      "variant": "candidate-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 28,
+      "position": 0,
+      "variant": "control-plain",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 29,
+      "position": 1,
+      "variant": "control-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 30,
+      "position": 2,
+      "variant": "control-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "control-observer-effect",
+      "index": 31,
+      "position": 3,
+      "variant": "control-plain",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 32,
+      "position": 0,
+      "variant": "candidate-plain",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 33,
+      "position": 1,
+      "variant": "candidate-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 34,
+      "position": 2,
+      "variant": "candidate-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-observer-effect",
+      "index": 35,
+      "position": 3,
+      "variant": "candidate-plain",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 36,
+      "position": 0,
+      "variant": "candidate-cpu",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 37,
+      "position": 1,
+      "variant": "candidate-profile",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 38,
+      "position": 2,
+      "variant": "candidate-profile",
+      "workers": 1
+    },
+    {
+      "block": 0,
+      "comparison": "candidate-profile-effect",
+      "index": 39,
+      "position": 3,
+      "variant": "candidate-cpu",
+      "workers": 1
+    }
+  ],
+  "schema": "cybersand.material-closure.ordinary-cpu-campaign.v1",
+  "seed": 807,
+  "side": 512,
+  "sources": {
+    "candidate": {
+      "commit": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "native_tree": "bf04ffc31c14ec527df702a58805d7e6553e0f9d",
+      "tree": "baa6053d24f0122d42e41c987097c6cd8d16e65f"
+    },
+    "control": {
+      "commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "native_tree": "9524c70a9132985a7db26e02bb53ba4d8b85cd34",
+      "tree": "9a4b712956c51bed0d918cc4e8acac57206ab904"
+    }
+  },
+  "warmup_ticks": 32
+}

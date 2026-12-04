@@ -1,0 +1,89 @@
+{
+  "campaign_registration_sha256": "6262cb00065d3ae42c791bf766305dcfe3e15679f30295fcdce3aaea54724467",
+  "header_sha256": "d35b3bff34f993eed06a0931854c484d5b8399893f5d38da276b2e2eb74b6695",
+  "production_admission_eligible": false,
+  "records": [
+    {
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Inative/include",
+        "-fsyntax-only",
+        "native/bench/material_renaissance_cpu_probe.cpp"
+      ],
+      "profile": false,
+      "returncode": 0,
+      "role": "control",
+      "seconds": 3.8162279139996826
+    },
+    {
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Inative/include",
+        "-fsyntax-only",
+        "native/bench/material_renaissance_cpu_probe.cpp"
+      ],
+      "profile": false,
+      "returncode": 0,
+      "role": "candidate",
+      "seconds": 4.582741752999937
+    },
+    {
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-O2",
+        "-pthread",
+        "-Inative/include",
+        "-DCYBERSAND_NATIVE_WORK_PROFILE=1",
+        "-fsyntax-only",
+        "native/bench/material_renaissance_cpu_probe.cpp"
+      ],
+      "profile": true,
+      "returncode": 0,
+      "role": "candidate",
+      "seconds": 3.0178850409993174
+    },
+    {
+      "actual_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual_pid_bound": 20,
+      "all_raw_deltas_match": true,
+      "binary_sha256": "d1eef3bfd9a9db7ba2cc6b4122b56f753e19b4bbcc43dbcee2b98239623932f7",
+      "calibration_samples": 256,
+      "profile": false
+    },
+    {
+      "actual_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual_pid_bound": 26,
+      "all_raw_deltas_match": true,
+      "binary_sha256": "0d58ff24eb8d4a09014ddf8c31ca236c184e5c6b41f7b2333fbd505c105809e2",
+      "calibration_samples": 256,
+      "profile": true
+    },
+    {
+      "changed_original_benchmark": "REFUSED"
+    },
+    {
+      "second_host_attempt": "REFUSED"
+    }
+  ],
+  "schema": "cybersand.material-closure.cpu-probe-preflight.v1",
+  "scope": "Exact final driver syntax against frozen control/S headers, normal/profile; actual Linux CPU/resource calibration with PID/affinity binding, changed-driver and redraw refusal. No native World population executed.",
+  "script_sha256": "60a59713570aa5fa357c57743f402318175205456e65b5f6ad0bbcac5f1886f0",
+  "status": "passed"
+}

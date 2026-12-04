@@ -1,0 +1,98 @@
+name: Material closure ordinary CPU diagnostic 004
+on:
+  push:
+    branches: [diagnostic/material-closure-004-ordinary-cpu]
+    paths:
+      - '.github/workflows/material-ordinary-cpu-diagnostic-004.yml'
+      - 'docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/**'
+permissions:
+  contents: read
+concurrency:
+  group: material-ordinary-cpu-diagnostic-004-${{ github.run_id }}
+  cancel-in-progress: false
+
+# This separate observer cannot grant admission. All original S/Q/R outcomes
+# remain authoritative. Four allocations are drawn once; Intel is UNSUPPORTED.
+jobs:
+  registration:
+    name: Authenticate diagnostic source and explicit CI matrix bounds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify scheduling policy with its pinned YAML dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/registration
+          python3 -m venv .ci-audit
+          .ci-audit/bin/python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-ci-audit.txt > evidence/registration/pinned-dependency.log 2>&1
+          .ci-audit/bin/python -c 'import yaml; assert yaml.__version__ == "6.0.2"; print(yaml.__version__)' > evidence/registration/yaml-version.txt
+          .ci-audit/bin/python tools/ci/test_ci_scheduling_policy.py > evidence/registration/scheduling-tests.log 2>&1
+          .ci-audit/bin/python tools/ci/check_ci_scheduling_policy.py --output evidence/registration/workflow-inventory.json
+          python3 tools/ci/check_ci_provider_policy.py > evidence/registration/provider-policy.json
+          python3 -m py_compile docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/ordinary_cpu_diagnostic.py
+          git rev-parse HEAD HEAD^{tree} > evidence/registration/diagnostic-source.txt
+          sha256sum docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/campaign-registration.json > evidence/registration/population.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: material-closure-004-cpu-registration-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/registration/
+          if-no-files-found: error
+          retention-days: 90
+
+  diagnostic:
+    name: Fixed ordinary CPU allocation ${{ matrix.allocation }}
+    needs: registration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        allocation: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retain actual host without allocation redraw
+        id: host
+        shell: bash
+        env:
+          ALLOCATION: ${{ matrix.allocation }}
+        run: |
+          set -euo pipefail
+          python3 -B docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/ordinary_cpu_diagnostic.py screen --repository . --output evidence/ordinary-cpu --allocation "$ALLOCATION"
+          python3 -c 'import json; print("supported=" + str(json.load(open("evidence/ordinary-cpu/host-screen.json"))["supported_amd_host"]).lower())' >> "$GITHUB_OUTPUT"
+      - name: Build frozen source, CPU observer and separate phase profile
+        if: steps.host.outputs.supported == 'true'
+        shell: bash
+        env:
+          ALLOCATION: ${{ matrix.allocation }}
+        run: |
+          set -euo pipefail
+          python3 -B docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/ordinary_cpu_diagnostic.py prepare --repository . --output evidence/ordinary-cpu --allocation "$ALLOCATION" --compiler g++-13 --cpus 0,1,2,3 > evidence/ordinary-cpu/prepare-step.log 2>&1
+          python3 -B docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/ordinary_cpu_diagnostic.py build --repository . --output evidence/ordinary-cpu --allocation "$ALLOCATION" > evidence/ordinary-cpu/build-step.log 2>&1
+      - name: Observe complete fixed population and reauthenticate raw receipts
+        if: steps.host.outputs.supported == 'true'
+        shell: bash
+        env:
+          ALLOCATION: ${{ matrix.allocation }}
+        run: |
+          set -euo pipefail
+          python3 -B docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/ordinary_cpu_diagnostic.py run --repository . --output evidence/ordinary-cpu --allocation "$ALLOCATION" > evidence/ordinary-cpu/run-step.log 2>&1
+          python3 -B docs/audits/material-renaissance-performance-closure-004/native-ordinary/diagnostic/ordinary_cpu_diagnostic.py reduce --repository . --output evidence/ordinary-cpu --review-output evidence/ordinary-cpu/independent-replay.json > evidence/ordinary-cpu/replay-step.log 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: material-closure-004-cpu-allocation-${{ matrix.allocation }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/ordinary-cpu/
+          if-no-files-found: error
+          retention-days: 90
