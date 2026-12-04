@@ -202,7 +202,7 @@ def main():
                         encoding='utf-8',errors='replace'),'CUMULATIVE_MECHANICAL_WORKBENCH')
                     row['terminal_report']=terminal
                     row['captures']=review.verify_consumer_captures(terminal,images,'specimen',
-                        'cumulative-mechanical-',['authoring','fragments'])
+                        '', ['cumulative-mechanical-authoring','cumulative-mechanical-fragments'])
                 row['resources']=json.loads((evidence/(label+'.resources.json')).read_text(encoding='utf-8'))
                 row['last_ready_receipt']=json.loads(ready.read_text(encoding='utf-8')) if ready.is_file() else None
                 row['first_main_cycle']=first_main_cycle((evidence/(label+'.log')).read_text(encoding='utf-8',errors='replace'),
