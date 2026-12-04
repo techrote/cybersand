@@ -305,6 +305,55 @@ brink tests when both cells diagonally below are filled). Still open: a landed b
 cap (like the dam-break block), and the very first tick of a scene can still
 face-release before any fall speed exists.
 
+### B2 open-face (waterwall) follow-up (2026-12-04)
+
+Owner feedback on DLL `37e483d6…`: the overpour "looks really good now" but a
+waterwall was "still quite present" — a tilted tank draining over its open
+end held a full-depth vertical face at the lip. Diagnosis (bench `ledge`
+scene added: 436×140 Water on a shelf open at one end, 768×512; and the owner
+scene): (1) B2's sideways push uses PF's constants, which amount to about 1/8
+of Ballistic Water's gravity, while falls now use the full gravity, so a body
+spreads far more sluggishly than it falls; (2) at the owner tank's lip the
+Water already hanging over the drop is a falling sheet moving out at about
+0.6 cell per tick, and the tank Water behind it can only push into that
+sheet as fast as the sheet leaves, so the lip column stays full. Changes, all
+inside B2:
+
+- **Stronger sideways push.** Head and air-gauge samples count 4× in the
+  lateral gradient (half Ballistic Water's gravity); overfill stiffness keeps
+  its weight. 8× was tried and rejected: velocities flip cell to cell and
+  open vertical slits (the speed cap of one cell per tick cannot carry
+  gravity waves that fast).
+- **Open faces.** Water with at least 4 rows of head beside open
+  atmospheric Empty or beside Water already falling over a lip takes at least
+  its Torricelli speed (v² = 2gd with Ballistic Water's gravity, integer
+  square root, capped at one cell per tick) toward that side. Not toward a
+  pressurized gas pocket.
+
+Rejected along the way (code kept out of the commit): two full row passes
+per tick (doubles B2's cost); a second sweep per row moving the excess of
+cells faster than one cell per tick (up to 2 cells/tick; drains the ledge
+2.1× faster than before but leaves streaky horizontal spray and costs +29%
+on the owner scene, making B2 no faster than exact PF there); viscosity
+blending (did not damp the 8× instability).
+
+Evidence (LLVM-MinGW -O3, 4 workers): `ledge` after 150 ticks keeps 52.1 k
+of 60.2 k cells on the shelf (55.2 k before; the drawdown now reaches the far
+wall); owner scene at tick 900: lip surface 25 rows lower than before
+(y 299 vs 274) and the pour leaves the lip as a thrown sheet instead of a
+vertical curtain hugging the face. Bell probe after 600 ticks 58.0 k cells
+(82.7 k before, exact PF 32.9 k): the air pocket resists better. New native
+regression `bulk_open_face_draws_down` (shelf ≤ 4000 cells at tick 120, was
+4624; far column ≤ 45 rows, was 50; conserved; one and four workers agree;
+restore at tick 60 continues identically). Native 193/193 (WSL g++-13 -O2);
+Godot 7/7 against DLL `d8b4f14b…`. Cost, ABBA against the `c886129de` build
+(n=2, 4 workers, hashes differ by design): owner scene +8.9% mean (+0.6%
+p95), vessels +0.1%, deep −4.1%, dam break −1.6%, stress-canvas +4.6%, bell
++3.1%. Still open: the lip of a deep tank still shows a steep face (lower than
+before) because sideways motion stays capped at one cell per tick; the owner
+may judge whether the faster but streakier 2-cells-per-tick variant is worth
+its cost.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

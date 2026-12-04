@@ -388,7 +388,12 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   hashed and serialized) that gains gravity each tick up to Ballistic Water's
   cap, and turns into a sideways splash on landing. A covered cell beside an
   open drop at atmospheric pressure spills diagonally so faces over a lip
-  draw down; face release skips falling Water. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
+  draw down; face release skips falling Water. Sideways, B2 weighs head and
+  air gauge 4× in the push (half Ballistic Water's gravity; overfill
+  stiffness unchanged), and deep Water (≥ 4 rows of head) beside open
+  atmospheric Empty or a sheet already falling over a lip leaves at its
+  Torricelli speed (capped at one cell per tick), so open faces draw down and
+  pours leave a lip as a thrown sheet. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
   ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
   Water and lets Ballistic Water pass through falling streams.
   Owner-feedback revision and evidence: the
