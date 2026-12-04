@@ -34,6 +34,8 @@ INPUT_SCOPES = (
     "tools/ci/run_windows_godot_regressions.py", "tools/ci/godot_timeout_diagnostics.py",
     "tools/ci/run_art_local_close.py",
     "tools/ci/_architecture_campaign_context.py",
+    "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
+    "tools/wb_ergonomics/common.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",

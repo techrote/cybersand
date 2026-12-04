@@ -401,7 +401,8 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             # Existing qualification callers carry their own exact driver in
             # Case.flags. Supply ANGLE for the registered Windows graphics cases.
             command += ["--rendering-driver", "opengl3_angle"]
-        if case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES or restart_context.registered(case.name):
+        if (case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES or restart_context.registered(case.name)
+                or case.name == "test_workbench_persistent_reflow"):
             command += ["--render-thread", "safe"]
     else:
         command.append("--headless")
