@@ -518,6 +518,37 @@ discharge (#893's FreeMass mass8 journal) was not wired to PressureFlow: the
 native fix addressed the measured cause first; a PressureFlow transfer
 contract, smaller particle radius and momentum handoff remain proposals.
 
+### B2 inertia: tapered edge zone, blobs and coyote time (2026-12-04)
+
+Owner feedback on DLL `546558f8…`: "much better", but a "double wall" at the
+lip. Frame zooms showed the second face exactly at the 16-cell edge-zone
+boundary: inside the zone Water moved three times per tick, outside once, so
+the zone drained ahead of the body and left a step. New metric `wall2` (the
+largest 3-column rise in column Water 6–60 cells from the lip, median over
+ticks ≥ 300). Owner ideas during the work: release blobs off faces, and use
+the earlier coyote-time concept.
+
+- **Tapered zone (inertia only).** Each zone sweep scales a cell's move by
+  (zone − distance to the nearest face) / zone: full at the face, nothing at
+  the zone end. Variants (zone/sweeps): 24/3 wall2 8.3, C 51%; 32/4 8.8, 50%;
+  48/4 7.7, 49% (roundest approach; chosen). Untapered: wall2 28.
+- **Blob release.** Once a face cell spills diagonally over an open,
+  atmospheric drop in the column pass, the Water above it in that column keeps
+  peeling outward and down in the same sweep (into atmospheric Empty only), so
+  a whole face column starts falling instead of one cell per column per tick.
+- **Coyote time.** Inertia face launches fly six ticks gravity-free, peeled
+  stream launches three (BallisticParcel::coyote_left, now saved and hashed in
+  inertia Worlds; Apply-time transfer keeps up to six). Variants 4/0, 8/0, 6/3
+  changed discharge by ≤ 1 point; the throw arcs further out (reach 153 → 160).
+  A larger launch budget (32 per band) lowered discharge (34–39%): the limit is
+  Water reaching the face, not leaving it.
+
+Result (water-silly, pour 8, 6 workers, vs `50b5fe8db` inertia): wall2 28 →
+7.8, C 41% → 48%, Water left at 20 s 33.1 k → 27.9 k, reach 146 → 160; gas on
+65/1 compartments at ticks 347/1200; one/six workers agree; inertia off still
+hash-identical to `166143ddb`. A short brink face remains at the lip itself
+(the physical brink depth, R 0.55–0.72 against the ideal 0.48).
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

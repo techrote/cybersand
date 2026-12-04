@@ -406,8 +406,13 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   under a ragged surface are cell-scale noise; within two cells of air, solids
   or gaps the stencil stays), launches open faces as Ballistic Water at their
   Bernoulli speed sqrt(2gd + u²) when Bulk ballistic pour is on (own per-band
-  budget, spawning in the face cell), uses two edge-zone moves, and lets a
-  landing splash reach three cells per tick. Off is exactly the previous B2.
+  budget, spawning in the face cell) with six gravity-free coyote ticks
+  (peeled sheets three; coyote is saved and hashed per parcel in inertia
+  Worlds), peels a whole face column off as a blob once its bottom cell
+  spills over an open drop, tapers the edge zone (48 cells, four moves fading
+  linearly from full at the face to none at the zone end, so no step at the
+  zone boundary), and lets a landing splash reach three cells per tick. Off
+  is exactly the previous B2.
   On this Draft branch an owner launch (`--workbench`) starts PressureFlow
   Water with PF bulk, Bulk ballistic pour and PF bulk inertia for testing.
   Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
