@@ -165,6 +165,56 @@ equal to `pressure_lateral_gradient` on every cell, refusals; native suite
 Not PressureFlow-exact: no diagonal falls, coherence countdown, Water-kernel
 reactions or flow mixing; physical owner evaluation is required.
 
+### B2 owner-feedback revision (2026-12-04, `9d8306e75`)
+
+Owner Workbench evaluation of PF bulk on DLL `947c4bd1…`: water looked
+porous and striped, with spikes and columns shooting up; pour-over-edge
+behaviour was liked. The owner's scene (`setup-water-silly.json`, rasterized
+to a 1024×512 bench canvas, kept out of the repository) reproduced it:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Porous / striped body | Gravity merged one cell pair per column per tick; fast lateral flux kept re-fragmenting, so 27% of interior cells held under half a cell (PF 0.2%) | Touching runs compact downward each tick (overfill first); PF diagonal falls for uncovered cells, and for covered cells into shallow notches (≤8 rows deep) |
+| Spikes / exploding columns | Acceptance let every receiver compress into overfill (~700 k units/tick created); the relay vented one cell per column per tick straight up | Incompressible-chain acceptance (visible room + own accepted outflow; resting cells compress fully, moving cells 1/16 cell per tick); refused pushes slow and hand their momentum to the cell ahead; run-level relay vents ≥½ cell per tick into the lowest nearby open surface cell, never into a pocket whose gauge exceeds the push; B2-only overfill stiffness head (4 per unit) |
+
+Rejected along the way (all measured on the owner scene plus vessels, dam
+break and bell): diagonal falls for every cell (deep 1024×8192 +57%: each
+fall opens a hole the whole column above refills); damping without
+momentum hand-over (vessels stall: a slow receiver throttles the channel);
+full intake for moving cells (vessels fine but 5–6 M hidden overfill);
+multi-cell vents (thin spikes return); a no-peak vent rule that blocks flat
+surfaces (bell loses its level); vents ignoring gas pockets (bell floods to
+93%).
+
+Outcome (512×256 unless noted, 600 ticks): vessels equalize at PressureFlow
+speed (first chamber 24.25 k → 22.0 k cells by tick 300; PF 22.7 k); diving
+bell water inside 7.9 k (PF 7.8 k); hidden overfill 11 k (dam break) to 210 k
+(bell) units; owner scene interior holes 132 vs 202 before (PF 28). New
+regression `bulk_transport_keeps_bodies_whole_and_transmits`: 1/4-worker
+hash equality, ≥600 cells pushed under a divider, ≤4 interior holes and ≤16
+thin interior cells (old B2: 28 holes, 3,454 thin cells).
+
+ABBA against exact PressureFlow in the same binary (n = 4, medians):
+
+| Workload | PressureFlow mean (p95) ms | B2 mean (p95) ms | Change |
+|---|---:|---:|---:|
+| Communicating vessels 2048×1024 | 99.43 (110.4) | 61.94 (67.8) | −37.7% |
+| Deep column 1024×8192 | 148.91 (212.1) | 118.40 (142.3) | −20.5% |
+| Dam break 2048×1024 | 20.96 (34.5) | 14.06 (19.2) | −32.9% |
+| Diving bell 512², gas on | 14.86 (19.0) | 11.68 (14.3) | −21.4% |
+| my-canvas + bodies + edits, gas on | 5.66 (6.88) | 4.61 (5.58) | −18.6% |
+| Owner scene 1024×512, gas on | 11.05 (13.7) | 10.36 (12.6) | −6.2% |
+| Owner scene, Fast PF gas | 9.14 (11.4) | 7.25 (9.23) | −20.7% |
+| stress-canvas, gas off | 19.44 (24.3) | 23.00 (26.7) | +18.3% |
+
+The correctness fixes cost part of the earlier (glitchy) margin. Native
+suite 193/193 (Linux g++-13 -O2); Godot PF bulk apply, pressure
+optimization/reference, C2048, Rapier, policy and microscenario tests pass
+on DLL `6a29c2fb013c9fa930bc0f7d88f9bd5b49629ac321f0586fc763b6f7a7eb3014`.
+Remaining gaps: thin streaks while blobs are still falling, a few surface
+notches in turbulent water, and a deep (512²) bell still leaks air through
+pocket fragmentation (fill 23.4 k vs PF 19.5 k). Owner re-evaluation needed.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

@@ -367,14 +367,21 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   Native-only (no Workbench switch).
 - **B2 `pressure_bulk_transport`** keeps PressureFlow's prepared head field
   and gas topology and replaces only the per-cell Water kernel with
-  `world_pressure_bulk.inc`: a column task per chunk column (gravity settle,
-  then the incompressible overfill relay to the free surface) and a row task
+  `world_pressure_bulk.inc`. Per tick: a read-only covered pass; a row task
   per 16-row band (PF velocity update from an array stencil equal to
-  `pressure_lateral_gradient`, one momentum or surface-levelling proposal per
-  cell, left-first acceptance into visible then overfill capacity,
-  mass-weighted momentum). Mass moves only between two owned cells, so the
+  `pressure_lateral_gradient` plus a B2-only overfill stiffness head, one
+  momentum or surface-levelling proposal per cell, incompressible-chain
+  acceptance where a cell takes its visible room plus its own accepted
+  outflow, resting cells may compress and moving cells only 1/16 cell, and a
+  refused push hands its momentum to the cell ahead); then a column task per
+  chunk column, even chunk columns before odd ones (gravity straight and
+  diagonal, downward compaction of touching runs, and a run-level overfill
+  relay venting at most one cell per tick into the lowest nearby open
+  surface cell, gas-pocket gauge permitting). Mass moves only between owned
+  cells (a diagonal fall may write the idle neighbour column's edge), so the
   Water quantity is conserved exactly; the owner applies the population and
   visible/overfill ledger shift, render dirt, activity, perimeter wakes and
-  head/gas invalidation. Worker-count deterministic. It omits diagonal falls,
-  coherence, Water-kernel reactions and flow mixing. Workbench switch:
-  **PF bulk**.
+  head/gas invalidation. Worker-count deterministic. It omits coherence,
+  Water-kernel reactions and flow mixing. Workbench switch: **PF bulk**.
+  Owner-feedback revision and evidence: the
+  [PF renaissance audit](../audits/2026-12-03-pf-renaissance-001.md#b2-owner-feedback-revision-2026-12-04-9d8306e75).
