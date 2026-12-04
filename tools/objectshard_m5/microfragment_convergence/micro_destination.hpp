@@ -16,7 +16,7 @@ inline bool finite_physical(const PhysicalState& s) {
         if(!std::isfinite(x))return false;
     return s.properties.mass>0&&s.properties.inertia>0;
 }
-inline bool close_value(double a,double b) { return std::abs(a-b)<=1e-8*(1+std::max(std::abs(a),std::abs(b))); }
+inline bool close_value(double a,double b) { return std::abs(a-b)<=(1e-8+1e-12*std::max(std::abs(a),std::abs(b))); }
 inline bool same_frontier(const Frontier& a,const Frontier& b) {
     return a.completed_tick==b.completed_tick&&a.pose_serial==b.pose_serial&&a.body_generation==b.body_generation&&a.completed_segments==b.completed_segments&&a.admitted_segments==b.admitted_segments;
 }
@@ -47,12 +47,23 @@ inline bool valid_capture(const Capture& c,const Reservation& r) {
         close_value(wx,s.world_com_x)&&close_value(wy,s.world_com_y)&&close_value(s.omega,p.omega)&&
         close_value(s.vx,p.vx-p.omega*(wy-p.world_com_y))&&close_value(s.vy,p.vy+p.omega*(wx-p.world_com_x));
 }
+inline bool same_atom(const Atom& a,const Atom& b) {
+    return a.source_index==b.source_index&&a.source_x==b.source_x&&a.source_y==b.source_y&&a.destination_x==b.destination_x&&a.destination_y==b.destination_y&&
+        a.payload==b.payload&&a.role==b.role&&a.schedule.incarnation==b.schedule.incarnation&&a.schedule.birth_tick==b.schedule.birth_tick&&a.schedule.next_due_tick==b.schedule.next_due_tick;
+}
+inline bool same_physical(const PhysicalState& a,const PhysicalState& b) {
+    return finite_physical(a)&&finite_physical(b)&&a.completed_tick==b.completed_tick&&a.support_known==b.support_known&&a.supported==b.supported&&
+        close_value(a.storage_origin_x,b.storage_origin_x)&&close_value(a.storage_origin_y,b.storage_origin_y)&&close_value(a.angle,b.angle)&&
+        close_value(a.world_com_x,b.world_com_x)&&close_value(a.world_com_y,b.world_com_y)&&close_value(a.vx,b.vx)&&close_value(a.vy,b.vy)&&close_value(a.omega,b.omega)&&
+        close_value(a.properties.mass,b.properties.mass)&&close_value(a.properties.inertia,b.properties.inertia)&&close_value(a.properties.com_x,b.properties.com_x)&&close_value(a.properties.com_y,b.properties.com_y);
+}
+struct InstallObservation { Receipt receipt;PhysicalState state;std::vector<Atom> atoms; };
 // Backend methods must be actual operations. Install refusal means no backend
 // mutation; unknown/partial outcome must be reported as quarantine by caller.
 // Advance failure is conservatively quarantined. No native pose overwrite.
 struct MicroDriver {
     virtual ~MicroDriver()=default;
-    virtual std::optional<Receipt> install_exact(const Capture&,const Reservation&)=0;
+    virtual std::optional<InstallObservation> install_exact(const Capture&,const Reservation&)=0;
     virtual std::optional<PhysicalState> advance(const OwnerKey&,const Frontier&,double)=0;
     virtual bool retire_after_credit(const OwnerKey&)=0;
 };
@@ -74,6 +85,8 @@ class MicroDestination {
 public:
     using Permit=std::function<bool(const Capture&,const Reservation&)>;
     using Accept=std::function<bool(const Receipt&)>;
+    using StepPermit=std::function<bool(const CompletedMicro&,const Frontier&,double)>;
+    using ReleasePermit=std::function<bool(const CompletedMicro&,const Receipt&)>;
     MicroDestination(MicroDriver& driver,std::size_t cells,std::size_t slots):cell_capacity_(cells),slot_capacity_(slots),backend_(driver){}
     std::size_t reserved_cells()const{std::size_t n=0;for(const auto& [id,s]:slots_)n+=s.reservation.reserved_cells;return n;}
     bool reserve(const Capture& c,const Reservation& r,const Permit& permit){
@@ -96,18 +109,20 @@ public:
     }
     std::optional<Receipt> install(std::uint64_t tx,std::uint64_t generation){
         auto* s=find(tx);if(!s||s->state!=State::CommittedHeld||s->reservation.reservation_generation!=generation)return {};
-        auto receipt=backend_.install_exact(s->capture,s->reservation);
-        if(!receipt)return {}; // committed hold remains retryable; no source cancellation
-        const auto& r=s->reservation;const auto& v=*receipt;
+        std::optional<InstallObservation> installed;
+        try{installed=backend_.install_exact(s->capture,s->reservation);}catch(...){s->state=State::Quarantined;return {};}
+        if(!installed)return {}; // committed hold remains retryable; no source cancellation
+        const auto& r=s->reservation;const auto& v=installed->receipt;
         if(v.contract_version!=version||v.transaction!=tx||v.reservation_generation!=generation||v.owner!=r.destination||
            v.kind!=ReceiptKind::DestinationInstalled||v.committed_cells!=r.reserved_cells||
            v.geometry_revision!=r.geometry_revision||v.material_revision!=r.material_revision||
            v.frontier.completed_tick!=s->capture.source.frontier.completed_tick||!v.frontier.body_generation||
-           v.frontier.completed_segments!=v.frontier.admitted_segments){
+           v.frontier.completed_segments!=v.frontier.admitted_segments||!same_physical(installed->state,s->capture.proposed_child)||
+           installed->atoms.size()!=s->capture.atoms.size()||!std::equal(installed->atoms.begin(),installed->atoms.end(),s->capture.atoms.begin(),same_atom)){
             s->state=State::Quarantined;return {};
         }
-        s->receipt=v;s->completed={r.destination,v.frontier,s->capture.proposed_child,v.material_revision,v.geometry_revision,s->capture.atoms};
-        s->state=State::InstalledPending;return receipt;
+        s->receipt=v;s->completed={r.destination,v.frontier,installed->state,v.material_revision,v.geometry_revision,std::move(installed->atoms)};
+        s->state=State::InstalledPending;return v;
     }
     bool acknowledge_installed(std::uint64_t tx,std::uint64_t generation,const Accept& authority){
         auto* s=find(tx);if(!s||s->state!=State::InstalledPending||s->reservation.reservation_generation!=generation||!authority||!authority(*s->receipt))return false;
@@ -117,13 +132,14 @@ public:
         auto it=slots_.find(tx);if(it==slots_.end()||it->second.state!=State::Active)return {};
         return it->second.completed;
     }
-    bool advance(std::uint64_t tx,const OwnerKey& owner,const Frontier& from,const Frontier& to,double duration,const Permit& interval_admitted){
+    bool advance(std::uint64_t tx,const OwnerKey& owner,const Frontier& from,const Frontier& to,double duration,const StepPermit& interval_admitted){
         auto* s=find(tx);if(!s||s->state!=State::Active||!matches(*s,owner,from)||!interval_admitted||
            !std::isfinite(duration)||duration<=0||duration>1||from.completed_tick==std::numeric_limits<std::uint64_t>::max()||
            to.completed_tick!=from.completed_tick+1||to.body_generation!=from.body_generation||
            to.completed_segments!=to.admitted_segments||to.admitted_segments==0||to.admitted_segments>16||
-           to.pose_serial<=from.pose_serial||!interval_admitted(s->capture,s->reservation))return false;
-        auto result=backend_.advance(owner,to,duration);
+           to.pose_serial<=from.pose_serial||!interval_admitted(s->completed,to,duration))return false;
+        std::optional<PhysicalState> result;
+        try{result=backend_.advance(owner,to,duration);}catch(...){s->state=State::Quarantined;return false;}
         const auto& old=s->completed.state;
         if(!result||!finite_physical(*result)||result->completed_tick!=to.completed_tick||
            !close_value(result->properties.mass,old.properties.mass)||!close_value(result->properties.inertia,old.properties.inertia)||
@@ -138,9 +154,13 @@ public:
     }
     // Verify destination credit through the common coordinator; never accept a
     // locally fabricated receipt as proof of another owner's inventory.
-    bool acknowledge_release(std::uint64_t tx,const OwnerKey& owner,const Frontier& f,const Permit& verify_real_credit){
-        auto* s=find(tx);if(!s||s->state!=State::Retiring||!matches(*s,owner,f)||!verify_real_credit||!verify_real_credit(s->capture,s->reservation))return false;
-        if(!backend_.retire_after_credit(owner)){s->state=State::Quarantined;return false;}
+    bool acknowledge_release(std::uint64_t tx,const OwnerKey& owner,const Frontier& f,const Receipt& destination_credit,const ReleasePermit& verify_real_credit){
+        auto* s=find(tx);if(!s||s->state!=State::Retiring||!matches(*s,owner,f)||!verify_real_credit||
+           destination_credit.contract_version!=version||destination_credit.kind!=ReceiptKind::DestinationInstalled||!destination_credit.transaction||
+           !destination_credit.reservation_generation||destination_credit.owner==owner||destination_credit.owner.world_incarnation!=owner.world_incarnation||
+           destination_credit.frontier.completed_tick!=f.completed_tick||destination_credit.committed_cells!=s->completed.atoms.size()||
+           !verify_real_credit(s->completed,destination_credit))return false;
+        try{if(!backend_.retire_after_credit(owner)){s->state=State::Quarantined;return false;}}catch(...){s->state=State::Quarantined;return false;}
         slots_.erase(tx);return true;
     }
 };
