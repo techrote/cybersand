@@ -1,7 +1,7 @@
 name: Cumulative native-material seam qualification
 on:
   push:
-    branches: [preflight/cumulative-production-convergence-completion-002]
+    branches: [preflight/cumulative-production-convergence-completion-002, qualification/cumulative-recovery-native-002]
     paths:
       - 'native/**'
       - 'Makefile'

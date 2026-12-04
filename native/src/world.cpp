@@ -4251,7 +4251,13 @@ void World::begin_tick(TickStats& stats) {
         constexpr std::size_t minimum_parallel_directory = 4U * epoch_clear_tasks;
         const auto directory_size = chunk_directory_.size();
         if (parallel_ != nullptr && parallel_->pool != nullptr &&
-            directory_size >= minimum_parallel_directory) {
+            directory_size >= minimum_parallel_directory &&
+            std::any_of(chunks_.begin(), chunks_.end(), [](const auto& resident) noexcept {
+                return resident.second->epochs_may_be_nonzero || resident.second->changed_this_tick;
+            })) {
+            // A fully clean epoch certificate needs no clearing task. Preserve
+            // the normal sparse-owner walk below and all mutation witnesses;
+            // avoid waking the entire pool merely to rediscover clean chunks.
             struct EpochContext {
                 Chunk* const* directory;
                 std::size_t size;

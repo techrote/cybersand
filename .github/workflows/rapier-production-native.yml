@@ -2,7 +2,7 @@ name: Rapier production native coupling builds
 
 on:
   push:
-    branches: [integration/rapier-production-convergence-002, integration/rapier-mechanical-consumer-convergence-005, integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
+    branches: [integration/rapier-production-convergence-002, integration/rapier-mechanical-consumer-convergence-005, integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001, qualification/cumulative-recovery-native-002]
     paths:
       # A production runtime selection requires fresh final-source qualification.
       - 'tools/rapier_production/runtime-selection.json'

@@ -1,0 +1,118 @@
+name: Cumulative recovery isolated native qualification
+
+# Candidate-only execution. The existing extension producer supplies actual
+# Linux/Windows build artifacts and LFS objects without moving a Git ref. The
+# existing literal native/material workflow supplies its full certificate and
+# worker-parity population. Neither the recovery integration nor predecessor
+# runtime selection is modified here.
+on:
+  push:
+    branches: [qualification/cumulative-recovery-native-002]
+    paths:
+      - 'native/**'
+      - 'godot/native_extension/**'
+      - 'Makefile'
+      - 'tools/ci/run_native_family.sh'
+      - 'tools/ci/native_execution_policy.py'
+      - 'tools/simulation_qualification/**'
+      - '.github/workflows/cumulative-recovery-native-qualification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cumulative-recovery-native-qualification-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CC: gcc-13
+  CXX: g++-13
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  original-native-tsan:
+    if: github.ref == 'refs/heads/qualification/cumulative-recovery-native-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retain exact source and unchanged complete-family allowance
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p build/native-parallel/tsan
+          git rev-parse HEAD HEAD^{tree} > build/native-parallel/tsan/source.txt
+          g++-13 --version > build/native-parallel/tsan/compiler.txt
+          python3 tools/ci/native_execution_policy.py inventory --output build/native-parallel/tsan/budgets.json
+      - name: Execute original 197-test and physical-hash-oracle TSan family
+        id: execute
+        run: |
+          set -euo pipefail
+          family_seconds="$(python3 tools/ci/native_execution_policy.py family-seconds tsan)"
+          python3 tools/ci/run_timed_command.py \
+            --policy-key native_suite_seconds --label native-family-tsan \
+            --timeout-seconds "$family_seconds" \
+            --output-dir build/native-parallel/tsan/family -- \
+            bash tools/ci/run_native_family.sh tsan build/native-parallel/tsan
+      - name: Retain original family outcome and source fingerprints
+        if: always()
+        env:
+          SUITE_OUTCOME: ${{ steps.execute.outcome }}
+        run: |
+          python3 tools/ci/verify_native_shards.py record \
+            --suite tsan --outcome "$SUITE_OUTCOME" \
+            --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" --output build/native-parallel
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-recovery-native-tsan-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/native-parallel/
+          if-no-files-found: error
+          retention-days: 90
+
+  original-full-law-diagnostic-spill:
+    if: github.ref == 'refs/heads/qualification/cumulative-recovery-native-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      TSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retain exact source and full-law controller identities
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p build/cumulative-recovery-diagnostic-spill
+          git rev-parse HEAD HEAD^{tree} > build/cumulative-recovery-diagnostic-spill/source.txt
+          g++-13 --version > build/cumulative-recovery-diagnostic-spill/compiler.txt
+          sha256sum tools/simulation_qualification/build.py tools/simulation_qualification/run_suite.py native/tests/test_wave_spill.cpp > build/cumulative-recovery-diagnostic-spill/controller.sha256
+      - name: Rebuild unchanged original full-law TSan spill control
+        run: |
+          set -euo pipefail
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx "$CXX" --mode tsan-verify --out build/cumulative-recovery-diagnostic-spill/bin --targets test_wave_spill > build/cumulative-recovery-diagnostic-spill/build.log 2>&1
+      - name: Execute unchanged spill control with its original retained allowance
+        run: python3 tools/simulation_qualification/run_suite.py build/cumulative-recovery-diagnostic-spill/bin --only test_wave_spill --out build/cumulative-recovery-diagnostic-spill/results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-recovery-full-law-spill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/cumulative-recovery-diagnostic-spill/*.txt
+            build/cumulative-recovery-diagnostic-spill/*.sha256
+            build/cumulative-recovery-diagnostic-spill/build.log
+            build/cumulative-recovery-diagnostic-spill/bin/build.json
+            build/cumulative-recovery-diagnostic-spill/results/
+          if-no-files-found: error
+          retention-days: 90

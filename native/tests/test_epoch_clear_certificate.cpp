@@ -146,6 +146,39 @@ Observation run(const std::string& family, unsigned workers, bool trace) {
     }
     return {stream, world->content_hash(), world->physical_state_hash()};
 }
+
+void idle_pool_completion() {
+    auto settings = config(4, "quiet");
+    World world(settings);
+    // The 8x8 resident directory reaches the existing parallel clear boundary.
+    world.reserve_region({0, 0, 256, 256});
+    world.set_simulation_region(RectI64{0, 0, 256, 256});
+    world.set(16, 16, Material::Wall);
+    for (unsigned tick = 1; tick <= 300; ++tick) (void)world.tick();
+    const auto completed = world.worker_pool_diagnostics();
+    for (unsigned tick = 301; tick <= 600; ++tick) {
+        const auto stats = world.tick();
+        require(!world.has_failed() && stats.visited_cells == 0 && stats.moved_cells == 0 &&
+                stats.active_blocks_after == 0 && stats.scheduled_cores == 0,
+                "clean epoch fixture must remain at literal native rest");
+    }
+    const auto rested = world.worker_pool_diagnostics();
+    require(rested.completed_dispatches == completed.completed_dispatches &&
+            rested.completed_tasks == completed.completed_tasks,
+            "clean epoch rest must not wake workers for empty clearing tasks");
+    // Sparse excluded authoring still invalidates its certificate. The existing
+    // verification define checks every stored cell after the following wrap.
+    world.set(1'000'000, 16, Material::Copper);
+    for (unsigned tick = 601; tick <= 800; ++tick) {
+        const auto stats = world.tick();
+        require(!world.has_failed() && stats.tick == tick, "sparse epoch continuation failed");
+    }
+    const auto saved = world.save_physical_state();
+    auto restored = World::restore_physical_state(settings, saved);
+    require(restored && restored->save_physical_state() == saved &&
+            restored->physical_state_hash() == world.physical_state_hash(),
+            "clean epoch dispatch guard changed sparse canonical state");
+}
 }
 int main(int argc, char** argv) {
     try {
@@ -160,6 +193,7 @@ int main(int argc, char** argv) {
             std::cout << "EPOCH_CERTIFICATE " << family << " stream=" << one.stream
                 << " content=" << one.content << " physical=" << one.physical << '\n';
         }
+        idle_pool_completion();
         std::cout << "EPOCH_CERTIFICATE PASS checks=" << checks << '\n';
         return 0;
     } catch (const std::exception& error) {
