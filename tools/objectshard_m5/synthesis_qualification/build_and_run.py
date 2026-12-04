@@ -59,6 +59,9 @@ def source():
 
 def execute(label, command, out, timeout=1800, marker=None, cwd=ROOT):
     row = qualify.execute(label, [str(x) for x in command], out, timeout, marker=marker, cwd=cwd)
+    if row["status"] != "pass":
+        print("M5_FAILURE_TAIL "+label, flush=True)
+        print((out/(label+".log")).read_text(errors="replace")[-12000:], flush=True)
     require(row["status"]=="pass", label+" failed; original receipt retained")
     return row
 
@@ -110,14 +113,19 @@ def native(args):
             [compiler,*flags,"tools/objectshard_m5/native_debris/world_owner_probe.cpp",*WORLD,"/Fe:"+str(owner)],out))
     else:
         target="build/test_object_shard_coordinator"+("_sanitized" if mode=="sanitizer" else "")
-        records.append(execute("compile-coordinator",["make","-j1","CXX="+compiler,target],out,3600))
-        records.append(execute("coordinator",[ROOT/target],out))
         objects=ROOT/"build/objectshard-objects"
         if mode=="sanitizer":objects/="sanitized"
+        world_objects=[objects/(Path(p).stem+".o") for p in WORLD]
+        # Explicit goals retain the implicit-rule products needed by the
+        # second actual-World witness. Do not depend on discarded intermediates.
+        records.append(execute("compile-coordinator",["make","-j1","CXX="+compiler,target,
+            *[p.relative_to(ROOT) for p in world_objects]],out,3600))
+        records.append(execute("coordinator",[ROOT/target],out))
+        require(all(p.is_file() for p in world_objects),"Make did not retain actual World object files")
         owner=out/"native-owner"
         records.append(compile_native("compile-native-owner",[compiler,*flags,
             "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
-            *[objects/(Path(p).stem+".o") for p in WORLD],"-o",owner],out))
+            *world_objects,"-o",owner],out))
     records.append(execute("native-owner",[owner],out,1200))
     require(source()==identity,"Native source changed during execution")
     summary={"schema":"cybersand.m5.synthesis-native-campaign.v1","source":identity["commit"],
@@ -215,8 +223,11 @@ def engine(args):
             if marker=="M5_SYNTHESIS_RESULT":
                 reduction=reduce_report(report)
                 write(out/(label+".independent-reduction.json"),reduction)
+                print("M5_INDEPENDENT_REDUCTION "+json.dumps(reduction,sort_keys=True),flush=True)
         except (ValueError,KeyError,TypeError,json.JSONDecodeError) as error:
             errors.append({"test":filename,"reason":str(error)})
+            print("M5_FAILURE_TAIL "+label+": "+str(error),flush=True)
+            print((out/(label+".log")).read_text(errors="replace")[-12000:],flush=True)
         results.append({"test":filename,"test_sha256":digest(path),"process":row,"report":report,
             "independent_reduction":reduction})
     require(source()==identity,"Source changed during actual-engine execution")

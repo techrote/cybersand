@@ -64,10 +64,23 @@ bool shapes(PhysicsServer2D* server,RID rid,std::span<const os::Rect> expected,
         actual.push_back(row);
     }return true;
 }
+bool scene_shape_policy(Node* node) {
+    // Selected owner installs one direct CollisionShape2D child per exact
+    // rectangle. Disabled and one-way scene shapes are outside this domain.
+    std::int64_t count=0;
+    for(int i=0;i<node->get_child_count();++i){
+        auto* child=node->get_child(i);
+        if(!child->is_class("CollisionShape2D"))continue;
+        if(bool(child->get("disabled"))||bool(child->get("one_way_collision")))return false;
+        ++count;
+    }
+    auto* body=Object::cast_to<CollisionObject2D>(node);
+    return body&&count==PhysicsServer2D::get_singleton()->body_get_shape_count(body->get_rid());
+}
 Dictionary body(RigidBody2D* node,const os::Shard& shard,const os::PoseSample& pose,
         bool frozen,RID space) {
     Dictionary d;d["verified"]=false;
-    if(!node||!node->is_inside_tree())return d;
+    if(!node||!node->is_inside_tree()||!scene_shape_policy(node))return d;
     auto* p=PhysicsServer2D::get_singleton();if(!p)return d;
     const auto rid=node->get_rid();if(!rid.is_valid()||p->body_get_object_instance_id(rid)!=node->get_instance_id())return d;
     const auto installed_space=p->body_get_space(rid);
@@ -168,7 +181,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         !world_||world_->has_failed()||world_->is_tick_in_progress()||shard_quarantined_)
         return refuse("exclusive_completed_main_owner_required");
     if(mechanical_.internal_operation||mechanical_.committing_tick||
-        mechanical_.phase==MechanicalPhase::Prepared||mechanical_.phase==MechanicalPhase::AwaitingNativeTick||
+        mechanical_.phase==MechanicalPhase::Ready||mechanical_.phase==MechanicalPhase::Prepared||mechanical_.phase==MechanicalPhase::AwaitingNativeTick||
         mechanical_.phase==MechanicalPhase::Partial||mechanical_.phase==MechanicalPhase::Held)
         return refuse("mechanical_interval_pending");
     auto& c=*shard_lab_->coordinator_;const auto proof=c.m4_owner_readback();
@@ -304,7 +317,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
                     entry["node"].get_type()!=Variant::OBJECT)return refuse("terrain_node_identity");
                 if(id==wanted.id){++matches;terrain=Object::cast_to<StaticBody2D>(static_cast<Object*>(entry["node"]));}
             }
-            if(matches!=1||!terrain||!terrain->is_inside_tree())return refuse("actual_terrain_node_required");
+            if(matches!=1||!terrain||!terrain->is_inside_tree()||!scene_shape_policy(terrain))return refuse("actual_terrain_node_required");
             const RID rid=terrain->get_rid();Array geometry;
             const Transform2D transform=p->body_get_state(rid,PhysicsServer2D::BODY_STATE_TRANSFORM);
             if(!rid.is_valid()||p->body_get_object_instance_id(rid)!=terrain->get_instance_id()||

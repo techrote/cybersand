@@ -1,0 +1,16 @@
+{
+  "run_id": 47404569242,
+  "source": "effc51415787e1fd049848cc88e5d624f8cae50c",
+  "artifact_ids": [
+    15878871914,
+    15878353619
+  ],
+  "files": [
+    "compile-native-owner.log",
+    "test_object_shard_m5_synthesis.log",
+    "test_object_shard_microfragment_same_space.log",
+    "test_object_shard_microfragment_raw_physics.log",
+    "engine-campaign.json",
+    "native-campaign.json"
+  ]
+}
