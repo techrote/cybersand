@@ -146,9 +146,9 @@ func run() -> void:
 	for segments: int in [1,2,4,8,16]:
 		for material: int in [7,43,62]:
 			fixture(4,2,material,segments,1)
-	for population: int in [1,8,16]:
+	for population: int in [8,16]:
 		fixture(4,2,7,4,population)
 	var leases_clear: bool = (get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty()
 	print("M5_FULL_RIGID_SUMMARY ",JSON.stringify({"rows":rows.size(),"failures":failures,
 		"leases_clear":leases_clear,"scope":"actual full rigid reference apparatus; not mixed representation or physical fidelity qualification"}))
-	quit(0 if failures.is_empty() and leases_clear and rows.size() == 26 else 1)
+	quit(0 if failures.is_empty() and leases_clear and rows.size() == 25 else 1)
