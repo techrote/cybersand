@@ -1,0 +1,126 @@
+{
+  "schema": "m5-native-debris-world-002-qualification-v1",
+  "disposition": "DRAFT_HOLD_PARTIAL_DONOR",
+  "source": "d70e91ad376ff721c4f05edf1c7f2b770cf1027d",
+  "tree": "a15672a7878982dc6df3ebb176f36924ad6deef7",
+  "predecessor": {
+    "source": "141d0afc42db3daa3434564cc9eb19a0210ad748",
+    "run": 47377981344,
+    "artifacts": [
+      15860869612,
+      15861823009,
+      15863075772
+    ],
+    "isolated_functional": 37,
+    "flight": 14,
+    "world_matrix": 20,
+    "all_archives_verified": true
+  },
+  "campaigns": [
+    {
+      "source": "46095c5a54551c88f06b9678ecf05bae8271415a",
+      "tree": "09bc46eebc3913f7d25bd2333221b752dc8ecc21",
+      "run": 47387133193,
+      "jobs": [
+        {
+          "platform": "linux_opt",
+          "artifact": 15867637561,
+          "sha256": "2638a8b02cd8899244f8a98ed03895ff2b00e1158fe386430d439df5a7f110d0",
+          "records": 56,
+          "max_dense": 65536
+        },
+        {
+          "platform": "linux_sanitized",
+          "artifact": 15868167016,
+          "sha256": "bc4f563aef311911b04f3771b59e1f2bcb76f3adcb19ceed5396ea66f1e058b5",
+          "records": 54,
+          "max_dense": 4096
+        },
+        {
+          "platform": "windows_msvc",
+          "artifact": 15868416902,
+          "sha256": "5ca2af36b6b26a2ca17a23f7a2927c9fca93518829ccd132799ac63170f8dcfc",
+          "records": 54,
+          "max_dense": 4096
+        }
+      ],
+      "status": "PASS",
+      "archive_integrity": "PASS",
+      "world_matrix_each": 40
+    },
+    {
+      "source": "d70e91ad376ff721c4f05edf1c7f2b770cf1027d",
+      "tree": "a15672a7878982dc6df3ebb176f36924ad6deef7",
+      "run": 47387608232,
+      "jobs": [
+        {
+          "platform": "linux_opt",
+          "artifact": 15869531912,
+          "sha256": "0d908dbdbb6c1704ef622a3b1acf9618f785b342e40eb384fdafe569e189dc46",
+          "records": 57,
+          "max_dense": 65536
+        },
+        {
+          "platform": "linux_sanitized",
+          "artifact": 15869132277,
+          "sha256": "b912739529498ab1f567e9f2f9a6ebb045e388cf063b3093c20dd31ff444e274",
+          "records": 55,
+          "max_dense": 4096
+        },
+        {
+          "platform": "windows_msvc",
+          "artifact": 15869208429,
+          "sha256": "982cd7ad115ff8f3439ab6b64fa6b470b1b6fd8289110ddb3744b934ea3406b5",
+          "records": 55,
+          "max_dense": 4096
+        }
+      ],
+      "status": "PASS",
+      "archive_integrity": "PASS",
+      "world_matrix_each": 40,
+      "repeat_release": "PASS",
+      "represented_momentum": "PASS",
+      "largest_dense": {
+        "population": 65536,
+        "deposited": 65536,
+        "contacts": 65536,
+        "relocations": 329216,
+        "loaded_intervals": 12,
+        "total_intervals": 48,
+        "loaded_p50_ns": 924453,
+        "loaded_worst_ns": 23874608,
+        "overall_p95_ns": 21143877,
+        "admission_ns": 4239103,
+        "storage_lower_bound_bytes": 6305624
+      }
+    }
+  ],
+  "scheduling_inventory": {
+    "run": 47387620519,
+    "status": "PASS",
+    "full_documentation": "CANCELLED"
+  },
+  "common_registry": {
+    "count": 405,
+    "matched_executed": 0,
+    "not_run": 405,
+    "fixture_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+    "mapping_output_sha256": "9bc80509894a782ce781654aa661cfbd26eef9a19c11764cc4419bcb75410a81"
+  },
+  "outstanding": [
+    "universal mutation incarnation",
+    "common Registry source debit",
+    "actual native off-grid credit",
+    "post-debit recovery and live-carrier teardown",
+    "per-atom v1 event replay",
+    "actual parent COM capture",
+    "actual worker participation",
+    "continuous full geometry calibration",
+    "sustained dense interactions",
+    "automatic resting wake",
+    "reciprocal forces and chemistry beyond tested cases",
+    "full native and GDExtension regression",
+    "portable evaluator",
+    "physical owner acceptance"
+  ]
+}
