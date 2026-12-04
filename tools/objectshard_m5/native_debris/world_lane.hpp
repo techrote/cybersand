@@ -4,6 +4,7 @@
 #include "lab.hpp"
 #include "cybersand/world.hpp"
 #include "cybersand/material_rules.hpp"
+#include <atomic>
 #include <chrono>
 #include <unordered_set>
 
@@ -49,17 +50,19 @@ Hit finite_prefix(Pos from,Pos to,Blocked&& blocked) {
     return {last,false};
 }
 struct Stats {
-    std::uint64_t admitted{},deposited{},revoked{},contacts{},queries{},relocations{},intervals{};
+    std::uint64_t admitted{},deposited{},revoked{},contacts{},queries{},relocations{},intervals{},updates{};
+    // Unit-square structural policy, represented q256 linear momentum only.
+    std::int64_t launch_x{},launch_y{},gravity_y{},clamp_y{},contact_x{},contact_y{},revoked_x{},revoked_y{};
     std::uint64_t motion_ns{},native_ns{},publication_ns{};
 };
 struct Observation {
-    std::uint64_t world{},session{},completed_tick{};
+    std::uint64_t world{},session{},lane_generation{},completed_tick{};
     std::vector<Piece> motion; // value-only; never material credit
     Stats stats{};
 };
 class Lane {
     cybersand::World& w_;
-    const std::uint64_t world_,session_;
+    const std::uint64_t world_,session_,generation_;
     const int width_,height_;
     const std::size_t cap_;
     Contact contact_;
@@ -69,6 +72,16 @@ class Lane {
     Stats stats_{};
     bool held_{};
     using Clock=std::chrono::steady_clock;
+    static std::uint64_t next_generation(){
+        static std::atomic<std::uint64_t> serial{0};
+        auto old=serial.load(std::memory_order_relaxed);
+        do{if(old==UINT64_MAX)throw std::overflow_error("lane generation exhausted");}
+        while(!serial.compare_exchange_weak(old,old+1,std::memory_order_relaxed));
+        return old+1;
+    }
+    void revoke_motion(const Piece& p)noexcept{
+        stats_.revoked_x-=p.v.x;stats_.revoked_y-=p.v.y;++stats_.revoked;
+    }
     static std::uint64_t ns(Clock::time_point start){
         return std::uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count());
     }
@@ -78,7 +91,8 @@ class Lane {
     Cell read(Pos p)const{return {w_.stored_state_a(p.x,p.y),w_.stored_temperature(p.x,p.y),
         static_cast<std::uint8_t>(w_.stored_material(p.x,p.y)),w_.stored_state_b(p.x,p.y)};}
     void revoke_all() noexcept {
-        stats_.revoked+=live_.size(); live_.clear();claims_.clear();published_.clear();
+        for(const auto& p:live_)revoke_motion(p);
+        live_.clear();claims_.clear();published_.clear();
     }
     bool identity() noexcept {
         if(held_||w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
@@ -100,7 +114,7 @@ class Lane {
     void prune(bool deposits) {
         std::size_t out=0;
         for(auto p:live_){
-            if(!current(p)){claims_.erase(key(floor_cell(p.q)));++stats_.revoked;}
+            if(!current(p)){claims_.erase(key(floor_cell(p.q)));revoke_motion(p);}
             else if(deposits&&p.parked){claims_.erase(key(floor_cell(p.q)));++stats_.deposited;}
             else live_[out++]=p;
         }
@@ -124,7 +138,7 @@ class Lane {
     }
 public:
     Lane(cybersand::World& w,std::uint64_t session,int width,int height,std::size_t cap,Contact contact):
-        w_(w),world_(w.material_audition_world_id()),session_(session),width_(width),height_(height),
+        w_(w),world_(w.material_audition_world_id()),session_(session),generation_(next_generation()),width_(width),height_(height),
         cap_(cap),contact_(contact),tick_(w.completed_tick_index()),revision_(w.hard_surface_revision()){
         if(!world_||!session||width<1||height<1||width>4096||height>4096||cap>65536||
             w.has_failed()||w.is_tick_in_progress())throw std::invalid_argument("World lane envelope");
@@ -146,7 +160,7 @@ public:
     }
     Admission admit(Pos p,Velocity v){
         if(!fence())return Admission::held;
-        if(live_.size()==cap_||serial_==UINT64_MAX)return Admission::capacity;
+        if(live_.size()==cap_||serial_==UINT64_MAX||stats_.admitted>=1'000'000'000ULL)return Admission::capacity;
         if(!inside(p)||v.x < -speed_cap||v.x>speed_cap||v.y < -speed_cap||v.y>speed_cap)
             return Admission::invalid;
         if(masked(p)||claims_.contains(key(p)))return Admission::occupied;
@@ -154,17 +168,20 @@ public:
         if(!admissible(c)||!cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(c.material)))
             return Admission::unsupported;
         claims_.insert(key(p));live_.push_back({++serial_,c,centre(p),v,false});
-        ++stats_.admitted;return Admission::accepted;
+        ++stats_.admitted;stats_.launch_x+=v.x;stats_.launch_y+=v.y;return Admission::accepted;
     }
     // The lane itself executes exactly one successful native tick. No call
     // from an active native worker, no external tick/edits between phases.
     bool advance(unsigned segments=1) {
         if(!(segments==1||segments==2||segments==4||segments==8||segments==16)||!fence())return false;
         try{
+            if(stats_.updates+live_.size()>1'000'000'000ULL){held_=true;revoke_all();return false;}
             auto start=Clock::now();prune(false);
             for(auto& p:live_){
                 const Pos origin=p.q,source=floor_cell(p.q);
-                p.v.y=std::min(p.v.y+gravity,speed_cap);
+                ++stats_.updates;const int accelerated=p.v.y+gravity;
+                p.v.y=std::min(accelerated,speed_cap);
+                stats_.gravity_y+=gravity;stats_.clamp_y+=p.v.y-accelerated;
                 Pos dest=source;bool hit=false;
                 for(unsigned s=1;s<=segments&&!hit;++s){
                     const Pos target{origin.x+p.v.x*int(s)/int(segments),origin.y+p.v.y*int(s)/int(segments)};
@@ -179,7 +196,7 @@ public:
                 if(dest!=source&&!relocate(source,dest,p.cell)){
                     held_=true;w_.quarantine_external_coupling();revoke_all();return false;
                 }
-                if(hit){p.v={};p.parked=true;++stats_.contacts;}
+                if(hit){stats_.contact_x-=p.v.x;stats_.contact_y-=p.v.y;p.v={};p.parked=true;++stats_.contacts;}
             }
             stats_.motion_ns=ns(start);start=Clock::now();
             (void)w_.tick();stats_.native_ns=ns(start);
@@ -189,7 +206,11 @@ public:
             ++tick_;++stats_.intervals;start=Clock::now();
             if(w_.hard_surface_revision()!=revision_){revoke_all();revision_=w_.hard_surface_revision();}
             else prune(true);
-            published_=live_;stats_.publication_ns=ns(start);
+            published_=live_;
+            // Only publish the acknowledged grid centre, not the fractional
+            // integration accumulator (which is not occupied World geometry).
+            for(auto& p:published_)p.q=centre(floor_cell(p.q));
+            stats_.publication_ns=ns(start);
             return true;
         }catch(...){held_=true;w_.quarantine_external_coupling();revoke_all();return false;}
     }
@@ -197,7 +218,7 @@ public:
         if(held_||w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
             w_.completed_tick_index()!=tick_||w_.hard_surface_revision()!=revision_)
             throw std::logic_error("stale motion observation");
-        return {world_,session_,tick_,published_,stats_};
+        return {world_,session_,generation_,tick_,published_,stats_};
     }
 };
 } // namespace m5_debris::world_v2

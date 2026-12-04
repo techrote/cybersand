@@ -20,12 +20,18 @@ static void setup(World& w,int width,int height){
 static void validate(World& w,const Lane& lane){
     auto o=lane.completed();
     check(o.world==w.material_audition_world_id()&&o.completed_tick==w.completed_tick_index(),"publication frontier");
+    std::int64_t px=0,py=0;
     for(const auto& p:o.motion){
+        px+=p.v.x;py+=p.v.y;
+        check(p.q==centre(floor_cell(p.q)),"acknowledged grid centre");
         auto c=floor_cell(p.q);
         check(w.stored_material(c.x,c.y)==static_cast<Material>(p.cell.material)&&
           w.stored_state_a(c.x,c.y)==p.cell.a&&w.stored_state_b(c.x,c.y)==p.cell.b&&
           w.stored_temperature(c.x,c.y)==p.cell.temperature&&!w.transient_obstacle_at(c.x,c.y),"stale published claim");
     }
+    const auto& s=o.stats;
+    check(px==s.launch_x+s.contact_x+s.revoked_x&&
+          py==s.launch_y+s.gravity_y+s.clamp_y+s.contact_y+s.revoked_y,"represented momentum ledger");
 }
 static void geometry(){
     auto obstacle=[](Pos p){return p==Pos{3,1};};
@@ -70,6 +76,36 @@ static void fencing(){
      w.clear();check(!lane.advance()&&lane.held()&&lane.active()==0,"World incarnation fence");}
     std::cout<<"{\"case\":\"world-fencing\",\"scope\":\"actual_world\",\"materials\":3,\"status\":\"PASS\"}\n";
 }
+static void repeated_release(){
+    World w;setup(w,64,64);
+    for(int x=0;x<64;++x){w.set(x,20,Material::Wall);w.set(x,35,Material::Wall);}
+    w.set(8,8,Material::Wood);
+    std::uint64_t generation=0;
+    {
+        Lane lane(w,13,64,64,1,Contact::finite);
+        check(lane.admit({8,8},{0,512})==Admission::accepted,"first release");
+        for(int i=0;i<32;++i){check(lane.advance(),"first settle");validate(w,lane);}
+        check(lane.stats().deposited==1&&w.stored_material(8,19)==Material::Wood,"first deposit");
+        generation=lane.completed().lane_generation;
+    }
+    {
+        Lane lane(w,13,64,64,1,Contact::finite);
+        check(lane.completed().lane_generation!=generation,"lane incarnation reuse");
+        check(lane.before_external_edit(),"support edit fence");
+        w.set(8,20,Material::Empty);
+        check(lane.admit({8,19},{0,512})==Admission::accepted,"explicit readmission after support removal");
+        for(int i=0;i<32;++i){check(lane.advance(),"second settle");validate(w,lane);}
+        check(lane.stats().deposited==1&&w.stored_material(8,34)==Material::Wood&&
+              census(w,64,64)[7]==1,"conservative re-release");
+    }
+    w.set(10,8,Material::RedBrick);
+    Lane lane(w,13,64,64,1,Contact::finite);
+    check(lane.admit({10,8},{1024,0})==Admission::accepted,"mutation admit");
+    w.set_temperature(10,8,400);
+    check(lane.advance()&&lane.stats().revoked==1&&lane.stats().relocations==0,"state mutation revocation");
+    validate(w,lane);
+    std::cout<<"{\"case\":\"repeated-release\",\"scope\":\"actual_world\",\"status\":\"PASS\",\"automatic_wake\":false}\n";
+}
 static void world_matrix(){
     for(auto contact:{Contact::point,Contact::finite})
     for(unsigned workers:{1U,2U,4U,6U})for(unsigned seg:{1U,2U,4U,8U,16U}){
@@ -113,10 +149,13 @@ static void dense(unsigned max_population){
         auto start=Clock::now();
         for(unsigned i=0;i<count;++i)check(lane.admit({2+2*int(i%unsigned(cols)),2+2*int(i/unsigned(cols))},{0,256})==Admission::accepted,"dense admit");
         auto admission_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count();
-        std::vector<std::uint64_t> total,motion,native,publication,readback;
+        std::vector<std::uint64_t> total,loaded,motion,native,publication,readback;
+        const auto initial_storage=lane.storage_lower_bound();
         for(int i=0;i<48;++i){
+            const auto active=lane.active();
             start=Clock::now();check(lane.advance(),"dense interval");
             total.push_back(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count());
+            if(active)loaded.push_back(total.back());
             motion.push_back(lane.stats().motion_ns);native.push_back(lane.stats().native_ns);publication.push_back(lane.stats().publication_ns);
             start=Clock::now();validate(w,lane);check(census(w,width,height)==before,"dense inventory");
             readback.push_back(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count());
@@ -125,8 +164,9 @@ static void dense(unsigned max_population){
         const auto& s=lane.stats();
         std::cout<<"{\"case\":\"dense-rubble\",\"population\":"<<count<<",\"workers_requested\":4,\"intervals\":48,\"contacts\":"<<s.contacts
           <<",\"deposited\":"<<s.deposited<<",\"active\":"<<lane.active()<<",\"queries\":"<<s.queries
-          <<",\"relocations\":"<<s.relocations<<",\"admission_ns\":"<<admission_ns<<",\"storage_lower_bound_bytes\":"<<lane.storage_lower_bound()
+          <<",\"relocations\":"<<s.relocations<<",\"admission_ns\":"<<admission_ns<<",\"initial_storage_lower_bound_bytes\":"<<initial_storage<<",\"storage_lower_bound_bytes\":"<<lane.storage_lower_bound()
           <<",\"p50_ns\":"<<pct(total,50)<<",\"p95_ns\":"<<pct(total,95)<<",\"p99_ns\":"<<pct(total,99)<<",\"worst_ns\":"<<pct(total,100)
+          <<",\"loaded_intervals\":"<<loaded.size()<<",\"loaded_p50_ns\":"<<pct(loaded,50)<<",\"loaded_p95_ns\":"<<pct(loaded,95)<<",\"loaded_p99_ns\":"<<pct(loaded,99)<<",\"loaded_worst_ns\":"<<pct(loaded,100)
           <<",\"motion_p50_ns\":"<<pct(motion,50)<<",\"native_p50_ns\":"<<pct(native,50)<<",\"publication_p50_ns\":"<<pct(publication,50)
           <<",\"readback_p50_ns\":"<<pct(readback,50)<<",\"status\":\"PASS\"}\n";
     }
@@ -168,7 +208,7 @@ static void inherited(){
 }
 int main(int argc,char** argv){
     try{
-        geometry();inherited();fencing();world_matrix();environmental();
+        geometry();inherited();fencing();repeated_release();world_matrix();environmental();
         dense(argc>1?unsigned(std::stoul(argv[1])):4096U);
     }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }
