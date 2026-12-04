@@ -159,6 +159,32 @@ class SchedulingPolicyTests(unittest.TestCase):
                     self.assertGreater(child_minutes, 0)
                     self.assertGreaterEqual(int(job['timeout-minutes']), child_minutes + 10)
 
+    def test_published_checkout_gate_is_bounded_and_cannot_repeat_candidate_or_package_populations(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = yaml.load((root / '.github/workflows/cumulative-production-published-runtime.yml').read_text(),
+                             Loader=WorkflowLoader)
+        self.assertEqual(workflow['on']['push']['branches'], ['integration/cumulative-production-admission-closure-001'])
+        paths = workflow['on']['push']['paths']
+        self.assertEqual(len(paths), 8)
+        self.assertEqual(len(set(paths)), 8)
+        self.assertTrue(all(path.startswith(('godot/addons/cybersand_native/', 'godot/addons/godot-rapier2d/')) for path in paths))
+        self.assertTrue(all('runtime-provenance' in path or '/bin/' in path for path in paths))
+        job = workflow['jobs']['committed-checkout']
+        self.assertEqual(len(job['strategy']['matrix']['include']), 2)
+        self.assertEqual(job['strategy']['max-parallel'], '2')
+        self.assertEqual(job['strategy']['fail-fast'], 'false')
+        self.assertGreaterEqual(int(job['timeout-minutes']), sum(int(step['timeout-minutes']) for step in job['steps']))
+        self.assertLessEqual(int(job['timeout-minutes']), 360)
+        script = '\n'.join(step.get('run', '') for step in job['steps'])
+        for forbidden in ('qualify_application.py', 'package_evaluator.py', '--rapier-build', '--native-build', '--cases'):
+            self.assertNotIn(forbidden, script)
+        self.assertIn('qualify_published.py', script)
+        self.assertIn('application_qualification_matches_current', script)
+        self.assertIn('publication.publication_frontier', script)
+        preparation = next(index for index, step in enumerate(job['steps']) if 'core.longpaths true' in step.get('run', ''))
+        checkout = next(index for index, step in enumerate(job['steps']) if step.get('uses', '').startswith('actions/checkout@'))
+        self.assertLess(preparation, checkout)
+
     def test_cumulative_campaigns_fit_before_separately_gated_packaging(self):
         root = Path(__file__).resolve().parents[2]
         workflow = yaml.load((root / '.github/workflows/cumulative-mechanical-001.yml').read_text(),

@@ -14,6 +14,16 @@ python3 tools/rapier_production/runtime_publication.py \
   --output /path/to/new-review-directory
 ```
 
+For the cumulative admission campaign, add
+`--runtime-selection tools/cumulative_mechanical/runtime-selection.json`.
+The legacy production selection remains the default. Only these two reviewed
+programme paths are accepted; there is no path discovery, fallback or digest
+refresh. Preparation authenticates the chosen file at the actual qualified
+source against the original acquisition digest. New provenance records and the
+preparation receipt retain its path and SHA-256. Validation rechecks the selected
+original artifact identity and exact manifest member. Historical provenance
+without this additive binding remains subject to its original strict checks.
+
 The result contains `backend-windows.json`, `native-windows.json` and a preparation
 receipt; Linux uses the corresponding Linux names. Metadata means the original
 artifact object from the GitHub Actions REST API, including its run/source,
@@ -98,3 +108,24 @@ and the distinct preparation versus later-development boundaries. These use
 explicit synthetic receipts and never claim physical execution. Actual positive
 archive preparation is a separate evidence item tied to the original hosted
 application source and runtime identities.
+
+## Cumulative committed-checkout execution
+
+The successor [committed runtime workflow](../../.github/workflows/cumulative-production-published-runtime.yml)
+triggers only when one of the eight existing publication paths changes on
+`integration/cumulative-production-admission-closure-001`. It materializes the
+actual committed LFS identities, verifies the exact published application
+frontier, and invokes the unchanged twelve-case `qualify_published.py` gate
+headless and graphically on Linux and Windows. It does not repeat candidate
+qualification, rebuild a runtime or construct another package. All original
+1,800-second internal wall budgets, 600-second process bounds, natural-exit
+checks and immutable source checks remain unchanged. The two-platform matrix
+is capped at two independent jobs. Each 150-minute parent covers the explicit
+142-minute step sum and eight minutes of teardown headroom.
+
+Commit this workflow and all other application/apparatus changes before the
+full-application source freeze. Preparation and the publication commit may
+then change only the four libraries and their four provenance files. Actual
+post-publication execution remains required; a prepared manifest or uploaded
+LFS object alone is not an executed committed-checkout result. Portable archive
+qualification and physical Windows owner acceptance remain separate.

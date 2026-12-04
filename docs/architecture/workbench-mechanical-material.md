@@ -241,8 +241,9 @@ mature checkpoint, with the same botanical and Sand/Water edits but no mechanica
 objects, retires the entire crown. The mixed run produces 7,204 depleted native
 Wood cells and retains 1,782 living cells below the blocker, but those positive
 results do not erase the ten retained crown cells. The fixture keeps its zero
-living-crown assertion and nonzero process exit; this is an explicit mixed-domain
-limitation requiring further native/mechanical reconciliation.
+living-crown assertion and nonzero process exit. This was an explicit
+mixed-domain defect in that source; the admission-closure correction and fresh
+execution below preserve the original failure.
 
 Source masks suspend native source processing, and a masked parent can suspend
 support observation even when its stored material has become Empty. The original
@@ -284,11 +285,26 @@ the strict cumulative selected-engine fixture. Original failed executions remain
 failed; fresh source-matched selected-engine and Windows executions are separate
 admission gates.
 
+The first corrected source, `efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3`, was
+independently executed with its fresh GCC 13.3 native candidate, official Godot
+4.7 and the selected Rapier runtime. The unchanged strict fixture completed
+naturally with 24,389 checks and no failures: zero living cells above the blocker,
+1,782 below, 7,204 native Wood cells, exact Steel accounting and all 2,048 native
+intervals completed. The original failed source was first independently replayed
+and reproduced its 24,901-check failure. The 512-check difference is the original
+fixture's conditional 128-interval physical-unmask diagnostic, which is entered
+only after the crown assertion fails. No assertion or horizon was reduced.
+The same first corrected runtime passed the existing worker/segment matrix for
+one and four native workers and every segment count from one through sixteen,
+plus partial/cancelled interval and original same-World Acid/Wood witnesses.
+These Linux checkpoint results, hashes and remaining gates are recorded in
+`docs/audits/cumulative-production-admission-closure-001/native/native-closure.json`.
+
 ### Natural dead-Wood continuation
 
 The separate `test_workbench_mechanical_biology_return.gd` inherits the complete
-strict mature fixture, including its failed crown-retirement assertion, then
-continues after the physical-unmask control. A supported settled six-cell Steel
+strict mature fixture. In the original failed-source execution it continues
+after the physical-unmask control. A supported settled six-cell Steel
 body returns into the same native World and releases exactly one ownership slot.
 Existing bounded discovery then admits a seventy-cell native Wood component
 whose depleted `state_a=255` was produced by the original biological law. No
@@ -313,6 +329,16 @@ back from the actual physics server after each installed geometry revision.
 Eight retained Fire/Smoke products at the last observation have zero rigid mass
 under the unchanged carrier policy. This evidence does not supply the separately
 unfulfilled material-density policy.
+
+On the first corrected source above, the unchanged continuation also completed
+naturally: 27,068 checks and no failures. It retained the seventy-cell natural
+Wood admission, sixteen-body ceiling, finite Pulse displacement and six-cell
+structural cut, and observed one chemically consumed Wood cell and twelve owned
+Fire products by its 512-interval sample. This execution no longer needs the
+original conditional 128-interval lift control, so the continuation starts at a
+different native frontier. The original 512-interval no-burn and 556-interval
+first-burn observations remain historical results, not retrospectively passed
+requirements. Neither execution admits living biological state as a rigid body.
 
 These are continued physical and chemical controls within the original World,
 not a reconstruction of coherent material. The strict inherited failure still
@@ -352,7 +378,8 @@ Full admission, exact coordinate/body identity, fresh composition revisions,
 chemistry-claim retirement and contact/ballistic accumulator resets remain in
 force. The rejected cross-tick prototype lost blocked-Sand contacts and is not
 an admitted optimization. In particular, this change does not remove the mature
-mixed specimen's persistent per-native-tick work or its masked-crown limitation.
+mixed specimen's persistent per-native-tick work or the original masked-crown
+defect. The later contact correction above is a separate change.
 
 The independent `test_transient_composition_discovery.cpp` enables the opt-in
 settled-discovery observer. Across repeated publications, real native edits

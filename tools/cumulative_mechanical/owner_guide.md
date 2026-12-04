@@ -90,10 +90,13 @@ This evaluator does not establish complete vehicle migration, complete fluid
 coupling, native-material reconstruction, closure of the retained CCD failures,
 general owned/legacy performance parity, or botanical maturity contract closure.
 Living tissues remain native and are not admitted as coherent rigid inventory.
-Disconnected foliage covered by a sleeping mechanical body can remain living
-until the body moves away. A sustained native-grown tree experiment retained
-this failure; ordinary upward impulses cleared the covering bodies and allowed
-the remaining tissue to retire. This recovery does not close the original
+The original cumulative candidate retained disconnected living foliage under a
+sleeping mechanical body. This successor corrects the native support and wake
+interaction: the unchanged strict support-cut specimen passed with the fresh
+Linux runtime, without the old lifting workaround. The original failure is
+retained as historical evidence. Windows qualification is recorded separately
+in the platform receipts; no Windows or physical owner result is inferred from
+that Linux observation. This correction does not close the original 8,192-tick
 botanical maturity or forest contracts.
 Physical Windows owner acceptance is a separate required disposition.
 

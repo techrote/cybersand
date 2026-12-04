@@ -1,0 +1,271 @@
+{
+  "source": "efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3",
+  "archive_source": "2a76b5781edf9ee91b5769811c6bf72981fe2322",
+  "original_60s_preserved": true,
+  "rows": [
+    {
+      "arm": "original",
+      "graphical": false,
+      "seconds": 30.01600000000002,
+      "phases": [
+        {
+          "phase": "main_ready_begin",
+          "ms": 3584
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 3755
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 3760
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 3761
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 3794
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 7469
+        },
+        {
+          "phase": "main_ready_begin",
+          "ms": 8505
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 8656
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 8662
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 8663
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 8698
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 8971
+        }
+      ],
+      "checks": 64,
+      "failures": [],
+      "driver": "opengl3"
+    },
+    {
+      "arm": "original",
+      "graphical": true,
+      "seconds": 88.5,
+      "phases": [
+        {
+          "phase": "main_ready_begin",
+          "ms": 6524
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 6767
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 6772
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 6774
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 6817
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 10217
+        },
+        {
+          "phase": "first_render_submission",
+          "ms": 10400
+        },
+        {
+          "phase": "first_render_return",
+          "ms": 64001
+        },
+        {
+          "phase": "main_ready_begin",
+          "ms": 72654
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 72807
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 72812
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 72814
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 72853
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 73126
+        },
+        {
+          "phase": "first_render_submission",
+          "ms": 73166
+        },
+        {
+          "phase": "first_render_return",
+          "ms": 73509
+        }
+      ],
+      "checks": 66,
+      "failures": [],
+      "driver": "opengl3_angle"
+    },
+    {
+      "arm": "candidate",
+      "graphical": false,
+      "seconds": 23.437000000000012,
+      "phases": [
+        {
+          "phase": "main_ready_begin",
+          "ms": 3545
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 3706
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 3711
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 3712
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 3746
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 7121
+        },
+        {
+          "phase": "main_ready_begin",
+          "ms": 8303
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 8453
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 8458
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 8459
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 8493
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 8764
+        }
+      ],
+      "checks": 64,
+      "failures": [],
+      "driver": "opengl3"
+    },
+    {
+      "arm": "candidate",
+      "graphical": true,
+      "seconds": 112.10999999999996,
+      "phases": [
+        {
+          "phase": "main_ready_begin",
+          "ms": 6376
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 6614
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 6619
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 6623
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 6660
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 10131
+        },
+        {
+          "phase": "first_render_submission",
+          "ms": 10316
+        },
+        {
+          "phase": "first_render_return",
+          "ms": 65350
+        },
+        {
+          "phase": "main_ready_begin",
+          "ms": 91991
+        },
+        {
+          "phase": "reference_owner_initialized",
+          "ms": 92142
+        },
+        {
+          "phase": "native_worker_started",
+          "ms": 92147
+        },
+        {
+          "phase": "render_textures_created",
+          "ms": 92148
+        },
+        {
+          "phase": "presentation_initialized",
+          "ms": 92189
+        },
+        {
+          "phase": "workbench_requested",
+          "ms": 92464
+        },
+        {
+          "phase": "first_render_submission",
+          "ms": 92504
+        },
+        {
+          "phase": "first_render_return",
+          "ms": 93720
+        }
+      ],
+      "checks": 66,
+      "failures": [],
+      "driver": "opengl3_angle"
+    }
+  ]
+}

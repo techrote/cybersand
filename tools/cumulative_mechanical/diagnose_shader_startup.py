@@ -22,7 +22,8 @@ SHADER = "godot/shaders/material_palette.gdshader"
 ORIGINAL_SHADER_SHA = "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425"
 CONTROL_SOURCE = "e5a3cd523fac560fc42b2d56e0c3beac807309e7"
 CONTROL_SHADER_SHA = "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
-CANDIDATE_SHADER_SHA = "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc"
+CANDIDATE_SHADER_SHA = "9334061e4ba397d86645af9ba87f0c74d9724bcec41119fb20c9c541db864520"
+CANDIDATE_INPUT = "tools/cumulative_mechanical/experiments/material_palette_angle_loop.gdshader"
 PROBE = "godot/tests/probe_palette_dispatch.gd"
 
 
@@ -60,6 +61,7 @@ def assemble_diagnostic_variant(extracted: Path, manifest: dict, candidate: byte
         "baseline_source_commit": original.SOURCE,
         "baseline_manifest_sha256": digest(manifest_bytes),
         "overlay_source_commit": source,
+        "overlay_source_path": CANDIDATE_INPUT if arm == "candidate" else SHADER,
         "overlay_path": SHADER,
         "original_sha256": ORIGINAL_SHADER_SHA,
         "overlay_sha256": digest(candidate),
@@ -139,8 +141,8 @@ def run_diagnostic(args, out: Path, evidence: Path, cwd: Path) -> int:
     if len(archives) != 1 or digest(archives[0].read_bytes()) != original.ARCHIVE_SHA:
         raise ValueError("Immutable first archive identity differs")
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=original.ROOT, text=True).strip()
-    candidate = (original.ROOT / SHADER).read_bytes()
-    committed = subprocess.check_output(["git", "show", source + ":" + SHADER], cwd=original.ROOT)
+    candidate = (original.ROOT / CANDIDATE_INPUT).read_bytes()
+    committed = subprocess.check_output(["git", "show", source + ":" + CANDIDATE_INPUT], cwd=original.ROOT)
     if candidate != committed or digest(candidate) != CANDIDATE_SHADER_SHA:
         raise ValueError("The registered candidate shader differs from committed source")
     # CI checkout may be shallow. Fetch the immutable control identity explicitly;
@@ -157,6 +159,7 @@ def run_diagnostic(args, out: Path, evidence: Path, cwd: Path) -> int:
               "archive_sha256":original.ARCHIVE_SHA, "observer_and_shader_source":source,
               "original_shader_sha256":ORIGINAL_SHADER_SHA, "control_source":CONTROL_SOURCE,
               "control_shader_sha256":CONTROL_SHADER_SHA, "candidate_shader_sha256":digest(candidate),
+              "candidate_input_path":CANDIDATE_INPUT, "candidate_selected_in_application":False,
               "external_probe_sha256":digest(probe),
               "only_replaced_path":SHADER, "original_main_deadline_seconds":60,
               "process_watchdog_seconds":600, "complete_later_application_qualified":False,
@@ -199,7 +202,7 @@ def run_diagnostic(args, out: Path, evidence: Path, cwd: Path) -> int:
             os.environ.update({"APPDATA":str(out / arm / "profile/Roaming"),
                                "LOCALAPPDATA":str(out / arm / "profile/Local"),
                                "CYBERSAND_CUMULATIVE_CAPTURE":str(evidence / arm / "images"),
-                               "CYBERSAND_LAUNCH_QUIT_AFTER_READY":"0"})
+                               "CYBERSAND_LAUNCH_QUIT_AFTER_READY":"0", "CYBERSAND_SOURCE_REVISION":original.SOURCE})
             for graphical in (False, True):
                 label = arm + "-primary-" + ("graphical" if graphical else "headless")
                 ready = evidence / (label + "-ready.json")
