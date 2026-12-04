@@ -1,0 +1,21 @@
+{
+  "artifact_id": 15716342504,
+  "frames": [
+    {
+      "bytes": 275799,
+      "original_member": "evidence/independent-windows/mature-application/frames/performance-settled.png",
+      "review_copy": "actual-mature-settled.png",
+      "sha256": "bd66e9e84c3e47b17d9155c31db8a13c6c22de12223af46dd8b0d629f0cfc410"
+    },
+    {
+      "bytes": 327731,
+      "original_member": "evidence/independent-windows/mature-application/frames/performance-recovered.png",
+      "review_copy": "actual-mature-recovered.png",
+      "sha256": "3baa9934d30e6ee17d14e2df192adb643fad5c78d2d535674b4eb990ce83edc9"
+    }
+  ],
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "scope": "Convenience copies of two exact original final-source Windows consumer frames; no new execution or image transformation. They remain bound by the original consumer artifact inventory.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

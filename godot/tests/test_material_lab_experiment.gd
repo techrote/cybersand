@@ -204,7 +204,7 @@ func run() -> void:
 	for material: int in [3,2,21,36,131]:
 		var fixture: Dictionary = Lab.definition_for_pair(material,1,9,24)
 		expect(not fixture.is_empty() and Contract.validate(fixture).ok,"Generic supported material fixture validates: %d" % material)
-	for material: int in [-1,10,132,256]:
+	for material: int in [-1,10,198,256]:
 		expect(Lab.definition_for_pair(material,3).is_empty(),"Unallocated/reserved candidate cannot enter production test World")
 	expect(Lab.definition_for_pair(2,3,-1).is_empty(),"Invalid fixture seed rejected")
 	expect(Lab.definition_for_pair(2,3,2,601).is_empty(),"Unbounded fixture duration rejected")

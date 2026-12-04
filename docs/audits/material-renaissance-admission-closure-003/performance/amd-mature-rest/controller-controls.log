@@ -1,0 +1,18 @@
+test_amd_family_and_worker_support_are_explicit (test_amd_mature_rest.AMDOriginalPopulation.test_amd_family_and_worker_support_are_explicit) ... ok
+test_complete_unsupported_chain_stops_at_four (test_amd_mature_rest.AMDOriginalPopulation.test_complete_unsupported_chain_stops_at_four) ... ok
+test_extra_override_fields_are_refused (test_amd_mature_rest.AMDOriginalPopulation.test_extra_override_fields_are_refused) ... ok
+test_first_request (test_amd_mature_rest.AMDOriginalPopulation.test_first_request) ... ok
+test_four_allocation_cap_and_boolean_refusal (test_amd_mature_rest.AMDOriginalPopulation.test_four_allocation_cap_and_boolean_refusal) ... ok
+test_missing_prior_and_changed_bytes_are_refused (test_amd_mature_rest.AMDOriginalPopulation.test_missing_prior_and_changed_bytes_are_refused) ... ok
+test_nonzero_producer_exit_without_report_retains_failure (test_amd_mature_rest.AMDOriginalPopulation.test_nonzero_producer_exit_without_report_retains_failure) ... ok
+test_one_allocation_cannot_be_counted_twice (test_amd_mature_rest.AMDOriginalPopulation.test_one_allocation_cannot_be_counted_twice) ... ok
+test_preregistered_exact_source_and_original_population (test_amd_mature_rest.AMDOriginalPopulation.test_preregistered_exact_source_and_original_population) ... ok
+test_stop_after_first_amd_host_regardless_of_outcome (test_amd_mature_rest.AMDOriginalPopulation.test_stop_after_first_amd_host_regardless_of_outcome) ... ok
+test_unsupported_receipts_cannot_relabel_a_supported_host (test_amd_mature_rest.AMDOriginalPopulation.test_unsupported_receipts_cannot_relabel_a_supported_host) ... ok
+test_wrong_source_plan_schema_attempt_and_missing_cpu_are_refused (test_amd_mature_rest.AMDOriginalPopulation.test_wrong_source_plan_schema_attempt_and_missing_cpu_are_refused) ... ok
+test_zero_producer_exit_without_report_is_refused_and_recorded (test_amd_mature_rest.AMDOriginalPopulation.test_zero_producer_exit_without_report_is_refused_and_recorded) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.019s
+
+OK

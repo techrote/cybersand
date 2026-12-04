@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand.material-renaissance-002.independent-native-review",
+  "schema_version": 1,
+  "run_id": 46547506225,
+  "run_attempt": 1,
+  "job_id": 142302030297,
+  "job_conclusion": "success",
+  "source_commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+  "source_tree": "c9651c24c541942431129cf18e4ebf832dcd7656",
+  "artifact_id": 15440884607,
+  "archive_sha256": "ac1c747e90e6b2741816aed2635d33db88c45093865f1ed10858d5e14ab785d2",
+  "variants": {
+    "native": {
+      "sanitizers": false,
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "build_manifest_sha256": "0185a15f6bf0c570c0c2d469841245518e13cc400b580c5b620d3752ca48c29a",
+      "execution_manifest_sha256": "de7b9422931ec0717045bda2d9738441022c5eebb1e51cd39cdb51edfd1046f6",
+      "source_inputs_count": 119,
+      "living_kernel_sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+      "tests": [
+        {
+          "name": "test_material_renaissance_quality",
+          "status": "passed",
+          "binary_sha256": "9e9f4ac7fc454c643f597d273546774264f52e9908c6d03d6572cb2be3f0442c",
+          "log_sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+          "elapsed_seconds": 2.5694410849998803
+        },
+        {
+          "name": "test_material_renaissance_exotic",
+          "status": "passed",
+          "binary_sha256": "47d1047d213759f0d4dc0eb35bf5c1709ef4661b67211fad9cb153be2d7233c3",
+          "log_sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+          "elapsed_seconds": 5.926342033000083
+        },
+        {
+          "name": "test_material_renaissance_living",
+          "status": "passed",
+          "binary_sha256": "fac35acb3bb0723ed5e5146624e817badead0a90fd3b8b7a57ef7e3ab614f6a0",
+          "log_sha256": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+          "elapsed_seconds": 3.1688513429999148
+        },
+        {
+          "name": "test_material_renaissance_persistence",
+          "status": "passed",
+          "binary_sha256": "388d866044905ad9fc10015ad5d290a0a37c08a170d9b57274c51c0975f714c3",
+          "log_sha256": "04ffa8c6cd663ffe201baa3df5d2335667524bb8851de91655577c2cba08ee5a",
+          "elapsed_seconds": 2.8691028129999268
+        },
+        {
+          "name": "material_renaissance002_artistic_tests",
+          "status": "passed",
+          "binary_sha256": "7990de8ab90f7225d21d77d3740928a238f8aac9f9302510ad6db09e6d2f3f67",
+          "log_sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+          "elapsed_seconds": 5.273920017999899
+        },
+        {
+          "name": "material_renaissance002_living_tests",
+          "status": "passed",
+          "binary_sha256": "d81a288d4f0fe7971af32b4003ad1c6c3fb6aa88c61dd6bdb3f66603572fb240",
+          "log_sha256": "4333b6c72f5b3bcd77dfe22519e75e9100aaf709803e88537c9f32943df94f35",
+          "elapsed_seconds": 2.969254982000166
+        }
+      ],
+      "living_test_source_sha256": "6a405e3e9f620728276a751105f9ad2cac5c68dbb465a78acd496b8dcfecd43a",
+      "living_log": "LIVINGLAB_EDGE scars=71 potential=97 resting_visited=0\nLIVINGLAB_MEMORY recorded=80 old_wire_output=1 local_reset=1\nLIVINGLAB_COMPOSITION scars=128 initial_tip_budget=96 residual_resource=29 potential=158\nLIVINGLAB_VEIN initial_potential=97 final_potential=52 coral=52\nLIVINGLAB_PARITY requested=4 observed=4 continuation_ticks=128\nLIVINGLAB_COST ticks=256 requested=1 observed=1 seconds=0.328651 ticks_per_second=778.943 visits=372214 (advisory; not the registered performance gate)\nLIVINGLAB_COST ticks=256 requested=4 observed=4 seconds=0.217631 ticks_per_second=1176.3 visits=372214 (advisory; not the registered performance gate)\nMATERIAL_RENAISSANCE002_LIVING: PASS assertions=774\n"
+    },
+    "sanitized": {
+      "sanitizers": true,
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "build_manifest_sha256": "ec0d0d5bc89004042a3e98362820920ea26035a8d8f3cb2e66943ee021c7efaa",
+      "execution_manifest_sha256": "dfeeac21ed1b0b8b939bc113983ec7568a987ca0d873dfd239bfc42c6974e68e",
+      "source_inputs_count": 119,
+      "living_kernel_sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+      "tests": [
+        {
+          "name": "test_material_renaissance_quality",
+          "status": "passed",
+          "binary_sha256": "7b31eb870bb33112f246f27737a657321f40e84c9b466833f18ef2f8da0789f4",
+          "log_sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+          "elapsed_seconds": 5.4257840249999845
+        },
+        {
+          "name": "test_material_renaissance_exotic",
+          "status": "passed",
+          "binary_sha256": "2deb5fa9457ac513acdc00d285900bec67799edcb7ee91c17e185bb120cb718c",
+          "log_sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+          "elapsed_seconds": 15.995182875999944
+        },
+        {
+          "name": "test_material_renaissance_living",
+          "status": "passed",
+          "binary_sha256": "fbd63c0839ab6f39f76edb97d735561bbee4799976a14039b4851d85890cabd2",
+          "log_sha256": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+          "elapsed_seconds": 12.84185688599996
+        },
+        {
+          "name": "test_material_renaissance_persistence",
+          "status": "passed",
+          "binary_sha256": "06c4082c25a3e3bc9541efb9b85615ee91931bbaec510a3f3088f50641f61d99",
+          "log_sha256": "5f32d8b48250c315a70363964c517d150641f327684f9d3c41e49c3e97ed7a92",
+          "elapsed_seconds": 17.89856478699994
+        },
+        {
+          "name": "material_renaissance002_artistic_tests",
+          "status": "passed",
+          "binary_sha256": "0e928176e5cd5c39203c1543479c414fbdcaf3672ab99a9714860062bdeeef63",
+          "log_sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+          "elapsed_seconds": 24.204309964000004
+        },
+        {
+          "name": "material_renaissance002_living_tests",
+          "status": "passed",
+          "binary_sha256": "f738a5d6bd731004f452095ca84b4c5ce41a355266809ba1cba997db26bc942a",
+          "log_sha256": "69ee96cbecd67d2b3b7ba9f737013bd15d7922f284881433dfe81ea5a4cae27c",
+          "elapsed_seconds": 12.242088064999962
+        }
+      ],
+      "living_test_source_sha256": "6a405e3e9f620728276a751105f9ad2cac5c68dbb465a78acd496b8dcfecd43a",
+      "living_log": "LIVINGLAB_EDGE scars=71 potential=97 resting_visited=0\nLIVINGLAB_MEMORY recorded=80 old_wire_output=1 local_reset=1\nLIVINGLAB_COMPOSITION scars=128 initial_tip_budget=96 residual_resource=29 potential=158\nLIVINGLAB_VEIN initial_potential=97 final_potential=52 coral=52\nLIVINGLAB_PARITY requested=4 observed=4 continuation_ticks=128\nLIVINGLAB_COST ticks=256 requested=1 observed=1 seconds=1.71681 ticks_per_second=149.114 visits=372214 (advisory; not the registered performance gate)\nLIVINGLAB_COST ticks=256 requested=4 observed=4 seconds=1.07024 ticks_per_second=239.198 visits=372214 (advisory; not the registered performance gate)\nMATERIAL_RENAISSANCE002_LIVING: PASS assertions=774\n"
+    }
+  },
+  "delivery_guard_log": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 0.645s\n\nOK\n",
+  "verified": [
+    "archive digest",
+    "source/tree equality",
+    "build manifest digest",
+    "all execution receipt/log digests",
+    "each execution binary digest equals its build manifest",
+    "all build logs and actual ASan+UBSan compiler arguments",
+    "33 delivery guards passed"
+  ],
+  "limitation": "Artifact stores build/execution receipts and hashes but not Linux standalone binaries; executable byte rehash is not repeated here."
+}

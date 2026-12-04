@@ -1,0 +1,282 @@
+{
+  "all_executable_sections_identical": true,
+  "artifacts": [
+    {
+      "archive_bytes": 11430645,
+      "archive_sha256": "d3953805fd50d014350143474dfdcd91323912579db300cd0d9bc6eae781e5b5",
+      "artifact_id": 15671616836,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47004333542/artifacts/15671616836",
+      "run_attempt": 1,
+      "run_id": 47004333542,
+      "runtime_bytes": 7030272,
+      "runtime_sha256": "0c72ef2bffa9b83cdd85743f9d0dec8535faaeab7d5bfacfb4f642f2be5df7fc",
+      "sections": [
+        {
+          "executable": true,
+          "flags": "60000020",
+          "name": ".text",
+          "raw_bytes": 4262400,
+          "raw_offset": 1024,
+          "sha256": "b41cc761e165f341441319b3b2ffa8ea43d73433bde8eeaa93245be804456e09"
+        },
+        {
+          "executable": false,
+          "flags": "40000040",
+          "name": ".rdata",
+          "raw_bytes": 889856,
+          "raw_offset": 4263424,
+          "sha256": "c470c20e2f57dc3bcb378ddf27215cfc9797b1db393bee09902750a853db2a30"
+        },
+        {
+          "executable": false,
+          "flags": "40000040",
+          "name": ".buildid",
+          "raw_bytes": 512,
+          "raw_offset": 5153280,
+          "sha256": "a818abeca73bfcc2c323b139ac681d7d8bbb073dcbcbf5e1d3ab9c643941616c"
+        },
+        {
+          "executable": false,
+          "flags": "c0000040",
+          "name": ".data",
+          "raw_bytes": 1536,
+          "raw_offset": 5153792,
+          "sha256": "e7bd4f5077f56d02b574e5082971311a0633bcafba2e16813aa2915e0e9ebaea"
+        },
+        {
+          "executable": false,
+          "flags": "40000040",
+          "name": ".pdata",
+          "raw_bytes": 82432,
+          "raw_offset": 5155328,
+          "sha256": "02c8dabca03a2a2cd9ccec467c263ddaa2d647d254e886004af42da27a7c3fe7"
+        },
+        {
+          "executable": false,
+          "flags": "c0000040",
+          "name": ".tls",
+          "raw_bytes": 512,
+          "raw_offset": 5237760,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": ".reloc",
+          "raw_bytes": 19456,
+          "raw_offset": 5238272,
+          "sha256": "0e7d0ca9a4badf9a2226c3227e2c8277fecae37386c7624da6199c98010c0b0b"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/4",
+          "raw_bytes": 15872,
+          "raw_offset": 5257728,
+          "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/18",
+          "raw_bytes": 512,
+          "raw_offset": 5273600,
+          "sha256": "f41ab7f4ac9cad35457dcb4ca4baa676fad739217b9f9a5fb661aafbb1882244"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/58",
+          "raw_bytes": 73216,
+          "raw_offset": 5274112,
+          "sha256": "3586f4efccf02a6ee8aa67d633b534124adae46fa6a536264ba6673428f5e693"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/70",
+          "raw_bytes": 60416,
+          "raw_offset": 5347328,
+          "sha256": "e1dc6bbd50db404c34753e2c290acf4a9039784167d376cdda80383c44e3872d"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/82",
+          "raw_bytes": 132096,
+          "raw_offset": 5407744,
+          "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/33",
+          "raw_bytes": 12288,
+          "raw_offset": 5539840,
+          "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/47",
+          "raw_bytes": 35328,
+          "raw_offset": 5552128,
+          "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+        }
+      ],
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+    },
+    {
+      "archive_bytes": 11431491,
+      "archive_sha256": "df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+      "artifact_id": 15698704683,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/artifacts/15698704683",
+      "run_attempt": 1,
+      "run_id": 47066389080,
+      "runtime_bytes": 7030272,
+      "runtime_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+      "sections": [
+        {
+          "executable": true,
+          "flags": "60000020",
+          "name": ".text",
+          "raw_bytes": 4262400,
+          "raw_offset": 1024,
+          "sha256": "b41cc761e165f341441319b3b2ffa8ea43d73433bde8eeaa93245be804456e09"
+        },
+        {
+          "executable": false,
+          "flags": "40000040",
+          "name": ".rdata",
+          "raw_bytes": 889856,
+          "raw_offset": 4263424,
+          "sha256": "6de843bc1ea3c925714cd283582b92380be377ebbc9a4bf4640fd980a8d90833"
+        },
+        {
+          "executable": false,
+          "flags": "40000040",
+          "name": ".buildid",
+          "raw_bytes": 512,
+          "raw_offset": 5153280,
+          "sha256": "b035dba3a0c5b9b558d51916d7954e7031990fb74428d42b54bbd15b9c61f633"
+        },
+        {
+          "executable": false,
+          "flags": "c0000040",
+          "name": ".data",
+          "raw_bytes": 1536,
+          "raw_offset": 5153792,
+          "sha256": "e7bd4f5077f56d02b574e5082971311a0633bcafba2e16813aa2915e0e9ebaea"
+        },
+        {
+          "executable": false,
+          "flags": "40000040",
+          "name": ".pdata",
+          "raw_bytes": 82432,
+          "raw_offset": 5155328,
+          "sha256": "02c8dabca03a2a2cd9ccec467c263ddaa2d647d254e886004af42da27a7c3fe7"
+        },
+        {
+          "executable": false,
+          "flags": "c0000040",
+          "name": ".tls",
+          "raw_bytes": 512,
+          "raw_offset": 5237760,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": ".reloc",
+          "raw_bytes": 19456,
+          "raw_offset": 5238272,
+          "sha256": "0e7d0ca9a4badf9a2226c3227e2c8277fecae37386c7624da6199c98010c0b0b"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/4",
+          "raw_bytes": 15872,
+          "raw_offset": 5257728,
+          "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/18",
+          "raw_bytes": 512,
+          "raw_offset": 5273600,
+          "sha256": "f41ab7f4ac9cad35457dcb4ca4baa676fad739217b9f9a5fb661aafbb1882244"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/58",
+          "raw_bytes": 73216,
+          "raw_offset": 5274112,
+          "sha256": "3586f4efccf02a6ee8aa67d633b534124adae46fa6a536264ba6673428f5e693"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/70",
+          "raw_bytes": 60416,
+          "raw_offset": 5347328,
+          "sha256": "e1dc6bbd50db404c34753e2c290acf4a9039784167d376cdda80383c44e3872d"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/82",
+          "raw_bytes": 132096,
+          "raw_offset": 5407744,
+          "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/33",
+          "raw_bytes": 12288,
+          "raw_offset": 5539840,
+          "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+        },
+        {
+          "executable": false,
+          "flags": "42000040",
+          "name": "/47",
+          "raw_bytes": 35328,
+          "raw_offset": 5552128,
+          "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+        }
+      ],
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+    }
+  ],
+  "changed_ranges": [
+    {
+      "bytes": 6,
+      "new_hex": "497a57763055",
+      "offset": 4692685,
+      "old_hex": "336c73716472"
+    },
+    {
+      "bytes": 8,
+      "new_hex": "38e0edacbe5deae3",
+      "offset": 5153312,
+      "old_hex": "42728d14b5d63c22"
+    }
+  ],
+  "changed_sections": [
+    ".rdata",
+    ".buildid"
+  ],
+  "differing_bytes": 14,
+  "native_input_ledgers_identical": true,
+  "observations": [
+    "The six changed .rdata bytes are the temporary export filename suffix: cybersand_native.windows.x86_64.dll.partial.3lsqdr versus cybersand_native.windows.x86_64.dll.partial.IzWv0U.",
+    "The eight changed .buildid bytes immediately follow its RSDS signature; all remaining bytes of both complete DLLs are equal."
+  ],
+  "schema": "material-closure-003-runtime-byte-difference/v1",
+  "scope": "Supplementary raw binary comparison of two independently downloaded producer artifacts. The source attribution of each runtime remains unchanged. This is not an execution, performance, publication, or physical acceptance result.",
+  "status": "passed"
+}

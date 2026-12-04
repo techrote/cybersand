@@ -12,6 +12,7 @@ var capture_callbacks := 0
 var capture_feedback: Dictionary = {}
 var inject_manual := false
 var manual_admitted := false
+var readiness_timeout: Dictionary = {}
 
 func _initialize() -> void:
 	ProjectSettings.set_setting("cybersand/native_worker_threads",2)
@@ -31,6 +32,50 @@ func until(predicate: Callable, label: String) -> bool:
 
 func ready_world() -> bool:
 	return not wb.applied.is_empty() and not wb.busy() and main.pending_microscenario_apply.is_empty()
+
+# Failure-only observations of existing immutable publications and owner queries.
+# Do not retry admission, acknowledge a request or inspect mutable worker internals.
+func readiness_snapshot(snapshot: RefCounted) -> Dictionary:
+	if snapshot == null: return {"available":false}
+	var context: Dictionary = snapshot.lab_context
+	var scenario: Dictionary = context.get("microscenario",{})
+	return {"available":true,"serial":snapshot.serial,"tick":snapshot.tick_index,
+		"backend":snapshot.backend_name,"physics_world_generation":snapshot.physics_world_generation,
+		"render_world_generation":snapshot.render_world_generation,"world_revision":snapshot.simulation_world_revision,
+		"simulation_failed":snapshot.simulation_failed,"failed_tick_index":snapshot.failed_tick_index,
+		"last_tick_error":str(snapshot.last_tick_error).left(1024),"published_usec":snapshot.published_usec,
+		"scenario_request_serial":int(context.get("scenario_request_serial",-1)),
+		"scenario_request_applied":bool(context.get("scenario_request_applied",false)),
+		"micro_active":bool(context.get("micro_active",false)),"status":str(context.get("status","")).left(1024),
+		"workbench_refusal":str(context.get("workbench_refusal","")).left(1024),
+		"definition_hash":str(scenario.get("definition_hash","")),"scenario_failed":bool(scenario.get("failed",false)),
+		"scenario_error":str(scenario.get("error","")).left(1024)}
+
+func record_readiness_timeout() -> void:
+	var pending: Dictionary = main.pending_microscenario_apply
+	var paint: Dictionary = main.simulation_worker.paint_state()
+	var paint_status := {}
+	for key: String in ["generation","revision","tick","paused","epoch","busy","executing","queued",
+			"receipt_ready","result_operation_id","art_busy","legacy_busy","transition_busy","flatten_busy","authoring_generation","status"]:
+		if paint.has(key): paint_status[key] = str(paint[key]).left(1024) if paint[key] is String else paint[key]
+	var authoring_refusal := ""
+	if main.has_method(&"persistent_operation_allowed"):
+		authoring_refusal = str(main.call(&"persistent_operation_allowed","authoring",{})).left(1024)
+	readiness_timeout = {"observed_msec":Time.get_ticks_msec(),
+		"ready_predicate":{"applied_nonempty":not wb.applied.is_empty(),"workbench_busy":wb.busy(),"pending_empty":pending.is_empty()},
+		"busy_conditions":{"authoring_refusal":authoring_refusal,"step_pending":wb.step_pending,
+			"worker_failed":main.simulation_worker.has_failed(),"flatten_pending":wb.is_flatten_pending(),
+			"paint_editor_busy":wb.paint_editor != null and wb.paint_editor.busy(),
+			"reciprocal_busy":wb.reciprocal_panel != null and wb.reciprocal_panel.busy()},
+		"pending_apply":{"present":not pending.is_empty(),"serial":int(pending.get("serial",-1)),
+			"route":str(pending.get("route","")),"hash":str(pending.get("hash","")),
+			"has_workbench":pending.has("workbench"),"workbench_pending_serial":wb._pending_request_serial},
+		"main":{"paused":main.paused,"worker_start_error":int(main.worker_start_error),
+			"consumed_snapshot_serial":main.consumed_snapshot_serial,"microscenario_error":str(main.microscenario_error).left(1024),
+			"workbench_frame_error":str(main._workbench_frame_error).left(1024),"workbench_message":str(wb.message).left(1024)},
+		"paint_owner":paint_status,"main_snapshot":readiness_snapshot(main.latest_snapshot),
+		"worker_snapshot":readiness_snapshot(main.simulation_worker.take_latest_snapshot(-1))}
+	print("ART_COLLABORATION_AUTHORITY_READINESS_TIMEOUT ",JSON.stringify(readiness_timeout))
 
 func observe(region: Rect2i) -> Dictionary:
 	capture_result = {}
@@ -107,7 +152,9 @@ func run() -> void:
 	await scene_changed
 	main = current_scene
 	wb = main.shared_workbench
-	if not await until(ready_world,"ordinary native Workbench ready"): finish(); return
+	if not await until(ready_world,"ordinary native Workbench ready"):
+		record_readiness_timeout()
+		finish(); return
 	panel = wb._ensure_art_batches()
 	check(panel.provider.serial == 0 and not panel.provider.active,"opening Art dispatches no HTTP")
 	var before := source()
@@ -160,6 +207,7 @@ func run() -> void:
 
 func finish() -> void:
 	print("ART_COLLABORATION_AUTHORITY_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
-		"evidence_kind":"ordinary Workbench and real native operations","model_requests":0,"observations":observations}))
+		"evidence_kind":"ordinary Workbench and real native operations","model_requests":0,"observations":observations,
+		"readiness_timeout":readiness_timeout}))
 	if main != null: main.queue_free(); await process_frame
 	quit(1 if not failures.is_empty() else 0)

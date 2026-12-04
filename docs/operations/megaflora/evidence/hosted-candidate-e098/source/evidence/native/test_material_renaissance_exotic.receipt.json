@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/runner/work/cybersand/cybersand/build/renaissance-native/test_material_renaissance_exotic"
+  ],
+  "elapsed_seconds": 5.526778570000033,
+  "exit_code": 0,
+  "log_sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+  "process_id": 51403,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

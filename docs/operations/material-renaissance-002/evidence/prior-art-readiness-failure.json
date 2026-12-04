@@ -1,0 +1,13 @@
+{
+  "zip_sha256": "a226c0b078edc8fc9154bb6aa5ec4dd6382f82faec9ef27b453aa619d05ed196",
+  "bytes": 13025251,
+  "logs": {
+    "art-collaborative-displayed/test_art_collaboration_authority/process.log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\r\nOpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\r\n\r\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\r\nART_COLLABORATION_AUTHORITY_CHECK ordinary native Workbench ready false\r\nERROR: ordinary native Workbench ready\r\n   at: push_error (core/variant/variant_utility.cpp:1023)\r\n   GDScript backtrace (most recent call first):\r\n       [0] check (res://tests/test_art_collaboration_authority.gd:22)\r\n       [1] until (res://tests/test_art_collaboration_authority.gd:28)\r\nART_COLLABORATION_AUTHORITY_RESULT {\"checks\":1,\"evidence_kind\":\"ordinary Workbench and real native operations\",\"failures\":[\"ordinary native Workbench ready\"],\"model_requests\":0,\"observations\":[]}\r\n"
+  },
+  "schema": "cybersand.material-renaissance-002.retained-art-readiness-failure",
+  "source_commit": "74dc0795a3c5f3f4b7dc52527d64c01b85602959",
+  "run_id": 46537815937,
+  "job_id": 142269849508,
+  "artifact_id": 15438600268,
+  "scope": "Original displayed Windows readiness failure; no causal host or source conclusion"
+}

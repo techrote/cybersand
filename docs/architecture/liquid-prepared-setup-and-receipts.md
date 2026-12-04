@@ -954,6 +954,16 @@ accepts `--native-dir` to compare all complete native fixture bytes. These local
 proofs did not substitute for the final exact-head matrix linked above. Future
 source changes again require fresh source-matched publication and applicable gates.
 
+**MATERIAL-RENAISSANCE-001 successor:** the dated receipt JSON/include and Windows
+facts above are now explicit immutable historical evidence. The same
+`liquid_run_receipt_contract.py --check` command checks that archive and the
+separate current-source successor; `--scope historical` and `--scope current`
+produce separate checks. `--native-dir` selects the current oracle by default.
+The successor has fifteen liquid assignments while retaining the 81-entry
+transport schema. Its four freshly measured physical facts have Linux/GCC
+provenance. See the [receipt successor qualification](../operations/material-renaissance/receipt-successor.md)
+for exact tuple controls, complete-byte checks and the retained historical hashes.
+
 ## Imported CYSD payload preparation
 
 **Current on the unmerged #202 thermal-import slice:**

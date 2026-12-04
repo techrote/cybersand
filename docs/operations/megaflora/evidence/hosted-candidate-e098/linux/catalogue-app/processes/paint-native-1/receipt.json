@@ -1,0 +1,77 @@
+{
+  "command": [
+    "/home/runner/work/_temp/godot47/Godot_v4.7-stable_linux.x86_64",
+    "--audio-driver",
+    "Dummy",
+    "--rendering-method",
+    "gl_compatibility",
+    "--display-driver",
+    "x11",
+    "--path",
+    "/home/runner/work/cybersand/cybersand/godot",
+    "--script",
+    "res://tests/test_paint_editor_native.gd"
+  ],
+  "complete": true,
+  "elapsed_seconds": 23.384281797999392,
+  "execution_policy": {
+    "advisories": {
+      "drift_ratio": 1.2,
+      "drift_window": 5,
+      "minimum_baseline_samples": 3,
+      "prominent_ratio": 2.0,
+      "rolling_window": 10,
+      "warning_ratio": 1.5
+    },
+    "path": "godot/tests/support/ci_execution_policy.json",
+    "policy_id": "github-hosted-complete-execution-v1",
+    "scale": 1.0,
+    "schema_version": 1,
+    "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+    "watchdogs": {
+      "aggregate_headroom_seconds": 600.0,
+      "complex_fixture_seconds": 3600.0,
+      "dependency_prepare_seconds": 1200.0,
+      "diagnostic_capture_seconds": 30.0,
+      "godot_import_seconds": 1200.0,
+      "godot_job_minutes": 360.0,
+      "godot_metadata_seconds": 900.0,
+      "godot_setup_seconds": 4200.0,
+      "graphical_case_seconds": 1200.0,
+      "hosted_job_minutes": 180.0,
+      "main_ack_seconds": 600.0,
+      "native_case_seconds": 3600.0,
+      "native_compile_seconds": 3600.0,
+      "native_suite_seconds": 7200.0,
+      "operation_seconds": 300.0,
+      "ordinary_case_seconds": 1200.0,
+      "terminate_grace_seconds": 10.0
+    }
+  },
+  "label": "paint-native-1",
+  "log": "command.log",
+  "log_sha256": "2cf4189b4dd766347abe2ca9f797fa102e5c106a5bcc0f9ca85c537bc0cad97f",
+  "natural_completion": true,
+  "pid": 31166,
+  "resources": {
+    "available": true,
+    "cpu_seconds": 48.05,
+    "peak_rss_bytes": null,
+    "scope": "direct_process_only"
+  },
+  "returncode": 0,
+  "schema": "execution-command-v1",
+  "source": {
+    "commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+    "job": "linux",
+    "run_attempt": "1",
+    "run_id": "46812216516",
+    "runner_name_sha256": "c08b78ce4362cad936624d741e926ba0e1682c786165f21d771cae9480b61b0b",
+    "tracked_delta_sha256": "b862eb158214cf45b4adda5bf1660f46bf3d6665b54419e77a46db6c06cdce37",
+    "tree": "973b987d7da27c566d779cdf88815c8c56eb869a"
+  },
+  "started_utc": "2026-12-02T06:15:46.624948+00:00",
+  "status": "passed",
+  "timed_out": false,
+  "timeout_seconds": 3940.0
+}

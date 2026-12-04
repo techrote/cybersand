@@ -1,0 +1,119 @@
+{
+  "schema": "cybersand.material-closure.evidence-transport.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "evidence_branch": "evidence/material-renaissance-admission-closure-003",
+  "reviewed_hosted_evidence_head": "49ddfbedd05d827e3970b824e8698434be0bbe54",
+  "reviewed_evidence_tree": "48805c29d231401c8bcac8042b3758242910015e",
+  "mappings": [
+    {
+      "local": "3ce041f47d49b21e72d5e848ff1078dd8cb70aa4",
+      "hosted": "4fcd7632116a927469aef1e4f220cc1915cf7a9c",
+      "tree": "1bf0900e123d12819958f5840f0f2f666fed7e38",
+      "local_parents": [
+        "0e552be57768b6c8ad2fd75350a820c4ef1ab8db",
+        "81eeeb74dfddb37d38a2573b374f756e83652fb1"
+      ],
+      "hosted_parents": [
+        "54dcc48b2d82fea542fb7f42a67c9abccf05ba2c",
+        "81eeeb74dfddb37d38a2573b374f756e83652fb1"
+      ],
+      "local_raw_commit": "tree 1bf0900e123d12819958f5840f0f2f666fed7e38\nparent 0e552be57768b6c8ad2fd75350a820c4ef1ab8db\nparent 81eeeb74dfddb37d38a2573b374f756e83652fb1\nauthor Codex <codex@openai.com> 1796301729 +0000\ncommitter Codex <codex@openai.com> 1796301729 +0000\n\nmerge: retain exact full independent Windows botanical execution review\n"
+    },
+    {
+      "local": "c3f64019f8142eed12f7351f0f414604d25ffe7d",
+      "hosted": "7e30f67f2f603c1c5ae5982aacbe30be6de631f9",
+      "tree": "d7b36a2aa157d1656af710d90f4e6e3118708a2d",
+      "local_parents": [
+        "3ce041f47d49b21e72d5e848ff1078dd8cb70aa4",
+        "5b4d4997eb1ef899d47a1a25686726341e0aa052"
+      ],
+      "hosted_parents": [
+        "4fcd7632116a927469aef1e4f220cc1915cf7a9c",
+        "5b4d4997eb1ef899d47a1a25686726341e0aa052"
+      ],
+      "local_raw_commit": "tree d7b36a2aa157d1656af710d90f4e6e3118708a2d\nparent 3ce041f47d49b21e72d5e848ff1078dd8cb70aa4\nparent 5b4d4997eb1ef899d47a1a25686726341e0aa052\nauthor Codex <codex@openai.com> 1796301908 +0000\ncommitter Codex <codex@openai.com> 1796301908 +0000\n\nmerge: qualify actual full Windows delivery and preserve guarded publication refusal\n"
+    },
+    {
+      "local": "cb208b986f2abe490c1765a959ccdc6e2cd5cf86",
+      "hosted": "2e9499271bafa222231fed83eb18af0d70d40471",
+      "tree": "03aca2a286176dd9a2d4588631b849fb8b3ffa66",
+      "local_parents": [
+        "c3f64019f8142eed12f7351f0f414604d25ffe7d"
+      ],
+      "hosted_parents": [
+        "7e30f67f2f603c1c5ae5982aacbe30be6de631f9"
+      ],
+      "local_raw_commit": "tree 03aca2a286176dd9a2d4588631b849fb8b3ffa66\nparent c3f64019f8142eed12f7351f0f414604d25ffe7d\nauthor Codex <codex@openai.com> 1796302689 +0000\ncommitter Codex <codex@openai.com> 1796302689 +0000\n\nevidence(materials): conclude original45 admission review with qualified full evaluator and explicit HOLD\n"
+    },
+    {
+      "local": "76b8ff76db9a6805b4f51a5a354980cbfdd5e290",
+      "hosted": "751dae03eb3278973526ad067bc380947eae434a",
+      "tree": "3546321f78fe80703f64dd8654fe8af6c2e5f120",
+      "local_parents": [
+        "cb208b986f2abe490c1765a959ccdc6e2cd5cf86",
+        "f145837f21aeba7609fa7ce6c223b1776a9a4507"
+      ],
+      "hosted_parents": [
+        "2e9499271bafa222231fed83eb18af0d70d40471",
+        "f145837f21aeba7609fa7ce6c223b1776a9a4507"
+      ],
+      "local_raw_commit": "tree 3546321f78fe80703f64dd8654fe8af6c2e5f120\nparent cb208b986f2abe490c1765a959ccdc6e2cd5cf86\nparent f145837f21aeba7609fa7ce6c223b1776a9a4507\nauthor Codex <codex@openai.com> 1796302771 +0000\ncommitter Codex <codex@openai.com> 1796302771 +0000\n\nmerge: retain actual shipped-native and independent final-admission reviews\n"
+    },
+    {
+      "local": "7a8ba8b606798d565aa11c1f431a9401390d0b7c",
+      "hosted": "cb1ab9af1fcaa75f4ff0eacafbca51083c0e9ae5",
+      "tree": "5544268ec3bcc5391356e8df9137e8ede6070695",
+      "local_parents": [
+        "76b8ff76db9a6805b4f51a5a354980cbfdd5e290",
+        "08d0c236886cfc24c6f2987bd31c0be393c8a114"
+      ],
+      "hosted_parents": [
+        "751dae03eb3278973526ad067bc380947eae434a",
+        "08d0c236886cfc24c6f2987bd31c0be393c8a114"
+      ],
+      "local_raw_commit": "tree 5544268ec3bcc5391356e8df9137e8ede6070695\nparent 76b8ff76db9a6805b4f51a5a354980cbfdd5e290\nparent 08d0c236886cfc24c6f2987bd31c0be393c8a114\nauthor Codex <codex@openai.com> 1796302772 +0000\ncommitter Codex <codex@openai.com> 1796302772 +0000\n\nmerge: retain independent final45 scientific adjudication review\n"
+    },
+    {
+      "local": "b3ca69bc470ef3bb9b91823227feeb25da95e320",
+      "hosted": "2684c21f35710307ee749ee29877f83f647e131d",
+      "tree": "d6d1ee633c2ce0e1f9f312966135c2907bc838e0",
+      "local_parents": [
+        "7a8ba8b606798d565aa11c1f431a9401390d0b7c",
+        "6f40b187bafa320a3019e7329c04575eed53ee4a"
+      ],
+      "hosted_parents": [
+        "cb1ab9af1fcaa75f4ff0eacafbca51083c0e9ae5",
+        "6f40b187bafa320a3019e7329c04575eed53ee4a"
+      ],
+      "local_raw_commit": "tree d6d1ee633c2ce0e1f9f312966135c2907bc838e0\nparent 7a8ba8b606798d565aa11c1f431a9401390d0b7c\nparent 6f40b187bafa320a3019e7329c04575eed53ee4a\nauthor Codex <codex@openai.com> 1796302772 +0000\ncommitter Codex <codex@openai.com> 1796302772 +0000\n\nmerge: retain independent final45 delivery review and exact Windows frame witnesses\n"
+    },
+    {
+      "local": "c51b464d74bda30d82f2ed8e327b39cf0b4739f3",
+      "hosted": "bc4ab7aa06e1986d86503f5cf5d1be639393fc11",
+      "tree": "07cce7b4bde9699df895ef6131abfdc12109efaf",
+      "local_parents": [
+        "b3ca69bc470ef3bb9b91823227feeb25da95e320",
+        "02b2461bfb638f4cf46d077427bca52ac48e6fb6"
+      ],
+      "hosted_parents": [
+        "2684c21f35710307ee749ee29877f83f647e131d",
+        "02b2461bfb638f4cf46d077427bca52ac48e6fb6"
+      ],
+      "local_raw_commit": "tree 07cce7b4bde9699df895ef6131abfdc12109efaf\nparent b3ca69bc470ef3bb9b91823227feeb25da95e320\nparent 02b2461bfb638f4cf46d077427bca52ac48e6fb6\nauthor Codex <codex@openai.com> 1796302897 +0000\ncommitter Codex <codex@openai.com> 1796302897 +0000\n\nmerge: preserve final immutable delivery peer links and source mappings\n"
+    },
+    {
+      "local": "0e4a21c52b58c0f203a85b9ce2709daa9ace9ed2",
+      "hosted": "49ddfbedd05d827e3970b824e8698434be0bbe54",
+      "tree": "48805c29d231401c8bcac8042b3758242910015e",
+      "local_parents": [
+        "c51b464d74bda30d82f2ed8e327b39cf0b4739f3"
+      ],
+      "hosted_parents": [
+        "bc4ab7aa06e1986d86503f5cf5d1be639393fc11"
+      ],
+      "local_raw_commit": "tree 48805c29d231401c8bcac8042b3758242910015e\nparent c51b464d74bda30d82f2ed8e327b39cf0b4739f3\nauthor Codex <codex@openai.com> 1796303050 +0000\ncommitter Codex <codex@openai.com> 1796303050 +0000\n\nevidence(materials): seal independent final reviews and frozen-source integrity\n"
+    }
+  ],
+  "scope": "All integrated source, review and raw-archive evidence through the final three-specialist review checkpoint. This mapping file and the latest optional-consumer observation are additional audit metadata; no principal or executed-source identity changes."
+}
+

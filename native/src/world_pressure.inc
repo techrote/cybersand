@@ -2926,7 +2926,7 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 refuse_state("Water state outside the experiment policy");
             if (value == Material::Water && w.whole_cell_water_enabled() && a != maximum_water)
                 refuse_state("whole-cell Water requires maximum() quantity");
-            if (value != Material::Water && a > 255U) refuse_state("byte state out of domain");
+            if (value != Material::Water && !megaflora::is_flora(value) && a > 255U) refuse_state("byte state out of domain");
             cell = Chunk::Cell::for_material(value);
             cell.set_state_a(a);
             cell.set_state_b(b);

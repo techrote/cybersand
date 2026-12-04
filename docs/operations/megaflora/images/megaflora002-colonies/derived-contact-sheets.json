@@ -1,0 +1,119 @@
+{
+  "source_input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
+  "scope": "labelled derivatives of retained native full-resolution images",
+  "artifacts": [
+    {
+      "image": "habitats/overview.png",
+      "sha256": "6817e333f2db238cc30c681bb057e676045240c8e66af109487bd3f82141b107",
+      "sources": [
+        {
+          "source": "habitats/understory/tick-16384.png",
+          "source_sha256": "eb3ac411d744833f4e59de08e850d000645746d3b5311c8dd78684d69d48b2ba",
+          "crop": null,
+          "nearest_scale": 0.5
+        },
+        {
+          "source": "habitats/cloister/tick-8192.png",
+          "source_sha256": "8c1bd81bf7d49bae88145ad76ffa6f7ebbb03e0d0e6f55f1dc26349179ccc86b",
+          "crop": null,
+          "nearest_scale": 0.5
+        },
+        {
+          "source": "habitats/wetland/tick-8192.png",
+          "source_sha256": "1f81eb4bc0861101967ae02c66dc478479241ebd719f7634d6db7f9debfed9ee",
+          "crop": null,
+          "nearest_scale": 0.5
+        },
+        {
+          "source": "habitats/shoreline/tick-8192.png",
+          "source_sha256": "bfdaff7e1a56ad135bcc94ec39e09122edecb5042e2e141d2e43eafe6470b037",
+          "crop": null,
+          "nearest_scale": 0.5
+        }
+      ]
+    },
+    {
+      "image": "variation/overview.png",
+      "sha256": "f7fa0add19a6b7bbb01f751c685bb50a688c1e1d626205d64507b714362404a8",
+      "sources": [
+        {
+          "source": "variation/bracken/tick-4096.png",
+          "source_sha256": "8a3abfca42bfdc1420c450fcfca0ee442c0f8ce4a433e77f602b9c1e327cc2a2",
+          "crop": [
+            0,
+            330,
+            1024,
+            500
+          ],
+          "nearest_scale": 1
+        },
+        {
+          "source": "variation/bamboo/tick-4096.png",
+          "source_sha256": "f1c602e4c7a43d3875c09d8b5cca08fb3f35b2be6ddfd06001ffe9b291bac8e4",
+          "crop": [
+            0,
+            175,
+            1024,
+            500
+          ],
+          "nearest_scale": 1
+        },
+        {
+          "source": "variation/lily/tick-4096.png",
+          "source_sha256": "7f75997bc5d1a0ecc6aa549128bbf45836b51902070a47eebc273fb2d8bd2b8c",
+          "crop": [
+            64,
+            395,
+            192,
+            435
+          ],
+          "nearest_scale": 2
+        },
+        {
+          "source": "variation/lily/tick-4096.png",
+          "source_sha256": "7f75997bc5d1a0ecc6aa549128bbf45836b51902070a47eebc273fb2d8bd2b8c",
+          "crop": [
+            320,
+            395,
+            448,
+            435
+          ],
+          "nearest_scale": 2
+        },
+        {
+          "source": "variation/lily/tick-4096.png",
+          "source_sha256": "7f75997bc5d1a0ecc6aa549128bbf45836b51902070a47eebc273fb2d8bd2b8c",
+          "crop": [
+            576,
+            395,
+            704,
+            435
+          ],
+          "nearest_scale": 2
+        },
+        {
+          "source": "variation/lily/tick-4096.png",
+          "source_sha256": "7f75997bc5d1a0ecc6aa549128bbf45836b51902070a47eebc273fb2d8bd2b8c",
+          "crop": [
+            832,
+            395,
+            960,
+            435
+          ],
+          "nearest_scale": 2
+        },
+        {
+          "source": "variation/epiphyte/tick-8192.png",
+          "source_sha256": "79b1b2b267dc0243839f58a5d3180cc3e6558e2f175eab9a8b47174e28b5095d",
+          "crop": [
+            0,
+            60,
+            1024,
+            500
+          ],
+          "nearest_scale": 1
+        }
+      ]
+    }
+  ]
+}

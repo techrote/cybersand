@@ -1,0 +1,82 @@
+{
+  "capture_jsonl_sha256": "a9b6342d061d35cf7b6044daf956fc71d4c0a7f2b74b3a65ad7358a51cb4f38c",
+  "rows": [
+    {
+      "baseline_water": 0,
+      "cells": [],
+      "checkpoint_sha256": "af8ffec9e42cb397cde7e368ac8f07ee7ae8e64d69411aaed431ab12e1dacfd9",
+      "hash_version": 2,
+      "liquid_assignments": 16,
+      "liquid_request_words": 70,
+      "name": "empty",
+      "normalization_consumed": 0,
+      "normalization_produced": 0,
+      "payload_sha256": "613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3",
+      "physical_hash": 9384576763624273445,
+      "policy_sha256": "c5bf97621f02818a380f04cf87bfe124a6a8387bcdccbcfedd0216e7dcee1fa2",
+      "transport_materials": 81,
+      "transport_words": 39529,
+      "water_visible": 0
+    },
+    {
+      "baseline_water": 0,
+      "cells": [],
+      "checkpoint_sha256": "ee068654c132993d11265959f8c6c89cafaa26b4539f48169423f227010e716b",
+      "hash_version": 2,
+      "liquid_assignments": 16,
+      "liquid_request_words": 70,
+      "name": "selected",
+      "normalization_consumed": 0,
+      "normalization_produced": 0,
+      "payload_sha256": "613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3",
+      "physical_hash": 15618307262190297306,
+      "policy_sha256": "c5bf97621f02818a380f04cf87bfe124a6a8387bcdccbcfedd0216e7dcee1fa2",
+      "transport_materials": 81,
+      "transport_words": 39529,
+      "water_visible": 0
+    },
+    {
+      "baseline_water": 0,
+      "cells": [],
+      "checkpoint_sha256": "2a2688d58ac8376281486e23d874a588db854e7aa698f0e591345a92ac06b53a",
+      "hash_version": 2,
+      "liquid_assignments": 16,
+      "liquid_request_words": 70,
+      "name": "pressure",
+      "normalization_consumed": 0,
+      "normalization_produced": 0,
+      "payload_sha256": "613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3",
+      "physical_hash": 8973545096021508751,
+      "policy_sha256": "2d38700cae503308d6308134263b9bb6e6bdc1a9b2bbcde6aface4722446adf1",
+      "transport_materials": 81,
+      "transport_words": 39529,
+      "water_visible": 0
+    },
+    {
+      "baseline_water": 255,
+      "cells": [
+        [
+          2,
+          1,
+          3,
+          255,
+          0,
+          200
+        ]
+      ],
+      "checkpoint_sha256": "65db518f87db40072773d7f2f8eb73284ecd19415e63896193458970f1d8ba2c",
+      "hash_version": 2,
+      "liquid_assignments": 16,
+      "liquid_request_words": 70,
+      "name": "normalized",
+      "normalization_consumed": 127,
+      "normalization_produced": 127,
+      "payload_sha256": "8be69a6007281ba5974faad280f58c7480ad1960758e233e9c1ea06314e28d1c",
+      "physical_hash": 10402616346237542173,
+      "policy_sha256": "c5bf97621f02818a380f04cf87bfe124a6a8387bcdccbcfedd0216e7dcee1fa2",
+      "transport_materials": 81,
+      "transport_words": 39529,
+      "water_visible": 255
+    }
+  ]
+}

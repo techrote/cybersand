@@ -1,0 +1,129 @@
+{
+  "schema": "cybersand.material-convergence.delivery-independent-timing-review.v1",
+  "scope": "Three source-a569 hosted profiles independently recomputed from original logs, source/build identities, all tick work and state censuses; no target execution repeated, no physical owner acceptance, no transfer to later source.",
+  "reports": [
+    {
+      "review": "a569-forest512-review.json",
+      "sha256": "96d965dd9199a8010746481251bcf994e7657b7479e84b4047ffc31a47642a2f",
+      "source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "all_raw_ledgers_verified": true,
+      "profiles": [
+        {
+          "case": "botanical-forest-512x512",
+          "workers": 1,
+          "complete": true,
+          "active_ratio": 3.0884135374882895,
+          "ordinary_rest_ratio": 4.93650874837778,
+          "response_ratio": null
+        },
+        {
+          "case": "botanical-forest-512x512",
+          "workers": 2,
+          "complete": true,
+          "active_ratio": 2.9175534209282583,
+          "ordinary_rest_ratio": 5.128673470046389,
+          "response_ratio": null
+        },
+        {
+          "case": "botanical-forest-512x512",
+          "workers": 4,
+          "complete": true,
+          "active_ratio": 2.8855875571283502,
+          "ordinary_rest_ratio": 5.164113323331453,
+          "response_ratio": null
+        },
+        {
+          "case": "botanical-forest-512x512",
+          "workers": 6,
+          "complete": true,
+          "active_ratio": 2.8663851606525164,
+          "ordinary_rest_ratio": 4.926436303933313,
+          "response_ratio": null
+        }
+      ]
+    },
+    {
+      "review": "a569-cut-review.json",
+      "sha256": "4d847e8b7d31d9e0528affe0f81f8618e7ed3a304923c819db208555d3b2fabb",
+      "source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "all_raw_ledgers_verified": true,
+      "profiles": [
+        {
+          "case": "botanical-rested-cut-recovery-2048x1024",
+          "workers": 1,
+          "complete": true,
+          "active_ratio": 3.2265388751374666,
+          "ordinary_rest_ratio": 7.2883823291365815,
+          "response_ratio": 2.209366166974944
+        },
+        {
+          "case": "botanical-rested-cut-recovery-2048x1024",
+          "workers": 2,
+          "complete": true,
+          "active_ratio": 3.0876287757187266,
+          "ordinary_rest_ratio": 6.791989201413305,
+          "response_ratio": 2.1007046832585505
+        },
+        {
+          "case": "botanical-rested-cut-recovery-2048x1024",
+          "workers": 4,
+          "complete": true,
+          "active_ratio": 2.8961860956610437,
+          "ordinary_rest_ratio": 7.790359229056126,
+          "response_ratio": 1.9861380149740118
+        },
+        {
+          "case": "botanical-rested-cut-recovery-2048x1024",
+          "workers": 6,
+          "complete": true,
+          "active_ratio": 2.9054324629396717,
+          "ordinary_rest_ratio": 7.016441233972668,
+          "response_ratio": 2.0102908761112257
+        }
+      ]
+    },
+    {
+      "review": "a569-fungi8192-review.json",
+      "sha256": "dc52b35316f3db4aa35e178c94ce64f16f50c38440a88d69c9d76650dbf3bd95",
+      "source": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "all_raw_ledgers_verified": true,
+      "profiles": [
+        {
+          "case": "botanical-fungal-8192x1024",
+          "workers": 1,
+          "complete": true,
+          "active_ratio": 2.7600538942409303,
+          "ordinary_rest_ratio": 2.5414603394782773,
+          "response_ratio": null
+        },
+        {
+          "case": "botanical-fungal-8192x1024",
+          "workers": 2,
+          "complete": true,
+          "active_ratio": 2.633192137764628,
+          "ordinary_rest_ratio": 2.602756152045398,
+          "response_ratio": null
+        },
+        {
+          "case": "botanical-fungal-8192x1024",
+          "workers": 4,
+          "complete": true,
+          "active_ratio": 2.589156794152838,
+          "ordinary_rest_ratio": 2.452145289870553,
+          "response_ratio": null
+        },
+        {
+          "case": "botanical-fungal-8192x1024",
+          "workers": 6,
+          "complete": true,
+          "active_ratio": 2.6459229841088447,
+          "ordinary_rest_ratio": 2.467003265637182,
+          "response_ratio": null
+        }
+      ]
+    }
+  ]
+}

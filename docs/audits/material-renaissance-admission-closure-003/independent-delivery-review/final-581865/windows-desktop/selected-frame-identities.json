@@ -1,0 +1,12 @@
+[
+  {
+    "member": "windows-botanical/frames/megaflora002-tree-sanctuary.png",
+    "bytes": 286783,
+    "sha256": "39b2cf404479d77ad0d3af89fe834b453ed6926c19ddd9fe3982cb16cff77730"
+  },
+  {
+    "member": "windows-botanical/frames/megaflora002-megatransect.png",
+    "bytes": 230234,
+    "sha256": "89520e1755446b90ca6d289342ad50175eef9442c80fb6c99663b5b8c9eff427"
+  }
+]

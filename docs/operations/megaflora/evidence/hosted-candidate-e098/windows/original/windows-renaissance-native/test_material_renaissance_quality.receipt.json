@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\a\\cybersand\\cybersand\\build\\renaissance-windows\\native\\test_material_renaissance_quality.exe"
+  ],
+  "elapsed_seconds": 1.703000000000003,
+  "exit_code": 0,
+  "log_sha256": "fb387a3a2a3baeb362387d5b25a6c0a98828dfb94e9d65779c6ab62e2dca9e89",
+  "process_id": 5228,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

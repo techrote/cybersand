@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "compile_command": [
+    "taskset",
+    "-c",
+    "1",
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-Wall",
+    "-Wextra",
+    "-I/tmp/cybersand-mrc002/performance-kernel-projection/sources/candidate/native/include",
+    "/tmp/cybersand-mrc002/material-kernel-dispatch-independent/dispatch-authority.cpp",
+    "/tmp/cybersand-mrc002/performance-kernel-projection/build/candidate/material_rules.o",
+    "-o",
+    "/tmp/cybersand-mrc002/material-kernel-dispatch-independent/dispatch-authority"
+  ],
+  "compile_returncode": 0,
+  "probe_sha256": "a7b8567d9505bcfae4a3366bed4acc2fe819fdf89a4b0a0f31d8df0f40d86878",
+  "projection_excerpt_sha256": "4adc31753b3e1e8821761b5256f7512d8efc0f4b40016a998c29ba738536bd72",
+  "projection_snapshot_world_sha256": "b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477",
+  "authority_inputs": {
+    "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+    "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+    "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+    "native/include/cybersand/material_capabilities.hpp": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+    "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+  },
+  "reused_material_rules_object_sha256": "0fcaaee6cd135b6663ea3650a9982096ad0b88e0007d0369724e31d37e79781b",
+  "execution_returncode": 0,
+  "natural_completion": true,
+  "entries_sha256": "1f386bbb09f3bf33ba2ce4f4526173ff2fb0d8e96e87ff3c1d2cac741fdd667c",
+  "binary_sha256": "6b9c661550b3fdf74af8952a38684138ee8ce9e7c26ff8e65242f4ec35bd6c8e",
+  "summary": "PASS checks=1028 byte_entries=256 catalogue_slots=198 valid_slots=197 botanical=31 invalid_fallback=59",
+  "projection_symbols": [
+    "00000000000057a0 0000000000000100 r kMaterialKernels"
+  ],
+  "negative_controls": [
+    {
+      "case": "ordinary-water",
+      "changed_byte": 3,
+      "changed_kernel": "None",
+      "compile_returncode": 0,
+      "execution_returncode": 2,
+      "expected_refusal_returncode": 2,
+      "natural_completion": true,
+      "mutated_projection_sha256": "4892b363a77f6f9e5edfd447fada5c7cdc29d5b00895a0bee4c39ef3f89d57e4"
+    },
+    {
+      "case": "unassigned-byte",
+      "changed_byte": 233,
+      "changed_kernel": "Megaflora",
+      "compile_returncode": 0,
+      "execution_returncode": 2,
+      "expected_refusal_returncode": 2,
+      "natural_completion": true,
+      "mutated_projection_sha256": "6172cace98a7529ce52661f4d9575ef93f68ba5681ac9f1720a745db8f14bacd"
+    }
+  ],
+  "inline_alternative": {
+    "source_commit": "5248e2939ffd195850153deba40d574522c881fa",
+    "source_tree": "5722fef68089d86ff6ea67e87f2bf295fbd67006",
+    "native_inputs_sha256": "3cee49e29bfdd331b8d33aa962da83ed98af891e308355ecb063e132e0050167",
+    "changed_native_inputs": [
+      "native/src/world.cpp"
+    ]
+  },
+  "inline_authority_inputs_match": true,
+  "scope": "Compiled descriptor/inline pointer and exact extracted projection equality; not a complete projection World build, dynamic trajectory or performance qualification"
+}

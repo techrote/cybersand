@@ -1,0 +1,29 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-pthread",
+    "-I",
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/native/include",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fsanitize=address,undefined",
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/native/tests/test_material_renaissance_living.cpp",
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/native/src/material_rules.cpp",
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/native/src/scheduler_geometry.cpp",
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/native/src/settled_world_discovery.cpp",
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/native/src/world.cpp",
+    "-o",
+    "/workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-sanitizers/test_material_renaissance_living"
+  ],
+  "elapsed_seconds": 176.05819970100129,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_id": 56,
+  "status": "passed",
+  "timeout_seconds": 900
+}

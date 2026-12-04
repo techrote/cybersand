@@ -1,0 +1,1777 @@
+{
+  "schema": "mr002-sparse-diagnostic-registration-v1",
+  "recorded_before_measurement": "2026-11-30T22:44:39.998261+00:00",
+  "disposition": "DIAGNOSTIC_ONLY_NO_REGISTERED_GATE_REPLACEMENT",
+  "baseline_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "predecessor_source": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+  "ep1v2_donor": "06807a3a484738f612015458c3f61bd2a154814a",
+  "ep1v2_scope": "only the World::begin_tick epoch-reset hunk; diagnostic source copy",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "common_flags": "-std=c++20 -pthread",
+  "o2_flags": "-O2",
+  "o3_flags": "-O3 -DNDEBUG",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "available_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "process_affinity": "5-8",
+  "apparatus": "unchanged native/bench/material_renaissance.cpp",
+  "fixture": {
+    "scene": "sparse_rest",
+    "size": 2048,
+    "ticks": 4096,
+    "warmup": 32,
+    "seed": 807
+  },
+  "repeats_per_group": 9,
+  "planned_processes": 216,
+  "planned_semantic_ticks": 884736,
+  "binary_sha256": {
+    "accepted-o2": "908f930701a033453a02926b65f171369ff586c8b684196f00e3e9037c5827e5",
+    "accepted-o3": "d75f267405bf02c1ddc4dfc1cedb00e1c309c62a3d49ae611e0b1df162cec458",
+    "predecessor-o2": "87f943109f2ca30634866288698dc1955b3d37d1f7715c7af59255000bbe805a",
+    "predecessor-o3": "306af989842e9940510ed07653b18a1ca76c5572daabf835a0491479f81ea0b2",
+    "ep1v2-o2": "deeddc02029e7036b80113af6b9e52457b4d4e67806e8179c26c5515a7dce368",
+    "ep1v2-o3": "97ed552688fca5e989c865414c09b6aaebe8c81ca7916638f5e18b1d9cbc33ac"
+  },
+  "process_plan": [
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 1,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "accepted-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o2"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o2",
+      "workers": 4,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "ep1v2-o2"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 1,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "accepted-o3"
+    },
+    {
+      "comparison": "accepted-vs-predecessor",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "identical-predecessor-control",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 0,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 0,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 1,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 1,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 2,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 2,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 3,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 3,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 4,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 4,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 5,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 5,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 6,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 6,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 7,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 7,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 8,
+      "role": "baseline",
+      "binary": "predecessor-o3"
+    },
+    {
+      "comparison": "predecessor-vs-isolated-ep1v2",
+      "optimization": "o3",
+      "workers": 4,
+      "repeat": 8,
+      "role": "candidate",
+      "binary": "ep1v2-o3"
+    }
+  ],
+  "interpretation": "No significance claim, no selected rerun, no removed interval; A/A diagnoses sensitivity."
+}

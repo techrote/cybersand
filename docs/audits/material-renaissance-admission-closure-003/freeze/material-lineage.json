@@ -1,0 +1,90 @@
+{
+  "schema": "cybersand.material-closure.lineage-preservation.v1",
+  "observed_utc": "2026-12-03T09:21:39.911322+00:00",
+  "final_source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "final_source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "predecessor_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "ancestry": [
+    {
+      "role": "accepted-main",
+      "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "813",
+      "commit": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+      "tree": "61444a6d17c5109f51603a727ed7ebe013da3a0c",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "823",
+      "commit": "6df788283e98d18387032015e60dbcfba8e381a3",
+      "tree": "07631e3d4325195bb2eb159913961669eee8fdf1",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "827",
+      "commit": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "tree": "192ce14b8bfca9e09d061d5a9fc7179dc7c6b8c6",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "843",
+      "commit": "16a333b2544a03347e428602854a86bd004f97c3",
+      "tree": "0cbe22b2ae14ba47d4c91cd5be1a483200ac2631",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "862",
+      "commit": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "tree": "56bad9a81387164c3ecf6cb6c44b9d95b398fe4b",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "864",
+      "commit": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "tree": "9576b8cc239713abd7e298233bf7c7ce70649a85",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "868",
+      "commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "tree": "bb20068e4223d71cf5e1364d051abb98e757e5a5",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "876-frozen-predecessor",
+      "commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "tree": "b73f3d399a52b0877a0cd9c9733215dea3058cfc",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "selected-native",
+      "commit": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+      "tree": "67134f8e1539df3c9cb709b2a62a062738252f25",
+      "ancestor_of_final": true
+    },
+    {
+      "role": "documentation-correction",
+      "commit": "ba8df97caebeb1701ebdbc3814bbdfb201f3eeec",
+      "tree": "7583df66d636ab393ab6db3d09c4b68dbb583fd2",
+      "ancestor_of_final": true
+    }
+  ],
+  "unchanged_selected_production_paths": [
+    "native/include",
+    "native/src",
+    "godot/native_extension",
+    "godot/scripts",
+    "godot/tests",
+    "godot/project.godot"
+  ],
+  "changed_selected_production_files": [],
+  "unchanged_native_input_count": 128,
+  "new_native_bench_apparatus": [
+    "native/bench/megaflora_extended_window.cpp",
+    "native/bench/megaflora_maturity_witness.cpp"
+  ],
+  "scope": "Normal reviewed ancestry is retained. All 128 production native input hashes and the selected application/native production trees remain equal to frozen predecessor6571. Added native benchmark files are separately registered scientific observers, not production simulation changes."
+}

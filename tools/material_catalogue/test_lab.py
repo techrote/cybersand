@@ -37,7 +37,7 @@ class LabTests(unittest.TestCase):
 
     def test_all_existing_valid_templates_expand_without_native_identity_changes(self):
         native = lab.baseline()["native"]
-        for material_id in range(1, 132):
+        for material_id in range(1, 198):
             if material_id == 10:
                 continue
             with self.subTest(material=material_id):
@@ -48,23 +48,23 @@ class LabTests(unittest.TestCase):
                 self.assertEqual(changes, [])
 
     def test_invalid_template_identity_is_not_coerced(self):
-        for material_id in (0, 10, -1, 132, 255, True, 2.0, "2", None):
+        for material_id in (0, 10, -1, 198, 255, True, 2.0, "2", None):
             with self.subTest(material=repr(material_id)), self.assertRaises(lab.LabError):
                 lab.create_candidate(material_id)
 
-    def test_synthetic132_has_explicit_nonhard_capability_and_native_shape(self):
+    def test_synthetic198_has_explicit_nonhard_capability_and_native_shape(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337
         candidate["descriptor"]["rgba"] = [17, 91, 203, 255]
         candidate["capabilities"]["granular_support"] = False
         candidate["appearance"]["visual_state_source"] = 2
         _, full, changes = lab.expand_candidate(candidate)
-        self.assertEqual(len(full["native"]["materials"]), 133)
-        self.assertEqual(full["native"]["materials"][132]["name"], "synthetic-powder")
-        self.assertFalse(full["native"]["capabilities"][132]["hard_surface"])
-        self.assertFalse(full["native"]["capabilities"][132]["granular_support"])
-        self.assertFalse(full["native"]["capabilities"][132]["pair_participant"])
-        self.assertEqual(full["native"]["appearance"][132]["visual_state_source"], 2)
+        self.assertEqual(len(full["native"]["materials"]), compiler.CURRENT_MATERIAL_COUNT + 1)
+        self.assertEqual(full["native"]["materials"][198]["name"], "synthetic-powder")
+        self.assertFalse(full["native"]["capabilities"][198]["hard_surface"])
+        self.assertFalse(full["native"]["capabilities"][198]["granular_support"])
+        self.assertFalse(full["native"]["capabilities"][198]["pair_participant"])
+        self.assertEqual(full["native"]["appearance"][198]["visual_state_source"], 2)
         self.assertEqual(len(changes), 4)
 
     def test_synthetic_identity_and_hard_surface_are_rejected(self):
@@ -75,7 +75,7 @@ class LabTests(unittest.TestCase):
         candidate["capabilities"]["hard_surface"] = True
         self.refuse(candidate, "/capabilities/hard_surface")
         candidate = lab.create_candidate(2)
-        candidate["target_id"] = 133
+        candidate["target_id"] = 200
         self.refuse(candidate, "/target_id")
         candidate["target_id"] = 3
         self.refuse(candidate, "/target_id")
@@ -122,11 +122,11 @@ class LabTests(unittest.TestCase):
         self.refuse(candidate, "thermal_conductivity")
 
     def test_unused_viscosity_is_rejected_but_yielding_descriptor_is_editable(self):
-        for material_id in (2, 3, 8, 12, 16):
+        for material_id in (2, 3, 8, 12, 16, 162, 163, 164, 165, 166):
             candidate = lab.create_candidate(material_id)
             candidate["descriptor"]["viscosity_index"] = 128
             self.refuse(candidate, "/descriptor/viscosity_index")
-        for material_id in (20, 21, 24, 30, 32, 33, 36):
+        for material_id in (20, 21, 24, 30, 32, 33, 36, 161):
             candidate = lab.create_candidate(material_id)
             candidate["descriptor"]["viscosity_index"] = 128
             _, full, _ = lab.expand_candidate(candidate)
@@ -160,7 +160,7 @@ class LabTests(unittest.TestCase):
 
     def test_rule_partners_products_probability_and_state_effects_are_strict(self):
         for field in ("first", "second", "first_product", "second_product"):
-            for value in (-1, 10, 132, True, 3.0):
+            for value in (-1, 10, 198, True, 3.0):
                 candidate = lab.create_candidate(3)
                 candidate["reactions"][0][field] = value
                 self.refuse(candidate, "/reactions/0/" + field)
@@ -280,10 +280,10 @@ class LabTests(unittest.TestCase):
         self.assertEqual((self.directory / "preset.json").read_bytes(), (self.directory / "preset2.json").read_bytes())
 
     def test_reusable_example_presets_validate_against_the_same_source(self):
-        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-002"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
         quench = lab.import_candidate(fixtures / "lab-zero-threshold-quench-v1.json")
-        self.assertEqual(powder["candidate"]["target_id"], 132)
+        self.assertEqual(powder["candidate"]["target_id"], 198)
         self.assertFalse(powder["candidate"]["capabilities"]["hard_surface"])
         self.assertEqual(quench["candidate"]["reactions"][0]["probability"], 0)
         self.assertEqual(powder["candidate"]["source_catalogue_sha256"], quench["candidate"]["source_catalogue_sha256"])
@@ -293,6 +293,65 @@ class LabTests(unittest.TestCase):
                 imported = lab.import_candidate(fixtures / name)
                 self.assertEqual(imported["candidate"]["source_catalogue_sha256"], powder["candidate"]["source_catalogue_sha256"])
                 self.assertEqual(imported["state"], "validated_candidate")
+
+    def test_megaflora001_examples_refuse_cross_catalogue_reinterpretation(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-001"
+        examples = sorted(fixtures.glob("lab-*.json"))
+        self.assertEqual(len(examples), 6)
+        for path in examples:
+            with self.subTest(fixture=path.name):
+                before = path.read_bytes()
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                self.assertEqual(path.read_bytes(), before)
+        # The former isolated powder ID186 now belongs to Giant Redwood.
+        # Updating its digest alone cannot reinterpret that historical draft.
+        old_powder = json.loads((fixtures / "lab-synthetic-powder-v1.json").read_text())["candidate"]
+        old_powder["source_catalogue_sha256"] = lab.digest(lab.baseline())
+        self.refuse(old_powder, "retain the template identity")
+
+    def test_renaissance002_examples_refuse_cross_catalogue_reinterpretation(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/renaissance-002"
+        examples = sorted(fixtures.glob("lab-*.json"))
+        self.assertEqual(len(examples), 6)
+        for path in examples:
+            with self.subTest(fixture=path.name):
+                before = path.read_bytes()
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                self.assertEqual(path.read_bytes(), before)
+        # The prior synthetic167 is now BroadOak167. Updating only the digest
+        # cannot silently turn a historical powder draft into a tree draft.
+        old_powder = json.loads((fixtures / "lab-synthetic-powder-v1.json").read_text())["candidate"]
+        old_powder["source_catalogue_sha256"] = lab.digest(lab.baseline())
+        self.refuse(old_powder, "retain the template identity")
+
+    def test_renaissance_examples_refuse_cross_catalogue_reinterpretation(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/renaissance"
+        examples = sorted(fixtures.glob("lab-*.json"))
+        self.assertEqual(len(examples), 6)
+        for path in examples:
+            with self.subTest(fixture=path.name):
+                before = path.read_bytes()
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                self.assertEqual(path.read_bytes(), before)
+
+    def test_original_examples_refuse_cross_catalogue_reinterpretation(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        examples = sorted(fixtures.glob("lab-*.json"))
+        self.assertEqual(len(examples), 6)
+        for path in examples:
+            with self.subTest(fixture=path.name):
+                original = path.read_bytes()
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                self.assertEqual(path.read_bytes(), original)
+        # Re-labeling only the source cannot turn the historical isolated
+        # powder132 into the now allocated FuelGas132 identity.
+        old_powder = json.loads((fixtures / "lab-synthetic-powder-v1.json").read_text())["candidate"]
+        old_powder["source_catalogue_sha256"] = lab.digest(lab.baseline())
+        self.refuse(old_powder, "retain the template identity")
 
     def test_unexecutable_rule_initiators_are_refused_but_inert_targets_survive(self):
         candidate = lab.create_candidate(3)
@@ -501,10 +560,26 @@ runpy.run_path({str(script)!r},run_name='__main__')
         with mock.patch.dict(os.environ, {"CYBERSAND_LAB_CXX": "missing-environment-compiler"}):
             result = lab.request({"op": "compile_test", "candidate": candidate, "cxx": str(selected)})
         self.assertEqual(result["state"], "compiled_tested")
-        self.assertEqual(result["receipt"]["observed"]["candidate_material"]["id"], 132)
+        self.assertEqual(result["receipt"]["observed"]["candidate_material"]["id"], 198)
         self.assertTrue(result["receipt"]["observed"]["production_registry_unchanged"])
 
-    def test_native_generated_powder132_consumes_appearance_and_explicit_capabilities(self):
+    def test_native_megaflora_endpoints_retain_role_projection_and_explicit_capabilities(self):
+        for material, hard in ((167, True), (185, False)):
+            with self.subTest(material=material):
+                result = lab.compile_test(lab.create_candidate(material))
+                observed = result["receipt"]["observed"]
+                row = observed["candidate_material"]
+                self.assertEqual(result["state"], "compiled_tested")
+                self.assertEqual(row["id"], material)
+                self.assertEqual(row["kernel"], 33)
+                self.assertEqual(row["visual_state_source"], 2)
+                self.assertEqual(row["hard_surface"], hard)
+                self.assertFalse(row["granular_support"])
+                self.assertTrue(observed["production_registry_unchanged"])
+                self.assertFalse(observed["world_simulation"])
+                self.assertFalse(observed["runtime_active"])
+
+    def test_native_generated_powder198_consumes_appearance_and_explicit_capabilities(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337
         candidate["descriptor"]["rgba"] = [11, 71, 211, 255]
@@ -512,7 +587,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
         result = lab.compile_test(candidate, output_dir=self.directory / "compiled-powder")
         observed = result["receipt"]["observed"]
         self.assertEqual(result["state"], "compiled_tested")
-        self.assertEqual(observed["candidate_material"]["id"], 132)
+        self.assertEqual(observed["candidate_material"]["id"], 198)
         self.assertEqual(observed["candidate_material"]["density"], 1337)
         self.assertEqual(observed["candidate_material"]["rgba"], [11, 71, 211, 255])
         self.assertFalse(observed["candidate_material"]["hard_surface"])
@@ -616,12 +691,80 @@ runpy.run_path({str(script)!r},run_name='__main__')
 
         destination = self.directory / "must-not-publish-drift"
         with mock.patch.object(lab, "ROOT", copied_root), \
-             mock.patch.object(lab, "_toolchain", side_effect=change_after_validation), \
+             mock.patch.object(lab, "_toolchain", side_effect=change_after_validation) as toolchain, \
              mock.patch.object(compatibility, "check", side_effect=lambda: original_check(root=copied_root, baseline_repository=original_root)):
             with self.assertRaises((lab.LabError, compatibility.CompatibilityError)) as error:
                 lab.compile_test(lab.create_candidate(3), output_dir=destination)
+        toolchain.assert_called_once()
         self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
         self.assertFalse(destination.exists())
+
+    def test_botanical_cache_change_after_validation_before_toolchain_cannot_be_qualified(self):
+        # This independently admitted native computation input must participate
+        # in the same before/after custody as the historical descriptor inputs.
+        # An early missing-file refusal is not evidence of the intended race.
+        original_root = lab.ROOT
+        copied_root = self.directory / "copied-botanical-source"
+        cache = "native/include/cybersand/botanical_noop_cache.hpp"
+        self.assertIn(cache, lab.SOURCE_FILES)
+        for name in set(lab.SOURCE_FILES) | set(compatibility.SOURCE_ROLES):
+            target = copied_root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original_root / name, target)
+        original_toolchain, original_check = lab._toolchain, compatibility.check
+
+        def change_after_validation(cxx=None):
+            selected = original_toolchain(cxx)
+            header = copied_root / cache
+            header.write_bytes(header.read_bytes() + b"\n// injected post-validation source drift\n")
+            return selected
+
+        destination = self.directory / "must-not-publish-botanical-drift"
+        with mock.patch.object(lab, "ROOT", copied_root), \
+             mock.patch.object(lab, "_toolchain", side_effect=change_after_validation) as toolchain, \
+             mock.patch.object(compatibility, "check", side_effect=lambda: original_check(root=copied_root, baseline_repository=original_root)):
+            with self.assertRaises((lab.LabError, compatibility.CompatibilityError)) as error:
+                lab.compile_test(lab.create_candidate(3), output_dir=destination)
+        toolchain.assert_called_once()
+        self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
+        self.assertFalse(destination.exists())
+
+    def test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified(self):
+        # A missing copied input must not masquerade as the intended drift
+        # refusal. Every extracted rule fragment is tracked before validation,
+        # changed only after validation, and refused before publishing a receipt.
+        original_root = lab.ROOT
+        fragments = (
+            "native/src/world_base_kernels.inc",
+            "native/src/world_pair_reaction.inc",
+            "native/src/world_rule_prelude.inc",
+            "native/src/world_water_rule.inc",
+        )
+        for fragment in fragments:
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, lab.SOURCE_FILES)
+                copied_root = self.directory / (Path(fragment).stem + "-source")
+                for name in set(lab.SOURCE_FILES) | set(compatibility.SOURCE_ROLES):
+                    target = copied_root / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(original_root / name, target)
+                original_toolchain, original_check = lab._toolchain, compatibility.check
+
+                def change_after_validation(cxx=None):
+                    selected = original_toolchain(cxx)
+                    source = copied_root / fragment
+                    source.write_bytes(source.read_bytes() + b"\n// injected post-validation source drift\n")
+                    return selected
+
+                destination = self.directory / (Path(fragment).stem + "-must-not-publish")
+                with mock.patch.object(lab, "ROOT", copied_root), \
+                     mock.patch.object(lab, "_toolchain", side_effect=change_after_validation) as toolchain, \
+                     mock.patch.object(compatibility, "check", side_effect=lambda: original_check(root=copied_root, baseline_repository=original_root)):
+                    with self.assertRaises((lab.LabError, compatibility.CompatibilityError)) as error:
+                        lab.compile_test(lab.create_candidate(3), output_dir=destination)
+                toolchain.assert_called_once()
+                self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
+                self.assertFalse(destination.exists())
 
     def test_source_drift_during_real_compilation_cannot_publish_a_tested_receipt(self):
         candidate = lab.create_candidate(2)

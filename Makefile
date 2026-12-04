@@ -66,6 +66,48 @@ $(BUILD_DIR)/libcybersand.so: $(CORE_SOURCES) $(CORE_HEADERS) | $(BUILD_DIR)
 $(BUILD_DIR)/tests_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
 
+# MEGAFLORA-PERFORMANCE-001: exact compact-epoch wrap, edit and restore coverage.
+# The verification macro scans every skipped chunk at wrap; production omits it.
+$(BUILD_DIR)/test_epoch_clear_certificate: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_epoch_clear_certificate.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE $(SIMULATION_SOURCES) native/tests/test_epoch_clear_certificate.cpp -o $@
+
+$(BUILD_DIR)/test_epoch_clear_certificate_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_epoch_clear_certificate.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE $(SIMULATION_SOURCES) native/tests/test_epoch_clear_certificate.cpp -o $@
+
+.PHONY: epoch-clear-certificate-test epoch-clear-certificate-sanitize
+epoch-clear-certificate-test: $(BUILD_DIR)/test_epoch_clear_certificate
+	./$(BUILD_DIR)/test_epoch_clear_certificate
+
+epoch-clear-certificate-sanitize: $(BUILD_DIR)/test_epoch_clear_certificate_sanitized
+	./$(BUILD_DIR)/test_epoch_clear_certificate_sanitized
+
+# Exact endpoint-bit invalidation, packed-byte ownership and optional allocation
+# refusal. The runtime mutation/trajectory oracles qualify integration separately.
+$(BUILD_DIR)/test_botanical_noop_cache: native/include/cybersand/botanical_noop_cache.hpp native/tests/test_botanical_noop_cache.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g native/tests/test_botanical_noop_cache.cpp -o $@
+
+$(BUILD_DIR)/test_botanical_noop_cache_sanitized: native/include/cybersand/botanical_noop_cache.hpp native/tests/test_botanical_noop_cache.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined native/tests/test_botanical_noop_cache.cpp -o $@
+
+.PHONY: botanical-noop-storage-test botanical-noop-storage-sanitize
+botanical-noop-storage-test: $(BUILD_DIR)/test_botanical_noop_cache
+	"$(BUILD_DIR)/test_botanical_noop_cache"
+
+botanical-noop-storage-sanitize: $(BUILD_DIR)/test_botanical_noop_cache_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 "$(BUILD_DIR)/test_botanical_noop_cache_sanitized"
+
+# Optional native phase/work observations; never enabled by ordinary builds.
+# Every translation unit uses the same define because TickStats gains fields.
+$(BUILD_DIR)/megaflora_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/megaflora_scale_profile.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -DNDEBUG -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/bench/megaflora_scale_profile.cpp -o $@
+
+$(BUILD_DIR)/test_native_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_native_work_profile.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/tests/test_native_work_profile.cpp -o $@
+
+.PHONY: native-work-profile-test
+native-work-profile-test: $(BUILD_DIR)/test_native_work_profile
+	./$(BUILD_DIR)/test_native_work_profile
+
 # WAVE-MT-001 wave_flow_v1: standalone regressions (own main; not part of TEST_SOURCES).
 # PUBPRES actual-task context retirement uses the production private pool class.
 # Test-only delayed-worker hooks are absent from native application builds.
@@ -256,6 +298,24 @@ material-audition-sanitize: $(BUILD_DIR)/test_material_audition_sanitized
 
 material-audition-thread-sanitize: $(BUILD_DIR)/test_material_audition_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_material_audition_tsan
+
+# Focused bounded-material suites, each retaining its own native entry point.
+RENAISSANCE_TESTS := quality exotic living persistence
+RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RENAISSANCE_TESTS))
+RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
+.PHONY: material-renaissance-test material-renaissance-sanitize
+
+$(BUILD_DIR)/test_material_renaissance_%: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+$(BUILD_DIR)/test_material_renaissance_%_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+material-renaissance-test: $(RENAISSANCE_BINARIES)
+	@set -e; for binary in $(RENAISSANCE_BINARIES); do ./$$binary; done
+
+material-renaissance-sanitize: $(RENAISSANCE_SANITIZED)
+	@set -e; for binary in $(RENAISSANCE_SANITIZED); do UBSAN_OPTIONS=halt_on_error=1 ./$$binary; done
 
 $(BUILD_DIR)/test_material_baseline: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_baseline.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_baseline.cpp -o $@
@@ -567,6 +627,7 @@ clean:
 		test_worker_poll_wait_win32_sanitized test_worker_poll_wait_tsan test_worker_poll_wait_win32_tsan \
 		worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_sanitized test_epoch_wrap_tsan \
 		test_wave_mask_extremes test_wave_mask_extremes_sanitized test_wave_mask_extremes_tsan)
+	rm -f $(RENAISSANCE_BINARIES) $(RENAISSANCE_SANITIZED)
 	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)

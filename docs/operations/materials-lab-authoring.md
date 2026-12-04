@@ -4,11 +4,17 @@ status: Current
 document-kind: runbook
 scope: Accepted Materials Lab v1 plus Draft/HOLD scene-local material audition; native inspection, isolated authoring and explicitly admitted current-World configuration
 canonical-for: [materials-lab-v1-ui, materials-lab-candidate-presets, materials-lab-native-experiments]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-30
 related-documents: [../MATERIAL_LAB.md, material-catalogue-shadow.md, microscenario-reference-pack.md, ../architecture/material-authoring-catalogue-plan.md, ../systems/intermaterial-interactions.md, ../audits/2026-11-11-materials-lab-v1.md]
 ---
 
 # Materials Lab v1
+
+**Material Renaissance successor:** the [Draft/HOLD portfolio](../systems/material-renaissance.md)
+extends the accepted #768 foundation to161 allocated IDs, with isolated powder161
+and four additional generic viscosity consumers. Current-source examples live
+under `materials/catalogue/fixtures/renaissance`; original exports remain
+unchanged historical refusal controls. Source identities are reconciled explicitly.
 
 **Materials Lab v1 merged in [PR #562](https://github.com/techrote/cybersand/pull/562).**
 This branch adds the **MAT-AUDITION-LIVE-001 Draft/HOLD candidate** described below.
@@ -35,8 +41,8 @@ desktop work area on the owning screen. A desktop too small for the existing
 
 The Lab uses the accepted [catalogue compiler](material-catalogue-shadow.md).
 It does not replace native production definitions, the simulation worker, the
-Workbench or World. Production still has 132 slots, including invalid reserved
-ID 10. The synthetic powder at 132 exists only inside an external candidate build.
+Workbench or World. The Renaissance candidate has161 slots, including invalid reserved ID10.
+The synthetic powder at161 exists only inside an external candidate build.
 
 The tabs are **Inspect**, **Edit copy**, **Reactions**, **Try originals**
 (unchanged built-in materials), **Compare edits** (your copy against the
@@ -67,7 +73,7 @@ The admitted profile is a complete replacement of scene-local overrides:
 | Control | Scope and limits |
 | --- | --- |
 | Density | Integer 1–65535 for admitted movable, density-exchange materials. It changes directional native density comparisons. It does not change Rapier body mass or impulse laws, and does not enable forbidden powder–powder swaps. |
-| Viscosity | Integer 0–255 only where the current native generic-liquid consumer actually reads it. The bounded family includes Paste, Slush, Brine, Cement, Toxic Sludge, Mercury and Molten Glass, subject to the active solver/policy admission. Water, Lava, Acid and Oil descriptor viscosity does not become a live movement slider. Mercury's existing diagnostic override and an independently selected liquid consumer can refuse the edit. |
+| Viscosity | Integer 0–255 only where the current native generic-liquid consumer actually reads it. The bounded family includes Paste, Slush, Brine, Cement, Toxic Sludge, Mercury, Molten Glass, Resin, Morph Gel, Repair Gel and Grey Goo, subject to the active solver/policy admission. Water, Lava, Acid and Oil descriptor viscosity does not become a live movement slider. Mercury's existing diagnostic override and an independently selected liquid consumer can refuse the edit. |
 | Sparse reaction probability | Integer threshold 0–255 for an existing admitted slot. The exact probability is `(T + 1) / 256`; zero is 1/256. Slot priority, endpoint identities, roles, products and initialization effects remain canonical. |
 
 Use **Apply draft** to submit one immutable validated profile at the existing
@@ -271,7 +277,7 @@ Sources: [native inspection](../../godot/native_extension/material_lab_inspectio
 ## Supported candidate edits and state transitions
 
 Select a valid, nonempty material and **Duplicate selected**, or choose **New
-powder 132**. The original template selects the existing kernel and state
+powder 161**. The original template selects the existing kernel and state
 contract. The candidate label is not a production rename. Existing IDs, enum
 encodings and rule slots remain fixed.
 
@@ -279,7 +285,7 @@ encodings and rule slots remain fixed.
 |---|---|
 | Density; base RGBA | Editable candidate fields; consumed by the descriptor probe and isolated compiled World |
 | Explicit hard/granular capability; visual-state projection | Editable and exercised by the descriptor probe; edits are rejected by the World backend because it retains the native capability/projection consumers |
-| Descriptor viscosity | Editable only for generic YieldingLiquid, Cement and MoltenGlass templates; ineffective specialised-kernel edits are rejected |
+| Descriptor viscosity | Editable only for generic YieldingLiquid, Cement, MoltenGlass and the four RenaissanceExotic CellularYield templates; ineffective specialised-kernel edits are rejected |
 | Physical state, kernel, movement flags, density-motion mode, exchange permission, lateral-flow descriptor, initial state bytes and write radius | Held to the selected template; choose another template for a different admitted mechanism |
 | Existing sparse reaction slots owned by the template | Structured partners, products, match mode and inclusive probability threshold are editable; identity, slot and supported endpoint-effect semantics stay fixed |
 | Explicit endpoint effects v2 | Non-Water `keep_existing`, or declared Metal/Combustible `state_b` updates, execute only in isolated compiled Worlds; see the reaction contract below |
@@ -347,14 +353,15 @@ preset or a compiled bundle through response-path aliasing.
 
 ### Reusable powder example
 
-Import [lab-synthetic-powder-v1.json](../../materials/catalogue/fixtures/lab-synthetic-powder-v1.json),
-or create the powder, label it **Azure non-hard powder — isolated132**, and set
+Import [lab-synthetic-powder-v1.json](../../materials/catalogue/fixtures/renaissance/lab-synthetic-powder-v1.json),
+or create the powder, label it **Azure non-hard powder — isolated161**, and set
 density **1337**, RGBA **17, 91, 203, 255**, hard surface **false**, granular
 support **true**. Compile it. The native readback
-must report candidate 132, these exact values, a powder template and no
+must report candidate 161, these exact values, a powder template and no
 production activation. Export and reimport: the digest remains
-`c2e7859cf568cd9d138c6444a9f26242cc1538be9b283977e6a24dc59ba5c24c`.
-This fixture does not reserve ID 132 against any other experimental branch.
+`1d30ef19b3d2db381693dfa16e7657e3de9345fe7b7aaa669f29be16cb76cfb7`.
+This fixture does not allocate production ID161. The historical132 export is
+retained at the parent fixture path and is refused by this catalogue identity.
 
 ## Compare an edited candidate in a real native World
 
@@ -373,11 +380,11 @@ Both images derive from actual stored material/state and compiled RGBA. The
 initial/final selector and stored-coordinate inspector expose material, state A,
 state B and temperature; the counts and ledger provide evidence beyond images.
 No palette-shader parity is claimed by this readback preview.
-The reusable [low-density Sand preset](../../materials/catalogue/fixtures/lab-low-density-sand-world-v1.json)
+The reusable [low-density Sand preset](../../materials/catalogue/fixtures/renaissance/lab-low-density-sand-world-v1.json)
 contains the exact density/RGBA candidate exercised by native acceptance.
 
 Supported World edits are existing-ID density, base RGBA, consumed descriptor
-viscosity and admitted sparse-pair/effects edits. Synthetic132, capability changes
+viscosity and admitted sparse-pair/effects edits. Synthetic161, capability changes
 and visual-state projection changes are refused with actionable paths; their
 descriptor compilation remains available. Kernels, identity and state contracts
 stay held to the chosen template. The test uses native default solver settings;
@@ -463,7 +470,7 @@ its original native compilation receipt remains inspectable.
 For a concrete candidate comparison, duplicate Salt and set its Water reaction
 threshold to 0. Roll 0 succeeds; roll 1 fails in the compiled candidate. The
 unchanged production Water/Salt rule still succeeds on roll 1. Alternatively
-import [lab-zero-threshold-quench-v1.json](../../materials/catalogue/fixtures/lab-zero-threshold-quench-v1.json):
+import [lab-zero-threshold-quench-v1.json](../../materials/catalogue/fixtures/renaissance/lab-zero-threshold-quench-v1.json):
 the Lava/Water quench has one successful roll per orientation rather than 256,
 and the probe records 510 changed outcomes over both orientations. This isolates
 the edit from contact scheduling and preserves the production rule.
@@ -474,15 +481,15 @@ readback records Stone products, pair events and Water ledger changes instead
 of the reference's Brine products. The rule still uses the existing default
 initialization effect and priority. Changed candidate rules receive generated
 product/accounting descriptions, so legacy prose cannot describe different products.
-The [Salt-to-Stone World preset](../../materials/catalogue/fixtures/lab-salt-stone-world-v1.json)
+The [Salt-to-Stone World preset](../../materials/catalogue/fixtures/renaissance/lab-salt-stone-world-v1.json)
 contains this exact candidate for import and repetition.
 
 For retained state, import the
-[retained-Salt preset](../../materials/catalogue/fixtures/lab-salt-retain-world-v2.json),
+[retained-Salt preset](../../materials/catalogue/fixtures/renaissance/lab-salt-retain-world-v2.json),
 or duplicate Salt, keep Water's replacement with Brine and select **Keep existing**
 for the Salt endpoint. Salt acts as a retained participant instead of being
 replaced with a fresh product. For state-setting, import the
-[Metal charge preset](../../materials/catalogue/fixtures/lab-metal-charge-world-v2.json),
+[Metal charge preset](../../materials/catalogue/fixtures/renaissance/lab-metal-charge-world-v2.json),
 or duplicate Metal and select **Set state B** on its Metal endpoint, for example
 73, while retaining an admitted replacement on the other endpoint. Native
 endpoint fixtures seed non-default state and temperature, inspect the actual
@@ -558,8 +565,8 @@ separate controls and evidence.
   the origin of the copied solver policy.
 - Search for `23`, `powder`, `MoltenGlass` and a reaction partner; check physical
   and capability filters without implying semantic inheritance.
-- Create powder 132, change density/colour, validate and compile. Confirm no
-  Runtime-active label and no production 132 in the browser.
+- Create powder 161, change density/colour, validate and compile. Confirm no
+  Runtime-active label and no production 161 in the browser.
 - Export/reimport the preset, then export a compiled bundle and import its
   `preset.json`. Tamper with a field/digest;
   require an actionable refusal and preservation of the current candidate.

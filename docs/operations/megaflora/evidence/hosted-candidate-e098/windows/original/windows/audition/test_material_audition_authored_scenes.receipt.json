@@ -1,0 +1,24 @@
+{
+  "command": [
+    "D:\\a\\_temp\\godot47\\Godot_v4.7-stable_win64_console.exe",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "D:\\a\\cybersand\\cybersand\\godot",
+    "--headless",
+    "--script",
+    "res://tests/test_material_audition_authored_scenes.gd"
+  ],
+  "completion": {
+    "checks": 111,
+    "failures": 0,
+    "native_file_sha256": "87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f",
+    "trials": 12
+  },
+  "elapsed_seconds": 50.202999999999975,
+  "exit_code": 0,
+  "log_sha256": "f704b4b6bbf33cedaa9d92d5b3b4cbe402e24fb51dbcff870c5d479fec0c7820",
+  "process_id": 7504,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

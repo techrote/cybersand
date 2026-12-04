@@ -1,0 +1,16 @@
+{
+  "archive_bytes": 15246,
+  "archive_sha256": "3dc13ba2a44199b9553c7f13e606682b5b04cec39d350a4f1ce5399b271259c3",
+  "members": [
+    {
+      "path": "admission-register.json",
+      "bytes": 45558,
+      "sha256": "89353ead5570d819f583bec8cf5fad8dee0eabff9948c598b0b5579eca28aade"
+    },
+    {
+      "path": "attempt-1.json",
+      "bytes": 147359,
+      "sha256": "1d36c20c0d09e697940579c12b75a441e95bfe18b69ecd062234cf1b6587ed7b"
+    }
+  ]
+}

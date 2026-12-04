@@ -1,0 +1,23 @@
+{
+  "schema": "cybersand.material-closure.evidence-input-identity.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "implementation_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "reviewed_evidence_local_head": "a729e0673b53efef43d094f9870d9a718544a344",
+  "reviewed_evidence_tree": "6fd8c179df0e0864a9079ab3f7c841411cf21488",
+  "frozen_ledger_sha256": "4cb44e6db43d96c4a95bd84c9ff26c37462e4c7275641b4b1bbf36a4a61d99aa",
+  "comparison": "Exact committed Git blob plus mode equality for every frozen input; no execution relabelling or source-head qualification transfer. New uncommitted evidence documents are not execution inputs.",
+  "checks": {
+    "native_inputs": {
+      "count": 128,
+      "all_exact_git_blob_modes_equal": true,
+      "different_paths": []
+    },
+    "execution_inputs": {
+      "count": 2926,
+      "all_exact_git_blob_modes_equal": true,
+      "different_paths": []
+    }
+  },
+  "changed_committed_paths": 432,
+  "all_changed_committed_paths_are_audit_evidence": true
+}

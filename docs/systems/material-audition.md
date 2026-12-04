@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Existing-ID numeric material controls in the current Workbench World
 canonical-for: [current-scene-material-audition, material-profile-transaction, material-profile-retention]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-30
 related-documents: [material-audition-consumers.md, ../operations/materials-lab-authoring.md, ../architecture/material-authoring-catalogue-plan.md, ../architecture/shared-workbench-authoring-data.md, ../operations/material-catalogue-shadow.md]
 ---
 
@@ -21,6 +21,11 @@ replaced by this operation. The Lab's existing Inspect, candidate authoring,
 reaction diagnostics, Try originals and Compare edits tabs remain available.
 The [consumer map](material-audition-consumers.md) is authoritative for individual
 fields, actual consumers, solver applicability and unsupported domains.
+
+The Renaissance successor preserves these transaction semantics and adds
+Resin, Morph Gel, Repair Gel and Grey Goo to the existing generic lateral
+viscosity consumer. Its changed catalogue/runtime identity is explicit; older
+source-bound profiles are refused and require deliberate reconciliation.
 
 ## Authority and ownership
 
@@ -60,7 +65,8 @@ The main-thread request is exactly:
 The profile is a **complete replacement**, including inherited accepted values
 for omitted fields. It is not an incremental patch. Identity is 1–64 ASCII
 letters, digits, dot, hyphen or underscore. Materials are bounded to the existing
-132 slots and reaction records to the existing 56 slots. Empty/reserved or
+161 allocated slots on the [Material Renaissance candidate](material-renaissance.md)
+and reaction records to the existing 56 slots. Empty/reserved or
 inapplicable material edits, unknown fields, duplicates, invalid numeric types,
 fractions and out-of-range values are refused before publication.
 

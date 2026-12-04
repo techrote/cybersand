@@ -1,0 +1,1635 @@
+{
+  "all_original_native_input_hashes_checked_against_git": true,
+  "all_process_log_hashes_checked": true,
+  "all_raw_window_statistics_recomputed": true,
+  "candidate_binary_sha256": "d1c30905e78132e3289cd54f2449faf3415e96614414f7ba8719a5de49a7578a",
+  "compile_flags": [
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-Inative/include",
+    "-Wall",
+    "-Wextra"
+  ],
+  "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "complete_windows": 40,
+  "execution_sha256": "f3dafab33846cb1db2ee7634e407f87bf177dfd5cd02a0c838695542895aa5bf",
+  "execution_source": "359ef65a8f754528cda3207ade903454ec6f436c",
+  "failed_processes": [
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/megaflora002-objects/megaflora_scale",
+        "/home/runner/work/cybersand/cybersand/evidence/botanical-performance/comparisons/candidate/w1",
+        "--case",
+        "rested-cut-recovery-2048x1024",
+        "--workers",
+        "1",
+        "--seconds",
+        "600",
+        "--no-captures",
+        "--source-label",
+        "359ef65a8f754528cda3207ade903454ec6f436c"
+      ],
+      "log_sha256": "4b76d8deeb10e9109f4d46c77bd58ffa1471bac00f6ae5535f81ff89255c7571",
+      "name": "compare-rested-cut-recovery-2048x1024-candidate-w1",
+      "returncode": 1,
+      "seconds": 36.452789353000014,
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/megaflora002-objects/megaflora_scale",
+        "/home/runner/work/cybersand/cybersand/evidence/botanical-performance/comparisons/candidate/w4",
+        "--case",
+        "rested-cut-recovery-2048x1024",
+        "--workers",
+        "4",
+        "--seconds",
+        "600",
+        "--no-captures",
+        "--source-label",
+        "359ef65a8f754528cda3207ade903454ec6f436c"
+      ],
+      "log_sha256": "4b76d8deeb10e9109f4d46c77bd58ffa1471bac00f6ae5535f81ff89255c7571",
+      "name": "compare-rested-cut-recovery-2048x1024-candidate-w4",
+      "returncode": 1,
+      "seconds": 20.866499972000042,
+      "timeout_seconds": 1200
+    }
+  ],
+  "incomplete_results": [],
+  "original_status": "failed",
+  "original_worker_parity": [
+    {
+      "case": "botanical-forest-2048x1024",
+      "equal_complete_content": true,
+      "workers": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "botanical-forest-8192x1024",
+      "equal_complete_content": true,
+      "workers": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "equal_complete_content": true,
+      "workers": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "refused_windows": 2,
+  "runtime_windows": 42,
+  "schema": "cybersand.megaflora-performance.independent-full-cost-review.v1",
+  "scope": "Sequential original cost campaign. Not an interleaved control/candidate speed claim. All original full-scale workloads completed; the two original early-cut pre-rest refusals remain failures. Original worker parity is checked only over its registered observations. CPU family was not recorded by this original apparatus.",
+  "status": "reviewed-original-failure-retained",
+  "windows": [
+    {
+      "active": {
+        "maximum_active_blocks": 460,
+        "p50_ms": 8.519045,
+        "p95_ms": 10.384791,
+        "p99_ms": 10.494931,
+        "seconds": 15.586622466,
+        "semantic_ticks_per_second": 131.39472675798882,
+        "ticks": 2048,
+        "visited_cells": 94306941
+      },
+      "all": {
+        "maximum_active_blocks": 460,
+        "p50_ms": 8.519045,
+        "p95_ms": 10.384791,
+        "p99_ms": 10.494931,
+        "seconds": 15.586622466,
+        "semantic_ticks_per_second": 131.39472675798882,
+        "ticks": 2048,
+        "visited_cells": 94306941
+      },
+      "case": "grove-2048x1024",
+      "completed": true,
+      "flora": 80611,
+      "path": "comparisons/candidate/w1/grove-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.666313,
+        "p95_ms": 1.097502,
+        "p99_ms": 1.14023,
+        "seconds": 1.304629717,
+        "semantic_ticks_per_second": 1569.7940751413987,
+        "ticks": 2048,
+        "visited_cells": 7527062
+      },
+      "all": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.666313,
+        "p95_ms": 1.097502,
+        "p99_ms": 1.14023,
+        "seconds": 1.304629717,
+        "semantic_ticks_per_second": 1569.7940751413987,
+        "ticks": 2048,
+        "visited_cells": 7527062
+      },
+      "case": "isolated-2048x1024",
+      "completed": true,
+      "flora": 6706,
+      "path": "comparisons/candidate/w1/isolated-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1340,
+        "p50_ms": 19.481362,
+        "p95_ms": 22.561922,
+        "p99_ms": 37.095357,
+        "seconds": 38.831401199,
+        "semantic_ticks_per_second": 52.74082151979468,
+        "ticks": 2048,
+        "visited_cells": 352040742
+      },
+      "all": {
+        "maximum_active_blocks": 1340,
+        "p50_ms": 19.481362,
+        "p95_ms": 22.561922,
+        "p99_ms": 37.095357,
+        "seconds": 38.831401199,
+        "semantic_ticks_per_second": 52.74082151979468,
+        "ticks": 2048,
+        "visited_cells": 352040742
+      },
+      "case": "wide-forest-8192x1024",
+      "completed": true,
+      "flora": 335278,
+      "path": "comparisons/candidate/w1/wide-forest-8192x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 460,
+        "p50_ms": 4.734039,
+        "p95_ms": 5.480804,
+        "p99_ms": 5.66201,
+        "seconds": 8.342805267,
+        "semantic_ticks_per_second": 245.48097845467788,
+        "ticks": 2048,
+        "visited_cells": 94306941
+      },
+      "all": {
+        "maximum_active_blocks": 460,
+        "p50_ms": 4.734039,
+        "p95_ms": 5.480804,
+        "p99_ms": 5.66201,
+        "seconds": 8.342805267,
+        "semantic_ticks_per_second": 245.48097845467788,
+        "ticks": 2048,
+        "visited_cells": 94306941
+      },
+      "case": "grove-2048x1024",
+      "completed": true,
+      "flora": 80611,
+      "path": "comparisons/candidate/w4/grove-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.653542,
+        "p95_ms": 1.074339,
+        "p99_ms": 1.116664,
+        "seconds": 1.27487609,
+        "semantic_ticks_per_second": 1606.4306296622128,
+        "ticks": 2048,
+        "visited_cells": 7527062
+      },
+      "all": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.653542,
+        "p95_ms": 1.074339,
+        "p99_ms": 1.116664,
+        "seconds": 1.27487609,
+        "semantic_ticks_per_second": 1606.4306296622128,
+        "ticks": 2048,
+        "visited_cells": 7527062
+      },
+      "case": "isolated-2048x1024",
+      "completed": true,
+      "flora": 6706,
+      "path": "comparisons/candidate/w4/isolated-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1340,
+        "p50_ms": 8.948635,
+        "p95_ms": 10.663941,
+        "p99_ms": 15.921817,
+        "seconds": 17.878668505,
+        "semantic_ticks_per_second": 114.5499173737267,
+        "ticks": 2048,
+        "visited_cells": 352040742
+      },
+      "all": {
+        "maximum_active_blocks": 1340,
+        "p50_ms": 8.948635,
+        "p95_ms": 10.663941,
+        "p99_ms": 15.921817,
+        "seconds": 17.878668505,
+        "semantic_ticks_per_second": 114.5499173737267,
+        "ticks": 2048,
+        "visited_cells": 352040742
+      },
+      "case": "wide-forest-8192x1024",
+      "completed": true,
+      "flora": 335278,
+      "path": "comparisons/candidate/w4/wide-forest-8192x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 379,
+        "p50_ms": 4.030694,
+        "p95_ms": 5.031434,
+        "p99_ms": 5.193691,
+        "seconds": 7.877465462,
+        "semantic_ticks_per_second": 259.9820982877449,
+        "ticks": 2048,
+        "visited_cells": 29359524
+      },
+      "all": {
+        "maximum_active_blocks": 379,
+        "p50_ms": 4.030694,
+        "p95_ms": 5.031434,
+        "p99_ms": 5.193691,
+        "seconds": 7.877465462,
+        "semantic_ticks_per_second": 259.9820982877449,
+        "ticks": 2048,
+        "visited_cells": 29359524
+      },
+      "case": "grove-2048x1024",
+      "completed": true,
+      "flora": 31356,
+      "path": "comparisons/predecessor/w1/grove-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.52363,
+        "p95_ms": 0.89395,
+        "p99_ms": 0.921578,
+        "seconds": 1.123891941,
+        "semantic_ticks_per_second": 1822.2392431942887,
+        "ticks": 2048,
+        "visited_cells": 3951897
+      },
+      "all": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.52363,
+        "p95_ms": 0.89395,
+        "p99_ms": 0.921578,
+        "seconds": 1.123891941,
+        "semantic_ticks_per_second": 1822.2392431942887,
+        "ticks": 2048,
+        "visited_cells": 3951897
+      },
+      "case": "isolated-2048x1024",
+      "completed": true,
+      "flora": 3570,
+      "path": "comparisons/predecessor/w1/isolated-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 8.901257,
+        "p95_ms": 15.733151,
+        "p99_ms": 15.95588,
+        "seconds": 31.901702886,
+        "semantic_ticks_per_second": 103.25467614600491,
+        "ticks": 3294,
+        "visited_cells": 141787427
+      },
+      "all": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 0.003959,
+        "p95_ms": 14.59153,
+        "p99_ms": 15.735051,
+        "seconds": 31.991473082,
+        "semantic_ticks_per_second": 512.136467051855,
+        "ticks": 16384,
+        "visited_cells": 141787427
+      },
+      "case": "rested-cut-recovery-2048x1024",
+      "completed": true,
+      "flora": 34530,
+      "path": "comparisons/predecessor/w1/rested-cut-recovery-2048x1024/summary.json",
+      "planned_ticks": 16384,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.003952,
+        "p95_ms": 0.004055,
+        "p99_ms": 0.006417,
+        "seconds": 0.089770196,
+        "semantic_ticks_per_second": 145816.76974393596,
+        "ticks": 13090,
+        "visited_cells": 0
+      },
+      "ticks": 16384,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 2227,
+        "p50_ms": 55.588463,
+        "p95_ms": 66.761603,
+        "p99_ms": 68.130487,
+        "seconds": 107.020886292,
+        "semantic_ticks_per_second": 19.136451499870372,
+        "ticks": 2048,
+        "visited_cells": 439341852
+      },
+      "all": {
+        "maximum_active_blocks": 2227,
+        "p50_ms": 55.588463,
+        "p95_ms": 66.761603,
+        "p99_ms": 68.130487,
+        "seconds": 107.020886292,
+        "semantic_ticks_per_second": 19.136451499870372,
+        "ticks": 2048,
+        "visited_cells": 439341852
+      },
+      "case": "wide-forest-8192x1024",
+      "completed": true,
+      "flora": 365599,
+      "path": "comparisons/predecessor/w1/wide-forest-8192x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 379,
+        "p50_ms": 2.299792,
+        "p95_ms": 2.816636,
+        "p99_ms": 2.99606,
+        "seconds": 4.44316804,
+        "semantic_ticks_per_second": 460.9323756298895,
+        "ticks": 2048,
+        "visited_cells": 29359524
+      },
+      "all": {
+        "maximum_active_blocks": 379,
+        "p50_ms": 2.299792,
+        "p95_ms": 2.816636,
+        "p99_ms": 2.99606,
+        "seconds": 4.44316804,
+        "semantic_ticks_per_second": 460.9323756298895,
+        "ticks": 2048,
+        "visited_cells": 29359524
+      },
+      "case": "grove-2048x1024",
+      "completed": true,
+      "flora": 31356,
+      "path": "comparisons/predecessor/w4/grove-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.525103,
+        "p95_ms": 0.90263,
+        "p99_ms": 1.510099,
+        "seconds": 1.136980552,
+        "semantic_ticks_per_second": 1801.262120444783,
+        "ticks": 2048,
+        "visited_cells": 3951897
+      },
+      "all": {
+        "maximum_active_blocks": 374,
+        "p50_ms": 0.525103,
+        "p95_ms": 0.90263,
+        "p99_ms": 1.510099,
+        "seconds": 1.136980552,
+        "semantic_ticks_per_second": 1801.262120444783,
+        "ticks": 2048,
+        "visited_cells": 3951897
+      },
+      "case": "isolated-2048x1024",
+      "completed": true,
+      "flora": 3570,
+      "path": "comparisons/predecessor/w4/isolated-2048x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 4.481063,
+        "p95_ms": 7.350492,
+        "p99_ms": 7.655015,
+        "seconds": 15.474681304,
+        "semantic_ticks_per_second": 212.86383449774468,
+        "ticks": 3294,
+        "visited_cells": 141787427
+      },
+      "all": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 0.00388,
+        "p95_ms": 6.716475,
+        "p99_ms": 7.351727,
+        "seconds": 15.563475133,
+        "semantic_ticks_per_second": 1052.7211859811566,
+        "ticks": 16384,
+        "visited_cells": 141787427
+      },
+      "case": "rested-cut-recovery-2048x1024",
+      "completed": true,
+      "flora": 34530,
+      "path": "comparisons/predecessor/w4/rested-cut-recovery-2048x1024/summary.json",
+      "planned_ticks": 16384,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.003873,
+        "p95_ms": 0.003978,
+        "p99_ms": 0.006686,
+        "seconds": 0.088793829,
+        "semantic_ticks_per_second": 147420.1546145735,
+        "ticks": 13090,
+        "visited_cells": 0
+      },
+      "ticks": 16384,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 2227,
+        "p50_ms": 24.266092,
+        "p95_ms": 28.818206,
+        "p99_ms": 29.408979,
+        "seconds": 46.433504508,
+        "semantic_ticks_per_second": 44.10608291793163,
+        "ticks": 2048,
+        "visited_cells": 439341852
+      },
+      "all": {
+        "maximum_active_blocks": 2227,
+        "p50_ms": 24.266092,
+        "p95_ms": 28.818206,
+        "p99_ms": 29.408979,
+        "seconds": 46.433504508,
+        "semantic_ticks_per_second": 44.10608291793163,
+        "ticks": 2048,
+        "visited_cells": 439341852
+      },
+      "case": "wide-forest-8192x1024",
+      "completed": true,
+      "flora": 365599,
+      "path": "comparisons/predecessor/w4/wide-forest-8192x1024/summary.json",
+      "planned_ticks": 2048,
+      "rest": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "seconds": 0,
+        "semantic_ticks_per_second": null,
+        "ticks": 0
+      },
+      "ticks": 2048,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 320,
+        "p50_ms": 1.929416,
+        "p95_ms": 6.773946,
+        "p99_ms": 7.044802,
+        "seconds": 60.988670135,
+        "semantic_ticks_per_second": 301.6297938499065,
+        "ticks": 18396,
+        "visited_cells": 746522584
+      },
+      "all": {
+        "maximum_active_blocks": 320,
+        "p50_ms": 1.579596,
+        "p95_ms": 6.569927,
+        "p99_ms": 6.990612,
+        "seconds": 61.017427301,
+        "semantic_ticks_per_second": 537.026902795408,
+        "ticks": 32768,
+        "visited_cells": 746522584
+      },
+      "case": "botanical-forest-1024x1024",
+      "completed": true,
+      "flora": 120014,
+      "path": "scale/w1/botanical-forest-1024x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.001985,
+        "p95_ms": 0.002043,
+        "p99_ms": 0.002122,
+        "seconds": 0.028757166,
+        "semantic_ticks_per_second": 499771.08314498025,
+        "ticks": 14372,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 288,
+        "p50_ms": 5.341861,
+        "p95_ms": 7.371862,
+        "p99_ms": 7.535738,
+        "seconds": 44.392415632,
+        "semantic_ticks_per_second": 202.8499659637535,
+        "ticks": 9005,
+        "visited_cells": 440997077
+      },
+      "all": {
+        "maximum_active_blocks": 288,
+        "p50_ms": 0.001043,
+        "p95_ms": 7.076526,
+        "p99_ms": 7.412006,
+        "seconds": 44.417259941,
+        "semantic_ticks_per_second": 737.731234288791,
+        "ticks": 32768,
+        "visited_cells": 440997077
+      },
+      "case": "botanical-forest-1024x512",
+      "completed": true,
+      "flora": 92609,
+      "path": "scale/w1/botanical-forest-1024x512/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.001034,
+        "p95_ms": 0.001065,
+        "p99_ms": 0.001096,
+        "seconds": 0.024844309,
+        "semantic_ticks_per_second": 956476.5918826723,
+        "ticks": 23763,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 592,
+        "p50_ms": 3.818986,
+        "p95_ms": 12.204508,
+        "p99_ms": 12.879165,
+        "seconds": 116.359485133,
+        "semantic_ticks_per_second": 174.55388339665075,
+        "ticks": 20311,
+        "visited_cells": 1460884769
+      },
+      "all": {
+        "maximum_active_blocks": 592,
+        "p50_ms": 3.39522,
+        "p95_ms": 11.447734,
+        "p99_ms": 12.753544,
+        "seconds": 116.420523658,
+        "semantic_ticks_per_second": 281.4624000168574,
+        "ticks": 32768,
+        "visited_cells": 1460884769
+      },
+      "case": "botanical-forest-2048x1024",
+      "completed": true,
+      "flora": 230498,
+      "path": "scale/w1/botanical-forest-2048x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.004828,
+        "p95_ms": 0.004969,
+        "p99_ms": 0.006208,
+        "seconds": 0.061038525,
+        "semantic_ticks_per_second": 204084.2238569821,
+        "ticks": 12457,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1136,
+        "p50_ms": 5.923145,
+        "p95_ms": 23.862817,
+        "p99_ms": 25.166993,
+        "seconds": 220.784634345,
+        "semantic_ticks_per_second": 96.22952277920217,
+        "ticks": 21246,
+        "visited_cells": 2656898738
+      },
+      "all": {
+        "maximum_active_blocks": 1136,
+        "p50_ms": 5.316225,
+        "p95_ms": 23.41488,
+        "p99_ms": 24.951637,
+        "seconds": 220.909556715,
+        "semantic_ticks_per_second": 148.33219751680855,
+        "ticks": 32768,
+        "visited_cells": 2656898738
+      },
+      "case": "botanical-forest-4096x1024",
+      "completed": true,
+      "flora": 431539,
+      "path": "scale/w1/botanical-forest-4096x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.010654,
+        "p95_ms": 0.010954,
+        "p99_ms": 0.017871,
+        "seconds": 0.12492237,
+        "semantic_ticks_per_second": 92233.28055655684,
+        "ticks": 11522,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 152,
+        "p50_ms": 2.489011,
+        "p95_ms": 3.903614,
+        "p99_ms": 4.031756,
+        "seconds": 21.908859064,
+        "semantic_ticks_per_second": 411.02094699202087,
+        "ticks": 9005,
+        "visited_cells": 226780225
+      },
+      "all": {
+        "maximum_active_blocks": 152,
+        "p50_ms": 0.0006,
+        "p95_ms": 3.546635,
+        "p99_ms": 3.932745,
+        "seconds": 21.923213557,
+        "semantic_ticks_per_second": 1494.6713863277266,
+        "ticks": 32768,
+        "visited_cells": 226780225
+      },
+      "case": "botanical-forest-512x512",
+      "completed": true,
+      "flora": 47847,
+      "path": "scale/w1/botanical-forest-512x512/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.000593,
+        "p95_ms": 0.000616,
+        "p99_ms": 0.000697,
+        "seconds": 0.014354493,
+        "semantic_ticks_per_second": 1655439.8682001517,
+        "ticks": 23763,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 2224,
+        "p50_ms": 11.92668,
+        "p95_ms": 48.989366,
+        "p99_ms": 50.278804,
+        "seconds": 404.280565806,
+        "semantic_ticks_per_second": 52.552612707570034,
+        "ticks": 21246,
+        "visited_cells": 4555558449
+      },
+      "all": {
+        "maximum_active_blocks": 2224,
+        "p50_ms": 5.522213,
+        "p95_ms": 47.654515,
+        "p99_ms": 50.096791,
+        "seconds": 404.533352506,
+        "semantic_ticks_per_second": 81.00197374829307,
+        "ticks": 32768,
+        "visited_cells": 4555558449
+      },
+      "case": "botanical-forest-8192x1024",
+      "completed": true,
+      "flora": 812661,
+      "path": "scale/w1/botanical-forest-8192x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.02159,
+        "p95_ms": 0.022243,
+        "p99_ms": 0.029845,
+        "seconds": 0.2527867,
+        "semantic_ticks_per_second": 45579.92964028567,
+        "ticks": 11522,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 292,
+        "p50_ms": 0.729393,
+        "p95_ms": 2.4467,
+        "p99_ms": 2.661557,
+        "seconds": 3.016674312,
+        "semantic_ticks_per_second": 1004.0858530703728,
+        "ticks": 3029,
+        "visited_cells": 38334388
+      },
+      "all": {
+        "maximum_active_blocks": 292,
+        "p50_ms": 0.001959,
+        "p95_ms": 1.882878,
+        "p99_ms": 2.579407,
+        "seconds": 3.026807414,
+        "semantic_ticks_per_second": 2706.4820715415362,
+        "ticks": 8192,
+        "visited_cells": 38334388
+      },
+      "case": "botanical-fungal-1024x1024",
+      "completed": true,
+      "flora": 38087,
+      "path": "scale/w1/botanical-fungal-1024x1024/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.00194,
+        "p95_ms": 0.001995,
+        "p99_ms": 0.00216,
+        "seconds": 0.010133102,
+        "semantic_ticks_per_second": 509518.210711784,
+        "ticks": 5163,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 260,
+        "p50_ms": 0.91178,
+        "p95_ms": 2.297869,
+        "p99_ms": 2.42655,
+        "seconds": 2.442342538,
+        "semantic_ticks_per_second": 916.3333828811197,
+        "ticks": 2238,
+        "visited_cells": 30058392
+      },
+      "all": {
+        "maximum_active_blocks": 260,
+        "p50_ms": 0.001017,
+        "p95_ms": 1.713626,
+        "p99_ms": 2.334104,
+        "seconds": 2.448433247,
+        "semantic_ticks_per_second": 3345.813086812736,
+        "ticks": 8192,
+        "visited_cells": 30058392
+      },
+      "case": "botanical-fungal-1024x512",
+      "completed": true,
+      "flora": 35069,
+      "path": "scale/w1/botanical-fungal-1024x512/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.001008,
+        "p95_ms": 0.001043,
+        "p99_ms": 0.001117,
+        "seconds": 0.006090709,
+        "semantic_ticks_per_second": 977554.5014545926,
+        "ticks": 5954,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 528,
+        "p50_ms": 1.238959,
+        "p95_ms": 4.44935,
+        "p99_ms": 4.881459,
+        "seconds": 5.27835795,
+        "semantic_ticks_per_second": 573.8527073557033,
+        "ticks": 3029,
+        "visited_cells": 64595982
+      },
+      "all": {
+        "maximum_active_blocks": 528,
+        "p50_ms": 0.00489,
+        "p95_ms": 3.773509,
+        "p99_ms": 4.687316,
+        "seconds": 5.303804443,
+        "semantic_ticks_per_second": 1544.5516681543306,
+        "ticks": 8192,
+        "visited_cells": 64595982
+      },
+      "case": "botanical-fungal-2048x1024",
+      "completed": true,
+      "flora": 68227,
+      "path": "scale/w1/botanical-fungal-2048x1024/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.004865,
+        "p95_ms": 0.004989,
+        "p99_ms": 0.005785,
+        "seconds": 0.025446493,
+        "semantic_ticks_per_second": 202896.32838599803,
+        "ticks": 5163,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1012,
+        "p50_ms": 2.159433,
+        "p95_ms": 9.128371,
+        "p99_ms": 9.775713,
+        "seconds": 10.397693665,
+        "semantic_ticks_per_second": 305.7408789317318,
+        "ticks": 3179,
+        "visited_cells": 122277427
+      },
+      "all": {
+        "maximum_active_blocks": 1012,
+        "p50_ms": 0.010933,
+        "p95_ms": 7.601287,
+        "p99_ms": 9.547824,
+        "seconds": 10.452229058,
+        "semantic_ticks_per_second": 783.7562642898597,
+        "ticks": 8192,
+        "visited_cells": 122277427
+      },
+      "case": "botanical-fungal-4096x1024",
+      "completed": true,
+      "flora": 138764,
+      "path": "scale/w1/botanical-fungal-4096x1024/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.010686,
+        "p95_ms": 0.01101,
+        "p99_ms": 0.017891,
+        "seconds": 0.054535393,
+        "semantic_ticks_per_second": 91921.95607722126,
+        "ticks": 5013,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 136,
+        "p50_ms": 0.377539,
+        "p95_ms": 0.506338,
+        "p99_ms": 0.557475,
+        "seconds": 0.621015446,
+        "semantic_ticks_per_second": 2687.5337976698247,
+        "ticks": 1669,
+        "visited_cells": 8614610
+      },
+      "all": {
+        "maximum_active_blocks": 136,
+        "p50_ms": 0.000544,
+        "p95_ms": 0.424054,
+        "p99_ms": 0.507131,
+        "seconds": 0.624615277,
+        "semantic_ticks_per_second": 13115.27319559941,
+        "ticks": 8192,
+        "visited_cells": 8614610
+      },
+      "case": "botanical-fungal-512x512",
+      "completed": true,
+      "flora": 8323,
+      "path": "scale/w1/botanical-fungal-512x512/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.000536,
+        "p95_ms": 0.000561,
+        "p99_ms": 0.000807,
+        "seconds": 0.003599831,
+        "semantic_ticks_per_second": 1812029.509163069,
+        "ticks": 6523,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1968,
+        "p50_ms": 5.649967,
+        "p95_ms": 16.923391,
+        "p99_ms": 17.754865,
+        "seconds": 22.320083946,
+        "semantic_ticks_per_second": 145.60877135869532,
+        "ticks": 3250,
+        "visited_cells": 269587742
+      },
+      "all": {
+        "maximum_active_blocks": 1968,
+        "p50_ms": 0.022314,
+        "p95_ms": 14.570669,
+        "p99_ms": 17.507754,
+        "seconds": 22.43036702,
+        "semantic_ticks_per_second": 365.21916884800044,
+        "ticks": 8192,
+        "visited_cells": 269587742
+      },
+      "case": "botanical-fungal-8192x1024",
+      "completed": true,
+      "flora": 274880,
+      "path": "scale/w1/botanical-fungal-8192x1024/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.021786,
+        "p95_ms": 0.023716,
+        "p99_ms": 0.032548,
+        "seconds": 0.110283074,
+        "semantic_ticks_per_second": 44811.95364576073,
+        "ticks": 4942,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 278,
+        "p50_ms": 1.749872,
+        "p95_ms": 2.094144,
+        "p99_ms": 2.227077,
+        "seconds": 29.434987874,
+        "semantic_ticks_per_second": 626.023699377047,
+        "ticks": 18427,
+        "visited_cells": 418311391
+      },
+      "all": {
+        "maximum_active_blocks": 278,
+        "p50_ms": 0.845559,
+        "p95_ms": 2.045139,
+        "p99_ms": 2.195912,
+        "seconds": 29.461826933,
+        "semantic_ticks_per_second": 1112.218874766954,
+        "ticks": 32768,
+        "visited_cells": 418311391
+      },
+      "case": "botanical-monument-1024x1024",
+      "completed": true,
+      "flora": 46519,
+      "path": "scale/w1/botanical-monument-1024x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.001848,
+        "p95_ms": 0.001895,
+        "p99_ms": 0.001995,
+        "seconds": 0.026839059,
+        "semantic_ticks_per_second": 534333.189550349,
+        "ticks": 14341,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 246,
+        "p50_ms": 1.238306,
+        "p95_ms": 1.621855,
+        "p99_ms": 1.683673,
+        "seconds": 10.987790135,
+        "semantic_ticks_per_second": 905.7326248250191,
+        "ticks": 9952,
+        "visited_cells": 135176373
+      },
+      "all": {
+        "maximum_active_blocks": 246,
+        "p50_ms": 0.001003,
+        "p95_ms": 1.508097,
+        "p99_ms": 1.642403,
+        "seconds": 11.010752126,
+        "semantic_ticks_per_second": 2976.0001519445705,
+        "ticks": 32768,
+        "visited_cells": 135176373
+      },
+      "case": "botanical-monument-1024x512",
+      "completed": true,
+      "flora": 23793,
+      "path": "scale/w1/botanical-monument-1024x512/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.000991,
+        "p95_ms": 0.00103,
+        "p99_ms": 0.001076,
+        "seconds": 0.022961991,
+        "semantic_ticks_per_second": 993642.0583040904,
+        "ticks": 22816,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 502,
+        "p50_ms": 1.837648,
+        "p95_ms": 2.448584,
+        "p99_ms": 2.572223,
+        "seconds": 26.346602859,
+        "semantic_ticks_per_second": 608.5034979955099,
+        "ticks": 16032,
+        "visited_cells": 340478049
+      },
+      "all": {
+        "maximum_active_blocks": 502,
+        "p50_ms": 0.00501,
+        "p95_ms": 2.294461,
+        "p99_ms": 2.546542,
+        "seconds": 26.428116481,
+        "semantic_ticks_per_second": 1239.8916140527056,
+        "ticks": 32768,
+        "visited_cells": 340478049
+      },
+      "case": "botanical-monument-2048x1024",
+      "completed": true,
+      "flora": 41737,
+      "path": "scale/w1/botanical-monument-2048x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.004804,
+        "p95_ms": 0.004935,
+        "p99_ms": 0.00614,
+        "seconds": 0.081513622,
+        "semantic_ticks_per_second": 205315.37661275806,
+        "ticks": 16736,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 950,
+        "p50_ms": 1.695651,
+        "p95_ms": 2.030861,
+        "p99_ms": 2.101902,
+        "seconds": 18.435853668,
+        "semantic_ticks_per_second": 691.966872255172,
+        "ticks": 12757,
+        "visited_cells": 219667270
+      },
+      "all": {
+        "maximum_active_blocks": 950,
+        "p50_ms": 0.010545,
+        "p95_ms": 1.912788,
+        "p99_ms": 2.068051,
+        "seconds": 18.648774009,
+        "semantic_ticks_per_second": 1757.1128259791226,
+        "ticks": 32768,
+        "visited_cells": 219667270
+      },
+      "case": "botanical-monument-4096x1024",
+      "completed": true,
+      "flora": 33047,
+      "path": "scale/w1/botanical-monument-4096x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.010501,
+        "p95_ms": 0.010787,
+        "p99_ms": 0.017571,
+        "seconds": 0.212920341,
+        "semantic_ticks_per_second": 93983.50531478813,
+        "ticks": 20011,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 134,
+        "p50_ms": 1.343956,
+        "p95_ms": 1.798674,
+        "p99_ms": 1.900979,
+        "seconds": 11.967967611,
+        "semantic_ticks_per_second": 842.8331633124437,
+        "ticks": 10087,
+        "visited_cells": 139803990
+      },
+      "all": {
+        "maximum_active_blocks": 134,
+        "p50_ms": 0.000538,
+        "p95_ms": 1.65879,
+        "p99_ms": 1.827233,
+        "seconds": 11.980252508,
+        "semantic_ticks_per_second": 2735.167725231055,
+        "ticks": 32768,
+        "visited_cells": 139803990
+      },
+      "case": "botanical-monument-512x512",
+      "completed": true,
+      "flora": 23841,
+      "path": "scale/w1/botanical-monument-512x512/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.000532,
+        "p95_ms": 0.000557,
+        "p99_ms": 0.000608,
+        "seconds": 0.012284897,
+        "semantic_ticks_per_second": 1846250.725586059,
+        "ticks": 22681,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1846,
+        "p50_ms": 1.992532,
+        "p95_ms": 2.401781,
+        "p99_ms": 2.571956,
+        "seconds": 44.044663696,
+        "semantic_ticks_per_second": 544.152185277705,
+        "ticks": 23967,
+        "visited_cells": 750628995
+      },
+      "all": {
+        "maximum_active_blocks": 1846,
+        "p50_ms": 1.84852,
+        "p95_ms": 2.36889,
+        "p99_ms": 2.550052,
+        "seconds": 44.24012233,
+        "semantic_ticks_per_second": 740.685112838837,
+        "ticks": 32768,
+        "visited_cells": 750628995
+      },
+      "case": "botanical-monument-8192x1024",
+      "completed": true,
+      "flora": 57866,
+      "path": "scale/w1/botanical-monument-8192x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.021672,
+        "p95_ms": 0.025599,
+        "p99_ms": 0.030502,
+        "seconds": 0.195458634,
+        "semantic_ticks_per_second": 45027.43020295537,
+        "ticks": 8801,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 398,
+        "p50_ms": 3.519338,
+        "p95_ms": 7.952291,
+        "p99_ms": 8.180952,
+        "seconds": 38.761568096,
+        "semantic_ticks_per_second": 231.77596886043173,
+        "ticks": 8984,
+        "visited_cells": 411536521
+      },
+      "all": {
+        "maximum_active_blocks": 398,
+        "p50_ms": 0.00498,
+        "p95_ms": 6.31323,
+        "p99_ms": 7.933808,
+        "seconds": 38.963616394,
+        "semantic_ticks_per_second": 1261.4845476091102,
+        "ticks": 49152,
+        "visited_cells": 411536521
+      },
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "completed": true,
+      "flora": 58227,
+      "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/summary.json",
+      "planned_ticks": 49152,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.004963,
+        "p95_ms": 0.005117,
+        "p99_ms": 0.006349,
+        "seconds": 0.202048298,
+        "semantic_ticks_per_second": 198803.9513205897,
+        "ticks": 40168,
+        "visited_cells": 0
+      },
+      "ticks": 49152,
+      "workers": 1
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 592,
+        "p50_ms": 2.355228,
+        "p95_ms": 6.829123,
+        "p99_ms": 7.201162,
+        "seconds": 68.621546196,
+        "semantic_ticks_per_second": 295.9857526670529,
+        "ticks": 20311,
+        "visited_cells": 1460884769
+      },
+      "all": {
+        "maximum_active_blocks": 592,
+        "p50_ms": 2.044061,
+        "p95_ms": 6.376235,
+        "p99_ms": 7.103859,
+        "seconds": 68.683580726,
+        "semantic_ticks_per_second": 477.08636698371424,
+        "ticks": 32768,
+        "visited_cells": 1460884769
+      },
+      "case": "botanical-forest-2048x1024",
+      "completed": true,
+      "flora": 230498,
+      "path": "scale/w2/botanical-forest-2048x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.00485,
+        "p95_ms": 0.005023,
+        "p99_ms": 0.007233,
+        "seconds": 0.06203453,
+        "semantic_ticks_per_second": 200807.51800650381,
+        "ticks": 12457,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 2
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 2224,
+        "p50_ms": 6.567828,
+        "p95_ms": 25.694071,
+        "p99_ms": 26.500447,
+        "seconds": 218.563215076,
+        "semantic_ticks_per_second": 97.20757444299227,
+        "ticks": 21246,
+        "visited_cells": 4555558449
+      },
+      "all": {
+        "maximum_active_blocks": 2224,
+        "p50_ms": 3.144211,
+        "p95_ms": 24.936058,
+        "p99_ms": 26.330811,
+        "seconds": 218.814302532,
+        "semantic_ticks_per_second": 149.75255100250095,
+        "ticks": 32768,
+        "visited_cells": 4555558449
+      },
+      "case": "botanical-forest-8192x1024",
+      "completed": true,
+      "flora": 812661,
+      "path": "scale/w2/botanical-forest-8192x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.021464,
+        "p95_ms": 0.022752,
+        "p99_ms": 0.029543,
+        "seconds": 0.251087456,
+        "semantic_ticks_per_second": 45888.39356435234,
+        "ticks": 11522,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 2
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1968,
+        "p50_ms": 3.165175,
+        "p95_ms": 9.08634,
+        "p99_ms": 9.439435,
+        "seconds": 12.508912089,
+        "semantic_ticks_per_second": 259.8147606183884,
+        "ticks": 3250,
+        "visited_cells": 269587742
+      },
+      "all": {
+        "maximum_active_blocks": 1968,
+        "p50_ms": 0.021882,
+        "p95_ms": 7.894315,
+        "p99_ms": 9.326221,
+        "seconds": 12.61863488,
+        "semantic_ticks_per_second": 649.1985922331402,
+        "ticks": 8192,
+        "visited_cells": 269587742
+      },
+      "case": "botanical-fungal-8192x1024",
+      "completed": true,
+      "flora": 274880,
+      "path": "scale/w2/botanical-fungal-8192x1024/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.021759,
+        "p95_ms": 0.022448,
+        "p99_ms": 0.030995,
+        "seconds": 0.109722791,
+        "semantic_ticks_per_second": 45040.77917595078,
+        "ticks": 4942,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 2
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 592,
+        "p50_ms": 2.33858,
+        "p95_ms": 6.276834,
+        "p99_ms": 6.816226,
+        "seconds": 65.295714501,
+        "semantic_ticks_per_second": 311.0617619428751,
+        "ticks": 20311,
+        "visited_cells": 1460884769
+      },
+      "all": {
+        "maximum_active_blocks": 592,
+        "p50_ms": 1.985956,
+        "p95_ms": 6.003867,
+        "p99_ms": 6.726567,
+        "seconds": 65.356356469,
+        "semantic_ticks_per_second": 501.37433863135567,
+        "ticks": 32768,
+        "visited_cells": 1460884769
+      },
+      "case": "botanical-forest-2048x1024",
+      "completed": true,
+      "flora": 230498,
+      "path": "scale/w4/botanical-forest-2048x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.004785,
+        "p95_ms": 0.004913,
+        "p99_ms": 0.005924,
+        "seconds": 0.060641968,
+        "semantic_ticks_per_second": 205418.79511562028,
+        "ticks": 12457,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 2224,
+        "p50_ms": 6.129072,
+        "p95_ms": 21.969119,
+        "p99_ms": 22.632758,
+        "seconds": 192.957749094,
+        "semantic_ticks_per_second": 110.1070058070067,
+        "ticks": 21246,
+        "visited_cells": 4555558449
+      },
+      "all": {
+        "maximum_active_blocks": 2224,
+        "p50_ms": 3.058027,
+        "p95_ms": 21.405901,
+        "p99_ms": 22.482334,
+        "seconds": 193.208956725,
+        "semantic_ticks_per_second": 169.59876268386284,
+        "ticks": 32768,
+        "visited_cells": 4555558449
+      },
+      "case": "botanical-forest-8192x1024",
+      "completed": true,
+      "flora": 812661,
+      "path": "scale/w4/botanical-forest-8192x1024/summary.json",
+      "planned_ticks": 32768,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.021516,
+        "p95_ms": 0.022129,
+        "p99_ms": 0.029613,
+        "seconds": 0.251207631,
+        "semantic_ticks_per_second": 45866.44105568593,
+        "ticks": 11522,
+        "visited_cells": 0
+      },
+      "ticks": 32768,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 1968,
+        "p50_ms": 3.065379,
+        "p95_ms": 8.525573,
+        "p99_ms": 8.995546,
+        "seconds": 11.834099541,
+        "semantic_ticks_per_second": 274.6301050401144,
+        "ticks": 3250,
+        "visited_cells": 269587742
+      },
+      "all": {
+        "maximum_active_blocks": 1968,
+        "p50_ms": 0.021877,
+        "p95_ms": 7.460851,
+        "p99_ms": 8.805866,
+        "seconds": 11.943544285,
+        "semantic_ticks_per_second": 685.8935509025075,
+        "ticks": 8192,
+        "visited_cells": 269587742
+      },
+      "case": "botanical-fungal-8192x1024",
+      "completed": true,
+      "flora": 274880,
+      "path": "scale/w4/botanical-fungal-8192x1024/summary.json",
+      "planned_ticks": 8192,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.021791,
+        "p95_ms": 0.02247,
+        "p99_ms": 0.030123,
+        "seconds": 0.109444744,
+        "semantic_ticks_per_second": 45155.20635691743,
+        "ticks": 4942,
+        "visited_cells": 0
+      },
+      "ticks": 8192,
+      "workers": 4
+    },
+    {
+      "active": {
+        "maximum_active_blocks": 398,
+        "p50_ms": 3.512618,
+        "p95_ms": 7.924135,
+        "p99_ms": 8.232048,
+        "seconds": 38.854661745,
+        "semantic_ticks_per_second": 231.2206462885011,
+        "ticks": 8984,
+        "visited_cells": 411536521
+      },
+      "all": {
+        "maximum_active_blocks": 398,
+        "p50_ms": 0.00489,
+        "p95_ms": 6.28955,
+        "p99_ms": 7.90911,
+        "seconds": 39.053751211,
+        "semantic_ticks_per_second": 1258.5730813524438,
+        "ticks": 49152,
+        "visited_cells": 411536521
+      },
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "completed": true,
+      "flora": 58227,
+      "path": "wake-observer/botanical-rested-cut-recovery-2048x1024/summary.json",
+      "planned_ticks": 49152,
+      "rest": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.004881,
+        "p95_ms": 0.005006,
+        "p99_ms": 0.007164,
+        "seconds": 0.199089466,
+        "semantic_ticks_per_second": 201758.540052541,
+        "ticks": 40168,
+        "visited_cells": 0
+      },
+      "ticks": 49152,
+      "workers": 1
+    }
+  ]
+}
