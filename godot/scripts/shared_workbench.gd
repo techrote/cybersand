@@ -308,6 +308,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Batch Lab…",open_batch_lab)
 	_button(row,"Architecture…",open_architecture_lab)
 	_button(row,"Details",func() -> void: _details.visible = not _details.visible)
+	var navigation := get_node("/root/FeatureNavigation")
+	navigation.navigation_failed.connect(refuse)
 	row = _row(self)
 	_picker(row,_tool,TOOL_NAMES)
 	_tool.item_selected.connect(func(_index: int) -> void: _cancel())
@@ -319,7 +321,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_model.tooltip_text = "Model for Place at X/Y, cursor placement, and Replace selected. Use Pilot to switch immediately."
 	_button(row,"Place at X/Y",func() -> void: place(model_choice(),entered_position()))
 	_label(row,"Instance")
-	_picker(row,_instances,[],func(i: int) -> void: select_instance(_instances.get_item_id(i)))
+	_picker(row,_instances,[],func(i: int) -> void:
+		# OptionButton changes before the owner can refuse a pending request.
+		# Keep its displayed choice bound to the admitted actor selection.
+		if not select_instance(_instances.get_item_id(i)):
+			_instances.select(_instances.get_item_index(selected_id())))
 	_button(row,"Focus",func() -> void: camera_navigation.focus_inspected())
 	_button(row,"Replace with model",replace_selected)
 	_button(row,"Remove",remove_selected)
@@ -938,9 +944,14 @@ func persistent_restore_camera(camera: Dictionary) -> void:
 	host.camera_origin = Vector2(origin[0],origin[1])
 
 func _editable() -> bool:
+	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
 	if busy() or applied.is_empty():
 		return refuse("Wait for the current owner transaction.")
 	return true
+
+func _mechanical_owner_retired() -> bool:
+	return host.has_method("workbench_mechanical_replacement_required") \
+		and not host.workbench_mechanical_active() and host.workbench_mechanical_replacement_required()
 
 func _flatten_pressed() -> void:
 	if is_flatten_pending():
@@ -1072,7 +1083,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false) -> bool:
-	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
 		return host.workbench_restart(candidate,generated_packet,material_baseline)
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
@@ -1343,12 +1354,9 @@ func installed(candidate: Dictionary) -> void:
 	if not applied.source.is_empty():
 		host.workbench_source(Vector2i(applied.source[0],applied.source[1]),int(applied.source[2]),"configure")
 	if not _pending_water_comparison.is_empty():
-		var scene := WaterComparisonScenes.description(_pending_water_comparison)
 		_name.text = "water-" + _pending_water_comparison
 		_select_camera_mode(2)
 		set_camera(2)
-		message = "%s · %s" % [str(scene.get("label","Water comparison")),str(scene.get("help",""))]
-		_pending_water_comparison = ""
 	equipment.installed(applied)
 	for i: int in 3:
 		host.world_shader.set_shader_parameter("rigid_body_data_%d" % i,Vector4(-1000,-1000,0,0))
@@ -1376,6 +1384,11 @@ func installed(candidate: Dictionary) -> void:
 			"Choose a flyer to pilot, or use Place model to add an independent body.")
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{}).get("workbench_conversion",{})
 	message += _inventory_report(receipt,rounded_on_apply)
+	if not _pending_water_comparison.is_empty():
+		var scene := WaterComparisonScenes.description(_pending_water_comparison)
+		message = "%s · %s" % [str(scene.get("label","Water comparison")),str(scene.get("help",""))]
+		message += _inventory_report(receipt,rounded_on_apply)
+		_pending_water_comparison = ""
 	if _pending_actor_workshop:
 		_pending_actor_workshop = false
 		_name.text = Setup.MIXED_ACTOR_LABEL
@@ -1645,7 +1658,7 @@ func reset_selected() -> bool:
 
 func restore_start() -> bool:
 	if applied.is_empty(): return refuse("No starting setup is installed.")
-	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		return host.workbench_restart(applied,_generated_active,_material_baseline)
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
@@ -1876,6 +1889,7 @@ func cancel_stroke() -> void:
 	_stream.set_pressed_no_signal(false)
 
 func toggle_pause() -> bool:
+	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
 	if applied.is_empty() or busy(): return refuse("Wait for the session.")
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
 	_cancel()
@@ -1900,6 +1914,7 @@ func step_once() -> bool:
 	return true
 
 func paint(pos: Vector2i, material: int) -> bool:
+	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before editing.")
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
 		var admitted: Dictionary = host.workbench_mechanics.brush_admission(pos,int(applied.get("brush",0)))
 		if not admitted.get("accepted",false):
@@ -2206,6 +2221,9 @@ func _world_input(event: InputEvent) -> void:
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return
+	if _mechanical_owner_retired():
+		refuse("Structures has retired this native World. Restore start before editing.")
+		return
 	# An external reciprocal job owns this source until it settles, including
 	# when its dock is hidden or territory painting is switched off. PAINT's
 	# own gesture routing remains unchanged when that separate job is idle.

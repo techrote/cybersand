@@ -10,6 +10,31 @@ const MAX_SEGMENTS: int = 16
 const MAX_EDIT_CELLS: int = 4096
 const COHERENT_MATERIAL_IDS: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
 
+# Main's existing retirement collector can retain this value after its scene
+# disappears. No scheduler or physics authority is introduced: retry only asks
+# the existing sole owner to finish after an in-flight query ends.
+class RetirementCustody extends RefCounted:
+	var _component: RefCounted
+	var _id: int
+	var _receipt: Dictionary = {}
+	func _init(component: RefCounted) -> void:
+		_component = component
+		_id = component.get_instance_id()
+	func retry() -> Dictionary:
+		if _component != null:
+			_receipt = _component.stop()
+			if _receipt.get("accepted",false):
+				_component = null
+		return rows()
+	func rows() -> Dictionary:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			return {"owner_id":_id,"complete":false,"reason":"main_thread_required"}
+		return {"owner_id":_id,"complete":_component == null and _receipt.get("accepted",false),
+			"retained_worlds":1 if _component != null and is_instance_valid(_component._world) else 0,
+			"private_viewports":1 if _component != null and is_instance_valid(_component._viewport) else 0,
+			"material_bodies":_component._owner._material_bodies.size() if _component != null and _component._owner != null else 0,
+			"receipt":_receipt.duplicate(true),"scope":"native material owner and isolated physical-space retirement"}
+
 var _world: Object
 var _world_instance: int = 0
 var _world_generation: int = 0
@@ -24,6 +49,8 @@ var _active: bool = false
 var _busy: bool = false
 var _fault: String = ""
 var _intervals: int = 0
+var _defer_viewport_retirement: bool = false
+var _retirement_requires_replacement: bool = false
 
 
 func initialize(parent: Node, world: Object, bounds: Rect2i,
@@ -59,7 +86,11 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 	_viewport.name = "WorkbenchStructuresPhysics"
 	_viewport.world_2d = World2D.new()
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	parent.add_child(_viewport)
+	# This is an explicitly owned physics resource, not part of the caller's
+	# presentation scene. A contact callback may close that scene while the sole
+	# owner still owes consumed time and native retirement. Root it independently
+	# from admission so no unsafe query-time reparent is required.
+	parent.get_tree().root.add_child(_viewport)
 	PhysicsServer2D.space_set_active(_viewport.world_2d.space,false)
 	_host = Node2D.new()
 	_host.name = "NativeMaterialRepresentation"
@@ -374,24 +405,36 @@ func status() -> Dictionary:
 		"interval":_owner.interval_status() if _owner != null else {}}
 
 
-func stop() -> Dictionary:
+func stop(defer_viewport_free: bool = false) -> Dictionary:
 	if not _on_main_thread():
 		return _refuse("main_thread_required")
-	var native_retired: bool = false
+	# Main may be leaving SceneTree.root while that parent is removing children.
+	# Removing our sibling viewport immediately from that callback is unsafe.
+	# Once requested, deferred scene retirement remains sticky across retries.
+	_defer_viewport_retirement = _defer_viewport_retirement or defer_viewport_free
 	if _owner != null:
 		_owner.shutdown()
 		if _owner._material_retirement_pending:
 			return _record({"accepted":false,"reason":"material_retirement_pending",
 				"deferred":true,"requires_world_replacement":true})
-		native_retired = true
+		_retirement_requires_replacement = true
 	_owner = null
 	_active = false
 	_frame.clear()
-	_world = null
-	_host = null
 	if is_instance_valid(_viewport):
+		if _defer_viewport_retirement or _viewport.is_queued_for_deletion():
+			if not _viewport.is_queued_for_deletion():
+				_viewport.queue_free()
+			return _record({"accepted":false,"reason":"material_viewport_retirement_pending",
+				"deferred":true,"requires_world_replacement":_retirement_requires_replacement})
 		_viewport.free()
 	_viewport = null
+	_world = null
+	_host = null
 	return _record({"accepted":true,"reason":"material_component_retired",
-		"requires_world_replacement":native_retired,
-		"message":"Restart or replace this session before native-only continuation." if native_retired else ""})
+		"requires_world_replacement":_retirement_requires_replacement,
+		"message":"Restart or replace this session before native-only continuation." if _retirement_requires_replacement else ""})
+
+
+func retirement_custody() -> RefCounted:
+	return RetirementCustody.new(self) if _on_main_thread() else null

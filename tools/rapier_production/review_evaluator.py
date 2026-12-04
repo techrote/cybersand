@@ -235,23 +235,31 @@ def main():
             (profile / 'Roaming').mkdir(parents=True, exist_ok=False)
             (profile / 'Local').mkdir()
             settings = {'CYBERSAND_CUMULATIVE_CAPTURE': str(images),
-                        'APPDATA': str(profile / 'Roaming'), 'LOCALAPPDATA': str(profile / 'Local')}
+                        'APPDATA': str(profile / 'Roaming'), 'LOCALAPPDATA': str(profile / 'Local'),
+                        'CYBERSAND_LAUNCH_READY_RECEIPT': '',
+                        'CYBERSAND_LAUNCH_QUIT_AFTER_READY': '0'}
             previous = {key: os.environ.get(key) for key in settings}
             try:
                 os.environ.update(settings)
                 for graphical_mode in (False, True):
                     label = 'fresh-zip-cumulative-' + ('graphical' if graphical_mode else 'headless')
+                    # Use Main's existing phase observer without changing the
+                    # scene, startup contract or fixture's 60-second deadline.
+                    ready_path = evidence / (label + '-ready.json')
+                    os.environ['CYBERSAND_LAUNCH_READY_RECEIPT'] = str(ready_path)
                     command = [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/c',
                                str(extracted / 'Open Cumulative Workbench.cmd'), '-Smoke']
                     if graphical_mode:
                         command.append('-GraphicalSmoke')
                     result = qualify.execute(label, command, evidence, 600, 'CUMULATIVE_MECHANICAL_WORKBENCH',
                                              cwd=Path(review['unrelated_cwd']))
-                    record[label] = {'process': result, 'qualified': False}
+                    record[label] = {'process': result, 'qualified': False,
+                                     'startup_receipt': str(ready_path),
+                                     'startup_receipt_present': ready_path.is_file()}
                     save()
                     admission.require(result['status'] == 'pass' and result.get('joined') is True
                         and result.get('returncode') == 0 and not result.get('timed_out'),
-                        'Extracted cumulative Workbench did not complete naturally: ' + label)
+                        'Extracted cumulative Workbench failed its application witness: ' + label)
                     terminal = qualify.terminal_report((evidence / (label + '.log')).read_text(errors='replace'),
                                                        'CUMULATIVE_MECHANICAL_WORKBENCH')
                     admission.require(terminal.get('ok') is True and terminal.get('failures') == [],

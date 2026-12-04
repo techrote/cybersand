@@ -813,7 +813,7 @@ jobs:
           GALLIVM_PERF: "nopt"
           CYBERSAND_PRESENTATION_EVIDENCE: ${{ github.workspace }}/build/godot-regressions/shard-${{ matrix.shard }}/presentation
         run: |
-          timeout "${{ needs.execution-plan.outputs.linux_execution_seconds }}" xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/ci/run_godot_regressions.py --godot "$GODOT_BIN" --output "build/godot-regressions/shard-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.linux_shard_count }} --shard-index "${{ matrix.shard }}" --keep-going
+          timeout "${{ needs.execution-plan.outputs.linux_execution_seconds }}" xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/ci/run_godot_regressions.py --godot "$GODOT_BIN" --runtime-artifact build/linux-runtime --output "build/godot-regressions/shard-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.linux_shard_count }} --shard-index "${{ matrix.shard }}" --keep-going
           python3 tools/ci/readback_4ly003_development.py --regression-output "build/godot-regressions/shard-${{ matrix.shard }}" --expect-source-sha "$(git rev-parse HEAD)"
           git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
 

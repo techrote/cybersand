@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 ENTRY_USER_ARGUMENTS = {
     'test_workbench_mechanical_material.gd': ['--cumulative-materials'],
     'test_cumulative_mechanical_worker_lease.gd': ['--all-segments'],
+    'benchmark_object_shard_native_cache.gd': ['--cache-interleaved'],
 }
 
 

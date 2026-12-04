@@ -1612,11 +1612,15 @@ func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
 		_mutex.unlock()
 		# A refused transfer returns custody to the same original loop. It does
 		# not reset the World, actor state, authored data or native tick.
-		var resumed: Error = _thread.start(Callable(self,"_worker_loop"))
+		var resumed: Error = _resume_native_after_mechanical_refusal()
 		if resumed != OK:
+			reason += " Native owner restart failed (%d); restore the session." % resumed
 			_mutex.lock()
 			_running = false
+			_simulation_failed = true
+			_workbench_refusal = reason
 			_mutex.unlock()
+			_publish_failure_snapshot(reason)
 		return {"accepted":false,"reason":reason,"native_owner_resumed":resumed == OK}
 	_mechanical_lease_id += 1
 	_mechanical_lease_active = true
@@ -1642,6 +1646,10 @@ func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
 		"workers":int(_world.get_worker_threads()),"replacement_required":true}
 	_mutex.unlock()
 	return result
+
+
+func _resume_native_after_mechanical_refusal() -> Error:
+	return _thread.start(Callable(self,"_worker_loop"))
 
 
 func _mechanical_frontier_error(lease_id: int) -> String:
@@ -3707,8 +3715,8 @@ func paint_stop() -> Dictionary:
 
 
 func _consume_paint(local_paused: bool) -> void:
-	# This method runs only on the existing exclusive simulation thread, after
-	# ordinary emissions/ticks. No caller can read or own the mutable World.
+	# Only the exclusive native owner runs this method: the ordinary worker,
+	# or the main thread after that worker has joined and lent its World.
 	_mutex.lock()
 	var context := {"epoch":_paint_epoch,"generation":_world_generation,
 		"revision":int(_world.revision),"tick":int(_world.tick_index),
@@ -5206,7 +5214,7 @@ func has_failed() -> bool:
 	return failed
 
 
-func _publish_failure_snapshot() -> void:
+func _publish_failure_snapshot(owner_error: String = "") -> void:
 	_actor_session.set_suspended(true)
 	# Copy the last valid publication, never partial cells/character/body results.
 	# The previous snapshot and its packed payloads remain immutable.
@@ -5232,7 +5240,7 @@ func _publish_failure_snapshot() -> void:
 	snapshot.rigid_body_results = PackedFloat32Array()
 	snapshot.failed_tick_index = int(_world.get_attempted_tick_index())
 	snapshot.tick_failure_count = int(_world.get_tick_failure_count())
-	snapshot.last_tick_error = str(_world.get_last_tick_error())
+	snapshot.last_tick_error = owner_error if not owner_error.is_empty() else str(_world.get_last_tick_error())
 	_mutex.lock()
 	_pending_emissions.clear()
 	snapshot.worker_handoff_usec = Time.get_ticks_usec()

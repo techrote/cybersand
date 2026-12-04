@@ -31,7 +31,7 @@ $(OBJECTSHARD_BINARIES): $(BUILD_DIR)/test_object_shard_%: native/tests/test_obj
 
 .PHONY: objectshard-test
 objectshard-test: $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
-	@set -e; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$$name; done
+	@status=0; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$$name || status=1; done; exit $$status
 
 $(BUILD_DIR)/objectshard-objects/sanitized/%.o: native/src/%.cpp $(CORE_HEADERS)
 	mkdir -p $(@D)
@@ -42,7 +42,7 @@ $(OBJECTSHARD_SANITIZED): $(BUILD_DIR)/test_object_shard_%_sanitized: native/tes
 
 .PHONY: objectshard-sanitize
 objectshard-sanitize: $(addsuffix _sanitized,$(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS)))
-	@set -e; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$${name}_sanitized; done
+	@status=0; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$${name}_sanitized || status=1; done; exit $$status
 
 TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_physical_hash_oracle.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
 TEST_HEADERS := $(wildcard native/tests/*.inc native/tests/*.hpp)
@@ -783,7 +783,7 @@ worldgen-test: gentek-showcases-test
 worldgen-sanitize: gentek-showcases-sanitize
 
 # SCRIPT-HOTPATH-001: isolated pure-C++ kernel qualification (no Godot required).
-$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp | $(BUILD_DIR)
+$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp native/include/cybersand/material.hpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@
 
 .PHONY: script-hotpath-native-test

@@ -27,7 +27,10 @@ World, an already bound mechanical owner or an out-of-envelope region refuses
 before physical resources are created.
 
 The component creates a disabled-rendering SubViewport with its own physical
-space and an identity-transformed Node2D. The existing
+space and an identity-transformed Node2D. This private viewport is rooted
+directly under the SceneTree root and belongs to the component's retirement
+protocol, so destroying the caller's presentation scene during a physical query
+cannot prematurely destroy in-flight physical resources. The existing
 `object_shard_owned_session.gd` is the sole owner of that space, dynamic
 material roster, geometry acknowledgement and segmented advancement. Isolation
 of the physical space avoids inadvertently advancing legacy Workbench actors;
@@ -98,6 +101,23 @@ is in progress. Successful retirement fences the old native World and reports
 before native-only continuation. A new wrapper around that old World cannot
 make it valid again.
 
+`retirement_custody()` returns a strong value holder compatible with the ordinary
+Main retirement collector: `retry()` attempts only retirement, and `rows()`
+reports actual completion, retained native references, private viewports and
+material bodies. A deferred holder must survive caller destruction until both
+native and mechanical retirement complete. It does not advance a new simulation
+step or detach the native World from its material owner. The controller remains
+responsible for releasing its worker lease after the material holder completes.
+
+An unavoidable caller `_exit_tree` must use `stop(true)`. SceneTree may already
+be removing that caller from the root, so the component queues its sibling
+viewport for deletion after native and Rapier retirement. It continues to
+report deferred retirement and retain the native reference until that viewport
+has actually disappeared. The request stays in effect across custody retries;
+a retry cannot synchronously free an already queued viewport or lose the
+requirement to replace the retired native World. Ordinary explicit preflight
+retirement may continue to use synchronous `stop()` at a safe boundary.
+
 ## Executable qualification
 
 `godot/tests/test_workbench_mechanical_material.gd` uses an actual native World
@@ -150,11 +170,12 @@ continuation. The allowlist is defined by
 | Wall 1, Concrete 31, GraniteBlock 40, RedBrick 43, IndustrialBrick 57, ReinforcedConcrete 58 | Supported inert coherent architecture | Disconnected components may become bodies; boundary-connected structures remain native terrain. Admission requires their existing inert rule contracts, not visual appearance. |
 | SteelPlate 62, PaintedSteel 63, CorrugatedSteel 64, SteelGrating 66, CeramicTile 70, ChemicalGlass 71, DarkGlass 72 | Supported inert coherent architecture | Identity and cell payload survive ownership transfer. No new melting, fracture-strength, density or corrosion law is inferred from a material name. |
 | Acid 12 and Lava 8 | Native environmental reagents | Actual native Acid can sever and further corrode detached Wood; native hot Lava can ignite continuing detached Wood. These liquids do not become coherent rigid material. |
-| Water 3 | Native environmental material | The selected coordinator retains bounded contact, displacement and Wood-extinction paths. This is not general fluid/rigid coupling, hydrostatic buoyancy, Salva integration or arbitrary coherent-Water admission. Separate actual contact campaigns remain required. |
-| Sand 2 | Native material; bounded cargo path | Sand stays native unless the existing witnessed pocket-transfer contract admits cargo. Painting Sand does not make a rigid Sand body, and no arbitrary excavation/cargo feature is implied. |
+| Water 3 | Native environmental material | Actual native Water extinguishes detached burning Wood in the cumulative fixture while retaining all 255 Water quanta across visible/overfill/ballistic ownership. The selected coordinator retains bounded contact/displacement paths. This does not establish general fluid/rigid coupling, hydrostatic buoyancy, Salva integration or arbitrary coherent-Water admission. |
+| Sand 2 | Native material; bounded cargo path | An eight-Wood open pocket receives one truly falling native grain, updates installed mass from 8 to 9, continues and returns eight Wood plus one Sand natively. A five-Wood thin-cup case remains degraded: microunit physical-origin rounding can conservatively obstruct the aperture and retain Sand natively. Painting Sand does not make a rigid Sand body; arbitrary excavation/cargo is outside this scope. |
 | Fire 6 and Smoke 4 | Native or owned reaction products | The existing chemistry/product lifecycle owns these outputs; users cannot promote an arbitrary painted Fire/Smoke region as structural matter. |
 | Plant 11; BroadOak 167; GiantRedwood 186; LivingLattice 197 | Refused as coherent tissue | The cumulative fixture preserves material/state_a/state_b exactly across attempted structural discovery. Their native biological state is not converted into Wood or duplicated. This fixture does not qualify mature forest disturbance or the original 8,192-tick maturity contract. |
 | Other living materials, roots, trunks, branches and all other unlisted catalogue entries | Native-only unless separately admitted | Keep ordinary native simulation. Tissue appearance, mechanical contact and palette membership confer no coherent-material support. Uncharacterised biological responses remain uncharacterised. |
+| Native biological retirement into Wood 7 | Supported existing material transition before admission | An unsupported-parent living stem can become Wood through the existing native biological law. Only that resulting Wood may then be promoted. The cumulative fixture checks the native species debit/Wood credit, no living-ID promotion and preservation of the depleted `state_a=255` marker through promotion and return. It does not add direct coherent biological support. |
 | Ordinary native paint beside bodies | Supported | Paused tools retain actual receipts; live stamps must pass the complete occupancy preflight. Owned material replacement refuses. Structural erase/split uses witnessed owner actions. |
 | Native return | Supported within the existing narrow domain | Requires supported structural payload, sufficiently slow motion, quarter-turn lattice alignment, resident empty destinations and acknowledged retirement. Sleeping alone does not establish eligibility. |
 | Current coherent-material save/reconstruction | Refused | Ordinary save formats do not encode the complete native ownership ledger. Save an authored start or keep the current World open; restart/restore is a new session, not exact continuation. |
@@ -165,6 +186,15 @@ as one mass unit. Removing or redistributing carriers updates mass, COM and
 inertia exactly under that contract. Catalogue-dependent physical density is
 not established by this implementation, and mixed-material bodies must not be
 presented as calibrated real-material mass models.
+
+The native catalogue's `MaterialDefinition.density` is a directional cell-swap
+comparison rank. `MaterialRules::can_density_exchange` compares those ranks;
+`material_audition_supports_density` explicitly scopes its consumer away from
+body mass and impulse. Wall's 65,535 value is a transport sentinel, while Wood's
+rank is 720. Reusing those numbers as rigid-body mass would introduce an
+unreviewed mechanical law and invalidate the original unit-carrier conservation
+controls. Material-dependent mass remains an unfulfilled objective requiring a
+separately reviewed physical policy.
 
 The fixed envelope is 16 material bodies, 16,384 cells per body, 65,536 aggregate
 body area, 512 shape rectangles per body and 1,024 aggregate mechanical shapes.
@@ -188,3 +218,22 @@ with 61 real four-segment intervals interleaved. Each timing sample is the mean
 of 32 observer calls. It checks scalar equality and unchanged native time and
 revision during every measured pair. This is an isolated inspector-cost
 experiment, not an owned/legacy physics-throughput or rendered-FPS claim.
+
+`test_workbench_mechanical_retirement.gd` invokes retirement from an actual
+selected-backend contact callback and immediately frees the original caller
+host. It witnesses retained body, native World and private viewport through the
+query, preserves the consumed partial interval, drops caller references, then
+requires custody retry to release the final component reference, root viewport
+and physical-space lease. Natural process termination is part of this test's
+execution gate; a terminal assertion record alone is insufficient.
+
+`test_workbench_mechanical_material_ecosystem.gd` adds all 14 structural
+identities in one actual body, independent authored-cell COM/inertia witnesses,
+selected-backend mass-property readback, changed geometry and complete native
+return. Its Water, bounded Sand cargo and native dead-tissue transition cases
+use the same actual World and selected Rapier owner. The thin-cup population is
+reported separately as `DEGRADED` when its transfer target remains unmet; the
+earlier failed transfer assertions remain preserved in
+`docs/audits/cumulative-mechanical-reconciliation-001/specialist-b-ecosystem-qualification.json`.
+The positive thicker-floor control does not erase the thin-cup observation or
+qualify a general subcell-clearance correction.

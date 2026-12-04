@@ -379,6 +379,48 @@ mechanical specimen does not satisfy those separate consumer admission gates.
 
 ## Consumer admission register
 
+### Cumulative mixed-consumer boundary
+
+The cumulative reconciliation selectively adopts the value-only
+`environmental_vehicle_batch.gd` and its actual-engine specimen from #891 at
+`acccbdfc9294c61c40e3f0721081fd17bb3ee3d8`. No complete vehicle application or
+additional simulation owner is imported. The batch composes the three existing
+force translators, validates the combined command capacity, and returns values
+for one generation-fenced adapter delivery at the actual prepared frontier.
+
+The original five-case preflight was executed on the cumulative native runtime.
+Its 1/2/4-segment wet cases and four-segment dry control completed, but its
+sixteen-segment case failed: the unchanged flight model refuses durations below
+1/600 second, while sixteen native subsegments are 1/960 second. The original
+922-check execution with three failures is retained in the cumulative audit;
+it is not reported as a passing original programme contract.
+
+The cumulative adapter now refuses that duration for the entire mixed batch
+before translation or queueing. The scoped successor executes 1/2/4/8-segment
+wet cases and the unchanged dry control with the original point-wrench error
+bounds, then verifies actual sixteen-segment preparation, zero consumed native
+and mechanical time, unchanged native material and successful cancellation of
+the unsupported mixed reservation. Native/ObjectShard support for 1–16 segments
+is unchanged. Initial Linux execution passes 1,487 checks with natural exit zero;
+final source-bound and extracted-platform qualification remain separate.
+
+The common consumer frontier still requires the following downstream work:
+
+| Programme | Retained compatible seam | Separate integration obligation |
+|---|---|---|
+| PixelBoats #816 | Original controller wrench, propulsor application point, actual native wetness, shared prepared delivery | Distributed hydrodynamics, compartments, flooding/ballast, equipment and exact Water/cargo custody |
+| PixelTanks #860 | Completed ray contacts, bounded reciprocal point impulse, finite actuation and native Sand boom | Native soil/cargo/relocation ownership, drivetrain continuation and removal of the donor's separate advancement path |
+| PixelFlyers #861 | Original per-surface force law, residual control torque, geometry/COM checks and coherent glider fragmentation | Completed shared weather time, full aircraft linkage/support and removal of direct donor velocity/force writes |
+| Environmental convergence #891 | One combined value batch and one interval owner | Actual mixed native occupancy, material exchange and full application/persistence migration |
+| Salva #888 | Selected backend and generation-fenced owner semantics remain available | Transactional native reservation, stable particle identity/retirement receipts, mass-volume calibration, escrow recovery, reaction timing and supported capture |
+
+The inspected Salva source is `4385f1e16f613d5e1930ac7b32f3848f93ff27f5`.
+Its frozen private-World exchange is not a live Workbench transaction. No Salva
+space, particle lifetime, conversion or second clock is introduced here. The
+mixed specimen has empty native occupancy, authored fixed ray support and
+analytic wind; it does not establish hull displacement, native reciprocal
+momentum, full vehicle coexistence or native-material reconstruction.
+
 | Capability | Disposition | Qualified boundary and remaining obligation |
 |---|---|---|
 | Shared value force, impulse and torque interface | Implemented and qualified | Completed live properties, generations, optional native material frontier, correct application points and stale-plan refusal. Submission alone is not response evidence. |

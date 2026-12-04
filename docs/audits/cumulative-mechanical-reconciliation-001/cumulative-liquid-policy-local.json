@@ -1,0 +1,449 @@
+{
+  "schema": "cmr001-cumulative-liquid-policy-qualification-v1",
+  "date": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "source": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85",
+  "runtime": {
+    "native_source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+    "native": {
+      "sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+      "bytes": 6557000
+    },
+    "godot": {
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "bytes": 144186224
+    },
+    "rapier": {
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "bytes": 117219088
+    }
+  },
+  "native_compiled_inputs_equal_hosted625": true,
+  "scope": "Actual pinned Linux native World and selected Rapier; original policy/parity/refusal/census controls retained, exact five Renaissance liquid domains added. Hosted Windows and physical owner evaluation remain separate.",
+  "inputs": {
+    "godot/tests/test_liquid_solver_policy.gd": {
+      "sha256": "f7c3735587d1e07c0d0af62f6f2b16eb17c4f534d6902bb5dabe26fe0b124418",
+      "bytes": 27972
+    },
+    "godot/tests/test_liquid_feel_census.gd": {
+      "sha256": "97496d13bbddc9d5faa7b2f98195c436501a5b4c34d1918e3c92943cc6348b59",
+      "bytes": 22708
+    },
+    "godot/tests/play_life011_solver_case.gd": {
+      "sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+      "bytes": 25326
+    },
+    "tools/ci/verify_play_life011.py": {
+      "sha256": "33c354e45171dd59d75379dec77de1b0b0823645fae64c7597055be10605deb7",
+      "bytes": 41115
+    },
+    "tools/ci/run_godot_regressions.py": {
+      "sha256": "9dc087408538246c67158edaa415f903ed3a821d731f69cc57d91d77632fab4d",
+      "bytes": 66163
+    },
+    "tools/ci/test_godot_regression_sharding.py": {
+      "sha256": "73cd727d10e9d510a67b3e90e2b7bfd5fb109204e9669ad840b9b17f492952c2",
+      "bytes": 91769
+    }
+  },
+  "policy": {
+    "status": "PASS",
+    "returncode": 0,
+    "checks": 713,
+    "original_completed_sections": {
+      "cysd1_defaults": true,
+      "default_readback": true,
+      "parity_checkpoints": 5,
+      "refusals": 11,
+      "validation": true,
+      "whole_cell_admission_parity": true,
+      "whole_cell_overlay_refusals": true
+    },
+    "expanded_domain": {
+      "materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ],
+      "original_materials": [
+        3,
+        8,
+        12,
+        16,
+        20,
+        21,
+        24,
+        30,
+        32,
+        33,
+        36
+      ],
+      "unsupported_assignments": 20
+    },
+    "log": {
+      "sha256": "1c9909e3223f91f4270ccca5f51459e4645feac5c198ef953d377519a49c80b8",
+      "bytes": 4825
+    }
+  },
+  "census": {
+    "status": "PASS",
+    "returncode": 0,
+    "checks": 86,
+    "original_control_highest_material": 131,
+    "current_highest_material": 197,
+    "expanded_live": {
+      "counts": {
+        "0": 1048218,
+        "13": 20,
+        "131": 9,
+        "135": 4,
+        "142": 4,
+        "144": 4,
+        "149": 4,
+        "161": 4,
+        "197": 9,
+        "2": 100,
+        "3": 200
+      },
+      "highest_identity": 197,
+      "legacy_empty_excess": 29,
+      "materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ]
+    },
+    "log": {
+      "sha256": "9187287babdfb98189e01018932219da62f4fed9d95182432c060e944b25c604",
+      "bytes": 2200
+    }
+  },
+  "lifetime_attempts": [
+    {
+      "attempt": 1,
+      "status": "FAIL_APPARATUS",
+      "actual_engine_exit_code": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "seconds": 10.651,
+      "log": {
+        "sha256": "9119e01930173b3a2063a595008d41763f6add49d11124264de9dbd1b3584e65",
+        "bytes": 1548
+      },
+      "process_record": {
+        "sha256": "45113f7a8118b396fb0ce9b2454ab82869fa2877ec5205c9c5fb09ba780bdb98",
+        "bytes": 9124
+      },
+      "readback_status": "failed",
+      "readback_error": "ValueError: LIFE011 raw-evidence verifier failed",
+      "verifier_log": "PLAY_LIFE011_VERIFICATION_FAILED: canonical_policy_length\n",
+      "correction": "Independent canonical envelope decoder still required55 words; now requires exact70 for16 assignments."
+    },
+    {
+      "attempt": 2,
+      "status": "FAIL_APPARATUS",
+      "actual_engine_exit_code": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "seconds": 15.008,
+      "log": {
+        "sha256": "e5399abb014bf8199291ac29ea009613557cc5d93ff6ab861845268295da5610",
+        "bytes": 1549
+      },
+      "process_record": {
+        "sha256": "efee3e3f833fb53919b5a229e3c0a0f22d200819ffa8c875edfb94a1fc60b82a",
+        "bytes": 9141
+      },
+      "readback_status": "failed",
+      "readback_error": "ValueError: LIFE011 independent result/control inventory is incomplete",
+      "verifier_log": "{\"adverse_controls\": [{\"name\": \"wrong_source\", \"rejected_for\": \"source_identity\"}, {\"name\": \"wrong_fixture\", \"rejected_for\": \"fixture_identity\"}, {\"name\": \"wrong_platform\", \"rejected_for\": \"platform_scope\"}, {\"name\": \"wrong_engine\", \"rejected_for\": \"engine_identity\"}, {\"name\": \"late_main_ack\", \"rejected_for\": \"first_main_deadline\"}, {\"name\": \"late_fixture\", \"rejected_for\": \"fixture_deadline\"}, {\"name\": \"missing_wait\", \"rejected_for\": \"wait_inventory\"}, {\"name\": \"timed_out_wait\", \"rejected_for\": \"operation_deadline\"}, {\"name\": \"missing_preset\", \"rejected_for\": \"preset_inventory\"}, {\"name\": \"relabeled_preset\", \"rejected_for\": \"requested_policy_identity\"}, {\"name\": \"wrong_assignment\", \"rejected_for\": \"requested_applied_assignment\"}, {\"name\": \"missing_material\", \"rejected_for\": \"material_inventory\"}, {\"name\": \"wrong_variant\", \"rejected_for\": \"requested_applied_assignment\"}, {\"name\": \"wrong_generation\", \"rejected_for\": \"applied_world_generation\"}, {\"name\": \"wrong_geometry\", \"rejected_for\": \"applied_construction_setup\"}, {\"name\": \"caller_inertial_claim\", \"rejected_for\": \"applied_inertial_parameters\"}, {\"name\": \"altered_canonical\", \"rejected_for\": \"canonical_receipt_digest\"}, {\"name\": \"in",
+      "correction": "Shared runner expected37 original controls; now requires all37 plus exact legacy-length negative and one substitution for each five new materials,43 total."
+    },
+    {
+      "attempt": 3,
+      "status": "PASS",
+      "actual_engine_exit_code": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "seconds": 10.31,
+      "log": {
+        "sha256": "1d9b59c4f9d15c50d38d35791e7a9e449104e2ac6481bbf1e3365cc54554ee64",
+        "bytes": 1548
+      },
+      "process_record": {
+        "sha256": "435e3c337db0ce4311422003791efb8d2835a300e62f4b4f42b13d8939850d07",
+        "bytes": 9166
+      },
+      "readback_status": "passed",
+      "readback_error": null,
+      "verifier_log": "{\"adverse_controls\": [{\"name\": \"wrong_source\", \"rejected_for\": \"source_identity\"}, {\"name\": \"wrong_fixture\", \"rejected_for\": \"fixture_identity\"}, {\"name\": \"wrong_platform\", \"rejected_for\": \"platform_scope\"}, {\"name\": \"wrong_engine\", \"rejected_for\": \"engine_identity\"}, {\"name\": \"late_main_ack\", \"rejected_for\": \"first_main_deadline\"}, {\"name\": \"late_fixture\", \"rejected_for\": \"fixture_deadline\"}, {\"name\": \"missing_wait\", \"rejected_for\": \"wait_inventory\"}, {\"name\": \"timed_out_wait\", \"rejected_for\": \"operation_deadline\"}, {\"name\": \"missing_preset\", \"rejected_for\": \"preset_inventory\"}, {\"name\": \"relabeled_preset\", \"rejected_for\": \"requested_policy_identity\"}, {\"name\": \"wrong_assignment\", \"rejected_for\": \"requested_applied_assignment\"}, {\"name\": \"missing_material\", \"rejected_for\": \"material_inventory\"}, {\"name\": \"wrong_variant\", \"rejected_for\": \"requested_applied_assignment\"}, {\"name\": \"wrong_generation\", \"rejected_for\": \"applied_world_generation\"}, {\"name\": \"wrong_geometry\", \"rejected_for\": \"applied_construction_setup\"}, {\"name\": \"caller_inertial_claim\", \"rejected_for\": \"applied_inertial_parameters\"}, {\"name\": \"altered_canonical\", \"rejected_for\": \"canonical_receipt_digest\"}, {\"name\": \"in",
+      "independent_verified": {
+        "rig": "trialsbike",
+        "source_revision": "4c210bfca8277ab2f54dc66a3c3d32c3e0d8bb85",
+        "platform": "Linux",
+        "assertions": 671,
+        "failures": 0,
+        "presets": 8,
+        "constructions": 8,
+        "resets": 8,
+        "retired_graphs": 16,
+        "nonneutral_completed_physical_samples": 72,
+        "old_owner_refusals": 8,
+        "old_generation_refusals": 8,
+        "fresh_observation_admissions": 8,
+        "unsupported_oil_refusals": 8,
+        "inertial_radius_refusals": 3,
+        "waits": 75,
+        "elapsed_usec": 6308193,
+        "maximum_operation_usec": 320655,
+        "first_main_ack_usec": 585461,
+        "teardown_usec": 80044,
+        "graphical_qualification": false,
+        "physical_device_qualification": false,
+        "adverse_controls": [
+          {
+            "name": "wrong_source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "wrong_fixture",
+            "rejected_for": "fixture_identity"
+          },
+          {
+            "name": "wrong_platform",
+            "rejected_for": "platform_scope"
+          },
+          {
+            "name": "wrong_engine",
+            "rejected_for": "engine_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "late_fixture",
+            "rejected_for": "fixture_deadline"
+          },
+          {
+            "name": "missing_wait",
+            "rejected_for": "wait_inventory"
+          },
+          {
+            "name": "timed_out_wait",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_preset",
+            "rejected_for": "preset_inventory"
+          },
+          {
+            "name": "relabeled_preset",
+            "rejected_for": "requested_policy_identity"
+          },
+          {
+            "name": "wrong_assignment",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "missing_material",
+            "rejected_for": "material_inventory"
+          },
+          {
+            "name": "wrong_variant",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_generation",
+            "rejected_for": "applied_world_generation"
+          },
+          {
+            "name": "wrong_geometry",
+            "rejected_for": "applied_construction_setup"
+          },
+          {
+            "name": "caller_inertial_claim",
+            "rejected_for": "applied_inertial_parameters"
+          },
+          {
+            "name": "altered_canonical",
+            "rejected_for": "canonical_receipt_digest"
+          },
+          {
+            "name": "inactive_canonical_plane",
+            "rejected_for": "canonical_receipt_header"
+          },
+          {
+            "name": "legacy_policy_length",
+            "rejected_for": "canonical_policy_length"
+          },
+          {
+            "name": "wrong_workers",
+            "rejected_for": "canonical_native_configuration"
+          },
+          {
+            "name": "no_native_progress",
+            "rejected_for": "no_completed_native_rapier_progress"
+          },
+          {
+            "name": "no_rapier_step",
+            "rejected_for": "physical_sample_not_completed"
+          },
+          {
+            "name": "neutral_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "unadmitted_input",
+            "rejected_for": "nonneutral_input_not_applied"
+          },
+          {
+            "name": "stale_physics_generation",
+            "rejected_for": "physical_sample_generation"
+          },
+          {
+            "name": "wrong_physics_owner",
+            "rejected_for": "physical_sample_owner_changed"
+          },
+          {
+            "name": "old_owner_accepted",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "wrong_generation_reason",
+            "rejected_for": "stale_packet_not_refused"
+          },
+          {
+            "name": "stale_packet_mutation",
+            "rejected_for": "stale_packet_mutated_owner"
+          },
+          {
+            "name": "no_generation_change",
+            "rejected_for": "generation_not_revoked"
+          },
+          {
+            "name": "fresh_refused",
+            "rejected_for": "fresh_control_not_admitted"
+          },
+          {
+            "name": "missing_refusal",
+            "rejected_for": "refusal_inventory"
+          },
+          {
+            "name": "timeout_as_refusal",
+            "rejected_for": "native_refusal_wrong_reason"
+          },
+          {
+            "name": "refusal_replaced_owner",
+            "rejected_for": "refusal_replaced_valid_owner"
+          },
+          {
+            "name": "refusal_changed_policy",
+            "rejected_for": "refusal_changed_valid_context"
+          },
+          {
+            "name": "old_bodies_live",
+            "rejected_for": "incomplete_graph_retirement"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "native_adapter_live",
+            "rejected_for": "incomplete_worker_teardown"
+          },
+          {
+            "name": "wrong_renaissance_assignment_135",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_142",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_144",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_149",
+            "rejected_for": "requested_applied_assignment"
+          },
+          {
+            "name": "wrong_renaissance_assignment_161",
+            "rejected_for": "requested_applied_assignment"
+          }
+        ],
+        "execution_policy": {
+          "schema_version": 1,
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "watchdogs": {
+            "main_ack_seconds": 600.0,
+            "graphical_case_seconds": 1200.0,
+            "godot_import_seconds": 1200.0,
+            "operation_seconds": 300.0,
+            "complex_fixture_seconds": 3600.0,
+            "hosted_job_minutes": 180.0,
+            "diagnostic_capture_seconds": 30.0,
+            "terminate_grace_seconds": 10.0,
+            "native_suite_seconds": 7200.0,
+            "native_compile_seconds": 3600.0,
+            "native_case_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "aggregate_headroom_seconds": 600.0,
+            "ordinary_case_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_setup_seconds": 4200.0,
+            "godot_metadata_seconds": 900.0
+          },
+          "advisories": {
+            "warning_ratio": 1.5,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "minimum_baseline_samples": 3,
+            "drift_window": 5,
+            "drift_ratio": 1.2
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+        },
+        "result_sha256": "e83901bfcdfefc867fbc68a14b304abfdfbc1960ec48c5c57c1da8f86226e04a",
+        "log_sha256": "1d9b59c4f9d15c50d38d35791e7a9e449104e2ac6481bbf1e3365cc54554ee64",
+        "process_sha256": "e127365b2ab3a3446a0989c803fe423511bdfa2a52690766a82cbfd7a9f5bbba",
+        "fixture_sha256": "e6997c3e56e1cbd2c6c9b6fb3a7946811af5fb6e874105423c8cc68bc70a6f09",
+        "preset_source_sha256": "e02c6fe044d376ca35025c2491736b16c2733b93d2e62a770d51b2895f9b314a"
+      }
+    }
+  ],
+  "apparatus_controls": [
+    {
+      "campaign": "policy-readback-controls002",
+      "tests": 113,
+      "passed": 112,
+      "skipped": 1,
+      "skip_reason": "Original actual Windows process/thread observation requires win32",
+      "exit_code": 0,
+      "log": {
+        "sha256": "da29b252026e8f26ed7ddf1a948b85772ae2d04dda59bb48dc4b2ce2e1cc1684",
+        "bytes": 225
+      }
+    },
+    {
+      "campaign": "policy-legacy-readback001",
+      "tests": 31,
+      "passed": 31,
+      "skipped": 0,
+      "skip_reason": null,
+      "exit_code": 0,
+      "log": {
+        "sha256": "02fb87dfd0412a3b6598c7a244c284ce268cdf3a2282b39f3995aaa522c02f19",
+        "bytes": 130
+      }
+    }
+  ]
+}

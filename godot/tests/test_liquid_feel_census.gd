@@ -17,6 +17,8 @@ const PR358_CATALOGUE_SLOTS: int = 138
 const PR358_RESERVED: Array[int] = [10]
 const PR358_BOUND_CARRIERS: Dictionary = {"136":"state_b", "137":"state_b"}
 const SPARE_CELL: Vector2i = Vector2i(17, 1)
+const ORIGINAL_LAST_MATERIAL: int = 131
+const RENAISSANCE_LIQUIDS: Array[int] = [135, 142, 144, 149, 161]
 var assertions: int = 0
 var failures: int = 0
 var report: Dictionary = {}
@@ -256,13 +258,13 @@ func check_live_world() -> void:
 	var last: int = CyberCellWorld.LAST_MATERIAL
 	expect(bool(world.diagnostic_fill_rect(Vector2i(100, 100), Vector2i(10, 10), CyberCellWorld.SAND, 0)), "fill Sand")
 	expect(bool(world.diagnostic_fill_rect(Vector2i(200, 100), Vector2i(5, 4), CyberCellWorld.STONE, 0)), "fill Stone")
-	expect(bool(world.diagnostic_fill_rect(Vector2i(250, 100), Vector2i(3, 3), last, 0)), "fill the highest admitted identity")
+	expect(bool(world.diagnostic_fill_rect(Vector2i(250, 100), Vector2i(3, 3), ORIGINAL_LAST_MATERIAL, 0)), "fill the original highest admitted identity131")
 	expect(not bool(world.diagnostic_fill_rect(Vector2i(260, 100), Vector2i(1, 1), 10, 0)), "native refuses reserved 10")
 	expect(not bool(world.diagnostic_fill_rect(Vector2i(260, 100), Vector2i(1, 1), last + 1, 0)), "native refuses LAST_MATERIAL+1")
 	expect(bool(world.water_experiment_fill_rect(Vector2i(300, 300), Vector2i(20, 5), 40, 0)), "fill partial Water")
 	expect(bool(world.water_experiment_fill_rect(Vector2i(400, 300), Vector2i(10, 10), 255, 0)), "fill full Water")
 	var area: int = Probe.WORLD_SIDE * Probe.WORLD_SIDE
-	var expected: Dictionary = {str(CyberCellWorld.SAND):100, str(CyberCellWorld.STONE):20, str(last):9, "3":200, "0":area - 329}
+	var expected: Dictionary = {str(CyberCellWorld.SAND):100, str(CyberCellWorld.STONE):20, str(ORIGINAL_LAST_MATERIAL):9, "3":200, "0":area - 329}
 	var water: Dictionary = Probe.water(world)
 	expect(int(water.water_cells) == 200, "stored Water census counts 200 cells (got %d)" % int(water.water_cells))
 	var cells: PackedByteArray = world.get_cells()
@@ -282,7 +284,8 @@ func check_live_world() -> void:
 	expect(bool(inventory.bound_water.complete) and not bool(inventory.bound_water.declared), "native catalogue declares no bound-water carriers")
 	var legacy: Dictionary = legacy_v1(cells, int(water.water_cells))
 	expect(same_counts(legacy.counts, inventory.counts) and bool(legacy.complete),
-		"admitted-only World: corrected census equals the v1 result (original preflight behaviour retained)")
+		"original admitted-only World: corrected census equals the v1 result (original preflight behaviour retained)")
+	check_expanded_live_census(world, water, expected)
 	var census: Dictionary = Probe.census(world, Rect2i(0, 0, 1, 1))
 	expect(str(census.schema) == "lcb-feel-probe-v2" and bool(census.inventory.complete), "full census reports schema v2 and a complete inventory")
 	report.live = {"census_us":census_us, "cached_copy_water_bytes":cells.count(Probe.WATER), "counts":inventory.counts}
@@ -293,6 +296,32 @@ func check_live_world() -> void:
 	var refused: Dictionary = Probe.inventory(ordinary, {"water_cells":0, "visible":0})
 	expect(not bool(refused.complete) and str(refused.material_source.kind) == "unavailable",
 		"non-diagnostic World inventory is incomplete rather than read from the cached copy")
+
+func check_expanded_live_census(world: Variant, water: Dictionary, original: Dictionary) -> void:
+	var expected: Dictionary = original.duplicate(true)
+	var last: int = CyberCellWorld.LAST_MATERIAL
+	expect(last > ORIGINAL_LAST_MATERIAL and bool(world.diagnostic_fill_rect(Vector2i(280,100), Vector2i(3,3), last, 0)),
+		"fill the cumulative highest admitted identity in addition to the original control")
+	expected[str(last)] = 9
+	expected["0"] -= 9
+	for index: int in RENAISSANCE_LIQUIDS.size():
+		var material: int = RENAISSANCE_LIQUIDS[index]
+		expect(bool(world.diagnostic_fill_rect(Vector2i(100 + 20 * index,180), Vector2i(2,2), material, 0)),
+			"native admits exact Renaissance liquid census specimen %d" % material)
+		expected[str(material)] = 4
+		expected["0"] -= 4
+	var inventory: Dictionary = Probe.inventory(world, water)
+	expect(bool(inventory.complete) and same_counts(inventory.counts, expected),
+		"expanded live census preserves every original count and separately counts the five new liquids and current highest identity")
+	var legacy: Dictionary = legacy_v1(world.get_cells(), int(water.water_cells))
+	expect(bool(legacy.complete) and not same_counts(legacy.counts, expected)
+		and int(legacy.counts["0"]) == int(expected["0"]) + 29,
+		"original v1 negative control misclassifies exactly29 newly admitted cells as Empty")
+	for material: int in RENAISSANCE_LIQUIDS:
+		expect(not legacy.counts.has(str(material)) and int(inventory.counts.get(str(material),0)) == 4,
+			"expanded native identity %d is never folded into Empty" % material)
+	report.expanded_live = {"materials":RENAISSANCE_LIQUIDS,"highest_identity":last,"counts":inventory.counts,
+		"legacy_empty_excess":int(legacy.counts["0"]) - int(inventory.counts["0"])}
 
 # A 12-cell pocket inside a Water block and a 4-cell dry pocket inside Stone are
 # cavities; the air column under a one-row Water film reaches the region edge

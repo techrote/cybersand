@@ -20,6 +20,10 @@ func check(ok: bool, label: String) -> bool:
 	return ok
 
 
+func create_owner() -> RefCounted:
+	return Owner.new()
+
+
 func fixture(count: int, workers: int) -> Dictionary:
 	var view := SubViewport.new()
 	view.world_2d = World2D.new()
@@ -32,7 +36,7 @@ func fixture(count: int, workers: int) -> Dictionary:
 	world.set_simulation_window_enabled(false)
 	check(world.diagnostic_fill_rect(Vector2i(0,218),Vector2i(256,4),1),"actual native floor")
 	check(world.simulation_tick(),"completed initial native boundary")
-	var owner: RefCounted = Owner.new()
+	var owner: RefCounted = create_owner()
 	var admission: Dictionary = owner.initialize_material_owner(host,world,Rect2i(0,0,256,256))
 	check(admission.get("accepted",false),"actual mechanical/native owner admission")
 	for index: int in range(count):

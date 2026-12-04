@@ -106,6 +106,9 @@ GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
     "test_batch_lab_ui",
     "test_workbench_maintenance_preferences_restart", "test_workbench_maintenance_preferences_restart_reopen",
     "test_workbench_canvas", "test_workbench_canvas_reopen", "test_workbench_persistent_reflow",
+    # This existing ordinary application experiment explicitly requires real
+    # rendered frames. Headless dispatch cannot qualify its original contract.
+    "test_megaflora_performance_app",
 })
 
 

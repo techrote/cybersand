@@ -320,6 +320,10 @@ def main() -> int:
             godot, report["godot_identity"] = prepare_godot(args.godot_archive.resolve())
             report["godot_version"] = report["godot_identity"]["version"]
         os.environ["CYBERSAND_SOURCE_REVISION"] = source
+        # verify_retained_runtime above has already authenticated these bytes
+        # against the source-built candidate or retained provenance. Preserve
+        # that independent expected digest for the original botanical fixtures.
+        os.environ.update(runner.native_qualification_environment(report["cybersand_runtime"]["sha256"], source))
         execute_cases(str(godot), output, report, cases,
                       shard_count=args.shard_count, shard_index=args.shard_index, budget=budget)
         with metadata_budget():

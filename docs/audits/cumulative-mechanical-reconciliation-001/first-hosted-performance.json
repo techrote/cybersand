@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand.cumulative-mechanical.first-hosted-comparison.v1",
+  "source": "2a76b5781edf9ee91b5769811c6bf72981fe2322",
+  "run": "https://github.com/techrote/cybersand/actions/runs/47257961362",
+  "disposition": "Draft/HOLD",
+  "status": "DEGRADED",
+  "performance_equivalence_claim": false,
+  "physical_owner_acceptance": false,
+  "platforms": {
+    "linux": {
+      "artifact_id": 15805926981,
+      "original_artifact_sha256_verified": "78c0b3213c498a2e33c98ff1334decdd420766e7baf4f277d2e159d008bac427",
+      "processes": 304,
+      "aggregate": {
+        "admitted_profiles": 38,
+        "minimum_profile": "w1-population_3",
+        "minimum_ratio": 0.7946298870467712,
+        "profile_ratio_distribution": {
+          "count": 38,
+          "max": 1.0415723955973935,
+          "median": 0.9518956584756719,
+          "p95": 0.9964807726806971,
+          "p99": 1.026888328494359
+        },
+        "profiles_below_0_95": {
+          "w1-articulated": 0.8875682147374189,
+          "w1-breakup": 0.9370964113415593,
+          "w1-cold_6": 0.9348380448385467,
+          "w1-fragments_settled": 0.9191854365464217,
+          "w1-population_1": 0.8518258402555071,
+          "w1-population_3": 0.7946298870467712,
+          "w1-terrain_removal": 0.9253417502849696,
+          "w1-vehicle": 0.8164728486043132,
+          "w1-wide_world": 0.9492442612998746,
+          "w4-articulated": 0.8811781781134427,
+          "w4-breakup": 0.8645988476536632,
+          "w4-cold_6": 0.8994755517429616,
+          "w4-fragments_cold": 0.932287368423212,
+          "w4-fragments_settled": 0.9340840391200089,
+          "w4-population_3": 0.8243623503735973,
+          "w4-population_6": 0.8928491557269852,
+          "w4-vehicle": 0.838987920248755,
+          "w4-wide_world": 0.9348258451283125
+        }
+      },
+      "all_original_observations_exact": true,
+      "execution_valid": true,
+      "summary_sha256": "24fa9a695344f9b728290e2dfd7308c854471b000a2cd35056dc1183a451490c",
+      "interval_processes": 256,
+      "interval_complete": true,
+      "interval_controls_detected": true,
+      "host": {
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cpu_count": 4,
+        "cpu_pressure": "some avg10=0.03 avg60=0.20 avg300=0.13 total=2282056\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "load_average": [
+          1.0634765625,
+          0.865234375,
+          0.44384765625
+        ],
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "utc": "2026-12-04T03:23:00Z"
+      }
+    },
+    "windows": {
+      "artifact_id": 15806845870,
+      "original_artifact_sha256_verified": "94b59c70c9f26e797e6fd89ecbf401c460f139a45f5a51db5b7068f62c66ecf5",
+      "processes": 304,
+      "aggregate": {
+        "admitted_profiles": 38,
+        "minimum_profile": "w4-vehicle",
+        "minimum_ratio": 0.8073009774327374,
+        "profile_ratio_distribution": {
+          "count": 38,
+          "max": 1.0013652296715057,
+          "median": 0.9340722801023769,
+          "p95": 0.9795856368049786,
+          "p99": 1.0013231723523488
+        },
+        "profiles_below_0_95": {
+          "w1-articulated": 0.8931212435088652,
+          "w1-breakup": 0.9191119015669647,
+          "w1-cold_6": 0.9104416497109582,
+          "w1-fragments_cold": 0.9201569874033363,
+          "w1-fragments_settled": 0.8957015664785392,
+          "w1-population_1": 0.8746255121320304,
+          "w1-population_12": 0.9425701710713936,
+          "w1-population_3": 0.8908253090083715,
+          "w1-population_6": 0.9255488327004849,
+          "w1-population_64": 0.94388070033608,
+          "w1-terrain_removal": 0.8703476064350605,
+          "w1-vehicle": 0.844710099278146,
+          "w1-wide_world": 0.9450736256879518,
+          "w4-articulated": 0.9422709266203794,
+          "w4-breakup": 0.9318136266038997,
+          "w4-cold_6": 0.9246640130775865,
+          "w4-fragments_cold": 0.9338304492933288,
+          "w4-fragments_settled": 0.9167722698514309,
+          "w4-population_1": 0.8889922215835465,
+          "w4-population_12": 0.934314110911425,
+          "w4-population_3": 0.8950323761114631,
+          "w4-population_6": 0.8996576478325283,
+          "w4-population_64": 0.9360044142705768,
+          "w4-terrain_removal": 0.8660641699044435,
+          "w4-vehicle": 0.8073009774327374,
+          "w4-wide_world": 0.9371937032649306
+        }
+      },
+      "all_original_observations_exact": true,
+      "execution_valid": true,
+      "summary_sha256": "1d5c3fa12909cadb356ccbb740910cdfaf0394cdeb2a15cb52fd0c0cbd481207",
+      "interval_processes": 256,
+      "interval_complete": true,
+      "interval_controls_detected": true,
+      "host": {
+        "cpu_count": 4,
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "utc": "2026-12-04T03:25:44Z"
+      }
+    }
+  },
+  "retained_prior": {
+    "linux_median_approximate": 0.933,
+    "windows_median_approximate": 0.931,
+    "unchanged_target": 0.95
+  },
+  "interpretation": "Linux median exceeds0.95 in this allocation but18of38profiles remain below. Windows median0.93407228 and26of38profiles remain below. No general parity closure, no replacement of original adverse allocations, no segment throughput presented as native semantic throughput."
+}

@@ -3,7 +3,7 @@ extends RefCounted
 # Ordinary Setup-v2 starting maps: no World construction or implicit enablement.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const SCENES: Array[Dictionary] = [
-	{"id":"timber-acid","label":"Timber and Acid","help":"A timber span crosses a native Acid channel. Enable Structures, Play, and add Acid with the ordinary palette. Select detached timber to inspect geometry, split it or give it an impulse.","extent":Vector2i(512,512)},
+	{"id":"timber-acid","label":"Timber and Acid","help":"A rooted timber cantilever crosses a native Acid channel. Enable Structures, Play, and add Acid with the ordinary palette. Select detached timber to inspect geometry, split it or give it an impulse.","extent":Vector2i(512,512)},
 	{"id":"fire-water","label":"Timber over Lava and Water","help":"Timber falls toward native Lava and Water basins. Chemistry and contact remain native. Liquid contact is experimental; this does not establish complete buoyancy or fluid conservation.","extent":Vector2i(512,512)},
 	{"id":"granular","label":"Granular obstruction","help":"Eight pieces of timber fall toward Sand. Paint and erase surrounding terrain, then inspect wake and continuing motion. Quantities remain owned by the same native World.","extent":Vector2i(512,512)},
 	{"id":"living-edge","label":"Living landscape edge","help":"Timber moves beside finite soil and native seeds. Living tissues remain native and do not become rigid bodies. Allow growth, then edit nearby material to inspect local disturbance.","extent":Vector2i(512,512)},
@@ -31,11 +31,10 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	match id:
 		"timber-acid":
 			_box(edits,0,220,128,6,1)
-			_box(edits,382,220,130,6,1)
 			_box(edits,128,220,254,5,7)
 			_box(edits,208,280,96,4,1)
 			_box(edits,252,284,8,180,1)
-			_box(edits,250,208,6,12,12)
+			_box(edits,144,208,6,12,12)
 			_box(edits,208,250,4,30,1)
 			_box(edits,300,250,4,30,1)
 			_box(edits,212,263,88,17,12)

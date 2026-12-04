@@ -84,9 +84,12 @@ func direct_capture(world: Variant, area: Rect2i) -> PackedInt32Array:
 func test_deterministic_native_cancellation(palette: PackedInt32Array) -> void:
 	# A separate real native World, owned here only, makes the partial boundary
 	# independent of GUI/process-frame timing. The live Workbench stays private.
+	# The application's Auto preference is zero, not a resolved pool size. This
+	# private deterministic owner explicitly uses one worker; normal Workbench
+	# admission above still exercises the configured/resolved native worker pool.
 	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
 	if not check(world!=null and world.diagnostic_reset({"extent":Vector2i(512,512),
-		"workers":int(ProjectSettings.get_setting("cybersand/native_worker_threads",1))}),
+		"workers":1}),
 		"deterministic cancellation uses a fresh actual native World"): return
 	var area := Rect2i(120,120,128,128)
 	var cells := rectangle(area,2)

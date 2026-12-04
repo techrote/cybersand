@@ -112,6 +112,20 @@ CASES = [
     ('cumulative-worker-lease', 'test_cumulative_mechanical_worker_lease.gd', 'CUMULATIVE_MECHANICAL_WORKER_LEASE', False),
     ('cumulative-material-continuity', 'test_workbench_mechanical_material.gd', 'WORKBENCH_MECHANICAL_MATERIAL', False),
     ('cumulative-ordinary-workbench', 'test_cumulative_mechanical_workbench.gd', 'CUMULATIVE_MECHANICAL_WORKBENCH', True),
+    ('cumulative-material-retirement', 'test_workbench_mechanical_retirement.gd', 'WORKBENCH_MECHANICAL_RETIREMENT', False),
+    ('cumulative-material-ecosystem', 'test_workbench_mechanical_material_ecosystem.gd', 'WORKBENCH_MECHANICAL_ECOSYSTEM', False),
+    ('cumulative-callback-exit', 'test_cumulative_mechanical_callback_exit.gd', 'CUMULATIVE_MECHANICAL_WORKBENCH', True),
+    ('cumulative-ordinary-gallery', 'test_cumulative_mechanical_gallery.gd', 'CUMULATIVE_MECHANICAL_WORKBENCH', True),
+    ('cumulative-scene-lifecycle', 'test_cumulative_mechanical_scene_lifecycle.gd', 'CUMULATIVE_MECHANICAL_WORKBENCH', True),
+    ('cumulative-navigation-recovery', 'test_cumulative_mechanical_navigation_recovery.gd', 'CUMULATIVE_MECHANICAL_WORKBENCH', True),
+    ('cumulative-session-timers', 'test_workbench_engine_lab_sessions.gd', 'ENGINE_LAB_SESSION_RESULT', False),
+    ('cumulative-session-preferences', 'test_workbench_session_preferences.gd', 'WORKBENCH_SESSION_PREFERENCES_RESULT', False),
+    ('cumulative-session-native', 'test_workbench_engine_lab_session_native.gd', 'ENGINE_LAB_SESSION_NATIVE_RESULT', True),
+    ('cumulative-session-navigation', 'test_workbench_session_navigation.gd', 'WORKBENCH_SESSION_NAVIGATION_RESULT', True),
+    ('cumulative-navigation-status', 'test_workbench_navigation_status.gd', 'WORKBENCH_NAVIGATION_STATUS_RESULT', True),
+    ('cumulative-instance-selection', 'test_workbench_instance_selection.gd', 'WORKBENCH_INSTANCE_SELECTION_RESULT', True),
+    ('cumulative-mixed-consumer-frontier', 'test_environmental_vehicle_mixed_segmented.gd', 'ENVIRONMENTAL_VEHICLE_PREFLIGHT', True),
+    ('cumulative-material-cache-comparison', 'benchmark_object_shard_native_cache.gd', 'OBJECT_SHARD_CACHE_RESULT', False),
 ]
 
 

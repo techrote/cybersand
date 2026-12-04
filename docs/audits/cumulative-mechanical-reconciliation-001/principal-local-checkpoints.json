@@ -1,0 +1,664 @@
+{
+  "schema": "cybersand.cumulative-mechanical.principal-checks.v1",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "source_bound_observations": [
+    {
+      "original_receipt_name": "receipt.json",
+      "original_receipt_sha256": "eb6d5467edf83593be5036dee253ee374f647b788318c828f20fc7e0e1e314f8",
+      "original_receipt": {
+        "source": "2a76b5781edf9ee91b5769811c6bf72981fe2322",
+        "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "scope": "Principal independent replay of committed cumulative scripts with verified hosted625 native inputs and selected backend; no owner acceptance",
+        "rows": [
+          {
+            "label": "import",
+            "command": [
+              "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+              "--headless",
+              "--audio-driver",
+              "Dummy",
+              "--path",
+              "/tmp/cmr001-principal-app/godot",
+              "--editor",
+              "--quit"
+            ],
+            "cwd": "/tmp/cybersand-cmr001",
+            "timeout_seconds": 600,
+            "status": "pass",
+            "pid": 7,
+            "returncode": 0,
+            "diagnostics": [],
+            "seconds": 12.996610558999237,
+            "log_sha256": "10a7ce134ef872f4a2f86c23fa79d5714aaeb2479fada55dee7388a3fd7345cb",
+            "joined": true,
+            "marker_present": true
+          },
+          {
+            "label": "worker-lease",
+            "command": [
+              "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+              "--headless",
+              "--audio-driver",
+              "Dummy",
+              "--path",
+              "/tmp/cmr001-principal-app/godot",
+              "--script",
+              "res://tests/test_cumulative_mechanical_worker_lease.gd",
+              "--",
+              "--all-segments"
+            ],
+            "cwd": "/tmp/cybersand-cmr001",
+            "timeout_seconds": 600,
+            "status": "pass",
+            "pid": 771,
+            "returncode": 0,
+            "diagnostics": [],
+            "seconds": 7.719286515999556,
+            "log_sha256": "5630fa40076c5ea743fa2df8bb5a5225acfa53aa738a37e06f8dc3ff708eac30",
+            "joined": true,
+            "marker_present": true,
+            "terminal_report": {
+              "checks": 2308,
+              "failures": [],
+              "ok": true,
+              "records": [
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments1",
+                  "lease_id": 1,
+                  "mechanical_segments": 5,
+                  "native_instance_id": -9223371966088477042,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments2",
+                  "lease_id": 1,
+                  "mechanical_segments": 10,
+                  "native_instance_id": -9223371964796631366,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments3",
+                  "lease_id": 1,
+                  "mechanical_segments": 15,
+                  "native_instance_id": -9223371963538340130,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments4",
+                  "lease_id": 1,
+                  "mechanical_segments": 20,
+                  "native_instance_id": -9223371962280048894,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments5",
+                  "lease_id": 1,
+                  "mechanical_segments": 25,
+                  "native_instance_id": -9223371960988203226,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments6",
+                  "lease_id": 1,
+                  "mechanical_segments": 30,
+                  "native_instance_id": -9223371959729911990,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments7",
+                  "lease_id": 1,
+                  "mechanical_segments": 35,
+                  "native_instance_id": -9223371958471620754,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments8",
+                  "lease_id": 1,
+                  "mechanical_segments": 40,
+                  "native_instance_id": -9223371957213329518,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments9",
+                  "lease_id": 1,
+                  "mechanical_segments": 45,
+                  "native_instance_id": -9223371955955038282,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments10",
+                  "lease_id": 1,
+                  "mechanical_segments": 50,
+                  "native_instance_id": -9223371954696747046,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments11",
+                  "lease_id": 1,
+                  "mechanical_segments": 55,
+                  "native_instance_id": -9223371953472010243,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments12",
+                  "lease_id": 1,
+                  "mechanical_segments": 60,
+                  "native_instance_id": -9223371952247273439,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments13",
+                  "lease_id": 1,
+                  "mechanical_segments": 65,
+                  "native_instance_id": -9223371950988982202,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments14",
+                  "lease_id": 1,
+                  "mechanical_segments": 70,
+                  "native_instance_id": -9223371949697136534,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments15",
+                  "lease_id": 1,
+                  "mechanical_segments": 75,
+                  "native_instance_id": -9223371948438845298,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers1/segments16",
+                  "lease_id": 1,
+                  "mechanical_segments": 80,
+                  "native_instance_id": -9223371947214108495,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 1
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments1",
+                  "lease_id": 1,
+                  "mechanical_segments": 5,
+                  "native_instance_id": -9223371945955817258,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments2",
+                  "lease_id": 1,
+                  "mechanical_segments": 10,
+                  "native_instance_id": -9223371944697526022,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments3",
+                  "lease_id": 1,
+                  "mechanical_segments": 15,
+                  "native_instance_id": -9223371943439234786,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments4",
+                  "lease_id": 1,
+                  "mechanical_segments": 20,
+                  "native_instance_id": -9223371942214497983,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments5",
+                  "lease_id": 1,
+                  "mechanical_segments": 25,
+                  "native_instance_id": -9223371940956206746,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments6",
+                  "lease_id": 1,
+                  "mechanical_segments": 30,
+                  "native_instance_id": -9223371939697915510,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments7",
+                  "lease_id": 1,
+                  "mechanical_segments": 35,
+                  "native_instance_id": -9223371938439624274,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments8",
+                  "lease_id": 1,
+                  "mechanical_segments": 40,
+                  "native_instance_id": -9223371937214887471,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments9",
+                  "lease_id": 1,
+                  "mechanical_segments": 45,
+                  "native_instance_id": -9223371935956596234,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments10",
+                  "lease_id": 1,
+                  "mechanical_segments": 50,
+                  "native_instance_id": -9223371934698304998,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments11",
+                  "lease_id": 1,
+                  "mechanical_segments": 55,
+                  "native_instance_id": -9223371933473568195,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments12",
+                  "lease_id": 1,
+                  "mechanical_segments": 60,
+                  "native_instance_id": -9223371932215276958,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments13",
+                  "lease_id": 1,
+                  "mechanical_segments": 65,
+                  "native_instance_id": -9223371930956985722,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments14",
+                  "lease_id": 1,
+                  "mechanical_segments": 70,
+                  "native_instance_id": -9223371929732248919,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments15",
+                  "lease_id": 1,
+                  "mechanical_segments": 75,
+                  "native_instance_id": -9223371928507512115,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                },
+                {
+                  "actual_thread_join": true,
+                  "case": "workers4/segments16",
+                  "lease_id": 1,
+                  "mechanical_segments": 80,
+                  "native_instance_id": -9223371927282775311,
+                  "native_tick_before": 1,
+                  "native_ticks": 5,
+                  "native_worker_count": 4
+                }
+              ],
+              "scope": "actual worker Thread, cumulative native World and selected Rapier owner; ordinary UI qualification is separate"
+            }
+          },
+          {
+            "label": "material-continuity",
+            "command": [
+              "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+              "--headless",
+              "--audio-driver",
+              "Dummy",
+              "--path",
+              "/tmp/cmr001-principal-app/godot",
+              "--script",
+              "res://tests/test_workbench_mechanical_material.gd",
+              "--",
+              "--cumulative-materials"
+            ],
+            "cwd": "/tmp/cybersand-cmr001",
+            "timeout_seconds": 600,
+            "status": "pass",
+            "pid": 1721,
+            "returncode": 0,
+            "diagnostics": [],
+            "seconds": 1.7258859630019288,
+            "log_sha256": "6ebbfb51b586727b5c0adb553ea371a32a92e9c36c8764ae65d0d602f6307435",
+            "joined": true,
+            "marker_present": true,
+            "terminal_report": {
+              "checks": 448,
+              "cumulative_materials": true,
+              "failures": [],
+              "ok": true,
+              "records": [
+                {
+                  "authored_destroyed": 1,
+                  "body_count": 2,
+                  "case": "ordinary_material_component",
+                  "native_tick": 8,
+                  "wood": 4
+                },
+                {
+                  "all_wood": 51,
+                  "body_count": 16,
+                  "case": "capacity_material_continuity",
+                  "native_wood": 3
+                },
+                {
+                  "capacity": 32768,
+                  "case": "terrain_capacity",
+                  "preserved_hash": true,
+                  "reason": "material_terrain_global_capacity",
+                  "rectangles": 33280
+                },
+                {
+                  "body_count": 0,
+                  "case": "component_acid_return_same_world",
+                  "destroyed_wood": 2,
+                  "native_instance": -9223372002008496651,
+                  "native_tick": 19,
+                  "world_wood": 3
+                },
+                {
+                  "case": "component_lava_ignition",
+                  "ignited": true,
+                  "lava": 1,
+                  "native_tick": 10
+                },
+                {
+                  "body_count": 0,
+                  "case": "botanical_native_only",
+                  "materials": [
+                    11,
+                    167,
+                    186,
+                    197
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "label": "ordinary-workbench",
+            "command": [
+              "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+              "--headless",
+              "--audio-driver",
+              "Dummy",
+              "--path",
+              "/tmp/cmr001-principal-app/godot",
+              "--script",
+              "res://tests/test_cumulative_mechanical_workbench.gd",
+              "--",
+              "--rapier-production-owned"
+            ],
+            "cwd": "/tmp/cybersand-cmr001",
+            "timeout_seconds": 600,
+            "status": "pass",
+            "pid": 1908,
+            "returncode": 0,
+            "diagnostics": [],
+            "seconds": 11.135596223997709,
+            "log_sha256": "e56f612e61016723e9971bd260da57becc6d860d35440601cf31467e2292c020",
+            "joined": true,
+            "marker_present": true,
+            "terminal_report": {
+              "captures": [],
+              "checks": 64,
+              "display": "headless",
+              "engine": "4.7-stable (official)",
+              "failures": [],
+              "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+              "ok": true,
+              "platform": "Linux",
+              "records": [
+                {
+                  "body_count": 4,
+                  "native_instance_id": -9223371945788045749,
+                  "native_tick": 1,
+                  "phase": "admitted",
+                  "wood": 2304
+                }
+              ],
+              "renderer": "gl_compatibility"
+            }
+          },
+          {
+            "label": "combined-authoring",
+            "command": [
+              "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+              "--headless",
+              "--audio-driver",
+              "Dummy",
+              "--path",
+              "/tmp/cmr001-principal-app/godot",
+              "--script",
+              "res://tests/test_workbench_combined_authoring.gd"
+            ],
+            "cwd": "/tmp/cybersand-cmr001",
+            "timeout_seconds": 600,
+            "status": "fail",
+            "pid": 2160,
+            "returncode": -6,
+            "diagnostics": [
+              "ERROR: WB_COMBINED_AUTHORING installed generator dropdown contains real profiles",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: discovery",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: generation",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: manual",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: leases",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: agent",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: provider_fixture",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: late_response",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: human_after_agent",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: stop",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: agent_undo_saved",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: simulation_equipment",
+              "ERROR: WB_COMBINED_AUTHORING mandatory combined author phase executed: save",
+              "ERROR: WB_COMBINED_AUTHORING complete combined authoring flow reached Save"
+            ],
+            "seconds": 8.813190985001711,
+            "log_sha256": "49eaa79b97707470c97dd7afbfc9acd65a30edf02631c7a01d9379588bc2e9f6",
+            "joined": true,
+            "marker_present": true
+          },
+          {
+            "label": "original-wave-render",
+            "command": [
+              "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+              "--headless",
+              "--audio-driver",
+              "Dummy",
+              "--path",
+              "/tmp/cmr001-principal-app/godot",
+              "--script",
+              "res://tests/test_workbench_wave_render.gd"
+            ],
+            "cwd": "/tmp/cybersand-cmr001",
+            "timeout_seconds": 600,
+            "status": "fail",
+            "pid": 2344,
+            "returncode": 1,
+            "diagnostics": [
+              "ERROR: WORKBENCH_WAVE_RENDER: real display required; headless is not graphical qualification"
+            ],
+            "seconds": 0.7157522369998333,
+            "log_sha256": "7a8825573a5642d2b5ee571c09aa301d3e73bd59064d91ce424678d04428a9bb",
+            "joined": true,
+            "marker_present": true
+          }
+        ],
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+        "ok": false
+      }
+    },
+    {
+      "original_receipt_name": "receipt.json",
+      "original_receipt_sha256": "a61ba417f833dd05c1eddfd59b6471a16b0bc06477989cac5d85debc8989db73",
+      "original_receipt": {
+        "label": "combined-authoring",
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cmr001-principal-app/godot",
+          "--script",
+          "res://tests/test_workbench_combined_authoring.gd"
+        ],
+        "cwd": "/tmp/cybersand-cmr001",
+        "timeout_seconds": 600,
+        "status": "pass",
+        "pid": 6,
+        "returncode": 0,
+        "diagnostics": [],
+        "seconds": 25.476163293002173,
+        "log_sha256": "f5b43f6a3224e3e5397bbe91a9294b9b503b9982042b865538cdad42ed89d1e8",
+        "joined": true,
+        "marker_present": true
+      }
+    },
+    {
+      "original_receipt_name": "reopen-receipt.json",
+      "original_receipt_sha256": "64b9a6eaab9ec33007bc159956d723baea984ba61254e14c7cd685032ff7da17",
+      "original_receipt": {
+        "label": "combined-reopen",
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cmr001-principal-app/godot",
+          "--script",
+          "res://tests/test_workbench_combined_authoring.gd"
+        ],
+        "cwd": "/tmp/cybersand-cmr001",
+        "timeout_seconds": 600,
+        "status": "pass",
+        "pid": 6,
+        "returncode": 0,
+        "diagnostics": [],
+        "seconds": 14.47550861900163,
+        "log_sha256": "00d1e6dcf60cfae521292feff4f3dbc1cedfc893852b5370426ec3aa847dcb0e",
+        "joined": true,
+        "marker_present": true
+      }
+    },
+    {
+      "original_receipt_name": "receipt.json",
+      "original_receipt_sha256": "fc1905789989aa60662f076c6c39ee6fa6faa3baf9e680aff26c8837d35f580a",
+      "original_receipt": {
+        "command": [
+          "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cmr001-principal-app/godot",
+          "--script",
+          "res://tests/test_workbench_material_baseline.gd"
+        ],
+        "returncode": 0,
+        "seconds": 1.57918322399928,
+        "test_source_sha256": "f30d78f394fef2aae6c7f3db50fe768ed4d7387b69f9c1b5c8ea867ffa7b22ea",
+        "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+        "log_sha256": "66d6a7bf9aeebbce72e805b71daf9eb8cd6d3907386f04a2f5122cadc73c7421"
+      }
+    }
+  ],
+  "scope_notes": [
+    "Initial staged project omitted committed examples/worldgen: combined authoring failed and terminated abnormally. That exact failed receipt remains above. Restoring the committed profiles at source2a and unchanged runtimes passed203 checks, then a fresh-process reopen passed62.",
+    "The original headless wave-render refusal is retained and is not graphical qualification. Specialist C later exercised the updated actual Tools & settings route graphically.",
+    "Pinned native library is source625, SHA25638f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686. The later native paint planner correction requires a fresh runtime; these receipts are earlier exact-input checkpoints.",
+    "Material baseline fixture now exercises IDs0..197 exceptreserved10, preserves all corruption/refusal controls with invalid boundary198, and adds explicit161/186/197 positives. Actual pinned-native execution passed105 checks with natural0.",
+    "Physics CLI fourgroups and158actualnativeinvocations include original154 plus4 expanded-ID positivecontrols. GCC14localbuild is correctness evidence, not pinned performance acceptance."
+  ]
+}

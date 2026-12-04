@@ -7,8 +7,9 @@ const MaterialComponent = preload("res://scripts/workbench_mechanical_material.g
 const Scenarios = preload("res://scripts/workbench_mechanical_scenarios.gd")
 const Overlay = preload("res://scripts/workbench_mechanical_overlay.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const WORKERS: Array[int] = [1,2,4,6]
-const SEGMENTS: Array[int] = [1,2,4,8,16]
+const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
 var bench: Control
 var material: RefCounted
@@ -38,6 +39,7 @@ var _replace_confirmation: ConfirmationDialog
 var _presentation_dirty: bool = false
 var _last_status_msec: int = -1000
 var _closing: bool = false
+var _retirement: RefCounted
 var _enable_pending: bool = false
 var _enable_generation: int = -1
 
@@ -78,7 +80,9 @@ func _row(parent: Control) -> HFlowContainer:
 func _label(parent: Control, text: String) -> Label:
 	var result := Label.new()
 	result.text = text
-	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Flow items need an intrinsic width. An auto-wrapped Label advertises a
+	# one-character minimum, making the entire row hundreds of pixels tall.
+	result.autowrap_mode = TextServer.AUTOWRAP_OFF if parent is HFlowContainer else TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(result)
 	return result
 
@@ -113,6 +117,7 @@ func _build_panel() -> void:
 	_segments.select(SEGMENTS.find(segment_count))
 	_segments.item_selected.connect(func(index: int) -> void: segment_count = _segments.get_item_id(index))
 	row.add_child(_segments)
+	row = _row(column)
 	_label(row,"Native workers for next start")
 	_workers = OptionButton.new()
 	for value: int in WORKERS: _workers.add_item(str(value),value)
@@ -260,7 +265,13 @@ func physics_tick() -> void:
 	if host.paused and not single: return
 	if not _pump(): return
 	var started: int = Time.get_ticks_usec()
-	last_interval = material.advance(segment_count)
+	var lifetime: WeakRef = weakref(self)
+	var interval: Dictionary = material.advance(segment_count)
+	# A contact callback can remove Main. Only retained resource custody may
+	# continue after that point; no stale UI/worker publication is permitted.
+	if lifetime.get_ref() == null: return
+	if _closing or not is_inside_tree(): return
+	last_interval = interval
 	last_interval["public_turn_usec"] = Time.get_ticks_usec()-started
 	if not last_interval.get("accepted",false):
 		if last_interval.get("deferred",false): return
@@ -331,7 +342,11 @@ func action(kind: String) -> Dictionary:
 	if not _pump(): return {"accepted":false,"reason":fault}
 	if selected_id == 0: select_first()
 	if selected_id == 0: return _refuse("Select an admitted body first.")
-	last_action = material.action(kind,selected_id,-1,segment_count)
+	var lifetime: WeakRef = weakref(self)
+	var result: Dictionary = material.action(kind,selected_id,-1,segment_count)
+	if lifetime.get_ref() == null: return result
+	if _closing or not is_inside_tree(): return result
+	last_action = result
 	completed_intervals += int(last_action.get("native_ticks_advanced",0))
 	completed_segments += int(last_action.get("completed_segments",0))
 	if last_action.get("requires_world_replacement",false):
@@ -410,11 +425,20 @@ func _refresh_controls() -> void:
 			generation,lease_id,host.latest_snapshot.native_worker_request if host.latest_snapshot != null else "pending",
 			last_interval.get("public_turn_usec",0),last_interval.get("reason","none")]
 
-func shutdown() -> Dictionary:
+func retirement_custody() -> RefCounted:
+	if _retirement == null and material != null and lease_id > 0:
+		_retirement = Retirement.new(material.retirement_custody(),host.simulation_worker,lease_id,host.get_tree())
+		_closing = true
+		material = null
+		lease_id = 0
+	return _retirement
+
+func shutdown(defer_viewport_free: bool = false) -> Dictionary:
+	if _retirement != null: return {"closed":false,"custody_transferred":true,"rows":_retirement.rows()}
 	if _closing and last_retirement.get("closed",false): return last_retirement.duplicate(true)
 	_closing = true
 	if material != null:
-		last_retirement = material.stop()
+		last_retirement = material.stop(defer_viewport_free)
 		if not last_retirement.get("accepted",last_retirement.get("ok",false)):
 			fault = "Mechanical retirement pending; retry Restore start or the confirmed exit."
 			bench.refuse(fault)
@@ -424,6 +448,9 @@ func shutdown() -> Dictionary:
 	if lease_id > 0:
 		var released: Dictionary = host.simulation_worker.workbench_mechanical_release(lease_id)
 		last_retirement["native_release"] = released
+		if not released.get("accepted",false):
+			last_retirement["closed"] = false
+			return last_retirement.duplicate(true)
 	lease_id = 0
 	material = null
 	if _overlay != null and is_instance_valid(_overlay): _overlay.clear_material()

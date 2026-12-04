@@ -4,7 +4,9 @@ extends "res://tests/play_life001_shared_host_case.gd"
 # is overridden; Main callbacks, native transactions and Rapier are unchanged.
 const Session = preload("res://scripts/physical_actor_session.gd")
 const LiquidEditor = preload("res://scripts/liquid_comparison_panel.gd")
-const MATERIALS: Array[int] = [3,8,12,16,20,21,24,30,32,33,36]
+# The original eleven solver choices remain unchanged. The cumulative catalogue
+# also assigns these five Renaissance liquids their exact registered default.
+const MATERIALS: Array[int] = [3,8,12,16,20,21,24,30,32,33,36,135,142,144,149,161]
 var TOTAL_USEC: int = Watchdogs.microseconds("complex_fixture_seconds")
 var OPERATION_USEC: int = Watchdogs.microseconds("operation_seconds")
 var FIRST_MAIN_USEC: int = Watchdogs.microseconds("main_ack_seconds")

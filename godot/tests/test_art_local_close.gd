@@ -7,6 +7,7 @@ var panel: Window
 var checks := 0
 var failures: Array[String] = []
 var results: Array[Dictionary] = []
+var prior_audits: Dictionary = {}
 const MAX_CASE_USEC := 12000000
 
 
@@ -116,6 +117,11 @@ func execute_case(label: String, model: String, close_window: bool,
 
 
 func run() -> void:
+	# The process owns one new audit; an ordinary reused profile may already
+	# contain older sessions. Preserve them byte-for-byte instead of treating
+	# them as extra logs created by this request owner.
+	for name: String in DirAccess.get_files_at("user://art-traffic"):
+		prior_audits[name] = FileAccess.get_sha256("user://art-traffic/" + name)
 	root.size = Vector2i(1280,900)
 	set_meta("cybersand_feature","shared_workbench")
 	check(not OS.get_environment("WB_ART_CLOSE_ENDPOINT").is_empty(),"test uses a local fixture endpoint")
@@ -142,8 +148,15 @@ func run() -> void:
 	await execute_case("stop-before-close","fixture-invalid-slow",true,true)
 	await execute_case("unreachable-hidden","fixture-invalid",true,false,true)
 	await execute_case("valid-hidden","fixture-valid",true)
-	check(DirAccess.get_files_at("user://art-traffic").size() == 1,
+	var created: Array[String] = []
+	for name: String in DirAccess.get_files_at("user://art-traffic"):
+		if not prior_audits.has(name): created.append(name)
+	check(created.size() == 1 and "user://art-traffic/" + created[0] == panel.provider.log_path,
 		"all scenarios append to exactly one session JSONL")
+	var retained := true
+	for name: String in prior_audits:
+		retained = retained and FileAccess.get_sha256("user://art-traffic/" + name) == prior_audits[name]
+	check(retained,"existing session JSONL files remain byte-for-byte unchanged")
 	check(not panel.provider.active and panel.provider.log_path != "",
 		"closing/reopening never leaves a live HTTP owner")
 	print("ART_LOCAL_CLOSE_BASELINE ",JSON.stringify({"idle_close":idle_close,"max_frame_gap_usec":baseline_gap}))
@@ -155,5 +168,5 @@ func finish() -> void:
 	await process_frame
 	await process_frame
 	print("ART_LOCAL_CLOSE_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
-		"cases":results,"scope":"real-hidden-Art-loopback-no-cloud","display":DisplayServer.get_name()}))
+		"prior_sessions":prior_audits.size(),"cases":results,"scope":"real-hidden-Art-loopback-no-cloud","display":DisplayServer.get_name()}))
 	quit(0 if failures.is_empty() else 1)

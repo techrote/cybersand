@@ -158,6 +158,35 @@ class OptimizationCustody(unittest.TestCase):
     def test_no_transition_cannot_accept_changed_source(self):
         self.refuse([])
 
+    def test_cumulative_missions_require_exact_ordered_bytes_without_broadening_old_scopes(self):
+        native = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        mechanical = self.successor_entry(self.header, mission=optimization.MECHANICAL_CONVERGENCE_MISSION)
+        entries = [self.entry, native, mechanical]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], optimization.MECHANICAL_CONVERGENCE_MISSION)
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([self.entry, native, {**mechanical, "to_lf_sha256": "0" * 64}])
+        for mission in (optimization.MISSION, optimization.CONVERGENCE_MISSION,
+                        optimization.PERFORMANCE_CLOSURE_MISSION):
+            self.assertTrue(optimization.CUMULATIVE_ONLY_PATHS.isdisjoint(optimization.MISSION_PATHS[mission]))
+        self.assertNotIn(self.wave, optimization.MISSION_PATHS[optimization.MECHANICAL_CONVERGENCE_MISSION])
+        for name in (self.storage, self.catalogue, "native/include/cybersand/megaflora.hpp"):
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.NATIVE_CONVERGENCE_MISSION])
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.MECHANICAL_CONVERGENCE_MISSION])
+        prior_mission = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        self.refuse([*entries, prior_mission])
+
+    def test_cumulative_wave_registration_cannot_erase_a_bad_historical_wave_transition(self):
+        bad_legacy = self.successor_entry(self.wave, mission=optimization.MISSION)
+        native = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        self.refuse([self.entry, bad_legacy, native])
+
+    def test_cumulative_wave_uses_separate_exact_scope_and_refuses_unregistered_drift(self):
+        native = self.successor_entry(self.wave, mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        self.assertEqual(self.check([self.entry, native])["source_commit"], native["source_commit"])
+        self.write(self.wave, b"unregistered Wave mutation\n")
+        self.refuse([self.entry, native])
+
     def test_uncommitted_candidate_drift_refused(self):
         self.write(self.path, b"same filename, different source\n")
         self.refuse()
@@ -258,7 +287,12 @@ class WavePublicationBoundary(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         name = "native/src/world_wave.inc"
         self.original = subprocess.check_output(["git", "show", optimization.BASE_SOURCE + ":" + name], cwd=root)
-        self.candidate = (root / name).read_bytes()
+        # This predicate belongs to the original botanical transition. The
+        # later cumulative Wave directory implementation has its own exact
+        # source admission and must not be treated as that old one-line edit.
+        self.candidate = subprocess.check_output(["git", "show",
+            "26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1:" + name], cwd=root)
+        self.cumulative = (root / name).read_bytes()
 
     def test_only_reviewed_coordinator_invalidation_is_admitted(self):
         self.assertTrue(optimization.wave_invalidation_only(self.original, self.candidate))
@@ -274,6 +308,9 @@ class WavePublicationBoundary(unittest.TestCase):
     def test_missing_or_ambiguous_original_publication_site_is_refused(self):
         self.assertFalse(optimization.wave_invalidation_only(self.original + self.original, self.candidate))
         self.assertFalse(optimization.wave_invalidation_only(b"another Wave implementation", self.candidate))
+
+    def test_cumulative_wave_is_not_misclassified_as_the_original_botanical_edit(self):
+        self.assertFalse(optimization.wave_invalidation_only(self.original, self.cumulative))
 
 
 if __name__ == "__main__":

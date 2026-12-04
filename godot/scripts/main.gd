@@ -50,6 +50,7 @@ const PLAYABLE_RECOVERY_META: StringName = &"cybersand_playable_recovery"
 var playable_session_panel: PopupPanel
 var playable_session_options: Dictionary = DEFAULT_PLAYABLE_OPTIONS.duplicate()
 var _playable_recovery_queued: bool = false
+var _playable_recovery_epoch: int = 0
 var _playable_recovery_cancelled: bool = false
 var _playable_recovery_error: String = ""
 const PreparedPhysical = preload("res://scripts/prepared_physical_session.gd")
@@ -781,14 +782,27 @@ func _queue_failed_playable_restart() -> void:
 			"render_snapshot_hz_index":render_snapshot_hz_index, "render_snapshot_hz":render_snapshot_hz,
 			"player_environment_profile":active_player_environment_profile.duplicate(true)}}
 	_playable_recovery_queued = true
+	_playable_recovery_epoch += 1
 	_playable_recovery_error = ""
 	paused = true
 	cancel_playable_course_input()
-	_reload_failed_playable_scene.call_deferred(request)
+	_reload_failed_playable_scene.call_deferred(request,_playable_recovery_epoch)
 
 
 func workbench_mechanical_active() -> bool:
 	return workbench_mechanics != null and workbench_mechanics.owns_world()
+
+
+func workbench_mechanical_replacement_required() -> bool:
+	return workbench_mechanics != null and bool(simulation_worker.workbench_mechanical_status().get("replacement_required",false))
+
+
+func workbench_navigation_refused() -> void:
+	# A refused scene request leaves Main alive. Old deferred recovery remains
+	# fenced by its request epoch, but a new explicit Restore must be usable.
+	if not is_inside_tree() or get_tree().current_scene != self or _playable_recovery_queued: return
+	_playable_recovery_cancelled = false
+	if workbench_mechanical_replacement_required(): paused = true
 
 
 func retire_workbench_mechanics_before_exit() -> bool:
@@ -812,7 +826,8 @@ func open_workbench_mechanics() -> void:
 
 func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 		material_baseline: Dictionary = {}) -> bool:
-	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active()): return false
+	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active() \
+		and not workbench_mechanical_replacement_required()): return false
 	if _playable_recovery_queued or _playable_recovery_cancelled or not is_inside_tree() or get_tree().current_scene != self:
 		microscenario_error = "A scene change is already pending."
 		return false
@@ -833,6 +848,7 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 	# replacement. Carry only the checked authored setup across teardown and
 	# let fresh Main create its own worker before constructing this setup.
 	_playable_recovery_queued = true
+	_playable_recovery_epoch += 1
 	_playable_recovery_error = ""
 	paused = true
 	cancel_playable_course_input()
@@ -849,22 +865,23 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
 		"workbench_water_options":accepted_water,
 		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
-			"material_baseline":material_baseline.duplicate(true)}})
+			"material_baseline":material_baseline.duplicate(true)}},_playable_recovery_epoch)
 	return true
 
 func cancel_playable_session_recovery() -> void:
 	# Navigation owns the user's latest intent. Fence a still-deferred restart
 	# and discard an envelope whose pending replacement has not entered yet.
+	_playable_recovery_epoch += 1
 	_playable_recovery_cancelled = true
 	_playable_recovery_queued = false
 	if is_inside_tree() and get_tree().has_meta(PLAYABLE_RECOVERY_META):
 		get_tree().remove_meta(PLAYABLE_RECOVERY_META)
 
 
-func _reload_failed_playable_scene(request: Dictionary) -> void:
+func _reload_failed_playable_scene(request: Dictionary, request_epoch: int) -> void:
 	# F2/another scene transition can win before this deferred request. Never
 	# leave a recovery envelope for an unrelated future launch in that case.
-	if _playable_recovery_cancelled or not _playable_recovery_queued \
+	if request_epoch != _playable_recovery_epoch or _playable_recovery_cancelled or not _playable_recovery_queued \
 		or not is_inside_tree() or get_tree().current_scene != self: return
 	if not retire_workbench_mechanics_before_exit():
 		_playable_recovery_queued = false
@@ -2428,7 +2445,16 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
-	if workbench_mechanics != null: workbench_mechanics.shutdown()
+	var mechanical_retirement_pending: bool = false
+	if workbench_mechanics != null:
+		# SceneTree.root is removing Main here. The component owns a sibling
+		# viewport, whose deletion must wait until that parent operation ends.
+		var retirement: Dictionary = workbench_mechanics.shutdown(true)
+		if not retirement.get("closed",false):
+			var custody: RefCounted = workbench_mechanics.retirement_custody()
+			if custody != null:
+				_retain_physics_custody(custody)
+				mechanical_retirement_pending = true
 	if _owner_gameplay != null:
 		RenderingServer.frame_post_draw.disconnect(_owner_gameplay.draw)
 		_owner_gameplay.close()
@@ -2446,14 +2472,20 @@ func _exit_tree() -> void:
 	_close_pending_physical_candidate()
 	_close_prepared_reference_bodies()
 	_close_physical_actors()
-	simulation_worker.stop_worker()
+	if not mechanical_retirement_pending: simulation_worker.stop_worker()
 	rapier_bridge.shutdown()
 	_retry_physics_retirements()
 	if not _physics_retirements.is_empty():
 		# Preserve exact resource/World custody across replacement of Main itself.
 		# Persistent refusal remains a failed shutdown with nonzero final rows.
 		get_tree().set_meta(PHYSICS_RETIREMENT_META,_physics_retirements.duplicate())
-		push_error("Physical resource retirement remains pending: " + JSON.stringify(physics_retirement_rows()))
+		var manually_pending: bool = false
+		for custody: RefCounted in _physics_retirements:
+			var row: Dictionary = custody.rows()
+			var expected_deferred: bool = row.get("automatic_retirement_retry",false) and row.get("receipt",{}).get("deferred",false)
+			manually_pending = manually_pending or not expected_deferred
+		if manually_pending:
+			push_error("Physical resource retirement remains pending: " + JSON.stringify(physics_retirement_rows()))
 
 
 var _publication_detail_trace: bool = OS.get_environment("CYBERSAND_DIAG_COMMON_OBSERVER") != "1"
@@ -2641,6 +2673,7 @@ func _physics_process(_delta: float) -> void:
 	if workbench_mechanical_active():
 		workbench_mechanics.physics_tick()
 		return
+	if workbench_mechanical_replacement_required(): return
 	if _flight_pacing: _service_held_flight_callback()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,

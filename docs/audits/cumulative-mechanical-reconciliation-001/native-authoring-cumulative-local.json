@@ -1,0 +1,176 @@
+{
+  "changes": [
+    "Native planner uses exact material catalogue instead of stale131 ceiling; original reserved10 and wide/signed invalid controls remain.",
+    "Native planner adopts existing8192-side and8388608 total-cell budget; retains262144 sample/operation limit.",
+    "Private deterministic cancellation owner explicitly resolves to one worker; ordinary Workbench retains Auto preference0."
+  ],
+  "disposition": "Draft/HOLD",
+  "engine_tests": [
+    {
+      "case": "test_script_hotpath_native_fill",
+      "exit_code": 0,
+      "natural_completion": true,
+      "raw": {
+        "gzip_sha256": "0bcff93e8232fa433b83165644621b3bb12c4796bf63a741ba7dcb620a7060d1",
+        "original_bytes": 293,
+        "original_sha256": "c3d59332d1349cdd02d2bbadba9eef1802100861ca6a58b9864b90a18e1f7bbb",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/paint-fill.log.gz"
+      },
+      "result": {
+        "backend_version": 1,
+        "checks": 5698,
+        "failures": []
+      },
+      "script_source": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe"
+    },
+    {
+      "case": "test_paint_editor_native",
+      "checks": 138,
+      "configured_worker_preference": 0,
+      "deterministic_cancellation": {
+        "after_size": 4096,
+        "applied": 4096,
+        "authoring_generation": 1,
+        "backend": "CyberNativeCellWorld",
+        "before_size": 4096,
+        "cells_size": 12288,
+        "changed": 4096,
+        "checked": 16384,
+        "elapsed_usec": 37644,
+        "generation": 1,
+        "kind": "edit",
+        "maximum_slice_usec": 8918,
+        "observed_generation": 1,
+        "operation_id": 1,
+        "reason": "Operation cancelled.",
+        "recovery_possible": true,
+        "requested_cells": 16384,
+        "revision": 4098,
+        "slices": 6,
+        "status": "partial",
+        "termination": "cancelled",
+        "tick": 0
+      },
+      "exit_code": 0,
+      "failures": [],
+      "measurements": [
+        {
+          "cells": 65536,
+          "elapsed_usec": 525671,
+          "extent": 512,
+          "maximum_slice_usec": 10981,
+          "slices": 32
+        },
+        {
+          "cells": 65536,
+          "elapsed_usec": 530104,
+          "extent": 1024,
+          "maximum_slice_usec": 16878,
+          "slices": 32
+        },
+        {
+          "cells": 65536,
+          "elapsed_usec": 535251,
+          "extent": 2048,
+          "maximum_slice_usec": 10933,
+          "slices": 32
+        },
+        {
+          "cells": 262144,
+          "elapsed_usec": 2127201,
+          "extent": 512,
+          "maximum_slice_usec": 11783,
+          "slices": 128
+        }
+      ],
+      "natural_completion": true,
+      "raw": {
+        "gzip_sha256": "8dca6e9bc69f6ff4c055a2d70b9c935a63479636628117519eef30237d57a9e0",
+        "original_bytes": 6475,
+        "original_sha256": "798dbdf8323dfb412b49bb6f67184aac42a108f327db633c902ef75da7b8dda1",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/paint-cancellation.log.gz"
+      },
+      "replacement_retirement": {
+        "applied": 0,
+        "authoring_generation": 1,
+        "backend": "CyberNativeCellWorld",
+        "changed": 0,
+        "checked": 0,
+        "elapsed_usec": 19,
+        "generation": 9,
+        "kind": "edit",
+        "maximum_slice_usec": 16,
+        "observed_generation": 10,
+        "operation_id": 31,
+        "reason": "Operation cancelled.",
+        "recovery_possible": false,
+        "requested_cells": 65536,
+        "revision": 466992,
+        "slices": 1,
+        "status": "cancelled",
+        "termination": "cancelled",
+        "tick": 0
+      },
+      "script_source": "2a3df27030bb6e49b4cfb2cc004023bda322bbbe",
+      "source_identity": {
+        "main.gd": "2844770c04326e2a0376ad0d8644e58721d4162e3a7dd7a799f256b172db1122",
+        "native_linux": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "shared_workbench.gd": "d5dfd890301ff0b040483c703a74edcb4a103dbe47f3e504ec0cba747352f18a",
+        "simulation_worker.gd": "4073b1ea2ac4d447ff24f544e61d3f33acc230d135118f96c4499fe712016cd0",
+        "test_paint_editor_native.gd": "7154c57b0a6375afbddc317f34207474f0773642d059fe9e0dde9e2b4cd09196",
+        "workbench_paint_editor_controller.gd": "c74baf17fff6cee60126aa5373f696e55476c668e27175806865faeacf4f9602",
+        "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_paint_editor_overlay.gd": "23b182e46738a94995dcc96b9f2619c395db27d809d8f4d4ce8cdc530da9d6c6",
+        "workbench_paint_editor_shapes.gd": "07dd9f1bb0f4468bbd7837f9b99e1d5c59aed8fb3a483cb8da9c6835ff0c9aac",
+        "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+      }
+    }
+  ],
+  "identity": {
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "build_elapsed_seconds": 129.9823582379977,
+    "build_jobs": 2,
+    "build_manifest_sha256": "02db9477f0f4015b25f2593a67a57835ffd7f7fb62490862cc7264aa95811c2e",
+    "compiler": "GCC14.2 development build; toolchain drift explicitly enabled",
+    "godot": "4.7-stable official 5b4e0cb0f",
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "qualification": "local development execution, not pinned hosted publication or physical owner acceptance",
+    "rapier_addon": "0.35.2 selected deferred-BVH backend",
+    "runtime_bytes": 6400576,
+    "runtime_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+    "source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+    "tree": "527c5b9a9be4e9138287791edcda78a4252d27fc"
+  },
+  "native_tests": {
+    "asan_ubsan": "PASS",
+    "lsan": "NOT_RUN detect_leaks=0 because this local ptrace environment cannot run LeakSanitizer",
+    "optimized": "PASS",
+    "scope": "All retained standalone planner tests plus exact197 admitted identities, invalid signed/wide values, admitted large extents and area/alignment refusals."
+  },
+  "prior_failures": [
+    {
+      "assertion": "candidate.outcome == Outcome::accepted",
+      "claim": "Old production planner refused a now-valid material already required by the retained native catalogue test.",
+      "command": "g++ optimized retained native/tests/test_paint_fill_planner.cpp; execute before correction",
+      "exit_code": 134,
+      "source": "12f45695cd"
+    },
+    {
+      "case": "test_script_hotpath_native_fill",
+      "observations": [
+        "invalid extent string differed",
+        "newly valid132 source sample refused"
+      ],
+      "original_run": 47248456804,
+      "status": "FAIL"
+    },
+    {
+      "case": "test_paint_editor_native",
+      "observation": "Private diagnostic_reset received Auto0 instead of a resolved worker count.",
+      "original_run": 47248456804,
+      "status": "FAIL"
+    }
+  ],
+  "schema": "cmr001.native-authoring-local.v1"
+}

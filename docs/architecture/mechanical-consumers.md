@@ -166,6 +166,10 @@ persistent-area or controlled-experiment owner. An unstarted owner refuses;
 admission does not silently choose or create a different threading mode.
 The original worker exits and
 joins before the same native World is lent to the main-thread mechanical owner.
+If post-join admission refuses, the original worker resumes. If that thread
+restart itself fails, a failed immutable host snapshot makes the existing
+session-replacement recovery available; a stopped owner is not left displaying
+healthy progress, and the native World is not falsely marked corrupt.
 Native pool workers remain native-only. The returned lease binds the original
 World instance, native generation and Workbench generation; no replacement World
 or second simulation loop is created by enablement.

@@ -4,6 +4,7 @@ extends SceneTree
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Scenarios = preload("res://scripts/workbench_mechanical_scenarios.gd")
 const Main = preload("res://scripts/main.gd")
+const COHERENT_STRUCTURAL_MATERIALS: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
 var checks: int = 0
 var failures: Array[String] = []
 var host: Control
@@ -16,6 +17,9 @@ func _initialize() -> void:
 	ProjectSettings.set_setting("cybersand/native_worker_threads",1)
 	run.call_deferred()
 
+func gallery_requested() -> bool:
+	return "--cumulative-scenes" in OS.get_cmdline_user_args()
+
 func check(value: bool, label: String) -> bool:
 	checks += 1
 	if not value:
@@ -24,7 +28,8 @@ func check(value: bool, label: String) -> bool:
 	return value
 
 func until(predicate: Callable, label: String, timeout_ms: int = 60000) -> bool:
-	var deadline: int = Time.get_ticks_msec()+timeout_ms
+	var started: int = Time.get_ticks_msec()
+	var deadline: int = started+timeout_ms
 	while Time.get_ticks_msec() < deadline:
 		if predicate.call(): return true
 		await process_frame
@@ -35,6 +40,13 @@ func until(predicate: Callable, label: String, timeout_ms: int = 60000) -> bool:
 			"step_requested":bench.step_requested if bench != null else false,
 			"controller_pending":controller._enable_pending if controller != null else false,
 			"last_action":controller.last_action if controller != null else {},"native_owner":host.simulation_worker.workbench_mechanical_status()}))
+	else:
+		var children: Array[String] = []
+		for child: Node in root.get_children(): children.append(str(child.name))
+		print("CMR_STARTUP_TIMEOUT ",JSON.stringify({"label":label,"elapsed_msec":Time.get_ticks_msec()-started,
+			"process_frames":Engine.get_process_frames(),"feature":get_meta("cybersand_feature",""),
+			"scene_path":current_scene.scene_file_path if current_scene != null else "",
+			"scene_ready":current_scene.is_node_ready() if current_scene != null else false,"root_children":children}))
 	return check(false,label)
 
 func installed() -> bool:
@@ -50,19 +62,45 @@ func actual_count(frame: Dictionary, material_id: int) -> int:
 				if value == material_id: result += 1
 	return result
 
-func capture(label: String) -> void:
+func capture(label: String, viewport: Viewport = null) -> void:
 	var directory: String = OS.get_environment("CYBERSAND_CUMULATIVE_CAPTURE")
 	if directory.is_empty() or DisplayServer.get_name() == "headless": return
 	await RenderingServer.frame_post_draw
 	DirAccess.make_dir_recursive_absolute(directory)
-	var rendered: Image = root.get_texture().get_image()
+	var rendered: Image = (root if viewport == null else viewport).get_texture().get_image()
 	var path: String = directory.path_join(label+".png")
 	var ok: bool = rendered != null and rendered.save_png(path) == OK
 	check(ok,"actual graphical Workbench capture " + label)
 	captures.append({"path":path,"width":rendered.get_width() if rendered != null else 0,
 		"height":rendered.get_height() if rendered != null else 0,"saved":ok,"specimen":label})
 
+func capture_controls() -> void:
+	controller.open_panel()
+	controller.select_first()
+	controller._diagnostics.button_pressed = true
+	controller._refresh_controls()
+	for _frame: int in 3: await process_frame
+	await capture("cumulative-mechanical-controls",controller._panel)
+	var scroll: ScrollContainer = controller._panel.get_child(0).get_child(0)
+	scroll.ensure_control_visible(controller._inspector)
+	for _frame: int in 3: await process_frame
+	await capture("cumulative-mechanical-inspector",controller._panel)
+	controller._panel.hide()
+
 func paint_point(cell: Vector2i, material: int) -> bool:
+	# Admission may finish before the joined worker has acknowledged the new
+	# material revision in its authoring context. Observe the real frontier;
+	# a frame delay would neither prove it nor protect slower platforms.
+	if not await until(func() -> bool:
+		var state: Dictionary = host.simulation_worker.paint_state()
+		var world: Object = host.simulation_worker._world
+		return host.latest_snapshot != null and bool(state.get("paused",false)) \
+			and int(state.get("generation",-1)) == int(host.latest_snapshot.physics_world_generation) \
+			and int(state.get("revision",-1)) == int(world.revision) \
+			and int(state.get("revision",-1)) == int(host.latest_snapshot.simulation_world_revision) \
+			and int(state.get("tick",-1)) == int(host.latest_snapshot.tick_index) \
+			and not bool(state.get("busy",true)) and not bool(state.get("legacy_busy",true)),
+		"ordinary paint observes the acknowledged native source frontier"): return false
 	var editor: Control = bench.paint_editor
 	var before: int = editor.completed_actions
 	editor.select_tool("Brush")
@@ -111,6 +149,12 @@ func run() -> void:
 	check(controller != null,"ordinary Workbench exposes mechanics control")
 	check(bench.workspace_layout._buttons["Structures / Mechanics…"].get_parent() == bench.workspace_layout.quick_actions,
 		"mechanical entry stays visible in ordinary quick controls")
+	for _frame: int in 3: await process_frame
+	check(controller._segments.size.y <= 48 and controller._workers.size.y <= 48,
+		"mechanical settings retain ordinary single-row height")
+	check(controller._segments.get_global_rect().end.y <= controller._panel.size.y \
+		and controller._workers.get_global_rect().end.y <= controller._panel.size.y,
+		"first-open panel exposes segment and native-worker settings without collapsed labels")
 	controller._panel.hide()
 	var native_identity: int = host.simulation_worker._world.get_instance_id()
 	var before_tick: int = int(host.latest_snapshot.tick_index)
@@ -125,7 +169,7 @@ func run() -> void:
 	var wood: int = actual_count(frame,7)
 	check(wood == 4*48*12,"ordinary authored Wood quantity survives admission")
 	check(frame.shards.size() == 4,"four authored blocks become actual coherent bodies")
-	records.append({"phase":"admitted","native_instance_id":native_identity,"native_tick":frame.tick,
+	records.append({"phase":"admitted","scenario":"authoring","native_instance_id":native_identity,"native_tick":frame.tick,
 		"wood":wood,"body_count":frame.shards.size()})
 	var history_before: int = bench.applied.edits.size()
 	check(bench.toggle_pause(),"live overlap control starts ordinary Play")
@@ -140,8 +184,11 @@ func run() -> void:
 	var inspected: Dictionary = controller.material.inspect(Vector2i(32,32))
 	check(inspected.get("domain") == "native" and int(inspected.get("material",-1)) == 12,
 		"ordinary Acid stroke reached same native World")
-	for segments: int in [1,4,16]:
-		controller.segment_count = segments
+	check(controller._segments.item_count == 16,"ordinary control exposes every admitted segment count 1–16")
+	for segments: int in range(1,17):
+		controller._segments.select(segments-1)
+		controller._segments.item_selected.emit(segments-1)
+		check(controller.segment_count == segments,"ordinary segment selection binds exact count " + str(segments))
 		var tick: int = int(host.simulation_worker._world.tick_index)
 		var solver_steps: int = controller.completed_segments
 		check(bench.step_once(),"ordinary single-step accepts segment count " + str(segments))
@@ -172,6 +219,7 @@ func run() -> void:
 	for _index: int in range(4): await physics_frame
 	check(int(host.simulation_worker._world.tick_index) == held_tick,"paused callback does not duplicate native time")
 	await capture("cumulative-mechanical-fragments")
+	if "--cumulative-controls" in OS.get_cmdline_user_args(): await capture_controls()
 	var old_host: WeakRef = weakref(host)
 	var old_world: WeakRef = weakref(host.simulation_worker._world)
 	var retired_controller: WeakRef = weakref(controller)
@@ -194,6 +242,8 @@ func run() -> void:
 	if not await until(func() -> bool: return controller.active() or not controller.fault.is_empty(),
 		"second ordinary mechanical owner becomes active"): finish();return
 	check(controller.active(),"second actual material owner is active")
+	if gallery_requested():
+		if not await gallery_campaign(): finish();return
 	var menu_world: WeakRef = weakref(host.simulation_worker._world)
 	var navigation: Node = root.get_node("FeatureNavigation")
 	navigation.return_to_launcher()
@@ -208,6 +258,87 @@ func run() -> void:
 	check(current_scene != null and current_scene.scene_file_path == "res://feature_launcher.tscn","actual launcher receives control")
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"menu retains no mechanical owner")
 	finish()
+
+func gallery_campaign() -> bool:
+	var expected: Dictionary = {"timber-acid":1,"fire-water":2,"granular":8,"living-edge":2,"mixed-large":12}
+	for row: Dictionary in Scenarios.SCENES:
+		if row.id == "authoring": continue
+		var retired: WeakRef = weakref(host)
+		if not check(controller.load_scene(row.id),"ordinary gallery loads " + row.id): return false
+		host = null;bench = null;controller = null
+		if not await until(func() -> bool: return retired.get_ref() == null and current_scene != null,
+			"gallery replaces prior owner " + row.id): return false
+		host = current_scene;bench = host.shared_workbench
+		if not await until(installed,"gallery native start installs " + row.id): return false
+		host.open_workbench_mechanics()
+		controller = host.workbench_mechanics
+		controller._panel.hide()
+		var admission: Dictionary = controller.enable()
+		if not check(admission.get("accepted",false) or admission.get("pending",false),"gallery requests admission " + row.id): return false
+		if not await until(func() -> bool: return controller.active() or not controller.fault.is_empty() \
+				or (not controller._enable_pending and not controller.last_action.is_empty()),
+			"gallery ownership handoff completes " + row.id): return false
+		if not check(controller.active(),"gallery actual owner active " + row.id + ": " + controller.fault): return false
+		var initial: Dictionary = controller.material.frame()
+		var first_tick: int = int(host.simulation_worker._world.tick_index)
+		var samples: Array[int] = []
+		var start_usec: int = Time.get_ticks_usec()
+		controller.segment_count = 4
+		for index: int in range(120):
+			if not check(bench.step_once(),"gallery ordinary step " + row.id + ":" + str(index)): return false
+			if not await until(func() -> bool: return not bench.step_pending or not controller.active(),
+				"gallery completed interval " + row.id): return false
+			if not check(controller.active(),"gallery continued ownership " + row.id + ": " + controller.fault): return false
+			samples.append(int(controller.last_interval.get("public_turn_usec",0)))
+		var elapsed: int = Time.get_ticks_usec()-start_usec
+		var frame: Dictionary = controller.material.frame()
+		check(int(frame.tick) == first_tick+120,"gallery native time exact " + row.id)
+		check(controller.completed_segments == 480,"gallery mechanical segment count exact " + row.id)
+		var ledger: Dictionary = frame.accounting
+		var expected_wood: int = actual_count(initial,7)+int(ledger.world_tick_delta[7]) \
+			+int(ledger.created[7])-int(ledger.destroyed[7])-int(ledger.expired[7]) \
+			+int(ledger.authored_created[7])-int(ledger.authored_destroyed[7])
+		check(actual_count(frame,7) == expected_wood,"gallery native/coherent Wood ledger reconciles " + row.id)
+		if row.id == "timber-acid":
+			check(frame.shards.size() > initial.shards.size() and int(ledger.destroyed[7]) > 0 \
+				and int(ledger.world_tick_delta[7]) < 0,"Acid severs rooted timber and continues corrosion after admission")
+		elif row.id == "fire-water":
+			check(int(ledger.external_ignitions) > 0,"actual native Lava ignites detached Wood in ordinary scene")
+		elif row.id == "granular":
+			check(actual_count(frame,2) == actual_count(initial,2),"granular contact preserves Sand inventory")
+		elif row.id == "living-edge":
+			check(actual_count(frame,167) > actual_count(initial,167) and actual_count(frame,190) > actual_count(initial,190),
+				"native Oak and Fern grow beside moving coherent matter")
+		var structural_valid: bool = true
+		var living_owned: int = 0
+		var new_wood_state_255: int = 0
+		var initial_ids: Array = []
+		for shard: Dictionary in initial.shards: initial_ids.append(int(shard.id))
+		for shard: Dictionary in frame.shards:
+			for cell: int in range(shard.materials.size()):
+				var identity: int = int(shard.materials[cell])
+				if identity >= 167 and identity <= 197: living_owned += 1
+				if int(shard.roles[cell]) != 1: continue
+				structural_valid = structural_valid and identity in COHERENT_STRUCTURAL_MATERIALS
+				if int(shard.id) not in initial_ids and identity == 7 and int(shard.states_a[cell]) == 255:
+					new_wood_state_255 += 1
+		check(structural_valid and living_owned == 0,"coherent catalogue refuses living biological identities " + row.id)
+		var peak_bodies: int = maxi(initial.get("shards",[]).size(),frame.get("shards",[]).size())
+		check(peak_bodies >= int(expected[row.id]),"gallery admits intended structural population " + row.id)
+		samples.sort()
+		records.append({"phase":"ordinary_gallery","scenario":row.id,"native_intervals":120,"mechanical_segments":480,
+			"elapsed_usec":elapsed,"initial_bodies":initial.get("shards",[]).size(),"final_bodies":frame.get("shards",[]).size(),
+			"initial_wood":actual_count(initial,7),"final_wood":actual_count(frame,7),
+			"coherent_structural_catalogue_valid":structural_valid,"living_ids_owned":living_owned,
+			"new_coherent_wood_state_a_255":new_wood_state_255,
+			"public_turn_usec":{"p50":samples[59],"p95":samples[113],"p99":samples[118],"worst":samples[119]},
+			"accounting":frame.get("accounting",{})})
+		bench.set_camera(2)
+		await process_frame
+		await capture("cumulative-"+row.id)
+		if row.id == "timber-acid":
+			await capture_controls()
+	return true
 
 func finish() -> void:
 	if host != null and is_instance_valid(host):

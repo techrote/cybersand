@@ -1,0 +1,122 @@
+{
+  "schema": "cybersand.cmr001.mixed-consumer-continuation.v1",
+  "source_donor": "acccbdfc9294c61c40e3f0721081fd17bb3ee3d8",
+  "cumulative_runtime_source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+  "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+  "runtime_note": "The subsequent native paint planner change is not used by this interface fixture. Final source-matched hosted execution remains separately required.",
+  "returncode": 0,
+  "natural_completion": true,
+  "status": "PASS_SCOPED_INTERFACE",
+  "source_inputs": {
+    "godot/scripts/environmental_vehicle_batch.gd": "2f2bff202ba11c05afdd380f9764b06bc774f7789b547b6eba0a9031ce4f35ef",
+    "godot/tests/test_environmental_vehicle_mixed_segmented.gd": "df94e63d6de61e20f0062f55e948fb000835b8e40c8d0728e3049d4182e29950"
+  },
+  "terminal": {
+    "checks": 1487,
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [],
+    "measurements": [
+      {
+        "angular_error_max": 3.15904617187446e-08,
+        "elapsed_wall_usec": 133790,
+        "flight_turns": 6,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 6,
+        "native_ticks": 6,
+        "ray_hits": 36,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 1,
+        "thrust_turns": 6,
+        "wet": true,
+        "wet_turns": 6
+      },
+      {
+        "angular_error_max": 2.05636024319666e-08,
+        "elapsed_wall_usec": 124369,
+        "flight_turns": 12,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 12,
+        "native_ticks": 6,
+        "ray_hits": 72,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 2,
+        "thrust_turns": 12,
+        "wet": true,
+        "wet_turns": 12
+      },
+      {
+        "angular_error_max": 2.64495611246307e-08,
+        "elapsed_wall_usec": 206106,
+        "flight_turns": 24,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 24,
+        "native_ticks": 6,
+        "ray_hits": 144,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 4,
+        "thrust_turns": 24,
+        "wet": true,
+        "wet_turns": 24
+      },
+      {
+        "angular_error_max": 1.63912773354369e-08,
+        "elapsed_wall_usec": 335769,
+        "flight_turns": 48,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 48,
+        "native_ticks": 6,
+        "ray_hits": 288,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 8,
+        "thrust_turns": 48,
+        "wet": true,
+        "wet_turns": 48
+      },
+      {
+        "angular_error_max": 2.64495611246307e-08,
+        "elapsed_wall_usec": 176861,
+        "flight_turns": 24,
+        "linear_error_max": 0.0,
+        "mechanical_steps": 24,
+        "native_ticks": 6,
+        "ray_hits": 144,
+        "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+        "segments": 4,
+        "thrust_turns": 0,
+        "wet": false,
+        "wet_turns": 0
+      }
+    ],
+    "ok": true,
+    "physics_server": "RapierPhysicsServer2D",
+    "scope": "mixed representative consumer force/clock proof only",
+    "unsupported": [
+      {
+        "mechanical_steps_consumed": 0,
+        "native_ticks_consumed": 0,
+        "original_flight_minimum_delta": 0.00166666666666667,
+        "reason": "mixed_segment_delta",
+        "segments": 16
+      }
+    ]
+  },
+  "log_sha256": "c69025bdfa742c0d8fd52b8ecd6b76fe0ac31c66c9e304ff2dfa33713d321df0",
+  "original_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nENVIRONMENTAL_VEHICLE_PREFLIGHT {\"checks\":1487,\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":[],\"measurements\":[{\"angular_error_max\":0.0000000315904617187446,\"elapsed_wall_usec\":133790,\"flight_turns\":6,\"linear_error_max\":0.0,\"mechanical_steps\":6,\"native_ticks\":6,\"ray_hits\":36,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":1,\"thrust_turns\":6,\"wet\":true,\"wet_turns\":6},{\"angular_error_max\":0.0000000205636024319666,\"elapsed_wall_usec\":124369,\"flight_turns\":12,\"linear_error_max\":0.0,\"mechanical_steps\":12,\"native_ticks\":6,\"ray_hits\":72,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":2,\"thrust_turns\":12,\"wet\":true,\"wet_turns\":12},{\"angular_error_max\":0.0000000264495611246307,\"elapsed_wall_usec\":206106,\"flight_turns\":24,\"linear_error_max\":0.0,\"mechanical_steps\":24,\"native_ticks\":6,\"ray_hits\":144,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":4,\"thrust_turns\":24,\"wet\":true,\"wet_turns\":24},{\"angular_error_max\":0.0000000163912773354369,\"elapsed_wall_usec\":335769,\"flight_turns\":48,\"linear_error_max\":0.0,\"mechanical_steps\":48,\"native_ticks\":6,\"ray_hits\":288,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":8,\"thrust_turns\":48,\"wet\":true,\"wet_turns\":48},{\"angular_error_max\":0.0000000264495611246307,\"elapsed_wall_usec\":176861,\"flight_turns\":24,\"linear_error_max\":0.0,\"mechanical_steps\":24,\"native_ticks\":6,\"ray_hits\":144,\"scope\":\"actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling\",\"segments\":4,\"thrust_turns\":0,\"wet\":false,\"wet_turns\":0}],\"ok\":true,\"physics_server\":\"RapierPhysicsServer2D\",\"scope\":\"mixed representative consumer force/clock proof only\",\"unsupported\":[{\"mechanical_steps_consumed\":0,\"native_ticks_consumed\":0,\"original_flight_minimum_delta\":0.00166666666666667,\"reason\":\"mixed_segment_delta\",\"segments\":16}]}\n",
+  "retained_original_contract": "Original #891 positive16 case remains failed in mixed-consumer-original-preflight-failure.json; this scoped successor explicitly refuses unsupported flight duration without altering the flight law, original1/2/4/dry numerical bounds, or native/Rapier1..16 admission.",
+  "limitations": [
+    "Native occupancy payload empty; actual wetness only.",
+    "Authored fixed mechanical ray support; no native terramechanics.",
+    "Analytic wind; no migrated weather owner.",
+    "No fluid quantity conversion, reciprocal native momentum, full vehicle application or native capture."
+  ]
+}

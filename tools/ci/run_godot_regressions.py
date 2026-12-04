@@ -366,6 +366,57 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def native_qualification_environment(native_sha256: str, source_sha: str) -> dict[str, str]:
+    """Forward an independently authenticated runtime pin to the unchanged fixtures.
+
+    The caller must verify build provenance first. Hashing an installed runtime
+    and using that observation as its own expected identity is not qualification.
+    """
+    if not re.fullmatch(r"[0-9a-f]{64}", native_sha256):
+        raise RuntimeError("Qualified native runtime SHA256 must be a lowercase hexadecimal digest")
+    if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
+        raise RuntimeError("Qualified native source must be an exact Git commit")
+    return {"MEGAFLORA_EXPECTED_NATIVE_SHA256": native_sha256, "MEGAFLORA_SOURCE_SHA": source_sha}
+
+
+def verify_source_built_runtime(directory: Path, source_sha: str, runtime: Path, rapier: Path) -> dict:
+    """Bind installed Linux bytes to the separate same-run build artifact.
+
+    CI downloads this directory by the immutable artifact ID emitted by its
+    fresh build job. Neither its manifest nor its source marker is derived from
+    the installed libraries in this execution job.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
+        raise RuntimeError("Runtime qualification requires an exact tested Git commit")
+    directory = directory.resolve()
+    if (directory / "source-sha.txt").read_text(encoding="utf-8").strip() != source_sha:
+        raise RuntimeError("Fresh runtime build source differs from the tested Git commit")
+    manifest = directory / "runtime.sha256"
+    expected: dict[str, str] = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        row = re.fullmatch(r"([0-9a-f]{64}) [ *]([^/\\]+)", line)
+        if row is None or row[2] in expected:
+            raise RuntimeError("Fresh runtime manifest contains a malformed or duplicate entry")
+        expected[row[2]] = row[1]
+    if set(expected) != {runtime.name, rapier.name}:
+        raise RuntimeError("Fresh runtime manifest must identify exactly the native and Rapier libraries")
+    for installed in (runtime, rapier):
+        for binary in (directory / installed.name, installed):
+            with binary.open("rb") as handle:
+                if handle.read(4) != b"\x7fELF":
+                    raise RuntimeError(f"Fresh Linux runtime is not an ELF binary: {binary}")
+            if sha256(binary) != expected[installed.name]:
+                raise RuntimeError(f"Runtime differs from the separate fresh build manifest: {binary}")
+    return {
+        "authority": "same-run-build-artifact",
+        "directory": str(directory),
+        "source_sha": source_sha,
+        "manifest_sha256": sha256(manifest),
+        "native_sha256": expected[runtime.name],
+        "rapier_sha256": expected[rapier.name],
+    }
+
+
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -602,7 +653,9 @@ LIFE011_READBACK = ReadbackContract(
      ("fresh_observation_admissions", 8), ("unsupported_oil_refusals", 8),
      ("inertial_radius_refusals", 3), ("waits", 75),
      ("graphical_qualification", False), ("physical_device_qualification", False)),
-    (("adverse_controls", 37),), arguments=("--platform", "{platform}"),
+    # Original 37 controls plus exact envelope length and five new-liquid
+    # assignment substitutions; every original control remains mandatory.
+    (("adverse_controls", 43),), arguments=("--platform", "{platform}"),
     source_inputs=("godot/tests/play_life011_solver_case.gd",
                    "godot/scripts/liquid_comparison_panel.gd",
                    "godot/tests/test_play_life011_{rig}.gd",
@@ -830,6 +883,12 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    if case.name in {"test_megaflora_app", "test_megaflora002_app",
+                     "test_megaflora_performance_app", "test_material_convergence_legacy_app"}:
+        # Their source/native pins have already been admitted by the external
+        # build provenance check. Retain the fixtures' original observations
+        # and rendered captures; do not select shorter scenes or new horizons.
+        process_env["MEGAFLORA_APP_EVIDENCE_DIR"] = process_env["CYBERSAND_TEST_ARTIFACT_DIR"]
     if restart_context.registered(case.name):
         restart_context.configure_environment(case.name, process_env)
     if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
@@ -954,7 +1013,9 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     record = {
         "name": case.name,
         "execution_policy": execution_policy.identity(),
-        "natural_completion": not timed_out and returncode is not None,
+        # Signal deaths and Windows exception statuses are not normal exits,
+        # even if earlier assertions printed successfully before termination.
+        "natural_completion": not timed_out and returncode is not None and 0 <= returncode <= 255,
         "resources": resources,
         "role": role,
         "status": status,
@@ -1020,6 +1081,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--shard-count", type=int, default=1)
     parser.add_argument("--shard-index", type=int, default=0)
+    parser.add_argument("--runtime-artifact", type=Path,
+                        help="Separate same-run Linux build artifact with source-sha.txt and runtime.sha256")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
     parser.add_argument(
@@ -1081,6 +1144,10 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
 
     source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=metadata_remaining()).strip()
     os.environ["CYBERSAND_SOURCE_REVISION"] = source_sha
+    runtime_qualification = None
+    if args.runtime_artifact is not None:
+        runtime_qualification = verify_source_built_runtime(args.runtime_artifact, source_sha, runtime, rapier)
+        os.environ.update(native_qualification_environment(runtime_qualification["native_sha256"], source_sha))
     godot_version = subprocess.check_output([args.godot, "--version"], text=True, timeout=metadata_remaining()).strip()
     identity = {
         "source_sha": source_sha,
@@ -1101,6 +1168,8 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
         "shard_index": args.shard_index,
         "tested_inputs": tested_inputs(ROOT, timeout=metadata_remaining()),
     }
+    if runtime_qualification is not None:
+        identity["runtime_qualification"] = runtime_qualification
     metadata_remaining()
     write_json(args.output / "identity.json", identity)
     (args.output / "identity.txt").write_text(

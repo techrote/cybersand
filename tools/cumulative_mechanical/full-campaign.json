@@ -1,0 +1,55 @@
+{
+  "schema": "cybersand.cumulative-mechanical-001.full-campaign.v1",
+  "campaign": "complete-native-godot-001",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "scope": "Complete original native.yml and gdextension.yml workflows on this exact cumulative source, plus separately recorded source and documentation checks. Original populations, negative controls, budgets and assertions retained. This does not replace the mechanical application and extracted Windows evaluator campaign.",
+  "retained_inconclusive_observation": "The original full-law ThreadSanitizer spill timeout remains unresolved; a standard or narrower TSan pass does not erase it.",
+  "scientific_contracts": "Original material AMD0.949912/0.95, largest forest and8192-tick maturity obligations remain unchanged. Hosted success does not constitute physical owner acceptance.",
+  "development_comparisons": {
+    "native": {
+      "control": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "workloads": [
+        "sand_rain",
+        "dense_mixed",
+        "wave_dam",
+        "pf_dam",
+        "pf_sealed",
+        "game_mixed",
+        "react_acid",
+        "settled"
+      ],
+      "workers": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "semantic_processes": 64,
+      "timing_processes": 256,
+      "original_apparatus_retained": true
+    },
+    "ordinary_material": {
+      "baseline": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "frozen": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "original_cases": 3,
+      "processes": 54,
+      "original_amd_obligation_closed": false
+    },
+    "botanical": {
+      "control": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "scenes": [
+        "botanical-monument-512x512",
+        "botanical-forest-512x512",
+        "botanical-fungal-512x512"
+      ],
+      "workers": [
+        1,
+        4
+      ],
+      "processes": 24,
+      "native_budget_seconds": 600,
+      "original_maturity_forest_obligations_closed": false
+    }
+  }
+}

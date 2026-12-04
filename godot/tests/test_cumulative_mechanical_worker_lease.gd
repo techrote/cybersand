@@ -11,6 +11,11 @@ var records: Array[Dictionary] = []
 var live_workers: Array[CyberSimulationWorker] = []
 var completed_cases: int = 0
 
+class RefusingResume:
+	extends "res://scripts/simulation_worker.gd"
+	func _resume_native_after_mechanical_refusal() -> Error:
+		return ERR_CANT_CREATE
+
 func _initialize() -> void:
 	run.call_deferred()
 
@@ -21,8 +26,9 @@ func check(value: bool, label: String) -> bool:
 		push_error("CUMULATIVE_MECHANICAL_LEASE " + label)
 	return value
 
-func threaded_fixture(workers: int) -> CyberSimulationWorker:
-	var worker: CyberSimulationWorker = Worker.new()
+func threaded_fixture(workers: int, supplied: CyberSimulationWorker = null,
+		sampled_character: bool = false) -> CyberSimulationWorker:
+	var worker: CyberSimulationWorker = Worker.new() if supplied == null else supplied
 	live_workers.append(worker)
 	check(worker._world.diagnostic_reset({"extent":Vector2i(128,128),"workbench":true,
 		"workers":workers}),"real native World configured before Thread start")
@@ -32,7 +38,7 @@ func threaded_fixture(workers: int) -> CyberSimulationWorker:
 	worker._workbench_extent = Vector2i(128,128)
 	worker._workbench_sample = {"states":PackedFloat64Array(),"geometry":PackedFloat64Array(),
 		"bodies":[],"session":1,"epoch":1}
-	worker._sampled_character_enabled = false
+	worker._sampled_character_enabled = sampled_character
 	worker._simulation_window_enabled = false
 	worker._view_size = Vector2i(128,128)
 	worker._running = true
@@ -49,6 +55,25 @@ func wait_for_pause(worker: CyberSimulationWorker) -> bool:
 			return true
 		await create_timer(0.005).timeout
 	return false
+
+func run_refused_handoff(resume_succeeds: bool) -> void:
+	var supplied: CyberSimulationWorker = Worker.new() if resume_succeeds else RefusingResume.new()
+	var worker: CyberSimulationWorker = threaded_fixture(1,supplied,true)
+	check(await wait_for_pause(worker),"refusal control actual owner acknowledged Pause")
+	var before: CyberSimulationSnapshot = worker.take_latest_snapshot(0)
+	var refused: Dictionary = worker.workbench_mechanical_acquire(int(worker.paint_state().generation))
+	check(not refused.get("accepted",true) and str(refused.get("reason","")).contains("sampled=true"),
+		"live sampled owner refuses after actual join")
+	check(bool(refused.get("native_owner_resumed",false)) == resume_succeeds,
+		"refused handoff records actual native restart outcome")
+	check(worker._thread.is_started() == resume_succeeds,"restart outcome matches live Thread ownership")
+	check(worker.has_failed() != resume_succeeds,"restart refusal publishes a recoverable failed host owner")
+	var after: CyberSimulationSnapshot = worker.take_latest_snapshot(0)
+	check(after != null and after.tick_index == before.tick_index,"refused handoff advances no native time")
+	if not resume_succeeds:
+		check(after.last_tick_error.contains("restart failed"),"failed restart exposes its host error")
+		check(not worker._world.has_failed(),"thread restart failure does not fabricate native corruption")
+	worker.stop_worker()
 
 func run_case(workers: int, segments: int) -> void:
 	var label: String = "workers%d/segments%d" % [workers,segments]
@@ -158,6 +183,8 @@ func run() -> void:
 	check(not unstarted.workbench_mechanical_acquire().get("accepted",false),"unstarted owner cannot acquire desktop lease")
 	check(not unstarted._thread.is_started(),"refused unstarted owner did not create a worker")
 	unstarted.stop_worker()
+	await run_refused_handoff(true)
+	await run_refused_handoff(false)
 	var segment_counts: Array[int] = [1,4,16]
 	if "--all-segments" in OS.get_cmdline_user_args():
 		segment_counts.assign(range(1,17))

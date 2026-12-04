@@ -145,7 +145,7 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 			if shard.get("owns_inventory",false):
 				retained[int(shard.id)] = true
 			if _material_bodies.has(int(shard.id)):
-				_material_bodies[int(shard.id)].native = shard.duplicate(true)
+				_material_bodies[int(shard.id)].native = _cached_native_identity(shard)
 		for id: Variant in _material_bodies.keys():
 			if not retained.has(id):
 				var retired: Dictionary = _retire_material_body(int(id))
@@ -229,6 +229,15 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 			"rotation":rotation,"vx":values[offset + 3],"vy":values[offset + 4],
 			"angular_velocity":values[offset + 5],"sleeping":values[offset + 9] != 0.0})
 	return {"poses":poses,"workbench_sample":{}}
+
+
+func _cached_native_identity(shard: Dictionary) -> Dictionary:
+	# Only roster/pose custody and the original physical benchmark consume this
+	# private record. Full carriers, geometry and chemistry remain in the native
+	# frame and public detached snapshots. Preserve every consumer identity check.
+	return {"id":int(shard.id),"session":int(shard.session),
+		"generation":int(shard.generation),"body_generation":int(shard.body_generation),
+		"width":int(shard.width),"height":int(shard.height),"mass":float(shard.mass)}
 
 
 func _find_material(id: int) -> Dictionary:
@@ -340,7 +349,7 @@ func _reserve_material_body(shard: Dictionary) -> Dictionary:
 		node.free()
 		return _material_hold("material_reservation_readback")
 	_material_bodies[id] = {"node":node,"active":false,"revision":int(shard.geometry_revision),
-		"rectangles":rectangles.duplicate(),"native":shard.duplicate(true),
+		"rectangles":rectangles.duplicate(),"native":_cached_native_identity(shard),
 		"rotation":float(shard.rotation),"wrapped_rotation":node.transform.get_rotation()}
 	_material_pose_serial = maxi(_material_pose_serial,int(shard.pose_serial))
 	return {"accepted":true,"reason":"material_reserved"}
@@ -392,7 +401,7 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 		or not is_equal_approx(float(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),angular)):
 		return _material_hold("material_activation_readback")
 	record.active = true
-	record.native = shard.duplicate(true)
+	record.native = _cached_native_identity(shard)
 	return _reconcile_material_members()
 
 
@@ -458,7 +467,7 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 		node.sleeping = false
 	record.revision = int(shard.geometry_revision)
 	record.rectangles = rectangles.duplicate()
-	record.native = shard.duplicate(true)
+	record.native = _cached_native_identity(shard)
 	var reconciled: Dictionary = _reconcile_material_members()
 	_geometry_usec = Time.get_ticks_usec() - started
 	return reconciled

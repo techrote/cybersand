@@ -5,6 +5,7 @@
 #endif
 
 #include <array>
+#include <algorithm>
 #include <cstdint>
 #include <iostream>
 #include <stdexcept>
@@ -19,6 +20,11 @@ public:
         world.completed_tick_index_ = tick;
         world.update_epoch_ = epoch;
     }
+#ifndef OBJECTSHARD_BASELINE_ORACLE
+    static std::uint64_t literal_physical_hash(const World& world) {
+        return world.physical_state_hash_oracle(std::nullopt);
+    }
+#endif
 };
 }
 
@@ -38,6 +44,45 @@ template<class T> void append(std::uint64_t& digest, T value) {
         digest *= 1099511628211ULL;
         bits = static_cast<U>(bits >> 8U);
     }
+}
+
+// These are independently frozen construction identities, not values copied
+// from the running binary. The original eleven assignments are unchanged;
+// Material Renaissance adds precisely five native liquids. No chemistry,
+// activity, cell state or traversal field is normalized by this reconciliation.
+void assert_policy_domain(const LiquidSolverPolicy& policy) {
+    constexpr std::array<std::uint16_t, 16> materials{
+        3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36, 135, 142, 144, 149, 161};
+#ifdef OBJECTSHARD_BASELINE_ORACLE
+    constexpr std::size_t count = 11;
+    constexpr std::string_view catalogue = "82b5ab9a6e87ae817072390105052f8a5ac6d0ee22b3301cd973efdfc7fdbad3";
+    constexpr std::string_view capability = "33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237";
+    constexpr std::string_view identity = "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a";
+#else
+    // Authenticated against cumulative donor 7794b15d44966b255e98065a5b36f49c29bd1f88.
+    constexpr std::size_t count = 16;
+    constexpr std::string_view catalogue = "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d";
+    constexpr std::string_view capability = "c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92";
+    constexpr std::string_view identity = "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8";
+    require(liquid_policy_catalogue::kMaterialDescriptorCount == 198,
+            "cumulative material catalogue descriptor identity changed");
+#endif
+    require(policy.policy_version() == 1 && policy.assignments().size() == count,
+            "chemistry fixture liquid policy assignment domain changed");
+    for (std::size_t i = 0; i < count; ++i) {
+        const auto& assignment = policy.assignments()[i];
+        require(assignment.material == materials[i] &&
+                static_cast<unsigned>(assignment.family) == (i == 0 ? 1U : 2U) &&
+                static_cast<unsigned>(assignment.variant) == 0,
+                "original or added liquid default definition changed");
+    }
+    require(policy.family_blocks().empty() && policy.material_blocks().empty(),
+            "chemistry fixture acquired liquid policy parameters");
+    require(Sha256::hex(policy.catalogue_digest()) == catalogue &&
+            Sha256::hex(policy.capability_matrix_digest()) == capability &&
+            policy.policy_hash_hex() == identity &&
+            Sha256::of(policy.canonical_bytes()) == policy.policy_hash(),
+            "chemistry fixture liquid catalogue/capability/hash identity changed");
 }
 
 WorldConfig config(SimulationBackend backend) {
@@ -138,9 +183,94 @@ void populate(World& world, const Fixture& f) {
 
 struct Record {
     std::uint64_t tuples = kFnv, accounting = kFnv, physical = kFnv;
+    std::uint64_t physical_continuation = kFnv, continuation_frames = 0;
     std::uint64_t fire_samples = 0, smoke_samples = 0, wood_samples = 0;
     std::uint64_t water_pair_events = 0;
 };
+
+struct Continuation {
+    std::uint64_t bytes = 0;
+    Sha256::Digest digest{};
+};
+
+std::uint32_t read_u32(std::span<const std::uint8_t> bytes, std::size_t offset) {
+    if (offset > bytes.size() || bytes.size() - offset < 4)
+        throw std::invalid_argument("truncated chemistry continuation word");
+    std::uint32_t value = 0;
+    for (std::size_t i = 0; i < 4; ++i)
+        value |= static_cast<std::uint32_t>(bytes[offset + i]) << (8U * i);
+    return value;
+}
+
+Continuation continuation(std::span<const std::uint8_t> bytes,
+                          const LiquidSolverPolicy& policy) {
+    // CYPS2 with this fixture's unconfigured transport: offset 47 is its zero
+    // transport-word count; offset 51 is the liquid-envelope word count.
+    // Refuse another layout instead of accidentally normalizing state bytes.
+    constexpr std::size_t policy_count_offset = 51, policy_start = 55, footer = 32;
+    if (bytes.size() < policy_start + footer || read_u32(bytes, 0) != 0x53505943U ||
+        read_u32(bytes, 4) != 2 || read_u32(bytes, 47) != 0)
+        throw std::invalid_argument("chemistry continuation requires exact CYPS2 fixture layout");
+    const auto envelope = policy.envelope();
+    const auto words = read_u32(bytes, policy_count_offset);
+    if (words != envelope.size() || words > (bytes.size() - footer - policy_start) / 4)
+        throw std::invalid_argument("chemistry continuation policy extent changed");
+    for (std::size_t i = 0; i < envelope.size(); ++i)
+        if (read_u32(bytes, policy_start + i * 4) != static_cast<std::uint32_t>(envelope[i]))
+            throw std::invalid_argument("chemistry continuation serialized policy changed");
+    const auto full_digest = Sha256::of(bytes.first(bytes.size() - footer));
+    if (!std::equal(full_digest.begin(), full_digest.end(), bytes.end() - footer))
+        throw std::invalid_argument("chemistry continuation SHA256 footer mismatch");
+    const auto policy_end = policy_start + envelope.size() * 4;
+    Sha256 normalized;
+    normalized.update(bytes.first(policy_count_offset));
+    normalized.update(bytes.subspan(policy_end, bytes.size() - footer - policy_end));
+    return {static_cast<std::uint64_t>(policy_count_offset + bytes.size() - footer - policy_end),
+            normalized.finish()};
+}
+
+void continuation_negative_controls() {
+    World world(config(SimulationBackend::SerialInPlace));
+    populate(world, kFixtures.front());
+    const auto original = world.save_physical_state();
+    const auto expected = continuation(original, world.liquid_solver_policy());
+    const auto repair_footer = [](std::vector<std::uint8_t>& bytes) {
+        const auto digest = Sha256::of(std::span<const std::uint8_t>{bytes}.first(bytes.size() - 32));
+        std::copy(digest.begin(), digest.end(), bytes.end() - 32);
+    };
+    const auto refuses = [&](const std::vector<std::uint8_t>& bytes) {
+        try { (void)continuation(bytes, world.liquid_solver_policy()); }
+        catch (const std::invalid_argument&) { return true; }
+        return false;
+    };
+    auto corrupt = original;
+    corrupt.back() ^= 1;
+    require(refuses(corrupt), "continuation accepted a corrupt full-state checksum");
+    corrupt = original;
+    corrupt[55 + 20 * 4] ^= 1; // First material assignment, with a valid footer.
+    repair_footer(corrupt);
+    require(refuses(corrupt), "continuation accepted a changed excluded liquid assignment");
+    corrupt = original;
+    corrupt[47] = 1; // A configured transport envelope cannot reuse this layout.
+    repair_footer(corrupt);
+    require(refuses(corrupt), "continuation accepted a different policy-envelope boundary");
+    corrupt = original;
+    corrupt[8] ^= 1; // Included chunk-size byte before the policy.
+    repair_footer(corrupt);
+    require(continuation(corrupt, world.liquid_solver_policy()).digest != expected.digest,
+            "continuation omitted pre-policy simulation configuration");
+    corrupt = original;
+    const auto policy_end = 55 + 4 * read_u32(corrupt, 51);
+    corrupt[policy_end] ^= 1; // Included native semantic clock after the policy.
+    repair_footer(corrupt);
+    require(continuation(corrupt, world.liquid_solver_policy()).digest != expected.digest,
+            "continuation omitted post-policy physical state");
+    corrupt = original;
+    corrupt[corrupt.size() - 33] ^= 1; // Last included state byte before checksum.
+    repair_footer(corrupt);
+    require(continuation(corrupt, world.liquid_solver_policy()).digest != expected.digest,
+            "continuation omitted terminal physical state");
+}
 
 void capture(World& world, const Fixture& f, Record& result) {
     append(result.tuples, world.tick_index());
@@ -173,13 +303,27 @@ void capture(World& world, const Fixture& f, Record& result) {
     for (const auto& flow : q.kernel_rules) {
         append(result.accounting, flow.produced); append(result.accounting, flow.consumed);
     }
-    append(result.physical, world.physical_state_hash());
+    const auto physical = world.physical_state_hash();
+    append(result.physical, physical);
+#ifndef OBJECTSHARD_BASELINE_ORACLE
+    require(physical == PrecisionProbe::literal_physical_hash(world),
+            "complete current physical hash differs from the literal byte oracle");
+#endif
+    const auto state = continuation(world.save_physical_state(), world.liquid_solver_policy());
+    append(result.physical_continuation, state.bytes);
+    for (const auto byte : state.digest) append(result.physical_continuation, byte);
+    ++result.continuation_frames;
+#ifdef OBJECTSHARD_CONTINUATION_TRACE
+    std::cerr << "{\"name\":\"" << f.name << "\",\"tick\":" << world.tick_index()
+              << ",\"bytes\":" << state.bytes << ",\"sha256\":\"" << Sha256::hex(state.digest) << "\"}\n";
+#endif
     result.water_pair_events = 0;
     for (const auto events : q.pair_events) result.water_pair_events += events;
 }
 
 Record execute(const Fixture& f, SimulationBackend backend) {
     World world(config(backend));
+    assert_policy_domain(world.liquid_solver_policy());
     populate(world, f);
     Record result;
     capture(world, f, result);
@@ -224,6 +368,30 @@ constexpr std::array<Oracle, 16> kOracle{{
     {10267702091617186240ULL, 16666702268689922910ULL, 1834804824362245059ULL},
     {11600240701383245702ULL, 4064363662676547356ULL, 16398493659801937234ULL},
     {12695958861557438906ULL, 16895749110581388086ULL, 8166614909325151134ULL},
+}};
+
+// Complete CYPS2 continuation bytes, excluding only the independently asserted
+// liquid-policy envelope and its dependent, independently verified SHA256
+// footer. Generated from actual original source 30e1cddd3d678456df10f52f7a2fb2210a9daaad,
+// never from the cumulative implementation. Every initial and intermediate
+// state contributes its byte count and all 32 SHA256 bytes to this trajectory.
+constexpr std::array<std::uint64_t, 16> kOriginalContinuation{{
+    7381375465681034675ULL,
+    14160031285245713622ULL,
+    13308497879681519671ULL,
+    4788317229583584714ULL,
+    4831018960207902127ULL,
+    3456868347076993938ULL,
+    7114954927632747739ULL,
+    879158500008298655ULL,
+    18349759250811924926ULL,
+    9574505736215984360ULL,
+    16956665938924713147ULL,
+    10354098332347580055ULL,
+    1449648170874040349ULL,
+    7900256731505013812ULL,
+    4688823438505170952ULL,
+    8615944344957520829ULL,
 }};
 
 #ifndef OBJECTSHARD_BASELINE_ORACLE
@@ -288,23 +456,33 @@ void shared_decisions_match_actual_stationary_world() {
 
 int main() {
     try {
+        continuation_negative_controls();
 #ifndef OBJECTSHARD_BASELINE_ORACLE
         shared_decisions_match_actual_stationary_world();
 #endif
         std::size_t index = 0;
-        std::cout << "{\"source_baseline\":\"30e1cddd3d678456df10f52f7a2fb2210a9daaad\",\"fixtures\":[";
+        std::cout << "{\"source_baseline\":\"30e1cddd3d678456df10f52f7a2fb2210a9daaad\","
+                  << "\"policy_hash\":\"" << LiquidSolverPolicy{}.policy_hash_hex() << "\","
+                  << "\"physical_comparison\":\"policy-bound complete CYPS2 continuation\",\"fixtures\":[";
         for (const auto backend : {SimulationBackend::SerialInPlace, SimulationBackend::PhasedInPlace}) {
             for (const auto& f : kFixtures) {
                 const auto r = execute(f, backend);
-#ifndef OBJECTSHARD_BASELINE_ORACLE
                 require(r.tuples == kOracle[index].tuples, "World tuple/timing parity failed");
                 require(r.accounting == kOracle[index].accounting, "World accounting parity failed");
+#ifdef OBJECTSHARD_BASELINE_ORACLE
                 require(r.physical == kOracle[index].physical, "World activity/traversal parity failed");
 #endif
+                require(r.physical_continuation == kOriginalContinuation[index],
+                        "World complete physical continuation differs from original source");
+                require(r.continuation_frames == static_cast<std::uint64_t>(f.ticks + 1),
+                        "World continuation omitted an intermediate frame");
                 if (index) std::cout << ',';
                 std::cout << "{\"name\":\"" << f.name << "\",\"backend\":" << static_cast<int>(backend)
                           << ",\"ticks\":" << f.ticks << ",\"tuples\":" << r.tuples
                           << ",\"accounting\":" << r.accounting << ",\"physical\":" << r.physical
+                          << ",\"original_physical\":" << kOracle[index].physical
+                          << ",\"physical_continuation\":" << r.physical_continuation
+                          << ",\"continuation_frames\":" << r.continuation_frames
                           << ",\"fire_samples\":" << r.fire_samples << ",\"smoke_samples\":" << r.smoke_samples
                           << ",\"wood_samples\":" << r.wood_samples << ",\"pair_events\":" << r.water_pair_events << '}';
                 ++index;

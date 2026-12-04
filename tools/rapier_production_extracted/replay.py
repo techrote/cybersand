@@ -85,6 +85,8 @@ def entry_arguments(entry, owned):
     user_arguments = ["--cumulative-materials"] if entry == "test_workbench_mechanical_material.gd" else []
     if entry == "test_cumulative_mechanical_worker_lease.gd":
         user_arguments = ["--all-segments"]
+    if entry == "benchmark_object_shard_native_cache.gd":
+        user_arguments = ["--cache-interleaved"]
     if owned:
         user_arguments.append("--rapier-production-owned")
     return tail + (["--"] + user_arguments if user_arguments else [])
