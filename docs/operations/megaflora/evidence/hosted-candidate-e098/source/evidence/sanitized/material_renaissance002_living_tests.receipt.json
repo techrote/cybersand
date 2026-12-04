@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/material_renaissance002_living_tests"
+  ],
+  "elapsed_seconds": 9.78755268100008,
+  "exit_code": 0,
+  "log_sha256": "e71f54111aa087ca1afef84291fc4e811820d1f2519a2b47eaf90650f8ca06ab",
+  "process_id": 52062,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

@@ -26,13 +26,16 @@ import execution_telemetry
 import godot_scheduling as scheduling
 import run_art_local_close
 import _architecture_campaign_context as architecture_context
+import workbench_restart_context as restart_context
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
-                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py")
+                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py",
+                "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
+                "tools/wb_ergonomics/common.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -255,7 +258,7 @@ PERSISTENT_PROFILE_CASES = frozenset({
     "test_persistent_area_ramcache", "test_persistent_area_responsiveness",
     "test_persistent_area_recoverable_workbench", "test_persistent_area_hot_recovery",
     "test_persistent_area_resident_storage_recovery", "test_persistent_area_advance_recovery",
-    "test_ramcache_strata_boundaries",
+    "test_ramcache_strata_boundaries", "test_workbench_persistent_reflow",
 })
 
 
@@ -398,7 +401,8 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             # Existing qualification callers carry their own exact driver in
             # Case.flags. Supply ANGLE for the registered Windows graphics cases.
             command += ["--rendering-driver", "opengl3_angle"]
-        if case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES:
+        if (case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES or restart_context.registered(case.name)
+                or case.name == "test_workbench_persistent_reflow"):
             command += ["--render-thread", "safe"]
     else:
         command.append("--headless")
@@ -763,13 +767,18 @@ def context_case_kwargs(case: Case, contexts: dict, results: list[dict]) -> dict
         return {}
     # run_case's env is complete, so preserve PATH and the source/runtime
     # identity before applying the component's isolated evidence/profile paths.
-    return {"env": {**os.environ, **contexts[case.name]},
-            "failed_context_producers": tuple(architecture_context.failed_dependencies(case.name, results))}
+    kwargs = {"env": {**os.environ, **contexts[case.name]},
+              "failed_context_producers": tuple(architecture_context.failed_dependencies(case.name, results))}
+    if restart_context.registered(case.name):
+        kwargs["restart_writer"] = next((row for row in results
+            if row.get("name") == restart_context.writer_name(case.name) and row.get("role") == "case"), None)
+    return kwargs
 
 
 def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              env: dict[str, str] | None = None,
-             failed_context_producers: tuple[str, ...] = ()) -> tuple[dict, bool]:
+             failed_context_producers: tuple[str, ...] = (),
+             restart_writer: dict | None = None) -> tuple[dict, bool]:
     log_path = output_dir / (case.name + ".log")
     snapshot_path = output_dir / (case.name + ".timeout-diagnostics.txt")
     command = case_command(godot, case)
@@ -786,13 +795,19 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         evidence = (output_dir / (case.name + "-artifacts")).resolve()
         evidence.mkdir(parents=True, exist_ok=True)
         profile = tempfile.mkdtemp(prefix="profile-", dir=evidence)
-        command.extend(("--", "--persistent-start-paused", "--persistent-test-mode=write",
-                        "--persistent-test-workers=1", "--persistent-profile=" + profile,
-                        "--persistent-evidence=" + str(evidence)))
+        if case.name == "test_workbench_persistent_reflow":
+            command.extend(("--", "--persistent-start-paused", "--persistent-profile=" + profile,
+                            "--wb-evidence=" + str(evidence)))
+        else:
+            command.extend(("--", "--persistent-start-paused", "--persistent-test-mode=write",
+                            "--persistent-test-workers=1", "--persistent-profile=" + profile,
+                            "--persistent-evidence=" + str(evidence)))
         if case.name in {"test_persistent_areas_workbench", "test_persistent_area_owner_timeout"}:
             command.append("--persistent-cache-off")
         if case.name == "test_persistent_area_ramcache":
             command.extend(("--ramcache-hot-samples=2", "--ramcache-warm-samples=2"))
+    if restart_context.registered(case.name):
+        command.extend(restart_context.prepare(case.name, env, restart_writer))
     print(f"Running {case.name}, timeout {case.timeout}s: {command}", flush=True)
     started = time.perf_counter()
     timed_out = False
@@ -815,6 +830,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    if restart_context.registered(case.name):
+        restart_context.configure_environment(case.name, process_env)
     if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
             or case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES):
         # These standalone scripts bypass the evaluator launcher. Admit the
@@ -966,6 +983,14 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     }
     if failed_context_producers:
         record.update(process_status=process_status, failed_context_producers=list(failed_context_producers))
+    if not failed and restart_context.registered(case.name):
+        try:
+            record["restart_evidence"] = restart_context.capture(case.name, record, process_env, output_dir, restart_writer)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            failed = True
+            status = record["status"] = "failed"
+            record["restart_error"] = f"{type(error).__name__}: {error}"
+            print(record["restart_error"], flush=True)
     contract = case_readback_contract(case)
     if not failed and contract is not None:
         # The engine footer is necessary but insufficient for this adversarial

@@ -39,6 +39,13 @@ class PersistentCommandTests(unittest.TestCase):
                     for bad in [profile_path.replace(profile, "profile-deadbeef"),
                                 profile_path.replace("10", "11"), artifacts + sep + ".." + sep + profile]:
                         self.assertNotIn("--persistent-profile=" + bad, expected)
+                    reflow_name = "test_workbench_persistent_reflow"
+                    reflow_artifacts = shard + reflow_name + "-artifacts"
+                    (original / (reflow_name + "-artifacts") / profile).mkdir(parents=True, exist_ok=True)
+                    reflow = runner.Case(reflow_name, ("--script", "res://reflow.gd"), 120, 1, True)
+                    self.assertEqual(command_proof.shard_case_command("godot", reflow, platform,
+                        project, 10, original)[-4:], ["--", "--persistent-start-paused",
+                        "--persistent-profile=" + reflow_artifacts + sep + profile, "--wb-evidence=" + reflow_artifacts])
                     launcher = runner.Case("test_persistent_areas_ordinary_launcher", ("--script", "res://launcher.gd"), 120, 1)
                     self.assertEqual(command_proof.shard_case_command("godot", launcher, platform,
                         project, 10, original)[-2:], ["--", "--workbench"])

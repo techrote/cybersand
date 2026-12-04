@@ -1,0 +1,248 @@
+{
+  "capability_source_sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+  "catalogue": {
+    "reserved": [
+      10
+    ],
+    "schema": 5,
+    "slots": 198,
+    "species": [
+      {
+        "id": 167,
+        "name": "broad-oak"
+      },
+      {
+        "id": 168,
+        "name": "spire-tree"
+      },
+      {
+        "id": 169,
+        "name": "blue-conifer"
+      },
+      {
+        "id": 170,
+        "name": "drywood-tree"
+      },
+      {
+        "id": 171,
+        "name": "mangrove-tree"
+      },
+      {
+        "id": 172,
+        "name": "lattice-tree"
+      },
+      {
+        "id": 173,
+        "name": "meadow-grass"
+      },
+      {
+        "id": 174,
+        "name": "marsh-reed"
+      },
+      {
+        "id": 175,
+        "name": "bramble-shrub"
+      },
+      {
+        "id": 176,
+        "name": "climbing-vine"
+      },
+      {
+        "id": 177,
+        "name": "carpet-moss"
+      },
+      {
+        "id": 178,
+        "name": "giant-kelp"
+      },
+      {
+        "id": 179,
+        "name": "floating-fern"
+      },
+      {
+        "id": 180,
+        "name": "myco-network"
+      },
+      {
+        "id": 181,
+        "name": "tower-fungus"
+      },
+      {
+        "id": 182,
+        "name": "fan-coral"
+      },
+      {
+        "id": 183,
+        "name": "prism-flora"
+      },
+      {
+        "id": 184,
+        "name": "weave-flora"
+      },
+      {
+        "id": 185,
+        "name": "lantern-bloom"
+      },
+      {
+        "id": 186,
+        "name": "giant-redwood"
+      },
+      {
+        "id": 187,
+        "name": "banyan-tree"
+      },
+      {
+        "id": 188,
+        "name": "weeping-willow"
+      },
+      {
+        "id": 189,
+        "name": "umbrella-acacia"
+      },
+      {
+        "id": 190,
+        "name": "fern-bracken"
+      },
+      {
+        "id": 191,
+        "name": "bamboo-reed"
+      },
+      {
+        "id": 192,
+        "name": "water-lily"
+      },
+      {
+        "id": 193,
+        "name": "hanging-epiphyte"
+      },
+      {
+        "id": 194,
+        "name": "shelf-fungus"
+      },
+      {
+        "id": 195,
+        "name": "puffball-colony"
+      },
+      {
+        "id": 196,
+        "name": "spiral-coral"
+      },
+      {
+        "id": 197,
+        "name": "living-lattice"
+      }
+    ],
+    "valid": 197
+  },
+  "compact_consumer_receipts_used": [],
+  "complete_raw_bytes": 222592072,
+  "complete_raw_members": 1658,
+  "frozen_route_hashes": {
+    "godot/feature_launcher.tscn": "fafd97fe7362031cfd4e975e5adb871c8a0387c0e1fd41c4d335bd986e888dd3",
+    "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+    "godot/scripts/cell_world.gd": "7c7a94a51a25d5a06eaa7487e328b9df3e8a117db69c930c29881d50bc433f97",
+    "godot/scripts/material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+    "godot/scripts/material_audition_controller.gd": "efa648ab3c0a3f526b119a2eac0888b7cf056cc7b5025c88f9eaac49e1609423",
+    "godot/scripts/material_lab_catalogue.gd": "104f6ad290d225f4cafa431a78a1a57ff54ab4158be1d5c8c19c3a9f57e5b362",
+    "godot/scripts/material_lab_service.gd": "0981980b6500703aba771e7bd54f4a97070491db4b54bab8015ec8fa08dfb3e9",
+    "godot/scripts/megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "godot/scripts/megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+    "godot/scripts/megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+    "godot/scripts/megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "godot/scripts/megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+    "godot/scripts/shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+    "godot/scripts/simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+    "godot/scripts/workbench_generated_map.gd": "b3561ad426f6efa1ae0b4d148d561536824adaac06f0a9c427d0e4b67cd618c6",
+    "godot/scripts/workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+    "godot/scripts/workbench_material_baseline.gd": "33ad72104cb233214526248fcb629e77c825dcb705c5ed32d1e45bc1551aab63",
+    "godot/scripts/workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+    "godot/scripts/workbench_reciprocal_panel.gd": "526d5c472357c3d6a364e2ab5ebfe31ac858b28d2774af29f223d6910c6fa61c",
+    "godot/scripts/workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+  },
+  "inner_archive": {
+    "bytes": 97455689,
+    "sha256": "b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74"
+  },
+  "landscapes": [
+    "megaflora-young-woodland",
+    "megaflora-forest-succession",
+    "megaflora-scrubland",
+    "megaflora-reed-marsh",
+    "megaflora-mangrove-bank",
+    "megaflora-kelp-forest",
+    "megaflora-fungal-cavern",
+    "megaflora-alien-garden",
+    "megaflora-burned-landscape",
+    "megaflora-recovering-landscape",
+    "megaflora002-redwood-forest",
+    "megaflora002-tree-sanctuary",
+    "megaflora002-temperate-woodland",
+    "megaflora002-tropical-megaforest",
+    "megaflora002-prehistoric-understory",
+    "megaflora002-overgrown-cloister",
+    "megaflora002-wetland-mosaic",
+    "megaflora002-shoreline-kelp",
+    "megaflora002-fungal-undercity",
+    "megaflora002-alien-biosphere",
+    "megaflora002-lantern-grotto",
+    "megaflora002-megatransect",
+    "megaflora002-recovery-nursery"
+  ],
+  "literal_resource_references": 2448,
+  "manifest_sha256": "07af46e3bc305d1ea5ecac0a0dd64d3f28071e279578f9a353b878594697c17b",
+  "missing_literal_resource_references": [
+    {
+      "from": "godot/tests/test_blacksite_nine_render.gd",
+      "resource": "res://shaders/blacksite_nine_",
+      "target": "godot/shaders/blacksite_nine_"
+    }
+  ],
+  "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+  "new_application_processes": 0,
+  "new_native_processes": 0,
+  "optional_limits": [
+    "Source-definition validation/compile/test and native benchmarks require the full engineering package.",
+    "The retained Reciprocal executable is an inherited LFS pointer and remains unqualified in this material delivery.",
+    "Save Setup/Reopen reconstructs authored starts and supported recorded edits; no exact mature-World or live Wave continuation claim."
+  ],
+  "ordinary_canonical_execution_inputs": 1528,
+  "ordinary_source_domains": {
+    "examples/worldgen/": 116,
+    "godot/": 1477,
+    "materials/": 38
+  },
+  "other_platform_bin_members_omitted": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "28bf0db68a0bbb89d394525604dff05abfdaa5dec2cc328d25afabad12084fdd",
+    "godot/addons/godot-rapier2d/bin/godot_rapier.wasm": "cb52f9fbc2794684873e2ee1dfed5609cb92f42814b0f48f0d9b90b785f471b5",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so": "d78f0ba90e2caa5306bc67d61d219260861af2360f1074cb0daf4e44fe21c885",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so": "326be41c0900d3374d57dfdc1fcf2a91aa4c467e0be9f0e104061a5ec33f560a",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so": "8de544cde4144fe4667f329035551985d15dd7d3e780cf29e84384e896254bdf",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so": "28f1ed89df31267b4748d3c957c0704fd3af5fb5bcb3159859e271a0fcc713aa",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist": "2755e4e197fbaef38a37d2549098ae8c32d93c7bf016aeff92df42492a7bf05c",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64": "94e241ff030ac1ce1b2a26a211c10f106055a8c397f5ae673ce7c473a3c2ef36",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist": "687924fabd44e492e71d63d9cce731ad62a96b0f7d05467cfeca0da292df8f30",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64": "e82e4d2518d82b72533d3dc98d385287d208abc1f8c52ef6e0db54efa4ad4c16",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so": "f08574c12e40e262a157e659f4f334737c50b3c58d3b8c1f38c61157feac493e",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so": "3e9b09bc3de4249cfafc1eddcfd0dfaf5b78aa238a9aa0d3e38db00e8d9693c6",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so": "8737b21d33d1d9e899dce80efd1565e87ec2f632f43da5225c196cb72731fd71",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "585cf8178b49a2c467ed77f728cf2bdb0b29704e1e4476a2f78b9c78e41f8197",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist": "30c0d8215748efaa682c66dc174da326927ea0772ceead4d8f27e0b1a3758eeb",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources": "83feafbce2d3c8fab6a4cf6805080ef9a8b46deabc130d93bec548466b9d8af9",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib": "d5ab40f2d1d2b7c12c434717f6c42dceac5a8b6fc880c9eb26c70debe2b79d52",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll": "7dd3d952b06de319f78db4585609f4affea5af0d7bd1104bf8d3dba313d2d467",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll": "a11f12d66dd7853c3ef04b452d9061dda6d8f9c141949374eb143b3af6cd751d",
+    "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm": "e6a2da56131e36d7d1b8364e61c0b4dfa0bc374e5dae4de2b63e61d03e7378ee"
+  },
+  "outer_archive": {
+    "bytes": 97041314,
+    "sha256": "a8610c39ce893906a33fe8b0335b088cde3ee1e21ca647659f9b5cae63317b07"
+  },
+  "physical_owner_acceptance": false,
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "reader_sha256": "b70cb1cf9b4579d23a1bcc1bc1df2eb5b4054a7c38f93037d141b9c2c7cff814",
+  "schema": "cybersand.material-closure.compact-static-scope-review.v1",
+  "scope": "Actual archive and frozen-source asset retention; static source review does not execute or qualify UI behavior.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "static-reference-review-required"
+}

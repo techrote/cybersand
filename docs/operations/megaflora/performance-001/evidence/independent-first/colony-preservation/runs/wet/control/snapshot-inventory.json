@@ -1,0 +1,74 @@
+{
+  "dry-fern.cells": {
+    "bytes": 393229,
+    "retained_as": "dry-fern.cells.gz",
+    "retained_sha256": "b3f2621ef8a75a8edfc41b9a7da38a2b0c2a5d95b1eeb8a36c82d384f1a9bf28",
+    "sha256": "c382eb7f752bdca0dc3accdbfb58bf86de86d8e89440aff87533c4b007b7b5fd"
+  },
+  "dry-fern.cyps": {
+    "bytes": 400468,
+    "retained_as": "dry-fern.cyps.gz",
+    "retained_sha256": "789fc981985546f50263b72dab9e9bf306df2dc97c9e6da79b51f9d46cd43342",
+    "sha256": "a84eb4a488045005a003d323fe85855cd035328fc60c274ad7fcd589b99bb06c"
+  },
+  "dry-fern.ppm": {
+    "bytes": 196623,
+    "retained_as": "dry-fern.ppm.gz",
+    "retained_sha256": "b10cdf3e679c9db7731db78ae3bdce0d8310e4f69525061bfd78bd38b6c70c32",
+    "sha256": "96ed54382b58306fa95fe0f81383e273b296f7a07df548f67fb3de53c1b65273"
+  },
+  "dry-reed.cells": {
+    "bytes": 393229,
+    "retained_as": "dry-reed.cells.gz",
+    "retained_sha256": "65a72caa7037a22dd262cf3103aad690501cf4c79a3bcea9ace5d0a42214f297",
+    "sha256": "847180e1b4829724c78931f133da604e8e83563c43a966111d5f1bd2f5ab9b4d"
+  },
+  "dry-reed.cyps": {
+    "bytes": 400468,
+    "retained_as": "dry-reed.cyps.gz",
+    "retained_sha256": "6f0467eff55f2bed254f9d0ddce33a2fe4d8b960cec56fb598123788c8a170d7",
+    "sha256": "886a35fbcbafdf8f5b63e4b48180d0ae0285942b9ee5ad86a3613899f7784a28"
+  },
+  "dry-reed.ppm": {
+    "bytes": 196623,
+    "retained_as": "dry-reed.ppm.gz",
+    "retained_sha256": "418fb45dbe1145e0467bf6941c826048be976fa2224ef9780368c5d5c0e44eb4",
+    "sha256": "9b593fc5f6ed6204d6beb3c9e73972dfe7c1d7bcfae3015c612233e6d2a6da2a"
+  },
+  "wet-fern.cells": {
+    "bytes": 393229,
+    "retained_as": "wet-fern.cells.gz",
+    "retained_sha256": "a6981d0dbe2deaf549c8a704faad92c485b496414d3fae948987d90ef6d2a13a",
+    "sha256": "ee2a8a869dbbe704f947cf2663a5fe54b608472706a6b16a591ee3fce3c1b52b"
+  },
+  "wet-fern.cyps": {
+    "bytes": 597534,
+    "retained_as": "wet-fern.cyps.gz",
+    "retained_sha256": "2a03b00167064aec59ff16ed79d07752860fffd8b831c2e2318d94761473ad87",
+    "sha256": "ebb21ce4aaa7281435af4f2bc6c9290df66823358afae76614e12ece34af5716"
+  },
+  "wet-fern.ppm": {
+    "bytes": 196623,
+    "retained_as": "wet-fern.ppm.gz",
+    "retained_sha256": "93b247ef392fb60d47dd8286b2bbb7e8b3b0e7ae17d53f8121263ff4e4c366ea",
+    "sha256": "1e0cb5a98e0f557a08b28ebec6a7d05db78327de2f3ae38da11a706820bb65df"
+  },
+  "wet-reed.cells": {
+    "bytes": 393229,
+    "retained_as": "wet-reed.cells.gz",
+    "retained_sha256": "617b14c60688347bb3fbcf02a01446587654da9a659ef363c287e1e88cedb4ad",
+    "sha256": "a59958cd0c0ead90c622c86e8ba39ba38b78e68782ca4de7035e4ff1da655785"
+  },
+  "wet-reed.cyps": {
+    "bytes": 597534,
+    "retained_as": "wet-reed.cyps.gz",
+    "retained_sha256": "b890cd2e291c387bc3176c04bef583368c7e0ee58d96f8c4435fb465b07612fd",
+    "sha256": "beaee03e32da9a64a9fb9fdd255749f110a3321551f68dc8041783469537bb3b"
+  },
+  "wet-reed.ppm": {
+    "bytes": 196623,
+    "retained_as": "wet-reed.ppm.gz",
+    "retained_sha256": "3c9d1b04d0b0a699fe1c3fa75d1028b75a38b587e00406dc9e3c3d14f5d66ca1",
+    "sha256": "3ea564b7fe86c429dde0b0c4b4ef01f400e7c946e835541575d558e25737a71f"
+  }
+}

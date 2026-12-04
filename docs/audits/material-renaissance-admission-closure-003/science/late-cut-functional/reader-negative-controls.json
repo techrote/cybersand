@@ -1,0 +1,38 @@
+{
+  "controls": [
+    {
+      "control": "missing-post-cut-row",
+      "reason": "independent late-cut reader: complete post-cut row population",
+      "refused": true
+    },
+    {
+      "control": "false-positive-occupancy",
+      "reason": "independent late-cut reader: site ledger differs from complete transition reconstruction",
+      "refused": true
+    },
+    {
+      "control": "missing-material-transition",
+      "reason": "independent late-cut reader: site ledger differs from complete transition reconstruction",
+      "refused": true
+    },
+    {
+      "control": "duplicate-endpoint",
+      "reason": "independent late-cut reader: complete unique endpoint population",
+      "refused": true
+    },
+    {
+      "control": "foreign-erased-coordinate",
+      "reason": "independent late-cut reader: erased site identity, tuple or credit",
+      "refused": true
+    },
+    {
+      "control": "missing-checkpoint",
+      "reason": "independent late-cut reader: literal checkpoint population",
+      "refused": true
+    }
+  ],
+  "native_processes_launched": 0,
+  "original_raw_evidence_modified": false,
+  "schema": "cybersand.material-closure-003.late-cut-reader-negative-controls.v1",
+  "status": "passed"
+}

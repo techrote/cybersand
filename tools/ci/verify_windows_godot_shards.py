@@ -232,7 +232,7 @@ def verify_source_report(report: dict, directory: Path, expected: dict, index: i
         host_paths = paths
         source_case = runner.Case(case["name"], tuple(case["flags"]), case["timeout_seconds"], 0, case["requires_display"])
         expected_command = verify_godot_shard_command.shard_case_command(
-            command[0], source_case, "win32", project, index, directory)
+            command[0], source_case, "win32", project, index, directory, results)
         require(command == expected_command, f"source-derived command or watchdog mismatch: {directory}")
         require(same_json(result.get("execution_policy"), expected["execution_policy"]),
                 f"source-derived execution policy mismatch: {directory}")

@@ -1,0 +1,41 @@
+{
+  "amd_independently_reexecuted_review_sha256": "419fa9cae3aef849a105132164ffc343b24291d738e5a157c1d2edfd2e2b3cc2",
+  "amd_original_reader_exit": 0,
+  "amd_reexecuted_review_exactly_equals_retained_A_review": true,
+  "amd_scientific_reader_exit": 0,
+  "largest_mixed_reader_exit": 0,
+  "largest_original_reader_exit": 0,
+  "largest_original_reader_output": {
+    "lossless_round_trip_verified": true,
+    "raw_bytes": 1043736,
+    "raw_sha256": "1b4e14ea9a7a94cfe9ed6f1acd3e55d7fe2d53465b4623f66efe9a0bf13a1396",
+    "retained_as": "largest-15707154768-frozen-review.json.gz",
+    "retained_bytes": 78583,
+    "retained_sha256": "08852c5bef6dc077dd9c56722d3a57bc26975a1586dc34e2d9fffa6e81d864a1"
+  },
+  "largest_strict_all_censored_reader_exit": 1,
+  "native_simulations_launched_by_these_readers": 0,
+  "raw_archive_locations": [
+    {
+      "artifact_bytes": 34208062,
+      "artifact_id": 15707154768,
+      "artifact_sha256": "4e54b2fa9ff3861387051a6c56f4b4bb1af99e494aef0f6c464f7d318dc41254",
+      "original_download_receipt": "../../performance/final-source-581865/matched-forest-8192/download-receipt.json",
+      "run_id": 47066389080
+    },
+    {
+      "artifact_bytes": 11982818,
+      "artifact_id": 15705426562,
+      "artifact_sha256": "ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8",
+      "original_download_receipt": "../../performance/amd-mature-rest/download-receipt.json",
+      "run_id": 47075696474
+    }
+  ],
+  "raw_original_archives_replaced": false,
+  "retained_readers": {
+    "review-amd-late-cut-science.py": "4d34dd5665d5946a246c77d7621bef961046700779122392c9db917604d7b893",
+    "review-largest-mixed-timing.py": "93378d387a4379627e131795fc744c2bd4bcd011928ab40d07fba51cde133f7e"
+  },
+  "schema": "cybersand.material-closure-003.final-science-reread-custody.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

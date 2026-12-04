@@ -31,6 +31,36 @@ item. Sampled rigs and the original physical hull trials remain reference choice
 
 New sandbox and Shared Workbench sessions start with Wave Flow, waterfall spill and ballistic release. Open **Water Lab** to tune the flat-ground surge or select an earlier Water law. [Water controls](docs/operations/workbench-water-lab.md)
 
+## Cumulative Material Renaissance — Draft/HOLD
+
+The [performance closure 004 successor](docs/operations/material-performance-closure-004/README.md) owns the independent Draft/HOLD admission work over #876: ordinary-material latency, complete large-forest controls, scientific maturity/recovery protocols and guarded runtime delivery. Its [compact owner route](docs/operations/material-performance-closure-004/owner-evaluation.md) is the preferred ordinary application download once independently qualified.
+
+The [convergence candidate](docs/operations/material-convergence-002/README.md) preserves the complete 198-slot catalogue, 31 botanical species and 23 botanical landscapes. It qualifies botanical computation, mature-world costs, memory and ordinary Workbench delivery against the original gates. Earlier programme sections below retain their historical scope.
+
+## Material Renaissance 002 — experimental successor
+
+[Mission and dispositions](docs/operations/material-renaissance-002/mission.md) · [Owner gallery tour](docs/operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](docs/operations/material-renaissance-002/performance-closure.md).
+
+The separate Draft/HOLD successor preserves #813 and adds six candidate primitives at IDs 161–166: seeded crystals, capillary Oil transport, finite foam, boundary construction, persistent signal memory and paid nutrient delivery. Six ordinary editable gallery starts expose their interactions. Catalogue schema 3 has 167 allocated slots and isolated synthetic fixture 167. All experiments remain explicitly provisional; the original performance failure and physical owner acceptance remain separate gates. The predecessor section below retains its #813 scope.
+
+## Material Renaissance — Draft/HOLD
+
+[MATERIAL-RENAISSANCE-001](docs/systems/material-renaissance.md) adds 29 candidate
+materials to the existing engine: gas and resin chemistry, finite programmable
+growth and repair, excitable circuits, six contrasting plants, spores and four
+material critters. The four ordinary Workbench starts cover an industrial bench,
+programmable garden, living terrarium and mixed playground. Material-menu
+tooltips and Materials Lab Inspect notes explain their recipes and limits.
+
+Start with the [physical evaluation guide](docs/operations/material-renaissance/owner-evaluation.md),
+then the [exotic recipes](docs/operations/material-renaissance/exotic-materials.md)
+and [living-pixel contract](docs/systems/material-renaissance-living.md).
+[PR #813](https://github.com/techrote/cybersand/pull/813) remains Draft/HOLD:
+source `41da04299612101cebc5df9787a697329177d653` has Linux/Windows graphical and
+independently extracted portable-evaluator qualification. Eleven of twelve
+registered median performance gates pass; the sparse-rest four-worker row and
+physical owner acceptance remain HOLD conditions before merging.
+
 ## Player playground
 
 Choose **Player playground** in the launcher or pass **`--player-playground`**

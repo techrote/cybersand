@@ -1,0 +1,60 @@
+diff --git a/native/include/cybersand/world.hpp b/native/include/cybersand/world.hpp
+index cf8eef3e..938628a2 100644
+--- a/native/include/cybersand/world.hpp
++++ b/native/include/cybersand/world.hpp
+@@ -779,7 +779,9 @@ private:
+         std::int32_t direction, bool swap, JobEffects* effects);
+     [[nodiscard]] bool try_move(Material material, std::int64_t x, std::int64_t y, std::int64_t target_x,
+                                 std::int64_t target_y, bool allow_swap, JobEffects* effects);
+-    [[nodiscard]] bool update_cell(std::int64_t x, std::int64_t y, JobEffects* effects = nullptr);
++    // Scan callers already resolved and own this source storage for the job.
++    [[nodiscard]] bool update_cell(std::int64_t x, std::int64_t y,
++        const Address& source, Chunk* chunk, JobEffects* effects = nullptr);
+     [[nodiscard]] bool update_water(std::int64_t x, std::int64_t y, JobEffects* effects);
+     [[nodiscard]] bool update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffects* effects);
+     [[nodiscard]] bool update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* effects);
+diff --git a/native/src/world.cpp b/native/src/world.cpp
+index 0082b60b..b86da847 100644
+--- a/native/src/world.cpp
++++ b/native/src/world.cpp
+@@ -4563,9 +4563,8 @@ bool World::botanical_cacheable(const KernelReadCursor& cursor, Material materia
+ }
+ #endif
+
+-bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
+-    const auto source_address = address(x, y);
+-    auto* source_chunk = find_chunk(source_address.chunk);
++bool World::update_cell(std::int64_t x, std::int64_t y, const Address& source_address,
++                        Chunk* source_chunk, JobEffects* effects) {
+     if (source_chunk == nullptr ||
+         source_chunk->cells[source_address.index].epoch_value() == update_epoch_) {
+         return false;
+@@ -4911,7 +4910,7 @@ TickStats World::tick_serial() {
+ #endif
+                 const auto world_x = coord.x * config_.chunk_size + local_x;
+                 const auto world_y = coord.y * config_.chunk_size + local_y;
+-                if (update_cell(world_x, world_y)) {
++                if (update_cell(world_x, world_y, {coord, local_x, local_y, index}, chunk)) {
+                     ++stats.moved_cells;
+                 }
+             }
+@@ -5017,7 +5016,9 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
+                 stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+ #endif
+                 const auto world_x = first_address.chunk.x * config_.chunk_size + local_x;
+-                if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
++                if (update_cell(world_x, world_y,
++                        {first_address.chunk, local_x, local_y, index}, chunk, effects))
++                    ++stats.moved_cells;
+             }
+         }
+         return;
+@@ -5043,7 +5044,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
+ #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+             stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+ #endif
+-            if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
++            if (update_cell(world_x, world_y, source, chunk, effects)) ++stats.moved_cells;
+         }
+     }
+ }

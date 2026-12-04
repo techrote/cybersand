@@ -1,0 +1,148 @@
+{
+  "bounded_rule_inference": "Native flora are immobile Solid materials that refuse density exchange; this authored fixture has no clone/rocket/mechanical/edit source after the one cut. New flora at erased sites is consistent with the retained paid local GrowthWrites path, not transport. The witness directly establishes occupancy, not organism lineage or recovery of original morphology.",
+  "complete_censuses": [
+    {
+      "content_hash": "52f6e6b27da9272a",
+      "flora_cells": 130711,
+      "funded_candidate_frontier_cells": 0,
+      "roles": [
+        62,
+        22400,
+        7223,
+        36400,
+        11706,
+        52920,
+        0,
+        0
+      ],
+      "soil_credit_potential": 2678272,
+      "stored_resource": 1351259,
+      "tick": 8549,
+      "water_quantity": 0
+    },
+    {
+      "content_hash": "780e775fc6039588",
+      "flora_cells": 120467,
+      "funded_candidate_frontier_cells": 302,
+      "roles": [
+        62,
+        22400,
+        6073,
+        32625,
+        8888,
+        50419,
+        0,
+        0
+      ],
+      "soil_credit_potential": 2678272,
+      "stored_resource": 1305865,
+      "tick": 8550,
+      "water_quantity": 0
+    },
+    {
+      "content_hash": "75e66f723d8c37ff",
+      "flora_cells": 58255,
+      "funded_candidate_frontier_cells": 0,
+      "roles": [
+        62,
+        22400,
+        5240,
+        12618,
+        4160,
+        13775,
+        0,
+        0
+      ],
+      "soil_credit_potential": 2678272,
+      "stored_resource": 1215217,
+      "tick": 16384,
+      "water_quantity": 0
+    }
+  ],
+  "cut_before_tick": 8550,
+  "endpoints": {
+    "16384": {
+      "occupied": 2010,
+      "roles": {
+        "2": 337,
+        "3": 931,
+        "4": 445,
+        "5": 297
+      },
+      "same_full_tuple_as_before_erasure": 844,
+      "same_species_as_before_erasure": 1956,
+      "species": {
+        "167": 190,
+        "168": 124,
+        "169": 110,
+        "170": 167,
+        "171": 157,
+        "172": 78,
+        "173": 1184
+      },
+      "stored_resource": 9562
+    },
+    "8550": {
+      "occupied": 471,
+      "roles": {
+        "2": 138,
+        "3": 101,
+        "4": 149,
+        "5": 83
+      },
+      "same_full_tuple_as_before_erasure": 62,
+      "same_species_as_before_erasure": 462,
+      "species": {
+        "167": 4,
+        "168": 3,
+        "169": 30,
+        "170": 4,
+        "171": 24,
+        "172": 16,
+        "173": 390
+      },
+      "stored_resource": 3113
+    }
+  },
+  "erased_sites": 2670,
+  "raw_inputs": {
+    "16384": {
+      "bytes": 12582950,
+      "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+    },
+    "8549": {
+      "bytes": 12582950,
+      "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+    },
+    "8550": {
+      "bytes": 12582950,
+      "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+    }
+  },
+  "resource_accounting_limit": "Tissue retirement and erasure discard credits; total decline cannot alone count successful paid births, nutrient uptake or repair. No lineage identifier or write-event counter was recorded in this unchanged observer.",
+  "resource_removed_by_cut": 10900,
+  "rule_source_inputs": {
+    "58186571629d0eba0cd9616b14b04b60921c77a5": {
+      "native/bench/megaflora_scale.cpp": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+      "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "native/include/cybersand/megaflora.hpp": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+      "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "native/src/world_megaflora.inc": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+    },
+    "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b": {
+      "native/bench/megaflora_scale.cpp": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+      "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "native/include/cybersand/megaflora.hpp": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+      "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "native/src/world_megaflora.inc": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+    },
+    "867b31fcb3bee9a7b092e74641e30053fe1bb27a": {
+      "native/bench/megaflora_scale.cpp": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+      "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "native/include/cybersand/megaflora.hpp": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d",
+      "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "native/src/world_megaflora.inc": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb"
+    }
+  },
+  "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+}

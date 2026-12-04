@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.material-convergence.amd-largest-observation.v1",
+  "source_commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+  "job_id": 143868154129,
+  "run_id": 46993855507,
+  "run_attempt": 1,
+  "artifact_id": 15669726310,
+  "artifact_sha256": "24b3ecebe1821f399754b567692854a845fbf679f1a1730f0ab7db4b2ef4eb24",
+  "native_input_files_verified_from_git": 98,
+  "binary_sha256": "07400905baa9d7954c5f4e7495a30079cd9fbda7d243d5775ed7643e7b27848c",
+  "complete_process_log_hashes_verified": 47,
+  "natural_zero_exit_processes": 45,
+  "original_failed_processes": [
+    "compare-rested-cut-recovery-2048x1024-candidate-w1",
+    "compare-rested-cut-recovery-2048x1024-candidate-w4"
+  ],
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "cpu_model_source": "/proc/cpuinfo:model name",
+    "frequency_or_contention_controlled": false,
+    "logical_cpus": 4,
+    "machine": "x86_64"
+  },
+  "largest_candidate_window_status": "passed",
+  "overall_original_cost_campaign_status": "failed",
+  "matched_speedup": "unsupported; this is candidate completion, not a complete control/candidate ABBA",
+  "no_result_transfer_to_successor": true,
+  "physical_owner_acceptance": false
+}

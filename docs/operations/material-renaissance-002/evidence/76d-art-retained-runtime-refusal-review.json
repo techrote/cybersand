@@ -1,0 +1,274 @@
+{
+  "schema": "cybersand.material-renaissance-002.art-retained-runtime-refusal-review.v1",
+  "run_id": 46552895881,
+  "job_id": 142321931836,
+  "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "artifact": {
+    "id": 15444188275,
+    "bytes": 13084804,
+    "sha256": "1edeac4513327d72f63c9a3a066780006807e2094da7c2cd4a7c461680d927f8"
+  },
+  "method": "Read-only authenticated archive review. Every one of 18 case process logs was rehashed against its mode summary, and its actual completion marker parsed and compared with the summary result. Runtime identities below are recorded identities; native binary bytes were not included in this evidence archive and were not independently rehashed here.",
+  "modes": [
+    {
+      "mode": "headless",
+      "summary_member": "art-collaborative-headless/summary.json",
+      "summary_sha256": "9482331e22dc6fcc7d91fb62127f4a2ac4f6e2f218d52ac24f68d02ba446db3d",
+      "runtime": {
+        "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575"
+      },
+      "host": {
+        "logical_cpus": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+      },
+      "cases": [
+        {
+          "name": "test_art_owned_transport",
+          "checks": 155,
+          "status": "passed",
+          "whole_process_seconds": 6.687,
+          "log_member": "art-collaborative-headless/test_art_owned_transport/process.log",
+          "log_sha256": "b9b29bedcf8db0cda277ce28a1e3e00c77acff068d5326ecce70c4bad52ebd1f",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_conversation_preparation",
+          "checks": 66,
+          "status": "passed",
+          "whole_process_seconds": 1.5,
+          "log_member": "art-collaborative-headless/test_art_conversation_preparation/process.log",
+          "log_sha256": "e26e3cb09f79c66944c04a2c8f9beb500e7f107ec9851989ee22b3e678ddab6e",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_conversation_apply_preparation",
+          "checks": 154,
+          "status": "passed",
+          "whole_process_seconds": 10.438,
+          "log_member": "art-collaborative-headless/test_art_conversation_apply_preparation/process.log",
+          "log_sha256": "c8c8bf232c420e36832be974cac603facd9ed204bb714ce0f56507f0151ceeff",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_authoring_proposal",
+          "checks": 107,
+          "status": "passed",
+          "whole_process_seconds": 1.016,
+          "log_member": "art-collaborative-headless/test_art_authoring_proposal/process.log",
+          "log_sha256": "cb814d13021f1c2349783e30281b70985126481e69cfb93c5d6f3f51ca29a9f8",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_creative_cohort",
+          "checks": 251,
+          "status": "passed",
+          "whole_process_seconds": 3.828,
+          "log_member": "art-collaborative-headless/test_art_creative_cohort/process.log",
+          "log_sha256": "34fbb31283ba954469263aa9ca3b60041e38a4bcdf1e1d0fcc7fbda3986a5728",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_collaborative_native",
+          "checks": 739,
+          "status": "passed",
+          "whole_process_seconds": 39.937,
+          "log_member": "art-collaborative-headless/test_art_collaborative_native/process.log",
+          "log_sha256": "5dd1a102f31e4f388e330a05552e0a089491c20adb96a4e6028227fe6ae4ce65",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_collaboration_authority",
+          "checks": 39,
+          "status": "passed",
+          "whole_process_seconds": 7.062,
+          "log_member": "art-collaborative-headless/test_art_collaboration_authority/process.log",
+          "log_sha256": "c8d031ad507bfba5629fa4d60730ef226077d389a40408a61da94b4c8889441a",
+          "completion_matches_summary": true,
+          "readiness_timeout": {},
+          "ordinary_native_workbench_ready": true,
+          "readiness_deadline_milliseconds": 90000,
+          "command": [
+            "D:\\a\\_temp\\godot-win47\\Godot_v4.7-stable_win64_console.exe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--audio-driver",
+            "Dummy",
+            "--headless",
+            "--script",
+            "res://tests/test_art_collaboration_authority.gd"
+          ]
+        },
+        {
+          "name": "test_art_collaboration_session",
+          "checks": 182,
+          "status": "passed",
+          "whole_process_seconds": 13.86,
+          "log_member": "art-collaborative-headless/test_art_collaboration_session/process.log",
+          "log_sha256": "189a4b47e62e6f33931d02b26d12bc398a51595218efc12af63826af0f715f88",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_collaboration_workspace",
+          "checks": 93,
+          "status": "passed",
+          "whole_process_seconds": 0.75,
+          "log_member": "art-collaborative-headless/test_art_collaboration_workspace/process.log",
+          "log_sha256": "7f8cc849c8e0698319eccef70596bbb5ecf357e58f2946191891bd484741b0cc",
+          "completion_matches_summary": true
+        }
+      ]
+    },
+    {
+      "mode": "displayed",
+      "summary_member": "art-collaborative-displayed/summary.json",
+      "summary_sha256": "112e8a14deb57bbf7894611f24b594fe283ada2dd2d8570ceeed6339976117a6",
+      "runtime": {
+        "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575"
+      },
+      "host": {
+        "logical_cpus": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+      },
+      "cases": [
+        {
+          "name": "test_art_owned_transport",
+          "checks": 155,
+          "status": "passed",
+          "whole_process_seconds": 10.953,
+          "log_member": "art-collaborative-displayed/test_art_owned_transport/process.log",
+          "log_sha256": "01dea3adc8d974def7d29c2a108430c061cfc23cd0952d891089d95e1a660f97",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_conversation_preparation",
+          "checks": 66,
+          "status": "passed",
+          "whole_process_seconds": 4.828,
+          "log_member": "art-collaborative-displayed/test_art_conversation_preparation/process.log",
+          "log_sha256": "2e708bae550fffd0a61ac5dc0802cd1e3471488ad00cb89983189a5731dcb485",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_conversation_apply_preparation",
+          "checks": 154,
+          "status": "passed",
+          "whole_process_seconds": 79.859,
+          "log_member": "art-collaborative-displayed/test_art_conversation_apply_preparation/process.log",
+          "log_sha256": "4493c07adc559c1caee31e9d233c9a023c8b65ee5b5b1b33a91d51a722f6604d",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_authoring_proposal",
+          "checks": 107,
+          "status": "passed",
+          "whole_process_seconds": 4.36,
+          "log_member": "art-collaborative-displayed/test_art_authoring_proposal/process.log",
+          "log_sha256": "9f41132ec961267a8a1e61ed3ccfd21b21efeb091236cf249eb62dbdf16fdfa9",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_creative_cohort",
+          "checks": 251,
+          "status": "passed",
+          "whole_process_seconds": 12.109,
+          "log_member": "art-collaborative-displayed/test_art_creative_cohort/process.log",
+          "log_sha256": "3c182037d581c1dbe953715622db71c99a44af0d1bbd569c916b8710f240656a",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_collaborative_native",
+          "checks": 787,
+          "status": "passed",
+          "whole_process_seconds": 373.156,
+          "log_member": "art-collaborative-displayed/test_art_collaborative_native/process.log",
+          "log_sha256": "4c3325ddaf75d8f92108ea66c7ef93358aaba6b6adb5af9976ff2e8c3f65a973",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_collaboration_authority",
+          "checks": 39,
+          "status": "passed",
+          "whole_process_seconds": 66.453,
+          "log_member": "art-collaborative-displayed/test_art_collaboration_authority/process.log",
+          "log_sha256": "56d4f3dda1d4e31f1a44a7c57f1085205387c3eb2dec178a0729c91340c77a66",
+          "completion_matches_summary": true,
+          "readiness_timeout": {},
+          "ordinary_native_workbench_ready": true,
+          "readiness_deadline_milliseconds": 90000,
+          "command": [
+            "D:\\a\\_temp\\godot-win47\\Godot_v4.7-stable_win64_console.exe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--script",
+            "res://tests/test_art_collaboration_authority.gd"
+          ]
+        },
+        {
+          "name": "test_art_collaboration_session",
+          "checks": 202,
+          "status": "passed",
+          "whole_process_seconds": 110.235,
+          "log_member": "art-collaborative-displayed/test_art_collaboration_session/process.log",
+          "log_sha256": "f7bd85e302c3ad155da746ad9157dc74522150bb7c461dc0d8045dad12b52507",
+          "completion_matches_summary": true
+        },
+        {
+          "name": "test_art_collaboration_workspace",
+          "checks": 94,
+          "status": "passed",
+          "whole_process_seconds": 4.61,
+          "log_member": "art-collaborative-displayed/test_art_collaboration_workspace/process.log",
+          "log_sha256": "9a55cbc2fa03613a688900e5abad52d1accc37cdb279910c031b6e6e1291881c",
+          "completion_matches_summary": true
+        }
+      ]
+    }
+  ],
+  "packaging_refusal": {
+    "step": "Package exact source with retained Windows runtime",
+    "exit_code": 1,
+    "refusal_line": "2026-12-01T02:04:24.1576766Z ValueError: windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/material_audition_adapter.inc; windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/material_lab_inspection.inc; windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/liquid_policy_catalogue.hpp; windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material.hpp; windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_appearance.hpp; windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_audition.hpp; windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/material_capabilities.hpp; windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world.cpp",
+    "exit_line": "2026-12-01T02:04:24.3601270Z ##[error]Process completed with exit code 1.",
+    "changed_native_inputs": [
+      "godot/native_extension/material_audition_adapter.inc",
+      "godot/native_extension/material_lab_inspection.inc",
+      "native/include/cybersand/liquid_policy_catalogue.hpp",
+      "native/include/cybersand/material.hpp",
+      "native/include/cybersand/material_appearance.hpp",
+      "native/include/cybersand/material_audition.hpp",
+      "native/include/cybersand/material_capabilities.hpp",
+      "native/src/world.cpp"
+    ]
+  },
+  "interpretation": {
+    "current_authority": "Passed 39 checks in each mode with readiness_timeout empty. Displayed elapsed_seconds=66.453 is whole-process duration, not measured readiness latency.",
+    "original_timeout": "The earlier 74dc source displayed-readiness timeout remains retained and not causally explained. A subsequent passing attempt does not establish a causal resolution.",
+    "runtime_scope": "The broad Art cases used retained native DLL 0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8. They are application checks with that retained runtime, not qualification of the MR002 source-built native DLL 8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e.",
+    "guard": "Packaging correctly refused publication of this retained native runtime against changed native source inputs. No guard was relaxed and no Art evaluator was accepted from this attempt.",
+    "separate_candidate": "Actual source-built MR002 Windows and extracted-package qualification is run46552888724/job142335527230 and must be assessed from its own receipts.",
+    "physical_hardware": "Hosted Windows Server execution is not the owner physical Windows11/Ryzen5600X/TITAN RTX evaluation."
+  }
+}

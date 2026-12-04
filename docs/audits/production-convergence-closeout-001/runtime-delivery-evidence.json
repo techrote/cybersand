@@ -1,0 +1,725 @@
+{
+  "schema": "production-convergence-final-delivery-v1",
+  "accepted_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "qualified_application_source": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+  "qualified_source_tree": "32cbbb0dfc36315b4cde2d701329120b852a858c",
+  "disposition": "Production candidate; Draft/HOLD awaiting explicit owner physical acceptance",
+  "publication": {
+    "request_sequence": 2,
+    "commit": "566953f0f8d1e800a6a431d2b9e0e9cb409d2203",
+    "tree": "66ea800b607387860a1bbe7972daaef46786e049",
+    "parent": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+    "commit_time_utc": "2026-12-01T00:01:48Z",
+    "workflow_run": 46539268463,
+    "workflow_attempt": 1,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46539268463",
+    "status": "success",
+    "completed_utc": "2026-12-01T00:01:58Z",
+    "jobs": [
+      {
+        "id": 142273379005,
+        "name": "validate staged publisher without building runtimes",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 142274044698,
+        "name": "require an explicit production convergence publication request",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 142274625362,
+        "name": "cross-build the Windows production-convergence runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 142274625374,
+        "name": "build and execute the Linux production-convergence runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 142278335799,
+        "name": "execute Windows production-convergence cases",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 142281521435,
+        "name": "fast-forward the source branch with both validated runtimes",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "guards": {
+      "inherited_publisher_tests": 30,
+      "production_profile_tests": 15,
+      "evaluator_contract_tests": 10
+    },
+    "checks": {
+      "pinned_companion": "6a58311982941b75f46e22109a0829e5acb83c7e",
+      "documentation": "passed",
+      "protected_source_compatibility": "PASS",
+      "repository_consistency": "passed",
+      "exact_single_parent": true,
+      "only_four_runtime_paths_changed": true,
+      "exact_source_lease_push": true,
+      "uploaded_lfs_objects": 2
+    },
+    "changed_files": [
+      {
+        "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "git_blob": "b61ecbe5952d2d16b493fb6b5dc07443eb20d093",
+        "status": "modified"
+      },
+      {
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "git_blob": "0bacb686af68b39c9820bf4042683ec3669dd64b",
+        "status": "modified"
+      },
+      {
+        "path": "godot/addons/cybersand_native/runtime-provenance.json",
+        "git_blob": "72ae45bdddfbd67983d38a669510930b424d47aa",
+        "status": "modified"
+      },
+      {
+        "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "git_blob": "fc6c7e85c010af9dbe67b32648ad475d27d73778",
+        "status": "modified"
+      }
+    ]
+  },
+  "platforms": [
+    {
+      "platform": "linux",
+      "artifact_id": 15436852026,
+      "artifact_name": "production-convergence-runtime-linux-46539268463-1",
+      "artifact_size": 2220080,
+      "artifact_sha256": "19184f2e2f31cb44fd124f34f845bd763dec9494fb1ec36a57f1808a52793cc9",
+      "artifact_digest_verified": true,
+      "runtime": {
+        "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "sha256": "13e581b165f2d476b52b3a01b526fb4fb0c361cd3b5def0f0ea57ee60a661cc8",
+        "size": 5652304
+      },
+      "runtime_bytes_sha256_verified": true,
+      "source_commit": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+      "source_tree": "32cbbb0dfc36315b4cde2d701329120b852a858c",
+      "workflow_run": "https://github.com/techrote/cybersand/actions/runs/46539268463",
+      "workflow_attempt": "1",
+      "manifest_name": "runtime-provenance.linux.json",
+      "manifest_sha256": "d887c9dc8c092cb477e3f81f7cabcea736f2918fdf7f8385d72c457f06b2e696",
+      "validation_sha256": "9b476e73abadf137da4e125bb235d3b33c7749db7ceb50039a5835317a5f1c45",
+      "validation_output": "production-convergence-runtime-linux-46539268463-1/validation.json",
+      "verified_log_count": 14,
+      "results": [
+        {
+          "name": "import",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 7.991,
+          "log_sha256": "3cc024a4e64cef1bd533d6f22df03d630e88a42e609add6c8d75a3c604ea75bc",
+          "fresh_user_data_retired": true
+        },
+        {
+          "name": "test_coupling_lockstep_semantics",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 2.038,
+          "log_sha256": "30b11b45dc1b3d962a1f1fa4810b38c06df95b1bbe40e464a7825792de119949",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "593056f1359a3f0d42b376e03ab9338e6c49b9a71e9a1c8f2677b1c101b79e14",
+          "receipt": "COUPLING_LOCKSTEP_SEMANTICS ok"
+        },
+        {
+          "name": "test_coupling_lockstep_desktop",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 19.323,
+          "log_sha256": "21a08d60cd38a36d7b7edff07c60bbeb222a753c907ac091bd809d4fc5d306a9",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "aa88e6cb5f1bc6e7aea7087211ba0407f69ecb6815fc002bbf59a936a159d5b1",
+          "receipt": "COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=64 failures=0"
+        },
+        {
+          "name": "test_simulation_worker_interest_ownership",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 1.77,
+          "log_sha256": "649a9ec20e2414f5388ca9ee65bd3a0f203fa4ba73f12f1490301309f76085ea",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "929779802e8d88cef00cc108860c6749753e5363d12ea1c561522b227e45a8d0",
+          "receipt": "SIMULATION_WORKER_INTEREST_OWNERSHIP: 57 assertions; 0 failures"
+        },
+        {
+          "name": "test_workbench_owner_deadline",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 16.45,
+          "log_sha256": "5258f788cb400bb17b52ede7ef08cc7d96384114be36b8971536003cd7b97e4e",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "262b9c47303a35ad06b5cb78292a91b6a4e35acf1d2ce6bff923b53772c9f0c8",
+          "receipt": "WORKBENCH_OWNER_DEADLINE: 60 checks, 0 failures"
+        },
+        {
+          "name": "test_workbench_physics_publication",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 5.682,
+          "log_sha256": "ec9f22cec30efed7498c047c29280de3a3760c027b92b37fd137efbe694f7fa8",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "ef28ffdf112e388deb3ffb8e554a80c385bd13dcb86720a034ac1b2fe54be33b",
+          "receipt": {
+            "checks": 64,
+            "failures": []
+          }
+        },
+        {
+          "name": "test_workbench_native_rendezvous_integration",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 6.038,
+          "log_sha256": "7134a963991dd4e005b47f85753836cc5df575c6a40cec16f751e326ab2cef1b",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "dc6fe85d554b82460fea04cd3ec79e8d6ffc6aff76851849dd5a7f77800b3de0",
+          "receipt": {
+            "checks": 121,
+            "failures": []
+          }
+        },
+        {
+          "name": "test_workbench_physics_pacing",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 13.379,
+          "log_sha256": "9dc9ddfee6a0a39a4281a24664f017c982ac3eb5086160a788f03592749fea63",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "092e34436e2ea6bb78c2c8692e8aed172de21691fc67d945c10e298ca9f918fc",
+          "receipt": {
+            "checks": 1368,
+            "failures": [],
+            "phases": 6
+          }
+        },
+        {
+          "name": "test_workbench_failure_recovery",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 5.017,
+          "log_sha256": "08e6c5e6fb7d8555647e13fa884c3beb069ab479dea751f1476517ff772ce093",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "35f7eea239a391be436c400fc3c22a12d60646a59cab42930cbee40196643fb6",
+          "receipt": {
+            "failures": []
+          }
+        },
+        {
+          "name": "test_wave_flow",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 3.912,
+          "log_sha256": "b5c693690b627187140ca0779c4a495a33931c0405213957d5c4b9b4fa301264",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "b1af22368f6b6a8a95f5c7ea375432539f74fe30c43bef3104bbd6afe5b6558c",
+          "receipt": {},
+          "completed_sections": {
+            "fixtures": true,
+            "mass_readback": true,
+            "native_configuration": true,
+            "needle_contact": true,
+            "rapier_contact": true,
+            "region_pause": true,
+            "save_refusal": true,
+            "solver_comparison": true,
+            "state_identity": true
+          }
+        },
+        {
+          "name": "test_workbench_wave",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 18.964,
+          "log_sha256": "0c488932e293275fd9451b254d85b4c94eae7488ee6f04c9e7bd77dad841d488",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "7736ab9076edd0fb61ceabf1135f790fc5d3e9165d4ed62e3b9095d2c956ccc2",
+          "receipt": {
+            "assertions": 1272,
+            "failures": 0
+          },
+          "completed_sections": {
+            "activation": true,
+            "comparison_scenes": true,
+            "failure_recovery": true,
+            "invalid_recovery": true,
+            "native_validation": true,
+            "parameters": true,
+            "pause_resume": true,
+            "regeneration": true,
+            "runtime_apply": true,
+            "scenario_change": true,
+            "solver_switch": true,
+            "workers_substeps": true
+          }
+        },
+        {
+          "name": "test_workbench_wave_spill",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 7.428,
+          "log_sha256": "b6b12a8acd651a2ef1630a1bcbd85407e7b35ca8fdc864580f8a8ac450e12fb8",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "759f17800983a269426c7d8867057992faddc02e42b3a3abe65a6a15dc40ad5c",
+          "receipt": {
+            "checks": 809,
+            "failures": []
+          },
+          "completed_sections": {
+            "lab_controls": true,
+            "native_admission": true,
+            "native_body_push_reaction": true,
+            "native_conservation": true,
+            "native_generic_ballistic": true,
+            "workbench_apply": true,
+            "workbench_generic_ballistic": true
+          }
+        },
+        {
+          "name": "test_persistent_area_native_bridge",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 2.309,
+          "log_sha256": "8c0e45a5550858cb22332ad11155e0a336ed2b025d17b764696ea10c00a3dfa6",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "c68785e7cb1046e142ddef8e3afde57d4cf3c3fd7e4959a08a280fb21f342925",
+          "receipt": "GEN006_NATIVE_BRIDGE assertions=136 failures=0 native_catchup_ticks=65 native_step_us=55456 checkpoint_bytes=4891390 final_physical=35d29d0f7f85d568"
+        },
+        {
+          "name": "test_persistent_area_residency_native",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 6.423,
+          "log_sha256": "c757afe196e49dddf2bc2f6887438ddabc2cfcf4c4f057469b8ac5615029ea8b",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "14f44ba9712a88e89ed777b12eb4025f4af5cd254d84d59d1d3c312505695e4c",
+          "receipt": {
+            "assertions": 1584,
+            "failures": []
+          }
+        }
+      ],
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46539268463/artifacts/15436852026",
+      "committed_identity": {
+        "platform": "linux",
+        "manifest_path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "manifest_git_blob": "fc6c7e85c010af9dbe67b32648ad475d27d73778",
+        "runtime_path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "runtime_pointer_git_blob": "0bacb686af68b39c9820bf4042683ec3669dd64b",
+        "runtime_sha256": "13e581b165f2d476b52b3a01b526fb4fb0c361cd3b5def0f0ea57ee60a661cc8",
+        "runtime_size": 5652304,
+        "source_commit": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+        "source_tree": "32cbbb0dfc36315b4cde2d701329120b852a858c",
+        "workflow_run": "https://github.com/techrote/cybersand/actions/runs/46539268463",
+        "workflow_attempt": "1",
+        "validation_sha256": "9b476e73abadf137da4e125bb235d3b33c7749db7ceb50039a5835317a5f1c45",
+        "validation_output": "production-convergence-runtime-linux-46539268463-1/validation.json",
+        "native_input_count": 116,
+        "build_input_count": 1434,
+        "worker_poll_wait_sha256": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b",
+        "pointer_provenance_and_verified_bundle_match": true
+      },
+      "published_manifest_bytes": {
+        "platform": "linux",
+        "artifact_id": 15436852026,
+        "manifest_sha256": "d887c9dc8c092cb477e3f81f7cabcea736f2918fdf7f8385d72c457f06b2e696",
+        "git_blob": "fc6c7e85c010af9dbe67b32648ad475d27d73778",
+        "bytes": 189123,
+        "published_manifest_identical_to_verified_artifact": true
+      }
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 15435379662,
+      "artifact_name": "production-convergence-runtime-windows-46539268463-1",
+      "artifact_size": 2616536,
+      "artifact_sha256": "4239331aa4db9a8744ecc1e8ebff7bae6e88fd02ba79df8963b7ea0d4e219172",
+      "artifact_digest_verified": true,
+      "runtime": {
+        "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "sha256": "eaa4dc41930575e75a2609f7adf75caab6c23abb98ad2d38ef5d337e2ed1b77b",
+        "size": 6930944
+      },
+      "runtime_bytes_sha256_verified": true,
+      "source_commit": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+      "source_tree": "32cbbb0dfc36315b4cde2d701329120b852a858c",
+      "workflow_run": "https://github.com/techrote/cybersand/actions/runs/46539268463",
+      "workflow_attempt": "1",
+      "manifest_name": "runtime-provenance.json",
+      "manifest_sha256": "7d2a57464cc1c4dfff47572085431fdc1cef1f6d15da996749327f0943d53abd",
+      "validation_sha256": "f474dfa7cb5d3629898848b3b6ad29971ff6ad485727ea42f0714d779cef4b23",
+      "validation_output": "production-convergence-runtime-windows-46539268463-1/validation.json",
+      "verified_log_count": 14,
+      "results": [
+        {
+          "name": "import",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 10.775,
+          "log_sha256": "038c8c1624341e6a4fb1882b66282f9ebe8415c4e336a81060cf475710c0af7d",
+          "fresh_user_data_retired": true
+        },
+        {
+          "name": "test_coupling_lockstep_semantics",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 2.636,
+          "log_sha256": "5d9c38d56e85a33d2c205ad86af293e7493e614ee6c2a74693a776f9d2ca6795",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "593056f1359a3f0d42b376e03ab9338e6c49b9a71e9a1c8f2677b1c101b79e14",
+          "receipt": "COUPLING_LOCKSTEP_SEMANTICS ok"
+        },
+        {
+          "name": "test_coupling_lockstep_desktop",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 20.918,
+          "log_sha256": "71d8ad1ee67d3259dacc9b887551fc707abf4add15c88074c5969f8c2d834a74",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "aa88e6cb5f1bc6e7aea7087211ba0407f69ecb6815fc002bbf59a936a159d5b1",
+          "receipt": "COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=64 failures=0"
+        },
+        {
+          "name": "test_simulation_worker_interest_ownership",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 2.134,
+          "log_sha256": "00f1079bce4b7a86c8ae15d6b14abd83b594ab4dc03d45bcbcb02229b72cf7c6",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "929779802e8d88cef00cc108860c6749753e5363d12ea1c561522b227e45a8d0",
+          "receipt": "SIMULATION_WORKER_INTEREST_OWNERSHIP: 57 assertions; 0 failures"
+        },
+        {
+          "name": "test_workbench_owner_deadline",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 17.761,
+          "log_sha256": "aac2d15690c1105cb4aaefa4f2b62ff324691c441e4dd0bbf044012938d36e82",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "262b9c47303a35ad06b5cb78292a91b6a4e35acf1d2ce6bff923b53772c9f0c8",
+          "receipt": "WORKBENCH_OWNER_DEADLINE: 60 checks, 0 failures"
+        },
+        {
+          "name": "test_workbench_physics_publication",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 6.96,
+          "log_sha256": "421a0a8791d97cf776364de6558bf6a64ad4cfe8545c22c304154e9c8fced959",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "942e05bde8b5ca148c3ba6285627b343b566bbbd8d463b205bf33218b6bfdc6a",
+          "receipt": {
+            "checks": 64,
+            "failures": []
+          }
+        },
+        {
+          "name": "test_workbench_native_rendezvous_integration",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 7.24,
+          "log_sha256": "a5e93f4bae22544bcb986d9f2a7a6b540b9688086123a46a1f6c7d428714b2fd",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "39a4baa55bc1b0e4685f2c553d4a34f8de815b6e367bda168bf93e79c4618217",
+          "receipt": {
+            "checks": 121,
+            "failures": []
+          }
+        },
+        {
+          "name": "test_workbench_physics_pacing",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 14.721,
+          "log_sha256": "22da5266f176c88cec2f767d8e46e8decb7548945628e1c440323525176ef6fd",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "092e34436e2ea6bb78c2c8692e8aed172de21691fc67d945c10e298ca9f918fc",
+          "receipt": {
+            "checks": 1368,
+            "failures": [],
+            "phases": 6
+          }
+        },
+        {
+          "name": "test_workbench_failure_recovery",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 6.315,
+          "log_sha256": "092338f404816f7596a3d9d8b518d179c4f8bb54f1f65c4e2d450b91bb9911fa",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "35f7eea239a391be436c400fc3c22a12d60646a59cab42930cbee40196643fb6",
+          "receipt": {
+            "failures": []
+          }
+        },
+        {
+          "name": "test_wave_flow",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 4.182,
+          "log_sha256": "90a266c59e1823717fb85228891378a0b2adff4ea15b970712b3762a8d66b383",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "b1af22368f6b6a8a95f5c7ea375432539f74fe30c43bef3104bbd6afe5b6558c",
+          "receipt": {},
+          "completed_sections": {
+            "fixtures": true,
+            "mass_readback": true,
+            "native_configuration": true,
+            "needle_contact": true,
+            "rapier_contact": true,
+            "region_pause": true,
+            "save_refusal": true,
+            "solver_comparison": true,
+            "state_identity": true
+          }
+        },
+        {
+          "name": "test_workbench_wave",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 20.584,
+          "log_sha256": "52956b3ebbde9735eadb7a238e4a1c0a8c8ca220f05ee33259f33af320357b08",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "672f42c0d46009755e58ffa4a854cdfc02ca27442b25b911d2c8a422bad0264b",
+          "receipt": {
+            "assertions": 1272,
+            "failures": 0
+          },
+          "completed_sections": {
+            "activation": true,
+            "comparison_scenes": true,
+            "failure_recovery": true,
+            "invalid_recovery": true,
+            "native_validation": true,
+            "parameters": true,
+            "pause_resume": true,
+            "regeneration": true,
+            "runtime_apply": true,
+            "scenario_change": true,
+            "solver_switch": true,
+            "workers_substeps": true
+          }
+        },
+        {
+          "name": "test_workbench_wave_spill",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 8.911,
+          "log_sha256": "51ff3f62bb87a1aa0e3a37ea3905b834b579c3f44c6e09659e967a63f0c06d1b",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "759f17800983a269426c7d8867057992faddc02e42b3a3abe65a6a15dc40ad5c",
+          "receipt": {
+            "checks": 809,
+            "failures": []
+          },
+          "completed_sections": {
+            "lab_controls": true,
+            "native_admission": true,
+            "native_body_push_reaction": true,
+            "native_conservation": true,
+            "native_generic_ballistic": true,
+            "workbench_apply": true,
+            "workbench_generic_ballistic": true
+          }
+        },
+        {
+          "name": "test_persistent_area_native_bridge",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 2.507,
+          "log_sha256": "20b1d014c87028792e07458d1ed37088c9eabe7cf5db1a89dca08a7f1f138b90",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "5672183485596573146956967382edf66682347a3bb335589273f7725a8ec1f4",
+          "receipt": "GEN006_NATIVE_BRIDGE assertions=136 failures=0 native_catchup_ticks=65 native_step_us=46460 checkpoint_bytes=4891390 final_physical=35d29d0f7f85d568"
+        },
+        {
+          "name": "test_persistent_area_residency_native",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 7.149,
+          "log_sha256": "354a00bc9684044dcc630c5f9604130fe1b3c4d200a645ee681e12c889b4b9e4",
+          "fresh_user_data_retired": true,
+          "completed_receipt_sha256": "ec57ccfd91046ee355c6e20ba4c56d0029b5e0b94dab1c58f71abfae7e9b411e",
+          "receipt": {
+            "assertions": 1584,
+            "failures": []
+          }
+        }
+      ],
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46539268463/artifacts/15435379662",
+      "committed_identity": {
+        "platform": "windows",
+        "manifest_path": "godot/addons/cybersand_native/runtime-provenance.json",
+        "manifest_git_blob": "72ae45bdddfbd67983d38a669510930b424d47aa",
+        "runtime_path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "runtime_pointer_git_blob": "b61ecbe5952d2d16b493fb6b5dc07443eb20d093",
+        "runtime_sha256": "eaa4dc41930575e75a2609f7adf75caab6c23abb98ad2d38ef5d337e2ed1b77b",
+        "runtime_size": 6930944,
+        "source_commit": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+        "source_tree": "32cbbb0dfc36315b4cde2d701329120b852a858c",
+        "workflow_run": "https://github.com/techrote/cybersand/actions/runs/46539268463",
+        "workflow_attempt": "1",
+        "validation_sha256": "f474dfa7cb5d3629898848b3b6ad29971ff6ad485727ea42f0714d779cef4b23",
+        "validation_output": "production-convergence-runtime-windows-46539268463-1/validation.json",
+        "native_input_count": 116,
+        "build_input_count": 1434,
+        "worker_poll_wait_sha256": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b",
+        "pointer_provenance_and_verified_bundle_match": true
+      },
+      "published_manifest_bytes": {
+        "platform": "windows",
+        "artifact_id": 15435379662,
+        "manifest_sha256": "7d2a57464cc1c4dfff47572085431fdc1cef1f6d15da996749327f0943d53abd",
+        "git_blob": "72ae45bdddfbd67983d38a669510930b424d47aa",
+        "bytes": 189386,
+        "published_manifest_identical_to_verified_artifact": true
+      }
+    }
+  ],
+  "windows_evaluator": {
+    "artifact_id": 15435569286,
+    "artifact_sha256": "6613b3216d71cb24444a9a7da6d65801671a5e9488f89720cd602f97b74c1c95",
+    "archive_name": "CyberSand-Production-Convergence-Windows-fdd5b1dfade9.zip",
+    "archive_bytes": 99310199,
+    "archive_sha256": "6dd741226c98572bfeb13003a7049b43393f78dbdabc3b03f0965e49a2e138f6",
+    "manifest_sha256": "9c134eb0f9667e48f0fdbf245e7baae2fc1ca75bbb42de7136b14bfdf46201cf",
+    "manifested_file_count": 1701,
+    "manifested_bytes": 222095532,
+    "all_payload_hashes_verified_by_principal": true,
+    "exact_manifest_file_set": true,
+    "owner_acceptance": "HOLD",
+    "source_commit": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+    "native_sha256": "eaa4dc41930575e75a2609f7adf75caab6c23abb98ad2d38ef5d337e2ed1b77b",
+    "independent_principal_record": "owner-archive-verification.json",
+    "artifact_name": "production-convergence-owner-windows-fdd5b1dfade910f7f61eeb70991eea96ce56494b-1",
+    "artifact_bytes": 98913780,
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46539268463/artifacts/15435569286",
+    "qualification": {
+      "schema": "production-convergence-windows-package-execution-v1",
+      "source_commit": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+      "native_sha256": "eaa4dc41930575e75a2609f7adf75caab6c23abb98ad2d38ef5d337e2ed1b77b",
+      "manifest_sha256": "9c134eb0f9667e48f0fdbf245e7baae2fc1ca75bbb42de7136b14bfdf46201cf",
+      "status": "passed",
+      "temporary_project_removed": true,
+      "payload_unchanged": true,
+      "qualification_sha256": "eeb43bd2b627ca6511a84af0424b91bbc474de8ee8b527e4fca6f12b54ed9b9e",
+      "verified_log_count": 5,
+      "cases": [
+        {
+          "name": "import",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 10.058,
+          "log_sha256": "7445b6edd819111c5d3e4548d434cd813499cd31de5ac3868d67693b5cfde4ed"
+        },
+        {
+          "name": "test_wave_flow",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 4.316,
+          "log_sha256": "6a1e1a56d650d6d6e4db5013e2796810d6d7f0c81406621a336d4149c0734211"
+        },
+        {
+          "name": "test_workbench_canvas",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 42.257,
+          "log_sha256": "7fe69d4f7766111bf7c78e7559c7f0c7c5a7ec00a35123791eacd24e234bea25",
+          "checks": 199
+        },
+        {
+          "name": "test_workbench_wave",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 40.012,
+          "log_sha256": "adbc2ecb99d5274ba62a32de05bcea6fc233120f007337647752920b99038153"
+        },
+        {
+          "name": "launcher",
+          "status": "passed",
+          "returncode": 0,
+          "natural_completion": true,
+          "seconds": 28.129,
+          "log_sha256": "dbc59f5ecf4da76d7f50af13c813853d0e5e55f0ad7752a765a99920afb36077",
+          "owner_profile_scope": "private-per-source-runtime; paths in launcher.log"
+        }
+      ]
+    },
+    "qualification_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46539268463/artifacts/15435379662",
+    "launcher": "Open Workbench.cmd",
+    "owner_guide": "docs/operations/production-convergence-closeout.md",
+    "owner_physical_acceptance": false
+  },
+  "build_artifact": {
+    "id": 15436860823,
+    "name": "production-convergence-build-windows-46539268463-1",
+    "bytes": 2560769,
+    "sha256": "bd3da2c04d93cfda0f077cfecd07723d2ba6bcc6540e1beeb84b69d353c68c22",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46539268463/artifacts/15436860823"
+  },
+  "independent_readback": {
+    "runtime_artifact_zip_digests_verified": 2,
+    "native_binary_byte_digests_verified": 2,
+    "runtime_log_digests_verified": 28,
+    "package_log_digests_verified": 5,
+    "completed_runtime_case_receipts": 26,
+    "runtime_preflight_imports": 2,
+    "package_case_receipts": 5,
+    "retired_distinct_runtime_user_data_directories": 28,
+    "published_provenance_byte_identity_verified": 2,
+    "published_lfs_pointer_provenance_and_bundle_identity_verified": 2,
+    "owner_archive_payload_verifier": "principal; all 1,701 manifested files and complete file set checked independently in memory",
+    "logs_retained_in_official_artifacts": true
+  },
+  "scope": {
+    "exact_target_os_execution": true,
+    "package_extracted_before_qualification": true,
+    "package_original_seal_and_all_payload_hashes_checked_before_and_after_execution": true,
+    "owner_physical_evaluation_completed": false,
+    "merge_authorized": false,
+    "package_checks_do_not_substitute_for_graphical_performance_or_owner_acceptance": true,
+    "prior_unpublished_attempt": "runtime-publication-attempt-001-failure.json",
+    "post_publication_art_runtime_regression": "Tracked separately in closeout; no pass is inferred from the old stale-runtime failure."
+  }
+}

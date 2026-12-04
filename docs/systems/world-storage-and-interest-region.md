@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [world-storage, camera-interest-region]
 status: Current
 scope: Sparse native storage, finite adapters, interest pause/resume and fresh generated-chunk admission; general persistence/reconfiguration/streaming remain separate
-last-reviewed: 2026-10-18
+last-reviewed: 2026-11-30
 related-documents: [activity-dirty-regions-and-waking.md, ../architecture/chunk-tile-and-buffer-model.md, ../reference/configuration-reference.md, ../reference/level-saves-and-replay.md, ../decisions/ADR-004-interest-region-and-reconfiguration.md]
 ---
 
@@ -60,6 +60,33 @@ The [configuration reference](../reference/configuration-reference.md) owns
 construction defaults and the [capacity guide](../operations/configuration-and-capacity-budgets.md)
 owns failure/preparation procedures.
 
+### Resident traversal and synchronous retirement
+
+**Current candidate source, 2026-11-30:** the three per-resident owner passes use a
+dense `(ChunkCoord, Chunk*)` view in exactly the owning hash map's iteration order.
+The map remains the owner and lookup authority. Successful insertion, reservation
+that may rehash, and clear invalidate the view. Tick-boundary events and Wave growth
+can insert chunks between passes, so active collection and finish refresh the view
+again when needed. The view travels with default World move ownership and never
+owns or extends a chunk's lifetime.
+
+View capacity is reserved with initial storage, bulk reservation, or individual
+chunk admission. Rebuilding the view does not allocate after a World is reserved.
+Direct chunk admission grows its capacity geometrically within the configured
+maximum. Native residency estimates include retained view capacity and its growth
+reservation, plus the per-chunk derived wake summary. These are allocation
+estimates, separate from measured process memory and physical-state identity.
+`CYBERSAND_VERIFY_RESIDENT_ORDER` compares the view's coordinates and pointers
+against the map at each use and checks the capacity invariant.
+
+World destruction releases chunks in descending address order to avoid the
+observed large-World Windows heap pathology, then destroys all remaining members
+synchronously. Chunk destructors release their owned arrays without calling back
+into World; other member destructors do not dereference their borrowed chunk
+pointers. If release-order preparation cannot allocate, ordinary member
+destruction remains the complete fallback. No storage is deferred beyond the World
+lifetime. Immutable renderer leases retain their separate copied-byte ownership.
+
 ## What does fresh generated-chunk admission protect?
 
 **Current:** [`World::install_generated_chunk`](../../native/src/world.cpp)
@@ -111,8 +138,10 @@ selected-core counts measure actually scheduled work.
 Equivalent core coverage, unchanged requests and A-to-B-to-A requests coalesced
 before a tick do not wake work repeatedly. Region handling adds no sparse-world
 lookup pass, cell scan, transition queue or per-tick allocation: it reuses existing
-resident activity metadata passes. Those pre-existing passes and epoch-wrap cell
-clears are not removed. Work remains bounded by resident and candidate capacities;
+resident activity metadata passes. Unchanged sleeping chunks may skip their block
+work only under the conservative [activity/deadline summary](activity-dirty-regions-and-waking.md#derived-resident-bookkeeping).
+Region transitions still inspect every resident block, and epoch wrap retains
+the exact clear contract. Work remains bounded by resident and candidate capacities;
 core candidates count distinct cores per chunk (several blocks touching one core
 count once since the 2026-11-06 #406
 [stress-canvas correction](../audits/2026-11-06-stress-canvas.md)), so re-entry can

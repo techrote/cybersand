@@ -221,7 +221,17 @@ func run() -> void:
 	main=current_scene
 	ui=main.shared_workbench
 	if await until(func()->bool: return not ui.applied.is_empty() and not ui.busy(),"blank workbench installed"):
-		await test_roster()
+		# The ordinary workspace now groups these original controls under Actors & sources.
+		# Open that production group before exercising the existing pointer/accelerator path.
+		var layout: Node = ui.workspace_layout
+		if check(is_instance_valid(layout) and is_instance_valid(layout.tabs), "production control groups mounted"):
+			layout.set_collapsed(false)
+			layout.tabs.current_tab = 1
+			await process_frame
+			await process_frame
+			if check(ui._roster.is_visible_in_tree() and ui._model.is_visible_in_tree(),
+					"Actors & sources exposes the original pilot and placement controls"):
+				await test_roster()
 	main.queue_free()
 	await process_frame
 	await process_frame

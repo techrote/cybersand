@@ -1,0 +1,28 @@
+test_actual_census_and_invalid_hole_required (__main__.GraphicalRefusal.test_actual_census_and_invalid_hole_required) ... ok
+test_all_thirty_one_native_endpoints_required (__main__.GraphicalRefusal.test_all_thirty_one_native_endpoints_required) ... ok
+test_authored_reopen_receipt_cannot_be_omitted (__main__.GraphicalRefusal.test_authored_reopen_receipt_cannot_be_omitted) ... ok
+test_capture_watchdog_and_tick_targets_cannot_be_relabelled (__main__.GraphicalRefusal.test_capture_watchdog_and_tick_targets_cannot_be_relabelled) ... ok
+test_coherent_smaller_world_cannot_impersonate_declared_landscape (__main__.GraphicalRefusal.test_coherent_smaller_world_cannot_impersonate_declared_landscape) ... ok
+test_complete_synthetic_contract (__main__.GraphicalRefusal.test_complete_synthetic_contract) ... ok
+test_failed_acknowledgement_refused (__main__.GraphicalRefusal.test_failed_acknowledgement_refused) ... ok
+test_fake_rest_or_invalid_performance_refused (__main__.GraphicalRefusal.test_fake_rest_or_invalid_performance_refused) ... ok
+test_frame_path_digest_dimensions_and_pixels_are_bound (__main__.GraphicalRefusal.test_frame_path_digest_dimensions_and_pixels_are_bound) ... ok
+test_headless_and_other_engine_refused (__main__.GraphicalRefusal.test_headless_and_other_engine_refused) ... ok
+test_missing_and_duplicate_landscape_refused (__main__.GraphicalRefusal.test_missing_and_duplicate_landscape_refused) ... ok
+test_other_source_or_runtime_refused (__main__.GraphicalRefusal.test_other_source_or_runtime_refused) ... ok
+test_owner_acceptance_cannot_be_inferred (__main__.GraphicalRefusal.test_owner_acceptance_cannot_be_inferred) ... ok
+test_partial_selection_refused (__main__.GraphicalRefusal.test_partial_selection_refused) ... ok
+test_prepainted_final_population_refused (__main__.GraphicalRefusal.test_prepainted_final_population_refused) ... ok
+test_short_window_cannot_be_pass (__main__.GraphicalRefusal.test_short_window_cannot_be_pass) ... ok
+test_stale_generation_revision_or_tick_refused (__main__.GraphicalRefusal.test_stale_generation_revision_or_tick_refused) ... ok
+test_water_change_refused (__main__.GraphicalRefusal.test_water_change_refused) ... ok
+test_mismatched_preserved_owner_refused_before_wrapper_creation (__main__.OwnerGuidePackageGuards.test_mismatched_preserved_owner_refused_before_wrapper_creation) ... ok
+test_missing_preserved_owner_refused_before_wrapper_creation (__main__.OwnerGuidePackageGuards.test_missing_preserved_owner_refused_before_wrapper_creation) ... ok
+test_old_top_level_copy_cannot_replace_wrapper (__main__.OwnerGuidePackageGuards.test_old_top_level_copy_cannot_replace_wrapper) ... ok
+test_preserved_owner_mutation_after_preparation_refused (__main__.OwnerGuidePackageGuards.test_preserved_owner_mutation_after_preparation_refused) ... ok
+test_staged_wrapper_owner_and_gallery_links_resolve (__main__.OwnerGuidePackageGuards.test_staged_wrapper_owner_and_gallery_links_resolve) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.382s
+
+OK

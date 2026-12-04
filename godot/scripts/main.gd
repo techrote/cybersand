@@ -6301,12 +6301,21 @@ func _advance_prepared_physical_candidate() -> void:
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,"initial body identity changed")
 			_prepared_physical_ready_sent = true
 			return
+		if _pending_physical_candidate.has_method(&"observe_worker_admission"):
+			_pending_physical_candidate.observe_worker_admission(publication.get("worker_admission_diagnostics",{}))
 		if not _pending_physical_candidate.install_terrain(publication.terrain):
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,_pending_physical_candidate.last_error)
 			_prepared_physical_ready_sent = true
 			return
+	# A prepared Workbench owner holds physics frozen until its terrain is
+	# installed, as in lock-step: spend the same bounded larger per-frame
+	# budget rather than idling across several rendered frames.
+	var workbench_owner: bool = str(pending_microscenario_apply.get("definition",{}).get("id","")) \
+		== CyberMicroScenarioContract.WORKBENCH_ID
 	if not _pending_physical_candidate.verify_physics_frame() \
-		or not _pending_physical_candidate.prepare_terrain_budget(HARD_SURFACE_CHUNKS_PER_FRAME,HARD_SURFACE_FRAME_BUDGET_USEC):
+		or not _pending_physical_candidate.prepare_terrain_budget(
+			WORKBENCH_HARD_SURFACE_CHUNKS_PER_FRAME if workbench_owner else HARD_SURFACE_CHUNKS_PER_FRAME,
+			WORKBENCH_HARD_SURFACE_FRAME_BUDGET_USEC if workbench_owner else HARD_SURFACE_FRAME_BUDGET_USEC):
 		simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,
 			_pending_physical_candidate.last_error)
 		_prepared_physical_ready_sent = true
@@ -6320,6 +6329,9 @@ func _adopt_prepared_physical_candidate() -> void:
 	# Retire the old owner only after native and worker state accepted this graph.
 	var accepted: RefCounted = _pending_physical_candidate
 	_pending_physical_candidate = null
+	if accepted.has_method(&"observe_worker_commit"):
+		accepted.observe_worker_commit(simulation_worker.prepared_physical_commit_marks(),
+			int(_prepared_physical_identity.get("token",0)))
 	_close_physical_actors()
 	_close_prepared_reference_bodies()
 	for body: RigidBody2D in [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]:
@@ -8857,6 +8869,8 @@ func material_name(material_id: int) -> String:
 		CyberCellWorld.LED_WHITE:
 			return "LED white"
 		_:
-			if material_id >= CyberCellWorld.FIRST_BUILDING_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
+			if material_id >= CyberCellWorld.FIRST_BUILDING_MATERIAL and material_id <= CyberCellWorld.LAST_BUILDING_MATERIAL:
 				return CyberCellWorld.BUILDING_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_BUILDING_MATERIAL]
+			if material_id >= CyberCellWorld.FIRST_RENAISSANCE_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
+				return CyberCellWorld.RENAISSANCE_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_RENAISSANCE_MATERIAL]
 			return "material-%d" % material_id

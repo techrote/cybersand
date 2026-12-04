@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-30
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -48,6 +48,65 @@ PR and its dated audit. Genuine-model, visual preference, physical input and
 merge remain owner-pending. #790's separate wizard programme and live AutoArt are
 deferred. Generic camera/toolbar, ObjectShard and the parallel performance work
 remain outside this mission.
+
+## Production performance convergence — 2026-11-30
+
+[Draft PR #815](../operations/production-convergence-closeout.md) implements the accepted Wave, polling, epoch and resident-World portfolio on accepted main. Exact-source qualification, source-matched runtimes and owner physical acceptance remain separate gates; no merge is authorized.
+
+
+## Material Renaissance performance closure — 2026-12-03
+
+[Performance closure 004](../operations/material-performance-closure-004/README.md) works on its own cumulative successor branch. The authenticated #876 campaign ended with 24 successful jobs, three failures and a skipped publisher; both compact Windows consumers subsequently passed for that original source. Five original mandatory admission blockers remain the engineering obligations. New experiments and scientific supplements require final-source qualification; no original contract, latency threshold or physical owner acceptance is silently changed.
+
+## Material Renaissance cumulative convergence — 2026-12-02
+
+[Material Convergence 002](../operations/material-convergence-002/README.md) preserves the complete #864/#868 ancestry and accepted main while investigating exact botanical acceleration, derived storage and largest-world admission. The latest scout has corrected Windows checkout and passed actual MSVC; the earlier largest one-worker forest budget failure and AMD ordinary-rest observations remain open. Final source qualification and physical owner acceptance are separate gates.
+
+## Botanical Renaissance — second-generation development
+
+[MEGAFLORA-PERFORMANCE-001](../operations/megaflora/performance-001/README.md), [Draft/HOLD PR #864](https://github.com/techrote/cybersand/pull/864), develops exact botanical and native scheduling optimisations over pinned #862 source. Original failed costs, 95% retention, portable delivery and physical owner acceptance remain independently qualified. Production integration stays with #839/#838.
+
+[MEGAFLORA-002](../operations/megaflora/botanical-renaissance-mission.md), [Draft/HOLD PR #862](https://github.com/techrote/cybersand/pull/862), builds on the reconciled #843/#827/#823 lineage and accepted #845 artifact custody. The candidate catalogue has 31 botanical identities (167–197), including 12 appended families, and 198 allocated material slots. Bounded development uses the existing high byte of `state_a`; low-byte nutrients, the eight-byte cell layout, finite Water and local parent support remain authoritative. Thirteen new seed-only habitats are available through the ordinary Materials Lab demonstration route. Development native results and actual local graphical operation are recorded separately from final source-bound hosted qualification. The inherited 94.3084% sparse-rest result still fails its unchanged 95% threshold; exact Wave Flow live continuation and physical Windows acceptance remain unqualified. See the [owner guide](../operations/megaflora/botanical-renaissance-owner.md) and the three morphology guides for concrete recipes and limits.
+
+## Megaflora — landscape-scale candidate
+
+[MEGAFLORA-001 mission and original outcomes](../operations/megaflora/mission.md) owns the Draft/HOLD extension on [PR #827](https://github.com/techrote/cybersand/pull/827), stacked on #823. Nineteen candidate species at IDs 167–185 add local root/wood/canopy roles, finite resource transfer and support loss using existing cell storage; catalogue schema 4 has 186 allocated slots. Checkpoint `c2b78668` passed hosted Linux/Windows native suites, 34 Linux scale cases and the source-matched graphical application (932 checks, twenty early-growth frames). Refined runtime `3fe916bd` now passes clean Linux/Windows native qualification (35/24 scale cases) and the grown-stage graphical campaign (949 application checks, 2,484 recipe checks, twenty verified frames). Final implementation `b40ed58e` also passes both native platforms and the complete eighteen-process current-consumer application campaign; documentation passes on its recorded PR-merge checkout with identical protected flora inputs. [Exact cloud costs and limitations](../operations/megaflora/cloud-qualification.md) include 19.43 native ticks/s for the 8192-wide active forest and poor software-rendered frame cadence. The 8192-wide active forest remains costly; the original #813 sparse-rest failure remains unresolved. The owner's positive #813 evaluation supports the direction and does not waive that limit. There is no physical Windows evaluation in this mission. Predecessor sections retain their original source scope.
+
+## Material Renaissance 002 — experimental successor
+
+[Mission and dispositions](../operations/material-renaissance-002/mission.md) · [Owner gallery tour](../operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](../operations/material-renaissance-002/performance-closure.md).
+
+The separate Draft/HOLD successor preserves #813 and adds six candidate primitives at IDs 161–166: seeded crystals, capillary Oil transport, finite foam, boundary construction, persistent signal memory and paid nutrient delivery. Six ordinary editable gallery starts expose their interactions. Catalogue schema 3 has 167 allocated slots and isolated synthetic fixture 167. All experiments remain explicitly provisional; the original performance failure and physical owner acceptance remain separate gates. The predecessor section below retains its #813 scope.
+
+## Material Renaissance — 2026-11-30
+
+**Implemented candidate / Draft/HOLD, [PR #813](https://github.com/techrote/cybersand/pull/813):**
+[MATERIAL-RENAISSANCE-001](../systems/material-renaissance.md) starts from accepted
+main `2e8d81dd9510657e537e52a6e9e493e9576bf89c` and appends 29 materials at IDs
+132–160. There are 161 allocated slots, reserved ID 10, and 159 paintable materials
+plus the Empty eraser. IDs 0–131 retain their identities and descriptor rows.
+Authoring catalogue schema 2 places the isolated synthetic fixture at ID 161;
+this is not a native save-format change. The immutable historical compatibility
+baseline remains intact, with an explicit source-qualified successor guard.
+
+The [exotic family](../operations/material-renaissance/exotic-materials.md) adds
+gas, resin, porous capture, conductive powder and finite nanomaterial recipes.
+The [living family](../systems/material-renaissance-living.md) adds six flora,
+one spore and four selective finite-life critters. Both use existing local native
+kernels and compact state. Nine names from the recovered 36-concept proposal are
+implemented; 27 remain deferred. Pinned Xenocean programs inform growth and
+interaction ideas without importing an ecology engine or per-plant objects.
+
+Four ordinary Workbench starts and existing Materials Lab controls provide the
+[owner evaluation route](../operations/material-renaissance/owner-evaluation.md).
+Runtime source `41da04299612101cebc5df9787a697329177d653` has completed Linux/Windows
+graphical and independently extracted portable-evaluator qualification. The registered
+[performance campaign](../operations/material-renaissance/performance-registration.md)
+passes eleven of twelve median gates; the 2048-square sparse-rest four-worker
+row retains 94.3084% against its unchanged 95% gate. Closing documentation is
+`b9f3e0f579a63b286a9cbf77968578debb0988c0`; earlier lane-local evidence keeps its scope. Physical owner acceptance is pending; no merge
+or Ready promotion is authorized. The dated Materials Lab and experimental-ID
+entries below retain their original checkpoint scope.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
@@ -413,9 +472,11 @@ complete reaction comparisons, preset path aliases, cancellable subprocesses,
 imported controls and incremental reference replay. The
 [qualification record](../audits/2026-11-11-materials-lab-v1.md) states executed
 platforms and limits. This advances #353/#355/#356 under the owner's new bounded
-implementation authorization; broad #352–356 remain open. Production has its
-unchanged 132 slots, reserved10, 56 pair rules and legacy World authority.
-Synthetic132 is descriptor-test-only. Existing-ID density/RGBA, admitted viscosity
+implementation authorization; broad #352–356 remain open. At this November 2026
+checkpoint, production retained 132 slots, reserved10, 56 pair rules and legacy
+World authority; synthetic132 was descriptor-test-only. The
+[Material Renaissance successor](#material-renaissance--2026-11-30) separately
+qualifies the later catalogue allocation. Existing-ID density/RGBA, admitted viscosity
 and pair edits execute in isolated compiled Worlds with native cell/quantity,
 repeat, one/four-worker and same-build persistence checks. Capability/projection
 edits are refused by that World backend. Candidate tests do not install a
@@ -1460,7 +1521,7 @@ It is an aesthetic showcase; existing physics programmes retain their own gates.
 | Cellular authority and platform owners | Native World; asynchronous desktop GDScript owner, synchronous Web callbacks with optional internal pool; [threading](../architecture/simulation-tick-and-threading.md) |
 | Scheduler and storage | Sparse chunks, phased in-place jobs, explicit capacities and activity sleep; [chunk/tile model](../architecture/chunk-tile-and-buffer-model.md), [storage](../systems/world-storage-and-interest-region.md) |
 | Procedural generation candidates | Opt-in Strata, Flow Network and District Grammar; theme/brush/override/module recipes plus bounded scalar fields, masked context guidance and aggregate materials; copied chunk proposals and explicit fresh-chunk admission; [generation contract](../systems/procedural-world-generation.md), [field/modifier contract](../systems/procedural-generation-fields-and-modifiers.md) |
-| Materials | Bounded adapted kernels, mass-conserving native Water, discrete fallback, secondary interaction lanes; 51 MAT-002 building materials (IDs 81–131) with combustion and 42 versioned pair reactions; [materials](../systems/materials-and-rule-kernels.md), [building catalogue](../systems/building-material-catalogue.md), [Water](../systems/water-design.md). Source/runtime publication and completed-test scope are recorded in the [MAT-002 review](../audits/2026-10-19-mat002-review-and-validation.md). |
+| Materials | Bounded adapted kernels, mass-conserving native Water, discrete fallback and secondary interaction lanes; 51 MAT-002 building materials (IDs 81–131) with combustion and 42 versioned pair reactions. The [Draft/HOLD Renaissance successor](../systems/material-renaissance.md) appends 29 materials at IDs 132–160 with separately scoped qualification. [Materials](../systems/materials-and-rule-kernels.md), [building catalogue](../systems/building-material-catalogue.md), [Water](../systems/water-design.md) and the historical [MAT-002 review](../audits/2026-10-19-mat002-review-and-validation.md) retain their respective contracts and evidence. |
 | Field storage and events | Optional temperature storage and bounded explosions; no general heat/pressure/wind solver; [field roadmap](../systems/smoke-heat-pressure-roadmap.md) |
 | Bodies and character | Main-thread Rapier, 64-ID rectangular native coupling, static terrain packets, 46 articulated [physical actors](../systems/physical-actor-rigs.md), shared keyboard/demo/policy control and usables; SetP circles retain conservative square native masks; sampled and single-hull references remain available |
 | Human movement playground | Seven [player presets](../systems/player-control-playground.md), keyboard/gamepad sampler, acrobat chains and separate leased native Sand/Water fields; course checkpoints and focused tests are not human feel or route-completion acceptance |

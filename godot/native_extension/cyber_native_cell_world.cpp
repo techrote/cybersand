@@ -1,4 +1,6 @@
 #include "cyber_native_cell_world.hpp"
+#include "worker_poll_wait.hpp"
+#include "cybersand/hard_surface_rectangles.hpp"
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/default_demo_recipe.hpp"
@@ -156,6 +158,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_liquid_construction_attempt"), &CyberNativeCellWorld::get_liquid_construction_attempt);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("auto_worker_threads", "logical_threads"), &CyberNativeCellWorld::auto_worker_threads);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("logical_processor_count"), &CyberNativeCellWorld::logical_processor_count);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("precise_delay_usec", "usec"),
+                                &CyberNativeCellWorld::precise_delay_usec);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("create_gameplay_world"),
                                 &CyberNativeCellWorld::create_gameplay_world);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("gameplay_water_options"),
@@ -304,6 +308,10 @@ std::int64_t CyberNativeCellWorld::auto_worker_threads(std::int64_t logical_thre
 
 std::int64_t CyberNativeCellWorld::logical_processor_count() {
     return std::max(1U, std::thread::hardware_concurrency());
+}
+
+void CyberNativeCellWorld::precise_delay_usec(std::int64_t usec) {
+    cybersand::host::precise_delay_usec(usec);
 }
 
 void CyberNativeCellWorld::create_world() {
@@ -1662,110 +1670,35 @@ Dictionary CyberNativeCellWorld::diagnostic_hard_surface_packet_stats() const {
 PackedInt32Array CyberNativeCellWorld::hard_surface_chunks_from_cells(const PackedByteArray& material_cells, Vector2i canvas) {
     if (material_cells.size() != static_cast<std::int64_t>(canvas.x) * canvas.y)
         throw std::invalid_argument("Finite material projection has an invalid size");
-    PackedInt32Array result;
     // Collision chunks are intentionally smaller than storage chunks. The
     // main-thread PhysicsServer budget can stop only between complete chunks,
     // so 64x64 bounds a pathological fragmented replacement far better than
     // the previous 128x128 atomic unit.
-    constexpr std::int32_t chunk_size = 64;
-    const auto chunk_columns = canvas.x / chunk_size;
-    const auto chunk_rows = canvas.y / chunk_size;
-    const auto chunk_count = chunk_columns * chunk_rows;
-    if (canvas.x % chunk_size || canvas.y % chunk_size) throw std::invalid_argument("Invalid terrain chunk extent");
-
-    struct Rectangle {
-        std::int32_t x = 0;
-        std::int32_t y = 0;
-        std::int32_t width = 0;
-        std::int32_t height = 0;
-    };
-    const auto run_key = [](std::int32_t x, std::int32_t width) {
-        return (static_cast<std::uint64_t>(static_cast<std::uint32_t>(x)) << 32U) |
-               static_cast<std::uint32_t>(width);
-    };
-
-    std::vector<std::vector<Rectangle>> chunk_rectangles(static_cast<std::size_t>(chunk_count));
+    if (canvas.x <= 0 || canvas.y <= 0 || canvas.x % 64 || canvas.y % 64)
+        throw std::invalid_argument("Invalid terrain chunk extent");
+    static const auto hard = [] {
+        std::array<bool, 256> table{};
+        for (std::size_t id = 0; id < table.size(); ++id)
+            table[id] = cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(id));
+        return table;
+    }();
+    const auto words = static_cast<std::size_t>(canvas.x / 64);
+    std::vector<std::uint64_t> rows(words * static_cast<std::size_t>(canvas.y), 0U);
     const auto* cells = material_cells.ptr();
-    for (std::int32_t chunk_y = 0; chunk_y < chunk_rows; ++chunk_y) {
-        for (std::int32_t chunk_x = 0; chunk_x < chunk_columns; ++chunk_x) {
-            const auto chunk_index = chunk_y * chunk_columns + chunk_x;
-            const auto minimum_x = chunk_x * chunk_size;
-            const auto maximum_x = minimum_x + chunk_size;
-            const auto minimum_y = chunk_y * chunk_size;
-            const auto maximum_y = minimum_y + chunk_size;
-            auto& completed = chunk_rectangles[static_cast<std::size_t>(chunk_index)];
-            std::unordered_map<std::uint64_t, Rectangle> active;
-            std::unordered_map<std::uint64_t, Rectangle> next;
-            active.reserve(static_cast<std::size_t>(chunk_size / 2 + 1));
-            next.reserve(static_cast<std::size_t>(chunk_size / 2 + 1));
-
-            for (auto y = minimum_y; y < maximum_y; ++y) {
-                next.clear();
-                auto x = minimum_x;
-                while (x < maximum_x) {
-                    while (x < maximum_x &&
-                           !cybersand::MaterialRules::is_hard_surface(
-                               static_cast<cybersand::Material>(
-                                   cells[y * canvas.x + x]))) {
-                        ++x;
-                    }
-                    if (x >= maximum_x) break;
-                    const auto first_x = x;
-                    while (x < maximum_x &&
-                           cybersand::MaterialRules::is_hard_surface(
-                               static_cast<cybersand::Material>(
-                                   cells[y * canvas.x + x]))) {
-                        ++x;
-                    }
-                    const auto width = x - first_x;
-                    const auto key = run_key(first_x, width);
-                    const auto previous = active.find(key);
-                    next.emplace(key, previous == active.end()
-                                          ? Rectangle{first_x, y, width, 1}
-                                          : Rectangle{previous->second.x,
-                                                      previous->second.y,
-                                                      previous->second.width,
-                                                      previous->second.height + 1});
-                }
-                for (const auto& [key, rectangle] : active) {
-                    if (!next.contains(key)) completed.push_back(rectangle);
-                }
-                active.swap(next);
-            }
-            for (const auto& [key, rectangle] : active) {
-                (void)key;
-                completed.push_back(rectangle);
-            }
-            std::sort(completed.begin(), completed.end(),
-                      [](const Rectangle& left, const Rectangle& right) {
-                          if (left.y != right.y) return left.y < right.y;
-                          if (left.x != right.x) return left.x < right.x;
-                          if (left.height != right.height) {
-                              return left.height < right.height;
-                          }
-                          return left.width < right.width;
-                      });
-        }
+    for (std::int64_t y = 0; y < canvas.y; ++y) {
+        auto* row = rows.data() + static_cast<std::size_t>(y) * words;
+        const auto* source = cells + y * canvas.x;
+        for (std::int64_t x = 0; x < canvas.x; ++x)
+            if (hard[source[x]]) row[static_cast<std::size_t>(x) / 64U] |= std::uint64_t{1} << (x % 64);
     }
+    return hard_surface_chunks_from_rows(rows, canvas);
+}
 
-    std::size_t rectangle_count = 0;
-    for (const auto& rectangles : chunk_rectangles) rectangle_count += rectangles.size();
-    const auto header_size = static_cast<std::size_t>(chunk_count + 2);
-    result.resize(static_cast<std::int64_t>(
-        header_size + rectangle_count * 4U));
-    auto* packed = result.ptrw();
-    packed[0] = chunk_count;
-    auto cursor = header_size;
-    for (std::size_t chunk_index = 0; chunk_index < chunk_rectangles.size(); ++chunk_index) {
-        packed[1U + chunk_index] = static_cast<std::int32_t>(cursor);
-        for (const auto& rectangle : chunk_rectangles[chunk_index]) {
-            packed[cursor++] = rectangle.x;
-            packed[cursor++] = rectangle.y;
-            packed[cursor++] = rectangle.width;
-            packed[cursor++] = rectangle.height;
-        }
-    }
-    packed[1U + chunk_rectangles.size()] = static_cast<std::int32_t>(cursor);
+PackedInt32Array CyberNativeCellWorld::hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i canvas) {
+    const auto packed = cybersand::hard_surface::chunk_rectangles(rows, canvas.x, canvas.y);
+    PackedInt32Array result;
+    if (result.resize(static_cast<std::int64_t>(packed.size())) != OK) throw std::bad_alloc();
+    std::copy(packed.begin(), packed.end(), result.ptrw());
     return result;
 }
 

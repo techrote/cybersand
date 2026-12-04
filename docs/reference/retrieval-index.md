@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-02
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -20,9 +20,7 @@ owns qualification dispositions and the independent component sequence. New
 [focused questions](retrieval-questions-workbench-production-002.json) supplement
 the original creative and general question populations. NetGraph is absent from
 this ordinary candidate; its separate measurements do not qualify enabled modes.
-
 ## Creative Art and Architecture workflow 003
-
 Use the [first-use and recovery route](../operations/art-architecture-workflow-003-evaluation.md)
 for Review context, Approve and send, local correction, saved proposal reuse,
 connected assembly recipes, inspected next-part suggestions and native results.
@@ -32,7 +30,27 @@ evidence states and mock-only AutoArt boundaries.
 [Focused questions](retrieval-questions-creative-workflow.json) are additive to
 the unchanged general retrieval set. Draft/HOLD and physical acceptance remain
 distinct from native fixture execution.
-
+## Botanical Renaissance — MEGAFLORA-002
+| Question | Current route |
+| --- | --- |
+| How is landscape-scale botanical computation optimised without weakening biology or performance gates? | [Performance mission and exact-source policy](../operations/megaflora/performance-001/README.md), [physical owner and ready comparison route](../operations/megaflora/performance-001/owner-evaluation.md) |
+| Which giant trees, understory colonies and exotic organisms are available, and what actually grew? | [Expedition](../operations/megaflora/botanical-renaissance-mission.md), [unified 31-species morphology and scale atlas](../operations/megaflora/botanical-renaissance-atlas.md), [woody development](../operations/megaflora/botanical-renaissance-woody.md), [landscape botany](../operations/megaflora/botanical-renaissance-colonies.md), [fungal and exotic morphology](../operations/megaflora/botanical-renaissance-fungi.md) |
+| How do finite nutrients, local structural dependencies and dormant tissue fit in eight bytes per cell? | [Shared developmental state and scope](../operations/megaflora/botanical-renaissance-mission.md#implementation) |
+| How do I open the botanical habitats and distinguish authored starts, live continuation and physical Windows acceptance? | [Owner evaluation](../operations/megaflora/botanical-renaissance-owner.md), including wide-canvas limits and the unresolved Wave Flow continuation boundary |
+## Material Renaissance — Draft/HOLD
+| Question | Canonical route |
+| Which 29 materials were added, are old IDs stable, and why is the synthetic fixture now 161? | [Integrated material contract](../systems/material-renaissance.md), [material kernels](../systems/materials-and-rule-kernels.md) |
+| Which historical nanotechnology concepts and Xenocean plant/critter ideas actually became materials? | [36-concept disposition](../operations/material-renaissance/exotic-materials.md#historical-36-concept-disposition), [pinned living-pixel intake](../systems/material-renaissance-living.md#xenocean-source-intake-and-adaptation) |
+| How do finite flora, spores, pollen, decomposers and predators interact without an ecology engine? | [Living-pixel state and costs](../systems/material-renaissance-living.md#state-cadence-and-finite-costs), [living recipes](../systems/material-renaissance-living.md#useful-interaction-recipes) |
+| What pays for repair and growth, and can an excitable loop outlast its pulse source? | [Exotic recipes](../operations/material-renaissance/exotic-materials.md#paint-and-play-recipes) |
+| Which new liquids have working Materials Lab viscosity controls, and does viscosity change their fall speed? | [Native exotic consumer witnesses](../operations/material-renaissance/exotic-consumer-ledger.md#materials-lab-controls), [current-scene consumer map](../systems/material-audition-consumers.md) |
+| Where are the four playable starts, material help and portable Windows physical checks? | [Owner evaluation guide](../operations/material-renaissance/owner-evaluation.md) |
+| What do the source checks establish, and which Windows, performance and owner gates remain? | [Integrated qualification](../systems/material-renaissance.md), [performance registration](../operations/material-renaissance/performance-registration.md), [owner evaluation](../operations/material-renaissance/owner-evaluation.md) |
+[Focused Renaissance questions](retrieval-questions-material-renaissance.json)
+are additive. Existing frozen questions, historical source locks and predecessor
+runtime results retain their own scope. PR #813 remains Draft/HOLD with hosted
+Windows, integrated performance and physical owner acceptance pending at this
+checkpoint.
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)
@@ -183,7 +201,7 @@ For the combined #562 Materials Lab / #564 Workbench candidate, original source 
 | How do I audition material properties in the current Workbench World, revert configuration and save a named profile? | [Scene-local contract](../systems/material-audition.md), [actual consumer map](../systems/material-audition-consumers.md) |
 | How do I open the real Materials Lab and inspect declared versus effective native physics? | [Desktop launch and native inspection](../operations/materials-lab-authoring.md#browse-and-inspect-actual-behaviour) |
 | Which properties and reaction effects can I edit, and does compiled mean runtime-active? | [Candidate boundaries and states](../operations/materials-lab-authoring.md#supported-candidate-edits-and-state-transitions) |
-| How do presets round-trip, synthetic powder132 compile, and threshold0 reactions behave? | [Preset compilation](../operations/materials-lab-authoring.md#save-import-compile-and-compare), [reaction diagnostics](../operations/materials-lab-authoring.md#reaction-authoring-and-deterministic-diagnostics) |
+| How do presets round-trip, isolated synthetic powder compile, and threshold0 reactions behave? | [Preset compilation](../operations/materials-lab-authoring.md#save-import-compile-and-compare), [reaction diagnostics](../operations/materials-lab-authoring.md#reaction-authoring-and-deterministic-diagnostics); the [Renaissance successor](../systems/material-renaissance.md) moves the isolated fixture from historical ID 132 to 161 |
 | How do I test materials in an actual native owner and reproduce the same configuration? | [Native experiments](../operations/materials-lab-authoring.md#native-simulation-experiments-and-reproducible-cases) |
 | Can edited candidates change real movement or products, with a clean reference and quantity/persistence checks? | [Compiled candidate World comparison](../operations/materials-lab-authoring.md#compare-an-edited-candidate-in-a-real-native-world) |
 | How do I save an explicit compiled-World recipe and author retained-state or Metal charge effects? | [Source-bound World recipes](../operations/materials-lab-authoring.md#compare-an-edited-candidate-in-a-real-native-world), [endpoint effects v2](../operations/materials-lab-authoring.md#reaction-authoring-and-deterministic-diagnostics) |

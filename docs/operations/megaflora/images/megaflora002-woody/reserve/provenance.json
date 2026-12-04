@@ -1,0 +1,152 @@
+{
+  "schema": "cybersand.megaflora002.redwood-reserve-gallery.v1",
+  "disposition": "Draft/HOLD; optional mixed-result research, not a replacement catalogue scene",
+  "scope": "Native finite-resource comparison plus actual-policy authored-start save/reopen; not a graphical replay of these optional starts",
+  "source_input_key": "3ca366b121201a5f06244436c5ed3f6c116b40f6b1dac9e87041b28d0476c1df",
+  "source_manifest": "experiment-inputs.json",
+  "native_roles": [
+    "anchor",
+    "root",
+    "stem",
+    "branch",
+    "twig",
+    "foliage",
+    "dead",
+    "dormant"
+  ],
+  "species_index": "species array index 0 is material 167; index 30 is material 197",
+  "upper_crown_definition": "Redwood cells more than 400 cells above the original seed in each x partition; boundaries are midpoints between original seed x positions. This is spatial attribution, not organism identity.",
+  "timing_scope": "Concurrent local development runs; elapsed times are not a controlled performance comparison",
+  "interpretation": "Extra finite food redistributed crown development. Four upper-crown regions improved and four worsened; whole-Redwood tissue and foliage decreased despite larger summed upper-crown foliage. The published recipe remains unchanged.",
+  "rendering": "All ten 2048x1024 PNGs preserve native RGB exactly. Contact sheets use only labeled nearest-neighbor resizing.",
+  "authoring_checks": 19,
+  "additional_initial_potential": 633760,
+  "control_final_hash_reproduced": "aedc3ce7b5f7695b",
+  "scripts": {
+    "tools/megaflora002/redwood_reserve_report.py": "95eb140e03d57ed4b35ef2b5094bc107d5d5ea755fc7758236cb5bf351b05e29",
+    "tools/megaflora002/redwood_reserve_export.gd": "63e036867d2fe0875694ee36e0c207056db949aa6b9ae665253d4461a92986e0",
+    "native/bench/megaflora002_woody_reserve.cpp": "020b25e0a6b2d6b24daa30c476d50912ab364052120ad80e574decae131a1de0"
+  },
+  "files": [
+    {
+      "path": "authoring.json",
+      "bytes": 1649,
+      "sha256": "1064a46bda1a42024725a820f9c4357d59321f1acecef4f836074b1081fd84ac"
+    },
+    {
+      "path": "authoring.log",
+      "bytes": 1412,
+      "sha256": "7be130d1fb99718c221e30bf2b136c338be6efa4312c0c3457188386ed0005e9"
+    },
+    {
+      "path": "control/tick-0.png",
+      "bytes": 9339,
+      "sha256": "27a59931c798587e5a45cee8e66b753264ffff0c79104de6c0834230d2c8e86e"
+    },
+    {
+      "path": "control/tick-16384.png",
+      "bytes": 582455,
+      "sha256": "52d431d5788c93521a2f0d21b11b2fb3c876cd87e5136e73f12519e8a66031ce"
+    },
+    {
+      "path": "control/tick-32768.png",
+      "bytes": 633698,
+      "sha256": "727c57140f7e6733e8e6b949be01eb324133801278a6f8d0b0790959f036edb6"
+    },
+    {
+      "path": "control/tick-4096.png",
+      "bytes": 287579,
+      "sha256": "1cd662ec2f41e2168f39261c1e294fd9c20caa9e9ab560655025b7560c190478"
+    },
+    {
+      "path": "control/tick-8192.png",
+      "bytes": 398411,
+      "sha256": "f333a1007d6f0391b7713205986a9ddea393c7f34c65fb2665cae9cdc255a038"
+    },
+    {
+      "path": "control.log",
+      "bytes": 4338,
+      "sha256": "ccbf65e54a65420370f0c8512ed729d847edb617ff0b1ac8731d66f37d9ae05b"
+    },
+    {
+      "path": "control.rects",
+      "bytes": 1118,
+      "sha256": "815bacf9a2d46e9626ce9682d683554f527efc2459e5ca6bb1cc808bd97910cd"
+    },
+    {
+      "path": "enriched/tick-0.png",
+      "bytes": 11735,
+      "sha256": "27ade806f1d3805b18708b1a29c3bd7dc494073a1693329e9b25146e5c798b02"
+    },
+    {
+      "path": "enriched/tick-16384.png",
+      "bytes": 548591,
+      "sha256": "57510f73772a84e2444083c14171ad5c06fd5a2b28063a4ad979bb17b8b4c2b6"
+    },
+    {
+      "path": "enriched/tick-32768.png",
+      "bytes": 618910,
+      "sha256": "d70d704885fc25ee055d14ce8ede6f23ae0ba54d8d2197aef002f9b1227b8685"
+    },
+    {
+      "path": "enriched/tick-4096.png",
+      "bytes": 293082,
+      "sha256": "ac56a51267b8e8d8472da635c12b8299cf73015e034b593642de6fbe5f69955c"
+    },
+    {
+      "path": "enriched/tick-8192.png",
+      "bytes": 395126,
+      "sha256": "2e31da60896b6fae49990632f748aacce7305825035b58a2bedf369401693b8e"
+    },
+    {
+      "path": "enriched.log",
+      "bytes": 4362,
+      "sha256": "51455ffd238e3390b19f373e5f7ee3a1d09a192054c4f2045f534529e953ad28"
+    },
+    {
+      "path": "enriched.rects",
+      "bytes": 77968,
+      "sha256": "6f531c328b5c95d4f087e6eb784394a4fb3a2509027eea077e4208a5d9a54574"
+    },
+    {
+      "path": "experiment-inputs.json",
+      "bytes": 15213,
+      "sha256": "736aa3f073dc06d73089ca8818bd907e9e74f4e882d35782e08ae40444318a97"
+    },
+    {
+      "path": "lossless-compaction.json",
+      "bytes": 4129,
+      "sha256": "e8698b7805940c59245deb251ac507a8cd177a31cabce13ff30df57d564c07a0"
+    },
+    {
+      "path": "probe.inputs.json",
+      "bytes": 12129,
+      "sha256": "c9bcd251cc5379f6f55ee472526a8b179d051db72bb08abdc22eb959bfc27ee1"
+    },
+    {
+      "path": "reserve-comparison.png",
+      "bytes": 406423,
+      "sha256": "528d06e22cc65be107fb9ea974729791854c5798089eb9b00830280d382c8130"
+    },
+    {
+      "path": "reserve-stages.png",
+      "bytes": 171560,
+      "sha256": "291418cf78fc9e73e2cf044eb6f1a28eb2bbb218a81e0e5b26d73325214e9d07"
+    },
+    {
+      "path": "results.json",
+      "bytes": 21484,
+      "sha256": "48342443227059912508b5dcfd11100727003731780b3be760b1612b2c590bfa"
+    },
+    {
+      "path": "setup-redwood-reserve-control.json",
+      "bytes": 1751,
+      "sha256": "027bb2f66c647dca4583698f6917f39ee82233dd014787be0ebf3afdc5c8ffa7"
+    },
+    {
+      "path": "setup-redwood-reserve-enriched.json",
+      "bytes": 87919,
+      "sha256": "7345bb28d807e229be716f11b3d88b74fd559945a16af01c930116594a516244"
+    }
+  ]
+}

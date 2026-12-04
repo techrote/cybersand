@@ -1,0 +1,3470 @@
+{
+  "archive_custody": {
+    "archive_bytes": 1177184,
+    "archive_members": 190,
+    "archive_sha256": "b1170182fcc0608efadc66bc11bf052d011c2cc5adff24db0e685953e44ad8c2",
+    "artifact_id": 15698214906,
+    "artifact_name": "megaflora-performance-001-matched-botanical-fungal-512x512-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "download_receipt_sha256": "f060f60128de1f99f1c2df58d2ab77e3f6c9d9323c36d6fdb5945a9497099777"
+  },
+  "archive_sha256": "b1170182fcc0608efadc66bc11bf052d011c2cc5adff24db0e685953e44ad8c2",
+  "groups": [
+    {
+      "case": "botanical-fungal-512x512",
+      "common_completed_prefix_ticks": 8192,
+      "complete_full_window_population": true,
+      "damage_speedups": {},
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.665784939,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 96694272,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.652792,
+              "native_seconds": 1.65927095,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.977997,
+              "p95_ms": 1.399538,
+              "p99_ms": 1.446538,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 1005.8634486429115,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.652792,
+              "native_seconds": 1.665784939,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.000739,
+              "p95_ms": 1.273063,
+              "p99_ms": 1.399793,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4917.801697089302,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.229403,
+              "native_seconds": 0.006513989,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000555,
+              "p95_ms": 0.000768,
+              "p99_ms": 0.000787,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1001383.3305521394,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.229403,
+              "native_seconds": 0.00235303,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.080715,
+              "p95_ms": 0.109175,
+              "p99_ms": 0.229403,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 11049.582878246347,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.020722,
+              "native_seconds": 0.004160959,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000555,
+              "p95_ms": 0.000767,
+              "p99_ms": 0.000783,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1561418.8940578362,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.65927095,
+            "active_tick_p50_ms": 0.977997,
+            "active_tick_p95_ms": 1.399538,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 1005.86344864,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001945362,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.665784939,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 90459560,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196328,
+            "process_seconds": 1.746295388,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006513989,
+            "rest_tick_p50_ms": 0.000555,
+            "rest_tick_p95_ms": 0.000768,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4917.80169709,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.652792,
+            "tick_p50_ms": 0.000739,
+            "tick_p95_ms": 1.273063,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.8043566260000148,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.556744317,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 96768000,
+          "phases": {
+            "active": {
+              "maximum_ms": 0.655595,
+              "native_seconds": 0.555901604,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.34322,
+              "p95_ms": 0.437602,
+              "p99_ms": 0.473984,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 3002.329887143121,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 0.655595,
+              "native_seconds": 0.556744317,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.000125,
+              "p95_ms": 0.378867,
+              "p99_ms": 0.438652,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14714.115168956452,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.010441,
+              "native_seconds": 0.000842713,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000125,
+              "p95_ms": 0.000138,
+              "p99_ms": 0.000146,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7740476.295013842,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.010441,
+              "native_seconds": 1.4275e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.00015,
+              "p95_ms": 0.000183,
+              "p99_ms": 0.010441,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1821366.0245183888,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.00838,
+              "native_seconds": 0.000828438,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000125,
+              "p95_ms": 0.000138,
+              "p99_ms": 0.000143,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7842469.804620261,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.555901604,
+            "active_tick_p50_ms": 0.34322,
+            "active_tick_p95_ms": 0.437602,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 3002.32988714,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.000260195,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.556744317,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 90534008,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262504,
+            "process_seconds": 0.637745996,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.000842713,
+            "rest_tick_p50_ms": 0.000125,
+            "rest_tick_p95_ms": 0.000138,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14714.115169,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 0.655595,
+            "tick_p50_ms": 0.000125,
+            "tick_p95_ms": 0.378867,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.7011016509999877,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.564861994,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 96800768,
+          "phases": {
+            "active": {
+              "maximum_ms": 0.653988,
+              "native_seconds": 0.563999527,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.350325,
+              "p95_ms": 0.434233,
+              "p99_ms": 0.479473,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 2959.2223399151894,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 0.653988,
+              "native_seconds": 0.564861994,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.000128,
+              "p95_ms": 0.385309,
+              "p99_ms": 0.437233,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14502.657440252566,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.010971,
+              "native_seconds": 0.000862467,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000127,
+              "p95_ms": 0.000143,
+              "p99_ms": 0.000159,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7563187.924871328,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.010971,
+              "native_seconds": 1.4889e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.00015,
+              "p95_ms": 0.00019,
+              "p99_ms": 0.010971,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1746255.6249580227,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.007386,
+              "native_seconds": 0.000847578,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000127,
+              "p95_ms": 0.000143,
+              "p99_ms": 0.000158,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7665371.210673236,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.563999527,
+            "active_tick_p50_ms": 0.350325,
+            "active_tick_p95_ms": 0.434233,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 2959.22233992,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.000274712,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.564861994,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 90534008,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262504,
+            "process_seconds": 0.644310501,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.000862467,
+            "rest_tick_p50_ms": 0.000127,
+            "rest_tick_p95_ms": 0.000143,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14502.6574403,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 0.653988,
+            "tick_p50_ms": 0.000128,
+            "tick_p95_ms": 0.385309,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.7015850410000439,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.67369542,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 96698368,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.651448,
+              "native_seconds": 1.667322666,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.983531,
+              "p95_ms": 1.408913,
+              "p99_ms": 1.446382,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 1001.0060044370559,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.651448,
+              "native_seconds": 1.67369542,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.000556,
+              "p95_ms": 1.277269,
+              "p99_ms": 1.40972,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4894.558413740536,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.240035,
+              "native_seconds": 0.006372754,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000543,
+              "p95_ms": 0.000762,
+              "p99_ms": 0.000787,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1023576.3062562904,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.240035,
+              "native_seconds": 0.002382404,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.081409,
+              "p95_ms": 0.110312,
+              "p99_ms": 0.240035,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 10913.346350996724,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.020806,
+              "native_seconds": 0.00399035,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000543,
+              "p95_ms": 0.000761,
+              "p99_ms": 0.000781,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1628177.9793752427,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.667322666,
+            "active_tick_p50_ms": 0.983531,
+            "active_tick_p95_ms": 1.408913,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 1001.00600444,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001935317,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.67369542,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 90459560,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196328,
+            "process_seconds": 1.754611307,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006372754,
+            "rest_tick_p50_ms": 0.000543,
+            "rest_tick_p95_ms": 0.000762,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4894.55841374,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.651448,
+            "tick_p50_ms": 0.000556,
+            "tick_p95_ms": 1.277269,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.8031479890000242,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 1,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            0.655595,
+            0.653988
+          ],
+          "candidate_over_control": 2.970573007581057,
+          "candidate_p95_ms": [
+            0.437602,
+            0.434233
+          ],
+          "candidate_p99_ms": [
+            0.473984,
+            0.479473
+          ],
+          "candidate_ticks_per_second": [
+            3002.329887143121,
+            2959.2223399151894
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.652792,
+            1.651448
+          ],
+          "control_p95_ms": [
+            1.399538,
+            1.408913
+          ],
+          "control_p99_ms": [
+            1.446538,
+            1.446382
+          ],
+          "control_ticks_per_second": [
+            1005.8634486429115,
+            1001.0060044370559
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            0.655595,
+            0.653988
+          ],
+          "candidate_over_control": 2.9775479374185068,
+          "candidate_p95_ms": [
+            0.378867,
+            0.385309
+          ],
+          "candidate_p99_ms": [
+            0.438652,
+            0.437233
+          ],
+          "candidate_ticks_per_second": [
+            14714.115168956452,
+            14502.657440252566
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.652792,
+            1.651448
+          ],
+          "control_p95_ms": [
+            1.273063,
+            1.277269
+          ],
+          "control_p99_ms": [
+            1.399793,
+            1.40972
+          ],
+          "control_ticks_per_second": [
+            4917.801697089302,
+            4894.558413740536
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.010441,
+            0.010971
+          ],
+          "candidate_over_control": 7.557515686586974,
+          "candidate_p95_ms": [
+            0.000138,
+            0.000143
+          ],
+          "candidate_p99_ms": [
+            0.000146,
+            0.000159
+          ],
+          "candidate_ticks_per_second": [
+            7740476.295013842,
+            7563187.924871328
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.229403,
+            0.240035
+          ],
+          "control_p95_ms": [
+            0.000768,
+            0.000762
+          ],
+          "control_p99_ms": [
+            0.000787,
+            0.000787
+          ],
+          "control_ticks_per_second": [
+            1001383.3305521394,
+            1023576.3062562904
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.010441,
+            0.010971
+          ],
+          "candidate_over_control": 162.43833471567245,
+          "candidate_p95_ms": [
+            0.000183,
+            0.00019
+          ],
+          "candidate_p99_ms": [
+            0.010441,
+            0.010971
+          ],
+          "candidate_ticks_per_second": [
+            1821366.0245183888,
+            1746255.6249580227
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.229403,
+            0.240035
+          ],
+          "control_p95_ms": [
+            0.109175,
+            0.110312
+          ],
+          "control_p99_ms": [
+            0.229403,
+            0.240035
+          ],
+          "control_ticks_per_second": [
+            11049.582878246347,
+            10913.346350996724
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.00838,
+            0.007386
+          ],
+          "candidate_over_control": 4.862006589127938,
+          "candidate_p95_ms": [
+            0.000138,
+            0.000143
+          ],
+          "candidate_p99_ms": [
+            0.000143,
+            0.000158
+          ],
+          "candidate_ticks_per_second": [
+            7842469.804620261,
+            7665371.210673236
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.020722,
+            0.020806
+          ],
+          "control_p95_ms": [
+            0.000767,
+            0.000761
+          ],
+          "control_p99_ms": [
+            0.000783,
+            0.000781
+          ],
+          "control_ticks_per_second": [
+            1561418.8940578362,
+            1628177.9793752427
+          ]
+        }
+      }
+    },
+    {
+      "case": "botanical-fungal-512x512",
+      "common_completed_prefix_ticks": 8192,
+      "complete_full_window_population": true,
+      "damage_speedups": {},
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.673001151,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 96608256,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.686551,
+              "native_seconds": 1.666564908,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.980285,
+              "p95_ms": 1.407281,
+              "p99_ms": 1.446879,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 1001.4611444104642,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.686551,
+              "native_seconds": 1.673001151,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.000575,
+              "p95_ms": 1.274718,
+              "p99_ms": 1.409157,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4896.589578018766,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.204495,
+              "native_seconds": 0.006436243,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000545,
+              "p95_ms": 0.000765,
+              "p99_ms": 0.000791,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1013479.4475597021,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.204495,
+              "native_seconds": 0.002321462,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.08161,
+              "p95_ms": 0.121379,
+              "p99_ms": 0.204495,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 11199.838722322398,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.019793,
+              "native_seconds": 0.004114781,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000545,
+              "p95_ms": 0.000764,
+              "p99_ms": 0.000786,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1578941.8683521675,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.666564908,
+            "active_tick_p50_ms": 0.980285,
+            "active_tick_p95_ms": 1.407281,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 1001.46114441,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001955418,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.673001151,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 90459888,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196656,
+            "process_seconds": 1.752596052,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006436243,
+            "rest_tick_p50_ms": 0.000545,
+            "rest_tick_p95_ms": 0.000765,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4896.58957802,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.686551,
+            "tick_p50_ms": 0.000575,
+            "tick_p95_ms": 1.274718,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.8032717420000495,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.556478584,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 96694272,
+          "phases": {
+            "active": {
+              "maximum_ms": 0.909639,
+              "native_seconds": 0.55562558,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.342418,
+              "p95_ms": 0.435168,
+              "p99_ms": 0.478123,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 3003.8213863371807,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 0.909639,
+              "native_seconds": 0.556478584,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.000128,
+              "p95_ms": 0.378748,
+              "p99_ms": 0.437581,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14721.141541720139,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.010616,
+              "native_seconds": 0.000853004,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000127,
+              "p95_ms": 0.000141,
+              "p99_ms": 0.000146,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7647091.924539627,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.010616,
+              "native_seconds": 1.4489e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000151,
+              "p95_ms": 0.000189,
+              "p99_ms": 0.010616,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1794464.766374491,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.005999,
+              "native_seconds": 0.000838515,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000127,
+              "p95_ms": 0.00014,
+              "p99_ms": 0.000145,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7748221.558350178,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.55562558,
+            "active_tick_p50_ms": 0.342418,
+            "active_tick_p95_ms": 0.435168,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 3003.82138634,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.000264103,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.556478584,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 90534336,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262832,
+            "process_seconds": 0.637384032,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.000853004,
+            "rest_tick_p50_ms": 0.000127,
+            "rest_tick_p95_ms": 0.000141,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14721.1415417,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 0.909639,
+            "tick_p50_ms": 0.000128,
+            "tick_p95_ms": 0.378748,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.7014602180000225,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.556988518,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 96747520,
+          "phases": {
+            "active": {
+              "maximum_ms": 0.743957,
+              "native_seconds": 0.556148864,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.342816,
+              "p95_ms": 0.433497,
+              "p99_ms": 0.473257,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 3000.995071707995,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 0.743957,
+              "native_seconds": 0.556988518,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.379507,
+              "p99_ms": 0.435186,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14707.66404559887,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.010394,
+              "native_seconds": 0.000839654,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000125,
+              "p95_ms": 0.00014,
+              "p99_ms": 0.000152,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7768676.145174083,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.010394,
+              "native_seconds": 1.4178e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000148,
+              "p95_ms": 0.000187,
+              "p99_ms": 0.010394,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1833827.056002257,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.002182,
+              "native_seconds": 0.000825476,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000125,
+              "p95_ms": 0.000139,
+              "p99_ms": 0.000151,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7870610.411447456,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.556148864,
+            "active_tick_p50_ms": 0.342816,
+            "active_tick_p95_ms": 0.433497,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 3000.99507171,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.000257981,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.556988518,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 90534336,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262832,
+            "process_seconds": 0.637311694,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.000839654,
+            "rest_tick_p50_ms": 0.000125,
+            "rest_tick_p95_ms": 0.00014,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14707.6640456,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 0.743957,
+            "tick_p50_ms": 0.000126,
+            "tick_p95_ms": 0.379507,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.7012375619999602,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.665426747,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 96714752,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.597644,
+              "native_seconds": 1.659356435,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.975835,
+              "p95_ms": 1.394876,
+              "p99_ms": 1.432971,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 1005.8116296153092,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.597644,
+              "native_seconds": 1.665426747,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.000539,
+              "p95_ms": 1.275905,
+              "p99_ms": 1.395767,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4918.859394300337,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.212972,
+              "native_seconds": 0.006070312,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000533,
+              "p95_ms": 0.000751,
+              "p99_ms": 0.000772,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1074574.0910846097,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.212972,
+              "native_seconds": 0.002305518,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.080362,
+              "p95_ms": 0.13062,
+              "p99_ms": 0.212972,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 11277.29213131279,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.018834,
+              "native_seconds": 0.003764794,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000532,
+              "p95_ms": 0.00075,
+              "p99_ms": 0.000769,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1725725.2322437828,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.659356435,
+            "active_tick_p50_ms": 0.975835,
+            "active_tick_p95_ms": 1.394876,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 1005.81162962,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001811178,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.665426747,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 90459888,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196656,
+            "process_seconds": 1.74580983,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006070312,
+            "rest_tick_p50_ms": 0.000533,
+            "rest_tick_p95_ms": 0.000751,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4918.8593943,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.597644,
+            "tick_p50_ms": 0.000539,
+            "tick_p95_ms": 1.275905,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.8032179469999505,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 2,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            0.909639,
+            0.743957
+          ],
+          "candidate_over_control": 2.9915298686595317,
+          "candidate_p95_ms": [
+            0.435168,
+            0.433497
+          ],
+          "candidate_p99_ms": [
+            0.478123,
+            0.473257
+          ],
+          "candidate_ticks_per_second": [
+            3003.8213863371807,
+            3000.995071707995
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.686551,
+            1.597644
+          ],
+          "control_p95_ms": [
+            1.407281,
+            1.394876
+          ],
+          "control_p99_ms": [
+            1.446879,
+            1.432971
+          ],
+          "control_ticks_per_second": [
+            1001.4611444104642,
+            1005.8116296153092
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            0.909639,
+            0.743957
+          ],
+          "candidate_over_control": 2.9982128856573174,
+          "candidate_p95_ms": [
+            0.378748,
+            0.379507
+          ],
+          "candidate_p99_ms": [
+            0.437581,
+            0.435186
+          ],
+          "candidate_ticks_per_second": [
+            14721.141541720139,
+            14707.66404559887
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.686551,
+            1.597644
+          ],
+          "control_p95_ms": [
+            1.274718,
+            1.275905
+          ],
+          "control_p99_ms": [
+            1.409157,
+            1.395767
+          ],
+          "control_ticks_per_second": [
+            4896.589578018766,
+            4918.859394300337
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.010616,
+            0.010394
+          ],
+          "candidate_over_control": 7.38284138045739,
+          "candidate_p95_ms": [
+            0.000141,
+            0.00014
+          ],
+          "candidate_p99_ms": [
+            0.000146,
+            0.000152
+          ],
+          "candidate_ticks_per_second": [
+            7647091.924539627,
+            7768676.145174083
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.204495,
+            0.212972
+          ],
+          "control_p95_ms": [
+            0.000765,
+            0.000751
+          ],
+          "control_p99_ms": [
+            0.000791,
+            0.000772
+          ],
+          "control_ticks_per_second": [
+            1013479.4475597021,
+            1074574.0910846097
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.010616,
+            0.010394
+          ],
+          "candidate_over_control": 161.4214841744337,
+          "candidate_p95_ms": [
+            0.000189,
+            0.000187
+          ],
+          "candidate_p99_ms": [
+            0.010616,
+            0.010394
+          ],
+          "candidate_ticks_per_second": [
+            1794464.766374491,
+            1833827.056002257
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.204495,
+            0.212972
+          ],
+          "control_p95_ms": [
+            0.121379,
+            0.13062
+          ],
+          "control_p99_ms": [
+            0.204495,
+            0.212972
+          ],
+          "control_ticks_per_second": [
+            11199.838722322398,
+            11277.29213131279
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.005999,
+            0.002182
+          ],
+          "candidate_over_control": 4.726295113653353,
+          "candidate_p95_ms": [
+            0.00014,
+            0.000139
+          ],
+          "candidate_p99_ms": [
+            0.000145,
+            0.000151
+          ],
+          "candidate_ticks_per_second": [
+            7748221.558350178,
+            7870610.411447456
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.019793,
+            0.018834
+          ],
+          "control_p95_ms": [
+            0.000764,
+            0.00075
+          ],
+          "control_p99_ms": [
+            0.000786,
+            0.000769
+          ],
+          "control_ticks_per_second": [
+            1578941.8683521675,
+            1725725.2322437828
+          ]
+        }
+      }
+    },
+    {
+      "case": "botanical-fungal-512x512",
+      "common_completed_prefix_ticks": 8192,
+      "complete_full_window_population": true,
+      "damage_speedups": {},
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.661169536,
+          "observed_worker_population": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "peak_process_rss_bytes": 96624640,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.661659,
+              "native_seconds": 1.654785749,
+              "observed_workers_maximum": 3,
+              "p50_ms": 0.971876,
+              "p95_ms": 1.395913,
+              "p99_ms": 1.439111,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 1008.5897833049322,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.661659,
+              "native_seconds": 1.661169536,
+              "observed_workers_maximum": 3,
+              "p50_ms": 0.000559,
+              "p95_ms": 1.269332,
+              "p99_ms": 1.396079,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4931.465345629839,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.229565,
+              "native_seconds": 0.006383787,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000545,
+              "p95_ms": 0.000768,
+              "p99_ms": 0.000787,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1021807.2752114066,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.229565,
+              "native_seconds": 0.002348218,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.080232,
+              "p95_ms": 0.127375,
+              "p99_ms": 0.229565,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 11072.225832524919,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.019565,
+              "native_seconds": 0.004035569,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000545,
+              "p95_ms": 0.000767,
+              "p99_ms": 0.000782,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1609934.0638209877,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.654785749,
+            "active_tick_p50_ms": 0.971876,
+            "active_tick_p95_ms": 1.395913,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 1008.5897833,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001918543,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.661169536,
+            "nominal_scale_tier": 0,
+            "observed_workers": 3,
+            "owned_storage_estimate_bytes": 90459920,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196688,
+            "process_seconds": 1.743098806,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006383787,
+            "rest_tick_p50_ms": 0.000545,
+            "rest_tick_p95_ms": 0.000768,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4931.46534563,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.661659,
+            "tick_p50_ms": 0.000559,
+            "tick_p95_ms": 1.269332,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.803357707000032,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.557637536,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "peak_process_rss_bytes": 96739328,
+          "phases": {
+            "active": {
+              "maximum_ms": 0.68557,
+              "native_seconds": 0.556789084,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.343846,
+              "p95_ms": 0.430943,
+              "p99_ms": 0.477975,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 2997.544398697299,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 0.68557,
+              "native_seconds": 0.557637536,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.000127,
+              "p95_ms": 0.379141,
+              "p99_ms": 0.433307,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14690.546226070406,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.010381,
+              "native_seconds": 0.000848452,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.000141,
+              "p99_ms": 0.000158,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7688119.068609656,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.010381,
+              "native_seconds": 1.4269e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000151,
+              "p95_ms": 0.00021,
+              "p99_ms": 0.010381,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1822131.89431635,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.003443,
+              "native_seconds": 0.000834183,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.000141,
+              "p99_ms": 0.000157,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7788458.88731849,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.556789084,
+            "active_tick_p50_ms": 0.343846,
+            "active_tick_p95_ms": 0.430943,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 2997.5443987,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.000260118,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.557637536,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 90534368,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262864,
+            "process_seconds": 0.639116108,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.000848452,
+            "rest_tick_p50_ms": 0.000126,
+            "rest_tick_p95_ms": 0.000141,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14690.5462261,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 0.68557,
+            "tick_p50_ms": 0.000127,
+            "tick_p95_ms": 0.379141,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.7012072389999844,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.558988593,
+          "observed_worker_population": [
+            0,
+            1,
+            3
+          ],
+          "peak_process_rss_bytes": 96641024,
+          "phases": {
+            "active": {
+              "maximum_ms": 0.892447,
+              "native_seconds": 0.558134603,
+              "observed_workers_maximum": 3,
+              "p50_ms": 0.343748,
+              "p95_ms": 0.438943,
+              "p99_ms": 0.513378,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 2990.318089989486,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 0.892447,
+              "native_seconds": 0.558988593,
+              "observed_workers_maximum": 3,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.37868,
+              "p99_ms": 0.440663,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14655.039660174247,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.010146,
+              "native_seconds": 0.00085399,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.000141,
+              "p99_ms": 0.000148,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7638262.743123456,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.010146,
+              "native_seconds": 1.4111e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000152,
+              "p95_ms": 0.000196,
+              "p99_ms": 0.010146,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1842534.1931826235,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.007787,
+              "native_seconds": 0.000839879,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.000141,
+              "p99_ms": 0.000144,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7735638.109775336,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.558134603,
+            "active_tick_p50_ms": 0.343748,
+            "active_tick_p95_ms": 0.438943,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 2990.31808999,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.00026331,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.558988593,
+            "nominal_scale_tier": 0,
+            "observed_workers": 3,
+            "owned_storage_estimate_bytes": 90534368,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262864,
+            "process_seconds": 0.6397074,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.00085399,
+            "rest_tick_p50_ms": 0.000126,
+            "rest_tick_p95_ms": 0.000141,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14655.0396602,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 0.892447,
+            "tick_p50_ms": 0.000126,
+            "tick_p95_ms": 0.37868,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.701445743000022,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.670240574,
+          "observed_worker_population": [
+            0,
+            1,
+            3
+          ],
+          "peak_process_rss_bytes": 96673792,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.978777,
+              "native_seconds": 1.664050243,
+              "observed_workers_maximum": 3,
+              "p50_ms": 0.981044,
+              "p95_ms": 1.408976,
+              "p99_ms": 1.447633,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 1002.9745237686312,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.978777,
+              "native_seconds": 1.670240574,
+              "observed_workers_maximum": 3,
+              "p50_ms": 0.000547,
+              "p95_ms": 1.276588,
+              "p99_ms": 1.409123,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4904.682671180278,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.222294,
+              "native_seconds": 0.006190331,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000545,
+              "p95_ms": 0.00076,
+              "p99_ms": 0.000786,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1053740.0988735498,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.222294,
+              "native_seconds": 0.002452782,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.082736,
+              "p95_ms": 0.172485,
+              "p99_ms": 0.222294,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 10600.208253322146,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.018738,
+              "native_seconds": 0.003737549,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000545,
+              "p95_ms": 0.000759,
+              "p99_ms": 0.000778,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1738304.9693796656,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.664050243,
+            "active_tick_p50_ms": 0.981044,
+            "active_tick_p95_ms": 1.408976,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 1002.97452377,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001810798,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.670240574,
+            "nominal_scale_tier": 0,
+            "observed_workers": 3,
+            "owned_storage_estimate_bytes": 90459920,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196688,
+            "process_seconds": 1.751378517,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006190331,
+            "rest_tick_p50_ms": 0.000545,
+            "rest_tick_p95_ms": 0.00076,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4904.68267118,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.978777,
+            "tick_p50_ms": 0.000547,
+            "tick_p95_ms": 1.276588,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.802211476000025,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 4,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            0.68557,
+            0.892447
+          ],
+          "candidate_over_control": 2.9767193957611857,
+          "candidate_p95_ms": [
+            0.430943,
+            0.438943
+          ],
+          "candidate_p99_ms": [
+            0.477975,
+            0.513378
+          ],
+          "candidate_ticks_per_second": [
+            2997.544398697299,
+            2990.318089989486
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.661659,
+            1.978777
+          ],
+          "control_p95_ms": [
+            1.395913,
+            1.408976
+          ],
+          "control_p99_ms": [
+            1.439111,
+            1.447633
+          ],
+          "control_ticks_per_second": [
+            1008.5897833049322,
+            1002.9745237686312
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            0.68557,
+            0.892447
+          ],
+          "candidate_over_control": 2.9834428920846485,
+          "candidate_p95_ms": [
+            0.379141,
+            0.37868
+          ],
+          "candidate_p99_ms": [
+            0.433307,
+            0.440663
+          ],
+          "candidate_ticks_per_second": [
+            14690.546226070406,
+            14655.039660174247
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.661659,
+            1.978777
+          ],
+          "control_p95_ms": [
+            1.269332,
+            1.276588
+          ],
+          "control_p99_ms": [
+            1.396079,
+            1.409123
+          ],
+          "control_ticks_per_second": [
+            4931.465345629839,
+            4904.682671180278
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.010381,
+            0.010146
+          ],
+          "candidate_over_control": 7.3842601730495465,
+          "candidate_p95_ms": [
+            0.000141,
+            0.000141
+          ],
+          "candidate_p99_ms": [
+            0.000158,
+            0.000148
+          ],
+          "candidate_ticks_per_second": [
+            7688119.068609656,
+            7638262.743123456
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.229565,
+            0.222294
+          ],
+          "control_p95_ms": [
+            0.000768,
+            0.00076
+          ],
+          "control_p99_ms": [
+            0.000787,
+            0.000786
+          ],
+          "control_ticks_per_second": [
+            1021807.2752114066,
+            1053740.0988735498
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.010381,
+            0.010146
+          ],
+          "candidate_over_control": 169.09342406961764,
+          "candidate_p95_ms": [
+            0.00021,
+            0.000196
+          ],
+          "candidate_p99_ms": [
+            0.010381,
+            0.010146
+          ],
+          "candidate_ticks_per_second": [
+            1822131.89431635,
+            1842534.1931826235
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.229565,
+            0.222294
+          ],
+          "control_p95_ms": [
+            0.127375,
+            0.172485
+          ],
+          "control_p99_ms": [
+            0.229565,
+            0.222294
+          ],
+          "control_ticks_per_second": [
+            11072.225832524919,
+            10600.208253322146
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.003443,
+            0.007787
+          ],
+          "candidate_over_control": 4.636496033634137,
+          "candidate_p95_ms": [
+            0.000141,
+            0.000141
+          ],
+          "candidate_p99_ms": [
+            0.000157,
+            0.000144
+          ],
+          "candidate_ticks_per_second": [
+            7788458.88731849,
+            7735638.109775336
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.019565,
+            0.018738
+          ],
+          "control_p95_ms": [
+            0.000767,
+            0.000759
+          ],
+          "control_p99_ms": [
+            0.000782,
+            0.000778
+          ],
+          "control_ticks_per_second": [
+            1609934.0638209877,
+            1738304.9693796656
+          ]
+        }
+      }
+    },
+    {
+      "case": "botanical-fungal-512x512",
+      "common_completed_prefix_ticks": 8192,
+      "complete_full_window_population": true,
+      "damage_speedups": {},
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.670279413,
+          "observed_worker_population": [
+            0,
+            1,
+            4
+          ],
+          "peak_process_rss_bytes": 96616448,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.655353,
+              "native_seconds": 1.664039912,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.979145,
+              "p95_ms": 1.405163,
+              "p99_ms": 1.442876,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 1002.9807506203613,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.655353,
+              "native_seconds": 1.670279413,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.000545,
+              "p95_ms": 1.271956,
+              "p99_ms": 1.405546,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4904.568622615239,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.219604,
+              "native_seconds": 0.006239501,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000537,
+              "p95_ms": 0.000755,
+              "p99_ms": 0.000782,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1045436.1654882338,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.219604,
+              "native_seconds": 0.002409996,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.081806,
+              "p95_ms": 0.165113,
+              "p99_ms": 0.219604,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 10788.399648796098,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.019323,
+              "native_seconds": 0.003829505,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000537,
+              "p95_ms": 0.000753,
+              "p99_ms": 0.000774,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1696563.9162241595,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.664039912,
+            "active_tick_p50_ms": 0.979145,
+            "active_tick_p95_ms": 1.405163,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 1002.98075062,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001877528,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.670279413,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 90459952,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196720,
+            "process_seconds": 1.753069094,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006239501,
+            "rest_tick_p50_ms": 0.000537,
+            "rest_tick_p95_ms": 0.000755,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4904.56862262,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.655353,
+            "tick_p50_ms": 0.000545,
+            "tick_p95_ms": 1.271956,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.8032218569999827,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.557448061,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "peak_process_rss_bytes": 96677888,
+          "phases": {
+            "active": {
+              "maximum_ms": 0.754924,
+              "native_seconds": 0.556601327,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.344614,
+              "p95_ms": 0.433549,
+              "p99_ms": 0.472575,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 2998.5555532101703,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 0.754924,
+              "native_seconds": 0.557448061,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.378951,
+              "p99_ms": 0.43467,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14695.539500674664,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.010381,
+              "native_seconds": 0.000846734,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000125,
+              "p95_ms": 0.00014,
+              "p99_ms": 0.000149,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7703718.050769191,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.010381,
+              "native_seconds": 1.4274e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000148,
+              "p95_ms": 0.000191,
+              "p99_ms": 0.010381,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1821493.6247723133,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.008223,
+              "native_seconds": 0.00083246,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000125,
+              "p95_ms": 0.000139,
+              "p99_ms": 0.000148,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7804579.199000552,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.556601327,
+            "active_tick_p50_ms": 0.344614,
+            "active_tick_p95_ms": 0.433549,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 2998.55555321,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.000267985,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.557448061,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 90534400,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262896,
+            "process_seconds": 0.638000185,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.000846734,
+            "rest_tick_p50_ms": 0.000125,
+            "rest_tick_p95_ms": 0.00014,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14695.5395007,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 0.754924,
+            "tick_p50_ms": 0.000126,
+            "tick_p95_ms": 0.378951,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.7017704399999616,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 0.555363224,
+          "observed_worker_population": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "peak_process_rss_bytes": 96681984,
+          "phases": {
+            "active": {
+              "maximum_ms": 1.006022,
+              "native_seconds": 0.554507144,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.343548,
+              "p95_ms": 0.430815,
+              "p99_ms": 0.472987,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 3009.880067478445,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 1.006022,
+              "native_seconds": 0.555363224,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.376782,
+              "p99_ms": 0.431467,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 14750.706647439081,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.011054,
+              "native_seconds": 0.00085608,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.000141,
+              "p99_ms": 0.000158,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 7619614.989253341,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.011054,
+              "native_seconds": 1.4995e-05,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.00015,
+              "p95_ms": 0.000203,
+              "p99_ms": 0.011054,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 1733911.3037679226,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.008749,
+              "native_seconds": 0.000841085,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000126,
+              "p95_ms": 0.00014,
+              "p99_ms": 0.000157,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 7724546.270590963,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 0.554507144,
+            "active_tick_p50_ms": 0.343548,
+            "active_tick_p95_ms": 0.430815,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 3009.88006748,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.00027014,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 0.555363224,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 90534400,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90262896,
+            "process_seconds": 0.636939065,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.00085608,
+            "rest_tick_p50_ms": 0.000126,
+            "rest_tick_p95_ms": 0.000141,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 14750.7066474,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 1.006022,
+            "tick_p50_ms": 0.000126,
+            "tick_p95_ms": 0.376782,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 0.701557322000042,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 8192,
+          "damage": null,
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 1.676317113,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "peak_process_rss_bytes": 96739328,
+          "phases": {
+            "active": {
+              "maximum_ms": 2.435344,
+              "native_seconds": 1.670173608,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.977878,
+              "p95_ms": 1.40633,
+              "p99_ms": 1.528504,
+              "scheduled_cores": 16778,
+              "ticks": 1669,
+              "ticks_per_second": 999.2973137676356,
+              "visited_cells": 8614610
+            },
+            "all": {
+              "maximum_ms": 2.435344,
+              "native_seconds": 1.676317113,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.000545,
+              "p95_ms": 1.271994,
+              "p99_ms": 1.406604,
+              "scheduled_cores": 16778,
+              "ticks": 8192,
+              "ticks_per_second": 4886.903519906976,
+              "visited_cells": 8614610
+            },
+            "rest": {
+              "maximum_ms": 0.211599,
+              "native_seconds": 0.006143505,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000543,
+              "p95_ms": 0.000765,
+              "p99_ms": 0.000785,
+              "scheduled_cores": 0,
+              "ticks": 6523,
+              "ticks_per_second": 1061771.741050101,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.211599,
+              "native_seconds": 0.002408475,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.080557,
+              "p95_ms": 0.20145,
+              "p99_ms": 0.211599,
+              "scheduled_cores": 0,
+              "ticks": 26,
+              "ticks_per_second": 10795.21273835103,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.01909,
+              "native_seconds": 0.00373503,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000543,
+              "p95_ms": 0.000764,
+              "p99_ms": 0.000782,
+              "scheduled_cores": 0,
+              "ticks": 6497,
+              "ticks_per_second": 1739477.3268220068,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "9745a1d79db20d5edfbc0bceab7b9e65fc39bb47c02dea78d9409ecadda37958",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 1.670173608,
+            "active_tick_p50_ms": 0.977878,
+            "active_tick_p95_ms": 1.40633,
+            "active_ticks": 1669,
+            "active_ticks_per_second": 999.297313768,
+            "active_visited_cells": 8614610,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-fungal-512x512",
+            "cell_wakeups": null,
+            "completed_ticks": 8192,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "a0162a6ae863851d",
+            "cut_cells": 0,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 148,
+              "width": 201,
+              "x": 1,
+              "y": 188
+            },
+            "final_bounds": {
+              "height": 174,
+              "width": 238,
+              "x": 1,
+              "y": 188
+            },
+            "final_candidate_frontier_cells": 46,
+            "final_flora": 8323,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 8323,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 512,
+            "initial_flora": 2,
+            "late_native_seconds": 0.001801746,
+            "late_visited_cells": 0,
+            "late_window_ticks": 2048,
+            "max_active_blocks": 136,
+            "max_active_chunks": 14,
+            "max_tick_visits": 7779,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 233839,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 1.676317113,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 90459952,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 8192,
+            "pre_growth_owned_storage_estimate_bytes": 90196720,
+            "process_seconds": 1.757580718,
+            "resident_cell_bytes": 2363904,
+            "rest_native_seconds": 0.006143505,
+            "rest_tick_p50_ms": 0.000543,
+            "rest_tick_p95_ms": 0.000765,
+            "rest_ticks": 6523,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 4886.90351991,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 2.435344,
+            "tick_p50_ms": 0.000545,
+            "tick_p95_ms": 1.271994,
+            "visited_cells": 8614610,
+            "width": 512,
+            "zero_visit_ticks": 6523
+          },
+          "wall_seconds": 1.803289953999979,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 6,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            0.754924,
+            1.006022
+          ],
+          "candidate_over_control": 3.000799802761218,
+          "candidate_p95_ms": [
+            0.433549,
+            0.430815
+          ],
+          "candidate_p99_ms": [
+            0.472575,
+            0.472987
+          ],
+          "candidate_ticks_per_second": [
+            2998.5555532101703,
+            3009.880067478445
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.655353,
+            2.435344
+          ],
+          "control_p95_ms": [
+            1.405163,
+            1.40633
+          ],
+          "control_p99_ms": [
+            1.442876,
+            1.528504
+          ],
+          "control_ticks_per_second": [
+            1002.9807506203613,
+            999.2973137676356
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            0.754924,
+            1.006022
+          ],
+          "candidate_over_control": 3.0073359469854544,
+          "candidate_p95_ms": [
+            0.378951,
+            0.376782
+          ],
+          "candidate_p99_ms": [
+            0.43467,
+            0.431467
+          ],
+          "candidate_ticks_per_second": [
+            14695.539500674664,
+            14750.706647439081
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.655353,
+            2.435344
+          ],
+          "control_p95_ms": [
+            1.271956,
+            1.271994
+          ],
+          "control_p99_ms": [
+            1.405546,
+            1.406604
+          ],
+          "control_ticks_per_second": [
+            4904.568622615239,
+            4886.903519906976
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.010381,
+            0.011054
+          ],
+          "candidate_over_control": 7.271865767244249,
+          "candidate_p95_ms": [
+            0.00014,
+            0.000141
+          ],
+          "candidate_p99_ms": [
+            0.000149,
+            0.000158
+          ],
+          "candidate_ticks_per_second": [
+            7703718.050769191,
+            7619614.989253341
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.219604,
+            0.211599
+          ],
+          "control_p95_ms": [
+            0.000755,
+            0.000765
+          ],
+          "control_p99_ms": [
+            0.000782,
+            0.000785
+          ],
+          "control_ticks_per_second": [
+            1045436.1654882338,
+            1061771.741050101
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.010381,
+            0.011054
+          ],
+          "candidate_over_control": 164.72705610009248,
+          "candidate_p95_ms": [
+            0.000191,
+            0.000203
+          ],
+          "candidate_p99_ms": [
+            0.010381,
+            0.011054
+          ],
+          "candidate_ticks_per_second": [
+            1821493.6247723133,
+            1733911.3037679226
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.219604,
+            0.211599
+          ],
+          "control_p95_ms": [
+            0.165113,
+            0.20145
+          ],
+          "control_p99_ms": [
+            0.219604,
+            0.211599
+          ],
+          "control_ticks_per_second": [
+            10788.399648796098,
+            10795.21273835103
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.008223,
+            0.008749
+          ],
+          "candidate_over_control": 4.519481685797351,
+          "candidate_p95_ms": [
+            0.000139,
+            0.00014
+          ],
+          "candidate_p99_ms": [
+            0.000148,
+            0.000157
+          ],
+          "candidate_ticks_per_second": [
+            7804579.199000552,
+            7724546.270590963
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.019323,
+            0.01909
+          ],
+          "control_p95_ms": [
+            0.000753,
+            0.000764
+          ],
+          "control_p99_ms": [
+            0.000774,
+            0.000782
+          ],
+          "control_ticks_per_second": [
+            1696563.9162241595,
+            1739477.3268220068
+          ]
+        }
+      }
+    }
+  ],
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+  },
+  "observed_original_status": "passed",
+  "qualification_status": "passed",
+  "raw_custody": {
+    "manifests": 16,
+    "original_bytes": 43440796,
+    "original_members": 96
+  },
+  "raw_report_sha256": "aec6b0135a1ec613ddbee4ba88f3432ea3a89a21acfe8d46b0ec3f44ef6583aa",
+  "review_helper_inputs": {
+    "tools/material_renaissance/benchmark.py": "453dbb5ef3da7feaed8f78e618745192ade9950c998d6d7c9ecb11dfac22c877",
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/timing.py": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+  },
+  "review_status": "passed",
+  "reviewer_sha256": "f1f9e45ac6b5a77de7e033b1d4d32337412994f51437b6b1fb9f2bb83fbca2e8",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure-003.independent-final-matched-review.v1",
+  "scope": "Fresh final-source raw artifact reread. Diagnostic snapshots and timed performance are separate; original 600-second budget retained. No predecessor pass transfer.",
+  "source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_identity": {
+    "apparatus": {
+      "path": "native/bench/megaflora_scale.cpp",
+      "sha256": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c"
+    },
+    "archived_payload": {
+      "candidate": {
+        "archived_source_payload_present": false,
+        "scope": "Declared complete native input inventory independently checked against Git."
+      },
+      "control": {
+        "archived_source_payload_present": false,
+        "scope": "Declared complete native input inventory independently checked against Git."
+      }
+    },
+    "binary_scope": "Build receipt binary hashes retained; this artifact need not contain executable bytes.",
+    "candidate": {
+      "commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "flags": [
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra"
+      ],
+      "native_input_files": 98,
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "recorded_binary_sha256": "3c3559517b7ffcc067593f3f239c674d1936b2cd36da3508fde5ed3a55d9da86",
+      "tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5"
+    },
+    "control": {
+      "commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "flags": [
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra"
+      ],
+      "native_input_files": 95,
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "recorded_binary_sha256": "1d31a7f7f6a0994bcc75bf200a171c30ff5791b5fb16a64e6c31c7db2e9168b9",
+      "tree": "c20528bd4118028ee78e3400db7cd049287cbb52"
+    }
+  },
+  "timing_reader_source_sha256": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+}
