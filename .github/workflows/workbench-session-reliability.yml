@@ -3,7 +3,7 @@ name: Workbench session reliability qualification
 # Sequential jobs keep this Draft/HOLD mission to one dedicated runner.
 on:
   push:
-    branches: [maintenance/workbench-session-reliability-001, admission/backlog-workbench-maintenance-001]
+    branches: [maintenance/workbench-session-reliability-001, admission/backlog-workbench-maintenance-001, qualification/mainline-backlog-final-source-001]
     paths:
       - '.github/workflows/workbench-session-reliability.yml'
       - 'godot/scripts/feature_launcher.gd'

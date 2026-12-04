@@ -1,5 +1,7 @@
 name: Art Workbench collaborative qualification
 on:
+  push:
+    branches: [qualification/mainline-backlog-final-source-001]
   pull_request:
     paths:
       - 'godot/scripts/art_*.gd'

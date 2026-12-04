@@ -3,7 +3,7 @@ name: Documentation and provenance
 on:
   push:
     # Dedicated frozen-source pushes permit full provenance checks while Draft.
-    branches: [main, qualification/ci-renaissance-documentation-001, admission/backlog-workbench-maintenance-001]
+    branches: [main, qualification/ci-renaissance-documentation-001, admission/backlog-workbench-maintenance-001, qualification/mainline-backlog-final-source-001]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:

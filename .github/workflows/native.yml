@@ -3,7 +3,7 @@ name: Native C++ validation
 on:
   push:
     # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-native-001]
+    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-native-001, qualification/mainline-backlog-final-source-001]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'
