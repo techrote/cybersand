@@ -2,7 +2,7 @@ name: Documentation and provenance
 
 on:
   push:
-    branches: [main]
+    branches: [main, admission/backlog-portfolio-verification-001]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
@@ -75,6 +75,9 @@ jobs:
         run: |
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_ci_campaign_status.py
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_publication_custody.py
+      - name: Verify complete portfolio intake and exact-source review binding
+        timeout-minutes: 10
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/portfolio -p 'test_*.py'
       - name: Verify soliding object reuse and original compiler contracts
         run: |
           command -v g++
