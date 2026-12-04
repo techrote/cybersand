@@ -97,6 +97,13 @@ def verify_consumer_captures(terminal, directory, field, prefix, expected):
     return hashes
 
 
+def verify_cumulative_captures(terminal, directory):
+    # Main's cumulative fixture emits complete specimen IDs and uses the same
+    # IDs as PNG stems. No second filename prefix is added by that fixture.
+    return verify_consumer_captures(terminal, directory, 'specimen', '',
+        ['cumulative-mechanical-authoring', 'cumulative-mechanical-fragments'])
+
+
 def validate_archive(archive, delivery, expected_source, expected_tree):
     admission.require(delivery.get('schema') == 'cybersand.rapier-production.evaluator-delivery.v1'
         and delivery.get('ok') is True and delivery.get('source') == expected_source
@@ -167,12 +174,16 @@ def validate_archive(archive, delivery, expected_source, expected_tree):
 
 
 def main():
+    global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--delivery-receipt', type=Path, required=True)
     parser.add_argument('--expected-source', required=True)
+    parser.add_argument('--source-root', type=Path, default=ROOT,
+                        help='Exact delivered-source checkout, separate from a retained reviewer correction')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    ROOT = args.source_root.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     record = {'schema': 'cybersand.rapier-production.independent-evaluator-review.v1', 'ok': False,
@@ -183,10 +194,21 @@ def main():
         admission.require(os.name == 'nt', 'Extracted evaluator execution requires actual Windows')
         admission.require(admission.SHA1.fullmatch(args.expected_source)
             and admission.git(ROOT, 'rev-parse', 'HEAD') == args.expected_source, 'Review checkout differs from expected source')
+        reviewer_root = Path(__file__).resolve().parents[2]
+        support = {}
+        for module in (admission, application, artifact, packaging, window_close, qualify):
+            path = Path(module.__file__).resolve()
+            relative = path.relative_to(reviewer_root).as_posix()
+            admission.require(path.read_bytes() == admission.blob(ROOT, args.expected_source, relative),
+                              'Reviewer support differs from delivered source: ' + relative)
+            support[relative] = admission.digest(path)
         archive = args.archive.resolve(strict=True)
         delivery = admission.strict_json(args.delivery_receipt)
         record.update(archive_sha256=admission.digest(archive), delivery_sha256=admission.digest(args.delivery_receipt),
-                      reviewer_sha256=admission.digest(Path(__file__)))
+                      reviewer_sha256=admission.digest(Path(__file__)),
+                      reviewer_source=admission.git(reviewer_root, 'rev-parse', 'HEAD'),
+                      reviewer_support_sha256=support,
+                      delivered_source_checkout=str(ROOT))
         tree = admission.git(ROOT, 'rev-parse', 'HEAD^{tree}')
         manifest = validate_archive(archive, delivery, args.expected_source, tree)
         record.update(source_tree=tree, inventory_files=len(manifest['files_sha256']), archive_verified=True)
@@ -266,8 +288,7 @@ def main():
                                       'Cumulative Workbench reported functional failures')
                     record[label]['terminal_report'] = terminal
                     if graphical_mode:
-                        record[label]['captures'] = verify_consumer_captures(terminal, images,
-                            'specimen', 'cumulative-mechanical-', ['authoring', 'fragments'])
+                        record[label]['captures'] = verify_cumulative_captures(terminal, images)
                     record[label]['qualified'] = True
                     save()
                     packaging.clean_generated_products(extracted, manifest['files_sha256'])

@@ -10,6 +10,13 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**Cumulative admission recovery 002 — Draft/HOLD:** [PR #896](https://github.com/techrote/cybersand/pull/896)
+preserves #895 and its exact candidate002 evaluator. The [recovery register](audits/cumulative-production-admission-recovery-002/README.md)
+contains the recovered final native, application, delivery and principal records;
+the [owner guide](operations/cumulative-mechanical-owner-evaluation.md) identifies
+ordinary Workbench controls and bounded evaluation. Original failures and physical
+owner acceptance remain separate from successful artifact recovery.
+
 **Workbench production 002 — Draft/HOLD:** the [portable owner guide](operations/workbench-production-002-evaluation.md)
 covers camera commands, workspace presets, text scaling, verified saving and
 recoverable Art/Architecture. The [mission evidence](audits/workbench-production-completion-002/README.md)

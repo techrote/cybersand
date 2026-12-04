@@ -80,6 +80,26 @@ class Guards(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Delivery source or qualification differs'):
                 pin_current.pin_from_archive(outer, metadata, source, tree, [], replay.digest(payload), inner, receipt)
 
+    def test_recovery_edition_preserves_exact_source_and_refuses_predecessor_census(self):
+        source, tree = "a" * 40, "b" * 40
+        inner, receipt, prefix = pin_current.delivery_names(
+            "cumulative-mechanical", source, True, "admission-recovery-002")
+        self.assertEqual(inner, "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-" + source + ".zip")
+        self.assertEqual(receipt, inner[:-4] + ".json")
+        self.assertEqual(prefix, pin_current.PROFILES["cumulative-mechanical"][2])
+        for named, edition in ((False, "admission-recovery-002"), (True, "../admission-recovery-002")):
+            with self.subTest(named=named, edition=edition), self.assertRaises(ValueError):
+                pin_current.delivery_names("cumulative-mechanical", source, named, edition)
+        previous, previous_receipt, _ = pin_current.delivery_names("cumulative-mechanical", source, True)
+        with tempfile.TemporaryDirectory() as folder:
+            outer = Path(folder) / "predecessor.zip"
+            with zipfile.ZipFile(outer, "w") as bundle:
+                bundle.writestr(previous, b"predecessor must not be selected by recovery name")
+                bundle.writestr(previous_receipt, b"{}")
+            metadata = {"size_in_bytes": outer.stat().st_size, "digest": "sha256:" + replay.sha(outer)}
+            with self.assertRaisesRegex(ValueError, "Original artifact census differs"):
+                pin_current.pin_from_archive(outer, metadata, source, tree, [], "c" * 64, inner, receipt)
+
     def test_paths(self):
         for path in ("../escape", "/root", "C:drive", "a\\b", "NUL.txt", "a/COM1", "a/trailing.", "a/space ", "a//b"):
             with self.subTest(path=path), self.assertRaises(ValueError):

@@ -1,0 +1,169 @@
+name: Cumulative recovery original capture qualification
+on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths: ['tools/fixtures/cumulative-recovery-capture-request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cumulative-recovery-capture-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  linux-original-case:
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - test_paint_editor_executor
+          - test_paint_editor_native
+          - test_paint_editor_workbench
+          - test_art_undo
+          - test_megaflora002_app
+    runs-on: ubuntu-24.04
+    env:
+      TARGET_PLATFORM: linux
+      ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      NATIVE_RUNTIME: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+      BACKEND_RUNTIME: godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+    # Original 20-minute import plus original 20-minute case fit the 45-minute
+    # execution step. Acquisition, custody and artifact retention stay separate.
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the exact requested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 10
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 5
+        with:
+          python-version: '3.12'
+      - name: Materialize the exact retained U/R runtime pair
+        timeout-minutes: 15
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/recovery-capture/lfs \
+            --include "$NATIVE_RUNTIME" --include "$BACKEND_RUNTIME"
+      - name: Prepare independently pinned official Godot
+        timeout-minutes: 15
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot-capture.zip" "$ENGINE_URL"
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, str(pathlib.Path('tools/rapier_synthesis').resolve()))
+          from qualify import prepare_engine
+          engine, identity = prepare_engine(pathlib.Path(os.environ['RUNNER_TEMP']) / 'godot-capture.zip')
+          output = pathlib.Path('build/recovery-capture')
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+              stream.write('GODOT_BIN=' + str(engine) + '\n')
+          PY
+      - name: Execute the complete unchanged registered case
+        timeout-minutes: 45
+        run: |
+          python tools/cumulative_recovery/qualify_capture.py --godot "$GODOT_BIN" \
+            --case '${{ matrix.case }}' --expected-source "$GITHUB_SHA" \
+            --output build/recovery-capture/execution
+      - name: Preserve all original passes, failures and censored frontiers
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 5
+        with:
+          name: cumulative-recovery-capture-${{ env.TARGET_PLATFORM }}-${{ matrix.case }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/recovery-capture/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-original-case:
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - test_paint_editor_executor
+          - test_paint_editor_native
+          - test_paint_editor_workbench
+          - test_art_undo
+          - test_megaflora002_app
+    runs-on: windows-2022
+    env:
+      TARGET_PLATFORM: windows
+      ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      NATIVE_RUNTIME: godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+      BACKEND_RUNTIME: godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+    # Original 20-minute import plus original 20-minute case fit the 45-minute
+    # execution step. Acquisition, custody and artifact retention stay separate.
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the exact requested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 10
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 5
+        with:
+          python-version: '3.12'
+      - name: Materialize the exact retained U/R runtime pair
+        timeout-minutes: 15
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/recovery-capture/lfs \
+            --include "$NATIVE_RUNTIME" --include "$BACKEND_RUNTIME"
+      - name: Prepare independently pinned official Godot
+        timeout-minutes: 15
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot-capture.zip" "$ENGINE_URL"
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, str(pathlib.Path('tools/rapier_synthesis').resolve()))
+          from qualify import prepare_engine
+          engine, identity = prepare_engine(pathlib.Path(os.environ['RUNNER_TEMP']) / 'godot-capture.zip')
+          output = pathlib.Path('build/recovery-capture')
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+              stream.write('GODOT_BIN=' + str(engine) + '\n')
+          PY
+      - name: Execute the complete unchanged registered case
+        timeout-minutes: 45
+        run: |
+          python tools/cumulative_recovery/qualify_capture.py --godot "$GODOT_BIN" \
+            --case '${{ matrix.case }}' --expected-source "$GITHUB_SHA" \
+            --output build/recovery-capture/execution
+      - name: Preserve all original passes, failures and censored frontiers
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 5
+        with:
+          name: cumulative-recovery-capture-${{ env.TARGET_PLATFORM }}-${{ matrix.case }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/recovery-capture/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

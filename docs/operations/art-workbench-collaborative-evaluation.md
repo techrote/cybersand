@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Draft/HOLD collaborative Art, source-specific evaluator and physical owner acceptance
 canonical-for: [art-workbench-collaborative-evaluation]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-04
 related-documents: [art-workbench-final-evaluation.md, ../systems/workbench-art-providers.md, ../systems/workbench-direct-art-batches.md, ../systems/art-native-context-proposals.md]
 ---
 
@@ -618,6 +618,20 @@ Graphical Linux execution needs a display such as the existing Xvfb fixture;
 Windows uses the established hosted ANGLE path. The runner preserves per-case
 original logs, source/tree/runtime identities, checks, failures, timeouts and
 phase duration. It is a fixture cohort with zero real-model calls.
+
+Current source/runtime admission runs before the Art workflow starts an engine
+process. `tools/ci/check_art_runtime.py` reuses the existing Art materialized-pair
+check and repository provenance validators; it refuses changed native inputs,
+unmaterialized libraries and payloads that differ from their committed identities.
+The collaborative runner repeats this admission and binds the native provenance
+to the actual execution platform. This check establishes runtime custody only;
+the complete application workload and original deadlines still apply.
+
+The cumulative recovery branch can request the three existing Art workflows by
+changing `tools/fixtures/cumulative-admission-art-request.json`. Other recovery
+documentation pushes do not request this additional campaign. Historical failures
+and the recovered-source disposition are recorded in the optional online
+[4 December recovery audit](https://github.com/techrote/cybersand/blob/c6fb494a5a67a055866bac5604774aaf503e8267/docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md).
 
 The successor package wrapper requires fresh source-matched headless and
 displayed Windows receipts and the full-qualification source decision. It

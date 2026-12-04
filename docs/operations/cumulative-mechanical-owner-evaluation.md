@@ -16,6 +16,23 @@ is in the normal Workbench; the separate engineering laboratories are optional.
 The source, runtime digests and actual executed platform receipts belong to the
 archive manifest. A hosted run does not establish physical owner acceptance.
 
+## Admission closure evaluation — 4 December 2026
+
+The frozen cumulative application is `9c80df0d4db2a2ce9b74885b5ee097030e82531f`;
+the guarded runtime publication successor is
+`8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8`, with unchanged application source.
+The [dated owner addendum](../audits/cumulative-production-admission-closure-001/application/OWNER-EVALUATION-NOTES.md)
+identifies the actual immutable ZIP and a practical native-only/mechanical
+evaluation sequence. It supplements the shipped README with the observed
+startup, intermittent Pause and performance limitations.
+
+Both complete cumulative registries, their graphical specimens and the actual
+extracted portable application pass their recorded scopes. The
+[complete application register](../audits/cumulative-production-admission-closure-001/application/README.md)
+retains the broader Linux and Windows regression failures and original scientific
+obligations. Passing owner-evaluation routes do not establish production
+admission or physical Windows acceptance. Draft/HOLD remains.
+
 ## Begin with the authoring canvas
 
 Open **Structures / Mechanics…**, select **Mechanical authoring canvas**, and
@@ -28,7 +45,7 @@ Choose **Close panel · continue authoring**. The normal palette, camera and pai
 tools remain available. Paint Sand, Water or Acid around the four Wood blocks.
 Use ordinary Play/Pause or reopen the panel for **Single native interval**. Each
 interval advances the native simulation once; **Mechanical segments** divides
-that interval into 1, 2, 4, 8 or 16 physical segments.
+that interval into any integer count from 1 through 16 physical segments.
 
 The panel provides **Inspect first body**, a click-to-inspect mode, **Split
 selected**, **Upward impulse**, **Ignite Wood**, and **Return selected to native**.

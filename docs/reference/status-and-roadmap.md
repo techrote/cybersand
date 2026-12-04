@@ -10,6 +10,19 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
+
+[PR #896](https://github.com/techrote/cybersand/pull/896) recovers #895's unpublished
+final handover and continues targeted qualification on an isolated branch. The
+[recovery register](../audits/cumulative-production-admission-recovery-002/README.md)
+preserves the exact existing evaluator, all 84 original regression archives and
+1,410 raw log hashes. Original full-regression, Acid/scientific/performance,
+graphical startup and intermittent Pause obligations retain their classifications.
+Current reciprocal helper rebuilds and Art qualification cannot waive those
+obligations. Use the [ordinary owner guide](../operations/cumulative-mechanical-owner-evaluation.md)
+for supported evaluation; unrestricted production and physical owner acceptance
+remain outstanding.
+
 ## Cumulative mechanical reconciliation 001 — Draft/HOLD
 
 The [ordinary Workbench contract](../architecture/cumulative-workbench-mechanics.md) owns joined-worker custody, Structures enablement, authoring and retirement. The [material component](../architecture/workbench-mechanical-material.md) owns coherent admission and native continuity. The [owner route](../operations/cumulative-mechanical-owner-evaluation.md) describes six ordinary scenarios and authored-start persistence. PR #894 joins #892 cumulative native/material lineage with #886 implementation source. Fresh qualification and physical owner acceptance are distinct. CCD, general throughput, botanical maturity, coherent reconstruction and material-dependent mass remain open.

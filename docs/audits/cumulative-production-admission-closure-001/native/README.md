@@ -1,5 +1,19 @@
 # Native contact correction and first executable checkpoint
 
+The later [frozen T2 native admission handoff](final-native-admission.md) records
+both native corrections, all final source-matched native families, actual selected
+engine populations, the unchanged Windows evaluator identity and remaining
+scientific/application obligations. The first checkpoint below remains historical
+evidence; it is not relabelled as the final source or final archive.
+
+The final handoff now includes the completed independent extracted Windows
+material execution and published-runtime 12+12 recheck in
+[final-extracted-native-004.json](final-extracted-native-004.json). The
+[bounded successor protocol](performance-science-successor-protocol.md) preserves
+the original Acid, maturity, AMD, mechanical and application predicates while
+identifying the smallest useful follow-up. Full application qualification and
+physical owner acceptance remain held as described in the final handoff.
+
 **Disposition: Draft/HOLD.** The original cumulative mature-biology defect is
 corrected and independently verified on Linux with the selected native and
 Rapier runtimes. These are checkpoint results; they do not admit a later source,
@@ -236,21 +250,6 @@ The subsequent performance programme can reuse the exact admitted source, frozen
 specimen, unchanged original performance thresholds and recorded adverse
 profiles. No Salva, vehicle, thermodynamics or new backend implementation was
 introduced by these native corrections.
-
-## Principal independent final-native replay
-
-The principal independently executed the unchanged strict specimen on published
-`b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0` with the fresh optimized native library
-`9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d`.
-All 24,389 checks passed, the process exited naturally with code zero in 135.340
-seconds, and immutable source/project custody remained intact. Compared with the
-first corrected checkpoint, all 43 terminal observations differ only in the five
-retained elapsed/percentile fields and the per-process native object identity.
-The original 8,192-tick non-rest observation remains unchanged. The compact
-[principal readback](../../../../tools/cumulative_mechanical/evidence/admission-closure-principal-native-review.json)
-retains every difference and both process receipts; elapsed time is not treated
-as matched performance evidence. A prior local preparation ran out of disk
-before launching the application and remains separately classified NOT-RUN.
 
 ## Frozen T qualification and U custody correction
 

@@ -1,0 +1,52 @@
+{
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "full_regression_qualification": false,
+  "full_scene_census_cells_from_original_linux_case": 57671680,
+  "inference": "On this local host, copy/count loops alone are too small to explain the 251.524539 seconds outside original Linux Play windows. This host/data-dependent observation does not measure real native capture or acknowledgement cost.",
+  "largest_array_linear_volume_estimate_seconds": 8.688398125,
+  "log": {
+    "bytes": 1053,
+    "name": "readback-loop-cost.log",
+    "sha256": "21af4ba591e223813e0f1f0142dce148a8de5b209742969e397f9781da101476"
+  },
+  "physical_owner_acceptance": false,
+  "samples": [
+    {
+      "cells": 2097152,
+      "census_usec": 168668,
+      "counted": 2097152,
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "extent": [
+        2048,
+        1024
+      ],
+      "os": "Linux",
+      "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "scope": "Synthetic Empty arrays, original GDScript copy/count loops only; excludes native capture, ownership, render and app qualification",
+      "tile_copy_usec": 145722,
+      "valid": true
+    },
+    {
+      "cells": 8388608,
+      "census_usec": 699213,
+      "counted": 8388608,
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "extent": [
+        8192,
+        1024
+      ],
+      "os": "Linux",
+      "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "scope": "Synthetic Empty arrays, original GDScript copy/count loops only; excludes native capture, ownership, render and app qualification",
+      "tile_copy_usec": 564554,
+      "valid": true
+    }
+  ],
+  "schema": "cybersand.cumulative-recovery.readback-loop-microobservation.v1",
+  "scope": "Local synthetic Empty-array GDScript copying and counting only. Not application, Windows, native capture or performance qualification.",
+  "script": {
+    "bytes": 1659,
+    "name": "cybersand-readback-loop-cost.gd",
+    "sha256": "6f20dd55329b3661d696b4f650830518b0534e76803ccbde8c5e34dfeeaf5ee3"
+  }
+}

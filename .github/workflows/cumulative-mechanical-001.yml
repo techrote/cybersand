@@ -2,7 +2,7 @@ name: Cumulative mechanical Workbench qualification and Windows evaluator
 
 on:
   push:
-    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
+    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001, integration/cumulative-production-admission-recovery-002]
     paths:
       - 'tools/cumulative_mechanical/campaign.json'
       - '.github/workflows/cumulative-mechanical-001.yml'
@@ -600,18 +600,18 @@ jobs:
         if: always() && steps.dependencies.outcome == 'success'
         run: |
           set -euo pipefail
-          python tools/rapier_production/package_evaluator.py --profile cumulative-mechanical --godot-archive "$RUNNER_TEMP/godot.zip" \
+          python tools/rapier_production/package_evaluator.py --profile cumulative-mechanical --guide-edition admission-recovery-002 --godot-archive "$RUNNER_TEMP/godot.zip" \
             --qualification build/rapier-production-app/application/application-qualification.json \
             --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --engine-notices build/rapier-production-app/dependencies/notices \
             --vc-runtime build/rapier-production-app/dependencies/vc \
             --output build/rapier-production-app/evaluator \
-            --zip "build/rapier-production-app/distribution/CyberSand-Cumulative-Production-Admission-001-Windows-$GITHUB_SHA.zip"
+            --zip "build/rapier-production-app/distribution/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-$GITHUB_SHA.zip"
           python - <<'PYRECEIPT'
           import json, os
           from pathlib import Path
-          receipt_path = Path('build/rapier-production-app/distribution') / ('CyberSand-Cumulative-Production-Admission-001-Windows-' + os.environ['GITHUB_SHA'] + '.json')
+          receipt_path = Path('build/rapier-production-app/distribution') / ('CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-' + os.environ['GITHUB_SHA'] + '.json')
           receipt = json.loads(receipt_path.read_text())
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               output.write('archive_sha256=' + receipt['sha256'] + '\n')
@@ -623,8 +623,8 @@ jobs:
         with:
           name: cumulative-mechanical-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            build/rapier-production-app/distribution/CyberSand-Cumulative-Production-Admission-001-Windows-${{ github.sha }}.zip
-            build/rapier-production-app/distribution/CyberSand-Cumulative-Production-Admission-001-Windows-${{ github.sha }}.json
+            build/rapier-production-app/distribution/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-${{ github.sha }}.zip
+            build/rapier-production-app/distribution/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-${{ github.sha }}.json
           compression-level: 0
           retention-days: 90
           if-no-files-found: error
@@ -674,13 +674,13 @@ jobs:
           python - <<'PYHASH'
           import hashlib, os
           from pathlib import Path
-          archive = Path('build/rapier-production-archive-review/download') / ('CyberSand-Cumulative-Production-Admission-001-Windows-' + os.environ['GITHUB_SHA'] + '.zip')
+          archive = Path('build/rapier-production-archive-review/download') / ('CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-' + os.environ['GITHUB_SHA'] + '.zip')
           if hashlib.sha256(archive.read_bytes()).hexdigest() != os.environ['EXPECTED_ARCHIVE_SHA256']:
               raise SystemExit('Independent artifact download differs from producer output')
           PYHASH
           python tools/rapier_production/review_evaluator.py \
-            --archive "build/rapier-production-archive-review/download/CyberSand-Cumulative-Production-Admission-001-Windows-$GITHUB_SHA.zip" \
-            --delivery-receipt "build/rapier-production-archive-review/download/CyberSand-Cumulative-Production-Admission-001-Windows-$GITHUB_SHA.json" \
+            --archive "build/rapier-production-archive-review/download/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-$GITHUB_SHA.zip" \
+            --delivery-receipt "build/rapier-production-archive-review/download/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-$GITHUB_SHA.json" \
             --expected-source "$GITHUB_SHA" --output build/rapier-production-archive-review/review
       - name: Preserve independent archive inventory, negative controls and actual shutdown receipts
         if: always()
@@ -722,7 +722,7 @@ jobs:
           EXPECTED_OUTER_SHA256: ${{ needs.windows-evaluator.outputs.evaluator_artifact_digest }}
           EXPECTED_INNER_SHA256: ${{ needs.windows-evaluator.outputs.archive_sha256 }}
         run: |
-          python tools/rapier_production_extracted/pin_current.py --profile cumulative-mechanical --source-named \
+          python tools/rapier_production_extracted/pin_current.py --profile cumulative-mechanical --source-named --source-edition admission-recovery-002 \
             --artifact-id "$EXPECTED_ARTIFACT_ID" --outer-sha256 "$EXPECTED_OUTER_SHA256" \
             --inner-sha256 "$EXPECTED_INNER_SHA256" --expected-source "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \

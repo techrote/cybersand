@@ -1,0 +1,416 @@
+{
+  "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "application_tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+  "artifact_link": "https://github.com/techrote/cybersand/actions/runs/47327522673/artifacts/15839839109",
+  "bytes": 109621073,
+  "disposition": "Draft/HOLD",
+  "entries": [
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED AND EXECUTED",
+      "current_observation": "Precheckout longpaths and explicit line endings are in applicable cumulative/native and observed creative workflows. U47323908455 actual MSVC197 named tests and43,592 oracle comparisons passed; T2 full native families and aggregate passed.",
+      "evidence": [
+        {
+          "bytes": 173917,
+          "path": "c_windows_evidence/msvc-original.log",
+          "sha256": "14782a0a2545f6c597e1e5fab473da0661730de440ee324ae06e56e6f56473f4"
+        },
+        {
+          "bytes": 6246,
+          "path": "c_windows_evidence/native-U-core-independent-readback.json",
+          "sha256": "22cf9f7cb0019f1b7cd5927be6c47fe9f9a83da5e43a4f356abfb19bd20cfcb9"
+        }
+      ],
+      "id": "windows-checkout",
+      "original_observation": "47272344499/job144837731745: checkout exit1 with16 Filename too long errors; no MSVC semantic execution.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED AND EXECUTED",
+      "current_observation": "Exact original populations declared1/1/3/4/2. Frozen T2 docs47327530265 completed194-workflow inventory, scheduling/provider/actionlint and405 material metadata controls. D3 adds one separately scoped observer workflow, inventory195 locally verified.",
+      "evidence": [
+        {
+          "bytes": 1521,
+          "path": "c_windows_evidence/original-policy-failure-register.json",
+          "sha256": "5427bf4c035d5da67590978c234f8e1620fd3d9238e3806176cc35ae4c6413bd"
+        },
+        {
+          "bytes": 4396,
+          "path": "c_windows_evidence/T2-docs-independent-readback.json",
+          "sha256": "f65c41e4ebff1457fd8611488e14820c17d937b5d3c58e09189c4a8038e149c5"
+        }
+      ],
+      "id": "workflow-inventory",
+      "original_observation": "47272344481/job144837731290: five literal matrix requires an explicit max-parallel errors; inventory upload failed downstream.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED AND EXECUTED",
+      "current_observation": "Explicit UTF8 engine-log decoding preserved raw bytes and strict equality. Complete T2 Windows99+import and11 graphical+import all112 rows and100 terminal objects independently match original raw UTF8.",
+      "evidence": [
+        {
+          "bytes": 2288,
+          "path": "c_windows_evidence/original-e5-windows-utf8-independent-readback.json",
+          "sha256": "369533ba74fd7369568c8ef0db48ebd792811e5e4ef91f806ddde70c11ea2fd9"
+        },
+        {
+          "bytes": 94868,
+          "path": "workbench-evidence/T2-complete-windows-producer-independent-readback.json",
+          "sha256": "fd1688cf35cd864b36f7312d82fbf4cb73c54d6bd258f5ff2638659549d3f906"
+        }
+      ],
+      "id": "windows-terminal-encoding",
+      "original_observation": "Original e5 Windows producer stored three cp1252-decoded terminal reports differing from their correctly retained UTF8 raw logs.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "SOURCE-BOUND DEVELOPMENT PUBLICATION COMPLETE",
+      "current_observation": "U934d Linux8c251a/Windowscaa4a fresh native libraries are bound to150 source+6 build inputs; T2 complete producer execution gates passed. R8e1b published onlysix paths within eight-file allowlist, verified qualified LFS objects and original four provenance manifests.",
+      "evidence": [
+        {
+          "bytes": 3227,
+          "path": "c_windows_evidence/native-runtime-47323908455-readback.json",
+          "sha256": "67b68687aa4eb7affe8394bca919271546ca902cd1a6c16dfcce77afdd30728f"
+        },
+        {
+          "bytes": 1840,
+          "path": "c_windows_evidence/U-lfs-object-readback/receipt.json",
+          "sha256": "9810b771f8e920dd1d57b65edd01caeaa11e7e7a97feba50da03cc86be85f49b"
+        },
+        {
+          "bytes": 7130,
+          "path": "c_windows_evidence/R-publication-independent-readback.json",
+          "sha256": "8db2819412a18b0ed22b1a3e106ae069c98ee9a389319d2e219ad1ac0301778c"
+        }
+      ],
+      "id": "source-matched-native-runtime",
+      "original_observation": "Original cumulative development binaries did not by themselves establish newly compiled cumulative inputs.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "NATIVE IMPLEMENTATION CORRECTED; ORIGINAL SCIENTIFIC CONTRACTS RETAINED",
+      "current_observation": "Final T2 exact original fixture passes24,389 checks/natural0 on Windows47.391s and Linux39.022s; all43 non-timing scientific observations match. The512 conditional lifting-diagnostic checks are correctly not entered after the original crown predicate succeeds. Original8,192-tick rest=false remains.",
+      "evidence": [
+        {
+          "bytes": 78027,
+          "path": "native-evidence/final-T2-readback/T2-strict-biology-independent-readback.json",
+          "sha256": "8d0a0764bdc8496e90256d6dca8a979c56876346818258ef1324a49e4c03d2c5"
+        }
+      ],
+      "id": "strict-windows-mature-biology",
+      "original_observation": "Original47272336770/job144837703348 failed the unchanged mature support-cut predicate with living crown survivors under a sleeping mechanical body.",
+      "smallest_followup": "Retain the separate original8,192/forest/AMD obligations for scientific owner adjudication and performance reconciliation."
+    },
+    {
+      "closure_classification": "IMPLEMENTATION CORRECTED AND INDEPENDENTLY EXECUTED",
+      "current_observation": "U accepted-projection correction preserves refusal/cancel atomicity. T2 both complete99 registries PASS; exact delivered Windows independent99 registry alsoPASS with lifecycle4,580 checks and natural0.",
+      "evidence": [
+        {
+          "bytes": 1288,
+          "path": "c_windows_evidence/T2-extracted-registry-independent-readback.json",
+          "sha256": "8fd6e0420698e9fab65e6308ab72cfc00a03f5b900bd4138d1cfadc7d88fbbba"
+        },
+        {
+          "bytes": 94868,
+          "path": "workbench-evidence/T2-complete-windows-producer-independent-readback.json",
+          "sha256": "fd1688cf35cd864b36f7312d82fbf4cb73c54d6bd258f5ff2638659549d3f906"
+        }
+      ],
+      "id": "projected-edit-custody",
+      "original_observation": "T162fec complete99 registry failed objectshard-owned-lifecycle on both platforms; terrain edit over projected coherent ownership was accepted.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "ARCHIVE IDENTITY PASS; EXECUTION SEPARATE",
+      "current_observation": "Actual T2 cumulative ZIP109,621,073B SHA5aec4602... validated against original artifact15839839109/outer2fc5615...;2,806 immutable payload files, source/tree, official engine, native/backend and full99 producer registry exact.",
+      "evidence": [
+        {
+          "bytes": 3133,
+          "path": "c_windows_evidence/T2-delivered-archive-independent-readback.json",
+          "sha256": "4a600f0ea3279d3423953b192ead0fd99d5124e65d3c4d636e6808010b7d30ee"
+        },
+        {
+          "bytes": 1405,
+          "path": "c_windows_evidence/T2-delivered-independent-pin.json",
+          "sha256": "6bf29c9aa396ca0d088c35542fba43eb2bdfa7938776d4c7df40e08f92d73832"
+        }
+      ],
+      "id": "portable-archive-identity",
+      "original_observation": "Original archive integrity alone was not graphical acceptance.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "FRESH EXACT-ARCHIVE REGISTRY PASS",
+      "current_observation": "Actual T2 extracted Windows original99+import100 processes allnatural0;89 strict UTF8 terminal reports exact,2806 immutable files unchanged. Artifact15841525955 SHA1618bea9... independently read.",
+      "evidence": [
+        {
+          "bytes": 1288,
+          "path": "c_windows_evidence/T2-extracted-registry-independent-readback.json",
+          "sha256": "8fd6e0420698e9fab65e6308ab72cfc00a03f5b900bd4138d1cfadc7d88fbbba"
+        }
+      ],
+      "id": "independent-extracted-registry",
+      "original_observation": "Original e5 extracted registry passed, which did not transfer to a later runtime.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "INDEPENDENT FULL GRAPHICAL REVIEW PASS",
+      "current_observation": "D3 complete original same-T2-ZIP graphical review readback: {\"actual_windows_execution_complete\": true, \"original_result_ok\": true, \"original_error\": null, \"all_graphical_routes_qualified\": true}",
+      "evidence": [
+        {
+          "bytes": 1484,
+          "path": "c_windows_evidence/T2-capture-apparatus-independent-readback.json",
+          "sha256": "0a08a8805d05937104ca1c327f41c6500928296d2042eeb84edbff38251e7427"
+        },
+        {
+          "bytes": 1942,
+          "path": "c_windows_evidence/D3-qualified-apparatus-independent-source-review.json",
+          "sha256": "b5a15277226937da2ba98c82e30e4ef042579c919e37fea22404434321ba2c5b"
+        },
+        {
+          "bytes": 18059,
+          "path": "c_windows_evidence/D3-independent-delivery-readback.json",
+          "sha256": "5b39e1bc0f8ca56df4e9d9ae1458399842b27f0db88c26f3b6687159c6e87e20"
+        },
+        {
+          "bytes": 1975,
+          "path": "c_windows_evidence/D3-cumulative-visual-independent-readback.json",
+          "sha256": "38861409d1be7410144f39457f0ba3ecbc8aa85bd3c7ad8e1fe0a36b2e38a1a0"
+        }
+      ],
+      "id": "extracted-graphical-review",
+      "original_observation": "Original e5 fresh-zip-cumulative-graphical failed unchanged Main60s startup predicate. First T2 review145037913158 executed primary125 checks/natural0 but then refused wrong reviewer capture IDs, stopping later routes.",
+      "smallest_followup": "Physical owner evaluation remains required; retain separate failed current cold-start and full-regression observations. The original e5 startup cause is not erased by this fresh full-review pass."
+    },
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED; BOTH PLATFORMS ACTUALLY EXECUTED",
+      "current_observation": "D3 exact-LF synthetic fixture positives plus explicitCRLF negative passed42 controls. Unchanged actualR12 headless+12 graphical gates all26 processes natural0,24 strict terminal reports,2716 exact source identities and three materialized LFS objects verified. R Linux12+12 alsoPASS.",
+      "evidence": [
+        {
+          "bytes": 3447,
+          "path": "c_windows_evidence/R-linux-committed-runtime-independent-readback.json",
+          "sha256": "ef65361ee00801948935cbdf9356e46428c230bf7f1293ddb69eab65cafeecfa"
+        },
+        {
+          "bytes": 59370,
+          "path": "c_windows_evidence/D3-R-windows-committed-runtime-independent-readback.json",
+          "sha256": "e1acc2ab8e075ede858be58678ca60905bc80bd04fa9470f472202bd422d494e"
+        }
+      ],
+      "id": "committed-runtime-windows",
+      "original_observation": "R47332635060/job145039896466 failed four synthetic fixture controls because host text writes emittedCRLF; engine execution was skipped.",
+      "smallest_followup": "Keep qualifier D3 distinct from R; integrating apparatus fixes later requires normal new-source qualification/publication frontier."
+    },
+    {
+      "closure_classification": "APPARATUS CORRECTED; CURRENT COLD STARTUP FAILURE REMAINS",
+      "current_observation": "Selected shader is exact ca77. Principal current-T2-archive D2 readback retains cold Main60s FAIL/natural1 versus warm125-check PASS/natural0; no shader-causality or physical NVIDIA claim.",
+      "evidence": [
+        {
+          "bytes": 31363,
+          "path": "principal-current-startup/principal-current-startup-readback.json",
+          "sha256": "44561bf8cbd34403b42155733137c468d8e0885d196916ee05a1ef4e68fb217d"
+        }
+      ],
+      "id": "cold-startup",
+      "original_observation": "Original47272337081 changed sealed shader after assembly; candidate arms refused before Godot. Three subsequent matched shader changes retained adverse or non-equivalent results and were rejected.",
+      "smallest_followup": "Use principal D1/D2 original observer receipt for exact timings; profile original selected shader on controlled physical owner hardware without relaxing60s predicate."
+    },
+    {
+      "closure_classification": "FULL POPULATION COMPLETE; MANDATORY FAILURES RETAINED",
+      "current_observation": "B independently authenticated all84 original T2 shards/1326 cases. Windows640/647PASS,4failed and3timeouts; Linux678/679PASS,1timeout. Passing99 registry does not erase this mandatory full-suite result.",
+      "evidence": [
+        {
+          "bytes": 56881,
+          "path": "workbench-evidence/admission-closure-workbench-checkpoint-012.json",
+          "sha256": "287393e403eaf1ce77d0b304bbdfaadcf0e684396a35e105651c294131b4d675"
+        }
+      ],
+      "id": "full-windows-godot",
+      "original_observation": "Original full campaign had incomplete first-page accounting and multiple failed families.",
+      "smallest_followup": "Resolve actual Windows Water timeout, Architecture producer/reopen, presentation startup, intermittent Pause, and retained Megaflora app/performance deadlines."
+    },
+    {
+      "closure_classification": "NOT REPRODUCED; ORIGINAL FAILURE UNRESOLVED",
+      "current_observation": "D3 exactR original18-control fixture and read-only telemetry18-control fixture bothnatural0; original failing guard state was not recorded, so the intermittent T2 failure is not closed.",
+      "evidence": [
+        {
+          "bytes": 5848,
+          "path": "workbench-evidence/admission-closure-workbench-checkpoint-013.json",
+          "sha256": "bd0f1d126597fe07b5d57cdafce754c582351cc4518b179011dd8b8eff5cd2f3"
+        }
+      ],
+      "id": "ordinary-pause",
+      "original_observation": "T2 Windows test_workbench_running_workshop failed one-shot Pause after original14s running window.",
+      "smallest_followup": "Capture original failing guard state with the retained read-only observer under matched host conditions."
+    },
+    {
+      "closure_classification": "MEASURED PERFORMANCE DEGRADED; CAUSAL CHANGE UNRESOLVED",
+      "current_observation": "T2 exact304 process population/platform has identical original physical observations but median0.9473118631106456 Linux(21/38below0.95),0.9226617686470464 Windows(25/38below0.95). Host contention uncontrolled.",
+      "evidence": [
+        {
+          "bytes": 1531,
+          "path": "c_windows_evidence/T2-owned-legacy-independent-summary.json",
+          "sha256": "604622fd853675cd31504af1631cd5d6d4046c34e600e61970091b5efb16036a"
+        }
+      ],
+      "id": "mechanical-performance",
+      "original_observation": "Inherited median owned/legacy ratios near0.933 Linux/0.931 Windows and0.95 threshold retained.",
+      "smallest_followup": "Use frozen T2/U workloads and original raw timing distributions in cumulative performance reconciliation; preserve0.95 threshold."
+    },
+    {
+      "closure_classification": "PHYSICAL OWNER ACCEPTANCE NOT-RUN",
+      "current_observation": "Exact dependency-complete cumulative evaluator is available, Structures remains off by default, all six practical scenarios retained, no merge/Ready/default promotion.",
+      "evidence": [
+        {
+          "bytes": 3133,
+          "path": "c_windows_evidence/T2-delivered-archive-independent-readback.json",
+          "sha256": "4a600f0ea3279d3423953b192ead0fd99d5124e65d3c4d636e6808010b7d30ee"
+        }
+      ],
+      "id": "physical-owner",
+      "original_observation": "Hosted Windows uses software/ANGLE graphics; no physical owner acceptance exists.",
+      "smallest_followup": "Owner evaluates Windows11/Ryzen5600X/TITANRTX/1920x1080 Compatibility with retained startup, performance, native/mechanical and scientific limits."
+    }
+  ],
+  "filename": "CyberSand-Cumulative-Production-Admission-001-Windows-9c80df0d4db2a2ce9b74885b5ee097030e82531f.zip",
+  "launchers": [
+    "Open Cumulative Workbench.cmd",
+    "Open Ordinary Workbench.cmd",
+    "Open Compatibility Workbench.cmd",
+    "Open Physics Workshop.cmd",
+    "Open Collision Bench.cmd"
+  ],
+  "mainline_merged": false,
+  "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "observed_utc": "2026-12-04T12:51:48.923909+00:00",
+  "observer_source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+  "observer_tree": "724715084321205c52c1262a1701c8be5857fa2b",
+  "original_outer_artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15839839109/zip",
+    "created_at": "2026-12-04T12:12:09Z",
+    "digest": "sha256:2fc56158947429b912abe11e38fb0516647a05d6ed89e6157ebc3a48d9436c18",
+    "expired": false,
+    "expires_at": "2027-03-04T11:41:51Z",
+    "id": 15839839109,
+    "name": "cumulative-mechanical-windows-evaluator-47327522673-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTgzOTgzOTEwOQ==",
+    "size_in_bytes": 109622619,
+    "updated_at": "2026-12-04T12:12:09Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15839839109",
+    "workflow_run": {
+      "head_branch": "integration/cumulative-production-admission-closure-001",
+      "head_repository_id": 1350077435,
+      "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "id": 47327522673,
+      "repository_id": 1350077435
+    }
+  },
+  "physical_owner_acceptance": false,
+  "principal_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "principal_tree": "60054427e7f9d228dc77caedeb188ba4bd48a420",
+  "production_admitted": false,
+  "production_defaults_changed": false,
+  "ready_promoted": false,
+  "schema": "cybersand.cumulative-admission.windows-closure-register.v1",
+  "sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+  "source_frontier_note": "Principal R contains qualified runtime publication only over T2. Corrected review and synthetic fixture apparatus remain separate observer D3; no admission-frontier exception.",
+  "windows_full_regression_failures": [
+    {
+      "diagnostic_error": true,
+      "log_sha256": "4f72fc1d5afdb9af1f25e5bc443655ef9d2ef4a93972006f2aa894b4014f8d74",
+      "name": "test_workbench_water_composition_native",
+      "natural_completion": false,
+      "platform": "windows",
+      "requires_display": true,
+      "returncode": null,
+      "seconds": 1200.046,
+      "shard": 0,
+      "status": "timeout",
+      "timeout_kind": "case_deadline",
+      "timeout_seconds": 1200.0
+    },
+    {
+      "diagnostic_error": true,
+      "log_sha256": "0b0fc27070925c76fe551d426f84c73923cdb473d2bea5c9ff2fdae4e22da589",
+      "name": "test_architecture_gameplay",
+      "natural_completion": true,
+      "platform": "windows",
+      "requires_display": true,
+      "returncode": 1,
+      "seconds": 849.19,
+      "shard": 1,
+      "status": "failed",
+      "timeout_kind": null,
+      "timeout_seconds": 3940.0
+    },
+    {
+      "diagnostic_error": false,
+      "log_sha256": "5056011d74a29ffea4568ead4844f1492bd660065c945e09605331b13dd32efe",
+      "name": "test_architecture_gameplay_reopen",
+      "natural_completion": true,
+      "platform": "windows",
+      "requires_display": true,
+      "returncode": 0,
+      "seconds": 181.226,
+      "shard": 1,
+      "status": "failed",
+      "timeout_kind": null,
+      "timeout_seconds": 1200.0
+    },
+    {
+      "diagnostic_error": true,
+      "log_sha256": "e65de5e8d2fd370b6714a212d4771184c084bf12405f0c126d3c32ec266b4071",
+      "name": "test_workbench_presentation_submission",
+      "natural_completion": true,
+      "platform": "windows",
+      "requires_display": true,
+      "returncode": 1,
+      "seconds": 106.657,
+      "shard": 2,
+      "status": "failed",
+      "timeout_kind": null,
+      "timeout_seconds": 1200.0
+    },
+    {
+      "diagnostic_error": false,
+      "log_sha256": "cff556c1f8718422798b48cd1765f69ba5c36e7de675d90ec00b67cb94f6748b",
+      "name": "test_workbench_running_workshop",
+      "natural_completion": true,
+      "platform": "windows",
+      "requires_display": false,
+      "returncode": 1,
+      "seconds": 24.608,
+      "shard": 2,
+      "status": "failed",
+      "timeout_kind": null,
+      "timeout_seconds": 3940.0
+    },
+    {
+      "diagnostic_error": false,
+      "log_sha256": "4edfd09d22e034e35b0ef077ac84f3726ef3577c2d19782832a7fddedb6b8000",
+      "name": "test_megaflora002_app",
+      "natural_completion": false,
+      "platform": "windows",
+      "requires_display": false,
+      "returncode": null,
+      "seconds": 1200.001,
+      "shard": 12,
+      "status": "timeout",
+      "timeout_kind": "case_deadline",
+      "timeout_seconds": 1200.0
+    },
+    {
+      "diagnostic_error": false,
+      "log_sha256": "dcb7584594a343a51b2cea8210bfebf3f9f2cbad534df379a1f1fbeeb6103eb8",
+      "name": "test_megaflora_performance_app",
+      "natural_completion": false,
+      "platform": "windows",
+      "requires_display": true,
+      "returncode": null,
+      "seconds": 1200.001,
+      "shard": 31,
+      "status": "timeout",
+      "timeout_kind": "case_deadline",
+      "timeout_seconds": 1200.0
+    }
+  ]
+}

@@ -92,7 +92,8 @@ class PublicationControls(unittest.TestCase):
         self.runtime.parent.mkdir(parents=True, exist_ok=True)
         self.pointer = ('version https://git-lfs.github.com/spec/v1\noid sha256:' + self.record['sha256']
                         + '\nsize ' + str(self.record['size']) + '\n')
-        self.runtime.write_text(self.pointer)
+        # LFS identity is defined by literal LF bytes, including on Windows.
+        self.runtime.write_bytes(self.pointer.encode('utf-8'))
         self.git('add', 'tools/rapier_production', 'godot')
         self.git('commit', '-qm', 'synthetic application source identity')
         self.source = self.git('rev-parse', 'HEAD')
@@ -171,8 +172,13 @@ class PublicationControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'qualification status'): self.verify()
 
     def test_exact_unmaterialized_pointer_is_bound_without_execution_claim(self):
-        self.runtime.write_text(self.pointer)
+        self.runtime.write_bytes(self.pointer.encode('utf-8'))
         self.assertIn('pinned LFS identity', self.verify()['materialization'])
+
+    def test_crlf_pointer_is_not_silently_normalized_into_lf_identity(self):
+        self.runtime.write_bytes(self.pointer.replace('\n', '\r\n').encode('utf-8'))
+        with self.assertRaisesRegex(ValueError, 'tested bytes'):
+            self.verify()
 
     def test_missing_runtime_is_refused(self):
         self.runtime.unlink()
@@ -183,7 +189,7 @@ class PublicationControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'tested bytes'): self.verify()
 
     def test_wrong_lfs_pointer_is_refused(self):
-        self.runtime.write_text(self.pointer.replace(self.record['sha256'], '0' * 64))
+        self.runtime.write_bytes(self.pointer.replace(self.record['sha256'], '0' * 64).encode('utf-8'))
         with self.assertRaisesRegex(ValueError, 'LFS identity'): self.verify()
 
     def test_wrong_source_tree_is_refused(self):
@@ -358,7 +364,9 @@ class BackendPublicationControls(unittest.TestCase):
             apparatus + '/production-applicability.json': json.dumps(production),
             apparatus + '/patch-applicability.json': json.dumps({'patches': f.boundary_names,
                 'addon_sources': {'src/query.rs': '1' * 40}, 'core_tag_sources': {'src/ccd.rs': '2' * 40}})}
-        for name, raw in files.items(): (f.root / name).write_text(raw)
+        # The declared patch digest above authenticates LF bytes. Text-mode
+        # Windows newline translation would corrupt this synthetic positive.
+        for name, raw in files.items(): (f.root / name).write_bytes(raw.encode('utf-8'))
         f.git('add', 'third_party', 'research'); f.git('commit', '-qm', 'synthetic cumulative backend input')
         source = f.git('rev-parse', 'HEAD')
         self.inputs = publication.source_hashes(f.root, source, publication.admission.source_inputs(f.root, source, True))

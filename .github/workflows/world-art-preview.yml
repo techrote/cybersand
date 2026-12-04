@@ -1,6 +1,9 @@
 name: World-art integrated preview real GUI qualification
 
 on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths: ['tools/fixtures/cumulative-admission-art-request.json']
   pull_request:
     types: [opened, synchronize, reopened]
     paths:

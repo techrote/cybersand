@@ -856,10 +856,13 @@ func moving_multipart() -> void:
 	if not await pause_owner(): return
 	await framebuffer_visibility("multipart_limb_framebuffer",4)
 
+func mounted_host_script() -> Script:
+	return FocusHost
+
 func _run() -> void:
 	if not output.is_empty(): DirAccess.make_dir_recursive_absolute(output.get_base_dir())
 	var loaded: Control = load("res://main.tscn").instantiate()
-	loaded.set_script(FocusHost)
+	loaded.set_script(mounted_host_script())
 	host = loaded
 	root.add_child(host)
 	root.size = Vector2i(1280,800)
