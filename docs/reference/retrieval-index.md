@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Polished native map authoring
+
+For composition, circulation and source-backed material exhibits, use [design and materials](../operations/map-authoring-design-and-materials.md). For four-world ownership, bounded programmes and camera/input transforms, use [native integration](../operations/map-authoring-native-layers-and-programmes.md). The [walkthrough](../operations/map-authoring-walkthrough.md) connects those stages to [source-bound validation and owner acceptance](../operations/map-authoring-validation-and-acceptance.md). The [ten focused questions](retrieval-questions-map-authoring.json) are additive to the unchanged frozen and supplementary fixtures.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)
