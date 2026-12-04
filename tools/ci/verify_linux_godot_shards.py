@@ -93,6 +93,7 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
                     verify_retained_play_readback.verify(case, row, path.parent, source, "Linux",
                         output_dir=(readback_output / case.name) if readback_output is not None else None)
                 observed.append(case.name)
+        runner.maintenance_context.verify_pairs(path.parent, records, "linux")
         originals.append({"path": str(path.relative_to(root)), "sha256": digest(path), "shard_index": index})
     require(Counter(observed) == Counter(case.name for case in cases), "Linux complete suite union differs from source")
     return {"schema": "linux-godot-coverage-v1", "status": "passed", "source_sha": source,

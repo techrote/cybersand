@@ -222,12 +222,17 @@ def verify_source_report(report: dict, directory: Path, expected: dict, index: i
                 f"source-derived command or watchdog mismatch: {directory}")
         project_index = command.index("--path") + 1
         project = command[project_index]
-        require(ntpath.isabs(command[0]) and ntpath.basename(command[0]) == "Godot_v4.7-stable_win64_console.exe"
+        direct_restart = case["name"] in runner.maintenance_context.NAMES
+        executable = "Godot_v4.7-stable_win64.exe" if direct_restart else "Godot_v4.7-stable_win64_console.exe"
+        require(ntpath.isabs(command[0]) and ntpath.basename(command[0]) == executable
                 and ntpath.isabs(project) and ntpath.basename(project) == "godot"
                 and ".." not in command[0].replace("\\", "/").split("/")
                 and ".." not in project.replace("\\", "/").split("/"),
                 f"source-derived command or watchdog mismatch: {directory}")
-        paths = (command[0], project)
+        paths = (ntpath.dirname(command[0]), project)
+        if direct_restart:
+            require(result.get("executable_sha256") == godot["runtime_sha256"],
+                    f"direct restart engine differs from pinned archive: {directory}")
         require(host_paths is None or paths == host_paths, f"inconsistent original Windows command roots: {directory}")
         host_paths = paths
         source_case = runner.Case(case["name"], tuple(case["flags"]), case["timeout_seconds"], 0, case["requires_display"])
@@ -241,6 +246,7 @@ def verify_source_report(report: dict, directory: Path, expected: dict, index: i
                 and not row.get("skip_messages") and not row.get("launch_error")
                 and not row.get("diagnostic_error") and not row.get("timeout_kind")
                 for row in results), f"nonpassing execution detail: {directory}")
+    runner.maintenance_context.verify_pairs(directory, results, "win32")
 
 
 def verify(root: Path, source_sha: str, run_id: str, attempt: str,
