@@ -26,11 +26,52 @@ func check(ok: bool,label: String) -> bool:
 	return ok
 
 func until(predicate: Callable,label: String) -> bool:
-	var deadline := Time.get_ticks_msec()+60000
+	var started_msec: int = Time.get_ticks_msec()
+	var started_frame: int = Engine.get_process_frames()
+	var deadline := started_msec+60000
 	while Time.get_ticks_msec()<deadline:
 		if predicate.call(): return true
 		await process_frame
+	if label in ["Workbench ready","blank start installed"]:
+		readiness_timeout(label,started_msec,started_frame)
 	return check(false,label)
+
+func readiness_timeout(label: String,started_msec: int,started_frame: int) -> void:
+	# Failure-only local state. Preserve the original deadline-first refusal;
+	# do not re-evaluate readiness or make another native worker query here.
+	var observation: Dictionary = {"label":label,"limit_ms":60000,"timed_out":true,
+		"elapsed_ms":Time.get_ticks_msec()-started_msec,
+		"process_frames":Engine.get_process_frames()-started_frame,
+		"scope":"existing Main/Workbench state and last consumed immutable snapshot; no fresh worker query"}
+	if is_instance_valid(host):
+		observation["host"] = {"pending_apply":not host.pending_microscenario_apply.is_empty(),
+			"pending_request_serial":int(host.pending_microscenario_apply.get("serial",0)),
+			"microscenario_error":host.microscenario_error,"worker_start_error":host.worker_start_error,
+			"rapier_start_error":host.rapier_start_error,"paused":host.paused,
+			"prepared_owner":host._pending_physical_candidate != null,
+			"prepared_ready_sent":host._prepared_physical_ready_sent,
+			"owner_present":host.physical_actor_session != null,"owner_epoch":host._physical_epoch,
+			"consumed_snapshot_serial":host.consumed_snapshot_serial,
+			"uploaded_serial":host.last_uploaded_render_snapshot_serial,
+			"uploaded_generation":host.last_uploaded_world_generation,"uploaded_revision":host.last_uploaded_revision}
+		var snapshot: RefCounted = host.latest_snapshot
+		observation["last_consumed_snapshot"] = {"available":snapshot != null}
+		if snapshot != null:
+			observation.last_consumed_snapshot.merge({"serial":snapshot.serial,"published_usec":snapshot.published_usec,
+				"world_generation":snapshot.render_world_generation,"world_revision":snapshot.world_revision,
+				"simulation_revision":snapshot.simulation_world_revision,"tick":snapshot.tick_index,
+				"simulation_failed":snapshot.simulation_failed,"last_tick_error":snapshot.last_tick_error,
+				"request_serial":int(snapshot.lab_context.get("scenario_request_serial",0)),
+				"request_applied":bool(snapshot.lab_context.get("scenario_request_applied",false))})
+	if is_instance_valid(bench):
+		observation["workbench"] = {"applied_empty":bench.applied.is_empty(),"message":bench.message,
+			"step_pending":bench.step_pending,"flatten_pending":not bench._flatten_request.is_empty(),
+			"pending_request_serial":bench._pending_request_serial,
+			"reciprocal_phase":bench.reciprocal_panel.phase if is_instance_valid(bench.reciprocal_panel) else "absent"}
+	if is_instance_valid(editor):
+		observation["editor"] = {"planner_present":editor._planner != null,
+			"operation_pending":not editor._operation.is_empty(),"history_replay_pending":not editor._history_replay.is_empty()}
+	print("WB_DEFERRED_PAINT_READINESS_TIMEOUT ",JSON.stringify(observation))
 
 func ready() -> bool:
 	return not bench.applied.is_empty() and not bench.busy() and not worker.paint_state().busy \
