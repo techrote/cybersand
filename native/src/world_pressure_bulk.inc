@@ -71,6 +71,7 @@ struct World::PressureBulkState {
         std::vector<std::uint8_t> air;    // Water in a falling run (never compresses)
         std::vector<std::uint8_t> drop;   // the falling run's lowest cell (no levelling)
         std::vector<std::uint8_t> fall;   // fall speed before the pass
+        std::vector<std::uint8_t> face;   // open-face cells found in sweep 0 (edge zones)
         std::vector<Chunk*> chunk;
         std::vector<std::size_t> index;
     };
@@ -213,11 +214,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
     }
     const auto lip_per_task = static_cast<std::size_t>(config_.pressure_bulk_ballistic_pour);
     const bool lip_release = lip_per_task != 0U && config_.ballistic_water.enabled;
-    // Sideways passes per tick. With two, each pass moves at most one cell and
-    // the head push counts once (instead of 4x), so Water spreads with the
-    // same half-Ballistic gravity at twice the speed limit.
-    const auto substeps = static_cast<std::int64_t>(config_.pressure_bulk_substeps);
-    const std::int64_t kHeadScale = substeps == 1 ? 4 : 1;
     if (state.runs.size() < state.column_tasks.size()) state.runs.resize(state.column_tasks.size());
     if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
     if (state.falling.size() < state.column_tasks.size()) state.falling.resize(state.column_tasks.size());
@@ -755,10 +751,16 @@ void World::advance_pressure_bulk(TickStats& stats) {
         // Open faces: Water with at least kFaceHead rows of head beside open
         // Empty (or a falling sheet) leaves at its Torricelli speed.
         constexpr std::int64_t kFaceHead = 4;
+        // Edge zones: Water within kEdgeZone cells of an open face gets
+        // kEdgeSweeps extra sideways moves per tick (up to 1 + kEdgeSweeps cells
+        // per tick there), so the last stretch before a lip runs faster than the
+        // body behind it and the surface draws down over the lip.
+        constexpr std::size_t kEdgeZone = 16;
+        constexpr int kEdgeSweeps = 6;
         // Head (and air gauge) units count kHeadScale times in the sideways
-        // push (one pass), so the body spreads with half Ballistic Water's
-        // gravity (the PF constants give about 1/8); overfill stiffness keeps
-        // its weight. Two passes give the same gravity with a scale of 1.
+        // push, so the body spreads with half Ballistic Water's gravity (the
+        // PF constants give about 1/8); overfill stiffness keeps its weight.
+        constexpr std::int64_t kHeadScale = 4;
         // Lay out the task's chunks along x; gaps between slots stay solid.
         const auto first_slot = state.by_row[task.first];
         const auto last_slot = state.by_row[task.first + task.count - 1];
@@ -796,285 +798,352 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 if (s != std::numeric_limits<std::size_t>::max() && (state.slots[s].processable & row_mask) != 0U &&
                     ((state.slots[s].water_rows >> (ly / block)) & 1U) != 0U) any_work = true;
             if (!any_work) continue;
-            std::uint32_t gauge_label = std::numeric_limits<std::uint32_t>::max();
-            std::int64_t gauge_value = 0;
-            const auto block_row = static_cast<unsigned>(ly / block);
-            const auto works = [&](std::size_t c) {
-                if (c >= slot_at.size() || slot_at[c] == std::numeric_limits<std::size_t>::max()) return false;
-                const auto& slot = state.slots[slot_at[c]];
-                return (slot.processable & row_mask) != 0U && ((slot.water_rows >> block_row) & 1U) != 0U;
-            };
-            for (std::size_t c = 0; c < slot_at.size(); ++c) {
-                const auto s = slot_at[c];
-                const auto base = c * static_cast<std::size_t>(size);
-                // Only a processable segment and its two neighbours are read:
-                // Water moves at most one cell and samples two cells sideways.
-                const bool needed = works(c) || (c > 0 && works(c - 1)) || works(c + 1);
-                if (s == std::numeric_limits<std::size_t>::max() || !needed) {
-                    std::fill_n(scratch.kind.begin() + static_cast<std::ptrdiff_t>(base), size, std::uint8_t{0});
-                    std::fill_n(scratch.dir.begin() + static_cast<std::ptrdiff_t>(base), size, std::int8_t{0});
-                    std::fill_n(scratch.gap.begin() + static_cast<std::ptrdiff_t>(base), size, std::uint8_t{1});
-                    continue;
-                }
-                std::fill_n(scratch.gap.begin() + static_cast<std::ptrdiff_t>(base), size, std::uint8_t{0});
-                auto& slot = state.slots[s];
-                for (std::int32_t lx = 0; lx < size; ++lx) {
-                    const auto i = base + static_cast<std::size_t>(lx);
-                    const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
-                    const auto& cell = slot.chunk->cells[at];
-                    const auto material = cell.material_value();
-                    const bool masked = has_masks && obstacle_at(first_x + static_cast<std::int64_t>(i), y) != 0U;
-                    scratch.kind[i] = masked ? 0 : material == Material::Empty ? 1 : material == Material::Water ? 2 : 0;
-                    scratch.air[i] = scratch.kind[i] == 2 && bit_test(state.airborne, s, at) != 0U ? 1 : 0;
-                    scratch.drop[i] = scratch.kind[i] == 2 && bit_test(state.dropping, s, at) != 0U ? 1 : 0;
-                    scratch.mass[i] = scratch.kind[i] == 2 ? static_cast<std::int32_t>(cell.state_a_value()) : 0;
-                    scratch.over[i] = scratch.kind[i] == 2 ? static_cast<std::int32_t>(slot.chunk->pressure->cells[at].overfill) : 0;
-                    scratch.flow[i] = scratch.kind[i] == 2 ? slot.chunk->pressure->cells[at].flow : 0;
-                    scratch.fall[i] = scratch.kind[i] == 2 ? slot.chunk->pressure->fall[at] : 0;
-                    scratch.out[i] = 0; scratch.dir[i] = 0;
-                    scratch.chunk[i] = slot.chunk; scratch.index[i] = at;
-                    // The pressure_lateral_gradient sample of this cell.
-                    scratch.sample_ok[i] = 0;
-                    if (!masked && material == Material::Water) {
-                        const auto h = slot.chunk->pressure->head[at];
-                        const auto over = static_cast<std::int64_t>(scratch.over[i]);
-                        scratch.sample[i] = (h == PressureChunk::kNoHead ? scratch.mass[i] + over
-                                                                         : static_cast<std::int64_t>(h)) * kHeadScale + stiffness * over;
-                        scratch.sample_ok[i] = 1;
-                    } else if (!masked && material == Material::Empty) {
-                        const auto label = slot.chunk->pressure->cells[at].gas;
-                        if (label != gauge_label) { gauge_label = label; gauge_value = pressure_->gauge_of_label(label); }
-                        scratch.sample[i] = gauge_value * kHeadScale;
-                        scratch.sample_ok[i] = 1;
+            // Sweep 0 covers the row; then each edge zone (cells within
+            // kEdgeZone of the open faces sweep 0 found; faces closer than two
+            // zone widths share one) gets kEdgeSweeps transport-only sweeps.
+            auto& face = scratch.face;
+            face.assign(width, 0);
+            bool any_face = false;
+            std::size_t next_zone = 0, zone_lo = 0, zone_hi = 0;
+            int zone_sweeps = kEdgeSweeps;
+            for (int sweep = 0;; ++sweep) {
+                const bool extra = sweep > 0;
+                std::size_t lo = 0, hi = width;
+                if (extra) {
+                    if (!any_face) break;
+                    if (zone_sweeps >= kEdgeSweeps) {
+                        while (next_zone < width && face[next_zone] == 0U) ++next_zone;
+                        if (next_zone >= width) break;
+                        auto last = next_zone;
+                        for (auto j = next_zone; j < width && j <= last + 2 * kEdgeZone; ++j)
+                            if (face[j] != 0U) last = j;
+                        zone_lo = next_zone > kEdgeZone ? next_zone - kEdgeZone : 0;
+                        zone_hi = std::min(width, last + kEdgeZone + 1);
+                        next_zone = zone_hi;
+                        zone_sweeps = 0;
                     }
+                    ++zone_sweeps;
+                    lo = zone_lo; hi = zone_hi;
                 }
-            }
-            // Proposals: PF velocity update from the prepared head field.
-            for (std::size_t i = 0; i < width; ++i) {
-                if (scratch.kind[i] != 2) continue;
-                const auto s = slot_at[i / static_cast<std::size_t>(size)];
-                auto& slot = state.slots[s];
-                const auto lx = static_cast<std::int32_t>(i % static_cast<std::size_t>(size));
-                if (!processable(slot, lx, ly)) continue;
-                const auto x = first_x + static_cast<std::int64_t>(i);
-                const auto at = scratch.index[i];
-                const bool covered = bit_test(state.covered, s, at) != 0U;
-                std::int64_t flow = scratch.flow[i];
-                // Array stencil equal to pressure_lateral_gradient; the generic
-                // path near a gap or the row edge (non-resident reads as 0).
-                std::int64_t gradient = 0;
-                if (i < 2 || i + 2 >= width || scratch.gap[i - 2] != 0U || scratch.gap[i - 1] != 0U ||
-                    scratch.gap[i + 1] != 0U || scratch.gap[i + 2] != 0U) {
-                    gradient = pressure_lateral_gradient(x, y) * kHeadScale;
-                } else {
-                    const auto own = scratch.sample[i];
-                    const bool l1 = scratch.sample_ok[i - 1] != 0U, r1 = scratch.sample_ok[i + 1] != 0U;
-                    const bool l2 = l1 && scratch.sample_ok[i - 2] != 0U, r2 = r1 && scratch.sample_ok[i + 2] != 0U;
-                    const auto a = l1 ? scratch.sample[i - 1] : own;
-                    const auto b = l2 ? scratch.sample[i - 2] : a;
-                    const auto c = r1 ? scratch.sample[i + 1] : own;
-                    const auto d = r2 ? scratch.sample[i + 2] : c;
-                    gradient = (b + a - c - d) / 2;
-                }
-                const auto band = std::max<std::int64_t>(1, ((flow == 0 ? P::kStartDeadBand255 : P::kMovingDeadBand255) *
-                                                             maximum + 127) / 255);
-                // Water in a falling run keeps the sideways velocity it left with
-                // (heads and friction mean nothing in mid-air), so a pour stays a
-                // coherent stream; its lowest cell does not level sideways.
-                const bool falling = scratch.drop[i] != 0U;
-                const bool in_air = scratch.air[i] != 0U;
-                if (!in_air && (gradient > band || gradient < -band)) {
-                    const auto scale = maximum * P::kAccelDenominator;
-                    const auto numerator = gradient * P::kAccelNumerator;
-                    auto delta = numerator / scale;
-                    const auto remainder = numerator - delta * scale;
-                    const auto roll = static_cast<std::int64_t>(deterministic_random(x, y, 230U));
-                    if ((remainder < 0 ? -remainder : remainder) * 256 > roll * scale) delta += remainder < 0 ? -1 : 1;
-                    flow += delta;
-                }
-                if (!in_air && scratch.sample[i] >= kFaceHead * kHeadScale * maximum) {
-                    // Open face: deep Water beside open Empty at atmospheric
-                    // pressure, or beside a sheet already falling over a lip
-                    // (which carries no pressure either), leaves at its
-                    // Torricelli speed (one cell per tick at most), so the face
-                    // drains faster than the body behind refills it and the
-                    // surface draws down toward the edge instead of standing as
-                    // a wall.
-                    const auto open_side = [&](std::size_t n) {
-                        return (scratch.kind[n] == 1 && scratch.sample[n] <= 0) || (scratch.kind[n] == 2 && scratch.air[n] != 0U);
-                    };
-                    const bool left = i > 0 && open_side(i - 1);
-                    const bool right = i + 1 < width && open_side(i + 1);
-                    if (left || right) {
-                        const auto way = left && right ? (flow != 0 ? (flow < 0 ? -1 : 1) : deterministic_direction(x, y))
-                                                       : (left ? -1 : 1);
-                        // v^2 = 2 g d with Ballistic Water's gravity (18/256 cell
-                        // per tick^2), d in rows of head, v in flow units per pass.
-                        const auto square = scratch.sample[i] * (36 * P::kFlowScale * P::kFlowScale / 256) /
-                                            (kHeadScale * maximum * substeps * substeps);
-                        std::int64_t speed = P::kFlowScale;
-                        if (square < speed * speed) {
-                            std::int64_t low = 0, high = P::kFlowScale;  // integer square root
-                            while (low < high) {
-                                const auto mid = (low + high + 1) / 2;
-                                if (mid * mid <= square) low = mid; else high = mid - 1;
-                            }
-                            speed = low;
+                const auto c_lo = lo / static_cast<std::size_t>(size);
+                const auto c_hi = (hi - 1) / static_cast<std::size_t>(size) + 1;
+                std::uint32_t gauge_label = std::numeric_limits<std::uint32_t>::max();
+                std::int64_t gauge_value = 0;
+                const auto block_row = static_cast<unsigned>(ly / block);
+                const auto works = [&](std::size_t c) {
+                    if (c >= slot_at.size() || slot_at[c] == std::numeric_limits<std::size_t>::max()) return false;
+                    const auto& slot = state.slots[slot_at[c]];
+                    return (slot.processable & row_mask) != 0U && ((slot.water_rows >> block_row) & 1U) != 0U;
+                };
+                for (std::size_t c = c_lo; c < c_hi; ++c) {
+                    const auto s = slot_at[c];
+                    const auto base = c * static_cast<std::size_t>(size);
+                    // An extra sweep reads only its zone's cells.
+                    const auto lx_begin = static_cast<std::int32_t>(std::max(lo, base) - base);
+                    const auto lx_end = static_cast<std::int32_t>(std::min(hi, base + static_cast<std::size_t>(size)) - base);
+                    // Only a processable segment and its two neighbours are read:
+                    // Water moves at most one cell and samples two cells sideways.
+                    const bool needed = works(c) || (c > 0 && works(c - 1)) || works(c + 1);
+                    if (s == std::numeric_limits<std::size_t>::max() || !needed) {
+                        const auto from = static_cast<std::ptrdiff_t>(base) + lx_begin;
+                        std::fill_n(scratch.kind.begin() + from, lx_end - lx_begin, std::uint8_t{0});
+                        std::fill_n(scratch.dir.begin() + from, lx_end - lx_begin, std::int8_t{0});
+                        if (!extra) std::fill_n(scratch.gap.begin() + from, size, std::uint8_t{1});
+                        continue;
+                    }
+                    if (!extra) std::fill_n(scratch.gap.begin() + static_cast<std::ptrdiff_t>(base), size, std::uint8_t{0});
+                    auto& slot = state.slots[s];
+                    for (std::int32_t lx = lx_begin; lx < lx_end; ++lx) {
+                        const auto i = base + static_cast<std::size_t>(lx);
+                        const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
+                        const auto& cell = slot.chunk->cells[at];
+                        const auto material = cell.material_value();
+                        const bool masked = has_masks && obstacle_at(first_x + static_cast<std::int64_t>(i), y) != 0U;
+                        scratch.kind[i] = masked ? 0 : material == Material::Empty ? 1 : material == Material::Water ? 2 : 0;
+                        scratch.air[i] = scratch.kind[i] == 2 && bit_test(state.airborne, s, at) != 0U ? 1 : 0;
+                        scratch.drop[i] = scratch.kind[i] == 2 && bit_test(state.dropping, s, at) != 0U ? 1 : 0;
+                        scratch.mass[i] = scratch.kind[i] == 2 ? static_cast<std::int32_t>(cell.state_a_value()) : 0;
+                        scratch.over[i] = scratch.kind[i] == 2 ? static_cast<std::int32_t>(slot.chunk->pressure->cells[at].overfill) : 0;
+                        scratch.flow[i] = scratch.kind[i] == 2 ? slot.chunk->pressure->cells[at].flow : 0;
+                        scratch.fall[i] = scratch.kind[i] == 2 ? slot.chunk->pressure->fall[at] : 0;
+                        scratch.out[i] = 0; scratch.dir[i] = 0;
+                        scratch.chunk[i] = slot.chunk; scratch.index[i] = at;
+                        // The pressure_lateral_gradient sample of this cell.
+                        scratch.sample_ok[i] = 0;
+                        if (!masked && material == Material::Water) {
+                            const auto h = slot.chunk->pressure->head[at];
+                            const auto over = static_cast<std::int64_t>(scratch.over[i]);
+                            scratch.sample[i] = (h == PressureChunk::kNoHead ? scratch.mass[i] + over
+                                                                             : static_cast<std::int64_t>(h)) * kHeadScale + stiffness * over;
+                            scratch.sample_ok[i] = 1;
+                        } else if (!masked && material == Material::Empty) {
+                            const auto label = slot.chunk->pressure->cells[at].gas;
+                            if (label != gauge_label) { gauge_label = label; gauge_value = pressure_->gauge_of_label(label); }
+                            scratch.sample[i] = gauge_value * kHeadScale;
+                            scratch.sample_ok[i] = 1;
                         }
-                        if (speed > (flow < 0 ? -flow : flow) || (flow < 0) != (way < 0)) flow = way * speed;
                     }
                 }
-                if (flow != 0 && !in_air) {
-                    const auto magnitude = flow < 0 ? -flow : flow;
-                    const auto loss_numerator = magnitude * (256 - P::kRetain);
-                    auto loss = loss_numerator / 256;
-                    if (loss_numerator % 256 > static_cast<std::int64_t>(deterministic_random(x, y, 231U))) ++loss;
-                    loss = std::min(magnitude, loss + P::kFriction);
-                    flow += flow < 0 ? loss : -loss;
-                    flow = std::clamp<std::int64_t>(flow, -P::kFlowScale, P::kFlowScale);
+                // Proposals: PF velocity update from the prepared head field.
+                if (extra) {
+                    // Outside the zone nothing moves in this sweep.
+                    if (lo > 0) { scratch.dir[lo - 1] = 0; scratch.out[lo - 1] = 0; }
+                    if (hi < width) { scratch.dir[hi] = 0; scratch.out[hi] = 0; }
                 }
-                const auto mass = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i];
-                std::int64_t want = 0;
-                std::int8_t step = 0;
-                if (flow != 0) {
-                    step = flow > 0 ? 1 : -1;
-                    const auto target = static_cast<std::int64_t>(i) + step;
-                    const bool inside = target >= 0 && target < static_cast<std::int64_t>(width);
-                    const auto tx = x + step;
-                    if (const auto body = obstacle_at(tx, y); body != 0U) {
-                        record_transient_contact(body, Material::Water, step, 0, x, y);
-                        flow = 0; step = 0;
-                    } else if (!inside || scratch.kind[static_cast<std::size_t>(target)] == 0) {
-                        flow = 0; step = 0;  // contact loss against a solid or unowned cell
-                    } else if (lip_release && in_air && scratch.over[i] == 0 &&
-                               (flow < 0 ? -flow : flow) >= PressureBulkState::kLipMinFlow &&
-                               scratch.lips.size() < lip_per_task) {
-                        // Falling Water moving sideways: this whole cell leaves as
-                        // Ballistic Water after the pass, so a pour over a lip turns
-                        // into accelerating arcs (a band picks at most lip_per_task per
-                        // tick; the rest fall as grid Water).
-                        scratch.lips.push_back({x, y, static_cast<std::int32_t>(flow), step});
-                        step = 0;
+                for (std::size_t i = lo; i < hi; ++i) {
+                    if (scratch.kind[i] != 2) continue;
+                    const auto s = slot_at[i / static_cast<std::size_t>(size)];
+                    auto& slot = state.slots[s];
+                    const auto lx = static_cast<std::int32_t>(i % static_cast<std::size_t>(size));
+                    if (!processable(slot, lx, ly)) continue;
+                    const auto x = first_x + static_cast<std::int64_t>(i);
+                    const auto at = scratch.index[i];
+                    // An extra sweep also checks the cell above as it is now, so it
+                    // never empties a cell under Water (no voids, hence no gas
+                    // pockets). The band's first row keeps the start-of-tick bit:
+                    // the row above belongs to another band.
+                    const bool covered = bit_test(state.covered, s, at) != 0U ||
+                        (extra && ly > task.first_row && material_at(x, y - 1) == Material::Water &&
+                         !(has_masks && obstacle_at(x, y - 1) != 0U));
+                    // Extra sweeps move only supported Water: shoving falling
+                    // Water (sheets, splashes) sideways would trap air pockets.
+                    if (extra && (scratch.air[i] != 0U ||
+                                  (ly + 1 < task.last_row && material_at(x, y + 1) == Material::Empty))) continue;
+                    std::int64_t flow = scratch.flow[i];
+                    // Array stencil equal to pressure_lateral_gradient; the generic
+                    // path near a gap or the row edge (non-resident reads as 0).
+                    std::int64_t gradient = 0;
+                    if (i < 2 || i + 2 >= width || scratch.gap[i - 2] != 0U || scratch.gap[i - 1] != 0U ||
+                        scratch.gap[i + 1] != 0U || scratch.gap[i + 2] != 0U) {
+                        gradient = pressure_lateral_gradient(x, y) * kHeadScale;
                     } else {
+                        const auto own = scratch.sample[i];
+                        const bool l1 = scratch.sample_ok[i - 1] != 0U, r1 = scratch.sample_ok[i + 1] != 0U;
+                        const bool l2 = l1 && scratch.sample_ok[i - 2] != 0U, r2 = r1 && scratch.sample_ok[i + 2] != 0U;
+                        const auto a = l1 ? scratch.sample[i - 1] : own;
+                        const auto b = l2 ? scratch.sample[i - 2] : a;
+                        const auto c = r1 ? scratch.sample[i + 1] : own;
+                        const auto d = r2 ? scratch.sample[i + 2] : c;
+                        gradient = (b + a - c - d) / 2;
+                    }
+                    const auto band = std::max<std::int64_t>(1, ((flow == 0 ? P::kStartDeadBand255 : P::kMovingDeadBand255) *
+                                                                 maximum + 127) / 255);
+                    // Water in a falling run keeps the sideways velocity it left with
+                    // (heads and friction mean nothing in mid-air), so a pour stays a
+                    // coherent stream; its lowest cell does not level sideways.
+                    const bool falling = scratch.drop[i] != 0U;
+                    const bool in_air = scratch.air[i] != 0U;
+                    if (!extra && !in_air && (gradient > band || gradient < -band)) {
+                        const auto scale = maximum * P::kAccelDenominator;
+                        const auto numerator = gradient * P::kAccelNumerator;
+                        auto delta = numerator / scale;
+                        const auto remainder = numerator - delta * scale;
+                        const auto roll = static_cast<std::int64_t>(deterministic_random(x, y, 230U));
+                        if ((remainder < 0 ? -remainder : remainder) * 256 > roll * scale) delta += remainder < 0 ? -1 : 1;
+                        flow += delta;
+                    }
+                    if (!extra && !in_air && scratch.sample[i] >= kFaceHead * kHeadScale * maximum) {
+                        // Open face: deep Water beside open Empty at atmospheric
+                        // pressure, or beside a sheet already falling over a lip
+                        // (which carries no pressure either), leaves at its
+                        // Torricelli speed (one cell per tick at most), so the face
+                        // drains faster than the body behind refills it and the
+                        // surface draws down toward the edge instead of standing as
+                        // a wall.
+                        const auto open_side = [&](std::size_t n) {
+                            return (scratch.kind[n] == 1 && scratch.sample[n] <= 0) || (scratch.kind[n] == 2 && scratch.air[n] != 0U);
+                        };
+                        const bool left = i > 0 && open_side(i - 1);
+                        const bool right = i + 1 < width && open_side(i + 1);
+                        if (left || right) {
+                            const auto way = left && right ? (flow != 0 ? (flow < 0 ? -1 : 1) : deterministic_direction(x, y))
+                                                           : (left ? -1 : 1);
+                            // v^2 = 2 g d with Ballistic Water's gravity (18/256 cell
+                            // per tick^2), d in rows of head, v in flow units.
+                            const auto square = scratch.sample[i] * (36 * P::kFlowScale * P::kFlowScale / 256) /
+                                                (kHeadScale * maximum);
+                            std::int64_t speed = P::kFlowScale;
+                            if (square < speed * speed) {
+                                std::int64_t low = 0, high = P::kFlowScale;  // integer square root
+                                while (low < high) {
+                                    const auto mid = (low + high + 1) / 2;
+                                    if (mid * mid <= square) low = mid; else high = mid - 1;
+                                }
+                                speed = low;
+                            }
+                            if (speed > (flow < 0 ? -flow : flow) || (flow < 0) != (way < 0)) flow = way * speed;
+                            // An edge zone only for a real edge: open four cells out
+                            // (slits and holes in a churning body are not lips).
+                            bool edge = true;
+                            for (std::int64_t k = 2; k <= 4 && edge; ++k) {
+                                const auto beyond = static_cast<std::int64_t>(i) + k * way;
+                                edge = beyond >= 0 && beyond < static_cast<std::int64_t>(width) &&
+                                       open_side(static_cast<std::size_t>(beyond));
+                            }
+                            if (edge) {
+                                face[i] = 1;
+                                any_face = true;
+                            }
+                        }
+                    }
+                    if (flow != 0 && !in_air) {
                         const auto magnitude = flow < 0 ? -flow : flow;
-                        const auto numerator = magnitude * mass;
-                        want = numerator / P::kFlowScale;
-                        if ((numerator % P::kFlowScale) * 256 >
-                            static_cast<std::int64_t>(deterministic_random(x, y, 232U)) * P::kFlowScale) ++want;
+                        const auto loss_numerator = magnitude * (256 - P::kRetain);
+                        auto loss = loss_numerator / 256;
+                        if (loss_numerator % 256 > static_cast<std::int64_t>(deterministic_random(x, y, 231U))) ++loss;
+                        loss = std::min(magnitude, loss + P::kFriction);
+                        flow += flow < 0 ? loss : -loss;
+                        flow = std::clamp<std::int64_t>(flow, -P::kFlowScale, P::kFlowScale);
                     }
-                } else if (!covered && !falling && !in_air) {
-                    // Resting surface skin: the FreeMass 3/4 levelling rule.
-                    const auto side = static_cast<std::int8_t>(deterministic_direction(x, y));
-                    for (const auto s2 : {side, static_cast<std::int8_t>(-side)}) {
-                        const auto target = static_cast<std::int64_t>(i) + s2;
-                        if (target < 0 || target >= static_cast<std::int64_t>(width)) continue;
-                        const auto kind = scratch.kind[static_cast<std::size_t>(target)];
-                        if (kind == 0) continue;
-                        const auto other = static_cast<std::int64_t>(scratch.mass[static_cast<std::size_t>(target)]);
-                        if (scratch.over[i] != 0 || mass <= other + config_.water_experiment_policy.tolerance()) continue;
-                        want = static_cast<std::int64_t>(MaterialRules::apply_lateral_viscosity(
-                            Material::Water, static_cast<std::uint16_t>((mass - other) * 3 / 4)));
-                        step = s2;
-                        break;
+                    const auto mass = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i];
+                    std::int64_t want = 0;
+                    std::int8_t step = 0;
+                    if (flow != 0) {
+                        step = flow > 0 ? 1 : -1;
+                        const auto target = static_cast<std::int64_t>(i) + step;
+                        const bool inside = target >= 0 && target < static_cast<std::int64_t>(width);
+                        // An extra sweep moves nothing across its zone's ends (those
+                        // cells are not written back in this sweep).
+                        const bool outside_zone = extra && (target < static_cast<std::int64_t>(lo) ||
+                                                            target >= static_cast<std::int64_t>(hi));
+                        const auto tx = x + step;
+                        if (outside_zone) {
+                            step = 0;
+                        } else if (const auto body = obstacle_at(tx, y); body != 0U) {
+                            record_transient_contact(body, Material::Water, step, 0, x, y);
+                            flow = 0; step = 0;
+                        } else if (!inside || scratch.kind[static_cast<std::size_t>(target)] == 0) {
+                            flow = 0; step = 0;  // contact loss against a solid or unowned cell
+                        } else if (!extra && lip_release && in_air && scratch.over[i] == 0 &&
+                                   (flow < 0 ? -flow : flow) >= PressureBulkState::kLipMinFlow &&
+                                   scratch.lips.size() < lip_per_task) {
+                            // Falling Water moving sideways: this whole cell leaves as
+                            // Ballistic Water after the pass, so a pour over a lip turns
+                            // into accelerating arcs (a band picks at most lip_per_task per
+                            // tick; the rest fall as grid Water).
+                            scratch.lips.push_back({x, y, static_cast<std::int32_t>(flow), step});
+                            step = 0;
+                        } else {
+                            const auto magnitude = flow < 0 ? -flow : flow;
+                            const auto numerator = magnitude * mass;
+                            want = numerator / P::kFlowScale;
+                            if ((numerator % P::kFlowScale) * 256 >
+                                static_cast<std::int64_t>(deterministic_random(x, y, 232U)) * P::kFlowScale) ++want;
+                        }
+                    } else if (!extra && !covered && !falling && !in_air) {
+                        // Resting surface skin: the FreeMass 3/4 levelling rule.
+                        const auto side = static_cast<std::int8_t>(deterministic_direction(x, y));
+                        for (const auto s2 : {side, static_cast<std::int8_t>(-side)}) {
+                            const auto target = static_cast<std::int64_t>(i) + s2;
+                            if (target < 0 || target >= static_cast<std::int64_t>(width)) continue;
+                            const auto kind = scratch.kind[static_cast<std::size_t>(target)];
+                            if (kind == 0) continue;
+                            const auto other = static_cast<std::int64_t>(scratch.mass[static_cast<std::size_t>(target)]);
+                            if (scratch.over[i] != 0 || mass <= other + config_.water_experiment_policy.tolerance()) continue;
+                            want = static_cast<std::int64_t>(MaterialRules::apply_lateral_viscosity(
+                                Material::Water, static_cast<std::uint16_t>((mass - other) * 3 / 4)));
+                            step = s2;
+                            break;
+                        }
+                    }
+                    if (covered) want = std::min(want, mass - 1);  // never open an interior void
+                    scratch.flow[i] = static_cast<std::int32_t>(flow);
+                    scratch.proposed[i] = 0;
+                    if (want > 0 && step != 0) {
+                        scratch.out[i] = static_cast<std::int32_t>(std::min(want, mass));
+                        scratch.proposed[i] = scratch.out[i];
+                        scratch.dir[i] = step;
+                    }
+                    if (flow != 0) { bit_set(state.live, s, at); scratch.acc[i / static_cast<std::size_t>(size)].any_live = true; }
+                }
+                // Acceptance as an incompressible chain: a receiver takes what fits
+                // in its visible room plus what it passes on itself, so a moving
+                // body is not compressed into overfill. Only a resting cell (no
+                // velocity, e.g. stopped by a wall) may take overfill, which the
+                // relay then lifts to the surface; a moving cell whose own push is
+                // refused passes the refusal upstream instead, and loses that part
+                // of its velocity (contact loss against full Water).
+                // Rightward transfers resolve right-to-left, so each receiver
+                // already knows its own accepted rightward outflow; leftward
+                // transfers then resolve left-to-right.
+                const auto overfill_room = [&](std::size_t t) {
+                    // Falling Water never compresses (nothing below to push against).
+                    return scratch.kind[t] == 2 && scratch.air[t] == 0U ? maximum - static_cast<std::int64_t>(scratch.over[t])
+                                                                         : std::int64_t{0};
+                };
+                auto& room = scratch.room;
+                if (extra) std::fill(room.begin() + static_cast<std::ptrdiff_t>(lo), room.begin() + static_cast<std::ptrdiff_t>(hi), 0); else room.assign(width, 0);
+                for (std::size_t t = hi; t-- > lo;) {
+                    if (scratch.kind[t] == 0) continue;
+                    auto r = maximum - static_cast<std::int64_t>(scratch.mass[t]);
+                    if (scratch.dir[t] == 1) r += scratch.out[t];
+                    r += scratch.dir[t] == 0 ? overfill_room(t) : std::min<std::int64_t>(overfill_room(t), maximum / 16);
+                    if (t > 0 && scratch.dir[t - 1] == 1 && scratch.out[t - 1] > 0) {
+                        const auto accepted = std::max<std::int64_t>(0, std::min<std::int64_t>(scratch.out[t - 1], r));
+                        scratch.out[t - 1] = static_cast<std::int32_t>(accepted);
+                        r -= accepted;
+                    }
+                    room[t] = r;
+                }
+                for (std::size_t t = lo; t < hi; ++t) {
+                    if (scratch.kind[t] == 0) continue;
+                    auto r = room[t];
+                    if (scratch.dir[t] == -1) r += scratch.out[t];
+                    if (t + 1 < width && scratch.dir[t + 1] == -1 && scratch.out[t + 1] > 0) {
+                        const auto accepted = std::max<std::int64_t>(0, std::min<std::int64_t>(scratch.out[t + 1], r));
+                        scratch.out[t + 1] = static_cast<std::int32_t>(accepted);
                     }
                 }
-                if (covered) want = std::min(want, mass - 1);  // never open an interior void
-                scratch.flow[i] = static_cast<std::int32_t>(flow);
-                scratch.proposed[i] = 0;
-                if (want > 0 && step != 0) {
-                    scratch.out[i] = static_cast<std::int32_t>(std::min(want, mass));
-                    scratch.proposed[i] = scratch.out[i];
-                    scratch.dir[i] = step;
+                // A refused push: the source keeps the refused quantity and slows
+                // in proportion, handing that momentum to the cell it pushed
+                // against (incompressible contact), so a slow cell ahead of a
+                // faster one is shoved along instead of throttling the chain.
+                auto& handed = scratch.handed;
+                if (extra) std::fill(handed.begin() + static_cast<std::ptrdiff_t>(lo), handed.begin() + static_cast<std::ptrdiff_t>(hi), 0); else handed.assign(width, 0);
+                for (std::size_t i = lo; i < hi; ++i) {
+                    if (scratch.kind[i] != 2 || scratch.dir[i] == 0 || scratch.proposed[i] <= scratch.out[i]) continue;
+                    const auto flow = static_cast<std::int64_t>(scratch.flow[i]);
+                    const auto slowed = flow * scratch.out[i] / scratch.proposed[i];
+                    const auto kept = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i] - scratch.out[i];
+                    handed[i] = (flow - slowed) * kept;
+                    scratch.flow[i] = static_cast<std::int32_t>(slowed);
                 }
-                if (flow != 0) { bit_set(state.live, s, at); scratch.acc[i / static_cast<std::size_t>(size)].any_live = true; }
-            }
-            // Acceptance as an incompressible chain: a receiver takes what fits
-            // in its visible room plus what it passes on itself, so a moving
-            // body is not compressed into overfill. Only a resting cell (no
-            // velocity, e.g. stopped by a wall) may take overfill, which the
-            // relay then lifts to the surface; a moving cell whose own push is
-            // refused passes the refusal upstream instead, and loses that part
-            // of its velocity (contact loss against full Water).
-            // Rightward transfers resolve right-to-left, so each receiver
-            // already knows its own accepted rightward outflow; leftward
-            // transfers then resolve left-to-right.
-            const auto overfill_room = [&](std::size_t t) {
-                // Falling Water never compresses (nothing below to push against).
-                return scratch.kind[t] == 2 && scratch.air[t] == 0U ? maximum - static_cast<std::int64_t>(scratch.over[t])
-                                                                     : std::int64_t{0};
-            };
-            auto& room = scratch.room;
-            room.assign(width, 0);
-            for (std::size_t t = width; t-- > 0;) {
-                if (scratch.kind[t] == 0) continue;
-                auto r = maximum - static_cast<std::int64_t>(scratch.mass[t]);
-                if (scratch.dir[t] == 1) r += scratch.out[t];
-                r += scratch.dir[t] == 0 ? overfill_room(t) : std::min<std::int64_t>(overfill_room(t), maximum / 16);
-                if (t > 0 && scratch.dir[t - 1] == 1 && scratch.out[t - 1] > 0) {
-                    const auto accepted = std::max<std::int64_t>(0, std::min<std::int64_t>(scratch.out[t - 1], r));
-                    scratch.out[t - 1] = static_cast<std::int32_t>(accepted);
-                    r -= accepted;
+                // Apply: new masses and mass-weighted momentum, then write back.
+                for (std::size_t i = lo; i < hi; ++i) {
+                    if (scratch.kind[i] == 0) continue;
+                    if (scratch.kind[i] == 1 && !(i > 0 && scratch.dir[i - 1] == 1 && scratch.out[i - 1] > 0) &&
+                        !(i + 1 < width && scratch.dir[i + 1] == -1 && scratch.out[i + 1] > 0)) continue;
+                    const auto sent = static_cast<std::int64_t>(scratch.dir[i] != 0 ? scratch.out[i] : 0);
+                    const auto total_before = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i];
+                    std::int64_t mass = total_before - sent;
+                    std::int64_t momentum = mass * scratch.flow[i];
+                    if (i > 0 && scratch.dir[i - 1] == 1) momentum += handed[i - 1];
+                    if (i + 1 < width && scratch.dir[i + 1] == -1) momentum += handed[i + 1];
+                    std::int64_t received = 0;
+                    std::uint8_t fall_in = 0;  // a fresh cell keeps the fall speed it arrives with
+                    for (const int from : {-1, 1}) {
+                        const auto source = static_cast<std::int64_t>(i) + from;
+                        if (source < 0 || source >= static_cast<std::int64_t>(width)) continue;
+                        const auto s = static_cast<std::size_t>(source);
+                        if (scratch.dir[s] != -from || scratch.out[s] <= 0) continue;
+                        fall_in = std::max(fall_in, scratch.fall[s]);
+                        received += scratch.out[s];
+                        momentum += static_cast<std::int64_t>(scratch.out[s]) * scratch.flow[s];
+                    }
+                    const auto after = mass + received;  // total quantity after transfers
+                    const auto s = slot_at[i / static_cast<std::size_t>(size)];
+                    auto* chunk = scratch.chunk[i];
+                    const auto at = scratch.index[i];
+                    if (after != total_before) {
+                        const auto visible = std::min(after, maximum);
+                        auto& acc = scratch.acc[i / static_cast<std::size_t>(size)];
+                        set_mass_into(*chunk, acc, s, at, scratch.mass[i], visible, scratch.over[i], after - visible);
+                        acc.moved += static_cast<std::uint64_t>(received);
+                        if (total_before == 0 && after > 0) chunk->pressure->fall[at] = fall_in;
+                    }
+                    if (after > 0) chunk->pressure->cells[at].flow =
+                        static_cast<std::int16_t>(std::clamp<std::int64_t>(momentum / after, -P::kFlowScale, P::kFlowScale));
                 }
-                room[t] = r;
-            }
-            for (std::size_t t = 0; t < width; ++t) {
-                if (scratch.kind[t] == 0) continue;
-                auto r = room[t];
-                if (scratch.dir[t] == -1) r += scratch.out[t];
-                if (t + 1 < width && scratch.dir[t + 1] == -1 && scratch.out[t + 1] > 0) {
-                    const auto accepted = std::max<std::int64_t>(0, std::min<std::int64_t>(scratch.out[t + 1], r));
-                    scratch.out[t + 1] = static_cast<std::int32_t>(accepted);
-                }
-            }
-            // A refused push: the source keeps the refused quantity and slows
-            // in proportion, handing that momentum to the cell it pushed
-            // against (incompressible contact), so a slow cell ahead of a
-            // faster one is shoved along instead of throttling the chain.
-            auto& handed = scratch.handed;
-            handed.assign(width, 0);
-            for (std::size_t i = 0; i < width; ++i) {
-                if (scratch.kind[i] != 2 || scratch.dir[i] == 0 || scratch.proposed[i] <= scratch.out[i]) continue;
-                const auto flow = static_cast<std::int64_t>(scratch.flow[i]);
-                const auto slowed = flow * scratch.out[i] / scratch.proposed[i];
-                const auto kept = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i] - scratch.out[i];
-                handed[i] = (flow - slowed) * kept;
-                scratch.flow[i] = static_cast<std::int32_t>(slowed);
-            }
-            // Apply: new masses and mass-weighted momentum, then write back.
-            for (std::size_t i = 0; i < width; ++i) {
-                if (scratch.kind[i] == 0) continue;
-                if (scratch.kind[i] == 1 && !(i > 0 && scratch.dir[i - 1] == 1 && scratch.out[i - 1] > 0) &&
-                    !(i + 1 < width && scratch.dir[i + 1] == -1 && scratch.out[i + 1] > 0)) continue;
-                const auto sent = static_cast<std::int64_t>(scratch.dir[i] != 0 ? scratch.out[i] : 0);
-                const auto total_before = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i];
-                std::int64_t mass = total_before - sent;
-                std::int64_t momentum = mass * scratch.flow[i];
-                if (i > 0 && scratch.dir[i - 1] == 1) momentum += handed[i - 1];
-                if (i + 1 < width && scratch.dir[i + 1] == -1) momentum += handed[i + 1];
-                std::int64_t received = 0;
-                std::uint8_t fall_in = 0;  // a fresh cell keeps the fall speed it arrives with
-                for (const int from : {-1, 1}) {
-                    const auto source = static_cast<std::int64_t>(i) + from;
-                    if (source < 0 || source >= static_cast<std::int64_t>(width)) continue;
-                    const auto s = static_cast<std::size_t>(source);
-                    if (scratch.dir[s] != -from || scratch.out[s] <= 0) continue;
-                    fall_in = std::max(fall_in, scratch.fall[s]);
-                    received += scratch.out[s];
-                    momentum += static_cast<std::int64_t>(scratch.out[s]) * scratch.flow[s];
-                }
-                const auto after = mass + received;  // total quantity after transfers
-                const auto s = slot_at[i / static_cast<std::size_t>(size)];
-                auto* chunk = scratch.chunk[i];
-                const auto at = scratch.index[i];
-                if (after != total_before) {
-                    const auto visible = std::min(after, maximum);
-                    auto& acc = scratch.acc[i / static_cast<std::size_t>(size)];
-                    set_mass_into(*chunk, acc, s, at, scratch.mass[i], visible, scratch.over[i], after - visible);
-                    acc.moved += static_cast<std::uint64_t>(received);
-                    if (total_before == 0 && after > 0) chunk->pressure->fall[at] = fall_in;
-                }
-                if (after > 0) chunk->pressure->cells[at].flow =
-                    static_cast<std::int16_t>(std::clamp<std::int64_t>(momentum / after, -P::kFlowScale, P::kFlowScale));
             }
         }
     };
@@ -1094,49 +1163,25 @@ void World::advance_pressure_bulk(TickStats& stats) {
     // first, then gravity refills what it vacated and overfill relays to the
     // free surface, all within the tick, so the next head preparation sees a
     // compact body without stale overfill.
-    for (std::int64_t pass = 0; pass < substeps; ++pass) {
-        if (pass > 0) {
-            // Re-derive covered/airborne bits from the moved Water.
-            std::fill(state.covered.begin(), state.covered.end(), 0U);
-            std::fill(state.airborne.begin(), state.airborne.end(), 0U);
-            std::fill(state.dropping.begin(), state.dropping.end(), 0U);
-            std::fill(state.chasm.begin(), state.chasm.end(), 0U);
-        }
-        run(state.column_tasks.size(), covered_task);
-        run(state.row_tasks.size(), row_task);
-        // Owner: ballistic pour in band order (each band picked at most
-        // lip_per_task cells). A launch carries the cell's sideways velocity and its
-        // one-cell-per-tick fall; gravity accelerates it from there.
-        if (lip_release) {
-            for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
-                for (const auto& lip : state.scratch[t].lips) {
-                    if (material_at(lip.x, lip.y) != Material::Water) continue;
-                    std::int64_t spawn_x = 0, spawn_y = 0;
-                    if (!BallisticWaterConfig::spawn_cell_center_q(lip.x, 0, spawn_x) ||
-                        !BallisticWaterConfig::spawn_cell_center_q(lip.y, 0, spawn_y)) continue;
-                    const auto vx = static_cast<std::int32_t>(std::clamp<std::int64_t>(
-                        static_cast<std::int64_t>(lip.flow) * BallisticWaterConfig::kQ / P::kFlowScale,
-                        -config_.ballistic_water.max_speed_q, config_.ballistic_water.max_speed_q));
-                    const auto result = launch_ballistic_water_internal(lip.x, lip.y, spawn_x, spawn_y, vx,
-                                                                        static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
-                                                                        std::numeric_limits<std::uint32_t>::max(), true);
-                    if (result.outcome == BallisticLaunchOutcome::Launched) ++state.lip_launches;
-                }
-            }
-        }
-        // Fold the bands' accumulators into their slots (each pass resets them).
+    run(state.column_tasks.size(), covered_task);
+    run(state.row_tasks.size(), row_task);
+    // Owner: ballistic pour in band order (each band picked at most
+    // lip_per_task cells). A launch carries the cell's sideways velocity and its
+    // one-cell-per-tick fall; gravity accelerates it from there.
+    if (lip_release) {
         for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
-            const auto& scratch = state.scratch[t];
-            for (std::size_t c = 0; c < scratch.slot_at.size(); ++c) {
-                const auto s = scratch.slot_at[c];
-                if (s == std::numeric_limits<std::size_t>::max()) continue;
-                auto& slot = state.slots[s];
-                const auto& acc = scratch.acc[c];
-                slot.non_empty_delta += acc.non_empty_delta;
-                slot.overfill_delta += acc.overfill_delta;
-                slot.moved += acc.moved;
-                slot.any_changed = slot.any_changed || acc.any_changed;
-                slot.any_live = slot.any_live || acc.any_live;
+            for (const auto& lip : state.scratch[t].lips) {
+                if (material_at(lip.x, lip.y) != Material::Water) continue;
+                std::int64_t spawn_x = 0, spawn_y = 0;
+                if (!BallisticWaterConfig::spawn_cell_center_q(lip.x, 0, spawn_x) ||
+                    !BallisticWaterConfig::spawn_cell_center_q(lip.y, 0, spawn_y)) continue;
+                const auto vx = static_cast<std::int32_t>(std::clamp<std::int64_t>(
+                    static_cast<std::int64_t>(lip.flow) * BallisticWaterConfig::kQ / P::kFlowScale,
+                    -config_.ballistic_water.max_speed_q, config_.ballistic_water.max_speed_q));
+                const auto result = launch_ballistic_water_internal(lip.x, lip.y, spawn_x, spawn_y, vx,
+                                                                    static_cast<std::int32_t>(BallisticWaterConfig::kQ), 0,
+                                                                    std::numeric_limits<std::uint32_t>::max(), true);
+                if (result.outcome == BallisticLaunchOutcome::Launched) ++state.lip_launches;
             }
         }
     }
@@ -1146,6 +1191,20 @@ void World::advance_pressure_bulk(TickStats& stats) {
     }
 
     // ---- Owner reduction: ledger, counts, render dirt, activity, head inputs.
+    for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
+        const auto& scratch = state.scratch[t];
+        for (std::size_t c = 0; c < scratch.slot_at.size(); ++c) {
+            const auto s = scratch.slot_at[c];
+            if (s == std::numeric_limits<std::size_t>::max()) continue;
+            auto& slot = state.slots[s];
+            const auto& acc = scratch.acc[c];
+            slot.non_empty_delta += acc.non_empty_delta;
+            slot.overfill_delta += acc.overfill_delta;
+            slot.moved += acc.moved;
+            slot.any_changed = slot.any_changed || acc.any_changed;
+            slot.any_live = slot.any_live || acc.any_live;
+        }
+    }
     for (auto& slot : state.slots)
         for (const auto& acc : slot.edge) {
             slot.non_empty_delta += acc.non_empty_delta;

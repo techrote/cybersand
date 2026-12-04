@@ -699,9 +699,6 @@ World::World(WorldConfig config)
     if (config_.pressure_bulk_ballistic_pour > 32U ||
         (config_.pressure_bulk_ballistic_pour != 0U && !config_.pressure_bulk_transport))
         throw std::invalid_argument("pressure bulk ballistic pour requires pressure bulk transport and 0..32 cells per band");
-    if (config_.pressure_bulk_substeps < 1U || config_.pressure_bulk_substeps > 2U ||
-        (config_.pressure_bulk_substeps != 1U && !config_.pressure_bulk_transport))
-        throw std::invalid_argument("pressure bulk substeps require pressure bulk transport and 1..2 passes");
     for (const auto& item : config_.liquid_solver_policy.assignments()) {
         if (item.family != LiquidSolverFamily::InertialCellularV1) continue;
         inertial_materials_[item.material] = true;

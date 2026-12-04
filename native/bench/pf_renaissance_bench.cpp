@@ -15,7 +15,7 @@
 //   data=DIR workers=N ticks=T warmup=W gas=0|1 variant=0|1|2|fm c2048=0|1
 //   bodies=0|1 edits=0|1 camera=0|1 verify=K (hash every K ticks; 0=final only)
 //   w=W h=H (synthetic extent) csv=PATH (per-tick rows) fine=0|1 ballistic=0|1
-//   pour=0..32 sub=1|2 (B2 ballistic pour, sideways passes per tick)
+//   pour=0..32 (B2 ballistic pour) gasdump=1 (dump: trapped gas in red)
 #include "cybersand/world.hpp"
 #include <algorithm>
 #include <array>
@@ -222,7 +222,6 @@ WorldConfig make_config(const Args& a, int w, int h) {
     if (variant == "b2") {
         cfg.pressure_bulk_transport = true;
         cfg.pressure_bulk_ballistic_pour = static_cast<std::uint8_t>(a.num("pour", 0));
-        cfg.pressure_bulk_substeps = static_cast<std::uint8_t>(a.num("sub", 1));
     }
 #endif
     if (variant != "fm" && variant != "wave") {
@@ -403,6 +402,11 @@ int main(int argc, char** argv) {
                         px[0] = static_cast<unsigned char>(shade / 5); px[1] = static_cast<unsigned char>(shade / 2);
                         px[2] = static_cast<unsigned char>(shade);
                     } else if (m != kEmpty) { px[0] = px[1] = px[2] = 110; }
+                    else if (a.num("gasdump", 0) != 0) {
+                        // gasdump=1: Empty cells in a trapped gas pocket in red.
+                        const auto g = world.pressure_cell(x, y).gas;
+                        if (g != 0U && g != kAtmosphereLabel && g != kVacuumLabel) { px[0] = 255; px[1] = 40; px[2] = 40; }
+                    }
                     std::copy(px, px + 3, pixels.begin() + (static_cast<std::ptrdiff_t>(y) * scene.width + x) * 3);
                 }
             std::vector<BallisticParcel> parcels(world.ballistic_parcel_count());

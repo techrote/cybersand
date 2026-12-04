@@ -29,7 +29,6 @@ inline bool workbench_same_authoring_physics(const cybersand::WorldConfig& sourc
         source.pressure_gas_atmosphere_cells == target.pressure_gas_atmosphere_cells &&
         source.pressure_bulk_transport == target.pressure_bulk_transport &&
         source.pressure_bulk_ballistic_pour == target.pressure_bulk_ballistic_pour &&
-        source.pressure_bulk_substeps == target.pressure_bulk_substeps &&
         source.workbench_parallel_pressure_heads == target.workbench_parallel_pressure_heads &&
         source.maximum_chunk_count == target.maximum_chunk_count &&
         source.active_chunk_capacity == target.active_chunk_capacity &&
