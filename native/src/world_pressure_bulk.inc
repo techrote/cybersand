@@ -3,23 +3,40 @@
 //
 // PressureFlow's prepared head field (hydrostatic runs, lid interpolation and
 // gas gauges, unchanged) drives a bulk, conservative Water transport that
-// replaces the per-cell PressureFlow kernel:
-//   column pass  one task per chunk column: gravity settles each world column
-//                bottom-up (a cell falls at most one row per tick), then marks
-//                which Water cells have Water directly above them;
-//   row pass     one task per chunk row: every Water cell updates its PF
-//                velocity from the same head-gradient stencil and constants,
-//                proposes one lateral transfer (momentum flux, or the resting
-//                surface-skin levelling), targets accept from the left first,
-//                then all transfers apply. Mass moves only between two cells
-//                of the same row, so it is conserved exactly.
-// Each task writes only cells of the chunks it owns in that pass (a chunk
-// column, then a chunk row), and every decision reads either the immutable
-// head snapshot or data owned by the same task, so results are identical for
+// replaces the per-cell PressureFlow kernel. Each tick:
+//   covered pass  (per chunk column, read-only) which Water cells have Water
+//                 directly above them, and which block rows hold Water;
+//   row pass      (per chunk row band) every Water cell updates its PF velocity
+//                 from the same head-gradient stencil and constants (plus an
+//                 overfill stiffness head), proposes one lateral transfer, and
+//                 transfers are accepted as an incompressible chain: a cell
+//                 takes its visible room plus what it passes on, resting cells
+//                 may compress into overfill, moving cells only a little. A
+//                 refused push slows its source and hands that momentum to the
+//                 cell ahead. Covered cells never empty sideways;
+//   column pass   (per chunk column, even then odd chunk columns) gravity falls
+//                 straight down, uncovered cells also diagonally (and covered
+//                 ones into a shallow notch); touching runs of Water compact
+//                 their quantity downward; each run carries its overfill to its
+//                 top in one sweep and vents at most one cell per tick into the
+//                 lowest nearby open surface cell (not into a gas pocket whose
+//                 gauge exceeds the push), the rest staying as overfill.
+// Every task writes only cells of the chunks it owns in that pass (a diagonal
+// fall may write the edge column of the neighbouring chunk column, which is
+// idle during that parity), and every decision reads the immutable head
+// snapshot, task-owned data or idle neighbours, so results are identical for
 // every worker count. The owner then reduces per-chunk change bits into render
 // dirt, activity, head-cache invalidation and Empty-cell counts.
 
 struct World::PressureBulkState {
+    // Task-local counters (row bands share chunks; cross-chunk diagonal falls
+    // write a neighbour's edge column), added up by the owner after the joins.
+    struct Acc {
+        std::int32_t non_empty_delta = 0;
+        std::int64_t overfill_delta = 0;
+        std::uint64_t moved = 0;
+        bool any_changed = false, any_live = false;
+    };
     struct Slot {
         Chunk* chunk = nullptr;
         ChunkCoord coord{};
@@ -29,22 +46,16 @@ struct World::PressureBulkState {
         std::int64_t overfill_delta = 0;  // visible -> overfill conversions (ledger)
         std::uint64_t moved = 0;
         bool any_changed = false, any_live = false;
+        Acc edge[2];  // diagonal falls into this chunk from the left / right chunk column
     };
     struct Task { std::size_t first = 0, count = 0; std::int32_t first_row = 0, last_row = 0; };
-    // Row-band tasks share chunks, so their counters are task-local and the
-    // owner adds them up after the join.
-    struct Acc {
-        std::int32_t non_empty_delta = 0;
-        std::int64_t overfill_delta = 0;
-        std::uint64_t moved = 0;
-        bool any_changed = false, any_live = false;
-    };
     struct RowScratch {
         std::vector<Acc> acc;                 // per chunk position along the row
         std::vector<std::size_t> slot_at;     // chunk position -> slot index
         std::vector<std::int64_t> sample;     // PF gradient sample per cell
         std::vector<std::uint8_t> sample_ok, gap;
-        std::vector<std::int32_t> mass, over, flow, out;
+        std::vector<std::int32_t> mass, over, flow, out, proposed;
+        std::vector<std::int64_t> room, handed;
         std::vector<std::int8_t> dir;
         std::vector<std::uint8_t> kind;   // 0 solid, 1 Empty, 2 Water
         std::vector<Chunk*> chunk;
@@ -53,8 +64,12 @@ struct World::PressureBulkState {
     std::vector<Slot> slots;                       // sorted by (x, y)
     std::vector<std::size_t> by_row;               // slot indices sorted by (y, x)
     std::vector<Task> column_tasks, row_tasks;
+    std::vector<std::size_t> column_parity[2];     // column task indices by chunk-x parity
     std::vector<std::uint64_t> changed, live, covered; // per slot x words
     std::vector<RowScratch> scratch;               // per row task
+    struct RunEnd { std::size_t slot = 0; std::int32_t ly = -1; };  // ly < 0: no open run
+    std::vector<std::vector<RunEnd>> runs;         // per column task: compaction write cell per x
+    std::vector<std::vector<std::int64_t>> pending; // per column task: overfill carried up each x
     std::size_t words = 0;
     std::uint64_t ticks = 0, moved_units = 0;
 };
@@ -70,6 +85,7 @@ void World::reserve_pressure_bulk() {
     state.slots.reserve(config_.maximum_chunk_count * 9U);
     state.by_row.reserve(config_.maximum_chunk_count);
     state.column_tasks.reserve(config_.maximum_chunk_count);
+    for (auto& list : state.column_parity) list.reserve(config_.maximum_chunk_count);
     state.row_tasks.reserve(config_.maximum_chunk_count);
     state.changed.reserve(config_.maximum_chunk_count * state.words);
     state.live.reserve(config_.maximum_chunk_count * state.words);
@@ -95,8 +111,10 @@ void World::advance_pressure_bulk(TickStats& stats) {
         for (std::int64_t dy = -1; dy <= 1; ++dy)
             for (std::int64_t dx = -1; dx <= 1; ++dx) {
                 auto* other = find_chunk({coord.x + dx, coord.y + dy});
-                if (other != nullptr && other->pressure != nullptr)
-                    state.slots.push_back({other, {coord.x + dx, coord.y + dy}});
+                if (other == nullptr || other->pressure == nullptr) continue;
+                auto& slot = state.slots.emplace_back();
+                slot.chunk = other;
+                slot.coord = {coord.x + dx, coord.y + dy};
             }
     }
     if (state.slots.empty()) return;
@@ -121,9 +139,11 @@ void World::advance_pressure_bulk(TickStats& stats) {
         }
     }
     state.column_tasks.clear();
+    for (auto& list : state.column_parity) list.clear();
     for (std::size_t i = 0; i < slot_count;) {
         auto j = i;
         while (j < slot_count && state.slots[j].coord.x == state.slots[i].coord.x) ++j;
+        state.column_parity[static_cast<std::size_t>(state.slots[i].coord.x & 1)].push_back(state.column_tasks.size());
         state.column_tasks.push_back({i, j - i});
         i = j;
     }
@@ -143,6 +163,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
         i = j;
     }
     if (state.scratch.size() < state.row_tasks.size()) state.scratch.resize(state.row_tasks.size());
+    if (state.runs.size() < state.column_tasks.size()) state.runs.resize(state.column_tasks.size());
+    if (state.pending.size() < state.column_tasks.size()) state.pending.resize(state.column_tasks.size());
     const auto slot_of = [&](ChunkCoord coord) -> std::size_t {
         const auto it = std::lower_bound(state.slots.begin(), state.slots.end(), coord, [](const auto& s, const ChunkCoord& c) {
             return s.coord.x != c.x ? s.coord.x < c.x : s.coord.y < c.y;
@@ -152,6 +174,10 @@ void World::advance_pressure_bulk(TickStats& stats) {
     };
     const auto bit_set = [&](std::vector<std::uint64_t>& bits, std::size_t slot, std::size_t index) {
         bits[slot * words + index / 64U] |= std::uint64_t{1} << (index % 64U);
+    };
+    const auto bit_set_shared = [&](std::vector<std::uint64_t>& bits, std::size_t slot, std::size_t index) {
+        std::atomic_ref<std::uint64_t>(bits[slot * words + index / 64U])
+            .fetch_or(std::uint64_t{1} << (index % 64U), std::memory_order_relaxed);
     };
     const auto bit_test = [&](const std::vector<std::uint64_t>& bits, std::size_t slot, std::size_t index) {
         return (bits[slot * words + index / 64U] >> (index % 64U)) & 1U;
@@ -165,7 +191,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
     // (visible, overfill) of a cell; Empty is (0, 0).
     const auto set_mass_into = [&](Chunk& target_chunk, auto& acc, std::size_t slot_index, std::size_t at,
                                    std::int64_t before, std::int64_t after, std::int64_t before_over,
-                                   std::int64_t after_over) {
+                                   std::int64_t after_over, bool shared_bits = false) {
         auto& cell = target_chunk.cells[at];
         auto& side = target_chunk.pressure->cells[at];
         acc.overfill_delta += after_over - before_over;
@@ -186,7 +212,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
         }
         cell.set_epoch(update_epoch_);
         acc.any_changed = true;
-        bit_set(state.changed, slot_index, at);
+        if (shared_bits) bit_set_shared(state.changed, slot_index, at);
+        else bit_set(state.changed, slot_index, at);
     };
     const auto set_mass = [&](PressureBulkState::Slot& slot, std::size_t slot_index, std::size_t at,
                               std::int64_t before, std::int64_t after, std::int64_t before_over = 0,
@@ -203,101 +230,297 @@ void World::advance_pressure_bulk(TickStats& stats) {
         const auto& task = state.column_tasks[task_index];
         const bool has_masks = !transient_obstacles_->occupied_indices.empty();
         const auto masked = [&](std::int64_t x, std::int64_t y) { return has_masks && obstacle_at(x, y) != 0U; };
-        // Gravity, bottom-up over the slots of this chunk column.
+        constexpr std::int64_t kNotchDepth = 8;
+        // Gravity, bottom-up over the slots of this chunk column, as the
+        // PressureFlow kernel: straight down, then diagonally (deterministic
+        // side first). A diagonal fall out of the chunk column writes the
+        // neighbour column's edge cell; columns of one parity run together, so
+        // that neighbour is never being solved at the same time.
         for (auto k = task.count; k-- > 0;) {
             const auto slot_index = task.first + k;
             auto& slot = state.slots[slot_index];
             if (slot.processable == 0U) continue;
             const auto origin_x = slot.coord.x * size, origin_y = slot.coord.y * size;
+            // Moves Water from (lx, ly) into (lx + dx, ly + 1); false when
+            // nothing moved.
+            const auto fall = [&](std::int32_t lx, std::int32_t ly, std::int32_t dx) {
+                const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
+                auto& cell = slot.chunk->cells[at];
+                const auto x = origin_x + lx, y = origin_y + ly;
+                auto tlx = lx + dx, tly = ly + 1;
+                auto cx = slot.coord.x, cy = slot.coord.y;
+                const bool cross = tlx < 0 || tlx >= size;
+                if (tlx < 0) { tlx += size; --cx; } else if (tlx >= size) { tlx -= size; ++cx; }
+                if (tly >= size) { tly -= size; ++cy; }
+                PressureBulkState::Slot* below = &slot;
+                std::size_t below_index = slot_index;
+                if (cross) {
+                    below_index = slot_of({cx, cy});
+                    if (below_index == std::numeric_limits<std::size_t>::max()) return false;
+                    below = &state.slots[below_index];
+                } else if (cy != slot.coord.y) {
+                    if (k + 1 >= task.count || state.slots[slot_index + 1].coord.y != cy) return false;
+                    below = &state.slots[slot_index + 1];
+                    below_index = slot_index + 1;
+                }
+                const auto below_at = static_cast<std::size_t>(tly) * stride + static_cast<std::size_t>(tlx);
+                if (const auto body = obstacle_at(x + dx, y + 1); body != 0U) {
+                    if (dx == 0) record_transient_contact(body, Material::Water, 0, 1, x, y);
+                    return false;
+                }
+                auto& target = below->chunk->cells[below_at];
+                const auto material = target.material_value();
+                // Diagonally only into Empty: that fills holes and spreads piles,
+                // while deficits inside a body still rise straight up (diagonal
+                // top-ups would spread every deficit into a waking cone).
+                if (material != Material::Empty && (dx != 0 || material != Material::Water)) return false;
+                const auto source_mass = static_cast<std::int64_t>(cell.state_a_value());
+                const auto source_over = static_cast<std::int64_t>(slot.chunk->pressure->cells[at].overfill);
+                const auto target_mass = material == Material::Water ? static_cast<std::int64_t>(target.state_a_value()) : 0;
+                const auto target_over = material == Material::Water
+                    ? static_cast<std::int64_t>(below->chunk->pressure->cells[below_at].overfill) : 0;
+                // The whole quantity falls into visible room below, overfill first
+                // (PressureFlow take/give), so a partial cell is always refilled.
+                const auto amount = std::min(source_mass + source_over, maximum - target_mass);
+                if (amount <= 0) return false;
+                const auto flow = slot.chunk->pressure->cells[at].flow;
+                if (cross)
+                    set_mass_into(*below->chunk, below->edge[dx > 0 ? 0 : 1], below_index, below_at, target_mass,
+                                  target_mass + amount, target_over, target_over, true);
+                else
+                    set_mass(*below, below_index, below_at, target_mass, target_mass + amount, target_over, target_over);
+                // A falling cell keeps its lateral momentum.
+                if (target_mass == 0) below->chunk->pressure->cells[below_at].flow = flow;
+                const auto from_over = std::min(amount, source_over);
+                set_mass(slot, slot_index, at, source_mass, source_mass - (amount - from_over), source_over, source_over - from_over);
+                slot.moved += static_cast<std::uint64_t>(amount);
+                return true;
+            };
             for (std::int32_t ly = size; ly-- > 0;) {
                 for (std::int32_t lx = 0; lx < size; ++lx) {
                     const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
-                    auto& cell = slot.chunk->cells[at];
-                        if (cell.material_value() != Material::Water || !processable(slot, lx, ly)) continue;
-                        const auto x = origin_x + lx, y = origin_y + ly;
-                        if (masked(x, y)) continue;
-                        // The receiver: same slot or the slot below (same task).
-                        PressureBulkState::Slot* below = &slot;
-                        std::size_t below_index = slot_index, below_at = 0;
-                        if (ly + 1 < size) {
-                            below_at = at + stride;
-                        } else {
-                            if (k + 1 >= task.count || state.slots[slot_index + 1].coord.y != slot.coord.y + 1) continue;
-                            below = &state.slots[slot_index + 1];
-                            below_index = slot_index + 1;
-                            below_at = static_cast<std::size_t>(lx);
+                    if (slot.chunk->cells[at].material_value() != Material::Water || !processable(slot, lx, ly)) continue;
+                    const auto x = origin_x + lx, y = origin_y + ly;
+                    if (masked(x, y)) continue;
+                    (void)fall(lx, ly, 0);
+                    if (slot.chunk->cells[at].material_value() != Material::Water) continue;
+                    // Only an uncovered cell (surface, spray, an edge it pours over)
+                    // falls diagonally: under Water that would open a hole the
+                    // whole column above has to refill.
+                    const Chunk* upper_chunk = slot.chunk;
+                    std::size_t upper_at = at - stride;
+                    if (ly == 0) {
+                        upper_chunk = k > 0 && state.slots[slot_index - 1].coord.y + 1 == slot.coord.y
+                            ? state.slots[slot_index - 1].chunk : find_chunk({slot.coord.x, slot.coord.y - 1});
+                        upper_at = static_cast<std::size_t>(size - 1) * stride + static_cast<std::size_t>(lx);
+                    }
+                    const bool covered = upper_chunk != nullptr &&
+                        upper_chunk->cells[upper_at].material_value() == Material::Water && !masked(x, y - 1);
+                    const auto side = deterministic_direction(x, y);
+                    if (covered) {
+                        // A covered cell only drops sideways into a notch (an Empty cell
+                        // walled on both sides and supported below), which the column
+                        // above then refills; open faces collapse from their top.
+                        for (const auto d : {side, -side}) {
+                            if (material_at(x + d, y + 1) != Material::Empty || material_at(x + d, y + 2) == Material::Empty ||
+                                material_at(x + 2 * d, y + 1) == Material::Empty) continue;
+                            // Near the surface only: the refill shifts the Water above.
+                            bool shallow = false;
+                            for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+                                shallow = material_at(x, y - k) != Material::Water;
+                            if (shallow && fall(lx, ly, d)) break;
                         }
-                        if (const auto body = obstacle_at(x, y + 1); body != 0U) {
-                            record_transient_contact(body, Material::Water, 0, 1, x, y);
+                        continue;
+                    }
+                    (void)fall(lx, ly, side);
+                    if (slot.chunk->cells[at].material_value() != Material::Water) continue;
+                    (void)fall(lx, ly, -side);
+                }
+            }
+        }
+        // Compaction, bottom-up: a vertically touching run of Water settles
+        // its quantity into its lowest cells, so a fragmented body (partial
+        // cells left by fast lateral flux) does not slide down as stripes.
+        // Quantity only moves down inside its own run (overfill first, as
+        // PressureFlow's take), the emptied cells end up at the run's top,
+        // and a write cell only ever gains visible quantity. A body mask or a
+        // sleeping block ends the run.
+        {
+            auto& runs = state.runs[task_index];
+            runs.assign(static_cast<std::size_t>(size), {});
+            for (auto k = task.count; k-- > 0;) {
+                const auto slot_index = task.first + k;
+                auto& slot = state.slots[slot_index];
+                if (slot.processable == 0U ||
+                    (k + 1 < task.count && state.slots[slot_index + 1].coord.y != slot.coord.y + 1)) {
+                    for (auto& run : runs) run.ly = -1;
+                    if (slot.processable == 0U) continue;
+                }
+                const auto origin_x = slot.coord.x * size, origin_y = slot.coord.y * size;
+                // The cell directly above a run cell: same slot, or the next
+                // slot up (a run reaching it proves it is contiguous).
+                const auto above = [&](const PressureBulkState::RunEnd& at) -> PressureBulkState::RunEnd {
+                    return at.ly > 0 ? PressureBulkState::RunEnd{at.slot, at.ly - 1}
+                                     : PressureBulkState::RunEnd{at.slot - 1, size - 1};
+                };
+                for (std::int32_t ly = size; ly-- > 0;) {
+                    for (std::int32_t lx = 0; lx < size; ++lx) {
+                        const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
+                        auto& cell = slot.chunk->cells[at];
+                        auto& run = runs[static_cast<std::size_t>(lx)];
+                        if (cell.material_value() != Material::Water || !processable(slot, lx, ly) ||
+                            masked(origin_x + lx, origin_y + ly)) {
+                            run.ly = -1;
                             continue;
                         }
-                        auto& target = below->chunk->cells[below_at];
-                        const auto material = target.material_value();
-                        if (material != Material::Empty && material != Material::Water) continue;
-                        const auto source_mass = static_cast<std::int64_t>(cell.state_a_value());
-                        const auto source_over = static_cast<std::int64_t>(slot.chunk->pressure->cells[at].overfill);
-                        const auto target_mass = material == Material::Water ? static_cast<std::int64_t>(target.state_a_value()) : 0;
-                        const auto target_over = material == Material::Water
-                            ? static_cast<std::int64_t>(below->chunk->pressure->cells[below_at].overfill) : 0;
-                        // Only visible Water falls; a cell holding overfill is saturated.
-                        const auto amount = source_over != 0 ? 0 : std::min(source_mass, maximum - target_mass);
-                        if (amount <= 0) continue;
-                        const auto flow = slot.chunk->pressure->cells[at].flow;
-                        set_mass(*below, below_index, below_at, target_mass, target_mass + amount, target_over, target_over);
-                        // A falling cell keeps its lateral momentum.
-                        if (target_mass == 0) below->chunk->pressure->cells[below_at].flow = flow;
-                        set_mass(slot, slot_index, at, source_mass, source_mass - amount, 0, 0);
-                    slot.moved += static_cast<std::uint64_t>(amount);
+                        if (run.ly < 0) { run = {slot_index, ly}; continue; }
+                        auto& side = slot.chunk->pressure->cells[at];
+                        auto visible = static_cast<std::int64_t>(cell.state_a_value());
+                        auto over = static_cast<std::int64_t>(side.overfill);
+                        const auto flow = side.flow;
+                        auto& write_slot = state.slots[run.slot];
+                        const auto write_at = static_cast<std::size_t>(run.ly) * stride + static_cast<std::size_t>(lx);
+                        const auto write_mass = static_cast<std::int64_t>(write_slot.chunk->cells[write_at].state_a_value());
+                        if (write_mass < maximum) {  // an open write cell holds no overfill
+                            const auto fill = std::min(visible + over, maximum - write_mass);
+                            const auto from_over = std::min(fill, over);
+                            set_mass(write_slot, run.slot, write_at, write_mass, write_mass + fill);
+                            set_mass(slot, slot_index, at, visible, visible - (fill - from_over), over, over - from_over);
+                            slot.moved += static_cast<std::uint64_t>(fill);
+                            visible -= fill - from_over;
+                            over -= from_over;
+                            if (visible + over == 0) continue;  // emptied: the write cell stays open
+                        }
+                        // The write cell is full: the remainder settles just above it.
+                        const auto next = above(run);
+                        if (next.slot == slot_index && next.ly == ly) { run = next; continue; }
+                        auto& next_slot = state.slots[next.slot];
+                        const auto next_at = static_cast<std::size_t>(next.ly) * stride + static_cast<std::size_t>(lx);
+                        const auto quantity = visible + over;
+                        set_mass(next_slot, next.slot, next_at, 0, std::min(quantity, maximum), 0,
+                                 quantity - std::min(quantity, maximum));
+                        next_slot.chunk->pressure->cells[next_at].flow = flow;
+                        set_mass(slot, slot_index, at, visible, 0, over, 0);
+                        slot.moved += static_cast<std::uint64_t>(quantity);
+                        run = next;
+                    }
                 }
             }
         }
-        // Overfill relay, bottom-up: overfill rises into unsaturated Water
-        // or Empty above and passes through saturated cells, so a pressure
-        // inflow at depth reaches the free surface within one tick (the
-        // PressureFlow incompressible relay). It stays under a lid or body.
+        // Overfill relay, bottom-up, per touching run of Water: each run
+        // carries all of its overfill upward in one sweep (incompressible
+        // transmission), filling unsaturated cells on the way. At the run's
+        // free top the rest rises as up to kVentCells new cells; whatever is
+        // left (under a lid, a body, or beyond the vent) settles back into the
+        // run's saturated cells from the top down.
+        auto& pending = state.pending[task_index];
+        pending.assign(static_cast<std::size_t>(size), 0);
+        // The cell at (slot si, row ly) of this task's chunk column, following
+        // contiguous slots up or down; null outside the task.
+        struct Ref { PressureBulkState::Slot* slot = nullptr; std::size_t index = 0; std::size_t at = 0; };
+        const auto locate = [&](std::size_t si, std::int32_t ly, std::int32_t lx) {
+            Ref ref;
+            while (ly < 0) {
+                if (si == task.first || state.slots[si - 1].coord.y + 1 != state.slots[si].coord.y) return ref;
+                --si; ly += size;
+            }
+            while (ly >= size) {
+                if (si + 1 >= task.first + task.count || state.slots[si + 1].coord.y != state.slots[si].coord.y + 1) return ref;
+                ++si; ly -= size;
+            }
+            ref.slot = &state.slots[si];
+            ref.index = si;
+            ref.at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
+            return ref;
+        };
+        const auto run_cell = [&](const Ref& r, std::int32_t lx, std::int32_t ly_world) {
+            return r.slot != nullptr && r.slot->processable != 0U &&
+                   r.slot->chunk->cells[r.at].material_value() == Material::Water &&
+                   processable(*r.slot, lx, static_cast<std::int32_t>(r.at / stride)) &&
+                   !masked(r.slot->coord.x * size + lx, ly_world);
+        };
         for (auto k = task.count; k-- > 0;) {
             const auto slot_index = task.first + k;
             auto& slot = state.slots[slot_index];
             if (slot.processable == 0U) continue;
-            const auto origin_x = slot.coord.x * size, origin_y = slot.coord.y * size;
+            const auto origin_y = slot.coord.y * size;
             for (std::int32_t ly = size; ly-- > 0;) {
                 for (std::int32_t lx = 0; lx < size; ++lx) {
                     const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
+                    const Ref self{&slot, slot_index, at};
+                    if (!run_cell(self, lx, origin_y + ly)) continue;
+                    auto& carried = pending[static_cast<std::size_t>(lx)];
                     auto& side = slot.chunk->pressure->cells[at];
-                        if (side.overfill == 0U || slot.chunk->cells[at].material_value() != Material::Water) continue;
-                        const auto x = origin_x + lx, y = origin_y + ly;
-                        if (masked(x, y - 1)) continue;
-                        PressureBulkState::Slot* upper = &slot;
-                        std::size_t upper_index = slot_index, upper_at = 0;
-                        if (ly > 0) upper_at = at - stride;
-                        else {
-                            if (k == 0 || state.slots[slot_index - 1].coord.y + 1 != slot.coord.y) continue;
-                            upper = &state.slots[slot_index - 1];
-                            upper_index = slot_index - 1;
-                            upper_at = static_cast<std::size_t>(size - 1) * stride + static_cast<std::size_t>(lx);
+                    const auto visible = static_cast<std::int64_t>(slot.chunk->cells[at].state_a_value());
+                    const auto over = static_cast<std::int64_t>(side.overfill);
+                    if (carried == 0 && over == 0) continue;
+                    auto quantity = carried + over;
+                    const auto absorbed = std::min(quantity, maximum - visible);
+                    quantity -= absorbed;
+                    if (absorbed != 0 || over != 0)
+                        set_mass(slot, slot_index, at, visible, visible + absorbed, over, 0);
+                    const auto above = locate(slot_index, ly - 1, lx);
+                    if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+                    carried = 0;
+                    if (quantity == 0) continue;
+                    // Run top: vent half a cell or more into the lowest open surface
+                    // cell of this column or its neighbours (within this chunk
+                    // column), so vented Water fills hollows instead of stacking a
+                    // spike; never into a gas pocket beyond what its gauge allows.
+                    if (quantity >= maximum / 2) {
+                        Ref best;
+                        std::int32_t best_row = std::numeric_limits<std::int32_t>::min();
+                        for (const auto dx : {0, -1, 1, -2, 2}) {
+                            const auto cx = lx + dx;
+                            if (cx < 0 || cx >= size) continue;
+                            // The lowest Empty cell in rows ly-1 .. ly+3 of column cx with
+                            // support below and an open path from the run's top row.
+                            for (std::int32_t row = ly + 3; row >= ly - 1; --row) {
+                                if (row <= best_row) break;
+                                const auto cell_ref = locate(slot_index, row, cx);
+                                const auto below = locate(slot_index, row + 1, cx);
+                                if (cell_ref.slot == nullptr || below.slot == nullptr) continue;
+                                if (cell_ref.slot->chunk->cells[cell_ref.at].material_value() != Material::Empty) continue;
+                                if (below.slot->chunk->cells[below.at].material_value() == Material::Empty) continue;
+                                const auto wx = cell_ref.slot->coord.x * size + cx, wy = origin_y + row;
+                                if (masked(wx, wy)) continue;
+                                if (pressure_->gauge_of_label(cell_ref.slot->chunk->pressure->cells[cell_ref.at].gas) >
+                                    quantity) continue;
+                                best = cell_ref; best_row = row;
+                                break;
+                            }
                         }
-                        auto& above = upper->chunk->cells[upper_at];
-                        const auto material = above.material_value();
-                        if (material != Material::Empty && material != Material::Water) continue;
-                        const auto above_visible = material == Material::Water ? static_cast<std::int64_t>(above.state_a_value()) : 0;
-                        const auto above_over = material == Material::Water
-                            ? static_cast<std::int64_t>(upper->chunk->pressure->cells[upper_at].overfill) : 0;
-                        const auto own_visible = static_cast<std::int64_t>(slot.chunk->cells[at].state_a_value());
-                        const auto own_over = static_cast<std::int64_t>(side.overfill);
-                        const auto into_visible = std::min(own_over, maximum - above_visible);
-                        const auto into_over = above_visible + into_visible >= maximum
-                            ? std::min(own_over - into_visible, maximum - above_over) : 0;
-                        const auto amount = into_visible + into_over;
-                        if (amount <= 0) continue;
-                        set_mass(*upper, upper_index, upper_at, above_visible, above_visible + into_visible,
-                                 above_over, above_over + into_over);
-                        set_mass(slot, slot_index, at, own_visible, own_visible, own_over, own_over - amount);
-                    slot.moved += static_cast<std::uint64_t>(amount);
+                        if (best.slot != nullptr) {
+                            const auto put = std::min(quantity, maximum);
+                            set_mass(*best.slot, best.index, best.at, 0, put);
+                            quantity -= put;
+                            slot.moved += static_cast<std::uint64_t>(put);
+                        }
+                    }
+                    // The rest settles back into the run's saturated cells.
+                    for (std::int32_t d = 0; quantity > 0; ++d) {
+                        const auto down = locate(slot_index, ly + d, lx);
+                        if (!run_cell(down, lx, origin_y + ly + d)) break;
+                        auto& cell = down.slot->chunk->cells[down.at];
+                        auto& cell_side = down.slot->chunk->pressure->cells[down.at];
+                        const auto v_now = static_cast<std::int64_t>(cell.state_a_value());
+                        const auto o_now = static_cast<std::int64_t>(cell_side.overfill);
+                        if (v_now < maximum) continue;
+                        const auto put = std::min(quantity, maximum - o_now);
+                        if (put <= 0) continue;
+                        set_mass(*down.slot, down.index, down.at, v_now, v_now, o_now, o_now + put);
+                        quantity -= put;
+                    }
                 }
             }
         }
-        // Covered bits (Water directly above Water) and the block rows that
-        // still hold Water, for the row pass.
+    };
+    // Pre-pass (column tasks, read-only cells): covered bits (Water directly
+    // above Water) and the block rows that hold Water, for the row pass.
+    const auto covered_task = [&](std::size_t task_index) {
+        const auto& task = state.column_tasks[task_index];
+        const bool has_masks = !transient_obstacles_->occupied_indices.empty();
+        const auto masked = [&](std::int64_t x, std::int64_t y) { return has_masks && obstacle_at(x, y) != 0U; };
         for (std::size_t k = 0; k < task.count; ++k) {
             const auto slot_index = task.first + k;
             auto& slot = state.slots[slot_index];
@@ -333,7 +556,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
         const auto last_slot = state.by_row[task.first + task.count - 1];
         const auto first_x = state.slots[first_slot].coord.x * size;
         const auto width = static_cast<std::size_t>((state.slots[last_slot].coord.x - state.slots[first_slot].coord.x + 1) * size);
-        for (auto* v : {&scratch.mass, &scratch.over, &scratch.flow, &scratch.out}) v->assign(width, 0);
+        for (auto* v : {&scratch.mass, &scratch.over, &scratch.flow, &scratch.out, &scratch.proposed}) v->assign(width, 0);
         scratch.dir.assign(width, 0);
         scratch.kind.assign(width, 0);
         scratch.chunk.assign(width, nullptr);
@@ -349,7 +572,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
             slot_at[static_cast<std::size_t>(state.slots[s].coord.x * size - first_x) / static_cast<std::size_t>(size)] = s;
         }
         const auto row_y0 = state.slots[first_slot].coord.y * size;
-        const auto stiffness = maximum * P::kOverfillStiffnessRows;
+        // B2 only (PressureFlow uses kOverfillStiffnessRows = 0): each overfill
+        // unit adds this many head units, so compressed Water pushes sideways.
+        constexpr std::int64_t stiffness = 4;
         const bool has_masks = !transient_obstacles_->occupied_indices.empty();
         for (std::int32_t ly = task.first_row; ly < task.last_row; ++ly) {
             const auto y = row_y0 + ly;
@@ -495,27 +720,63 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 }
                 if (covered) want = std::min(want, mass - 1);  // never open an interior void
                 scratch.flow[i] = static_cast<std::int32_t>(flow);
+                scratch.proposed[i] = 0;
                 if (want > 0 && step != 0) {
                     scratch.out[i] = static_cast<std::int32_t>(std::min(want, mass));
+                    scratch.proposed[i] = scratch.out[i];
                     scratch.dir[i] = step;
                 }
                 if (flow != 0) { bit_set(state.live, s, at); scratch.acc[i / static_cast<std::size_t>(size)].any_live = true; }
             }
-            // Acceptance: each receiver takes from its left proposer first.
+            // Acceptance as an incompressible chain: a receiver takes what fits
+            // in its visible room plus what it passes on itself, so a moving
+            // body is not compressed into overfill. Only a resting cell (no
+            // velocity, e.g. stopped by a wall) may take overfill, which the
+            // relay then lifts to the surface; a moving cell whose own push is
+            // refused passes the refusal upstream instead, and loses that part
+            // of its velocity (contact loss against full Water).
+            // Rightward transfers resolve right-to-left, so each receiver
+            // already knows its own accepted rightward outflow; leftward
+            // transfers then resolve left-to-right.
+            const auto overfill_room = [&](std::size_t t) {
+                return scratch.kind[t] == 2 ? maximum - static_cast<std::int64_t>(scratch.over[t]) : std::int64_t{0};
+            };
+            auto& room = scratch.room;
+            room.assign(width, 0);
+            for (std::size_t t = width; t-- > 0;) {
+                if (scratch.kind[t] == 0) continue;
+                auto r = maximum - static_cast<std::int64_t>(scratch.mass[t]);
+                if (scratch.dir[t] == 1) r += scratch.out[t];
+                r += scratch.dir[t] == 0 ? overfill_room(t) : std::min<std::int64_t>(overfill_room(t), maximum / 16);
+                if (t > 0 && scratch.dir[t - 1] == 1 && scratch.out[t - 1] > 0) {
+                    const auto accepted = std::max<std::int64_t>(0, std::min<std::int64_t>(scratch.out[t - 1], r));
+                    scratch.out[t - 1] = static_cast<std::int32_t>(accepted);
+                    r -= accepted;
+                }
+                room[t] = r;
+            }
             for (std::size_t t = 0; t < width; ++t) {
                 if (scratch.kind[t] == 0) continue;
-                // Visible room, then overfill room (PressureFlow overfill limit).
-                auto room = (maximum - static_cast<std::int64_t>(scratch.mass[t])) +
-                            (scratch.kind[t] == 2 ? maximum - static_cast<std::int64_t>(scratch.over[t]) : 0);
-                for (const int from : {-1, 1}) {
-                    const auto source = static_cast<std::int64_t>(t) + from;
-                    if (source < 0 || source >= static_cast<std::int64_t>(width)) continue;
-                    const auto s = static_cast<std::size_t>(source);
-                    if (scratch.dir[s] != -from || scratch.out[s] <= 0) continue;
-                    const auto accepted = std::max<std::int64_t>(0, std::min<std::int64_t>(scratch.out[s], room));
-                    scratch.out[s] = static_cast<std::int32_t>(accepted);
-                    room -= accepted;
+                auto r = room[t];
+                if (scratch.dir[t] == -1) r += scratch.out[t];
+                if (t + 1 < width && scratch.dir[t + 1] == -1 && scratch.out[t + 1] > 0) {
+                    const auto accepted = std::max<std::int64_t>(0, std::min<std::int64_t>(scratch.out[t + 1], r));
+                    scratch.out[t + 1] = static_cast<std::int32_t>(accepted);
                 }
+            }
+            // A refused push: the source keeps the refused quantity and slows
+            // in proportion, handing that momentum to the cell it pushed
+            // against (incompressible contact), so a slow cell ahead of a
+            // faster one is shoved along instead of throttling the chain.
+            auto& handed = scratch.handed;
+            handed.assign(width, 0);
+            for (std::size_t i = 0; i < width; ++i) {
+                if (scratch.kind[i] != 2 || scratch.dir[i] == 0 || scratch.proposed[i] <= scratch.out[i]) continue;
+                const auto flow = static_cast<std::int64_t>(scratch.flow[i]);
+                const auto slowed = flow * scratch.out[i] / scratch.proposed[i];
+                const auto kept = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i] - scratch.out[i];
+                handed[i] = (flow - slowed) * kept;
+                scratch.flow[i] = static_cast<std::int32_t>(slowed);
             }
             // Apply: new masses and mass-weighted momentum, then write back.
             for (std::size_t i = 0; i < width; ++i) {
@@ -526,6 +787,8 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 const auto total_before = static_cast<std::int64_t>(scratch.mass[i]) + scratch.over[i];
                 std::int64_t mass = total_before - sent;
                 std::int64_t momentum = mass * scratch.flow[i];
+                if (i > 0 && scratch.dir[i - 1] == 1) momentum += handed[i - 1];
+                if (i + 1 < width && scratch.dir[i + 1] == -1) momentum += handed[i + 1];
                 std::int64_t received = 0;
                 for (const int from : {-1, 1}) {
                     const auto source = static_cast<std::int64_t>(i) + from;
@@ -562,8 +825,16 @@ void World::advance_pressure_bulk(TickStats& stats) {
             for (std::size_t i = 0; i < count; ++i) body(i);
         }
     };
-    run(state.column_tasks.size(), column_task);
+    // Order as in the PressureFlow kernel's bottom-up sweep: lateral motion
+    // first, then gravity refills what it vacated and overfill relays to the
+    // free surface, all within the tick, so the next head preparation sees a
+    // compact body without stale overfill.
+    run(state.column_tasks.size(), covered_task);
     run(state.row_tasks.size(), row_task);
+    for (const auto& list : state.column_parity) {
+        const auto by_parity = [&](std::size_t i) { column_task(list[i]); };
+        run(list.size(), by_parity);
+    }
 
     // ---- Owner reduction: ledger, counts, render dirt, activity, head inputs.
     for (std::size_t t = 0; t < state.row_tasks.size(); ++t) {
@@ -580,6 +851,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
             slot.any_live = slot.any_live || acc.any_live;
         }
     }
+    for (auto& slot : state.slots)
+        for (const auto& acc : slot.edge) {
+            slot.non_empty_delta += acc.non_empty_delta;
+            slot.overfill_delta += acc.overfill_delta;
+            slot.any_changed = slot.any_changed || acc.any_changed;
+        }
     std::int64_t population = 0, overfill_shift = 0;
     for (const auto& slot : state.slots) { population += slot.non_empty_delta; overfill_shift += slot.overfill_delta; }
     apply_pressure_bulk_quantity(population, overfill_shift);

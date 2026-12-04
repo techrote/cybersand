@@ -119,6 +119,7 @@ Scene synthetic(const std::string& name, int w, int h) {
             }
         }
         s.edit = {4 + pitch, h - 18};
+        s.probe = {4, 16, pitch - 4, h - 24};  // first chamber: how fast it drains toward equal levels
     } else if (name == "deep") {
         // Deep narrow liquid columns: long vertical runs.
         box(s, 4, 64, w / 2, h - 8, Wt);
@@ -337,7 +338,8 @@ int main(int argc, char** argv) {
                 for (const auto& flow : q.kinds) { produced += flow.produced; consumed += flow.consumed; }
                 require(produced >= consumed && q.water_visible + q.water_overfill + q.water_ballistic == produced - consumed,
                         "Water quantity ledger did not close at tick " + std::to_string(t));
-                if (verify > 0) std::cerr << "CHECK tick=" << t << " hash=" << hex(h) << '\n';
+                if (verify > 0) std::cerr << "CHECK tick=" << t << " hash=" << hex(h) << " visible=" << q.water_visible
+                                          << " overfill=" << q.water_overfill << " ballistic=" << q.water_ballistic << '\n';
             }
         }
         const auto wall = std::chrono::duration<double>(Clock::now() - wall_start).count();
@@ -357,6 +359,69 @@ int main(int argc, char** argv) {
                   << " tps=" << (measured_wall > 0 ? static_cast<double>(samples.size()) / (measured_wall / 1e9) : 0)
                   << " wall_s=" << wall << " stream=" << hex(stream.v)
                   << " final_hash=" << hex(world.physical_state_hash()) << '\n';
+        if (a.kv.count("dump")) {
+            // Binary PPM of the final cells: Water shaded by mass, walls grey.
+            std::ofstream img(a.get("dump", ""), std::ios::binary);
+            img << "P6" << '\n' << scene.width << ' ' << scene.height << '\n' << 255 << '\n';
+            const auto maximum = static_cast<int>(cfg.water_experiment_policy.maximum());
+            for (int y = 0; y < scene.height; ++y)
+                for (int x = 0; x < scene.width; ++x) {
+                    const auto m = world.get(x, y);
+                    unsigned char px[3] = {10, 12, 20};
+                    if (m == kWater) {
+                        const int mass = std::min<int>(world.liquid_mass(x, y), maximum);
+                        const int shade = 40 + 215 * mass / maximum;
+                        px[0] = static_cast<unsigned char>(shade / 5); px[1] = static_cast<unsigned char>(shade / 2);
+                        px[2] = static_cast<unsigned char>(shade);
+                    } else if (m != kEmpty) { px[0] = px[1] = px[2] = 110; }
+                    img.write(reinterpret_cast<const char*>(px), 3);
+                }
+        }
+        if (a.kv.count("rowdump")) {
+            // rowdump=y:x0:x1 prints material/mass/overfill/flow along one row.
+            int ry = 0, rx0 = 0, rx1 = 0;
+            require(std::sscanf(a.get("rowdump", "").c_str(), "%d:%d:%d", &ry, &rx0, &rx1) == 3, "rowdump=y:x0:x1");
+            for (int x = rx0; x <= rx1; ++x) {
+                const auto m = world.get(x, ry);
+                const auto p = world.pressure_cell(x, ry);
+                std::cout << x << ':' << (m == kWater ? "W" : m == kEmpty ? "E" : "#") << world.liquid_mass(x, ry) << '/'
+                          << p.overfill << '/' << p.flow << ' ';
+            }
+            std::cout << '\n';
+        }
+        if (a.num("ostat", 0) != 0 && world.pressure_flow_enabled()) {
+            // Where overfill sits: by what is directly above the cell.
+            const auto maximum = static_cast<std::int64_t>(cfg.water_experiment_policy.maximum());
+            std::int64_t sum[4] = {0, 0, 0, 0}, cells[4] = {0, 0, 0, 0};
+            for (int y = 1; y < scene.height; ++y)
+                for (int x = 0; x < scene.width; ++x) {
+                    if (world.get(x, y) != kWater) continue;
+                    const auto o = static_cast<std::int64_t>(world.pressure_cell(x, y).overfill);
+                    if (o == 0) continue;
+                    const auto up = world.get(x, y - 1);
+                    const int k = up == kEmpty ? 0 : up != kWater ? 1 : world.liquid_mass(x, y - 1) < maximum ? 2 : 3;
+                    sum[k] += o; ++cells[k];
+                }
+            {
+                auto gas = world.gas_compartments();
+                std::sort(gas.begin(), gas.end(), [](const auto& l, const auto& r) { return l.volume > r.volume; });
+                std::cout << "GSTAT compartments=" << gas.size();
+                for (std::size_t i = 0; i < gas.size() && i < 4; ++i)
+                    std::cout << " [vol=" << gas[i].volume << " amount=" << gas[i].amount << " gauge=" << gas[i].gauge << ']';
+                std::cout << '\n';
+            }
+            const auto b = world.ballistic_water_snapshot().ledger;
+            std::cout << "BSTAT launched=" << b.launched_quantity << '/' << b.launched_parcels << " face=" << b.face_releases
+                      << " injected=" << b.injected_parcels << " refused=" << b.refused_launches << '\n';
+            std::int64_t notches = 0;
+            for (int y = 1; y + 1 < scene.height; ++y)
+                for (int x = 1; x + 1 < scene.width; ++x)
+                    if (world.get(x, y) == kEmpty && world.get(x - 1, y) == kWater && world.get(x + 1, y) == kWater &&
+                        world.get(x, y + 1) == kWater) ++notches;
+            std::cout << "NSTAT notches=" << notches << '\n';
+            std::cout << "OSTAT above_empty=" << sum[0] << '/' << cells[0] << " above_solid=" << sum[1] << '/' << cells[1]
+                      << " above_partial=" << sum[2] << '/' << cells[2] << " above_full=" << sum[3] << '/' << cells[3] << '\n';
+        }
         if (scene.probe[2] > 0) {
             // Mean fill of the probe region in full-cell units (maximum per cell).
             const auto quantity = world.water_quantity(RectI64{scene.probe[0], scene.probe[1], scene.probe[2], scene.probe[3]});

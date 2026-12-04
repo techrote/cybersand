@@ -267,6 +267,47 @@ void bulk_transport_conserves_and_resists() {
     try { WorldConfig c; c.pressure_bulk_transport = true; World w(c); } catch (const std::invalid_argument&) { refused = true; }
     check(refused, "bulk transport accepted a non-PressureFlow Water policy");
 }
+// B2 owner feedback (2026-12-04): a body must stay whole (no holes or thin
+// interior cells left by fast lateral flux), and pressure must still push
+// Water through a channel under a divider.
+std::unique_ptr<World> vessels(std::uint32_t workers) {
+    auto config = base_config(2, workers);
+    config.pressure_bulk_transport = true;
+    auto w = std::make_unique<World>(config);
+    const RectI64 extent{0, 0, 128, 128};
+    w->reserve_region(extent);
+    w->configure_transient_obstacles(extent);
+    fill(*w, 0, 120, 128, 8, Material::Wall);
+    fill(*w, 0, 0, 2, 120, Material::Wall);
+    fill(*w, 126, 0, 2, 120, Material::Wall);
+    fill(*w, 62, 8, 4, 104, Material::Wall);    // divider, open below y = 112
+    fill(*w, 2, 24, 60, 96, Material::Water);   // high left chamber
+    fill(*w, 66, 96, 60, 24, Material::Water);  // low right chamber
+    fill(*w, 80, 10, 24, 24, Material::Water);  // a block falling into it
+    return w;
+}
+
+void bulk_transport_keeps_bodies_whole_and_transmits() {
+    auto one = vessels(1), four = vessels(4);
+    const RectI64 left{2, 0, 60, 120};
+    const auto before = one->water_quantity(left);
+    for (int tick = 1; tick <= 300; ++tick) {
+        (void)one->tick(); (void)four->tick();
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "bulk vessels differ between one and four workers at tick " + std::to_string(tick));
+    }
+    check(before - one->water_quantity(left) >= 600U * 255U, "pressure did not push Water under the divider");
+    int holes = 0, thin = 0;
+    for (int y = 1; y < 119; ++y)
+        for (int x = 3; x < 125; ++x) {
+            if (one->get(x - 1, y) != Material::Water || one->get(x + 1, y) != Material::Water ||
+                one->get(x, y - 1) != Material::Water || one->get(x, y + 1) != Material::Water) continue;
+            if (one->get(x, y) == Material::Empty) ++holes;
+            else if (one->get(x, y) == Material::Water && one->liquid_mass(x, y) < 128U) ++thin;
+        }
+    check(holes <= 4, "bulk Water body has " + std::to_string(holes) + " interior holes");
+    check(thin <= 16, "bulk Water body has " + std::to_string(thin) + " thin interior cells");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
@@ -274,4 +315,5 @@ void test_pf_renaissance_gas_modes() {
     approximate_modes_are_deterministic_and_restorable();
     out_of_range_approximations_refuse();
     bulk_transport_conserves_and_resists();
+    bulk_transport_keeps_bodies_whole_and_transmits();
 }
