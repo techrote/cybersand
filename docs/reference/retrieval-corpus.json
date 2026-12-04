@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-12-04",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "operations/ramcache-strata-integration.md",
@@ -205,7 +205,8 @@
     "operations/map-authoring-walkthrough.md",
     "operations/map-authoring-design-and-materials.md",
     "operations/map-authoring-native-layers-and-programmes.md",
-    "operations/map-authoring-validation-and-acceptance.md"
+    "operations/map-authoring-validation-and-acceptance.md",
+    "tools/backlog-register.md"
   ],
   "navigation": [
     "README.md",
