@@ -63,3 +63,15 @@ The corrected collector and reader require `source_archive_policy` equal to
 compares the entire tar hash and every resulting source-file hash. Old stages
 with ambient filter settings cannot be relabelled as corrected qualification.
 Original failed artifacts remain unchanged.
+
+The independent [first-attempt readback](first-helper-attempt-readback.json)
+also verifies the original Windows native build and actual execution. All 30
+consumer process receipts and raw logs agree with their aggregates. Linux input
+integrity retains its complete passing material planes and original PNGs;
+Windows input remains censored at its original 180-second allowance.
+The original Windows stage declaration contains 110 text/UID hashes equal to
+LF-to-CRLF conversion of the committed source. The corrected explicit LF archive
+policy removes that ambient-host variation as well. The original expanded tar
+was deleted by its producer and cannot be independently rehashed from the
+artifact; the historical inventory review does not admit that stage as canonical
+qualification.

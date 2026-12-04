@@ -30,6 +30,10 @@ PROFILES = {
                               "CyberSand-Cumulative-Mechanical-001-Windows.json",
                               "cumulative-mechanical-windows-evaluator"),
 }
+SOURCE_EDITIONS = {
+    "admission-001": "CyberSand-Cumulative-Production-Admission-001-Windows-",
+    "admission-recovery-002": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-",
+}
 APPLICATION = "tools/rapier_production/qualify_application.py"
 # Retain #867's independently qualified official 4.7 engine identities. A
 # current artifact pin may select new application/native/backend bytes, but
@@ -40,15 +44,18 @@ OFFICIAL_ENGINE = {
 }
 
 
-def delivery_names(profile, source, source_named=False):
+def delivery_names(profile, source, source_named=False, source_edition="admission-001"):
     """Select the exact delivered census without a latest-artifact lookup."""
     replay.require(profile in PROFILES, "Unknown evaluator delivery profile")
+    replay.require(source_edition in SOURCE_EDITIONS, "Unknown source-named delivery edition")
+    replay.require(source_named or source_edition == "admission-001",
+                   "Delivery edition requires an exact source-named archive")
     inner, receipt, prefix = PROFILES[profile]
     if source_named:
         replay.require(profile == "cumulative-mechanical"
                        and re.fullmatch("[0-9a-f]{40}", source),
                        "Source-named admission archive requires the exact cumulative source")
-        stem = "CyberSand-Cumulative-Production-Admission-001-Windows-" + source
+        stem = SOURCE_EDITIONS[source_edition] + source
         inner, receipt = stem + ".zip", stem + ".json"
     return inner, receipt, prefix
 
@@ -143,6 +150,8 @@ def main():
     parser.add_argument("--profile", choices=sorted(PROFILES), default="production-physics")
     parser.add_argument("--source-named", action="store_true",
                         help="Require the cumulative admission archive named for the complete expected source")
+    parser.add_argument("--source-edition", choices=sorted(SOURCE_EDITIONS), default="admission-001",
+                        help="Exact source-named archive edition; predecessor admission remains the default")
     args = parser.parse_args()
     replay.require(git("rev-parse", "HEAD") == args.expected_source, "Replay preparation checkout differs")
     tree = git("rev-parse", "HEAD^{tree}")
@@ -161,7 +170,8 @@ def main():
     with get(endpoint) as response:
         metadata = replay.strict_json(response.read())
     replay.write(out / "original-artifact-metadata.json", metadata)
-    inner_name, receipt_name, artifact_prefix = delivery_names(args.profile, args.expected_source, args.source_named)
+    inner_name, receipt_name, artifact_prefix = delivery_names(
+        args.profile, args.expected_source, args.source_named, args.source_edition)
     check_metadata(metadata, args.expected_source, args.run_id, args.run_attempt, args.artifact_id,
                    args.outer_sha256, artifact_prefix)
     with get(replay.API + f"/actions/runs/{args.run_id}/attempts/{args.run_attempt}") as response:

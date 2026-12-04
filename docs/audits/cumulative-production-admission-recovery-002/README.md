@@ -41,7 +41,48 @@ Windows 640 passes/four failures/three timeouts. Later exact-runtime Pause passe
 do not identify or correct the original cause. Physical Windows owner acceptance
 has not occurred.
 
-## Current corrective work
+## Current checkpoint — 4 December, 15:47 UTC
+
+The [helper campaign](https://github.com/techrote/cybersand/actions/runs/47361202591)
+passed all three jobs at source `108592f32add50cfbc125168e8f1a1089f93b9be`.
+Each platform's independent reader verifies 22 original processes, all nine
+recipes, 95 complete PNGs and 97 material planes, all 1,722 original staged files
+and 1,227 generated resource sidecars. The original Windows input timeout remains
+an unresolved nonreproduction; the retry passed all 108 checks in 136.031 seconds
+under the unchanged 180-second deadline.
+
+[Guarded publication](https://github.com/techrote/cybersand/actions/runs/47367379872)
+repeated both readers and published exactly four helper paths at
+`8533389b30e1be8d79eacbe79998ca380c979e9f`, tree
+`b53ba08c9222e23957206565b36797ce10fd9b0b`. The
+[independent publication receipt](delivery/helper-publication-readback.json)
+also verifies fresh remote LFS downloads against both original rebuilt binaries.
+The helper source/provenance mismatch is closed within this tested scope.
+Reciprocal research admission and physical acceptance remain separate.
+
+The [complete five-case Windows readback](application/FRESH-WINDOWS-RESIDUALS.md)
+retains two passes and three original 1,200-second timeouts: Water history,
+headless botanical progression and graphical botanical growth/rest/cut.
+Pause and presentation passes remain unresolved nonreproductions, with first
+draw still about 63 seconds. The matched Architecture campaign remains running.
+
+The next source-bound evaluator is requested with the
+[ordinary Workbench quickstart](../../../tools/cumulative_mechanical/owner_quickstart_recovery.md),
+alongside the original complete collaborative Art, preview and capture workflows.
+The earlier evaluator remains preserved. Qualification preparation is not a new
+delivered archive.
+
+The native clean-epoch scheduling candidate is isolated at
+[`774c3b99d466554c1c65f1f2c0f958f13f65c0d2`](https://github.com/techrote/cybersand/commit/774c3b99d466554c1c65f1f2c0f958f13f65c0d2).
+Its material gate passed; producer and sanitizer qualification remain incomplete.
+The supplementary TSan wrapper's missing original log/exit capture was corrected
+by workflow-only `b1bda221acacd4c5c075241a796223bf574252cf`; the first incomplete
+attempt remains recorded. Integration native libraries are unchanged.
+
+## Earlier recovery checkpoints
+
+The chronological checkpoints below retain their original intermediate states.
+The dated checkpoint above supersedes their pending helper/application status.
 
 The [complete original failure register](delivery/original-failure-register.json)
 retains all 16 application families, the exact eight candidate002 nonpasses,

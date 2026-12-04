@@ -89,3 +89,55 @@ renewal requires a new qualified source and fresh evaluator; the preserved T2
 artifact does not inherit such changes. The existing failed cold-start,
 botanical/forest/AMD/mechanical performance, CCD and full-law TSan obligations
 remain in the recovered native/application registers and final mission register.
+
+## Recovery handover and delivery preparation
+
+The [original-failure register](original-failure-register.json) joins the sixteen
+original application families, all eight full-regression nonpasses, separate Art
+infrastructure failures, delivery apparatus corrections, rejected shader arms,
+scientific/performance obligations and supported-operation boundaries. Each
+original outcome remains intact. Later nonreproduction is distinct from a causal
+correction.
+
+[Original job-log timing](predecessor-delivery-critical-path.json) supplies a
+practical delivery estimate without reducing any workload or deadline: the T2
+Windows gate took about 25 minutes, assembly about 5 minutes, and the complete
+independent installed registry about 7 minutes. The corrected independent archive
+review took about 11 minutes including its two checkouts. These are historical
+observations; runner and host variation can change the next execution.
+
+The [helper consumer readback](helper-consumer-readback.md) explains the strict
+publication reader, retained first-attempt failures, generated-resource custody
+and canonical source archive correction. Its [original failed-attempt readback](first-helper-attempt-readback.json)
+preserves both actual native successes and the failed graphical/input consumers.
+The [complete Linux retry readback](retry-linux-consumer-readback.json) binds
+source `108592f32add50cfbc125168e8f1a1089f93b9be` to 22 original processes, all
+nine recipes, 95 PNGs and 97 material planes. The [complete Windows retry
+readback](retry-windows-consumer-readback.json) independently verifies the same
+population on actual Windows, including all eight native suites and the repeated
+CLI. Both platforms preserve all 1,722 original staged files and separately bind
+1,227 generated resource sidecars. Their nine original recipe material planes
+are byte-identical across platforms, including the two correctly blocked cases.
+All three jobs of run `47361202591`, attempt 1, completed successfully. The
+independent reader itself starts no engine processes. These readbacks do not
+claim unrestricted Reciprocal research or physical acceptance.
+
+The subsequent [guarded publication readback](helper-publication-readback.json)
+authenticates commit `8533389b30e1be8d79eacbe79998ca380c979e9f`, tree
+`b53ba08c9222e23957206565b36797ce10fd9b0b`, produced by successful publication run
+`47367379872`. Exactly two helper binaries and their two binding manifests changed.
+Both complete hosted reader results equal the independent local readbacks.
+Fresh remote LFS downloads into a separate empty object store reproduced both
+qualified binary hashes and sizes. The predecessor remote head remained
+`8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8`. This closes the inherited helper
+definition mismatch within the recorded scope; the new source-bound evaluator
+remains a separate required delivery.
+
+The new [ordinary Workbench quickstart](../../../../tools/cumulative_mechanical/owner_quickstart_recovery.md)
+is the committed recovery edition template. It leads with the ordinary launcher,
+Paint & save, complete palette, Play/Pause/Step and named authored-start save and
+reopen. Optional mechanics remain in a separate detailed reference. The packager
+substitutes the actual application source and archive name, seals the generated
+guide, and records its committed template hash. This preparation is not a new
+delivered evaluator: successful source-bound Windows qualification, extraction
+and independent review must produce the actual new receipt first.

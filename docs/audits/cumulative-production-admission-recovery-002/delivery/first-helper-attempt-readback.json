@@ -1,0 +1,1020 @@
+{
+  "new_engine_executions": 0,
+  "physical_owner_acceptance": false,
+  "platforms": {
+    "linux": {
+      "archive_bytes": 30927473,
+      "archive_sha256": "c5a5115ee6375c978c068a9b884c2c29e1b81e6f1006d90e9a081b50744efc9d",
+      "artifact_id": 15851616995,
+      "canonical_pointer_archive_sha256": "db3a8b6aaf1be21e83d7de064356829e1862001906215402463ef8f5bb5f3195",
+      "consumer_sha256": "0811b12aef4f8c8afdf31f39c489555d966fa1a5d157eb4fc6b2bfc73677d0a2",
+      "engine": {
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "receipt_sha256": "4a52bde818947bb6c630ac33a3aa289e5da9683f92d6c1520d17870f920f92a5",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "final_source_inventory_available": false,
+      "input_integrity": {
+        "material_planes_sha256": {
+          "busy-active-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-active-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-hidden-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-hidden-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-off-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-off-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "gesture-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "gesture-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "idle-baseline.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "idle-painted.le16": "6cffdd52bc048021a2cb7d8f67bfd6b26a46ef3e1a44cc14ecd11373cecf7803",
+          "idle-redo.le16": "6cffdd52bc048021a2cb7d8f67bfd6b26a46ef3e1a44cc14ecd11373cecf7803",
+          "idle-undo.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "independent-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "independent-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "keyboard-redo-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "keyboard-redo-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "keyboard-undo-after.le16": "6cffdd52bc048021a2cb7d8f67bfd6b26a46ef3e1a44cc14ecd11373cecf7803",
+          "keyboard-undo-before.le16": "6cffdd52bc048021a2cb7d8f67bfd6b26a46ef3e1a44cc14ecd11373cecf7803",
+          "shared-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "shared-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+        },
+        "passed": true,
+        "pngs": {
+          "independent-pending.png": {
+            "height": 1080,
+            "sha256": "f6654920bcb8f331ab3b07aec65efd38c258510c55e23f00828be845319b5731",
+            "width": 1920
+          },
+          "shared-pending.png": {
+            "height": 1080,
+            "sha256": "f9ff4bb417c3f51653dea28230ef2df8f1893d80648dbf0ef0caf57bbca9f327",
+            "width": 1920
+          },
+          "territory-pressed.png": {
+            "height": 1080,
+            "sha256": "379ea873700b18ecb796bbbba531eb0c6a25594a28a5e248dc27292ad07cccd8",
+            "width": 1920
+          }
+        },
+        "report_sha256": "2546d9439010ffa66b7327b4dd335979c1294686e93b509683b2782050745468"
+      },
+      "native_review": {
+        "binding_scope": "Full original binding independently verified against current compiler/source definition and actual native execution; retained in original artifact.",
+        "binding_sha256": "9513833d0a8382f9b9c9318f0e7216ec4f92c7152a4dec8042a366fe21145402",
+        "build_context": {
+          "branch": "integration/cumulative-production-admission-recovery-002",
+          "host_os": "Linux",
+          "job": "linux",
+          "machine": "x86_64",
+          "repository": "techrote/cybersand",
+          "run_attempt": 1,
+          "run_id": 47354869059,
+          "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+          "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
+        },
+        "build_manifest_sha256": "bb24ce71dc9475752e00975ac7d676c091451b35c0ab058a1d7dd7ac67e9bda0",
+        "cli_payload": "/tmp/cybersand-delivery-recovery-evidence/helper-linux/build/reciprocal-linux/payload/gentek_reciprocal",
+        "cli_payload_relative": "payload/gentek_reciprocal",
+        "execution_context": {
+          "branch": "integration/cumulative-production-admission-recovery-002",
+          "host_os": "Linux",
+          "job": "linux",
+          "machine": "x86_64",
+          "repository": "techrote/cybersand",
+          "run_attempt": 1,
+          "run_id": 47354869059,
+          "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+          "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
+        },
+        "execution_sha256": "0af3caf8b1aa785af0a51163c2fea11c19345b70192dd706579c42b12f7aaf61",
+        "original_generator_changed": false,
+        "physical_owner_acceptance": false,
+        "platform": "linux",
+        "reciprocal_research_acceptance": false,
+        "schema": "cybersand.material-closure-004.reciprocal-review.v1",
+        "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+        "status": "passed",
+        "strict_tests": [
+          "test_assembly",
+          "test_reciprocal_mosaic",
+          "test_reciprocal",
+          "test_swarm005",
+          "test_swarm006_source",
+          "test_swarm006_admission",
+          "test_custody_hash",
+          "test_swarm006_recovery"
+        ]
+      },
+      "original_crlf_converted_paths": [],
+      "original_source_lfs_pointers": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+          "bytes": 7747584,
+          "oid": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+        },
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+          "bytes": 6561184,
+          "oid": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+        },
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm": {
+          "bytes": 2754113,
+          "oid": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so": {
+          "bytes": 10531096,
+          "oid": "d8d71fd6f953972e6b650c1bf53b667433fe5a2461f21d221104d42c45251b86"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so": {
+          "bytes": 8077888,
+          "oid": "70d5dfb0dc60b3276047a17bb9824750fa527f1b46759024e23459e232343cd2"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so": {
+          "bytes": 11996416,
+          "oid": "93709c0b597f801f2a476bf50f4234639cc6f902746a5a7dfbc04ae0c8322467"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so": {
+          "bytes": 10838824,
+          "oid": "fb05e284467399144698b77412196604d136886a164fa881d13e385429607909"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64": {
+          "bytes": 8836448,
+          "oid": "38feab99c6b53e30aa7664afced37c1e11956999d930456fb6df0da552371d54"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64": {
+          "bytes": 9540432,
+          "oid": "164927dce3772601f75a63a7f587acc0d4e59755598ccb453f21c8dac212c55c"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so": {
+          "bytes": 9872888,
+          "oid": "021a237af3bd99170a7b220369295e69d78f0c57ab6cc8fc93dc9a79be203358"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so": {
+          "bytes": 10217600,
+          "oid": "f4e7041aef2a508739688ea67b83802765c2249629288e5ff986079d75aab7f5"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so": {
+          "bytes": 12012020,
+          "oid": "9e10814c3ede242b0dc95737aecec4837b9468d170e82a29dea5013614e242bd"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "bytes": 117219088,
+          "oid": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib": {
+          "bytes": 18692816,
+          "oid": "7ad1dc7a59a2689f2248ad9f1961574851acae96d1a249b39f0ecd881528569b"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll": {
+          "bytes": 8677376,
+          "oid": "b5de2d56a30cef7d7ef9a1afc7a0fa7e5f2c3e3c12fc31643b60a1729ee901c9"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll": {
+          "bytes": 8747008,
+          "oid": "0e0de310bee74df67e1a5ff0532f51edd27338196c231c81817a938bee48a2ad"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+          "bytes": 9985536,
+          "oid": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm": {
+          "bytes": 2751606,
+          "oid": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2"
+        },
+        "godot/tools/gentek_reciprocal": {
+          "bytes": 1554128,
+          "oid": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206"
+        },
+        "godot/tools/gentek_reciprocal.exe": {
+          "bytes": 3283968,
+          "oid": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+        }
+      },
+      "processes": [
+        {
+          "case": "import",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+          "passed": true,
+          "process_id": 4167,
+          "receipt_sha256": "e468cae512afd1eba7b8e8762eadc0046f985fc8f8ab42cf9779b0ad82dae657",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 180,
+          "wall_seconds": 8.224581128000011
+        },
+        {
+          "case": "runtime-selector",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "0fa432a28acf68725c65ce23d671b36e9e75b4cf4b815ccc99d33b9ebdd1ee51",
+          "passed": true,
+          "process_id": 4213,
+          "receipt_sha256": "615160f147738e5ccac493360e68d676457816160439b34b480f4d65428e8458",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 60,
+          "wall_seconds": 0.5525088080000273
+        },
+        {
+          "case": "protocol",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "233d5a9b807175dfc5b680c6ea27fb0437d450a318d5f47a7d59ed27673c50bc",
+          "passed": true,
+          "process_id": 4224,
+          "receipt_sha256": "7414269f4a47e6c2ac94c1378608229e483b8a767c21b1d57dd76a0eca35a3da",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 60,
+          "wall_seconds": 0.3517357709999942
+        },
+        {
+          "case": "controller-mechanical",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "2030c69fa0bba3ab400a75d5f9715ed01f2cc8872f31e1a217956965bf21aa78",
+          "passed": true,
+          "process_id": 4234,
+          "receipt_sha256": "73e286e4089febd282518f590d607e9953ba9bc054801cd97e246cb4c82ff8b8",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "wall_seconds": 5.314660696000033
+        },
+        {
+          "case": "controls-native",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "bc8c695f22e736c8ce2827b94aa7d5a14cd0d300f66b3131f9fa587a6c3af870",
+          "passed": true,
+          "process_id": 4250,
+          "receipt_sha256": "f6e10b3fa7a5d8e918cabed640b837fd624a318b25043ecd36c930d142925151",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 180,
+          "wall_seconds": 8.271496318000004
+        },
+        {
+          "case": "input-integrity",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "14c023d002f8316dc5b8405775c6d59686ac294ef319e1c2026d16852bb84b2e",
+          "passed": true,
+          "process_id": 4283,
+          "receipt_sha256": "dceebb56d433f01b968116459d44a3e65d2f5b6c7909116baa491adbbb041fbb",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 180,
+          "wall_seconds": 37.61882488100002
+        },
+        {
+          "case": "create",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "transaction",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "07caaf7f2c901f34b44b6b1b881dfcf398587cde88e1af6bea0b4770113ca3f3",
+          "passed": false,
+          "process_id": 4373,
+          "receipt_sha256": "36dbc3071d220ca8a58713573974bad67fe92aaf5b42bdea9bdd3ec9beca4dd7",
+          "report_sha256": "2c443be0b4bf7290c24b5b91db97b49ed3701c612c0291713428fa687cd52bab",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.387374095999974
+        },
+        {
+          "case": "create",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "reciprocal",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "c437d637d3a26b8adf6ea08bb274465d4fd97a264c20758139a9b4e9e4c6efb9",
+          "passed": false,
+          "process_id": 4427,
+          "receipt_sha256": "b28557efb7f0fd2aeac10438919969885612603cd7a331c7b21e85aaba16b9e8",
+          "report_sha256": "5e671791b89272c52cb1b9eb74b3a4205fccb2237292e708fdae14db1c9ac31b",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.28844068699999
+        },
+        {
+          "case": "create",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm005_irregular",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "03ca40d57c1b9e67eb9c8534c07e374ee1083099b1ad81a4d375eac56629d786",
+          "passed": false,
+          "process_id": 4483,
+          "receipt_sha256": "2b6b0ca14cdb045d894169d683eb2fd78499a94ef1d07efb371a09176ce3312d",
+          "report_sha256": "8dd0b0047fe7f2eaae211e53094ff13dcea6d60e0a4f7cd0d6e8c9b9af1bba9b",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.080688036000026
+        },
+        {
+          "case": "blocked",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm005_viaduct",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "423f42aa521cd8c52656477f97235d8c69c0f537303ac9cedcb371bd70783ac9",
+          "passed": false,
+          "process_id": 4536,
+          "receipt_sha256": "b52e9f201289744489a7415abd2ebd0b06e7512c81a1485c5e9424acc3de77e1",
+          "report_sha256": "d052ecaf32d88b7e4420ca7684b24254b134705f8aac9cc3b367be4803a10a2d",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 13.98468359399999
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_industrial_off",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "7dadf74536167bce78b1a044c6af1f625cb0b83484e313a8c59bfba0750fe95b",
+          "passed": false,
+          "process_id": 4591,
+          "receipt_sha256": "bdcb3715b0d8520bffcba849291730645e24d788c3075318e4486a6155c4a6ac",
+          "report_sha256": "cca52886d6f9c8c386bca4d5e512da8b354f109d9554f8a90052bb608f7aca62",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.538951698000005
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_industrial_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "20432bc00ebecd33aced065b61e84079711cd4f5357798d07e0d58a3af451df4",
+          "passed": false,
+          "process_id": 4646,
+          "receipt_sha256": "7a07212ea57a13d7e1de019aeebb53c6f9c9d8363c1913d6a216cf18bb32c0d1",
+          "report_sha256": "e0126938db364110cf2a7868f8af60a9a8ec178e02bf6b6337598d9e29580d2e",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.543092698999999
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_viaduct_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "72fc0c9275e6818038c7542b608182791d2f98f3abb4071ea3094b41b566e973",
+          "passed": false,
+          "process_id": 4699,
+          "receipt_sha256": "13524401857736ad59a96e647e70ebeefabfa9b73a1dffc3cf193c96fe2660b7",
+          "report_sha256": "21991a07b4afc02bc27bfb9d5d28669a9e83b1b44492bf8227087ae74e1cbcb4",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.486126301000013
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_irregular_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "cbb599489a372e94b637830b84bd4a0db4737f2db82b892196e928d02cc9be82",
+          "passed": false,
+          "process_id": 4754,
+          "receipt_sha256": "8f3fbe23ed2b4eb3880b0fbc4e5baf046f504eb26f58864cc0b900c85d5fe75a",
+          "report_sha256": "e955ba34fa69a427cfa501877df7b3b604fc2c557b17bea6cb97859aa55a2ff1",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.284286857999973
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_irregular_square_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "4247fb13913241a3b916c47d96ac84c00c2d066d8d1982dd3c697ccad0e023c4",
+          "passed": false,
+          "process_id": 4806,
+          "receipt_sha256": "7b463f0a390d528168d55fe4893727a2c791342e795d0757c605c31e487cdd07",
+          "report_sha256": "9550900de5d80a30c59e2fdf380a75113d338e43670e395a23c41c293b73f6fa",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 14.390659239000001
+        }
+      ],
+      "qualification": "failed",
+      "recipes_passed": 0,
+      "source_archive_sha256": "841903671e5b06bdb46deb6ac17c1e6ff2dc462e29ad02ae7901a5190da8d2ad",
+      "source_files_reconstructed": 1721,
+      "source_inventory_review": "Failed original declaration checked against committed source bytes, committed LFS OIDs expanded, the permitted selected helper/runtime replacements, and explicitly listed historical Windows LF-to-CRLF conversions. This is not canonical-stage admission. The expanded source tar was deleted by its producer and is unavailable for independent rehash.",
+      "source_stage_sha256": "5f9e46e54fc91925d852e8980053fb9e7245b799a2d61e0c88beca442c7c528c",
+      "source_stage_unchanged_original_assertion": false
+    },
+    "windows": {
+      "archive_bytes": 11184940,
+      "archive_sha256": "a3e1a811d2580d1d2002a1f4f84e71acff169d2117eed9bcbc0b7ca5c97aa151",
+      "artifact_id": 15853331548,
+      "canonical_pointer_archive_sha256": "db3a8b6aaf1be21e83d7de064356829e1862001906215402463ef8f5bb5f3195",
+      "consumer_sha256": "0be82eadc5024d0d946a5c3858158de2a4a59c8d440fe89e11f2049752c8d8b1",
+      "engine": {
+        "binary_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "receipt_sha256": "417f9acc9eb586f73e26c01424b2dfee364ceb6bc9b61bfa89c8fb9c9b757a43",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "final_source_inventory_available": false,
+      "input_integrity": {
+        "material_planes_sha256": {
+          "busy-active-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-active-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-hidden-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-hidden-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-off-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "busy-off-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "gesture-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "gesture-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "independent-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "independent-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "shared-after.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+          "shared-before.le16": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+        },
+        "passed": false,
+        "pngs": {
+          "independent-pending.png": {
+            "height": 1080,
+            "sha256": "12aa30a76d209cb58d13bf196ca540de94c97b9f780526622313649421773d7d",
+            "width": 1920
+          },
+          "shared-pending.png": {
+            "height": 1080,
+            "sha256": "c3592f32a86c649e833f04d5f0f2d58608418594b2002cb24e59e84dbb7683e5",
+            "width": 1920
+          },
+          "territory-pressed.png": {
+            "height": 1080,
+            "sha256": "a41fbd11082e39d5458a88cc1ad14dd5280dfce2c2af926d31e273a5fb9cdfa8",
+            "width": 1920
+          }
+        }
+      },
+      "native_review": {
+        "binding_scope": "Full original binding independently verified against current compiler/source definition and actual native execution; retained in original artifact.",
+        "binding_sha256": "7de33cf9a70065b6e0aec3c38aee59361cb5a56a0a2a27e24744e183e8bd7cf5",
+        "build_context": {
+          "branch": "integration/cumulative-production-admission-recovery-002",
+          "host_os": "Linux",
+          "job": "windows-build",
+          "machine": "x86_64",
+          "repository": "techrote/cybersand",
+          "run_attempt": 1,
+          "run_id": 47354869059,
+          "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+          "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
+        },
+        "build_manifest_sha256": "d518e8fbbb4ccfa15321531afcee1539b0d6717365ae753d48dfc93f01a37b3a",
+        "cli_payload": "/tmp/cumulative-recovery-reciprocal-artifacts/windows-build/payload/gentek_reciprocal.exe",
+        "cli_payload_relative": "payload/gentek_reciprocal.exe",
+        "execution_context": {
+          "branch": "integration/cumulative-production-admission-recovery-002",
+          "host_os": "Windows",
+          "job": "windows",
+          "machine": "AMD64",
+          "repository": "techrote/cybersand",
+          "run_attempt": 1,
+          "run_id": 47354869059,
+          "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+          "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
+        },
+        "execution_sha256": "42ce3dfd14428b47fcf15748f358aac7048f408061410be02c197127d3622d52",
+        "original_generator_changed": false,
+        "physical_owner_acceptance": false,
+        "platform": "windows",
+        "reciprocal_research_acceptance": false,
+        "schema": "cybersand.material-closure-004.reciprocal-review.v1",
+        "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+        "status": "passed",
+        "strict_tests": [
+          "test_assembly",
+          "test_reciprocal_mosaic",
+          "test_reciprocal",
+          "test_swarm005",
+          "test_swarm006_source",
+          "test_swarm006_admission",
+          "test_custody_hash",
+          "test_swarm006_recovery"
+        ]
+      },
+      "original_crlf_converted_paths": [
+        "godot/addons/cybersand_native/cybersand_native.gdextension.uid",
+        "godot/addons/godot-rapier2d/LICENSE",
+        "godot/addons/godot-rapier2d/Radial2D.svg",
+        "godot/addons/godot-rapier2d/THIRDPARTY.txt",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_animatable_body_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_character_body_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_damped_spring_joint_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_fixed_joint_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_groove_joint_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_physical_bone_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_rigid_body_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_rope_joint_2d.gd.uid",
+        "godot/addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd.uid",
+        "godot/addons/godot-rapier2d/faucet_2d.gd.uid",
+        "godot/addons/godot-rapier2d/fluid_2d_circle.gd.uid",
+        "godot/addons/godot-rapier2d/fluid_2d_rectangle.gd.uid",
+        "godot/addons/godot-rapier2d/fluid_2d_renderer.gd.uid",
+        "godot/addons/godot-rapier2d/fluid_2d_shader_renderer.gd.uid",
+        "godot/addons/godot-rapier2d/godot-rapier2d.gdextension.uid",
+        "godot/addons/godot-rapier2d/icons/Fluid2D.svg",
+        "godot/addons/godot-rapier2d/icons/StateManager2D.svg",
+        "godot/addons/godot-rapier2d/water_shader.gdshader.uid",
+        "godot/batch_lab/prompts/.gitattributes",
+        "godot/scripts/cell_world.gd.uid",
+        "godot/scripts/demo_save_codec.gd.uid",
+        "godot/scripts/demo_worlds.gd.uid",
+        "godot/scripts/experiment_tower.gd.uid",
+        "godot/scripts/industrial_underswamp.gd.uid",
+        "godot/scripts/interaction_policy.gd.uid",
+        "godot/scripts/interaction_policy_probe.gd.uid",
+        "godot/scripts/main.gd.uid",
+        "godot/scripts/material_appearance_lut.gd.uid",
+        "godot/scripts/microscenario_catalogue.gd.uid",
+        "godot/scripts/microscenario_comparison.gd.uid",
+        "godot/scripts/microscenario_contract.gd.uid",
+        "godot/scripts/microscenario_host.gd.uid",
+        "godot/scripts/microscenario_identity.gd.uid",
+        "godot/scripts/microscenario_panel.gd.uid",
+        "godot/scripts/microscenario_reference_pack.gd.uid",
+        "godot/scripts/microscenario_telemetry.gd.uid",
+        "godot/scripts/microscenario_workbench.gd.uid",
+        "godot/scripts/middle_cyberberbia.gd.uid",
+        "godot/scripts/neon_reliquary.gd.uid",
+        "godot/scripts/physics_characterisation.gd.uid",
+        "godot/scripts/rapier_physics_bridge.gd.uid",
+        "godot/scripts/rigid_body_coupling.gd.uid",
+        "godot/scripts/sampled_character.gd.uid",
+        "godot/scripts/sewertech_alley.gd.uid",
+        "godot/scripts/showcase_presentation.gd.uid",
+        "godot/scripts/showcase_tiles.gd.uid",
+        "godot/scripts/simulation_snapshot.gd.uid",
+        "godot/scripts/simulation_worker.gd.uid",
+        "godot/scripts/tick_failure_probe.gd.uid",
+        "godot/scripts/tower_panel.gd.uid",
+        "godot/scripts/transport_probe.gd.uid",
+        "godot/scripts/transport_profile_panel.gd.uid",
+        "godot/scripts/transport_profiles.gd.uid",
+        "godot/scripts/web_capabilities.gd.uid",
+        "godot/scripts/web_demo_controller.gd.uid",
+        "godot/scripts/web_demo_menu.gd.uid",
+        "godot/scripts/web_rapier_probe.gd.uid",
+        "godot/scripts/web_worker_probe.gd.uid",
+        "godot/scripts/worker_benchmark.gd.uid",
+        "godot/shaders/glow_composite.gdshader.uid",
+        "godot/shaders/material_emission.gdshader.uid",
+        "godot/shaders/material_palette.gdshader.uid",
+        "godot/shaders/neon_reliquary_backdrop.gdshader.uid",
+        "godot/tests/export_transport_profiles.gd.uid",
+        "godot/tests/interaction_async_worker.gd.uid",
+        "godot/tests/physics_async_worker.gd.uid",
+        "godot/tests/profile_native_world.gd.uid",
+        "godot/tests/profile_scheduler.gd.uid",
+        "godot/tests/run_microscenario.gd.uid",
+        "godot/tests/run_worker_benchmark.gd.uid",
+        "godot/tests/test_auto_worker_policy.gd.uid",
+        "godot/tests/test_cell_world.gd.uid",
+        "godot/tests/test_experiment_tower.gd.uid",
+        "godot/tests/test_interaction_async.gd.uid",
+        "godot/tests/test_interaction_policy.gd.uid",
+        "godot/tests/test_material_appearance_lut.gd.uid",
+        "godot/tests/test_microscenario_controllers.gd.uid",
+        "godot/tests/test_microscenarios.gd.uid",
+        "godot/tests/test_native_edge_contact_regression.gd.uid",
+        "godot/tests/test_native_fire_presentation_regression.gd.uid",
+        "godot/tests/test_native_render_bridge_regression.gd.uid",
+        "godot/tests/test_neon_reliquary.gd.uid",
+        "godot/tests/test_physics_async.gd.uid",
+        "godot/tests/test_physics_characterisation.gd.uid",
+        "godot/tests/test_physics_instrumentation.gd.uid",
+        "godot/tests/test_presentation_controls.gd.uid",
+        "godot/tests/test_rapier_backend_preflight.gd.uid",
+        "godot/tests/test_rapier_drop_in.gd.uid",
+        "godot/tests/test_rapier_manual_step.gd.uid",
+        "godot/tests/test_render_patch_handoff_regression.gd.uid",
+        "godot/tests/test_showcase_backdrop_render.gd.uid",
+        "godot/tests/test_tick_failure_regression.gd.uid",
+        "godot/tests/test_transport_probe.gd.uid",
+        "godot/tests/test_transport_profiles.gd.uid",
+        "godot/tests/test_web_demo_setup.gd.uid",
+        "godot/tests/test_web_rapier.gd.uid",
+        "godot/tests/test_web_worker_parity.gd.uid",
+        "godot/tests/test_worker_benchmark.gd.uid",
+        "godot/tools/activate_rapier_2d.gd.uid",
+        "godot/tools/capture_neon_reliquary.gd.uid"
+      ],
+      "original_source_lfs_pointers": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+          "bytes": 7747584,
+          "oid": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+        },
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+          "bytes": 6561184,
+          "oid": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+        },
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm": {
+          "bytes": 2754113,
+          "oid": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so": {
+          "bytes": 10531096,
+          "oid": "d8d71fd6f953972e6b650c1bf53b667433fe5a2461f21d221104d42c45251b86"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so": {
+          "bytes": 8077888,
+          "oid": "70d5dfb0dc60b3276047a17bb9824750fa527f1b46759024e23459e232343cd2"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so": {
+          "bytes": 11996416,
+          "oid": "93709c0b597f801f2a476bf50f4234639cc6f902746a5a7dfbc04ae0c8322467"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so": {
+          "bytes": 10838824,
+          "oid": "fb05e284467399144698b77412196604d136886a164fa881d13e385429607909"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64": {
+          "bytes": 8836448,
+          "oid": "38feab99c6b53e30aa7664afced37c1e11956999d930456fb6df0da552371d54"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64": {
+          "bytes": 9540432,
+          "oid": "164927dce3772601f75a63a7f587acc0d4e59755598ccb453f21c8dac212c55c"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so": {
+          "bytes": 9872888,
+          "oid": "021a237af3bd99170a7b220369295e69d78f0c57ab6cc8fc93dc9a79be203358"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so": {
+          "bytes": 10217600,
+          "oid": "f4e7041aef2a508739688ea67b83802765c2249629288e5ff986079d75aab7f5"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so": {
+          "bytes": 12012020,
+          "oid": "9e10814c3ede242b0dc95737aecec4837b9468d170e82a29dea5013614e242bd"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "bytes": 117219088,
+          "oid": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib": {
+          "bytes": 18692816,
+          "oid": "7ad1dc7a59a2689f2248ad9f1961574851acae96d1a249b39f0ecd881528569b"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll": {
+          "bytes": 8677376,
+          "oid": "b5de2d56a30cef7d7ef9a1afc7a0fa7e5f2c3e3c12fc31643b60a1729ee901c9"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll": {
+          "bytes": 8747008,
+          "oid": "0e0de310bee74df67e1a5ff0532f51edd27338196c231c81817a938bee48a2ad"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+          "bytes": 9985536,
+          "oid": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm": {
+          "bytes": 2751606,
+          "oid": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2"
+        },
+        "godot/tools/gentek_reciprocal": {
+          "bytes": 1554128,
+          "oid": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206"
+        },
+        "godot/tools/gentek_reciprocal.exe": {
+          "bytes": 3283968,
+          "oid": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+        }
+      },
+      "processes": [
+        {
+          "case": "import",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "fdf1a9bf75435cc2094832e821cdf3f5288badff87b25cafa983ecc41fec32e0",
+          "passed": true,
+          "process_id": 3664,
+          "receipt_sha256": "db8bc4c28a3b8499f69712351e81d2f7a1c3ad7d8f8b79b10b8f67b97417a4e1",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 180,
+          "wall_seconds": 14.421999999999912
+        },
+        {
+          "case": "runtime-selector",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "59f42834fdb6a9b51d56adc4f129ba51d600709f06b8b4cd9c35b903f5f2208e",
+          "passed": true,
+          "process_id": 6720,
+          "receipt_sha256": "f6644eedb123ac47098af76ff75dc42d8d7e5f2f8239b7ff2d8ec5791b89ab09",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 60,
+          "wall_seconds": 0.8590000000000373
+        },
+        {
+          "case": "protocol",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "a4558df40c05723b0074399d846a6bd8f1adaa8eb3f452e7223e9acdf2dbee31",
+          "passed": true,
+          "process_id": 7932,
+          "receipt_sha256": "d2d3b62c9b53810b32d633867806a665f5bdd781c8d7ffd0a63fd8d94de886b6",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 60,
+          "wall_seconds": 0.6720000000000255
+        },
+        {
+          "case": "controller-mechanical",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "d78f1ec55e08b7170242dcf28d6c531e84749c974d148c536f314f7a56b88fd9",
+          "passed": true,
+          "process_id": 4496,
+          "receipt_sha256": "b8cca15c4efa6c4ed1c36e7e1ca1b705a00e0df943ad14ecf348a601af0632d4",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "wall_seconds": 8.187999999999988
+        },
+        {
+          "case": "controls-native",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "3a55aaa4ee1365fddaf3df362cda68c8234266b47474eb3524563390b55d3cdb",
+          "passed": true,
+          "process_id": 2288,
+          "receipt_sha256": "f23a98e264c30cace5d4bc0cd686606eb52af5c83f0e634ad6cc500b9bfb4c0e",
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 180,
+          "wall_seconds": 13.842999999999961
+        },
+        {
+          "case": "input-integrity",
+          "child_reaped": true,
+          "example": null,
+          "log_sha256": "efeb32f9758d437493d9c2ddc6dd75e965ef9e1b1b24665d9694d97e5fd7f696",
+          "passed": false,
+          "process_id": 6296,
+          "receipt_sha256": "8a15a6af5d12a3461e3fd2007d9b0ab127f63e9b3b9c04a350d2db7848bb3fdc",
+          "returncode": 1,
+          "timed_out": true,
+          "timeout_seconds": 180,
+          "wall_seconds": 182.25
+        },
+        {
+          "case": "create",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "transaction",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "0618df14d001bdddf758ca4224d6ea096fe519bfae3bf44d9ea9f44d8998b104",
+          "passed": false,
+          "process_id": 6080,
+          "receipt_sha256": "41281e67d81aa7d9a4024991c201bdeedaeddccd9a757a71d941c31d3ebe1235",
+          "report_sha256": "f2ce680573b76f890ef596a6ebfcf40421d69b26fd99f8f49d2c1a36cd3691fb",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 78.31200000000001
+        },
+        {
+          "case": "create",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "reciprocal",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "7e3689c9c4b8a82e8be8094e69e31171fcb46f00776ad56379df71636efbdb92",
+          "passed": false,
+          "process_id": 4008,
+          "receipt_sha256": "02699d92a4a9aea51bd88114096191b4662655f4586413ac0bd6909d7ee64bc5",
+          "report_sha256": "02b514cb465ed6e5fddacf96a549c3938039a6524e939253f7084cf4f45463d5",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 76.93799999999999
+        },
+        {
+          "case": "create",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm005_irregular",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "c0f601c32a43ba5a0bf8324807b70eede2d05b2167c708e5a7f1068cdc4cd612",
+          "passed": false,
+          "process_id": 6896,
+          "receipt_sha256": "0d2a778da63f6f7d043ec0dd05f1f4eb9bd88753727e365cc6464aada5571c81",
+          "report_sha256": "ae620c3202f00f4a602be30c40f7d2658d71474ebd177e16f5d5a5199f55a3e7",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 80.18700000000001
+        },
+        {
+          "case": "blocked",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm005_viaduct",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "d42134c16ef9663138d4aa6116473a77b68cbedde1c12bd3a4a26b1f5a981337",
+          "passed": false,
+          "process_id": 5036,
+          "receipt_sha256": "8651ab713e41dc79b8c7f0a650e5cb864ce4eeefa7be2e09775d616ab69d235c",
+          "report_sha256": "6585e1e5739a95782809a0e31e873472d04b3606b81dd360c5fd134bcbfa6ef0",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 79.04700000000003
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_industrial_off",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "ea33e9e68ee0521220453228717f714ee5a8dbf913740bfd4c54b5b8e7dcad75",
+          "passed": false,
+          "process_id": 7072,
+          "receipt_sha256": "8c9123ec1d301a658d37545812a0c3a4c6b94076fac3dacbecba9905f8660f51",
+          "report_sha256": "866e400f4f5065db7b3b986aae1b21ccb7c7e12bbef415517851e09fad67b506",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 79.29700000000003
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_industrial_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "592969bf276225a17e47c8adf1c11bfaaa2d94aafa86ee958b2e52d653836d46",
+          "passed": false,
+          "process_id": 7044,
+          "receipt_sha256": "cb80fed1f2f398465d5c70925281beac91872168fb35916f48a77c2e188ac6b9",
+          "report_sha256": "7d5ba8898ece251fbf74e82d125da1827b1a0d1f22d9dea094be24bc3f6af2ae",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 79.01599999999985
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_viaduct_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "1e684322955ab034bef939ea19367df593d416964fcbc4680372ace35a85e93c",
+          "passed": false,
+          "process_id": 5544,
+          "receipt_sha256": "dd0091e2d7102d64418056aafd23176795475cc2d2f7c21fc114437674b98483",
+          "report_sha256": "123de62e186bfe37c7beaef8913d1126138181ecc80a8c056ba05dd98f1aedc4",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 77.70299999999997
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_irregular_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "ef0be4422f29ae95dda7ee56e50e550c716900cdccbfdc817d0c6ac0b825b5ee",
+          "passed": false,
+          "process_id": 7860,
+          "receipt_sha256": "c68ad53574abf4e17f6d65173eacbf7dcb2b16eb535038560d66f03defc5d85c",
+          "report_sha256": "1a2d53f02985eb4c24d3a628929ea5f0f1f7a0704b14ae3543925a370f3b2d25",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 80.28100000000018
+        },
+        {
+          "case": "evaluate",
+          "checks": 17,
+          "child_reaped": true,
+          "completed": false,
+          "example": "swarm006_irregular_square_on",
+          "failures": [
+            "real button opens one lazy inline dock",
+            "complete interactive test sequence reached its final assertion"
+          ],
+          "log_sha256": "85275b08130466210ae1d9d7dd5a0bf7624db729d66902617c5723147947627f",
+          "passed": false,
+          "process_id": 6064,
+          "receipt_sha256": "411300bf29aa69f42e08aba7cfd47587732c981ef44aca74b7bbbc704d9d3f23",
+          "report_sha256": "f34846b77ea448d759a241d19bf7835e74b9a6839d029ff0ccca2aae61ddb4b0",
+          "returncode": 1,
+          "timed_out": false,
+          "timeout_seconds": 420,
+          "wall_seconds": 79.0469999999998
+        }
+      ],
+      "qualification": "failed",
+      "recipes_passed": 0,
+      "source_archive_sha256": "0096bc59704533387934ec6ba80f494f847c923a16bc5eada22a43f0c0f49dd9",
+      "source_files_reconstructed": 1721,
+      "source_inventory_review": "Failed original declaration checked against committed source bytes, committed LFS OIDs expanded, the permitted selected helper/runtime replacements, and explicitly listed historical Windows LF-to-CRLF conversions. This is not canonical-stage admission. The expanded source tar was deleted by its producer and is unavailable for independent rehash.",
+      "source_stage_sha256": "d6ac27657bf547a3a379a74fb7800c503ca4c05299e705017ce462277b95f213",
+      "source_stage_unchanged_original_assertion": false
+    }
+  },
+  "publication_admitted": false,
+  "qualification": "FAILED_CONSUMER_ATTEMPT_RETAINED",
+  "run_attempt": 1,
+  "run_id": 47354869059,
+  "schema": "cybersand.cumulative-recovery.first-helper-attempt-readback.v1",
+  "source_commit": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771"
+}

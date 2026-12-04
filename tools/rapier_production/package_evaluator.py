@@ -155,7 +155,11 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--zip', type=Path, required=True)
     p.add_argument('--profile', choices=['production-physics', 'cumulative-mechanical'], default='production-physics')
+    p.add_argument('--guide-edition', choices=['admission-001', 'admission-recovery-002'], default='admission-001',
+                   help='Select the committed owner guide; the predecessor edition remains the default')
     a = p.parse_args()
+    admission.require(a.guide_edition == 'admission-001' or a.profile == 'cumulative-mechanical',
+                      'Recovery guide requires the cumulative Workbench profile')
     admission.require(os.name=='nt', 'Windows evaluator must be assembled and executed on Windows')
     q = admission.strict_json(a.qualification)
     source = admission.git(ROOT, 'rev-parse', 'HEAD')
@@ -217,10 +221,24 @@ def main():
     shutil.copy2(a.rapier_build,output/'backend-build.json')
     shutil.copy2(a.native_build,output/'native-candidate.json')
     guide = owner_guide(source)
+    guide_identity = {'edition': 'production-physics'}
     if a.profile == 'cumulative-mechanical':
-        guide = (ROOT/'tools/cumulative_mechanical/owner_guide.md').read_text(encoding='utf-8').replace('{{SOURCE}}', source)
+        guide_path = 'tools/cumulative_mechanical/' + (
+            'owner_quickstart_recovery.md' if a.guide_edition == 'admission-recovery-002' else 'owner_guide.md')
+        guide_raw = subprocess.check_output(['git', '-C', str(ROOT), 'show', source + ':' + guide_path], timeout=60)
+        guide = guide_raw.decode('utf-8').replace('{{SOURCE}}', source).replace('{{ARCHIVE}}', archive.name)
+        guide_identity = {'edition': a.guide_edition, 'source_path': guide_path,
+                          'source_sha256': hashlib.sha256(guide_raw).hexdigest()}
+        if a.guide_edition == 'admission-recovery-002':
+            admission.require(archive.name == 'CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-' + source + '.zip',
+                              'Recovery owner guide requires its exact source-named archive')
+            reference = subprocess.check_output(['git', '-C', str(ROOT), 'show',
+                source + ':tools/cumulative_mechanical/owner_guide.md'], timeout=60).decode('utf-8')
+            reference = reference.replace('CyberSand-Cumulative-Production-Admission-001-Windows-{{SOURCE}}.zip', archive.name)
+            (output/'Cumulative-Mechanics-Reference.md').write_text(reference.replace('{{SOURCE}}', source), encoding='utf-8')
         (output/'Physics-Reference-Guide.md').write_text(owner_guide(source),encoding='utf-8')
     (output/'READ-ME.md').write_text(guide,encoding='utf-8')
+    guide_identity['read_me_sha256'] = admission.digest(output/'READ-ME.md')
     write_launchers(output,source,console.name,a.profile)
     baseline = retained.inventory(output)
     smoke_dir = archive.parent/(archive.stem+'-smoke')
@@ -240,6 +258,7 @@ def main():
         'source_commit':source,'source_tree':admission.git(ROOT,'rev-parse','HEAD^{tree}'),
         'disposition':'Draft/HOLD','owner_physical_acceptance':False,'scene':'res://rapier_synthesis.tscn',
         'delivery_profile':a.profile,
+        'owner_guide':guide_identity,
         'primary_launcher':'Open Cumulative Workbench.cmd' if a.profile=='cumulative-mechanical' else 'Open Physics Workshop.cmd',
         'primary_scene':'res://main.tscn' if a.profile=='cumulative-mechanical' else 'res://rapier_synthesis.tscn',
         'engine':engine,'runtime':{'rapier':backend,'native':native},'vc_runtime_sha256':vc,
