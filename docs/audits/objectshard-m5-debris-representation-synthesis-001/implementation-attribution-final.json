@@ -1,0 +1,1180 @@
+{
+  "schema": "cybersand.m5.synthesis-write-set.v2",
+  "base": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+  "implementation_source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "implementation_tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+  "authentication": "Independent GitHub base-to-head compare supplies complete path/status list; each final blob is independently hashed from exact local Git object tree already authenticated against published tree. Working-tree audit edits are excluded.",
+  "changed_paths": 128,
+  "commits": 8,
+  "category_counts": {
+    "actual_engine_bridge": 10,
+    "audit": 42,
+    "compact_backend": 1,
+    "experimental_laboratory": 2,
+    "mechanical_owner": 1,
+    "native_debris": 5,
+    "ownership": 6,
+    "qualification": 35,
+    "retained_donor": 3,
+    "specimen": 23
+  },
+  "earlier_attribution": "implementation-attribution.json preserves the independently published A-D frontier.",
+  "scope": "All eight implementation checkpoints through H. A later audit-only evidence commit has a separate write-set verification and does not acquire physical execution merely by descent.",
+  "files": [
+    {
+      "path": ".github/workflows/objectshard-m5-evidence-readback.yml",
+      "status": "added",
+      "git_blob": "e79dc17ea945bd395247b2d98543fc26048023af",
+      "sha256": "970bba929526d6d28f414341dc045ffd976e08fb1d6d4008ed852ba7f724cc7f",
+      "bytes": 2243,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": ".github/workflows/objectshard-m5-synthesis.yml",
+      "status": "added",
+      "git_blob": "ce5d31b173280fefebce96e398511903965e6dcd",
+      "sha256": "2457a58978caa865a305ac2d1994ab3240cf50cd046032ea3e295def8af6274a",
+      "bytes": 18261,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/README.md",
+      "status": "added",
+      "git_blob": "075b38473b5bbf4046ddb797f04379172159b037",
+      "sha256": "5d50869530272f2c9b6b2d8c920736e7cbb3a717453afd6c39b54b8ebdbf98f5",
+      "bytes": 18145,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/capabilities.json",
+      "status": "added",
+      "git_blob": "0953c1e8ab200fd37ce8d97c8a2d3077ebc592de",
+      "sha256": "67143e5af480baf53bfea782f742c53320aea11d5cbbf43369f644e19f1431a4",
+      "bytes": 5809,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-a-execution.json",
+      "status": "added",
+      "git_blob": "b9135b5ed6ccdddd73185342cd9b0d192c382587",
+      "sha256": "1143272037f490b58da9135d3437facc9899c1c7817f7d6d9ca103d990699d10",
+      "bytes": 8191,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-bc-linux-89270784.json",
+      "status": "added",
+      "git_blob": "a02ee812a33b7ae6a3c0615e63d91ac3e8f74102",
+      "sha256": "4669ed8eca9b141582fdbce6ec25f5260ce05f6173cba8cce3ef4ee6f803958e",
+      "bytes": 15491,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-bc-windows-89270784.json",
+      "status": "added",
+      "git_blob": "44d6407ddf7e985d2f3029db38609c98f9064280",
+      "sha256": "e83e556b7a2d31b9fa4a9a046fe1d38b12243246855a850cff9342a662893371",
+      "bytes": 15711,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-d-linux-7e2fa1e2.json",
+      "status": "added",
+      "git_blob": "d5f1c6bbb7551f335c45c45d15accc0cc6daeeb3",
+      "sha256": "6b0c2baec8f1a56f3626c4c1f0406470181fa2da04b17cfa72eefaa6f4b3c037",
+      "bytes": 11480,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-d-windows-7e2fa1e2.json",
+      "status": "added",
+      "git_blob": "950ffbb0d6b7ffbb1efe11665867ebf46bd6f917",
+      "sha256": "7f94cead5d279c0bf33e1968474b7b8f7d9bdceb1560ebe488fbe2dc14516506",
+      "bytes": 11777,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-e-linux-c40e9e8d.json",
+      "status": "added",
+      "git_blob": "39c21cc1096aca0b49c91d3dacb329dfe3aaeca6",
+      "sha256": "c2991d0c209e8dade46cf3ffe640ab184e09dfb2efa2f410bad3ce537fcfaf9a",
+      "bytes": 61361,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-e-native-c40e9e8d.json",
+      "status": "added",
+      "git_blob": "ac63ea2a87db3c5fef2005494aeaae0f8a63fce2",
+      "sha256": "493dc0adc62441301ad2c8ada93092b13e5c64962617b585669f8efc141fd2a9",
+      "bytes": 21824,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-e-package-failure.json",
+      "status": "added",
+      "git_blob": "64bd95ed3353fee1e76099bb11ef2ae27197e40e",
+      "sha256": "768615f103e78c34dc05d855a8f804fa32dd06e2a59858005594f9a3dc843877",
+      "bytes": 2358,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-e-windows-c40e9e8d.json",
+      "status": "added",
+      "git_blob": "d0ba0d72b6e7ecf8127b34d5a9eb468998a088c0",
+      "sha256": "a4f73aba6cc3679c707c8f5aa2a4fa12ce6ce1e9aecb1de78756a5f5e95c578b",
+      "bytes": 54910,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-f-bda44584.json",
+      "status": "added",
+      "git_blob": "6f1d5a245910af983658fd1fc409a5e03ed9ee2a",
+      "sha256": "e3cdcad3816e52cda55da4076f51621cd3a8669d3071c52db036b33770421d44",
+      "bytes": 31242,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-f-package-failure.json",
+      "status": "added",
+      "git_blob": "63551bd585605304c5e01bd922ae8c450e13b465",
+      "sha256": "cae2597bca686df915356c5446f7dd3d218854191651664d287ca7d0f75c7384",
+      "bytes": 3491,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-g-0ae6baae.json",
+      "status": "added",
+      "git_blob": "47790bb7bf72863596201f0c2aababd9a1d118fd",
+      "sha256": "0dfd71a14ba424695acd95d1790ed58fb162e5158ca51275e7491df01e4634b0",
+      "bytes": 23504,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-g-package-failure.json",
+      "status": "added",
+      "git_blob": "cee5e3246d3c9bd409a151121c14e12df502ec1e",
+      "sha256": "ab6f9ed7002a2257a3dd5922576798216e0c4122f61c9f4f3625344d7b6c82e7",
+      "bytes": 4284,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/common-405-register.json",
+      "status": "added",
+      "git_blob": "fd6594c832670bff6c3b940a541895bb0b80517f",
+      "sha256": "cffb5b1bdae84741ac53869bb96e71139a64f755e579e6ad9d13dd2aa5ea8b57",
+      "bytes": 148871,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/compatibility-reference-register.json",
+      "status": "added",
+      "git_blob": "1bcb63ad1edb8edc7302f879b53e29378d75f268",
+      "sha256": "76ece9a6336d8c4ffd65445b708b7d9a9385cd2fec032f4c205bb2d60f1367b1",
+      "bytes": 12599,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/cumulative-adoption-map.md",
+      "status": "added",
+      "git_blob": "1b571e163c2c8b76a5719af3b9e6cd5952fc5308",
+      "sha256": "5bffa574c2eddec00f1308062aa26acfa00f96d6e2b4290518437d04880ce95a",
+      "bytes": 9467,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/evidence-request.json",
+      "status": "added",
+      "git_blob": "84639f17258fe17545f95f5ae9a72b0eb4954d2e",
+      "sha256": "d6a7d22af2daac053dbff3ea710e2b695cf9aa11b81fa9baf793ea11b1cb74f8",
+      "bytes": 398,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/failure-recovery-register.json",
+      "status": "added",
+      "git_blob": "3d8af73b0cab8449555923902f89d67f52777cde",
+      "sha256": "d32160ba7edc29d394120b8ab2e21da2381cd21c55eced1a2771c3c7846e96a3",
+      "bytes": 63098,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/final-prefix-compact-review.md",
+      "status": "added",
+      "git_blob": "a519f6830871bb6f137ab0d46bff70cc46e8d82e",
+      "sha256": "4096de225e649f9bb44010f118b81af1ea1f21480987bd4943bb5194c2100d57",
+      "bytes": 5231,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/final-prefix-compact-source-register.json",
+      "status": "added",
+      "git_blob": "250d0c176189f041bd3684baf792f03b63f3ec44",
+      "sha256": "ba9a1c7e2f5bb264d81dfcc618958580012f7a21e02787d99c9c37b7d72bb9e3",
+      "bytes": 2397,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/implementation-attribution.json",
+      "status": "added",
+      "git_blob": "ea7f443935b652faa9e1f61c1accb36bf52011cd",
+      "sha256": "2c3d7193fff2aa17ad56d3cb40b20a9022c030acaa2cae0b705d2e08c05d9965",
+      "bytes": 27675,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/material-eligibility-correction.md",
+      "status": "added",
+      "git_blob": "ba41b1b7a215166dd3e34a4d89566f287714afc0",
+      "sha256": "ef0c5e0d137c68ed7c4950e17193f066959dfe33bcdf27e9af8757064e033a5d",
+      "bytes": 4802,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/microfragment-adoption.md",
+      "status": "added",
+      "git_blob": "41063a7484a362fe80ce411c6272dfc080c7fc33",
+      "sha256": "e7f72ed790e0a4e5351eddf9aafef38889c8965ed5f792e6120752b197b2f304",
+      "bytes": 9584,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/microfragment-further-cut-plan.md",
+      "status": "added",
+      "git_blob": "c52723ca53e3e7501215f356650b2cfdf50d2399",
+      "sha256": "0c2c4d2c2753b11b301c7da89e61132eca44f1ec10211a52057c89331ace7ec0",
+      "bytes": 6312,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/microfragment-local-control-recovery.json",
+      "status": "added",
+      "git_blob": "90f0bae80225653f7a7bd29f5af14d34f13ac674",
+      "sha256": "1d263174969ac690ea57214de2ba54d199e24b86d31ec40bda446b207f8d680a",
+      "bytes": 8583,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/microfragment-refusal-retirement.md",
+      "status": "added",
+      "git_blob": "eff72bf1df7792a2d8de60729e1f53cd23ab7386",
+      "sha256": "88a1bc6e9f816da206e4f7979ccc6a3543c53cbb222a110e0a7e0428966f9284",
+      "bytes": 5110,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance-local.json",
+      "status": "added",
+      "git_blob": "a2becab422f9fec8fee007eba8a0b4fa2475cf17",
+      "sha256": "3110797013d762351e1ab24338b5fa1d04478b08ffebd1fb064573f323f7ab72",
+      "bytes": 29886,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance.md",
+      "status": "added",
+      "git_blob": "793ebd210dd1127b8c424487bcdbff035fb8c530",
+      "sha256": "b64bdf4e71500c71220c9d2d9d9e78fd5c464cb528cfe5d1b1c7d841799665e5",
+      "bytes": 7495,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-debris-handover.md",
+      "status": "added",
+      "git_blob": "b1302d088c350a310ff846e62f5255fb54071b33",
+      "sha256": "a61e8eccc2f56d3875f5ccf7103a53fdf352dddf0c3132731bf8cce583385c46",
+      "bytes": 11011,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-owner-msvc-7e2fa1e2.json",
+      "status": "added",
+      "git_blob": "44c6e542f75edfe6a0e971031ebead2bb195adee",
+      "sha256": "4e5cdfff36f38b5ec676d0c686fe5ea3e03872791c8bd17a4133aa5b37a7218c",
+      "bytes": 3882,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-owner-msvc-effc5141.json",
+      "status": "added",
+      "git_blob": "8460162dabc44ae2b465bb4ec8a24277608392f1",
+      "sha256": "2cfd5838552beb5b615268c71f6acd8daebc3b24e04169c3aa2f5f0bf605b308",
+      "bytes": 4471,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-partial-credit-qualification.md",
+      "status": "added",
+      "git_blob": "a1d52615f372809e59a943c2cf3dd57fd1bdce36",
+      "sha256": "c0662596796a4affb1a7b45327dfdb4a75a4618caad7f3aec24b18f5701fbb9a",
+      "bytes": 5450,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-prefix-source-review.md",
+      "status": "added",
+      "git_blob": "c4646d72da2f728208101986f3d3b19d69ce6307",
+      "sha256": "5ec440cf951d1189fd3ecc03509f215a6fd2ebc76dba21f7dc36e569dafc0db8",
+      "bytes": 6480,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/owner-guide.md",
+      "status": "added",
+      "git_blob": "e387c7dcebc0ea18d5a0d9354b3e8d291937802b",
+      "sha256": "30eeca983cedd6b830899a44346ce40a98bb66acb2b21cbfe5c2757951d64725",
+      "bytes": 8433,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/performance-0ae6baae-linux.json",
+      "status": "added",
+      "git_blob": "580a8d712bef78e9fd0195736daa9ffc6833f691",
+      "sha256": "f27f9ab688eb1e36aa1e89c4e60b4e5e30833d4dff70421600d22072add31c06",
+      "bytes": 12715,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/performance-0ae6baae-windows.json",
+      "status": "added",
+      "git_blob": "f11e18f2856f02ffda853635a724a0910ff4d374",
+      "sha256": "75207ea705fbf204201d861a6e9dd9a33fd696e1b339ce52e42d415859963dc3",
+      "bytes": 12529,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/qualification-checkpoint.md",
+      "status": "added",
+      "git_blob": "6d3a58af5a2692f61ffff81ed91466e1eb4b64a8",
+      "sha256": "b51336c8e24be29e49b4250eed0518c32f2a706ad563925525ad62207b039279",
+      "bytes": 6105,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/renaissance-handover.md",
+      "status": "added",
+      "git_blob": "b281f1d21cf2ba65a38cd880c97f67f037ae0d56",
+      "sha256": "512eb0f3b5a592e322ad92d3e8a78dff7af67a880a79df7f5f718b69120d2c73",
+      "bytes": 12453,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/representation-eligibility.md",
+      "status": "added",
+      "git_blob": "25263cb7df3a2c4ae27f18a9b41bea0d9f9e94a4",
+      "sha256": "141e053d7d1e7a7fdbbb7115ac1842977ef6a3191cdbec795319faa7a261edb3",
+      "bytes": 6653,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/source-selection.json",
+      "status": "added",
+      "git_blob": "b0b8b0314af3932acebd185123393cb98488f321",
+      "sha256": "d02825e4c74b004b5d3706418d8a621418f1d5a2444bbc7a4201a783553a4c50",
+      "bytes": 6795,
+      "category": "audit",
+      "attribution": "Synthesis decisions, exact-source evidence, retained failures, capability boundaries and next-mission handover"
+    },
+    {
+      "path": "godot/native_extension/cyber_demo_bridge.hpp",
+      "status": "modified",
+      "git_blob": "68c7860cc5110f6c323ac5fd74046da9a41482ed",
+      "sha256": "0a32828ce3934abc42eae3bf6e9bb0c468be3a8c1905305e8da74eb73258313f",
+      "bytes": 73831,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "status": "modified",
+      "git_blob": "a87d69587c280ecdc87647fc9aa5b1249167a410",
+      "sha256": "938d07b30ec998bf1e155dcce509f46da6f54709b276f61522e39b842a046366",
+      "bytes": 190931,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "status": "modified",
+      "git_blob": "6a650fd138a0f4fb758399aefcbfc2fe55d8ff57",
+      "sha256": "5311e1b11c5f52a9f7de87021ca106eaa078a0a1fdf5ec176e13291c61fb8123",
+      "bytes": 34437,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_lab.cpp",
+      "status": "modified",
+      "git_blob": "d730e88080dbe41b69da57539e0af24fc5e892da",
+      "sha256": "a4ce130a6bd06321bbfd8ea8ecf87faae15a0a182bb7d266340475ef640e5847",
+      "bytes": 65193,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement",
+      "selected_cumulative_increment": "Only existing global 32768 terrain rectangle ceiling preflight from #905; no broad cumulative merge"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_lab.hpp",
+      "status": "modified",
+      "git_blob": "cfa8528845bec943db1b3c3d2056ea82bfb25bb7",
+      "sha256": "26bc778cdc3d399328a0b6a3b871ae3b5762c7a56655eb7c204e953a06f45f43",
+      "bytes": 3416,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement",
+      "selected_cumulative_increment": "Only existing global 32768 terrain rectangle ceiling preflight from #905; no broad cumulative merge"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "status": "added",
+      "git_blob": "281b0f99e765119721fccf6bfed3b65ffffbea98",
+      "sha256": "b62a4105b67c1ef43de849d8935be0cc36e890231d0e130ba4ad9b966bd4ce6e",
+      "bytes": 1758,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement"
+    },
+    {
+      "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "status": "modified",
+      "git_blob": "47a957329a4e7581a6bd560e3520956c1f56c4f2",
+      "sha256": "d6086a5c58498af648b608b415433ce84b257ebc8e9acfed8894ad130ee6e0bf",
+      "bytes": 88032,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement",
+      "protected_programme_boundary": "Adds forward-declared experimental M5 state storage only; native liquid law and solver are unchanged"
+    },
+    {
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "status": "modified",
+      "git_blob": "d9812e7efa27235264f2561771b535abcc7d3dee",
+      "sha256": "e1c605889993494dfa932a7384a1a688afdd21a187a02071a93b89b1520ed4b2",
+      "bytes": 30073,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "status": "added",
+      "git_blob": "5729bcde79c2bbb6f2e2ad6107ce8b816fdd3723",
+      "sha256": "bcda464e0e74db6aaa4edc663c719d37ec48f3568102a08eb6980ae96815b253",
+      "bytes": 37309,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_readback.inc",
+      "status": "added",
+      "git_blob": "6fadd62e9bf46907617fe7d2a114cf4d8638dc5f",
+      "sha256": "34d5b4b0f12d1bc157b06c5020b0613517e801c4eec531324d3d7fecf68d833a",
+      "bytes": 5444,
+      "category": "actual_engine_bridge",
+      "attribution": "Frozen #886 mechanical application ownership with synthesis main-thread resource readback, typed destination operations, shared native interval and actual retirement"
+    },
+    {
+      "path": "godot/object_shard_m5_synthesis.tscn",
+      "status": "added",
+      "git_blob": "664d3457c9d59633b0855d0eddbdc3083993bebf",
+      "sha256": "e5adc51a823919adeb8e719189ab767be5b2263589431515c688d6513ae0eaec",
+      "bytes": 205,
+      "category": "experimental_laboratory",
+      "attribution": "Synthesis opt-in laboratory using existing application owner and actual completed state"
+    },
+    {
+      "path": "godot/scripts/object_shard_m5_synthesis_lab.gd",
+      "status": "added",
+      "git_blob": "c066b58866502543a21b7345d6790b88ff3734e6",
+      "sha256": "c9a622abd4f3c6fef6013bd9a40db0f8312157976918464d63e8a8f6c12d08fc",
+      "bytes": 18781,
+      "category": "experimental_laboratory",
+      "attribution": "Synthesis opt-in laboratory using existing application owner and actual completed state"
+    },
+    {
+      "path": "godot/scripts/object_shard_microfragment_destination.gd",
+      "status": "added",
+      "git_blob": "0d8bb6162de3acce5f62c46c21c36cfa284932a7",
+      "sha256": "acf19c3bd9a2f96f004b8ccab3a81a3f4c40cbb56cc7240464366168e9299b8f",
+      "bytes": 19592,
+      "category": "compact_backend",
+      "attribution": "#906 selected-backend direction adapted to existing same mechanical space; raw exact geometry, resource readback and bounded batched poses, no independent material authority"
+    },
+    {
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "status": "modified",
+      "git_blob": "0bc1ec77ebabe7080011d1432ad8901212ad820f",
+      "sha256": "4df4349c24c38525bbbf398e1087a24e0c71c67aebb007794b2c888d138f2304",
+      "bytes": 39415,
+      "category": "mechanical_owner",
+      "attribution": "Existing selected main mechanical owner; synthesis exact preparation/geometry/terrain acknowledgement and same-space compact resource coordination"
+    },
+    {
+      "path": "godot/tests/fixtures/object_shard_m5_common_subset.json",
+      "status": "added",
+      "git_blob": "c8b418ec3f2587d8ee8729d9d2e6552644c11595",
+      "sha256": "7b787d89e11158810a414699c5edf2034b6e4b3e356766039dfe070e20858ea7",
+      "bytes": 9197,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_acid_severance.gd",
+      "status": "added",
+      "git_blob": "21bcd9f3ccadf89cf2dd7d47a62d1fd99e8810f1",
+      "sha256": "16d631c31e1b6ea216f85389a8086a193ef46f0413bbd25725c633ac3b733186",
+      "bytes": 12936,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_bounded.gd",
+      "status": "added",
+      "git_blob": "d79eb6d199cb81ef949401629b4f9d622d9977e6",
+      "sha256": "8cc77efe415c8be06d9ebe0f6e03b23ece12e6f85a444560125087a15f1172fe",
+      "bytes": 1635,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_common_subset.gd",
+      "status": "added",
+      "git_blob": "209b011454293a20415a19b58690881f153d0df8",
+      "sha256": "1f212eaf2fb29ce567c1d3d97ca391e7ca8fa585d6340dbc11a4fe0baa5b055b",
+      "bytes": 13003,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_cost_scopes.gd",
+      "status": "added",
+      "git_blob": "73baff06bd3d3f32cc6741e70e68a4c1d654a79c",
+      "sha256": "28dc358dcae2f95b0ecd81892bf38ace6a6a6502dda3affa5dd780fe235ab9f7",
+      "bytes": 6143,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_disabled.gd",
+      "status": "added",
+      "git_blob": "5a4407a0551353c9b78f12304d96075b37242be4",
+      "sha256": "5863a94234f0e26eef6b40fbbd5bb3ef9ba3195e19795137849be5f8a87a917a",
+      "bytes": 4764,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_lifecycle.gd",
+      "status": "added",
+      "git_blob": "365778bf494b4b1eb1af6bf443db6d16f1cbc15b",
+      "sha256": "b82b30692056a5520daf5332c2aef39b23b50192ba5c6552326ae1ed28f45bda",
+      "bytes": 25214,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_material_eligibility.gd",
+      "status": "added",
+      "git_blob": "05f1b6b47aba6ef591fe4a574046f50e72c5c69b",
+      "sha256": "5d30f80af26c2fe271eeee38c21506e65fd94f347528d43d384bd92549243933",
+      "bytes": 7130,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_exact_geometry.gd",
+      "status": "added",
+      "git_blob": "f21db6c64e4a924604ca8eab1adf0e9c24f054d5",
+      "sha256": "0cf074402955ad42e459161f970b3a76d380e7f0e87f73d223072f3165fccfe9",
+      "bytes": 4709,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_foreign_reset.gd",
+      "status": "added",
+      "git_blob": "c506f699bb989df6783f6d50182bb5a5abe6fac9",
+      "sha256": "f0ae10a6dca4b97582045b1a5d4ab02e06f71c9937f8071f5695f2d2610ae6ba",
+      "bytes": 3237,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_inherited_motion.gd",
+      "status": "added",
+      "git_blob": "00137b1e09ad6863bcd5b0093cfe3deebef57727",
+      "sha256": "2ebbe9b89064654aff89040caf56f7d128d2ead90d026beeee6be958bd025a7b",
+      "bytes": 8295,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_lifecycle.gd",
+      "status": "added",
+      "git_blob": "085401a2ddf7cf19e175834aa5e7a89700e00407",
+      "sha256": "d6ddcac745a8b6ed1ec396f0699f79296599b9b41dac63f5e3808bc48a9abde5",
+      "bytes": 10313,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_material.gd",
+      "status": "added",
+      "git_blob": "cdfa0ae27cc78ee28c9d53adec59fe4c98ccc34f",
+      "sha256": "a261a7798391d59a9e54c82727995eeb0adc6583774d73c3850499703b5c97a8",
+      "bytes": 14219,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_native_population.gd",
+      "status": "added",
+      "git_blob": "8ba28feca5851135da7e4281200444232f644504",
+      "sha256": "55f7199df31f83578119d3c37bfa7a77b2f30880db3aabdaf087523f390a78b9",
+      "bytes": 15603,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_partial_native_credit.gd",
+      "status": "added",
+      "git_blob": "7dcda5031e43042957d316c8082a51291c76fc0b",
+      "sha256": "02bdd307901aa861df2bdda9aea47c7918840d518fb700cea3f63dc2dc9dbbcd",
+      "bytes": 15765,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_synthesis.gd",
+      "status": "added",
+      "git_blob": "5260e93378fcd6719874e8ab62da1fa26ff40ba3",
+      "sha256": "a255c3368b94d902da8cc879ef2c543dd13002226bd58eda93d3fbaec3de0e31",
+      "bytes": 11152,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_terrain_capacity.gd",
+      "status": "added",
+      "git_blob": "cb1a0fd29b62e417697a2d7482b113544918bdcf",
+      "sha256": "d1d4051d97c1157529b04baa07a7f0a7294ed25c8c57d5c092768192796b1d5c",
+      "bytes": 2940,
+      "category": "specimen",
+      "attribution": "Synthesis actual native or selected-backend specimen and regression controls"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_translating.gd",
+      "status": "added",
+      "git_blob": "69242ea6cccfeee64238e6a57fc97dd7a63ccee7",
+      "sha256": "a4016130496d6262dd167ac1c6f1fc10a117649f2c01aebf24232355256221ad",
+      "bytes": 11876,
+      "category": "specimen",
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_microfragment_raw_physics.gd",
+      "status": "added",
+      "git_blob": "e428afedfa0d2c9cc59491607c37953bc917d945",
+      "sha256": "d0666012ce716b0f7b131ece6173de0febb3109b4cbe867c0e1af1c64df36429",
+      "bytes": 8366,
+      "category": "specimen",
+      "attribution": "#906 contract and selected-backend apparatus adapted to actual shared owner"
+    },
+    {
+      "path": "godot/tests/test_object_shard_microfragment_same_space.gd",
+      "status": "added",
+      "git_blob": "d178e1885cdd09a847c6f65edaad16318711f427",
+      "sha256": "d7f8b9d16119dae158cd3ef7b0d609349273907307c8ec7b1fb3f8debeb75135",
+      "bytes": 8338,
+      "category": "specimen",
+      "attribution": "#906 contract and selected-backend apparatus adapted to actual shared owner"
+    },
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "status": "modified",
+      "git_blob": "60169ef73166443d5cfd4ff28f0ecdfa1ab30b57",
+      "sha256": "47a51ef565769fe181926be496d5594e5bcbe3a5fdbc0e7c7048c100605449d1",
+      "bytes": 19469,
+      "category": "ownership",
+      "attribution": "#908 Registry/Coordinator foundation; synthesis moving-native custody, bounded known-prefix credit and one compact Registry slot"
+    },
+    {
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "status": "modified",
+      "git_blob": "060d6435ef9a5c361c3f595ef2c2bc3303cbfce3",
+      "sha256": "eeb07bd7e3c400a8f1a75c6fcb968570e0b125ac95ffa0782c4106abea39d4a5",
+      "bytes": 29585,
+      "category": "ownership",
+      "attribution": "#908 Registry/Coordinator foundation; synthesis moving-native custody, bounded known-prefix credit and one compact Registry slot"
+    },
+    {
+      "path": "native/include/cybersand/object_shard_microfragment.hpp",
+      "status": "added",
+      "git_blob": "2462aeda6790b9d28242d836e7164a04f942e68d",
+      "sha256": "3644445118145ee0506540eb4d23729957aba499f82bc134450d393fc14cb299",
+      "bytes": 5515,
+      "category": "ownership",
+      "attribution": "#908 Registry/Coordinator foundation; synthesis moving-native custody, bounded known-prefix credit and one compact Registry slot"
+    },
+    {
+      "path": "native/src/object_shard.cpp",
+      "status": "modified",
+      "git_blob": "3bb77a6f4c274ee5831bb18678cde9e3cdee08d2",
+      "sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777",
+      "bytes": 51913,
+      "category": "ownership",
+      "attribution": "#908 Registry/Coordinator foundation; synthesis moving-native custody, bounded known-prefix credit and one compact Registry slot"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "status": "modified",
+      "git_blob": "e3f8939f896ac6261c632bfb4fa7ca3c2d837ba2",
+      "sha256": "ee5b4c4454030d2347a770f859e8f514f8ff1c384e9381abe13547df86b30841",
+      "bytes": 222034,
+      "category": "ownership",
+      "attribution": "#908 Registry/Coordinator foundation; synthesis moving-native custody, bounded known-prefix credit and one compact Registry slot"
+    },
+    {
+      "path": "native/src/object_shard_microfragment.inc",
+      "status": "added",
+      "git_blob": "459a2d0988ee574cad242d8766fdd6ac235d8577",
+      "sha256": "9c84518a404a1cdd9ae2806d3600a61c04da2251dd161b667b1c252d71d11f7b",
+      "bytes": 18800,
+      "category": "ownership",
+      "attribution": "#908 Registry/Coordinator foundation; synthesis moving-native custody, bounded known-prefix credit and one compact Registry slot"
+    },
+    {
+      "path": "native/tests/test_object_shard_coordinator.cpp",
+      "status": "modified",
+      "git_blob": "246f0291a6e4b4eec9f3ce1287544d194f09112b",
+      "sha256": "7180a4463994990fa8f9372612e85a16321e055e237c77851b668b4838e5c62a",
+      "bytes": 278931,
+      "category": "specimen",
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/tests/test_object_shard_microfragment.inc",
+      "status": "added",
+      "git_blob": "a864a7b3897caef1889eac32104b2d9659a3e379",
+      "sha256": "6393739a301098a3e963cd066b004b702efa70499b63e95acee2431a6f3c18f5",
+      "bytes": 12706,
+      "category": "specimen",
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/tests/test_object_shard_native_debris.inc",
+      "status": "added",
+      "git_blob": "06c1b87781af854ae4af5b7640d4a8f38128333e",
+      "sha256": "853dca05de46d34db747e7b6cc4adb9a07097ea9aeabe3056c7f3c2e4d747999",
+      "bytes": 22103,
+      "category": "specimen",
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "tools/objectshard_m5/microfragment_convergence/destination-scope.md",
+      "status": "added",
+      "git_blob": "f7c73c275e3a08d0d8724d72f24c47846a30be5c",
+      "sha256": "9b6d497e3df6a2ea6ca756daa0cec0f46f8850df28c4d240c38da102b07e69b6",
+      "bytes": 1532,
+      "category": "retained_donor",
+      "attribution": "#906 refined destination contract retained unchanged as controls; application material authority remains in existing Registry"
+    },
+    {
+      "path": "tools/objectshard_m5/microfragment_convergence/destination_test.cpp",
+      "status": "added",
+      "git_blob": "047333062f7752425e391be8182a5d0f1b6aac37",
+      "sha256": "53917c51f8ec198b9a0337c287e1d081b2347f600859689528698361c6e25a4a",
+      "bytes": 5629,
+      "category": "retained_donor",
+      "attribution": "#906 refined destination contract retained unchanged as controls; application material authority remains in existing Registry"
+    },
+    {
+      "path": "tools/objectshard_m5/microfragment_convergence/micro_destination.hpp",
+      "status": "added",
+      "git_blob": "dc0d29ba23ac26a0dbfd2fa23f8375d1b6e85438",
+      "sha256": "07c501beb76aa1e090d55e3844ec4afaaf52b012d03c16b2e240172a4c58450e",
+      "bytes": 13327,
+      "category": "retained_donor",
+      "attribution": "#906 refined destination contract retained unchanged as controls; application material authority remains in existing Registry"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/lab.hpp",
+      "status": "added",
+      "git_blob": "ff986776666eee1b40ed156eec10a9c77634f327",
+      "sha256": "84b5a3dfe5cfa29c12a367139d3b30ec7056ac0b6029aa5bca8ec4537b206c11",
+      "bytes": 8013,
+      "category": "native_debris",
+      "attribution": "#907 native World lattice donor; synthesis claim-only admission and external-owner begin/finish scheduling, managed-edit fencing and provisional peer contact where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/synthesis-integration.md",
+      "status": "added",
+      "git_blob": "90c83fc302d91563768b83993fc2fbca3b00274e",
+      "sha256": "392bda7ef13ff20bc5a5769cc37e22fc05d76c8b6fecbcc596316842b1a709ab",
+      "bytes": 9836,
+      "category": "native_debris",
+      "attribution": "#907 native World lattice donor; synthesis claim-only admission and external-owner begin/finish scheduling, managed-edit fencing and provisional peer contact where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "status": "added",
+      "git_blob": "453f0719672b9c7b80d67258709c75c1594a4d28",
+      "sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5",
+      "bytes": 15042,
+      "category": "native_debris",
+      "attribution": "#907 native World lattice donor; synthesis claim-only admission and external-owner begin/finish scheduling, managed-edit fencing and provisional peer contact where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "status": "added",
+      "git_blob": "077f2864fafccb619d91df64c95f9584aa5233b6",
+      "sha256": "dfef05adba77f5b05c9353e9aa9bf4a9e7671a4071adad233554c998a7113011",
+      "bytes": 10765,
+      "category": "native_debris",
+      "attribution": "#907 native World lattice donor; synthesis claim-only admission and external-owner begin/finish scheduling, managed-edit fencing and provisional peer contact where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+      "status": "added",
+      "git_blob": "e3f32491c9e817abbfb54bcf09eac1d5350d564e",
+      "sha256": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd",
+      "bytes": 13497,
+      "category": "native_debris",
+      "attribution": "#907 native World lattice donor; synthesis claim-only admission and external-owner begin/finish scheduling, managed-edit fencing and provisional peer contact where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "status": "added",
+      "git_blob": "33b85014d770136697b8d05134ff9123682dc8b4",
+      "sha256": "bf69b258672b453c16e922c80815b44b123cfadde0679dd16ec15e677d806b13",
+      "bytes": 22361,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/canonical.py",
+      "status": "added",
+      "git_blob": "40304a1bb1a147ecd5e7dc9455c568e420c15dc4",
+      "sha256": "6b12fe492f4d365414de3b610e708f48dba6895bc1157c5a7dd137e39cd0a370",
+      "bytes": 6837,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/capture_witness.cpp",
+      "status": "added",
+      "git_blob": "a8e3b783de46bb5b6448af1657e6d0cc27fc9631",
+      "sha256": "55d867195228d51b617a4d49002ec9f89b62ad452fdb40a974d9e4ca92f22ec6",
+      "bytes": 4071,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/common_register.py",
+      "status": "added",
+      "git_blob": "f30f2681f5611b22e6b06cb19d47ca1dfb8705f2",
+      "sha256": "a8ae4f59fbce1d8d25fa8f2366e2e5ca168c97c021f171502657f46a8c2e2684",
+      "bytes": 4160,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/common_subset.py",
+      "status": "added",
+      "git_blob": "b35fdcdb84e6228f4dc71972ceaf678b3ede9715",
+      "sha256": "717393d037573ec8aa7badd917c90f56bee2cebd5a7787c92af4bd819fbf133f",
+      "bytes": 1956,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/graphical_lab.py",
+      "status": "added",
+      "git_blob": "05668f0f8da599375389a447ae1efc6f49691834",
+      "sha256": "af63e7b61bedd1fa69ba96fce22801be616597c1ad71a7fc43b76f60934a18c5",
+      "bytes": 3953,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/metrics.py",
+      "status": "added",
+      "git_blob": "e1c03a763177a1ce2df624c0f01ea061833f66ff",
+      "sha256": "45c65cc4d6318078f41a48f9013e653881881db7ab87576ae866bc9f116ea228",
+      "bytes": 729,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/package_windows.py",
+      "status": "added",
+      "git_blob": "aa8ea217eb4085059ab6e4f248a030978f07f3eb",
+      "sha256": "79f8fb4696069d612ca88ff1f3cf1dff1b99a2d8c8c4f6faf84c5e78f6ded1fe",
+      "bytes": 18563,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/readback_artifacts.py",
+      "status": "added",
+      "git_blob": "c823c7c4208d6e582b37d825ab5d1d56568ebf9d",
+      "sha256": "071ac4ec09ff3cd8d0bcb5bef477eb97c0875ce6fe64381f1da3b96866ee9f73",
+      "bytes": 1585,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_acid_severance.py",
+      "status": "added",
+      "git_blob": "939f04c3d9c0560cf9177a7d5e86f49f6a71d44b",
+      "sha256": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44",
+      "bytes": 24320,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_auxiliary.py",
+      "status": "added",
+      "git_blob": "c2548186a00f14faa766be325636c322ab6cea81",
+      "sha256": "799ea432c6b85db00e299f0c98d6dee5fa205207264d72a687c78db7e2dd3015",
+      "bytes": 3920,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_common_subset.py",
+      "status": "added",
+      "git_blob": "9130d8979f9d6bee8aee0813da03d696c7f927f5",
+      "sha256": "8b3985d1ebc0962fe632f1dea901125883ca2c85ae166b755f4704078f60764c",
+      "bytes": 15386,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_cost_scopes.py",
+      "status": "added",
+      "git_blob": "943b5e7dd903cd39163629c4ea787b93929c8133",
+      "sha256": "6eda0917ff80b199af86eb28c2c920329a0b878f62c800163406024645b6d3f7",
+      "bytes": 7333,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_engine.py",
+      "status": "added",
+      "git_blob": "b55b07659954d29dc9d6178cf11acd5bbbe310a8",
+      "sha256": "21596a65c6a63fbfb7250517e4cf61de30f163e3a1dce9e8b8df66a0e53350ca",
+      "bytes": 20917,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_inherited_motion.py",
+      "status": "added",
+      "git_blob": "98a28ea0c2fa09d6097e2c7fc9ad6ca20550cc26",
+      "sha256": "5ca624b650e73cf567bc4969ff6f55a84a5f53d4a2f1f195740761c1e26392be",
+      "bytes": 8677,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_lifecycle.py",
+      "status": "added",
+      "git_blob": "2ac1c577bd11200b04e3946c9de0299fc5d53b41",
+      "sha256": "d1cf291d92b0be64e91083109f47c58650285deed8d97f11d1be87c2e2597558",
+      "bytes": 17114,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_material_eligibility.py",
+      "status": "added",
+      "git_blob": "46fac3aa54b74a4fb600c58d896679d03bd73a78",
+      "sha256": "00c084ecc09eab41a3358937a6b692f43340947e8de3866ec4647e4c6704d137",
+      "bytes": 15790,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_control.py",
+      "status": "added",
+      "git_blob": "14fb160ee9d3404008f582c084d267dee2d13333",
+      "sha256": "4586c14cc886f7cffe2dcdb2c091fad2c2ffbf54a20e68c7e34c6a21078f2be3",
+      "bytes": 7722,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_foreign_reset.py",
+      "status": "added",
+      "git_blob": "a25ff5a1102e2d3310f49a9abd8e29757d4e7652",
+      "sha256": "1037f50219c695a48b3e48c09575ad319c99c31e76ecfe4ccfc7306201f141aa",
+      "bytes": 15365,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_geometry.py",
+      "status": "added",
+      "git_blob": "6e44808aa618a79bd7d9ac5c61c3434bc84e191b",
+      "sha256": "e3c547d764e964cee31df29c53822651d8d3accee212d075e150523c88ab1f68",
+      "bytes": 4267,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_lifecycle.py",
+      "status": "added",
+      "git_blob": "75718868732b2beb3f0a4da636a55282f98bbf5e",
+      "sha256": "67edba180d4b6222d647a3b67eadc4c3f06763b82732dc73529f36f413457848",
+      "bytes": 8185,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_material.py",
+      "status": "added",
+      "git_blob": "9dedc57d87609c993a2c0a5fe08d87e9de191dbc",
+      "sha256": "500cc2aceb2e480d968c45cb74dc4a869b48742267ef75edcc4367dc65e1d1c4",
+      "bytes": 16885,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_native_population.py",
+      "status": "added",
+      "git_blob": "0b52c2b436ab9b7112a60510b19610b4f4706c23",
+      "sha256": "e7a6c51c1e2c6f77dc7a2c18920608bca55a0ecb7865551caceddaf35f8c3e18",
+      "bytes": 30569,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_partial_native_credit.py",
+      "status": "added",
+      "git_blob": "e706abcac4132c0a4d4073f8dd6da998efef3214",
+      "sha256": "1a3c678f4618cb2e2ca89aed92566cda5b8b49b72728c1f1e1ff6291248f9514",
+      "bytes": 24084,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_terrain_capacity.py",
+      "status": "added",
+      "git_blob": "eca89a76f057fd81944bcea96ee05a526930827f",
+      "sha256": "e72e3b441c5903fb90cd605dd6b0aa4445864e8e5b6d637511c5616d059b0221",
+      "bytes": 3342,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_translating_native.py",
+      "status": "added",
+      "git_blob": "b41197310f449fad8ce9de7b2a42a85a6a064bc9",
+      "sha256": "edb66199a2be8e75fea267d7ec223085e360483be3d7775804e781b29f756f41",
+      "bytes": 10383,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/review_package_artifact.py",
+      "status": "added",
+      "git_blob": "60fef35847d194009e9f9e0283b85e99fc490f0e",
+      "sha256": "5653d0ac2d9ff9e5e6692d2f3d0a45ffbb38050784f231106e5a4b6abf5c2a94",
+      "bytes": 14667,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_build_custody.py",
+      "status": "added",
+      "git_blob": "16e899fdb748db6906215146bc6ea3394bb69146",
+      "sha256": "f97be70b3d3c9191b2fa2bd7cbbb5e998443199fbba8dc84618a2bcc1b29da99",
+      "bytes": 1317,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_canonical.py",
+      "status": "added",
+      "git_blob": "4b8ecd0ec59daccbe583c4264b1f94e0664dc780",
+      "sha256": "c4c45bd6a7df8e26f7820b7b5ef0ac0d3750061a24e6bb8493e5e29f316cda19",
+      "bytes": 3872,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_engine_oracle.py",
+      "status": "added",
+      "git_blob": "21ba5a7d90d91b8fc0509a6872c8af4ab6066fda",
+      "sha256": "6f6d3e452392c3e099d2beafa98d170f7119540f96126255db9769dc6a980f53",
+      "bytes": 9610,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_inherited_motion_oracle.py",
+      "status": "added",
+      "git_blob": "0f626d2eb630cfc5f34395607953f41ef6164bbe",
+      "sha256": "0b9949bb03ec90dd950ed9ff77c4cfd926e4ca5a5b6841be2b9159f57696f5ed",
+      "bytes": 4909,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_lifecycle_oracle.py",
+      "status": "added",
+      "git_blob": "952124e18dff8a9bee98baad46aec3c98ba2a287",
+      "sha256": "99a6944ec7a7e79352eef0f5cba3d00081da2ea620083862b7178585a99dfcb6",
+      "bytes": 4938,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_micro_material_oracle.py",
+      "status": "added",
+      "git_blob": "04b671ad6682f9e8aee200dd1f9e3081399d406b",
+      "sha256": "f3e5a645424b72fddf4963753e2cb8b16aa71ec04d07a816eba363485ebeafa4",
+      "bytes": 4432,
+      "category": "qualification",
+      "attribution": "Synthesis source-matched build, actual-engine execution, independent evidence reduction or portable evaluator qualification"
+    }
+  ]
+}

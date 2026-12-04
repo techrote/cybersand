@@ -1,0 +1,166 @@
+{
+  "commit_sha_authenticated_by_github": true,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "files": [
+    {
+      "bytes": 29585,
+      "git_blob": "060d6435ef9a5c361c3f595ef2c2bc3303cbfce3",
+      "local_content_matches_remote_blob": true,
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "remote_content_verified": true,
+      "sha256": "eeb07bd7e3c400a8f1a75c6fcb968570e0b125ac95ffa0782c4106abea39d4a5",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/native/include/cybersand/object_shard_coordinator.hpp"
+    },
+    {
+      "bytes": 222034,
+      "git_blob": "e3f8939f896ac6261c632bfb4fa7ca3c2d837ba2",
+      "local_content_matches_remote_blob": true,
+      "path": "native/src/object_shard_coordinator.cpp",
+      "remote_content_verified": true,
+      "sha256": "ee5b4c4454030d2347a770f859e8f514f8ff1c384e9381abe13547df86b30841",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/native/src/object_shard_coordinator.cpp"
+    },
+    {
+      "bytes": 51913,
+      "git_blob": "3bb77a6f4c274ee5831bb18678cde9e3cdee08d2",
+      "local_content_matches_remote_blob": true,
+      "path": "native/src/object_shard.cpp",
+      "remote_content_verified": true,
+      "sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/native/src/object_shard.cpp"
+    },
+    {
+      "bytes": 22103,
+      "git_blob": "06c1b87781af854ae4af5b7640d4a8f38128333e",
+      "local_content_matches_remote_blob": true,
+      "path": "native/tests/test_object_shard_native_debris.inc",
+      "remote_content_verified": true,
+      "sha256": "853dca05de46d34db747e7b6cc4adb9a07097ea9aeabe3056c7f3c2e4d747999",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/native/tests/test_object_shard_native_debris.inc"
+    },
+    {
+      "bytes": 278931,
+      "git_blob": "246f0291a6e4b4eec9f3ce1287544d194f09112b",
+      "local_content_matches_remote_blob": true,
+      "path": "native/tests/test_object_shard_coordinator.cpp",
+      "remote_content_verified": true,
+      "sha256": "7180a4463994990fa8f9372612e85a16321e055e237c77851b668b4838e5c62a",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/native/tests/test_object_shard_coordinator.cpp"
+    },
+    {
+      "bytes": 8013,
+      "git_blob": "ff986776666eee1b40ed156eec10a9c77634f327",
+      "local_content_matches_remote_blob": true,
+      "path": "tools/objectshard_m5/native_debris/lab.hpp",
+      "remote_content_verified": true,
+      "sha256": "84b5a3dfe5cfa29c12a367139d3b30ec7056ac0b6029aa5bca8ec4537b206c11",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/tools/objectshard_m5/native_debris/lab.hpp"
+    },
+    {
+      "bytes": 15042,
+      "git_blob": "453f0719672b9c7b80d67258709c75c1594a4d28",
+      "local_content_matches_remote_blob": true,
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "remote_content_verified": true,
+      "sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/tools/objectshard_m5/native_debris/world_lane.hpp"
+    },
+    {
+      "bytes": 13497,
+      "git_blob": "e3f32491c9e817abbfb54bcf09eac1d5350d564e",
+      "local_content_matches_remote_blob": true,
+      "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+      "remote_content_verified": true,
+      "sha256": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/tools/objectshard_m5/native_debris/world_v2_probe.cpp"
+    },
+    {
+      "bytes": 10765,
+      "git_blob": "077f2864fafccb619d91df64c95f9584aa5233b6",
+      "local_content_matches_remote_blob": true,
+      "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "remote_content_verified": true,
+      "sha256": "dfef05adba77f5b05c9353e9aa9bf4a9e7671a4071adad233554c998a7113011",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/tools/objectshard_m5/native_debris/world_owner_probe.cpp"
+    },
+    {
+      "bytes": 9836,
+      "git_blob": "90c83fc302d91563768b83993fc2fbca3b00274e",
+      "local_content_matches_remote_blob": true,
+      "path": "tools/objectshard_m5/native_debris/synthesis-integration.md",
+      "remote_content_verified": true,
+      "sha256": "392bda7ef13ff20bc5a5769cc37e22fc05d76c8b6fecbcc596316842b1a709ab",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/tools/objectshard_m5/native_debris/synthesis-integration.md"
+    },
+    {
+      "bytes": 12936,
+      "git_blob": "21bcd9f3ccadf89cf2dd7d47a62d1fd99e8810f1",
+      "local_content_matches_remote_blob": true,
+      "path": "godot/tests/test_object_shard_m5_acid_severance.gd",
+      "remote_content_verified": true,
+      "sha256": "16d631c31e1b6ea216f85389a8086a193ef46f0413bbd25725c633ac3b733186",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/godot/tests/test_object_shard_m5_acid_severance.gd"
+    },
+    {
+      "bytes": 24320,
+      "git_blob": "939f04c3d9c0560cf9177a7d5e86f49f6a71d44b",
+      "local_content_matches_remote_blob": true,
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_acid_severance.py",
+      "remote_content_verified": true,
+      "sha256": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/tools/objectshard_m5/synthesis_qualification/reduce_acid_severance.py"
+    },
+    {
+      "bytes": 7495,
+      "git_blob": "793ebd210dd1127b8c424487bcdbff035fb8c530",
+      "local_content_matches_remote_blob": true,
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance.md",
+      "remote_content_verified": true,
+      "sha256": "b64bdf4e71500c71220c9d2d9d9e78fd5c464cb528cfe5d1b1c7d841799665e5",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance.md"
+    },
+    {
+      "bytes": 29886,
+      "git_blob": "a2becab422f9fec8fee007eba8a0b4fa2475cf17",
+      "local_content_matches_remote_blob": true,
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance-local.json",
+      "remote_content_verified": true,
+      "sha256": "3110797013d762351e1ab24338b5fa1d04478b08ffebd1fb064573f323f7ab72",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance-local.json"
+    },
+    {
+      "bytes": 11011,
+      "git_blob": "b1302d088c350a310ff846e62f5255fb54071b33",
+      "local_content_matches_remote_blob": true,
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-debris-handover.md",
+      "remote_content_verified": true,
+      "sha256": "a61e8eccc2f56d3875f5ccf7103a53fdf352dddf0c3132731bf8cce583385c46",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/docs/audits/objectshard-m5-debris-representation-synthesis-001/native-debris-handover.md"
+    },
+    {
+      "bytes": 73831,
+      "git_blob": "68c7860cc5110f6c323ac5fd74046da9a41482ed",
+      "local_content_matches_remote_blob": true,
+      "path": "godot/native_extension/cyber_demo_bridge.hpp",
+      "remote_content_verified": true,
+      "sha256": "0a32828ce3934abc42eae3bf6e9bb0c468be3a8c1905305e8da74eb73258313f",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/godot/native_extension/cyber_demo_bridge.hpp"
+    },
+    {
+      "bytes": 88032,
+      "git_blob": "47a957329a4e7581a6bd560e3520956c1f56c4f2",
+      "local_content_matches_remote_blob": true,
+      "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "remote_content_verified": true,
+      "sha256": "d6086a5c58498af648b608b415433ce84b257ebc8e9acfed8894ad130ee6e0bf",
+      "url": "https://github.com/techrote/cybersand/blob/6c008c411beb9fbfb0fd8546f30850e2c7cecbdf/godot/native_extension/cyber_prepared_liquid_world.hpp"
+    }
+  ],
+  "local_commit_object_rehashed": true,
+  "remote_content_git_blob_rehashed": true,
+  "schema": "cybersand.m5.native-h-source-independent-readback.v1",
+  "scope": "Exact source-only readback; actual hosted H execution requires its separately authenticated build and run evidence",
+  "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+  "verified_files": 17
+}

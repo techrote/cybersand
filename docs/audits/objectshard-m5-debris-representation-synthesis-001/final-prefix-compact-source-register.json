@@ -1,0 +1,57 @@
+{
+  "source": "bda44584009cabfb73322e5a21c763777b20d571",
+  "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+  "readback": "GitHub exact-ref full file content and local Git blob comparison",
+  "files": [
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "blob": "e3f8939f896ac6261c632bfb4fa7ca3c2d837ba2",
+      "sha256": "ee5b4c4454030d2347a770f859e8f514f8ff1c384e9381abe13547df86b30841"
+    },
+    {
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "blob": "060d6435ef9a5c361c3f595ef2c2bc3303cbfce3",
+      "sha256": "eeb07bd7e3c400a8f1a75c6fcb968570e0b125ac95ffa0782c4106abea39d4a5"
+    },
+    {
+      "path": "native/src/object_shard_microfragment.inc",
+      "blob": "459a2d0988ee574cad242d8766fdd6ac235d8577",
+      "sha256": "9c84518a404a1cdd9ae2806d3600a61c04da2251dd161b667b1c252d71d11f7b"
+    },
+    {
+      "path": "native/src/object_shard.cpp",
+      "blob": "3bb77a6f4c274ee5831bb18678cde9e3cdee08d2",
+      "sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "blob": "d394306e7520a7c374614225cb6b43b2bb09f3df",
+      "sha256": "46f2003789c04776b076ee04c0ef81592ae365b25a420af5d66a3f2a909e0adf"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "blob": "281b0f99e765119721fccf6bfed3b65ffffbea98",
+      "sha256": "b62a4105b67c1ef43de849d8935be0cc36e890231d0e130ba4ad9b966bd4ce6e"
+    },
+    {
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "blob": "d9812e7efa27235264f2561771b535abcc7d3dee",
+      "sha256": "e1c605889993494dfa932a7384a1a688afdd21a187a02071a93b89b1520ed4b2"
+    },
+    {
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "blob": "0bc1ec77ebabe7080011d1432ad8901212ad820f",
+      "sha256": "4df4349c24c38525bbbf398e1087a24e0c71c67aebb007794b2c888d138f2304"
+    },
+    {
+      "path": "godot/scripts/object_shard_microfragment_destination.gd",
+      "blob": "0d8bb6162de3acce5f62c46c21c36cfa284932a7",
+      "sha256": "acf19c3bd9a2f96f004b8ccab3a81a3f4c40cbb56cc7240464366168e9299b8f"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "blob": "a87d69587c280ecdc87647fc9aa5b1249167a410",
+      "sha256": "938d07b30ec998bf1e155dcce509f46da6f54709b276f61522e39b842a046366"
+    }
+  ]
+}

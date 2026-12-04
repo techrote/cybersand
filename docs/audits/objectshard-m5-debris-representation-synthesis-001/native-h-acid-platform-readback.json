@@ -1,0 +1,613 @@
+{
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "implemented_gate": "Actual native Acid bridge severance, held custody, nine-cell release, natural deposition, fresh second severance after prior accumulation, same sixteen-body World",
+  "platforms": [
+    {
+      "artifact_archive_sha256": "516ce76d9c100b56c133dc720718bc08b7a8015d0a35065d8a49c5829f461f45",
+      "artifact_authentication": "Specialist C authenticated archive; Specialist A separately rehashed extracted source/runtime/build/raw-terminal evidence and replayed exact H frozen reducer.",
+      "artifact_id": 15895422262,
+      "checks": 2912,
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "exact_reduction_reproduced": true,
+      "native_runtime_bytes": 7620392,
+      "native_runtime_sha256": "21083e0aa8692cd5a1e12ae20889906f89b79f60489b05138a689e870d36b5a8",
+      "platform": "linux",
+      "process_receipt_from_independent_campaign_readback": {
+        "checks": 2912,
+        "independent_reduction_reproduced": true,
+        "log_sha256": "f03b849137d7249501b38ed52529890e2abf3eb62fcd958beb4e49f5924da62b",
+        "process_pass": true,
+        "test": "test_object_shard_m5_acid_severance.gd"
+      },
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "raw_log_sha256": "f03b849137d7249501b38ed52529890e2abf3eb62fcd958beb4e49f5924da62b",
+      "reduction": {
+        "actual_full_bodies": 16,
+        "chemistry_schema": "cybersand.m5.native-acid-structural-severance.v1",
+        "common_405_matched_cases": "NOT_RUN",
+        "complete_material_custody": "PASS",
+        "direct_native_payload_readbacks": 1872,
+        "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+        "final_coherent_redbrick": 284,
+        "final_native_redbrick": 18,
+        "lineage_scope": "Exact canonical source birth/due/incarnation at transfer; native scheduler establishes destination lifecycle. No persistent cross-representation native cell lineage.",
+        "native_loaded_intervals": 220,
+        "ok": true,
+        "physical_fidelity": "INCONCLUSIVE_EXPERIMENTAL_LATTICE",
+        "records": [
+          {
+            "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+            "case_id": "M5-supp-acid-severance-native-capacity-relief-001",
+            "chemical_tick": 8,
+            "chemistry": {
+              "authored_native": {
+                "12": 1
+              },
+              "exact_source_bridge": 22,
+              "kernel_destroyed": {
+                "12": 1,
+                "43": 1
+              },
+              "oracle": "PASS",
+              "other_material_deltas": {}
+            },
+            "ordinary_parent_deferred_flag": true,
+            "retirement": {
+              "complete_closed_inventory": "PASS",
+              "direct_native_payload_readbacks": 936,
+              "loaded_intervals": 110,
+              "momentum_ledger": {
+                "active": 0,
+                "admitted": 9,
+                "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+                "contributions_q": {
+                  "clamp_y": 0,
+                  "contact_x": 0,
+                  "contact_y": -8505,
+                  "gravity_y": 8505,
+                  "launch_x": 0,
+                  "launch_y": 0,
+                  "revoked_x": 0,
+                  "revoked_y": 0
+                },
+                "deposited": 9,
+                "motion_custody": "PASS",
+                "represented_momentum": "PASS",
+                "represented_momentum_q": [
+                  0,
+                  0
+                ],
+                "revoked": 0,
+                "units": "unit gameplay mass times 1/256 cell per native interval"
+              },
+              "naturally_deposited_total": 9,
+              "prior_deposited_payload_preserved": "PASS"
+            },
+            "source_id": "1",
+            "transfer": {
+              "admitted_space": "26",
+              "atoms": 9,
+              "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+              "component_digest": "15523555487668413265",
+              "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+              "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+              "material_tuple_partition": "PASS",
+              "motion_admission": "PASS",
+              "native_credit_payload": "PASS",
+              "native_terrain_covers_credit": "PASS",
+              "native_tick": 8,
+              "parent_shapes_after": {
+                "occupied_collision_cells": 9,
+                "rectangles": 1
+              },
+              "parent_shapes_before": {
+                "occupied_collision_cells": 18,
+                "rectangles": 2
+              },
+              "physical_source_geometry": "PASS",
+              "retained_schedule_lineage": "PASS",
+              "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+              "source_id": "1",
+              "source_resource": "281",
+              "transaction": "17",
+              "world_identity": "3"
+            }
+          },
+          {
+            "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+            "case_id": "M5-supp-acid-severance-after-deposition-001",
+            "chemical_tick": 121,
+            "chemistry": {
+              "authored_native": {
+                "12": 1
+              },
+              "exact_source_bridge": 22,
+              "kernel_destroyed": {
+                "12": 1,
+                "43": 1
+              },
+              "oracle": "PASS",
+              "other_material_deltas": {}
+            },
+            "ordinary_parent_deferred_flag": false,
+            "retirement": {
+              "complete_closed_inventory": "PASS",
+              "direct_native_payload_readbacks": 936,
+              "loaded_intervals": 110,
+              "momentum_ledger": {
+                "active": 0,
+                "admitted": 18,
+                "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+                "contributions_q": {
+                  "clamp_y": 0,
+                  "contact_x": 0,
+                  "contact_y": -17010,
+                  "gravity_y": 17010,
+                  "launch_x": 0,
+                  "launch_y": 0,
+                  "revoked_x": 0,
+                  "revoked_y": 0
+                },
+                "deposited": 18,
+                "motion_custody": "PASS",
+                "represented_momentum": "PASS",
+                "represented_momentum_q": [
+                  0,
+                  0
+                ],
+                "revoked": 0,
+                "units": "unit gameplay mass times 1/256 cell per native interval"
+              },
+              "naturally_deposited_total": 18,
+              "prior_deposited_payload_preserved": "PASS"
+            },
+            "source_id": "2",
+            "transfer": {
+              "admitted_space": "26",
+              "atoms": 9,
+              "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+              "component_digest": "15523555487668413265",
+              "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+              "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+              "material_tuple_partition": "PASS",
+              "motion_admission": "PASS",
+              "native_credit_payload": "PASS",
+              "native_terrain_covers_credit": "PASS",
+              "native_tick": 121,
+              "parent_shapes_after": {
+                "occupied_collision_cells": 9,
+                "rectangles": 1
+              },
+              "parent_shapes_before": {
+                "occupied_collision_cells": 18,
+                "rectangles": 2
+              },
+              "physical_source_geometry": "PASS",
+              "retained_schedule_lineage": "PASS",
+              "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+              "source_id": "2",
+              "source_resource": "305",
+              "transaction": "19",
+              "world_identity": "3"
+            }
+          }
+        ],
+        "registered_acid_sinks": 2,
+        "registered_authored_acid_cells": 2,
+        "registered_redbrick_sinks": 2,
+        "runtime_custody": "REQUIRES_EXTERNAL_EXACT_SOURCE_BUILD_AND_EXECUTION_MANIFESTS",
+        "same_world": "3",
+        "schema": "cybersand.m5.acid-severance-independent-reduction.v1"
+      },
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+      "source_files_matched": [
+        {
+          "domain": "native_build_input",
+          "path": "native/include/cybersand/object_shard_coordinator.hpp",
+          "sha256": "eeb07bd7e3c400a8f1a75c6fcb968570e0b125ac95ffa0782c4106abea39d4a5"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "native/src/object_shard_coordinator.cpp",
+          "sha256": "ee5b4c4454030d2347a770f859e8f514f8ff1c384e9381abe13547df86b30841"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "native/src/object_shard.cpp",
+          "sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777"
+        },
+        {
+          "domain": "execution_source",
+          "path": "native/tests/test_object_shard_native_debris.inc",
+          "sha256": "853dca05de46d34db747e7b6cc4adb9a07097ea9aeabe3056c7f3c2e4d747999"
+        },
+        {
+          "domain": "execution_source",
+          "path": "native/tests/test_object_shard_coordinator.cpp",
+          "sha256": "7180a4463994990fa8f9372612e85a16321e055e237c77851b668b4838e5c62a"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/lab.hpp",
+          "sha256": "84b5a3dfe5cfa29c12a367139d3b30ec7056ac0b6029aa5bca8ec4537b206c11"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+          "sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+          "sha256": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+          "sha256": "dfef05adba77f5b05c9353e9aa9bf4a9e7671a4071adad233554c998a7113011"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/synthesis-integration.md",
+          "sha256": "392bda7ef13ff20bc5a5769cc37e22fc05d76c8b6fecbcc596316842b1a709ab"
+        },
+        {
+          "domain": "execution_source",
+          "path": "godot/tests/test_object_shard_m5_acid_severance.gd",
+          "sha256": "16d631c31e1b6ea216f85389a8086a193ef46f0413bbd25725c633ac3b733186"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/synthesis_qualification/reduce_acid_severance.py",
+          "sha256": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44"
+        },
+        {
+          "domain": "Git-authenticated audit; outside build/execution input inventory",
+          "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance.md",
+          "sha256": "b64bdf4e71500c71220c9d2d9d9e78fd5c464cb528cfe5d1b1c7d841799665e5"
+        },
+        {
+          "domain": "Git-authenticated audit; outside build/execution input inventory",
+          "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance-local.json",
+          "sha256": "3110797013d762351e1ab24338b5fa1d04478b08ffebd1fb064573f323f7ab72"
+        },
+        {
+          "domain": "Git-authenticated audit; outside build/execution input inventory",
+          "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-debris-handover.md",
+          "sha256": "a61e8eccc2f56d3875f5ccf7103a53fdf352dddf0c3132731bf8cce583385c46"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "godot/native_extension/cyber_demo_bridge.hpp",
+          "sha256": "0a32828ce3934abc42eae3bf6e9bb0c468be3a8c1905305e8da74eb73258313f"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+          "sha256": "d6086a5c58498af648b608b415433ce84b257ebc8e9acfed8894ad130ee6e0bf"
+        }
+      ],
+      "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+      "witness_sha256": {
+        "build-custody.json": "bf91c86c4fa568a8b602e07959799611f19837ef1c5a1a4a889c6e118d33285b",
+        "native-candidate.json": "3567f0d6d04e093a0ab68b5b024688f4ce75c3fc1130aae7ee953c410ab45316",
+        "runtime-identity.json": "3a7bac58d03dc597ecd2a4a8137755fb95e819553ace3874baeb1a4fc0d0084c",
+        "source.json": "9a4bacb3bde9877494bc2ead45233cac4469bcfc37c5a0b88deaa465dc5c6186",
+        "test_object_shard_m5_acid_severance.independent-reduction.json": "edd9e5a7218e87a58e7d271b84e25d6663ab5be740a3c0d6539684153e4e0676",
+        "test_object_shard_m5_acid_severance.log": "f03b849137d7249501b38ed52529890e2abf3eb62fcd958beb4e49f5924da62b",
+        "test_object_shard_m5_acid_severance.terminal.json": "9e4a5f4dd3387916a8718bda43fef7c736679579fca6322a795bd91ba3a4dc9a"
+      }
+    },
+    {
+      "artifact_archive_sha256": "d71a40e0a51ba79e04a69a7ec58f5570cd61aca4274f4ef8972dc06f43948569",
+      "artifact_authentication": "Specialist C authenticated archive; Specialist A separately rehashed extracted source/runtime/build/raw-terminal evidence and replayed exact H frozen reducer.",
+      "artifact_id": 15895658898,
+      "checks": 2912,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "exact_reduction_reproduced": true,
+      "native_runtime_bytes": 8483328,
+      "native_runtime_sha256": "68506cc3a26ec3cfff62e1540cd57b9b14ed970acd90233d1b2649dacd9e2c01",
+      "platform": "windows",
+      "process_receipt_from_independent_campaign_readback": {
+        "checks": 2912,
+        "independent_reduction_reproduced": true,
+        "log_sha256": "2f0e099b56ca8a12462ed23c3a12b721dd0e29cdad6751fd11c9572f433f53ca",
+        "process_pass": true,
+        "test": "test_object_shard_m5_acid_severance.gd"
+      },
+      "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "raw_log_sha256": "2f0e099b56ca8a12462ed23c3a12b721dd0e29cdad6751fd11c9572f433f53ca",
+      "reduction": {
+        "actual_full_bodies": 16,
+        "chemistry_schema": "cybersand.m5.native-acid-structural-severance.v1",
+        "common_405_matched_cases": "NOT_RUN",
+        "complete_material_custody": "PASS",
+        "direct_native_payload_readbacks": 1872,
+        "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+        "final_coherent_redbrick": 284,
+        "final_native_redbrick": 18,
+        "lineage_scope": "Exact canonical source birth/due/incarnation at transfer; native scheduler establishes destination lifecycle. No persistent cross-representation native cell lineage.",
+        "native_loaded_intervals": 220,
+        "ok": true,
+        "physical_fidelity": "INCONCLUSIVE_EXPERIMENTAL_LATTICE",
+        "records": [
+          {
+            "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+            "case_id": "M5-supp-acid-severance-native-capacity-relief-001",
+            "chemical_tick": 8,
+            "chemistry": {
+              "authored_native": {
+                "12": 1
+              },
+              "exact_source_bridge": 22,
+              "kernel_destroyed": {
+                "12": 1,
+                "43": 1
+              },
+              "oracle": "PASS",
+              "other_material_deltas": {}
+            },
+            "ordinary_parent_deferred_flag": true,
+            "retirement": {
+              "complete_closed_inventory": "PASS",
+              "direct_native_payload_readbacks": 936,
+              "loaded_intervals": 110,
+              "momentum_ledger": {
+                "active": 0,
+                "admitted": 9,
+                "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+                "contributions_q": {
+                  "clamp_y": 0,
+                  "contact_x": 0,
+                  "contact_y": -8505,
+                  "gravity_y": 8505,
+                  "launch_x": 0,
+                  "launch_y": 0,
+                  "revoked_x": 0,
+                  "revoked_y": 0
+                },
+                "deposited": 9,
+                "motion_custody": "PASS",
+                "represented_momentum": "PASS",
+                "represented_momentum_q": [
+                  0,
+                  0
+                ],
+                "revoked": 0,
+                "units": "unit gameplay mass times 1/256 cell per native interval"
+              },
+              "naturally_deposited_total": 9,
+              "prior_deposited_payload_preserved": "PASS"
+            },
+            "source_id": "1",
+            "transfer": {
+              "admitted_space": "26",
+              "atoms": 9,
+              "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+              "component_digest": "15523555487668413265",
+              "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+              "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+              "material_tuple_partition": "PASS",
+              "motion_admission": "PASS",
+              "native_credit_payload": "PASS",
+              "native_terrain_covers_credit": "PASS",
+              "native_tick": 8,
+              "parent_shapes_after": {
+                "occupied_collision_cells": 9,
+                "rectangles": 1
+              },
+              "parent_shapes_before": {
+                "occupied_collision_cells": 18,
+                "rectangles": 2
+              },
+              "physical_source_geometry": "PASS",
+              "retained_schedule_lineage": "PASS",
+              "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+              "source_id": "1",
+              "source_resource": "281",
+              "transaction": "17",
+              "world_identity": "3"
+            }
+          },
+          {
+            "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+            "case_id": "M5-supp-acid-severance-after-deposition-001",
+            "chemical_tick": 121,
+            "chemistry": {
+              "authored_native": {
+                "12": 1
+              },
+              "exact_source_bridge": 22,
+              "kernel_destroyed": {
+                "12": 1,
+                "43": 1
+              },
+              "oracle": "PASS",
+              "other_material_deltas": {}
+            },
+            "ordinary_parent_deferred_flag": false,
+            "retirement": {
+              "complete_closed_inventory": "PASS",
+              "direct_native_payload_readbacks": 936,
+              "loaded_intervals": 110,
+              "momentum_ledger": {
+                "active": 0,
+                "admitted": 18,
+                "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+                "contributions_q": {
+                  "clamp_y": 0,
+                  "contact_x": 0,
+                  "contact_y": -17010,
+                  "gravity_y": 17010,
+                  "launch_x": 0,
+                  "launch_y": 0,
+                  "revoked_x": 0,
+                  "revoked_y": 0
+                },
+                "deposited": 18,
+                "motion_custody": "PASS",
+                "represented_momentum": "PASS",
+                "represented_momentum_q": [
+                  0,
+                  0
+                ],
+                "revoked": 0,
+                "units": "unit gameplay mass times 1/256 cell per native interval"
+              },
+              "naturally_deposited_total": 18,
+              "prior_deposited_payload_preserved": "PASS"
+            },
+            "source_id": "2",
+            "transfer": {
+              "admitted_space": "26",
+              "atoms": 9,
+              "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+              "component_digest": "15523555487668413265",
+              "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+              "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+              "material_tuple_partition": "PASS",
+              "motion_admission": "PASS",
+              "native_credit_payload": "PASS",
+              "native_terrain_covers_credit": "PASS",
+              "native_tick": 121,
+              "parent_shapes_after": {
+                "occupied_collision_cells": 9,
+                "rectangles": 1
+              },
+              "parent_shapes_before": {
+                "occupied_collision_cells": 18,
+                "rectangles": 2
+              },
+              "physical_source_geometry": "PASS",
+              "retained_schedule_lineage": "PASS",
+              "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+              "source_id": "2",
+              "source_resource": "305",
+              "transaction": "19",
+              "world_identity": "3"
+            }
+          }
+        ],
+        "registered_acid_sinks": 2,
+        "registered_authored_acid_cells": 2,
+        "registered_redbrick_sinks": 2,
+        "runtime_custody": "REQUIRES_EXTERNAL_EXACT_SOURCE_BUILD_AND_EXECUTION_MANIFESTS",
+        "same_world": "3",
+        "schema": "cybersand.m5.acid-severance-independent-reduction.v1"
+      },
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+      "source_files_matched": [
+        {
+          "domain": "native_build_input",
+          "path": "native/include/cybersand/object_shard_coordinator.hpp",
+          "sha256": "eeb07bd7e3c400a8f1a75c6fcb968570e0b125ac95ffa0782c4106abea39d4a5"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "native/src/object_shard_coordinator.cpp",
+          "sha256": "ee5b4c4454030d2347a770f859e8f514f8ff1c384e9381abe13547df86b30841"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "native/src/object_shard.cpp",
+          "sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777"
+        },
+        {
+          "domain": "execution_source",
+          "path": "native/tests/test_object_shard_native_debris.inc",
+          "sha256": "853dca05de46d34db747e7b6cc4adb9a07097ea9aeabe3056c7f3c2e4d747999"
+        },
+        {
+          "domain": "execution_source",
+          "path": "native/tests/test_object_shard_coordinator.cpp",
+          "sha256": "7180a4463994990fa8f9372612e85a16321e055e237c77851b668b4838e5c62a"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/lab.hpp",
+          "sha256": "84b5a3dfe5cfa29c12a367139d3b30ec7056ac0b6029aa5bca8ec4537b206c11"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+          "sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+          "sha256": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+          "sha256": "dfef05adba77f5b05c9353e9aa9bf4a9e7671a4071adad233554c998a7113011"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/native_debris/synthesis-integration.md",
+          "sha256": "392bda7ef13ff20bc5a5769cc37e22fc05d76c8b6fecbcc596316842b1a709ab"
+        },
+        {
+          "domain": "execution_source",
+          "path": "godot/tests/test_object_shard_m5_acid_severance.gd",
+          "sha256": "16d631c31e1b6ea216f85389a8086a193ef46f0413bbd25725c633ac3b733186"
+        },
+        {
+          "domain": "execution_source",
+          "path": "tools/objectshard_m5/synthesis_qualification/reduce_acid_severance.py",
+          "sha256": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44"
+        },
+        {
+          "domain": "Git-authenticated audit; outside build/execution input inventory",
+          "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance.md",
+          "sha256": "b64bdf4e71500c71220c9d2d9d9e78fd5c464cb528cfe5d1b1c7d841799665e5"
+        },
+        {
+          "domain": "Git-authenticated audit; outside build/execution input inventory",
+          "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-acid-severance-local.json",
+          "sha256": "3110797013d762351e1ab24338b5fa1d04478b08ffebd1fb064573f323f7ab72"
+        },
+        {
+          "domain": "Git-authenticated audit; outside build/execution input inventory",
+          "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-debris-handover.md",
+          "sha256": "a61e8eccc2f56d3875f5ccf7103a53fdf352dddf0c3132731bf8cce583385c46"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "godot/native_extension/cyber_demo_bridge.hpp",
+          "sha256": "0a32828ce3934abc42eae3bf6e9bb0c468be3a8c1905305e8da74eb73258313f"
+        },
+        {
+          "domain": "native_build_input",
+          "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+          "sha256": "d6086a5c58498af648b608b415433ce84b257ebc8e9acfed8894ad130ee6e0bf"
+        }
+      ],
+      "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+      "witness_sha256": {
+        "build-custody.json": "fefbb67551a12a0ad84602ff202c693d4482924f258b65b6b2a478884de4ad1a",
+        "native-candidate.json": "3b98d5f386ad1e1623f4ee03ad9143e95ea1d98e67bbd77c6ce87c56502a3fbd",
+        "runtime-identity.json": "08c04bea76412ef493a53208d57c72473459129deb5ce50cb645630cce202526",
+        "source.json": "efc346318668ca4f0347de54dc711a7a980f796a2fda5a4a0f6aa28c9fe3a6e5",
+        "test_object_shard_m5_acid_severance.independent-reduction.json": "ba14660a099f8749ec8f92dfff41e17d29499a8c6b4ba36c7777729a64f32772",
+        "test_object_shard_m5_acid_severance.log": "2f0e099b56ca8a12462ed23c3a12b721dd0e29cdad6751fd11c9572f433f53ca",
+        "test_object_shard_m5_acid_severance.terminal.json": "bacceeb5c657ad5ba41eff42fd8a543c7e2225974193a0b7dc7301f3bd67146b"
+      }
+    }
+  ],
+  "run_id": 47433505211,
+  "schema": "cybersand.m5.native-acid-platform-independent-readback.v1",
+  "scope": "Supplementary actual-engine cases; no owner-hardware acceptance, new chemistry law, thermodynamic conservation or common405 promotion",
+  "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8"
+}

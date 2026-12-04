@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Build and independently exercise an exact-source Draft/HOLD M5 evaluator."""
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import zipfile
+import struct
+import tempfile
+
+import build_and_run as campaign
+ROOT=campaign.ROOT
+sys.path.insert(0,str(ROOT/'tools'))
+sys.path.insert(0,str(ROOT/'tools/rapier_synthesis'))
+import package_explore001_candidate as desktop
+import package_artifact_review as retained_artifact
+from package_wave_flow_candidate import omit_regenerated_imports
+# Load the retained helper by path: this file deliberately has the same
+# descriptive filename and must not accidentally import itself.
+import importlib.util
+_spec=importlib.util.spec_from_file_location('m5_retained_package',ROOT/'tools/rapier_synthesis/package_windows.py')
+retained=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(retained)
+inventory=retained.inventory;clean_generated_products=retained.clean_generated_products;checked=retained.checked
+AUDIT='docs/audits/objectshard-m5-debris-representation-synthesis-001'
+SCENE='res://object_shard_m5_synthesis.tscn'
+
+
+def review_windows_display(root,gui_name,evidence,manifest):
+    """Keep actual display/WM_CLOSE separate from the mandatory headless gate."""
+    from package_window_close import run as default_owner, unsupported_renderer
+    cwd=evidence/'unrelated-working-directory';cwd.mkdir()
+    captures=evidence/'windows-captures'
+    command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(root/'Open Destruction Laboratory.cmd'),'-Smoke','-GraphicalSmoke']
+    previous=os.environ.get('CYBERSAND_PRODUCTION_CAPTURE')
+    os.environ['CYBERSAND_PRODUCTION_CAPTURE']=str(captures)
+    try:
+        graphic=campaign.qualify.execute('extracted-graphical-launch',command,evidence,600,
+            'M5_SYNTHESIS_LAB_RESULT',cwd=cwd)
+    finally:
+        if previous is None:os.environ.pop('CYBERSAND_PRODUCTION_CAPTURE',None)
+        else:os.environ['CYBERSAND_PRODUCTION_CAPTURE']=previous
+    text=(evidence/'extracted-graphical-launch.log').read_text(errors='replace')
+    # The retained process wrapper parses only its registered legacy markers.
+    # Bind this route to the actual M5 terminal record before checking paths.
+    if graphic['status']=='pass':
+        graphic['terminal_report']=campaign.terminal(text,'M5_SYNTHESIS_LAB_RESULT')
+        campaign.write(evidence/'extracted-graphical-launch.process.json',graphic)
+    qualified=graphic['status']=='pass' and retained_artifact.verify_launched_paths(graphic,root,gui_name)
+    unavailable=(unsupported_renderer(text) and graphic.get('joined') and not graphic.get('timed_out')
+        and 'M5_PACKAGE_ENGINE_START' in text and 'SCRIPT ERROR:' not in text)
+    campaign.require(qualified or unavailable,'Extracted graphical route failed without an explicit unavailable-renderer diagnosis')
+    pictures=[]
+    if qualified:
+        report=graphic['terminal_report']
+        campaign.require(report.get('display')!='headless','Graphical package witness unexpectedly headless')
+        observed=report.get('display_observation',{})
+        campaign.require(observed.get('configured_target')==[1920,1080],'Evaluator target resolution changed')
+        for item in report.get('captures',[]):
+            path=Path(item['path']).resolve();campaign.require(path.parent==captures.resolve(),'Capture outside admitted directory')
+            data=path.read_bytes();campaign.require(data[:8]==b'\x89PNG\r\n\x1a\n','Actual graphical capture is not PNG')
+            size=struct.unpack('>II',data[16:24])
+            campaign.require(list(size)==observed.get('rendered_viewport_pixels') and
+                size==(item.get('width'),item.get('height')),'PNG, capture and actual rendered viewport dimensions disagree')
+            window=observed.get('window_pixels',[])
+            campaign.require(len(window)==2 and all(type(x) is int and x>0 for x in window) and
+                size[0]<=window[0] and size[1]<=window[1],
+                'Actual rendered viewport does not fit the observed client window')
+            # The hosted Windows desktop may constrain the physical window.
+            # Aspect-preserved content may also be smaller than that window.
+            # Keep the real pixels and report both; never resize evidence
+            # or count this as a 1920x1080 owner-hardware observation.
+            campaign.require(1024<=size[0]<=1920 and 576<=size[1]<=1080,
+                'Hosted graphical window is outside the reviewed display domain')
+            pictures.append({'case':item['case'],'file':path.name,'bytes':len(data),'sha256':campaign.digest(path),
+                'width':size[0],'height':size[1]})
+        campaign.require(len(pictures)==4,'Missing actual Windows scene captures')
+    clean_generated_products(root,manifest['files_sha256'])
+    owner=default_owner(root,cwd,gui_name,SCENE,evidence,timeout=120,
+        launcher='Open Destruction Laboratory.cmd',ready_marker='OBJECT_SHARD_M5_LAB_READY',
+        label='extracted-default-owner',required_ready={'experimental':True})
+    owner_text=(evidence/'extracted-default-owner.log').read_text(errors='replace')
+    owner_unavailable=(unsupported_renderer(owner_text) and owner.get('joined') and not owner.get('forced_cleanup')
+        and not owner.get('error') and 'M5_PACKAGE_ENGINE_START' in owner_text and 'SCRIPT ERROR:' not in owner_text)
+    campaign.require(owner.get('ok') or owner_unavailable,'Default extracted owner launcher failed its actual READY/WM_CLOSE route')
+    clean_generated_products(root,manifest['files_sha256'])
+    result={'graphical':{'qualified':qualified,'renderer_unavailable':unavailable,'process':graphic},
+        'default_owner':{'qualified':owner.get('ok',False),'renderer_unavailable':owner_unavailable,'process':owner},
+        'captures':pictures,
+        'target_resolution_exercised':bool(pictures) and all((x['width'],x['height'])==(1920,1080) for x in pictures),
+        'scope':'Actual hosted Compatibility window dimensions only; Windows 11 owner GPU and 1920x1080 acceptance remain pending'}
+    campaign.write(evidence/'windows-display-review.json',result)
+    return result
+
+
+def launchers(output,source,console):
+    retained_artifact.write_launchers(output,source,console,SCENE)
+    old=output/'Start Physics Workshop.ps1'
+    script=old.read_text(encoding='utf-8')
+    replacements={
+        'Open Physics Workshop.cmd':'Open Destruction Laboratory.cmd',
+        'Start Physics Workshop.ps1':'Start Destruction Laboratory.ps1',
+        'godot/rapier_synthesis.tscn':'godot/object_shard_m5_synthesis.tscn',
+        'godot/scripts/rapier_synthesis_workshop.gd':'godot/scripts/object_shard_m5_synthesis_lab.gd',
+        '--rapier-synthesis-smoke':'--m5-synthesis-smoke',
+        'RAPIER_PACKAGE_':'M5_PACKAGE_',
+        'Physics workshop':'Destruction laboratory',
+    }
+    for a,b in replacements.items():script=script.replace(a,b)
+    # The retained console bootstrap failed before Godot at the 299-character
+    # extraction path in campaign 47420484032. Refuse the bounded unsupported
+    # launch domain explicitly instead of reporting an opaque native error.
+    anchor="try {\n    $manifestPath"
+    campaign.require(anchor in script,'Retained launcher integrity entry changed')
+    guard=("try {\n    $launchPath = Join-Path $root '"+console+"'\n"
+        "    if ($launchPath.Length -gt 240) { throw 'Extract this package to a shorter folder, such as C:\\CyberSand-M5; the supported engine path is at most 240 characters' }\n"
+        "    $manifestPath")
+    script=script.replace(anchor,guard,1)
+    old.unlink()
+    (output/'Start Destruction Laboratory.ps1').write_text(script,encoding='utf-8',newline='\r\n')
+    old=output/'Open Physics Workshop.cmd'
+    command=old.read_text(encoding='utf-8').replace('Start Physics Workshop.ps1','Start Destruction Laboratory.ps1')
+    old.unlink()
+    (output/'Open Destruction Laboratory.cmd').write_text(command,encoding='utf-8',newline='\r\n')
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--godot-archive',type=Path,required=True)
+    p.add_argument('--qualification',type=Path,required=True)
+    p.add_argument('--native-manifest',type=Path,required=True)
+    p.add_argument('--dependencies',type=Path,required=True)
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--zip',type=Path,required=True)
+    args=p.parse_args()
+    require=campaign.require;sha=campaign.digest
+    require(os.name=='nt','The actual Windows evaluator must be assembled and exercised on Windows')
+    identity=campaign.source();source=identity['commit']
+    q=json.loads(args.qualification.read_text(encoding='utf-8'))
+    require(q.get('schema')=='cybersand.m5.synthesis-engine-campaign.v1' and q.get('ok') is True and
+        q.get('platform')=='windows' and q.get('source')==source and q.get('tree')==identity['tree'],
+        'Passing exact-source complete Windows synthesis campaign required')
+    native=campaign.native_runtime.verify(ROOT,args.native_manifest.resolve(),'windows')
+    require(native['runtime_sha256']==q['native_runtime_sha256'],'Delivered native bytes differ from actual qualification')
+    supplement=json.loads((args.native_manifest.parent/'m5-source-inputs.json').read_text())
+    require(supplement==identity,'Compiled source input inventory differs from evaluator source')
+    runtime=json.loads((args.qualification.parent/'runtime-identity.json').read_text())
+    godot,engine=campaign.qualify.prepare_engine(args.godot_archive.resolve());console=Path(godot).resolve()
+    require(sha(console)==runtime['engine']['console_sha256'],'Packaged console engine differs from qualified engine')
+    gui=console.with_name(console.name.replace('_console.exe','.exe'))
+    require(gui.is_file(),'Official Windows GUI executable missing')
+    require(sha(gui)==runtime['engine']['runtime_sha256'],'Packaged GUI engine differs from qualified engine')
+    rapier_path=ROOT/'godot/addons/godot-rapier2d/runtime-provenance.windows.json'
+    rapier=json.loads(rapier_path.read_text())
+    require(sha(ROOT/rapier['artifact'])==q['rapier_runtime_sha256']==rapier['sha256'],
+        'Selected backend differs from qualified bytes')
+    output=args.output.resolve();archive=args.zip.resolve()
+    require(not output.exists() and not archive.exists(),'Preserve earlier package evidence: output paths must be new')
+    output.mkdir(parents=True);archive.parent.mkdir(parents=True,exist_ok=True)
+    names=['godot','examples/worldgen',AUDIT,'third_party/godot-runtime.lock.json',
+        'third_party/native-toolchain.lock.json','third_party/rapier-bvh-build.lock.json',
+        'third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch','THIRD_PARTY_NOTICES.md','LICENSE_STATUS.md']
+    desktop.stage_project_archive(desktop.committed_archive(names,root=ROOT),Path(native['library']).parent,output,root=ROOT)
+    omitted=omit_regenerated_imports(output)
+    target=output/'godot'/native['runtime_path']
+    require(sha(target)==native['runtime_sha256'],'Staged source-matched native DLL differs')
+    old=output/'godot/addons/cybersand_native/runtime-provenance.json'
+    if old.exists():old.rename(old.with_name('runtime-provenance.reference.json'))
+    for binary in (console,gui):shutil.copy2(binary,output/binary.name)
+    for name in ('LICENSE.txt','COPYRIGHT.txt'):
+        shutil.copy2(args.dependencies/'notices'/name,output/('Godot-'+name))
+    vc_sha=desktop.stage_vc_runtime(args.dependencies/'vc',output)
+    for name,path in [('hosted-qualification.json',args.qualification),('native-candidate.json',args.native_manifest),
+        ('native-build-custody.json',args.native_manifest.parent/'build-custody.json'),
+        ('native-source-inputs.json',args.native_manifest.parent/'m5-source-inputs.json')]:shutil.copy2(path,output/name)
+    guide=campaign.git('show',source+':'+AUDIT+'/owner-guide.md')
+    (output/'READ-ME.md').write_text(guide+'\n\nExact evaluator source: `'+source+'`; tree `'+identity['tree']+'`.\n',encoding='utf-8')
+    launchers(output,source,console.name)
+    baseline=inventory(output)
+    smoke=archive.parent/(archive.stem+'-package-evidence');smoke.mkdir(parents=True,exist_ok=False)
+    prefix=[str(output/console.name),'--headless','--audio-driver','Dummy','--path',str(output/'godot')]
+    rows=[checked(prefix+['--editor','--quit'],smoke/'staged-import.log',timeout=600),
+        checked(prefix+['--script','res://tests/test_object_shard_m5_synthesis.gd','--','--rapier-production-owned'],
+            smoke/'staged-authoritative-transfer.log','M5_SYNTHESIS_RESULT ',timeout=600),
+        checked(prefix+[SCENE,'--','--m5-synthesis-smoke','--rapier-production-owned'],smoke/'staged-laboratory.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)]
+    generated=clean_generated_products(output,baseline)
+    manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.synthesis-windows-evaluator.v1',
+        'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
+        'owner_physical_acceptance':False,'production_admission':False,
+        'maximum_engine_launch_path_characters':240,
+        'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],
+        'vc_runtime_sha256':vc_sha,'qualification_sha256':sha(args.qualification),'packaged_smoke':rows,
+        'native_historical_provenance':'godot/addons/cybersand_native/runtime-provenance.reference.json',
+        'native_candidate_manifest':'native-candidate.json','omitted_regenerated_imports':omitted,
+        'generated_smoke_products':generated,'files_sha256':inventory(output)}
+    retained_artifact.write_manifest(output,manifest)
+    # Final archive review follows below; source identity is not inferred from
+    # a staging-directory execution alone.
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        for path in sorted(output.rglob('*')):
+            if path.is_file():z.write(path,Path(output.name)/path.relative_to(output))
+    # A source-named evidence folder nested inside another source-named folder
+    # exceeded the Windows console bootstrap's path domain. The independently
+    # extracted archive keeps its original package name under a short fresh
+    # runner temporary directory; receipts remain in the durable evidence path.
+    extracted=Path(tempfile.mkdtemp(prefix='m5-extracted-',dir=os.environ.get('RUNNER_TEMP')))
+    with zipfile.ZipFile(archive) as z:
+        require(z.testzip() is None,'Produced ZIP failed CRC verification');z.extractall(extracted)
+    review=extracted/output.name
+    require(len(str(review/console.name))<=240,'Independent extracted engine path exceeds supported launch domain')
+    campaign.write(smoke/'extracted-layout.json',{'archive':archive.name,'fresh_root':str(review),
+        'engine_path_characters':len(str(review/console.name)),'maximum_engine_path_characters':240})
+    require(inventory(review)==manifest['files_sha256'],'Independent extracted payload inventory differs')
+    command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(review/'Open Destruction Laboratory.cmd'),'-Smoke']
+    extracted_row=checked(command,smoke/'extracted-owner-launcher.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)
+    require(retained_artifact.verify_launched_paths(extracted_row,review,gui.name),
+        'Extracted launcher did not identify its own actual engine/project')
+    clean_generated_products(review,manifest['files_sha256'])
+    display=review_windows_display(review,gui.name,smoke,manifest)
+    # Reproduce the observed unsupported path domain without duplicating the
+    # package, then restore the same verified extraction for the integrity test.
+    # Put the engine just outside the admitted 240-character domain while
+    # keeping the shorter CMD/PowerShell paths below Windows' legacy limit.
+    # A much longer fixture could fail to open the launcher before its guard.
+    long_component_length=244-len(str(review/console.name))-1
+    require(12<=long_component_length<=200,'Cannot construct the bounded long-path refusal specimen')
+    long_parent=extracted/('long-launch-'+('x'*(long_component_length-12)));long_parent.mkdir()
+    long_review=long_parent/review.name
+    require(240<len(str(long_review/console.name))<250 and
+        len(str(long_review/'Start Destruction Laboratory.ps1'))<260,
+        'Long-path refusal specimen does not isolate the admitted engine path boundary')
+    review.rename(long_review)
+    long_command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(long_review/'Open Destruction Laboratory.cmd'),'-Smoke']
+    path_result=subprocess.run(long_command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
+    (smoke/'long-path-refusal.log').write_bytes(path_result.stdout)
+    require(path_result.returncode!=0 and b'M5_PACKAGE_REFUSED' in path_result.stdout and
+        b'shorter folder' in path_result.stdout and b'M5_PACKAGE_ENGINE_START' not in path_result.stdout,
+        'Delivered launcher did not explicitly refuse the unsupported long launch path')
+    long_review.rename(review);long_parent.rmdir()
+    # This damaged extraction is external to the immutable produced archive.
+    dll=review/'godot'/native['runtime_path'];dll.rename(dll.with_suffix('.dll.removed'))
+    result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
+    (smoke/'missing-native-refusal.log').write_bytes(result.stdout)
+    require(result.returncode!=0 and b'M5_PACKAGE_REFUSED' in result.stdout and b'M5_PACKAGE_ENGINE_START' not in result.stdout,
+        'Delivered launcher failed the missing-native integrity refusal')
+    require(campaign.source()==identity,'Source changed during evaluator construction')
+    report={'schema':'cybersand.m5.synthesis-package-review.v1','ok':True,'source':source,'tree':identity['tree'],
+        'archive':archive.name,'archive_sha256':sha(archive),'archive_bytes':archive.stat().st_size,
+        'manifest_sha256':sha(output/retained_artifact.MANIFEST),'extracted_owner_launcher':extracted_row,
+        'windows_display_review':display,
+        'long_engine_path_refused_before_engine':True,
+        'missing_native_refused_before_engine':True,'physical_owner_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
+    campaign.write(smoke/'package-review.json',report)
+    print('M5_SYNTHESIS_PACKAGE '+json.dumps(report,sort_keys=True),flush=True)
+
+
+if __name__=='__main__':main()

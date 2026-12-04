@@ -1,4 +1,5 @@
 #include "cybersand/object_shard_coordinator.hpp"
+#include "cybersand/object_shard_microfragment.hpp"
 #include "cybersand/object_shard_m4_mutable_adapter.hpp"
 #include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_mutation.hpp"
@@ -157,6 +158,8 @@ std::uint64_t owned_population(Coordinator& coordinator, Material material) {
             count += shard.occupied(at) && shard.payload(at).material == material;
     for (const auto& atom:coordinator.registry().fragment_hold().inventory())
         count+=atom.payload.material==material;
+    for (const auto& atom:coordinator.registry().microfragment().inventory())
+        count+=atom.payload.material==material;
     return count;
 }
 void check_population_balance(Coordinator& coordinator) {
@@ -166,6 +169,8 @@ void check_population_balance(Coordinator& coordinator) {
         for (std::size_t at = 0; at < shard.area(); ++at) if (shard.occupied(at))
             ++actual[static_cast<std::uint8_t>(shard.payload(at).material)];
     for (const auto& atom:coordinator.registry().fragment_hold().inventory())
+        ++actual[static_cast<std::uint8_t>(atom.payload.material)];
+    for (const auto& atom:coordinator.registry().microfragment().inventory())
         ++actual[static_cast<std::uint8_t>(atom.payload.material)];
     bool balanced = true;
     for (std::size_t index = 1; index < kQuantityMaterialSlots; ++index) {
@@ -4290,6 +4295,9 @@ void m4_matched_native_batch_performance() {
     }
 }
 
+#include "test_object_shard_microfragment.inc"
+#include "test_object_shard_native_debris.inc"
+
 int main() {
     acid_wood_ownership_continuity();
     acid_grounded_missed_lane_retains_native_deadline();
@@ -4325,6 +4333,11 @@ int main() {
     m4_rooted_mixed_architecture_keeps_severed_wall_caps_and_atomic_masks();
     m4_sixteen_attached_owners_preserve_seventeenth_inventory();
     m5_full_roster_reference_hold_preserves_inventory();
+    m5_microfragment_single_slot_custody();
+    m5_native_debris_translation_preserves_exact_custody();
+    m5_native_debris_state_and_material_refusals();
+    m5_partial_native_prefix_custody_and_forward_completion();
+    m5_partial_native_prefix_refuses_mutation();
     m4_attached_owner_one_world_native_material_and_mask();
     m4_composed_transient_collision_is_atomic();
     m4_same_world_promotion_and_exact_motion();
@@ -4363,3 +4376,4 @@ int main() {
         static_cast<unsigned long long>(checks), static_cast<unsigned long long>(failures));
     return failures == 0 ? 0 : 1;
 }
+

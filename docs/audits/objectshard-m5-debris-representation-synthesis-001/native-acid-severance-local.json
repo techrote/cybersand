@@ -1,0 +1,747 @@
+{
+  "artifacts": {
+    "acid-review-negative-controls.json": {
+      "local_path": "/home/agent/m5-qualification-evidence/acid-review-negative-controls.json",
+      "sha256": "c62d1f83d4c047ebce21a5f0756e12b64b6b0ce8ea4d7a8b8c28172d17d6dfb2"
+    },
+    "adverse-evidence-controls.json": {
+      "local_path": "/home/agent/m5-native-specialist/acid_severance/adverse-evidence-controls.json",
+      "sha256": "0d269ab91134c0c5fa883968b485252f3a6ac2294e0adfb7429e54407b426bdb"
+    },
+    "adverse-evidence-reviewed.json": {
+      "local_path": "/home/agent/m5-native-specialist/acid_severance/adverse-evidence-reviewed.json",
+      "sha256": "1670eea704ce5004c8d0dcf87ec4d8de5f71765ece5268789909602a7a1e5ac6"
+    },
+    "final-launch.json": {
+      "local_path": "/home/agent/m5-native-specialist/acid_severance/final-launch.json",
+      "sha256": "9c4c4a0c9744fe8a74bfbf4daa0833ae1a931d14ca0e33ef403ae24a6cb30e4f"
+    },
+    "final.log": {
+      "local_path": "/home/agent/m5-native-specialist/acid_severance/final.log",
+      "sha256": "398374291c09aa0f8bb23c44c900308a1ceedfa23a46b8136bf63094fc55ec55"
+    },
+    "independent-reviewed.json": {
+      "local_path": "/home/agent/m5-native-specialist/acid_severance/independent-reviewed.json",
+      "sha256": "edd9e5a7218e87a58e7d271b84e25d6663ab5be740a3c0d6539684153e4e0676"
+    },
+    "independent.json": {
+      "local_path": "/home/agent/m5-native-specialist/acid_severance/independent.json",
+      "sha256": "edd9e5a7218e87a58e7d271b84e25d6663ab5be740a3c0d6539684153e4e0676"
+    }
+  },
+  "checks": 2912,
+  "failures": [],
+  "files": {
+    "godot/tests/test_object_shard_m5_acid_severance.gd": "16d631c31e1b6ea216f85389a8086a193ef46f0413bbd25725c633ac3b733186",
+    "tools/objectshard_m5/synthesis_qualification/reduce_acid_severance.py": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44"
+  },
+  "first_two_stage_observation": {
+    "path": "/home/agent/m5-native-specialist/acid_severance/two-stage-first-observation.log",
+    "scope": "Both transfers and depositions succeeded; fixture terminal failed one over-specific second parent deferred flag assertion. Corrected fixture retains flag false; no runtime change.",
+    "sha256": "297995b71eb82ad5ea858fca9f536faa15a84cbefb80cd76bd3f620165e90f1b"
+  },
+  "independent_review": {
+    "additional13_controls": {
+      "controls": [
+        {
+          "case": "accounting_bool",
+          "reason": "Invalid native accounting created",
+          "refused": true
+        },
+        {
+          "case": "accounting_negative",
+          "reason": "Invalid native accounting created",
+          "refused": true
+        },
+        {
+          "case": "accounting_fractional",
+          "reason": "Invalid native accounting created",
+          "refused": true
+        },
+        {
+          "case": "accounting_outside_exact_json_range",
+          "reason": "Invalid native accounting created",
+          "refused": true
+        },
+        {
+          "case": "accounting_scalar_bool",
+          "reason": "Invalid native accounting scalar accepted_exposures",
+          "refused": true
+        },
+        {
+          "case": "different_source_instance",
+          "reason": "Chemical source physical instance was replaced before capture",
+          "refused": true
+        },
+        {
+          "case": "source_snapshot_lineage",
+          "reason": "Actual source snapshots differ from the complete authoritative inventory",
+          "refused": true
+        },
+        {
+          "case": "post_source_snapshot_lineage",
+          "reason": "Actual source snapshots differ from the complete authoritative inventory",
+          "refused": true
+        },
+        {
+          "case": "source_session",
+          "reason": "Chemical severance changed the source incarnation or generation",
+          "refused": true
+        },
+        {
+          "case": "source_material_revision",
+          "reason": "Chemical source revision does not match the one committed severance",
+          "refused": true
+        },
+        {
+          "case": "lost_source_frontier",
+          "reason": "Chemical source observation lost the four completed mechanical segments",
+          "refused": true
+        },
+        {
+          "case": "repeated_motion_interval",
+          "reason": "Loaded progression lost time, material, resource or claim custody",
+          "refused": true
+        },
+        {
+          "case": "wrong_kernel_opportunity",
+          "reason": "Acid opportunity was reached without completed native intervals",
+          "refused": true
+        }
+      ],
+      "ok": true
+    },
+    "changes": [
+      "Strict256counter and scalar integer validation; signed world_tick_delta",
+      "Source snapshots tied to complete authoritative inventory",
+      "Generation/revision and four-segment pose frontier",
+      "Same actual physical instance before chemistry, after chemistry and at capture",
+      "Actual transfer source-before tuple map equality",
+      "Exactly one lane motion interval per owner interval"
+    ],
+    "original22_replayed": {
+      "actual_log_sha256": "398374291c09aa0f8bb23c44c900308a1ceedfa23a46b8136bf63094fc55ec55",
+      "all_rejected": true,
+      "baseline_pass": true,
+      "controls": [
+        {
+          "id": "unregistered_chemistry_schema",
+          "reason": "Actual Acid terminal or registered scope is invalid",
+          "rejected": true
+        },
+        {
+          "id": "authored_structural_cut",
+          "reason": "Unregistered native accounting delta: authored_destroyed",
+          "rejected": true
+        },
+        {
+          "id": "unregistered_second_brick_sink",
+          "reason": "Unregistered native accounting delta: destroyed",
+          "rejected": true
+        },
+        {
+          "id": "acid_strength_outside_registered_domain",
+          "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+          "rejected": true
+        },
+        {
+          "id": "source_not_protected_before_acid",
+          "reason": "Target was not protected actual coherent material before chemistry",
+          "rejected": true
+        },
+        {
+          "id": "source_still_connected",
+          "reason": "Actual chemical source does not match registered connected-to-detached geometry",
+          "rejected": true
+        },
+        {
+          "id": "source_physical_shadow_space",
+          "reason": "Actual source resource or exact occupied geometry mismatch",
+          "rejected": true
+        },
+        {
+          "id": "source_phantom_collision",
+          "reason": "Overlapping physical geometry",
+          "rejected": true
+        },
+        {
+          "id": "held_material_state_loss",
+          "reason": "Missing actual source debit into exact committed held custody",
+          "rejected": true
+        },
+        {
+          "id": "native_placement_payload_loss",
+          "reason": "Native payload mismatch: material",
+          "rejected": true
+        },
+        {
+          "id": "duplicate_native_claim_readback",
+          "reason": "Missing or duplicated actual native motion readback",
+          "rejected": true
+        },
+        {
+          "id": "live_claim_has_no_native_material",
+          "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+          "rejected": true
+        },
+        {
+          "id": "loaded_complete_census_loss",
+          "reason": "Loaded progression lost time, material, resource or claim custody",
+          "rejected": true
+        },
+        {
+          "id": "independent_second_native_tick",
+          "reason": "Missing actual authoritative native interval",
+          "rejected": true
+        },
+        {
+          "id": "incomplete_physical_duration",
+          "reason": "Physical readback mismatch: mechanical interval duration",
+          "rejected": true
+        },
+        {
+          "id": "unaccounted_momentum",
+          "reason": "Represented q256 momentum ledger does not close",
+          "rejected": true
+        },
+        {
+          "id": "second_release_before_prior_deposition",
+          "reason": "Fresh destruction does not continue the same complete inventory and frontier",
+          "rejected": true
+        },
+        {
+          "id": "second_case_reuses_parent",
+          "reason": "Actual chemical source does not match registered connected-to-detached geometry",
+          "rejected": true
+        },
+        {
+          "id": "second_case_loses_prior_deposit",
+          "reason": "Fresh destruction displaced earlier settled payload",
+          "rejected": true
+        },
+        {
+          "id": "settled_native_state_changed",
+          "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+          "rejected": true
+        },
+        {
+          "id": "final_unaccounted_material",
+          "reason": "World/full/micro/held complete material inventory does not close",
+          "rejected": true
+        },
+        {
+          "id": "missing_actual_sixteenth_body",
+          "reason": "Missing bounded actual full-body roster",
+          "rejected": true
+        }
+      ],
+      "original_control_sha256": "0d269ab91134c0c5fa883968b485252f3a6ac2294e0adfb7429e54407b426bdb",
+      "reducer_sha256": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44",
+      "schema": "cybersand.m5.acid-severance-adverse-evidence-controls.v1",
+      "scope": "Replay of original22 evidence mutations against independent-review-strengthened reducer; not runtime fault injection"
+    },
+    "reducer_sha256": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44",
+    "reduction": {
+      "actual_full_bodies": 16,
+      "chemistry_schema": "cybersand.m5.native-acid-structural-severance.v1",
+      "common_405_matched_cases": "NOT_RUN",
+      "complete_material_custody": "PASS",
+      "direct_native_payload_readbacks": 1872,
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "final_coherent_redbrick": 284,
+      "final_native_redbrick": 18,
+      "lineage_scope": "Exact canonical source birth/due/incarnation at transfer; native scheduler establishes destination lifecycle. No persistent cross-representation native cell lineage.",
+      "native_loaded_intervals": 220,
+      "ok": true,
+      "physical_fidelity": "INCONCLUSIVE_EXPERIMENTAL_LATTICE",
+      "records": [
+        {
+          "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+          "case_id": "M5-supp-acid-severance-native-capacity-relief-001",
+          "chemical_tick": 8,
+          "chemistry": {
+            "authored_native": {
+              "12": 1
+            },
+            "exact_source_bridge": 22,
+            "kernel_destroyed": {
+              "12": 1,
+              "43": 1
+            },
+            "oracle": "PASS",
+            "other_material_deltas": {}
+          },
+          "ordinary_parent_deferred_flag": true,
+          "retirement": {
+            "complete_closed_inventory": "PASS",
+            "direct_native_payload_readbacks": 936,
+            "loaded_intervals": 110,
+            "momentum_ledger": {
+              "active": 0,
+              "admitted": 9,
+              "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+              "contributions_q": {
+                "clamp_y": 0,
+                "contact_x": 0,
+                "contact_y": -8505,
+                "gravity_y": 8505,
+                "launch_x": 0,
+                "launch_y": 0,
+                "revoked_x": 0,
+                "revoked_y": 0
+              },
+              "deposited": 9,
+              "motion_custody": "PASS",
+              "represented_momentum": "PASS",
+              "represented_momentum_q": [
+                0,
+                0
+              ],
+              "revoked": 0,
+              "units": "unit gameplay mass times 1/256 cell per native interval"
+            },
+            "naturally_deposited_total": 9,
+            "prior_deposited_payload_preserved": "PASS"
+          },
+          "source_id": "1",
+          "transfer": {
+            "admitted_space": "26",
+            "atoms": 9,
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "component_digest": "15523555487668413265",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "material_tuple_partition": "PASS",
+            "motion_admission": "PASS",
+            "native_credit_payload": "PASS",
+            "native_terrain_covers_credit": "PASS",
+            "native_tick": 8,
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "physical_source_geometry": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+            "source_id": "1",
+            "source_resource": "281",
+            "transaction": "17",
+            "world_identity": "3"
+          }
+        },
+        {
+          "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+          "case_id": "M5-supp-acid-severance-after-deposition-001",
+          "chemical_tick": 121,
+          "chemistry": {
+            "authored_native": {
+              "12": 1
+            },
+            "exact_source_bridge": 22,
+            "kernel_destroyed": {
+              "12": 1,
+              "43": 1
+            },
+            "oracle": "PASS",
+            "other_material_deltas": {}
+          },
+          "ordinary_parent_deferred_flag": false,
+          "retirement": {
+            "complete_closed_inventory": "PASS",
+            "direct_native_payload_readbacks": 936,
+            "loaded_intervals": 110,
+            "momentum_ledger": {
+              "active": 0,
+              "admitted": 18,
+              "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+              "contributions_q": {
+                "clamp_y": 0,
+                "contact_x": 0,
+                "contact_y": -17010,
+                "gravity_y": 17010,
+                "launch_x": 0,
+                "launch_y": 0,
+                "revoked_x": 0,
+                "revoked_y": 0
+              },
+              "deposited": 18,
+              "motion_custody": "PASS",
+              "represented_momentum": "PASS",
+              "represented_momentum_q": [
+                0,
+                0
+              ],
+              "revoked": 0,
+              "units": "unit gameplay mass times 1/256 cell per native interval"
+            },
+            "naturally_deposited_total": 18,
+            "prior_deposited_payload_preserved": "PASS"
+          },
+          "source_id": "2",
+          "transfer": {
+            "admitted_space": "26",
+            "atoms": 9,
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "component_digest": "15523555487668413265",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "material_tuple_partition": "PASS",
+            "motion_admission": "PASS",
+            "native_credit_payload": "PASS",
+            "native_terrain_covers_credit": "PASS",
+            "native_tick": 121,
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "physical_source_geometry": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+            "source_id": "2",
+            "source_resource": "305",
+            "transaction": "19",
+            "world_identity": "3"
+          }
+        }
+      ],
+      "registered_acid_sinks": 2,
+      "registered_authored_acid_cells": 2,
+      "registered_redbrick_sinks": 2,
+      "runtime_custody": "REQUIRES_EXTERNAL_EXACT_SOURCE_BUILD_AND_EXECUTION_MANIFESTS",
+      "same_world": "3",
+      "schema": "cybersand.m5.acid-severance-independent-reduction.v1"
+    }
+  },
+  "launch": {
+    "files": {
+      "/home/agent/objectshard-m5-synthesis/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c79de091097fa90ee9c9e8107893c1156c6ed4bde00135a64b668f9ce5fa0ecb",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so": "d78f0ba90e2caa5306bc67d61d219260861af2360f1074cb0daf4e44fe21c885",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so": "326be41c0900d3374d57dfdc1fcf2a91aa4c467e0be9f0e104061a5ec33f560a",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so": "8de544cde4144fe4667f329035551985d15dd7d3e780cf29e84384e896254bdf",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so": "28f1ed89df31267b4748d3c957c0704fd3af5fb5bcb3159859e271a0fcc713aa",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so": "f08574c12e40e262a157e659f4f334737c50b3c58d3b8c1f38c61157feac493e",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so": "3e9b09bc3de4249cfafc1eddcfd0dfaf5b78aa238a9aa0d3e38db00e8d9693c6",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so": "8737b21d33d1d9e899dce80efd1565e87ec2f632f43da5225c196cb72731fd71",
+      "/home/agent/objectshard-m5-synthesis/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "/home/agent/objectshard-m5-synthesis/godot/tests/test_object_shard_m5_acid_severance.gd": "16d631c31e1b6ea216f85389a8086a193ef46f0413bbd25725c633ac3b733186",
+      "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "launch_utc": "2026-12-04T21:33:55Z",
+    "scope": "local diagnostic script over guard-only native successor of bda; final hosted source pending"
+  },
+  "negative_controls": {
+    "actual_log_sha256": "398374291c09aa0f8bb23c44c900308a1ceedfa23a46b8136bf63094fc55ec55",
+    "all_rejected": true,
+    "baseline_pass": true,
+    "controls": [
+      {
+        "id": "unregistered_chemistry_schema",
+        "reason": "Actual Acid terminal or registered scope is invalid",
+        "rejected": true
+      },
+      {
+        "id": "authored_structural_cut",
+        "reason": "Unregistered native accounting delta: authored_destroyed",
+        "rejected": true
+      },
+      {
+        "id": "unregistered_second_brick_sink",
+        "reason": "Unregistered native accounting delta: destroyed",
+        "rejected": true
+      },
+      {
+        "id": "acid_strength_outside_registered_domain",
+        "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+        "rejected": true
+      },
+      {
+        "id": "source_not_protected_before_acid",
+        "reason": "Target was not protected actual coherent material before chemistry",
+        "rejected": true
+      },
+      {
+        "id": "source_still_connected",
+        "reason": "Actual chemical source does not match registered connected-to-detached geometry",
+        "rejected": true
+      },
+      {
+        "id": "source_physical_shadow_space",
+        "reason": "Actual source resource or exact occupied geometry mismatch",
+        "rejected": true
+      },
+      {
+        "id": "source_phantom_collision",
+        "reason": "Overlapping physical geometry",
+        "rejected": true
+      },
+      {
+        "id": "held_material_state_loss",
+        "reason": "Missing actual source debit into exact committed held custody",
+        "rejected": true
+      },
+      {
+        "id": "native_placement_payload_loss",
+        "reason": "Native payload mismatch: material",
+        "rejected": true
+      },
+      {
+        "id": "duplicate_native_claim_readback",
+        "reason": "Missing or duplicated actual native motion readback",
+        "rejected": true
+      },
+      {
+        "id": "live_claim_has_no_native_material",
+        "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+        "rejected": true
+      },
+      {
+        "id": "loaded_complete_census_loss",
+        "reason": "Loaded progression lost time, material, resource or claim custody",
+        "rejected": true
+      },
+      {
+        "id": "independent_second_native_tick",
+        "reason": "Missing actual authoritative native interval",
+        "rejected": true
+      },
+      {
+        "id": "incomplete_physical_duration",
+        "reason": "Physical readback mismatch: mechanical interval duration",
+        "rejected": true
+      },
+      {
+        "id": "unaccounted_momentum",
+        "reason": "Represented q256 momentum ledger does not close",
+        "rejected": true
+      },
+      {
+        "id": "second_release_before_prior_deposition",
+        "reason": "Fresh destruction does not continue the same complete inventory and frontier",
+        "rejected": true
+      },
+      {
+        "id": "second_case_reuses_parent",
+        "reason": "Actual chemical source does not match registered connected-to-detached geometry",
+        "rejected": true
+      },
+      {
+        "id": "second_case_loses_prior_deposit",
+        "reason": "Fresh destruction displaced earlier settled payload",
+        "rejected": true
+      },
+      {
+        "id": "settled_native_state_changed",
+        "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+        "rejected": true
+      },
+      {
+        "id": "final_unaccounted_material",
+        "reason": "World/full/micro/held complete material inventory does not close",
+        "rejected": true
+      },
+      {
+        "id": "missing_actual_sixteenth_body",
+        "reason": "Missing bounded actual full-body roster",
+        "rejected": true
+      }
+    ],
+    "reducer_sha256": "536803645c3440ed248db39da34f65402ca677e522d9be3c358756ccb1bb8f99",
+    "schema": "cybersand.m5.acid-severance-adverse-evidence-controls.v1",
+    "scope": "Evidence mutations only; not runtime fault injection"
+  },
+  "original_reducer_sha256": "536803645c3440ed248db39da34f65402ca677e522d9be3c358756ccb1bb8f99",
+  "pilot": {
+    "path": "/home/agent/m5-native-specialist/acid_severance/probe.log",
+    "scope": "Earlier narrower exploratory case, chemistry NOT_REGISTERED at execution, preserved without relabeling",
+    "sha256": "3723515f1806ce92f0952ced64e66fb19bf7099585104badbcd0d377663c3101"
+  },
+  "reduction": {
+    "actual_full_bodies": 16,
+    "chemistry_schema": "cybersand.m5.native-acid-structural-severance.v1",
+    "common_405_matched_cases": "NOT_RUN",
+    "complete_material_custody": "PASS",
+    "direct_native_payload_readbacks": 1872,
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "final_coherent_redbrick": 284,
+    "final_native_redbrick": 18,
+    "lineage_scope": "Exact canonical source birth/due/incarnation at transfer; native scheduler establishes destination lifecycle. No persistent cross-representation native cell lineage.",
+    "native_loaded_intervals": 220,
+    "ok": true,
+    "physical_fidelity": "INCONCLUSIVE_EXPERIMENTAL_LATTICE",
+    "records": [
+      {
+        "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+        "case_id": "M5-supp-acid-severance-native-capacity-relief-001",
+        "chemical_tick": 8,
+        "chemistry": {
+          "authored_native": {
+            "12": 1
+          },
+          "exact_source_bridge": 22,
+          "kernel_destroyed": {
+            "12": 1,
+            "43": 1
+          },
+          "oracle": "PASS",
+          "other_material_deltas": {}
+        },
+        "ordinary_parent_deferred_flag": true,
+        "retirement": {
+          "complete_closed_inventory": "PASS",
+          "direct_native_payload_readbacks": 936,
+          "loaded_intervals": 110,
+          "momentum_ledger": {
+            "active": 0,
+            "admitted": 9,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -8505,
+              "gravity_y": 8505,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "deposited": 9,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "revoked": 0,
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          },
+          "naturally_deposited_total": 9,
+          "prior_deposited_payload_preserved": "PASS"
+        },
+        "source_id": "1",
+        "transfer": {
+          "admitted_space": "26",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "15523555487668413265",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 8,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "281",
+          "transaction": "17",
+          "world_identity": "3"
+        }
+      },
+      {
+        "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+        "case_id": "M5-supp-acid-severance-after-deposition-001",
+        "chemical_tick": 121,
+        "chemistry": {
+          "authored_native": {
+            "12": 1
+          },
+          "exact_source_bridge": 22,
+          "kernel_destroyed": {
+            "12": 1,
+            "43": 1
+          },
+          "oracle": "PASS",
+          "other_material_deltas": {}
+        },
+        "ordinary_parent_deferred_flag": false,
+        "retirement": {
+          "complete_closed_inventory": "PASS",
+          "direct_native_payload_readbacks": 936,
+          "loaded_intervals": 110,
+          "momentum_ledger": {
+            "active": 0,
+            "admitted": 18,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -17010,
+              "gravity_y": 17010,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "deposited": 18,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "revoked": 0,
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          },
+          "naturally_deposited_total": 18,
+          "prior_deposited_payload_preserved": "PASS"
+        },
+        "source_id": "2",
+        "transfer": {
+          "admitted_space": "26",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "15523555487668413265",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 121,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "2",
+          "source_resource": "305",
+          "transaction": "19",
+          "world_identity": "3"
+        }
+      }
+    ],
+    "registered_acid_sinks": 2,
+    "registered_authored_acid_cells": 2,
+    "registered_redbrick_sinks": 2,
+    "runtime_custody": "REQUIRES_EXTERNAL_EXACT_SOURCE_BUILD_AND_EXECUTION_MANIFESTS",
+    "same_world": "3",
+    "schema": "cybersand.m5.acid-severance-independent-reduction.v1"
+  },
+  "schema": "cybersand.m5.native-acid-severance-local-evidence.v1",
+  "scope": "Local diagnostic actual-engine execution; source-matched hosted qualification remains separately required",
+  "source_basis": "0ae6baaeb3bda3b56491dfccf28cdd6902e45f56 native guard implementation plus exact uncommitted Acid test/reducer hashes below"
+}

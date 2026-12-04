@@ -1,4 +1,5 @@
 #include "cyber_native_cell_world.hpp"
+#include "cyber_object_shard_m5_state.hpp"
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/default_demo_recipe.hpp"
@@ -191,6 +192,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_erase_shard", "receipt"), &CyberNativeCellWorld::object_shard_erase_shard);
     ClassDB::bind_method(D_METHOD("object_shard_ignite_shard", "id", "generation", "cell"), &CyberNativeCellWorld::object_shard_ignite_shard);
     ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
+    ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes"), &CyberNativeCellWorld::object_shard_m5_action);
+    ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
     ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
     ClassDB::bind_method(D_METHOD("get_attempted_tick_index"),
                          &CyberNativeCellWorld::get_attempted_tick_index);
@@ -458,6 +461,21 @@ Dictionary CyberNativeCellWorld::gameplay_water_options() {
 }
 
 bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
+    // Refuse foreign callers before touching either owner state or error text.
+    // A false shard_owner() result must never turn into permission to replace
+    // another thread's live authoritative World.
+    if ((mechanical_.bound && !mechanical_owner()) ||
+        (shard_lab_.is_valid() && shard_owner_thread_!=std::thread::id{} &&
+         shard_owner_thread_!=std::this_thread::get_id())) return false;
+    if (object_shard_m5_ && object_shard_m5_->pending()) {
+        last_tick_error_="M5 pending transfer requires forward completion before World replacement";
+        return false;
+    }
+    if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
+        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
+        return false;
+    }
     if (active_resident_handle_!=0) {
         last_tick_error_="Resident active World requires an admitted handoff before reset";
         return false;
@@ -548,6 +566,7 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
 
 void CyberNativeCellWorld::retire_shard_for_world_replacement() noexcept {
     // Must happen before World pointer swap or owner destruction.
+    object_shard_m5_.reset();
     if (mechanical_.bound || mechanical_.phase != MechanicalPhase::Idle) mechanical_.phase = MechanicalPhase::Retired;
     mechanical_.bound = false;
     mechanical_.owner = {};
@@ -827,7 +846,18 @@ bool CyberNativeCellWorld::simulation_tick() {
                 return false;
             }
         }
+        if (object_shard_m5_ && object_shard_m5_->debris &&
+            !object_shard_m5_->debris->begin_interval(mechanical_.segment_count ? mechanical_.segment_count : 1)) {
+            record_native_failure("M5 motion admission", "one-interval motion claim fence");
+            return false;
+        }
+        const bool measure_m5_native=object_shard_m5_ && object_shard_m5_->debris;
+        std::chrono::steady_clock::time_point m5_native_started{};
+        if(measure_m5_native)m5_native_started=std::chrono::steady_clock::now();
         last_stats_ = world_->tick();
+        const auto m5_native_elapsed=measure_m5_native
+            ? static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now()-m5_native_started).count()) : 0;
         if (shard_owner()) {
             const auto advanced = shard_lab_->after_owner_tick();
             if (!advanced.get("ok", false)) {
@@ -835,6 +865,11 @@ bool CyberNativeCellWorld::simulation_tick() {
                 record_native_failure("ObjectShard after owner tick", "exact owner-local service refused");
                 return false;
             }
+        }
+        if (object_shard_m5_ && object_shard_m5_->debris &&
+            !object_shard_m5_->debris->finish_interval(m5_native_elapsed)) {
+            record_native_failure("M5 motion completion", "completed native frontier mismatch");
+            return false;
         }
         if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U ||
             (shard_owner() && shard_lab_->coordinator_->world_material_revision()!=shard_before)) ++revision_;
@@ -2398,6 +2433,18 @@ double CyberNativeCellWorld::density_scale(cybersand::Material material, double 
 }
 
 bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
+    if ((mechanical_.bound && !mechanical_owner()) ||
+        (shard_lab_.is_valid() && shard_owner_thread_!=std::thread::id{} &&
+         shard_owner_thread_!=std::this_thread::get_id())) return false;
+    if (object_shard_m5_ && object_shard_m5_->pending()) {
+        last_tick_error_="M5 pending transfer requires forward completion before World replacement";
+        return false;
+    }
+    if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
+        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
+        return false;
+    }
     if (active_resident_handle_!=0) {
         last_tick_error_="Resident active World requires an admitted handoff before diagnostic reset";
         return false;
@@ -3493,5 +3540,6 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
 #include "mechanical_native_interval.inc"
+#include "object_shard_m5_adapter.inc"
 
 }  // namespace godot

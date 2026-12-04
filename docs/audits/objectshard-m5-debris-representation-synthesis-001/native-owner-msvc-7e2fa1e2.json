@@ -1,0 +1,109 @@
+{
+  "schema": "cybersand.m5.native-owner-independent-readback.v1",
+  "source": "7e2fa1e242107afa9079c2030f2dc4ffcfff6edc",
+  "tree": "43571bcdd130a74b79459488b09b5ddee81d90de",
+  "workflow_run": 47415181860,
+  "artifact_id": 15885415433,
+  "artifact_archive_sha256": "79ee479426c0ef07f8a3638e717b1c163d3f634bf93bc8fac3906c201065ff8b",
+  "source_manifest_sha256": "335657da7f2f37025ae41eaed83292eead6ba7981bceb172c25c8560dd1d5fe2",
+  "independently_authenticated_inputs": [
+    {
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "git_blob": "453f0719672b9c7b80d67258709c75c1594a4d28",
+      "sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5",
+      "compiled_input_matches": true,
+      "compiled_target": "native-owner"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "git_blob": "077f2864fafccb619d91df64c95f9584aa5233b6",
+      "sha256": "dfef05adba77f5b05c9353e9aa9bf4a9e7671a4071adad233554c998a7113011",
+      "compiled_input_matches": true,
+      "compiled_target": "native-owner"
+    },
+    {
+      "path": "native/tests/test_object_shard_native_debris.inc",
+      "git_blob": "910ec1074ef7520690f8a3454c76dfa189292724",
+      "sha256": "e0fbdedd544ee800ff2383f332cc9ea345af3fe3ba8fbffd28724baef522a767",
+      "compiled_input_matches": true,
+      "compiled_target": "coordinator"
+    }
+  ],
+  "native_owner_process": {
+    "command": [
+      "D:\\a\\cybersand\\cybersand\\build\\m5-synthesis\\native-msvc\\native-owner.exe"
+    ],
+    "cwd": "D:\\a\\cybersand\\cybersand",
+    "diagnostics": [],
+    "joined": true,
+    "label": "native-owner",
+    "log_sha256": "86f3d25e16fca7f67dd7c285b7dbae5726fbd44d2eecc2032ccf7440f5ed52eb",
+    "marker_present": true,
+    "pid": 6620,
+    "returncode": 0,
+    "seconds": 1.5629999999999882,
+    "status": "pass",
+    "timeout_seconds": 1200
+  },
+  "native_owner_result": {
+    "case": "synthesis-native-owner-total",
+    "status": "PASS",
+    "checks": 48517
+  },
+  "compact_control": {
+    "case": "synthesis-native-compact-release",
+    "scope": "actual_world",
+    "status": "PASS",
+    "cells": 9,
+    "intervals": 240,
+    "candidate_suspended": 0,
+    "historical_control_suspended": 6
+  },
+  "actual_engine_claim": "NONE_FROM_THIS_NATIVE_JOB",
+  "requested_workers_are_measured_participation": false,
+  "scope": "Actual World owner scheduling and motion; physical receipts in Coordinator tests remain synthetic",
+  "coordinator_process": {
+    "command": [
+      "D:\\a\\cybersand\\cybersand\\build\\m5-synthesis\\native-msvc\\coordinator.exe"
+    ],
+    "cwd": "D:\\a\\cybersand\\cybersand",
+    "diagnostics": [],
+    "joined": true,
+    "label": "coordinator",
+    "log_sha256": "ae849c1569c16c5373c3b678d664bed91590347bb3d0f9b59b4da07fca9939e2",
+    "marker_present": true,
+    "pid": 1676,
+    "returncode": 0,
+    "seconds": 5.343999999999994,
+    "status": "pass",
+    "timeout_seconds": 1800
+  },
+  "coordinator_result": {
+    "checks": 21386,
+    "failures": 0,
+    "physical_receipts": "SYNTHETIC"
+  },
+  "native_owner_compiler": {
+    "returncode": 0,
+    "command": [
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/std:c++20",
+      "/EHsc",
+      "/O2",
+      "/bigobj",
+      "/I",
+      "native/include",
+      "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "native/src/world.cpp",
+      "native/src/material_rules.cpp",
+      "native/src/scheduler_geometry.cpp",
+      "native/src/settled_world_discovery.cpp",
+      "/Fe:D:\\a\\cybersand\\cybersand\\build\\m5-synthesis\\native-msvc\\native-owner.exe"
+    ],
+    "service_cleanup_ok": true,
+    "current_job_retirement_complete": true,
+    "historical_handle_coverage_complete": false,
+    "forced_compiler_service_retirement": false
+  }
+}

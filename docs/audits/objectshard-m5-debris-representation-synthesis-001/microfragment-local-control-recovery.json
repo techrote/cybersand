@@ -1,0 +1,311 @@
+{
+  "schema": "cybersand.m5.microfragment.local-control-recovery.v1",
+  "disposition": "Historical local physical-resource controls only; recovered sources require fresh exact-tree qualification.",
+  "date": "2026-12-04",
+  "scope": "Actual selected backend, sole space owner, exact raw-RID geometry and real contacts. Fixture clock; zero native World semantic intervals, zero authoritative microfragment material.",
+  "gates": {
+    "G5": "NOT_RUN",
+    "common_405": "NOT_RUN",
+    "same_space_actual_native_world": "NOT_RUN_BEFORE_HOST_LOSS",
+    "experimental_ui": "NOT_RUN_BEFORE_HOST_LOSS"
+  },
+  "environment": {
+    "platform": "Linux execution container",
+    "engine_version_observed": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256_recovered": null,
+    "selected_addon_observed": "Rapier2D v0.35.2",
+    "selected_backend_linux_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "selected_backend_bytes": 117219088
+  },
+  "custody": {
+    "original_checkout_base": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+    "source_publication_before_failure": false,
+    "execution_host_failure": "Exec server disconnected and repeated HTTP 502; no source commit existed yet.",
+    "recovery": "Source reconstructed from successful local apply_patch calls. Raw summary below reconstructed from tool-returned JSON, not from invented new executions.",
+    "original_source_sha256_manifest": "Written locally but not printed before host loss; unavailable in this recovered evidence.",
+    "raw_logs": "Original local logs may remain recoverable if the executor returns. SHA256 values below were actually measured and printed before host loss.",
+    "latest_ui_parser": "Prior helper/UI/test parse succeeded; final UI revision parser call was interrupted by executor loss. No final reconstructed-source parser PASS claimed."
+  },
+  "limits": {
+    "raw_resource_slots": 32,
+    "occupied_cells": 1024,
+    "shape_slots": 256,
+    "full_coherent_body_cap_unchanged": 16
+  },
+  "observations": {
+    "installation_expected": {
+      "occupied": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "mass": 4,
+      "inertia": 4.166666666666667,
+      "com": [
+        0.75,
+        1.25
+      ],
+      "pose": [
+        104,
+        150,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "installation_actual": {
+      "mass": 4,
+      "inertia": 4.16666650772095,
+      "com": [
+        0.75,
+        1.25
+      ],
+      "effective_inverse_mass": 0.25,
+      "effective_inverse_inertia": 0.240000009536743,
+      "effective_local_com": [
+        0.75,
+        1.25
+      ],
+      "pose": [
+        104,
+        150,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "shapes": [
+        {
+          "half_extents": [
+            1,
+            0.5
+          ],
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "half_extents": [
+            0.5,
+            1
+          ],
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0.5,
+            2
+          ]
+        }
+      ]
+    },
+    "real_body_contact": true,
+    "real_terrain_contact": true,
+    "real_translation": true,
+    "actual_resource_disposal": true
+  },
+  "measurement_scope": "Nearest-rank percentiles over 180 intervals per configuration. Total includes preflight validation, actual owner physics/publication and detached helper observation. No native computation, authoritative transfers, native occupancy or application rendering. One execution per configuration; no owner-machine throughput inference.",
+  "runs": [
+    {
+      "population": 2,
+      "checks": 617,
+      "steps": 180,
+      "exit_code": 0,
+      "status": "PASS_WITHIN_PHYSICAL_CONTROL_SCOPE",
+      "script_or_engine_errors": 0,
+      "active_min": 0,
+      "active_max": 2,
+      "loaded_intervals": 107,
+      "contact_samples": 519,
+      "step_ms": {
+        "p50": 0.128,
+        "p95": 1.322,
+        "p99": 2.205,
+        "worst": 2.231
+      },
+      "preflight_ms": {
+        "p50": 0.047,
+        "p95": 0.089,
+        "p99": 0.133,
+        "worst": 0.198
+      },
+      "observation_ms": {
+        "p50": 0.069,
+        "p95": 0.136,
+        "p99": 0.299,
+        "worst": 0.762
+      },
+      "total_ms": {
+        "p50": 0.264,
+        "p95": 1.438,
+        "p99": 2.346,
+        "worst": 2.355
+      },
+      "loaded_total_ms": {
+        "p50": 0.273,
+        "p95": 1.459,
+        "p99": 2.346,
+        "worst": 2.355
+      },
+      "raw_log_sha256": "6c8caf24cb9791e754a9252703bd49287b39e14d819e39c89f34c002af41b507"
+    },
+    {
+      "population": 8,
+      "checks": 617,
+      "steps": 180,
+      "exit_code": 0,
+      "status": "PASS_WITHIN_PHYSICAL_CONTROL_SCOPE",
+      "script_or_engine_errors": 0,
+      "active_min": 0,
+      "active_max": 8,
+      "loaded_intervals": 125,
+      "contact_samples": 1307,
+      "step_ms": {
+        "p50": 0.119,
+        "p95": 0.254,
+        "p99": 1.701,
+        "worst": 2.358
+      },
+      "preflight_ms": {
+        "p50": 0.16,
+        "p95": 0.243,
+        "p99": 0.815,
+        "worst": 2.213
+      },
+      "observation_ms": {
+        "p50": 0.159,
+        "p95": 0.284,
+        "p99": 0.535,
+        "worst": 0.691
+      },
+      "total_ms": {
+        "p50": 0.474,
+        "p95": 0.757,
+        "p99": 3.047,
+        "worst": 3.11
+      },
+      "loaded_total_ms": {
+        "p50": 0.476,
+        "p95": 0.801,
+        "p99": 2.069,
+        "worst": 3.047
+      },
+      "raw_log_sha256": "345762f2b816f237cb57ec556347d1b7c080d9dd8837c36782a7644aabddffa7"
+    },
+    {
+      "population": 16,
+      "checks": 617,
+      "steps": 180,
+      "exit_code": 0,
+      "status": "PASS_WITHIN_PHYSICAL_CONTROL_SCOPE",
+      "script_or_engine_errors": 0,
+      "active_min": 3,
+      "active_max": 16,
+      "loaded_intervals": 180,
+      "contact_samples": 8278,
+      "step_ms": {
+        "p50": 0.293,
+        "p95": 2.691,
+        "p99": 3.906,
+        "worst": 4.242
+      },
+      "preflight_ms": {
+        "p50": 0.341,
+        "p95": 0.81,
+        "p99": 2.536,
+        "worst": 2.641
+      },
+      "observation_ms": {
+        "p50": 0.347,
+        "p95": 0.549,
+        "p99": 0.704,
+        "worst": 0.96
+      },
+      "total_ms": {
+        "p50": 1.046,
+        "p95": 3.565,
+        "p99": 5.016,
+        "worst": 5.757
+      },
+      "loaded_total_ms": {
+        "p50": 1.046,
+        "p95": 3.565,
+        "p99": 5.016,
+        "worst": 5.757
+      },
+      "raw_log_sha256": "f3c6ba4a4bfb000889546baedd3e4740eadd484abf6af004741a6fc7ec34910a"
+    },
+    {
+      "population": 32,
+      "checks": 617,
+      "steps": 180,
+      "exit_code": 0,
+      "status": "PASS_WITHIN_PHYSICAL_CONTROL_SCOPE",
+      "script_or_engine_errors": 0,
+      "active_min": 31,
+      "active_max": 32,
+      "loaded_intervals": 180,
+      "contact_samples": 28415,
+      "step_ms": {
+        "p50": 0.532,
+        "p95": 2.524,
+        "p99": 4.002,
+        "worst": 6.473
+      },
+      "preflight_ms": {
+        "p50": 0.702,
+        "p95": 1.005,
+        "p99": 1.533,
+        "worst": 1.641
+      },
+      "observation_ms": {
+        "p50": 0.7,
+        "p95": 1.069,
+        "p99": 2.105,
+        "worst": 6.924
+      },
+      "total_ms": {
+        "p50": 2.069,
+        "p95": 4.104,
+        "p99": 7.892,
+        "worst": 8.389
+      },
+      "loaded_total_ms": {
+        "p50": 2.069,
+        "p95": 4.104,
+        "p99": 7.892,
+        "worst": 8.389
+      },
+      "raw_log_sha256": "3a18cd9bbf7307a145fa5d5f532a3e0bba43b588056e3bb19864809a0618d954"
+    }
+  ],
+  "retained_negative_evidence": [
+    "Original #906 17-cell and 32-cell compact contact divergence remains negative/inconclusive.",
+    "Original custom solver 513 discrete failures and 171 barrier crossings remain unchanged.",
+    "No physical-equivalence or general CCD qualification is established."
+  ],
+  "remaining": [
+    "Actual Coordinator-authorized microfragment source debit and destination credit.",
+    "Canonical native capture to derived mechanical destination binding.",
+    "Protected native occupancy and completed native/mechanical frontier integration.",
+    "Natural material retirement and ongoing live carrier custody.",
+    "Fresh source-matched Linux/Windows actual-engine execution of recovered source.",
+    "Practical UI source-matched execution and graphical readback."
+  ]
+}

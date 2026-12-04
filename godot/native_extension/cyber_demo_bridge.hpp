@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cyber_native_cell_world.hpp"
+#include "cyber_object_shard_m5_state.hpp"
 #include "cyber_observation_values.hpp"
 #include "material_baseline_file.hpp"
 #include "cybersand/demo_snapshot.hpp"
@@ -112,6 +113,10 @@ class CyberDemoBridge final : public RefCounted {
     }
 
     static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate) {
+        // The current Registry retains actual committed transfer custody.
+        // Refusing this replacement preserves it; no rollback is invented.
+        if (adapter.object_shard_m5_ && adapter.object_shard_m5_->pending())
+            throw std::invalid_argument("M5 pending transfer requires forward completion before World replacement");
         if (adapter.active_resident_handle_!=0)
             throw std::invalid_argument("Resident active World requires an admitted handoff before replacement");
         auto exchange = std::make_unique<cybersand::RenderSnapshotExchange>(

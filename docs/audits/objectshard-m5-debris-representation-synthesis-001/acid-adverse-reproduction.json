@@ -1,0 +1,188 @@
+{
+  "actual_log_sha256": "398374291c09aa0f8bb23c44c900308a1ceedfa23a46b8136bf63094fc55ec55",
+  "baseline_pass": true,
+  "control_source_sha256": "bb1395b69d5fa4ee978c14bc92e1af80fba15fe4ebae6118420cdec385382a28",
+  "controls": [
+    {
+      "id": "unregistered_chemistry_schema",
+      "reason": "Actual Acid terminal or registered scope is invalid",
+      "refused": true
+    },
+    {
+      "id": "authored_structural_cut",
+      "reason": "Unregistered native accounting delta: authored_destroyed",
+      "refused": true
+    },
+    {
+      "id": "unregistered_second_brick_sink",
+      "reason": "Unregistered native accounting delta: destroyed",
+      "refused": true
+    },
+    {
+      "id": "acid_strength_outside_registered_domain",
+      "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+      "refused": true
+    },
+    {
+      "id": "source_not_protected_before_acid",
+      "reason": "Target was not protected actual coherent material before chemistry",
+      "refused": true
+    },
+    {
+      "id": "source_still_connected",
+      "reason": "Actual chemical source does not match registered connected-to-detached geometry",
+      "refused": true
+    },
+    {
+      "id": "source_physical_shadow_space",
+      "reason": "Actual source resource or exact occupied geometry mismatch",
+      "refused": true
+    },
+    {
+      "id": "source_phantom_collision",
+      "reason": "Overlapping physical geometry",
+      "refused": true
+    },
+    {
+      "id": "held_material_state_loss",
+      "reason": "Missing actual source debit into exact committed held custody",
+      "refused": true
+    },
+    {
+      "id": "native_placement_payload_loss",
+      "reason": "Native payload mismatch: material",
+      "refused": true
+    },
+    {
+      "id": "duplicate_native_claim_readback",
+      "reason": "Missing or duplicated actual native motion readback",
+      "refused": true
+    },
+    {
+      "id": "live_claim_has_no_native_material",
+      "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+      "refused": true
+    },
+    {
+      "id": "loaded_complete_census_loss",
+      "reason": "Loaded progression lost time, material, resource or claim custody",
+      "refused": true
+    },
+    {
+      "id": "independent_second_native_tick",
+      "reason": "Missing actual authoritative native interval",
+      "refused": true
+    },
+    {
+      "id": "incomplete_physical_duration",
+      "reason": "Physical readback mismatch: mechanical interval duration",
+      "refused": true
+    },
+    {
+      "id": "unaccounted_momentum",
+      "reason": "Represented q256 momentum ledger does not close",
+      "refused": true
+    },
+    {
+      "id": "second_release_before_prior_deposition",
+      "reason": "Fresh destruction does not continue the same complete inventory and frontier",
+      "refused": true
+    },
+    {
+      "id": "second_case_reuses_parent",
+      "reason": "Actual chemical source does not match registered connected-to-detached geometry",
+      "refused": true
+    },
+    {
+      "id": "second_case_loses_prior_deposit",
+      "reason": "Fresh destruction displaced earlier settled payload",
+      "refused": true
+    },
+    {
+      "id": "settled_native_state_changed",
+      "reason": "Actual native material, stored payload or coherent occupancy mismatch",
+      "refused": true
+    },
+    {
+      "id": "final_unaccounted_material",
+      "reason": "World/full/micro/held complete material inventory does not close",
+      "refused": true
+    },
+    {
+      "id": "missing_actual_sixteenth_body",
+      "reason": "Missing bounded actual full-body roster",
+      "refused": true
+    },
+    {
+      "id": "accounting_bool",
+      "reason": "Invalid native accounting created",
+      "refused": true
+    },
+    {
+      "id": "accounting_negative",
+      "reason": "Invalid native accounting created",
+      "refused": true
+    },
+    {
+      "id": "accounting_fractional",
+      "reason": "Invalid native accounting created",
+      "refused": true
+    },
+    {
+      "id": "accounting_outside_exact_json_range",
+      "reason": "Invalid native accounting created",
+      "refused": true
+    },
+    {
+      "id": "accounting_scalar_bool",
+      "reason": "Invalid native accounting scalar accepted_exposures",
+      "refused": true
+    },
+    {
+      "id": "different_source_instance",
+      "reason": "Chemical source physical instance was replaced before capture",
+      "refused": true
+    },
+    {
+      "id": "source_snapshot_lineage",
+      "reason": "Actual source snapshots differ from the complete authoritative inventory",
+      "refused": true
+    },
+    {
+      "id": "post_source_snapshot_lineage",
+      "reason": "Actual source snapshots differ from the complete authoritative inventory",
+      "refused": true
+    },
+    {
+      "id": "source_session",
+      "reason": "Chemical severance changed the source incarnation or generation",
+      "refused": true
+    },
+    {
+      "id": "source_material_revision",
+      "reason": "Chemical source revision does not match the one committed severance",
+      "refused": true
+    },
+    {
+      "id": "lost_source_frontier",
+      "reason": "Chemical source observation lost the four completed mechanical segments",
+      "refused": true
+    },
+    {
+      "id": "repeated_motion_interval",
+      "reason": "Loaded progression lost time, material, resource or claim custody",
+      "refused": true
+    },
+    {
+      "id": "wrong_kernel_opportunity",
+      "reason": "Acid opportunity was reached without completed native intervals",
+      "refused": true
+    }
+  ],
+  "independent_review_classes": 13,
+  "ok": true,
+  "original_control_classes": 22,
+  "reducer_sha256": "2eeca1a3c256e58aee8830ab2fdade63b4c2b2e737261bd27cbb4a446dd76a44",
+  "schema": "cybersand.m5.acid-adverse-reproduction.v1",
+  "scope": "Detached evidence mutations only; not actual runtime fault injection"
+}

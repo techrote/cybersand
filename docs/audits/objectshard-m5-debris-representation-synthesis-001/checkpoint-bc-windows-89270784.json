@@ -1,0 +1,398 @@
+{
+  "actual_transfer_process": {
+    "checks": 1890,
+    "diagnostics": [],
+    "failed_checks": [],
+    "hosted_reduction_exactly_reproduced": true,
+    "joined": true,
+    "log_sha256": "dc57b4392bf7a555dd086a615c10186a0fef7c4403c30034346108f418c8a007",
+    "returncode": 0
+  },
+  "artifact": {
+    "crc_validated": true,
+    "id": 15880426857,
+    "url": "https://github.com/techrote/cybersand/actions/runs/47407146734/artifacts/15880426857",
+    "zip_sha256": "bab7df52c9302ff0f6e33aa98ae7ba5bf2df8b8b058019a9b7051e08dcd6c44d"
+  },
+  "campaign": 47407146734,
+  "campaign_disposition": "FAIL_SUPPLEMENTARY_LIFECYCLE_TEST",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "gates": {
+    "G10": "PASS_SCOPED_EXACT_TRANSFER_TUPLES_REDBRICK_CENSUS_PHYSICAL_GEOMETRY",
+    "G11": "PARTIAL_WHOLE_INTERVAL_TIMING",
+    "G12": "PARTIAL_ACTUAL_WINDOWS_ENGINE_EXECUTION_NO_PORTABLE_DELIVERY",
+    "G2": "PASS_SCOPED_ACTUAL_STATIC_NATIVE_TRANSFER",
+    "G3": "PASS_SCOPED_SIXTEEN_ACTUAL_RIGID_BODIES_CONSERVATIVE_CAPACITY_RELIEF",
+    "G4": "PASS_SCOPED_STATIONARY_RELEASE_THEN_NATIVE_GRAVITY_MOTION",
+    "G5": "NOT_RUN_MATERIAL_ADMISSION",
+    "G6": "NOT_RUN_AUTHORITATIVE_MICROFRAGMENT_MIX",
+    "G7": "PARTIAL_ACTUAL_CAPACITY_AND_DUPLICATE_STALE_CONTROLS",
+    "G8": "PASS_SCOPED_COMMITTED_HELD_AND_FULL_NATIVE_CREDIT_FORWARD_COMPLETION",
+    "G9": "FAIL_SUPPLEMENTARY_REPEATED_RELEASE_AND_REPLACEMENT_APPARATUS"
+  },
+  "historical_failures_preserved": [
+    {
+      "observation": "Linux owner-probe link failed after Make removed intermediate object files; native MSVC passed",
+      "run": 47404569242,
+      "source": "effc51415787e1fd049848cc88e5d624f8cae50c"
+    },
+    {
+      "observation": "Actual-engine precommit refused signed high-bit ObjectID; no source debit occurred",
+      "run": 47404569242,
+      "source": "effc51415787e1fd049848cc88e5d624f8cae50c"
+    },
+    {
+      "observation": "Compact controls physics assertions passed but missing Boolean ok caused strict wrapper refusal; no G5 material admission",
+      "run": 47404569242,
+      "source": "effc51415787e1fd049848cc88e5d624f8cae50c"
+    }
+  ],
+  "independently_fetched_git_inputs": [
+    {
+      "git_blob": "56673b31d986347bc49fb00eedc97f8630881029",
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "sha256": "7afec6ba87c57dc0816d9a724fff688bba9e18cf39db5358b06753277df456ad"
+    },
+    {
+      "git_blob": "98f237a5617acb06404cc9105081f5d9cfaf3eab",
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "sha256": "cb8c62e61cc11ae1fd816f458c87e034b36f1354f696d73408530e187908e1f7"
+    },
+    {
+      "git_blob": "becb355e911a23dc8cb591c18b39815038cda1a1",
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "sha256": "ad346e1f9b62a6f59bf73d3c985fe8a6f46af5d4491d3650a194d6f1f153ee97"
+    },
+    {
+      "git_blob": "b3e16712a1428451465ffd90b98e03dd70c2670c",
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "sha256": "00bde8ed41ba79bd6a4d0ac090df2bf97dac4e1ff9762c0e5bf7c768f89a4606"
+    },
+    {
+      "git_blob": "5260e93378fcd6719874e8ab62da1fa26ff40ba3",
+      "path": "godot/tests/test_object_shard_m5_synthesis.gd",
+      "sha256": "a255c3368b94d902da8cc879ef2c543dd13002226bd58eda93d3fbaec3de0e31"
+    },
+    {
+      "git_blob": "b98bfaf3e74eeb98a9b87bd833035be73f9bbb9d",
+      "path": "godot/tests/test_object_shard_m5_lifecycle.gd",
+      "sha256": "8bced43752db5a23127b416eff82d7bf90bc3c2288fa9368b5bcda21723ee4ee"
+    },
+    {
+      "git_blob": "97ea3e9908eee35a53657531721bcab538e8a62c",
+      "path": "native/src/object_shard_coordinator.cpp",
+      "sha256": "1b79695cc927b95550fdefe5adbcacc96a9312c9b173b3da92e93c2fb8498c6e"
+    },
+    {
+      "git_blob": "6ff8211719e61b99468e61830d3c3c0b51f60769",
+      "path": "native/src/object_shard.cpp",
+      "sha256": "709157e861d7d5628c91d2363137dea107e2a4e2f441f6b49e7e238d3ea7b968"
+    },
+    {
+      "git_blob": "247ecbe2174c67a959717190f043ec2d0ecf34e4",
+      "path": "native/include/cybersand/object_shard.hpp",
+      "sha256": "50f25f29c696a5a12334fb3f88ebf4b0e81f6d8ad08d50b283ab6a2781d8101f"
+    },
+    {
+      "git_blob": "279e43f946c9d0d21b7ada3cb689c3f70fec6820",
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "sha256": "f1ad6851e451a19d89a8d29fb2533c5cce8e309a7a006114e09fce5da6c93e42"
+    },
+    {
+      "git_blob": "7457049aa5cf2bd483f9d7eba7719bab4caf0b38",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_engine.py",
+      "sha256": "01dd8faa5015668f5a2819d8745220f69d3762e776f7d3810b37e0b581e9190a"
+    }
+  ],
+  "interruptions": [
+    {
+      "atoms": 9,
+      "case_id": "interrupted-full16-static-CommittedHeld-w1-s4",
+      "custody_counters": "PASS",
+      "partial_credit_failure": "NOT_EXERCISED",
+      "phase": "CommittedHeld"
+    },
+    {
+      "atoms": 9,
+      "case_id": "interrupted-full16-moving-WorldCommitted-w1-s4",
+      "custody_counters": "PASS",
+      "partial_credit_failure": "NOT_EXERCISED",
+      "phase": "WorldCommitted"
+    }
+  ],
+  "job": 145304897878,
+  "limitations": [
+    "Parent eligibility is stationary grid-aligned ambient zero-state RedBrick; dynamic cases start at zero inherited parent velocity",
+    "Actual motion does not establish matched mechanical fidelity, calibrated SI mechanics, or general CCD",
+    "Primary complete census is RedBrick only; all-material lifecycle census is separate and campaign failed",
+    "Native placed schedule/lineage is an audit capture, not persistent runtime incarnation",
+    "Partial destination-cell credit failure was not exercised; actual native credit is all nine cells before terrain acknowledgement",
+    "405 original matched fixtures remain NOT_RUN",
+    "No mechanical owner acceptance, production selection, capacity increase, runtime publication or portable evaluator claim"
+  ],
+  "platform": "Windows hosted runner",
+  "runtime": {
+    "godot": {
+      "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+      "archive_size": 83764371,
+      "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "native_build_process_logs_hash_verified": true,
+    "native_manifest_sha256": "743a5b142eb785e4e72f25f71d7d47283fbad2ada04c5da4e4a3912c9f34328e",
+    "native_pe_bytes_independently_hashed": true,
+    "native_provenance_rewritten": false,
+    "native_sha256": "ac3209f9f1323eb8c483a33f5fab6f5b02534065fc9db0c06d5767b6969b02ce",
+    "native_size": 8380416,
+    "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+    "rapier_source_lock_sha256": "df24cf6fb1adc17b2c1675b1387db19c93ee31d6cbf497c9295647ec98371285",
+    "runtime_published": false,
+    "source_input_count": 1392,
+    "source_inputs_same_at_build_and_execution": true
+  },
+  "schema": "cybersand.m5.checkpoint-bc-independent-readback.v1",
+  "source": "89270784b8b82783ef3e590797da54c038a59ef0",
+  "supplementary_failure": {
+    "actual_acid_observation": "18 to9 RedBrick, retained parent9; unregistered chemical transformation outside closed oracle",
+    "checks": 1365,
+    "closed_per_material_count_observations": 2,
+    "completed_transfers": 4,
+    "failures": [
+      "actual replacement candidate prepared",
+      "synthesis-lifecycle-repeat-second: completed authoritative transfer"
+    ],
+    "reason_observed": "Replacement fixture omitted required finite final simulation region; second transfer refusal reason not exported in original fixture"
+  },
+  "transfers": [
+    {
+      "actual_full_body_count": 1,
+      "admitted_space": "26",
+      "atoms": 9,
+      "case_id": "full1-static-complete-w1-s4",
+      "complete_redbrick_census": "PASS",
+      "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+      "completed_intervals": 12,
+      "component_digest": "5722751751767071771",
+      "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+      "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+      "interval_timing": {
+        "p50_ms": 3.658,
+        "p95_ms": 5.768,
+        "p99_ms": 5.768,
+        "samples": 12,
+        "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+        "worst_ms": 5.768
+      },
+      "material_tuple_partition": "PASS",
+      "mechanical_segments": 4,
+      "motion_admission": "NOT_REQUESTED",
+      "native_credit_payload": "PASS",
+      "native_terrain_covers_credit": "PASS",
+      "native_tick": 1,
+      "ordinary_capacity_relief": "NOT_REQUESTED",
+      "parent_shapes_after": {
+        "occupied_collision_cells": 9,
+        "rectangles": 1
+      },
+      "parent_shapes_before": {
+        "occupied_collision_cells": 18,
+        "rectangles": 2
+      },
+      "physical_source_geometry": "PASS",
+      "retained_schedule_lineage": "PASS",
+      "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+      "source_id": "1",
+      "source_resource": "121",
+      "transaction": "3",
+      "world_identity": "3"
+    },
+    {
+      "actual_full_body_count": 16,
+      "admitted_space": "149",
+      "atoms": 9,
+      "case_id": "full16-static-complete-w1-s4",
+      "complete_redbrick_census": "PASS",
+      "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+      "completed_intervals": 12,
+      "component_digest": "5722751751767071771",
+      "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+      "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+      "interval_timing": {
+        "p50_ms": 9.78,
+        "p95_ms": 11.07,
+        "p99_ms": 11.07,
+        "samples": 12,
+        "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+        "worst_ms": 11.07
+      },
+      "material_tuple_partition": "PASS",
+      "mechanical_segments": 4,
+      "motion_admission": "NOT_REQUESTED",
+      "native_credit_payload": "PASS",
+      "native_terrain_covers_credit": "PASS",
+      "native_tick": 1,
+      "ordinary_capacity_relief": "PASS",
+      "parent_shapes_after": {
+        "occupied_collision_cells": 9,
+        "rectangles": 1
+      },
+      "parent_shapes_before": {
+        "occupied_collision_cells": 18,
+        "rectangles": 2
+      },
+      "physical_source_geometry": "PASS",
+      "retained_schedule_lineage": "PASS",
+      "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+      "source_id": "1",
+      "source_resource": "404",
+      "transaction": "18",
+      "world_identity": "7"
+    },
+    {
+      "actual_full_body_count": 16,
+      "admitted_space": "766",
+      "atoms": 9,
+      "case_id": "full16-moving-complete-w1-s4",
+      "complete_redbrick_census": "PASS",
+      "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+      "completed_intervals": 100,
+      "component_digest": "5722751751767071771",
+      "continued_motion": "AUTHORITATIVE_RELOCATION_OBSERVED",
+      "debris": {
+        "active": "6",
+        "contacts": "12",
+        "deposited": "3",
+        "intervals": "100",
+        "queries": "2910",
+        "relocations": "729",
+        "revoked": "0"
+      },
+      "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+      "interval_timing": {
+        "p50_ms": 11.324,
+        "p95_ms": 12.94,
+        "p99_ms": 16.61,
+        "samples": 100,
+        "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+        "worst_ms": 18.479
+      },
+      "material_tuple_partition": "PASS",
+      "mechanical_segments": 4,
+      "motion_admission": "PASS",
+      "native_credit_payload": "PASS",
+      "native_terrain_covers_credit": "PASS",
+      "native_tick": 1,
+      "ordinary_capacity_relief": "PASS",
+      "parent_shapes_after": {
+        "occupied_collision_cells": 9,
+        "rectangles": 1
+      },
+      "parent_shapes_before": {
+        "occupied_collision_cells": 18,
+        "rectangles": 2
+      },
+      "physical_source_geometry": "PASS",
+      "retained_schedule_lineage": "PASS",
+      "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+      "source_id": "1",
+      "source_resource": "1021",
+      "transaction": "18",
+      "world_identity": "11"
+    },
+    {
+      "actual_full_body_count": 16,
+      "admitted_space": "2177",
+      "atoms": 9,
+      "case_id": "full16-static-CommittedHeld-w1-s4",
+      "complete_redbrick_census": "PASS",
+      "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+      "completed_intervals": 12,
+      "component_digest": "5722751751767071771",
+      "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+      "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+      "interval_timing": {
+        "p50_ms": 9.696,
+        "p95_ms": 12.008,
+        "p99_ms": 12.008,
+        "samples": 12,
+        "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+        "worst_ms": 12.008
+      },
+      "material_tuple_partition": "PASS",
+      "mechanical_segments": 4,
+      "motion_admission": "NOT_REQUESTED",
+      "native_credit_payload": "PASS",
+      "native_terrain_covers_credit": "PASS",
+      "native_tick": 1,
+      "ordinary_capacity_relief": "PASS",
+      "parent_shapes_after": {
+        "occupied_collision_cells": 9,
+        "rectangles": 1
+      },
+      "parent_shapes_before": {
+        "occupied_collision_cells": 18,
+        "rectangles": 2
+      },
+      "physical_source_geometry": "PASS",
+      "retained_schedule_lineage": "PASS",
+      "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+      "source_id": "1",
+      "source_resource": "2432",
+      "transaction": "18",
+      "world_identity": "15"
+    },
+    {
+      "actual_full_body_count": 16,
+      "admitted_space": "2794",
+      "atoms": 9,
+      "case_id": "full16-moving-WorldCommitted-w1-s4",
+      "complete_redbrick_census": "PASS",
+      "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+      "completed_intervals": 100,
+      "component_digest": "5722751751767071771",
+      "continued_motion": "AUTHORITATIVE_RELOCATION_OBSERVED",
+      "debris": {
+        "active": "6",
+        "contacts": "12",
+        "deposited": "3",
+        "intervals": "100",
+        "queries": "2910",
+        "relocations": "729",
+        "revoked": "0"
+      },
+      "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+      "interval_timing": {
+        "p50_ms": 12.088,
+        "p95_ms": 13.859,
+        "p99_ms": 15.902,
+        "samples": 100,
+        "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+        "worst_ms": 16.183
+      },
+      "material_tuple_partition": "PASS",
+      "mechanical_segments": 4,
+      "motion_admission": "PASS",
+      "native_credit_payload": "PASS",
+      "native_terrain_covers_credit": "PASS",
+      "native_tick": 1,
+      "ordinary_capacity_relief": "PASS",
+      "parent_shapes_after": {
+        "occupied_collision_cells": 9,
+        "rectangles": 1
+      },
+      "parent_shapes_before": {
+        "occupied_collision_cells": 18,
+        "rectangles": 2
+      },
+      "physical_source_geometry": "PASS",
+      "retained_schedule_lineage": "PASS",
+      "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+      "source_id": "1",
+      "source_resource": "3049",
+      "transaction": "18",
+      "world_identity": "19"
+    }
+  ],
+  "tree": "d1a4497a86ff1b88e9b61724a23faab3b8e183d5"
+}

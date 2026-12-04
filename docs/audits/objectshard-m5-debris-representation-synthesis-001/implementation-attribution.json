@@ -1,0 +1,586 @@
+{
+  "schema": "cybersand.m5.synthesis-write-set.v1",
+  "base": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+  "checkpoint_source": "7e2fa1e242107afa9079c2030f2dc4ffcfff6edc",
+  "checkpoint_tree": "43571bcdd130a74b79459488b09b5ddee81d90de",
+  "comparison": "Independent GitHub compare_commits, 72 complete changed files; exact HEAD blob readback",
+  "scope": "Published checkpoints A-D; successor increments use their own exact commit write sets",
+  "files": [
+    {
+      "path": ".github/workflows/objectshard-m5-evidence-readback.yml",
+      "status": "added",
+      "blob": "e79dc17ea945bd395247b2d98543fc26048023af",
+      "sha256": "970bba929526d6d28f414341dc045ffd976e08fb1d6d4008ed852ba7f724cc7f",
+      "bytes": 2243,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": ".github/workflows/objectshard-m5-synthesis.yml",
+      "status": "added",
+      "blob": "b781b6e960d9d1707c5fe9f048be574b589ceefb",
+      "sha256": "d68953c1da6532df2f4e17212ef59678ed60f4b3d17faae8f2a7ef29633c8038",
+      "bytes": 16074,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/README.md",
+      "status": "added",
+      "blob": "9a56f1d1b772cbfc20cbff2a92cb1227f2388c4d",
+      "sha256": "c3ae32efbb30ec2a5a9c06a467714e0ef30ee07778cd53db674f854a6bef9b02",
+      "bytes": 9019,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-a-execution.json",
+      "status": "added",
+      "blob": "b9135b5ed6ccdddd73185342cd9b0d192c382587",
+      "sha256": "1143272037f490b58da9135d3437facc9899c1c7817f7d6d9ca103d990699d10",
+      "bytes": 8191,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-bc-linux-89270784.json",
+      "status": "added",
+      "blob": "a02ee812a33b7ae6a3c0615e63d91ac3e8f74102",
+      "sha256": "4669ed8eca9b141582fdbce6ec25f5260ce05f6173cba8cce3ef4ee6f803958e",
+      "bytes": 15491,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/checkpoint-bc-windows-89270784.json",
+      "status": "added",
+      "blob": "44d6407ddf7e985d2f3029db38609c98f9064280",
+      "sha256": "e83e556b7a2d31b9fa4a9a046fe1d38b12243246855a850cff9342a662893371",
+      "bytes": 15711,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/common-405-register.json",
+      "status": "added",
+      "blob": "d1ca107a4caf17785d637ad314ca5e217f26081a",
+      "sha256": "e8255d263a48fa0318e20daac8ab37cca7c831f4f82a221df48b60e76bd5bd05",
+      "bytes": 99480,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/evidence-request.json",
+      "status": "added",
+      "blob": "84639f17258fe17545f95f5ae9a72b0eb4954d2e",
+      "sha256": "d6a7d22af2daac053dbff3ea710e2b695cf9aa11b81fa9baf793ea11b1cb74f8",
+      "bytes": 398,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/microfragment-local-control-recovery.json",
+      "status": "added",
+      "blob": "90f0bae80225653f7a7bd29f5af14d34f13ac674",
+      "sha256": "1d263174969ac690ea57214de2ba54d199e24b86d31ec40bda446b207f8d680a",
+      "bytes": 8583,
+      "attribution": "#906 contract and selected-backend apparatus adapted to actual shared owner"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/native-owner-msvc-effc5141.json",
+      "status": "added",
+      "blob": "8460162dabc44ae2b465bb4ec8a24277608392f1",
+      "sha256": "2cfd5838552beb5b615268c71f6acd8daebc3b24e04169c3aa2f5f0bf605b308",
+      "bytes": 4471,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/owner-guide.md",
+      "status": "added",
+      "blob": "067eb4f4d93ac2b462c192e023325fb3628d7365",
+      "sha256": "cf14c3dd9693f16ccd9ba8365241bf76067097dba45659aa990e74eca1a6038c",
+      "bytes": 7571,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/qualification-checkpoint.md",
+      "status": "added",
+      "blob": "6d3a58af5a2692f61ffff81ed91466e1eb4b64a8",
+      "sha256": "b51336c8e24be29e49b4250eed0518c32f2a706ad563925525ad62207b039279",
+      "bytes": 6105,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "docs/audits/objectshard-m5-debris-representation-synthesis-001/source-selection.json",
+      "status": "added",
+      "blob": "b0b8b0314af3932acebd185123393cb98488f321",
+      "sha256": "d02825e4c74b004b5d3706418d8a621418f1d5a2444bbc7a4201a783553a4c50",
+      "bytes": 6795,
+      "attribution": "Synthesis evidence/decisions with historical source scope retained"
+    },
+    {
+      "path": "godot/native_extension/cyber_demo_bridge.hpp",
+      "status": "modified",
+      "blob": "68c7860cc5110f6c323ac5fd74046da9a41482ed",
+      "sha256": "0a32828ce3934abc42eae3bf6e9bb0c468be3a8c1905305e8da74eb73258313f",
+      "bytes": 73831,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "status": "modified",
+      "blob": "6e12c6b0028cd397f91578c73282607645e2be80",
+      "sha256": "f574c53752565d50c2de4220d02f37f7574ed9a03b6a107e998bbbaa14342e67",
+      "bytes": 189764,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "status": "modified",
+      "blob": "6a650fd138a0f4fb758399aefcbfc2fe55d8ff57",
+      "sha256": "5311e1b11c5f52a9f7de87021ca106eaa078a0a1fdf5ec176e13291c61fb8123",
+      "bytes": 34437,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_lab.cpp",
+      "status": "modified",
+      "blob": "d730e88080dbe41b69da57539e0af24fc5e892da",
+      "sha256": "a4ce130a6bd06321bbfd8ea8ecf87faae15a0a182bb7d266340475ef640e5847",
+      "bytes": 65193,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_lab.hpp",
+      "status": "modified",
+      "blob": "cfa8528845bec943db1b3c3d2056ea82bfb25bb7",
+      "sha256": "26bc778cdc3d399328a0b6a3b871ae3b5762c7a56655eb7c204e953a06f45f43",
+      "bytes": 3416,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "status": "added",
+      "blob": "e33047bd6517983773cb7c0f13b23f3b4ac6353b",
+      "sha256": "adf4cd1a92061b392d9e836ebdc69fe103253a48b1f5e2bc2b6eb9f89572e2ab",
+      "bytes": 1669,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+      "status": "modified",
+      "blob": "47a957329a4e7581a6bd560e3520956c1f56c4f2",
+      "sha256": "d6086a5c58498af648b608b415433ce84b257ebc8e9acfed8894ad130ee6e0bf",
+      "bytes": 88032,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "status": "modified",
+      "blob": "d9812e7efa27235264f2561771b535abcc7d3dee",
+      "sha256": "e1c605889993494dfa932a7384a1a688afdd21a187a02071a93b89b1520ed4b2",
+      "bytes": 30073,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "status": "added",
+      "blob": "7ff179a273d91b37d7a931daeddd95ac6b851ecc",
+      "sha256": "9ba8b6d611c9385e6ea9254f3c6842abcf2bd78a21ef9d96f9fdf77198f55426",
+      "bytes": 33656,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_micro_readback.inc",
+      "status": "added",
+      "blob": "6fadd62e9bf46907617fe7d2a114cf4d8638dc5f",
+      "sha256": "34d5b4b0f12d1bc157b06c5020b0613517e801c4eec531324d3d7fecf68d833a",
+      "bytes": 5444,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/object_shard_m5_synthesis.tscn",
+      "status": "added",
+      "blob": "664d3457c9d59633b0855d0eddbdc3083993bebf",
+      "sha256": "e5adc51a823919adeb8e719189ab767be5b2263589431515c688d6513ae0eaec",
+      "bytes": 205,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/scripts/object_shard_m5_synthesis_lab.gd",
+      "status": "added",
+      "blob": "8a43aa040d0fea2e8ceb2d06c08850624ec81311",
+      "sha256": "2454a00e3a00327088d1b1e7ba1aea69cd933a4a4e942d8aa1d6681d6ec804d7",
+      "bytes": 17258,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/scripts/object_shard_microfragment_destination.gd",
+      "status": "added",
+      "blob": "0d8bb6162de3acce5f62c46c21c36cfa284932a7",
+      "sha256": "acf19c3bd9a2f96f004b8ccab3a81a3f4c40cbb56cc7240464366168e9299b8f",
+      "bytes": 19592,
+      "attribution": "#906 contract and selected-backend apparatus adapted to actual shared owner"
+    },
+    {
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "status": "modified",
+      "blob": "38faf17afd41d3d1806ebd55186ea44ac1351904",
+      "sha256": "7161215292a01486c8cda5e6701ab70cb514ef4c93c7b46b0830e2494be56042",
+      "bytes": 38358,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_bounded.gd",
+      "status": "added",
+      "blob": "d79eb6d199cb81ef949401629b4f9d622d9977e6",
+      "sha256": "8cc77efe415c8be06d9ebe0f6e03b23ece12e6f85a444560125087a15f1172fe",
+      "bytes": 1635,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_disabled.gd",
+      "status": "added",
+      "blob": "5a4407a0551353c9b78f12304d96075b37242be4",
+      "sha256": "5863a94234f0e26eef6b40fbbd5bb3ef9ba3195e19795137849be5f8a87a917a",
+      "bytes": 4764,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_lifecycle.gd",
+      "status": "added",
+      "blob": "365778bf494b4b1eb1af6bf443db6d16f1cbc15b",
+      "sha256": "b82b30692056a5520daf5332c2aef39b23b50192ba5c6552326ae1ed28f45bda",
+      "bytes": 25214,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_exact_geometry.gd",
+      "status": "added",
+      "blob": "f21db6c64e4a924604ca8eab1adf0e9c24f054d5",
+      "sha256": "0cf074402955ad42e459161f970b3a76d380e7f0e87f73d223072f3165fccfe9",
+      "bytes": 4709,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_inherited_motion.gd",
+      "status": "added",
+      "blob": "00137b1e09ad6863bcd5b0093cfe3deebef57727",
+      "sha256": "2ebbe9b89064654aff89040caf56f7d128d2ead90d026beeee6be958bd025a7b",
+      "bytes": 8295,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_lifecycle.gd",
+      "status": "added",
+      "blob": "085401a2ddf7cf19e175834aa5e7a89700e00407",
+      "sha256": "d6ddcac745a8b6ed1ec396f0699f79296599b9b41dac63f5e3808bc48a9abde5",
+      "bytes": 10313,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_material.gd",
+      "status": "added",
+      "blob": "cdfa0ae27cc78ee28c9d53adec59fe4c98ccc34f",
+      "sha256": "a261a7798391d59a9e54c82727995eeb0adc6583774d73c3850499703b5c97a8",
+      "bytes": 14219,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_synthesis.gd",
+      "status": "added",
+      "blob": "5260e93378fcd6719874e8ab62da1fa26ff40ba3",
+      "sha256": "a255c3368b94d902da8cc879ef2c543dd13002226bd58eda93d3fbaec3de0e31",
+      "bytes": 11152,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_translating.gd",
+      "status": "added",
+      "blob": "69242ea6cccfeee64238e6a57fc97dd7a63ccee7",
+      "sha256": "a4016130496d6262dd167ac1c6f1fc10a117649f2c01aebf24232355256221ad",
+      "bytes": 11876,
+      "attribution": "Frozen #886 mechanical application ownership plus synthesis actual-engine interfaces"
+    },
+    {
+      "path": "godot/tests/test_object_shard_microfragment_raw_physics.gd",
+      "status": "added",
+      "blob": "3eb3d3a8428dd80210973dea08aca2665e692e5b",
+      "sha256": "6c568dda0c4c4da738f590ee7c66c95a01bd5269f5415c5d612fe66da9594bd2",
+      "bytes": 8171,
+      "attribution": "#906 contract and selected-backend apparatus adapted to actual shared owner"
+    },
+    {
+      "path": "godot/tests/test_object_shard_microfragment_same_space.gd",
+      "status": "added",
+      "blob": "d178e1885cdd09a847c6f65edaad16318711f427",
+      "sha256": "d7f8b9d16119dae158cd3ef7b0d609349273907307c8ec7b1fb3f8debeb75135",
+      "bytes": 8338,
+      "attribution": "#906 contract and selected-backend apparatus adapted to actual shared owner"
+    },
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "status": "modified",
+      "blob": "60169ef73166443d5cfd4ff28f0ecdfa1ab30b57",
+      "sha256": "47a51ef565769fe181926be496d5594e5bcbe3a5fdbc0e7c7048c100605449d1",
+      "bytes": 19469,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "status": "modified",
+      "blob": "e66d5a550ff85e40f49d769f1ac5e5827b7614fd",
+      "sha256": "9e9b3a5b9dfbc35a6048529845946c72cfc69e72bc6d97d9880f4534ff476df8",
+      "bytes": 28627,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/include/cybersand/object_shard_microfragment.hpp",
+      "status": "added",
+      "blob": "2462aeda6790b9d28242d836e7164a04f942e68d",
+      "sha256": "3644445118145ee0506540eb4d23729957aba499f82bc134450d393fc14cb299",
+      "bytes": 5515,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/src/object_shard.cpp",
+      "status": "modified",
+      "blob": "3bb77a6f4c274ee5831bb18678cde9e3cdee08d2",
+      "sha256": "d216e00f4931f320112df44aee54433b26fa72f7505479a5a0f9d4c805176777",
+      "bytes": 51913,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "status": "modified",
+      "blob": "9da11340da2c7c5a8ea82dec964d0f8734995ef6",
+      "sha256": "4d27443fd7fa6891c485855dbe904906d9e4371943cd8ef4e2922c65780119ba",
+      "bytes": 216653,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/src/object_shard_microfragment.inc",
+      "status": "added",
+      "blob": "459a2d0988ee574cad242d8766fdd6ac235d8577",
+      "sha256": "9c84518a404a1cdd9ae2806d3600a61c04da2251dd161b667b1c252d71d11f7b",
+      "bytes": 18800,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/tests/test_object_shard_coordinator.cpp",
+      "status": "modified",
+      "blob": "aa9d244e2eb49c24cff68f81f1103cc986b63e94",
+      "sha256": "c4bcc8da597e54e5a9dcc8106f2eb6bc3eeaf95840beffeb03c016efe0fa7b99",
+      "bytes": 278819,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/tests/test_object_shard_microfragment.inc",
+      "status": "added",
+      "blob": "a864a7b3897caef1889eac32104b2d9659a3e379",
+      "sha256": "6393739a301098a3e963cd066b004b702efa70499b63e95acee2431a6f3c18f5",
+      "bytes": 12706,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "native/tests/test_object_shard_native_debris.inc",
+      "status": "added",
+      "blob": "910ec1074ef7520690f8a3454c76dfa189292724",
+      "sha256": "e0fbdedd544ee800ff2383f332cc9ea345af3fe3ba8fbffd28724baef522a767",
+      "bytes": 10472,
+      "attribution": "#908 ownership foundation; synthesis Registry/Coordinator integration"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/lab.hpp",
+      "status": "added",
+      "blob": "ff986776666eee1b40ed156eec10a9c77634f327",
+      "sha256": "84b5a3dfe5cfa29c12a367139d3b30ec7056ac0b6029aa5bca8ec4537b206c11",
+      "bytes": 8013,
+      "attribution": "#907 native World lattice donor; synthesis external-owner scheduling where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/synthesis-integration.md",
+      "status": "added",
+      "blob": "90c83fc302d91563768b83993fc2fbca3b00274e",
+      "sha256": "392bda7ef13ff20bc5a5769cc37e22fc05d76c8b6fecbcc596316842b1a709ab",
+      "bytes": 9836,
+      "attribution": "#907 native World lattice donor; synthesis external-owner scheduling where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "status": "added",
+      "blob": "453f0719672b9c7b80d67258709c75c1594a4d28",
+      "sha256": "6155147b709d4859ddb0d345ecad4342d7346b104e6c6b2c2e007e125db70ba5",
+      "bytes": 15042,
+      "attribution": "#907 native World lattice donor; synthesis external-owner scheduling where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "status": "added",
+      "blob": "077f2864fafccb619d91df64c95f9584aa5233b6",
+      "sha256": "dfef05adba77f5b05c9353e9aa9bf4a9e7671a4071adad233554c998a7113011",
+      "bytes": 10765,
+      "attribution": "#907 native World lattice donor; synthesis external-owner scheduling where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+      "status": "added",
+      "blob": "e3f32491c9e817abbfb54bcf09eac1d5350d564e",
+      "sha256": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd",
+      "bytes": 13497,
+      "attribution": "#907 native World lattice donor; synthesis external-owner scheduling where changed"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "status": "added",
+      "blob": "32aa8faa1ddf5c1cb6db24b073fbf31167eb6973",
+      "sha256": "da06a8a9aac64dca1b2df55dc43611c6c322d543ce11488937caa6ab4dcdc04c",
+      "bytes": 19046,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/canonical.py",
+      "status": "added",
+      "blob": "40304a1bb1a147ecd5e7dc9455c568e420c15dc4",
+      "sha256": "6b12fe492f4d365414de3b610e708f48dba6895bc1157c5a7dd137e39cd0a370",
+      "bytes": 6837,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/capture_witness.cpp",
+      "status": "added",
+      "blob": "a8e3b783de46bb5b6448af1657e6d0cc27fc9631",
+      "sha256": "55d867195228d51b617a4d49002ec9f89b62ad452fdb40a974d9e4ca92f22ec6",
+      "bytes": 4071,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/common_register.py",
+      "status": "added",
+      "blob": "9a865f7c1e97b23b0fdf47e912e1487796e34b7a",
+      "sha256": "48e4d15b40a12653ebcffb80c2edf7046453920c5e1c38471715c50af8bfc70b",
+      "bytes": 2108,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/package_windows.py",
+      "status": "added",
+      "blob": "098656b5d76f9901f66f1739898fe6d3a0f7534e",
+      "sha256": "f7260ed0d5286163b1a6930a21da0a7c978288acfd79c84b4d712ceca6b40030",
+      "bytes": 10134,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/readback_artifacts.py",
+      "status": "added",
+      "blob": "c823c7c4208d6e582b37d825ab5d1d56568ebf9d",
+      "sha256": "071ac4ec09ff3cd8d0bcb5bef477eb97c0875ce6fe64381f1da3b96866ee9f73",
+      "bytes": 1585,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_auxiliary.py",
+      "status": "added",
+      "blob": "c2548186a00f14faa766be325636c322ab6cea81",
+      "sha256": "799ea432c6b85db00e299f0c98d6dee5fa205207264d72a687c78db7e2dd3015",
+      "bytes": 3920,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_engine.py",
+      "status": "added",
+      "blob": "92ae718606565d2121cfbbe4f2f75127b8a3b28b",
+      "sha256": "ddfd1b0eb8a2c5a052fc430467ec163d2578f1d2e7c8d50ea55877d2bdbcc300",
+      "bytes": 20852,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_inherited_motion.py",
+      "status": "added",
+      "blob": "98a28ea0c2fa09d6097e2c7fc9ad6ca20550cc26",
+      "sha256": "5ca624b650e73cf567bc4969ff6f55a84a5f53d4a2f1f195740761c1e26392be",
+      "bytes": 8677,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_lifecycle.py",
+      "status": "added",
+      "blob": "2ac1c577bd11200b04e3946c9de0299fc5d53b41",
+      "sha256": "d1cf291d92b0be64e91083109f47c58650285deed8d97f11d1be87c2e2597558",
+      "bytes": 17114,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_control.py",
+      "status": "added",
+      "blob": "14fb160ee9d3404008f582c084d267dee2d13333",
+      "sha256": "4586c14cc886f7cffe2dcdb2c091fad2c2ffbf54a20e68c7e34c6a21078f2be3",
+      "bytes": 7722,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_lifecycle.py",
+      "status": "added",
+      "blob": "d9a4427c2ac59af824da922633a0094d8389283f",
+      "sha256": "e7c04988792d82e660dab140d24c3878b524e930b70b063cb8fa0bbe2d8209ec",
+      "bytes": 7973,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_micro_material.py",
+      "status": "added",
+      "blob": "e4d92c478e411decf90ac95abed023a957361968",
+      "sha256": "7b6bea2749ecd7ab640a976dc327ff3dd1e5f6b52a9539e76980512dcb95a7fb",
+      "bytes": 15199,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_translating_native.py",
+      "status": "added",
+      "blob": "b41197310f449fad8ce9de7b2a42a85a6a064bc9",
+      "sha256": "edb66199a2be8e75fea267d7ec223085e360483be3d7775804e781b29f756f41",
+      "bytes": 10383,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_build_custody.py",
+      "status": "added",
+      "blob": "16e899fdb748db6906215146bc6ea3394bb69146",
+      "sha256": "f97be70b3d3c9191b2fa2bd7cbbb5e998443199fbba8dc84618a2bcc1b29da99",
+      "bytes": 1317,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_canonical.py",
+      "status": "added",
+      "blob": "4b8ecd0ec59daccbe583c4264b1f94e0664dc780",
+      "sha256": "c4c45bd6a7df8e26f7820b7b5ef0ac0d3750061a24e6bb8493e5e29f316cda19",
+      "bytes": 3872,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_engine_oracle.py",
+      "status": "added",
+      "blob": "4d8f321566e5142e5bb03f12812dc0229ca18d18",
+      "sha256": "f94b886189a974b20d57b02970c7dad900e814b84174f10333d329514372d938",
+      "bytes": 9513,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_inherited_motion_oracle.py",
+      "status": "added",
+      "blob": "e1ebf8a5a7951e3f712a6f761fe2ee3252b2caed",
+      "sha256": "af6b82425abd1aa19f195c6e64bfbcd87b4eb1740b23aad92525db5d32ce23ff",
+      "bytes": 4532,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_lifecycle_oracle.py",
+      "status": "added",
+      "blob": "952124e18dff8a9bee98baad46aec3c98ba2a287",
+      "sha256": "99a6944ec7a7e79352eef0f5cba3d00081da2ea620083862b7178585a99dfcb6",
+      "bytes": 4938,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/test_micro_material_oracle.py",
+      "status": "added",
+      "blob": "40dc9c498bcf8af1aefffadc1ee82e8cc6350977",
+      "sha256": "3a7e3b30a402de22771131e9318ec8845890468946c17972b1491bb61e07093f",
+      "bytes": 3000,
+      "attribution": "Synthesis source-bound build and independent qualification apparatus"
+    }
+  ]
+}

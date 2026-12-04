@@ -1,0 +1,164 @@
+{
+  "schema": "cybersand.m5.synthesis-source-selection.v1",
+  "authenticated_on": "2026-12-04",
+  "repository": "https://github.com/techrote/cybersand",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "authentication_method": "Independent repository connector read of PR heads, Git commit/tree objects, workflow run source identities, job conclusions and common file blob identities.",
+  "foundation": {
+    "application": {
+      "commit": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+      "tree": "8d1922dd773b4b186e9a24353213ab4118bd1f27"
+    },
+    "published_runtime": {
+      "commit": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "tree": "0cb9dc8aa289dc51f4b165befa50271ebd5ad1c8"
+    },
+    "selected_backend": {
+      "godot": "4.7.stable.official.5b4e0cb0f",
+      "addon": "0.35.2",
+      "rapier2d": "0.35.1",
+      "correction": "cooperative deferred-BVH",
+      "migration_0361": false
+    },
+    "native_build": {
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "scons": "4.10.1",
+      "linux_godot_archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+      "linux_compiler": "GCC 13.3.0",
+      "linux_linker": "GNU ld 2.42"
+    }
+  },
+  "donors": [
+    {
+      "pr": 908,
+      "role": "Authoritative Registry/Coordinator integration base",
+      "head": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+      "head_tree": "8da17b01014647de5fb6fbc2f225d6b23b8c7ff8",
+      "implementation": "2b43a573eb0d24d8cf599e9d02169b9972d28432",
+      "implementation_tree": "da9aa2709ac0e1ecd07321ee58c63c31f3070732",
+      "source_head_difference": "Two audit-only commits; only README.md and qualification.json added.",
+      "campaign": 47389454217,
+      "campaign_head": "2b43a573eb0d24d8cf599e9d02169b9972d28432",
+      "campaign_conclusion": "success",
+      "verified_jobs": 8,
+      "scope": "Actual native Registry and World; synthetic physical receipts only",
+      "retained_limitations": [
+        "No actual Godot/Rapier transfer at donor",
+        "Sixteen native roster records, not sixteen physical bodies",
+        "One stationary grid-aligned RedBrick holder",
+        "No dynamic destination",
+        "No injected exceptional partial-commit campaign"
+      ]
+    },
+    {
+      "pr": 907,
+      "role": "Selective native lattice debris donor",
+      "head": "de3f5bdb1a31c3dca06389b7e415c8aaefa02a68",
+      "implementation": "d70e91ad376ff721c4f05edf1c7f2b770cf1027d",
+      "implementation_tree": "a15672a7878982dc6df3ebb176f36924ad6deef7",
+      "campaign": 47387608232,
+      "campaign_head": "d70e91ad376ff721c4f05edf1c7f2b770cf1027d",
+      "campaign_conclusion": "success",
+      "scope": "Fixture-owned actual native World; no authoritative Registry source transfer",
+      "retained_limitations": [
+        "Lattice lane must not independently tick shared application World",
+        "Motion sidecar owns zero material",
+        "Early-settling dense specimen is not sustained destruction throughput",
+        "Off-grid carrier remains reference custody"
+      ]
+    },
+    {
+      "pr": 906,
+      "role": "Selective compact mechanics and destination-contract donor",
+      "head": "f17fbb2bdb45043c677871d298dfc83dab1b277b",
+      "comparison_implementation": "55fa0e92a776685ef7d376d95a71a909a0da01c2",
+      "comparison_tree": "ab09495ba826e28890e140f7f2166aa099eb6f23",
+      "comparison_campaign": 47387069091,
+      "comparison_campaign_head": "55fa0e92a776685ef7d376d95a71a909a0da01c2",
+      "comparison_campaign_conclusion": "success",
+      "contract_campaign": 47388145192,
+      "contract_campaign_head": "f17fbb2bdb45043c677871d298dfc83dab1b277b",
+      "contract_campaign_conclusion": "success",
+      "scope": "Actual isolated selected-backend comparison; separate native destination seam tests",
+      "retained_limitations": [
+        "All comparative physical dispositions INCONCLUSIVE",
+        "17-cell and 32-cell compact adverse results retained",
+        "No actual Registry material admission",
+        "256 isolated bodies exclude native coupling and application presentation"
+      ]
+    }
+  ],
+  "common_contract": {
+    "directory": "tools/objectshard_m5/representation_transitions",
+    "identical_on_all_three_heads": {
+      "transfer_contract.hpp": "6f63d7480004b3c47f84f3da3f11e5cea05893d3",
+      "evidence.schema.json": "f9c3ea438b82ff25e3e7f22e3aaff67f915a55a7",
+      "fixtures.py": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001"
+    },
+    "reducer": {
+      "path": "reduce.py",
+      "blob": "ea9a0ac0af7c2f4695eea3888fd25e7b20d515e4",
+      "present_on": [
+        908
+      ],
+      "absent_on": [
+        906,
+        907
+      ],
+      "semantics": "Closed inventory only; rejects unregistered sources, sinks and transformations. Does not prove physical acknowledgements."
+    },
+    "common_case_count": 405,
+    "fully_matched_integrated_status_at_start": "NOT_RUN",
+    "digest_note": "FragmentReservation.payload_digest is the full source-parent payload. FragmentCapture.component_digest binds component root, ordered atom source/local indices, exact material tuple, role and schedule. These are separate identities."
+  },
+  "retained_failures": [
+    {
+      "run": 47378814973,
+      "scope": "Historical transition provenance",
+      "reason": "Workflow inventory lacked explicit max-parallel"
+    },
+    {
+      "run": 47387449941,
+      "scope": "Historical transition Coordinator fixtures",
+      "reason": "Occupancy domain 32768 did not satisfy requested coherent area 65536"
+    },
+    {
+      "run": 47389468677,
+      "head": "2b43a573eb0d24d8cf599e9d02169b9972d28432",
+      "scope": "Latest donor documentation/provenance",
+      "actual_status": "completed",
+      "actual_conclusion": "cancelled",
+      "note": "Donor audit recorded in_progress; independently refreshed to cancelled. Not a passing provenance gate."
+    },
+    {
+      "scope": "Custom discrete solver",
+      "pass": 207,
+      "fail": 513,
+      "total": 720,
+      "complete_barrier_crossings": 171
+    },
+    {
+      "scope": "Analytical infinite-plane solver",
+      "pass": 720,
+      "total": 720,
+      "note": "Limited plane domain, not solved general CCD"
+    },
+    {
+      "scope": "Supplementary finite diagnostic",
+      "scoped_pass": 193,
+      "inconclusive": 99,
+      "note": "Not a complete collision solver"
+    }
+  ],
+  "invariants": {
+    "persistent_cell_bytes": 8,
+    "full_coherent_bodies": 16,
+    "cells_per_full_body": 16384,
+    "aggregate_coherent_area": 65536,
+    "rectangles_per_full_body": 512,
+    "aggregate_coherent_shapes": 1024,
+    "global_terrain_rectangles": 32768,
+    "structures_default": false
+  },
+  "integration_actual_execution": "No synthesis execution is inferred from donor passes. Separate gate evidence required."
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "cybersand.m5.synthesis-visual-review.v1",
+  "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+  "campaign": 47433505211,
+  "platform": "Linux hosted software OpenGL Compatibility",
+  "scope": "Principal visually inspected all four unchanged actual application captures and independently checked image bytes and dimensions against the exact-source graphical report. This supplements actual resource/custody reducers; a screenshot alone is not physical proof.",
+  "captures": [
+    {
+      "bytes": 171134,
+      "case": "m5-capacity-before",
+      "file": "object-shard-m5-capacity-before.png",
+      "height": 1080,
+      "sha256": "b28af26921a88af331435cb4ff55ca224c8ce983d1c0da9cb66c3b987adf629b",
+      "width": 1920,
+      "visually_reviewed": true,
+      "visible_state": {
+        "full_bodies": 16,
+        "coherent_redbrick": 816,
+        "native_redbrick": 0,
+        "compact_redbrick": 0,
+        "committed_held": 0,
+        "native_tick": 1
+      }
+    },
+    {
+      "bytes": 168741,
+      "case": "m5-static-native-placement",
+      "file": "object-shard-m5-static-native-placement.png",
+      "height": 1080,
+      "sha256": "e319cd657d33ed1d10f6c5d7d65c2cd15c3527ba5f39d624ea50bec8dc43b3d9",
+      "width": 1920,
+      "visually_reviewed": true,
+      "visible_state": {
+        "full_bodies": 16,
+        "coherent_redbrick": 790,
+        "native_redbrick": 25,
+        "compact_redbrick": 0,
+        "committed_held": 0,
+        "native_tick": 1,
+        "total_redbrick": 815
+      }
+    },
+    {
+      "bytes": 169075,
+      "case": "m5-moving-native-debris",
+      "file": "object-shard-m5-moving-native-debris.png",
+      "height": 1080,
+      "sha256": "6aa4ba93c996802b10036b6d3cbc60807a5273a41a54b21a94c17eff3e098ef1",
+      "width": 1920,
+      "visually_reviewed": true,
+      "visible_state": {
+        "full_bodies": 16,
+        "coherent_redbrick": 790,
+        "native_redbrick": 25,
+        "compact_redbrick": 0,
+        "active_native_claims": 0,
+        "deposited_native_cells": 25,
+        "native_tick": 91,
+        "total_redbrick": 815
+      }
+    },
+    {
+      "bytes": 175264,
+      "case": "m5-mixed-destruction",
+      "file": "object-shard-m5-mixed-destruction.png",
+      "height": 1080,
+      "sha256": "d05f781d50ea30a4f42a6ad9b8f96b8770c03453d2cc86b13fc82cfd588debe2",
+      "width": 1920,
+      "visually_reviewed": true,
+      "visible_state": {
+        "full_bodies": 16,
+        "coherent_redbrick": 764,
+        "native_redbrick": 25,
+        "compact_redbrick": 25,
+        "compact_slots": 1,
+        "committed_held": 0,
+        "native_tick": 121,
+        "total_redbrick": 814
+      }
+    }
+  ],
+  "findings": [
+    "Capacity and mixed controls, actual full-body count, native/compact/held census and explicit limitations are readable at 1920x1080.",
+    "Static placement retains total 815 after one authored bridge cut; release adds no matter.",
+    "The moving-debris capture is a deposited state with zero active claims, not a claim of sustained motion at capture.",
+    "Mixed capture shows sixteen full bodies, one 25-cell compact slot,25 native cells and814 total after two authored bridge cuts."
+  ],
+  "owner_hardware_acceptance": false,
+  "production_admission": false
+}

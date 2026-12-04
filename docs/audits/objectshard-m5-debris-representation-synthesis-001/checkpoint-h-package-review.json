@@ -1,0 +1,135 @@
+{
+  "schema": "cybersand.m5.independent-evaluator-artifact-review.v1",
+  "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "artifact_archive_bytes": 99563736,
+  "artifact_archive_sha256": "18e70cb76aee04f17f7a064a347d89c2a2490922bf8d31e79325f891a101c260",
+  "produced_archive": "CyberSand-ObjectShard-M5-Synthesis-Windows-6c008c411beb9fbfb0fd8546f30850e2c7cecbdf.zip",
+  "produced_archive_bytes": 100050558,
+  "produced_archive_sha256": "e9ce7c729c565dd75ba24d17632ce0a22673818b9dc1df17a2e693eaacf80055",
+  "both_archive_crcs": "PASS",
+  "complete_manifest_entries_verified": 1799,
+  "manifest_sha256": "444023f085c0ff46d22f7906a598859c5babd2b50294457fe053f584fc4abdac",
+  "packaged_compiled_inputs_verified": 35,
+  "native_runtime_bytes": 8483328,
+  "native_runtime_sha256": "68506cc3a26ec3cfff62e1540cd57b9b14ed970acd90233d1b2649dacd9e2c01",
+  "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+  "reviewer_sha256": "5653d0ac2d9ff9e5e6692d2f3d0a45ffbb38050784f231106e5a4b6abf5c2a94",
+  "complete_package_qualification": true,
+  "display_observation": {
+    "configured_target": [
+      1920,
+      1080
+    ],
+    "logical_size": [
+      1920.0,
+      1080.0
+    ],
+    "rendered_viewport_pixels": [
+      1028,
+      578
+    ],
+    "screen_pixels": [
+      1024,
+      768
+    ],
+    "window_pixels": [
+      1028,
+      749
+    ]
+  },
+  "target_resolution_exercised": false,
+  "captures": [
+    {
+      "bytes": 74391,
+      "case": "m5-capacity-before",
+      "file": "windows-captures/object-shard-m5-capacity-before.png",
+      "height": 578,
+      "sha256": "38844ececc192b792d3ee03506c2cc73c0288735960f5ae29791dcb9292b24c3",
+      "width": 1028
+    },
+    {
+      "bytes": 72872,
+      "case": "m5-static-native-placement",
+      "file": "windows-captures/object-shard-m5-static-native-placement.png",
+      "height": 578,
+      "sha256": "2fa74795138d4257352c19e2afb432f4295cd423ccab4328950c7127dfe64ae0",
+      "width": 1028
+    },
+    {
+      "bytes": 72787,
+      "case": "m5-moving-native-debris",
+      "file": "windows-captures/object-shard-m5-moving-native-debris.png",
+      "height": 578,
+      "sha256": "6bccd46a81242eb206c514c5ec31d0eb5fa70b1b2d31ee9ef6b162ae38cbebaa",
+      "width": 1028
+    },
+    {
+      "bytes": 75871,
+      "case": "m5-mixed-destruction",
+      "file": "windows-captures/object-shard-m5-mixed-destruction.png",
+      "height": 578,
+      "sha256": "68a61b2fec9f09bc4ad34b8b47c83e6daf9e1a1e8fd7484f8c723a184b318ded",
+      "width": 1028
+    }
+  ],
+  "production_admission": false,
+  "owner_physical_acceptance": false,
+  "campaign": 47433505211,
+  "artifact_id": 15896272193,
+  "independent_raw_review_sha256": "4c1c32f5fc2533c77f685c35da65c8477440d7623e3183e464c8b1248eb39076",
+  "raw_review_retained_as": "package-review/independent-evaluator-review.json in the durable evidence archive",
+  "review_scope": "Exact produced bytes plus independently parsed actual Windows receipts; exact native-source build is separately bound by checkpoint-h-6c008c41.json.",
+  "extracted_launches": {
+    "extracted-graphical-launch": {
+      "actual_executable_project_scene": "PASS",
+      "display": "Windows",
+      "log_sha256": "d3eaf54f0594deec617867139caa77e48ce763afa5dca86d2d751b027100a192",
+      "returncode": 0
+    },
+    "extracted-owner-launcher": {
+      "actual_executable_project_scene": "PASS",
+      "display": "headless",
+      "log_sha256": "7c2a3fafbe841038cf70161c33c86c571e56e766005afb732bf362ddb1cbbda2",
+      "returncode": 0
+    }
+  },
+  "actual_graphical_launch_qualified": true,
+  "actual_default_owner": {
+    "qualified": true,
+    "joined": true,
+    "returncode": 0,
+    "timed_out": false,
+    "diagnostics": [],
+    "log_sha256": "2a06ab67fd0202e3cd2c3aad6c8022d8a96947c48275fa7e9c737485bf3d645b",
+    "seconds": 10.562999999999988,
+    "mode": "actual no-argument owner CMD",
+    "wm_close": [
+      {
+        "message": "WM_CLOSE",
+        "pid": 6192,
+        "window": 917638
+      }
+    ],
+    "actual_executable_project_scene": "Independently authenticated against the freshly extracted GUI, project and laboratory scene"
+  },
+  "long_engine_path_refused_before_engine": true,
+  "missing_native_refused_before_engine": true,
+  "principal_visual_review": {
+    "reviewed_actual_windows_images": [
+      "m5-capacity-before",
+      "m5-mixed-destruction"
+    ],
+    "findings": [
+      "Actual full-body and total material counts agree with the Linux laboratory states.",
+      "The constrained hosted rendered viewport makes dense controls and text small; this is not Windows target-resolution or owner visual acceptance."
+    ],
+    "linux_visual_review": "linux-visual-review-6c008c41.json"
+  },
+  "retained_failed_predecessors": [
+    "checkpoint-e-package-failure.json",
+    "checkpoint-f-package-failure.json",
+    "checkpoint-g-package-failure.json"
+  ]
+}

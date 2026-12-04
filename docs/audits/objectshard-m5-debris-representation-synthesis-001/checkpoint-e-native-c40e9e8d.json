@@ -1,0 +1,567 @@
+{
+  "schema": "cybersand.m5.checkpoint-e-native-readback.v1",
+  "source": "c40e9e8d341e260879f141e3d5a5287887d1b58e",
+  "tree": "1559f6e699dd308abdf393555fe2e28967c6333e",
+  "campaign": 47420484032,
+  "modes": [
+    {
+      "mode": "normal",
+      "artifact": {
+        "id": 15886886258,
+        "archive_sha256": "a8a1a2be16cfb308e8ee8c57eda050ddc19cad80b8ba578a282e2fe1ac8d78f8",
+        "crc": "PASS"
+      },
+      "required_ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "ordinary_checks": 156160,
+      "all_required_executions_pass": true,
+      "rows": [
+        {
+          "label": "reference",
+          "process_pass": true,
+          "log_sha256": "5ab24733ccbbaff2ba28bf9abb275af151e2109a43a1ae1d7f0928b6b906f7bc",
+          "binary_sha256": "3fbcd788c0e72304c9107b3fe6eea94d76b2b4929fcd55c77831f99d5d6e79f4",
+          "binary_size": 446880,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "original-capture",
+          "process_pass": true,
+          "log_sha256": "5f57268de34bb161c20d6f5a111b63d94fbb5e2c411a31df7a19a462cdd16ae1",
+          "binary_sha256": "b548bb79889316a3d4d7139c72925523c4f57ace548e884a360474b45e571584",
+          "binary_size": 1042288,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "canonical-capture",
+          "process_pass": true,
+          "log_sha256": "cc30f03ecf670a56ecaf20b3349d41bccea555516d712f1f83fbe291a156ffb3",
+          "binary_sha256": "1a9611eec3de97cc3bbe4a6733346ac3e2a488191fc2607441c4c3aa236f91c2",
+          "binary_size": 909480,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "micro-destination-contract",
+          "process_pass": true,
+          "log_sha256": "b0285234477810bdd6bf34592c80e27f25492947bea43c081ba8f625572ccbdc",
+          "binary_sha256": "3395cceeb22f1c6565567eca0e0fbda72e7b97da0c97c0582f258d63d3824663",
+          "binary_size": 707024,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "original-reducer",
+          "process_pass": true,
+          "log_sha256": "d260fb9c4e512e97b467b3e692a3dc3b7f5329527ca149804215bd3593b6f4eb"
+        },
+        {
+          "label": "independent-oracle-controls",
+          "process_pass": true,
+          "log_sha256": "62d27402c4dcd46193ba9ea861f982d6a49550b78376c459d8a2592d8d67b8aa"
+        },
+        {
+          "label": "common-registry",
+          "process_pass": true,
+          "log_sha256": "f074af1973a1048e1238bf6196279671dc6e47f07628a4f41d5eac37ca6a4307"
+        },
+        {
+          "label": "storage",
+          "process_pass": true,
+          "log_sha256": "d7f7736451d121f6831a8336d0828e6d3e2f79f362096e965ce56bbfbe9bcd91",
+          "binary_sha256": "1f93077a13f525be461e56de53005e61781943ee484bf4b26cb6858565785ce4",
+          "binary_size": 13971488,
+          "binary_artifact_verified": false,
+          "checks": 13672,
+          "failures": 0
+        },
+        {
+          "label": "contact",
+          "process_pass": true,
+          "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7",
+          "binary_sha256": "5b5f9ebc102dc9af9e848bf267f384a78ddc5aa8eaf191da131e1c9c24e5053d",
+          "binary_size": 13975120,
+          "binary_artifact_verified": false,
+          "checks": 81255,
+          "failures": 0
+        },
+        {
+          "label": "chemistry",
+          "process_pass": true,
+          "log_sha256": "06a8fc85daa6e3943d6b22f779c2e62bb84c745dcc8e0eeb0dd708fff3233bda",
+          "binary_sha256": "0e9e61d1848956e89e66cc9cb346aaf3875420dd8dec0f14bf3e6ce5df933102",
+          "binary_size": 14269568,
+          "binary_artifact_verified": false,
+          "checks": 4472,
+          "failures": 0
+        },
+        {
+          "label": "coordinator",
+          "process_pass": true,
+          "log_sha256": "59fa3ef12c8eeab8e80acbcdccd02267d6b855492f12676b96ec1158a7a718ec",
+          "binary_sha256": "6741f2c19dd969680e9e1a70d84a6f813707da0911f72d2541b2fb21a989e6e1",
+          "binary_size": 17499256,
+          "binary_artifact_verified": false,
+          "checks": 21386,
+          "failures": 0
+        },
+        {
+          "label": "admission",
+          "process_pass": true,
+          "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+          "binary_sha256": "19121bd64cbddda245e81b359ccc188590bd89e1e0685280bf40f32df18ea054",
+          "binary_size": 14406808,
+          "binary_artifact_verified": false,
+          "checks": 28092,
+          "failures": 0
+        },
+        {
+          "label": "external_fire",
+          "process_pass": true,
+          "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f",
+          "binary_sha256": "38417bc45eb7670a4637aa8a3206db53e43d22e7a5f907790f56631d79ae0ec3",
+          "binary_size": 14290656,
+          "binary_artifact_verified": false,
+          "checks": 7261,
+          "failures": 0
+        },
+        {
+          "label": "material_census",
+          "process_pass": true,
+          "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54",
+          "binary_sha256": "6523b2a93f2975f5b475c3cd7767556e72ffa5aeb719a727d5fe490dc770afd5",
+          "binary_size": 14233952,
+          "binary_artifact_verified": false,
+          "checks": 22,
+          "failures": 0
+        },
+        {
+          "label": "native-owner",
+          "process_pass": true,
+          "log_sha256": "e0d798107a4adf1de0267d58cf208125e2bb231c643034b9f07593e3519ba5ca",
+          "binary_sha256": "5aea7f63fad9ff3f3fbadf1263f4168371e7b790a4f1551a7b53f5f3b1e7e2c2",
+          "binary_size": 10940368,
+          "binary_artifact_verified": true,
+          "checks": 48517
+        }
+      ],
+      "compiler_frontiers": [],
+      "independent_readback_sha256": "b56fdd68c8ef6c1601a3cb0f6aed59715695f12d117a74bc49c752fd257e66e5"
+    },
+    {
+      "mode": "sanitizer",
+      "artifact": {
+        "id": 15889500635,
+        "archive_sha256": "42a1233db85f0ba4905840d342d2d3922360f252a03a5241ca4f9d641eebb2a9",
+        "crc": "PASS"
+      },
+      "required_ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "ordinary_checks": 156160,
+      "all_required_executions_pass": true,
+      "rows": [
+        {
+          "label": "reference",
+          "process_pass": true,
+          "log_sha256": "5ab24733ccbbaff2ba28bf9abb275af151e2109a43a1ae1d7f0928b6b906f7bc",
+          "binary_sha256": "2f6f133649d78c745503c778d8901816e18440d60a3e38d5dd34756ad79386e7",
+          "binary_size": 1743896,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "original-capture",
+          "process_pass": true,
+          "log_sha256": "5f57268de34bb161c20d6f5a111b63d94fbb5e2c411a31df7a19a462cdd16ae1",
+          "binary_sha256": "3654bc5a661213b1acc537141167459a023b02ea82d36fbfa3521c4aae50caa0",
+          "binary_size": 3883096,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "canonical-capture",
+          "process_pass": true,
+          "log_sha256": "cc30f03ecf670a56ecaf20b3349d41bccea555516d712f1f83fbe291a156ffb3",
+          "binary_sha256": "0078d20fe816d8cde35a52fd89db8dab10a7dfd469ddde35cf75df091e8e26aa",
+          "binary_size": 3355992,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "micro-destination-contract",
+          "process_pass": true,
+          "log_sha256": "b0285234477810bdd6bf34592c80e27f25492947bea43c081ba8f625572ccbdc",
+          "binary_sha256": "7aa64a81fc87ae93401460ff3947f810fbfd080173d610dfa5178c33fcf5c44a",
+          "binary_size": 2603136,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "original-reducer",
+          "process_pass": true,
+          "log_sha256": "d260fb9c4e512e97b467b3e692a3dc3b7f5329527ca149804215bd3593b6f4eb"
+        },
+        {
+          "label": "independent-oracle-controls",
+          "process_pass": true,
+          "log_sha256": "8eff03eaa5e8207bae48d031591845374a85e4d3a6be5e37d72fab8fe3289051"
+        },
+        {
+          "label": "common-registry",
+          "process_pass": true,
+          "log_sha256": "21672aa793831844d0de47786979df37023c6eedbebdee78e4c09bb3f0330677"
+        },
+        {
+          "label": "storage",
+          "process_pass": true,
+          "log_sha256": "d7f7736451d121f6831a8336d0828e6d3e2f79f362096e965ce56bbfbe9bcd91",
+          "binary_sha256": "e15dc44d0c8108f93406a4ac5dad8b73e54a044cafef6fe823b4b057c4b523e3",
+          "binary_size": 72914456,
+          "binary_artifact_verified": false,
+          "checks": 13672,
+          "failures": 0
+        },
+        {
+          "label": "contact",
+          "process_pass": true,
+          "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7",
+          "binary_sha256": "599df191e39a0d340806823d7e763536b04fba19d42db7c39581a839c62cf573",
+          "binary_size": 72709496,
+          "binary_artifact_verified": false,
+          "checks": 81255,
+          "failures": 0
+        },
+        {
+          "label": "chemistry",
+          "process_pass": true,
+          "log_sha256": "06a8fc85daa6e3943d6b22f779c2e62bb84c745dcc8e0eeb0dd708fff3233bda",
+          "binary_sha256": "c713d7791e8e586515ebcc21ebe672162c7eb3f3bedcc3f8f86fe8f1d572c3c8",
+          "binary_size": 73618648,
+          "binary_artifact_verified": false,
+          "checks": 4472,
+          "failures": 0
+        },
+        {
+          "label": "coordinator",
+          "process_pass": true,
+          "log_sha256": "59de3d725e1ec99d42d6b2d4db7d425b53e44b88aafa1fbdd35abc3266804c2d",
+          "binary_sha256": "ce5a9c8db5565fdabad15401fb04e0ad0b105f9087a5ece85ec72fbb8736ecad",
+          "binary_size": 81325392,
+          "binary_artifact_verified": false,
+          "checks": 21386,
+          "failures": 0
+        },
+        {
+          "label": "admission",
+          "process_pass": true,
+          "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+          "binary_sha256": "b2ccdcfbd04975743f6ff11b13266efa665880fa6f64ac828cc52fd00d81e139",
+          "binary_size": 73541504,
+          "binary_artifact_verified": false,
+          "checks": 28092,
+          "failures": 0
+        },
+        {
+          "label": "external_fire",
+          "process_pass": true,
+          "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f",
+          "binary_sha256": "b3200e1dc0a0b1edbe6d0d10526200446edbc28a551284586c068d5497aa04a7",
+          "binary_size": 73081776,
+          "binary_artifact_verified": false,
+          "checks": 7261,
+          "failures": 0
+        },
+        {
+          "label": "material_census",
+          "process_pass": true,
+          "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54",
+          "binary_sha256": "ec16229ef932fb2c95d1d9c7187bb415c77ed3dbc81ddb3e1e59dd7000f98b41",
+          "binary_size": 73466288,
+          "binary_artifact_verified": false,
+          "checks": 22,
+          "failures": 0
+        },
+        {
+          "label": "native-owner",
+          "process_pass": true,
+          "log_sha256": "e0d798107a4adf1de0267d58cf208125e2bb231c643034b9f07593e3519ba5ca",
+          "binary_sha256": "3ce6c2d98f42b0b60504a5865340d3a2c4c487479a076d4270530e231192cce3",
+          "binary_size": 56627152,
+          "binary_artifact_verified": true,
+          "checks": 48517
+        }
+      ],
+      "compiler_frontiers": [],
+      "independent_readback_sha256": "38620d3b945c4d72dfe368598ee8728a9978c33b3503ba58579cba34e89a8dbb"
+    },
+    {
+      "mode": "msvc",
+      "artifact": {
+        "id": 15889685385,
+        "archive_sha256": "390ac6af2a390c334825d9496ad15a1f4019b11b647698c0a9a6013ed391832d",
+        "crc": "PASS"
+      },
+      "required_ordinary_tests": [
+        "storage",
+        "contact",
+        "chemistry",
+        "coordinator",
+        "admission",
+        "external_fire",
+        "material_census"
+      ],
+      "ordinary_checks": 156160,
+      "all_required_executions_pass": true,
+      "rows": [
+        {
+          "label": "reference",
+          "process_pass": true,
+          "log_sha256": "cd799c3873ffe5150b039e523bb6e7d2bd8e2e99a8f186860f3a3d60560af9ab",
+          "binary_sha256": "277656758be7e128e05ae9cf68e328c0ff1e229fcd23720b6be9b831c036ab18",
+          "binary_size": 291840,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "original-capture",
+          "process_pass": true,
+          "log_sha256": "4ddb687d36027cdc77cc36507c501030b8dffb536d05b51cd06f1b5f3432499e",
+          "binary_sha256": "181fcbda2063b1c02c4d64a1885d0bae5ff041b3e605e1cf9d5c5d2c8e28fd7e",
+          "binary_size": 313344,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "canonical-capture",
+          "process_pass": true,
+          "log_sha256": "5c53d4a6a4b980c4f6c0ed9b3ed6bd56eca5ef387c70d738e7ed1c3c946cd37d",
+          "binary_sha256": "340136e5cb094ea80e742a8c7bb0001782c80b977e6c6e3b7f4e03a573dcc73a",
+          "binary_size": 299008,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "micro-destination-contract",
+          "process_pass": true,
+          "log_sha256": "baa1eadd95de376ae72bf42ebc87d5ae5d22d488642502266ad10f4649455494",
+          "binary_sha256": "b05668257435f96af6466cafdb44797a4fb1e0e69a4819d895bc4f0da0693517",
+          "binary_size": 296448,
+          "binary_artifact_verified": true
+        },
+        {
+          "label": "original-reducer",
+          "process_pass": true,
+          "log_sha256": "28411d0dd26784793f880c111b6eb46473a5292556ba756d9d492ee733295dc0"
+        },
+        {
+          "label": "independent-oracle-controls",
+          "process_pass": true,
+          "log_sha256": "d2000a437ccfe62266ac1acc6631dd1fa8186225f8d6b4d66352f945b27321ee"
+        },
+        {
+          "label": "common-registry",
+          "process_pass": true,
+          "log_sha256": "b0a029b9190917c32b0a3b2bbde626a17f93de0cf4ee1f423e4a21dbb1cb737c"
+        },
+        {
+          "label": "storage",
+          "process_pass": true,
+          "log_sha256": "145c3b497beecabf9622a903ccd9b7debc628831ef0a5a64fcabb786a0c65701",
+          "binary_sha256": "fa3f9e5e0b961d5333f2de824df57edc32b46c406b2268a8f116bb85ede70468",
+          "binary_size": 286720,
+          "binary_artifact_verified": true,
+          "checks": 13672,
+          "failures": 0
+        },
+        {
+          "label": "contact",
+          "process_pass": true,
+          "log_sha256": "bad17c6f3da1f97c6b2fae2c88abdf2f51a4fb9e12827aec99f4fb783af0f8be",
+          "binary_sha256": "739b0b168dfb30d33a8232b39ed9235f129d5b3d0b1fd0077441dbb77bdd788c",
+          "binary_size": 284672,
+          "binary_artifact_verified": true,
+          "checks": 81255,
+          "failures": 0
+        },
+        {
+          "label": "chemistry",
+          "process_pass": true,
+          "log_sha256": "b1c7cf89ecf9d58b4aa8ea617785efc61a1e4ddd5c7e982ed0a955eac23b7a71",
+          "binary_sha256": "574ed0ce29027334511d7968a2fb49a69d017120a718688de466dbb79e57ca47",
+          "binary_size": 839680,
+          "binary_artifact_verified": true,
+          "checks": 4472,
+          "failures": 0
+        },
+        {
+          "label": "coordinator",
+          "process_pass": true,
+          "log_sha256": "b648c8ae853a7d507b5f5b3dc56201e452c3f5ee32440cb3c6a815ec28ffc573",
+          "binary_sha256": "53e944c307847b98f91854b7fc32a92822787fe84f4e8bb1097d52464ae54530",
+          "binary_size": 1489920,
+          "binary_artifact_verified": true,
+          "checks": 21386,
+          "failures": 0
+        },
+        {
+          "label": "admission",
+          "process_pass": true,
+          "log_sha256": "d7481d99ad32188f3e1e18396e0e76eda01e7bb700b0176301fca0231a05bcd4",
+          "binary_sha256": "2a2e8f4917bf321bee7c293a51276408c17d576b15914ae4c80464d912adb952",
+          "binary_size": 965632,
+          "binary_artifact_verified": true,
+          "checks": 28092,
+          "failures": 0
+        },
+        {
+          "label": "external_fire",
+          "process_pass": true,
+          "log_sha256": "bed838382e7d8896d95643863764b3aa47aff16caa61ce995e25972a78ed7abd",
+          "binary_sha256": "f1f1069b248bfbdcb877d518720feaa9ca8a5985f404f572cb9550bd963f9388",
+          "binary_size": 971776,
+          "binary_artifact_verified": true,
+          "checks": 7261,
+          "failures": 0
+        },
+        {
+          "label": "material_census",
+          "process_pass": true,
+          "log_sha256": "efb3545fbbc920d07bd4e38a38f42df94e44157d18c8f6a9f57bfdc8bd3873dc",
+          "binary_sha256": "f26ec3163eb954205a235ed377db93cc962f94705239cda921d09cf3b711db9e",
+          "binary_size": 445440,
+          "binary_artifact_verified": true,
+          "checks": 22,
+          "failures": 0
+        },
+        {
+          "label": "native-owner",
+          "process_pass": true,
+          "log_sha256": "86f3d25e16fca7f67dd7c285b7dbae5726fbd44d2eecc2032ccf7440f5ed52eb",
+          "binary_sha256": "08b4c3a1a241439ab57a5981829fd689d4835fdfd8901015568250e821cf83f8",
+          "binary_size": 870912,
+          "binary_artifact_verified": true,
+          "checks": 48517
+        }
+      ],
+      "compiler_frontiers": [
+        {
+          "stage": "compile-reference",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-original-capture",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-canonical-capture",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-micro-destination-contract",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-world",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-material_rules",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-scheduler_geometry",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-settled_world_discovery",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-object_shard",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-core-object_shard_coordinator",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": true,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-storage",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-contact",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-chemistry",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-coordinator",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-admission",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-external_fire",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-material_census",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        },
+        {
+          "stage": "compile-native-owner",
+          "current_exact_job_retirement": "PASS",
+          "historical_process_handle_coverage": false,
+          "forced_service_cleanup": true
+        }
+      ],
+      "independent_readback_sha256": "c00016714a5e072adb7f8d1562ca3d891e37ef5a169417e6d71712bdd916463c"
+    }
+  ],
+  "scope": "Source-matched native Registry/Coordinator/World and ordinary ObjectShard regressions. Native fixture physical receipts remain synthetic. Actual Godot/Rapier execution is qualified separately.",
+  "physical_owner_acceptance": false,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

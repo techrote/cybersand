@@ -637,9 +637,14 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
 }
 
 Outcome Registry::reserve_fragment_hold(FragmentCapture&& capture,std::uint64_t transaction,
-        std::uint64_t occupancy_revision,std::uint64_t occupancy_world_token,FragmentReservation& result) {
+        std::uint64_t occupancy_revision,std::uint64_t occupancy_world_token,FragmentReservation& result,
+        FragmentDestination destination) {
     result={};
     if (fragment_hold_.stage!=FragmentHoldStage::Empty) return Outcome::Capacity;
+    if (destination!=FragmentDestination::ReferenceHold && destination!=FragmentDestination::NativeDebris &&
+        destination!=FragmentDestination::Microfragment)
+        return Outcome::Unsupported;
+    if (destination==FragmentDestination::Microfragment && microfragment_.active) return Outcome::Capacity;
     if (!transaction || !occupancy_revision || !occupancy_world_token || capture.atoms.empty())
         return Outcome::Invalid;
     if (capture.atoms.size()>16'384 || capture.atoms.size()>limits_.max_area) return Outcome::Capacity;
@@ -647,7 +652,7 @@ Outcome Registry::reserve_fragment_hold(FragmentCapture&& capture,std::uint64_t 
     const auto valid=validate_fragment_capture(capture,capture.captured_tick);
     if (valid!=Outcome::Accepted) return valid;
     FragmentReservation token;
-    token.destination=FragmentDestination::ReferenceHold;token.source=capture.source;
+    token.destination=destination;token.source=capture.source;
     token.transaction=transaction;token.generation=++fragment_hold_generation_;
     token.world_incarnation=capture.world_incarnation;token.captured_tick=capture.captured_tick;
     token.payload_digest=capture.payload_digest;token.component_digest=capture.component_digest;
@@ -938,6 +943,7 @@ Counts Registry::inventory_counts() const noexcept {
         counts.cargo += shard.counts_.cargo;
     }
     for (const auto& atom:fragment_hold_.inventory()) adjust(counts,atom.role,true);
+    for (const auto& atom:microfragment_.inventory()) adjust(counts,atom.role,true);
     return counts;
 }
 MemoryUsage Registry::memory_usage() const noexcept {
@@ -953,6 +959,8 @@ MemoryUsage Registry::memory_usage() const noexcept {
     }
     result.live_bytes+=live(fragment_hold_.capture.atoms);
     result.retained_bytes+=retained(fragment_hold_.capture.atoms);
+    result.live_bytes+=live(microfragment_.capture.atoms);
+    result.retained_bytes+=retained(microfragment_.capture.atoms);
     result.construction_allocations = construction_allocations_;
     result.peak_bytes = std::max(peak_retained_bytes_, result.retained_bytes);
     return result;
@@ -960,7 +968,7 @@ MemoryUsage Registry::memory_usage() const noexcept {
 Outcome Registry::reset(std::uint64_t new_session, std::uint64_t new_world, Counts& disposed) noexcept {
     if (new_session <= session_ || new_world == 0) return Outcome::Stale;
     disposed = inventory_counts();
-    fragment_hold_={};
+    fragment_hold_={};microfragment_={};
     for (auto& shard : shards_) { shard.clear_inventory(); shard.phase_ = Phase::Retired; }
     session_ = new_session;
     world_incarnation_ = new_world;
@@ -990,3 +998,4 @@ const char* phase_name(Phase value) noexcept {
     return "Empty";
 }
 } // namespace cybersand::object_shard
+

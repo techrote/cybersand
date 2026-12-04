@@ -1,0 +1,75 @@
+{
+  "schema": "cybersand.m5.synthesis-package-intermediate-failure.v1",
+  "source": "bda44584009cabfb73322e5a21c763777b20d571",
+  "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+  "run_id": 47423952057,
+  "job_id": 145363199810,
+  "artifact_id": 15888304807,
+  "artifact_archive_sha256": "9661e536eade58a4abf68295042a4b5b70cb0b04b36f4ede912f390c057c96ae",
+  "produced_archive": "CyberSand-ObjectShard-M5-Synthesis-Windows-bda44584009cabfb73322e5a21c763777b20d571.zip",
+  "produced_archive_sha256": "6ad8c5a8c93d1bb5c4d1d65a722b03f6bc17aab5e735e7f7b6b59babfb61c57c",
+  "produced_archive_bytes": 99780459,
+  "manifest_sha256": "477be42716990baf9135cc6063fa66eec0f44f6dcf3db2fb493efde65a54e28e",
+  "independent_manifest_entries_verified": 1781,
+  "native_runtime_sha256": "1e68c64068fff2059637e2138aa5581be4ec12e0897206dd1804b86098f4c7de",
+  "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+  "both_zip_crcs_pass": true,
+  "extracted_headless_launch": {
+    "ok": true,
+    "actual_path_identity_verified": true,
+    "engine_path_characters": 152,
+    "log_sha256": "f97591e053aa8201615a1c3628ee84550b82b70564792e27d8cae1c786547e5c"
+  },
+  "extracted_graphical_launch": {
+    "process_status": "pass",
+    "returncode": 0,
+    "actual_path_identity_verified": true,
+    "display": "Windows",
+    "log_sha256": "1bd036e16a909d69e070a77ca1b8fce156a23e440d3025abc712abb8b6673548",
+    "captures": [
+      {
+        "file": "object-shard-m5-capacity-before.png",
+        "sha256": "38844ececc192b792d3ee03506c2cc73c0288735960f5ae29791dcb9292b24c3",
+        "bytes": 74391,
+        "width": 1028,
+        "height": 578
+      },
+      {
+        "file": "object-shard-m5-mixed-destruction.png",
+        "sha256": "49766c21079dd35ad1ce73fb76a6eaef52752c9bb3394fafec1639b4c92d382e",
+        "bytes": 75858,
+        "width": 1028,
+        "height": 578
+      },
+      {
+        "file": "object-shard-m5-moving-native-debris.png",
+        "sha256": "6bccd46a81242eb206c514c5ec31d0eb5fa70b1b2d31ee9ef6b162ae38cbebaa",
+        "bytes": 72787,
+        "width": 1028,
+        "height": 578
+      },
+      {
+        "file": "object-shard-m5-static-native-placement.png",
+        "sha256": "2fa74795138d4257352c19e2afb432f4295cd423ccab4328950c7127dfe64ae0",
+        "bytes": 72872,
+        "width": 1028,
+        "height": 578
+      }
+    ],
+    "target_1920x1080_exercised": false
+  },
+  "package_status": "FAIL",
+  "observed_cause": "The retained process wrapper parses only legacy terminal markers. Its M5 graphical process row lacked terminal_report, so the subsequent actual path verifier rejected an empty record. Independently parsing the original log verifies the extracted engine/project.",
+  "successor_corrections": [
+    "Explicitly parse and retain the unique actual successful M5 terminal report before checking paths.",
+    "Record actual window/screen/logical/configured dimensions; compare PNG and capture metadata with actual window dimensions. A constrained hosted window is not a 1920x1080 Windows owner observation.",
+    "Keep long-path refusal fixture engine just outside240 but launcher paths below260, to test the actual guard rather than Windows script-open limits."
+  ],
+  "not_run": [
+    "Default no-argument launcher READY and actual WM_CLOSE",
+    "Long-path explicit refusal",
+    "Missing-native integrity refusal"
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD; package not yet qualified",
+  "owner_physical_acceptance": false
+}

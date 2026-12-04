@@ -1,0 +1,122 @@
+{
+  "schema": "cybersand.m5.synthesis-capabilities.v1",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "scope": "Implemented admission domains; exact executed source and platform dispositions are recorded separately in qualification.json and the checkpoint registers.",
+  "production_admission": false,
+  "physical_owner_acceptance": false,
+  "automatic_representation_selection": false,
+  "authorities": {
+    "native_worlds": 1,
+    "material_registries": 1,
+    "coordinators": 1,
+    "mechanical_owner": "Existing main-thread selected owner and admitted Rapier space",
+    "canonical_component_digest": "registry-fragment-atom-fnv64-v1",
+    "derived_geometry_and_rendering_material_quantity": 0,
+    "prepared_destination_material_quantity": 0
+  },
+  "preserved_ordinary_limits": {
+    "persistent_cell_bytes": 8,
+    "structures_enabled_by_default": false,
+    "full_bodies": 16,
+    "cells_per_full_body": 16384,
+    "aggregate_admitted_coherent_area": 65536,
+    "rectangles_per_full_body": 512,
+    "aggregate_coherent_material_shapes": 1024,
+    "global_native_terrain_rectangles": 32768,
+    "material_id_migration": false,
+    "ordinary_save_schema_change": false
+  },
+  "time": {
+    "native_interval_seconds": "1/60",
+    "mechanical_segments_per_native_interval": [
+      1,
+      16
+    ],
+    "world_ticks_per_completed_native_interval": 1,
+    "independently_stepped_destination_world": false,
+    "pause_and_single_interval": true
+  },
+  "common_transfer_payload": {
+    "material_id": 43,
+    "material_name": "RedBrick",
+    "state_a": 0,
+    "state_b": 0,
+    "numerical_temperature": 200,
+    "role": "Structural",
+    "unsupported_payload_action": "Refuse before destination reservation or source debit",
+    "source_schedule_incarnation_and_lineage": "Authenticated in canonical capture and custody evidence; not a persistent native cell identity after destination scheduling",
+    "mass_policy": "Unit occupied-square gameplay mass; not calibrated SI",
+    "thermodynamic_energy_conservation": "Not established by preservation of legacy numerical temperature",
+    "physical_terrain_node_observation_limit": 256
+  },
+  "destinations": {
+    "static_native": {
+      "material_authority_after_credit": "Native World",
+      "maximum_atoms_per_transfer": 256,
+      "projection": "Exact original integer-grid placement, zero rotation and spin",
+      "motion": "Stationary source",
+      "geometry_acknowledgement": "Actual frozen parent readback, installed parent geometry and actual native terrain resources",
+      "occupied_or_protected_placement": "Explicit refusal; no relocation search or dropped atom"
+    },
+    "moving_native": {
+      "material_authority_after_credit": "Native World",
+      "motion_sidecar_material_quantity": 0,
+      "maximum_atoms_per_transfer": 256,
+      "sparse_claim_storage_capacity": 4096,
+      "projection": "Exact integer-grid placement, zero rotation and spin",
+      "motion": "Finite completed source translation converted deterministically to q256",
+      "launch_velocity_per_axis_q_per_tick": [
+        -2048,
+        2048
+      ],
+      "gravity_q_per_tick_squared": 9,
+      "speed_cap_q_per_tick": 2048,
+      "contact_model": "Experimental finite-cell swept-square/staircase candidate with provisional inelastic contact",
+      "general_ccd": false,
+      "fresh_release_while_previous_claims_active": false,
+      "natural_claim_retirement_after_deposition": true,
+      "automatic_wake_after_support_edit": false,
+      "world_only_fresh_motion_readmission_api": false,
+      "controlled_edit_behavior": "Explicit motion claim revocation; World material retained",
+      "unmediated_identical_payload_aba": "Unsupported mutation domain"
+    },
+    "compact_mechanical": {
+      "material_authority": "One bounded compact slot inside the existing Registry",
+      "authoritative_slots": 1,
+      "maximum_atoms": 64,
+      "maximum_exact_rectangles": 16,
+      "same_space_as_full_bodies": true,
+      "physics": "Selected Rapier raw body, exact occupied-cell geometry and mass properties, completed inherited translation and rotation",
+      "environment": "Admitted dry Wall/RedBrick native World",
+      "native_edit_while_active": "Refused",
+      "natural_material_demotion_or_deposition": false,
+      "resting_body_material_authority": "Retained active compact custody",
+      "supported_disposal": "Actual native-owner resource retirement followed by explicit whole-World disposal",
+      "physical_only_helper_budget_grants_material_capacity": false
+    },
+    "off_grid_carrier": {
+      "actual_application_material_admission": false,
+      "status": "Reference donor retained as a future destination"
+    }
+  },
+  "recovery": {
+    "precommit_cancellation": "Release reservation without source debit",
+    "postdebit_behavior": "Retain exact committed custody and complete forward",
+    "bounded_native_prefix": "Expected credited cursor and maximum additional atoms; World prefix and held suffix remain disjoint",
+    "physical_source_reobserved_before_credit": true,
+    "unexpected_exception": "Quarantine actual known custody; no blind retry or invented rollback",
+    "exception_injection_and_restart_qualification": false,
+    "exact_live_scene_save_or_resume": false
+  },
+  "deliberately_unsupported": [
+    "General hot or stateful transfer",
+    "Integrated Wood or SteelPlate source transfer",
+    "Living material or biological state continuity",
+    "Joint-connected or actuator-dependent demotion",
+    "Automatic welding, reaggregation or proximity-based promotion",
+    "Native liquid-law changes or calibrated hydrodynamic exchange",
+    "Material-bound thermal energy migration",
+    "General rotating finite-body CCD equivalence",
+    "Production admission of the experimental destination budgets"
+  ]
+}

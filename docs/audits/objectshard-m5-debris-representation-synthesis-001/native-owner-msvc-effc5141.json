@@ -1,0 +1,141 @@
+{
+  "schema": "cybersand.m5.native-owner-independent-readback.v1",
+  "scope": "actual native World motion scheduling and peer-support correction; no Godot/Rapier material-transfer execution",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "source": {
+    "commit": "effc51415787e1fd049848cc88e5d624f8cae50c",
+    "tree": "cdf87ab364780cc0dc7875d7213cdf4de9413e79",
+    "clean": true
+  },
+  "origin": {
+    "repository": "techrote/cybersand",
+    "workflow_run": 47404569242,
+    "job": 145291568810,
+    "artifact": 15877323950,
+    "artifact_name": "m5-synthesis-native-msvc-47404569242-1",
+    "artifact_archive_sha256": "577e3cec51f7d58e7d8b1df32c58e80483988d5ebbff898cee59050290a13925",
+    "artifact_api_digest_verified": true
+  },
+  "runtime": {
+    "platform": "Windows MSVC",
+    "compiler": "MSVC 14.44.35207",
+    "flags": [
+      "/std:c++20",
+      "/EHsc",
+      "/O2",
+      "/bigobj"
+    ],
+    "probe_binary_sha256": "c8d093cd2ce69ff4b75609f05708ad0d3c387a4b959c9ec8854fa2d8b81ca512",
+    "exit_code": 0,
+    "joined": true,
+    "process_seconds": 1.5,
+    "process_seconds_are_not_application_throughput": true
+  },
+  "witnesses": {
+    "log_path": "native-msvc/native-owner.log",
+    "log_sha256": "c163e3c4594f76e73152982ac0f929a33465d6f7b0a30a7392195ac498a6659a",
+    "log_hash_matches_execution_receipt": true,
+    "source_manifest_path": "native-msvc/source.json",
+    "source_manifest_sha256": "df3cc7d6622dd5c126dfd50ba43b56da45210be1e286999d8200585368fe46d6",
+    "probe_git_blob": "f53a3e1e99ff51bd215d0ad81a4ad53d27c1eb56",
+    "probe_source_sha256": "d5a1fe04fa04589fe51f47dd9c383cabf1a2ed838f405800e5f5a21056c85bff",
+    "lane_git_blob": "b3e16712a1428451465ffd90b98e03dd70c2670c",
+    "lane_source_sha256": "00bde8ed41ba79bd6a4d0ac090df2bf97dac4e1ff9762c0e5bf7c768f89a4606",
+    "exact_git_source_bytes_match_compilation_inputs": true
+  },
+  "results": {
+    "status": "PASS",
+    "checks": 48514,
+    "frontier": {
+      "status": "PASS",
+      "motion_updates": 1,
+      "native_ticks": 1,
+      "duplicate_begin_and_completion_refuse": true,
+      "unfinished_interval_observation_refuses": true
+    },
+    "refusals": {
+      "status": "PASS",
+      "cases": [
+        "skipped native frontier revokes motion without material debit",
+        "changed World invalidates pending motion claim",
+        "controlled identical-payload replacement revokes old claim before edit"
+      ]
+    },
+    "compact_release": {
+      "status": "PASS",
+      "cells": 9,
+      "intervals_per_candidate": 240,
+      "candidate_suspended_cells": 0,
+      "historical_immediate_deposit_control_suspended_cells": 6,
+      "material_census_exact": true,
+      "claim_natural_retirement": 9
+    },
+    "segment_domain": {
+      "status": "PASS",
+      "admitted_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "native_ticks_per_interval": 1,
+      "gravity_updates_per_claim_per_interval": 1
+    },
+    "scheduler_parity": {
+      "status": "PASS",
+      "rows": 40,
+      "candidate_completed_intervals": 4800,
+      "intervals_per_row": 120,
+      "workers_requested": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "mechanical_segments": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "contact_candidates": [
+        "point",
+        "finite"
+      ],
+      "exact_World_hash_and_material_counts": true,
+      "actual_worker_participation": "NOT_MEASURED"
+    }
+  },
+  "compiler_lifetime": {
+    "compiler_exit_code": 0,
+    "current_job_retirement_complete": true,
+    "historical_handle_coverage_complete": false,
+    "forced_service_retirement": true,
+    "test_process_retirement_scope": "strict campaign ownership; completed exit0"
+  },
+  "boundaries": {
+    "G2_actual_engine_transfer": "NOT_PROVEN_BY_THIS_EVIDENCE",
+    "G3_actual_sixteen_body_relief": "NOT_PROVEN_BY_THIS_EVIDENCE",
+    "G4_actual_engine_moving_release": "NOT_PROVEN_BY_THIS_EVIDENCE",
+    "common_405_matched_cases": "NOT_RUN",
+    "maximum_live_claims_in_new_owner_probe": 9,
+    "application_native_motion_capacity_qualification": "NOT_ESTABLISHED",
+    "general_collision_fidelity": "INCONCLUSIVE",
+    "unmediated_hard_to_hard_ABA": "OUTSIDE_CONTROLLED_OWNER_DOMAIN",
+    "chemistry": "NOT_EXERCISED_BY_THIS_NEW_OWNER_PROBE"
+  },
+  "original_adverse_evidence_preserved": true
+}

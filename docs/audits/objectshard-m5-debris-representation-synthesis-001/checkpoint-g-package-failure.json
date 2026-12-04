@@ -1,0 +1,104 @@
+{
+  "actual_extracted_launches": {
+    "extracted-graphical-launch": {
+      "actual_executable_project_scene": "PASS",
+      "display": "Windows",
+      "log_sha256": "03e1b99950e3b8d62d7c8acf4aa593ca91a56c527f58759ae43f9c7e8078b27d",
+      "returncode": 0
+    },
+    "extracted-owner-launcher": {
+      "actual_executable_project_scene": "PASS",
+      "display": "headless",
+      "log_sha256": "7611735dc73496139a44e505fe5554e91b7da1a510cbe4a34bcaaa0739da760f",
+      "returncode": 0
+    }
+  },
+  "artifact_archive_bytes": 99380182,
+  "artifact_archive_sha256": "4ae1e9905ad85c68f0145c8f5fb910a18072565d667c3eba03122ac7e76c95b8",
+  "artifact_id": 15892683168,
+  "both_archive_crcs": "PASS",
+  "campaign": 47429548662,
+  "captures": [
+    {
+      "bytes": 74391,
+      "case": "m5-capacity-before",
+      "file": "windows-captures/object-shard-m5-capacity-before.png",
+      "height": 578,
+      "sha256": "38844ececc192b792d3ee03506c2cc73c0288735960f5ae29791dcb9292b24c3",
+      "width": 1028
+    },
+    {
+      "bytes": 72872,
+      "case": "m5-static-native-placement",
+      "file": "windows-captures/object-shard-m5-static-native-placement.png",
+      "height": 578,
+      "sha256": "2fa74795138d4257352c19e2afb432f4295cd423ccab4328950c7127dfe64ae0",
+      "width": 1028
+    },
+    {
+      "bytes": 72787,
+      "case": "m5-moving-native-debris",
+      "file": "windows-captures/object-shard-m5-moving-native-debris.png",
+      "height": 578,
+      "sha256": "6bccd46a81242eb206c514c5ec31d0eb5fa70b1b2d31ee9ef6b162ae38cbebaa",
+      "width": 1028
+    },
+    {
+      "bytes": 75860,
+      "case": "m5-mixed-destruction",
+      "file": "windows-captures/object-shard-m5-mixed-destruction.png",
+      "height": 578,
+      "sha256": "63aa8566e009685e359a3f94d683507a318b966053da47b261847479daf9c18f",
+      "width": 1028
+    }
+  ],
+  "cause": "The test incorrectly equated aspect-preserved rendered content with the full client window. Actual configured/logical size is1920x1080; hosted screen1024x768; client window1028x749; all four actual captured images1028x578.",
+  "complete_manifest_entries_verified": 1790,
+  "complete_package_qualification": false,
+  "display_observation": {
+    "configured_target": [
+      1920,
+      1080
+    ],
+    "logical_size": [
+      1920.0,
+      1080.0
+    ],
+    "screen_pixels": [
+      1024,
+      768
+    ],
+    "window_pixels": [
+      1028,
+      749
+    ]
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "failed_package_delivery_refusal": "PASS: --require-complete refuses this actual failed package before creating a deliverable",
+  "job_id": 145381755129,
+  "manifest_sha256": "78680b7294d9a81efb5800e587b91c2dfc84dfd19985492fbe9766f317fbd85b",
+  "native_runtime_bytes": 8483328,
+  "native_runtime_sha256": "95eaf1d8fa4f0e762938f9d5bafa202a6ecb247efaabee484a8f18ff07e16725",
+  "not_run": [
+    "Default no-argument owner READY/WM_CLOSE",
+    "Long-path explicit refusal",
+    "Missing-native integrity refusal"
+  ],
+  "observed_failure": "PNG, capture and actual window dimensions disagree",
+  "owner_physical_acceptance": false,
+  "package_job_conclusion": "failure",
+  "package_review": null,
+  "packaged_compiled_inputs_verified": 35,
+  "produced_archive": "CyberSand-ObjectShard-M5-Synthesis-Windows-0ae6baaeb3bda3b56491dfccf28cdd6902e45f56.zip",
+  "produced_archive_bytes": 99865991,
+  "produced_archive_sha256": "d056a486e36b6ef54ffb2ead294facad279df85d6128edfa8556b50575fec9a4",
+  "production_admission": false,
+  "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+  "reviewer_sha256": "5653d0ac2d9ff9e5e6692d2f3d0a45ffbb38050784f231106e5a4b6abf5c2a94",
+  "schema": "cybersand.m5.independent-evaluator-artifact-review.v1",
+  "scope": "Artifact bytes and retained actual Windows receipts; separate exact-source build review remains required",
+  "source": "0ae6baaeb3bda3b56491dfccf28cdd6902e45f56",
+  "successor_correction": "Read actual rendered viewport image pixels only in the explicit graphical smoke terminal. Bind PNG dimensions to that actual readback and capture metadata, record client-window and screen separately, and retain the pending1920x1080Windows-owner qualification.",
+  "target_resolution_exercised": false,
+  "tree": "901a43e023d3312e8863a2edac8b8fcde651e7af"
+}
