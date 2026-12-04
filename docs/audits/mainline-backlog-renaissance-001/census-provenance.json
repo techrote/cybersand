@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "techrote/cybersand",
-  "generated_at_utc": "2026-12-04T19:47:56.909604+00:00",
+  "generated_at_utc": "2026-12-04T20:27:52.486423+00:00",
   "snapshot_atomic": false,
   "completeness": "All contiguous REST pages through explicit empty terminal page; no duplicate records.",
   "limitations": "Concurrent changes during pagination remain possible; reauthenticate selected heads and main before action.",

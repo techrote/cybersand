@@ -1,0 +1,87 @@
+{
+  "candidate": {
+    "local": "0ae0056616835a4dfcfae50807ea0bba04f4b99b",
+    "remote": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+    "parents": [
+      "183c88e6b86e93e98d8905ad748ebef021e18570",
+      "af4497d22b77450954710a3a9e1a627c2cc0406a"
+    ],
+    "message": "integrate: corrected Workbench delivery, retained fixtures and independent custody"
+  },
+  "stages": [
+    {
+      "local": "e44c67f38f8856beedd52a87f9c99e42f8c69941",
+      "remote": "3b872ebbdd29b5e57691a92894063ead2ab0b45b",
+      "tree": "6363659dfb9402a26480b08c72a0893b4d99dd74",
+      "parents": [
+        "3313b599ed5ffbf65bfc1549749ba91a8b20bba6"
+      ],
+      "message": "fix(ci): preserve Workbench restart and evaluator process contexts"
+    },
+    {
+      "local": "af6e16037795617c3aa62a5695cc5f7b08b628d2",
+      "remote": "1b85dda7453f945e1ffcc88aafd0bc48017ce4cb",
+      "tree": "65db60b4987b6dddb88f4bfe49e25877de2e12c4",
+      "parents": [
+        "3b872ebbdd29b5e57691a92894063ead2ab0b45b"
+      ],
+      "message": "fix(ci): replay session budget consumption on the parent clock"
+    },
+    {
+      "local": "3125d61ac167b9d0aae30b0d411f5fec6e8c79ee",
+      "remote": "af4497d22b77450954710a3a9e1a627c2cc0406a",
+      "tree": "3e1147d5489ed06e870561aa1bc778b7a3082915",
+      "parents": [
+        "1b85dda7453f945e1ffcc88aafd0bc48017ce4cb"
+      ],
+      "message": "ci: qualify the installed Workbench owner lifecycle without suppressing original populations"
+    },
+    {
+      "local": "13c811180d77ed9acd4fbed011094c93beefaa39",
+      "remote": "95e48c6c30464efd4f15fe1058a730d7060043be",
+      "tree": "3cb3cde58e0c83ad05b8e350c9863ca1cb53f514",
+      "parents": [
+        "3313b599ed5ffbf65bfc1549749ba91a8b20bba6"
+      ],
+      "message": "fix(workbench): preserve evaluator lifecycle and reconcile retained workspace fixtures"
+    },
+    {
+      "local": "0fed65eddc6fed64c06234290d888603ba78abb1",
+      "remote": "f43ff8c5653744eb40b031eab11f79f66b303055",
+      "tree": "f6823032ac3ad320143f2d1066bb361049df7766",
+      "parents": [
+        "95e48c6c30464efd4f15fe1058a730d7060043be"
+      ],
+      "message": "test(workbench): retain actor reveal assertions in explicit Follow mode"
+    },
+    {
+      "local": "7ec806b9e0f7c48097b2286dad2283254f83764d",
+      "remote": "959b2ddd8bab2b659560d2dbac8c439a1b7e52ba",
+      "tree": "7c36c3b7dfcf905c887deb0812a5c0f8d43f638c",
+      "parents": [
+        "f43ff8c5653744eb40b031eab11f79f66b303055"
+      ],
+      "message": "test(workbench): observe actual host retirement and settled pixel-control ownership"
+    },
+    {
+      "local": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+      "remote": "183c88e6b86e93e98d8905ad748ebef021e18570",
+      "tree": "7b68bf994a0dac2a8141cc29296c6a8dc002fde1",
+      "parents": [
+        "959b2ddd8bab2b659560d2dbac8c439a1b7e52ba"
+      ],
+      "message": "test(workbench): verify installed owner lifecycle against immutable package"
+    },
+    {
+      "local": "0ae0056616835a4dfcfae50807ea0bba04f4b99b",
+      "remote": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+      "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+      "parents": [
+        "183c88e6b86e93e98d8905ad748ebef021e18570",
+        "af4497d22b77450954710a3a9e1a627c2cc0406a"
+      ],
+      "message": "integrate: corrected Workbench delivery, retained fixtures and independent custody"
+    }
+  ]
+}

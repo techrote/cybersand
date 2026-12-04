@@ -1,0 +1,30 @@
+{
+  "schema": "installed-owner-original-log-interface-review/v1",
+  "status": "passed",
+  "original_executed_source": "13c811180d77ed9acd4fbed011094c93beefaa39",
+  "driver_source": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+  "canonical_reducer_source": "3125d61ac167b9d0aae30b0d411f5fec6e8c79ee",
+  "actual_inputs_sha256": {
+    "/dev/shm/backlog-workbench-correction-001/tools/wb_production/owner_entry.py": "6aa2e42c30cafce0e1bad9be36888eaf623e515ee9025b86cbf55708260488a6",
+    "/dev/shm/backlog-ci-context-fix/tools/ci/run_godot_regressions.py": "aa5c45f1e8a7c51075587973934ba1f4b119da3c392d4bab785f95c20044924d",
+    "/dev/shm/backlog-ci-context-fix/tools/ci/_workbench_maintenance_context.py": "c75f9f9096e0601f7a72ff4ac3ccec5ce511a68c1bad375d1df5d05677ab57a5"
+  },
+  "original_logs": [
+    {
+      "name": "test_art_owner_evaluator_early_close",
+      "sha256": "908e5e4696678846788391d17d7622376eb637a7ba22a511fe87786344eb73c4",
+      "returncode": 0
+    },
+    {
+      "name": "test_art_owner_evaluator_sessions",
+      "sha256": "eb8824ac7fba37dda724ce6587cd3b8eafbfdeac78b57c57e8bbfda580401654",
+      "returncode": 0
+    },
+    {
+      "name": "test_art_owner_evaluator_transition_close",
+      "sha256": "4079fe4f758ebd000160c28f6b5176c3126930e188cf8b6eb3bef5be9c40de55",
+      "returncode": 0
+    }
+  ],
+  "scope": "Actual three locally executed owner-fixture logs replayed with final canonical receipt validator and installed driver readback; zero new engine processes. No installed/Windows/graphical qualification."
+}

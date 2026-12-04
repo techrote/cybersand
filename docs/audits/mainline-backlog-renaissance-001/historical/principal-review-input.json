@@ -67,7 +67,7 @@
     {
       "number": 186,
       "head": "5f287b9af7bbe7af13778fd41515208d55b1b717",
-      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
       "confidence": "high",
       "review_scope": "actual-resulting-source-execution",
       "classification_reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
@@ -144,7 +144,7 @@
     {
       "number": 187,
       "head": "fa05be4e8c0e492a500862c7ab91863ada3c90e4",
-      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
       "confidence": "high",
       "review_scope": "actual-resulting-source-execution",
       "classification_reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
@@ -224,17 +224,17 @@
       "classification": "INTEGRATION DONOR",
       "confidence": "high",
       "review_scope": "actual-resulting-source-execution",
-      "classification_reason": "Startup placement utility and original pure fixture are absent from main/#880. Five-file current-main projection exists, with first-launch ownership reconciled and an explicit Web no-op correction identified by independent B review.",
+      "classification_reason": "Startup placement utility and original pure fixture are absent from main/#880. Five-file current-main projection exists, with first-launch ownership reconciled and an explicit Web no-op correction identified by independent B review. Published as independent Draft #919 with exact complete-tree equality to the frozen local projection.",
       "evidence": [
         {
           "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
           "record_pr": 327,
           "scope": [
             "complete_donor_tree_comparison",
-            "byte_exact_original_utility_and_fixture",
-            "first_launch_hook_review",
-            "actual_14_geometry_expectations",
-            "actual_43_assertion_launcher_and_direct_return"
+            "byte_exact_original_fixture_with_disclosed_Web_guard_utility_delta",
+            "first_launch_hook_and_B_independent_ownership_review",
+            "actual_14_geometry_expectations_on_corrected_9590_source",
+            "prior_e69_actual_43_assertion_launcher_and_direct_return"
           ]
         },
         {
@@ -249,16 +249,24 @@
           "path": "docs/audits/mainline-backlog-renaissance-001/historical/candidate-qualification.json",
           "record_original_pr": 327,
           "scope": "Focused actual resulting-source Linux execution; graphical/physical gates remain."
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/919",
+          "published_head": "4c328d68c70376a3922236802ee685eb747ead95",
+          "tree": "71d8292d957c621428105fec091d9b39903602af",
+          "qualified_local_source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+          "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
         }
       ],
       "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
       "known_blockers": [
         "Corrected projection 9590bb62d77a33fedc684f85298ed212c350d0cd has no new portable evaluator. Original14-expectation pure fixture passes. Prior e69 launcher/direct-return passes retain their source; corrected full application and Windows graphical, extraction and physical monitor/mixed-DPI/shrink acceptance remain. Preserve #880 independent admission."
       ],
-      "latest_meaningful_implementation_source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+      "latest_meaningful_implementation_source": "4c328d68c70376a3922236802ee685eb747ead95",
       "latest_meaningful_executed_source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
       "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
-      "qualification": []
+      "qualification": [],
+      "principal_successor": 919
     },
     {
       "number": 328,
@@ -266,7 +274,7 @@
       "classification": "INTEGRATION DONOR",
       "confidence": "high",
       "review_scope": "actual-resulting-source-execution",
-      "classification_reason": "Exact original four-line input test repair projected alone onto main; press/release/assertion now share a frame and original assertions remain.",
+      "classification_reason": "Exact original four-line input test repair projected alone onto main; press/release/assertion now share a frame and original assertions remain. Published as independent Draft #918 with exact complete-tree equality to the frozen local projection.",
       "evidence": [
         {
           "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
@@ -284,17 +292,30 @@
         {
           "path": "docs/audits/mainline-backlog-renaissance-001/historical/candidate-qualification.json",
           "record_original_pr": 328,
-          "scope": "Focused actual resulting-source Linux execution; graphical/physical gates remain."
+          "scope": "Focused actual resulting-source Linux headless execution; original graphical population and software admission remain. No physical owner tour is required for this test-only projection."
+        },
+        {
+          "url": "https://github.com/techrote/cybersand/pull/918",
+          "published_head": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+          "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+          "qualified_local_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+          "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+        },
+        {
+          "path": "docs/audits/mainline-backlog-renaissance-001/historical/proof/input-driver-development.json",
+          "scope": "Actual hosted pre-execution source-custody refusals retained. No graphical application case executed; corrected strict attribute recipe and proposed full-population successor admission remain separate."
         }
       ],
       "evidence_availability": "Current source and repository evidence inspected. Raw reports retained separately; full historical artifact expiry/readback not established.",
       "known_blockers": [
-        "Projection71fe29f94096f73640de4b1e71effb9a0be6535f requires actual resulting-source graphical95-assertion population. Test-only change requires software approval, no physical-owner tour."
+        "Projection71fe29f94096f73640de4b1e71effb9a0be6535f requires actual resulting-source graphical95-assertion population. Test-only change requires software approval, no physical-owner tour.",
+        "First supplemental hosted producers refused before engine launch on exact Git checkout representation. Corrected source-bound apparatus requires fresh hosted execution; proposed #913 consumption still needs authenticated integration/full qualification/owner admission."
       ],
-      "latest_meaningful_implementation_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+      "latest_meaningful_implementation_source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
       "latest_meaningful_executed_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
       "active_ownership": "Original branch custodian techrote; active owner not inferred. Donor unchanged.",
-      "qualification": []
+      "qualification": [],
+      "principal_successor": 918
     },
     {
       "number": 454,
@@ -988,7 +1009,7 @@
       "classification": "ALREADY REPRESENTED IN MAIN",
       "confidence": "high",
       "review_scope": "semantic-and-obligations-reviewed",
-      "classification_reason": "Round mapping function exact; current panel retains index0→native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
+      "classification_reason": "Round mapping function exact; current panel retains index0\u2192native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
       "evidence": [
         {
           "path": "docs/audits/mainline-backlog-renaissance-001/historical/historical-residual-register.json",
@@ -1025,7 +1046,7 @@
         "successor": "main",
         "successor_head": "7b991938a2b66e3d82e062873eac654eada02282",
         "proof_kind": "selective-adoption",
-        "relevant_scope": "Round mapping function exact; current panel retains index0→native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
+        "relevant_scope": "Round mapping function exact; current panel retains index0\u2192native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
         "unique_residual_disposition": "No missing fix/test obligation: helper checks final/restored selection, every proposal index, layer enablement, actual pixels/native cell picks. Letterbox/mouse-button refusals are later accepted corrections.",
         "original_failure_evidence": "Preserve original grey-layer owner finding and old#707 sealed evaluator lacking this fix; do not relabel old package.",
         "artifact_retention": [

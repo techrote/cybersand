@@ -1,0 +1,105 @@
+{
+  "schema": "workbench-final-source-custody/v1",
+  "observed_at": "2026-12-04T20:45:01.505166+00:00",
+  "previous_published_pr913": {
+    "source": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5"
+  },
+  "selected_candidate": {
+    "source": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+    "tree": "143f95fc2fd4be7113615e2eddfc621f13da156d"
+  },
+  "actual_fresh_qualification": {
+    "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+    "tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+    "branch": "qualification/mainline-backlog-final-source-001"
+  },
+  "six_corrective_paths": [
+    "godot/tests/test_paint_editor_workbench.gd",
+    "godot/tests/test_play_ui005_session_selection.gd",
+    "godot/tests/test_workbench_deferred_paint.gd",
+    "godot/tests/test_workbench_water_composition_native.gd",
+    "tools/ci/run_godot_regressions.py",
+    "tools/ci/test_godot_regression_sharding.py"
+  ],
+  "protected_production_runtime_changed_paths": [],
+  "owner_runtime_entry": {
+    "path": "godot/tests/run_art_owner_evaluator.gd",
+    "entry": "100644 blob 6fc69c5e54e3308a82897eedbbdd6cefcf3773d2",
+    "unchanged_since_c6": true
+  },
+  "workbench_owned_final_blobs": [
+    {
+      "path": "godot/tests/test_paint_editor_workbench.gd",
+      "local_final_entry": "100644 blob 528e81e5a372e53910ecaeadd9237908a7805670",
+      "candidate_entry": "100644 blob 528e81e5a372e53910ecaeadd9237908a7805670",
+      "qualifier_entry": "100644 blob 528e81e5a372e53910ecaeadd9237908a7805670"
+    },
+    {
+      "path": "godot/tests/test_workbench_deferred_paint.gd",
+      "local_final_entry": "100644 blob 6930859c2c38882a370b2fecec6ffd91bfc39cbd",
+      "candidate_entry": "100644 blob 6930859c2c38882a370b2fecec6ffd91bfc39cbd",
+      "qualifier_entry": "100644 blob 6930859c2c38882a370b2fecec6ffd91bfc39cbd"
+    }
+  ],
+  "qualification_routing": [
+    {
+      "path": ".github/workflows/art-session-logging.yml",
+      "candidate_entry": "100644 blob f46a9066b21ff5095b1948e2ff177bd942ef23d3",
+      "qualifier_entry": "100644 blob 02fe1603025b7e936fdb4248b7fed55a7377bcf8",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    },
+    {
+      "path": ".github/workflows/documentation.yml",
+      "candidate_entry": "100644 blob 52b6f355c71e4c8c8aaed9affb65afd494e4bcb4",
+      "qualifier_entry": "100644 blob 9a925e131c23a46ea6726d6d4982162f78587bda",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "candidate_entry": "100644 blob 443cd7b552fdb3cc1b02a3e67302dd19f1850dc9",
+      "qualifier_entry": "100644 blob 8b2d7303de7e90baf49faa1e4baa0ce4b4c4ec9b",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "candidate_entry": "100644 blob 33af3709ad31c80bed124b1659c603c108ea62c0",
+      "qualifier_entry": "100644 blob ba2f91813989fca1f83f1449db09dc1a4985e309",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    },
+    {
+      "path": ".github/workflows/palette-shader-qualification.yml",
+      "candidate_entry": "100644 blob e9f1b13ae7fb9d260f04354e9a0cb2693e780718",
+      "qualifier_entry": "100644 blob 4b6caac27ba99421475764fb9a4e35c1808fc06a",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    },
+    {
+      "path": ".github/workflows/workbench-production-completion-002.yml",
+      "candidate_entry": "100644 blob 8631ba5f69b222d9ca12329848aa9074e8a213ba",
+      "qualifier_entry": "100644 blob b284150d36bf83d631192b3ded90566fa75a9736",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    },
+    {
+      "path": ".github/workflows/workbench-session-budget-qualification.yml",
+      "candidate_entry": "100644 blob 69f9b41f0a8e93c988b849d0c8c55af80499003c",
+      "qualifier_entry": "100644 blob ab5f447c45c11cb8db791270746550f76cfb4c7f",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    },
+    {
+      "path": ".github/workflows/workbench-session-reliability.yml",
+      "candidate_entry": "100644 blob b765eec835fb2ee02e16e0c35e7735569292644a",
+      "qualifier_entry": "100644 blob c6270026a1ba43e7387193b92c12a2688a873d3d",
+      "only_change": "Adds final isolated qualification push branch; every existing workflow/job/step/provider/permission/concurrency/timeout field remains equal"
+    }
+  ],
+  "fresh_runs": {
+    "workbench_production": 47421083348,
+    "full_sessions": 47421083303,
+    "parent_budget": 47421083438
+  },
+  "limits": [
+    "PR913 still points to c6 while fresh unique-source campaigns execute; selected final candidate is not silently described as its current head.",
+    "Actual qualification and any resulting archive retain source275 and tree3714; candidate b2 has different workflow trigger bytes and its identity must remain explicit.",
+    "Runtime/application invariance does not waive required fresh source/installed/full-GDE qualification or physical owner acceptance."
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "status": "passed",
+  "scope": "Immutable actual hosted plan inclusion and exact recovered fixture source. This does not assert actual case completion.",
+  "artifact_id": 15889650159,
+  "run": 47421083448,
+  "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+  "tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+  "platforms": [
+    {
+      "platform": "linux",
+      "original_case_count": 565,
+      "final_case_count": 593,
+      "final_shard_count": 38,
+      "original_names_all_retained": true,
+      "no_original_flags_display_or_timeout_reduced": true,
+      "case_inventory_exactly_equal_prior593_561_plan": true,
+      "added_names": [
+        "test_architecture_assembly_recipes",
+        "test_architecture_assembly_workflow",
+        "test_architecture_workflow_003",
+        "test_art_owner_evaluator_early_close",
+        "test_art_owner_evaluator_sessions",
+        "test_art_owner_evaluator_transition_close",
+        "test_art_workflow_extension",
+        "test_art_workflow_mode_comparison",
+        "test_art_workflow_recovery",
+        "test_art_workflow_reentrancy",
+        "test_creative_plan_review",
+        "test_creative_workflow_policy",
+        "test_workbench_canvas_reopen",
+        "test_workbench_engine_lab_session_native",
+        "test_workbench_engine_lab_sessions",
+        "test_workbench_instance_selection",
+        "test_workbench_maintenance_commands",
+        "test_workbench_maintenance_input",
+        "test_workbench_maintenance_layout",
+        "test_workbench_maintenance_preferences_restart",
+        "test_workbench_maintenance_preferences_seed",
+        "test_workbench_maintenance_professional",
+        "test_workbench_navigation_status",
+        "test_workbench_numeric_focus",
+        "test_workbench_persistent_reflow",
+        "test_workbench_response_retirement",
+        "test_workbench_session_navigation",
+        "test_workbench_session_preferences"
+      ],
+      "obligation_increases": [
+        {
+          "name": "test_native_pixel_camera",
+          "original_timeout_seconds": 1200.0,
+          "final_timeout_seconds": 3940.0,
+          "original_display": false,
+          "final_display": false
+        },
+        {
+          "name": "test_workbench_canvas",
+          "original_timeout_seconds": 3940.0,
+          "final_timeout_seconds": 3940.0,
+          "original_display": false,
+          "final_display": true
+        }
+      ],
+      "selected_cases": {
+        "test_workbench_water_composition_native": {
+          "estimated_seconds": 1125.0,
+          "flags": [
+            "--script",
+            "res://tests/test_workbench_water_composition_native.gd"
+          ],
+          "name": "test_workbench_water_composition_native",
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "shard": 0
+        },
+        "test_paint_editor_workbench": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_paint_editor_workbench.gd"
+          ],
+          "name": "test_paint_editor_workbench",
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "shard": 6
+        },
+        "test_play_ui005_session_selection": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_play_ui005_session_selection.gd"
+          ],
+          "name": "test_play_ui005_session_selection",
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "shard": 8
+        },
+        "test_liquid_desktop_default_host": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_liquid_desktop_default_host.gd"
+          ],
+          "name": "test_liquid_desktop_default_host",
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "shard": 14
+        },
+        "test_art_owner_evaluator_early_close": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_owner_evaluator_early_close.gd"
+          ],
+          "name": "test_art_owner_evaluator_early_close",
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "shard": 17
+        },
+        "test_art_owner_evaluator_sessions": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_owner_evaluator_sessions.gd"
+          ],
+          "name": "test_art_owner_evaluator_sessions",
+          "requires_display": true,
+          "timeout_seconds": 3940.0,
+          "shard": 18
+        },
+        "test_art_owner_evaluator_transition_close": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_owner_evaluator_transition_close.gd"
+          ],
+          "name": "test_art_owner_evaluator_transition_close",
+          "requires_display": true,
+          "timeout_seconds": 3940.0,
+          "shard": 19
+        },
+        "test_art_local_close": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_local_close.gd"
+          ],
+          "name": "test_art_local_close",
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "shard": 35
+        }
+      },
+      "execution_policy_identical": true
+    },
+    {
+      "platform": "windows",
+      "original_case_count": 533,
+      "final_case_count": 561,
+      "final_shard_count": 36,
+      "original_names_all_retained": true,
+      "no_original_flags_display_or_timeout_reduced": true,
+      "case_inventory_exactly_equal_prior593_561_plan": true,
+      "added_names": [
+        "test_architecture_assembly_recipes",
+        "test_architecture_assembly_workflow",
+        "test_architecture_workflow_003",
+        "test_art_owner_evaluator_early_close",
+        "test_art_owner_evaluator_sessions",
+        "test_art_owner_evaluator_transition_close",
+        "test_art_workflow_extension",
+        "test_art_workflow_mode_comparison",
+        "test_art_workflow_recovery",
+        "test_art_workflow_reentrancy",
+        "test_creative_plan_review",
+        "test_creative_workflow_policy",
+        "test_workbench_canvas_reopen",
+        "test_workbench_engine_lab_session_native",
+        "test_workbench_engine_lab_sessions",
+        "test_workbench_instance_selection",
+        "test_workbench_maintenance_commands",
+        "test_workbench_maintenance_input",
+        "test_workbench_maintenance_layout",
+        "test_workbench_maintenance_preferences_restart",
+        "test_workbench_maintenance_preferences_seed",
+        "test_workbench_maintenance_professional",
+        "test_workbench_navigation_status",
+        "test_workbench_numeric_focus",
+        "test_workbench_persistent_reflow",
+        "test_workbench_response_retirement",
+        "test_workbench_session_navigation",
+        "test_workbench_session_preferences"
+      ],
+      "obligation_increases": [
+        {
+          "name": "test_workbench_canvas",
+          "original_timeout_seconds": 3940.0,
+          "final_timeout_seconds": 3940.0,
+          "original_display": false,
+          "final_display": true
+        },
+        {
+          "name": "test_native_pixel_camera",
+          "original_timeout_seconds": 1200.0,
+          "final_timeout_seconds": 3940.0,
+          "original_display": false,
+          "final_display": false
+        }
+      ],
+      "selected_cases": {
+        "test_workbench_water_composition_native": {
+          "estimated_seconds": 1125.0,
+          "flags": [
+            "--script",
+            "res://tests/test_workbench_water_composition_native.gd"
+          ],
+          "name": "test_workbench_water_composition_native",
+          "requires_display": true,
+          "timeout_seconds": 1200.0,
+          "shard": 0
+        },
+        "test_paint_editor_workbench": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_paint_editor_workbench.gd"
+          ],
+          "name": "test_paint_editor_workbench",
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "shard": 15
+        },
+        "test_liquid_desktop_default_host": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_liquid_desktop_default_host.gd"
+          ],
+          "name": "test_liquid_desktop_default_host",
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "shard": 21
+        },
+        "test_play_ui005_session_selection": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_play_ui005_session_selection.gd"
+          ],
+          "name": "test_play_ui005_session_selection",
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "shard": 23
+        },
+        "test_art_local_close": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_local_close.gd"
+          ],
+          "name": "test_art_local_close",
+          "requires_display": false,
+          "timeout_seconds": 1200.0,
+          "shard": 24
+        },
+        "test_art_owner_evaluator_early_close": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_owner_evaluator_early_close.gd"
+          ],
+          "name": "test_art_owner_evaluator_early_close",
+          "requires_display": false,
+          "timeout_seconds": 3940.0,
+          "shard": 26
+        },
+        "test_art_owner_evaluator_sessions": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_owner_evaluator_sessions.gd"
+          ],
+          "name": "test_art_owner_evaluator_sessions",
+          "requires_display": true,
+          "timeout_seconds": 3940.0,
+          "shard": 28
+        },
+        "test_art_owner_evaluator_transition_close": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_owner_evaluator_transition_close.gd"
+          ],
+          "name": "test_art_owner_evaluator_transition_close",
+          "requires_display": true,
+          "timeout_seconds": 3940.0,
+          "shard": 29
+        }
+      },
+      "execution_policy_identical": true
+    }
+  ],
+  "recovered_fixture": {
+    "path": "godot/tests/test_play_ui005_session_selection.gd",
+    "source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+    "sha256": "1fbc609b3396c1d81691995de6dd0fd26b88dc8c776bab36900f63c0e0867ed7",
+    "exact_retained_bytes": true,
+    "full_population_profile": "Original full GDExtension registration is headless on both platforms (90 assertions). Actual95-assertion displayed obligation remains the separately executed supplemental qualifier; no headless substitution."
+  }
+}

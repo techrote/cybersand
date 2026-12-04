@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "PASS \u2014 source review only",
+  "file_sha256": "9770aa8973ea24e342e7f5e1d0e6b984c4f4a904a84daff5d5540830e44e6fba",
+  "reviewed_change": "Only pre-baseline Control.size setter/readback join changes from exact equality to <=1/4096 logical pixel per axis.",
+  "basis": "Fixture fixes root.size to1280\u00d7800. Two float32 ULPs at1280 equal1/4096. Principal original actual Control observer recorded953.599975585938 requested versus953.600036621094 returned; other layout predicates remained exact.",
+  "retained_exact_predicates": [
+    "Published/current screen transform",
+    "Published/current content rectangle and view size",
+    "Overlay position, origin and view size",
+    "Two distinct actual draws with exact complete framebuffer identity",
+    "Strictly increasing atomic submission serials when enabled",
+    "All shown/hidden/restored complete identity equality",
+    "Original0.025 visibility/restored-pixel thresholds and all native/material/physical assertions"
+  ],
+  "diagnostics": "Adds one bounded final layout dictionary and timeout record; no sleep, UI freeze, retry or native law change.",
+  "evidence_limit": "The principal120-observation headless diagnosis and Control probe are diagnostic only; no actual graphical Water proof or acceptance is claimed by this review.",
+  "evidence_location": "evidence/water-layout-headless-observer/",
+  "implementation_owner": "Astra principal"
+}

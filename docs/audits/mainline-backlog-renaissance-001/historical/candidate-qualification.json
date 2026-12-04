@@ -1170,7 +1170,20 @@
       "donor_delta": "Original fixture byte-identical. Utility adds explicit OS.has_feature(\"web\") no-op identified by B review; configuration scope updated. No other utility behavior changed.",
       "application_results_source": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
       "application_results_tree": "9289ca39c84d5ad70caa38a5fd94b6b667f0f826",
-      "application_results_limit": "These original launcher/direct-return passes predate the Web guard correction; no corrected-head full application rerun claimed."
+      "application_results_limit": "These original launcher/direct-return passes predate the Web guard correction; no corrected-head full application rerun claimed.",
+      "pr": 919,
+      "published_head": "4c328d68c70376a3922236802ee685eb747ead95",
+      "published_tree": "71d8292d957c621428105fec091d9b39903602af",
+      "publication": {
+        "pr": 919,
+        "url": "https://github.com/techrote/cybersand/pull/919",
+        "source": "4c328d68c70376a3922236802ee685eb747ead95",
+        "tree": "71d8292d957c621428105fec091d9b39903602af",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+      }
     },
     {
       "original_pr": 328,
@@ -1250,7 +1263,20 @@
       "scope_limits": "Five display-only window assertions not counted in90 headless passes; device enumeration/focus synthetic, no physical gamepad or human-feel claim.",
       "write_set": [
         "godot/tests/test_play_ui005_session_selection.gd"
-      ]
+      ],
+      "pr": 918,
+      "published_head": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+      "published_tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+      "publication": {
+        "pr": 918,
+        "url": "https://github.com/techrote/cybersand/pull/918",
+        "source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+        "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+      }
     }
   ],
   "raw_log_custody": "Original process logs and complete retrieval reports remain outside Git in the principal owner evidence bundle; audit stores exact commands, identities, outcomes and hashes."

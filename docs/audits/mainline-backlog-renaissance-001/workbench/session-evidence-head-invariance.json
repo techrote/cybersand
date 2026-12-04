@@ -1,0 +1,46 @@
+{
+  "schema": "session-evidence-head-invariance/v1",
+  "rows": [
+    {
+      "pr": 879,
+      "qualified_source": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+      "qualified_tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+      "final_evidence_head": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "final_evidence_tree": "25e35dba7d9323bd1add7e2a10c29a8ebd2f00dd",
+      "changed_paths": [
+        "docs/audits/workbench-session-reliability-001/A-cc27-linux-graphical-native-review.json",
+        "docs/audits/workbench-session-reliability-001/A-cc27-windows-graphical-native-review.json",
+        "docs/audits/workbench-session-reliability-001/A-final-issue-classification.json",
+        "docs/audits/workbench-session-reliability-001/B-review/hosted-linux-cc27-export-review.json",
+        "docs/audits/workbench-session-reliability-001/B-review/hosted-windows-2d12-export-review.json",
+        "docs/audits/workbench-session-reliability-001/B-review/readiness-observation-source-review.json",
+        "docs/audits/workbench-session-reliability-001/C/current-standard-ci-review.json",
+        "docs/audits/workbench-session-reliability-001/C/delivered-windows-cc27-review.json",
+        "docs/audits/workbench-session-reliability-001/C/hosted-linux-cc27-qualification.json",
+        "docs/audits/workbench-session-reliability-001/C/hosted-windows-cc27-qualification.json",
+        "docs/audits/workbench-session-reliability-001/C/windows-2d12-native-readiness-failure.log",
+        "docs/audits/workbench-session-reliability-001/INTEGRATION-HANDOVER.md",
+        "docs/audits/workbench-session-reliability-001/README.md",
+        "docs/audits/workbench-session-reliability-001/owner-evaluation.md",
+        "docs/audits/workbench-session-reliability-001/qualification-register.json",
+        "docs/audits/workbench-session-reliability-001/source-custody.json"
+      ],
+      "application_workflow_runtime_inputs_changed": false,
+      "limits": "Only the original donor execution scope transfers across this documentation-only delta; changed successor inputs require new qualification."
+    },
+    {
+      "pr": 884,
+      "qualified_source": "e9e52801dda9e5397c50d8a750182f11443bbf3b",
+      "qualified_tree": "f890683438c5d8f52b5ec244d8493570c481c396",
+      "final_evidence_head": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+      "final_evidence_tree": "63f602c8e0341f8665e6662787661ef3d266956e",
+      "changed_paths": [
+        "docs/audits/workbench-session-reliability-001/B-review/parent-budget-qualification.json",
+        "docs/operations/workbench-session-reliability.md"
+      ],
+      "application_workflow_runtime_inputs_changed": false,
+      "limits": "Only the original donor execution scope transfers across this documentation-only delta; changed successor inputs require new qualification."
+    }
+  ],
+  "no_new_execution": true
+}

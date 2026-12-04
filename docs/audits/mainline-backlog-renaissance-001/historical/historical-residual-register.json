@@ -59,7 +59,7 @@
       "draft": false,
       "head_tree": "001515e2a0d89bae02c49ab2d09b2518ecf0b218",
       "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
-      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
       "confidence": "high",
       "review_depth": "semantic_and_obligation_review",
       "reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
@@ -109,7 +109,7 @@
       "draft": false,
       "head_tree": "5bd01a8645ea229fbc02fb765ab2d39fc04bcaad",
       "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
-      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
       "confidence": "high",
       "review_depth": "semantic_and_obligation_review",
       "reason": "Four focused map guides, ten separate questions and the useful exhibit-card planning record are projected onto current main. Corrected source979c completed full materialized Documentation and original plus additive retrieval through reviewed overlaycdfa/run47405209379. Manual source and immutable-context review preserve the documented top-five answer limitation. Owner acceptance and historical evidence retention remain before closure.",
@@ -162,7 +162,7 @@
       "classification": "INTEGRATION DONOR",
       "confidence": "high",
       "review_depth": "semantic_and_obligation_review",
-      "reason": "Startup placement utility and original pure fixture are absent from main/#880. Five-file current-main projection exists, with first-launch ownership reconciled and an explicit Web no-op correction identified by independent B review.",
+      "reason": "Startup placement utility and original pure fixture are absent from main/#880. Five-file current-main projection exists, with first-launch ownership reconciled and an explicit Web no-op correction identified by independent B review. Published as independent Draft #919 with exact complete-tree equality to the frozen local projection.",
       "proof_types": [
         "complete_donor_tree_comparison",
         "byte_exact_original_fixture_with_disclosed_Web_guard_utility_delta",
@@ -184,6 +184,16 @@
         "tree": "71d8292d957c621428105fec091d9b39903602af",
         "parent": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
         "independent_review": "B confirmed launcher ownership compatibility and identified explicit Web boundary; guard adds no new first-launch or deferred-routing behavior."
+      },
+      "published_projection": {
+        "pr": 919,
+        "url": "https://github.com/techrote/cybersand/pull/919",
+        "source": "4c328d68c70376a3922236802ee685eb747ead95",
+        "tree": "71d8292d957c621428105fec091d9b39903602af",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
       }
     },
     {
@@ -199,7 +209,7 @@
       "classification": "INTEGRATION DONOR",
       "confidence": "high",
       "review_depth": "semantic_and_obligation_review",
-      "reason": "Exact original four-line input test repair projected alone onto main; press/release/assertion now share a frame and original assertions remain.",
+      "reason": "Exact original four-line input test repair projected alone onto main; press/release/assertion now share a frame and original assertions remain. Published as independent Draft #918 with exact complete-tree equality to the frozen local projection.",
       "proof_types": [
         "complete_single_file_patch",
         "actual_headless_90_assertions_5_sessions_1_refusal",
@@ -210,7 +220,24 @@
       "branch_custodian": "techrote",
       "ownership_limit": "PR author only; no physical owner acceptance or active programme ownership inferred.",
       "original_failure_evidence": "Two displayed Linux attempts terminated with external SIGKILL before result (6.523s,9.140s); cause unproven. Preserve original Windows cold-ANGLE failure and recorded unexecuted repetition.",
-      "retirement_recommended": false
+      "retirement_recommended": false,
+      "published_projection": {
+        "pr": 918,
+        "url": "https://github.com/techrote/cybersand/pull/918",
+        "source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+        "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+      },
+      "subsequent_qualification": "Source f3afe037/run47418325181 refused before any engine on both hosted platforms because the initial driver omitted exact committed checkout line-ending transforms. Original immutable receipts and corrected strict attribute reconstruction are retained; fresh graphical execution remains required.",
+      "selected_follow_on_proposal": {
+        "pr": 913,
+        "status": "Proposed next successor source; consume only by an authenticated normal merge of frozen #918",
+        "reason": "The unique original fixture correction can receive the complete upcoming Workbench population. Supplemental95 evidence does not waive full GDExtension.",
+        "retirement_dependency": "Actual successor inclusion, qualification, owner acceptance and original donor/evidence custody; no present closure recommended."
+      }
     },
     {
       "pr": 454,
@@ -250,7 +277,7 @@
     },
     {
       "pr": 624,
-      "title": "[DRAFT / HOLD] GENTEK-CLASSIC-001 — 72 compact architectural samplers",
+      "title": "[DRAFT / HOLD] GENTEK-CLASSIC-001 \u2014 72 compact architectural samplers",
       "url": "https://github.com/techrote/cybersand/pull/624",
       "head": "e27ff75758ef51c7b7c8b4d8a7093343cc2ecede",
       "base": "de109d0131641d6adc8d25bb9ced7ca3d4991105",
@@ -296,7 +323,7 @@
     },
     {
       "pr": 664,
-      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-CATHEDRAL-001 — hierarchical Cathedral Megaframe",
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-CATHEDRAL-001 \u2014 hierarchical Cathedral Megaframe",
       "url": "https://github.com/techrote/cybersand/pull/664",
       "head": "f99583cde1db2abd8384cc89eb7bda3151bbe726",
       "base": "615828b28337f85e4663e03ba479616db4ddf764",
@@ -342,7 +369,7 @@
     },
     {
       "pr": 666,
-      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-METABOLIST-001 — Metabolist Spine",
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-METABOLIST-001 \u2014 Metabolist Spine",
       "url": "https://github.com/techrote/cybersand/pull/666",
       "head": "ef42af3d2f4210b1b53cfdc0e7d7bf77ff863304",
       "base": "615828b28337f85e4663e03ba479616db4ddf764",
@@ -388,7 +415,7 @@
     },
     {
       "pr": 667,
-      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTERLACED-001 — Interlaced Viaduct",
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTERLACED-001 \u2014 Interlaced Viaduct",
       "url": "https://github.com/techrote/cybersand/pull/667",
       "head": "965729b5b2773587d0c40e836b8f2848b1026e8b",
       "base": "615828b28337f85e4663e03ba479616db4ddf764",
@@ -434,7 +461,7 @@
     },
     {
       "pr": 668,
-      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-ROSEWORK-001 — Rosework Gatehouse",
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-ROSEWORK-001 \u2014 Rosework Gatehouse",
       "url": "https://github.com/techrote/cybersand/pull/668",
       "head": "b01c300ac64993693e8b66f1b523e3f9dfa3baf1",
       "base": "615828b28337f85e4663e03ba479616db4ddf764",
@@ -480,7 +507,7 @@
     },
     {
       "pr": 669,
-      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTERLOCK-001 — Interlock Brutalism",
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTERLOCK-001 \u2014 Interlock Brutalism",
       "url": "https://github.com/techrote/cybersand/pull/669",
       "head": "ca8aba9c638d1c63d79bd3335a55f9ca55d81d49",
       "base": "615828b28337f85e4663e03ba479616db4ddf764",
@@ -526,7 +553,7 @@
     },
     {
       "pr": 670,
-      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-SUSPENDED-001 — Suspended Arcology",
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-SUSPENDED-001 \u2014 Suspended Arcology",
       "url": "https://github.com/techrote/cybersand/pull/670",
       "head": "01425a9a1aab6e01b88266a58b8b738ded38a28e",
       "base": "615828b28337f85e4663e03ba479616db4ddf764",
@@ -572,7 +599,7 @@
     },
     {
       "pr": 671,
-      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTEGRATION-001 — eight advanced showcases, 80 Genteks",
+      "title": "[DRAFT / HOLD] GENTEK-SHOWCASE-INTEGRATION-001 \u2014 eight advanced showcases, 80 Genteks",
       "url": "https://github.com/techrote/cybersand/pull/671",
       "head": "eb786d97a769f4fed9f5d52bb0b50dd60f0ee16f",
       "base": "615828b28337f85e4663e03ba479616db4ddf764",
@@ -618,7 +645,7 @@
     },
     {
       "pr": 686,
-      "title": "[DRAFT / HOLD] GENTEK-SWARM-003 — reconstructed resilience and bounded contact retention",
+      "title": "[DRAFT / HOLD] GENTEK-SWARM-003 \u2014 reconstructed resilience and bounded contact retention",
       "url": "https://github.com/techrote/cybersand/pull/686",
       "head": "cd0de74b83a66b5408668f81c82d854db45479ce",
       "base": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
@@ -655,7 +682,7 @@
     },
     {
       "pr": 700,
-      "title": "SWARM-005 Draft/HOLD — register V3 owner guide in documentation corpus",
+      "title": "SWARM-005 Draft/HOLD \u2014 register V3 owner guide in documentation corpus",
       "url": "https://github.com/techrote/cybersand/pull/700",
       "head": "580ff82f285b7aeda8fb4a2a0d034425f0d0401d",
       "base": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
@@ -691,7 +718,7 @@
     },
     {
       "pr": 709,
-      "title": "SWARM-006 Draft/HOLD — exact same-crop OFF/ON comparison from owner saved setup",
+      "title": "SWARM-006 Draft/HOLD \u2014 exact same-crop OFF/ON comparison from owner saved setup",
       "url": "https://github.com/techrote/cybersand/pull/709",
       "head": "9daceee82b5f06b1c32867a1f274f4bebf9f91ff",
       "base": "4e8ff0b01043d9e1bed336559b17e37283094add",
@@ -727,7 +754,7 @@
     },
     {
       "pr": 710,
-      "title": "SWARM-006 Draft/HOLD — restore Final composition Joints/Unresolved inspector layers",
+      "title": "SWARM-006 Draft/HOLD \u2014 restore Final composition Joints/Unresolved inspector layers",
       "url": "https://github.com/techrote/cybersand/pull/710",
       "head": "8fad90c78c7c0edb111a27fb21b69f94eadb629a",
       "base": "4e8ff0b01043d9e1bed336559b17e37283094add",
@@ -738,7 +765,7 @@
       "classification": "ALREADY REPRESENTED IN MAIN",
       "confidence": "high",
       "review_depth": "semantic_and_obligation_review",
-      "reason": "Round mapping function exact; current panel retains index0→native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
+      "reason": "Round mapping function exact; current panel retains index0\u2192native-1, final reset and final-only layers. Old controls move to explicitly invoked swarm45_reciprocal_controls.gd and stronger shared inspector checks.",
       "proof_types": [
         "complete_original_write_set",
         "exact_index_mapping_function",
@@ -883,7 +910,7 @@
     },
     {
       "pr": 662,
-      "title": "[DRAFT / HOLD] GENTEK-SWARM-002 — preplanned FRAMEWEAVER ↔ MOSAIC boundaries",
+      "title": "[DRAFT / HOLD] GENTEK-SWARM-002 \u2014 preplanned FRAMEWEAVER \u2194 MOSAIC boundaries",
       "url": "https://github.com/techrote/cybersand/pull/662",
       "head": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
       "base": "345ecc3ef939523f247b3eb192aa7502bd4d83ca",
@@ -919,7 +946,7 @@
     },
     {
       "pr": 692,
-      "title": "GENTEK-SWARM-004: reciprocal native assembly — Draft/HOLD",
+      "title": "GENTEK-SWARM-004: reciprocal native assembly \u2014 Draft/HOLD",
       "url": "https://github.com/techrote/cybersand/pull/692",
       "head": "2c4b8061ef5315de6a31df933e9f84c31865284e",
       "base": "cd0de74b83a66b5408668f81c82d854db45479ce",
@@ -955,7 +982,7 @@
     },
     {
       "pr": 693,
-      "title": "[DRAFT/HOLD] GENTEK-SWARM-004 — experimental Workbench composition",
+      "title": "[DRAFT/HOLD] GENTEK-SWARM-004 \u2014 experimental Workbench composition",
       "url": "https://github.com/techrote/cybersand/pull/693",
       "head": "16a11ef2d25f03d58b229f4bba3f88009ebe1154",
       "base": "2c4b8061ef5315de6a31df933e9f84c31865284e",
@@ -1171,7 +1198,7 @@
     },
     {
       "pr": 487,
-      "title": "[DRAFT] Interactive Godot World Art Preview — production RG8 shaders, live reload and export",
+      "title": "[DRAFT] Interactive Godot World Art Preview \u2014 production RG8 shaders, live reload and export",
       "url": "https://github.com/techrote/cybersand/pull/487",
       "head": "a3f469eb4d91bf3c0c41134f684d439e5e7fff2c",
       "base": "4c2c97323d862afdd3ec6730017127cc8e4ec05c",
@@ -1243,7 +1270,7 @@
     },
     {
       "pr": 462,
-      "title": "Repair: world-design capture R1–R4, N1 and source provenance (dependent Draft)",
+      "title": "Repair: world-design capture R1\u2013R4, N1 and source provenance (dependent Draft)",
       "url": "https://github.com/techrote/cybersand/pull/462",
       "head": "282ed9dd13a9d17607650ca17d9ddb494ae62863",
       "base": "cff6c7f947147a250e5a5c3bb9d46b0df39b376c",

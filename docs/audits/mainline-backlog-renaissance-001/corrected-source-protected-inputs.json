@@ -1,0 +1,51 @@
+{
+  "candidate": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+  "prior_candidate": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+  "protected_inputs": [
+    {
+      "path": "godot/scripts",
+      "blob_or_tree": "a6c55069145441bad319c4773f78bad15eb4c509",
+      "unchanged": true
+    },
+    {
+      "path": "godot/main.tscn",
+      "blob_or_tree": "ba3be59daa9ee1a9f8d1b015c92e747675a8a986",
+      "unchanged": true
+    },
+    {
+      "path": "godot/project.godot",
+      "blob_or_tree": "3055b7976da5d9378d226805492554b75717a1a1",
+      "unchanged": true
+    },
+    {
+      "path": "native",
+      "blob_or_tree": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "unchanged": true
+    },
+    {
+      "path": "third_party",
+      "blob_or_tree": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "unchanged": true
+    },
+    {
+      "path": "materials",
+      "blob_or_tree": "0402173c387905f1a3a910750edb62f3fb3613a6",
+      "unchanged": true
+    },
+    {
+      "path": "tools/ci/execution_policy.py",
+      "blob_or_tree": "6d515e4afd6b0902bd1743dcaf10c83b7c041046",
+      "unchanged": true
+    },
+    {
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "blob_or_tree": "62adc3c50ae9284f608dde8e690228c9f0a67ac3",
+      "unchanged": true
+    }
+  ],
+  "changed_files": 29,
+  "all_Godot_changes_are_tests_or_evaluator_observer": true,
+  "qualification": "Fresh full execution remains required; local receipts retain their original local commit IDs.",
+  "changed_portable_runtime_entry": "godot/tests/run_art_owner_evaluator.gd is the actual portable owner entry observer; it changed and requires a fresh built/extracted evaluator. Core production-script identity does not make the previous package qualify the new entry."
+}

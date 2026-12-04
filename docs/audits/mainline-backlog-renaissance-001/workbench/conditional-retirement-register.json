@@ -14,11 +14,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Seven byte-verified authored writers and truthful save/refusal reporting",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -36,7 +37,8 @@
       "semantic_inclusion_evidence": [
         "The shared save transaction and seven-writer fault assertions are retained by exact blob or explicitly reviewed source.",
         "Q5 main.gd adds response-retirement sampling and input ownership without replacing the verified Water save writer.",
-        "The three save drivers add explicit extracted-package identity/source/runtime checks; original fault, retry and fresh-process Reopen predicates remain."
+        "The three save drivers add explicit extracted-package identity/source/runtime checks; original fault, retry and fresh-process Reopen predicates remain.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -66,10 +68,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #848 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #848 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     },
     {
       "pr": 871,
@@ -81,11 +90,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Accepted-main persistence convergence and concurrent Windows replacement",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -103,7 +113,8 @@
       "semantic_inclusion_evidence": [
         "Q5 includes the a577739 Windows replacement fix omitted from the earlier cumulative maintenance donor.",
         "The different main.gd content adds newer lifecycle/input maintenance around the retained verified writer.",
-        "Explicit installed-package identity in the three save drivers preserves the original persistence population."
+        "Explicit installed-package identity in the three save drivers preserves the original persistence population.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -133,10 +144,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #871 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #871 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     },
     {
       "pr": 872,
@@ -148,11 +166,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Recoverable Art, guided Architecture, notebook and finite-plan authoring",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -169,7 +188,8 @@
       "semantic_inclusion_evidence": [
         "Original product implementation is retained. The changed native Art source-drift fixture waits for both native settlement and subsequent stale-source observation.",
         "The bounded wait, stale-source predicates, retained-prefix assertions and independent native readbacks remain.",
-        "Creative driver/package changes permit explicit Workbench programme identity and immutable extracted-source custody. Canonical guidance explains the stronger wait."
+        "Creative driver/package changes permit explicit Workbench programme identity and immutable extracted-source custody. Canonical guidance explains the stronger wait.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -199,10 +219,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #872 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #872 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     },
     {
       "pr": 873,
@@ -214,11 +241,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Workbench menus, workspace layout, camera/input ergonomics and response retirement",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -237,7 +265,8 @@
       "semantic_inclusion_evidence": [
         "The workspace layout difference synchronizes preference ticks when the existing popup opens.",
         "Q5 commands fixture adds two actual framebuffer receipts to the original command assertions.",
-        "The common/qualification drivers add explicit installed identity while retaining the original 21-case population. main.gd includes verified persistence and later paired-retirement correction."
+        "The common/qualification drivers add explicit installed identity while retaining the original 21-case population. main.gd includes verified persistence and later paired-retirement correction.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -267,10 +296,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #873 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #873 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     },
     {
       "pr": 874,
@@ -282,11 +318,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Ordinary cumulative persistence, ergonomics and creative maintenance",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -310,7 +347,8 @@
       "semantic_inclusion_evidence": [
         "Q5 retains the compared component implementation scopes and their original meaningful predicates.",
         "Q5 additionally restores the corrected Windows replacement writer from #871, corrects creative callback ordering and adds paired response-retirement evidence.",
-        "The eleven differing implementation paths are accounted for by the component reviews and stronger installed/source custody."
+        "The eleven differing implementation paths are accounted for by the component reviews and stronger installed/source custody.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -340,10 +378,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #874 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #874 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     },
     {
       "pr": 881,
@@ -355,11 +400,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Creative production completion and portable creative qualification",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -375,7 +421,8 @@
       "semantic_inclusion_evidence": [
         "All differing implementation paths are workflow routing or explicit programme/custody adaptations in the creative driver and package verifier.",
         "Q5 publishes completed Art context before the reentrant callback in workbench_paint_editor_controller.gd, closing the old installed-text limitation.",
-        "Canonical navigation and guide additions point to consolidated owner evaluation while retaining the original creative route."
+        "Canonical navigation and guide additions point to consolidated owner evaluation while retaining the original creative route.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -405,10 +452,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #881 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #881 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     },
     {
       "pr": 883,
@@ -420,11 +474,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Production ergonomics and reachable native-response retirement correction",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -442,7 +497,8 @@
       "semantic_inclusion_evidence": [
         "Q5 retains donor ergonomics implementation and adds the independent verified Water persistence writer.",
         "Commands fixture adds two actual framebuffer receipts; original command/retirement assertions remain.",
-        "Qualification drivers add explicit installed source/custody while retaining the original population."
+        "Qualification drivers add explicit installed source/custody while retaining the original population.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -473,10 +529,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #883 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #883 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     },
     {
       "pr": 798,
@@ -488,11 +551,12 @@
       "review_depth": "complete changed-leaf comparison; targeted semantic review of every differing implementation path; original qualification and adverse-evidence review",
       "intended_useful_scope": "Original and extended Art/Architecture workflow, native verification and authoring",
       "selected_successor": {
-        "pr": 880,
-        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
-        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
-        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
-        "qualification_run": 47023753750
+        "pr": 913,
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+        "qualification_run": 47413741395,
+        "qualification_disposition": "in progress; source, installed package and applicable full gates must succeed",
+        "physical_owner_acceptance": "pending"
       },
       "inclusion_kind": "exact retained source plus reviewed later corrections and explicit historical retention",
       "complete_leaf_evidence": {
@@ -512,7 +576,8 @@
         "Original product implementation is retained except the separately reviewed native source-drift wait; complete original creative populations remain.",
         "Active creative workflow uses run/attempt-specific artifact names and explicit producer artifact identity.",
         "Two historical retained/extracted workflow wrappers are deliberately not activated; Q5 full installed/extracted qualification preserves relevant application obligations.",
-        "Different audit images, prior-attempt registers and historical reports remain on the exact original branch. They are historical custody, not missing product features."
+        "Different audit images, prior-attempt registers and historical reports remain on the exact original branch. They are historical custody, not missing product features.",
+        "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
       ],
       "unique_residual_disposition": {
         "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
@@ -543,10 +608,17 @@
         "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
         "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
       ],
-      "recommended_closure_rationale": "The intended useful ordinary Workbench scope of #798 is represented by accepted #880 or its owner-selected, freshly qualified ordinary successor. Retain this exact branch and its adverse evidence as historical custody.",
+      "recommended_closure_rationale": "The intended useful scope of #798 is covered through its verified Q5 foundation by the reviewed corrected #913 source. Closure requires actual final successor qualification, owner admission, physical acceptance and retained original evidence. No closure is executed.",
       "branch_must_remain_available": true,
       "closure_executed": false,
-      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission"
+      "closure_group": "ordinary-workbench-eight-donor-retirement-after-admission",
+      "historical_inclusion_foundation": {
+        "pr": 880,
+        "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+        "actual_qualified_application": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+        "actual_application_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+        "qualification_run": 47023753750
+      }
     }
   ],
   "counts": {

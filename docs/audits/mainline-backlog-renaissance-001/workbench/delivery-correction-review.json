@@ -7,15 +7,20 @@
     "tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04"
   },
   "local_correction": {
-    "head": "7ec806b9e0f7c48097b2286dad2283254f83764d",
-    "tree": "7c36c3b7dfcf905c887deb0812a5c0f8d43f638c",
+    "head": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+    "tree": "7b68bf994a0dac2a8141cc29296c6a8dc002fde1",
     "parents": [
-      "0fed65eddc6fed64c06234290d888603ba78abb1"
+      "7ec806b9e0f7c48097b2286dad2283254f83764d"
     ],
     "preserved_ref": "review/backlog-workbench-delivery-correction-001",
     "published": false
   },
   "changed_inputs": [
+    {
+      "path": "docs/operations/workbench-production-002-evaluation.md",
+      "blob": "15a5221c00106dc58488b3bbf4735e6b14b6b6f7",
+      "kind": "owner guide"
+    },
     {
       "path": "godot/tests/run_art_owner_evaluator.gd",
       "blob": "6fc69c5e54e3308a82897eedbbdd6cefcf3773d2",
@@ -80,6 +85,16 @@
       "path": "godot/tests/test_workbench_wave_render.gd",
       "blob": "0d0c0fa1a08dcc39ec50974aee4815fc674efaad",
       "kind": "qualification fixture"
+    },
+    {
+      "path": "tools/wb_production/owner_entry.py",
+      "blob": "c2c54e1b612ebc11d4b4d533edf36c998c14bfa1",
+      "kind": "installed qualification driver/control"
+    },
+    {
+      "path": "tools/wb_production/test_owner_entry.py",
+      "blob": "513975c4ba80a063a98dd259401eeeead8ab3114",
+      "kind": "installed qualification driver/control"
     }
   ],
   "protected_input_comparison": {
@@ -269,14 +284,33 @@
   ],
   "retained_adverse_evidence": [
     "Original3313 owner-wrapper negative receipt; original Q5 and original3313 packages retain their exact identities and known limitation.",
-    "FullGDE47399721875 retained original Q5 UI assertion failures and Windows liquid-host0xC0000005 despite86passing assertions; no Windows-cause claim from local cleanup success.",
-    "Session47396106532 Windows45/45 natural application completions followed by independent parent-budget receipt refusal; package jobs skipped, gate failed.",
-    "Local13c pilot185-assertion failure on distant Free-camera reveal;0fed explicitly selects real Follow before preserving the original automatic-reveal checks.",
-    "Local0fed MaterialLab failure from missing original sparse-stage vector oracle; retained, exact original oracle hydrated before the7ec replay."
+    "Full GDExtension run 47399721875 retained original Q5 UI assertion failures and Windows liquid-host 0xC0000005 despite 86 passing assertions; no Windows-cause claim from local cleanup success.",
+    "Session run 47396106532 Windows 45/45 natural application completions followed by independent parent-budget receipt refusal; package jobs skipped, gate failed.",
+    "Local source 13c pilot 185-assertion failure on distant Free-camera reveal;0fed explicitly selects real Follow before preserving the original automatic-reveal checks.",
+    "Local source 0fed MaterialLab failure from missing original sparse-stage vector oracle; retained, exact original oracle hydrated before the7ec replay."
   ],
+  "installed_owner_driver": {
+    "source": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+    "actual_windows_execution": "pending",
+    "adverse_control_methods_passed": 8,
+    "scope": "Git-free immutable extracted package, existing actual CMD receipt prerequisite, original 3 full watchdogs, isolated profiles, positive footer and final raw-log replay, immutable before/after verification",
+    "peer_review": "A requested and reviewed final raw-log readback; applied without replacing original populations",
+    "production_control_methods_passed": 38,
+    "production_package_control_methods_passed": 10,
+    "original_control_receipt": "installed-owner-apparatus-controls.json",
+    "actual_log_parser_interface_readback": "installed-owner-original-log-interface-review.json"
+  },
   "limits": [
     "Local selected probes are headless; they do not establish graphical, Windows, whole-population, package or physical acceptance.",
     "Original donor/source qualification remains bound to its original execution inputs.",
     "No merge, Ready promotion, PR closure, branch deletion, paid model call or default change occurred."
-  ]
+  ],
+  "original_windows_session_readback": "resulting-source-session-windows.json",
+  "published_corrective_source": {
+    "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+    "independent_readback": "published-correction-custody.json",
+    "same_b_owned_blobs": 16,
+    "total_corrective_paths": 29
+  }
 }

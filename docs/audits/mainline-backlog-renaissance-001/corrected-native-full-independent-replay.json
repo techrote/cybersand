@@ -1,0 +1,1791 @@
+{
+  "errors": [],
+  "expected_native_case_count": 192,
+  "expected_suites": [
+    "asan-ubsan",
+    "native-normal",
+    "soliding-asan",
+    "soliding-normal",
+    "tsan",
+    "worldgen"
+  ],
+  "matrix_result": "success",
+  "original_evidence": [
+    {
+      "command_outputs": {
+        "commands/benchmark/command.log": {
+          "bytes": 538,
+          "sha256": "2452a3d519028230aaff32655d9dadd39f1c1531dd2607ea69aaeddbf51b6ed6"
+        },
+        "commands/benchmark/performance.jsonl": {
+          "bytes": 2738,
+          "sha256": "a322c43e7a3d2cfe8261ad439f4d97bea0c1c453970cf12c31259122877a6417"
+        },
+        "commands/benchmark/receipt.json": {
+          "bytes": 2104,
+          "sha256": "690d29eaa60d0d89ae748634161c49a48c2a54ca06adaba2ad34a548a908a871"
+        },
+        "commands/build-benchmark/command.log": {
+          "bytes": 1867,
+          "sha256": "97c89afec227c5a7ff6361116651443e955948b1713037f7994e62ecfdec4a79"
+        },
+        "commands/build-benchmark/performance.jsonl": {
+          "bytes": 2744,
+          "sha256": "6c0ae916a55a24136e40809da2c75f01cbcc7e563ada8ce29f186b6258300338"
+        },
+        "commands/build-benchmark/receipt.json": {
+          "bytes": 2120,
+          "sha256": "0ae968a3016901d828b770b49065f2ad50d78ae27beaeb5b2afe9c41e13ebdfe"
+        },
+        "commands/build-tests/command.log": {
+          "bytes": 12631,
+          "sha256": "7d2e0f2c88cff2921dca37b9cfff0fbc9f33283ef914e712ffc472b3b42f1397"
+        },
+        "commands/build-tests/performance.jsonl": {
+          "bytes": 2739,
+          "sha256": "d8a2efd35545a91b855401923d2efa9036e300e4a48d883de37ace48bef56c7f"
+        },
+        "commands/build-tests/receipt.json": {
+          "bytes": 2111,
+          "sha256": "984abc63152aaf2be5389bc9d0cebf1991fecd9acbc5bfdb919688cbfbe3ff07"
+        },
+        "commands/c-header-check/command.log": {
+          "bytes": 101,
+          "sha256": "faae0c301255a0637135dc95fc6c41a7d68b97de4d3c5a24e681e89d3c3493a6"
+        },
+        "commands/c-header-check/performance.jsonl": {
+          "bytes": 2742,
+          "sha256": "e317a262fb58c7dc95956a19fa3a2246e604adf3641509caa9442a98ed63d604"
+        },
+        "commands/c-header-check/receipt.json": {
+          "bytes": 2117,
+          "sha256": "187b136f8d07af010860dd94bac484a6d0937726f65b34588f8824bec4ee0e1a"
+        },
+        "commands/shared/command.log": {
+          "bytes": 1937,
+          "sha256": "387e3599df76b0b2386d2ff89d4099fbe5a65c629ff127d10a5937259d7d9667"
+        },
+        "commands/shared/performance.jsonl": {
+          "bytes": 2735,
+          "sha256": "09fece947eac408fca765faf1c4f189c4f6717ce3eb99dc0a2295a014203b084"
+        },
+        "commands/shared/receipt.json": {
+          "bytes": 2102,
+          "sha256": "b0dea9289c8f5a6fb69491563b6f1f4b9bc5bee3a48f37fce041cdb6065bd1eb"
+        },
+        "commands/tests/command.log": {
+          "bytes": 14705,
+          "sha256": "dc1f433a33a06cb4861b7ad27bdf42de41ab6d5da7c68e73ac8767b19208f864"
+        },
+        "commands/tests/performance.jsonl": {
+          "bytes": 2738,
+          "sha256": "30357449a2f4081c7f6f9effe28a479a20a790cc10d51db6b9c42aa014afc860"
+        },
+        "commands/tests/receipt.json": {
+          "bytes": 2100,
+          "sha256": "536737994a30379bc1e17f361febb9a4f1e3f2f1820cbe30d029d3e8fbad85c1"
+        },
+        "family/command.log": {
+          "bytes": 32168,
+          "sha256": "4d1e9d638af74e05ab733109ce465fbccc4b86335a9192df8a1d42500625d9e7"
+        },
+        "family/performance.jsonl": {
+          "bytes": 2739,
+          "sha256": "87b1ea687cb7beac0a21d2d1b54b24b993d48e9cbe6704716ac2cffdc42ab1f2"
+        },
+        "family/receipt.json": {
+          "bytes": 2193,
+          "sha256": "b8336a9f52889b064603583e009219853631d2b70ea2878c09e0a6673d3b34fe"
+        }
+      },
+      "exit_code_sha256": {
+        "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "exit_codes": {
+        "family": 0,
+        "log_capture": 0
+      },
+      "log": "15882659856/extracted/native-parallel/native-normal/run.log",
+      "log_bytes": 32427,
+      "log_sha256": "4f6e17d4d5fddd9f3fa9871ffa1054998c0524ba70ff980c60e97113d951f1c0",
+      "receipt": "15882659856/extracted/native-parallel/native-normal/receipt.json",
+      "receipt_sha256": "6f6860c51bad64474f7638879ea73b840d431be2fb97901ee1a1249fd7e4678a",
+      "scientific_outputs": {},
+      "source_case_passes": 192,
+      "suite": "native-normal"
+    },
+    {
+      "command_outputs": {
+        "commands/soliding-benchmark-smoke/command.log": {
+          "bytes": 2449,
+          "sha256": "f83718efc946f510a50eac9eb3c9564d26781dfc49cbecb4d248d46ecf22e1ee"
+        },
+        "commands/soliding-benchmark-smoke/performance.jsonl": {
+          "bytes": 3384,
+          "sha256": "97675979a34fc6bfa6a8032faec316d079dca0cde2d92114ec8cd43042f21f2b"
+        },
+        "commands/soliding-benchmark-smoke/receipt.json": {
+          "bytes": 2135,
+          "sha256": "5c944c5144bd674794bc1f9243a84cc8a9bb45e56a0d5114bb9c1ac11367aab1"
+        },
+        "commands/soliding-stage3-cost-smoke/command.log": {
+          "bytes": 4243,
+          "sha256": "ed8895638c8a50cb21e6c62d4281e1179505fc271e4879f22af91f32382234f3"
+        },
+        "commands/soliding-stage3-cost-smoke/performance.jsonl": {
+          "bytes": 3462,
+          "sha256": "8dbb0f6b2aaa79e77f71338e3eb7e2ea659939e3b6fd198f17ab5aa6d91f7c25"
+        },
+        "commands/soliding-stage3-cost-smoke/receipt.json": {
+          "bytes": 2138,
+          "sha256": "17cef4c23a3ce5838d64ddc981852db62b807cae84cbeb657817bc0b10c3b561"
+        },
+        "commands/soliding-stage3b-validation-apparatus-test/command.log": {
+          "bytes": 604,
+          "sha256": "6303025ea6e73cf1ecedd131b9ec8ee13086648d2597c3ae9dfbc5fe7e75db86"
+        },
+        "commands/soliding-stage3b-validation-apparatus-test/performance.jsonl": {
+          "bytes": 2770,
+          "sha256": "404ba0783e591c156a16eb71b09d188a9c39e65521482e333967af589e8bdcd0"
+        },
+        "commands/soliding-stage3b-validation-apparatus-test/receipt.json": {
+          "bytes": 2175,
+          "sha256": "e41913b89d042d7166fb3ab40c1ab62eda8085591b04cf48a65ae26dcad1c540"
+        },
+        "commands/soliding-test/command.log": {
+          "bytes": 5588,
+          "sha256": "29bc6c96b94e0b22bad01a1546ca70cc1b1bacb6213645a88d399a9e033b0bdf"
+        },
+        "commands/soliding-test/performance.jsonl": {
+          "bytes": 2739,
+          "sha256": "d6483242f9d9b6da2b2f2d61d19d54179aba62f0fa1dfabdd12ac849285dbb2b"
+        },
+        "commands/soliding-test/receipt.json": {
+          "bytes": 2115,
+          "sha256": "05080885e7e9114bfd52ddf7f0163fd26cf758ebc38a163b5066360af58548e9"
+        },
+        "family/command.log": {
+          "bytes": 13215,
+          "sha256": "a1305e74effc1e93750c3c1664cee1fd10ea4c2b1ad547da87b730149a3bb293"
+        },
+        "family/performance.jsonl": {
+          "bytes": 4092,
+          "sha256": "83925c67e955b2af4b2f7761b151d1308a9841e9b7f612538a96e8f97f21e1d7"
+        },
+        "family/receipt.json": {
+          "bytes": 2201,
+          "sha256": "f21cad7fb5b62df0f1a077f7b9fbfcc6e16607670eb780d94f8c3869cd26b37f"
+        }
+      },
+      "exit_code_sha256": {
+        "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "exit_codes": {
+        "family": 0,
+        "log_capture": 0
+      },
+      "log": "15882907090/extracted/native-parallel/soliding-normal/run.log",
+      "log_bytes": 13479,
+      "log_sha256": "41ef7d22f9e310207d7f0115fb0e05904935b8b3dbdcc2e973be632b8268ed1d",
+      "receipt": "15882907090/extracted/native-parallel/soliding-normal/receipt.json",
+      "receipt_sha256": "10f46dbcf2512876f2782237e7814389a9551f9eb1bd7195b476038b402314b5",
+      "scientific_outputs": {
+        "stage3b-validation-plan-smoke.json": {
+          "bytes": 331774,
+          "sha256": "61de73f00e591810c475e84588326c34d2a66e5ddae1332f33a22e594d4cbe2d"
+        },
+        "stage3b-validation-synthetic-smoke.json": {
+          "bytes": 873588,
+          "sha256": "a7d565daf7cb4b19c62f6c74db8b24564cd545202764087847556b7dfbd1897f"
+        }
+      },
+      "source_case_passes": 0,
+      "suite": "soliding-normal"
+    },
+    {
+      "command_outputs": {
+        "commands/build-tests-sanitized/command.log": {
+          "bytes": 24206,
+          "sha256": "1b3ef5ad4ff7e31936021c066e8c79522fb656bced21fcd1241321d743364087"
+        },
+        "commands/build-tests-sanitized/performance.jsonl": {
+          "bytes": 2740,
+          "sha256": "ba4a27dbad4b07eb504cb347e722bc0a09e8bd436dcdd89aa263b2d92e4cf199"
+        },
+        "commands/build-tests-sanitized/receipt.json": {
+          "bytes": 2124,
+          "sha256": "c4eba829e2dc5e6d482ef244890af7a49b373872e7f1b0e42fbce99421d990b4"
+        },
+        "commands/tests-sanitized/command.log": {
+          "bytes": 14706,
+          "sha256": "dda33f454eae7e01b29159543eab842839a27ca42cff96b3e54179e8a6e9f206"
+        },
+        "commands/tests-sanitized/performance.jsonl": {
+          "bytes": 2744,
+          "sha256": "c36464cfcf4a80ccbc48224106c15daddcbe7eed5dd7556b9f263559c5d6d1c9"
+        },
+        "commands/tests-sanitized/receipt.json": {
+          "bytes": 2224,
+          "sha256": "1f54018ab2f5f0a6e0386daff1995c904110de68e4bb002d23625f52d508ca7d"
+        },
+        "family/command.log": {
+          "bytes": 39054,
+          "sha256": "e84943017afb825839c779a1a99617e5ef3c8f207045de4fa0de9187645704d8"
+        },
+        "family/performance.jsonl": {
+          "bytes": 2730,
+          "sha256": "19f420315024630896a3ac382b6def29e697183681ef6e516a60a33725ad0a2e"
+        },
+        "family/receipt.json": {
+          "bytes": 2180,
+          "sha256": "ef2ffc806106d0c4cb16a9dead5847bd68c1942ff3e0a5276933185a7937bc85"
+        }
+      },
+      "exit_code_sha256": {
+        "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "exit_codes": {
+        "family": 0,
+        "log_capture": 0
+      },
+      "log": "15884076463/extracted/native-parallel/asan-ubsan/run.log",
+      "log_bytes": 39304,
+      "log_sha256": "bfdb38fca5db01c6e455b61b8fe639ecb57dba76e663cca0f5a5114dd4c0270f",
+      "receipt": "15884076463/extracted/native-parallel/asan-ubsan/receipt.json",
+      "receipt_sha256": "267bea8caea0fab3417582cbb3b08d50b15a26d6f6ecac7e2397659c93f25711",
+      "scientific_outputs": {},
+      "source_case_passes": 192,
+      "suite": "asan-ubsan"
+    },
+    {
+      "command_outputs": {
+        "commands/build-settled-regions-sanitized/command.log": {
+          "bytes": 1001,
+          "sha256": "2010669cd05bb64ca52e95f0e407192bb76ca8e72dcb8e6d79e03ff2035b5a4a"
+        },
+        "commands/build-settled-regions-sanitized/performance.jsonl": {
+          "bytes": 2752,
+          "sha256": "38c0cfe277d3e8c23faf13dd269f6e7b929a026619fc869c0e59f2965a025c6f"
+        },
+        "commands/build-settled-regions-sanitized/receipt.json": {
+          "bytes": 2182,
+          "sha256": "11e45b1e589ef3eacf4fffcf55f9a997800c5ecf94e5d555b70264a81f9c9157"
+        },
+        "commands/build-soliding-sanitized/command.log": {
+          "bytes": 10031,
+          "sha256": "36e2d13fcc1c2ad8c40441b21c3570e8fb98c4bd5082947f83f8c75b15705e9d"
+        },
+        "commands/build-soliding-sanitized/performance.jsonl": {
+          "bytes": 2750,
+          "sha256": "2277a767e2732ef445734a721edf743594fb6ec2b308147f2766616cec566acc"
+        },
+        "commands/build-soliding-sanitized/receipt.json": {
+          "bytes": 2525,
+          "sha256": "d8e3d0193a116d794b1f4935a424d558f461933e99ab31e67462873382310a20"
+        },
+        "commands/soliding-sanitize/command.log": {
+          "bytes": 1155,
+          "sha256": "b9af8c5bd901855725910fcabadf639a5f82de531f3733b3ccd9dee2fb349a7d"
+        },
+        "commands/soliding-sanitize/performance.jsonl": {
+          "bytes": 2744,
+          "sha256": "fb621bc519ac5aca9cd43e02f9ff93ba6c3f21c9f6b2bdede3d039fe9cf08261"
+        },
+        "commands/soliding-sanitize/receipt.json": {
+          "bytes": 2230,
+          "sha256": "3e4faabbb78cd0b77483567cf09c6f3afba7f0bda7a8fc1b2d41da88f7e4e05d"
+        },
+        "family/command.log": {
+          "bytes": 12425,
+          "sha256": "dc329ee9b6e319042164f39acaf28d59398265f7db10d0b238c6741dfbba95db"
+        },
+        "family/performance.jsonl": {
+          "bytes": 2735,
+          "sha256": "68a483204a6985d68b38688f7e307befd1e552c7cc66af37fafb7993d93f85e6"
+        },
+        "family/receipt.json": {
+          "bytes": 2191,
+          "sha256": "adc0f82f7c4b831a11774f006712994f834efbe3e342fdc069dbfa8d17f31a3a"
+        }
+      },
+      "exit_code_sha256": {
+        "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "exit_codes": {
+        "family": 0,
+        "log_capture": 0
+      },
+      "log": "15885466499/extracted/native-parallel/soliding-asan/run.log",
+      "log_bytes": 12684,
+      "log_sha256": "fe0b8b97ec76648e0127d43e17a91bfd871264eb9e6b058549733d63bb76e270",
+      "receipt": "15885466499/extracted/native-parallel/soliding-asan/receipt.json",
+      "receipt_sha256": "b874b3d726f6296613abed37a848b32c537a8f46ab80c5e386cec09085cc956c",
+      "scientific_outputs": {},
+      "source_case_passes": 0,
+      "suite": "soliding-asan"
+    },
+    {
+      "command_outputs": {
+        "commands/build-tests-tsan/command.log": {
+          "bytes": 12677,
+          "sha256": "151df1c74f5059996b09ef70846cb1420a54229f0da86d3c7197bde650b53477"
+        },
+        "commands/build-tests-tsan/performance.jsonl": {
+          "bytes": 2728,
+          "sha256": "2f34b6986266723d44bc25486880bc59e45bec6f5e500e51d4f9b055a38f6c34"
+        },
+        "commands/build-tests-tsan/receipt.json": {
+          "bytes": 2107,
+          "sha256": "275a5ce20c19d729f64c1860a4d3b67715473e10da3eda6a8c50b9148bdc5109"
+        },
+        "commands/tests-tsan/command.log": {
+          "bytes": 14705,
+          "sha256": "b560501adb99d5be96892b6859a48e3b74eb315a473a7cb4db160b59ed046d2d"
+        },
+        "commands/tests-tsan/performance.jsonl": {
+          "bytes": 2728,
+          "sha256": "69c24e27ff9148e85352767e50d1473937febce5112db8e9a2309dd30ebff8c1"
+        },
+        "commands/tests-tsan/receipt.json": {
+          "bytes": 2144,
+          "sha256": "2a1d6450306df53384290e95d0b35eceb770934fc9d786f0f87155aff680e780"
+        },
+        "family/command.log": {
+          "bytes": 27501,
+          "sha256": "6f8416432144404bcecb54a90f0f0d666cae903c7e2c9fe74f1bf37b3b7e6f9d"
+        },
+        "family/performance.jsonl": {
+          "bytes": 2725,
+          "sha256": "41ffbd4479f73673fea659d3418d55488d5fdb39a2d807ad12e30d05b2c96d68"
+        },
+        "family/receipt.json": {
+          "bytes": 2163,
+          "sha256": "7904018cf5b69c7b8caed4d1209e4dd2b51fda6f9e35ff41a5b26e2c66d8c9a3"
+        }
+      },
+      "exit_code_sha256": {
+        "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "exit_codes": {
+        "family": 0,
+        "log_capture": 0
+      },
+      "log": "15885486425/extracted/native-parallel/tsan/run.log",
+      "log_bytes": 27733,
+      "log_sha256": "51a1f2fd3e017f5fb19f3684057e1e468d15b7a6b6bed4ae6a087a4bb8fe5e5e",
+      "receipt": "15885486425/extracted/native-parallel/tsan/receipt.json",
+      "receipt_sha256": "354f5d6daf6c60edcf569da7ac843cb945bd71a6f129c24c012ed64915a8e17c",
+      "scientific_outputs": {},
+      "source_case_passes": 192,
+      "suite": "tsan"
+    },
+    {
+      "command_outputs": {
+        "commands/physics-characterisation-sanitize/command.log": {
+          "bytes": 4625,
+          "sha256": "9256e690a9502500cba95993fad61f6d646c083ee68e0504d31fd3fcf69a0658"
+        },
+        "commands/physics-characterisation-sanitize/performance.jsonl": {
+          "bytes": 2765,
+          "sha256": "1c73469a6842f1d206e2ada6ee8d8fade43b97076a5f360746eb21290d511a1e"
+        },
+        "commands/physics-characterisation-sanitize/receipt.json": {
+          "bytes": 2277,
+          "sha256": "5d852ae7f9b18721b391c4c93ceda5093c8c60e580e3455c50378569375469f3"
+        },
+        "commands/worldgen-sanitize/command.log": {
+          "bytes": 42615,
+          "sha256": "e96e09df037a7e7c9870ac3ebe74f06a64af5fc038bf9ab7ea8376c1301697af"
+        },
+        "commands/worldgen-sanitize/performance.jsonl": {
+          "bytes": 2743,
+          "sha256": "724df90c9e9bc3d4a1768f98ddd19f8f780c99c6c9e70e3b7daf0179a62a7c96"
+        },
+        "commands/worldgen-sanitize/receipt.json": {
+          "bytes": 2290,
+          "sha256": "dd7c887229488a91cdbf4a99a1c81f249dfa7317409f3cb5c49a136f6b192f8e"
+        },
+        "commands/worldgen-test/command.log": {
+          "bytes": 23978,
+          "sha256": "6dfe2c79bfc0751c303c88476ab97526346440ba002ea7ee7fe44d84eba983ee"
+        },
+        "commands/worldgen-test/performance.jsonl": {
+          "bytes": 2743,
+          "sha256": "b58e21b62e32419ac5bbec99277fdfa33dfb2795524f8b98b72e8f90aac0f727"
+        },
+        "commands/worldgen-test/receipt.json": {
+          "bytes": 2180,
+          "sha256": "0bc70de7c3345c2c3a26ad76f95fa1fbf671704c9ffa88bbc9d3031630398896"
+        },
+        "family/command.log": {
+          "bytes": 71735,
+          "sha256": "ef903fb9bb4e4cd8bb05a5381c8668929cc2f3a398284447ec76137946f802fe"
+        },
+        "family/performance.jsonl": {
+          "bytes": 2740,
+          "sha256": "ba2766daff7ead8498b098db33af5692b8bc005f34c6b62248c2da3cd5722eb7"
+        },
+        "family/receipt.json": {
+          "bytes": 2177,
+          "sha256": "5a0937685c68e984ecf5b04c4b9ab66f5eaabc8d88a6d8c110bd942f21e7fbf7"
+        }
+      },
+      "exit_code_sha256": {
+        "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "exit_codes": {
+        "family": 0,
+        "log_capture": 0
+      },
+      "log": "15886125512/extracted/native-parallel/worldgen/run.log",
+      "log_bytes": 71980,
+      "log_sha256": "474e163a7f659f97ebb2fc36222e7b69b4f429a1fdc6ba7e198176303bb1eae4",
+      "receipt": "15886125512/extracted/native-parallel/worldgen/receipt.json",
+      "receipt_sha256": "727cc6c7f9eff83615df47b61d32c98bd6ff30d91a2f8631121961c17698954c",
+      "scientific_outputs": {
+        "physics-cli-validation/sanitized/invalid-0-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-0-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-0-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-0-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-1-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-1-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-1-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-1-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-10-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-10-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-10-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-10-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-11-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-11-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-11-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-11-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-12-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-12-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-12-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-12-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-13-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-13-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-13-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-13-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-14-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-14-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-14-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-14-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-15-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-15-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-15-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-15-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-16-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-16-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-16-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-16-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-17-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-17-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-17-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-17-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-18-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-18-lower.stderr.log": {
+          "bytes": 6,
+          "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+        },
+        "physics-cli-validation/sanitized/invalid-18-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-18-upper.stderr.log": {
+          "bytes": 6,
+          "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+        },
+        "physics-cli-validation/sanitized/invalid-19-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-19-lower.stderr.log": {
+          "bytes": 6,
+          "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+        },
+        "physics-cli-validation/sanitized/invalid-19-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-19-upper.stderr.log": {
+          "bytes": 6,
+          "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+        },
+        "physics-cli-validation/sanitized/invalid-2-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-2-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-2-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-2-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-20-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-20-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-20-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-20-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-21-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-21-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-21-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-21-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-22-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-22-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-22-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-22-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-23-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-23-lower.stderr.log": {
+          "bytes": 6,
+          "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+        },
+        "physics-cli-validation/sanitized/invalid-23-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-23-upper.stderr.log": {
+          "bytes": 6,
+          "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+        },
+        "physics-cli-validation/sanitized/invalid-3-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-3-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-3-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-3-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-4-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-4-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-4-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-4-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-5-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-5-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-5-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-5-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-6-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-6-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-6-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-6-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-7-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-7-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-7-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-7-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-8-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-8-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-8-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-8-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-9-lower.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-9-lower.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/invalid-9-upper.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/invalid-9-upper.stderr.log": {
+          "bytes": 24,
+          "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+        },
+        "physics-cli-validation/sanitized/material-100-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "6b01b2e2029f85a31e14dadd134140757b7313685d5a166532b57d7aa5503fec"
+        },
+        "physics-cli-validation/sanitized/material-100-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-100-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "be5dda613d3af7a8e008d414675a90789958079b8a6cbf08616d72f6580d6be3"
+        },
+        "physics-cli-validation/sanitized/material-100-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-101-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "47c4a995660a73948ee8303fe17c481fbacc0f8f4daabb9d7c669174afa19991"
+        },
+        "physics-cli-validation/sanitized/material-101-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-101-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "15ab1d0ed391d13da9e6405eea0bed521ffd8b17566aadf8485addb4a65064dc"
+        },
+        "physics-cli-validation/sanitized/material-101-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-102-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "071ba86d00603fe7cbcff517e4db68f1bb933f02b5aec5da7418d0c584ddcde6"
+        },
+        "physics-cli-validation/sanitized/material-102-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-102-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "44464b6aff4ae58c76f73b4f0982be8a707d8c8c1df7202d87e3ee903f83a184"
+        },
+        "physics-cli-validation/sanitized/material-102-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-103-lower.jsonl": {
+          "bytes": 1672,
+          "sha256": "e97d23d6a0cc9e70d4cedbb2cead070988086d7cb3530e3db662678036e780b6"
+        },
+        "physics-cli-validation/sanitized/material-103-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-103-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "ff74fe5d456d359b2ece7e54c4328e6b0c224292a9d6f874aa627338ad91b51c"
+        },
+        "physics-cli-validation/sanitized/material-103-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-104-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "e0c5783d72c60188791a6977452a92a0becbc0c236d2ceb70bed22c7b0a1987e"
+        },
+        "physics-cli-validation/sanitized/material-104-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-104-upper.jsonl": {
+          "bytes": 1678,
+          "sha256": "e1d6af2797f9645c5234567266bc34cb09328fde9672aba02e9bcb003861cff0"
+        },
+        "physics-cli-validation/sanitized/material-104-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-105-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "a3d4581417e258fea076239ee0ae338f954cd977d6421c4a8a303d8b47eb12e4"
+        },
+        "physics-cli-validation/sanitized/material-105-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-105-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "2b6cd78b1d7b5498020c27c592ba4b8bc75ec4c7fef14f0b996e9a71072ca9fe"
+        },
+        "physics-cli-validation/sanitized/material-105-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-106-lower.jsonl": {
+          "bytes": 1670,
+          "sha256": "977f4458fa6652874a7d18ee9e1dd0791cdedd9662372070769a96f4448ab0e8"
+        },
+        "physics-cli-validation/sanitized/material-106-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-106-upper.jsonl": {
+          "bytes": 1678,
+          "sha256": "3e2805856c8309b8c6c70c486f1eb98b751a097d398a0c5d34bc442f08104bd3"
+        },
+        "physics-cli-validation/sanitized/material-106-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-107-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "8ad6a1804de8be1bdde63ccdac5ae64bd254d48c3cb774dcd76e48f51e03e424"
+        },
+        "physics-cli-validation/sanitized/material-107-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-107-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "f168e3196e828413d7049ecd81270a4b540472352f79bd49f8397c0009bff345"
+        },
+        "physics-cli-validation/sanitized/material-107-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-108-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "e48e1f83ac8f81c136969b272853623a87e01d949a97b002f1d8210878320056"
+        },
+        "physics-cli-validation/sanitized/material-108-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-108-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "5bc1e70c9fa2d151ea22725462a65d5d228fba8b5a47459ba62d4a5bba6e634e"
+        },
+        "physics-cli-validation/sanitized/material-108-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-109-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "36f9006995e764bc46e0ef89b922df119bf6faa1505c61df85f4593f4ab8dceb"
+        },
+        "physics-cli-validation/sanitized/material-109-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-109-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "259804f771bbe93ccd5c2165d8d989b8e4a371f61f55c33834f9fc2fca30e3aa"
+        },
+        "physics-cli-validation/sanitized/material-109-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-110-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "f713ce9b30053a0b99fd604e1992c92a7d6c63936e74eb69de978a2502ddb391"
+        },
+        "physics-cli-validation/sanitized/material-110-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-110-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "4ce21abebbea41eb82010a5ee49b814275b409ef8f73b3e7838d912fd290c923"
+        },
+        "physics-cli-validation/sanitized/material-110-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-111-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "d8bc13ffe355a93562c84e88c684609ddc570a979c18b7e0fc662526f7c3b671"
+        },
+        "physics-cli-validation/sanitized/material-111-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-111-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "e7d21992bf7ed74abcad0e64ce3e5954a85fb22df61231c689ce9c2ea61cfa85"
+        },
+        "physics-cli-validation/sanitized/material-111-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-112-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "3b8751f4d3f9973541ae2daad873bbf9b8226816f232ae632e167d3712926842"
+        },
+        "physics-cli-validation/sanitized/material-112-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-112-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "e3bcfdce3e2e8175cdfaa716b9282c552bcd7d81d4fb6e537e2f6478904e9dee"
+        },
+        "physics-cli-validation/sanitized/material-112-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-113-lower.jsonl": {
+          "bytes": 1670,
+          "sha256": "0944507d85833f9c33eb5a014fa08498da55bfe80cbe3d110c53d5184f8af987"
+        },
+        "physics-cli-validation/sanitized/material-113-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-113-upper.jsonl": {
+          "bytes": 1675,
+          "sha256": "d51aff671e4cc80ad13991141e26583759ca3c84958b073eddc04a510b3034d1"
+        },
+        "physics-cli-validation/sanitized/material-113-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-114-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "2d94f87e164b18493dc8d8332895cc871dcc91f83829cfc78a3920af1a768a60"
+        },
+        "physics-cli-validation/sanitized/material-114-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-114-upper.jsonl": {
+          "bytes": 1678,
+          "sha256": "183f2015b6766d750582aa4e4e38efa081d2ba574da19348110869ee6508c00d"
+        },
+        "physics-cli-validation/sanitized/material-114-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-115-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "0a39b3d4f229c41df65d29880b5d5a2ba8b1fb1885d83391a3d2cef02688415f"
+        },
+        "physics-cli-validation/sanitized/material-115-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-115-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "80c13585eb2e2d71912fae1a9016768e171a01a9d8516c5447654d237361c4e7"
+        },
+        "physics-cli-validation/sanitized/material-115-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-116-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "09488dc9d327fee57b24a259ce633b49d93bf5d4774e91cddb9f3bfb6edd4b7f"
+        },
+        "physics-cli-validation/sanitized/material-116-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-116-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "15fd77c6666322a47610ba40fd548befb94dd2fd607966c1ca3134794b7a491e"
+        },
+        "physics-cli-validation/sanitized/material-116-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-117-lower.jsonl": {
+          "bytes": 1672,
+          "sha256": "9bad69b73309ba4b51a4e67046e0062e325dffcc1def3ccac1bd1236834dba93"
+        },
+        "physics-cli-validation/sanitized/material-117-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-117-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "33cdb696f96b6f39733f0e9a6617e79bc35c52aed186193c4ea102e61f1e2186"
+        },
+        "physics-cli-validation/sanitized/material-117-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-118-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "097459d3ec40fef6a64706f1cbcf71646cf18174af8ef3a3a18cff747554a236"
+        },
+        "physics-cli-validation/sanitized/material-118-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-118-upper.jsonl": {
+          "bytes": 1676,
+          "sha256": "7787379bc86864f6d2724c6563cda0e513284b298c065e3d60db6e7af6103bba"
+        },
+        "physics-cli-validation/sanitized/material-118-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-119-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "fb6827c2eb3cb799cd1108167026a8ed21bf4e0a2dc53382cc3ed064c10d9c95"
+        },
+        "physics-cli-validation/sanitized/material-119-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-119-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "4f7512d1a3612120e8620a8bde693a6cc1a814164f0433fc90e236d5e0fcdc2d"
+        },
+        "physics-cli-validation/sanitized/material-119-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-120-lower.jsonl": {
+          "bytes": 1672,
+          "sha256": "26f9a3c7582628bda80b3d9234aa945d1439176e39f269e7601fad8038974a77"
+        },
+        "physics-cli-validation/sanitized/material-120-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-120-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "2d3ca18cc8addc15ce460bd150fe047a9c3a6cc111f1a8ae244c2b6604ef9dd7"
+        },
+        "physics-cli-validation/sanitized/material-120-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-121-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "565d4243f1f1c7a7f34016e477df864f101b9d9941935af9351375058ae758d1"
+        },
+        "physics-cli-validation/sanitized/material-121-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-121-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "57886b72694366cf2b6b937d50857aab0daac23918c2cb2c499d44863a79672d"
+        },
+        "physics-cli-validation/sanitized/material-121-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-122-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "8d59ac134b56f73aa37bfbbbd80ab6e3b53ffe5c503b42498bef66506838b310"
+        },
+        "physics-cli-validation/sanitized/material-122-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-122-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "1c3c6959c2a8ec80e05b3c59cd9034e84d71a99552420135a276599bf343b7ea"
+        },
+        "physics-cli-validation/sanitized/material-122-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-123-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "e8cc60e24648ad15a9b07a5b25ea9326ab165834bc18012c23b720de8f6a1634"
+        },
+        "physics-cli-validation/sanitized/material-123-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-123-upper.jsonl": {
+          "bytes": 1678,
+          "sha256": "2e934233c9ab829a55924fbef304c0c37b0e5fe0cb94cc1b16c9ca53c28da201"
+        },
+        "physics-cli-validation/sanitized/material-123-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-124-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "e7404222a543f5c8b12ca2e709fcc02383c6168ed9ebc4908b2327e3344fea67"
+        },
+        "physics-cli-validation/sanitized/material-124-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-124-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "938124b89a62991d3f8b03b64dfd39e4f59e5ca01f8a1dfa14a300f6a4eae226"
+        },
+        "physics-cli-validation/sanitized/material-124-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-125-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "94b5168f0871e9aa566204cbeb3eb1f2766c713349d69340a9f2d1d21e83966f"
+        },
+        "physics-cli-validation/sanitized/material-125-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-125-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "0a837707b10b2419f94cb75f8e988dc44c8ae1becddc3f18dcf763f6116c17a0"
+        },
+        "physics-cli-validation/sanitized/material-125-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-126-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "d4bccdea2a653aeea62a881f13f4688982c0b2be64089f4493f2dd58f6e0753e"
+        },
+        "physics-cli-validation/sanitized/material-126-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-126-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "c19347d003ffb67390b686c86fc4c9e28290b0896171bbed4c21dc1856373045"
+        },
+        "physics-cli-validation/sanitized/material-126-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-127-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "b83e41c1381ac9f915ec6f91e509a8e144305e4e55e1842a3d012d3ee8ee253b"
+        },
+        "physics-cli-validation/sanitized/material-127-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-127-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "e066246b0290de679d2cae23cf0c7b8c4e3cfa4e9eef1bfe68f934f0c7259e6d"
+        },
+        "physics-cli-validation/sanitized/material-127-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-128-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "12cd28c751fa541e2e133aa558bed3caf1b30cd43a55f9518d1d1f07eadd8d2c"
+        },
+        "physics-cli-validation/sanitized/material-128-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-128-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "234a43fa84bf39d2949dcb135eca5f58d9b113370d42aad07a73473cbd00f916"
+        },
+        "physics-cli-validation/sanitized/material-128-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-129-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "842b7b5460856c8ef1841ae3cc20768cf1a05548093720335c63898dc42da814"
+        },
+        "physics-cli-validation/sanitized/material-129-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-129-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "6b7bf7a69d1f676ad1e73049eb4540057ef9bf868eb7b0a976a913454252d372"
+        },
+        "physics-cli-validation/sanitized/material-129-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-130-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "c0cd1d0cd29a24213abffea452890ce39255cfb8631edd737788a030b6e4d5da"
+        },
+        "physics-cli-validation/sanitized/material-130-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-130-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "9be337a112fb75b0f4ab2f3f497950c1effa4350f20772ebde601ae6606e63d8"
+        },
+        "physics-cli-validation/sanitized/material-130-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-131-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "3a47856888e860fa07b4dbad0dd0ce838101cb23fb7efda30c0651c7d5b61714"
+        },
+        "physics-cli-validation/sanitized/material-131-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-131-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "d0ab205c58c7775c2941c1eb41ddb562c89439de1ea59a74bef5ba6d727cc6fa"
+        },
+        "physics-cli-validation/sanitized/material-131-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-2-lower.jsonl": {
+          "bytes": 1751,
+          "sha256": "2407dd926411097164540793fa295eaaf261eb235135c04cd585729cbf2de288"
+        },
+        "physics-cli-validation/sanitized/material-2-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-2-upper.jsonl": {
+          "bytes": 1759,
+          "sha256": "8a8dcc8ff37842d6d50b8c1577ff16ad9514f059c1315305601e655504c92245"
+        },
+        "physics-cli-validation/sanitized/material-2-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-80-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "6b4c7c9cb528a5d9e0edb9b4581f2cf3d71a84ec8e3c072003c95900f104b896"
+        },
+        "physics-cli-validation/sanitized/material-80-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-80-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "f567a8ec105f406c292e954302e80de1df3d4e916459c305e632d4a451b5b6b9"
+        },
+        "physics-cli-validation/sanitized/material-80-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-81-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "bd044b0694e39d546f4308ed7ab7045386ee9609ffe7fb6f6b8e0473c4762acc"
+        },
+        "physics-cli-validation/sanitized/material-81-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-81-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "f7d3ae98e7092cdb1342b16f593e214b909208dca9861aa60b9d80b940c83fd3"
+        },
+        "physics-cli-validation/sanitized/material-81-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-82-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "b466734b7b3432ccd89b747f83d21b1929344914dafc84a4a729610a11e4e17b"
+        },
+        "physics-cli-validation/sanitized/material-82-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-82-upper.jsonl": {
+          "bytes": 1678,
+          "sha256": "967f2affb6ae67af6eeabd1c535b82680687a979a98daeb656c6dcb0835e0166"
+        },
+        "physics-cli-validation/sanitized/material-82-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-83-lower.jsonl": {
+          "bytes": 1670,
+          "sha256": "823e6e169369855fee8e75ea2aab1cd9a1a7813143555d015172a60ba2ed2478"
+        },
+        "physics-cli-validation/sanitized/material-83-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-83-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "0ca8e722f44cf0944156154e158702e880957113e9645be6139e52a97ceb3dfd"
+        },
+        "physics-cli-validation/sanitized/material-83-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-84-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "59659b0e3f39b7c747e0b1cbcb97876d12f56486e8afb60c3c254f08eb5241df"
+        },
+        "physics-cli-validation/sanitized/material-84-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-84-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "333cfc30401e3ac3b2a8cf9606ae868cf2804d0e7915198d4b847927d84da7f4"
+        },
+        "physics-cli-validation/sanitized/material-84-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-85-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "9e3409c35e029196a02fc079435717a21ec694d7f2fd534132016fcfe12f7a03"
+        },
+        "physics-cli-validation/sanitized/material-85-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-85-upper.jsonl": {
+          "bytes": 1678,
+          "sha256": "e37e966e7d435167e82d597743d16ae64f54a03033b3692a2091e38d94c02a49"
+        },
+        "physics-cli-validation/sanitized/material-85-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-86-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "937ff4eb15b4f2148d76f02f99c10656358d799d99c88908b9b86e6b0a31475f"
+        },
+        "physics-cli-validation/sanitized/material-86-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-86-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "5ba6f04115fcec53be847ef614246834a59785287bd303b4cd17a6825f575eca"
+        },
+        "physics-cli-validation/sanitized/material-86-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-87-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "283fa83e506b0705d61c51809d3b92931a5f6a77b95c7b6a6ae42fb499bf7bbb"
+        },
+        "physics-cli-validation/sanitized/material-87-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-87-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "f1fd4347929499d6db6b6ddc30459cc720658a2148a6c66efd95b54b043723a4"
+        },
+        "physics-cli-validation/sanitized/material-87-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-88-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "0cb14c30b4b62405588fd5d5c7c2cf5c387e694d9624338a6a0cc8d55f065d6b"
+        },
+        "physics-cli-validation/sanitized/material-88-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-88-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "119daac3b7f7e95930feb711f8fd4c5ae7857da591b3adeddc02a946ccc6b18d"
+        },
+        "physics-cli-validation/sanitized/material-88-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-89-lower.jsonl": {
+          "bytes": 1670,
+          "sha256": "570d1079393da669b8da3e0c410686ada07188ce48a4042db9e1b25d6cac5b40"
+        },
+        "physics-cli-validation/sanitized/material-89-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-89-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "f1faca5a70fb0f4850ae7fa5b6e592399e678f3771faeefe0985ff1a73ac2d30"
+        },
+        "physics-cli-validation/sanitized/material-89-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-90-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "ac95a87cf55ab564c30e950e8a18ff6ccae33e260b505aa8815110c2e9829ce4"
+        },
+        "physics-cli-validation/sanitized/material-90-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-90-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "d767ed6e460bd0de5e172e17e8642a467d0271b525a897b3b1027b4e52c91f11"
+        },
+        "physics-cli-validation/sanitized/material-90-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-91-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "4648b3dde0bbe50858250a0b1fe2417335e3c0a349a50fb8458a6c4cce6c12d0"
+        },
+        "physics-cli-validation/sanitized/material-91-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-91-upper.jsonl": {
+          "bytes": 1676,
+          "sha256": "8dda276155715c1b6797d8d991d014ee6e647f77c7cfb322abf34cbe5d20fd72"
+        },
+        "physics-cli-validation/sanitized/material-91-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-92-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "8da06853a2e10e094a315e709a1403cd46ed2177004b7a31dcd99f8ef9fe3d12"
+        },
+        "physics-cli-validation/sanitized/material-92-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-92-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "f724b657e934a58e83fc3e8ab59063abe3371f7f70ba7e1770a26a39df83f5f8"
+        },
+        "physics-cli-validation/sanitized/material-92-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-93-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "396335915eb1a2a789a088b4f26ee0970dcb32e1f66641e4936bf913aa8c3348"
+        },
+        "physics-cli-validation/sanitized/material-93-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-93-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "24a835547bffb50fe2c6f59cacc29bbe7f8579f314352bc9b50706e7d31ad631"
+        },
+        "physics-cli-validation/sanitized/material-93-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-94-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "aa4a3af8f86bb95dd497039f8669c8d23b46d8c87ea84888366a8ae850ecf5d4"
+        },
+        "physics-cli-validation/sanitized/material-94-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-94-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "24cf6cc6af001182caccbede5998676c0f18f816f06723a1a41b394fb529ded1"
+        },
+        "physics-cli-validation/sanitized/material-94-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-95-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "0c4b39233271895f99a003d17b26f37a458f66f2208501e6385dbd09aaccc238"
+        },
+        "physics-cli-validation/sanitized/material-95-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-95-upper.jsonl": {
+          "bytes": 1676,
+          "sha256": "7905344601d2ea858290467925c7c41fe5653312906441cc0327a44adb0d11c2"
+        },
+        "physics-cli-validation/sanitized/material-95-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-96-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "a17e8f397e2a49b2d9cd631ec01daac2c5469ead33a8e45cbd916629486603d4"
+        },
+        "physics-cli-validation/sanitized/material-96-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-96-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "4b6a1b58031b289b17e7cb569fd252ae166542ab38f63b726a7fad8e065cba0c"
+        },
+        "physics-cli-validation/sanitized/material-96-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-97-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "385b0151507e3cbe1c86bf35b74893e04a6f32ed95e75d3873d80d3a5490e3b9"
+        },
+        "physics-cli-validation/sanitized/material-97-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-97-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "ede1aad000888378f89b1a54352a3a1701bdb94d80a91f153a0818da6fca8cbf"
+        },
+        "physics-cli-validation/sanitized/material-97-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-98-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "c3a72921d06bfac79d6db0ed7c4dde64a01f91fde2ad45b82a21657e23cc7e54"
+        },
+        "physics-cli-validation/sanitized/material-98-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-98-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "9c8d674e74014a0ed477bb9ffd537b79766a2afe0f264c7c0f174d660673abed"
+        },
+        "physics-cli-validation/sanitized/material-98-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-99-lower.jsonl": {
+          "bytes": 1673,
+          "sha256": "5c294a6806224f411b68856eb92616cbbc507fbe9613f2391a482656d4303bc2"
+        },
+        "physics-cli-validation/sanitized/material-99-lower.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/material-99-upper.jsonl": {
+          "bytes": 1679,
+          "sha256": "0c3701cba10ea39459f3b52eba1124e69f3e0a30e0319e3fddc5364a8d1b67fc"
+        },
+        "physics-cli-validation/sanitized/material-99-upper.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "physics-cli-validation/sanitized/results.json": {
+          "bytes": 113588,
+          "sha256": "955fdced202539ec6c7142f5304bd8bedb0168055b15c301019769dc04ff26bf"
+        },
+        "physics-cli-validation/validation.log": {
+          "bytes": 4709,
+          "sha256": "ed0b4cc7b5f3c31c5efb454bcdb62eaeb857f26d7184f1f6c2410163d73dc889"
+        },
+        "worldgen-showcase-logs/test_interlaced_viaduct.log": {
+          "bytes": 622,
+          "sha256": "9122b21e34dd52438ae4e3599adf42e5ecdd34520f77c4bdf27326bd6dddf500"
+        },
+        "worldgen-showcase-logs/test_interlaced_viaduct_sanitized.log": {
+          "bytes": 632,
+          "sha256": "77c4cd8fa5613b0f483c8324fa6b903c7a189c7f2cb015e610a3fe28e289a005"
+        },
+        "worldgen-showcase-logs/test_interlock_brutalism.log": {
+          "bytes": 697,
+          "sha256": "611076b1ea54a748612a481b61fdffc7c5a3029678150cc6b86310e671114b33"
+        },
+        "worldgen-showcase-logs/test_interlock_brutalism_sanitized.log": {
+          "bytes": 707,
+          "sha256": "38c27b340b341d7690f3f731da40174fedebd359342ba2c8963f8b14daadb28e"
+        },
+        "worldgen-showcase-logs/test_megatruss_station.log": {
+          "bytes": 1214,
+          "sha256": "9e89476670ca3d86683552f0655e7480bf1afcf468c85e81645208f5270ac0fd"
+        },
+        "worldgen-showcase-logs/test_megatruss_station_sanitized.log": {
+          "bytes": 1224,
+          "sha256": "691c636866eb5657e37226684d134bc57b247f4feca49e519b57cd59213efac1"
+        },
+        "worldgen-showcase-logs/test_metabolist_spine.log": {
+          "bytes": 732,
+          "sha256": "b86279641276de6b9b40a991eceb4cdcb18e4d8da66740ce1ec98b85947cb7a9"
+        },
+        "worldgen-showcase-logs/test_metabolist_spine_sanitized.log": {
+          "bytes": 742,
+          "sha256": "ee816269979889e7da2d409c8be60d3e834194b0aa0280c06ae9b43652dc9012"
+        },
+        "worldgen-showcase-logs/test_rosework_gatehouse.log": {
+          "bytes": 4939,
+          "sha256": "afd8cab0733ae4a2ff5f6ec59c58a62b43e5694982523c436343c3dfc8283f3e"
+        },
+        "worldgen-showcase-logs/test_rosework_gatehouse_sanitized.log": {
+          "bytes": 4949,
+          "sha256": "bb59aaefd604d7b63d76e43b9ba246fa3bf936d20374d9e15b53b9728c1b4d5b"
+        },
+        "worldgen-showcase-logs/test_seeded_typology_megablock.log": {
+          "bytes": 275,
+          "sha256": "9fedaf711f12d61a65140a89d3f8834238e515eaee50f9879b545b9f3886c2b5"
+        },
+        "worldgen-showcase-logs/test_seeded_typology_megablock_sanitized.log": {
+          "bytes": 285,
+          "sha256": "dff13e6ac55e6296361cf58490095421ef97e3f50c57a17ea608ea445f5055d7"
+        },
+        "worldgen-showcase-logs/test_suspended_arcology.log": {
+          "bytes": 685,
+          "sha256": "d74e59871d2eb177668ae735f70fb597937eca13882092ed73b88594f6c04f09"
+        },
+        "worldgen-showcase-logs/test_suspended_arcology_sanitized.log": {
+          "bytes": 695,
+          "sha256": "11d3d8fd30508c44b621066da3ab2c1a4fc295edd95c858e35b4bcaee53c0bbd"
+        }
+      },
+      "source_case_passes": 0,
+      "suite": "worldgen"
+    }
+  ],
+  "outcomes": {
+    "asan-ubsan": "success",
+    "native-normal": "success",
+    "soliding-asan": "success",
+    "soliding-normal": "success",
+    "tsan": "success",
+    "worldgen": "success"
+  },
+  "policy_result": "success",
+  "received_suites": [
+    "asan-ubsan",
+    "native-normal",
+    "soliding-asan",
+    "soliding-normal",
+    "tsan",
+    "worldgen"
+  ],
+  "run_attempt": 1,
+  "run_id": 47413924485,
+  "schema": "cybersand-native-qualification-v2",
+  "source_fingerprints": {
+    "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+    "execution_policy": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+    "makefile": "5603bbd1ec61599977a367535eaee7765ee364820c4c1ff0b40b11741cac24bb",
+    "native_execution_policy": "365aa41843222b6fc4e9f316235f28da0384cf7dbfbee807a08bc296905349cb",
+    "native_family": "34e5d9da827a02b8846ad27c5b85277dcf4e419bd9483cf599359221e300a607",
+    "native_watchdog_tests": "14d4be9c2cf9328e3167fd9a303b7a5b73b9f1c7da7521913c8ff7417a9f05f7",
+    "physics_cli": "513db5608e722bcd03823744a33f4f81554eb31aedecbde8a3a452e45296e720",
+    "test_registry": "59a4a90a2375ea9c3bc18c19c3fc5c500965ff0f8f7c0e02111f360879817502",
+    "verifier": "b86278278ff0f83ef189a7889d6d4bb729e7adbd587ee24edd29350f48815ead",
+    "verifier_tests": "dcfc3ce80e331a28c92949a7b69e0f9c911ec518cd630ffde652b7249ff30bc4",
+    "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+    "workflow": "708002442669f718313d7b014984d2004f093f34e05ca8da167572fa429a16a9",
+    "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+  },
+  "source_sha": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+  "source_tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+  "status": "passed"
+}

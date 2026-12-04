@@ -1,0 +1,450 @@
+{
+  "status": "passed",
+  "scope": "Six original source-campaign cases, not installed-package execution or physical acceptance. Overall GDE remains failed for four other cases. Linux binds fixtures via original Git source/tree identity; Windows also records individual fixture/observer hashes.",
+  "results": [
+    {
+      "platform": "linux",
+      "shard": 17,
+      "name": "test_art_owner_evaluator_early_close",
+      "job_id": 145328164575,
+      "artifact": {
+        "id": 15885046389,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4NTA0NjM4OQ==",
+        "name": "linux-godot-shard-17-47413924611-1",
+        "size_in_bytes": 187626,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15885046389",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15885046389/zip",
+        "expired": false,
+        "digest": "sha256:f4053349e2ce5c30529c95a34876880d06bedb7e0419fdfd203f5264e95d61e1",
+        "created_at": "2026-12-04T20:17:11Z",
+        "updated_at": "2026-12-04T20:17:11Z",
+        "expires_at": "2027-01-03T20:17:10Z",
+        "workflow_run": {
+          "id": 47413924611,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/mainline-backlog-corrected-source-001",
+          "head_sha": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc"
+        }
+      },
+      "local_archive": "/dev/shm/backlog-owner-fixture-originals/15885046389/original.zip",
+      "extracted": "/dev/shm/backlog-owner-fixture-originals/15885046389/extracted",
+      "zip_verified": true,
+      "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+      "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+      "run": 47413924611,
+      "attempt": 1,
+      "raw_log": "/dev/shm/backlog-owner-fixture-originals/15885046389/extracted/godot-regressions/shard-17/test_art_owner_evaluator_early_close.log",
+      "raw_log_sha256": "f082abf8be4bcfbf4b9a6c3d083dee181e23d0f85e5d9245dc89caf5aa0e815f",
+      "receipt_sha256": "951f36654478390375fc588bef2b69a68c3379daad4337896027ce2d218b38c4",
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--script",
+        "res://tests/test_art_owner_evaluator_early_close.gd"
+      ],
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 0.165,
+      "watchdog_seconds": 3940,
+      "requires_display": false,
+      "completion_footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "result": null,
+      "fixture_inputs": [
+        {
+          "path": "godot/tests/run_art_owner_evaluator.gd",
+          "source_blob_sha256": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe",
+          "producer_fingerprint": null
+        },
+        {
+          "path": "godot/tests/test_art_owner_evaluator_early_close.gd",
+          "source_blob_sha256": "18b538dcd47c518bfc957ea9e12aeb6b7db751b591499d80f370ca541b4791fe",
+          "producer_fingerprint": null
+        }
+      ],
+      "canonical_completion_replay": "passed"
+    },
+    {
+      "platform": "linux",
+      "shard": 18,
+      "name": "test_art_owner_evaluator_sessions",
+      "job_id": 145328167124,
+      "artifact": {
+        "id": 15883683009,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4MzY4MzAwOQ==",
+        "name": "linux-godot-shard-18-47413924611-1",
+        "size_in_bytes": 1133228,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15883683009",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15883683009/zip",
+        "expired": false,
+        "digest": "sha256:85938168562d0188012318bc01635fde873b41c40b99fdea89a7645de8dc49a4",
+        "created_at": "2026-12-04T20:17:42Z",
+        "updated_at": "2026-12-04T20:17:42Z",
+        "expires_at": "2027-01-03T20:17:41Z",
+        "workflow_run": {
+          "id": 47413924611,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/mainline-backlog-corrected-source-001",
+          "head_sha": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc"
+        }
+      },
+      "local_archive": "/dev/shm/backlog-owner-fixture-originals/15883683009/original.zip",
+      "extracted": "/dev/shm/backlog-owner-fixture-originals/15883683009/extracted",
+      "zip_verified": true,
+      "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+      "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+      "run": 47413924611,
+      "attempt": 1,
+      "raw_log": "/dev/shm/backlog-owner-fixture-originals/15883683009/extracted/godot-regressions/shard-18/test_art_owner_evaluator_sessions.log",
+      "raw_log_sha256": "a64ec51a36fd3a517d8ef675d4ed8a249289baa180b40e65c5576c3ec5f6845f",
+      "receipt_sha256": "48e20712a997c3607c53d09a1dc736b9ed28c505cd708074b591fe4e7b8bb045",
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--display-driver",
+        "x11",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--script",
+        "res://tests/test_art_owner_evaluator_sessions.gd"
+      ],
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 14.999,
+      "watchdog_seconds": 3940,
+      "requires_display": true,
+      "completion_footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "result": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "fixture_inputs": [
+        {
+          "path": "godot/tests/run_art_owner_evaluator.gd",
+          "source_blob_sha256": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe",
+          "producer_fingerprint": null
+        },
+        {
+          "path": "godot/tests/test_art_owner_evaluator_sessions.gd",
+          "source_blob_sha256": "249ccd3cd417824d087e85d5d6e34590c8c9a860c8508447055f42c25c794153",
+          "producer_fingerprint": null
+        }
+      ],
+      "canonical_completion_replay": "passed"
+    },
+    {
+      "platform": "linux",
+      "shard": 19,
+      "name": "test_art_owner_evaluator_transition_close",
+      "job_id": 145328167360,
+      "artifact": {
+        "id": 15884322600,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4NDMyMjYwMA==",
+        "name": "linux-godot-shard-19-47413924611-1",
+        "size_in_bytes": 5358733,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15884322600",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15884322600/zip",
+        "expired": false,
+        "digest": "sha256:72a0781d89df8272925e9948e620db660ace544e8e75e80d03382153e221de98",
+        "created_at": "2026-12-04T20:17:40Z",
+        "updated_at": "2026-12-04T20:17:40Z",
+        "expires_at": "2027-01-03T20:17:39Z",
+        "workflow_run": {
+          "id": 47413924611,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/mainline-backlog-corrected-source-001",
+          "head_sha": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc"
+        }
+      },
+      "local_archive": "/dev/shm/backlog-owner-fixture-originals/15884322600/original.zip",
+      "extracted": "/dev/shm/backlog-owner-fixture-originals/15884322600/extracted",
+      "zip_verified": true,
+      "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+      "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+      "run": 47413924611,
+      "attempt": 1,
+      "raw_log": "/dev/shm/backlog-owner-fixture-originals/15884322600/extracted/godot-regressions/shard-19/test_art_owner_evaluator_transition_close.log",
+      "raw_log_sha256": "1f01fcc5a5bef4fb821cb04041e6afb413643c076528266c9547378b9ca01378",
+      "receipt_sha256": "2bfdfe592d3b09a001af3032abd0d1e4d7e12559835975425bac8864f7bfc415",
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--display-driver",
+        "x11",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--script",
+        "res://tests/test_art_owner_evaluator_transition_close.gd"
+      ],
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 15.819,
+      "watchdog_seconds": 3940,
+      "requires_display": true,
+      "completion_footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 24 checks, 0 failures",
+      "result": {
+        "checks": 24,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false
+      },
+      "fixture_inputs": [
+        {
+          "path": "godot/tests/run_art_owner_evaluator.gd",
+          "source_blob_sha256": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe",
+          "producer_fingerprint": null
+        },
+        {
+          "path": "godot/tests/test_art_owner_evaluator_transition_close.gd",
+          "source_blob_sha256": "2a3bba446415ab761868fc97af11b8f5ba73ac423f7fe6ef7d0e0cf971da1e88",
+          "producer_fingerprint": null
+        }
+      ],
+      "canonical_completion_replay": "passed"
+    },
+    {
+      "platform": "windows",
+      "shard": 26,
+      "name": "test_art_owner_evaluator_early_close",
+      "job_id": 145326987666,
+      "artifact": {
+        "id": 15884861989,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4NDg2MTk4OQ==",
+        "name": "windows-godot-headless-26-47413924611-1",
+        "size_in_bytes": 388279,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15884861989",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15884861989/zip",
+        "expired": false,
+        "digest": "sha256:6126eec67c114af6eab868d1b526906a6052733c5e38640994e05b44a017dbd0",
+        "created_at": "2026-12-04T20:20:14Z",
+        "updated_at": "2026-12-04T20:20:14Z",
+        "expires_at": "2027-01-03T20:20:14Z",
+        "workflow_run": {
+          "id": 47413924611,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/mainline-backlog-corrected-source-001",
+          "head_sha": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc"
+        }
+      },
+      "local_archive": "/dev/shm/backlog-owner-fixture-originals/15884861989/original.zip",
+      "extracted": "/dev/shm/backlog-owner-fixture-originals/15884861989/extracted",
+      "zip_verified": true,
+      "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+      "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+      "run": 47413924611,
+      "attempt": 1,
+      "raw_log": "/dev/shm/backlog-owner-fixture-originals/15884861989/extracted/test_art_owner_evaluator_early_close.log",
+      "raw_log_sha256": "2f0701380db9812829a1666b21af7a98a1de3e91183fb84db87b852cc419682f",
+      "receipt_sha256": "35315428ce308020f5b2ec50e05b5645a53cb387582437f04b3a03bb617cb828",
+      "command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_art_owner_evaluator_early_close.gd"
+      ],
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 0.299,
+      "watchdog_seconds": 3940,
+      "requires_display": false,
+      "completion_footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "result": null,
+      "fixture_inputs": [
+        {
+          "path": "godot/tests/run_art_owner_evaluator.gd",
+          "source_blob_sha256": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe",
+          "producer_fingerprint": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe"
+        },
+        {
+          "path": "godot/tests/test_art_owner_evaluator_early_close.gd",
+          "source_blob_sha256": "18b538dcd47c518bfc957ea9e12aeb6b7db751b591499d80f370ca541b4791fe",
+          "producer_fingerprint": "18b538dcd47c518bfc957ea9e12aeb6b7db751b591499d80f370ca541b4791fe"
+        }
+      ],
+      "canonical_completion_replay": "passed"
+    },
+    {
+      "platform": "windows",
+      "shard": 28,
+      "name": "test_art_owner_evaluator_sessions",
+      "job_id": 145326989520,
+      "artifact": {
+        "id": 15883624160,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4MzYyNDE2MA==",
+        "name": "windows-godot-headless-28-47413924611-1",
+        "size_in_bytes": 934214,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15883624160",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15883624160/zip",
+        "expired": false,
+        "digest": "sha256:fc7ae81d0c9bdad925de4baa141324763c421afd2b97cd1743b9c207306747a0",
+        "created_at": "2026-12-04T20:21:15Z",
+        "updated_at": "2026-12-04T20:21:15Z",
+        "expires_at": "2027-01-03T20:21:13Z",
+        "workflow_run": {
+          "id": 47413924611,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/mainline-backlog-corrected-source-001",
+          "head_sha": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc"
+        }
+      },
+      "local_archive": "/dev/shm/backlog-owner-fixture-originals/15883624160/original.zip",
+      "extracted": "/dev/shm/backlog-owner-fixture-originals/15883624160/extracted",
+      "zip_verified": true,
+      "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+      "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+      "run": 47413924611,
+      "attempt": 1,
+      "raw_log": "/dev/shm/backlog-owner-fixture-originals/15883624160/extracted/test_art_owner_evaluator_sessions.log",
+      "raw_log_sha256": "ab6893e3e5463b351d883a72520d27abfd2387398b17088faff9036cbc142398",
+      "receipt_sha256": "6a946564d2c1c6954877cb5be148d78abea261061d1973ecd6fc6e958f8e63ab",
+      "command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_art_owner_evaluator_sessions.gd"
+      ],
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 61.744,
+      "watchdog_seconds": 3940,
+      "requires_display": true,
+      "completion_footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "result": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "fixture_inputs": [
+        {
+          "path": "godot/tests/run_art_owner_evaluator.gd",
+          "source_blob_sha256": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe",
+          "producer_fingerprint": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe"
+        },
+        {
+          "path": "godot/tests/test_art_owner_evaluator_sessions.gd",
+          "source_blob_sha256": "249ccd3cd417824d087e85d5d6e34590c8c9a860c8508447055f42c25c794153",
+          "producer_fingerprint": "249ccd3cd417824d087e85d5d6e34590c8c9a860c8508447055f42c25c794153"
+        }
+      ],
+      "canonical_completion_replay": "passed"
+    },
+    {
+      "platform": "windows",
+      "shard": 29,
+      "name": "test_art_owner_evaluator_transition_close",
+      "job_id": 145326989903,
+      "artifact": {
+        "id": 15884488089,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4NDQ4ODA4OQ==",
+        "name": "windows-godot-headless-29-47413924611-1",
+        "size_in_bytes": 956974,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15884488089",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15884488089/zip",
+        "expired": false,
+        "digest": "sha256:6d04029acb32fa9859366fccdb23c15eeece8c7ae028622de0875ea23bbba84c",
+        "created_at": "2026-12-04T20:21:38Z",
+        "updated_at": "2026-12-04T20:21:38Z",
+        "expires_at": "2027-01-03T20:21:37Z",
+        "workflow_run": {
+          "id": 47413924611,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/mainline-backlog-corrected-source-001",
+          "head_sha": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc"
+        }
+      },
+      "local_archive": "/dev/shm/backlog-owner-fixture-originals/15884488089/original.zip",
+      "extracted": "/dev/shm/backlog-owner-fixture-originals/15884488089/extracted",
+      "zip_verified": true,
+      "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+      "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+      "run": 47413924611,
+      "attempt": 1,
+      "raw_log": "/dev/shm/backlog-owner-fixture-originals/15884488089/extracted/test_art_owner_evaluator_transition_close.log",
+      "raw_log_sha256": "2e802dab78efec4be7f191773f7cb5c865aa645a43e2b3956e214c4211e225aa",
+      "receipt_sha256": "0f6e1ae6f9fb2682cc1b78330b0370dc55e0e70677ecd70a0fec0959e15cfa0e",
+      "command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_art_owner_evaluator_transition_close.gd"
+      ],
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 59.733,
+      "watchdog_seconds": 3940,
+      "requires_display": true,
+      "completion_footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 24 checks, 0 failures",
+      "result": {
+        "checks": 24,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false
+      },
+      "fixture_inputs": [
+        {
+          "path": "godot/tests/run_art_owner_evaluator.gd",
+          "source_blob_sha256": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe",
+          "producer_fingerprint": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe"
+        },
+        {
+          "path": "godot/tests/test_art_owner_evaluator_transition_close.gd",
+          "source_blob_sha256": "2a3bba446415ab761868fc97af11b8f5ba73ac423f7fe6ef7d0e0cf971da1e88",
+          "producer_fingerprint": "2a3bba446415ab761868fc97af11b8f5ba73ac423f7fe6ef7d0e0cf971da1e88"
+        }
+      ],
+      "canonical_completion_replay": "passed"
+    }
+  ]
+}
