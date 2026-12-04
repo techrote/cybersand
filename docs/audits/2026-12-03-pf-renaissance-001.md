@@ -549,6 +549,33 @@ Result (water-silly, pour 8, 6 workers, vs `50b5fe8db` inertia): wall2 28 →
 hash-identical to `166143ddb`. A short brink face remains at the lip itself
 (the physical brink depth, R 0.55–0.72 against the ideal 0.48).
 
+### Torrent-landing spikes: Ballistic Water capacity (2026-12-04)
+
+Owner feedback on DLL `1239a3e4…` with a richer canvas (`water-silly-adv`):
+"amazing", but "vertical spiking" where the first torrent hits the lower level;
+keep the thin-pipe horizontal splitting/throw. Exported the canvas
+(`Setup.rectangles`, 1280×1024 window) and reproduced at ticks 120–180: the
+torrent reaches the lower level partly as one-cell grid strands that stack
+into spikes on the landing heap. Present before the taper/blob/coyote changes
+(also at `50b5fe8db`).
+
+Tried and rejected: a landing "plunge" (deep pool only; the heap sits on a
+slope, no effect), a torrent-only plunge (no measurable roughness change), and
+a 4× stream launch budget (smooth heap, but the water-silly drain fell from
+48% to 25–35% of the free-overfall rate: more stream launches, some thrown
+back into the tank, competing for a saturated pool).
+
+Cause: Ballistic Water saturates. The Workbench default capacity 4,096 (the
+owner's Water Lab showed live 4096/4096 with ~292 k refused launches) refuses
+face and stream launches, which then fall as grid strands. Bench at the
+Workbench settings (capacity 4,096, face release off): strands and a spiky
+heap; at 32,768: 12–15 k parcels in flight, no strands, a smooth heap, mean
+12.1 vs 13.0 ms (single runs). water-silly drain unchanged (27.6 k vs 27.2 k
+cells left at 20 s). Change: with PF bulk inertia and Ballistic Water, the
+Workbench construction raises capacity to at least 32,768 (headless probe:
+capacity 32768 at an owner launch). Pipe outflows looked unchanged at the
+larger budget. Bench options `bcap=` and `facerel=` added.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |
