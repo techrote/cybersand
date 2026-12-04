@@ -276,6 +276,12 @@ jobs:
     # allowance; existing two-second interaction gates are unchanged.
     timeout-minutes: 120
     steps:
+      - name: Admit exact source bytes and existing evidence paths
+        shell: bash
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - name: Checkout exact source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

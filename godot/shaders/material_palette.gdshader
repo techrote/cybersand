@@ -513,37 +513,6 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	float cylinder = 1.0 - pow(abs(g.across_u * 2.0 - 1.0), 2.0);
 	bool exposed = g.edge < 0.5;
 
-	// Select one unchanged cellular-field argument tuple before the finish
-	// dispatch. These nine exclusive materials share one pure kernel call,
-	// avoiding nine separately inlined 3x3 site searches in the driver.
-	vec2 field_pixel = pixel;
-	float field_size = 0.0;
-	float field_seed = 0.0;
-	switch (id) {
-		case 90:
-			field_pixel = pixel * vec2(1.0, 1.6);
-			field_size = 3.4; field_seed = 17.0; break;
-		case 101:
-			field_size = 6.0; field_seed = 29.0; break;
-		case 106:
-			field_size = 4.0; field_seed = 37.0; break;
-		case 108:
-			field_size = 5.0; field_seed = 43.0; break;
-		case 111:
-			field_size = 2.6; field_seed = 61.0; break;
-		case 112:
-			field_size = 3.2; field_seed = 71.0; break;
-		case 113:
-			field_size = 5.5; field_seed = 83.0; break;
-		case 122:
-			field_pixel = pixel * vec2(0.6, 1.2);
-			field_size = 3.5; field_seed = 97.0; break;
-		case 126:
-			field_size = 4.0; field_seed = 113.0; break;
-	}
-	vec3 field = vec3(0.0);
-	if (field_size > 0.0) field = cell_field(field_pixel, field_size, field_seed);
-
 	// ---- woods, fibres and combustible polymers (81-97) ----
 	switch (id) {
 		case 81:
@@ -667,7 +636,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 90:
 		{ // charred timber (shou sugi ban): alligator crackle with silver sheen
-		vec3 crack = field;
+		vec3 crack = cell_field(pixel * vec2(1.0, 1.6), 3.4, 17.0);
 		float fissure = 1.0 - smoothstep(0.15, 0.55, crack.y);
 		float sheen = smoothstep(0.55, 0.95, 1.0 - crack.x / 2.4) * (0.5 + crack.z * 0.5);
 		colour.rgb *= 0.80 + sheen * 0.55;
@@ -800,7 +769,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 101:
 		{ // obsidian: glassy black with conchoidal ripples and sharp glints
-		vec3 shell = field;
+		vec3 shell = cell_field(pixel, 6.0, 29.0);
 		float ripple = field_contours(shell.x / 2.0, 1.0, 0.18);
 		vec3 rainbow = 0.5 + 0.5 * cos(6.2832 * (shell.z + vec3(0.0, 0.33, 0.67)));
 		colour.rgb *= 0.80 + (1.0 - shell.x / 5.0) * 0.40;
@@ -858,7 +827,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 106:
 		{ // rock salt: translucent pink/white halite crystals with inclusions
-		vec3 crystal = field;
+		vec3 crystal = cell_field(pixel, 4.0, 37.0);
 		float face = 0.82 + crystal.z * 0.26;
 		colour.rgb *= face;
 		colour.rgb = mix(colour.rgb, vec3(0.97, 0.94, 0.92), step(0.7, crystal.z) * 0.35);
@@ -883,7 +852,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 108:
 		{ // quicklime: chalky grain with crazed surface cracks
-		vec3 craze = field;
+		vec3 craze = cell_field(pixel, 5.0, 43.0);
 		colour.rgb *= 0.94 + cheap_hash(floor(pixel / 1.0)) * 0.06;
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.35, craze.y)) * 0.22;
 		colour.rgb = mix(colour.rgb, vec3(0.94, 0.92, 0.80), smoothstep(0.6, 0.9, value_noise(pixel / 6.0)) * 0.2);
@@ -920,7 +889,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 111:
 		{ // terrazzo: polished matrix with multicoloured chips
-		vec3 chip = field;
+		vec3 chip = cell_field(pixel, 2.6, 61.0);
 		float is_chip = 1.0 - smoothstep(0.55, 0.95, chip.x);
 		vec3 chip_colour = chip.z < 0.2 ? vec3(0.62, 0.20, 0.16) : chip.z < 0.4 ? vec3(0.20, 0.42, 0.30)
 			: chip.z < 0.6 ? vec3(0.12, 0.12, 0.13) : chip.z < 0.8 ? vec3(0.95, 0.94, 0.92) : vec3(0.80, 0.66, 0.42);
@@ -932,7 +901,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 112:
 		{ // gabion: packed fieldstones behind a bright wire grid
-		vec3 stone = field;
+		vec3 stone = cell_field(pixel, 3.2, 71.0);
 		float body = 0.70 + stone.z * 0.45;
 		colour.rgb *= body * (1.0 - (1.0 - smoothstep(0.1, 0.6, stone.y)) * 0.55);
 		colour.rgb = mix(colour.rgb, colour.rgb * vec3(1.05, 0.95, 0.85), step(0.7, stone.z) * 0.4);
@@ -945,7 +914,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 113:
 		{ // galvanised zinc: crystalline spangle flowers
-		vec3 spangle = field;
+		vec3 spangle = cell_field(pixel, 5.5, 83.0);
 		float feather = triangle_wave(atan(pixel.y - floor(pixel.y / 5.5) * 5.5 - 2.75, pixel.x - floor(pixel.x / 5.5) * 5.5 - 2.75) * 1.6);
 		colour.rgb *= 0.82 + spangle.z * 0.30 + feather * 0.04;
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.45, spangle.y)) * 0.12;
@@ -1036,7 +1005,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 122:
 		{ // quartz: prismatic facets with rainbow dispersion edges
-		vec3 facet = field;
+		vec3 facet = cell_field(pixel * vec2(0.6, 1.2), 3.5, 97.0);
 		vec3 rainbow = 0.5 + 0.5 * cos(6.2832 * (facet.z * 2.0 + pixel.y * 0.04 + vec3(0.0, 0.33, 0.67)));
 		float ridge = 1.0 - smoothstep(0.0, 0.45, facet.y);
 		colour.rgb *= 0.88 + facet.z * 0.20;
@@ -1081,7 +1050,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 126:
 		{ // sulfur: clustered needle crystals with orange-ochre tint
 		float needle = triangle_wave((pixel.x * 0.8 + pixel.y * 1.7 + value_noise(pixel / 4.0) * 6.0) / 2.5);
-		vec3 cluster = field;
+		vec3 cluster = cell_field(pixel, 4.0, 113.0);
 		colour.rgb *= 0.80 + needle * 0.22 + cluster.z * 0.10;
 		colour.rgb = mix(colour.rgb, vec3(0.86, 0.56, 0.12), step(0.78, cluster.z) * 0.35);
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.4, cluster.y)) * 0.25;

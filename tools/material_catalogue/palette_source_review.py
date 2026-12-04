@@ -198,6 +198,40 @@ def review_angle_loop(original: bytes | str, candidate: bytes | str) -> dict:
             "admission_granted": False}
 
 
+def review_angle_noise(original: bytes | str, candidate: bytes | str) -> dict:
+    """Review corner expressions only; changed GPU rounding remains possible."""
+    before, after = tokens(original), tokens(candidate)
+    declaration = tokens("#ifdef CYBER_BOUNDED_CROSSFADE uniform int value_noise_last_corner = 3; #endif")
+    inserted = locate(after, declaration)
+    boundary = tokens("const int LAST_MATERIAL_ID = 131;")
+    require(after[inserted - len(boundary):inserted] == boundary, "noise bound declaration moved")
+    del after[inserted:inserted + len(declaration)]
+    original_corners = tokens("""float a = cheap_hash(i);
+        float b = cheap_hash(i + vec2(1.0, 0.0));
+        float c = cheap_hash(i + vec2(0.0, 1.0));
+        float d = cheap_hash(i + vec2(1.0, 1.0));""")
+    locate(before, original_corners)
+    replacement = tokens("""#ifdef CYBER_BOUNDED_CROSSFADE
+        vec4 corners = vec4(0.0);
+        for (int corner = 0; corner <= value_noise_last_corner; corner++) {
+            vec2 point = i;
+            if (corner == 1) point = i + vec2(1.0, 0.0);
+            else if (corner == 2) point = i + vec2(0.0, 1.0);
+            else if (corner == 3) point = i + vec2(1.0, 1.0);
+            corners[corner] = cheap_hash(point);
+        }
+        float a = corners.x; float b = corners.y;
+        float c = corners.z; float d = corners.w;
+        #else""") + original_corners + tokens("#endif")
+    start = locate(after, replacement)
+    after[start:start + len(replacement)] = original_corners
+    require(before == after, "source changes outside exact ANGLE noise corner selection")
+    return {"default_corners": 4, "corner_order": [[0, 0], [1, 0], [0, 1], [1, 1]],
+            "original_opengl_tokens_identical": True, "hash_arguments_and_mix_tokens_identical": True,
+            "floating_point_byte_equivalence": "NOT-PROVEN; driver code generation can change rounding",
+            "runtime_execution": False, "admission_granted": False}
+
+
 def main() -> int:
     import argparse
     import hashlib
@@ -206,7 +240,7 @@ def main() -> int:
     from pathlib import Path
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=("dispatch", "cell-field", "angle-loop"), required=True)
+    parser.add_argument("--kind", choices=("dispatch", "cell-field", "angle-loop", "angle-noise"), required=True)
     parser.add_argument("--original-source", required=True)
     parser.add_argument("--candidate-source", required=True)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
@@ -217,7 +251,8 @@ def main() -> int:
     name = "godot/shaders/material_palette.gdshader"
     original, candidate = [subprocess.check_output(["git", "show", source + ":" + name], cwd=args.repo)
                            for source in (args.original_source, args.candidate_source)]
-    reviews = {"dispatch": review_dispatch, "cell-field": review_cell_field, "angle-loop": review_angle_loop}
+    reviews = {"dispatch": review_dispatch, "cell-field": review_cell_field, "angle-loop": review_angle_loop,
+               "angle-noise": review_angle_noise}
     review = reviews[args.kind](original, candidate)
     result = {"schema": "cybersand.cumulative-admission.palette-source-review.v1", "kind": args.kind,
               "original_source": args.original_source, "candidate_source": args.candidate_source,
