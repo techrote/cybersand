@@ -1,0 +1,140 @@
+name: ObjectShard M5 transition research controls
+on:
+  push:
+    branches: [research/objectshard-m5-representation-transitions-lab-001, research/objectshard-m5-transition-integration-002]
+    paths:
+      - 'tools/objectshard_m5/representation_transitions/**'
+      - 'native/include/cybersand/object_shard*.hpp'
+      - 'native/src/object_shard*.cpp'
+      - 'native/tests/test_object_shard_coordinator.cpp'
+      - '.github/workflows/objectshard-m5-transition-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  LAB: tools/objectshard_m5/representation_transitions
+jobs:
+  linux-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [normal, sanitizer]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Source identity and standalone controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          git hash-object "$LAB/reference.cpp"
+          g++ --version
+          flags=(-std=c++20 -Wall -Wextra -Wpedantic -Werror)
+          if [ "${{ matrix.mode }}" = sanitizer ]; then
+            flags+=(-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer)
+          else
+            flags+=(-O2)
+          fi
+          g++ "${flags[@]}" "$LAB/reference.cpp" -o /tmp/m5-reference
+          /tmp/m5-reference
+          python3 "$LAB/fixtures.py" > /tmp/m5-fixtures.json
+          sha256sum /tmp/m5-fixtures.json
+          python3 "$LAB/reduce.py" --self-test
+  linux-native-registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [normal, sanitizer]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native storage witness (no actual World or physical acks)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          flags=(-std=c++20 -I native/include)
+          if [ "${{ matrix.mode }}" = sanitizer ]; then
+            flags+=(-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer)
+          else
+            flags+=(-O2)
+          fi
+          g++ "${flags[@]}" "$LAB/native_capture_witness.cpp" native/src/object_shard.cpp -o /tmp/m5-native-registry
+          /tmp/m5-native-registry
+  linux-coordinator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [normal, sanitizer]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual attached World Coordinator (synthetic physical receipts)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          target=build/test_object_shard_coordinator
+          if [ "${{ matrix.mode }}" = sanitizer ]; then
+            target="${target}_sanitized"
+          fi
+          make -j2 "$target"
+          ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 "./$target"
+  windows-msvc:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Enable long paths before checkout
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: MSVC reference and native storage witness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          git rev-parse HEAD 'HEAD^{tree}'
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC not located' }
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          $command = 'call "' + $vcvars + '" && cl /nologo /std:c++20 /EHsc /O2 /W4 ' + $env:LAB + '/reference.cpp /Fe:m5-reference.exe && m5-reference.exe && cl /nologo /std:c++20 /EHsc /O2 /I native/include ' + $env:LAB + '/native_capture_witness.cpp native/src/object_shard.cpp /Fe:m5-registry.exe && m5-registry.exe'
+          & cmd.exe /d /c $command
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python "$env:LAB/fixtures.py" > m5-fixtures.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python "$env:LAB/reduce.py" --self-test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  windows-coordinator:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Enable long paths before checkout
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: MSVC actual attached World Coordinator (synthetic physical receipts)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          git rev-parse HEAD 'HEAD^{tree}'
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC not located' }
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          $command = 'call "' + $vcvars + '" && cl /nologo /std:c++20 /EHsc /O2 /bigobj /I native/include native/tests/test_object_shard_coordinator.cpp native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/src/object_shard.cpp native/src/object_shard_coordinator.cpp /Fe:m5-coordinator.exe && m5-coordinator.exe'
+          & cmd.exe /d /c $command
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,169 @@
+{
+  "schema": "cybersand.m5.transition-integration-qualification.v1",
+  "scope": "Native Registry and attached World Coordinator; synthetic physical receipts, not actual Godot/Rapier",
+  "disposition": "DRAFT_HOLD_PARTIAL",
+  "source": "2b43a573eb0d24d8cf599e9d02169b9972d28432",
+  "tree": "da9aa2709ac0e1ecd07321ee58c63c31f3070732",
+  "predecessor": "b55dad4783d9ab914edf5c4e103475e4f59666f4",
+  "mechanical_frozen": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+  "published_mechanical_runtime": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+  "compatibility_reference": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "sibling_donor_refs": {
+    "native_debris": "141d0afc42db3daa3434564cc9eb19a0210ad748",
+    "microfragment": "743f3371cd0cff3e210c6eda1a06a2dd08d213af",
+    "imported": false
+  },
+  "blobs": {
+    "tools/objectshard_m5/representation_transitions/transfer_contract.hpp": "6f63d7480004b3c47f84f3da3f11e5cea05893d3",
+    "tools/objectshard_m5/representation_transitions/reference.cpp": "39b7fd3d188676546a43fbafe433c8a4a275da41",
+    "tools/objectshard_m5/representation_transitions/fixtures.py": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+    "tools/objectshard_m5/representation_transitions/evidence.schema.json": "f9c3ea438b82ff25e3e7f22e3aaff67f915a55a7",
+    "tools/objectshard_m5/representation_transitions/reduce.py": "ea9a0ac0af7c2f4695eea3888fd25e7b20d515e4",
+    "native/include/cybersand/object_shard.hpp": "247ecbe2174c67a959717190f043ec2d0ecf34e4",
+    "native/include/cybersand/object_shard_coordinator.hpp": "279e43f946c9d0d21b7ada3cb689c3f70fec6820",
+    "native/src/object_shard.cpp": "6ff8211719e61b99468e61830d3c3c0b51f60769",
+    "native/src/object_shard_coordinator.cpp": "97ea3e9908eee35a53657531721bcab538e8a62c",
+    "native/tests/test_object_shard_coordinator.cpp": "b19b753f343b48af00f1c5dffd35397d03d97e4c",
+    ".github/workflows/objectshard-m5-transition-research.yml": "9e68c12f180e2b2b896e69de7c00a028a494395c",
+    "tools/objectshard_m5/representation_transitions/native_capture_witness.cpp": "0c9fd53de5d5d8ccb27262edcde61e9ec176c6f6"
+  },
+  "campaign": {
+    "run": 47389454217,
+    "jobs": [
+      {
+        "name": "windows-msvc",
+        "id": 145238577570,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238577570"
+      },
+      {
+        "name": "windows-coordinator",
+        "id": 145238577907,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238577907",
+        "verified_raw_output": [
+          "M5_MOVING_RIGID_ORACLE mass=70 linear_residual=5.68434188608e-14 angular_residual=1.13686837722e-13 kinetic_residual=3.41060513165e-13 physical_receipts=SYNTHETIC",
+          "M5_REFERENCE_HOLD native_roster=16 held_atoms=9 deferred_island=2 actual_world_ticks=1 physical_receipts=SYNTHETIC",
+          "M5_NATIVE_PLACEMENT credited_atoms=9 roster=16 actual_world_ticks=2 terrain_receipts=SYNTHETIC",
+          "ObjectShard coordinator: 20470 checks, 0 failures"
+        ]
+      },
+      {
+        "name": "linux-native-registry (normal)",
+        "id": 145238578077,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238578077"
+      },
+      {
+        "name": "linux-coordinator (sanitizer)",
+        "id": 145238578102,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238578102",
+        "verified_raw_output": [
+          "M5_MOVING_RIGID_ORACLE mass=70 linear_residual=5.68434188608e-14 angular_residual=1.13686837722e-13 kinetic_residual=3.41060513165e-13 physical_receipts=SYNTHETIC",
+          "M5_REFERENCE_HOLD native_roster=16 held_atoms=9 deferred_island=2 actual_world_ticks=1 physical_receipts=SYNTHETIC",
+          "M5_NATIVE_PLACEMENT credited_atoms=9 roster=16 actual_world_ticks=2 terrain_receipts=SYNTHETIC",
+          "ObjectShard coordinator: 20470 checks, 0 failures"
+        ]
+      },
+      {
+        "name": "linux-coordinator (normal)",
+        "id": 145238578219,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238578219",
+        "verified_raw_output": [
+          "M5_MOVING_RIGID_ORACLE mass=70 linear_residual=5.68434188608e-14 angular_residual=1.13686837722e-13 kinetic_residual=3.41060513165e-13 physical_receipts=SYNTHETIC",
+          "M5_REFERENCE_HOLD native_roster=16 held_atoms=9 deferred_island=2 actual_world_ticks=1 physical_receipts=SYNTHETIC",
+          "M5_NATIVE_PLACEMENT credited_atoms=9 roster=16 actual_world_ticks=2 terrain_receipts=SYNTHETIC",
+          "ObjectShard coordinator: 20470 checks, 0 failures"
+        ]
+      },
+      {
+        "name": "linux-reference (normal)",
+        "id": 145238578336,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238578336"
+      },
+      {
+        "name": "linux-reference (sanitizer)",
+        "id": 145238578379,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238578379"
+      },
+      {
+        "name": "linux-native-registry (sanitizer)",
+        "id": 145238578552,
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47389454217/job/145238578552"
+      }
+    ]
+  },
+  "prior_campaigns": [
+    {
+      "run": 47378803955,
+      "result": "5/5 PASS",
+      "reference_checks": 590,
+      "capture_checks": 203
+    },
+    {
+      "run": 47386120094,
+      "result": "5/5 PASS",
+      "additional_registry_checks": 36
+    },
+    {
+      "run": 47387449941,
+      "result": "5/7 PASS; two Coordinator fixture failures"
+    },
+    {
+      "run": 47388054438,
+      "result": "7/7 PASS",
+      "coordinator_checks": 20410
+    },
+    {
+      "run": 47388690031,
+      "result": "7/7 PASS",
+      "coordinator_checks": 20448
+    },
+    {
+      "run": 47388991722,
+      "result": "8/8 PASS",
+      "coordinator_checks": 20448
+    }
+  ],
+  "historical_failures": [
+    {
+      "run": 47378814973,
+      "reason": "workflow inventory: Linux matrices missing explicit max-parallel"
+    },
+    {
+      "run": 47387449941,
+      "reason": "normal and sanitized attached-World fixtures configured 32768 occupancy cells against requested 65536 aggregate coherent area; constructor refused; corrected fixture to 256x256 domain"
+    }
+  ],
+  "provenance": {
+    "run": 47389468677,
+    "status_at_last_read": "in_progress"
+  },
+  "limits": {
+    "full_rigid_roster": 16,
+    "coherent_area_per_body": 16384,
+    "aggregate_coherent_area": 65536,
+    "coherent_rectangles_per_body": 512,
+    "aggregate_coherent_shapes": 1024,
+    "terrain_rectangles": 32768,
+    "persistent_cell_bytes": 8,
+    "changed": false
+  },
+  "not_run": [
+    "actual Godot/Rapier source/resource installation",
+    "real sixteen-Rapier-body demonstration",
+    "dynamic debris or microfragment destination",
+    "heterogeneous dynamic destination commitment",
+    "injected exceptional partial commitment",
+    "transition batch performance and 8 ms Main pump",
+    "full 405-case integrated comparative campaign",
+    "replacement/natural engine retirement of new route",
+    "portable owner evaluator and owner acceptance"
+  ],
+  "receipt_note": "Separate qualification register, not an extension of the original evidence.v1 closed-inventory reducer. Existing 405-case vocabulary/schema/reducer preserved."
+}
