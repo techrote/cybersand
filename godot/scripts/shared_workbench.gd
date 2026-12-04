@@ -320,9 +320,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Remove",remove_selected)
 	_picker(row,_material,Setup.MATERIAL_NAMES,func(i: int) -> void:
 		if paint_editor != null:
-			var id: int = _material.get_item_id(i)
-			paint_editor.select_material(id)
-			if not applied.is_empty() and id in Setup.MATERIALS: applied.material = id
+			if i < 0 or i >= _material.item_count or _material.get_popup().is_item_separator(i) or _material.is_item_disabled(i): return
+			paint_editor.select_material(_material.get_item_id(i))
 		elif not applied.is_empty(): applied.material = Setup.MATERIALS[i])
 	_spin(row,"Radius",_brush,2,24,1,8)
 	_brush.value_changed.connect(func(value: float) -> void:
@@ -405,12 +404,13 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_flatten_confirmation.confirmed.connect(func() -> void: request_flatten())
 	add_child(_flatten_confirmation)
 	_material.clear()
+	_material.set_meta(&"native_material_picker",true)
+	var material_groups := {132:"Industrial & energetic",139:"Programmable matter",
+		150:"Living flora",157:"Living critters",161:"Experimental laboratory"}
 	for material_id: int in host.simulation_worker.paint_materials():
-		if material_id == 132: _material.add_separator("Industrial & energetic")
-		if material_id == 139: _material.add_separator("Programmable matter")
-		if material_id == 150: _material.add_separator("Living flora")
-		if material_id == 157: _material.add_separator("Living critters")
-		if material_id == 161: _material.add_separator("Experimental laboratory")
+		if material_groups.has(material_id):
+			_material.add_separator(material_groups[material_id])
+			_material.set_item_disabled(_material.item_count-1,true)
 		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
 		var play_help: String = MaterialHelp.for_material(material_id)
 		if not play_help.is_empty(): _material.set_item_tooltip(_material.item_count-1,play_help)
@@ -1345,7 +1345,6 @@ func installed(candidate: Dictionary) -> void:
 	if paint_editor != null:
 		paint_editor.installed()
 		paint_editor.select_material(int(applied.material))
-		_material.select(_material.get_item_index(int(applied.material)))
 	# Refreshing PAINT publishes its own tool status. The acknowledged native
 	# installation, actor action and inventory receipt must remain the common
 	# Workbench status after that refresh.

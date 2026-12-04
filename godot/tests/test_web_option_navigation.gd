@@ -75,6 +75,38 @@ func _run() -> void:
 			"Enter commits the exact material ID and closes the popup: "+str(target+1))
 		observations.append({"previous":previous,"target":target,"key":OS.get_keycode_string(key),
 			"presses":presses,"selected":option.selected,"selected_id":option.get_selected_id()})
+	option.clear()
+	option.set_meta(&"native_material_picker",true)
+	option.add_item("Material · 131",131)
+	option.add_separator("Industrial & energetic")
+	option.set_item_disabled(1,true)
+	option.add_item("Material · 132",132)
+	option.add_separator("Programmable matter")
+	option.set_item_disabled(3,true)
+	option.add_item("Material · 139",139)
+	option.select(0)
+	await process_frame
+	for entry: Dictionary in [{"target":2,"key":KEY_DOWN,"presses":2,"id":132},
+			{"target":4,"key":KEY_UP,"presses":1,"id":139},
+			{"target":0,"key":KEY_DOWN,"presses":1,"id":131}]:
+		_click(option)
+		await process_frame
+		for step: int in int(entry.presses): _key(entry.key)
+		check(option.get_popup().get_focused_item() == int(entry.target),"keyboard skips actual separators")
+		_key(KEY_ENTER)
+		await process_frame
+		check(option.selected == int(entry.target) and option.get_selected_id() == int(entry.id),"grouped picker commits exact native ID")
+	var observer := preload("res://scripts/web_platform.gd").new()
+	var rows: Array = []
+	observer._collect_controls(option,rows)
+	var observed: Dictionary = rows[0] if not rows.is_empty() else {}
+	var metadata: Array = observed.get("option_rows",[])
+	check(metadata.size() == 5,"observer exposes every popup row")
+	if metadata.size() == 5:
+		check(metadata[1].separator and metadata[1].disabled and not metadata[1].selectable,"real separator is not selectable")
+		check(metadata[2].index == 2 and metadata[2].id == 132 and metadata[2].selectable,"material ID and index remain independent")
+		check(observed.selected == 0 and observed.selected_id == 131,"observer exposes actual selected identity")
+	observer.free()
 	option.free()
 	print("WEB_OPTION_NAVIGATION_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
 		"observations":observations,"root_final_transform":str(root.get_final_transform()),

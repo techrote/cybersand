@@ -3,7 +3,7 @@ name: Web Workbench build and browser qualification
 on:
   workflow_dispatch:
   push:
-    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002, preflight/web-cumulative-native-material-convergence-003]
+    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002, preflight/web-cumulative-native-material-convergence-003, preflight/web-cumulative-convergence-closure-004]
     paths:
       - .github/workflows/web-demo.yml
       - .github/web-renaissance-run.json
@@ -120,24 +120,28 @@ jobs:
           WEB_PROFILE: ${{ matrix.profile }}
         run: |
           source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
-          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE"
+          # A separate pinned checkout avoids sharing generated Web/native godot-cpp files.
+          git clone --local --no-hardlinks "$GODOT_CPP_ROOT" "$RUNNER_TEMP/web-editor-cpp"
+          git -C "$RUNNER_TEMP/web-editor-cpp" checkout --detach "$(git -C "$GODOT_CPP_ROOT" rev-parse HEAD)"
+          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE" \
+            --source-matched-editor --native-cpp "$RUNNER_TEMP/web-editor-cpp"
       - name: Verify native browser, diagnostic and input contracts
         if: matrix.profile == 'compat'
         shell: bash
         run: |
           mkdir -p build/qualification
           web_contract_status=0
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_generator_preview_budget.gd 2>&1 | tee build/qualification/web-generator-preview-budget.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_engine_lab_capture_clock.gd 2>&1 | tee build/qualification/engine-lab-capture-clock.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observation_clock.gd 2>&1 | tee build/qualification/web-observation-clock.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/qualification/web-synchronous-owner.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_focus_input.gd 2>&1 | tee build/qualification/web-focus-input.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_capture_identity.gd 2>&1 | tee build/qualification/web-capture-identity.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_coordinates.gd 2>&1 | tee build/qualification/web-observer-coordinates.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_collection.gd 2>&1 | tee build/qualification/web-observer-collection.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_performance_profile.gd 2>&1 | tee build/qualification/web-performance-profile.log || web_contract_status=1
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_option_navigation.gd 2>&1 | tee build/qualification/web-option-navigation.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_generator_preview_budget.gd 2>&1 | tee build/qualification/web-generator-preview-budget.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_engine_lab_capture_clock.gd 2>&1 | tee build/qualification/engine-lab-capture-clock.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_observation_clock.gd 2>&1 | tee build/qualification/web-observation-clock.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/qualification/web-synchronous-owner.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_focus_input.gd 2>&1 | tee build/qualification/web-focus-input.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_capture_identity.gd 2>&1 | tee build/qualification/web-capture-identity.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_observer_coordinates.gd 2>&1 | tee build/qualification/web-observer-coordinates.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_observer_collection.gd 2>&1 | tee build/qualification/web-observer-collection.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_performance_profile.gd 2>&1 | tee build/qualification/web-performance-profile.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_option_navigation.gd 2>&1 | tee build/qualification/web-option-navigation.log || web_contract_status=1
           exit "$web_contract_status"
       - name: Package portable evaluator
         env:
@@ -163,6 +167,7 @@ jobs:
             ${{ runner.temp }}/web-lfs
             ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
             build/web-libs/*.build.json
+            build/web-libs/libcybersand_native.linux.x86_64.so
             build/qualification/convergence-sha256.json
             build/qualification/web-profile-archive.log
             build/qualification/web-generator-preview-budget.log
@@ -329,7 +334,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual, browser-shell]
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual, browser-shell, material-corpus]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -373,7 +378,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual, browser-shell]
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual, browser-shell, material-corpus]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -613,7 +618,7 @@ jobs:
                           '--require-browser-matrix', '--output', 'evidence/native-cross-browser-parity.json'], check=True)
           PY
       - name: Compare expanded material browser specimen across engines and profiles
-        if: github.event_name == 'push' && github.ref_name == 'preflight/web-cumulative-native-material-convergence-003'
+        if: github.event_name == 'push' && (github.ref_name == 'preflight/web-cumulative-native-material-convergence-003' || github.ref_name == 'preflight/web-cumulative-convergence-closure-004')
         run: |
           python3 - <<'PY'
           import json
@@ -644,12 +649,35 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
+  material-corpus-parity:
+    needs: [extended-chromium-linux, extended-firefox-windows]
+    if: always() && github.event_name == 'push' && github.ref_name == 'preflight/web-cumulative-convergence-closure-004'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: web-extended-*-material-corpus-${{ github.run_attempt }}
+          path: corpus-evidence
+      - name: Compare actual bounded botanical and material physical receipts
+        run: python3 tools/web/compare_material_corpus.py --evidence corpus-evidence --source "${{ github.sha }}" --output evidence/material-corpus-parity.json
+      - name: Retain parity or adverse disposition
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-corpus-parity-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 90
+
   cumulative-world-parity:
-    if: github.event_name == 'push' && github.ref_name == 'preflight/web-cumulative-native-material-convergence-003'
+    if: github.event_name == 'push' && (github.ref_name == 'preflight/web-cumulative-native-material-convergence-003' || github.ref_name == 'preflight/web-cumulative-convergence-closure-004')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         profile: [compat, threaded]
     env:

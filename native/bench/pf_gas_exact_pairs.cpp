@@ -9,6 +9,8 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
+#include <string>
 #include <stdexcept>
 #include <span>
 #include <vector>
@@ -74,6 +76,33 @@ WorldConfig config_for(bool gas, int variant, int workers) {
     config.liquid_solver_policy = *decoded.policy;
     return config;
 }
+// Optional forensic witness; no observations or I/O inside the timed tick.
+// Literal little-endian 17-byte tuples, ordered by y then x. This observes
+// stored authority, pressure sidecars and occupancy independently of the
+// production physical hash traversal. It is not a complete World snapshot.
+void write_tuples(const World& world, const char* prefix, const char* stage) {
+    if (!prefix) return;
+    std::ofstream out(std::string(prefix) + "-" + stage + ".bin", std::ios::binary);
+    require(static_cast<bool>(out), "open tuple evidence");
+    auto le = [&](std::uint64_t value, unsigned count) {
+        for (unsigned i = 0; i < count; ++i)
+            out.put(static_cast<char>((value >> (8U * i)) & 255U));
+    };
+    for (int y = 0; y < 512; ++y) for (int x = 0; x < 1024; ++x) {
+        const auto pressure = world.pressure_cell(x, y);
+        le(static_cast<std::uint8_t>(world.stored_material(x, y)), 1);
+        le(world.stored_state_a(x, y), 2);
+        le(world.stored_state_b(x, y), 1);
+        le(static_cast<std::uint16_t>(world.stored_temperature(x, y)), 2);
+        le(pressure.available ? 1U : 0U, 1);
+        le(pressure.overfill, 2);
+        le(static_cast<std::uint16_t>(pressure.flow), 2);
+        le(pressure.gas, 4);
+        le(world.transient_obstacle_at(x, y), 2);
+    }
+    out.close();
+    require(static_cast<bool>(out), "write tuple evidence");
+}
 void one_mutation(World& world, int tick) {
     // Reopen/reseal a small rotating selection while all other compartments
     // remain stable; do not assume the whole stress canvas is dormant.
@@ -102,6 +131,9 @@ int main(int argc, char** argv) {
                 (repetition >= 0 && repetition < 4), "invalid args");
         World world(config_for(gas, variant, workers));
         build(world, mask);
+        const char* tuple_prefix = std::getenv("CYBERSAND_PF_TUPLES");
+        const auto initial_hash = world.physical_state_hash();
+        write_tuples(world, tuple_prefix, "initial");
         constexpr int warmup = 8;
         constexpr int measured = 32;
         std::vector<std::uint64_t> hashes;
@@ -118,6 +150,7 @@ int main(int argc, char** argv) {
                 durations.push_back(std::chrono::duration<double, std::milli>(stop - start).count());
             }
             hashes.push_back(world.physical_state_hash());
+            if (i == 0) write_tuples(world, tuple_prefix, "tick0");
         }
         const auto counters = world.pressure_optimization_snapshot().counters;
         std::sort(durations.begin(), durations.end());
@@ -134,7 +167,12 @@ int main(int argc, char** argv) {
         for (std::size_t i = 0; i < hashes.size(); ++i) {
             std::printf("%s%llu", i ? "," : "", static_cast<unsigned long long>(hashes[i]));
         }
-        std::puts("]}");
+        std::printf("],\"initial_hash\":%llu,\"hash_version\":%u,\"policy_hash\":\"%s\",\"policy_bytes\":\"",
+                    static_cast<unsigned long long>(initial_hash), world.physical_state_hash_version(),
+                    world.config().liquid_solver_policy.policy_hash_hex().c_str());
+        for (auto byte : world.config().liquid_solver_policy.canonical_bytes())
+            std::printf("%02x", static_cast<unsigned>(byte));
+        std::puts("\"}");
     } catch (const std::exception& e) {
         std::fprintf(stderr, "pf_gas_exact_pairs: %s\n", e.what());
         return 1;

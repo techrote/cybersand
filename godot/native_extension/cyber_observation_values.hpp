@@ -2,6 +2,10 @@
 
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/world.hpp"
+#include "cybersand/megaflora.hpp"
+#include <array>
+#include <vector>
+#include <exception>
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
@@ -17,10 +21,11 @@ inline Dictionary rejected(const char* reason) {
     return out;
 }
 
-inline Dictionary cell(const cybersand::World& world, Vector2i point) {
+inline Dictionary cell(const cybersand::World& world, Vector2i point,
+                       Vector2i extent = Vector2i(cybersand::demo::kWidth, cybersand::demo::kHeight)) {
     if (world.has_failed()) return rejected("World quarantined; fresh reset required");
-    if (point.x < 0 || point.y < 0 || point.x >= cybersand::demo::kWidth ||
-        point.y >= cybersand::demo::kHeight) return rejected("Cell outside finite demo world");
+    if (point.x < 0 || point.y < 0 || point.x >= extent.x ||
+        point.y >= extent.y) return rejected("Cell outside finite demo world");
     Dictionary out;
     out["ok"] = true;
     out["x"] = point.x;
@@ -55,6 +60,43 @@ inline Dictionary cell(const cybersand::World& world, Vector2i point) {
         out["family_state"] = family;
     }
     return out;
+}
+
+// Qualification-only copied full-domain witness. A bounded row is the sole
+// temporary native cell storage; no Cell, scheduler or lifetime layout changes.
+inline Dictionary botanical_census(const cybersand::World& world, Vector2i extent) {
+    if (world.has_failed()) return rejected("World quarantined; fresh reset required");
+    if (extent.x < 1 || extent.y < 1 || extent.x > 2048 || extent.y > 2048)
+        return rejected("Botanical census outside admitted diagnostic envelope");
+    namespace mf = cybersand::megaflora;
+    try {
+        std::array<std::uint64_t,31> species{};
+        std::array<std::uint64_t,8> roles{};
+        std::uint64_t potential = 0;
+        std::vector<cybersand::World::StoredCellValue> row(static_cast<std::size_t>(extent.x));
+        for (int y=0; y<extent.y; ++y) {
+            world.copy_stored_cells({0,y,extent.x,1},row);
+            for (const auto& c:row) {
+                if (mf::is_flora(c.material)) {
+                    const auto id=static_cast<unsigned>(c.material);
+                    ++species.at(id-167U);
+                    ++roles.at(static_cast<unsigned>(mf::role(c.state_b)));
+                    potential += 1U + mf::energy(c.state_a);
+                } else potential += mf::soil_credit(c.material);
+                if (c.material==cybersand::Material::NanoFeed) potential+=200U;
+                if (c.material==cybersand::Material::NutrientVein) potential+=c.state_a;
+            }
+        }
+        Array populations, tissues;
+        for (const auto n:species) populations.append(static_cast<int64_t>(n));
+        for (const auto n:roles) tissues.append(static_cast<int64_t>(n));
+        Dictionary out;
+        out["ok"]=true; out["population_ids_167_197"]=populations; out["role_counts_0_7"]=tissues;
+        out["finite_potential"]=static_cast<int64_t>(potential);
+        out["water_quantity"]=static_cast<int64_t>(world.water_quantity({0,0,extent.x,extent.y}));
+        out["completed_tick"]=static_cast<int64_t>(world.completed_tick_index());
+        return out;
+    } catch (const std::exception& e) { return rejected(e.what()); }
 }
 
 inline Dictionary statistics(const cybersand::World& world, const cybersand::TickStats& last) {

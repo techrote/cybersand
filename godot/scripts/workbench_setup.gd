@@ -560,8 +560,8 @@ static func _stamp_material(value: Variant) -> bool:
 	if _material(value) or int(value) in STAGED_MATERIALS: return true
 	var id := int(value)
 	if not _extra_stamp_materials.has(id):
-		# PAINT uses the loaded native catalogue's validity check. This does not
-		# expand powder sources or change the legacy selected-brush field.
+		# PAINT and selected-brush restoration use the loaded native catalogue.
+		# Powder sources retain their separate nine-material allowlist.
 		if not ClassDB.class_exists(&"CyberDemoBridge"): return false
 		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 		if not bridge.has_method(&"inspect_interaction"): return false
@@ -585,7 +585,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	var size := extent_of(value)
 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
 		return "Invalid response, normalization or fire setting."
-	if not _integer(value.rule_radius,2,3) or not _integer(value.brush,2,24) or not _material(value.material):
+	if not _integer(value.rule_radius,2,3) or not _integer(value.brush,2,24) or not _stamp_material(value.material):
 		return "Invalid brush, material or execution radius."
 	var capacity_format_error := SandboxCapacity.error(value.get("sandbox_capacity",SandboxCapacity.defaults()))
 	if not capacity_format_error.is_empty(): return capacity_format_error

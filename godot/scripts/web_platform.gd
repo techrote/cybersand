@@ -332,6 +332,14 @@ func _run_qualification_probes() -> void:
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_memory_test') === '1'",true)):
 		var memory: Dictionary = await preload("res://scripts/web_memory_probe.gd").run(get_tree())
 		JavaScriptBridge.eval("window.cybersandMemoryProbe=" + JSON.stringify(memory),true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_material_corpus_test') === '1'",true)):
+		var origin := get_tree().current_scene
+		var cancelled := func() -> bool:
+			return not is_instance_valid(origin) or get_tree().current_scene != origin
+		var progress := func(value: Dictionary) -> void:
+			JavaScriptBridge.eval("window.cybersandMaterialCorpusProgress="+JSON.stringify(value),true)
+		var corpus: Dictionary = await preload("res://scripts/web_material_corpus.gd").run(get_tree(),progress,cancelled)
+		JavaScriptBridge.eval("window.cybersandMaterialCorpus="+JSON.stringify(corpus),true)
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_performance_test') === '1'",true)):
 		# An explicit private benchmark starts while the launcher is idle. The
 		# harness must wait for completion before activating Workbench; ordinary
@@ -757,6 +765,19 @@ func _collect_controls_in_pass(node: Node, result: Array, geometry: ControlObser
 			for index: int in node.item_count: options.append(node.get_item_text(index))
 			entry["options"] = options
 			entry["selected"] = node.selected
+			# Material identity is a native ID, not the popup position. Keep the
+			# legacy label array for other UI routes; attest actual popup roles only
+			# for the explicitly marked native material picker.
+			if node.has_meta(&"native_material_picker"):
+				var option_rows: Array[Dictionary] = []
+				var popup: PopupMenu = node.get_popup()
+				for index: int in node.item_count:
+					var separator: bool = popup.is_item_separator(index)
+					var disabled: bool = node.is_item_disabled(index)
+					option_rows.append({"index":index,"id":node.get_item_id(index),
+						"separator":separator,"disabled":disabled,"selectable":not separator and not disabled})
+				entry["option_rows"] = option_rows
+				entry["selected_id"] = node.get_selected_id()
 		result.append(entry)
 	if node is Control and result.size() > first_entry:
 		var clipped := geometry.clip(node)

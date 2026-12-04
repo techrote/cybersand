@@ -52,6 +52,15 @@ int main() {
         assert(candidate.indices.empty());
     }
 
+    // Adopt the full catalogue without promoting the desktop extent limit.
+    const std::vector<std::int32_t> expanded{1, 1, 1, 1, 197, 1, 1, 1, 1};
+    const auto at_cap = plan(1, 1, 0, 0, 3, 3, expanded.data(), expanded.size(), 2048, 2048, 1);
+    assert(at_cap.outcome == Outcome::accepted && at_cap.source_material == 197);
+    assert(plan(1, 1, 0, 0, 3, 3, expanded.data(), expanded.size(), 2112, 2048, 1)
+        .outcome == Outcome::invalid_extent);
+    assert(plan(1, 1, 0, 0, 3, 3, expanded.data(), expanded.size(), 2048, 2112, 1)
+        .outcome == Outcome::invalid_extent);
+
     const std::vector<std::int32_t> whole(width * width, 2);
     const auto full = plan(256, 256, 0, 0, width, width, whole.data(),
                            whole.size(), width, width, 262144);

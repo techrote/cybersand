@@ -452,7 +452,12 @@ public:
 
     [[nodiscard]] Dictionary inspect_cell(const Ref<CyberNativeCellWorld>& adapter, Vector2i point) const {
         if (adapter.is_null() || !adapter->world_) return cyber_observation::rejected("Native world unavailable");
-        return cyber_observation::cell(*adapter->world_, point);
+        return cyber_observation::cell(*adapter->world_, point, adapter->extent_);
+    }
+
+    [[nodiscard]] Dictionary diagnostic_botanical_census(const Ref<CyberNativeCellWorld>& adapter) const {
+        if (adapter.is_null() || !adapter->world_) return cyber_observation::rejected("Native world unavailable");
+        return cyber_observation::botanical_census(*adapter->world_, adapter->extent_);
     }
 
     [[nodiscard]] Dictionary inspect_statistics(const Ref<CyberNativeCellWorld>& adapter) const {
@@ -1170,6 +1175,7 @@ protected:
         ClassDB::bind_method(D_METHOD("inspect_cell", "world", "point"), &CyberDemoBridge::inspect_cell);
         ClassDB::bind_method(D_METHOD("inspect_material_lab_cell", "world", "point"), &CyberDemoBridge::inspect_material_lab_cell);
         ClassDB::bind_method(D_METHOD("inspect_statistics", "world"), &CyberDemoBridge::inspect_statistics);
+        ClassDB::bind_method(D_METHOD("diagnostic_botanical_census", "world"), &CyberDemoBridge::diagnostic_botanical_census);
         ClassDB::bind_method(D_METHOD("inspect_interaction_profile"), &CyberDemoBridge::inspect_interaction_profile);
         ClassDB::bind_method(D_METHOD("inspect_material_catalogue"), &CyberDemoBridge::inspect_material_catalogue);
         ClassDB::bind_method(D_METHOD("inspect_interaction", "source_id", "target_id", "probability_roll"),
