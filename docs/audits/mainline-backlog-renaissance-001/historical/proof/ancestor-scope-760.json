@@ -1,0 +1,101 @@
+{
+  "pr": 760,
+  "title": "[Draft/HOLD] ACTOR-PILOT-759: restore keyboard drive with idle Grab/Place and preserve active manipulation",
+  "head": "d5b2def695e64d8ab0c79fcc986a9d5ae250c75d",
+  "head_tree": "8bd12afc00af89ebb1b11da4d67c2a053f19daaf",
+  "base": "a85b3a5655e7f711ce27fbfc8fee7819332006f0",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "ancestor_of_main": true,
+  "base_ancestor_of_head": true,
+  "changed_paths": [
+    {
+      "path": ".github/workflows/actor-pilot-input-759.yml",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7751a007a26cb7110d71464cd8e30f0a66774e70"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7751a007a26cb7110d71464cd8e30f0a66774e70"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9aab8f98b54493b213c43604a56bb6079855818b"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bdd4dcf5343fa6d0909bc18894d8802ceb26e8cb"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_interaction.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9a4043020b9491ddecc514a1c0d24f0182f14d17"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1fe626ac80a86aaf9e41ad35cb33de3a1b2a42ad"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_panel.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b8d1bf21974f14b15ff7e3f95196127fa4fdf75a"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1bb55d2f2879d59f18d806f192c29582b2bbc8b4"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/tests/test_workbench_actor_configuration_native.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "65a29164be20be445b803b0f78bf04d24b84bd1d"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4ec993ac0e6ac9f68e50be23d894293ed0b80d70"
+      },
+      "state": "changed_in_main"
+    }
+  ],
+  "state_counts": {
+    "exact_retained": 1,
+    "changed_in_main": 5
+  },
+  "scope": "Complete current head vs recorded PR base tree delta. Metadata equality includes mode/type/blob; semantic inclusion requires separate review."
+}

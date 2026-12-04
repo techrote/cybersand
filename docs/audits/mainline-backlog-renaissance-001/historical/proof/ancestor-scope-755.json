@@ -1,0 +1,59 @@
+{
+  "pr": 755,
+  "title": "[Draft/HOLD] ACTOR-STACK-001: heap-bound World impulse lanes after Windows stack overflow",
+  "head": "3bd0bc572e070103588e3dae49a8abc78cce4b40",
+  "head_tree": "4b4657a7e0302975793485ea678db142a0f15d85",
+  "base": "0bbff997cf47ae524f76d9a167d840c73b87e45f",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "ancestor_of_main": true,
+  "base_ancestor_of_head": true,
+  "changed_paths": [
+    {
+      "path": "native/include/cybersand/world.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6b45bd94f04f19dca252e3aa64501a5e79e9833f"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "675ddf61648466340595effa620d9ae25dd23c21"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/src/world_ballistic.inc",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b5617b1b298f1c556f8c12a119918fcc84b2efce"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b5617b1b298f1c556f8c12a119918fcc84b2efce"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/tests/test_world.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4e855d2baf91812b77bcfe0ef6066f523b418a75"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4e855d2baf91812b77bcfe0ef6066f523b418a75"
+      },
+      "state": "exact_retained"
+    }
+  ],
+  "state_counts": {
+    "changed_in_main": 1,
+    "exact_retained": 2
+  },
+  "scope": "Complete current head vs recorded PR base tree delta. Metadata equality includes mode/type/blob; semantic inclusion requires separate review."
+}

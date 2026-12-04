@@ -1,0 +1,81 @@
+{
+  "schema": "software-admission-resulting-tree-review/v1",
+  "reviewer": "Astra principal independent complete-tree comparison",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "donors": {
+    "877": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "802": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+    "914": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+    "915": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472"
+  },
+  "local_rehearsal_commit": "dc246d4fb76dff95b49a3f2cac995a784ddf53d0",
+  "published_rehearsal_commit": "6fdaddea92614f307f403660b88cc4c1e5b4ca1f",
+  "published_tree": "54777340653a15870e63256d2180497b2b119f89",
+  "local_execution_identity_note": "This local comparison executed on the local commit. Publication mapping independently retains the identical complete tree; it is not a relabelled hosted execution.",
+  "complete_leaf_population": 7588,
+  "counts": {
+    "unchanged_from_main": 7467,
+    "exact_single_donor": 117,
+    "declared_reconciliation": 4
+  },
+  "mismatches": [],
+  "resolved_write_sets": {
+    ".github/workflows/documentation.yml": [
+      "877",
+      "915"
+    ],
+    "docs/README.md": [
+      "914",
+      "915"
+    ],
+    "docs/reference/retrieval-corpus.json": [
+      "914",
+      "915"
+    ],
+    "docs/reference/retrieval-index.md": [
+      "914",
+      "915"
+    ]
+  },
+  "protected_trees": [
+    {
+      "path": "godot",
+      "tree": "374fdf02eba2d7d515148f179f33b06fb0504a87",
+      "all_sources_equal": true
+    },
+    {
+      "path": "native",
+      "tree": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "all_sources_equal": true
+    },
+    {
+      "path": "third_party",
+      "tree": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "all_sources_equal": true
+    },
+    {
+      "path": "materials",
+      "tree": "0402173c387905f1a3a910750edb62f3fb3613a6",
+      "all_sources_equal": true
+    }
+  ],
+  "frozen_retrieval_inputs": [
+    {
+      "path": "docs/reference/retrieval-questions.json",
+      "sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+      "all_sources_equal": true
+    },
+    {
+      "path": "docs/reference/retrieval-challenges.json",
+      "sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+      "all_sources_equal": true
+    },
+    {
+      "path": "tools/docs/retrieval_eval.py",
+      "sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "all_sources_equal": true
+    }
+  ],
+  "required_new_execution": "Full Documentation and both additive retrieval populations on qualifier a07c208364654cba196149c3d893895bbfa443a8; run47415643288 remains separately authenticated.",
+  "no_mainline_merge_or_gate_bypass_authorized": true
+}

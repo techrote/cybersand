@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-04T18:15:07.785218+00:00",
+  "reviews": [
+    {
+      "number": 877,
+      "head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "classification": "ADMISSION READY",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Frozen exact-source six-gate campaign remains successful; all protected application/native/dependency source is unchanged from accepted main. Current full provider inventory and immutable reducer/plan readback authenticate the original evidence; 295 focused controls and policy/lint pass again. Software admission decision remains owner-controlled.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-ADMISSION-REVIEW.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-source-authentication.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-current-campaign-authentication.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-immutable-readback-review.json",
+        "https://github.com/techrote/cybersand/blob/bf67f643f227866f897b090c29e23dc6a0e63e1a/docs/audits/ci-qualification-renaissance-001/FINAL-QUALIFICATION-REVIEW.md"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Exact candidate source and original complete qualification reviewed",
+      "principal_predecessor": 845,
+      "principal_successor": null,
+      "latest_meaningful_implementation_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "latest_meaningful_executed_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "evidence_availability": "Six terminal successful original campaigns; 114 unexpired immutable artifacts inventoried; three immutable plan/reducer ZIPs retrieved and authenticated this mission; provider retention is finite.",
+      "known_blockers": [],
+      "required_gates": [
+        "Documentation and runtime provenance",
+        "Native",
+        "Full GDExtension",
+        "Palette",
+        "Collaborative Art and delivery",
+        "Synthetic custody"
+      ],
+      "gate_scope_review": "Six complete original required exact-source campaigns. Native ready-validation-scope and GDE physical-actor-stress/ready-validation-scope skipped outside applicable frozen infrastructure obligation, recorded as skips. Full push Documentation executed actual materialized 20-runtime provenance. Routine provider and matrix caps unchanged. External branch-protection settings were not independently readable; owner still controls ordinary admission procedure.",
+      "qualification": [
+        {
+          "name": "Documentation and runtime provenance",
+          "run_id": 47009385062,
+          "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47009385062",
+          "attempt": 1,
+          "created_at": "2026-12-03T01:10:53Z",
+          "updated_at": "2026-12-03T01:22:22Z",
+          "job_counts": {
+            "success": 1
+          },
+          "scope_skips": [],
+          "complete_job_pagination": true,
+          "artifact_count": 4,
+          "artifact_bytes": 1542198
+        },
+        {
+          "name": "Native",
+          "run_id": 47012364228,
+          "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47012364228",
+          "attempt": 1,
+          "created_at": "2026-12-03T01:32:12Z",
+          "updated_at": "2026-12-03T01:55:07Z",
+          "job_counts": {
+            "success": 8,
+            "skipped": 1
+          },
+          "scope_skips": [
+            {
+              "name": "ready validation scope",
+              "id": 143933174154
+            }
+          ],
+          "complete_job_pagination": true,
+          "artifact_count": 9,
+          "artifact_bytes": 426494
+        },
+        {
+          "name": "Full GDExtension",
+          "run_id": 47014910818,
+          "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47014910818",
+          "attempt": 1,
+          "created_at": "2026-12-03T01:50:52Z",
+          "updated_at": "2026-12-03T02:18:54Z",
+          "job_counts": {
+            "success": 77,
+            "skipped": 2
+          },
+          "scope_skips": [
+            {
+              "name": "physical-actor-stress",
+              "id": 143941845623
+            },
+            {
+              "name": "ready validation scope",
+              "id": 143941898729
+            }
+          ],
+          "complete_job_pagination": true,
+          "artifact_count": 82,
+          "artifact_bytes": 233136277
+        },
+        {
+          "name": "Palette",
+          "run_id": 47012369896,
+          "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47012369896",
+          "attempt": 1,
+          "created_at": "2026-12-03T01:32:14Z",
+          "updated_at": "2026-12-03T01:39:21Z",
+          "job_counts": {
+            "success": 8
+          },
+          "scope_skips": [],
+          "complete_job_pagination": true,
+          "artifact_count": 9,
+          "artifact_bytes": 2852654598
+        },
+        {
+          "name": "Collaborative Art and delivery",
+          "run_id": 47009300296,
+          "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47009300296",
+          "attempt": 1,
+          "created_at": "2026-12-03T01:10:17Z",
+          "updated_at": "2026-12-03T01:45:52Z",
+          "job_counts": {
+            "success": 4
+          },
+          "scope_skips": [],
+          "complete_job_pagination": true,
+          "artifact_count": 4,
+          "artifact_bytes": 129222229
+        },
+        {
+          "name": "Synthetic custody",
+          "run_id": 47009300294,
+          "source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+          "source_relation": "exact-review-head",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47009300294",
+          "attempt": 1,
+          "created_at": "2026-12-03T01:10:17Z",
+          "updated_at": "2026-12-03T01:15:29Z",
+          "job_counts": {
+            "success": 6
+          },
+          "scope_skips": [],
+          "complete_job_pagination": true,
+          "artifact_count": 6,
+          "artifact_bytes": 2542
+        }
+      ],
+      "owner_action": "Approve software-only admission of frozen #877, then explicitly authorize normal owner-controlled Ready/merge procedure and any current repository-required contexts. Reauthenticate main and exact candidate before the transaction.",
+      "physical_evaluation_required": false,
+      "active_ownership": "Frozen completed CI candidate; protected simulation owners unaffected",
+      "retirement": null
+    }
+  ]
+}

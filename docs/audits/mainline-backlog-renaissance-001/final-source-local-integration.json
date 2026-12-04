@@ -1,0 +1,94 @@
+{
+  "base_published": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "base_local": "0ae0056616835a4dfcfae50807ea0bba04f4b99b",
+  "stages": [
+    {
+      "local": "3e7a3dafef07d788c26ae0fb211cc84d854fbce3",
+      "tree": "8a7aa720b1f5d188598d97265933e75cb3a9d765",
+      "parents": [
+        "baeabb1e1c8ef8228c0b6e303abe6f07c5b4defe",
+        "38ded0fe2be3b9c185cffe4fb59be9f7b5c9787c"
+      ],
+      "message": "integrate: preserve submitted paint input and failed-readiness evidence",
+      "conflicts": 0
+    },
+    {
+      "local": "2ffc937aeca009d45a73af752a751d891e2c6cbb",
+      "tree": "69da15e76b405322bd5ac60531725f2883ca1b81",
+      "parents": [
+        "3e7a3dafef07d788c26ae0fb211cc84d854fbce3",
+        "98e1710165a740bfe8f0f83d8fe154d9d239f5bb"
+      ],
+      "message": "integrate: canonical context paths and isolated Art session evidence",
+      "conflicts": 0
+    },
+    {
+      "local": "b358834e277ac1974722d7098ca1aca26f7e09ee",
+      "tree": "143f95fc2fd4be7113615e2eddfc621f13da156d",
+      "parents": [
+        "2ffc937aeca009d45a73af752a751d891e2c6cbb",
+        "2984294998fe4de5ca42fe2f016890f6706ceb0d"
+      ],
+      "message": "integrate: recover original within-frame UI005 input fixture correction",
+      "conflicts": 0
+    }
+  ],
+  "final_local": "b358834e277ac1974722d7098ca1aca26f7e09ee",
+  "final_tree": "143f95fc2fd4be7113615e2eddfc621f13da156d",
+  "changed_paths": [
+    "godot/tests/test_paint_editor_workbench.gd",
+    "godot/tests/test_play_ui005_session_selection.gd",
+    "godot/tests/test_workbench_deferred_paint.gd",
+    "godot/tests/test_workbench_water_composition_native.gd",
+    "tools/ci/run_godot_regressions.py",
+    "tools/ci/test_godot_regression_sharding.py"
+  ],
+  "protected_inputs": [
+    {
+      "path": "godot/scripts",
+      "identity": "a6c55069145441bad319c4773f78bad15eb4c509",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "godot/main.tscn",
+      "identity": "ba3be59daa9ee1a9f8d1b015c92e747675a8a986",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "godot/project.godot",
+      "identity": "3055b7976da5d9378d226805492554b75717a1a1",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "godot/tests/run_art_owner_evaluator.gd",
+      "identity": "6fc69c5e54e3308a82897eedbbdd6cefcf3773d2",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "native",
+      "identity": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "third_party",
+      "identity": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "materials",
+      "identity": "0402173c387905f1a3a910750edb62f3fb3613a6",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "tools/ci/execution_policy.py",
+      "identity": "6d515e4afd6b0902bd1743dcaf10c83b7c041046",
+      "unchanged_from_c6": true
+    },
+    {
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "identity": "62adc3c50ae9284f608dde8e690228c9f0a67ac3",
+      "unchanged_from_c6": true
+    }
+  ],
+  "review": "No source conflict; six exact fixture/apparatus changes. Full fresh qualification and new immutable evaluator remain required."
+}

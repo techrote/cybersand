@@ -1,0 +1,35 @@
+{
+  "stages": [
+    {
+      "local": "1edeeae0e5cd72443cc0896168e2da07452e4a1b",
+      "remote": "5b8d56f3b03ddf69d58feebf63380d5d1d0255e6",
+      "tree": "6b1518cb6a2810270d9cb357a572dae2a3bb3fbb",
+      "parents": [
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "4dfe1af921edb1afde9a34614af4cc20c3b7917e"
+      ]
+    },
+    {
+      "local": "f3fa06bfa64c18db8358b2d71a0127ea6eb2ac04",
+      "remote": "11a8656a7348b34747589a616a462f7b1b2e9380",
+      "tree": "ae4679583d7e43cf9304ed22995b837151b18541",
+      "parents": [
+        "5b8d56f3b03ddf69d58feebf63380d5d1d0255e6",
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6"
+      ]
+    },
+    {
+      "local": "dc246d4fb76dff95b49a3f2cac995a784ddf53d0",
+      "remote": "6fdaddea92614f307f403660b88cc4c1e5b4ca1f",
+      "tree": "54777340653a15870e63256d2180497b2b119f89",
+      "parents": [
+        "11a8656a7348b34747589a616a462f7b1b2e9380",
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472"
+      ]
+    }
+  ],
+  "source": "6fdaddea92614f307f403660b88cc4c1e5b4ca1f",
+  "source_tree": "54777340653a15870e63256d2180497b2b119f89",
+  "qualifier": "a07c208364654cba196149c3d893895bbfa443a8",
+  "qualifier_tree": "c1b8bb3ea107f2f4575435f179e5d74092e95ac0"
+}

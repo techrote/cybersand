@@ -1,0 +1,98 @@
+{
+  "schema": "workbench-production-tree-retention/v1",
+  "q5_head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+  "selected_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "selected_tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+  "scope": "All tracked Godot leaves outside godot/tests; the portable owner entry within tests is separately execution-sensitive.",
+  "leaf_union": 694,
+  "unchanged": 689,
+  "changed": [
+    {
+      "path": "godot/scripts/feature_launcher.gd",
+      "before": "100644 blob 623a480041b04975ebe7e25f09de440d3c84a65d",
+      "after": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8",
+      "semantic_reconciliation": "Apply one validated persisted next-session worker request before ordinary Main creation, retaining Q5 launch routing and consumed-entry ownership.",
+      "session_donor_entry": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8"
+    },
+    {
+      "path": "godot/scripts/feature_navigation.gd",
+      "before": "100644 blob 58fcb1af1640e03697bb5e5c9cda809c04b3b208",
+      "after": "100644 blob b569f3cb6c472258b96cab9fd30214fc19c1b5ec",
+      "semantic_reconciliation": "Retain Q5 Workspace/F2 confirmation and transaction fences; retire same-turn request identity safely, restore admitted feature metadata on refusal, and create one successor scene.",
+      "session_donor_entry": "100644 blob 99798f29156a2f63aee9dfafa2706b07aa15786f"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "before": "100644 blob 90991cb17d4c60cfd92b4af4241edce9a691d1d8",
+      "after": "100644 blob c2adee76f7354c11f67929b321dcf97c5667fa0e",
+      "semantic_reconciliation": "Retain Q5 workspace/camera/authoring behavior; preserve admitted Instance after refusal and persistent action feedback; retain original session status and Water scene help.",
+      "session_donor_entry": "100644 blob 3d689c85d94be57d6de1db300c19ce23934df11a"
+    },
+    {
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "before": "100644 blob 74adc447f7dc1444ab15b95f7bd411e52d246b5a",
+      "after": "100644 blob 6ac3c153c8b5ec2be30010ae43e69ff6865a4790",
+      "semantic_reconciliation": "Use one Engine Lab request identity, bounded cancellation/timeout retirement and truthful packaged dependency status; save only a next-session worker preference without changing the running pool.",
+      "session_donor_entry": "100644 blob bd3e82fb447d88dad6d17d8b774f8c0e84402ad8"
+    },
+    {
+      "path": "godot/scripts/workbench_worker_preferences.gd",
+      "before": null,
+      "after": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2",
+      "semantic_reconciliation": "Retain donor validated bounded persisted preference format and byte-verified writes; reject Boolean/nonfinite/nonintegral/out-of-range requests. No default or live worker selection change.",
+      "session_donor_entry": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2"
+    }
+  ],
+  "qualified_q5_application_source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+  "ordinary_population_inputs": [
+    {
+      "path": "tools/wb_production/qualification.py",
+      "before": "100644 blob 90dc446b7ce4649d3c320352ccaba43ba3a8f9ec",
+      "after": "100644 blob 90dc446b7ce4649d3c320352ccaba43ba3a8f9ec",
+      "exact_retained": true
+    },
+    {
+      "path": "tools/wb_production/retirement.py",
+      "before": "100644 blob 8272f98e3cb888c8bac49cab7df1deee081c0454",
+      "after": "100644 blob 8272f98e3cb888c8bac49cab7df1deee081c0454",
+      "exact_retained": true
+    },
+    {
+      "path": "tools/wb_production/package_identity.py",
+      "before": "100644 blob a19391e5249fd2dbe7d56ea6f1acd00f11d8fe40",
+      "after": "100644 blob a19391e5249fd2dbe7d56ea6f1acd00f11d8fe40",
+      "exact_retained": true
+    },
+    {
+      "path": "tools/ci/qualify_save_integrity_closure.py",
+      "before": "100644 blob 0c7ab46ed6be567c6e97184d27a0e94ed7b38200",
+      "after": "100644 blob 0c7ab46ed6be567c6e97184d27a0e94ed7b38200",
+      "exact_retained": true
+    },
+    {
+      "path": "tools/wb_ergonomics/qualification_maintenance.py",
+      "before": "100644 blob b625a1e3b498ef25b11eb62de423d62ec23bdd93",
+      "after": "100644 blob b625a1e3b498ef25b11eb62de423d62ec23bdd93",
+      "exact_retained": true
+    },
+    {
+      "path": "tools/ci/run_creative_workflow_003.py",
+      "before": "100644 blob b3175292b0d4c215da0fd84e14c259473f0d817b",
+      "after": "100644 blob b3175292b0d4c215da0fd84e14c259473f0d817b",
+      "exact_retained": true
+    },
+    {
+      "path": "tools/ci/report_creative_workflow_003.py",
+      "before": "100644 blob fa23cf657dfeda6cc528711d9f805522028e5084",
+      "after": "100644 blob fa23cf657dfeda6cc528711d9f805522028e5084",
+      "exact_retained": true
+    }
+  ],
+  "portable_runtime_entry": {
+    "path": "godot/tests/run_art_owner_evaluator.gd",
+    "before": "100644 blob 704b5f48ce6a8f5a63a682b240d918d0e04d6a62",
+    "after": "100644 blob 6fc69c5e54e3308a82897eedbbdd6cefcf3773d2",
+    "reason": "This tests-path file is the shipped owner runtime entry. Its real SceneTree ownership, saved preference application, observer rebinding and natural-close behavior required correction. It is an execution input, not documentation. Original Q5 and3313 failure evidence remains distinct."
+  },
+  "qualification_limit": "Source inclusion establishes scope, not current technical acceptance. Applicable complete source, full GDExtension, selected immutable installed archive, actual owner launcher/lifecycle and original population gates must pass on the selected resulting input set. Physical owner acceptance remains separate."
+}

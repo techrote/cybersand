@@ -1,0 +1,57 @@
+[
+  {
+    "number": 685,
+    "url": "https://github.com/techrote/cybersand/pull/685",
+    "title": "[READY / CI] ART-PIPELINE-UNIFICATION-001: qualified World Art viewer, capture and Windows evaluation",
+    "state": "closed",
+    "merged": true,
+    "head_sha": "8bf94a8639249d447f42508b27d55fb4291d4610",
+    "base_sha": "de58bf1997ca75825cf3b29e046dc1c1022c45bf",
+    "merge_commit_sha": "d5b0371501eb7ccd32c261f738b4a2612218fbc1",
+    "merged_at": "2026-11-21T00:41:20Z"
+  },
+  {
+    "number": 691,
+    "url": "https://github.com/techrote/cybersand/pull/691",
+    "title": "[MERGED] GENTEK-80-WATER \u2014 qualified integration; Windows Art Note UI follow-up #713",
+    "state": "closed",
+    "merged": true,
+    "head_sha": "8fbfa41208aa15afde6dd86abe5367b94bdd1db0",
+    "base_sha": "69209acaffb34ebe18c45e19290b5976b7fb2c82",
+    "merge_commit_sha": "0f0161af337d6d0cee8fa961a9667aff570a75b0",
+    "merged_at": "2026-11-21T19:31:47Z"
+  },
+  {
+    "number": 729,
+    "url": "https://github.com/techrote/cybersand/pull/729",
+    "title": "SWARM-004/005/006 \u2014 consolidated reciprocal Workbench integration",
+    "state": "closed",
+    "merged": true,
+    "head_sha": "a43b0a616c71c4de2113284b02c42611ba845635",
+    "base_sha": "80caeece153ac6f4be137c80164f78de364cc4cc",
+    "merge_commit_sha": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "merged_at": "2026-11-27T03:45:28Z"
+  },
+  {
+    "number": 745,
+    "url": "https://github.com/techrote/cybersand/pull/745",
+    "title": "GEN-006 RAMCACHE \u2014 owner-accepted mainline integration and durability qualification",
+    "state": "closed",
+    "merged": true,
+    "head_sha": "af45bfb332f9822780db9304779ff0cdf55661df",
+    "base_sha": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "merge_commit_sha": "9920e7a7369f24e2818313c007cc33616c1a6a83",
+    "merged_at": "2026-11-28T00:45:30Z"
+  },
+  {
+    "number": 762,
+    "url": "https://github.com/techrote/cybersand/pull/762",
+    "title": "ACTOR-COMPOSE-FINAL-001 \u2014 Workbench actor configuration, pilot control and 64-body capacity",
+    "state": "closed",
+    "merged": true,
+    "head_sha": "2e89da192b8595b9d004cf6d0d8d6d714db7b862",
+    "base_sha": "21468ce58b2b9216d90ccaace8e286bc6fba0965",
+    "merge_commit_sha": "b1d33a18549adf03db7ae3b49a0c4180aa4e5382",
+    "merged_at": "2026-11-27T03:11:35Z"
+  }
+]

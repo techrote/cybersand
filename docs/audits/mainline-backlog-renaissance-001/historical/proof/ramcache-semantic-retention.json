@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "pr": 734,
+  "original_head": "ececa31e4337571ab672a4818c28f9d7d0e4d3ec",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "method": "Complete changed-leaf comparison followed by direct original/current function-body and wrapper/test review; reconstructed from the completed local review after executor transport loss. No new native execution claimed.",
+  "exact_core_files": [
+    {
+      "path": "godot/native_extension/cyber_persistent_area_residency.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "012516ca4912f3f862a3586185e6c22f44674caf"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "012516ca4912f3f862a3586185e6c22f44674caf"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/persistent_area_cache.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "744b9070612eb9012e6b2ea297691271eac9bc30"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "744b9070612eb9012e6b2ea297691271eac9bc30"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/persistent_area_clock.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "612c3edae845c4fe76e041bd7fb39334a5eb08e7"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "612c3edae845c4fe76e041bd7fb39334a5eb08e7"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/persistent_area_connectivity.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9c31066f71339d814269a57dc3bc04b23bb370c8"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9c31066f71339d814269a57dc3bc04b23bb370c8"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/persistent_area_recovery.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f2af5b230e125715f57cc04e33264db21214325e"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f2af5b230e125715f57cc04e33264db21214325e"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/persistent_area_store.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "85834e73445fddf7d3c28a1ae916d5017aad448e"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "85834e73445fddf7d3c28a1ae916d5017aad448e"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/persistent_area_worker_protocol.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "26fe9e8aefa6c7f5128570883cb6f957fbe218c5"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "26fe9e8aefa6c7f5128570883cb6f957fbe218c5"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "godot/scripts/persistent_area_writeback.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3b1c6faaf9567b6e911faf693768875f6f5739f3"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3b1c6faaf9567b6e911faf693768875f6f5739f3"
+      },
+      "state": "exact_retained"
+    }
+  ],
+  "exact_native_accounting_functions": [
+    {
+      "path": "native/src/world.cpp",
+      "function": "current_resident_storage_bytes",
+      "body_sha256": "d295d4e6ed83cebb42c445702a8f8d9c2b1d32fccd8b3b5e2253a24d365c638f",
+      "original_equals_main": true
+    },
+    {
+      "path": "native/src/world.cpp",
+      "function": "current_resident_reservation_bytes",
+      "body_sha256": "18cc40cea3463244195b870dfbd8bdea37752834b10097e51dd47ddc0bd77cd0",
+      "original_equals_main": true
+    }
+  ],
+  "remaining_semantic_review": [
+    {
+      "scope": "Workbench controller",
+      "finding": "Original cache, clock and durable transaction logic remains. Later thirteen-line integration changes use native_authoring_pending, refuse busy Architecture capture, disable explicit actor configuration and unsupported reciprocal profile controls."
+    },
+    {
+      "scope": "Native continuation fixture",
+      "finding": "Original corruption, truncation, wrong tick/hash/body/region, tick-failure and Wave refusal predicates remain; later nine-line addition requires refusal of material-audition inputs."
+    },
+    {
+      "scope": "Native prepared-world wrapper",
+      "finding": "Retained authoring patch fences/receipts and nondefault-material-law rebuild refusal are additive; allocation API refactor does not replace exact resident-owner header."
+    },
+    {
+      "scope": "Native World",
+      "finding": "Reviewed 148-line delta includes worker-pool movement and later diagnostics/material/obstacle work. Both residency-accounting bodies remain exact; no claim that entire World physics is unchanged."
+    }
+  ],
+  "retained_scope": "512-square actor-free CurrentFreeMass HOT unique ownership; bounded writeback/native acknowledgement; actual-clock debt and predictive preparation/cancellation within admitted capacity.",
+  "original_failures": [
+    "Candidate4/5 Windows path-spelling failures.",
+    "Candidate6 completed101 Windows rows but final strict source-identity verifier failed; publisher/evaluator skipped and process retirement unproven.",
+    "Later candidate7 correction and accepted745 evidence remain separate."
+  ],
+  "limitations": [
+    "Whole broader194/GEN006 actor/streaming ambition is not closed.",
+    "Historical remote artifact expiry and complete payload readback not established.",
+    "Owner approval and exact original branch/evidence retention still required."
+  ]
+}

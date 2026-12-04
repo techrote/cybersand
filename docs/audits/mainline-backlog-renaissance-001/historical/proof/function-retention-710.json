@@ -1,0 +1,34 @@
+{
+  "pr": 710,
+  "head": "8fad90c78c7c0edb111a27fb21b69f94eadb629a",
+  "base": "4e8ff0b01043d9e1bed336559b17e37283094add",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "functions": [
+    {
+      "path": "godot/scripts/workbench_reciprocal_panel.gd",
+      "function": "_populate_rounds",
+      "state": "changed_function"
+    },
+    {
+      "path": "godot/scripts/workbench_reciprocal_panel.gd",
+      "function": "_selected_proposal_round_index",
+      "state": "exact_retained_function"
+    },
+    {
+      "path": "godot/scripts/workbench_reciprocal_panel.gd",
+      "function": "_render",
+      "state": "changed_function"
+    },
+    {
+      "path": "godot/scripts/workbench_reciprocal_panel.gd",
+      "function": "_inspect_cell",
+      "state": "changed_function"
+    },
+    {
+      "path": "godot/tests/test_workbench_reciprocal_controls.gd",
+      "function": "exercise",
+      "state": "absent_path_or_function"
+    }
+  ],
+  "scope": "Only top-level GDScript functions changed by original PR; complete original changed trees separately registered. Non-function declarations require semantic review."
+}

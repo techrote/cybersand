@@ -1,0 +1,551 @@
+{
+  "pr": 454,
+  "title": "World design: consolidate 15 collections into one high-detail atlas refinement [design-only]",
+  "head": "c4aab63eed538a25687c66d368b0801d2d2e04d0",
+  "ancestor": false,
+  "merge_base": "ba9cbc89029be88b812af59b19e5c59829bbcd90",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "4fb06ff8f61f9ecc4bc7d650490a9c39881a1008",
+  "changed_paths": [
+    {
+      "path": "docs/world-design/QUALITY_BAR.md",
+      "donor": "100644 blob a2bb5798074680c707b947a63a73673b8b867de4",
+      "main": "100644 blob a2bb5798074680c707b947a63a73673b8b867de4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/README.md",
+      "donor": "100644 blob 217e0210138876c1f880e7056244eadc416076ac",
+      "main": "100644 blob 217e0210138876c1f880e7056244eadc416076ac",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ashroot-nursery/README.md",
+      "donor": "100644 blob 91c543f332ed4e0eba03057f554ea27bf0a690b4",
+      "main": "100644 blob 91c543f332ed4e0eba03057f554ea27bf0a690b4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ashroot-nursery/pack.json",
+      "donor": "100644 blob 275e74ab852ddcaba48acea3c6b5c0d4aec7a1e2",
+      "main": "100644 blob 275e74ab852ddcaba48acea3c6b5c0d4aec7a1e2",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ashroot-nursery/preview.svg",
+      "donor": "100644 blob 654b3ae43359d781842aedbee77d9a08ae6ef1e8",
+      "main": "100644 blob 654b3ae43359d781842aedbee77d9a08ae6ef1e8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ashroot-nursery/render_pack.mjs",
+      "donor": "100644 blob de301461e77dd29daa8c9b22882bd709171ae0be",
+      "main": "100644 blob de301461e77dd29daa8c9b22882bd709171ae0be",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ashroot-nursery/validate_pack.mjs",
+      "donor": "100644 blob d4d508c0cd68c0219fb0ccf655f41b4c4c73fa47",
+      "main": "100644 blob d4d508c0cd68c0219fb0ccf655f41b4c4c73fa47",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/carved-ice-choir/README.md",
+      "donor": "100644 blob 27a5385112d8c6cf87b2e03320284f19c6db97ba",
+      "main": "100644 blob 27a5385112d8c6cf87b2e03320284f19c6db97ba",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/carved-ice-choir/pack.json",
+      "donor": "100644 blob b6f5a0f80b7be6f19045012259f13aae198897d0",
+      "main": "100644 blob b6f5a0f80b7be6f19045012259f13aae198897d0",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/carved-ice-choir/preview.svg",
+      "donor": "100644 blob 624fa0c515c0210158673f3b913d4c3d128543be",
+      "main": "100644 blob 624fa0c515c0210158673f3b913d4c3d128543be",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/carved-ice-choir/render_pack.mjs",
+      "donor": "100644 blob 97331c7886266ed79c69904481269a6583d1bdcd",
+      "main": "100644 blob 97331c7886266ed79c69904481269a6583d1bdcd",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/carved-ice-choir/validate_pack.mjs",
+      "donor": "100644 blob 03aca8f9f9f37dfbc8a59cf05e75fc610b9e77c4",
+      "main": "100644 blob 03aca8f9f9f37dfbc8a59cf05e75fc610b9e77c4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/cathedral-of-capacitors/README.md",
+      "donor": "100644 blob a5a94fb771a4af640924e1ac41618b59e8b0c373",
+      "main": "100644 blob a5a94fb771a4af640924e1ac41618b59e8b0c373",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/cathedral-of-capacitors/pack.json",
+      "donor": "100644 blob efa42d7d66d97f40e5642e4a788d0f079b0ce617",
+      "main": "100644 blob efa42d7d66d97f40e5642e4a788d0f079b0ce617",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/cathedral-of-capacitors/preview.svg",
+      "donor": "100644 blob 874ac53f7342e15f5238c044f00262620cbfa93d",
+      "main": "100644 blob 874ac53f7342e15f5238c044f00262620cbfa93d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/cathedral-of-capacitors/render_pack.mjs",
+      "donor": "100644 blob af913e40d541297384eb44310c9ae233536a4b8f",
+      "main": "100644 blob af913e40d541297384eb44310c9ae233536a4b8f",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/cathedral-of-capacitors/validate_pack.mjs",
+      "donor": "100644 blob 4e6e0403b3e0359960bc64958e8293313daa06c4",
+      "main": "100644 blob 4e6e0403b3e0359960bc64958e8293313daa06c4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/chalkbone-coast/README.md",
+      "donor": "100644 blob 734a82e469d0d717e8b119f9d299b2f870143d6c",
+      "main": "100644 blob 734a82e469d0d717e8b119f9d299b2f870143d6c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/chalkbone-coast/pack.json",
+      "donor": "100644 blob e0c801a0a2d441ffff026a39e7bac9cf06c3396c",
+      "main": "100644 blob e0c801a0a2d441ffff026a39e7bac9cf06c3396c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/chalkbone-coast/preview.svg",
+      "donor": "100644 blob 091ff1514a6c6024242c53c225e56ebd782e4174",
+      "main": "100644 blob 091ff1514a6c6024242c53c225e56ebd782e4174",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/chalkbone-coast/render_pack.py",
+      "donor": "100644 blob 8b32aeeade8a655098a64a690788006698fe21dc",
+      "main": "100644 blob 8b32aeeade8a655098a64a690788006698fe21dc",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/chalkbone-coast/validate_pack.py",
+      "donor": "100644 blob 79916a306f231d91e716bda30f01c9a08f0e00cd",
+      "main": "100644 blob 79916a306f231d91e716bda30f01c9a08f0e00cd",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/coral-telegraph/README.md",
+      "donor": "100644 blob 63f7f9a7a98a8ff1a38e2400bc2a1db85355727c",
+      "main": "100644 blob 63f7f9a7a98a8ff1a38e2400bc2a1db85355727c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/coral-telegraph/pack.json",
+      "donor": "100644 blob 38760110da23c509b651c31badd17ce94745ec0e",
+      "main": "100644 blob 38760110da23c509b651c31badd17ce94745ec0e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/coral-telegraph/preview.svg",
+      "donor": "100644 blob 9b8cff99832d2e315a288ecc43efb4a6806748a4",
+      "main": "100644 blob 9b8cff99832d2e315a288ecc43efb4a6806748a4",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/coral-telegraph/render_pack.mjs",
+      "donor": "100644 blob adedb081cd1b3f8d9a6dc871bb3b55f62627d424",
+      "main": "100644 blob adedb081cd1b3f8d9a6dc871bb3b55f62627d424",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/coral-telegraph/validate_pack.mjs",
+      "donor": "100644 blob dbb189d1b3ddc9369f0ecea04a2216f9565b3322",
+      "main": "100644 blob dbb189d1b3ddc9369f0ecea04a2216f9565b3322",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/drowned-observatory/README.md",
+      "donor": "100644 blob 3be96c4a7587af0fe40e30e92764c069466eb9aa",
+      "main": "100644 blob 3be96c4a7587af0fe40e30e92764c069466eb9aa",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/drowned-observatory/pack.json",
+      "donor": "100644 blob 0965f105571bc6a671848a8b1cc5b18abfc3286b",
+      "main": "100644 blob 0965f105571bc6a671848a8b1cc5b18abfc3286b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/drowned-observatory/preview.svg",
+      "donor": "100644 blob 4d147739e10ec22e774e28b273c9c56918895b46",
+      "main": "100644 blob 4d147739e10ec22e774e28b273c9c56918895b46",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/drowned-observatory/render_pack.mjs",
+      "donor": "100644 blob 3283973fca2f201bbc44e7ca5428d68896034eb3",
+      "main": "100644 blob 3283973fca2f201bbc44e7ca5428d68896034eb3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/drowned-observatory/validate_pack.mjs",
+      "donor": "100644 blob 31a49256a3cacd5acd1b44d6cfbd18ad740eeba8",
+      "main": "100644 blob 31a49256a3cacd5acd1b44d6cfbd18ad740eeba8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/dust-meridian/README.md",
+      "donor": "100644 blob 9a3019d6986f349847b9b7d08faec7f503566ecd",
+      "main": "100644 blob 9a3019d6986f349847b9b7d08faec7f503566ecd",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/dust-meridian/pack.json",
+      "donor": "100644 blob 0232288dfa414c8fb6fcd78e28b5ef8c5fd9374a",
+      "main": "100644 blob 0232288dfa414c8fb6fcd78e28b5ef8c5fd9374a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/dust-meridian/preview.svg",
+      "donor": "100644 blob cb8bc3dcdc6356936b7b5f07ade0d63817ae0ea3",
+      "main": "100644 blob cb8bc3dcdc6356936b7b5f07ade0d63817ae0ea3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/dust-meridian/render_pack.mjs",
+      "donor": "100644 blob 14ba72e89dfb93ebd69082c0574cd5d99db415e0",
+      "main": "100644 blob 14ba72e89dfb93ebd69082c0574cd5d99db415e0",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/dust-meridian/validate_pack.mjs",
+      "donor": "100644 blob 4e0ad054c20d5bba6bee3fd269548afa195648db",
+      "main": "100644 blob 4e0ad054c20d5bba6bee3fd269548afa195648db",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/emberglass-fumaroles/README.md",
+      "donor": "100644 blob c3817ee8f76f137fbac75de1429e59564209e0cb",
+      "main": "100644 blob c3817ee8f76f137fbac75de1429e59564209e0cb",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/emberglass-fumaroles/pack.json",
+      "donor": "100644 blob c4405125b909cdaa2e916d61e9bc9615a8e028b3",
+      "main": "100644 blob c4405125b909cdaa2e916d61e9bc9615a8e028b3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/emberglass-fumaroles/preview.svg",
+      "donor": "100644 blob 0ebfcdfc15f19e76f3261d2abd03d01ee7328b8c",
+      "main": "100644 blob 0ebfcdfc15f19e76f3261d2abd03d01ee7328b8c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/emberglass-fumaroles/render_pack.mjs",
+      "donor": "100644 blob ffdd923876c19dffc5c9cb255ed224dbf5ebacaa",
+      "main": "100644 blob ffdd923876c19dffc5c9cb255ed224dbf5ebacaa",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/emberglass-fumaroles/validate_pack.mjs",
+      "donor": "100644 blob 18179e4d160c57aeb1e3e34a43741949fbe22f92",
+      "main": "100644 blob 18179e4d160c57aeb1e3e34a43741949fbe22f92",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/fallow-carnival/README.md",
+      "donor": "100644 blob 6a70d3505336cf7062f1fa66016543532102249b",
+      "main": "100644 blob 6a70d3505336cf7062f1fa66016543532102249b",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/fallow-carnival/pack.json",
+      "donor": "100644 blob 24f493472debc4740c864149adf8b52af6a45b90",
+      "main": "100644 blob 24f493472debc4740c864149adf8b52af6a45b90",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/fallow-carnival/preview.svg",
+      "donor": "100644 blob cd60696cc4bdfc5f677bd243151ccf66f235e52e",
+      "main": "100644 blob cd60696cc4bdfc5f677bd243151ccf66f235e52e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/fallow-carnival/render_pack.mjs",
+      "donor": "100644 blob c4b575a25ad44cf45c4299b3e45bd6e0aa196a3c",
+      "main": "100644 blob c4b575a25ad44cf45c4299b3e45bd6e0aa196a3c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/fallow-carnival/validate_pack.mjs",
+      "donor": "100644 blob b6c1043c6154763641c1574fe8fe2f44da50735d",
+      "main": "100644 blob b6c1043c6154763641c1574fe8fe2f44da50735d",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ironroot-necropolis/README.md",
+      "donor": "100644 blob 108777160193814f541867db07400446f666b984",
+      "main": "100644 blob 108777160193814f541867db07400446f666b984",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ironroot-necropolis/pack.json",
+      "donor": "100644 blob 407e90968aa3b3da87b59fca9957edede7bf104e",
+      "main": "100644 blob 407e90968aa3b3da87b59fca9957edede7bf104e",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ironroot-necropolis/preview.svg",
+      "donor": "100644 blob 789a60f986f84be3011220f0395acf228c0baff5",
+      "main": "100644 blob 789a60f986f84be3011220f0395acf228c0baff5",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ironroot-necropolis/render_pack.mjs",
+      "donor": "100644 blob 094f2b5435ab5d8b6d8bc36cdf580b49f73dbfd9",
+      "main": "100644 blob 094f2b5435ab5d8b6d8bc36cdf580b49f73dbfd9",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/ironroot-necropolis/validate_pack.mjs",
+      "donor": "100644 blob 9ff9777d3d6a785652a47e4a8a062685ac08a746",
+      "main": "100644 blob 9ff9777d3d6a785652a47e4a8a062685ac08a746",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/lumen-fault/README.md",
+      "donor": "100644 blob 5dd0b080600b311082f8117e5bf9690226329ca8",
+      "main": "100644 blob 5dd0b080600b311082f8117e5bf9690226329ca8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/lumen-fault/pack.json",
+      "donor": "100644 blob 781122045e122d9ee7ddda5d04cb537561ddd7ba",
+      "main": "100644 blob 781122045e122d9ee7ddda5d04cb537561ddd7ba",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/lumen-fault/preview.svg",
+      "donor": "100644 blob dc7db4b934b745216817a31541aa9a43279075b8",
+      "main": "100644 blob dc7db4b934b745216817a31541aa9a43279075b8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/lumen-fault/render_pack.mjs",
+      "donor": "100644 blob 37cbd8aeff8c5a4155f7fa724e36d834d2f2bd94",
+      "main": "100644 blob 37cbd8aeff8c5a4155f7fa724e36d834d2f2bd94",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/lumen-fault/validate_pack.py",
+      "donor": "100644 blob 2abb3a2ec2719bb031c65881f130349d511e71ac",
+      "main": "100644 blob 2abb3a2ec2719bb031c65881f130349d511e71ac",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/mirror-marsh/README.md",
+      "donor": "100644 blob 637789e7e2d2b563d88169e0aaaf86fa8b48af05",
+      "main": "100644 blob 637789e7e2d2b563d88169e0aaaf86fa8b48af05",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/mirror-marsh/pack.json",
+      "donor": "100644 blob 97e2f315ea95ab03401110cdad7bb7c059ea8a58",
+      "main": "100644 blob 97e2f315ea95ab03401110cdad7bb7c059ea8a58",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/mirror-marsh/preview.svg",
+      "donor": "100644 blob 74290b097bfbdf12589bfd8de7c4abd4d2903b05",
+      "main": "100644 blob 74290b097bfbdf12589bfd8de7c4abd4d2903b05",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/mirror-marsh/render_pack.mjs",
+      "donor": "100644 blob f165d078260718e0e513bb22ca07c593bde73c8a",
+      "main": "100644 blob f165d078260718e0e513bb22ca07c593bde73c8a",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/mirror-marsh/validate_pack.mjs",
+      "donor": "100644 blob 0c9223f7ae669e7524d9290edcf42012a53434aa",
+      "main": "100644 blob 0c9223f7ae669e7524d9290edcf42012a53434aa",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/signal-orchard/README.md",
+      "donor": "100644 blob 8fda4d81707c8aea4ba766558dc6f7ad3b47cfc8",
+      "main": "100644 blob 8fda4d81707c8aea4ba766558dc6f7ad3b47cfc8",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/signal-orchard/pack.json",
+      "donor": "100644 blob 495535d70bffcd7ba46a5fd01fc604cfe47594c7",
+      "main": "100644 blob 495535d70bffcd7ba46a5fd01fc604cfe47594c7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/signal-orchard/preview.svg",
+      "donor": "100644 blob 10e19fafce8573f7caeb00090c7d24981069dbaf",
+      "main": "100644 blob 10e19fafce8573f7caeb00090c7d24981069dbaf",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/signal-orchard/render_pack.py",
+      "donor": "100644 blob d92874adf56297e7129f9cc7b739219e87445194",
+      "main": "100644 blob d92874adf56297e7129f9cc7b739219e87445194",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/signal-orchard/validate_pack.py",
+      "donor": "100644 blob 6d948e0b23e808ee6ac417991c9c768b954ea508",
+      "main": "100644 blob 6d948e0b23e808ee6ac417991c9c768b954ea508",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/silt-clockworks/README.md",
+      "donor": "100644 blob 2366135ef033ddc78f12d288410b33409ed4f1a3",
+      "main": "100644 blob 2366135ef033ddc78f12d288410b33409ed4f1a3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/silt-clockworks/pack.json",
+      "donor": "100644 blob 34ad28a4c89d868f68b6defdbe6bf84b419b6f37",
+      "main": "100644 blob 34ad28a4c89d868f68b6defdbe6bf84b419b6f37",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/silt-clockworks/preview.svg",
+      "donor": "100644 blob 78670f1369d5956ad5571968ff7a397034bbc793",
+      "main": "100644 blob 78670f1369d5956ad5571968ff7a397034bbc793",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/silt-clockworks/render_pack.mjs",
+      "donor": "100644 blob 90eb84b097e02e62317270e4916c7ba25b75f838",
+      "main": "100644 blob 90eb84b097e02e62317270e4916c7ba25b75f838",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/silt-clockworks/validate_pack.mjs",
+      "donor": "100644 blob e0ffa813aabca057010e0c5a8110f2ec2e2d7ef7",
+      "main": "100644 blob e0ffa813aabca057010e0c5a8110f2ec2e2d7ef7",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/tectonic-archive/README.md",
+      "donor": "100644 blob 60ac9eb07e146aa41eee1f10de27393fa61b87a3",
+      "main": "100644 blob 60ac9eb07e146aa41eee1f10de27393fa61b87a3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/tectonic-archive/pack.json",
+      "donor": "100644 blob 6d563c025ccba896b0c27cf51725838cc0299d7c",
+      "main": "100644 blob 6d563c025ccba896b0c27cf51725838cc0299d7c",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/tectonic-archive/preview.svg",
+      "donor": "100644 blob fa2eafdf04e2e5c4dc619006436c25f1375bd6e3",
+      "main": "100644 blob fa2eafdf04e2e5c4dc619006436c25f1375bd6e3",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/tectonic-archive/render_pack.mjs",
+      "donor": "100644 blob fe6ea5f5243fe37b240215c123bbf6f6b5460562",
+      "main": "100644 blob fe6ea5f5243fe37b240215c123bbf6f6b5460562",
+      "merge_base": null,
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/world-design/tectonic-archive/validate_pack.mjs",
+      "donor": "100644 blob bd753be7226b815d6870dc7e5954ada1a00ccaf4",
+      "main": "100644 blob bd753be7226b815d6870dc7e5954ada1a00ccaf4",
+      "merge_base": null,
+      "state": "exact_retained"
+    }
+  ]
+}

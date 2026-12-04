@@ -1,0 +1,86 @@
+[
+  {
+    "pr": 662,
+    "head": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 686,
+    "head": "cd0de74b83a66b5408668f81c82d854db45479ce",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 692,
+    "head": "2c4b8061ef5315de6a31df933e9f84c31865284e",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 693,
+    "head": "16a11ef2d25f03d58b229f4bba3f88009ebe1154",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 696,
+    "head": "c178feeb39899fd155b7deb9d5bde3f50ee28548",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 697,
+    "head": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 700,
+    "head": "580ff82f285b7aeda8fb4a2a0d034425f0d0401d",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 705,
+    "head": "a757ed4f0aa1c4ebfb1b235c657fbd3741c1c94d",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 707,
+    "head": "4e8ff0b01043d9e1bed336559b17e37283094add",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 709,
+    "head": "9daceee82b5f06b1c32867a1f274f4bebf9f91ff",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 710,
+    "head": "8fad90c78c7c0edb111a27fb21b69f94eadb629a",
+    "earliest_main_first_parent_containing_head": "7a15691a7c537d07ff10a1bc4da9d46491c0b9d6",
+    "subject": "Merge pull request #729 from techrote/integration/swarm004-005-006-unified-20261122"
+  },
+  {
+    "pr": 734,
+    "head": "ececa31e4337571ab672a4818c28f9d7d0e4d3ec",
+    "earliest_main_first_parent_containing_head": "9920e7a7369f24e2818313c007cc33616c1a6a83",
+    "subject": "Merge RAMCACHE #745: owner-accepted persistent areas and durable RAM cache"
+  },
+  {
+    "pr": 755,
+    "head": "3bd0bc572e070103588e3dae49a8abc78cce4b40",
+    "earliest_main_first_parent_containing_head": "b1d33a18549adf03db7ae3b49a0c4180aa4e5382",
+    "subject": "Merge pull request #762 from techrote/integration/actor-compose-final-001-20261123"
+  },
+  {
+    "pr": 760,
+    "head": "d5b2def695e64d8ab0c79fcc986a9d5ae250c75d",
+    "earliest_main_first_parent_containing_head": "b1d33a18549adf03db7ae3b49a0c4180aa4e5382",
+    "subject": "Merge pull request #762 from techrote/integration/actor-compose-final-001-20261123"
+  }
+]

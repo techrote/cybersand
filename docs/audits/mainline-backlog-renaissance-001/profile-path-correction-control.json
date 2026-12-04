@@ -1,0 +1,6 @@
+{
+  "alias_reproduces_lexical_containment_failure": true,
+  "canonical_containment_passes": true,
+  "checked_environment_paths": 28,
+  "scope": "apparatus-only path control; no engine execution"
+}

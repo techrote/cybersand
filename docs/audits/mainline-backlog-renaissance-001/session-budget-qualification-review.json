@@ -1,0 +1,175 @@
+{
+  "schema": "backlog-session-budget-independent-qualification-review-v1",
+  "observed_at": "2026-12-04T18:20:54.021181+00:00",
+  "source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+  "tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04",
+  "local_tree_equivalent_source": "340bd596d369f1e4c8ab279a6374c424d835d2fd",
+  "run_id": 47396106298,
+  "run_attempt": 1,
+  "url": "https://github.com/techrote/cybersand/actions/runs/47396106298",
+  "conclusion": "success",
+  "platforms": [
+    {
+      "platform": "linux",
+      "job_id": 145261921881,
+      "apparatus_controls_passed": 92,
+      "process_controls": {
+        "listed": 11,
+        "executed": 8,
+        "skipped": 3,
+        "failures": 0,
+        "errors": 0,
+        "source_unchanged": true
+      },
+      "collector_refusal": {
+        "application_executions": 0,
+        "exit": 1,
+        "incomplete": 45,
+        "planned": 45,
+        "runtime_identification": false
+      },
+      "actual_parent_observation": {
+        "server_utc": "2026-12-04T18:17:41+00:00",
+        "parent_job_started_at": "2026-12-04T18:17:23Z",
+        "parent_minutes": 180,
+        "clock_margin_seconds": 1,
+        "policy_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "complete_current_attempt_jobs": 1,
+        "unique_current_runner_match": true,
+        "original_receipt_and_api_hashes_match": true,
+        "maximum_remaining_at_original_anchor": 10781.0,
+        "observed_remaining_seconds": 10780.652945394,
+        "largest_full_case_allowance_seconds": 5380,
+        "terminal_reserve_seconds": 900
+      },
+      "artifact": {
+        "id": 15872204651,
+        "bytes": 19744,
+        "digest": "sha256:cf98af80cf9c904fcbf611c72921652f9ae83267aa162f4973190193251f5788",
+        "expires_at": "2027-01-03T18:17:41Z",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47396106298/artifacts/15872204651",
+        "independent_download_and_crc": "passed"
+      },
+      "original_files": [
+        {
+          "path": "apparatus-tests.log",
+          "bytes": 787,
+          "sha256": "ed89f91a3bc695d11fcbcca3985c7e069abaaa47d044354b05f7773289f2fac8"
+        },
+        {
+          "path": "live-parent-budget.json",
+          "bytes": 910,
+          "sha256": "d54114f217fd3d33305e59bab725baa47b641dbe324a90ef4e006c1cce0260c7"
+        },
+        {
+          "path": "live-parent-budget.api-response.json",
+          "bytes": 2384,
+          "sha256": "92cf30d19e589a472d8d72517420638fb4e7da96960761df7964c84f9331a35b"
+        },
+        {
+          "path": "live-parent-budget-check.json",
+          "bytes": 373,
+          "sha256": "764971d11cdb2c408c2fda53e3871b09a7df0bc2e36369de59d9c5cba4ae6319"
+        },
+        {
+          "path": "collector-failure-cli-check.json",
+          "bytes": 107,
+          "sha256": "2f23dc2e537c6efbc8bf760945c212fa8c9f23fbed5dc55cf6670b4a7707ecb6"
+        },
+        {
+          "path": "collector-failure-cli/session-results.json",
+          "bytes": 19730,
+          "sha256": "19b1d47039599ed43855102ae209cee1d991d53f906126ef11d11b0d526f8d3d"
+        },
+        {
+          "path": "process-owner/results.json",
+          "bytes": 9262,
+          "sha256": "e883d2b257bfd93d5f372d6a7bb5c840b3c130db0149cbc0d913c98ce35a3389"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "job_id": 145262167348,
+      "apparatus_controls_passed": 92,
+      "process_controls": {
+        "listed": 11,
+        "executed": 11,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "source_unchanged": true
+      },
+      "collector_refusal": {
+        "application_executions": 0,
+        "exit": 1,
+        "incomplete": 45,
+        "planned": 45,
+        "runtime_identification": false
+      },
+      "actual_parent_observation": {
+        "server_utc": "2026-12-04T18:18:11+00:00",
+        "parent_job_started_at": "2026-12-04T18:17:46Z",
+        "parent_minutes": 180,
+        "clock_margin_seconds": 1,
+        "policy_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "complete_current_attempt_jobs": 2,
+        "unique_current_runner_match": true,
+        "original_receipt_and_api_hashes_match": true,
+        "maximum_remaining_at_original_anchor": 10774.0,
+        "observed_remaining_seconds": 10773.282,
+        "largest_full_case_allowance_seconds": 5380,
+        "terminal_reserve_seconds": 900
+      },
+      "artifact": {
+        "id": 15872023894,
+        "bytes": 24429,
+        "digest": "sha256:38584e34e39ac6aa91bc02f38921942e33491da70f732b2e7af13b7e2488c405",
+        "expires_at": "2027-01-03T18:18:11Z",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47396106298/artifacts/15872023894",
+        "independent_download_and_crc": "passed"
+      },
+      "original_files": [
+        {
+          "path": "apparatus-tests.log",
+          "bytes": 1003,
+          "sha256": "8d60526fc217e31d2cc4f80299a6371366b1e9706a4f2b7e5a365301e6d889c7"
+        },
+        {
+          "path": "live-parent-budget.json",
+          "bytes": 910,
+          "sha256": "430c6dd59d38831a70ab84c283d74671a9d9f99ad14a86a393856ee7d86269a0"
+        },
+        {
+          "path": "live-parent-budget.api-response.json",
+          "bytes": 5241,
+          "sha256": "fe8542fcd89a82303afbf8f14c2126aff0c67b3c26d0763a7d88c9df9604282f"
+        },
+        {
+          "path": "live-parent-budget-check.json",
+          "bytes": 368,
+          "sha256": "54098cf45f296183487b027574e8d69c2a60f601616c764bc974d6cbddff8e0f"
+        },
+        {
+          "path": "collector-failure-cli-check.json",
+          "bytes": 108,
+          "sha256": "511e49b44b4c8b737967954edc2f2f6a5e46d6d5c90d4695f2fae23824fc4508"
+        },
+        {
+          "path": "collector-failure-cli/session-results.json",
+          "bytes": 20591,
+          "sha256": "5028bb84ff9e377690ae26643e4a1277173190fdd502589bc4ca421bc83c12f1"
+        },
+        {
+          "path": "process-owner/results.json",
+          "bytes": 15235,
+          "sha256": "8abf29477b4b99632f6fbee313f8ebd0f09d98b9e9952228e34a5dec094732a8"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual hosted Linux and Windows apparatus/process-control execution, actual original provider parent-clock collection and reporting-only failed-collection refusal. No complete application population or physical owner acceptance is claimed by this apparatus run. Fresh original full Workbench/session/evaluator campaigns remain separate.",
+  "correction_source": "b895a2b56e3cff5a6ca66c4d824f6f0490d6345e",
+  "correction": "Independently replay retained original parent receipt/API bytes, per-phase full-watchdog admission and decreasing remaining budget through package readback; preserve Q5 evaluator profile and actual menu instructions.",
+  "original_byte_custody": "Provider immutable artifacts above plus mission owner evidence bundle. Raw generated logs are retained outside Git."
+}

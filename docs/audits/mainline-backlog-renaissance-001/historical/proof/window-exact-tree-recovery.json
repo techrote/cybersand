@@ -1,0 +1,37 @@
+{
+  "source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+  "tree": "71d8292d957c621428105fec091d9b39903602af",
+  "base": "7b991938a2b66e3d82e062873eac654eada02282",
+  "entries": [
+    {
+      "path": "docs/reference/configuration-reference.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "971f1fc29a295de53f81887bbbdcf4e879e1ec6d"
+    },
+    {
+      "path": "godot/.godot/global_script_class_cache.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c1eb3647e2f8128509b59cf0203e7b9511c89ab"
+    },
+    {
+      "path": "godot/scripts/feature_launcher.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e3a9e36258cd1ee91034f563e4e1b5a9fae38d6"
+    },
+    {
+      "path": "godot/scripts/window_placement.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "805e151db938dd278534fa1469b4e4e5b7614b01"
+    },
+    {
+      "path": "godot/tests/test_window_placement.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "affe2c4495d20e92113182df802a7904390acdf1"
+    }
+  ]
+}

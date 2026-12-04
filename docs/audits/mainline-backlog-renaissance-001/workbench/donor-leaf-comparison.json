@@ -1,0 +1,6042 @@
+{
+  "method": "Complete recursive mode/type/OID leaf comparison against the donor/main merge base; differences require semantic review and are not automatic residual losses.",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+  "records": [
+    {
+      "pr": 848,
+      "head": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+      "branch": "maintenance/save-integrity-closure-001",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "164d58671994f3ef797cf9920a4490521cf1bf8f",
+      "head_tree": "1d455e7f7c8e9e9569674eb394336b8d56f55281",
+      "changed_paths": 14,
+      "exact_retained_paths": 9,
+      "different_paths": [
+        ".github/workflows/save-integrity-closure.yml",
+        "godot/scripts/main.gd",
+        "tools/ci/qualify_save_integrity_closure.py",
+        "tools/ci/run_profile_save_qualification.py",
+        "tools/ci/run_workbench_save_qualification.py"
+      ],
+      "different_implementation_paths": [
+        ".github/workflows/save-integrity-closure.yml",
+        "godot/scripts/main.gd",
+        "tools/ci/qualify_save_integrity_closure.py",
+        "tools/ci/run_profile_save_qualification.py",
+        "tools/ci/run_workbench_save_qualification.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/save-integrity-closure.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "588aa0974774957a7957c6078e61a3f1c700d582"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7c2fba0f971f56323ed07c616f27d5fade5e30de"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/architectural_generator_dialog.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0e0bb55a23494670f4c3d2386bc7442a7f66e4e6"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "71505a5b01a858fe0799fa936994d50110d7c236"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0e0bb55a23494670f4c3d2386bc7442a7f66e4e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5dc228f8e5635d6cf0cb9ed016c2cf6dc7c08f2a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b274659abea984908c585c0859674e6a0b80fe47"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/material_lab_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bd70afdd6a7b589394fbb0418bb920867326705a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3902b2e01f4ff330755397b1db91a690ab654316"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bd70afdd6a7b589394fbb0418bb920867326705a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/tower_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef5079d8e349ed383fe018f8f891410f4d643999"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "94303d6a346c4b62c290685b2939ab457f6a7649"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef5079d8e349ed383fe018f8f891410f4d643999"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/transport_profile_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ea6b0d499137001f9ff7dc4011558ad8e4bd7c45"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24a4bec2174db40bf459e6b581d4421182e2487e"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ea6b0d499137001f9ff7dc4011558ad8e4bd7c45"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_generated_map.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3b96f8a60051de3ef176dbb4b1e8bb9beb39deff"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5522ece7af755a40766804deed7fd9f817159322"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3b96f8a60051de3ef176dbb4b1e8bb9beb39deff"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_setup.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c6bdad160bf714db5446e654283a1c13198da063"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fc71f383b283bd228315d181832d533b821488b2"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c6bdad160bf714db5446e654283a1c13198da063"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/worldgen_workbench.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "08a6f1d91004418db20d71f4624187fa51941a7f"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d20f0dc86f1def3948022e709310096092bf21af"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "08a6f1d91004418db20d71f4624187fa51941a7f"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/profile_save_fault_child.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "326b5217e21e8bf82dc3354a0a5f62abb10e3440"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "326b5217e21e8bf82dc3354a0a5f62abb10e3440"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/workbench_save_fault_child.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c64c4fa976dc4c65d72ca7f41482204c539d3ea7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c64c4fa976dc4c65d72ca7f41482204c539d3ea7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/qualify_save_integrity_closure.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "9373535d8685e5b0b659dd35fd5cdb4998c34e90"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c7ab46ed6be567c6e97184d27a0e94ed7b38200"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/run_profile_save_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bfd960722d87a6b83ed5fb668c9ad9505af0e6cf"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2b4531698f82e3779115487d48310551e7eb0719"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/run_workbench_save_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a9d4885654413b23f063f15aeb34340ed72b26b3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ca62774f0255e6327491637a34f076695dfa83e9"
+          },
+          "exact_retained": false
+        }
+      ]
+    },
+    {
+      "pr": 871,
+      "head": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "branch": "integration/workbench-maintenance-convergence-001",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "head_tree": "9272cfe35298a191edec5d665da2b9308e6ad165",
+      "changed_paths": 16,
+      "exact_retained_paths": 11,
+      "different_paths": [
+        ".github/workflows/save-integrity-closure.yml",
+        "godot/scripts/main.gd",
+        "tools/ci/qualify_save_integrity_closure.py",
+        "tools/ci/run_profile_save_qualification.py",
+        "tools/ci/run_workbench_save_qualification.py"
+      ],
+      "different_implementation_paths": [
+        ".github/workflows/save-integrity-closure.yml",
+        "godot/scripts/main.gd",
+        "tools/ci/qualify_save_integrity_closure.py",
+        "tools/ci/run_profile_save_qualification.py",
+        "tools/ci/run_workbench_save_qualification.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/save-integrity-closure.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fd1205590056011178111b730407495f8b19070c"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7c2fba0f971f56323ed07c616f27d5fade5e30de"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/architectural_generator_dialog.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0e0bb55a23494670f4c3d2386bc7442a7f66e4e6"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "71505a5b01a858fe0799fa936994d50110d7c236"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0e0bb55a23494670f4c3d2386bc7442a7f66e4e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5dc228f8e5635d6cf0cb9ed016c2cf6dc7c08f2a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b274659abea984908c585c0859674e6a0b80fe47"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/material_lab_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bd70afdd6a7b589394fbb0418bb920867326705a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3902b2e01f4ff330755397b1db91a690ab654316"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bd70afdd6a7b589394fbb0418bb920867326705a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/tower_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef5079d8e349ed383fe018f8f891410f4d643999"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "94303d6a346c4b62c290685b2939ab457f6a7649"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef5079d8e349ed383fe018f8f891410f4d643999"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/transport_profile_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ea6b0d499137001f9ff7dc4011558ad8e4bd7c45"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24a4bec2174db40bf459e6b581d4421182e2487e"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ea6b0d499137001f9ff7dc4011558ad8e4bd7c45"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_file_transaction.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aa76b5b9e39365a5b7a8e545e61aefaa634783bc"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6a9137e9b4e008cfbc79a180cc1972becf62e6bb"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aa76b5b9e39365a5b7a8e545e61aefaa634783bc"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_generated_map.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3b96f8a60051de3ef176dbb4b1e8bb9beb39deff"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5522ece7af755a40766804deed7fd9f817159322"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3b96f8a60051de3ef176dbb4b1e8bb9beb39deff"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_setup.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c6bdad160bf714db5446e654283a1c13198da063"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fc71f383b283bd228315d181832d533b821488b2"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c6bdad160bf714db5446e654283a1c13198da063"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/worldgen_workbench.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "08a6f1d91004418db20d71f4624187fa51941a7f"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d20f0dc86f1def3948022e709310096092bf21af"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "08a6f1d91004418db20d71f4624187fa51941a7f"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/profile_save_fault_child.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "326b5217e21e8bf82dc3354a0a5f62abb10e3440"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "326b5217e21e8bf82dc3354a0a5f62abb10e3440"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_file_transaction.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1c670f5060c9b02a54eb9af87f524f589ca36f85"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7768e86fecfa73d413dff26c01c7b04ff1aca741"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1c670f5060c9b02a54eb9af87f524f589ca36f85"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/workbench_save_fault_child.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c64c4fa976dc4c65d72ca7f41482204c539d3ea7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c64c4fa976dc4c65d72ca7f41482204c539d3ea7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/qualify_save_integrity_closure.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b6878f6655102d71e547386a4c7e3319eb7d23ec"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c7ab46ed6be567c6e97184d27a0e94ed7b38200"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/run_profile_save_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bfd960722d87a6b83ed5fb668c9ad9505af0e6cf"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2b4531698f82e3779115487d48310551e7eb0719"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/run_workbench_save_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6a0c5b3b9b0fcf8e5d2bae3b417c3fe8f1fddb7f"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ca62774f0255e6327491637a34f076695dfa83e9"
+          },
+          "exact_retained": false
+        }
+      ]
+    },
+    {
+      "pr": 872,
+      "head": "9ff27f77ec79b737e53892b65569188dea961137",
+      "branch": "integration/workbench-maintenance-creative-001",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "head_tree": "d829c4b321a8d9e6969043f877b95324e580b576",
+      "changed_paths": 47,
+      "exact_retained_paths": 36,
+      "different_paths": [
+        ".github/workflows/art-workflow-003.yml",
+        "README.md",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/status-and-roadmap.md",
+        "docs/systems/creative-workflow-modes.md",
+        "godot/tests/test_art_workflow_extension.gd",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/package_creative_workflow_003.py"
+      ],
+      "different_implementation_paths": [
+        ".github/workflows/art-workflow-003.yml",
+        "godot/tests/test_art_workflow_extension.gd",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/package_creative_workflow_003.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/art-workflow-003.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2b5f60f10bbe25f376353ef375ed6798456fd614"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "54aca4e5bd5d3bc78b3a596c773a4156fafb4b2f"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b49095a5e4bf238a1065663aeefeda19619b9e9d"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e632b5b90515dd7f9eb86896c22b05112fc9be7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc254bc4f69fd33f5f6bb9ef7a54a966d0cc9f69"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ee482394a025963537732a0276972d1dc369c76"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/operations/art-architecture-workflow-003-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/art-workbench-collaborative-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5165277a794f659a479f50c7e26b1ea716f94871"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7765784b497cb97c43ab7219c467a22212b86ea4"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/operations/world-steer-collaborative-architecture.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0ea0d5f5e629022907ec06d5393f918955d8b453"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90c2a1a4dd359bbc9451f10fc89a63f0b74aede8"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "9558e633ae18371615a0ee9306bbaa868afd8abd"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "16d4c98b2404277408bbac61399a7278cf89715a"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-questions-creative-workflow.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b7077f8e08f3a08e326878374dfa77725380151c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/systems/architecture-staged-construction.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "03402d6bd273d1c1805bdaa50c616685f419ec8c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/art-native-context-proposals.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3f4306b40f248978fe1ada64e2f7c1760403abcb"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/creative-workflow-modes.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "349baafb9a7b77dd3765abd2484a60b289d7e02d"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "05f3afa75fddb36418ccf886d9ed430753fdf601"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/systems/native-curated-parts.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "207c5006184cb27d22c838db489bef3ae520cd84"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_preview.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "993af76fa9d34223e9177128f96abfc876a731a1"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_proposal.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d9200d5ac0a0f619979dea6be55af30a63935081"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a74a3b35d834a2672ecc7bec2eb1a7846110b792"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "154a9d0397b03015c6ff759104af50693f13e863"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_proposal_notebook.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_next_part.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7ab70106ae53711f55ef863e437b2335c5d55c8"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8008358933dc9cbf1150bd825b04bb57750f4fa3"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_workflow_parts.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/support/art_relay_nine_fixture.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_workflow.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_collaborative_ui.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "515185ac48289bda13d803a9313ceb9401d7ab4f"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "36cdc85f35da2f8e5dff9ba8631b1b7f8c3c6e9b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_003.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c5dc5c65393d9b144fec18bf326c7f2510c06c0b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5dcac9414372687604b9e271a841d23bab9f8296"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5edc510e66e35323c6344019642e61af922071ea"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_creative_cohort.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e53f7b3adafd1eac31771884090c604934eec141"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_extension.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b8c4363166008f9b27c134e2ce9abfdbdc81cda1"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ac64e386b636b9de147b555fac10f90d3d7437fb"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/tests/test_art_workflow_mode_comparison.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_recovery.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_reentrancy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/report_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/run_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1e3891d9621912c50220565a3131200df0521e21"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b3175292b0d4c215da0fd84e14c259473f0d817b"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/test_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/package_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2e6169cb478ce4c437ab08e54f38a0b4782cc610"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "889e8da80145fca8191b40fd33daee93aac95814"
+          },
+          "exact_retained": false
+        }
+      ]
+    },
+    {
+      "pr": 873,
+      "head": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "branch": "integration/workbench-maintenance-ergonomics-001",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "head_tree": "7629063fc88f9902b2c45f479a139547a86529f3",
+      "changed_paths": 30,
+      "exact_retained_paths": 24,
+      "different_paths": [
+        ".github/workflows/wb-maintenance-ergonomics.yml",
+        "godot/scripts/main.gd",
+        "godot/scripts/workbench_workspace_layout.gd",
+        "godot/tests/test_workbench_maintenance_commands.gd",
+        "tools/wb_ergonomics/common.py",
+        "tools/wb_ergonomics/qualification_maintenance.py"
+      ],
+      "different_implementation_paths": [
+        ".github/workflows/wb-maintenance-ergonomics.yml",
+        "godot/scripts/main.gd",
+        "godot/scripts/workbench_workspace_layout.gd",
+        "godot/tests/test_workbench_maintenance_commands.gd",
+        "tools/wb_ergonomics/common.py",
+        "tools/wb_ergonomics/qualification_maintenance.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/wb-maintenance-ergonomics.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "14ae2b8e1debae91ba2f188bd30a79df32ac35b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a1a6a41ae7c96059888dcfb551de738fe80210e6"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/workbench-maintenance-ergonomics-001/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "19070ca20ee9cd54e807c54ce4c9c1b76e789684"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "19070ca20ee9cd54e807c54ce4c9c1b76e789684"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_conversation_editor.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e455b446e810180199a49dfc54f3905351591629"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "07e0dfe8bc5bbd28b7c3b5efe8c54408bfa2c405"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e455b446e810180199a49dfc54f3905351591629"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/depth/workbench_blueprint_backdrop.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c2fae51f017149f4b82e0020e4d4e5a67e659632"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c2fae51f017149f4b82e0020e4d4e5a67e659632"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/depth/workbench_strata_presentation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1d3ca7caf2f8d6886aa60a311d8c5d9c16e18c3f"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/feature_navigation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1f0125e8ed8bf1a117b80cab3bf5e8e417dc685c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "75cc9350ecb3f002217bf6d37775d8ef1af7f508"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b274659abea984908c585c0859674e6a0b80fe47"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_actions.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "25b561e254516c1881cf654891770fa988de4bd3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "25b561e254516c1881cf654891770fa988de4bd3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_camera_navigation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "60cf0a2bde73f2d692dd287cd057950fe0e0a63c"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "60cf0a2bde73f2d692dd287cd057950fe0e0a63c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_input_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "acd2e30cf272185fd35dc0c82c4185b1b04bb343"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "acd2e30cf272185fd35dc0c82c4185b1b04bb343"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_workspace_layout.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4d151fd5acab16b10a3ad51c3a5526d773a39a75"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3004acc154688a76b84de802e2cfd677230e4c09"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/workbench_workspace_preferences.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d3695eee575d898eba1a1caa1d3dd3625c388c99"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d3695eee575d898eba1a1caa1d3dd3625c388c99"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/run_art_workbench_final.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c21d95e29fad78840c5f68538d4b6f265b48fee"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e6631834cbc4a277c0c573cb000f51ddf9fd241"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c21d95e29fad78840c5f68538d4b6f265b48fee"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_native_pixel_camera.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "927a6fb0d9a56536e8c1a6f2ed5f51b48b3fcd1c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5d9c1ff001e1e9943c8e1865477099ffcfabea42"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "927a6fb0d9a56536e8c1a6f2ed5f51b48b3fcd1c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_persistent_areas_ordinary_launcher.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c922a7a8063ea85d69e47cd69be35aef69e512bb"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc2466e110379b1e0e01cf6a1d4714afb4c2eb0c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c922a7a8063ea85d69e47cd69be35aef69e512bb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_canvas_reopen.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24b655961a1cf4d702cc462035d56ab64b0ee5c4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24b655961a1cf4d702cc462035d56ab64b0ee5c4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_liquid_edges.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a37bea152fd8c4aa031297ec988228375f07a935"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0a86ccc89763a2aed04fdce7e68c97779311c13b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a37bea152fd8c4aa031297ec988228375f07a935"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_commands.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d2081bb4814bed9dd5cb7a59ab9f1d6c98a754e9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a3e66e55b25582be561dda11c72a1a15818ea5dc"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_input.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "557b538bff760855435b69cd3de941406f7cf697"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "557b538bff760855435b69cd3de941406f7cf697"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_layout.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cbd0ba69a92ff7396203306d1608e1491fe15df9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cbd0ba69a92ff7396203306d1608e1491fe15df9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_preferences_restart.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5fc44c842f3bc4e779326c5c0d504dcb0770a9f3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5fc44c842f3bc4e779326c5c0d504dcb0770a9f3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_professional.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7725075706b3aeee695039f21b0fb735ace51247"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7725075706b3aeee695039f21b0fb735ace51247"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_numeric_focus.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a6e7e1431952c5a0464ccb98a2b10bf66706b20a"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a6e7e1431952c5a0464ccb98a2b10bf66706b20a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_persistent_reflow.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "809b3e43366aaf9aef7f318575ac0f76cfafc3a4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "809b3e43366aaf9aef7f318575ac0f76cfafc3a4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/common.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f0264e8fac06d8253626d1dccc4578660897b9b7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "92fbaf1dc64a6224d8d302801075364e3b6f3fc0"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/wb_ergonomics/qualification_maintenance.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a0bb39b8cf0bdc11d662734ebfcbf488edf96a25"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b625a1e3b498ef25b11eb62de423d62ec23bdd93"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/wb_ergonomics/setup_engine.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f33a282973bb7f21f0378d20c51d09c25ee835ea"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f33a282973bb7f21f0378d20c51d09c25ee835ea"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/test_maintenance_native_camera_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "41bf1cf203271e815aa8b005ec4130ef51a16a63"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "41bf1cf203271e815aa8b005ec4130ef51a16a63"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/test_maintenance_restart_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "468bc0dcbbd1f2f58cc7bdb9254100535313a2d3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "468bc0dcbbd1f2f58cc7bdb9254100535313a2d3"
+          },
+          "exact_retained": true
+        }
+      ]
+    },
+    {
+      "pr": 874,
+      "head": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "branch": "integration/workbench-maintenance-cumulative-001",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "head_tree": "008712b0d33157574132ec404091a1215051506e",
+      "changed_paths": 90,
+      "exact_retained_paths": 72,
+      "different_paths": [
+        "README.md",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/status-and-roadmap.md",
+        "docs/systems/creative-workflow-modes.md",
+        "godot/scripts/main.gd",
+        "godot/scripts/workbench_workspace_layout.gd",
+        "godot/tests/test_art_workflow_extension.gd",
+        "godot/tests/test_workbench_maintenance_commands.gd",
+        "tools/ci/qualify_save_integrity_closure.py",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/ci/run_profile_save_qualification.py",
+        "tools/ci/run_workbench_save_qualification.py",
+        "tools/package_creative_workflow_003.py",
+        "tools/wb_ergonomics/common.py",
+        "tools/wb_ergonomics/qualification_maintenance.py"
+      ],
+      "different_implementation_paths": [
+        "godot/scripts/main.gd",
+        "godot/scripts/workbench_workspace_layout.gd",
+        "godot/tests/test_art_workflow_extension.gd",
+        "godot/tests/test_workbench_maintenance_commands.gd",
+        "tools/ci/qualify_save_integrity_closure.py",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/ci/run_profile_save_qualification.py",
+        "tools/ci/run_workbench_save_qualification.py",
+        "tools/package_creative_workflow_003.py",
+        "tools/wb_ergonomics/common.py",
+        "tools/wb_ergonomics/qualification_maintenance.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/art-workflow-003.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "54aca4e5bd5d3bc78b3a596c773a4156fafb4b2f"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "54aca4e5bd5d3bc78b3a596c773a4156fafb4b2f"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": ".github/workflows/save-integrity-closure.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7c2fba0f971f56323ed07c616f27d5fade5e30de"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7c2fba0f971f56323ed07c616f27d5fade5e30de"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": ".github/workflows/wb-maintenance-ergonomics.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a1a6a41ae7c96059888dcfb551de738fe80210e6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a1a6a41ae7c96059888dcfb551de738fe80210e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b49095a5e4bf238a1065663aeefeda19619b9e9d"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e632b5b90515dd7f9eb86896c22b05112fc9be7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc254bc4f69fd33f5f6bb9ef7a54a966d0cc9f69"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ee482394a025963537732a0276972d1dc369c76"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/workbench-maintenance-ergonomics-001/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "19070ca20ee9cd54e807c54ce4c9c1b76e789684"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "19070ca20ee9cd54e807c54ce4c9c1b76e789684"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/art-architecture-workflow-003-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/art-workbench-collaborative-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5165277a794f659a479f50c7e26b1ea716f94871"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7765784b497cb97c43ab7219c467a22212b86ea4"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/operations/world-steer-collaborative-architecture.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0ea0d5f5e629022907ec06d5393f918955d8b453"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90c2a1a4dd359bbc9451f10fc89a63f0b74aede8"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "9558e633ae18371615a0ee9306bbaa868afd8abd"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "16d4c98b2404277408bbac61399a7278cf89715a"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-questions-creative-workflow.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b7077f8e08f3a08e326878374dfa77725380151c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/systems/architecture-staged-construction.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "03402d6bd273d1c1805bdaa50c616685f419ec8c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/art-native-context-proposals.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3f4306b40f248978fe1ada64e2f7c1760403abcb"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/creative-workflow-modes.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "349baafb9a7b77dd3765abd2484a60b289d7e02d"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "05f3afa75fddb36418ccf886d9ed430753fdf601"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/systems/native-curated-parts.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "207c5006184cb27d22c838db489bef3ae520cd84"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/architectural_generator_dialog.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0e0bb55a23494670f4c3d2386bc7442a7f66e4e6"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "71505a5b01a858fe0799fa936994d50110d7c236"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0e0bb55a23494670f4c3d2386bc7442a7f66e4e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_preview.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "993af76fa9d34223e9177128f96abfc876a731a1"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_proposal.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d9200d5ac0a0f619979dea6be55af30a63935081"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a74a3b35d834a2672ecc7bec2eb1a7846110b792"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "154a9d0397b03015c6ff759104af50693f13e863"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_conversation_editor.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e455b446e810180199a49dfc54f3905351591629"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "07e0dfe8bc5bbd28b7c3b5efe8c54408bfa2c405"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e455b446e810180199a49dfc54f3905351591629"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_proposal_notebook.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_next_part.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7ab70106ae53711f55ef863e437b2335c5d55c8"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8008358933dc9cbf1150bd825b04bb57750f4fa3"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_workflow_parts.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/depth/workbench_blueprint_backdrop.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c2fae51f017149f4b82e0020e4d4e5a67e659632"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c2fae51f017149f4b82e0020e4d4e5a67e659632"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/depth/workbench_strata_presentation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1d3ca7caf2f8d6886aa60a311d8c5d9c16e18c3f"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/feature_navigation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1f0125e8ed8bf1a117b80cab3bf5e8e417dc685c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8787a05a0a4b8a4bdfc233e8a342160baa08cfed"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b274659abea984908c585c0859674e6a0b80fe47"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/material_lab_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bd70afdd6a7b589394fbb0418bb920867326705a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3902b2e01f4ff330755397b1db91a690ab654316"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bd70afdd6a7b589394fbb0418bb920867326705a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/tower_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef5079d8e349ed383fe018f8f891410f4d643999"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "94303d6a346c4b62c290685b2939ab457f6a7649"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef5079d8e349ed383fe018f8f891410f4d643999"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/transport_profile_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ea6b0d499137001f9ff7dc4011558ad8e4bd7c45"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24a4bec2174db40bf459e6b581d4421182e2487e"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ea6b0d499137001f9ff7dc4011558ad8e4bd7c45"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_actions.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "25b561e254516c1881cf654891770fa988de4bd3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "25b561e254516c1881cf654891770fa988de4bd3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_camera_navigation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "60cf0a2bde73f2d692dd287cd057950fe0e0a63c"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "60cf0a2bde73f2d692dd287cd057950fe0e0a63c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_generated_map.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3b96f8a60051de3ef176dbb4b1e8bb9beb39deff"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5522ece7af755a40766804deed7fd9f817159322"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3b96f8a60051de3ef176dbb4b1e8bb9beb39deff"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_input_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "acd2e30cf272185fd35dc0c82c4185b1b04bb343"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "acd2e30cf272185fd35dc0c82c4185b1b04bb343"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_setup.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c6bdad160bf714db5446e654283a1c13198da063"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fc71f383b283bd228315d181832d533b821488b2"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c6bdad160bf714db5446e654283a1c13198da063"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_workspace_layout.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4d151fd5acab16b10a3ad51c3a5526d773a39a75"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3004acc154688a76b84de802e2cfd677230e4c09"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/workbench_workspace_preferences.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d3695eee575d898eba1a1caa1d3dd3625c388c99"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d3695eee575d898eba1a1caa1d3dd3625c388c99"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/worldgen_workbench.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "08a6f1d91004418db20d71f4624187fa51941a7f"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d20f0dc86f1def3948022e709310096092bf21af"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "08a6f1d91004418db20d71f4624187fa51941a7f"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/profile_save_fault_child.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "326b5217e21e8bf82dc3354a0a5f62abb10e3440"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "326b5217e21e8bf82dc3354a0a5f62abb10e3440"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/run_art_workbench_final.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c21d95e29fad78840c5f68538d4b6f265b48fee"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e6631834cbc4a277c0c573cb000f51ddf9fd241"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c21d95e29fad78840c5f68538d4b6f265b48fee"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/support/art_relay_nine_fixture.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_workflow.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_collaborative_ui.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "515185ac48289bda13d803a9313ceb9401d7ab4f"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "36cdc85f35da2f8e5dff9ba8631b1b7f8c3c6e9b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_003.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c5dc5c65393d9b144fec18bf326c7f2510c06c0b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5dcac9414372687604b9e271a841d23bab9f8296"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5edc510e66e35323c6344019642e61af922071ea"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_creative_cohort.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e53f7b3adafd1eac31771884090c604934eec141"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_extension.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b8c4363166008f9b27c134e2ce9abfdbdc81cda1"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ac64e386b636b9de147b555fac10f90d3d7437fb"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/tests/test_art_workflow_mode_comparison.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_recovery.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_reentrancy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_native_pixel_camera.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "927a6fb0d9a56536e8c1a6f2ed5f51b48b3fcd1c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5d9c1ff001e1e9943c8e1865477099ffcfabea42"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "927a6fb0d9a56536e8c1a6f2ed5f51b48b3fcd1c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_persistent_areas_ordinary_launcher.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c922a7a8063ea85d69e47cd69be35aef69e512bb"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc2466e110379b1e0e01cf6a1d4714afb4c2eb0c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c922a7a8063ea85d69e47cd69be35aef69e512bb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_canvas_reopen.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24b655961a1cf4d702cc462035d56ab64b0ee5c4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24b655961a1cf4d702cc462035d56ab64b0ee5c4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_liquid_edges.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a37bea152fd8c4aa031297ec988228375f07a935"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0a86ccc89763a2aed04fdce7e68c97779311c13b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a37bea152fd8c4aa031297ec988228375f07a935"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_commands.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d2081bb4814bed9dd5cb7a59ab9f1d6c98a754e9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a3e66e55b25582be561dda11c72a1a15818ea5dc"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_input.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "557b538bff760855435b69cd3de941406f7cf697"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "557b538bff760855435b69cd3de941406f7cf697"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_layout.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cbd0ba69a92ff7396203306d1608e1491fe15df9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cbd0ba69a92ff7396203306d1608e1491fe15df9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_preferences_restart.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5fc44c842f3bc4e779326c5c0d504dcb0770a9f3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5fc44c842f3bc4e779326c5c0d504dcb0770a9f3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_professional.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7725075706b3aeee695039f21b0fb735ace51247"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7725075706b3aeee695039f21b0fb735ace51247"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_numeric_focus.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a6e7e1431952c5a0464ccb98a2b10bf66706b20a"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a6e7e1431952c5a0464ccb98a2b10bf66706b20a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_persistent_reflow.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "809b3e43366aaf9aef7f318575ac0f76cfafc3a4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "809b3e43366aaf9aef7f318575ac0f76cfafc3a4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/workbench_save_fault_child.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c64c4fa976dc4c65d72ca7f41482204c539d3ea7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c64c4fa976dc4c65d72ca7f41482204c539d3ea7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/qualify_save_integrity_closure.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b6878f6655102d71e547386a4c7e3319eb7d23ec"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c7ab46ed6be567c6e97184d27a0e94ed7b38200"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/report_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/run_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1e3891d9621912c50220565a3131200df0521e21"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b3175292b0d4c215da0fd84e14c259473f0d817b"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/run_profile_save_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bfd960722d87a6b83ed5fb668c9ad9505af0e6cf"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2b4531698f82e3779115487d48310551e7eb0719"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/run_workbench_save_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a9d4885654413b23f063f15aeb34340ed72b26b3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ca62774f0255e6327491637a34f076695dfa83e9"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/test_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/package_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2e6169cb478ce4c437ab08e54f38a0b4782cc610"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "889e8da80145fca8191b40fd33daee93aac95814"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/wb_ergonomics/common.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f0264e8fac06d8253626d1dccc4578660897b9b7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "92fbaf1dc64a6224d8d302801075364e3b6f3fc0"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/wb_ergonomics/qualification_maintenance.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a0bb39b8cf0bdc11d662734ebfcbf488edf96a25"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b625a1e3b498ef25b11eb62de423d62ec23bdd93"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/wb_ergonomics/setup_engine.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f33a282973bb7f21f0378d20c51d09c25ee835ea"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f33a282973bb7f21f0378d20c51d09c25ee835ea"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/test_maintenance_native_camera_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "41bf1cf203271e815aa8b005ec4130ef51a16a63"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "41bf1cf203271e815aa8b005ec4130ef51a16a63"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/test_maintenance_restart_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "468bc0dcbbd1f2f58cc7bdb9254100535313a2d3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "468bc0dcbbd1f2f58cc7bdb9254100535313a2d3"
+          },
+          "exact_retained": true
+        }
+      ]
+    },
+    {
+      "pr": 881,
+      "head": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+      "branch": "integration/workbench-production-creative-002",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "head_tree": "8eb78d52a7a563307c87d870b0deb87d0af6367b",
+      "changed_paths": 47,
+      "exact_retained_paths": 38,
+      "different_paths": [
+        ".github/workflows/art-workflow-003.yml",
+        "README.md",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/status-and-roadmap.md",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/package_creative_workflow_003.py"
+      ],
+      "different_implementation_paths": [
+        ".github/workflows/art-workflow-003.yml",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/package_creative_workflow_003.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/art-workflow-003.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2b5f60f10bbe25f376353ef375ed6798456fd614"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "54aca4e5bd5d3bc78b3a596c773a4156fafb4b2f"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b49095a5e4bf238a1065663aeefeda19619b9e9d"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e632b5b90515dd7f9eb86896c22b05112fc9be7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc254bc4f69fd33f5f6bb9ef7a54a966d0cc9f69"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ee482394a025963537732a0276972d1dc369c76"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/operations/art-architecture-workflow-003-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/art-workbench-collaborative-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5165277a794f659a479f50c7e26b1ea716f94871"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7765784b497cb97c43ab7219c467a22212b86ea4"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/operations/world-steer-collaborative-architecture.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0ea0d5f5e629022907ec06d5393f918955d8b453"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90c2a1a4dd359bbc9451f10fc89a63f0b74aede8"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "9558e633ae18371615a0ee9306bbaa868afd8abd"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "16d4c98b2404277408bbac61399a7278cf89715a"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-questions-creative-workflow.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b7077f8e08f3a08e326878374dfa77725380151c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/systems/architecture-staged-construction.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "03402d6bd273d1c1805bdaa50c616685f419ec8c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/art-native-context-proposals.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3f4306b40f248978fe1ada64e2f7c1760403abcb"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/creative-workflow-modes.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "05f3afa75fddb36418ccf886d9ed430753fdf601"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "05f3afa75fddb36418ccf886d9ed430753fdf601"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/native-curated-parts.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "207c5006184cb27d22c838db489bef3ae520cd84"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_preview.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "993af76fa9d34223e9177128f96abfc876a731a1"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_proposal.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d9200d5ac0a0f619979dea6be55af30a63935081"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a74a3b35d834a2672ecc7bec2eb1a7846110b792"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "154a9d0397b03015c6ff759104af50693f13e863"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_proposal_notebook.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_next_part.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7ab70106ae53711f55ef863e437b2335c5d55c8"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8008358933dc9cbf1150bd825b04bb57750f4fa3"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_workflow_parts.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/support/art_relay_nine_fixture.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_workflow.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_collaborative_ui.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "515185ac48289bda13d803a9313ceb9401d7ab4f"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "36cdc85f35da2f8e5dff9ba8631b1b7f8c3c6e9b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_003.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c5dc5c65393d9b144fec18bf326c7f2510c06c0b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5dcac9414372687604b9e271a841d23bab9f8296"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5edc510e66e35323c6344019642e61af922071ea"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_creative_cohort.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e53f7b3adafd1eac31771884090c604934eec141"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_extension.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ac64e386b636b9de147b555fac10f90d3d7437fb"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ac64e386b636b9de147b555fac10f90d3d7437fb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_mode_comparison.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_recovery.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_reentrancy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/report_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/run_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1e3891d9621912c50220565a3131200df0521e21"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b3175292b0d4c215da0fd84e14c259473f0d817b"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/test_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/package_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2e6169cb478ce4c437ab08e54f38a0b4782cc610"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "889e8da80145fca8191b40fd33daee93aac95814"
+          },
+          "exact_retained": false
+        }
+      ]
+    },
+    {
+      "pr": 883,
+      "head": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+      "branch": "maintenance/workbench-ergonomics-production-002",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "7b991938a2b66e3d82e062873eac654eada02282",
+      "head_tree": "2bee3484bb8f1f71e76b031c2dc45cfadc865657",
+      "changed_paths": 33,
+      "exact_retained_paths": 28,
+      "different_paths": [
+        ".github/workflows/wb-maintenance-ergonomics.yml",
+        "godot/scripts/main.gd",
+        "godot/tests/test_workbench_maintenance_commands.gd",
+        "tools/wb_ergonomics/common.py",
+        "tools/wb_ergonomics/qualification_maintenance.py"
+      ],
+      "different_implementation_paths": [
+        ".github/workflows/wb-maintenance-ergonomics.yml",
+        "godot/scripts/main.gd",
+        "godot/tests/test_workbench_maintenance_commands.gd",
+        "tools/wb_ergonomics/common.py",
+        "tools/wb_ergonomics/qualification_maintenance.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/wb-maintenance-ergonomics.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "14ae2b8e1debae91ba2f188bd30a79df32ac35b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a1a6a41ae7c96059888dcfb551de738fe80210e6"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/workbench-maintenance-ergonomics-001/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "19070ca20ee9cd54e807c54ce4c9c1b76e789684"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "19070ca20ee9cd54e807c54ce4c9c1b76e789684"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_conversation_editor.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e455b446e810180199a49dfc54f3905351591629"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "07e0dfe8bc5bbd28b7c3b5efe8c54408bfa2c405"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e455b446e810180199a49dfc54f3905351591629"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/depth/workbench_blueprint_backdrop.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c2fae51f017149f4b82e0020e4d4e5a67e659632"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c2fae51f017149f4b82e0020e4d4e5a67e659632"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/depth/workbench_strata_presentation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1d3ca7caf2f8d6886aa60a311d8c5d9c16e18c3f"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/feature_navigation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1f0125e8ed8bf1a117b80cab3bf5e8e417dc685c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "58fcb1af1640e03697bb5e5c9cda809c04b3b208"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/main.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8f8991d42c79e4208a895d754135926bbb3f9124"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3c1d2afb6afc2585a36e8ba24c325f54051cbccd"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b274659abea984908c585c0859674e6a0b80fe47"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "02bfcaa2d13fd946088ae15f3ba29dc157f2f109"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90991cb17d4c60cfd92b4af4241edce9a691d1d8"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/simulation_worker.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fc52e0c2f682defa1c31fd078ff6387d95be43da"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fc52e0c2f682defa1c31fd078ff6387d95be43da"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_actions.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "25b561e254516c1881cf654891770fa988de4bd3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "25b561e254516c1881cf654891770fa988de4bd3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_camera_navigation.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "60cf0a2bde73f2d692dd287cd057950fe0e0a63c"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "60cf0a2bde73f2d692dd287cd057950fe0e0a63c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_input_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "acd2e30cf272185fd35dc0c82c4185b1b04bb343"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "acd2e30cf272185fd35dc0c82c4185b1b04bb343"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_workspace_layout.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3004acc154688a76b84de802e2cfd677230e4c09"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3004acc154688a76b84de802e2cfd677230e4c09"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/workbench_workspace_preferences.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d3695eee575d898eba1a1caa1d3dd3625c388c99"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d3695eee575d898eba1a1caa1d3dd3625c388c99"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/run_art_workbench_final.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c21d95e29fad78840c5f68538d4b6f265b48fee"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e6631834cbc4a277c0c573cb000f51ddf9fd241"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c21d95e29fad78840c5f68538d4b6f265b48fee"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_native_pixel_camera.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "927a6fb0d9a56536e8c1a6f2ed5f51b48b3fcd1c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5d9c1ff001e1e9943c8e1865477099ffcfabea42"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "927a6fb0d9a56536e8c1a6f2ed5f51b48b3fcd1c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_persistent_areas_ordinary_launcher.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c922a7a8063ea85d69e47cd69be35aef69e512bb"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc2466e110379b1e0e01cf6a1d4714afb4c2eb0c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c922a7a8063ea85d69e47cd69be35aef69e512bb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_actor_interaction.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5725b4ad9a98a03a295faf0b4cfcfaa77f9af04d"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "84af809b1f48ea7b1e1efbae543ca06477996b57"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5725b4ad9a98a03a295faf0b4cfcfaa77f9af04d"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_canvas_reopen.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24b655961a1cf4d702cc462035d56ab64b0ee5c4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24b655961a1cf4d702cc462035d56ab64b0ee5c4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_liquid_edges.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a37bea152fd8c4aa031297ec988228375f07a935"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0a86ccc89763a2aed04fdce7e68c97779311c13b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a37bea152fd8c4aa031297ec988228375f07a935"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_commands.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c34ea2c3f391ae7f1b3b49e55d899a0fea74ac30"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a3e66e55b25582be561dda11c72a1a15818ea5dc"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_input.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "557b538bff760855435b69cd3de941406f7cf697"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "557b538bff760855435b69cd3de941406f7cf697"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_layout.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cbd0ba69a92ff7396203306d1608e1491fe15df9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cbd0ba69a92ff7396203306d1608e1491fe15df9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_preferences_restart.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5fc44c842f3bc4e779326c5c0d504dcb0770a9f3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5fc44c842f3bc4e779326c5c0d504dcb0770a9f3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_maintenance_professional.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7725075706b3aeee695039f21b0fb735ace51247"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7725075706b3aeee695039f21b0fb735ace51247"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_numeric_focus.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a6e7e1431952c5a0464ccb98a2b10bf66706b20a"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a6e7e1431952c5a0464ccb98a2b10bf66706b20a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_persistent_reflow.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "809b3e43366aaf9aef7f318575ac0f76cfafc3a4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "809b3e43366aaf9aef7f318575ac0f76cfafc3a4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_workbench_response_retirement.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "80df5792fc82457ed9156bbbe3d1440015f15fbe"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "80df5792fc82457ed9156bbbe3d1440015f15fbe"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/common.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f0264e8fac06d8253626d1dccc4578660897b9b7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "92fbaf1dc64a6224d8d302801075364e3b6f3fc0"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/wb_ergonomics/qualification_maintenance.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a0bb39b8cf0bdc11d662734ebfcbf488edf96a25"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b625a1e3b498ef25b11eb62de423d62ec23bdd93"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/wb_ergonomics/setup_engine.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f33a282973bb7f21f0378d20c51d09c25ee835ea"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f33a282973bb7f21f0378d20c51d09c25ee835ea"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/test_maintenance_native_camera_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "41bf1cf203271e815aa8b005ec4130ef51a16a63"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "41bf1cf203271e815aa8b005ec4130ef51a16a63"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/wb_ergonomics/test_maintenance_restart_qualification.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "468bc0dcbbd1f2f58cc7bdb9254100535313a2d3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "468bc0dcbbd1f2f58cc7bdb9254100535313a2d3"
+          },
+          "exact_retained": true
+        }
+      ]
+    },
+    {
+      "pr": 798,
+      "head": "137db8046a5fc7a52c11683e78317c82051d6425",
+      "branch": "art/workflow-003-20261129",
+      "successor": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "merge_base_with_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "head_tree": "bb0fbd609e60ce5e380aec691c44d4461bb16f37",
+      "changed_paths": 76,
+      "exact_retained_paths": 36,
+      "different_paths": [
+        ".github/workflows/art-workflow-003-extracted-windows.yml",
+        ".github/workflows/art-workflow-003-retained-windows.yml",
+        ".github/workflows/art-workflow-003.yml",
+        "README.md",
+        "docs/README.md",
+        "docs/audits/2026-11-29-art-workflow-003/README.md",
+        "docs/audits/2026-11-29-art-workflow-003/images/architecture-modules-after.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/architecture-modules-before.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/architecture-proposal-after.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/architecture-proposal-before.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/architecture-verified-compact.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/art-context-after.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/art-context-before.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/art-relay-compact.png",
+        "docs/audits/2026-11-29-art-workflow-003/images/art-relay-verified.png",
+        "docs/audits/2026-11-29-art-workflow-003/qualification.json",
+        "docs/audits/2026-12-01-art-workflow-003-extension/README.md",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-advanced-extracted.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-default-region.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-next-part.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-twin-bearing-compact.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-twin-bearing-span.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/art-native-arcology.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/art-notebook-compact.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/art-remaining-plan-review.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/images/art-structured-verified.png",
+        "docs/audits/2026-12-01-art-workflow-003-extension/mode-comparison.json",
+        "docs/audits/2026-12-01-art-workflow-003-extension/prior-attempts.json",
+        "docs/audits/2026-12-01-art-workflow-003-extension/qualification.json",
+        "docs/audits/2026-12-01-art-workflow-003-extension/screenshots.json",
+        "docs/audits/2026-12-01-art-workflow-003-extension/specimen-a-coverage.md",
+        "docs/audits/2026-12-01-art-workflow-003-extension/specimen-b-and-modes.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/status-and-roadmap.md",
+        "docs/systems/creative-workflow-modes.md",
+        "godot/tests/test_art_workflow_extension.gd",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/package_creative_workflow_003.py"
+      ],
+      "different_implementation_paths": [
+        ".github/workflows/art-workflow-003-extracted-windows.yml",
+        ".github/workflows/art-workflow-003-retained-windows.yml",
+        ".github/workflows/art-workflow-003.yml",
+        "godot/tests/test_art_workflow_extension.gd",
+        "tools/ci/run_creative_workflow_003.py",
+        "tools/package_creative_workflow_003.py"
+      ],
+      "rows": [
+        {
+          "path": ".github/workflows/art-workflow-003-extracted-windows.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8a4b694f492caa21310d283e3010c87126d594d2"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": ".github/workflows/art-workflow-003-retained-windows.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "33c1911eb0d13b1552c68fb8bb1efe0c66eb6175"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": ".github/workflows/art-workflow-003.yml",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7925b8b36058ad97ac8cda42f49bb9de004a88e8"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "54aca4e5bd5d3bc78b3a596c773a4156fafb4b2f"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b49095a5e4bf238a1065663aeefeda19619b9e9d"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e632b5b90515dd7f9eb86896c22b05112fc9be7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc254bc4f69fd33f5f6bb9ef7a54a966d0cc9f69"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ee482394a025963537732a0276972d1dc369c76"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e9e2c818a896271a2d93fe3da3bd37abbf0aaff"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "20dafcf49c57da4e37493f5232f9e1830b28dd88"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/architecture-modules-after.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4502acb13ada6f660b116802e8c999882ef04e33"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/architecture-modules-before.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "30ad991ba870596a7d1b6627dedacd313c2f537f"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/architecture-proposal-after.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e182f550df18557c57bb05cba1dfa2fa6cda2884"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/architecture-proposal-before.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "21e217842fa968bd0cb95068f474ce8a58ede855"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/architecture-verified-compact.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3b54014479ae36a3f3c0e09c14bae1a41d36a6b5"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/art-context-after.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bf211fb0fab3da7f08c550fc6a1cca15bacfe147"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/art-context-before.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "89f846964b008541401bd5fc82bc87d49932b43c"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/art-relay-compact.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cf422969157f61b55007db8ff78cbae5c12b2ef9"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/images/art-relay-verified.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0d63afa4c8ec0bc8701b5b1f1ca51d05a1ff9176"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-11-29-art-workflow-003/qualification.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "70d435494779410a22bae625c978e3b841b0c88d"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/README.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "99d00cecf71aa9a36574f70bb816f3272a4cf6e5"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-advanced-extracted.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a2a0c0934a9afb293cacf4ba4f33623abecfa1a9"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-default-region.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b2d599f12bfb8f044cb575b202c0f1c25f551a58"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-next-part.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bb036748ff80cfe7fc2789c8b1287164fc7721e0"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-twin-bearing-compact.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f3bb0e56191824bf1addef949bb6b89840e6ed9f"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/architecture-twin-bearing-span.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ac879372ae52da7e429947b848765e3ba9159e8"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/art-native-arcology.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1f8d3c45ed9054dd1c84e22d4c72e3da0a6089c4"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/art-notebook-compact.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "da2152555f81ff1b2a2decfcfc8698da5687065b"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/art-remaining-plan-review.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "02669d67b4ab371f39b7c16f292d2b1061299443"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/images/art-structured-verified.png",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c3d11efc94971e38f67dabcde70c6373b7ac13a2"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/mode-comparison.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6c956309326ad105d745e7dec4fd1ac6522e23b9"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/prior-attempts.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "010401c592ef944ff6944813ce6b83abdef1ae6a"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/qualification.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d01a178d241fb580047de336a51e876ad3dcc728"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/screenshots.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "35f9945a877974058429b3182d3498b1bc71e0f8"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/specimen-a-coverage.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "17c2a19b1a62251ec56e748017e20cb1a6fcfd97"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/audits/2026-12-01-art-workflow-003-extension/specimen-b-and-modes.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5f4d011ddc22f91c766c49b46d2f2e1643fa8bfe"
+          },
+          "main": null,
+          "successor": null,
+          "exact_retained": false
+        },
+        {
+          "path": "docs/operations/art-architecture-workflow-003-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7009b999f69f51861f71d47c39a14692eccf3b48"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/art-workbench-collaborative-evaluation.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5165277a794f659a479f50c7e26b1ea716f94871"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "56047fbd78b99cd7d0cbd6d400e29fea77d3e751"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7765784b497cb97c43ab7219c467a22212b86ea4"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d0fd603f8e04c564128f1a0f3aad8be2096c6c2c"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/operations/world-steer-collaborative-architecture.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0ea0d5f5e629022907ec06d5393f918955d8b453"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5ba496b71007dddcae304113d7c62ada7d6e5984"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "90c2a1a4dd359bbc9451f10fc89a63f0b74aede8"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "488db5d55e1dc02e774eab95bc4759df7ce1f251"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "9558e633ae18371615a0ee9306bbaa868afd8abd"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "82b6f04789eaf111f4735d9a3167c81a94625224"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "16d4c98b2404277408bbac61399a7278cf89715a"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/reference/retrieval-questions-creative-workflow.json",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8cebe74c8211328917d5bc2c87e32faaf6b76cc0"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b7077f8e08f3a08e326878374dfa77725380151c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8614ec2cfa30909dc991c443d6aedf4ab3bd12f9"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/systems/architecture-staged-construction.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "03402d6bd273d1c1805bdaa50c616685f419ec8c"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d4c007b304cd677876ecf0cade648a95d8ede96"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/art-native-context-proposals.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3f4306b40f248978fe1ada64e2f7c1760403abcb"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c938279250e60b5885fdcbd0e874b528e1cebda2"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "docs/systems/creative-workflow-modes.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "349baafb9a7b77dd3765abd2484a60b289d7e02d"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "05f3afa75fddb36418ccf886d9ed430753fdf601"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "docs/systems/native-curated-parts.md",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "207c5006184cb27d22c838db489bef3ae520cd84"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e4fc35d13d02187e3aae3d6cb29739fbaa1e5d69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_preview.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "993af76fa9d34223e9177128f96abfc876a731a1"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "24129b3645d0f6783100a6705b2a428c4f98ecca"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_authoring_proposal.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d9200d5ac0a0f619979dea6be55af30a63935081"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cc81d7523cd15ecff990c02fb5f31b364183ccc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "a74a3b35d834a2672ecc7bec2eb1a7846110b792"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f949101deb3e375eb1da966f5ecfb73688d57e00"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "154a9d0397b03015c6ff759104af50693f13e863"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aaa315c7cfa1981161ae5aecd46ada641c18e5c3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/art_proposal_notebook.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "196f7909ef28f71d4f087e9916b8a5c0c2f974a5"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2a829935a6b795387cf7f1e8b5a3e12064c6f8dd"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_next_part.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "48fc7b4a05bdebac5282d75f94dace3b3ecbd8e6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_panel.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7ab70106ae53711f55ef863e437b2335c5d55c8"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "161a39888d4274af761445ef698ef95caf3621fa"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_stage_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8008358933dc9cbf1150bd825b04bb57750f4fa3"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "3cb4688be45af91179c384a48143d2fb54f523a9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/batch_lab/architecture_workflow_parts.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8898ae885ba7db6734f378cffa0ae2dd6c1de7e4"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "369da1b47f269c9c95fa2868ab851aef551e0f42"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/scripts/creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ef0632cc671046becd8c582e6ae7c99b79ad9df3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/support/art_relay_nine_fixture.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ed81b33d766c52246b6eef4565002b2b557467af"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_recipes.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e95257525322979aafc898e44ee17b2680b3d7b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_assembly_workflow.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "0c53f7cd9f3f1ecc134da5d0f17a2768c7b91760"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_collaborative_ui.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "515185ac48289bda13d803a9313ceb9401d7ab4f"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b1f277f8acf1494f1d385c3767138cfa091dee28"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "36cdc85f35da2f8e5dff9ba8631b1b7f8c3c6e9b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c72a117bef8ca0cf143a159ca0a89f7108896c8a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_003.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "10288603186b908d77081c73087415fd361875fb"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_architecture_workflow_controls.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c5dc5c65393d9b144fec18bf326c7f2510c06c0b"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d7b5e13f83a91feb3c530f5dd5875c11a002ac69"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_session.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5dcac9414372687604b9e271a841d23bab9f8296"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "237609f311e2ee2598813ce0204724158661cfc3"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_collaboration_workspace.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5edc510e66e35323c6344019642e61af922071ea"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ad3153cafa46d6e116c8938747629eacb551733c"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_creative_cohort.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "main": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e53f7b3adafd1eac31771884090c604934eec141"
+          },
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2d97c6b46ab04dee100c3f8d96ce6b1580f8bde7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_extension.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b8c4363166008f9b27c134e2ce9abfdbdc81cda1"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ac64e386b636b9de147b555fac10f90d3d7437fb"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "godot/tests/test_art_workflow_mode_comparison.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "dd029293ddf17f65543cda9f1df156dcae1bebc9"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_recovery.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e2e82b7fde53e70a7aa45a345594b3a8a0459f7"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_art_workflow_reentrancy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "faf555825e2eefc84555377f1d282c5a1ac64287"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_plan_review.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d4795b0bb8e59f5958f5112511ef96d71642f2b6"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "godot/tests/test_creative_workflow_policy.gd",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "6ca5b6abd6b265cac2cb1e063afc273994542625"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/report_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa23cf657dfeda6cc528711d9f805522028e5084"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/ci/run_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "1e3891d9621912c50220565a3131200df0521e21"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b3175292b0d4c215da0fd84e14c259473f0d817b"
+          },
+          "exact_retained": false
+        },
+        {
+          "path": "tools/ci/test_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a"
+          },
+          "exact_retained": true
+        },
+        {
+          "path": "tools/package_creative_workflow_003.py",
+          "donor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2e6169cb478ce4c437ab08e54f38a0b4782cc610"
+          },
+          "main": null,
+          "successor": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "889e8da80145fca8191b40fd33daee93aac95814"
+          },
+          "exact_retained": false
+        }
+      ]
+    }
+  ]
+}

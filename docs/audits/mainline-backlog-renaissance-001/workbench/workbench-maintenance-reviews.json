@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "number": 848,
+      "head": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Seven byte-verified authored writers and truthful save/refusal reporting is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Seven byte-verified authored writers and truthful save/refusal reporting",
+        "scope_evidence": [
+          "The shared save transaction and seven-writer fault assertions are retained by exact blob or explicitly reviewed source.",
+          "Q5 main.gd adds response-retirement sampling and input ownership without replacing the verified Water save writer.",
+          "The three save drivers add explicit extracted-package identity/source/runtime checks; original fault, retry and fresh-process Reopen predicates remain.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Accepted-main negative control reported success while the file shrank from 475 to 128 bytes and fresh Reopen failed; preserve that adverse control.",
+          "No power-loss durability claim is established.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #848 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 871,
+      "head": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted-main persistence convergence and concurrent Windows replacement is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Accepted-main persistence convergence and concurrent Windows replacement",
+        "scope_evidence": [
+          "Q5 includes the a577739 Windows replacement fix omitted from the earlier cumulative maintenance donor.",
+          "The different main.gd content adds newer lifecycle/input maintenance around the retained verified writer.",
+          "Explicit installed-package identity in the three save drivers preserves the original persistence population.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Retain original Windows concurrent-replacement control and requirement that both admitted writers report truthful success.",
+          "Retain predecessor false-success and failed-Reopen evidence. Successful successor execution does not rewrite those results.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #871 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 872,
+      "head": "9ff27f77ec79b737e53892b65569188dea961137",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Recoverable Art, guided Architecture, notebook and finite-plan authoring is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "9ff27f77ec79b737e53892b65569188dea961137",
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Recoverable Art, guided Architecture, notebook and finite-plan authoring",
+        "scope_evidence": [
+          "Original product implementation is retained. The changed native Art source-drift fixture waits for both native settlement and subsequent stale-source observation.",
+          "The bounded wait, stale-source predicates, retained-prefix assertions and independent native readbacks remain.",
+          "Creative driver/package changes permit explicit Workbench programme identity and immutable extracted-source custody. Canonical guidance explains the stronger wait.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Preserve original extraction failures and source-drift fixture failures.",
+          "A timeout remains a failed functional requirement, not a relaxed predicate.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #872 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 873,
+      "head": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Workbench menus, workspace layout, camera/input ergonomics and response retirement is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Workbench menus, workspace layout, camera/input ergonomics and response retirement",
+        "scope_evidence": [
+          "The workspace layout difference synchronizes preference ticks when the existing popup opens.",
+          "Q5 commands fixture adds two actual framebuffer receipts to the original command assertions.",
+          "The common/qualification drivers add explicit installed identity while retaining the original 21-case population. main.gd includes verified persistence and later paired-retirement correction.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Original campaign 46973997921 passed all three jobs; retain exact original source and artifacts.",
+          "Earlier actor/retirement failures remain separate evidence; successful successor execution does not reproduce every historical thread schedule.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #873 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 874,
+      "head": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Ordinary cumulative persistence, ergonomics and creative maintenance is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Ordinary cumulative persistence, ergonomics and creative maintenance",
+        "scope_evidence": [
+          "Q5 retains the compared component implementation scopes and their original meaningful predicates.",
+          "Q5 additionally restores the corrected Windows replacement writer from #871, corrects creative callback ordering and adds paired response-retirement evidence.",
+          "The eleven differing implementation paths are accounted for by the component reviews and stronger installed/source custody.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Retain Q1 setup failure, Q2/Q3 LFS package refusals, Q4 additive-fixture failure and paired controls.",
+          "Ancestry alone is not semantic proof; earlier qualification does not qualify changed resulting inputs.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #874 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 881,
+      "head": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Creative production completion and portable creative qualification is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "7e9581411b35542f5e124fb74fb3cd19b7544cae",
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Creative production completion and portable creative qualification",
+        "scope_evidence": [
+          "All differing implementation paths are workflow routing or explicit programme/custody adaptations in the creative driver and package verifier.",
+          "Q5 publishes completed Art context before the reentrant callback in workbench_paint_editor_controller.gd, closing the old installed-text limitation.",
+          "Canonical navigation and guide additions point to consolidated owner evaluation while retaining the original creative route.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Preserve original completed-context text limitation shown by installed arcology artifact 15671369557.",
+          "Original creative evaluator artifact 15672371057 from run 47002580544 remains separately named; do not relabel it as Q5 or the session successor.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #881 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 883,
+      "head": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Production ergonomics and reachable native-response retirement correction is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/ergonomics-883-executed-source.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+      "latest_meaningful_executed_source": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Production ergonomics and reachable native-response retirement correction",
+        "scope_evidence": [
+          "Q5 retains donor ergonomics implementation and adds the independent verified Water persistence writer.",
+          "Commands fixture adds two actual framebuffer receipts; original command/retirement assertions remain.",
+          "Qualification drivers add explicit installed source/custody while retaining the original population.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Run 47002691704 failed Linux actor execution after 320.72 seconds; unchanged 300-second progression showed no native/Rapier advancement (92/102).",
+          "Focused run 47011445999 did not reproduce the original schedule and cannot erase that failure.",
+          "Later complete campaign 47025680632 passed all three jobs. Dispatcher source 771c2a3508ea887a4f90959accd2c60fb268a442 differs from actual application 4239af72e7cbd491e587bed1e407ac63727e4e91, independently confirmed in Windows job logs. The PR body still contains the earlier failure disposition.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #883 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 798,
+      "head": "137db8046a5fc7a52c11683e78317c82051d6425",
+      "classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Original and extended Art/Architecture workflow, native verification and authoring is covered by exact retained blobs plus explicitly reviewed later corrections in #880. Every differing implementation path was reviewed; historical qualification and adverse evidence retain their original scope. Retirement remains conditional. This establishes donor scope inclusion, not readiness of the portable entry envelope: the newly reproduced owner-wrapper lifecycle defect remains a correction and qualification dependency.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/workbench/README.md",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/donor-leaf-comparison.json",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/conditional-retirement-register.json",
+        "https://github.com/techrote/cybersand/actions/runs/47023753750",
+        "docs/audits/mainline-backlog-renaissance-001/workbench/delivery-correction-review.json"
+      ],
+      "programme": "Ordinary Workbench maintenance",
+      "programme_basis": "Complete changed-leaf comparison and semantic review of persistence, ergonomics or creative implementation and original obligations",
+      "principal_predecessor": null,
+      "principal_successor": 913,
+      "latest_meaningful_implementation_source": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+      "latest_meaningful_executed_source": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+      "evidence_availability": "Selected successor Q5 actual application qualification and original archive independently authenticated; exact donor source and adverse-evidence references retained. Unknown original executed commit remains null instead of being inferred from a dispatcher or head.",
+      "known_blockers": [
+        "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+        "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+        "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+        "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+        "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+        "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+        "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+      ],
+      "active_ownership": "Original donor ownership preserved. Current mission recommends only owner-controlled conditional archival.",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Original and extended Art/Architecture workflow, native verification and authoring",
+        "scope_evidence": [
+          "Original product implementation is retained except the separately reviewed native source-drift wait; complete original creative populations remain.",
+          "Active creative workflow uses run/attempt-specific artifact names and explicit producer artifact identity.",
+          "Two historical retained/extracted workflow wrappers are deliberately not activated; Q5 full installed/extracted qualification preserves relevant application obligations.",
+          "Different audit images, prior-attempt registers and historical reports remain on the exact original branch. They are historical custody, not missing product features.",
+          "Original Q5 inclusion remains the historical proof layer. Complete production-tree comparison to corrected #913 retains every other Godot production leaf and reconciles five session scripts; the portable owner entry is separately corrected. All 16 B changes are exact in published c6, with no runtime/dependency pointer change. See published-correction-custody.json and delivery-correction-review.json; fresh resulting-source/package gates and physical acceptance remain mandatory."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No uncovered production residual identified within the inspected ordinary Workbench scope.",
+          "historical_evidence": "Retain original exact source, audits, images, failed attempts and package manifests on the original branch; do not merge historical evidence wholesale.",
+          "excluded_scope": [
+            "Optional NetGraph #882 and the wider #796/#849 diagnostic scope are not covered by this decision.",
+            "Session #879/#884 require the separate follow-on and are not superseded by original Q5."
+          ]
+        },
+        "original_failure_evidence": [
+          "Retain seven failed superseded attempts in original prior-attempts.json.",
+          "Original actual application 50374724d6deca8ddcefa7c1a3bd15d715286494 and its 1,634-file evaluator remain separately identified.",
+          "Retain later Art run 46589077183 and original Linux/Windows artifacts 15459795596/15460098272. No live-model or physical-owner acceptance is established.",
+          "Actual pinned-engine replay of the original 3313/Q5 evaluator wrapper showed missing current_scene, a still-live unowned root Main and a no-op launcher return; direct Main startup also bypasses normal initial worker-preference application. Preserve the original negative receipt and exact source."
+        ],
+        "artifact_retention": [
+          "Preserve original immutable evaluators and manifests under their original source/run/attempt; archive Actions artifacts before expiry.",
+          "Retain original positive, negative, refusal, timeout, setup-error and incomplete-population records.",
+          "Preserve Q5 artifact 15682949186 and independent archive audit 15686305597, and the exact byte-verified inner Q5 archive; do not relabel as an integrated successor.",
+          "Retain original 3313 full-GDE assertion failures, Windows liquid-host abnormal retirement and session parent-budget reducer refusal; keep subsequent corrective probes and hosted campaigns under their own source identities."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of selected ordinary Workbench admission, including physical Windows evaluation.",
+          "Qualification of changed resulting application, workflow, runtime or accepted-main inputs, including the A01 CI foundation; original Q5 greens do not qualify a changed combined source.",
+          "Owner-approved evidence retention and explicit closure decision after successor acceptance.",
+          "Correct the actual portable owner wrapper: establish SceneTree.current_scene through FeatureLauncher, apply saved next-session worker preferences, follow replacement scenes, and prove actual installed Workspace/F2 return, reopen and natural close. Original Q5 and 3313 do not establish this envelope.",
+          "Execute complete applicable original Linux/Windows source and selected-package populations on the corrected resulting source, preserving every predicate, watchdog and parent budget. Authenticate the chosen immutable archive, prove complete application/runtime/profile input inclusion and independently execute its actual owner wrapper before transferring evidence.",
+          "Obtain explicit physical owner acceptance of the corrected Windows evaluator after technical gates pass. Preserve original Q5 byte-identically as a known-limitation historical reference; it cannot clear the reproduced navigation and initial-preference blocker.",
+          "Refresh the exact selected successor head and complete tree after correction and owner-approved mainline admissions; preserve original failures, receipt refusals and artifact custody before a separate explicit closure decision."
+        ],
+        "closure_rationale": "The intended useful ordinary Workbench scope of #798 is represented through the reviewed Q5 foundation in corrected #913. Close only after its exact final qualified source is accepted, required physical evaluation passes, and original evidence/artifact retention is approved. Retain this exact original branch.",
+        "branch_retention": "RETAIN exact original branch and all original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    }
+  ]
+}
