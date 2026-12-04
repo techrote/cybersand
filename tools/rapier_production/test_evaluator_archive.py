@@ -124,6 +124,8 @@ class EvaluatorCustody(unittest.TestCase):
 
 class ConsumerGraphicalCustody(unittest.TestCase):
     """Encoded capture controls only; they do not claim graphical execution."""
+    CAPTURE_IDS = ['fall-contact-fragments', 'actual-acid-fragments', 'actual-lava-ignition']
+    CAPTURE_PREFIX, CAPTURE_FIELD = 'object-shard-', 'case'
     @staticmethod
     def png(width=1920, height=1080):
         def chunk(kind, data):
@@ -137,8 +139,8 @@ class ConsumerGraphicalCustody(unittest.TestCase):
         self.root = Path(temporary.name)
         self.images = self.root / 'images'
         self.images.mkdir()
-        self.expected = ['fall-contact-fragments', 'actual-acid-fragments', 'actual-lava-ignition']
-        self.prefix, self.field = 'object-shard-', 'case'
+        self.expected = list(self.CAPTURE_IDS)
+        self.prefix, self.field = self.CAPTURE_PREFIX, self.CAPTURE_FIELD
         self.terminal = {'ok': True, 'failures': [], 'platform': 'Windows', 'display': 'Windows',
                          'renderer': 'gl_compatibility', 'captures': []}
         image = self.png()
@@ -152,7 +154,7 @@ class ConsumerGraphicalCustody(unittest.TestCase):
 
     def test_complete_capture_set_reads_actual_encoded_dimensions_and_hashes(self):
         rows = self.verify()
-        self.assertEqual(len(rows), 3)
+        self.assertEqual(len(rows), len(self.expected))
         for name, value in rows.items():
             self.assertEqual((value['width'], value['height']), (1920, 1080))
             self.assertEqual(value['sha256'], sha((self.images / name).read_bytes()))
@@ -167,7 +169,7 @@ class ConsumerGraphicalCustody(unittest.TestCase):
 
     def test_missing_or_duplicate_specimen_refused_despite_success_terminal(self):
         original = copy.deepcopy(self.terminal['captures'])
-        for changed in [original[:-1], [original[0], original[0], original[2]]]:
+        for changed in [original[:-1], [original[0]] * len(original)]:
             self.terminal['captures'] = changed
             with self.assertRaisesRegex(ValueError, 'omitted, duplicated or replaced'):
                 self.verify()
@@ -199,6 +201,24 @@ class ConsumerGraphicalCustody(unittest.TestCase):
         (self.images / 'old.png').write_bytes(self.png())
         with self.assertRaisesRegex(ValueError, 'Unexpected or stale'):
             self.verify()
+
+
+class CumulativeGraphicalCustody(ConsumerGraphicalCustody):
+    """The unchanged shipped cumulative fixture uses full IDs as PNG stems."""
+    CAPTURE_IDS = ['cumulative-mechanical-authoring', 'cumulative-mechanical-fragments']
+    CAPTURE_PREFIX, CAPTURE_FIELD = '', 'specimen'
+
+    def verify(self):
+        return review.verify_cumulative_captures(self.terminal, self.images)
+
+    def test_abbreviated_or_double_prefixed_specimen_ids_are_refused(self):
+        original = copy.deepcopy(self.terminal['captures'])
+        for prefix in ('', 'cumulative-mechanical-cumulative-mechanical-'):
+            self.terminal['captures'] = copy.deepcopy(original)
+            for row in self.terminal['captures']:
+                row['specimen'] = prefix + row['specimen'].removeprefix('cumulative-mechanical-')
+            with self.subTest(prefix=prefix), self.assertRaisesRegex(ValueError, 'omitted, duplicated or replaced'):
+                self.verify()
 
 
 if __name__ == '__main__':

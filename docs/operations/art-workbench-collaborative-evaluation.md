@@ -619,6 +619,20 @@ Windows uses the established hosted ANGLE path. The runner preserves per-case
 original logs, source/tree/runtime identities, checks, failures, timeouts and
 phase duration. It is a fixture cohort with zero real-model calls.
 
+Current source/runtime admission runs before the Art workflow starts an engine
+process. `tools/ci/check_art_runtime.py` reuses the existing Art materialized-pair
+check and repository provenance validators; it refuses changed native inputs,
+unmaterialized libraries and payloads that differ from their committed identities.
+The collaborative runner repeats this admission and binds the native provenance
+to the actual execution platform. This check establishes runtime custody only;
+the complete application workload and original deadlines still apply.
+
+The cumulative recovery branch can request the three existing Art workflows by
+changing `tools/fixtures/cumulative-admission-art-request.json`. Other recovery
+documentation pushes do not request this additional campaign. Historical failures
+and the recovered-source disposition are recorded in the
+[4 December recovery audit](../audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md).
+
 The successor package wrapper requires fresh source-matched headless and
 displayed Windows receipts and the full-qualification source decision. It
 reuses the established fresh-source archive, exact runtime, complete immutable
