@@ -158,6 +158,13 @@ Scene synthetic(const std::string& name, int w, int h) {
         // probe = the block's starting footprint.
         box(s, 200, 40, 280, 340, Wt);
         s.probe = {200, 0, 80, 360};
+    } else if (name == "ledge") {
+        // Open-sided Water standing on a shelf that ends at a lip over a
+        // drop (the owner's tilted-tank waterwall); probe = the shelf water.
+        box(s, 160, 300, 600, 304, W);
+        box(s, 596, 120, 600, 300, W);
+        box(s, 160, 160, 596, 300, Wt);
+        s.probe = {160, 0, 436, 300};
     } else if (name == "bell") {
         // Diving bell: an inverted container whose trapped air is pushed on by
         // a deep pool. With air-pocket pressure the inside level stays well

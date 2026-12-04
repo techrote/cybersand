@@ -747,6 +747,13 @@ void World::advance_pressure_bulk(TickStats& stats) {
         const auto& task = state.row_tasks[task_index];
         auto& scratch = state.scratch[task_index];
         scratch.lips.clear();
+        // Open faces: Water with at least kFaceHead rows of head beside open
+        // Empty (or a falling sheet) leaves at its Torricelli speed.
+        constexpr std::int64_t kFaceHead = 4;
+        // Head (and air gauge) units count kHeadScale times in the sideways
+        // push, so the body spreads with half Ballistic Water's gravity (the
+        // PF constants give about 1/8); overfill stiffness keeps its weight.
+        constexpr std::int64_t kHeadScale = 4;
         // Lay out the task's chunks along x; gaps between slots stay solid.
         const auto first_slot = state.by_row[task.first];
         const auto last_slot = state.by_row[task.first + task.count - 1];
@@ -827,12 +834,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         const auto h = slot.chunk->pressure->head[at];
                         const auto over = static_cast<std::int64_t>(scratch.over[i]);
                         scratch.sample[i] = (h == PressureChunk::kNoHead ? scratch.mass[i] + over
-                                                                         : static_cast<std::int64_t>(h)) + stiffness * over;
+                                                                         : static_cast<std::int64_t>(h)) * kHeadScale + stiffness * over;
                         scratch.sample_ok[i] = 1;
                     } else if (!masked && material == Material::Empty) {
                         const auto label = slot.chunk->pressure->cells[at].gas;
                         if (label != gauge_label) { gauge_label = label; gauge_value = pressure_->gauge_of_label(label); }
-                        scratch.sample[i] = gauge_value;
+                        scratch.sample[i] = gauge_value * kHeadScale;
                         scratch.sample_ok[i] = 1;
                     }
                 }
@@ -853,7 +860,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 std::int64_t gradient = 0;
                 if (i < 2 || i + 2 >= width || scratch.gap[i - 2] != 0U || scratch.gap[i - 1] != 0U ||
                     scratch.gap[i + 1] != 0U || scratch.gap[i + 2] != 0U) {
-                    gradient = pressure_lateral_gradient(x, y);
+                    gradient = pressure_lateral_gradient(x, y) * kHeadScale;
                 } else {
                     const auto own = scratch.sample[i];
                     const bool l1 = scratch.sample_ok[i - 1] != 0U, r1 = scratch.sample_ok[i + 1] != 0U;
@@ -879,6 +886,38 @@ void World::advance_pressure_bulk(TickStats& stats) {
                     const auto roll = static_cast<std::int64_t>(deterministic_random(x, y, 230U));
                     if ((remainder < 0 ? -remainder : remainder) * 256 > roll * scale) delta += remainder < 0 ? -1 : 1;
                     flow += delta;
+                }
+                if (!in_air && scratch.sample[i] >= kFaceHead * kHeadScale * maximum) {
+                    // Open face: deep Water beside open Empty at atmospheric
+                    // pressure, or beside a sheet already falling over a lip
+                    // (which carries no pressure either), leaves at its
+                    // Torricelli speed (one cell per tick at most), so the face
+                    // drains faster than the body behind refills it and the
+                    // surface draws down toward the edge instead of standing as
+                    // a wall.
+                    const auto open_side = [&](std::size_t n) {
+                        return (scratch.kind[n] == 1 && scratch.sample[n] <= 0) || (scratch.kind[n] == 2 && scratch.air[n] != 0U);
+                    };
+                    const bool left = i > 0 && open_side(i - 1);
+                    const bool right = i + 1 < width && open_side(i + 1);
+                    if (left || right) {
+                        const auto way = left && right ? (flow != 0 ? (flow < 0 ? -1 : 1) : deterministic_direction(x, y))
+                                                       : (left ? -1 : 1);
+                        // v^2 = 2 g d with Ballistic Water's gravity (18/256 cell
+                        // per tick^2), d in rows of head, v in flow units.
+                        const auto square = scratch.sample[i] * (36 * P::kFlowScale * P::kFlowScale / 256) /
+                                            (kHeadScale * maximum);
+                        std::int64_t speed = P::kFlowScale;
+                        if (square < speed * speed) {
+                            std::int64_t low = 0, high = P::kFlowScale;  // integer square root
+                            while (low < high) {
+                                const auto mid = (low + high + 1) / 2;
+                                if (mid * mid <= square) low = mid; else high = mid - 1;
+                            }
+                            speed = low;
+                        }
+                        if (speed > (flow < 0 ? -flow : flow) || (flow < 0) != (way < 0)) flow = way * speed;
+                    }
                 }
                 if (flow != 0 && !in_air) {
                     const auto magnitude = flow < 0 ? -flow : flow;

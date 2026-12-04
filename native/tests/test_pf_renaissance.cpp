@@ -391,6 +391,50 @@ void bulk_falls_accelerate_and_stay_whole() {
         for (int x = 0; x < 64; ++x) if (one->get(x, y) == Material::Water) { top = y; break; }
     check(248 - top <= 16, "the landed block still stands " + std::to_string(248 - top) + " rows tall");
 }
+// B2 owner feedback (2026-12-04): Water standing on a shelf that ends at an
+// open lip must not hold a full-height wall there. The face leaves at its
+// Torricelli speed (one cell per tick at most), the body behind spreads with
+// half Ballistic Water's gravity, and the drawdown reaches the far wall.
+std::unique_ptr<World> ledge_scene(std::uint32_t workers) {
+    auto config = base_config(2, workers);
+    config.pressure_bulk_transport = true;
+    auto w = std::make_unique<World>(config);
+    const RectI64 extent{0, 0, 192, 160};
+    w->reserve_region(extent);
+    w->configure_transient_obstacles(extent);
+    fill(*w, 0, 152, 192, 8, Material::Wall);
+    fill(*w, 40, 120, 120, 4, Material::Wall);   // shelf, open at x = 40
+    fill(*w, 156, 40, 4, 80, Material::Wall);    // far wall
+    fill(*w, 40, 70, 116, 50, Material::Water);  // 50 rows deep
+    return w;
+}
+
+void bulk_open_face_draws_down() {
+    auto one = ledge_scene(1), four = ledge_scene(4);
+    const RectI64 all{0, 0, 192, 152}, shelf{40, 0, 116, 120};
+    const auto water = one->water_quantity(all);
+    std::unique_ptr<World> restored;
+    for (int tick = 1; tick <= 120; ++tick) {
+        (void)one->tick(); (void)four->tick();
+        if (restored != nullptr) {
+            (void)restored->tick();
+            check(one->physical_state_hash() == restored->physical_state_hash(),
+                  "restored open face diverged at tick " + std::to_string(tick));
+        }
+        check(one->physical_state_hash() == four->physical_state_hash(),
+              "open face differs between one and four workers at tick " + std::to_string(tick));
+        check(one->water_quantity(all) == water, "open face changed the Water quantity at tick " + std::to_string(tick));
+        // Mid-pour save/restore continuity.
+        if (tick == 60) restored = World::restore_physical_state(one->config(), one->save_physical_state());
+    }
+    // The one-cell-per-tick body kept about 4624 cells on the shelf and the
+    // far column full (50 rows) at tick 120.
+    const auto left = one->water_quantity(shelf) / 255U;
+    check(left <= 4000U, "the open face drained too slowly (" + std::to_string(left) + " cells left)");
+    int far = 0;
+    for (int y = 0; y < 120; ++y) far += one->get(150, y) == Material::Water ? 1 : 0;
+    check(far <= 45, "the drawdown never reached the far wall (" + std::to_string(far) + " rows)");
+}
 } // namespace
 
 void test_pf_renaissance_gas_modes() {
@@ -401,4 +445,5 @@ void test_pf_renaissance_gas_modes() {
     bulk_transport_keeps_bodies_whole_and_transmits();
     bulk_ballistic_pour_conserves();
     bulk_falls_accelerate_and_stay_whole();
+    bulk_open_face_draws_down();
 }
