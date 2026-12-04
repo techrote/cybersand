@@ -436,6 +436,88 @@ copy). Cost, ABBA against `1f6529228` (n=2, 4 workers): vessels +14.1%, deep
 (+30.9% with ballistic pour, where more Water now pours and flies). Still open:
 a short step remains at the lip of a deep tank late in a drain.
 
+### ADAPTIVE-SPILL-HYDRODYNAMICS-001: Salva reference and B2 inertia (2026-12-04)
+
+Owner brief: resolve the residual lip waterwall in the owner's `water-silly`
+tank, use Salva (techrote/cybersand#893; the owner's extracted Windows copy of
+evaluator `ac49070b`, run unmodified from a scratch copy) as a comparative
+reference, improve the existing native solvers rather than add a new one.
+Owner clarification during the run: Salva's advantage is horizontal inertia
+(a slosh throws Water over the lip), not gravity; native gravity stays.
+
+**Apparatus** (`native/bench/spill/`): `salva_silly_probe.gd` loads the saved
+water-silly setup with its native Water edits turned into erases and admits
+the same Water cells (exported canvas) as a spacing-8 particle lattice (1,490
+particles; 64 cells each, Salva's own particle volume is 51.2 cells, a 20%
+volume mismatch) plus one free-fall tracer; positions every 15 steps for 1,200
+steps (20 s; Salva advances 1/60 s per step). Native runs: bench
+`silly-canvas` (`framedir=` PGM + Ballistic parcels every 15 ticks, one tick =
+1/60 s assumed), 6 workers, Ballistic Water + Bulk ballistic pour 8 (owner
+default). `spill_metrics.py`: tank geometry from the canvas (lip x 377, floor
+367), column Water quantity above the floor (ragged surfaces do not count as
+walls), waterwall ratio R = depth 2–10 cells from the lip / depth 64–128 cells
+upstream (≈1 wall; ≈0.48 ideal free overfall), lip step, discharge efficiency
+C = q / H^1.5 against the 2D free-overfall value 0.544·sqrt(g), throw reach
+120 rows below the lip.
+
+**Findings.**
+
+- Salva gravity measured on the tracer: 0.2722 cells/step² (980/s²) = 3.87×
+  native Ballistic Water's 18/256; most of Salva's faster drain is gravity.
+- Discharge efficiency (median, ticks ≥ 150): exact PF 14%, B2 without edge
+  zones 28%, B2 edge zones (`166143ddb`) 35%, Salva 76% (of its own gravity's
+  value). Native Water left the lip at a third of the physical rate.
+- Lip row dumps: velocity fell toward the lip (−0.75 → −0.17 cells/tick) and
+  the far half of the tank was still (±0.1, random sign). A refused push into
+  the slow falling sheet braked the lip; the body never built a surge.
+- Head samples across the hump at one row jumped by ~80 rows between columns
+  25 cells apart: column heads under a ragged surface are cell-scale noise, and
+  the 2-cell PF stencil let that noise swamp the body's real slope (a heap
+  stayed standing > 5 s; Salva levels in ~2 s).
+
+**Changes (B2, opt-in `pressure_bulk_inertia`, Workbench PF bulk inertia;
+off is hash-identical to `166143ddb`).**
+
+1. Sideways inertia up to 3 cells per tick: each cell per tick above one is a
+   transport sweep over runs of supported Water that fast (excess only; falling
+   Water and the zone ends excluded, as in the edge zones).
+2. Body pressure gradient smoothed over 8 cells inside Water (window stops at
+   solids/gaps; within two cells of air the stencil stays). Tested 4/8/16
+   (C 40/43/45%); 8 chosen.
+3. Open-face launch with Bulk ballistic pour: face cells become Ballistic
+   Water thrown horizontally at sqrt(2 g d + u²) (Bernoulli; own per-band
+   budget; spawn in the face cell). Initially every launch was refused (spawn
+   cell must be empty or falling, and sheet launches used the shared budget
+   first); fixed. Throw reach 120 rows below: 62 → 117 cells.
+4. Extra (zone) sweeps keep velocity; two zone sweeps instead of six; landing
+   splash up to 3 cells per tick. 6 zone sweeps lowered R further, 0 raised it
+   (0.71).
+
+Rejected along the way: full two-pass B2 (withdrawn earlier); head scale 6/8
+with inertia (smoother brink but lower discharge, C 23/18%).
+
+**Results, water-silly, ballistic pour 8, 6 workers** (inertia off → on):
+C 35% → 41%; Water left in the tank at 20 s 49.8 k → 33.1 k cells; R at
+5/10/15/20 s 0.31/0.55/0.54/0.57 → 0.49/0.56/0.47/0.52; reach 63 → 146; the
+landed heap levels by ~2.5 s instead of persisting past 5 s (frame series and
+comparison images retained in the session scratch). Gas on: 59/10 compartments
+at ticks 347/1200 (capacity 1024). One/six workers agree; quantity exact.
+Cost, ABBA (n=2, off vs on): owner scene −5.8% (pour) / −4.2%, vessels −8.8%,
+deep +5.1%, dam break +1.4%, stress-canvas +3.4%, bell −10.5%. Native 193/193
+(WSL g++-13 -O2, new `bulk_inertia_carries_water_over_the_edge`: drains below
+6,050 cells by tick 120 vs 6,192 off, velocity above one cell per tick
+observed, restore at tick 60 exact, four workers agree, refused without bulk
+transport).
+
+**Retained limitations.** Discharge stays below Salva's efficiency (41% vs
+76%); a short lip step remains late in a drain; the face-launch fan is sparser
+and noisier than Salva's coherent nappe. The gas-on diving bell fills more
+with inertia (B2 already vented most of the bell's air before: 641 k vented
+by tick 600 at `166143ddb`); exact PF keeps the bell's air. Salva-assisted
+discharge (#893's FreeMass mass8 journal) was not wired to PressureFlow: the
+native fix addressed the measured cause first; a PressureFlow transfer
+contract, smaller particle radius and momentum handoff remain proposals.
+
 ## Optimization register
 
 | ID | Hypothesis | Result | Correctness | Disposition |

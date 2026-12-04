@@ -398,9 +398,19 @@ format and marked in the physical hash domain. Neither is PressureFlow-exact.
   transport-only sweeps: supported Water there moves up to seven cells per
   tick sideways, never across the zone's ends, never out of a cell with Water
   above it, and falling Water is left alone, so the stretch before a lip
-  outruns the body and the surface draws down over the lip. On this Draft
-  branch an owner launch (`--workbench`) starts PressureFlow Water with PF
-  bulk and Bulk ballistic pour for testing. Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
+  outruns the body and the surface draws down over the lip. Opt-in
+  `pressure_bulk_inertia` (Workbench **PF bulk inertia**) keeps sideways
+  velocity up to `kBulkFlowCells` (3) cells per tick — each cell per tick above
+  one is a transport sweep over the runs of supported Water that fast —,
+  smooths the body's pressure gradient over 8 cells inside Water (column heads
+  under a ragged surface are cell-scale noise; within two cells of air, solids
+  or gaps the stencil stays), launches open faces as Ballistic Water at their
+  Bernoulli speed sqrt(2gd + u²) when Bulk ballistic pour is on (own per-band
+  budget, spawning in the face cell), uses two edge-zone moves, and lets a
+  landing splash reach three cells per tick. Off is exactly the previous B2.
+  On this Draft branch an owner launch (`--workbench`) starts PressureFlow
+  Water with PF bulk, Bulk ballistic pour and PF bulk inertia for testing.
+  Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
   ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
   Water and lets Ballistic Water pass through falling streams.
   Owner-feedback revision and evidence: the
