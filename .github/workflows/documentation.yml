@@ -2,7 +2,7 @@ name: Documentation and provenance
 
 on:
   push:
-    branches: [main]
+    branches: [main, qualification/mainline-backlog-docs-corrected-001]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
@@ -135,6 +135,23 @@ jobs:
           mkdir -p build/retrieval
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --output build/retrieval/frozen.json
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output build/retrieval/challenges.json
+      - name: Evaluate the recovered map authoring retrieval questions
+        run: |
+          mkdir -p build/backlog-map-retrieval
+          git rev-parse HEAD > build/backlog-map-retrieval/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > build/backlog-map-retrieval/source-tree.txt
+          echo '791559a6badb507556e1ba49f565c25d721018cd50b204123d8c4e3935fced59  docs/reference/retrieval-questions-map-authoring.json' | sha256sum --check --strict
+          sha256sum docs/reference/retrieval-questions-map-authoring.json tools/docs/retrieval_eval.py > build/backlog-map-retrieval/inputs.sha256
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-map-authoring.json --output build/backlog-map-retrieval/map-authoring.json
+          python3 -c 'import json, pathlib, sys; r=json.loads(pathlib.Path("build/backlog-map-retrieval/map-authoring.json").read_bytes()); ok=(r.get("fixture_sha256")=="791559a6badb507556e1ba49f565c25d721018cd50b204123d8c4e3935fced59" and r.get("summary",{}).get("questions")==10 and [x.get("id") for x in r.get("results",[])]==["MAPGUIDE%02d"%n for n in range(1,11)]); print(json.dumps({"registered_population_complete":ok,"summary":r.get("summary",{})},sort_keys=True)); sys.exit(0 if ok else 1)'
+      - name: Retain the additive map retrieval evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backlog-map-retrieval-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/source/build/backlog-map-retrieval/
+          if-no-files-found: warn
+          retention-days: 90
       - name: Validate Git LFS objects and whitespace
         run: |
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" git lfs fsck
