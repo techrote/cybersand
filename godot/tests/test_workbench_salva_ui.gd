@@ -117,16 +117,29 @@ func capture(name_text: String) -> void:
 			positions.append_array(transferred.get("positions",PackedVector2Array()))
 		var visible_samples := 0
 		var blue_samples := 0
+		# canvas_point() is in the logical viewport coordinates used by
+		# push_input(..., true). A submitted root texture is already stretched.
+		# Godot 4.7 Viewport::_update_global_transform applies this transform
+		# to rendering; Window::get_final_transform also includes the outer
+		# letterbox offset, which is absent from get_texture().get_image().
+		var canvas_to_framebuffer: Transform2D = root.get_stretch_transform()*root.global_canvas_transform
+		var sampled_points: Array[Dictionary] = []
 		for point: Vector2 in positions:
 			var screen := canvas_point(point.floor()+Vector2(0.5,0.5))
 			if not host.world_view.get_global_rect().has_point(screen): continue
-			var sample := Vector2i(screen.round())
+			var sample := Vector2i((canvas_to_framebuffer*screen).round())
 			if sample.x<0 or sample.y<0 or sample.x>=pixels.get_width() or sample.y>=pixels.get_height(): continue
 			visible_samples += 1
 			var color := pixels.get_pixelv(sample)
 			if color.b-color.r>0.15 and color.b-color.g>0.1 and color.g>0.2: blue_samples += 1
+			if sampled_points.size()<8:
+				sampled_points.append({"world":str(point),"logical_canvas":str(screen),
+					"framebuffer_pixel":str(sample),"color":color.to_html()})
 		if visible_samples>0: expect(blue_samples>0,"submitted framebuffer contains visible particle Water at actual World coordinates")
-		pixel_receipt = {"graphical":true,"visible_particle_samples":visible_samples,"blue_particle_samples":blue_samples}
+		pixel_receipt = {"graphical":true,"visible_particle_samples":visible_samples,"blue_particle_samples":blue_samples,
+			"framebuffer_size":str(pixels.get_size()),"logical_viewport_rect":str(root.get_visible_rect()),
+			"canvas_to_framebuffer":str(canvas_to_framebuffer),"window_final_transform":str(root.get_final_transform()),
+			"sampled_points":sampled_points}
 	var snapshot := fluid().duplicate()
 	snapshot.erase("positions")
 	captures.append({"name":name_text,"screenshot":filename,"fluid":snapshot,"native_tick":host.latest_snapshot.tick_index,

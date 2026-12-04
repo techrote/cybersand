@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand-salva-hosted-adverse-v1",
+  "source": "910116e73ff88a645dea052a860b49737de2aa62",
+  "run_id": 47261241311,
+  "application_linux_job": 144801366049,
+  "artifact_id": 15806279705,
+  "artifact_bytes": 686052,
+  "artifact_sha256": "b5dfe763b3ec4fc1762f168fbbbe546a5504dc4ce80bb3fc576df1aa801e3c9d",
+  "status": "FAIL",
+  "headless_status": "PASS",
+  "graphical_ui_status": "PASS",
+  "graphical_physics_status": "FAIL",
+  "performance_status": "NOT_RUN",
+  "archive_status": "NOT_RUN",
+  "retained": [
+    {
+      "original_member": "headless/receipt.json",
+      "retained_file": "linux-headless-receipt.json",
+      "bytes": 301417,
+      "sha256": "0812ed891844b04a405938e9c0d85b497195e6698a8a5be56067a6e79ec1e0a1"
+    },
+    {
+      "original_member": "graphical/receipt.json",
+      "retained_file": "linux-graphical-receipt.json",
+      "bytes": 257325,
+      "sha256": "c9ff8867b9974f04cb846f80038bac8078c2ac057d6c871b02109b30e4aeb57d"
+    },
+    {
+      "original_member": "graphical/salva-physics.log",
+      "retained_file": "linux-graphical-physics.log",
+      "bytes": 10002,
+      "sha256": "53e863a7a9b1f5ad9f32f324c0c9cf80ca1044e3ab995bd47b66160ae6c02d58"
+    },
+    {
+      "original_member": "graphical/salva-physics/workbench-salva-physics.json",
+      "retained_file": "linux-graphical-physics.json",
+      "bytes": 7761,
+      "sha256": "74672f5fa6cd78a2d93d688b32eafa1d9dd77fe042a6cc4f73b03633c0d14916"
+    }
+  ],
+  "observation": "Dam numerical retention and release witnesses passed; graphical pixel predicate failed at dam-released. Original image contains visibly aligned blue fluid and native terrain. Image dimensions1280x720 differ from reported window1280x800; cause investigation pending. This is retained as a failed graphical gate."
+}

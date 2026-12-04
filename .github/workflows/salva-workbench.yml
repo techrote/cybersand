@@ -211,16 +211,18 @@ jobs:
       - name: Execute graphical compatibility probe on Windows
         if: always() && steps.headless.outcome == 'success' && runner.os == 'Windows'
         run: python tools/salva_workbench/run_probes.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/graphical --graphical
+      # Preserve measurements after a graphical refusal; evaluator assembly
+      # below still requires cumulative success of every original gate.
       - name: Measure actual integrated headless populations
-        if: success()
+        if: always() && steps.headless.outcome == 'success'
         run: python tools/salva_workbench/run_profiles.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/performance-headless
       - name: Measure graphical presentation on Linux
-        if: success() && runner.os == 'Linux'
+        if: always() && steps.headless.outcome == 'success' && runner.os == 'Linux'
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: xvfb-run -a -s '-screen 0 1920x1080x24' python tools/salva_workbench/run_profiles.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/performance-graphical --graphical
       - name: Measure graphical presentation on Windows
-        if: success() && runner.os == 'Windows'
+        if: always() && steps.headless.outcome == 'success' && runner.os == 'Windows'
         run: python tools/salva_workbench/run_profiles.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/performance-graphical --graphical
       - name: Prepare redistributable dependency custody
         if: success() && runner.os == 'Windows'
@@ -295,16 +297,18 @@ jobs:
       - name: Execute graphical compatibility probe on Windows
         if: always() && steps.headless.outcome == 'success' && runner.os == 'Windows'
         run: python tools/salva_workbench/run_probes.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/graphical --graphical
+      # Preserve measurements after a graphical refusal; evaluator assembly
+      # below still requires cumulative success of every original gate.
       - name: Measure actual integrated headless populations
-        if: success()
+        if: always() && steps.headless.outcome == 'success'
         run: python tools/salva_workbench/run_profiles.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/performance-headless
       - name: Measure graphical presentation on Linux
-        if: success() && runner.os == 'Linux'
+        if: always() && steps.headless.outcome == 'success' && runner.os == 'Linux'
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: xvfb-run -a -s '-screen 0 1920x1080x24' python tools/salva_workbench/run_profiles.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/performance-graphical --graphical
       - name: Measure graphical presentation on Windows
-        if: success() && runner.os == 'Windows'
+        if: always() && steps.headless.outcome == 'success' && runner.os == 'Windows'
         run: python tools/salva_workbench/run_profiles.py --engine-archive "$RUNNER_TEMP/godot.zip" --native-manifest build/salva-native/native-candidate.json --output build/salva-workbench/performance-graphical --graphical
       - name: Prepare redistributable dependency custody
         if: success() && runner.os == 'Windows'
