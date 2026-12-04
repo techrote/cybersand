@@ -21,6 +21,29 @@ pagination, exact-head reviews, applicable gate evidence and failure/artifact
 custody. [Focused questions](retrieval-questions-backlog-register.json) supplement
 the unchanged frozen sets. Branch-target metadata is not scientific execution order.
 
+## Ordinary Workbench production 002
+
+Use the [portable Workbench owner routes](../operations/workbench-production-002-evaluation.md)
+for camera and command discovery, six workspace presets, independent text scaling,
+Save/Reopen, preference recovery, offline Art and multipart Architecture. The
+[admission register](../audits/workbench-production-completion-002/admission-register.md)
+owns qualification dispositions and the independent component sequence. New
+[focused questions](retrieval-questions-workbench-production-002.json) supplement
+the original creative and general question populations. NetGraph is absent from
+this ordinary candidate; its separate measurements do not qualify enabled modes.
+
+## Creative Art and Architecture workflow 003
+
+Use the [first-use and recovery route](../operations/art-architecture-workflow-003-evaluation.md)
+for Review context, Approve and send, local correction, saved proposal reuse,
+connected assembly recipes, inspected next-part suggestions and native results.
+The [mode and approval contract](../systems/creative-workflow-modes.md) owns
+presentation, finite Art approval, individual-stage Architecture authority,
+evidence states and mock-only AutoArt boundaries.
+[Focused questions](retrieval-questions-creative-workflow.json) are additive to
+the unchanged general retrieval set. Draft/HOLD and physical acceptance remain
+distinct from native fixture execution.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)
@@ -435,6 +458,7 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | Historical powder measurements, barrel sinking and reversible soliding | [Baseline tooling](../operations/physics-characterisation.md), [issue #9 results](../audits/2026-09-09-physics-characterisation.md), [future soliding plan](../operations/physics-characterisation-plan.md) |
 | Pinned Rapier acquisition and verification | [Rapier runbook](../operations/rapier-2d-migration-runbook.md) |
 | Workbench sparse publication, physical progression and timed presentation evaluation | [PUBPRES-INTEGRATION-001](../operations/pubpres-integration-evaluation.md) |
+| Which Workbench settings persist, when does a saved worker request apply, and how do Menu, F2 and cancelled Engine Lab captures behave? | [Workbench session reliability](../operations/workbench-session-reliability.md) |
 | Playability successor, reachable staging, native probes, default-off same-frame continuation, v3 M/I/C measurements and Windows reopen | [PUBPRES-PLAYABILITY-001 and pending acceptance](../operations/pubpres-playability-evaluation.md), [additive retrieval questions](retrieval-questions-pubpres-playability.json) |
 | Current-main PUBPRES recovery, bounded physical/renderer repairs, exact-source Windows delivery and unresolved completion gates | [PUBPRES-COMPLETION-001 handover](../operations/pubpres-completion-001.md) |
 | Active frozen-757 continuation, occupied-mask bounds, bounded full-image ring, recovered EGL handoff and prospective physical qualification | [PUBPRES-PLAYABILITY-FINAL-001 handover](../operations/pubpres-playability-final-001.md), [additive retrieval questions](retrieval-questions-pubpres-final.json) |

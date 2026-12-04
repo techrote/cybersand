@@ -287,6 +287,7 @@ func run() -> void:
 	session.approve_next()
 	await until(settled,"Stop retains and retires acknowledged native prefix")
 	check(session.receipts.back().changed>0 and session.receipts.back().changed<20000 and not session.receipts.back().get("verified",true),"Stop reports partial actual work without claiming whole stage")
+	check(session.workflow_state=="cancelled", "actual native Stop prefix has Cancelled phase, not stale Executing")
 	await save_workbench_frame("03-art-ordinary-stopped-prefix.png",2)
 	outcomes.append({"kind":"stopped prefix","receipt":session.receipts.back().duplicate(true)})
 	await inspect()
@@ -306,6 +307,7 @@ func run() -> void:
 	check(session.receipts.size()==receipts_before_cancel+1 and session.pending_stage_receipt.is_empty(),"completed-but-unverified receipt is retained exactly once")
 	check(session.receipts.back().status=="completed" and session.receipts.back().changed==25 \
 		and not session.receipts.back().verified and session.receipts.back().verification_error.contains("Stop"),"unverified readback preserves actual completed work and its cancellation reason")
+	check(session.workflow_state=="cancelled", "actual Stop before readback retains Cancelled phase and unverified native result")
 	await inspect()
 	check(session.admit_proposal(packet([block(230,150,2,1)],"Superseded approval candidate")).ok,"reentrant approval fixture admits")
 	await wait_preview()

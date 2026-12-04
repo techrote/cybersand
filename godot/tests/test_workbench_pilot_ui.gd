@@ -26,16 +26,36 @@ func until(predicate: Callable, reason: String) -> bool:
 		await process_frame
 	return check(predicate.call(),reason+" ("+ui.message+" / "+main.microscenario_error+")")
 
-func mouse_click(button: Button) -> void:
-	var center := button.get_global_rect().get_center()
+func mouse_click_at(viewport: Viewport, position: Vector2) -> void:
 	for down: bool in [true,false]:
 		var event := InputEventMouseButton.new()
-		event.position = center
-		event.global_position = center
+		event.position = position
+		event.global_position = position
 		event.button_index = MOUSE_BUTTON_LEFT
 		event.pressed = down
-		button.get_viewport().push_input(event,true)
+		viewport.push_input(event,true)
 		await process_frame
+
+
+func mouse_click(button: Button) -> void:
+	await mouse_click_at(button.get_viewport(),button.get_global_rect().get_center())
+
+
+func open_actor_controls() -> bool:
+	# Q5 keeps the original Pilot, placement and tuning controls on this
+	# workspace page. Open its actual visible tab before sending pointer input.
+	var layout: Node = ui.workspace_layout
+	if layout.collapsed: await mouse_click(layout.collapse_button)
+	var tab_bar: TabBar = layout.tabs.get_tab_bar()
+	if not check(tab_bar.is_visible_in_tree() and tab_bar.tab_count > 1 \
+		and tab_bar.get_tab_title(1) == "Actors & sources", "actual Actors & sources tab is available"): return false
+	var center := tab_bar.get_global_rect().position + tab_bar.get_tab_rect(1).get_center()
+	await mouse_click_at(tab_bar.get_viewport(),center)
+	await process_frame
+	await process_frame
+	return check(layout.tabs.current_tab == 1 and ui._roster.is_visible_in_tree() \
+		and ui._model.is_visible_in_tree(), "actual pointer tab selection exposes the retained pilot and placement controls")
+
 
 func button_named(label: String) -> Button:
 	for candidate: Node in ui.find_children("*","Button",true,false):
@@ -114,6 +134,10 @@ func test_roster() -> void:
 		"RFT fixed-budget admission still refuses a tuned 40 budget without replacing the owner")
 	ui._requested_response="LA-SELECTIVE"
 
+	# Q5 preserves a deliberately placed Free camera. Select the actual
+	# Follow mode before retaining the automatic reveal/handover assertions.
+	await pick(ui._camera,1)
+	check(ui._camera.selected == 1,"explicit Follow view owns automatic actor reveal")
 	# The placement model has no side effects on a pilot. Place a second,
 	# independently selectable flyer far outside the initial view.
 	await pick(ui._model,Fleet.index_for_id("needle"))
@@ -221,7 +245,7 @@ func run() -> void:
 	main=current_scene
 	ui=main.shared_workbench
 	if await until(func()->bool: return not ui.applied.is_empty() and not ui.busy(),"blank workbench installed"):
-		await test_roster()
+		if await open_actor_controls(): await test_roster()
 	main.queue_free()
 	await process_frame
 	await process_frame

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "scope": "Principal static checks; no platform execution or physical acceptance implied.",
+  "checks_source_commit": "4efa1e5aee4270c3e4df0eb789eb7ec8dd3cae67",
+  "checks": [
+    {
+      "name": "documentation_with_pinned_companion",
+      "exit_code": 0,
+      "receipt_sha256": "1339f87ecdbb52ab01d438c605583b94255e388f5989595879a559e1759ecab6",
+      "summary": {
+        "status": "passed",
+        "documents": 200,
+        "errors": []
+      }
+    },
+    {
+      "name": "repository_with_pinned_companion",
+      "exit_code": 0,
+      "receipt_sha256": "4765da5b5aaaa25f1ab235bbfc548490a915adbadc072727e4e2b89c3d2b3172",
+      "summary": {
+        "status": "passed",
+        "errors": []
+      }
+    },
+    {
+      "name": "historical_m11",
+      "exit_code": 0,
+      "receipt_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "summary": {
+        "status": "passed",
+        "records_checked": 18,
+        "source_hashes_checked": 28,
+        "errors": []
+      }
+    },
+    {
+      "name": "frozen_retrieval",
+      "exit_code": 0,
+      "receipt_sha256": "e2ae0fd28c18848fd67cd055540859d30a12e21e0c367ee178cf24c7748005b8",
+      "summary": {
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7222,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      }
+    },
+    {
+      "name": "actionlint",
+      "exit_code": 0,
+      "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "provider_policy",
+      "exit_code": 0,
+      "receipt_sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+    },
+    {
+      "name": "scheduling_policy",
+      "exit_code": 0,
+      "receipt_sha256": "48e8ee1255d3ee999ccc35d574e99507ce7d235dabba9ecea1f28d800687b9a2"
+    }
+  ],
+  "companion": {
+    "source_commit": "4efa1e5aee4270c3e4df0eb789eb7ec8dd3cae67",
+    "companion_commit": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "method": "Same pinned companion files used by Documentation CI; hardlinked current tracked source snapshot, no fabricated placeholders.",
+    "files": {
+      "SOURCE-PROVENANCE.json": "49b86e67fa7b753f7e0904923a66192aed0348c280a46ef6750c0392e193f30d",
+      "docs/WEB_THREADING.md": "85b13f5d943ad6017fa4fa264bf8f9a54c9d49f80e40697a770d0524a3b9cd34",
+      "tools/dev.py": "e9aaee35d135012f24b030acccb25d76f0e38893c58ff019138880f73f50f8ea",
+      "docs/LOCAL_DEVELOPMENT.md": "fafc00052588507c63380fbe312b875345699a5a145a4135ea81de461d0ab95d",
+      "validation/browser-results.json": "de154dd896b78384069be360c0f9424efa2ade182e6729eca6a242fcf9839839"
+    }
+  },
+  "preserved_standalone_limitations": {
+    "repository_check_without_companion_exit": 1,
+    "expected_fact_paths_missing": 6,
+    "resolution": "Provisioned actual five files from the exact companion commit pinned by Documentation CI; no checker changes."
+  },
+  "workflow": {
+    "path": ".github/workflows/workbench-session-reliability.yml",
+    "sha256": "6e8938b11761cec731450e46617acfbf2e4526e39d38c8e65d78ac0ddaa6eb22",
+    "actionlint_version": "1.7.12",
+    "actionlint_archive_sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+    "dedicated_maximum_concurrent_jobs": 1
+  }
+}

@@ -222,20 +222,35 @@ func ready() -> bool:
 func settled() -> bool:
 	return not editor.busy() and not host.simulation_worker.paint_state().busy
 func local(cell: Vector2i) -> Vector2:
-	var area: Rect2=host.view_content_rect()
-	return area.position+(Vector2(cell)+Vector2(0.5,0.5)-Vector2(host.presentation_camera_origin()))*area.size/Vector2(host.current_view_size)
+	# The real controller addresses the last submitted camera, while event-local
+	# coordinates belong to the CURRENT Control transform. A normal status
+	# reflow can change the latter before another presentation is submitted.
+	var frame: Dictionary = host.workbench_presentation_frame
+	if not frame.has("camera_mapping"): return Vector2.INF
+	var mapping: Transform2D = frame.camera_mapping
+	return host._world_view_screen_transform().affine_inverse() * (mapping * (Vector2(cell)+Vector2(0.5,0.5)))
 func gesture(tool: String,from: Vector2i,to: Vector2i,id: int=58,button: int=MOUSE_BUTTON_LEFT) -> void:
 	editor.tools.select(editor.TOOLS.find(tool))
 	bench._tool.select(0)
 	editor.select_material(id)
+	var from_local: Vector2 = local(from)
+	var to_local: Vector2 = local(to)
+	var admitted_from: Vector2i = host.world_cell_from_local_point(from_local,true)
+	var admitted_to: Vector2i = host.world_cell_from_local_point(to_local,true)
+	if not check(admitted_from==from and admitted_to==to,tool+" pointer endpoints address the requested submitted cells"):
+		print("PAINT_POINTER_DIAGNOSTIC ",JSON.stringify({"tool":tool,"requested_from":from,"requested_to":to,
+			"admitted_from":admitted_from,"admitted_to":admitted_to,"local_from":from_local,"local_to":to_local,
+			"current_screen":host._world_view_screen_transform(),"submitted":host.workbench_presentation_frame.get("camera_mapping"),
+			"live_content":host.view_content_rect(),"submitted_content":host.workbench_presentation_frame.get("content_rect")}))
+		return
 	var press := InputEventMouseButton.new()
-	press.button_index=button; press.pressed=true; press.position=local(from)
+	press.button_index=button; press.pressed=true; press.position=from_local
 	bench._world_input(press)
 	var move := InputEventMouseMotion.new()
-	move.position=local(to); move.relative=move.position-press.position
+	move.position=to_local; move.relative=move.position-press.position
 	bench._world_input(move)
 	var release := InputEventMouseButton.new()
-	release.button_index=button; release.pressed=false; release.position=local(to)
+	release.button_index=button; release.pressed=false; release.position=to_local
 	bench._world_input(release)
 	await until(settled,tool+" completes")
 func capture(region: Rect2i) -> PackedInt32Array:
@@ -262,7 +277,7 @@ func author() -> void:
 	if not await until(ready,"512 blank installed"): return
 	bench._set_view(Vector2.ZERO,Vector2i(480,270))
 	await process_frame
-	check(editor.get_parent()==bench and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
+	check(bench.is_ancestor_of(editor) and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
 	check(bench._material.item_count==131,"complete native palette without reserved10")
 	bench._brush.value=0
 	await gesture("Rectangle",Vector2i(40,40),Vector2i(47,47),58)
@@ -273,7 +288,9 @@ func author() -> void:
 	await gesture("Line",Vector2i(50,55),Vector2i(70,63),77)
 	await gesture("Outline",Vector2i(80,40),Vector2i(90,50),81)
 	var outline: PackedInt32Array=await capture(Rect2i(80,40,11,11))
-	check(outline.size()==121 and outline[0]==81 and outline[60]==0,"outline preserves interior")
+	if not check(outline.size()==121 and outline[0]==81 and outline[60]==0,"outline preserves interior"):
+		print("PAINT_OUTLINE_DIAGNOSTIC ",JSON.stringify({"materials":Array(outline),"anchor":editor.anchor,
+			"cursor":editor.cursor,"receipt":editor.last_receipt}))
 	var source: PackedInt32Array=await capture(Rect2i(40,40,8,8))
 	check(source.size()==64 and source[0]==0 and source[4]==3 and source[63]==58,"mixed native source")
 	await gesture("Select",Vector2i(40,40),Vector2i(47,47))

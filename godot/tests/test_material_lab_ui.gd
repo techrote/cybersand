@@ -557,7 +557,7 @@ func dropdown_font_controls(mounted: Control) -> void:
 		menu.hide()
 		for frame: int in range(2): await process_frame
 
-func workbench_popup_controls(workbench: Variant, main: Control) -> void:
+func workbench_popup_controls(workbench: Variant, main: Control, owner_presentation: Dictionary) -> void:
 	var popup: Window = workbench._materials_lab_window
 	var mounted: Variant = workbench._materials_lab_panel
 	var native: bool = RenderingServer.is_on_render_thread() and not OS.has_feature("web") \
@@ -569,9 +569,9 @@ func workbench_popup_controls(workbench: Variant, main: Control) -> void:
 			"Embedded Lab shares the existing native window without a second GL context")
 	expect(popup.content_scale_mode == Window.CONTENT_SCALE_MODE_DISABLED and popup.handle_input_locally,
 		"Lab owns its pixel scaling and local input without changing the game")
-	expect(root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS and root.content_scale_size == Vector2i(1920,1080) \
-		and root.gui_embed_subwindows,
-		"Opening Lab preserves the stretched game canvas")
+	expect(root.content_scale_mode == owner_presentation.mode and root.content_scale_size == owner_presentation.size \
+		and root.gui_embed_subwindows == owner_presentation.embedding,
+		"Opening Lab preserves the active Workbench presentation owner")
 	var bounds: Rect2i = DisplayServer.screen_get_usable_rect(root.current_screen) if native else Rect2i(Vector2i.ZERO,Vector2i(root.get_visible_rect().size))
 	popup_bounds(popup,bounds,native,"initial")
 	if native:
@@ -626,8 +626,8 @@ func workbench_popup_controls(workbench: Variant, main: Control) -> void:
 		for dimensions: Vector2i in [Vector2i(1600,900),Vector2i(1280,720)]:
 			root.size = dimensions
 			for frame: int in range(4): await process_frame
-			expect(root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS and root.content_scale_size == Vector2i(1920,1080),
-				"Resizing an embedded Lab preserves the game's declared canvas")
+			expect(root.content_scale_mode == owner_presentation.mode and root.content_scale_size == owner_presentation.size,
+				"Resizing an embedded Lab preserves the active Workbench presentation owner")
 			if DisplayServer.get_name() != "headless":
 				expect(physical_control_transform(mounted).get_scale().is_equal_approx(Vector2.ONE),
 					"Parent resize preserves actual Lab physical-pixel scale at %s" % dimensions)
@@ -727,13 +727,20 @@ func workbench_mount() -> void:
 		var open_button: Button = find_button(workbench,"Materials Lab…")
 		expect(open_button != null,"Existing shared Workbench has a mounted Materials Lab button")
 		if open_button != null:
+			# Q5 deliberately owns an unstretched Workbench while preserving the
+			# root scale mode and restoring the former canvas on owner retirement.
+			var owner_presentation := {"mode":root.content_scale_mode,"size":root.content_scale_size,
+				"embedding":root.gui_embed_subwindows}
+			expect(owner_presentation.mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS \
+				and owner_presentation.size == Vector2i.ZERO and owner_presentation.embedding,
+				"ordinary Workbench owns readable reflow before the Lab opens")
 			window_ids_before = DisplayServer.get_window_list()
 			open_button.pressed.emit()
 			await process_frame
 			var mounted: Variant = workbench._materials_lab_panel
 			expect(is_instance_valid(mounted) and workbench._materials_lab_window.visible,"Materials Lab opens inside actual Workbench Window")
 			if is_instance_valid(mounted):
-				await workbench_popup_controls(workbench,main)
+				await workbench_popup_controls(workbench,main,owner_presentation)
 				var initial_owner: Dictionary = main.tower_context.liquid_solver_policy.duplicate(true)
 				expect(mounted.applied_policy == initial_owner,"Workbench mount copies the actual owner-published policy")
 				expect(mounted.policy_context.contains("Workbench owner snapshot"),"Inspector labels snapshot ownership and refresh semantics")
@@ -778,6 +785,8 @@ func workbench_mount() -> void:
 	main.queue_free()
 	await process_frame
 	await process_frame
+	expect(root.content_scale_size == Vector2i(1920,1080),
+		"retiring the Workbench restores its prior stretched canvas ownership")
 	root.size = former_size
 	root.content_scale_size = former_scale_size
 	root.content_scale_mode = former_scale_mode

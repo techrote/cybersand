@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "mission": "WORKBENCH-SESSION-RELIABILITY-001",
+  "reviewer": "Specialist A",
+  "record_kind": "New conversation-derived handover; inaccessible original JSON bytes are not reconstructed or replaced.",
+  "linux_graphical_review": {
+    "source_commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "source_tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+    "run_id": "47009608375",
+    "run_attempt": "1",
+    "artifact_id": "15675196143",
+    "artifact_zip": {
+      "bytes": 15332006,
+      "sha256": "a2cecc3700c9af47afa349113f734f37d86d5e2b80d71da26205dad279d9369c",
+      "members": 591
+    },
+    "original_review": {
+      "path": "docs/audits/workbench-session-reliability-001/A-graphical-linux-review.json",
+      "bytes": 29691,
+      "sha256": "3f6443c6ec62b8f938eb0452762c6d5cce5636f10b891afaa4bb7b93965ab2dd"
+    },
+    "actual_original_pngs_visually_inspected": 3,
+    "screenshot_sha256": [
+      "1f5fd1c06cd8c549733f446fffa6191e39e15e97aa763a936ab164ec21fd1344",
+      "eba00c233353407e442bae8460ae3b992697693d39fcbcfe46b5d0ef4061840f",
+      "a5106436bad7a9dedfe85be3b1a4b7d5d2f1c0f6389f08856e6c64af25c74081"
+    ],
+    "client_dimensions": [
+      760,
+      650
+    ],
+    "visual_findings": "Readable horizontal labels and aligned controls; persistent latest-action text and live counters are separate and legible. Visible scrollbar; lower controls lie outside this captured position.",
+    "reviewed_processes": {
+      "engine_lab": {
+        "count": 3,
+        "checks_each": 114,
+        "failures": 0
+      },
+      "native_session": {
+        "count": 3,
+        "checks_each": 42,
+        "failures": 0
+      },
+      "natural_zero_exits": 6,
+      "original_zip_members_replayed": 22,
+      "original_saved_reports_replayed": 6
+    },
+    "native_observations": "Each Pause observation shows capturing=false, cancelled request 1 and no Timer. Active F2 request 5 retires once, clears Timer/owner/counters/polling, and the successor has a distinct host identity and completed request 1. Zero retired timeout deliveries after 11.22–11.30 seconds.",
+    "native_fixture_sha256": "598961f12917651578fe31e41c55b2f6a2cc8a9e12a292e2339ba9733f386d3c",
+    "native_log_sha256": [
+      "688c88d8653f660479be0ad39e7f535a73bd6137a494fcc512cabf8e882e913a",
+      "0510f64d7fcd843899982e3f36fe57e04699eabd2b0f94fb3815def2c9fce347",
+      "b9dee00671a3c8369f314747cfcbc928599353eb0e3e387a0e940a07ebbbc5b4"
+    ],
+    "display": "X11, Compatibility, Mesa llvmpipe, safe render thread",
+    "limitations": [
+      "Blank canvas only; zero Rapier steps in all native reports.",
+      "Linux VSync request 1 read back 0 with an unsupported-driver warning; no physical scanout claim.",
+      "Original a148 Pause operands are absent, so its failing operand and cause remain unestablished.",
+      "Three native repetitions are functional evidence, not a long-term failure-rate proof.",
+      "This review covers six selected processes; Specialist C owns complete 45-process reduction."
+    ]
+  },
+  "incomplete_paint_supplement": {
+    "actual_source_commit": "a058f6971f37c8e5a3ccdeb23b3e96afc5a4ed95",
+    "application_input_equivalent_to": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "exact_scoped_inputs": 2849,
+    "source_runtime_inputs_unchanged_after_process_and_archival": true,
+    "original_report": {
+      "path": "docs/audits/workbench-session-reliability-001/A-paint-cancellation-supplement.json",
+      "bytes": 8019,
+      "sha256": "45f3a8bdc266581ce70e9a1eed8c8756619cd4179494632e6c0ae1153c0b0c63"
+    },
+    "original_archive": {
+      "path": "/workspace/scratch/5cadb9262b0e/artifacts/workbench-paint-cancellation-a058f697-evidence.tar.gz",
+      "bytes": 146956,
+      "sha256": "14778f98dad87d21329c5b43b1052554b663d6f53a172d3c71de7627b03cabe9",
+      "verified_original_files": 9
+    },
+    "outcome": {
+      "case": "test_workbench_deferred_paint",
+      "phase": "exercise",
+      "mode": "Original registered headless command",
+      "process_seconds": 19.597,
+      "returncode": -9,
+      "timeout_seconds": 1200,
+      "timeout_kind": null,
+      "footer_present": false,
+      "checks": null,
+      "failures": null,
+      "successful_qualifications": 0,
+      "runner_natural_completion": true,
+      "natural_successful_application_exit": false,
+      "log_bytes": 221,
+      "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
+      "cause_of_signal_9": "Not established; memory observations alone do not identify cause."
+    },
+    "not_executed": [
+      "test_paint_editor_workbench author",
+      "test_paint_editor_workbench reopen with PAINT_REOPEN=1"
+    ],
+    "classification": "HOLD — INCOMPLETE APPLICATION PROCESS; TERMINATION CAUSE NOT ESTABLISHED",
+    "unchanged_contract": "Original assertions, internal deadlines and registered 1200-second runner watchdog unchanged. Existing import reused. No build, import or retry. Nonzero termination remains failed despite the runner natural_completion field."
+  },
+  "runtime_sha256": {
+    "engine": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "rapier": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "current_limitations": {
+    "original_files": "Verified before executor disconnect; currently inaccessible, not assumed lost.",
+    "windows_visual": "Closed by actual independent display of three authenticated original Windows PNGs through read-only export47021335601; see qualification-register.json.",
+    "windows_native": "Original three native logs/contexts and four successful saved reports independently replayed. Repeat2 failed initial readiness before later native checks.",
+    "physical_owner_acceptance": false,
+    "disposition": "Draft/HOLD"
+  },
+  "windows_graphical_review": {
+    "source_commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "source_tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+    "run_id": 47009608375,
+    "attempt": 1,
+    "artifact_id": 15676448868,
+    "artifact_sha256": "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216",
+    "selected_original_members": 21,
+    "selected_bytes": 1336684,
+    "actual_images_individually_displayed": 3,
+    "dimensions": [
+      760,
+      650
+    ],
+    "png_sha256": [
+      "ce5bc39ee468ff433797c5a322984cf055163f1fb0aac73c0b7815d6a9f8bb9f",
+      "108b3c00bf3d48aa9dfb31bda75b37a46c3b86bde4703883dc3dcb76d7b5ef2f",
+      "e911207d18bc552366ba16457c80ddfe05e5cddcbdea0adbd2eb89e5b8d0d673"
+    ],
+    "native_checks_by_repeat": [
+      43,
+      3,
+      43
+    ],
+    "native_failures_by_repeat": [
+      0,
+      1,
+      0
+    ],
+    "failed_assertion": "actual native Workbench session is ready",
+    "first_ready_seconds": [
+      62.857447,
+      null,
+      74.553425
+    ],
+    "saved_native_reports_replayed": 4,
+    "visual_findings": "Readable labels and aligned controls, separate persistent action text and live counters. Lower controls outside captured scroll position.",
+    "cause": "Unestablished: original failure omitted individual readiness conditions.",
+    "classification": "Draft/HOLD — Windows initial readiness requirement not fully qualified; visual review completed."
+  }
+}

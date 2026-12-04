@@ -56,7 +56,7 @@ func _run() -> void:
 	desktop.paused = true
 	root.add_child(desktop)
 	if not await wait_for(func() -> bool: return not desktop.tower_context.get("native_default_demo",{}).is_empty()):
-		expect(false,"actual ordinary Main bootstrap publishes native constructor origin");_finish();return
+		expect(false,"actual ordinary Main bootstrap publishes native constructor origin");await _finish();return
 	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 	var pressure: PackedInt32Array = choose(bridge,"pressure_flow_v1")
 	var whole: PackedInt32Array = choose(bridge,"cellular_yield_v1")
@@ -78,7 +78,7 @@ func _run() -> void:
 	expect(panel.apply_active(),"ordinary panel Apply callback queues the selected policy")
 	expect(await wait_for(func() -> bool: return not desktop.simulation_worker.prepared_physical_liquid_values().is_empty()),
 		"exclusive owner publishes private candidate terrain and body identity; status="+str(desktop.tower_context.get("status","unpublished")))
-	if desktop.simulation_worker.prepared_physical_liquid_values().is_empty(): _finish();return
+	if desktop.simulation_worker.prepared_physical_liquid_values().is_empty(): await _finish();return
 	var publication: Dictionary = desktop.simulation_worker.prepared_physical_liquid_values()
 	expect(pose_matches(held.initial_body_states()) and publication.initial_bodies==held.initial_body_states(),
 		"actual default positions and signed rotations feed the private permanent graph and native masks")
@@ -217,10 +217,10 @@ func _run() -> void:
 		expect(world.rigid_body_id_at(int(position.x),int(position.y))==i+1,"actual initial default mask %d is authoritative"%i)
 	expect(pose_matches(desktop.rapier_bridge.pack_body_states()) and desktop.character_position==desktop.CHARACTER_SPAWN,
 		"restart preserves original poses and sampled player spawn")
-	desktop.queue_free();desktop = null;await process_frame
+	await retire_desktop("initial host")
 	for variant: String in ["freemass","reference","cached","cached_dormant","whole"]:
 		await play_cohort(bridge,variant)
-	_finish()
+	await _finish()
 
 func play_cohort(bridge: Variant, variant: String) -> void:
 	var observer := PlayObserver.new()
@@ -252,7 +252,7 @@ func play_cohort(bridge: Variant, variant: String) -> void:
 			"healthy":not observer._world.has_failed(),"tick":observer._world.get_tick_index(),
 			"retained_receipt_hash":retained.receipt_hash,"actual_receipt_hash":receipt().receipt_hash,
 			"attempt_kind":desktop.tower_context.liquid_construction_attempt.kind,"error":desktop.microscenario_error}))
-		desktop.queue_free();desktop = null;await process_frame
+		await retire_desktop("refused "+variant)
 		return
 	expect(desktop.liquid_comparison_apply_active(request,false,true,"Inspect",2),"play %s native default request admits"%variant)
 	if not await wait_for(func() -> bool: return desktop.pending_microscenario_apply.is_empty()):
@@ -314,9 +314,26 @@ func play_cohort(bridge: Variant, variant: String) -> void:
 		"attempted_tick":world.get_attempted_tick_index(),"rapier_steps":physics.manual_step_count(),"contacts":contacts,
 		"applications":applied,"signed_impulse":[signed_impulse.x,signed_impulse.y],"ages":ages,"water":water,
 		"initial_water":initial.water,"gas":gas,"failed":world.has_failed(),"snapshot_failed":desktop.latest_snapshot.simulation_failed}))
-	desktop.queue_free();desktop = null;await process_frame
+	await retire_desktop("played "+variant)
+
+func retire_desktop(label: String) -> void:
+	if not is_instance_valid(desktop):
+		desktop = null
+		return
+	# SceneTree.process_frame precedes the frame-end delete queue. A single
+	# await does not establish that the actual Main and its worker retired.
+	var identity: int = desktop.get_instance_id()
+	var retiring: WeakRef = weakref(desktop)
+	var worker: RefCounted = desktop.simulation_worker
+	desktop.queue_free()
+	desktop = null
+	var retired: bool = await wait_for(func() -> bool: return retiring.get_ref() == null)
+	var joined: bool = not worker._running and not worker._thread.is_started()
+	expect(retired and joined,label+" actual Main deletion and native worker join complete before replacement or quit")
+	print("LIQUID_DESKTOP_DEFAULT_RETIREMENT: ",JSON.stringify({"label":label,"host":identity,
+		"main_retired":retired,"worker_joined":joined}))
 
 func _finish() -> void:
-	if desktop != null: desktop.queue_free();desktop = null
+	await retire_desktop("final host")
 	print("LIQUID_DESKTOP_DEFAULT_HOST: %d assertions; %d failures"%[assertions,failures])
 	quit(0 if failures==0 else 1)

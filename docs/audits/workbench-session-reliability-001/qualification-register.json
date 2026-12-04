@@ -1,0 +1,826 @@
+{
+  "schema": "workbench-session-qualification-handover-v3",
+  "generated_utc": "2026-12-03 04:11:15 UTC",
+  "basis": "Source-specific original hosted results, independently reconstructed bounded original evidence exports, and retained earlier local comparisons. No application outcome is reassigned to a later documentation commit.",
+  "disposition": "Draft/HOLD; no merge, Ready promotion, shared runtime publication or physical owner acceptance.",
+  "frozen_application": {
+    "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+    "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c",
+    "pull_request": 879
+  },
+  "prior_campaigns": [
+    {
+      "source": {
+        "commit": "abed743f898a41c9c7c912efae9bb38010bf3ffe",
+        "tree": "71684fa0a3513201604c2e358ae5b3798cdf1450",
+        "branch": "maintenance/workbench-session-reliability-001"
+      },
+      "run_id": 46999911850,
+      "run_attempt": 1,
+      "godot_imports": 0,
+      "fixture_processes": 0,
+      "causes": [
+        "Linux process-owner suite was invoked without its required CLI output initialization.",
+        "Windows synthetic expectation used an unresolved short temporary path; actual identity correctly resolved it."
+      ],
+      "delivery": "skipped",
+      "register": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-001.json"
+    },
+    {
+      "source": {
+        "commit": "a14873014fb5912e3749c46e8d7aa70a26a3ffb9",
+        "tree": "cc52bbe0d0ebbc628494ebeef68a20dbbdd5c402"
+      },
+      "run_id": 47001643868,
+      "run_attempt": 1,
+      "linux": {
+        "executed": 45,
+        "natural_zero": 43,
+        "functional_checks": 2172,
+        "functional_failures": 2,
+        "failed_case": "test_workbench_engine_lab_session_native",
+        "failed_repeats": [
+          1,
+          2
+        ],
+        "limitation": "Original compound Pause assertion omitted its two operand values."
+      },
+      "windows": {
+        "executed": 45,
+        "natural_zero": 45,
+        "functional_checks": 2181,
+        "functional_failures": 0
+      },
+      "delivery": "Skipped because Linux failed; no session evaluator archive or shipped-launcher execution.",
+      "register": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-002.json"
+    },
+    {
+      "run_id": 47009608375,
+      "run_attempt": 1,
+      "conclusion": "failure",
+      "finished_utc": "2026-12-03T02:20:40Z",
+      "linux": {
+        "job_id": 143923732159,
+        "complete_processes": 45,
+        "natural_zero": 45,
+        "checks": 2262,
+        "failures": 0,
+        "native_checks": [
+          42,
+          42,
+          42
+        ],
+        "import_seconds": 10.479,
+        "apparatus": {
+          "session_tests": 64,
+          "passed": 64,
+          "owner_tests_executed": 8,
+          "passed_owner_tests": 8,
+          "windows_skips": 3
+        },
+        "independent_replay": "Before outage: complete 591-member archive/CRC/bytes, 45 raw logs/contexts, 2,849 actual source inputs, 6 saved native reports and 3 screenshots; all matched.",
+        "artifact": {
+          "id": 15675196143,
+          "bytes": 15332006,
+          "sha256": "a2cecc3700c9af47afa349113f734f37d86d5e2b80d71da26205dad279d9369c",
+          "members": 591
+        },
+        "graphics": "OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)",
+        "images": "A individually viewed all three 760x650 images; visible labels and controls readable."
+      },
+      "windows": {
+        "job_id": 143930533788,
+        "complete_processes": 45,
+        "natural_zero": 44,
+        "natural_nonzero": 1,
+        "checks": 2231,
+        "failures": 1,
+        "per_repeat": [
+          {
+            "repeat": 1,
+            "checks": 757,
+            "failures": 0
+          },
+          {
+            "repeat": 2,
+            "checks": 717,
+            "failures": 1
+          },
+          {
+            "repeat": 3,
+            "checks": 757,
+            "failures": 0
+          }
+        ],
+        "apparatus": {
+          "session_declared": 64,
+          "session_passed": 64,
+          "process_owner_declared": 11,
+          "process_owner_passed": 11
+        },
+        "failed_case": {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "checks": 3,
+          "failures": [
+            "actual native Workbench session is ready"
+          ],
+          "observations": [],
+          "natural_completion": true,
+          "exit": 1,
+          "process_seconds": 100.529,
+          "internal_readiness_bound_ms": 90000,
+          "external_watchdog_seconds": 1200,
+          "timeout_kind": null,
+          "log_sha256": "bbe43ebb6c20a25e6e27b356d297220472fc12babe0c9a98de6c00498c3c2469",
+          "context_sha256": "2c3e19b740bcc7ac7463253b165e044d27cf4677fb298c5ef3545d55ad245d7e",
+          "later_native_assertions_not_reached": 40,
+          "cause": "Individual readiness predicate values were not retained; slow admission versus another inconsistent state is unestablished."
+        },
+        "native_controls": [
+          {
+            "repeat": 1,
+            "checks": 43,
+            "failures": 0,
+            "natural_exit": 0,
+            "seconds": 89.413
+          },
+          {
+            "repeat": 3,
+            "checks": 43,
+            "failures": 0,
+            "natural_exit": 0,
+            "seconds": 101.372
+          }
+        ],
+        "saved_native_reports": [
+          {
+            "repeat": 1,
+            "phase": "uninterrupted_native_benchmark",
+            "sha256": "9078d62405eb4cda734d3230558a96ab220c26931baf191240ad4351db484d09",
+            "elapsed_seconds": 10.102865,
+            "native_ticks": 425,
+            "rapier_steps": 0
+          },
+          {
+            "repeat": 1,
+            "phase": "successor_after_cancelled_capture",
+            "sha256": "d051314fa393582c5a13689a33b8b7027fe5b0f22019821e249122e14de3e2fe",
+            "elapsed_seconds": 9.885093,
+            "native_ticks": 369,
+            "rapier_steps": 0
+          },
+          {
+            "repeat": 3,
+            "phase": "uninterrupted_native_benchmark",
+            "sha256": "bdddc4f5c4710ffa03934e16cca644b28dea646c4bf309c3549923dc2da50f95",
+            "elapsed_seconds": 10.093404,
+            "native_ticks": 384,
+            "rapier_steps": 0
+          },
+          {
+            "repeat": 3,
+            "phase": "successor_after_cancelled_capture",
+            "sha256": "0da6df6881c9e61ac95239d5a110a82554c0291d736d0f9f61047b1ebca0f385",
+            "elapsed_seconds": 9.947401,
+            "native_ticks": 367,
+            "rapier_steps": 0
+          }
+        ],
+        "artifact": {
+          "id": 15676448868,
+          "name": "workbench-sessions-windows-2d12b471d28ef473c22a791f070fa128dd3f0316-47009608375-1",
+          "bytes": 20633833,
+          "api_declared_sha256": "464cf5cd3dbc49841d30aca68a02135691ac6c501ab019c49ccffda7b4d46216",
+          "created_at": "2026-12-03T02:20:36Z",
+          "expires_at": "2027-01-02T02:20:33Z",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47009608375/artifacts/15676448868",
+          "downloaded_by_C": false,
+          "archive_member_count": 1426,
+          "hosted_archive_sha256_verified": true,
+          "local_zip_download_crc_replay": false,
+          "selected_original_members_independently_byte_verified": 21
+        },
+        "decoded_job_log": {
+          "utf8_sha256": "5c612cb615ca48324514c6a3afa69abca914c8392625ef1a1cf58e14277e32ce",
+          "utf8_bytes": 50509,
+          "scope": "UTF8 bytes of connector-decoded original job log, not the binary GitHub log archive."
+        },
+        "assertion_basis": "Original hash-bound session-results completion receipts for 44 successful phases plus directly replayed original failed native footer; native controls also directly replayed.",
+        "graphical_observations": "The three directly replayed native original headers report Compatibility/ANGLE using Microsoft Basic Render Driver. A independently displayed all three hash-bound 760x650 Engine Lab PNGs: visible labels, controls and separate action/live-counter text are readable; lower scrolled-out controls were not visually inspected. No physical-owner claim.",
+        "source_replay_boundary": "Current original identity retains 2,849 inputs. C rechecked 4 and B independently rechecked 10 critical frozen Git files during the outage; the full 2,849 input map was not independently re-reduced for this Windows artifact during the outage."
+      },
+      "delivery": {
+        "job_id": 143955416209,
+        "status": "skipped",
+        "package_build": "skipped",
+        "package_upload": "skipped",
+        "session_evaluator_archive_created": false,
+        "shipped_launcher_invocations": 0,
+        "reason": "Current Windows matrix failed.",
+        "physical_owner_acceptance": false
+      },
+      "source": {
+        "commit": "2d12b471d28ef473c22a791f070fa128dd3f0316",
+        "tree": "32f665f43b9525b4a41b82345f9a02f73f346c6c"
+      }
+    }
+  ],
+  "recovered_local": {
+    "commit": "ce91cca1febd4f559cdfa271bf857e4f52b178ff",
+    "tree": "b1216e501bdaf41c862eb6193a5cc68ad19a8a55",
+    "scope": "One complete fresh headless Linux matrix; independent original log/context/input/report replay completed before executor outage.",
+    "executed": 15,
+    "natural_zero": 15,
+    "functional_checks": 733,
+    "functional_failures": 0,
+    "scoped_source_inputs": 2849,
+    "native_session_checks": 41,
+    "complete_archive": {
+      "name": "workbench-recovered-linux-ce91cca-complete-evidence.tar.gz",
+      "bytes": 329273,
+      "sha256": "ba78041048126bb3eba7de9b7bbb4fb7b472673592dd85340f7b3164928ed4d8"
+    },
+    "persistence": "Original archive preserved under workspace before outage; local source checkpoint and archive, not a claimed public GitHub file."
+  },
+  "current_campaign": {
+    "run_id": 47025000305,
+    "run_attempt": 1,
+    "conclusion": "success",
+    "source": {
+      "commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+      "tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395"
+    },
+    "executable_delta_from_2d12": "Bounded native-fixture readiness observations only; production, runtime, runner, policy, 44 assertion call sites and all deadlines unchanged.",
+    "linux": {
+      "job_id": 143975615124,
+      "complete_processes": 45,
+      "natural_zero": 45,
+      "checks": 2262,
+      "failures": 0,
+      "native_checks": [
+        42,
+        42,
+        42
+      ],
+      "artifact": {
+        "id": 15681498934,
+        "bytes": 15341252,
+        "sha256": "6b1bb08d9e8e4b6f588b29e079e300edc9655ada7ba47b99deaddad0eeb8118e",
+        "members": 591,
+        "hosted_archive_hash_verified": true,
+        "independent_selected_members": 23,
+        "independent_selected_bytes": 1450872,
+        "identity_sha256": "3c6e473e1fa3ebfaa4a9a98be55f3b214d8443f3d4fad591edcf8f5c3dec1d97",
+        "results_sha256": "44324c18e3f68c0ccb01687dce2a145009fed27f4f790e1e58a891076f1156dc",
+        "full_local_archive_replay": false
+      },
+      "review": "C/hosted-linux-cc27-qualification.json"
+    },
+    "windows": {
+      "job_id": 143981361835,
+      "complete_processes": 45,
+      "natural_zero": 45,
+      "checks": 2271,
+      "failures": 0,
+      "native_checks": [
+        43,
+        43,
+        43
+      ],
+      "artifact": {
+        "id": 15683238279,
+        "bytes": 20661886,
+        "sha256": "d9fc36316f18c64714f386f3596b5ef61563fff3141a613b808180826482bb34",
+        "members": 1429,
+        "hosted_archive_hash_verified": true,
+        "full_local_archive_replay": false,
+        "selected_original_members_independently_byte_verified": 23
+      },
+      "apparatus": {
+        "session_tests": 64,
+        "passed": 64,
+        "process_owner_tests": 11,
+        "passed_owner_tests": 11
+      },
+      "decoded_job_log": {
+        "utf8_bytes": 57926,
+        "utf8_sha256": "1b5a751b46272d6c853891c7560aea52fd5b5b22c5e78fa1e2bb85ec201203ee"
+      },
+      "native": [
+        {
+          "repeat": 1,
+          "checks": 43,
+          "failures": [],
+          "log_sha256": "60c5cd2b77023d3a3b730ed16fc83ef386e7e7e493f2d09964feb164e906a957",
+          "readiness": [
+            {
+              "phase": "first_workbench_readiness_accepted",
+              "outcome": "accepted",
+              "elapsed_seconds": 40.776354,
+              "predicate_calls": 3,
+              "last_result": true,
+              "deadline_reached": false,
+              "returned_ready": true,
+              "applied": true,
+              "pending_empty": true,
+              "snapshot": true,
+              "worker_error": 0,
+              "rapier_error": 0
+            },
+            {
+              "phase": "second_workbench_readiness_accepted",
+              "outcome": "accepted",
+              "elapsed_seconds": 1.190651,
+              "predicate_calls": 12,
+              "last_result": true,
+              "deadline_reached": false,
+              "returned_ready": true,
+              "applied": true,
+              "pending_empty": true,
+              "snapshot": true,
+              "worker_error": 0,
+              "rapier_error": 0
+            }
+          ],
+          "transitions": [
+            {
+              "elapsed_usec": 42846608,
+              "host": 90831848944,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 312851,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 1221564,
+              "host": 373997708723,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ],
+          "retirement": {
+            "capturing_after_exit": false,
+            "counters_empty_after_exit": true,
+            "exit_callbacks": 1,
+            "owner": {
+              "actor_session": 0,
+              "host": 90831848944,
+              "pilot": 0,
+              "request_serial": 1,
+              "world_generation": 2
+            },
+            "owner_empty_after_exit": true,
+            "phase": "active_capture_exit",
+            "polling_after_exit": false,
+            "report": {
+              "capture_request": 5,
+              "capture_status": "cancelled",
+              "reason": "Workbench session closed.",
+              "session_identity": {
+                "actor_session": 0,
+                "host": 90831848944,
+                "pilot": 0,
+                "request_serial": 1,
+                "world_generation": 2
+              }
+            },
+            "request": 5,
+            "started_usec": 55930923,
+            "timeout_deliveries": 0,
+            "timer_present_after_exit": false
+          },
+          "successorRetiredTimeoutDeliveries": 0,
+          "reports": [
+            {
+              "phase": "uninterrupted_native_benchmark",
+              "sha256": "b2149c22107518e95d94f8fdb327cb72c6020ebb10ea6d90af2c40e21a9640a7",
+              "elapsed_seconds": 10.066237,
+              "native_ticks": 351,
+              "rapier_steps": 0
+            },
+            {
+              "phase": "successor_after_cancelled_capture",
+              "sha256": "9014252581cae612066a16dc542439a8f75a86556a55bfe89c7ddba5b1e8136a",
+              "elapsed_seconds": 9.93729,
+              "native_ticks": 305,
+              "rapier_steps": 0
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "checks": 43,
+          "failures": [],
+          "log_sha256": "5498eb3b71bbbfe7afd911a2d816214729099df177045afcb8e80a247859b3c1",
+          "readiness": [
+            {
+              "phase": "first_workbench_readiness_accepted",
+              "outcome": "accepted",
+              "elapsed_seconds": 41.142729,
+              "predicate_calls": 3,
+              "last_result": true,
+              "deadline_reached": false,
+              "returned_ready": true,
+              "applied": true,
+              "pending_empty": true,
+              "snapshot": true,
+              "worker_error": 0,
+              "rapier_error": 0
+            },
+            {
+              "phase": "second_workbench_readiness_accepted",
+              "outcome": "accepted",
+              "elapsed_seconds": 1.002269,
+              "predicate_calls": 10,
+              "last_result": true,
+              "deadline_reached": false,
+              "returned_ready": true,
+              "applied": true,
+              "pending_empty": true,
+              "snapshot": true,
+              "worker_error": 0,
+              "rapier_error": 0
+            }
+          ],
+          "transitions": [
+            {
+              "elapsed_usec": 43269431,
+              "host": 90815071728,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 323729,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 1031140,
+              "host": 374333253045,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ],
+          "retirement": {
+            "capturing_after_exit": false,
+            "counters_empty_after_exit": true,
+            "exit_callbacks": 1,
+            "owner": {
+              "actor_session": 0,
+              "host": 90815071728,
+              "pilot": 0,
+              "request_serial": 1,
+              "world_generation": 2
+            },
+            "owner_empty_after_exit": true,
+            "phase": "active_capture_exit",
+            "polling_after_exit": false,
+            "report": {
+              "capture_request": 5,
+              "capture_status": "cancelled",
+              "reason": "Workbench session closed.",
+              "session_identity": {
+                "actor_session": 0,
+                "host": 90815071728,
+                "pilot": 0,
+                "request_serial": 1,
+                "world_generation": 2
+              }
+            },
+            "request": 5,
+            "started_usec": 56370961,
+            "timeout_deliveries": 0,
+            "timer_present_after_exit": false
+          },
+          "successorRetiredTimeoutDeliveries": 0,
+          "reports": [
+            {
+              "phase": "uninterrupted_native_benchmark",
+              "sha256": "64531243ab3c876f6982a831e6a065658570519026f3e530b0b5d8f586bb464d",
+              "elapsed_seconds": 10.031204,
+              "native_ticks": 347,
+              "rapier_steps": 0
+            },
+            {
+              "phase": "successor_after_cancelled_capture",
+              "sha256": "f4bc0437ebe25ab91ddea358e7b588ff3183de231698cb1d19bea9f00f8c2438",
+              "elapsed_seconds": 9.98643,
+              "native_ticks": 265,
+              "rapier_steps": 0
+            }
+          ]
+        },
+        {
+          "repeat": 3,
+          "checks": 43,
+          "failures": [],
+          "log_sha256": "fd0d2cf6fe0127ca657ad871a463444d7f5e0f05195e1029a1d73b7a32bbe74e",
+          "readiness": [
+            {
+              "phase": "first_workbench_readiness_accepted",
+              "outcome": "accepted",
+              "elapsed_seconds": 61.926078,
+              "predicate_calls": 3,
+              "last_result": true,
+              "deadline_reached": false,
+              "returned_ready": true,
+              "applied": true,
+              "pending_empty": true,
+              "snapshot": true,
+              "worker_error": 0,
+              "rapier_error": 0
+            },
+            {
+              "phase": "second_workbench_readiness_accepted",
+              "outcome": "accepted",
+              "elapsed_seconds": 1.212298,
+              "predicate_calls": 12,
+              "last_result": true,
+              "deadline_reached": false,
+              "returned_ready": true,
+              "applied": true,
+              "pending_empty": true,
+              "snapshot": true,
+              "worker_error": 0,
+              "rapier_error": 0
+            }
+          ],
+          "transitions": [
+            {
+              "elapsed_usec": 64094270,
+              "host": 90831848944,
+              "phase": "first_workbench_ready",
+              "world_generation": 2
+            },
+            {
+              "elapsed_usec": 316280,
+              "fps": 71,
+              "phase": "returned_to_launcher",
+              "physics_hz": 73
+            },
+            {
+              "elapsed_usec": 1241341,
+              "host": 395908752822,
+              "phase": "second_workbench_ready",
+              "world_generation": 2
+            }
+          ],
+          "retirement": {
+            "capturing_after_exit": false,
+            "counters_empty_after_exit": true,
+            "exit_callbacks": 1,
+            "owner": {
+              "actor_session": 0,
+              "host": 90831848944,
+              "pilot": 0,
+              "request_serial": 1,
+              "world_generation": 2
+            },
+            "owner_empty_after_exit": true,
+            "phase": "active_capture_exit",
+            "polling_after_exit": false,
+            "report": {
+              "capture_request": 5,
+              "capture_status": "cancelled",
+              "reason": "Workbench session closed.",
+              "session_identity": {
+                "actor_session": 0,
+                "host": 90831848944,
+                "pilot": 0,
+                "request_serial": 1,
+                "world_generation": 2
+              }
+            },
+            "request": 5,
+            "started_usec": 77296973,
+            "timeout_deliveries": 0,
+            "timer_present_after_exit": false
+          },
+          "successorRetiredTimeoutDeliveries": 0,
+          "reports": [
+            {
+              "phase": "uninterrupted_native_benchmark",
+              "sha256": "278151653b81edc8875648d493ae610320307b2fd613796b585b82c4435bfaae",
+              "elapsed_seconds": 10.052876,
+              "native_ticks": 386,
+              "rapier_steps": 0
+            },
+            {
+              "phase": "successor_after_cancelled_capture",
+              "sha256": "519f4eda06645df786c9d13f818c626ab363decb6444d4c5f140fe6992f08cb3",
+              "elapsed_seconds": 9.93912,
+              "native_ticks": 335,
+              "rapier_steps": 0
+            }
+          ]
+        }
+      ],
+      "review": "C/hosted-windows-cc27-qualification.json"
+    },
+    "delivery": {
+      "job_id": 143997542334,
+      "status": "passed_existing_hosted_launcher_contract",
+      "archive_created": true,
+      "downloaded_actual_archive": true,
+      "shipped_launcher_invocations": 2,
+      "returncodes": [
+        0,
+        0
+      ],
+      "historical_retirement_proof": "unproven for both invocations; no active descendant or cleanup error observed",
+      "physical_owner_acceptance": false,
+      "artifact": {
+        "id": 15683178452,
+        "outer_bytes": 97307291,
+        "outer_sha256": "c8d7bb905499936b80d53f6bc08015ca9834ea151ea21999131e6e8b1e4ba8da",
+        "archive_filename": "CyberSand-Workbench-Sessions-Windows.zip",
+        "archive_sha256": "e1b5751da37bad933e889996956db88101eaba9299dc1f832621867c942774ba",
+        "manifest_sha256": "788e04425eece7a2bc2f3e6d7cef15ad3f3255b1f521f0c7871032f22bf0175c"
+      },
+      "review": "C/delivered-windows-cc27-review.json",
+      "original_receipt_replay": {
+        "artifact_id": 15683797697,
+        "artifact_bytes": 11883,
+        "artifact_sha256": "a4bc6c7d91c80a23c15fe0d01d52e0bda0e7263259cbe8301d58da9bc1646053",
+        "members": 8,
+        "bytes": 91261,
+        "export_run": 47032488069,
+        "export_job": 144000490847,
+        "exporter_source": "088adefc370f96874cf62828f74fe2638bdec1ee",
+        "application_executions": 0,
+        "independently_replayed_by": [
+          "Principal",
+          "Specialist C"
+        ],
+        "raw_footers_and_per_process_hashes_match": true
+      },
+      "actual_graphics": [
+        "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      ],
+      "navigation_checks": 31,
+      "navigation_failures": 0,
+      "complete_historical_retirement_proof": false,
+      "process_owner_elapsed_seconds": [
+        82.922,
+        16.125
+      ]
+    }
+  },
+  "original_evidence_export": {
+    "run_id": 47021335601,
+    "run_attempt": 1,
+    "job_id": 143963505437,
+    "commit": "5a9a32f2c874e2c9753c52a705a0c86377d26a59",
+    "conclusion": "success",
+    "application_executions": 0,
+    "workflow_sha256": "99ce04c8eef8f80606c739bd8f961442aa13931867e6ad8b60221159fa338dd8",
+    "decoded_job_log": {
+      "bytes": 1853509,
+      "sha256": "f268b8ba0b52463d93f1dde24217e1b203f6d85e1ddb6a30bb5ab106d2152bb7"
+    },
+    "member_count": 21,
+    "member_bytes": 1336684,
+    "base64_chunks": 162,
+    "validation_errors": [],
+    "identity_sha256": "a2b9a7a631e9418b88fab39ee391b3718c5ce32e5f4194f7de39d5371ff927f7",
+    "session_results_sha256": "9af80ee2fc3566513b57a32630554ec511f1ee30349026968ece879bd15dd543",
+    "custody": "Hosted job authenticated original archive size/SHA/source/run/attempt and 45 original log/context hashes. C, A and B independently reconstructed all 21 selected members. C checked ordered 45 phases, three native contexts/footers, four native saved-report hashes and complete JSON, plus three screenshot hashes. No application rerun; failed source cohort preserved.",
+    "full_archive_replayed_locally": false
+  },
+  "runtime": {
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "linux_verified_at_current_campaign": {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    },
+    "retained_builds": {
+      "native": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "rapier": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb"
+    },
+    "boundary": "No dependency or native binary was changed or newly rebuilt by this maintenance implementation. Current Windows original runtime receipts have been recovered and match the retained selection; local rehashing of the Windows binaries was not repeated during the executor outage.",
+    "windows_current_original_receipt_identities": {
+      "engine_exe_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "console_wrapper_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    }
+  },
+  "standard_checks": [
+    {
+      "id": 47009614244,
+      "name": "Documentation and provenance",
+      "conclusion": "success"
+    },
+    {
+      "id": 47009614226,
+      "name": "Native C++ validation",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614355,
+      "name": "GEN-006 RAM cache qualification and runtime publication",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614372,
+      "name": "GDExtension build and current Godot regression",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614216,
+      "name": "Palette shader actual backend qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47009614322,
+      "name": "Native source-scope advisory (report only)",
+      "conclusion": "success",
+      "scope": "Report-only source advisory, not native execution."
+    },
+    {
+      "id": 47009614398,
+      "name": "Architectural Generator A+B source qualification",
+      "conclusion": "success",
+      "scope": "Publisher/source guards passed; full native/graphical/package jobs skipped."
+    },
+    {
+      "id": 47009614246,
+      "name": "Art Workbench collaborative qualification",
+      "conclusion": "success",
+      "scope": "Both exact 2d12 Linux and Windows Art jobs passed, including the separate installed evaluator in the Windows job. This does not qualify the skipped session evaluator."
+    }
+  ],
+  "standard_scope_notes": [
+    "Art Workbench collaborative Linux and Windows jobs passed on explicitly checked-out 2d12; its evaluator is a separate package.",
+    "Architectural Generator A+B succeeded through publisher/source guards; native builds, graphical execution and packaging were skipped.",
+    "Documentation consistency passed, but its dependency-pin/published-runtime-provenance step was skipped.",
+    "Native C++ 7149, GDExtension 7180, palette and GEN006 runs were skipped for this Draft. Skips are not execution or qualification."
+  ],
+  "limits": [
+    "The local executor remains unavailable. Hosted jobs authenticated complete archives; selected original application members were independently reconstructed during the outage. Full local extraction of the cc27 Linux/Windows archives was not performed.",
+    "The earlier 2d12 Windows readiness failure and a148 Linux Pause failures remain failures. Current cc27 changes observations only; three passing native repetitions establish neither their original cause nor a reliability-rate improvement.",
+    "The separate deferred-paint process at docs-only a058 exited -9 after 19.597 seconds without a terminal footer. Its cause is unestablished; Paint author/reopen were not executed in that supplement.",
+    "This supplementary S01–S10 matrix does not replace complete Paint/Reopen, deferred-paint, generator-cancellation, generated-paint, flattening and conditional integration obligations.",
+    "Whole-fixture timings and direct-process RSS are observations, not isolated transition-speed improvements or live-object leak measurements. Blank native captures have zero Rapier steps.",
+    "Downloaded package routes passed the existing active-descendant/cleanup contract; both receipts retain historical exact-handle retirement as unproven. Physical Windows 11/TITAN RTX evaluation and manual title-bar close remain pending.",
+    "PR884 has independent unit/CLI/live-clock qualification only. No complete application cohort has executed under that new guard; package/delivery parent accounting is unchanged."
+  ],
+  "overall_classification": "IMPROVED — SCOPED APPLICATION CORRECTIONS QUALIFIED; DRAFT/HOLD FOR COMPLETE ADMISSION AND OWNER GATES",
+  "next_gate": {
+    "first": "Review and admit compact application increments with their tests; preserve the original unresolved readiness result.",
+    "readiness": "The 90-second private fixture wait differs from the established 600-second cold-Main policy. Any future alignment requires complete child and parent allowance review, fresh exact-source evidence and retention of the original failures.",
+    "application": "Run all applicable full authoring, cancellation, reconstruction and cumulative integration gates on the proposed merge source.",
+    "apparatus": "Review stacked PR884 and execute a complete exact-source application cohort under its new parent guard before treating that integration as qualified.",
+    "owner": "Use the authenticated Draft evaluator for deliberate owner routes; retain historical process-retirement uncertainty and physical acceptance separately."
+  },
+  "diagnostic_evidence_exports": [
+    {
+      "run_id": 47027742804,
+      "job_id": 143984744799,
+      "source": "84a901872816a0de09c4499e7efd370c01dbd62e",
+      "platform": "linux",
+      "members": 23,
+      "bytes": 1450872,
+      "application_executions": 0,
+      "review": "C/hosted-linux-cc27-qualification.json"
+    },
+    {
+      "run_id": 47032012258,
+      "job_id": 143998896925,
+      "source": "014edce72b7b12b829530b912d037e5208c2edfe",
+      "platform": "windows",
+      "members": 23,
+      "bytes": 1463376,
+      "chunks": 177,
+      "decoded_log_bytes": 2027186,
+      "decoded_log_sha256": "441af38130454b98a94be3da9fdbfbfa093b76ea3fe25e95c5b8fcfdea184b3c",
+      "application_executions": 0
+    }
+  ],
+  "apparatus_followup": {
+    "pr": 884,
+    "branch": "qualification/workbench-session-budget-001",
+    "executed_source": "e9e52801dda9e5397c50d8a750182f11443bbf3b",
+    "executed_tree": "f890683438c5d8f52b5ec244d8493570c481c396",
+    "evidence_head": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+    "run": 47031590821,
+    "attempt": 1,
+    "unit_tests_per_platform": 79,
+    "failed_collector_cli": "45 incomplete; no engine identification or execution",
+    "actual_parent_clock": "180-minute jobs; original current-attempt API response replayed token-free",
+    "application_executions": 0,
+    "full_application_cohort_under_new_guard": false,
+    "initial_failed_run": 47031362463,
+    "review_url": "https://github.com/techrote/cybersand/blob/61fd27b2aa650ec7818c9b9202522ebd01f20120/docs/audits/workbench-session-reliability-001/B-review/parent-budget-qualification.json"
+  },
+  "latest_standard_checks_review": "C/current-standard-ci-review.json"
+}

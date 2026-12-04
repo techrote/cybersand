@@ -1,0 +1,52 @@
+{
+  "schema": "workbench-session-b-instance-selection-review-v1",
+  "reviewed_commit": "745e3e024a848d9340f550ff812190e9b7eb991d",
+  "scope": "Independent source and retained original evidence replay only; no additional Godot process.",
+  "source_contract": "OptionButton callback restores admitted selected_id only after select_instance refuses. Existing request, applied setup and refusal reason remain authoritative.",
+  "baseline": {
+    "checks": 31,
+    "failures": 2,
+    "exit_code": 1
+  },
+  "candidate": {
+    "checks": 31,
+    "failures": 0,
+    "exit_code": 0
+  },
+  "matched_inputs": 1473,
+  "total_inputs": 1474,
+  "changed_inputs": [
+    "godot/scripts/shared_workbench.gd"
+  ],
+  "source_and_fixture_match_committed_bytes": true,
+  "original_evidence_hashes_verified": [
+    {
+      "name": "baseline.log",
+      "bytes": 2320,
+      "sha256": "0b926f4600b8bb7c77541f374a3f81d62f54f4f05ce065fb36a3bb963cbddfeb"
+    },
+    {
+      "name": "baseline.json",
+      "bytes": 182143,
+      "sha256": "80a04e9e1a0a61f776e51ca6b0a5848d8bd37a2b114f32fb7b54134f7daff496"
+    },
+    {
+      "name": "candidate.log",
+      "bytes": 1096,
+      "sha256": "f891a451d946842950ba228e8ab8f3f0e44cab9eec826ad64db0d5372592668f"
+    },
+    {
+      "name": "candidate.json",
+      "bytes": 181847,
+      "sha256": "a6abd9e84a7a263ba8e8cba31308288b196bff0c0e0ce4b0e644be0621cd463c"
+    },
+    {
+      "name": "run_compare.py",
+      "bytes": 3252,
+      "sha256": "3306a5004a8efe5d530bb3a4e3f67aefcbea5c85009cab51e7e738a1eef1b0b8"
+    }
+  ],
+  "baseline_godot_tree_matches_frozen_candidate": true,
+  "conclusion": "No integration blocker found for this compact control-state correction. Ordinary native refused selection and retry are demonstrated; graphical/physical input and Windows qualification remain separate.",
+  "original_evidence_directory": "/dev/shm/workbench-session-a/instance-selection"
+}

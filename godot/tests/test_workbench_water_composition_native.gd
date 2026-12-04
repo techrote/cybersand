@@ -511,6 +511,67 @@ func read_control_frame() -> Image:
 		await RenderingServer.frame_post_draw
 	return root.get_texture().get_image()
 
+func settled_framebuffer_layout(slot: int) -> bool:
+	# Selection updates labels and status in the same ordinary status pass.
+	# Containers then reflow, and the next presented envelope must catch up.
+	# Witness two distinct actual draws with the same complete identity; do
+	# not freeze the UI, invoke its callbacks, or retry a failed pixel control.
+	var deadline := Time.get_ticks_msec()+WAIT_MS
+	var previous: Dictionary = {}
+	var stable_draws := 0
+	var draws := 0
+	var last_atomic_serial := -1
+	var atomic_serials: Array[int] = []
+	var last_layout: Dictionary = {}
+	# Control reconstructs its size through float32 offsets. At this fixture's
+	# fixed 1280px extent, two float32 ulps are 1/4096px. The actual 596px-high
+	# layout reads 953.600036621094 for a 953.599975585938 request. This bound
+	# applies only to that setter/readback join, never to pixel or image identity.
+	const CONTROL_SIZE_ROUNDOFF_PX: float = 1.0/4096.0
+	while Time.get_ticks_msec() < deadline:
+		await RenderingServer.frame_post_draw
+		draws += 1
+		if host.simulation_worker.has_failed(): return false
+		var frame: Dictionary = host.workbench_presentation_frame
+		if host.workbench_presentation_submission_enabled():
+			# Post-draw notifications alone cannot identify distinct admitted
+			# envelopes in the separate renderer; use its actual frozen receipt.
+			var serial: int = int(frame.get("submission_serial",-1))
+			if serial < 0 or serial <= last_atomic_serial: continue
+			last_atomic_serial = serial
+			atomic_serials.append(serial)
+		var overlay: Control = host.physical_actor_overlay
+		var content: Rect2 = host.view_content_rect()
+		var current: Dictionary = framebuffer_identity(slot)
+		var size_error: Vector2 = (overlay.size-content.size).abs()
+		var predicates := {
+			"screen":frame.get("screen_transform") == host._world_view_screen_transform(),
+			"content":frame.get("content_rect") == content,
+			"view":frame.get("view_size") == host.current_view_size,
+			"position":overlay.position == content.position,
+			"size_readback":size_error.x <= CONTROL_SIZE_ROUNDOFF_PX and size_error.y <= CONTROL_SIZE_ROUNDOFF_PX,
+			"origin":overlay._origin == frame.get("camera_origin"),
+			"overlay_view":overlay._view_size == Vector2(host.current_view_size)}
+		var matches: bool = not predicates.values().has(false)
+		last_layout = {"predicates":predicates,"size_error_pixels":[size_error.x,size_error.y],
+			"size_readback_bound_pixels":CONTROL_SIZE_ROUNDOFF_PX,
+			"requested_size":[content.size.x,content.size.y],"actual_size":[overlay.size.x,overlay.size.y],
+			"same_complete_identity":current == previous}
+		if matches:
+			stable_draws = stable_draws+1 if current == previous else 1
+		else:
+			stable_draws = 0
+		previous = current
+		if stable_draws >= 2:
+			lifecycle.append({"stage":stage+"_settled_layout","observed_post_draws":draws,
+				"stable_observations":stable_draws,"atomic_submission_serials":atomic_serials,
+				"layout":last_layout.duplicate(true),"identity":current.duplicate(true)})
+			return true
+	lifecycle.append({"stage":stage+"_unsettled_layout","observed_post_draws":draws,
+		"stable_observations":stable_draws,"atomic_submission_serials":atomic_serials,
+		"layout":last_layout.duplicate(true),"identity":previous.duplicate(true)})
+	return false
+
 func framebuffer_visibility(label: String, requested_slot: int = -1) -> void:
 	stage = label
 	if not graphical: return
@@ -547,6 +608,7 @@ func framebuffer_visibility(label: String, requested_slot: int = -1) -> void:
 	# position. A COM-origin compound can have its nearest integer cell just
 	# outside the visible collider after settling against material.
 	ui._tool.select(2)
+	var status_before_selection: int = ui._last_status_ms
 	check(ui.select_instance(0),label+" ordinary selection clears before the actual mouse click")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
@@ -569,8 +631,11 @@ func framebuffer_visibility(label: String, requested_slot: int = -1) -> void:
 	# refreshes on its150ms status cadence. Its visible selection ring must be
 	# the SAME state on all framebuffer controls, not a later confounder.
 	if not check(await until(func() -> bool:
-		return overlay.actor_labels.get(actor_slot,{}).get("selected",false)),
+		return ui._last_status_ms > status_before_selection \
+			and overlay.actor_labels.get(actor_slot,{}).get("selected",false)),
 		label+" actual ordinary selection label reaches the overlay before pixel control"): return
+	if not check(await settled_framebuffer_layout(slot),
+		label+" actual selected status layout and presented mapping settle before pixel control"): return
 	framebuffer_control = true
 	# The material shaders continue animating Water while physics is paused.
 	# Use the existing capture clock for every pixel control, with the live
