@@ -1,0 +1,61 @@
+name: Mainline MSVC fixture ownership recovery
+
+on:
+  push:
+    branches: [research/mainline-convergence-002-msvc-recovery-a]
+    paths:
+      - '.github/workflows/mainline-convergence-msvc-recovery.yml'
+      - 'tools/mainline_convergence/msvc_recovery.py'
+      - '.github/mainline-msvc-recovery-request.json'
+      - 'native/tests/test_pressure_setup_capacity.cpp'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mainline-msvc-diagnostic-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  reproduce:
+    if: github.repository == 'techrote/cybersand'
+    runs-on: windows-2022
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {architecture: [x64, x86]}
+    steps:
+      - name: Check out the separate diagnostic driver
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - name: Check out the explicitly corrected test source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          path: frozen-source
+          persist-credentials: false
+      - name: Capture signed process exits and complete native evidence
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" ${{ matrix.architecture }}
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
+          python harness\tools\mainline_convergence\msvc_recovery.py --source frozen-source --evidence evidence --architecture ${{ matrix.architecture }}
+          exit /b %errorlevel%
+      - name: Retain diagnostic receipt, raw process logs and exact executable
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-msvc-recovery-${{ matrix.architecture }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            frozen-source/build/tests.exe
+          if-no-files-found: error
+          retention-days: 90

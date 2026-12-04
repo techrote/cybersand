@@ -3,7 +3,7 @@ name: GDExtension build and current Godot regression
 on:
   push:
     # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001]
+    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001, integration/production-convergence-closeout-001]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'
@@ -20,6 +20,13 @@ on:
       - '.github/pull_request_template.md'
       - 'tools/ci/check_ci_provider_policy.py'
       - 'tools/ci/test_ci_provider_policy.py'
+  workflow_call:
+    inputs:
+      custody_job_prefix:
+        description: Exact caller prefix in reusable-workflow job names
+        type: string
+        required: false
+        default: ''
   workflow_dispatch:
     inputs:
       physical_actor_stress:
@@ -155,6 +162,7 @@ jobs:
           python3 tools/ci/test_job_performance.py
           python3 tools/ci/test_godot_job_plan.py
           python3 tools/ci/test_godot_attempt_custody.py
+          python3 tools/ci/test_download_godot_custody.py
           python3 tools/ci/test_godot_scheduling.py
           python3 tools/ci/test_verify_linux_godot_shards.py
           # Fail Windows evidence-reader controls before admitting the matrix;
@@ -602,31 +610,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SHARD_COUNT: ${{ needs.execution-plan.outputs.windows_shard_count }}
-        run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --output build/windows-custody.json
+        run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/windows-custody.json
       - name: Download every original Windows shard artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.shard_ids || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          path: build/windows-coverage-input
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/windows-custody.json --group shards --destination build/windows-coverage-input
       - name: Download original exact execution plan
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.plan_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/coverage-plan
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/windows-custody.json --group plan --destination build/coverage-plan
       - name: Download independently verified same-run Windows candidate
         timeout-minutes: 5
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.runtime_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/windows-candidate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/windows-custody.json --group runtime --destination build/windows-candidate
       - name: Independently verify complete, unique Windows case execution
         if: always()
         env:
@@ -657,6 +656,7 @@ jobs:
           name: windows-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/windows-custody.json
+            build/*-downloads.json
             build/windows-coverage.json
             build/windows-coverage-verification.log
             build/windows-play-readback/
@@ -850,30 +850,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SHARD_COUNT: ${{ needs.execution-plan.outputs.linux_shard_count }}
-        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --output build/linux-custody.json
+        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/linux-custody.json
       - name: Download every original Linux shard artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.shard_ids || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          path: build/linux-coverage-input
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group shards --destination build/linux-coverage-input
       - name: Download original exact execution plan
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.plan_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/coverage-plan
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group plan --destination build/coverage-plan
       - name: Download source-matched built runtime
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.runtime_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/linux-runtime
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group runtime --destination build/linux-runtime
       - name: Independently prove complete source and runtime matched Linux coverage
         if: always()
         env:
@@ -905,6 +897,7 @@ jobs:
           name: linux-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/linux-custody.json
+            build/*-downloads.json
             build/linux-coverage.json
             build/linux-coverage-verification.log
             build/linux-play-readback/

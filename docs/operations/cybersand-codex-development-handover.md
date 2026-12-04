@@ -43,6 +43,11 @@ the parallel #791/#792 ergonomics and Claude performance ownership. #790 and liv
 AutoArt remain deferred; merge, genuine-model acceptance and physical input need
 the owner's later decision.
 
+## Production performance convergence — 2026-11-30
+
+[Draft PR #815](production-convergence-closeout.md) implements the accepted Wave, polling, epoch and resident-World portfolio on accepted main. Exact-source qualification, source-matched runtimes and owner physical acceptance remain separate gates; no merge is authorized.
+
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

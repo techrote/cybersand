@@ -1158,7 +1158,8 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			"dirty":_liquids._dirty}
 	if observed:
 		host._owner_gameplay.spawn_phase("workbench_request_assembly",started_usec,
-			{"retained_cells":preserve,"authored_runs":runs.size()/5},request_serial,host)
+			{"retained_cells":preserve,"authored_runs":runs.size()/5,
+			"authored_runs_memo_hit_flag":Setup.last_rectangles_memo_hit if not runs.is_empty() else -1},request_serial,host)
 	var ok: bool = host.workbench_apply(candidate,definitions,runs,Setup.extent_of(candidate),
 		PackedInt32Array(candidate.liquid_policy),candidate.normalize,int(candidate.rule_radius),
 		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch)
@@ -1904,7 +1905,9 @@ func paint(pos: Vector2i, material: int) -> bool:
 	for old: Array in applied.edits: runs += Setup.stamp_rows(old)
 	if not has_baseline and new_stamp and runs > Setup.MAX_RUNS:
 		applied.edits.append(stamp)
-		var recipe := Setup.rectangles(applied)
+		# Transient capacity probe: compile directly so it neither copies the
+		# stamps into nor evicts the installed start's Restore memo.
+		var recipe := Setup.compile_rectangles(applied)
 		applied.edits.pop_back()
 		if recipe.has("error"): return refuse(recipe.error)
 	if not host.queue_brush_mutation(pos.x,pos.y,int(applied.brush),material): return refuse("Worker refused brush.")

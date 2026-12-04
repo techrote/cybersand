@@ -27,6 +27,9 @@ var last_error: String = ""
 # Typed LCB-001 refusal {code, material, detail} of the last rejected liquid
 # solver policy request; empty after any other outcome.
 var last_liquid_policy_refusal: Dictionary = {}
+# Diagnostic-only observations of the latest install (*_at_usec absolute,
+# native_*_duration_usec elapsed, native_*_count/_flag). Never receipt input.
+var admission_marks: Dictionary = {}
 var _world: Variant
 var _definition: Dictionary = {}
 var _definition_hash: String = ""
@@ -60,10 +63,12 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 	# liquid_policy: null keeps every liquid on its default; otherwise the LCB-001
 	# PackedInt32Array request is validated natively before any replacement.
 	last_liquid_policy_refusal = {}
+	admission_marks = {"host_install_started_at_usec":Time.get_ticks_usec()}
 	if liquid_policy != null and typeof(liquid_policy) != TYPE_PACKED_INT32_ARRAY:
 		last_error = "Liquid solver policy must be a PackedInt32Array envelope"
 		return false
 	var checked: Dictionary = Contract.validate(value)
+	admission_marks["host_validated_at_usec"] = Time.get_ticks_usec()
 	if not checked.get("ok", false):
 		last_error = str(checked.get("error", "Invalid definition"))
 		return false
@@ -163,14 +168,26 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 		# preparation turns. Revalidation above still precedes final commit.
 		var token: int = prepared_token
 		if token == 0:
+			admission_marks["host_native_prepare_started_at_usec"] = Time.get_ticks_usec()
 			token = bridge.prepare_liquid_world(world, PackedInt32Array(candidate.rectangles),
 				checked.transport.packed, PackedInt32Array(candidate.water_semantics),
 				PackedInt32Array(candidate.partial_water_fills), request, options)
+			admission_marks["host_native_prepared_at_usec"] = Time.get_ticks_usec()
+			if token != 0 and bridge.has_method(&"get_last_liquid_preparation_timing"):
+				# Native names already carry their kind; only known suffixes pass.
+				var native_timing: Dictionary = bridge.get_last_liquid_preparation_timing()
+				for key: Variant in native_timing:
+					var name := str(key)
+					if key is String and native_timing[key] is int and admission_marks.size() < 40 and \
+							(name.ends_with("_duration_usec") or name.ends_with("_duration_nsec") or name.ends_with("_count") or name.ends_with("_flag")):
+						admission_marks["native_" + name] = native_timing[key]
 		if token == 0:
 			last_liquid_policy_refusal = bridge.get_last_liquid_policy_refusal()
 			last_error = str(bridge.get_last_error())
 			return false
+		admission_marks["host_observation_started_at_usec"] = Time.get_ticks_usec()
 		var observed: Dictionary = _prepare_liquid_host_observation(bridge,world,token,checked,mode,instrumentation,options)
+		admission_marks["host_observed_at_usec"] = Time.get_ticks_usec()
 		if not observed.get("ok",false):
 			bridge.discard_liquid_world(world,token)
 			last_error = str(observed.get("error","Prepared host observation refused; prior session retained"))

@@ -18,6 +18,8 @@
 #include <godot_cpp/variant/vector2i.hpp>
 
 #include <array>
+#include <optional>
+#include <span>
 #include <cstdint>
 #include <memory>
 #include <vector>
@@ -39,6 +41,8 @@ public:
 
     [[nodiscard]] static std::int64_t auto_worker_threads(std::int64_t logical_threads);
     [[nodiscard]] static std::int64_t logical_processor_count();
+    // Short owner-thread polls; does not advance or access any World.
+    static void precise_delay_usec(std::int64_t usec);
 
     [[nodiscard]] static Dictionary gameplay_water_options();
     bool reset_demo_world(bool gameplay_water = false);
@@ -355,6 +359,10 @@ private:
         String source_checkpoint_sha256;
         std::uint64_t source_checkpoint_tick = 0;
         bool continuation = false, continuation_dirty = false;
+        // physical_state_hash() of the private candidate, captured once in
+        // its facts after the last construction write. Pending Worlds are only
+        // read (const) until commit or discard. Unset for continuations.
+        std::optional<std::uint64_t> candidate_physical_hash;
         BodyStates initial_bodies{};
         PackedFloat32Array initial_body_input;
         String initial_body_digest, workbench_initial_digest;
@@ -418,6 +426,8 @@ private:
     void clear_observations();
     static void parse_body_state_values(BodyStates& out, const PackedFloat32Array& states, bool strict);
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
+    // The same packed tiles from World::copy_hard_surface_bits rows.
+    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.
     [[nodiscard]] PackedInt32Array diagnostic_full_hard_surface_chunk_rectangles() const;
     [[nodiscard]] Dictionary diagnostic_hard_surface_packet_stats() const;

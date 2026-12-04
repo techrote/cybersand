@@ -1,0 +1,621 @@
+name: Mainline convergence source-matched runtime publication
+
+# Temporary branch-scoped publisher. Runtime/manifests are deliberately absent
+# from this filter, and existing ready-for-review acceptance gates are unchanged.
+# Each target OS executes all twenty-two retained and admission cases across four
+# source-bound shards with complete registered watchdog and cleanup allowances.
+# An atomic paired request binds full qualification and runtime publication to
+# one source. Editing a workflow or retaining an older request cannot arm builds.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/mainline-runtime-publication.yml'
+      - 'tools/ci/mainline_runtime_publication.py'
+      - 'tools/ci/mainline_native_publication_view.py'
+      - 'tools/ci/test_mainline_native_publication_view.py'
+      - 'tools/ci/mainline_runtime_shards.py'
+      - 'tools/ci/test_mainline_runtime_shards.py'
+      - 'tools/ci/test_mainline_runtime_publication.py'
+      - 'tools/ci/test_mainline_evaluator.py'
+      - 'tools/package_mainline_convergence.py'
+      - 'tools/acceptance/production_convergence_owner.ps1'
+  push:
+    branches: [integration/mainline-convergence-002]
+    # Explicit source-bound publication request; normal native edits do not dispatch a publisher.
+    # Workflow/helper changes run lightweight guards; absent request means no build.
+    paths:
+      - 'tools/ci/mainline_runtime_publish_request.json'
+      - '.github/workflows/mainline-runtime-publication.yml'
+      - 'tools/ci/mainline_runtime_publication.py'
+      - 'tools/ci/mainline_native_publication_view.py'
+      - 'tools/ci/test_mainline_native_publication_view.py'
+      - 'tools/ci/mainline_runtime_shards.py'
+      - 'tools/ci/test_mainline_runtime_shards.py'
+      - 'tools/ci/test_mainline_runtime_publication.py'
+      - 'tools/ci/test_mainline_evaluator.py'
+      - 'tools/package_mainline_convergence.py'
+      - 'tools/acceptance/production_convergence_owner.ps1'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: mainline-runtime-publication-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GODOT_URL: https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publisher-guards:
+    name: validate staged publisher without building runtimes
+    if: github.repository == 'techrote/cybersand' && ((github.event_name == 'push' && github.ref == 'refs/heads/integration/mainline-convergence-002') || (github.event_name == 'pull_request' && github.head_ref == 'integration/mainline-convergence-002' && github.base_ref == 'main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact preparation head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Run adversarial publisher guards and CI-provider policy
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
+          python3 tools/ci/test_mainline_runtime_publication.py
+          python3 tools/ci/test_mainline_evaluator.py
+          python3 tools/ci/test_mainline_runtime_shards.py
+          python3 tools/mainline_convergence/test_published_runtime.py
+          python3 tools/ci/test_production_runtime_publication.py
+          python3 tools/ci/test_production_evaluator.py
+          python3 tools/ci/check_ci_provider_policy.py
+
+  admission:
+    needs: publisher-guards
+    name: require a new source-bound cumulative publication request
+    if: github.repository == 'techrote/cybersand' && github.event_name == 'push' && github.ref == 'refs/heads/integration/mainline-convergence-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      armed: ${{ steps.gate.outputs.armed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, lfs: false}
+      - name: Authenticate request-only checkpoint, ancestry and exact branch lease
+        id: gate
+        run: python3 tools/ci/mainline_runtime_publication.py admit --source-sha "$GITHUB_SHA"
+
+  linux-build:
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    needs: admission
+    name: build linux cumulative runtime
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/mainline-convergence-002' && needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          fetch-depth: 0
+
+      - name: Validate publisher guards and unchanged source
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
+          python3 tools/ci/test_mainline_runtime_publication.py
+          python3 tools/ci/test_mainline_evaluator.py
+          python3 tools/ci/test_mainline_runtime_shards.py
+          python3 tools/ci/mainline_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+
+      - name: Prepare pinned SCons and godot-cpp
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 10m git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Build exact Linux runtime and record canonical inputs
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          timeout 35m tools/build_pinned_godot_cpp.sh linux
+          timeout 20m tools/build_native_extension.sh
+          {
+            echo 'Build host: GitHub-hosted Ubuntu 24.04; Linux x86_64 target'
+            echo "godot-cpp=$GODOT_CPP_COMMIT; SCons=4.10.1"
+            g++-13 --version | head -n 1
+            ld --version | head -n 1
+            sha256sum "$GODOT_CPP_ROOT/bin/libgodot-cpp.linux.template_debug.x86_64.a"
+          } > "$RUNNER_TEMP/toolchain.txt"
+          python3 tools/ci/mainline_runtime_publication.py record --platform linux --source-sha "$GITHUB_SHA" --runtime "$CYBERSAND_NATIVE_OUTPUT" --toolchain "$RUNNER_TEMP/toolchain.txt" --bundle build/mainline-convergence-linux
+
+      - name: Record artifact producer attempt
+        if: always()
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Retain Linux runtime and execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-convergence-build-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-convergence-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-build:
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    needs: admission
+    name: build windows cumulative runtime
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/mainline-convergence-002' && needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          fetch-depth: 0
+
+      - name: Validate publisher guards and unchanged source
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
+          python3 tools/ci/test_mainline_runtime_publication.py
+          python3 tools/ci/test_mainline_evaluator.py
+          python3 tools/ci/test_mainline_runtime_shards.py
+          python3 tools/ci/mainline_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+
+      - name: Prepare pinned SCons and godot-cpp
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 10m git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Prepare exact LLVM-MinGW
+        run: |
+          set -euo pipefail
+          timeout 10m curl --fail --location --retry 3 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -x "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+
+      - name: Build exact Windows runtime and record canonical inputs
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          set -euo pipefail
+          timeout 35m tools/build_pinned_godot_cpp.sh windows
+          timeout 20m tools/build_native_extension_windows.sh
+          mkdir -p build/mainline-convergence-windows
+          "$LLVM_MINGW_ROOT/bin/llvm-objdump" -p "$CYBERSAND_NATIVE_OUTPUT" > build/mainline-convergence-windows/windows-imports.txt
+          {
+            echo 'Build host: GitHub-hosted Ubuntu 24.04; Windows x86_64 target'
+            echo "godot-cpp=$GODOT_CPP_COMMIT; SCons=4.10.1"
+            echo "LLVM-MinGW=20260826 UCRT; archive SHA-256=$LLVM_MINGW_SHA256"
+            "$WINDOWS_CXX" --version | head -n 1
+            "$LLVM_MINGW_ROOT/bin/ld.lld" --version
+            sha256sum "$GODOT_CPP_ROOT/bin/libgodot-cpp.windows.template_debug.x86_64.a"
+          } > "$RUNNER_TEMP/toolchain.txt"
+          python3 tools/ci/mainline_runtime_publication.py record --platform windows --source-sha "$GITHUB_SHA" --runtime "$CYBERSAND_NATIVE_OUTPUT" --toolchain "$RUNNER_TEMP/toolchain.txt" --bundle build/mainline-convergence-windows
+
+      - name: Record artifact producer attempt
+        if: always()
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Retain Windows build for actual Windows execution
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-convergence-build-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-convergence-windows/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux-execution:
+    name: execute linux cumulative shard ${{ matrix.shard }}
+    needs: [admission, linux-build]
+    if: needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {shard: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, lfs: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-convergence-build-linux-${{ github.run_id }}-${{ needs.linux-build.outputs.artifact_attempt }}
+          path: build/mainline-build
+      - name: Fetch exact retained Linux Rapier
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
+          echo "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+      - name: Execute complete original watchdogs and retain every case result
+        run: |
+          set -euo pipefail
+          python tools/ci/mainline_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 --output "$RUNNER_TEMP/godot-linux.zip" "$GODOT_URL"
+          python tools/ci/mainline_runtime_shards.py execute --platform linux --source-sha "$GITHUB_SHA" --build-bundle build/mainline-build --shard-index ${{ matrix.shard }} --godot-archive "$RUNNER_TEMP/godot-linux.zip" --output build/mainline-runtime-shard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-runtime-shard-linux-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-runtime-shard/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-execution:
+    name: execute windows cumulative shard ${{ matrix.shard }}
+    needs: [admission, windows-build]
+    if: needs.admission.outputs.armed == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {shard: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-convergence-build-windows-${{ github.run_id }}-${{ needs.windows-build.outputs.artifact_attempt }}
+          path: build/mainline-build
+      - name: Fetch pinned Windows Rapier and reciprocal helper
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe" --exclude=""
+          echo "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7  godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" | sha256sum --check --strict
+          echo "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d  godot/tools/gentek_reciprocal.exe" | sha256sum --check --strict
+
+      - name: Execute complete original watchdogs and retain every case result
+        run: |
+          set -euo pipefail
+          python tools/ci/mainline_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+          python tools/ci/mainline_runtime_shards.py execute --platform windows --source-sha "$GITHUB_SHA" --build-bundle build/mainline-build --shard-index ${{ matrix.shard }} --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output build/mainline-runtime-shard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-runtime-shard-windows-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-runtime-shard/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux-validated:
+    name: consolidate complete linux runtime custody
+    needs: [linux-build, linux-execution]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, lfs: false}
+      - name: Resolve original successful producers without stale fallback
+        id: custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/mainline_runtime_shards.py custody --platform linux --source-sha "$GITHUB_SHA" --output build/mainline-custody.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.runtime_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/mainline-build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.shard_ids }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: false
+          path: build/mainline-shards
+      - name: Recheck complete source, runtime and all twenty-two case contracts
+        run: python tools/ci/mainline_runtime_shards.py assemble --platform linux --source-sha "$GITHUB_SHA" --build-bundle build/mainline-build --shards build/mainline-shards --custody build/mainline-custody.json --bundle build/mainline-convergence-linux
+      - name: Bind validated bundle producer attempt
+        if: always()
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-convergence-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-convergence-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-validated:
+    name: consolidate complete windows runtime custody
+    needs: [windows-build, windows-execution]
+    runs-on: windows-2022
+    timeout-minutes: 90
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Resolve original successful producers without stale fallback
+        id: custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/mainline_runtime_shards.py custody --platform windows --source-sha "$GITHUB_SHA" --output build/mainline-custody.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.runtime_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/mainline-build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.shard_ids }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: false
+          path: build/mainline-shards
+      - name: Recheck complete source, runtime and all twenty-two case contracts
+        run: python tools/ci/mainline_runtime_shards.py assemble --platform windows --source-sha "$GITHUB_SHA" --build-bundle build/mainline-build --shards build/mainline-shards --custody build/mainline-custody.json --bundle build/mainline-convergence-windows
+      - name: Fetch pinned Windows Rapier and reciprocal helper
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe" --exclude=""
+          echo "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7  godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" | sha256sum --check --strict
+          echo "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d  godot/tools/gentek_reciprocal.exe" | sha256sum --check --strict
+
+      - name: Prepare the pinned evaluator engine independently
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+          python -c 'import pathlib,sys; sys.path.insert(0,"tools/ci"); import mainline_runtime_publication as p; p.engine.windows.prepare_godot(pathlib.Path(sys.argv[1]))' "$RUNNER_TEMP/godot-windows.zip"
+      - name: Package the source-matched sealed Windows evaluator
+        shell: pwsh
+        run: |
+          python tools/ci/native_candidate_identity.py build/mainline-convergence-windows --create
+          if ($LASTEXITCODE -ne 0) { throw 'Native package source custody failed' }
+          $notices = Join-Path $env:RUNNER_TEMP 'godot-notices'
+          New-Item -ItemType Directory -Force $notices | Out-Null
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot notices download failed' }
+          }
+          if ((Get-FileHash (Join-Path $notices 'LICENSE.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80' -or (Get-FileHash (Join-Path $notices 'COPYRIGHT.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d') { throw 'Godot notices hash mismatch' }
+          $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe -fL --retry 3 -o $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime licence download failed' }
+          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution licence download failed' }
+          $vc = Join-Path $env:RUNNER_TEMP 'vc-runtime'
+          & tools/ci/stage_windows_vc_runtime.ps1 -Output $vc -License $runtimeLicense -DeveloperLicense $developerLicense
+          if ($LASTEXITCODE -ne 0) { throw 'VC runtime staging failed' }
+          $gui = Join-Path $env:RUNNER_TEMP 'godot-windows/Godot_v4.7-stable_win64.exe'
+          python tools/package_mainline_convergence.py build --engine $gui --engine-notices $notices --native-candidate build/mainline-convergence-windows --vc-runtime $vc --output build/mainline-convergence-evaluation
+          if ($LASTEXITCODE -ne 0) { throw 'Mainline convergence evaluation packaging failed' }
+          $archive = "build/CyberSand-Mainline-Convergence-Windows-$($env:GITHUB_SHA.Substring(0,12)).zip"
+          Compress-Archive -Path build/mainline-convergence-evaluation/* -DestinationPath $archive -CompressionLevel Optimal
+          (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + (Split-Path $archive -Leaf) | Set-Content "$archive.sha256"
+
+      - name: Retain Draft/HOLD Windows evaluator pending exact runtime publication
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-convergence-owner-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/CyberSand-Mainline-Convergence-Windows-*.zip
+            build/CyberSand-Mainline-Convergence-Windows-*.zip.sha256
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Bind validated bundle producer attempt
+        if: always()
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-convergence-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-convergence-windows/
+          if-no-files-found: error
+          retention-days: 90
+
+  independent-package:
+    name: execute cumulative evaluator ${{ matrix.phase }}
+    needs: windows-validated
+    runs-on: windows-2022
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {phase: [headless, graphical]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Download the actual delivered evaluator archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-convergence-owner-windows-${{ github.sha }}-${{ needs.windows-validated.outputs.artifact_attempt }}
+          path: build/downloaded-owner-package
+      - name: Verify archive checksum and execute fresh extraction with spaces
+        shell: pwsh
+        run: |
+          $archives = @(Get-ChildItem -LiteralPath build/downloaded-owner-package -Filter '*.zip')
+          if ($archives.Count -ne 1) { throw 'Expected exactly one delivered evaluator archive' }
+          $archive = $archives[0]
+          $checksum = (Get-Content -LiteralPath ($archive.FullName + '.sha256') -Raw).Trim()
+          $actual = (Get-FileHash -LiteralPath $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($checksum -cne ($actual + '  ' + $archive.Name)) { throw 'Downloaded evaluator checksum mismatch' }
+          $validation = Join-Path $env:RUNNER_TEMP 'Independent cumulative evaluator with spaces'
+          if (Test-Path -LiteralPath $validation) { throw 'Extraction directory is not fresh' }
+          Expand-Archive -LiteralPath $archive.FullName -DestinationPath $validation
+          python tools/package_mainline_convergence.py qualify --package $validation --output build/mainline-package-execution --phase ${{ matrix.phase }}
+          if ($LASTEXITCODE -ne 0) { throw 'Independent downloaded evaluator execution failed' }
+          @{archive=$archive.Name;sha256=$actual;source=$env:GITHUB_SHA;phase='${{ matrix.phase }}';owner_acceptance='HOLD'} | ConvertTo-Json | Set-Content build/mainline-package-execution/archive-identity.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-owner-execution-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline-package-execution/
+          if-no-files-found: error
+          retention-days: 90
+
+  publish:
+    outputs:
+      publication_sha: ${{ steps.publish.outputs.publication_sha }}
+    name: fast-forward the source branch with both validated runtimes
+    needs: [linux-validated, windows-validated, independent-package]
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/mainline-convergence-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: workspace/source
+    permissions:
+      contents: write
+    steps:
+      # Match the immutable companion context used by documentation.yml.
+      # The candidate remains a separate child checkout with its exact lease.
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          persist-credentials: false
+          lfs: false
+
+      - name: Check out the exact built source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: workspace/source
+          fetch-depth: 0
+          lfs: false
+
+      - name: Require the feature branch to remain at the built source
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_mainline_native_publication_view.py
+          python3 tools/ci/test_mainline_runtime_publication.py
+          python3 tools/ci/test_mainline_evaluator.py
+          python3 tools/ci/test_mainline_runtime_shards.py
+          python3 tools/ci/mainline_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          git lfs install --local
+          test "$(git -C .. rev-parse HEAD)" = '6a58311982941b75f46e22109a0829e5acb83c7e'
+          python3 tools/ci/check_docs.py
+
+      - name: Restore passed Linux runtime and evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-convergence-runtime-linux-${{ github.run_id }}-${{ needs.linux-validated.outputs.artifact_attempt }}
+          path: workspace/source/build/mainline-convergence-linux
+
+      - name: Restore passed Windows runtime and evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-convergence-runtime-windows-${{ github.run_id }}-${{ needs.windows-validated.outputs.artifact_attempt }}
+          path: workspace/source/build/mainline-convergence-windows
+
+      - name: Verify complete matching provenance and stage only the four runtime paths
+        run: |
+          set -euo pipefail
+          python3 tools/ci/mainline_runtime_publication.py stage --source-sha "$GITHUB_SHA" --linux-bundle build/mainline-convergence-linux --windows-bundle build/mainline-convergence-windows
+          git add -- godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/runtime-provenance.linux.json godot/addons/cybersand_native/runtime-provenance.json
+          python3 tools/ci/mainline_runtime_publication.py check-index --source-sha "$GITHUB_SHA"
+          git diff --check --cached
+          git diff --exit-code
+
+      - name: Commit and fast-forward only the unchanged feature branch
+        id: publish
+        run: |
+          set -euo pipefail
+          python3 tools/ci/mainline_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          python3 tools/ci/mainline_runtime_publication.py check-index --source-sha "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build(mainline): publish source-matched Linux and Windows runtimes'
+          test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
+          # The exact single-parent check proves this update only appends to
+          # the built SHA. The lease atomically refuses any changed remote tip,
+          # including a concurrent reset; it cannot overwrite concurrent work.
+          # The LFS pre-push hook uploads only the new runtime objects.
+          python3 tools/material_catalogue/compatibility.py --check
+          python3 tools/ci/check_repository.py
+          git push --force-with-lease="refs/heads/integration/mainline-convergence-002:$GITHUB_SHA" origin HEAD:refs/heads/integration/mainline-convergence-002
+          echo "publication_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          {
+            echo '### Mainline convergence runtime publication'
+            echo "Built source: $GITHUB_SHA"
+            echo "Runtime publication commit: $(git rev-parse HEAD)"
+            echo 'Both exact runtimes passed all twenty-two runtime contracts in source-bound target-OS shards; downloaded evaluator headless and graphical execution also passed.'
+            echo 'The existing full ready-for-review validation gates remain required on the resulting PR head.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  published-workbench:
+    needs: publish
+    uses: ./.github/workflows/mainline-workbench-observation.yml
+    with:
+      publication_sha: ${{ needs.publish.outputs.publication_sha }}
+      implementation_sha: ${{ github.sha }}
