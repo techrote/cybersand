@@ -2,10 +2,12 @@
 // Build: c++ -std=c++20 -O2 -Wall -Wextra -Werror -I native/include
 //         native/tests/test_paint_fill_planner.cpp -o /tmp/test_paint_fill_planner
 #include "cybersand/paint_fill_planner.hpp"
+#include "cybersand/material.hpp"
 
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <queue>
 #include <random>
 #include <vector>
@@ -15,6 +17,41 @@ using cybersand::paint_fill::plan;
 
 int main() {
     constexpr int width = 512;
+
+    // The value-only planner has its own admission fence. Check it against
+    // the native catalogue so adding an ID cannot silently break fill for it.
+    // The centre cell is isolated from the unread crop edges, including Empty.
+    std::vector<std::int32_t> material_sample(9, 1);
+    for (std::uint16_t id = 0; id <= 256; ++id) {
+        std::fill(material_sample.begin(), material_sample.end(), id == 1 ? 2 : 1);
+        material_sample[4] = id;
+        const auto candidate = plan(1, 1, 0, 0, 3, 3, material_sample.data(),
+                                    material_sample.size(), width, width, 1);
+        if (cybersand::valid_material(id)) {
+            assert(candidate.outcome == Outcome::accepted);
+            assert(candidate.source_material == id);
+            assert(candidate.indices == std::vector<std::int32_t>{4});
+        } else {
+            assert(candidate.outcome == Outcome::invalid_material);
+            assert(candidate.indices.empty());
+        }
+    }
+    // Validate the whole sample, even when a corrupt ID is disconnected from
+    // the seed. Wide/signed inputs must not wrap to an admitted byte-sized ID.
+    for (const std::int32_t id : {-1, 10,
+                                  static_cast<std::int32_t>(cybersand::kLastMaterial) + 1,
+                                  256, 65536,
+                                  std::numeric_limits<std::int32_t>::min(),
+                                  std::numeric_limits<std::int32_t>::max()}) {
+        std::fill(material_sample.begin(), material_sample.end(), 1);
+        material_sample[4] = static_cast<std::int32_t>(cybersand::kLastMaterial);
+        material_sample[8] = id;
+        const auto candidate = plan(1, 1, 0, 0, 3, 3, material_sample.data(),
+                                    material_sample.size(), width, width, 1);
+        assert(candidate.outcome == Outcome::invalid_material);
+        assert(candidate.indices.empty());
+    }
+
     const std::vector<std::int32_t> whole(width * width, 2);
     const auto full = plan(256, 256, 0, 0, width, width, whole.data(),
                            whole.size(), width, width, 262144);

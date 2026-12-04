@@ -60,10 +60,15 @@ struct Writer {
     }
 };
 } // namespace encoding
-inline constexpr std::uint32_t kMaximumFiniteSetupSide = 2048;
+// Absolute finite identity envelope. Ordinary normalization keeps its smaller
+// default limits; the Workbench explicitly admits a long botanical transect.
+// A side limit alone would accidentally admit a 64-million-cell square.
+inline constexpr std::uint32_t kMaximumFiniteSetupSide = 8192;
+inline constexpr std::uint64_t kMaximumFiniteSetupCells = 8'388'608;
 inline void validate_setup_descriptor(const SetupDescriptor& value) {
     const auto& d = value.domain;
     if (d.width == 0 || d.width > kMaximumFiniteSetupSide || d.height == 0 || d.height > kMaximumFiniteSetupSide ||
+        static_cast<std::uint64_t>(d.width) * d.height > kMaximumFiniteSetupCells ||
         d.x > std::numeric_limits<std::int64_t>::max() - (d.width - 1U) ||
         d.y > std::numeric_limits<std::int64_t>::max() - (d.height - 1U))
         throw std::invalid_argument("invalid finite setup domain");

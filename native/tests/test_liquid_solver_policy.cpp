@@ -308,11 +308,18 @@ void test_liquid_policy_catalogue_matches_descriptors() {
         require(row->status[row->default_family - 1U] == cybersand::liquid_policy_catalogue::CellStatus::CurrentDefault,
                 "default cell status");
     }
-    require(liquids == LiquidSolverPolicy::kLiquidCount && liquids == 11U, "eleven liquid descriptors");
+    require(liquids == LiquidSolverPolicy::kLiquidCount && liquids == 16U,
+            "eleven original, four Renaissance and one laboratory liquid descriptors");
     const auto water = LiquidSolverPolicy{}.assignment(static_cast<std::uint16_t>(Material::Water));
     require(water && water->family == LiquidSolverFamily::FreeMassV1, "Water default is freemass_v1");
     const auto oil = LiquidSolverPolicy{}.assignment(static_cast<std::uint16_t>(Material::Oil));
     require(oil && oil->family == LiquidSolverFamily::CellularYieldV1, "Oil default is cellular_yield_v1");
+    for (const auto material : {Material::Resin, Material::MorphGel,
+                                Material::RepairGel, Material::GreyGoo, Material::CrystalSolution}) {
+        const auto assignment = LiquidSolverPolicy{}.assignment(static_cast<std::uint16_t>(material));
+        require(assignment && assignment->family == LiquidSolverFamily::CellularYieldV1,
+                "Renaissance liquid default is cellular_yield_v1");
+    }
 }
 
 void test_liquid_policy_wire_vectors() {

@@ -79,7 +79,9 @@ struct MaterialAuditionResult {
 [[nodiscard]] constexpr bool material_audition_supports_viscosity(Material material) noexcept {
     const auto kernel = material_definition(material).kernel;
     return kernel == RuleKernel::YieldingLiquid || kernel == RuleKernel::Cement ||
-           kernel == RuleKernel::MoltenGlass;
+           kernel == RuleKernel::MoltenGlass ||
+           ((kernel == RuleKernel::RenaissanceExotic || kernel == RuleKernel::ArtisticMatter) &&
+            material_definition(material).lateral_flow == LateralFlowMode::CellularYield);
 }
 
 // Prepared once at the serialized owner boundary. Workers only read the fixed

@@ -99,6 +99,61 @@ static func _sample(tree: SceneTree, requested: int, wave: bool) -> Dictionary:
 	return result
 
 
+# Independent bounded material specimen. The live application owns neither this
+# temporary World nor its paint; no special simulation path is introduced.
+static func _material_sample(tree: SceneTree) -> Dictionary:
+	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
+	if world == null or bridge == null:
+		return {"ok":false,"error":"Material probe native classes missing"}
+	if not world.diagnostic_reset({"workers":1,"telemetry":false}):
+		return {"ok":false,"error":"Material probe reset refused"}
+	var rectangles := PackedInt32Array([0,0,256,1,1,0,255,256,1,1,
+		0,0,1,256,1,255,0,1,256,1,1,195,254,45,56,
+		72,194,1,1,167,176,194,1,1,168])
+	if not bridge.build_world(world, rectangles, false):
+		return {"ok":false,"error":"Expanded material fixture refused: "+str(bridge.get_last_error())}
+	world.set_simulation_window(Vector2i.ZERO, Vector2i(256,256), 0, 0)
+	if world.stored_material_at(72,194) != 167 or world.stored_material_at(176,194) != 168:
+		return {"ok":false,"error":"Expanded botanical identities missing at native readback"}
+	# Actual native paint, not a palette-only acknowledgement.
+	world.paint_disc(32,100,1,132)
+	if world.stored_material_at(32,100) != 132:
+		return {"ok":false,"error":"Fuel Gas native paint/readback failed"}
+	var checkpoints: Array = []
+	var start := Time.get_ticks_msec()
+	var before: PackedByteArray = world.get_cells()
+	var initial := [before.count(167),before.count(168)]
+	if initial != [1,1]:
+		return {"ok":false,"error":"Unexpected seed population","initial":initial}
+	var native_ms: float = 0.0
+	for index: int in range(768):
+		await tree.process_frame
+		if Time.get_ticks_msec() - start > TIMEOUT_MSEC:
+			return {"ok":false,"error":"Material probe exceeded existing bound","completed":index,"checkpoints":checkpoints}
+		if not world.simulation_tick():
+			return {"ok":false,"error":"Material native tick refused: "+str(world.get_last_tick_error()),"completed":index}
+		native_ms += float(world.get_simulation_time_ms())
+		if (index+1) % 128 == 0:
+			var bytes: PackedByteArray = world.get_cells()
+			checkpoints.append({"tick":index+1,"oak":bytes.count(167),"spire":bytes.count(168),
+				"gas":bytes.count(132),"material_sha256":_digest(bytes),
+				"physical_hash":str(world.get_physical_state_hash())})
+	var final: PackedByteArray = world.get_cells()
+	var saved: PackedByteArray = bridge.export_level(world)
+	if saved.is_empty() or not bridge.import_level(world,saved):
+		return {"ok":false,"error":"Expanded material saved-start replacement refused","checkpoints":checkpoints}
+	var saved_equal: bool = bridge.export_level(world) == saved
+	var result := {"ok":final.count(167)>initial[0] and final.count(168)>initial[1] and saved_equal,
+		"initial":initial,"checkpoints":checkpoints,"completed":768,"saved_start_equal":saved_equal,
+		"saved_start_sha256":_digest(saved),"elapsed_ms":Time.get_ticks_msec()-start,
+		"native_ms":native_ms,"workers":int(world.get_worker_threads())}
+	world = null
+	bridge = null
+	await tree.process_frame
+	return result
+
+
 static func run(tree: SceneTree) -> Dictionary:
 	var report := {"schema":"cybersand-web-native-probe-v1","terminal":false,
 		"ok":false,"web":OS.has_feature("web"),"threaded":OS.has_feature("threads"),
@@ -149,6 +204,9 @@ static func run(tree: SceneTree) -> Dictionary:
 				_check(report, sample.legacy_save_refused and sample.physical_save_refused and
 					sample.legacy_save_error.contains("not admitted") and sample.save_refusal_retains_state,
 					"Wave serialization boundaries refuse without changing physical state")
+	if OS.has_feature("web"):
+		report["material_sample"] = await _material_sample(tree)
+		_check(report, bool(report.material_sample.get("ok",false)), "Expanded native material paint, botanical growth and saved-start replacement")
 	report["rapier"] = Capabilities.rapier_probe()
 	_check(report, bool(report.rapier.get("ok",false)), "Isolated Rapier manual-step and CCD capability")
 	report.ok = report.failures.is_empty()

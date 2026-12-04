@@ -1,6 +1,21 @@
 #pragma once
 
+// Selected exact botanical certificate. Keep this definition in the public
+// World header so the library and every caller use the same private layout.
+// The explicit opt-out is a matched-control build, not a different cell format.
+#if defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#error Conflicting botanical cache enable and disable definitions.
+#endif
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && !defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#define CYBERSAND_BOTANICAL_NOOP_CACHE 1
+#endif
+#if !defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && \
+    (defined(CYBERSAND_BOTANICAL_NOOP_CENSUS) || defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE))
+#error Botanical cache diagnostics require the botanical cache to be enabled.
+#endif
+
 #include "cybersand/material.hpp"
+#include "cybersand/native_work_profile.hpp"
 #include "cybersand/physics_diagnostics.hpp"
 #include "cybersand/interaction_policy.hpp"
 #include "cybersand/liquid_solver_policy.hpp"
@@ -147,6 +162,13 @@ struct TickStats {
     // Maximum distinct pool workers that executed tasks in one tick dispatch;
     // configured workers and actual participation are separate observations.
     std::uint32_t worker_threads_observed = 0;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativeWorkProfile native_work{};
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
+    std::uint64_t botanical_cache_invalidated_slots = 0;
+#endif
 };
 
 struct DirtyChunk {
@@ -586,6 +608,7 @@ private:
     struct PressureCache;
     struct Address;
     struct KernelReadCursor;
+    struct BotanicalEvaluation;
     struct JobEffects;
     struct ParallelState;
     struct TransientObstacleState;
@@ -712,6 +735,19 @@ private:
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;
 
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    bool botanical_cache_ever_populated_ = false;
+    bool botanical_serial_cache_requested_ = false;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    std::uint64_t botanical_serial_cache_hits_ = 0, botanical_serial_cache_certifications_ = 0;
+    std::uint64_t botanical_cache_invalidated_slots_ = 0;
+#endif
+    void invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
+                                    std::int64_t max_x, std::int64_t max_y) noexcept;
+    [[nodiscard]] bool botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept;
+    [[nodiscard]] bool botanical_cacheable(const KernelReadCursor& cursor, Material material) const noexcept;
+#endif
+
     [[nodiscard]] Address address(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk* find_chunk(ChunkCoord coord) noexcept;
     [[nodiscard]] const Chunk* find_chunk(ChunkCoord coord) const noexcept;
@@ -799,9 +835,16 @@ private:
     void merge_pressure_effects(const JobEffects& effects) noexcept;
     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
                                       std::uint8_t state_b_value) const noexcept;
+    [[nodiscard]] bool update_base_rule_kernel(RuleKernel kernel, Material source_material,
+                                               std::int64_t x, std::int64_t y,
+                                               JobEffects* effects, const KernelReadCursor& cursor);
     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
                                           std::int64_t x, std::int64_t y,
-                                          JobEffects* effects, const KernelReadCursor& cursor);
+                                          JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                                           , BotanicalEvaluation* botanical_evaluation = nullptr
+#endif
+                                           );
     [[nodiscard]] std::uint8_t deterministic_random(std::int64_t x, std::int64_t y,
                                                     std::uint32_t stream) const noexcept;
     [[nodiscard]] bool granular_sample_stable(std::int64_t x, std::int64_t y,
