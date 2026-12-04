@@ -90,6 +90,14 @@ struct TerrainReceipt {
     std::uint64_t revision{}, digest{};
     bool operator==(const TerrainReceipt&) const = default;
 };
+// Explicit experimental forward placement of completed inert custody. No
+// teleport, automatic demotion, or permission to advance a physical interval.
+struct FragmentPlacementReservation {
+    FragmentReservation source{};
+    std::uint64_t transaction{}, completed_tick{}, watch_incarnation{}, watch_revision{},
+        occupancy_revision{}, occupancy_world_token{};
+    bool operator==(const FragmentPlacementReservation&) const = default;
+};
 struct TerrainChunk {
     TerrainReceipt identity{};
     std::int64_t x{}, y{};
@@ -305,6 +313,12 @@ public:
     [[nodiscard]] Outcome prepare_fragment_hold(Handle parent, FragmentReservation& result);
     [[nodiscard]] Outcome acknowledge_fragment_hold(const FragmentPhysicalReceipt& receipt);
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
+    [[nodiscard]] Outcome prepare_fragment_placement(const FragmentReservation& source, FragmentPlacementReservation& result);
+    [[nodiscard]] Outcome commit_fragment_placement(const FragmentPlacementReservation& reservation);
+    [[nodiscard]] Outcome cancel_fragment_placement(const FragmentPlacementReservation& reservation) noexcept;
+    [[nodiscard]] std::span<const TerrainReceipt> fragment_placement_terrain() const noexcept;
+    [[nodiscard]] Outcome acknowledge_fragment_placement(const FragmentPlacementReservation& reservation,
+        std::span<const TerrainReceipt> installed);
     [[nodiscard]] Result prepare_next();
     [[nodiscard]] Result acknowledge(const Acknowledgement& receipt);
     [[nodiscard]] Result cancel(std::uint64_t transaction);
@@ -353,6 +367,16 @@ private:
         FragmentPhysicalReceipt frozen{}, installed{};
         bool freeze_received{}, geometry_received{};
     } fragment_hold_barrier_{};
+    struct FragmentPlacementBarrier {
+        enum class Stage : std::uint8_t { Empty, Reserved, WorldCommitted, Retired, Quarantined };
+        struct Target { std::int64_t x{}, y{}; std::uint64_t witness{}; };
+        Stage stage{Stage::Empty};
+        FragmentPlacementReservation reservation{};
+        World::TransientCompositionReceipt composition{};
+        std::uint64_t credited_watch_revision{};
+        std::vector<Target> targets;
+        std::vector<TerrainReceipt> terrain;
+    } fragment_placement_{};
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     [[nodiscard]] bool fragment_hold_pending() const noexcept;
     std::unique_ptr<Pending> pending_;

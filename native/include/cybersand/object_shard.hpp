@@ -107,14 +107,15 @@ struct FragmentReservation {
 };
 // One bounded in-flight/reference custody record IN the existing Registry.
 // A reservation is never inventory. Only the successful debit prefix owns
-// material. This inert holder has no contact, chemistry or deposition model.
+// material, excluding the exact prefix already credited to native World.
+// This inert holder has no contact, chemistry or debris motion model.
 struct FragmentHold {
     FragmentHoldStage stage{FragmentHoldStage::Empty};
     FragmentReservation reservation{};
     FragmentCapture capture{};
-    std::uint32_t committed_atoms{};
+    std::uint32_t committed_atoms{}, world_credited_atoms{};
     [[nodiscard]] std::span<const FragmentAtom> inventory() const noexcept {
-        return {capture.atoms.data(),committed_atoms};
+        return std::span<const FragmentAtom>{capture.atoms.data(),committed_atoms}.subspan(world_credited_atoms);
     }
 };
 struct Geometry {

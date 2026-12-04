@@ -363,7 +363,10 @@ void Coordinator::preserve_material_point_velocity(Handle handle, MassProperties
 bool Coordinator::fragment_hold_pending() const noexcept {
     const auto stage=registry_.fragment_hold().stage;
     return stage==FragmentHoldStage::Reserved || stage==FragmentHoldStage::CommittedHeld ||
-        stage==FragmentHoldStage::Quarantined;
+        stage==FragmentHoldStage::Quarantined ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::Reserved ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::WorldCommitted ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
 }
 bool Coordinator::paused() const noexcept {
     if (!world_ || quarantined_ || pending_->present || fragment_hold_pending() ||
@@ -893,7 +896,7 @@ Outcome Coordinator::prepare_fragment_hold(Handle parent_handle,FragmentReservat
     FragmentCandidate candidate;
     const auto captured=inspect_fragment(parent_handle,candidate);
     if (captured!=Outcome::Accepted) return captured;
-    // Reference storage has no chemistry, cargo, deposition or pocket service.
+    // Reference storage has no chemistry, cargo, dynamics or pocket service.
     // Admit only the explicitly authored inert RedBrick fixture vocabulary.
     // This is not a production material/size selection rule.
     for (const auto& atom:candidate.capture.atoms)
@@ -979,6 +982,153 @@ Outcome Coordinator::acknowledge_fragment_hold(const FragmentPhysicalReceipt& re
         return Outcome::Quarantined;
     }
     barrier.installed=receipt;barrier.geometry_received=true;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::prepare_fragment_placement(const FragmentReservation& source,FragmentPlacementReservation& result) {
+    result={};
+    if (!attached_ || !world_) return Outcome::Unsupported;
+    if (paused() || owner_tick_admitted_ || world_->is_tick_in_progress()) return Outcome::Busy;
+    const auto& hold=registry_.fragment_hold();
+    if (hold.stage!=FragmentHoldStage::Complete || hold.reservation!=source ||
+        source.world_incarnation!=world_incarnation_ || !fragment_hold_barrier_.geometry_received ||
+        hold.inventory().empty()) return Outcome::Stale;
+    if (world_->has_failed() || world_->object_shard_mutations_->exhausted()) return Outcome::Quarantined;
+    if (next_transaction_==UINT64_MAX) return Outcome::GenerationExhausted;
+    if (!world_->transient_composition_current(accepted_composition_)) return Outcome::Stale;
+    // This is deliberately narrower than existing whole-body reabsorption:
+    // an inert, exactly grid-aligned, nonmoving fragment at its release cells.
+    // Preserve the captured schedule as lineage, not a new World clock.
+    const auto& pose=fragment_hold_barrier_.source_pose;
+    if (pose.vx!=0. || pose.vy!=0. || pose.angular_velocity!=0. || pose.rotation!=0. ||
+        !std::isfinite(pose.x) || !std::isfinite(pose.y) ||
+        pose.x!=std::floor(pose.x) || pose.y!=std::floor(pose.y)) return Outcome::Unsupported;
+    // A conservative research-only upper bound: even one rectangle per hard
+    // cell must fit. Never admit a placement that can exceed the global cap.
+    const auto& ledger=world_->quantity_ledger();
+    std::uint64_t hard=0;
+    for (std::size_t i=1;i<kQuantityMaterialSlots;++i)
+        if (MaterialRules::is_hard_surface(static_cast<Material>(i))) hard+=ledger.material_cells[i];
+    if (hard>32768 || hold.inventory().size()>32768-hard) return Outcome::Capacity;
+    FragmentPlacementBarrier staged;
+    staged.reservation={source,next_transaction_,world_->completed_tick_index(),
+        world_->object_shard_mutations_->incarnation(),world_material_revision(),
+        accepted_composition_.revision,accepted_composition_.world_token};
+    staged.composition=accepted_composition_;
+    try {
+        staged.targets.reserve(hold.inventory().size());
+        staged.terrain.reserve(terrain_.size());
+        for (const auto& atom:hold.inventory()) {
+            if (atom.role!=Role::Structural || atom.payload.material!=Material::RedBrick) return Outcome::Unsupported;
+            const auto x=static_cast<std::int64_t>(pose.x)+atom.source_index%hold.capture.source_bounds.width;
+            const auto y=static_cast<std::int64_t>(pose.y)+atom.source_index/hold.capture.source_bounds.width;
+            if (!resident(x,y)) return Outcome::NotResident;
+            if (pending_conflict({x,y,1,1})) return Outcome::PendingEvent;
+            if (inspect_world(x,y).material!=Material::Empty || immutable_occupied(x,y) ||
+                world_->transient_obstacle_at(x,y) || owned_material_at(x,y)) return Outcome::DestinationUnavailable;
+            staged.targets.push_back({x,y,world_witness(x,y)});
+        }
+    } catch (const std::bad_alloc&) {return Outcome::Capacity;}
+    staged.stage=FragmentPlacementBarrier::Stage::Reserved;
+    result=staged.reservation;fragment_placement_=std::move(staged);++next_transaction_;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::cancel_fragment_placement(const FragmentPlacementReservation& reservation) noexcept {
+    auto& placement=fragment_placement_;
+    if (placement.reservation!=reservation) return Outcome::Stale;
+    if (placement.stage!=FragmentPlacementBarrier::Stage::Reserved) return Outcome::Fenced;
+    placement={};return Outcome::Cancelled;
+}
+
+std::span<const TerrainReceipt> Coordinator::fragment_placement_terrain() const noexcept {
+    return fragment_placement_.terrain;
+}
+
+Outcome Coordinator::commit_fragment_placement(const FragmentPlacementReservation& reservation) {
+    auto& placement=fragment_placement_;auto& hold=registry_.fragment_hold_;
+    using Stage=FragmentPlacementBarrier::Stage;
+    if (placement.reservation!=reservation || !reservation.transaction) return Outcome::Stale;
+    if (placement.stage==Stage::WorldCommitted || placement.stage==Stage::Retired) return Outcome::Accepted;
+    if (placement.stage==Stage::Quarantined || quarantined_) return Outcome::Quarantined;
+    if (placement.stage!=Stage::Reserved || hold.stage!=FragmentHoldStage::Complete ||
+        hold.reservation!=reservation.source || !world_ || world_->has_failed() ||
+        world_->is_tick_in_progress() || owner_tick_admitted_ ||
+        reservation.source.world_incarnation!=world_incarnation_ ||
+        world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
+        world_material_revision()!=reservation.watch_revision ||
+        !world_->transient_composition_current(placement.composition) ||
+        placement.targets.size()!=hold.inventory().size()) return Outcome::Stale;
+    for (const auto& target:placement.targets) {
+        if (world_witness(target.x,target.y)!=target.witness) return Outcome::Stale;
+        if (inspect_world(target.x,target.y).material!=Material::Empty || immutable_occupied(target.x,target.y) ||
+            world_->transient_obstacle_at(target.x,target.y) || owned_material_at(target.x,target.y))
+            return Outcome::DestinationUnavailable;
+        if (pending_conflict({target.x,target.y,1,1})) return Outcome::PendingEvent;
+    }
+    const auto fault=[&]() {
+        placement.stage=Stage::Quarantined;hold.stage=FragmentHoldStage::Quarantined;
+        quarantined_=true;return Outcome::Quarantined;
+    };
+    for (const auto& target:placement.targets) {
+        const auto payload=hold.inventory().front().payload;
+        // Same exclusive World write/temperature contract as reabsorption.
+        // The destination is verified empty first; no external paint or erase.
+        bool returned=false;
+        try {
+            returned=world_->write_cell(target.x,target.y,payload.material,payload.state_a,payload.state_b,nullptr,false);
+        } catch (...) {
+            const auto actual=inspect_world(target.x,target.y);
+            if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
+                ++hold.world_credited_atoms;
+                ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+            }
+            return fault();
+        }
+        if (!returned) return fault();
+        // Material authority changes once the actual credit succeeds, BEFORE
+        // temperature or geometry operations that could fail. No rollback.
+        ++hold.world_credited_atoms;
+        ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+        try {world_->set_temperature(target.x,target.y,payload.temperature);}
+        catch (...) {return fault();}
+        if (inspect_world(target.x,target.y)!=payload) return fault();
+    }
+    try {
+        rebuild_terrain();
+        const auto bounds=config_.world_bounds;const auto columns=(bounds.width+63U)/64U;
+        for (const auto& target:placement.targets) {
+            const auto tile=static_cast<std::uint32_t>((target.y-bounds.y)/64)*columns+
+                static_cast<std::uint32_t>((target.x-bounds.x)/64);
+            const auto receipt=terrain_[tile].identity;
+            if (std::find(placement.terrain.begin(),placement.terrain.end(),receipt)==placement.terrain.end())
+                placement.terrain.push_back(receipt);
+        }
+        std::sort(placement.terrain.begin(),placement.terrain.end(),[](const auto& a,const auto& b){return a.id<b.id;});
+    } catch (...) {return fault();}
+    placement.credited_watch_revision=world_material_revision();
+    placement.stage=Stage::WorldCommitted;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::acknowledge_fragment_placement(const FragmentPlacementReservation& reservation,
+        std::span<const TerrainReceipt> installed) {
+    auto& placement=fragment_placement_;using Stage=FragmentPlacementBarrier::Stage;
+    if (placement.reservation!=reservation || !reservation.transaction ||
+        installed.size()!=placement.terrain.size() ||
+        !std::equal(installed.begin(),installed.end(),placement.terrain.begin())) return Outcome::Stale;
+    if (placement.stage==Stage::Retired) return Outcome::Accepted;
+    if (placement.stage!=Stage::WorldCommitted || !world_ || world_->has_failed() ||
+        world_->is_tick_in_progress() || owner_tick_admitted_ ||
+        world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
+        world_material_revision()!=placement.credited_watch_revision ||
+        registry_.fragment_hold().reservation!=reservation.source ||
+        !registry_.fragment_hold().inventory().empty()) return Outcome::Stale;
+    // Adapter must supply installed physical terrain identities. The native
+    // unit test only exercises this validation with synthetic receipts.
+    registry_.fragment_hold_={};fragment_hold_barrier_={};placement.stage=Stage::Retired;
     return Outcome::Accepted;
 }
 
@@ -3029,7 +3179,7 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     if (result!=Outcome::Accepted) return finish({result});
     session_=session;world_incarnation_=session;config_.scenario=scenario;config_.seed=seed;
     pending_->present=false;pending_->cells.clear();pending_->terrain.clear();
-    fragment_hold_barrier_={};
+    fragment_hold_barrier_={};fragment_placement_={};
     for (auto& b:bodies_) b={};
     for (auto& r:receipts_) r={};
     for (auto& t:terrain_) {t.identity={};t.rectangles.clear();}
@@ -3079,6 +3229,8 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         (bodies_.capacity()+body_backup_.capacity())*sizeof(BodyView)+terrain_.capacity()*sizeof(TerrainChunk)+
         (immutable_occupancy_.capacity()+immutable_occupancy_backup_.capacity()+shard_occupancy_.capacity())*
             sizeof(World::TransientCompositionCell)+
+        fragment_placement_.targets.capacity()*sizeof(FragmentPlacementBarrier::Target)+
+        fragment_placement_.terrain.capacity()*sizeof(TerrainReceipt)+
         world_->object_shard_mutations_->storage_bytes();
     for (const auto& tile:terrain_) metrics_.coordinator_bytes+=tile.rectangles.capacity()*sizeof(Rect);
     metrics_.live_bytes=memory.live_bytes+metrics_.coordinator_bytes+metrics_.world_bytes;

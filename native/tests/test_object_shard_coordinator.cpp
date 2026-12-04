@@ -3339,6 +3339,54 @@ void m5_full_roster_reference_hold_preserves_inventory() {
     check_population_balance(c);
     std::printf("M5_REFERENCE_HOLD native_roster=16 held_atoms=%zu deferred_island=%u actual_world_ticks=1 physical_receipts=SYNTHETIC\n",
         held.inventory().size(),shard->geometry().islands);
+    // Exact stationary forward placement at the original lattice cells.
+    const auto x=static_cast<std::int64_t>(candidate.parent_pose.x)+
+        candidate.capture.atoms[0].source_index%candidate.capture.source_bounds.width;
+    const auto y=static_cast<std::int64_t>(candidate.parent_pose.y)+
+        candidate.capture.atoms[0].source_index/candidate.capture.source_bounds.width;
+    FragmentPlacementReservation placement;
+    CHECK(c.edit(x,y,{Material::RedBrick}).outcome==Outcome::Accepted);
+    CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+    CHECK(c.prepare_fragment_placement(token,placement)==Outcome::DestinationUnavailable);
+    CHECK(c.edit(x,y,{Material::Empty}).outcome==Outcome::Accepted);
+    using Cell=World::TransientCompositionCell;
+    const std::array<Cell,1> obstacle{{{x,y,1}}};
+    CHECK(c.set_immutable_occupancy(obstacle).outcome==Outcome::Accepted);
+    CHECK(c.prepare_fragment_placement(token,placement)==Outcome::DestinationUnavailable);
+    CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+    auto stale_source=token;++stale_source.world_incarnation;
+    CHECK(c.prepare_fragment_placement(stale_source,placement)==Outcome::Stale);
+    CHECK(c.prepare_fragment_placement(token,placement)==Outcome::Accepted);
+    CHECK(held.inventory().size()==9 && c.paused());
+    auto stale_placement=placement;++stale_placement.watch_incarnation;
+    CHECK(c.commit_fragment_placement(stale_placement)==Outcome::Stale);
+    CHECK(c.cancel_fragment_placement(placement)==Outcome::Cancelled);
+    CHECK(c.prepare_fragment_placement(token,placement)==Outcome::Accepted);
+    CHECK(c.commit_fragment_placement(placement)==Outcome::Accepted);
+    CHECK(held.inventory().empty() && c.paused());
+    CHECK(c.commit_fragment_placement(placement)==Outcome::Accepted);
+    CHECK(c.cancel_fragment_placement(placement)==Outcome::Fenced);
+    CHECK(owned_population(c,Material::RedBrick)==before);
+    for (const auto& atom:candidate.capture.atoms) {
+        const auto wx=static_cast<std::int64_t>(candidate.parent_pose.x)+atom.source_index%candidate.capture.source_bounds.width;
+        const auto wy=static_cast<std::int64_t>(candidate.parent_pose.y)+atom.source_index/candidate.capture.source_bounds.width;
+        CHECK(c.inspect_world(wx,wy)==atom.payload);
+    }
+    const auto terrain=c.fragment_placement_terrain();
+    CHECK(!terrain.empty());
+    CHECK(c.acknowledge_fragment_placement(placement,{})==Outcome::Stale);
+    CHECK(c.acknowledge_fragment_placement(placement,terrain)==Outcome::Accepted);
+    CHECK(c.acknowledge_fragment_placement(placement,terrain)==Outcome::Accepted);
+    CHECK(c.registry().fragment_hold().stage==FragmentHoldStage::Empty && !c.paused());
+    CHECK(c.m4_owner_readback().active_count==16);
+    check_population_balance(c);
+    CHECK(c.begin_owner_world_tick().outcome==Outcome::Accepted);
+    (void)owner.tick();
+    CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
+    CHECK(owned_population(c,Material::RedBrick)==before);
+    check_population_balance(c);
+    std::printf("M5_NATIVE_PLACEMENT credited_atoms=%zu roster=16 actual_world_ticks=2 terrain_receipts=SYNTHETIC\n",
+        candidate.capture.atoms.size());
 }
 
 void m4_fragmentation_is_exact_staged_and_conserves_rigid_velocity() {
