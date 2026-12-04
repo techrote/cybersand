@@ -143,10 +143,15 @@ func select_material(id: int) -> void:
 	material_id = id
 	cancel_preview()
 	if bench != null:
+		# Separators may carry automatically assigned IDs that collide with
+		# native IDs. Only a real enabled material row may acknowledge a brush.
 		for index: int in bench._material.item_count:
+			if bench._material.get_popup().is_item_separator(index) or bench._material.is_item_disabled(index): continue
 			if bench._material.get_item_id(index) == id:
 				bench._material.select(index)
 				break
+		if not bench.applied.is_empty() and Setup._stamp_material(id):
+			bench.applied.material = id
 	if host != null: _say("%s · %s · radius %d" % [tool_name(),host.material_name(id),radius()])
 
 func select_tool(tool: String) -> void:

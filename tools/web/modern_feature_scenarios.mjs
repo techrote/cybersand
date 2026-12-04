@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {PNG} from 'pngjs';
-import {sourceBoundPickerReceipt} from './material_catalogue_identity.mjs';
+import {sourceBoundPickerReceipt,materialPickerNavigation} from './material_catalogue_identity.mjs';
 
 // Capture the scenario module when loaded, before an independent lane can
 // edit the working tree while a long browser run is already in flight.
@@ -115,20 +115,28 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   async function selectOption(predicate,choice,materialIdentity=false) {
     const {item}=await observedOption(page,deadline,predicate);
     if(materialIdentity) check('modern-material-picker-source-identity',true,
-      sourceBoundPickerReceipt(item.options,report.build_info));
+      sourceBoundPickerReceipt(item,report.build_info));
     const index=typeof choice==='number'?choice:item.options.findIndex(choice);
     if(index<0||index>=item.options.length)throw new Error('Required option is unavailable: '+String(choice));
-    if(item.selected===index)return item;
+    const nav=materialIdentity?materialPickerNavigation(item,index):{key:'ArrowDown',presses:index+1,id:null};
+    if(item.selected===index){
+      if(materialIdentity)check('modern-material-selected-native-id',item.selected_id===nav.id&&
+        (await current()).workbench.brush_material===nav.id);
+      return item;
+    }
     await clickItem(item);
     // A mouse-opened Godot PopupMenu starts with no focused row. Home is
     // not a supported menu action; the first Down focuses index zero.
-    const up=item.options.length-index,down=index+1;
-    const key=materialIdentity&&up<down?'ArrowUp':'ArrowDown';
-    const presses=key==='ArrowUp'?up:down;
-    for(let i=0;i<presses;i++)await page.keyboard.press(key);
+    for(let i=0;i<nav.presses;i++)await page.keyboard.press(nav.key);
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
       value=>value.path===path&&value.selected===index),{path:item.path,index},limit(30000));
+    if(materialIdentity){
+      await page.waitForFunction(({path,index,id})=>window.cybersand.controls.some(
+        row=>row.path===path&&row.selected===index&&row.selected_id===id)&&
+        window.cybersand.workbench.brush_material===id,{path:item.path,index,id:nav.id},limit(30000));
+      check('modern-material-selected-native-id',true,{index,id:nav.id});
+    }
     return item;
   }
 
@@ -1102,10 +1110,16 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
   async function select(predicate,wanted,materialIdentity=false) {
     const {state,item}=await observedOption(page,deadline,predicate);
     if(materialIdentity) check('envelope-material-picker-source-identity',true,
-      sourceBoundPickerReceipt(item.options,report.build_info));
+      sourceBoundPickerReceipt(item,report.build_info));
     const index=item.options.findIndex(wanted);
     if(index<0)throw new Error('World envelope option is unavailable');
-    if(item.selected===index)return;
+    const down=index+1,up=item.options.length-index;
+    const nav=materialIdentity?materialPickerNavigation(item,index):
+      {key:up<down?'ArrowUp':'ArrowDown',presses:Math.min(down,up),id:null};
+    if(item.selected===index){
+      if(materialIdentity)check('envelope-material-selected-native-id',item.selected_id===nav.id&&state.workbench.brush_material===nav.id);
+      return;
+    }
     const canvas=await page.locator('canvas').boundingBox(),[x,y,w,h]=item.rect;
     await page.mouse.click(canvas.x+(x+w/2)*canvas.width/state.viewport[0],
       canvas.y+(y+h/2)*canvas.height/state.viewport[1]);
@@ -1115,8 +1129,7 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
     // starts at the first item; Up wraps to the last. Choose the nearer edge
     // through ordinary keys instead of draining hundreds of redundant events
     // while a large World renders. The exact selected-index ACK stays below.
-    const down=index+1,up=item.options.length-index;
-    const key=up<down?'ArrowUp':'ArrowDown',presses=Math.min(down,up);
+    const {key,presses}=nav;
     const selectionStarted=performance.now();
     const selection={path:item.path,previous_index:item.selected,target_index:index,
       option_count:item.options.length,key,presses,status:'started'};
@@ -1126,6 +1139,12 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
       row=>row.path===path&&row.selected===index),{path:item.path,index},limit(30000));
+    if(materialIdentity){
+      await page.waitForFunction(({path,index,id})=>window.cybersand.controls.some(
+        row=>row.path===path&&row.selected===index&&row.selected_id===id)&&
+        window.cybersand.workbench.brush_material===id,{path:item.path,index,id:nav.id},limit(30000));
+      selection.material_id=nav.id;
+    }
     selection.elapsed_ms=performance.now()-selectionStarted;
     selection.status='acknowledged';
   }

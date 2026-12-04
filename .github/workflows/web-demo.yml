@@ -3,7 +3,7 @@ name: Web Workbench build and browser qualification
 on:
   workflow_dispatch:
   push:
-    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002, preflight/web-cumulative-native-material-convergence-003]
+    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002, preflight/web-cumulative-native-material-convergence-003, preflight/web-cumulative-convergence-closure-004]
     paths:
       - .github/workflows/web-demo.yml
       - .github/web-renaissance-run.json
@@ -613,7 +613,7 @@ jobs:
                           '--require-browser-matrix', '--output', 'evidence/native-cross-browser-parity.json'], check=True)
           PY
       - name: Compare expanded material browser specimen across engines and profiles
-        if: github.event_name == 'push' && github.ref_name == 'preflight/web-cumulative-native-material-convergence-003'
+        if: github.event_name == 'push' && (github.ref_name == 'preflight/web-cumulative-native-material-convergence-003' || github.ref_name == 'preflight/web-cumulative-convergence-closure-004')
         run: |
           python3 - <<'PY'
           import json
@@ -645,7 +645,7 @@ jobs:
           if-no-files-found: error
 
   cumulative-world-parity:
-    if: github.event_name == 'push' && github.ref_name == 'preflight/web-cumulative-native-material-convergence-003'
+    if: github.event_name == 'push' && (github.ref_name == 'preflight/web-cumulative-native-material-convergence-003' || github.ref_name == 'preflight/web-cumulative-convergence-closure-004')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:

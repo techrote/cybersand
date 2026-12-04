@@ -757,6 +757,19 @@ func _collect_controls_in_pass(node: Node, result: Array, geometry: ControlObser
 			for index: int in node.item_count: options.append(node.get_item_text(index))
 			entry["options"] = options
 			entry["selected"] = node.selected
+			# Material identity is a native ID, not the popup position. Keep the
+			# legacy label array for other UI routes; attest actual popup roles only
+			# for the explicitly marked native material picker.
+			if node.has_meta(&"native_material_picker"):
+				var option_rows: Array[Dictionary] = []
+				var popup: PopupMenu = node.get_popup()
+				for index: int in node.item_count:
+					var separator: bool = popup.is_item_separator(index)
+					var disabled: bool = node.is_item_disabled(index)
+					option_rows.append({"index":index,"id":node.get_item_id(index),
+						"separator":separator,"disabled":disabled,"selectable":not separator and not disabled})
+				entry["option_rows"] = option_rows
+				entry["selected_id"] = node.get_selected_id()
 		result.append(entry)
 	if node is Control and result.size() > first_entry:
 		var clipped := geometry.clip(node)
