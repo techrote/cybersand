@@ -10,15 +10,43 @@ law. Each detached nine-cell RedBrick island passes through actual Registry
 debit, explicit held custody, parent geometry mutation, native credit, physical
 terrain acknowledgement, motion and natural deposition.
 
+**Acid24 means Acid material ID 12 with state A 24**, state B zero and numerical
+temperature 200. The actual managed edit arguments are `(12, 24, 0, 200)`.
+It does not mean material ID 24.
+
 The final local execution passed **2,912 assertions**, with both immediate
 transfers independently reduced, **220 loaded native intervals**, and **1,872
-individually exported native payload and coherent-mask readbacks**. The test and
-reducer require separate exact-source hosted execution; this local result does
-not assert Windows qualification. `native-acid-severance-local.json` records
+individually exported native payload and coherent-mask readbacks**. That local
+result retains its original diagnostic scope; subsequent exact-source hosted
+qualification is recorded below. `native-acid-severance-local.json` records
 script, reducer, log and actual runtime hashes. The native runtime was the
 guard-only successor of bda, subsequently represented by checkpoint G
 `0ae6baaeb3bda3b56491dfccf28cdd6902e45f56`; the Acid script and reducer were
 uncommitted at local launch. No C++ law or runtime change was needed.
+
+## Qualified H source and platform frontier
+
+Source **`6c008c411beb9fbfb0fd8546f30850e2c7cecbdf`**, tree
+**`fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8`**, completed the actual Linux and
+Windows campaigns in [run 47433505211](https://github.com/techrote/cybersand/actions/runs/47433505211).
+Each platform independently passed **24 actual processes, 19 evidence reductions
+and 135,523 assertions**. Within each campaign, the Acid specimen passed
+**2,912 assertions**, with **220 loaded native intervals** and **1,872 direct
+native payload/occupancy readbacks**. Both complete native transfers and the
+separate versioned chemical source/sink accounting passed independent reduction.
+
+The [H qualification register](checkpoint-h-6c008c41.json) is the complete
+campaign authority. [Native Acid platform readback](native-h-acid-platform-readback.json)
+adds an independent rehash/replay of both extracted Acid logs, source/build/runtime
+bindings and the exact H frozen reducer. Archive authentication is attributed to
+the qualification specialist; the native specialist separately checked extracted
+witnesses and reproduced the reductions. These hosted results do not establish
+acceptance on the intended Windows 11/Ryzen/TITAN owner machine.
+
+| Platform | Engine artifact | Source-matched native runtime SHA256 | Actual Acid log SHA256 |
+| --- | --- | --- | --- |
+| Linux | `15895422262` | `21083e0aa8692cd5a1e12ae20889906f89b79f60489b05138a689e870d36b5a8` | `f03b849137d7249501b38ed52529890e2abf3eb62fcd958beb4e49f5924da62b` |
+| Windows | `15895658898` | `68506cc3a26ec3cfff62e1540cd57b9b14ed970acd90233d1b2649dacd9e2c01` | `2f0e099b56ca8a12462ed23c3a12b721dd0e29cdad6751fd11c9572f433f53ca` |
 
 | Observation | First destruction | Fresh destruction after deposition |
 | --- | --- | --- |
@@ -115,6 +143,15 @@ reducer. All original 22 controls were replayed and refused; 13 additional
 independently constructed counter, instance, lineage, generation, revision and
 frontier mutations were also refused. Both original and successor evidence
 hashes remain in the local register.
+
+`acid-adverse-controls.py` preserves concise executable definitions of all 35
+control classes in this audit directory. It takes an actual successful
+`M5_ACID_SEVERANCE_RESULT` log, first reduces the untouched evidence, then
+changes detached copies and requires every altered copy to be refused. Its
+local replay is `acid-adverse-reproduction.json`; the original 22 results and
+independent review's original 13 results remain separately preserved. This
+adds reproducibility without another physical run or a widened chemistry
+semantics.
 
 The common 405-case registry remains unchanged and NOT_RUN for this
 supplementary specimen. Disposition remains experimental Draft/HOLD.

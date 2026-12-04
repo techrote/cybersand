@@ -86,3 +86,7 @@ The evaluator must identify its executable/project/scene, verify delivered nativ
 6. Deliver the Windows evaluator with exact custody, actual graphical/lifecycle review where supported, owner guide and remaining capability register.
 
 Keep ordinary Cell layout, append-only material identities, body/shape/terrain limits, Structures-off default, backend selection and authored-start saves unchanged unless a separately authorized programme changes them. Exact live multirepresentation continuation remains a future versioned capability.
+
+## Detailed successor contracts
+
+Use [batching-handover.md](batching-handover.md) for the measured coordination gaps, bounded batch sequence and proposed separately qualified compact cohort. Use [future-state-continuity.md](future-state-continuity.md) for exact capture prerequisites, resource/generation rebinding, thermal-owner negotiation and relationship/living-state refusals. These are future requirements, not admitted current capabilities.

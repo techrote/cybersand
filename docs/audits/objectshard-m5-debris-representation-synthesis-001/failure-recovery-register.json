@@ -5,28 +5,32 @@
   "production_admission": false,
   "interpretation": "PASS applies only to the named operation, evidence class and source. A refusal is not a successful destination admission. Known forward completion is not rollback or crash recovery.",
   "registered_source_frontier": {
-    "source": "bda44584009cabfb73322e5a21c763777b20d571",
-    "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
-    "campaign": 47423952057,
-    "actual_engine_scope": "Both independently read back Linux and Windows 22-process campaigns PASS; 132013 assertions and 17 reproduced reduction families per platform.",
-    "native_scope": "Linux optimized, Linux ASan/UBSan and Windows MSVC PASS; 156778 ordinary checks, including 22004 Coordinator checks, plus 48517 native-owner checks per mode.",
-    "package_status": "FAIL_WRAPPER_METADATA_AFTER_ACTUAL_GRAPHICAL_PASS",
-    "later_defect": "Three unsupported static payloads were admitted by this source in a new local preguard probe; its existing physical passes are preserved with that eligibility limitation.",
-    "register": "checkpoint-f-bda44584.json"
+    "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+    "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+    "campaign": 47433505211,
+    "actual_engine_scope": "Both independently read back Linux and Windows 24-process campaigns PASS; 135523 assertions and 19 reproduced reduction families per platform.",
+    "native_scope": "Linux optimized, Linux ASan/UBSan and Windows MSVC PASS; 156778 ordinary checks including 22004 Coordinator checks, plus 48517 native-owner checks per mode.",
+    "package_status": "PASS_SCOPED_INDEPENDENT_EXTRACTED_WINDOWS_EVALUATOR",
+    "register": "checkpoint-h-6c008c41.json",
+    "package_register": "checkpoint-h-package-review.json",
+    "production_admission": false,
+    "physical_owner_acceptance": false,
+    "target_windows_1920x1080_exercised": false
   },
   "successor_frontier": {
-    "source": "0ae6baaeb3bda3b56491dfccf28cdd6902e45f56",
-    "tree": "901a43e023d3312e8863a2edac8b8fcde651e7af",
-    "campaign": 47429548662,
-    "status": "PACKAGE_FAILED_ENGINE_NATIVE_INDEPENDENT_READBACK_PENDING",
-    "changes_in_scope": [
-      "Common actual ambient RedBrick preparation guard",
-      "Material eligibility test and independent reducer",
-      "M5 package terminal parsing and actual display metadata",
-      "Bounded long-path refusal apparatus"
-    ],
-    "qualification_rule": "The package fails its dimension predicate despite passing extracted actual processes. Guard/native/engine qualification requires the exact independent successor campaign readback; local PASS is not promoted by this package observation.",
-    "package_failure_register": "checkpoint-g-package-failure.json"
+    "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+    "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+    "campaign": 47433505211,
+    "actual_engine_scope": "Both independently read back Linux and Windows 24-process campaigns PASS; 135523 assertions and 19 reproduced reduction families per platform.",
+    "native_scope": "Linux optimized, Linux ASan/UBSan and Windows MSVC PASS; 156778 ordinary checks including 22004 Coordinator checks, plus 48517 native-owner checks per mode.",
+    "package_status": "PASS_SCOPED_INDEPENDENT_EXTRACTED_WINDOWS_EVALUATOR",
+    "register": "checkpoint-h-6c008c41.json",
+    "package_register": "checkpoint-h-package-review.json",
+    "production_admission": false,
+    "physical_owner_acceptance": false,
+    "target_windows_1920x1080_exercised": false,
+    "status": "INDEPENDENT_REGISTERED_NATIVE_ENGINE_AND_PACKAGE_PASS_DRAFT_HOLD",
+    "qualification_rule": "Exact H native/engine and produced package artifacts were independently read. Later audit-only descendants do not acquire physical execution by descent."
   },
   "evidence_classes": {
     "ACTUAL_ENGINE_BOTH_OS": "Source-matched native extension and selected Godot/Rapier execution on Linux and Windows; independently read back process output and applicable reducers.",
@@ -266,6 +270,211 @@
         }
       ],
       "target_resolution_exercised": false
+    },
+    "G_ENGINE": {
+      "class": "ACTUAL_ENGINE_BOTH_OS",
+      "source": "0ae6baaeb3bda3b56491dfccf28cdd6902e45f56",
+      "tree": "901a43e023d3312e8863a2edac8b8fcde651e7af",
+      "campaign": 47429548662,
+      "register": "checkpoint-g-0ae6baae.json",
+      "platforms": [
+        {
+          "platform": "linux",
+          "artifact": {
+            "id": 15891668112,
+            "archive_sha256": "70bb0957bd5c3a3b511b3f589bd54940c5775512ab33d7af34ce989cc819012f",
+            "crc": "PASS",
+            "members": 112
+          },
+          "native_runtime_sha256": "21083e0aa8692cd5a1e12ae20889906f89b79f60489b05138a689e870d36b5a8",
+          "engine": {
+            "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+            "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "version": "4.7.stable.official.5b4e0cb0f"
+          },
+          "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        {
+          "platform": "windows",
+          "artifact": {
+            "id": 15893557304,
+            "archive_sha256": "ccc17deb46d180823d50b988fec54f3f673129925bf7eccc0e27b31684844120",
+            "crc": "PASS",
+            "members": 105
+          },
+          "native_runtime_sha256": "95eaf1d8fa4f0e762938f9d5bafa202a6ecb247efaabee484a8f18ff07e16725",
+          "engine": {
+            "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+            "archive_size": 83764371,
+            "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+            "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "version": "4.7.stable.official.5b4e0cb0f"
+          },
+          "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      ]
+    },
+    "H_ENGINE": {
+      "class": "ACTUAL_ENGINE_BOTH_OS",
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+      "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+      "campaign": 47433505211,
+      "register": "checkpoint-h-6c008c41.json",
+      "platforms": [
+        {
+          "platform": "linux",
+          "artifact": {
+            "id": 15895422262,
+            "archive_sha256": "516ce76d9c100b56c133dc720718bc08b7a8015d0a35065d8a49c5829f461f45",
+            "crc": "PASS",
+            "members": 116
+          },
+          "native_runtime_sha256": "21083e0aa8692cd5a1e12ae20889906f89b79f60489b05138a689e870d36b5a8",
+          "engine": {
+            "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+            "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "version": "4.7.stable.official.5b4e0cb0f"
+          },
+          "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        {
+          "platform": "windows",
+          "artifact": {
+            "id": 15895658898,
+            "archive_sha256": "d71a40e0a51ba79e04a69a7ec58f5570cd61aca4274f4ef8972dc06f43948569",
+            "crc": "PASS",
+            "members": 109
+          },
+          "native_runtime_sha256": "68506cc3a26ec3cfff62e1540cd57b9b14ed970acd90233d1b2649dacd9e2c01",
+          "engine": {
+            "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+            "archive_size": 83764371,
+            "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+            "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "version": "4.7.stable.official.5b4e0cb0f"
+          },
+          "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      ]
+    },
+    "H_NATIVE": {
+      "class": "NATIVE_FIXTURE_SYNTHETIC_PHYSICAL",
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+      "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+      "campaign": 47433505211,
+      "register": "checkpoint-h-6c008c41.json",
+      "modes": [
+        {
+          "mode": "normal",
+          "artifact": {
+            "id": 15893781396,
+            "archive_sha256": "eae441ace413bf32a06c86b48e76b4eb5b1269816da6a14314b1cf9606579a69",
+            "crc": "PASS"
+          },
+          "ordinary_checks": 156778,
+          "native_owner_checks": 48517,
+          "original_reference_checks": 590,
+          "original_capture_checks": 203,
+          "additional_capture_checks": 36
+        },
+        {
+          "mode": "sanitizer",
+          "artifact": {
+            "id": 15895038014,
+            "archive_sha256": "08e4a78817d9e13de15b8abdffbe4f2e608aaae6f7b46d73b2216d434c18b413",
+            "crc": "PASS"
+          },
+          "ordinary_checks": 156778,
+          "native_owner_checks": 48517,
+          "original_reference_checks": 590,
+          "original_capture_checks": 203,
+          "additional_capture_checks": 36
+        },
+        {
+          "mode": "msvc",
+          "artifact": {
+            "id": 15894777662,
+            "archive_sha256": "da49b5118e6f195f6045400f0b1326e353cf91b92969e81366404f9d853955cb",
+            "crc": "PASS"
+          },
+          "ordinary_checks": 156778,
+          "native_owner_checks": 48517,
+          "original_reference_checks": 590,
+          "original_capture_checks": 203,
+          "additional_capture_checks": 36
+        }
+      ]
+    },
+    "H_PACKAGE": {
+      "class": "ACTUAL_ENGINE_WINDOWS_PACKAGE",
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+      "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+      "campaign": 47433505211,
+      "register": "checkpoint-h-package-review.json",
+      "artifact_id": 15896272193,
+      "artifact_archive_sha256": "18e70cb76aee04f17f7a064a347d89c2a2490922bf8d31e79325f891a101c260",
+      "produced_archive": "CyberSand-ObjectShard-M5-Synthesis-Windows-6c008c411beb9fbfb0fd8546f30850e2c7cecbdf.zip",
+      "produced_archive_bytes": 100050558,
+      "produced_archive_sha256": "e9ce7c729c565dd75ba24d17632ce0a22673818b9dc1df17a2e693eaacf80055",
+      "manifest_entries_verified": 1799,
+      "actual_extracted_launches": {
+        "extracted-graphical-launch": {
+          "actual_executable_project_scene": "PASS",
+          "display": "Windows",
+          "log_sha256": "d3eaf54f0594deec617867139caa77e48ce763afa5dca86d2d751b027100a192",
+          "returncode": 0
+        },
+        "extracted-owner-launcher": {
+          "actual_executable_project_scene": "PASS",
+          "display": "headless",
+          "log_sha256": "7c2a3fafbe841038cf70161c33c86c571e56e766005afb732bf362ddb1cbbda2",
+          "returncode": 0
+        }
+      },
+      "actual_default_owner": {
+        "qualified": true,
+        "joined": true,
+        "returncode": 0,
+        "timed_out": false,
+        "diagnostics": [],
+        "log_sha256": "2a06ab67fd0202e3cd2c3aad6c8022d8a96947c48275fa7e9c737485bf3d645b",
+        "seconds": 10.562999999999988,
+        "mode": "actual no-argument owner CMD",
+        "wm_close": [
+          {
+            "message": "WM_CLOSE",
+            "pid": 6192,
+            "window": 917638
+          }
+        ],
+        "actual_executable_project_scene": "Independently authenticated against the freshly extracted GUI, project and laboratory scene"
+      },
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1028,
+          578
+        ],
+        "screen_pixels": [
+          1024,
+          768
+        ],
+        "window_pixels": [
+          1028,
+          749
+        ]
+      },
+      "long_path_refused_before_engine": true,
+      "missing_native_refused_before_engine": true,
+      "owner_physical_acceptance": false,
+      "target_resolution_exercised": false
     }
   },
   "boundaries": [
@@ -274,7 +483,8 @@
       "boundary": "Destination reservation and capacity refusal",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Sixteen actual full-body resources cause ordinary full-rigid fragmentation deferral while the conservative native destination completes.",
@@ -334,14 +544,70 @@
           "log_sha256": "37fa5bcfdb0429b63cc66f20a3f8bee3c5e6e6c792beb4ee9588112f4e26e9a2",
           "independent_reduction_reproduced": true
         }
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_material.gd",
+            "checks": 2574,
+            "process_pass": true,
+            "log_sha256": "dcb357c85c5a7155ecc17f20f9b2f78e6989ef2ed43d2b6af855032d995a162a",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_synthesis.gd",
+            "checks": 1890,
+            "process_pass": true,
+            "log_sha256": "0452a279db9b795dd72b9dfc4ed45b1426a109ca0882c17f690e86b6140dacbc",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_terrain_capacity.gd",
+            "checks": 334,
+            "process_pass": true,
+            "log_sha256": "a78579a0152d34f94c0709cb80a977ef6a5883b262250afe9dfa466015e04b44",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_material.gd",
+            "checks": 2574,
+            "process_pass": true,
+            "log_sha256": "2335e4edf4142f32bb4d4bd72b44b93dd74eb052eee7f6a6e9cd3415749259a1",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_synthesis.gd",
+            "checks": 1890,
+            "process_pass": true,
+            "log_sha256": "15faff100a1f49a299ac857f10a20fa5231c7a2b2f1b5ae60ae98df617d10b8a",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_terrain_capacity.gd",
+            "checks": 334,
+            "process_pass": true,
+            "log_sha256": "37fa5bcfdb0429b63cc66f20a3f8bee3c5e6e6c792beb4ee9588112f4e26e9a2",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-02",
       "boundary": "Stale source generation before preparation",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "A generation-incremented source request is refused before preparation. The existing source resource, material inventory and completed time remain available.",
@@ -367,14 +633,38 @@
           "log_sha256": "9cc71e38401d8e9e16ddeb7b9fc8a781e580193cb7f57fa18cf685a0f7fba296",
           "independent_reduction_reproduced": true
         }
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-03",
       "boundary": "Changed source topology and identical-payload source ABA",
       "status": "PASS_SOURCE_ABA_FIXTURE_TOPOLOGY_AFTER_PREPARATION_NOT_RUN",
       "evidence": [
-        "F_NATIVE"
+        "F_NATIVE",
+        "H_NATIVE"
       ],
       "observed": [
         "Native fixtures modify and restore real Registry payload or source state after preparation and require stale refusal.",
@@ -398,7 +688,8 @@
       "boundary": "World identity, destination ABA and resumed prefix witnesses",
       "status": "PASS_NATIVE_FIXTURE_ACTUAL_MUTATION",
       "evidence": [
-        "F_NATIVE"
+        "F_NATIVE",
+        "H_NATIVE"
       ],
       "observed": [
         "A stale or modified World-incarnation or placement-watch token refuses; this is a value-identity control, not an actual World replacement.",
@@ -420,7 +711,9 @@
       "status": "PASS_NATIVE_FIXTURE_WITH_ACTUAL_ENGINE_EDIT_FENCES",
       "evidence": [
         "F_NATIVE",
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE",
+        "H_NATIVE"
       ],
       "observed": [
         "Native placement fixtures refuse occupied or protected cells and preserve committed custody.",
@@ -450,14 +743,38 @@
       ],
       "native_test_functions": [
         "native/tests/test_object_shard_coordinator.cpp::m5_full_roster_reference_hold_preserves_inventory"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-06",
       "boundary": "Source or World mutation after preparation",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Managed native edits, ordinary stepping and direct native interval admission refuse while a transfer is prepared or committed.",
@@ -503,14 +820,54 @@
       ],
       "notes": [
         "microfragment-further-cut-plan.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_material.gd",
+            "checks": 2574,
+            "process_pass": true,
+            "log_sha256": "dcb357c85c5a7155ecc17f20f9b2f78e6989ef2ed43d2b6af855032d995a162a",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_material.gd",
+            "checks": 2574,
+            "process_pass": true,
+            "log_sha256": "2335e4edf4142f32bb4d4bd72b44b93dd74eb052eee7f6a6e9cd3415749259a1",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-07",
       "boundary": "Precommit cancellation",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "A prepared destination owns zero atoms. Explicit precommit cancellation preserves the full source material, physical resource and native tick.",
@@ -536,14 +893,38 @@
           "log_sha256": "9cc71e38401d8e9e16ddeb7b9fc8a781e580193cb7f57fa18cf685a0f7fba296",
           "independent_reduction_reproduced": true
         }
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-08",
       "boundary": "Duplicate, stale and late physical acknowledgements",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Duplicate source-freeze and final terrain acknowledgements refuse.",
@@ -601,14 +982,70 @@
           "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
           "independent_reduction_reproduced": true
         }
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "6a8e0974d1887155640ea7dfe97af42df3bd4efac41d0483a506d981be8e5bf4",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_synthesis.gd",
+            "checks": 1890,
+            "process_pass": true,
+            "log_sha256": "0452a279db9b795dd72b9dfc4ed45b1426a109ca0882c17f690e86b6140dacbc",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_synthesis.gd",
+            "checks": 1890,
+            "process_pass": true,
+            "log_sha256": "15faff100a1f49a299ac857f10a20fa5231c7a2b2f1b5ae60ae98df617d10b8a",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-09",
       "boundary": "Interrupted or invalid actual geometry installation",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Disabled or one-way actual source collision shapes cannot authenticate source installation.",
@@ -654,14 +1091,54 @@
       ],
       "notes": [
         "microfragment-refusal-retirement.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "6a8e0974d1887155640ea7dfe97af42df3bd4efac41d0483a506d981be8e5bf4",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-10",
       "boundary": "Failure or interruption after actual Registry debit",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Nine exact captured atoms move out of the source into committed holder custody before destination credit.",
@@ -704,14 +1181,54 @@
           "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
           "independent_reduction_reproduced": true
         }
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "6a8e0974d1887155640ea7dfe97af42df3bd4efac41d0483a506d981be8e5bf4",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_synthesis.gd",
+            "checks": 1890,
+            "process_pass": true,
+            "log_sha256": "0452a279db9b795dd72b9dfc4ed45b1426a109ca0882c17f690e86b6140dacbc",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_synthesis.gd",
+            "checks": 1890,
+            "process_pass": true,
+            "log_sha256": "15faff100a1f49a299ac857f10a20fa5231c7a2b2f1b5ae60ae98df617d10b8a",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-11",
       "boundary": "Failure after complete native World credit but before physical acknowledgement",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "At WorldCommitted, native credit contains nine cells and held custody contains zero.",
@@ -738,7 +1255,30 @@
           "log_sha256": "9cc71e38401d8e9e16ddeb7b9fc8a781e580193cb7f57fa18cf685a0f7fba296",
           "independent_reduction_reproduced": true
         }
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-12",
@@ -746,7 +1286,9 @@
       "status": "PASS_SCOPED",
       "evidence": [
         "F_ENGINE",
-        "F_NATIVE"
+        "F_NATIVE",
+        "H_ENGINE",
+        "H_NATIVE"
       ],
       "observed": [
         "With sixteen actual full bodies, the first bounded call credits the exact first four captured atoms to World and retains the exact five-atom suffix in committed custody.",
@@ -786,14 +1328,38 @@
         "native-partial-credit-qualification.md",
         "native-prefix-source-review.md",
         "final-prefix-compact-review.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_partial_native_credit.gd",
+            "checks": 626,
+            "process_pass": true,
+            "log_sha256": "d4312e19da60dcff17813cd7ef97b3389d5bb8b6227b27ceabbde0d88b3c8052",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_partial_native_credit.gd",
+            "checks": 626,
+            "process_pass": true,
+            "log_sha256": "d8c9f0ff617cf8944c5c4343f36e80e670eaf72cc1d3522bb62880b0c470228a",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-13",
       "boundary": "Replacement or shutdown while committed custody remains pending",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Both native reset entry points refuse a partial-credit transaction.",
@@ -837,14 +1403,54 @@
           "log_sha256": "6ce7ac9e5275e6f7814afd108ad6db91ba7c00814d54348a95cd477049a6e931",
           "independent_reduction_reproduced": true
         }
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_partial_native_credit.gd",
+            "checks": 626,
+            "process_pass": true,
+            "log_sha256": "d4312e19da60dcff17813cd7ef97b3389d5bb8b6227b27ceabbde0d88b3c8052",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_partial_native_credit.gd",
+            "checks": 626,
+            "process_pass": true,
+            "log_sha256": "d8c9f0ff617cf8944c5c4343f36e80e670eaf72cc1d3522bb62880b0c470228a",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-14",
       "boundary": "Active compact resource mutation, rebind and stale retirement",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Changing the actual active compact mass from nine to ten causes physical preflight refusal without consuming another native tick or mechanical step.",
@@ -876,14 +1482,38 @@
       ],
       "notes": [
         "microfragment-refusal-retirement.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "6a8e0974d1887155640ea7dfe97af42df3bd4efac41d0483a506d981be8e5bf4",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-15",
       "boundary": "Actual compact resource retirement and retained material",
       "status": "PASS_WHOLE_OWNER_DISPOSAL_ONLY",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Validated Main mechanical-owner retirement frees the exact stored compact body RID and publishes an attributable resource-retirement receipt.",
@@ -930,7 +1560,46 @@
       ],
       "notes": [
         "microfragment-refusal-retirement.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_foreign_reset.gd",
+            "checks": 89,
+            "process_pass": true,
+            "log_sha256": "9819868015ff33c4565a53c6e4e5a6b300c9f6b40dfb0b57eb3068c952d9b723",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "6a8e0974d1887155640ea7dfe97af42df3bd4efac41d0483a506d981be8e5bf4",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_foreign_reset.gd",
+            "checks": 89,
+            "process_pass": true,
+            "log_sha256": "07ab613227f57b56081b736b0074e08428d8899e0c00c235c3a5981563d1b139",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_lifecycle.gd",
+            "checks": 697,
+            "process_pass": true,
+            "log_sha256": "be562a40f964682fb54c0b7963d8d251a0113e9cd7f003427fa6d849968243c3",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-16",
@@ -939,7 +1608,8 @@
       "evidence": [
         "F_ENGINE",
         "E_ENGINE",
-        "LOCAL_FOREIGN_RESET_FAILURE"
+        "LOCAL_FOREIGN_RESET_FAILURE",
+        "H_ENGINE"
       ],
       "observed": [
         "Both diagnostic_reset and reset_demo_world called from controlled foreign Godot threads return false.",
@@ -970,17 +1640,43 @@
       ],
       "notes": [
         "microfragment-refusal-retirement.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_micro_foreign_reset.gd",
+            "checks": 89,
+            "process_pass": true,
+            "log_sha256": "9819868015ff33c4565a53c6e4e5a6b300c9f6b40dfb0b57eb3068c952d9b723",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_micro_foreign_reset.gd",
+            "checks": 89,
+            "process_pass": true,
+            "log_sha256": "07ab613227f57b56081b736b0074e08428d8899e0c00c235c3a5981563d1b139",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-17",
       "boundary": "Unsupported material state or temperature before admission",
-      "status": "LOCAL_CORRECTED_PASS_HOSTED_SUCCESSOR_PENDING",
+      "status": "PASS_CORRECTED_BOTH_OS_REGISTERED_DOMAIN",
       "evidence": [
         "LOCAL_ELIGIBILITY_FAILURE",
-        "LOCAL_ELIGIBILITY_CORRECTED"
+        "LOCAL_ELIGIBILITY_CORRECTED",
+        "G_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
+        "Independent exact-source G and H Linux/Windows readbacks each pass the 598-check eligibility process: nine actual predebit refusals and three ambient admissions, with 23 adverse reducer controls refused.",
         "The new old-binary probe observed three real unsupported static admissions: state_a=1, state_b=1 and temperature=201.",
         "The corrected bridge rejects all nine static, dynamic and compact variants with m5_ambient_structural_redbrick_required before reservation, composition mutation or debit.",
         "Each refusal preserves the exact source tuples, complete inventory, actual source geometry/resource, installed terrain, World hash and time.",
@@ -989,24 +1685,49 @@
       ],
       "limits": [
         "The legacy native reference API remains unchanged. This guard defines the actual-engine experimental eligibility boundary.",
-        "Hosted checkpoint G is pending independent readback in this register. Sources E and F are not retrospectively labelled as having passed the new eligibility test."
+        "The prior E/F source results are not retrospectively relabelled as passing this new eligibility test. The three old-binary unsupported static admissions remain preserved."
       ],
       "notes": [
         "material-eligibility-correction.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_material_eligibility.gd",
+            "checks": 598,
+            "process_pass": true,
+            "log_sha256": "5e06922045092cf0d8c7d46154b3f0a0740f6a09b1555a0f820b61a620b00fc6",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_material_eligibility.gd",
+            "checks": 598,
+            "process_pass": true,
+            "log_sha256": "db4ea74bee1eef1b915c171b5567bd2c108d45684b7253df3f509d1c074f32fd",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      }
     },
     {
       "id": "FR-18",
       "boundary": "Repeated release, controlled motion revocation, rest and native interaction",
       "status": "PASS_SCOPED",
       "evidence": [
-        "F_ENGINE"
+        "F_ENGINE",
+        "H_ENGINE"
       ],
       "observed": [
         "Independent real structural releases use distinct transactions and preserve the full-body roster and material census.",
         "Actual native debris motion naturally retires at deposition; a controlled edit barrier explicitly revokes admitted motion while preserving material.",
         "Removing support does not automatically re-admit deposited native material. A subsequent release uses fresh admission.",
-        "Existing native Acid later removes some deposited RedBrick during a separately identified open-chemistry observation."
+        "Existing native Acid later removes some deposited RedBrick during a separately identified open-chemistry observation.",
+        "Exact-source H additionally executes two genuine Acid severances in the same sixteen-body World. Each nine-atom release deposits before the next; earlier deposited material remains exact. No authored structural erasure occurs."
       ],
       "limits": [
         "Native motion retirement is not compact mechanical retirement.",
@@ -1049,7 +1770,72 @@
       ],
       "notes": [
         "native-debris-handover.md"
-      ]
+      ],
+      "requalified_at": {
+        "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+        "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+        "campaign": 47433505211,
+        "actual_test_evidence": [
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "3b6c15669a9be9054c06f06871749a3478f5d1ff7a09e3d8a4447ebbc4c41b39",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_native_population.gd",
+            "checks": 99573,
+            "process_pass": true,
+            "log_sha256": "96ec003930187a4b8670e7c138546f7559c4bcd665ef71134c73fdd5de806c30",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_lifecycle.gd",
+            "checks": 6026,
+            "process_pass": true,
+            "log_sha256": "9a7f546a255e8c717fb10f14a016b6ad1c2ed18eeb4ffca11bc6dc6d633c7c7b",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_native_population.gd",
+            "checks": 99573,
+            "process_pass": true,
+            "log_sha256": "c157655c66471c48c5128788c0f3c51bd5cf7eb52031f78260a52862562b5918",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "linux",
+            "test": "test_object_shard_m5_acid_severance.gd",
+            "checks": 2912,
+            "process_pass": true,
+            "log_sha256": "f03b849137d7249501b38ed52529890e2abf3eb62fcd958beb4e49f5924da62b",
+            "independent_reduction_reproduced": true
+          },
+          {
+            "platform": "windows",
+            "test": "test_object_shard_m5_acid_severance.gd",
+            "checks": 2912,
+            "process_pass": true,
+            "log_sha256": "2f0e099b56ca8a12462ed23c3a12b721dd0e29cdad6751fd11c9572f433f53ca",
+            "independent_reduction_reproduced": true
+          }
+        ]
+      },
+      "versioned_chemical_extension": {
+        "schema": "cybersand.m5.native-acid-structural-severance.v1",
+        "scope": "Two explicitly authored Acid24 cells and the existing-kernel consumption of two Acid and two RedBrick cells; the original closed-inventory reducer is unchanged.",
+        "actual_checks_per_platform": 2912,
+        "adverse_reducer_controls_refused": 35,
+        "notes": [
+          "native-acid-severance.md",
+          "checkpoint-h-6c008c41.json"
+        ]
+      }
     },
     {
       "id": "FR-19",
@@ -1100,6 +1886,26 @@
         "microfragment-further-cut-plan.md",
         "microfragment-adoption.md",
         "renaissance-handover.md"
+      ]
+    },
+    {
+      "id": "FR-22",
+      "boundary": "Extracted Windows package identity, normal retirement and damaged-package refusal",
+      "status": "PASS_SCOPED_INDEPENDENT_PACKAGE_REVIEW",
+      "evidence": [
+        "H_ENGINE",
+        "H_PACKAGE"
+      ],
+      "observed": [
+        "All 1799 manifest entries and both ZIP CRCs independently verify against the exact produced archive. The packaged native binary matches the separately source-matched Windows engine campaign.",
+        "Actual extracted headless and graphical launches identify the exact engine, project and laboratory scene. The default no-argument CMD reaches READY and exits cleanly after an actual WM_CLOSE.",
+        "The long engine path and missing native runtime each refuse before an engine-start marker.",
+        "Captured PNG dimensions match actual rendered viewport readback and capture metadata; physical window, screen and configured target are recorded separately."
+      ],
+      "limits": [
+        "Rendered Windows content is 1028x578 inside a 1028x749 window on a 1024x768 hosted desktop. Windows target 1920x1080 is not exercised.",
+        "Hosted execution is not Windows 11 / Ryzen 5600X / TITAN RTX physical, visual or performance owner acceptance.",
+        "E/F/G packaging failures remain failed historical observations. A later pass does not relabel their original campaigns."
       ]
     }
   ],
@@ -1254,12 +2060,13 @@
       "cause": "The test incorrectly equated aspect-preserved rendered content with the full client window. Actual configured/logical size is1920x1080; hosted screen1024x768; client window1028x749; all four actual captured images1028x578.",
       "preservation": "The original PNG-versus-window equality assumption was incorrect. Both actual extracted processes returned zero with exact executable/project/scene identities. Four captured PNGs are 1028x578; client window is 1028x749, hosted desktop 1024x768, configured/logical target 1920x1080. No actual Windows1920x1080 observation is claimed.",
       "successor_correction": "Read actual rendered viewport image pixels only in the explicit graphical smoke terminal. Bind PNG dimensions to that actual readback and capture metadata, record client-window and screen separately, and retain the pending1920x1080Windows-owner qualification.",
-      "correction_status": "PENDING_NEW_EXACT_SOURCE_EXECUTION",
+      "correction_status": "CORRECTED_AND_INDEPENDENTLY_QUALIFIED_AT_H",
       "not_run": [
         "Default no-argument owner READY/WM_CLOSE",
         "Long-path explicit refusal",
         "Missing-native integrity refusal"
-      ]
+      ],
+      "correction_evidence": "H_PACKAGE"
     }
   ],
   "limitations": [
@@ -1303,7 +2110,7 @@
     ],
     "limits": [
       "This is a source review, not successful execution of the new package controls.",
-      "Hosted Compatibility rendering cannot establish Windows11/Ryzen5600X/TITANRTX physical owner acceptance.",
+      "Hosted Compatibility rendering cannot establish Windows 11 / Ryzen 5600X / TITAN RTX physical owner acceptance.",
       "Actual 1920x1080 target exercise remains distinct from successful constrained hosted graphical execution.",
       "The initial no-findings source review did not establish correctness of the window-versus-rendered-image assumption; preserve the subsequent failed actual predicate."
     ],
@@ -1312,7 +2119,29 @@
       "evidence": "G_PACKAGE",
       "concrete_defect": "The reviewed predicate equated aspect-preserved rendered viewport content with the full client window. Actual G execution disproves that assumption.",
       "required_correction": "Bind PNG dimensions to actual rendered viewport image readback and capture metadata; record the containing window and screen separately.",
-      "qualification_status": "Corrected principal observer is pending exact-source execution."
+      "qualification_status": "Corrected rendered-image observation independently qualified in exact H extracted Windows package.",
+      "qualification_evidence": "H_PACKAGE"
     }
+  },
+  "previous_registered_source_frontier": {
+    "source": "bda44584009cabfb73322e5a21c763777b20d571",
+    "tree": "7f86c6e07f4c03c6a10bcea8779a48071f50f41b",
+    "campaign": 47423952057,
+    "actual_engine_scope": "Both independently read back Linux and Windows 22-process campaigns PASS; 132013 assertions and 17 reproduced reduction families per platform.",
+    "native_scope": "Linux optimized, Linux ASan/UBSan and Windows MSVC PASS; 156778 ordinary checks, including 22004 Coordinator checks, plus 48517 native-owner checks per mode.",
+    "package_status": "FAIL_WRAPPER_METADATA_AFTER_ACTUAL_GRAPHICAL_PASS",
+    "later_defect": "Three unsupported static payloads were admitted by this source in a new local preguard probe; its existing physical passes are preserved with that eligibility limitation.",
+    "register": "checkpoint-f-bda44584.json"
+  },
+  "performance_limits": {
+    "existing_main_pump_budget_ms": 8,
+    "guaranteed_admission_maximum_ms": null,
+    "admission_exceeds_8ms_observed": true,
+    "scope": "G measured whole Main owner admissions exceed 8 ms. Bounded atoms/resources and the preserved pump budget do not establish a worst-case call bound; inner computation scopes are not additive with owner calls.",
+    "registers": [
+      "performance-0ae6baae-linux.json",
+      "performance-0ae6baae-windows.json"
+    ],
+    "handover": "batching-handover.md"
   }
 }

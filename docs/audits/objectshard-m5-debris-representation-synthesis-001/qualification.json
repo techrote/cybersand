@@ -1,0 +1,346 @@
+{
+  "schema": "cybersand.m5.synthesis-qualification.v1",
+  "mission": "OBJECTSHARD-M5-DEBRIS-REPRESENTATION-SYNTHESIS-001",
+  "classification": "OBJECTSHARD M5 MULTIREPRESENTATION PROTOTYPE ACCEPTABLE WITH EXPLICIT LIMITATIONS",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "production_admission": false,
+  "physical_owner_acceptance": false,
+  "pull_request": 917,
+  "branch": "integration/objectshard-m5-debris-representation-synthesis-001",
+  "base_source": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+  "gates": [
+    {
+      "id": "G0",
+      "status": "PASS",
+      "title": "Exact source custody",
+      "scope": "#908 evidence head is the base. #907 lattice and #906 compact-contract increments are selective and attributable; donor branches remain unchanged.",
+      "evidence": [
+        "source-selection.json",
+        "implementation-attribution-final.json"
+      ]
+    },
+    {
+      "id": "G1",
+      "status": "PASS",
+      "title": "Existing rigid path",
+      "scope": "Seven original native executables and actual owner/lifecycle/cancellation controls pass on integrated source. Ordinary admission limits and Structures-off remain.",
+      "evidence": [
+        "checkpoint-h-6c008c41.json"
+      ]
+    },
+    {
+      "id": "G2",
+      "status": "PASS",
+      "title": "Actual static native transfer",
+      "scope": "Actual frozen parent readback, Registry debit, smaller installed parent geometry, World credit, actual terrain installation, acknowledged retirement and continued intervals.",
+      "evidence": [
+        "checkpoint-h-6c008c41.json"
+      ]
+    },
+    {
+      "id": "G3",
+      "status": "PASS",
+      "title": "Sixteen-body capacity relief",
+      "scope": "Sixteen real full-body RIDs remain in the selected space; ordinary rigid admission refuses capacity and a detached component reaches native World without a seventeenth full body.",
+      "evidence": [
+        "checkpoint-h-6c008c41.json"
+      ]
+    },
+    {
+      "id": "G4",
+      "status": "PASS_WITH_BOUNDED_DOMAIN",
+      "title": "Moving native release",
+      "scope": "Ambient zero-state RedBrick at exact-grid zero-angle/zero-spin release with finite inherited translation; World owns material and claim-only motion advances through the sole native interval, then naturally retires.",
+      "evidence": [
+        "native-debris-handover.md",
+        "checkpoint-h-6c008c41.json"
+      ]
+    },
+    {
+      "id": "G5",
+      "status": "PASS_WITH_BOUNDED_DOMAIN",
+      "title": "Compact mechanical transfer",
+      "scope": "One Registry slot, at most 64 atoms and 16 exact rectangles. Actual same-space raw Rapier body, occupied geometry, mass properties, inherited translation/rotation, contact and detached pose readback.",
+      "evidence": [
+        "microfragment-adoption.md",
+        "checkpoint-h-6c008c41.json"
+      ]
+    },
+    {
+      "id": "G6",
+      "status": "PARTIAL",
+      "title": "Mixed continuing World",
+      "scope": "Sixteen full bodies, one compact body and native debris advance together for 180 intervals. Cuts precede compact admission; arbitrary further native edits with active compact custody refuse. Native repeated destruction is qualified separately.",
+      "evidence": [
+        "microfragment-further-cut-plan.md",
+        "checkpoint-h-6c008c41.json"
+      ]
+    },
+    {
+      "id": "G7",
+      "status": "PARTIAL",
+      "title": "Stale, duplicate, capacity and obstruction refusal",
+      "scope": "Registered actual refusals pass. Direct connectivity mutation after preparation is NOT_RUN; payload/revision controls do not establish that separate topology case.",
+      "evidence": [
+        "failure-recovery-register.json"
+      ]
+    },
+    {
+      "id": "G8",
+      "status": "PARTIAL",
+      "title": "Postcommit custody and recovery",
+      "scope": "Actual interruptions after debit, geometry, known four-of-nine native credit and full credit preserve custody and complete forward. Unexpected exceptions quarantine. Exceptional-prefix injection and crash/restart are NOT_RUN.",
+      "evidence": [
+        "native-partial-credit-qualification.md",
+        "failure-recovery-register.json"
+      ]
+    },
+    {
+      "id": "G9",
+      "status": "PARTIAL",
+      "title": "Repeated destruction and retirement",
+      "scope": "Repeated 64+64 native releases at sixteen full bodies preserve earlier deposits. Fresh Acid severance, transfer and natural deposition repeat on two parents in the same sixteen-body World, preserving earlier native payload. Native claim retirement and explicit whole-owner replacement execute. Natural compact material retirement/deposition remains unsupported.",
+      "evidence": [
+        "native-acid-severance.md",
+        "native-debris-handover.md",
+        "microfragment-refusal-retirement.md"
+      ]
+    },
+    {
+      "id": "G10",
+      "status": "PASS_FOR_REGISTERED_SPECIMENS",
+      "title": "Independent material and physical reduction",
+      "scope": "Exact canonical component tuples/digest, source partition, complete World/full/compact/held census, installed geometry, physical resources/frontiers and admitted continuation reduce independently. All 405 fully matched original cases remain NOT_RUN.",
+      "evidence": [
+        "common-405-register.json",
+        "checkpoint-h-6c008c41.json"
+      ]
+    },
+    {
+      "id": "G11",
+      "status": "PARTIAL",
+      "title": "Population and coordination costs",
+      "scope": "Native 64/256 and repeated 64+64 at sixteen full bodies; mixed one/four-segment costs; bounded worker-request/segment matrix. Authoritative multi-slot compact populations, sustained dense destruction, full queue/render/allocation/RSS decomposition and an 8 ms worst-case guarantee remain unqualified.",
+      "evidence": [
+        "performance-6c008c41-linux.json",
+        "performance-6c008c41-windows.json"
+      ]
+    },
+    {
+      "id": "G12",
+      "status": "PASS_FOR_HOSTED_EVALUATOR_DOMAIN",
+      "title": "Windows evaluator",
+      "scope": "Source-matched native extensions and actual engines pass on Linux and Windows. The produced Windows ZIP passes independent complete manifest/runtime custody, fresh extraction, actual headless and graphical launch, no-argument owner CMD READY/WM_CLOSE clean exit and both damaged-package refusals. Hosted render content is 1028x578; Windows11/Ryzen5600X/TITAN RTX and1920x1080 Windows owner acceptance remain NOT_RUN.",
+      "evidence": [
+        "checkpoint-h-package-review.json",
+        "checkpoint-h-6c008c41.json",
+        "linux-visual-review-6c008c41.json",
+        "owner-guide.md"
+      ]
+    }
+  ],
+  "capability_register": "capabilities.json",
+  "accounting": {
+    "canonical_component_digest": "registry-fragment-atom-fnv64-v1",
+    "prepared_and_derived_material_quantity": 0,
+    "known_prefix": "World owns credited prefix; Registry hold owns exact uncredited suffix; no double counting",
+    "chemical_extension": "cybersand.m5.native-acid-structural-severance.v1; two authored Acid material12/stateA24 inputs and exact existing-kernel two Acid/two RedBrick sinks; original closed-inventory reducer unchanged",
+    "native_schedule_and_lineage": "Exact source payload is captured/audited; placement establishes native scheduler lifecycle. Persistent native cross-representation lineage and exact future due-time continuity are not established.",
+    "legacy_temperature_is_conserved_thermal_energy": false
+  },
+  "common_registry": {
+    "registered_cases": 405,
+    "fully_matched_executions": 0,
+    "fully_matched_status": "NOT_RUN",
+    "partial_comparison_cases": 3,
+    "partial_case_disposition": "PARTIAL_COMPARISON / INCONCLUSIVE",
+    "registry": "common-405-register.json"
+  },
+  "performance_limits": [
+    "Nested scopes are not additive; hosted direct-owner timings exclude owner-hardware acceptance and rendering.",
+    "Small worker-request matrix observes one participant; population worker participation is not measured.",
+    "Twenty worker/segment combinations use one parent; separate four/eight/sixteen-body specimens are not a sixteen-body by twenty full factorial.",
+    "Populations settle; no sustained dense production destruction throughput claim.",
+    "Existing 8 ms Main pump budget remains; measured synchronous admission calls exceed 8 ms.",
+    "Authoritative compact population is one; donor 256-body physical-only results remain separate."
+  ],
+  "preserved_invariants": "capabilities.json:preserved_ordinary_limits and time; no default, liquid law, backend, material identity or production save change",
+  "source_publication_rule": "A final audit-only descendant does not acquire execution by descent. Its commit/tree are reported separately from the exact physically executed implementation.",
+  "preserved_failures": "failure-recovery-register.json",
+  "compatibility": "cumulative-adoption-map.md",
+  "future_mission": "OBJECTSHARD-M5-DESTRUCTION-RENAISSANCE-001",
+  "future_allocation": "renaissance-handover.md",
+  "unexecuted_broader_gates": [
+    "Entire repository-wide native/Godot/ordinary Workbench regression corpus beyond the explicitly listed ObjectShard and disabled-mode controls",
+    "Physical Windows 11 / Ryzen 5 5600X / NVIDIA TITAN RTX evaluation and 1920x1080 Windows owner acceptance",
+    "Actual integrated Fire/Lava material conversion after transfer",
+    "Sustained dense 4096/16384/65536 native destruction and 8/16/32/64/128/256 authoritative compact-material populations",
+    "Direct structural connectivity mutation after preparation",
+    "Exceptional partial-credit allocation/write failure injection and process crash/restart",
+    "General selected-backend CCD correction or physical equivalence outside registered specimens"
+  ],
+  "future_capture_and_energy_contract": "future-state-continuity.md",
+  "future_batch_protocol": "batching-handover.md",
+  "executed_implementation": {
+    "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+    "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+    "campaign": 47433505211,
+    "status": "PASS_INDEPENDENT_NATIVE_ENGINE_AND_EXTRACTED_PACKAGE_READBACK",
+    "audit": "checkpoint-h-6c008c41.json"
+  },
+  "previous_qualified_implementation": {
+    "source": "0ae6baaeb3bda3b56491dfccf28cdd6902e45f56",
+    "tree": "901a43e023d3312e8863a2edac8b8fcde651e7af",
+    "campaign": 47429548662,
+    "audit": "checkpoint-g-0ae6baae.json",
+    "actual_engine_processes_per_platform": 23,
+    "independent_reductions_per_platform": 18,
+    "script_assertions_per_platform": 132611,
+    "ordinary_native_executables_per_mode": 7,
+    "ordinary_native_assertions_per_mode": 156778,
+    "coordinator_checks_included": 22004,
+    "native_owner_checks_per_mode": 48517,
+    "original_reference_checks": 590,
+    "original_capture_checks": 203,
+    "native_modes": [
+      "Linux optimized",
+      "Linux ASan/UBSan",
+      "Windows MSVC"
+    ],
+    "actual_engine_platforms": [
+      "Linux",
+      "Windows 2022 hosted runner"
+    ],
+    "additional_registry_capture_and_rigid_debit_checks": 36
+  },
+  "qualification_summary": {
+    "actual_engine_processes_per_platform": 24,
+    "independent_reductions_per_platform": 19,
+    "script_assertions_per_platform": 135523,
+    "ordinary_native_executables_per_mode": 7,
+    "ordinary_native_assertions_per_mode": 156778,
+    "coordinator_checks_included": 22004,
+    "native_owner_checks_per_mode": 48517,
+    "original_reference_checks": 590,
+    "original_capture_checks": 203,
+    "native_modes": [
+      "Linux optimized",
+      "Linux ASan/UBSan",
+      "Windows MSVC"
+    ],
+    "actual_engine_platforms": [
+      "Linux hosted",
+      "Windows 2022 hosted"
+    ],
+    "source_runtime_custody": "PASS",
+    "physical_receipts_in_native_only_tests": "SYNTHETIC; actual engine receipts are separate",
+    "broader_repository_regression": "NOT_RUN beyond listed controls",
+    "additional_registry_capture_and_rigid_debit_checks": 36
+  },
+  "runtimes": [
+    {
+      "platform": "linux",
+      "native_runtime_sha256": "21083e0aa8692cd5a1e12ae20889906f89b79f60489b05138a689e870d36b5a8",
+      "native_runtime_bytes": 7620392,
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "compiled_include_files_verified": 37,
+      "source_runtime_custody": "PASS"
+    },
+    {
+      "platform": "windows",
+      "native_runtime_sha256": "68506cc3a26ec3cfff62e1540cd57b9b14ed970acd90233d1b2649dacd9e2c01",
+      "native_runtime_bytes": 8483328,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "compiled_include_files_verified": 37,
+      "source_runtime_custody": "PASS"
+    }
+  ],
+  "windows_evaluator": {
+    "produced_archive": "CyberSand-ObjectShard-M5-Synthesis-Windows-6c008c411beb9fbfb0fd8546f30850e2c7cecbdf.zip",
+    "produced_archive_bytes": 100050558,
+    "produced_archive_sha256": "e9ce7c729c565dd75ba24d17632ce0a22673818b9dc1df17a2e693eaacf80055",
+    "artifact_id": 15896272193,
+    "artifact_archive_sha256": "18e70cb76aee04f17f7a064a347d89c2a2490922bf8d31e79325f891a101c260",
+    "complete_manifest_entries_verified": 1799,
+    "complete_package_qualification": true,
+    "display_observation": {
+      "configured_target": [
+        1920,
+        1080
+      ],
+      "logical_size": [
+        1920.0,
+        1080.0
+      ],
+      "rendered_viewport_pixels": [
+        1028,
+        578
+      ],
+      "screen_pixels": [
+        1024,
+        768
+      ],
+      "window_pixels": [
+        1028,
+        749
+      ]
+    },
+    "target_resolution_exercised": false,
+    "audit": "checkpoint-h-package-review.json",
+    "actual_headless_graphical_and_default_cmd": "PASS",
+    "normal_wm_close": "PASS: joined, exit0, no forced cleanup",
+    "long_path_and_missing_native_refusals": "PASS before engine launch",
+    "owner_windows11_hardware_acceptance": "NOT_RUN"
+  },
+  "physical_fidelity_limits": [
+    "Native represented linear momentum ledger binds launch, gravity, clamp, contact and explicit revocation. It does not establish full angular-momentum or energy fidelity.",
+    "Compact inherited-motion/split-momentum and energy residuals are qualified for registered unit-square gameplay-mass inputs only.",
+    "Common physical comparison remains partial/inconclusive; no general CCD, proxy equivalence or calibrated SI claim."
+  ],
+  "checkpoint_history": [
+    {
+      "source": "89270784b8b82783ef3e590797da54c038a59ef0",
+      "campaign": 47407146734,
+      "scope": "Principal five transfers passed; aggregate lifecycle fixture failed"
+    },
+    {
+      "source": "7e2fa1e242107afa9079c2030f2dc4ffcfff6edc",
+      "campaign": 47415181860,
+      "scope": "Expanded material paths passed; raw mechanical fixture failed"
+    },
+    {
+      "source": "c40e9e8d341e260879f141e3d5a5287887d1b58e",
+      "campaign": 47420484032,
+      "scope": "Native/actual-engine gates passed; extracted path failed before launch"
+    },
+    {
+      "source": "bda44584009cabfb73322e5a21c763777b20d571",
+      "campaign": 47423952057,
+      "scope": "Known prefix passed; package terminal parsing failed after graphical execution"
+    },
+    {
+      "source": "0ae6baaeb3bda3b56491dfccf28cdd6902e45f56",
+      "campaign": 47429548662,
+      "scope": "Payload guard passed; package viewport/window equality failed"
+    },
+    {
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+      "campaign": 47433505211,
+      "scope": "All six hosted jobs and separate independent native/engine/package readback pass within registered domains"
+    }
+  ],
+  "retained_evidence_archive": "evidence-delivery.json",
+  "independent_portable_replay": "portable-evidence-replay.json"
+}

@@ -1,7 +1,21 @@
 # Native partial-credit interruption and forward completion
 
-Disposition: supplementary actual-engine local PASS; exact-source hosted
-qualification belongs to the successor campaign. Experimental Draft/HOLD.
+Disposition: supplementary actual-engine PASS locally and in independently
+qualified Linux/Windows H execution. Experimental Draft/HOLD.
+
+## Independently qualified hosted frontier
+
+**Known-prefix interruption and forward completion: PASS on both actual Linux and Windows at H**, source
+`6c008c411beb9fbfb0fd8546f30850e2c7cecbdf`, tree
+`fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8`,
+[campaign 47433505211](https://github.com/techrote/cybersand/actions/runs/47433505211).
+The actual process passes **626 assertions per platform**, with separately
+reproduced independent reduction and source-matched native extension custody.
+[checkpoint-h-6c008c41.json](checkpoint-h-6c008c41.json) records the exact runtime
+and artifact identities. Earlier source frontiers retain their own results.
+
+The local diagnostic provenance below is retained unchanged; it is not relabelled
+as a hosted or Windows execution.
 
 ## Actual ownership boundary
 

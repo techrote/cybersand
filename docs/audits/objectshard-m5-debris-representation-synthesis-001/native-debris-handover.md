@@ -5,6 +5,32 @@ material transfer and separately bounded approximate motion. The final campaign
 register determines platform qualification; local diagnostics do not promote a
 production runtime, capacity or physical-equivalence claim.
 
+## Final executable qualification frontier
+
+The final executable source is H,
+`6c008c411beb9fbfb0fd8546f30850e2c7cecbdf`, tree
+`fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8`.
+[Campaign 47433505211](https://github.com/techrote/cybersand/actions/runs/47433505211)
+independently qualifies Linux and Windows actual engines: 24 processes, 19
+reductions and 135,523 assertions per platform. Optimized native,
+ASan/UBSan and Windows MSVC modes also passed independent readback. See
+`checkpoint-h-6c008c41.json`; earlier local and checkpoint-D observations below
+retain their historical source and runtime scope.
+
+The new Acid-only structural severance fixture passed 2,912 assertions on each
+platform. In one sixteen-body World, a real native Acid cell severs a bridge at
+tick 8; nine released cells naturally deposit by tick 118; a fresh Acid source
+severs an untouched parent at tick 121; another nine cells deposit by tick 231
+while the earlier deposits remain intact. Each platform records 220 loaded
+intervals and 1,872 direct native payload/mask readbacks. Here **Acid24 denotes
+material ID 12 with state A 24**, using edit arguments `(12,24,0,200)`.
+The complete inventory accounts for two explicit Acid inputs, two existing
+kernel Acid consumptions and two RedBrick bridge consumptions, ending with
+284 coherent and 18 native RedBrick cells. `native-acid-severance.md` and
+`native-h-acid-platform-readback.json` bind this narrow versioned chemical oracle
+to both actual source-matched runtimes. Earlier postdeposition Acid observations
+remain outside their original closed-inventory transformation oracle.
+
 ## Current source and ownership
 
 The principal ownership source remains #908. The selected lattice implementation
@@ -95,7 +121,8 @@ relocations. Repeated release retired all 128 claims without revocation, kept 16
 full bodies and preserved the exact complete 477-RedBrick census. Acid exposure
 then reduced a separate case's combined RedBrick count from 128 to 71 over 120
 native intervals while its retained 64-cell coherent parent stayed unchanged.
-These population additions require their own subsequent hosted-source campaign.
+These were local observations before the final source-matched H campaign;
+the qualified platform results are recorded at the frontier above.
 
 The earlier postdeposition Acid observations remain explicitly outside the
 closed-inventory transformation oracle. Complete inventories and authored

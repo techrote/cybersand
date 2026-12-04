@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.m5.synthesis-portable-evidence-replay.v1",
+  "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+  "campaign": 47433505211,
+  "scope": "Principal independently ran the packaged relative-path replay from the staged evidence directory, separately from the specialist original readback; all five reports are byte-identical. This replays evidence, not runtime execution.",
+  "command": "python qualification/replay_h.py --output-dir replayed",
+  "no_historical_repository_required": true,
+  "reports": [
+    {
+      "file": "final-linux-6c008c41.json",
+      "bytes": 357373,
+      "sha256": "61dc97c282e7185bc88f3224311506e9ac3deb9236127d7cbf839b891a6b2835",
+      "byte_identical_to_specialist_readback": true
+    },
+    {
+      "file": "final-native-msvc-6c008c41.json",
+      "bytes": 16743,
+      "sha256": "11f0263650b85554b16239f0ae9ddb364770ca1b03b9e3ef207631adba9729a9",
+      "byte_identical_to_specialist_readback": true
+    },
+    {
+      "file": "final-native-normal-6c008c41.json",
+      "bytes": 13357,
+      "sha256": "fb14e8c21cecc937c6d5c458db3fcff158214e0f4d657b68d095c4c6ed4bd2da",
+      "byte_identical_to_specialist_readback": true
+    },
+    {
+      "file": "final-native-sanitizer-6c008c41.json",
+      "bytes": 13366,
+      "sha256": "7270b67062689feed8be00336b0c75ad3e137f273e59d0906e514489d5f54737",
+      "byte_identical_to_specialist_readback": true
+    },
+    {
+      "file": "final-windows-6c008c41.json",
+      "bytes": 357325,
+      "sha256": "ada1b679e326c30cfbd416b11aceec3fbdbe5c1ea11ba8cfbe49f31bf760b3f6",
+      "byte_identical_to_specialist_readback": true
+    }
+  ],
+  "result": "PASS"
+}

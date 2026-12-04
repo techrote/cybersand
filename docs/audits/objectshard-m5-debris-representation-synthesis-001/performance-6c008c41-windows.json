@@ -1,0 +1,425 @@
+{
+  "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+  "campaign": 47433505211,
+  "platform": "windows",
+  "mixed": [
+    {
+      "case_id": "M5-supp-mixed-cost-scopes-segments-1",
+      "segments": 1,
+      "completed_native_intervals": 180,
+      "full_bodies": 16,
+      "compact_owned_atoms": 9,
+      "native_owned_atoms": 9,
+      "owner_sequence": {
+        "samples": 180,
+        "p50_ms": 5.201,
+        "p95_ms": 5.431,
+        "p99_ms": 6.115,
+        "worst_ms": 6.794,
+        "sum_ms": 894.754,
+        "scope": "Whole measured owner sequence; observer and rendering excluded"
+      },
+      "native_loaded_owner": {
+        "samples": 110,
+        "p50_ms": 5.275,
+        "p95_ms": 5.456,
+        "p99_ms": 5.651,
+        "worst_ms": 6.115,
+        "sum_ms": 575.388,
+        "scope": "Whole owner with positive native motion population at entry"
+      },
+      "observer": {
+        "samples": 180,
+        "p50_ms": 0.249,
+        "p95_ms": 0.288,
+        "p99_ms": 0.31,
+        "worst_ms": 0.337,
+        "sum_ms": 45.733,
+        "scope": "Independent observation after owner sequence"
+      },
+      "native_loaded_intervals": 110,
+      "micro_active_at_end_intervals": 139,
+      "any_loaded_intervals": 139,
+      "native_active_range": [
+        0,
+        9
+      ],
+      "backend_active_range": [
+        0,
+        17
+      ],
+      "compact_admission_usec": 7620,
+      "native_admission_usec": 6495,
+      "nested": {
+        "rapier_space_step_usec": {
+          "samples": 180,
+          "p50_ms": 0.095,
+          "p95_ms": 0.147,
+          "p99_ms": 0.345,
+          "worst_ms": 0.394,
+          "sum_ms": 17.27,
+          "scope": "Nested diagnostic; never sum with containing stage: rapier_space_step_usec"
+        },
+        "native_owner_tick_usec": {
+          "samples": 180,
+          "p50_ms": 2.1943,
+          "p95_ms": 2.2882,
+          "p99_ms": 2.429,
+          "worst_ms": 2.7506999999999997,
+          "sum_ms": 350.907,
+          "scope": "Nested diagnostic; never sum with containing stage: native_owner_tick_usec"
+        },
+        "world_tick_usec": {
+          "samples": 180,
+          "p50_ms": 0.09770000000000001,
+          "p95_ms": 0.166,
+          "p99_ms": 0.2023,
+          "worst_ms": 0.2166,
+          "sum_ms": 18.609099999999998,
+          "scope": "Nested diagnostic; never sum with containing stage: world_tick_usec"
+        },
+        "native_motion_usec": {
+          "samples": 180,
+          "p50_ms": 0.0036,
+          "p95_ms": 0.007,
+          "p99_ms": 0.0074,
+          "worst_ms": 0.011699999999999999,
+          "sum_ms": 0.5662999999999999,
+          "scope": "Nested diagnostic; never sum with containing stage: native_motion_usec"
+        },
+        "motion_publication_usec": {
+          "samples": 180,
+          "p50_ms": 0.0005,
+          "p95_ms": 0.0008,
+          "p99_ms": 0.0011,
+          "worst_ms": 0.0012,
+          "sum_ms": 0.0735,
+          "scope": "Nested diagnostic; never sum with containing stage: motion_publication_usec"
+        }
+      }
+    },
+    {
+      "case_id": "M5-supp-mixed-cost-scopes-segments-4",
+      "segments": 4,
+      "completed_native_intervals": 180,
+      "full_bodies": 16,
+      "compact_owned_atoms": 9,
+      "native_owned_atoms": 9,
+      "owner_sequence": {
+        "samples": 180,
+        "p50_ms": 8.644,
+        "p95_ms": 9.094,
+        "p99_ms": 9.454,
+        "worst_ms": 10.114,
+        "sum_ms": 1525.706,
+        "scope": "Whole measured owner sequence; observer and rendering excluded"
+      },
+      "native_loaded_owner": {
+        "samples": 110,
+        "p50_ms": 8.782,
+        "p95_ms": 9.179,
+        "p99_ms": 9.454,
+        "worst_ms": 10.114,
+        "sum_ms": 963.765,
+        "scope": "Whole owner with positive native motion population at entry"
+      },
+      "observer": {
+        "samples": 180,
+        "p50_ms": 0.267,
+        "p95_ms": 0.302,
+        "p99_ms": 0.391,
+        "worst_ms": 0.497,
+        "sum_ms": 48.177,
+        "scope": "Independent observation after owner sequence"
+      },
+      "native_loaded_intervals": 110,
+      "micro_active_at_end_intervals": 140,
+      "any_loaded_intervals": 140,
+      "native_active_range": [
+        0,
+        9
+      ],
+      "backend_active_range": [
+        0,
+        17
+      ],
+      "compact_admission_usec": 7580,
+      "native_admission_usec": 6405,
+      "nested": {
+        "rapier_space_step_usec": {
+          "samples": 180,
+          "p50_ms": 0.305,
+          "p95_ms": 0.439,
+          "p99_ms": 0.555,
+          "worst_ms": 0.642,
+          "sum_ms": 55.028,
+          "scope": "Nested diagnostic; never sum with containing stage: rapier_space_step_usec"
+        },
+        "native_owner_tick_usec": {
+          "samples": 180,
+          "p50_ms": 2.1928,
+          "p95_ms": 2.2834,
+          "p99_ms": 2.3624,
+          "worst_ms": 2.5883000000000003,
+          "sum_ms": 349.1209,
+          "scope": "Nested diagnostic; never sum with containing stage: native_owner_tick_usec"
+        },
+        "world_tick_usec": {
+          "samples": 180,
+          "p50_ms": 0.0993,
+          "p95_ms": 0.164,
+          "p99_ms": 0.2033,
+          "worst_ms": 0.2082,
+          "sum_ms": 18.741,
+          "scope": "Nested diagnostic; never sum with containing stage: world_tick_usec"
+        },
+        "native_motion_usec": {
+          "samples": 180,
+          "p50_ms": 0.0039,
+          "p95_ms": 0.0075,
+          "p99_ms": 0.0112,
+          "worst_ms": 0.015099999999999999,
+          "sum_ms": 0.6191,
+          "scope": "Nested diagnostic; never sum with containing stage: native_motion_usec"
+        },
+        "motion_publication_usec": {
+          "samples": 180,
+          "p50_ms": 0.0005,
+          "p95_ms": 0.0008,
+          "p99_ms": 0.0009,
+          "worst_ms": 0.0012,
+          "sum_ms": 0.07740000000000001,
+          "scope": "Nested diagnostic; never sum with containing stage: motion_publication_usec"
+        }
+      }
+    }
+  ],
+  "native": [
+    {
+      "loaded_intervals": 115,
+      "peak_active": 64,
+      "mean_active_before": 54.26086956521739,
+      "whole_owner": {
+        "samples": 115,
+        "p50_ms": 3.154,
+        "p95_ms": 3.249,
+        "p99_ms": 3.629,
+        "worst_ms": 4.187,
+        "sum_ms": 355.978,
+        "scope": "Complete direct owner call; diagnostics sampled afterward"
+      },
+      "native_motion": {
+        "samples": 115,
+        "p50_ms": 0.018,
+        "p95_ms": 0.0287,
+        "p99_ms": 0.0299,
+        "worst_ms": 0.0341,
+        "sum_ms": 1.9998,
+        "scope": "Lane begin_interval motion; nested inside whole owner"
+      },
+      "native_world_tick": {
+        "samples": 115,
+        "p50_ms": 0.0324,
+        "p95_ms": 0.0598,
+        "p99_ms": 0.12,
+        "worst_ms": 0.12840000000000001,
+        "sum_ms": 4.132,
+        "scope": "Exactly one existing World::tick; nested inside whole owner"
+      },
+      "lane_publication": {
+        "samples": 115,
+        "p50_ms": 0.0017,
+        "p95_ms": 0.0021000000000000003,
+        "p99_ms": 0.0025,
+        "worst_ms": 0.0025,
+        "sum_ms": 0.185,
+        "scope": "Lane detached publication; nested inside whole owner"
+      },
+      "authoritative_relocations": 4224,
+      "completed_intervals_per_summed_owner_second": 323.05367185612596,
+      "rate_scope": "Loaded completed calls only; excludes fixture setup and diagnostics; not wall FPS or production throughput",
+      "case_id": "synthesis-population-native-64",
+      "release": "retirement",
+      "full_bodies": 1,
+      "workers_requested": 1,
+      "worker_participation": "NOT_MEASURED",
+      "admission_call": {
+        "samples": 1,
+        "p50_ms": 11.499,
+        "p95_ms": 11.499,
+        "p99_ms": 11.499,
+        "worst_ms": 11.499,
+        "sum_ms": 11.499,
+        "scope": "One whole owner transition call; capture, debit, native credit, geometry and acknowledgements overlap this scope"
+      },
+      "sparse_storage_lower_bound_bytes": 360960,
+      "memory_scope": "Lane estimate only; excludes World, backend, allocator overhead and process RSS"
+    },
+    {
+      "loaded_intervals": 152,
+      "peak_active": 256,
+      "mean_active_before": 192.8421052631579,
+      "whole_owner": {
+        "samples": 152,
+        "p50_ms": 3.456,
+        "p95_ms": 3.702,
+        "p99_ms": 3.727,
+        "worst_ms": 3.732,
+        "sum_ms": 519.658,
+        "scope": "Complete direct owner call; diagnostics sampled afterward"
+      },
+      "native_motion": {
+        "samples": 152,
+        "p50_ms": 0.046,
+        "p95_ms": 0.07859999999999999,
+        "p99_ms": 0.1015,
+        "worst_ms": 0.1016,
+        "sum_ms": 7.110399999999999,
+        "scope": "Lane begin_interval motion; nested inside whole owner"
+      },
+      "native_world_tick": {
+        "samples": 152,
+        "p50_ms": 0.07740000000000001,
+        "p95_ms": 0.089,
+        "p99_ms": 0.1879,
+        "worst_ms": 0.217,
+        "sum_ms": 9.3392,
+        "scope": "Exactly one existing World::tick; nested inside whole owner"
+      },
+      "lane_publication": {
+        "samples": 152,
+        "p50_ms": 0.0055,
+        "p95_ms": 0.0065,
+        "p99_ms": 0.009699999999999999,
+        "worst_ms": 0.0101,
+        "sum_ms": 0.7213999999999999,
+        "scope": "Lane detached publication; nested inside whole owner"
+      },
+      "authoritative_relocations": 16128,
+      "completed_intervals_per_summed_owner_second": 292.5000673519892,
+      "rate_scope": "Loaded completed calls only; excludes fixture setup and diagnostics; not wall FPS or production throughput",
+      "case_id": "synthesis-population-native-256",
+      "release": "retirement",
+      "full_bodies": 1,
+      "workers_requested": 2,
+      "worker_participation": "NOT_MEASURED",
+      "admission_call": {
+        "samples": 1,
+        "p50_ms": 42.969,
+        "p95_ms": 42.969,
+        "p99_ms": 42.969,
+        "worst_ms": 42.969,
+        "sum_ms": 42.969,
+        "scope": "One whole owner transition call; capture, debit, native credit, geometry and acknowledgements overlap this scope"
+      },
+      "sparse_storage_lower_bound_bytes": 362496,
+      "memory_scope": "Lane estimate only; excludes World, backend, allocator overhead and process RSS"
+    },
+    {
+      "loaded_intervals": 115,
+      "peak_active": 64,
+      "mean_active_before": 54.26086956521739,
+      "whole_owner": {
+        "samples": 115,
+        "p50_ms": 7.237,
+        "p95_ms": 7.427,
+        "p99_ms": 7.477,
+        "worst_ms": 7.564,
+        "sum_ms": 828.354,
+        "scope": "Complete direct owner call; diagnostics sampled afterward"
+      },
+      "native_motion": {
+        "samples": 115,
+        "p50_ms": 0.0185,
+        "p95_ms": 0.030899999999999997,
+        "p99_ms": 0.0499,
+        "worst_ms": 0.0525,
+        "sum_ms": 2.1422,
+        "scope": "Lane begin_interval motion; nested inside whole owner"
+      },
+      "native_world_tick": {
+        "samples": 115,
+        "p50_ms": 0.1765,
+        "p95_ms": 0.2185,
+        "p99_ms": 0.2903,
+        "worst_ms": 0.2919,
+        "sum_ms": 21.245,
+        "scope": "Exactly one existing World::tick; nested inside whole owner"
+      },
+      "lane_publication": {
+        "samples": 115,
+        "p50_ms": 0.0019,
+        "p95_ms": 0.0023,
+        "p99_ms": 0.0024,
+        "worst_ms": 0.0025,
+        "sum_ms": 0.2036,
+        "scope": "Lane detached publication; nested inside whole owner"
+      },
+      "authoritative_relocations": 4224,
+      "completed_intervals_per_summed_owner_second": 138.8295342329487,
+      "rate_scope": "Loaded completed calls only; excludes fixture setup and diagnostics; not wall FPS or production throughput",
+      "case_id": "synthesis-population-repeat-64-at16",
+      "release": "first_retirement",
+      "full_bodies": 16,
+      "workers_requested": 4,
+      "worker_participation": "NOT_MEASURED"
+    },
+    {
+      "loaded_intervals": 112,
+      "peak_active": 64,
+      "mean_active_before": 54.0,
+      "whole_owner": {
+        "samples": 112,
+        "p50_ms": 7.154,
+        "p95_ms": 7.364,
+        "p99_ms": 7.481,
+        "worst_ms": 7.895,
+        "sum_ms": 797.549,
+        "scope": "Complete direct owner call; diagnostics sampled afterward"
+      },
+      "native_motion": {
+        "samples": 112,
+        "p50_ms": 0.0179,
+        "p95_ms": 0.0293,
+        "p99_ms": 0.0343,
+        "worst_ms": 0.0395,
+        "sum_ms": 1.9872999999999998,
+        "scope": "Lane begin_interval motion; nested inside whole owner"
+      },
+      "native_world_tick": {
+        "samples": 112,
+        "p50_ms": 0.1698,
+        "p95_ms": 0.2206,
+        "p99_ms": 0.2378,
+        "worst_ms": 0.2437,
+        "sum_ms": 20.2392,
+        "scope": "Exactly one existing World::tick; nested inside whole owner"
+      },
+      "lane_publication": {
+        "samples": 112,
+        "p50_ms": 0.0019,
+        "p95_ms": 0.0023,
+        "p99_ms": 0.0027,
+        "worst_ms": 0.0085,
+        "sum_ms": 0.2074,
+        "scope": "Lane detached publication; nested inside whole owner"
+      },
+      "authoritative_relocations": 4032,
+      "completed_intervals_per_summed_owner_second": 140.4302431574737,
+      "rate_scope": "Loaded completed calls only; excludes fixture setup and diagnostics; not wall FPS or production throughput",
+      "case_id": "synthesis-population-repeat-64-at16",
+      "release": "second_retirement",
+      "full_bodies": 16,
+      "workers_requested": 4,
+      "worker_participation": "NOT_MEASURED"
+    }
+  ],
+  "bounded_prefix_owner_calls_usec": {
+    "bounded_prefix_owner_call": 232,
+    "known_suffix_owner_call": 998,
+    "terrain_acknowledgement_and_reactivation": 2016
+  },
+  "timing_scope": "Direct owner calls on hosted runners. Inner timings are nested, never additive with their owner. Observer, rendering and queue wait are separate.",
+  "main_pump_budget": "Existing 8 ms budget unchanged. A synchronous call can exceed it; no 8 ms worst-case transition or production throughput guarantee."
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "cybersand.m5.synthesis-evidence-delivery.v1",
+  "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+  "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+  "campaign": 47433505211,
+  "archive": "CyberSand-ObjectShard-M5-Synthesis-Evidence-6c008c41.zip",
+  "bytes": 37855033,
+  "sha256": "a0510dd7362b2b1027738ab5bba97c87f1b0ad258b1c47ac1f7dd0c549c1888a",
+  "zip_crc": "PASS",
+  "payload_files": 164,
+  "individual_payload_hashes": "PASS",
+  "portable_replay": "PASS, all five reports byte-identical to independent specialist readback",
+  "replay_audit": "portable-evidence-replay.json",
+  "original_hosted_archives": 5,
+  "retained_local_inputs": 83,
+  "local_scope": "Diagnostic failures and corrections remain separate from exact-source hosted qualification",
+  "included_package_evidence": "Actual extracted launch/close/refusal/graphic receipts and full independent artifact review; application ZIP delivered separately",
+  "production_admission": false,
+  "physical_owner_acceptance": false
+}
