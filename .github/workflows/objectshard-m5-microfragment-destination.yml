@@ -1,0 +1,32 @@
+name: ObjectShard M5 microfragment destination contract
+on:
+  push:
+    branches: [research/objectshard-m5-microfragment-convergence-002]
+    paths: ['.github/workflows/objectshard-m5-microfragment-destination.yml','tools/objectshard_m5/microfragment_convergence/micro_destination.hpp','tools/objectshard_m5/microfragment_convergence/destination_test.cpp']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  native-contract-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Compile against actual native headers and run contract controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=tools/objectshard_m5/microfragment_convergence
+          mkdir -p out/destination
+          git rev-parse HEAD 'HEAD^{tree}' > out/destination/source-tree.txt
+          python3 tools/objectshard_m5/representation_transitions/fixtures.py > out/destination/common-405.json
+          g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror -I native/include "$p/destination_test.cpp" -o "$RUNNER_TEMP/destination"
+          "$RUNNER_TEMP/destination" | tee out/destination/optimized.log
+          g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -I native/include "$p/destination_test.cpp" -o "$RUNNER_TEMP/destination-san"
+          ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 "$RUNNER_TEMP/destination-san" | tee out/destination/sanitized.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: microfragment-destination-linux
+          path: out/destination/
