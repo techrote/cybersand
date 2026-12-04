@@ -293,8 +293,15 @@ class ResultTests(unittest.TestCase):
     def test_local_close_gets_real_fixture_and_always_retires_listener(self):
         program = """
 import json, os, urllib.request, urllib.error
+from pathlib import Path
 endpoint = os.environ['WB_ART_CLOSE_ENDPOINT']
-print(json.dumps({'endpoint':endpoint}), flush=True)
+profile = {key:os.environ[key] for key in ('APPDATA','LOCALAPPDATA','XDG_DATA_HOME','XDG_CONFIG_HOME')}
+assert len(set(profile.values())) == 1
+directory = Path(profile['APPDATA']).resolve()
+assert directory.is_relative_to(Path(os.environ['CYBERSAND_TEST_ARTIFACT_DIR']).resolve())
+assert directory.is_dir() and not any(directory.iterdir())
+print(json.dumps({'endpoint':endpoint,'profile':profile,'source':os.environ['CYBERSAND_SOURCE_REVISION']}), flush=True)
+(directory/'retained-process-witness.txt').write_text('actual child used isolated profile')
 for model, expected in [('fixture-valid',200), ('fixture-invalid',404)]:
     request = urllib.request.Request(endpoint + '/chat/completions',
         data=json.dumps({'model':model}).encode(),
@@ -312,13 +319,29 @@ for model, expected in [('fixture-valid',200), ('fixture-invalid',404)]:
             with self.subTest(exit_code=exit_code), tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
                 command = [sys.executable, "-c", program + f"\nraise SystemExit({exit_code})\n"]
                 output = Path(directory)
+                previous = output / "previous-profile"
+                previous.mkdir()
+                retained = previous / "prior-art-history.jsonl"
+                retained.write_bytes(b"retained prior case evidence\n")
+                inherited = {**os.environ, "WB_ART_CLOSE_ENDPOINT":"https://untrusted.invalid/v1",
+                             "CYBERSAND_SOURCE_REVISION":"retained-source"}
+                inherited.update({key:str(previous) for key in ("APPDATA","LOCALAPPDATA","XDG_DATA_HOME","XDG_CONFIG_HOME")})
                 with mock.patch.object(subject, "case_command", return_value=command):
                     result, failed = subject.run_case("unused", fake("test_art_local_close", 1), output, "case",
-                        env={**os.environ, "WB_ART_CLOSE_ENDPOINT":"https://untrusted.invalid/v1"})
+                        env=inherited)
                 self.assertEqual(failed, exit_code != 0)
                 self.assertEqual(result["returncode"], exit_code)
                 self.assertEqual(result["status"], "passed" if exit_code == 0 else "failed")
-                endpoint = json.loads((output / "test_art_local_close.log").read_text().splitlines()[0])["endpoint"]
+                observed = json.loads((output / "test_art_local_close.log").read_text().splitlines()[0])
+                self.assertEqual(observed["source"], "retained-source")
+                self.assertEqual(retained.read_bytes(), b"retained prior case evidence\n")
+                profile = result["isolated_user_profile"]
+                self.assertTrue(profile["empty_before_launch"])
+                self.assertEqual(set(profile["environment_keys"]), set(observed["profile"]))
+                self.assertEqual(set(observed["profile"].values()), {profile["path"]})
+                self.assertEqual((Path(profile["path"]) / "retained-process-witness.txt").read_text(),
+                                 "actual child used isolated profile")
+                endpoint = observed["endpoint"]
                 parsed = urlsplit(endpoint)
                 self.assertEqual(parsed.hostname, "127.0.0.1")
                 with self.assertRaises(OSError):
@@ -1445,7 +1468,9 @@ class WorkbenchRestartContextTests(unittest.TestCase):
                   "test_art_owner_evaluator_early_close"}
         selected = [case for case in subject.discover_cases() if case.name in helper.NAMES | owners]
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory)
+            # Match the production context's canonical path, including Windows
+            # temporary-directory aliases. All containment checks remain exact.
+            output = Path(directory).resolve()
             contexts = context.prepare_contexts(selected, output)
             for env in contexts.values():
                 for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME"):

@@ -881,6 +881,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     # Let graphical fixtures retain their raw captures beside the process log.
     # This is per-process test evidence, never production-frame instrumentation.
     process_env = dict(os.environ if env is None else env)
+    isolated_user_profile = None
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
@@ -925,6 +926,18 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         process_env.update(STRATA_PHASE="install", STRATA_EVIDENCE=str(evidence),
                            STRATA_REPORT=str(evidence / "result.json"),
                            STRATA3_TEST_ISOLATED_USERDATA="1")
+    if case.name == "test_art_local_close":
+        # Its original dedicated caller starts with an isolated profile. The
+        # fixture's one-session JSONL assertion must not count a prior case's
+        # retained Art history when the full suite changes shard order.
+        evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
+        evidence.mkdir(parents=True, exist_ok=True)
+        userdata = tempfile.mkdtemp(prefix="userdata-", dir=evidence)
+        profile_keys = ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")
+        process_env.update({key: userdata for key in profile_keys})
+        isolated_user_profile = {"scope": "fresh per-process Art close profile",
+                                 "path": userdata, "environment_keys": list(profile_keys),
+                                 "empty_before_launch": not any(Path(userdata).iterdir())}
     with log_path.open("w", encoding="utf-8") as log, ExitStack() as fixtures:
         try:
             # This registered regression requires a real local HTTP service.
@@ -1006,6 +1019,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             status = "failed"
     record = {
         "name": case.name,
+        **({"isolated_user_profile": isolated_user_profile} if isolated_user_profile is not None else {}),
         "execution_policy": execution_policy.identity(),
         "natural_completion": not timed_out and returncode is not None,
         "resources": resources,
