@@ -4,10 +4,16 @@ This source remains Draft/HOLD. The final application source, tree, runtime
 digests, extracted execution and unresolved gates belong to the delivery receipt.
 This file identifies existing seams and successor work; it grants no application
 or physical admission. The authenticated foundation is #894 at
-`e5a3cd523fac560fc42b2d56e0c3beac807309e7`. The fresh native producer is
-[47307671197](https://github.com/techrote/cybersand/actions/runs/47307671197) at
-`b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0`; later application sources must match
-its complete compiled inputs. Original failures remain in the
+`e5a3cd523fac560fc42b2d56e0c3beac807309e7`. The selected fresh native producer is
+[47323908455](https://github.com/techrote/cybersand/actions/runs/47323908455) at
+`934d2c302cf5bbbe4a84b49a8c732884aecc5f91`; later application sources must match
+its complete compiled and build inputs. All five original producer gates passed.
+The preceding b79 producer 47307671197 remains historical: frozen application T
+passed the strict biology specimen but failed the original full projected-edit
+refusal on both platforms, so its evaluator and publication were blocked. The
+fresh runtime separates committed edit custody from the native support proxy;
+its application and extracted execution must earn their own results. Original
+failures remain in the
 [delivery readback](delivery/README.md) and [native review](native/README.md).
 
 ## Cumulative Performance Reconciliation

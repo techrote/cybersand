@@ -1,9 +1,9 @@
 {
   "schema": "cybersand.cumulative-mechanical-001.campaign.v1",
-  "campaign": "production-admission-closure-candidate-001",
+  "campaign": "production-admission-closure-candidate-002",
   "disposition": "Draft/HOLD",
   "physical_owner_acceptance": false,
-  "scope": "All82 original mechanical application rows plus17 cumulative ownership, material, lifecycle, session, mixed-consumer and ordinary-Workbench rows remain mandatory. Original donor replay,731interval/2924segment material sequence, comparison populations, process limits, thresholds and custody gates remain unchanged. Fresh native build source b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0 implements the bounded hard-terrain/body-mask correction and read-only relocation-payload scan optimization; actual compiled-input matching remains required at application execution. Strict original mature-biology jobs independently qualify the correction on Linux and Windows and remain distinct from the99-row registry. Independently extracted source-matched ordinary graphical Windows execution remains required. Earlier candidate002 failures, cold shader outcomes and scientific obligations retain their original classifications.",
+  "scope": "All 82 original mechanical application rows plus 17 cumulative rows, donor replay, 731-interval/2,924-segment material sequence, comparison populations, original limits and custody gates remain mandatory. This repeats the complete population after the genuine frozen T projected-edit refusal failure. Fresh native source 934d2c302cf5bbbe4a84b49a8c732884aecc5f91, producer 47323908455, keeps full committed authoring custody separate from native support/transport masking and retains accepted custody after refused motion. Complete compiled-input matching is required at execution. The unchanged strict biology jobs independently reexecute on both platforms; previous T biology success cannot qualify new runtime bytes. An independently extracted exact-source ordinary graphical Windows application remains required. Historical candidate002, frozen T, startup, performance and scientific failures remain retained.",
   "retained_application_cases": 82,
   "cumulative_application_cases": 17,
   "original_material_sequence_intervals": 731,
@@ -37,5 +37,11 @@
     "request_sha256": "db175629a9067916962ce0aee22a4b2b1865f3348f5e6d57ea1ff252838a29e4",
     "campaign": "candidate-002",
     "scope": "All82 original mechanical application rows plus17 cumulative ownership, material, lifecycle, session, mixed-consumer and ordinary-Workbench rows. Original donor replay, interval/comparison populations, thresholds and custody gates retained. Source-matched fresh native inputs and selected backend. Independently extracted primary ordinary application graphical execution required. Separate strict mature-biology jobs preserve actual failures and do not enter this success registry. Native mask optimization remains an unadmitted research proposal."
+  },
+  "historical_admission_request": {
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "request_sha256": "2eb4cbfb4802ea6151743ee0d9eb36bbab568cb7ba1acefd03efd45b7799d1a0",
+    "campaign": "production-admission-closure-candidate-001",
+    "scope": "All82 original mechanical application rows plus17 cumulative ownership, material, lifecycle, session, mixed-consumer and ordinary-Workbench rows remain mandatory. Original donor replay,731interval/2924segment material sequence, comparison populations, process limits, thresholds and custody gates remain unchanged. Fresh native build source b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0 implements the bounded hard-terrain/body-mask correction and read-only relocation-payload scan optimization; actual compiled-input matching remains required at application execution. Strict original mature-biology jobs independently qualify the correction on Linux and Windows and remain distinct from the99-row registry. Independently extracted source-matched ordinary graphical Windows execution remains required. Earlier candidate002 failures, cold shader outcomes and scientific obligations retain their original classifications."
   }
 }

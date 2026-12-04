@@ -257,6 +257,18 @@ jobs:
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
             --output build/rapier-production-app/application --wall-budget 3600
+      - name: Preserve early registry diagnostics without replacing complete qualification
+        id: registry_diagnostic
+        # Diagnostic-only: the original complete producer artifact and every
+        # downstream process gate remain required for packaging/publication.
+        if: always() && steps.application.outcome != 'skipped'
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-registry-diagnostic-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-app/application/
+          retention-days: 90
+          if-no-files-found: error
       - name: Replay every unchanged donor assertion on cumulative source
         id: donor_replay
         if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
@@ -430,6 +442,18 @@ jobs:
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
             --output build/rapier-production-app/application --wall-budget 3600
+      - name: Preserve early registry diagnostics without replacing complete qualification
+        id: registry_diagnostic
+        # Diagnostic-only: the original complete producer artifact and every
+        # downstream process gate remain required for packaging/publication.
+        if: always() && steps.application.outcome != 'skipped'
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-registry-diagnostic-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-app/application/
+          retention-days: 90
+          if-no-files-found: error
       - name: Replay every unchanged donor assertion on cumulative source
         id: donor_replay
         if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'

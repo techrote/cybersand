@@ -326,7 +326,7 @@ func select_first() -> void:
 func world_input(event: InputEvent) -> bool:
 	if not active() or _pick == null or not _pick.button_pressed: return false
 	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT or not event.pressed: return false
-	var cell: Vector2i = host.world_cell_from_local_point(event.position,true)
+	var cell: Vector2i = host.world_cell_from_pointer_position(event.position,true)
 	if cell.x < 0: return false
 	inspect(cell)
 	return true

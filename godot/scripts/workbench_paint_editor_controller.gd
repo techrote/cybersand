@@ -386,7 +386,7 @@ func _ready_to_author(allow_hold: bool = false, continuing_history: bool = false
 	return true
 
 func _pixel(event: InputEventMouse) -> Vector2i:
-	return host.world_cell_from_local_point(event.position, true)
+	return host.world_cell_from_pointer_position(event.position, true)
 
 func _clear_pointer() -> void:
 	_pointer_screen = Vector2.INF
@@ -398,7 +398,7 @@ func refresh_pointer() -> void:
 	# toolbar zoom, camera follow, window stretch and layout changes. No input
 	# is synthesized and active stroke/selection anchors remain untouched.
 	var local: Vector2 = host._world_view_screen_transform().affine_inverse() * _pointer_screen
-	cursor = host.world_cell_from_local_point(local)
+	cursor = host.world_cell_from_pointer_position(local)
 
 func world_input(event: InputEvent) -> bool:
 	if not paint_mode_active() or not event is InputEventMouse: return false
@@ -408,7 +408,7 @@ func world_input(event: InputEvent) -> bool:
 		return false
 	if event is InputEventMouseMotion and bench._pan: return false
 	var position: Vector2i = _pixel(event) if dragging or event is InputEventMouseButton \
-		else host.world_cell_from_local_point(event.position)
+		else host.world_cell_from_pointer_position(event.position)
 	if position.x >= 0: cursor = position
 	if not host.paused:
 		if dragging and not _live_stroke: cancel_preview()

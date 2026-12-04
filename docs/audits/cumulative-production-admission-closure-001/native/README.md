@@ -251,3 +251,165 @@ The original 8,192-tick non-rest observation remains unchanged. The compact
 retains every difference and both process receipts; elapsed time is not treated
 as matched performance evidence. A prior local preparation ran out of disk
 before launching the application and remains separately classified NOT-RUN.
+
+## Frozen T qualification and U custody correction
+
+The frozen source `162fec06b38c161f2645dc31ca45386136eaed99` (T, tree
+`98973bcd22b8abd58798eea7e881eaaaaaa5293e`) has a complete independent readback of
+its six native families, four native mechanical campaigns, material development
+comparisons, and original strict biology on Linux and Windows. This is evidence
+for the executed populations. It is not an overall production admission.
+
+[closure-checkpoint-002.json](closure-checkpoint-002.json) inventories the compact
+receipts and keeps the remaining obligations classified. Original large archives,
+raw logs, cell captures and unabridged local reports remain outside the source
+checkout; these receipts retain their original identities and digests.
+
+### Projected edit custody without frozen native biology
+
+T's complete 99-case application registry exposed one real regression from the
+initial hard-terrain correction: the original `objectshard-owned-lifecycle`
+fixture could erase native terrain at `(60,100)` under a sleeping body's
+conservative contact projection. The source-freeze proxy intentionally omitted
+that hard native cell so its native laws could run. Host authoring needed the
+complete accepted physical projection as an independent protection predicate.
+
+Native commit `879d00288a1c4c66033e22f311220ee6cd20dc44`, published as U
+`934d2c302cf5bbbe4a84b49a8c732884aecc5f91` (tree
+`187ca6dcbf1179bd9f9e4423bd523b692a2e2638`), retains that bounded sorted accepted
+projection. Single and atomic batch edits consult it. Publication follows both
+successful native occupancy composition and every relocation commit. Refused
+pose or reabsorption scratch cannot replace it. Reset, geometry retirement and
+successful settled return update its lifetime. The existing native hard cells
+still execute their established chemistry and botanical dependencies.
+
+The native control uses the same new regressions against both implementations:
+T reports 20,665 checks and 17 failures; U reports 20,665 checks and zero failures.
+The principal independently executes the immutable U binary with the same
+result. Both builds are explicitly local GCC 14.2 diagnostics. A first new-fixture
+attempt incorrectly promoted a detached Wall rather than its intended specimen;
+that failed attempt is retained, with the authenticated pose/raster diagnosis.
+The correction changes three native files and no persistent cell layout, material
+identity, scientific threshold, backend version or production default.
+
+The fresh production U Linux library is
+`8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22`
+(6,561,184 bytes), built with the pinned GCC 13.3 and godot-cpp
+`101ae38034304346a46ea9ea84ae156d3e860496`. The source and all 150 native inputs
+are strictly verified. With official Godot 4.7 and the selected Rapier backend:
+
+- The original strict biology fixture passes 24,389 checks and exits naturally.
+  Its 43 original observations match T after excluding only timing fields and
+  native instance identifiers. Unsupported crown tissue retires; supported
+  tissue and exact material accounting remain intact.
+- Specialist B independently executes the unchanged lifecycle fixture: 4,580
+  checks pass, the protected edit returns `DestinationUnavailable`, and the body
+  continues moving after the legitimate obstruction release.
+- Eight focused native/mechanical application cases pass with natural process
+  completion. They cover interval coordination, continuity, Acid/fire chemistry,
+  cancellation, retirement, consumers, all 1–16 segments at one and four native
+  workers, and 32 material population profiles. The segment population advances
+  160 native intervals and 1,360 mechanical segments and joins every worker.
+- The material population fixture records 76,771 application checks and 113,892
+  independent arithmetic/readback checks across all 32 profiles. This verifies
+  its stated population and accounting; it does not grant an unexecuted latency
+  threshold or physical-owner performance claim.
+
+[projected-custody-readback.json](projected-custody-readback.json) retains the
+negative, positive, independent and rollback controls, plus every numeric sample
+from the bounded paired cost experiment. The initial short ABBA run has CPU cost
+ratios of 1.0130 for the boundary and 1.0191 for complete native intervals, with
+wide individual spread. Longer repetitions of the two adverse profiles yield
+0.9905 and 1.0050. All physical hashes, quantities and native interval counts
+match. These shared-host diagnostics establish no new significant bounded cost
+regression and make no general owned/legacy throughput claim.
+
+[engine-custody-continuation.json](engine-custody-continuation.json) records the
+actual source-matched engine witnesses. U's full Windows population, final
+application registry and extracted evaluator remain separate gates at this
+checkpoint. T's original lifecycle failure remains a historical failure.
+
+### Native and material campaign accounting
+
+[The original T full campaign](https://github.com/techrote/cybersand/actions/runs/47319070974)
+completed all six native families. Independent readback verifies every retained
+command-output digest and natural exit. Normal, ASan/UBSan and TSan each execute
+the identical 197-test core population and 43,592 physical hash oracle comparisons
+with zero differences. World generation, physics CLI material controls and both
+soliding families also pass. The four native mechanical campaigns in
+[the original application run](https://github.com/techrote/cybersand/actions/runs/47319071240)
+pass separately, including the then-current 20,541-check Coordinator suite and
+63,606 cumulative checks under normal and sanitized builds.
+[final-native-families.json](final-native-families.json) preserves that exact
+population. The historical full-law diagnostic-spill TSan timeout is a different
+population and remains unresolved.
+
+The native development comparison remains **FAIL**: 56 of 64 timing groups and
+28 of 32 trace witnesses match. Every mismatch is `react_acid`, first diverging
+at tick 10. This is the inherited cumulative Acid wake-deadline change already
+recorded by the preceding mission. Read-only diagnostic captures show exact
+agreement for all 262,144 stored eight-byte cells and their temperatures at ticks
+9, 10, 64 and 256; future interaction deadlines differ. A diagnostic-only removal
+of that wake registration restores all 256 original trace rows. The principal
+independently verifies those captures. No production Acid scheduling is reverted
+and the literal comparison is not reclassified as a pass.
+[acid-deadline-readback.json](acid-deadline-readback.json) retains the distinction
+between matching sampled material state and changed future scheduling semantics.
+
+All 54 hosted ordinary-material processes finish naturally with matching setup,
+final tuples and registered work. The three registered Intel-host subsets meet
+their median and tail checks. They do not replace the original AMD result
+`0.9499123083002411`, which remains below 0.95. Botanical material/state/work
+trajectories and censuses match; the only differing non-time column in the four
+worker forest and monument repetitions is actual worker participation. Adverse
+rest and wrap observations remain visible, including forest wrap ratios 0.9401
+and 0.9062 and monument rest 0.9475. Those development subsets do not evaluate or
+close the original full scientific/performance campaign.
+[final-material-readback.json](final-material-readback.json) retains the original
+thresholds, hardware, all repetitions and the exact comparison scope.
+
+### Complete Megaflora application frontiers
+
+The original **headless** 13-scene fixture passes on hosted T Linux: 1,871 checks,
+34,816 semantic ticks, natural exit zero in 1,035.480 seconds under its unchanged
+1,200-second limit. All 13 scene windows complete. Its main frame median is about
+6.9 ms while native rates vary from approximately 16.41 to 60 ticks/s; these are
+distinct measurements. The same original population on hosted T Windows reaches
+1,731 true checks and 11 completed scenes (at least 30,720 native ticks), starts
+Megatransect, then reaches the unchanged outer deadline. Its final partial native
+frontier is censored and the final recovery scene is not executed.
+
+The separately registered **graphical** performance fixture on T Linux also
+reaches the original 1,200-second deadline. It completes the 32,768-tick growth
+window, admits 257 pre-cut resting Steps and 402 damage-response Steps, with no
+false assertions. The last admitted Step's completion is censored; the process
+does not complete naturally. Its 994 successful checks do not make this a pass.
+The Windows graphical counterpart is still awaiting complete original readback
+at this checkpoint. Earlier local dfa-source/rejected-shader timeouts and the
+confounded single-scene comparison remain distinct retained observations.
+
+[megaflora-final-frontiers.json](megaflora-final-frontiers.json) records the modes,
+source/runtime identities, completed populations and unavailable observations.
+The smallest useful performance follow-up is a matched Windows Megatransect and
+native authoring/Step cost comparison, with original seeds, full populations,
+watchdogs and physical predicates intact. Neither shader causality nor a new
+native-law defect follows from these unmatched host observations.
+
+### Remaining native admission boundaries
+
+The original 8,192-tick maturity contract remains unclosed: the strict fixture
+still observes nonzero work at that horizon. Its later rested intervention at
+tick 8,801 is a scientifically distinct protocol. The preceding 8,294 zero-work
+observations, original forest/tail obligations, unchanged AMD floor, inherited
+38-pass/12-fail CCD population and approximately 0.933/0.931 owned/legacy
+throughput observations remain binding. Living coherent capture remains an
+explicit refusal when it cannot preserve botanical state. Physical owner
+Windows acceptance is not measured by these hosted or local results.
+
+Future Salva and vehicle reconciliation must retain the same native interval
+preparation/completion frontier and the accepted mechanical ownership footprint.
+A rejected motion or partially committed interval cannot authorize native writes
+using a proposed raster. Quantity exchange must distinguish ordinary mutable
+native destinations from protected mechanical projection and preserve the
+existing generation, material and geometry witnesses. These are preserved seams;
+no Salva, vehicle, new backend or biological-law implementation is imported here.

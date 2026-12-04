@@ -103,13 +103,14 @@ coupling, native-material reconstruction, closure of the retained CCD failures,
 general owned/legacy performance parity, or botanical maturity contract closure.
 Living tissues remain native and are not admitted as coherent rigid inventory.
 The original cumulative candidate retained disconnected living foliage under a
-sleeping mechanical body. This successor corrects the native support and wake
-interaction: the unchanged strict support-cut specimen passed with the fresh
-Linux runtime, without the old lifting workaround. The original failure is
-retained as historical evidence. Windows qualification is recorded separately
-in the platform receipts; no Windows or physical owner result is inferred from
-that Linux observation. This correction does not close the original 8,192-tick
-botanical maturity or forest contracts.
+sleeping mechanical body. At the retained admission checkpoint
+`162fec06b38c161f2645dc31ca45386136eaed99`, the unchanged strict support-cut
+specimen passed on both Linux and Windows, with 24,389 checks each and no old
+lifting workaround. Qualification of this archive's own runtime belongs to its
+attached platform receipts; the earlier pass does not substitute for execution
+of a later runtime. The original failure remains historical evidence. This
+correction does not close the original 8,192-tick botanical maturity or forest
+contracts.
 Physical Windows owner acceptance is a separate required disposition.
 
 Extract the complete archive into a new folder. Ordinary Workbench operation requires no installed Godot, Git, Python, compiler, Rust or Git LFS. The included engine uses Compatibility rendering at 1920×1080. Selected backend: addon 0.35.2 / Rapier2D 0.35.1 with the selected deferred-BVH correction.

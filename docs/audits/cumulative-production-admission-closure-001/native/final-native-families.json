@@ -1,0 +1,1065 @@
+{
+  "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+  "tree": "98973bcd22b8abd58798eea7e881eaaaaaa5293e",
+  "run_id": 47319070974,
+  "attempt": 1,
+  "independent_raw_readback": true,
+  "all_archive_digests_verified_against_GitHub": true,
+  "all_original_command_output_digests_verified": true,
+  "complete_population": 6,
+  "original_core_test_population_identical": true,
+  "families": [
+    {
+      "family": "native-normal",
+      "receipt_sha256": "f32178a2c736fdd2e8bf1399d0fd66f4e8a98a15f397d612881db1b84750a6fa",
+      "command_output_files_verified": 21,
+      "commands": [
+        {
+          "label": "native-family-native-normal",
+          "command": [
+            "bash",
+            "tools/ci/run_native_family.sh",
+            "native-normal",
+            "build/native-parallel/native-normal"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 538.425189915,
+          "timeout_seconds": 19140.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "97aa1ed5bfd7b934f6bdb28ed5962c26eb45cbb996303a7dbc2d82bea28a9c00",
+          "tests_passed": 197,
+          "physical_hash_oracle_comparisons": 43592,
+          "physical_hash_oracle_differences": 0,
+          "test_name_count": 197,
+          "test_names_sha256": "7b654fbe0d39f05d3e166baeeefe1acd45067ed9b80c0c09c2360b748a824d49"
+        },
+        {
+          "label": "native-normal-benchmark",
+          "command": [
+            "./build/benchmark"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1.1013724200000752,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 1.0,
+          "log_sha256": "e99e127c76d320aca15bf64260e4d6048ecba669705ae552915c51fe46a1131f"
+        },
+        {
+          "label": "native-normal-build-benchmark",
+          "command": [
+            "make",
+            "build/benchmark"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 21.732863899999984,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.01,
+          "log_sha256": "f2a1a18305c9033db36a5458568b7d7caf8e3bb12024d79165002d777597f99e"
+        },
+        {
+          "label": "native-normal-build-tests",
+          "command": [
+            "make",
+            "build/tests"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 57.530598313,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.01,
+          "log_sha256": "3a2e180bf32888812cae3971683c1fea2764232fffe723c3c4d6701aa2c0cfeb"
+        },
+        {
+          "label": "native-normal-c-header-check",
+          "command": [
+            "make",
+            "c-header-check"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 0.4746134210000008,
+          "timeout_seconds": 300.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "faae0c301255a0637135dc95fc6c41a7d68b97de4d3c5a24e681e89d3c3493a6"
+        },
+        {
+          "label": "native-normal-shared",
+          "command": [
+            "make",
+            "shared"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 26.179065619000085,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.01,
+          "log_sha256": "acc03e671fd5e92d1043c514107eb4be72fe29b8f6a58dcc6700c6d34ba9c60d"
+        },
+        {
+          "label": "native-normal-tests",
+          "command": [
+            "./build/tests"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 429.134890547,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 447.43,
+          "log_sha256": "97460f17f27fc36cd7b655f0904185839163a5f9bd766bad28d68315dd0ee5f8",
+          "tests_passed": 197,
+          "physical_hash_oracle_comparisons": 43592,
+          "physical_hash_oracle_differences": 0,
+          "test_name_count": 197,
+          "test_names_sha256": "7b654fbe0d39f05d3e166baeeefe1acd45067ed9b80c0c09c2360b748a824d49"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "family": "asan-ubsan",
+      "receipt_sha256": "05685724c5d5287be8649ef442e3241137ced33b1bb96d21a2d4cd4a456a3401",
+      "command_output_files_verified": 9,
+      "commands": [
+        {
+          "label": "native-family-asan-ubsan",
+          "command": [
+            "bash",
+            "tools/ci/run_native_family.sh",
+            "asan-ubsan",
+            "build/native-parallel/asan-ubsan"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 840.2519263270001,
+          "timeout_seconds": 7880.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "0b95511d597ba8c33da5c07dbd604796b8f140efc745560555e2cdf55ecb4269",
+          "tests_passed": 197,
+          "physical_hash_oracle_comparisons": 43592,
+          "physical_hash_oracle_differences": 0,
+          "test_name_count": 197,
+          "test_names_sha256": "7b654fbe0d39f05d3e166baeeefe1acd45067ed9b80c0c09c2360b748a824d49"
+        },
+        {
+          "label": "asan-ubsan-build-tests-sanitized",
+          "command": [
+            "make",
+            "build/tests_sanitized"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 331.88344546800005,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.02,
+          "log_sha256": "f9eb46f620b0e88d66febcb41c561c28b6742e54d2dd0f4893cbc5b833bd92ee"
+        },
+        {
+          "label": "asan-ubsan-tests-sanitized",
+          "command": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1",
+            "./build/tests_sanitized"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 507.45441085100003,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 544.8,
+          "log_sha256": "ae96c1d9749986ddf95ac069866f9b843ab16b4b2078376b90a98079c5b69dd4",
+          "tests_passed": 197,
+          "physical_hash_oracle_comparisons": 43592,
+          "physical_hash_oracle_differences": 0,
+          "test_name_count": 197,
+          "test_names_sha256": "7b654fbe0d39f05d3e166baeeefe1acd45067ed9b80c0c09c2360b748a824d49"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "family": "tsan",
+      "receipt_sha256": "14aaa058f0052e848181d4185b81968153043cd95ff22e1d8fba56895c774ced",
+      "command_output_files_verified": 9,
+      "commands": [
+        {
+          "label": "native-family-tsan",
+          "command": [
+            "bash",
+            "tools/ci/run_native_family.sh",
+            "tsan",
+            "build/native-parallel/tsan"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1514.707571617,
+          "timeout_seconds": 7880.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "1d24a7dd93aeb2c1ae2881fbb346cc29dd1843b4ce72d67793532f81f0a77025",
+          "tests_passed": 197,
+          "physical_hash_oracle_comparisons": 43592,
+          "physical_hash_oracle_differences": 0,
+          "test_name_count": 197,
+          "test_names_sha256": "7b654fbe0d39f05d3e166baeeefe1acd45067ed9b80c0c09c2360b748a824d49"
+        },
+        {
+          "label": "tsan-build-tests-tsan",
+          "command": [
+            "make",
+            "build/tests_tsan"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 149.498886509,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.03,
+          "log_sha256": "7c93770038f5dcb06d8c838ccf5474c99ea7e24f2d8e9094f40f1d2d07b4c0ef"
+        },
+        {
+          "label": "tsan-tests-tsan",
+          "command": [
+            "env",
+            "TSAN_OPTIONS=halt_on_error=1",
+            "./build/tests_tsan"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1364.1066537719998,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 1460.15,
+          "log_sha256": "f0291d445755c9bd1b16f109e11f92d9eb8e4a795a23c374ae42ea6e5e4c9c99",
+          "tests_passed": 197,
+          "physical_hash_oracle_comparisons": 43592,
+          "physical_hash_oracle_differences": 0,
+          "test_name_count": 197,
+          "test_names_sha256": "7b654fbe0d39f05d3e166baeeefe1acd45067ed9b80c0c09c2360b748a824d49"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "family": "worldgen",
+      "receipt_sha256": "e589ab531907e7b2967852e427c59dc91abe4c7f0cbd13e9d1fbe06b0e3947e0",
+      "command_output_files_verified": 12,
+      "commands": [
+        {
+          "label": "native-family-worldgen",
+          "command": [
+            "bash",
+            "tools/ci/run_native_family.sh",
+            "worldgen",
+            "build/native-parallel/worldgen"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1550.2701194649999,
+          "timeout_seconds": 18120.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "023afcf29db4ca9c194d36cd6eb55f0d9535a33445eaa4c473d8039f7867c9f3"
+        },
+        {
+          "label": "worldgen-physics-characterisation-sanitize",
+          "command": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+            "make",
+            "physics-characterisation-sanitize"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 121.30240743000002,
+          "timeout_seconds": 10200.0,
+          "cpu_seconds": 0.02,
+          "log_sha256": "26a44515ed8e376597e63e82712d7434648e66ea719d2d61f5b02172c7207915"
+        },
+        {
+          "label": "worldgen-worldgen-sanitize",
+          "command": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1",
+            "/usr/bin/time",
+            "-v",
+            "make",
+            "-j2",
+            "--output-sync=target",
+            "worldgen-sanitize"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1157.128250046,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "33a8579c75bc9f147a0a8771368e2eb67253d2e98333529effcc275207736eda"
+        },
+        {
+          "label": "worldgen-worldgen-test",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "make",
+            "-j2",
+            "--output-sync=target",
+            "worldgen-test"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 270.30612193900004,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "4ee50ef86940030de652739fef8622f8558f26453f058ee1fe5de9c9e0520954"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "family": "soliding-normal",
+      "receipt_sha256": "b81431d522cee4b3d36bfdee4a4ffdccacac6fb0030f57877a4cc79b94d06e77",
+      "command_output_files_verified": 15,
+      "commands": [
+        {
+          "label": "native-family-soliding-normal",
+          "command": [
+            "bash",
+            "tools/ci/run_native_family.sh",
+            "soliding-normal",
+            "build/native-parallel/soliding-normal"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 90.668940391,
+          "timeout_seconds": 15160.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "1bc2f432144f583ee90afbf69f053608fb567ddfd304ce3087021d9cc131442a"
+        },
+        {
+          "label": "soliding-normal-soliding-benchmark-smoke",
+          "command": [
+            "make",
+            "soliding-benchmark-smoke"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1.0295872780000082,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "131bbf8f9f979e816a38ce9230ab85eaf6bad7f6b4412793d62326f78363f337"
+        },
+        {
+          "label": "soliding-normal-soliding-stage3-cost-smoke",
+          "command": [
+            "make",
+            "soliding-stage3-cost-smoke"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 29.74334542600002,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.01,
+          "log_sha256": "964d4e387977d5b0d8568bbf7fa7b7f93f7138985cb78cb346405d5d8594f235"
+        },
+        {
+          "label": "soliding-normal-soliding-stage3b-validation-apparatus-test",
+          "command": [
+            "make",
+            "soliding-stage3b-validation-apparatus-test"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 0.6395717240000067,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "08f13191ff4343f63d104d9b02ffc27461e6714fa5e817c5fc8b5532617b4d11"
+        },
+        {
+          "label": "soliding-normal-soliding-test",
+          "command": [
+            "make",
+            "soliding-test"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 58.00683264099999,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.02,
+          "log_sha256": "95230f3a2d9ca4fb0d5d22531375f54c523404c61ce517fc431a10574f110453"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "family": "soliding-asan",
+      "receipt_sha256": "7bbe660cf2524e86e97ae832a9589a92249e1f001641201288e07ecc28b39b63",
+      "command_output_files_verified": 12,
+      "commands": [
+        {
+          "label": "native-family-soliding-asan",
+          "command": [
+            "bash",
+            "tools/ci/run_native_family.sh",
+            "soliding-asan",
+            "build/native-parallel/soliding-asan"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 834.1658976130001,
+          "timeout_seconds": 11520.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "ab6d0a815644eac68c9369ecb046785682684b542c9c5abcdc64c460a86b1cd9"
+        },
+        {
+          "label": "soliding-asan-build-settled-regions-sanitized",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "make",
+            "build/test_settled_regions_sanitized"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 587.883157391,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.0,
+          "log_sha256": "adb8aafdb735f513f39f6cb4c8964d2e6d8b794cad2e1764ef6a8d9d12cc4706"
+        },
+        {
+          "label": "soliding-asan-build-soliding-sanitized",
+          "command": [
+            "make",
+            "build/test_soliding_lifecycle_sanitized",
+            "build/test_settled_discovery_sanitized",
+            "build/test_settled_regions_sanitized",
+            "build/test_settled_world_discovery_sanitized",
+            "build/test_stage3b_runtime_storage_sanitized",
+            "build/test_stage3b_bounded_spatial_index_sanitized",
+            "build/test_stage3b_sparse_mutation_witness_sanitized",
+            "build/test_stage3b_sparse_activity_deadline_sanitized"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 243.42775733400003,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.02,
+          "log_sha256": "0852975cde9d622af26a34ae6217337db140ee33f40a903504116fe29e69657f"
+        },
+        {
+          "label": "soliding-asan-soliding-sanitize",
+          "command": [
+            "env",
+            "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+            "UBSAN_OPTIONS=halt_on_error=1",
+            "make",
+            "soliding-sanitize"
+          ],
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1.6858049840000149,
+          "timeout_seconds": 3600.0,
+          "cpu_seconds": 0.02,
+          "log_sha256": "b9af8c5bd901855725910fcabadf639a5f82de531f3733b3ccd9dee2fb349a7d"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "scope": "Frozen T complete six-family native gate, not U coordinator correction; mandatory original full-law diagnostic-spill TSan is a separate population and remains unresolved",
+  "retained_historical_obligations": [
+    "Original full-law diagnostic-spill TSan timeout from47027779666 job143985223075 not executed by these six families",
+    "Fresh U coordinator actual-engine/full gate pending",
+    "LeakSanitizer disabled by established sanitizer command; no leak-coverage claim"
+  ],
+  "canonical_197_test_names": [
+    "player material field payloads and signed seams",
+    "player material field blocking and invalid nonmutation",
+    "player material field budgets and source snapshot",
+    "player material field storage refusal",
+    "player material field distinct spread and squeeze",
+    "player material field native quantity and worker parity",
+    "persistent material contacts survive sleep",
+    "Ice contact boundaries and worker parity",
+    "inert material contacts still sleep",
+    "material deadlines pause and unmask",
+    "Ice neighbor success keeps pending contact",
+    "material deadlines follow contact removal and reset",
+    "material deadlines with discovery observer",
+    "INT-000 sparse schema shadow equivalence",
+    "flow resting packing, films, barriers and signed seams",
+    "flow conserved state, temperature, workers and exclusion",
+    "powder pairs and void-driven rearrangement",
+    "Mercury lanes, sleeping wakes, seams and worker parity",
+    "granular sampled support policy",
+    "physics diagnostic observer and worker parity",
+    "physics diagnostic isolated controls",
+    "physics masked source characterisation",
+    "ACT-004 articulated body identity capacity",
+    "negative coordinates",
+    "scheduler geometry",
+    "sand fall",
+    "cross chunk",
+    "cross scheduler core",
+    "activity sleep and wake",
+    "serial/phased behavioral parity",
+    "density swap",
+    "conserved water",
+    "Water lateral speed",
+    "level water surface",
+    "water single/multiworker parity",
+    "water storage boundary",
+    "runtime Water experiment policy",
+    "odd-lattice Water boundaries and ledgers",
+    "Water experiment validation and coherence",
+    "Water coherence gravity and exhaustive merge",
+    "Water experiment worker parity",
+    "default Water experiment state-hash correspondence",
+    "optional temperature movement",
+    "serialized relocation preserves payload",
+    "preallocated hot path",
+    "chunk capacity",
+    "smoke",
+    "smoke density displacement",
+    "smoke lifecycle and fire exclusion",
+    "fire and extinguishing",
+    "hot material reactions",
+    "acid and stone",
+    "water/oil density",
+    "cloner",
+    "deferred explosion",
+    "explosion worker parity",
+    "growth and seed",
+    "mite and rocket",
+    "complete material worker parity",
+    "determinism",
+    "single/multiworker determinism",
+    "sleeping",
+    "issue #1 failed tick stop/reset",
+    "issue #1 late failure and publication",
+    "issue #1 C API failure/recovery",
+    "issue #2 interest resume boundaries",
+    "issue #2 sleeping region transitions",
+    "issue #2 conservation and worker determinism",
+    "issues #1/#2 failed re-entry and recovery",
+    "dirty rectangles",
+    "immutable render snapshots",
+    "render copy production qualification",
+    "concurrent render leases",
+    "C API and RGBA",
+    "extended material families",
+    "Sandspiel material catalog",
+    "themed static material catalog",
+    "themed combustible kernels",
+    "building material catalog",
+    "building combustibles ignite",
+    "building pair reactions execute",
+    "building inert controls stay inert",
+    "building CYSD1 constructor and snapshot round trip",
+    "building transport schema bounds",
+    "building contact boundaries and worker parity",
+    "LCB-001 liquid policy SHA-256 known answers",
+    "LCB-001 liquid policy identity matches source",
+    "LCB-001 liquid policy catalogue matches descriptors",
+    "LCB-001 liquid policy wire vectors",
+    "LCB-001 liquid policy session transcript",
+    "LCB-001 liquid policy running build admits defaults and qualified candidates",
+    "LCB-001 liquid policy World construction and refusal",
+    "LCB-001 liquid policy default behavior and workers",
+    "LCB-001 liquid policy C API transaction",
+    "LCB-005 inertial boundary workers",
+    "LCB-005 inertial reset products",
+    "LCB-005 inertial storage capture",
+    "LCB-005 inertial residual motion",
+    "LCB-005 inertial admission",
+    "Water IN admission and normalization",
+    "Water IN coherence and resting contacts",
+    "Water IN actual carrier and complete footprint",
+    "Water IN real workers and continuation",
+    "worker activity publication and observer independence",
+    "Water IN mandatory material hooks and lifecycle",
+    "Water IN independent arithmetic examples",
+    "Water IN cadence and powder exchange control",
+    "Water IN storage pause and capacity",
+    "LCB-005 inertial damping parameters",
+    "LCB-005 inertial comparison projections",
+    "LCB-005 inertial contract examples",
+    "LCB-005 inertial ledgers rest parity",
+    "LCB-005 inertial no tunnelling",
+    "LCB-005 inertial lifecycle",
+    "LCB-005 inertial three families",
+    "LCB-005 inertial body contact",
+    "LCB-001 pressure admission and refusal",
+    "LCB-001 pressure gas ID restore bounds",
+    "LCB-001 pressure gas ID creation exhaustion",
+    "LCB-001 pressure gas ID split exhaustion",
+    "LCB-001 pressure quantity rectangle bounds",
+    "LCB-001 pressure pending event restore bounds",
+    "LCB-001 pressure gas single and twin pockets",
+    "LCB-001 pressure gas unequal merge",
+    "LCB-001 pressure gas compress, vent and reseal",
+    "LCB-001 pressure gas split",
+    "LCB-001 pressure gas in Empty-only and unallocated chunks",
+    "LCB-001 pressure quantity, motion and worker parity",
+    "LCB-001 pressure vented two-limb head transmission",
+    "LCB-001 pressure walls and body masks block head",
+    "LCB-001 pressure static rest, sleep and remote wake",
+    "LCB-001 pressure lifecycle state and ledgers",
+    "LCB-001 pressure physical hash and exact persistence",
+    "LCB-001 pressure default policy untouched",
+    "LCB-002 comparison static content and retained authority",
+    "LCB-002 comparison pressure variant normalization",
+    "LCB-002 cached incremental heads and continuation",
+    "LCB-002 native optimization identity and readback",
+    "LCB-002 deterministic dormant proof-cost admission",
+    "LCB-002 cached gas invalidation and exact fallback",
+    "LCB-002 affected gas component discovery and continuation",
+    "LCB-002 gas component capacity and pair-budget fallback",
+    "LCB-002 dormant motion and stationary body obligations",
+    "LCB-002 acceptance remote hydraulic wake and sparse interest",
+    "LCB-002 acceptance rotating native masks",
+    "LCB-002 acceptance mandatory obligations and reconstruction",
+    "LCB-002 acceptance communicating narrow and broad passages",
+    "LCB-002 acceptance isolated vent into certified target",
+    "LCB-002 moving gas masks retire and preserve exact identities",
+    "LCB-002 P1 wake summaries skip quiet scans and stay exact",
+    "LCB-001 gas exact hotpath seams, masks and worker parity",
+    "LCB-002 #201 moving region keeps exact warm pressure caches",
+    "LCB-003 prepared initial pressure gas capacity",
+    "LCB-001 liquid policy C API allocation failures",
+    "LCB-001 W-CY admission and ingress",
+    "LCB-001 W-CY coherence, viscosity and masks",
+    "LCB-001 W-CY material hooks",
+    "LCB-001 W-CY workers, persistence and transport",
+    "LCB-001 W-CY liveness and cadence",
+    "LCB-001 Water normalization rounding",
+    "LCB-001 Water normalization refusals",
+    "LCB-001 Water normalization final identity",
+    "LCB-001 Water normalization thermal fields",
+    "LCB-001 Water normalization arithmetic",
+    "LCB-001 Water normalization canonical vectors",
+    "LCB-001 native run receipt identity",
+    "LCB-001 native-issued construction refusals",
+    "LCB-001 native quantity ledger",
+    "WB800-06A exact zero-run physical hash oracle",
+    "BW-001 ballistic Water defaults unchanged",
+    "BW-001 ballistic Water upward arc and return",
+    "BW-001 ballistic Water ceiling wall no tunnel",
+    "BW-001 ballistic Water surface merge and injection",
+    "BW-001 ballistic Water families",
+    "BW-001 ballistic Water capacity mask deferral",
+    "BW-001 ballistic Water body contact",
+    "BW-001 ballistic Water persistence and parity",
+    "BW-001 ballistic Water render overlay and forced age",
+    "BW-001 ballistic Water run receipt identity",
+    "BW-001 ballistic Water engulfed parcel column",
+    "BW-001 ballistic Water retained rebuild inheritance",
+    "BW-001 ballistic Water face release dam break",
+    "BW-001 ballistic Water face release pooled pre-pass matches serial",
+    "IN-B1 signed vertical control and identity",
+    "IN-B1 signed vertical arc ceiling parity",
+    "IN-B1 signed vertical support and hybrid",
+    "Workbench parallel PressureFlow heads match serial (all variants)",
+    "Pair reaction tables match the authored resolver",
+    "Active-core capacity counts distinct cores",
+    "Hard-surface bits match the display projection",
+    "Hard-surface collider rectangles match the original builder",
+    "Bulk stored cell lanes match per-cell stored reads",
+    "Hard-surface bits respect host and coordinate boundaries",
+    "Hard-surface bit positions stay exact beyond 2^32",
+    "Hard-surface invalidation is independent and tile exact",
+    "Hard-surface invalidation matches across worker counts",
+    "LCB-002 PressureFlow pocket sealed from open air is atmospheric"
+  ],
+  "original_artifacts": [
+    {
+      "id": 15833705515,
+      "name": "normal",
+      "digest": "sha256:3421c8dda0639abcc05ef1120237cc7e5eabdd41ba6ac13f4aeec64f2434444f",
+      "expected_size": 47604
+    },
+    {
+      "id": 15833653080,
+      "name": "asan-ubsan",
+      "digest": "sha256:acf52ae8a1d88c1aee6dae4674f3e318a20759a704811342f041f55787e3de5e",
+      "expected_size": 33377
+    },
+    {
+      "id": 15834911826,
+      "name": "tsan",
+      "digest": "sha256:b3625993386d218594864ef6a8674ef66e99722d3a558722b835a28e972b665b",
+      "expected_size": 31788
+    },
+    {
+      "id": 15835091673,
+      "name": "worldgen",
+      "digest": "sha256:b4b7246f025f77f4d11e0d670600c3ddcfcaa13db5a6c8a95b345f513eb3b92c",
+      "expected_size": 179360
+    },
+    {
+      "id": 15832489313,
+      "name": "soliding-normal",
+      "digest": "sha256:78bb790e9bf3a3951ba698b089f8d8416db00a1a664eeda61146f53d3435f1b9",
+      "expected_size": 84413
+    },
+    {
+      "id": 15834246472,
+      "name": "soliding-asan",
+      "digest": "sha256:f1ad2bb205336094d161e629dba2440ac745b7c0ec6d0b11762a4094cda39c6d",
+      "expected_size": 21538
+    },
+    {
+      "id": 15836301187,
+      "name": "aggregate",
+      "digest": "sha256:d31b6caf3049feb20149d1154a81767b9e7b8aaf5cf06f37ecb3848e531b907d",
+      "expected_size": 12505
+    }
+  ],
+  "mechanical_native_campaigns": {
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "run_id": 47319071240,
+    "attempt": 1,
+    "original_artifact_digests_verified": true,
+    "all_commands_natural0": true,
+    "rows": [
+      {
+        "kind": "objectshard-test",
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 41.697105834,
+        "original_log_sha256": "6f7ce04722f0fd6739901bf3cb6369694764a4f7eb385a6a61f1b1df43d66126",
+        "check_rows": [
+          "ObjectShard storage: 13672 checks, 0 failures",
+          "ObjectShard contact: 81255 checks, 0 failures",
+          "ObjectShard coordinator: 20541 checks, 0 failures",
+          "ObjectShard admission: 28092 checks, 0 failures",
+          "7261 checks, 0 failures",
+          "22 checks, 0 failures"
+        ],
+        "trajectory": [],
+        "cumulative_checks": null
+      },
+      {
+        "kind": "objectshard-sanitize",
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 152.43726041,
+        "original_log_sha256": "a34ec2e8a03716e8631fa4879cdad5505a45c952680e10874e5643f44784b208",
+        "check_rows": [
+          "ObjectShard storage: 13672 checks, 0 failures",
+          "ObjectShard contact: 81255 checks, 0 failures",
+          "ObjectShard coordinator: 20541 checks, 0 failures",
+          "ObjectShard admission: 28092 checks, 0 failures",
+          "7261 checks, 0 failures",
+          "22 checks, 0 failures"
+        ],
+        "trajectory": [],
+        "cumulative_checks": null
+      },
+      {
+        "kind": "cumulative-mechanical-test",
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 52.08672527900001,
+        "original_log_sha256": "599ae94b8534345dbff2099f9b3bb3b6e4f35f1b1da1a7b0ad021235fa24ab17",
+        "check_rows": [],
+        "trajectory": [
+          {
+            "family": "cellular",
+            "workers": "1",
+            "observed_workers": "1",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "0.370378",
+            "tick_p95_ms": "0.444115",
+            "tick_p99_ms": "0.691756",
+            "tick_worst_ms": "0.795168",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "cellular",
+            "workers": "2",
+            "observed_workers": "2",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "0.374869",
+            "tick_p95_ms": "0.814572",
+            "tick_p99_ms": "0.930312",
+            "tick_worst_ms": "1.29696",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "cellular",
+            "workers": "4",
+            "observed_workers": "4",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "0.396129",
+            "tick_p95_ms": "0.844746",
+            "tick_p99_ms": "1.03641",
+            "tick_worst_ms": "1.88206",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "cellular",
+            "workers": "6",
+            "observed_workers": "4",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "0.413776",
+            "tick_p95_ms": "0.8636",
+            "tick_p99_ms": "1.12171",
+            "tick_worst_ms": "3.09469",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "wave",
+            "workers": "1",
+            "observed_workers": "1",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "0.551202",
+            "tick_p95_ms": "0.841945",
+            "tick_p99_ms": "0.908683",
+            "tick_worst_ms": "1.3391",
+            "physical": "16986800493492714222"
+          },
+          {
+            "family": "wave",
+            "workers": "2",
+            "observed_workers": "2",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "0.843292",
+            "tick_p95_ms": "1.44988",
+            "tick_p99_ms": "1.57533",
+            "tick_worst_ms": "1.8747",
+            "physical": "16986800493492714222"
+          },
+          {
+            "family": "wave",
+            "workers": "4",
+            "observed_workers": "4",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "0.668527",
+            "tick_p95_ms": "1.31072",
+            "tick_p99_ms": "1.55302",
+            "tick_worst_ms": "3.21433",
+            "physical": "16986800493492714222"
+          },
+          {
+            "family": "wave",
+            "workers": "6",
+            "observed_workers": "4",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "0.699829",
+            "tick_p95_ms": "1.3694",
+            "tick_p99_ms": "2.32041",
+            "tick_worst_ms": "3.54885",
+            "physical": "16986800493492714222"
+          }
+        ],
+        "cumulative_checks": 63606
+      },
+      {
+        "kind": "cumulative-mechanical-sanitize",
+        "returncode": 0,
+        "natural_completion": true,
+        "seconds": 202.354848975,
+        "original_log_sha256": "5aec4d2b2c3b1cf3d008a78c8bd13077988a4dfe029631cfbb98e11f5092466e",
+        "check_rows": [],
+        "trajectory": [
+          {
+            "family": "cellular",
+            "workers": "1",
+            "observed_workers": "1",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "3.89217",
+            "tick_p95_ms": "4.39991",
+            "tick_p99_ms": "5.84319",
+            "tick_worst_ms": "6.20348",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "cellular",
+            "workers": "2",
+            "observed_workers": "2",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "2.64143",
+            "tick_p95_ms": "3.75616",
+            "tick_p99_ms": "4.29117",
+            "tick_worst_ms": "7.57366",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "cellular",
+            "workers": "4",
+            "observed_workers": "4",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "2.62721",
+            "tick_p95_ms": "3.70483",
+            "tick_p99_ms": "4.61704",
+            "tick_worst_ms": "6.07889",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "cellular",
+            "workers": "6",
+            "observed_workers": "5",
+            "ticks": "544",
+            "epoch_clear": "97",
+            "epoch_skip": "71",
+            "botanical_certified": "9392",
+            "botanical_hits": "20655",
+            "botanical_invalidated": "601719",
+            "tick_p50_ms": "2.60429",
+            "tick_p95_ms": "3.6478",
+            "tick_p99_ms": "4.22916",
+            "tick_worst_ms": "5.68715",
+            "physical": "7767925332956142826"
+          },
+          {
+            "family": "wave",
+            "workers": "1",
+            "observed_workers": "1",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "4.2407",
+            "tick_p95_ms": "6.05536",
+            "tick_p99_ms": "6.86931",
+            "tick_worst_ms": "9.46618",
+            "physical": "16986800493492714222"
+          },
+          {
+            "family": "wave",
+            "workers": "2",
+            "observed_workers": "2",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "2.93461",
+            "tick_p95_ms": "4.6909",
+            "tick_p99_ms": "5.90154",
+            "tick_worst_ms": "9.37727",
+            "physical": "16986800493492714222"
+          },
+          {
+            "family": "wave",
+            "workers": "4",
+            "observed_workers": "4",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "2.79582",
+            "tick_p95_ms": "4.05166",
+            "tick_p99_ms": "4.98479",
+            "tick_worst_ms": "7.82111",
+            "physical": "16986800493492714222"
+          },
+          {
+            "family": "wave",
+            "workers": "6",
+            "observed_workers": "6",
+            "ticks": "544",
+            "epoch_clear": "96",
+            "epoch_skip": "66",
+            "botanical_certified": "7947",
+            "botanical_hits": "19836",
+            "botanical_invalidated": "759568",
+            "tick_p50_ms": "2.84529",
+            "tick_p95_ms": "4.33447",
+            "tick_p99_ms": "5.34859",
+            "tick_worst_ms": "7.55045",
+            "physical": "16986800493492714222"
+          }
+        ],
+        "cumulative_checks": 63606
+      }
+    ],
+    "scope": "T four native coordinator/material campaigns only; does not qualify U change, full99 application, selected-engine CCD or owned/legacy throughput"
+  },
+  "mechanical_artifacts": [
+    {
+      "id": 15833930418,
+      "name": "mechanical-material-cumulative-mechanical-sanitize",
+      "size": 4581,
+      "digest": "sha256:c567412f8730103d71610c178ef92cac29874b00467f7d249a2408aa10f6c91b"
+    },
+    {
+      "id": 15832299345,
+      "name": "mechanical-material-cumulative-mechanical-test",
+      "size": 4316,
+      "digest": "sha256:9189d28b5c953696cffbffd1d1d64df95a261ce2a25e8f11bb4c1d17a9ac2671"
+    },
+    {
+      "id": 15831743546,
+      "name": "mechanical-material-objectshard-sanitize",
+      "size": 8767,
+      "digest": "sha256:089b9eea37a9c1de3bb84335e2a8da8a25e8ba4c899fe57c152e37c9af9a35ab"
+    },
+    {
+      "id": 15830624980,
+      "name": "mechanical-material-objectshard-test",
+      "size": 8389,
+      "digest": "sha256:1515cfc0fd863d76374323dd9732492e174ce8651c741ae8cae3509c1025a0cf"
+    }
+  ]
+}

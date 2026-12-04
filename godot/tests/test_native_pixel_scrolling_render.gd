@@ -634,14 +634,14 @@ func root_window_observations(image: Image, host: Control, requested: Vector2) -
 			# the Control. Inverting the composed render transform instead has
 			# different float32 cancellation at integer physical mouse positions.
 			var local_pointer: Vector2 = control_inverse*(viewport_inverse*physical_pixel)
-			var picked: Vector2i = host.world_cell_from_local_point(local_pointer)
+			var picked: Vector2i = host.world_cell_from_pointer_position(local_pointer)
 			if picked != cell:
 				pick_bad += 1
 				if first_pick_bad.x < 0:
 					first_pick_bad = Vector2i(x,y)
 					first_pick_details = {"physical_pointer":str(physical_pixel),"local_pointer":str(local_pointer),
 						"reprojected_pointer":str(render_transform*local_pointer),"picked":str(picked),"expected":str(cell)}
-			if host.world_cell_from_local_point(combined_inverse*physical_pixel) != cell:
+			if host.world_cell_from_pointer_position(combined_inverse*physical_pixel) != cell:
 				combined_inverse_pick_bad += 1
 	return {"compared_pixels":compared,"pixel_mismatches":pixel_bad,"picking_mismatches":pick_bad,
 		"first_pixel_mismatch":[first_pixel_bad.x,first_pixel_bad.y],
@@ -681,7 +681,7 @@ func root_window_gui_input_cases(host: Control, image: Image, requested: Vector2
 		var physical: Vector2 = pending.physical
 		var sample := physical.floor()+Vector2(0.5,0.5)
 		var expected := Vector2i(((sample-world_zero)*reciprocal).floor())
-		var picked: Vector2i = host.world_cell_from_local_point(event.position)
+		var picked: Vector2i = host.world_cell_from_pointer_position(event.position)
 		var reprojection: Vector2 = render_transform*event.position
 		var stabilized: Vector2 = host._world_view_pointer_screen_position(event.position,render_transform)
 		var pixel := Vector2i(physical.floor()-attachment)

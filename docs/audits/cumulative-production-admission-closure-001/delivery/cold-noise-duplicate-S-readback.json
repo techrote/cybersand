@@ -1,0 +1,138 @@
+{
+  "arms": [
+    {
+      "compiler_module": {
+        "base_address": 140718000963584,
+        "bytes": 4575232,
+        "file_identity": {
+          "bytes": 4575232,
+          "file_index": 281474976759957,
+          "last_write_100ns": 134373957975305349,
+          "volume_serial": 2695480082
+        },
+        "file_version": "10.0.20348.5773",
+        "path": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll",
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "compiler_observer_joined": true,
+      "diagnostic_manifest_sha256": "d96690a37826fb0269ffdd0a30205089b56b63b7346daa18cbe6541526b7d265",
+      "first_rendering_server_interval_seconds": 48.957,
+      "name": "control",
+      "observer_status": "observed",
+      "palette_process": {
+        "joined": true,
+        "label": "control-palette-bounded",
+        "log_sha256": "2ac7f03e302e450c0bb918ff89f3f0c19c88b2f1cf8955000b8b0bb00c58f24d",
+        "returncode": 0,
+        "seconds": 2.75,
+        "status": "pass"
+      },
+      "peak_observed_tree_rss_bytes": 859295744,
+      "resource_receipt_sha256": "2c57d5a47559553216fbfa36643521d0e398b3c7834bcf0caa6cb4157d41b2ee",
+      "rows": [
+        {
+          "checks": 64,
+          "failed_assertions": [],
+          "joined": true,
+          "label": "control-primary-headless",
+          "log_sha256": "02126681ae723b48af76ea06b3df4a66a639fc5c69d6dd33636de66844bca0d1",
+          "returncode": 0,
+          "seconds": 28.40599999999995,
+          "status": "pass",
+          "timeout_seconds": 600
+        },
+        {
+          "checks": 66,
+          "failed_assertions": [],
+          "joined": true,
+          "label": "control-primary-graphical",
+          "log_sha256": "9e37cfe5ff4230902cea8b35468f794dcb381039b7e18dc8fd0e769387844acc",
+          "returncode": 0,
+          "seconds": 108.9849999999999,
+          "status": "pass",
+          "timeout_seconds": 600
+        }
+      ],
+      "sampled_tree_cpu_seconds_during_interval": 51.21875,
+      "sampler_joined": true,
+      "shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+    },
+    {
+      "compiler_module": {
+        "base_address": 140718000963584,
+        "bytes": 4575232,
+        "file_identity": {
+          "bytes": 4575232,
+          "file_index": 281474976759957,
+          "last_write_100ns": 134373957975305349,
+          "volume_serial": 2695480082
+        },
+        "file_version": "10.0.20348.5773",
+        "path": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll",
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "compiler_observer_joined": true,
+      "diagnostic_manifest_sha256": "c0b56c31b1e8ee94322e77d3ff8b7f03be815f8f671ca5baba6eebd49f5a3367",
+      "first_rendering_server_interval_seconds": 213.711,
+      "name": "candidate",
+      "observer_status": "observed",
+      "palette_process": {
+        "joined": true,
+        "label": "candidate-palette-bounded",
+        "log_sha256": "6d9233666f7575f4dd88d57be234cf6bab491f87682ce8ecaeedb0d4f3bfafb7",
+        "returncode": 0,
+        "seconds": 3.890999999999849,
+        "status": "pass"
+      },
+      "peak_observed_tree_rss_bytes": 861622272,
+      "resource_receipt_sha256": "2ef134521cf94f8dbe67f420a8527d519e56f7956a0673966abed2a0da1d003c",
+      "rows": [
+        {
+          "checks": 64,
+          "failed_assertions": [],
+          "joined": true,
+          "label": "candidate-primary-headless",
+          "log_sha256": "2d0c41c308f4e97480c04b412fd9d22707e46c06bc29bb2edac01e899f7090a8",
+          "returncode": 0,
+          "seconds": 22.922000000000025,
+          "status": "pass",
+          "timeout_seconds": 600
+        },
+        {
+          "checks": 14,
+          "failed_assertions": [
+            "actual Main initializes"
+          ],
+          "joined": true,
+          "label": "candidate-primary-graphical",
+          "log_sha256": "b7b8a6a0032b69bd8c92e6d73e13c8fe75dba7570f37e023eef06e2b72f486bf",
+          "returncode": 1,
+          "seconds": 244.46900000000005,
+          "status": "fail",
+          "timeout_seconds": 600
+        }
+      ],
+      "sampled_tree_cpu_seconds_during_interval": 216.375,
+      "sampler_joined": true,
+      "shader_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b"
+    }
+  ],
+  "artifact_bytes": 2663618,
+  "artifact_id": 15833345797,
+  "artifact_sha256": "5a99c51866d84663c6d5202326e28fbcf8b4a968f7c8a68e7e1a3de961e3d632",
+  "baseline_archive_sha256": "115bb48085371a0a25dceebc3498c30aa9405faf96beed50926fc0bb0dee14fc",
+  "baseline_archive_source": "2a76b5781edf9ee91b5769811c6bf72981fe2322",
+  "candidate_selected_in_application": false,
+  "comparison_sha256": "a4b127a5174339212ce36a5495adb8f383635c71adef3c3855c84a19a1b978ed",
+  "complete_current_application_qualified": false,
+  "job_id": 144992206957,
+  "original_main_deadline_seconds": 60,
+  "original_process_watchdog_seconds": 600,
+  "owner_evaluator": false,
+  "paired_raw_frames_byte_identical": 6,
+  "run_attempt": 1,
+  "run_id": 47318675090,
+  "schema": "cybersand.cumulative-admission.rejected-noise-repeat.v1",
+  "scope": "Automatic repeat on selection S, retained as a distinct observation. It confirms the rejected diagnostic noise specimen is adverse on this hosted Windows ANGLE software-rendering host. The live module identity is not proof of compiler causality. The source-matched current application and physical NVIDIA owner remain separate.",
+  "source": "f6a7291d4c2fd398867ea0b30e60ebfe71884061"
+}
