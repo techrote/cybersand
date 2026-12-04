@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "programme": "CUMULATIVE-PRODUCTION-ADMISSION-RECOVERY-002",
+  "action": "publish-reciprocal-helpers",
+  "request_id": "reciprocal-original-108592-attempt1-20261204",
+  "expected_parent_sha": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+  "qualification_source_sha": "108592f32add50cfbc125168e8f1a1089f93b9be",
+  "qualification_run_id": 47361202591,
+  "qualification_run_attempt": 1,
+  "artifacts": {
+    "linux": {
+      "id": 15854673590,
+      "sha256": "ea71dceb113ca40aad38e44f0ae2abdcd0c8fa1c59f98d730177bcd548630a74",
+      "bytes": 51149599
+    },
+    "windows_build": {
+      "id": 15855022885,
+      "sha256": "8b510882c0a18a1bf89d661811647e3f98f78bf732a39da5b2876ad15f879399",
+      "bytes": 19691481
+    },
+    "windows": {
+      "id": 15856986209,
+      "sha256": "ebc046aeed51f2b2afae0da21d12539662a6923c324359ec44c2f7db799671d0",
+      "bytes": 28182759
+    }
+  }
+}
