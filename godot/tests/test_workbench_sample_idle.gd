@@ -151,8 +151,29 @@ func body_wait_and_wakes() -> void:
 	worker.finish_render_cadence_trace()
 
 	if not check(await until(func() -> bool: return worker.workbench_sample_idle_status().active),"pause challenge starts inside wait"): return
+	before = snapshot()
+	var pause_request_before: int = worker.workbench_pause_request_serial()
+	var pause_physical_tick: int = host.physical_actor_session.tick
+	var pause_idle_before: Dictionary = worker.workbench_sample_idle_status()
 	if not await pause_owner(): return
-	check(worker.workbench_sample_idle_status().last_wake == "owner_work","pause interrupts through ordinary request")
+	var paused_snapshot := snapshot()
+	var pause_requested: int = worker.workbench_pause_request_serial()
+	var pause_ack: int = int(paused_snapshot.lab_context.get("workbench_pause_ack_serial",-1))
+	var pause_idle_after: Dictionary = worker.workbench_sample_idle_status()
+	# The last completed wait may have ended for a trace change or heartbeat
+	# before this request arrived. Join actual owner service to this fresh pause
+	# serial; a historical wait reason is not a receipt for the pause command.
+	check(pause_requested > pause_request_before and pause_ack == pause_requested
+		and paused_snapshot.serial > before.serial and paused_snapshot.paused
+		and paused_snapshot.tick_index == before.tick_index
+		and host.physical_actor_session.tick == pause_physical_tick,
+		"pause wakes ordinary owner and publishes its fresh acknowledgement without physical progress")
+	observations.append({"case":"pause-owner-service","request_before":pause_request_before,
+		"requested":pause_requested,"acknowledged":pause_ack,
+		"snapshot_serial_before":before.serial,"snapshot_serial_after":paused_snapshot.serial,
+		"native_tick_before":before.tick_index,"native_tick_after":paused_snapshot.tick_index,
+		"physical_tick_before":pause_physical_tick,"physical_tick_after":host.physical_actor_session.tick,
+		"paused":paused_snapshot.paused,"idle_before":pause_idle_before,"idle_after":pause_idle_after})
 	check(not worker.workbench_sample_idle_status().active,"paused authoring bypasses treatment")
 	before = snapshot()
 	var paint := worker.paint_state()

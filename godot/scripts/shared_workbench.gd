@@ -1171,10 +1171,22 @@ func new_canvas() -> bool:
 	if not applied.is_empty() and not host.simulation_worker.has_failed() and not _editable(): return false
 	var size := Vector2i(int(_extent[0].value),int(_extent[1].value))
 	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy() if applied.is_empty() else PackedInt32Array(applied.liquid_policy)
+	if applied.is_empty(): policy = _owner_test_policy(policy)
 	var candidate := Setup.fresh(policy,size)
 	if not applied.is_empty(): candidate.rule_radius = int(applied.rule_radius)
 	if host.simulation_worker.has_failed(): return host.workbench_restart(candidate)
 	return apply(candidate,false,0,false,false,{},{},applied.is_empty())
+
+# Owner-approved launch configuration (2026-12-04): --workbench starts with
+# PressureFlow Water (cached_dormant, as in the owner's water-silly setup).
+# main.gd pairs it with PF bulk, ballistic pour 8 and inertia. Other entry
+# points and an already applied Water policy retain their selected law.
+func _owner_test_policy(base: PackedInt32Array) -> PackedInt32Array:
+	if not OS.get_cmdline_user_args().has("--workbench"): return base
+	for choice: Dictionary in _liquids.bridge.liquid_policy_assignment_choices(base, Setup.WATER):
+		if str(choice.get("family", "")) == "pressure_flow_v1" and str(choice.get("variant", "")) == "cached_dormant" 				and bool(choice.get("accepted", false)):
+			return PackedInt32Array(choice.request)
+	return base
 
 func load_water_comparison(scene_id: String) -> bool:
 	if not _editable(): return false
