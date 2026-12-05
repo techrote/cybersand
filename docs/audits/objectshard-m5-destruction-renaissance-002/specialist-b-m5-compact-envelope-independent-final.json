@@ -1,0 +1,69 @@
+{
+  "schema": "cybersand.m5.renaissance2.compact-envelope.v1",
+  "ok": true,
+  "cases": [
+    {
+      "case_id": "M5-R2-compact256-rect64-w2-001",
+      "configured_workers": 2,
+      "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+      "full_bodies": 16,
+      "authoritative_compacts": 4,
+      "atoms_per_compact": 64,
+      "rectangles_per_compact": 16,
+      "aggregate_atoms": 256,
+      "aggregate_rectangles": 64,
+      "shared_immutable_shapes": 3,
+      "completed_native_intervals": 64,
+      "compact_translation_cells": {
+        "789": 6.46058748903987,
+        "797": 6.460483578590907,
+        "802": 6.46046090722407,
+        "807": 6.460551592699578
+      },
+      "exact_geometry_and_mass_properties": "PASS",
+      "complete_material_partition": "PASS",
+      "fifth_slot_refusal": "PASS",
+      "actual_whole_owner_disposal": "PASS",
+      "natural_retirement_and_reuse_at_maximum": "NOT_RUN_IN_THIS_SPECIMEN"
+    },
+    {
+      "case_id": "M5-R2-compact256-rect64-w6-001",
+      "configured_workers": 6,
+      "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+      "full_bodies": 16,
+      "authoritative_compacts": 4,
+      "atoms_per_compact": 64,
+      "rectangles_per_compact": 16,
+      "aggregate_atoms": 256,
+      "aggregate_rectangles": 64,
+      "shared_immutable_shapes": 3,
+      "completed_native_intervals": 64,
+      "compact_translation_cells": {
+        "1579": 6.46058748903987,
+        "1587": 6.460483578590907,
+        "1592": 6.46046090722407,
+        "1597": 6.460551592699578
+      },
+      "exact_geometry_and_mass_properties": "PASS",
+      "complete_material_partition": "PASS",
+      "fifth_slot_refusal": "PASS",
+      "actual_whole_owner_disposal": "PASS",
+      "natural_retirement_and_reuse_at_maximum": "NOT_RUN_IN_THIS_SPECIMEN"
+    }
+  ],
+  "source_runtime_custody": "EXTERNAL_MANIFEST_REQUIRED",
+  "general_trajectory_equivalence": "NOT_ADMITTED",
+  "adverse_evidence_refused": [
+    "missing_case",
+    "missing_interval",
+    "fifth_slot_admitted",
+    "lost_authoritative_atom",
+    "lost_actual_shape",
+    "changed_shared_shape",
+    "duplicate_actual_resource",
+    "stale_generation",
+    "wrong_inertia",
+    "invented_time",
+    "missing_disposal"
+  ]
+}

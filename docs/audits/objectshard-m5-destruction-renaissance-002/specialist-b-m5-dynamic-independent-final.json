@@ -1,0 +1,173 @@
+{
+  "schema": "cybersand.m5.renaissance2.dynamic-destruction.v1",
+  "ok": true,
+  "cases": [
+    {
+      "case_id": "M5-R2-dynamic-recursive-w1-001",
+      "configured_workers": 1,
+      "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+      "full_bodies": 16,
+      "compacts": 3,
+      "native_intervals": 53,
+      "cut_sinks": [
+        {
+          "cell": 22,
+          "surviving_point_velocities_checked": 18,
+          "erased_unit_cell_momentum": [
+            12.0,
+            -3.0,
+            -1072.3749840582695
+          ],
+          "linear_and_angular_residual": [
+            0.0,
+            0.0,
+            -1.9073468138230965e-06
+          ]
+        },
+        {
+          "cell": 11,
+          "surviving_point_velocities_checked": 8,
+          "erased_unit_cell_momentum": [
+            12.785706221525022,
+            -34.25864491554473,
+            -7034.862804062551
+          ],
+          "linear_and_angular_residual": [
+            1.252230074300087e-06,
+            -1.0632551429523573e-05,
+            -0.0021056943996882183
+          ]
+        },
+        {
+          "cell": 20,
+          "surviving_point_velocities_checked": 7,
+          "erased_unit_cell_momentum": [
+            12.074587062008142,
+            -34.497017500539314,
+            -7062.15286452143
+          ],
+          "linear_and_angular_residual": [
+            -1.1473963397179432e-06,
+            1.203789339854211e-05,
+            0.002378117666921753
+          ]
+        },
+        {
+          "cell": 29,
+          "surviving_point_velocities_checked": 6,
+          "erased_unit_cell_momentum": [
+            11.36960645778008,
+            -34.75293215664821,
+            -7091.533016780751
+          ],
+          "linear_and_angular_residual": [
+            5.139603302950491e-07,
+            -1.3455495135872297e-06,
+            -0.0002770429973679711
+          ]
+        }
+      ],
+      "repeated_moving_component_transfers": [
+        9,
+        3
+      ],
+      "material_custody": "PASS",
+      "surviving_point_velocity": "PASS",
+      "erased_momentum_accounting": "PASS",
+      "actual_resource_disposal": "PASS"
+    },
+    {
+      "case_id": "M5-R2-dynamic-recursive-w4-001",
+      "configured_workers": 4,
+      "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+      "full_bodies": 16,
+      "compacts": 3,
+      "native_intervals": 53,
+      "cut_sinks": [
+        {
+          "cell": 22,
+          "surviving_point_velocities_checked": 18,
+          "erased_unit_cell_momentum": [
+            12.0,
+            -3.0,
+            -1072.3749840582695
+          ],
+          "linear_and_angular_residual": [
+            0.0,
+            0.0,
+            -1.9073468138230965e-06
+          ]
+        },
+        {
+          "cell": 11,
+          "surviving_point_velocities_checked": 8,
+          "erased_unit_cell_momentum": [
+            12.785706221525022,
+            -34.25864491554473,
+            -7034.862804062551
+          ],
+          "linear_and_angular_residual": [
+            1.252230074300087e-06,
+            -1.0632551429523573e-05,
+            -0.0021056943996882183
+          ]
+        },
+        {
+          "cell": 20,
+          "surviving_point_velocities_checked": 7,
+          "erased_unit_cell_momentum": [
+            12.074587062008142,
+            -34.497017500539314,
+            -7062.15286452143
+          ],
+          "linear_and_angular_residual": [
+            -1.1473963397179432e-06,
+            1.203789339854211e-05,
+            0.002378117666921753
+          ]
+        },
+        {
+          "cell": 29,
+          "surviving_point_velocities_checked": 6,
+          "erased_unit_cell_momentum": [
+            11.36960645778008,
+            -34.75293215664821,
+            -7091.533016780751
+          ],
+          "linear_and_angular_residual": [
+            5.139603302950491e-07,
+            -1.3455495135872297e-06,
+            -0.0002770429973679711
+          ]
+        }
+      ],
+      "repeated_moving_component_transfers": [
+        9,
+        3
+      ],
+      "material_custody": "PASS",
+      "surviving_point_velocity": "PASS",
+      "erased_momentum_accounting": "PASS",
+      "actual_resource_disposal": "PASS"
+    }
+  ],
+  "source_runtime_custody": "EXTERNAL_MANIFEST_REQUIRED",
+  "readback_tolerance": "Existing actual-resource 1e-5 predicate",
+  "general_trajectory_equivalence": "NOT_ADMITTED",
+  "rotated_native_deposition": "NOT_SUPPORTED_BY_THIS_EXTENSION",
+  "adverse_evidence_refused": [
+    "missing_case",
+    "incomplete_execution",
+    "stale_generation_accepted",
+    "missing_sink",
+    "moving_parent_frozen",
+    "changed_retained_velocity",
+    "coherent_but_wrong_point_velocity",
+    "missing_actual_full_resource",
+    "lost_compact_atom",
+    "missing_actual_resource",
+    "wrong_actual_mass",
+    "invented_native_tick",
+    "missing_disposal"
+  ]
+}

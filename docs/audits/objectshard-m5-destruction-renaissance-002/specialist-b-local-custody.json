@@ -1,0 +1,97 @@
+{
+  "schema": "cybersand.m5.renaissance2.specialist-b-local-custody.v1",
+  "base": "9ede8876533ca175b8c41dfa80176bdcdcb26b61",
+  "scope": "Local exploratory GCC14.2 native runtime; source-matched hosted GCC13.3/MSVC qualification remains required",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_delta_sha256": {
+    "Makefile": "f58f7777c6af77c6084e61d5bccb7875b6fcefdd090e8ce86c236bc57274a47e",
+    "native/src/object_shard_microfragment.inc": "785373e12df9f1e8cef15a903d00484a47fd3d94d4aab29fee03f2b6ccbdad2c",
+    "native/include/cybersand/object_shard_coordinator.hpp": "e8ec1201c535754fbc1c105a8d7a49c71e66ec538cf593ff76ce07f4d4ff2cca",
+    "godot/native_extension/object_shard_m5_continuing_edit.inc": "9620f32ad4830d969b7471e635df56d123207964b47e4602a5b94f336b646ab0",
+    "native/tests/test_object_shard_coordinator.cpp": "de8009ee355495b98e5eaf16e7375f8e4d1121310c43f45ee954a2fcae903c7b",
+    "native/tests/test_object_shard_m5_dynamic.inc": "833183f3a0667cd6275847dd92492ebe2e49e92581b2c73c6e8f78eec129722f",
+    "godot/tests/test_object_shard_m5_dynamic_destruction.gd": "95fcee480e2ca8022cd696b261aa612c809eaf8bcf2d17c3b032f175dbfe2256",
+    "godot/tests/test_object_shard_m5_compact_envelope.gd": "8b5a34be19d00103d12328ed084afdb4220c54e6ca1c7c8c299fa92d500e4e78",
+    "tools/objectshard_m5/synthesis_qualification/reduce_dynamic_destruction.py": "43932ef00f8061aa9cf7e863b990594980abce3498fbd48cf4b8efe20d57a1d9",
+    "tools/objectshard_m5/synthesis_qualification/reduce_compact_envelope.py": "087234134608a9d1fd24d9a1d46c98fb42d96b00beba71af47d8b9b941573490"
+  },
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "6c7bbc8ce984eb5676f395c028af590a83e0d615450595708f4aeb9eeb3a4e68",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "godot_engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "raw_evidence": {
+    "m5-dynamic-native.log": {
+      "bytes": 14433,
+      "sha256": "7c41dd7ebbdc7e8725f0116be765b6d29e9d720bae81592a25291a57ce42bbb6"
+    },
+    "m5-dynamic-native-r2.log": {
+      "bytes": 14433,
+      "sha256": "7431aea4c66df3ea150a0e1dacef428bfb64cecc26aaa519a1abefd8fb0e9ac6"
+    },
+    "m5-dynamic-native-r3.log": {
+      "bytes": 14485,
+      "sha256": "d5c8ba7da8bcb5534e48e1440f4f1b3e912ef0d80140dd7c50e2da8f7e4fbcf8"
+    },
+    "m5-dynamic-native-r4.log": {
+      "bytes": 14352,
+      "sha256": "e93794be1d69ac9a28ea15722a23db51898a0d9b7cb18604a6f30908c4146183"
+    },
+    "m5-dynamic-engine-r1.log": {
+      "bytes": 346946,
+      "sha256": "97104e98708c5d40f2a5322c2cdb39d4a97795eef82e0e8b63fcf25f652114a7"
+    },
+    "m5-dynamic-engine-r2.log": {
+      "bytes": 9712759,
+      "sha256": "fac613810ce2a58e8646cc2e0d31924c7b43d3a77fb08bc52bf4fc652fcfb5f5"
+    },
+    "m5-dynamic-engine-r3.log": {
+      "bytes": 9712803,
+      "sha256": "49d45010c0d7c09d5002756b0ce29b646c57f711bcc7e9495d925cd7cdb1983f"
+    },
+    "m5-dynamic-engine-r4.log": {
+      "bytes": 9873870,
+      "sha256": "f81d55e036111b5242c9e6c39564663b434f02b65ba398aa4b29433f6f2cfa0d"
+    },
+    "m5-compact-envelope-engine-r1.log": {
+      "bytes": 43637828,
+      "sha256": "07a382e9fc01ad7d5723c716942a6e1ec28142ad467620988eba351a5eb4dc05"
+    },
+    "m5-compact-envelope-engine-r2.log": {
+      "bytes": 43809930,
+      "sha256": "cc43e86b2f553f7d7cefde2f5b0659c0dd1acde61a30cfbf58d62d39404b1d7b"
+    },
+    "m5-dynamic-reducer-r1.log": {
+      "bytes": 983,
+      "sha256": "39d574f55ecbaa18b04470f325b0f3294991909132972944847df106056c4441"
+    },
+    "m5-dynamic-prior-boundaries.log": {
+      "bytes": 3640976,
+      "sha256": "c6749922697656dff812fc0552e7fbbcfae62a94cc0689c49a3fdeb24e3192d6"
+    }
+  },
+  "reductions": {
+    "m5-dynamic-independent-final.json": {
+      "sha256": "f765fdf8307f66b3d96b15e5865628c8f42d23bafe3331087845ef82990906b4",
+      "bytes": 4859,
+      "ok": true
+    },
+    "m5-compact-envelope-independent-final.json": {
+      "sha256": "76a6c7b33f13b9ae3a3aa7dbdefdb4a15ff4ae5df4fb7a4fe5940a1dfb0802fe",
+      "bytes": 2239,
+      "ok": true
+    },
+    "m5-dynamic-prior-boundaries-independent.json": {
+      "sha256": "9a8a02fad351ec922e356cd7792de934fa108c0dbfca86d80f85bdc7213733f4",
+      "bytes": 2220,
+      "ok": true
+    }
+  },
+  "native_optimized": {
+    "checks": 24949,
+    "failures": 0
+  },
+  "windows": "NOT_RUN_AT_THIS_SPECIALIST_CHECKPOINT",
+  "sanitizer": "NOT_RUN_AT_THIS_SPECIALIST_CHECKPOINT",
+  "original405": "NOT_RUN_MATCHED_NO_TOLERANCE_ADMITTED"
+}

@@ -434,9 +434,9 @@ BatchEditResult Coordinator::act_on_shard_batch_with_micro(std::span<const Shard
     if (!shard || !physical || !physical->has_body || shard->geometry_dirty())
         return refuse(Outcome::Stale,"current installed full parent required");
     const auto& pose=physical->pose;
-    if (!std::isfinite(pose.x) || !std::isfinite(pose.y) || pose.x!=std::floor(pose.x) ||
-        pose.y!=std::floor(pose.y) || pose.rotation!=0. || pose.vx!=0. || pose.vy!=0. || pose.angular_velocity!=0.)
-        return refuse(Outcome::Unsupported,"continuing cut requires stationary grid-aligned full parent");
+    if (!std::isfinite(pose.x) || !std::isfinite(pose.y) || !std::isfinite(pose.rotation) ||
+        !std::isfinite(pose.vx) || !std::isfinite(pose.vy) || !std::isfinite(pose.angular_velocity))
+        return refuse(Outcome::Unsupported,"continuing cut requires finite completed parent motion");
     for (const auto& request:requests) {
         if (request.shard!=parent) return refuse(Outcome::Unsupported,"one full parent per continuing cut");
         if (request.expected.material!=Material::RedBrick || request.expected.state_a || request.expected.state_b ||
@@ -448,12 +448,25 @@ BatchEditResult Coordinator::act_on_shard_batch_with_micro(std::span<const Shard
             value.state_a || value.state_b || value.temperature!=200)
             return refuse(Outcome::Unsupported,"complete full parent must remain in admitted inert domain");
     }
-    // Two-cell gap excludes compact contact with ANY occupied source cell,
-    // including padded bounds. No native/support paint is enabled by this API.
+    // The cut addresses exact local material cells, not a rasterized native
+    // destination. A completed moving or rotated pose therefore needs no
+    // lattice projection. Exclude compact contact conservatively using all
+    // four corners of the transformed padded parent bounds. This can refuse
+    // an empty corner, but cannot omit an occupied rotated corner. No motion
+    // or native time advances between this check and the geometry barrier.
     const auto bounds=shard->bounds();
+    const auto cosine=std::cos(pose.rotation),sine=std::sin(pose.rotation);
+    const auto wx=cosine*bounds.width,wy=sine*bounds.width;
+    const auto hx=-sine*bounds.height,hy=cosine*bounds.height;
+    const auto minx=pose.x+std::min({0.,wx,hx,wx+hx});
+    const auto maxx=pose.x+std::max({0.,wx,hx,wx+hx});
+    const auto miny=pose.y+std::min({0.,wy,hy,wy+hy});
+    const auto maxy=pose.y+std::max({0.,wy,hy,wy+hy});
+    if (!std::isfinite(minx) || !std::isfinite(maxx) || !std::isfinite(miny) || !std::isfinite(maxy))
+        return refuse(Outcome::Unsupported,"continuing cut requires finite transformed bounds");
     for (const auto& cells:micro_slot_occupancy_) for (const auto& cell:cells)
-        if (cell.x>=pose.x-2. && cell.x<pose.x+bounds.width+2. &&
-            cell.y>=pose.y-2. && cell.y<pose.y+bounds.height+2.)
+        if (static_cast<double>(cell.x)+1.>minx-2. && static_cast<double>(cell.x)<maxx+2. &&
+            static_cast<double>(cell.y)+1.>miny-2. && static_cast<double>(cell.y)<maxy+2.)
             return refuse(Outcome::DestinationUnavailable,"compact projection is too close to edited full parent");
     micro_edit_dispatch_=true;
     struct Reset {bool& flag;~Reset(){flag=false;}} reset{micro_edit_dispatch_};
