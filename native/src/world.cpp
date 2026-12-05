@@ -3701,6 +3701,25 @@ bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
     return false;
 }
 
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_SPECIALIZED_DISPATCH)
+// Compile the exact shared botanical kernel and rule prelude in a narrow
+// dispatch domain. No changes to pair order, quantities, temporal lanes or
+// biological laws. Keep the general dispatcher as a literal comparison path.
+bool World::update_botanical_rule_kernel(Material source_material,
+    std::int64_t x, std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    , BotanicalEvaluation* botanical_evaluation
+#endif
+    ) {
+    constexpr auto kernel = RuleKernel::Megaflora;
+#include "world_rule_prelude.inc"
+    switch (kernel) {
+#include "world_megaflora.inc"
+        default: return false;
+    }
+}
+#endif
+
 bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                                std::int64_t x, std::int64_t y,
                                JobEffects* effects, const KernelReadCursor& cursor
@@ -3918,6 +3937,14 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
         kernel <= RuleKernel::Foam ?
             update_base_rule_kernel(kernel, material, x, y, effects, cursor) :
 #endif
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_SPECIALIZED_DISPATCH)
+        kernel == RuleKernel::Megaflora ?
+            update_botanical_rule_kernel(material, x, y, effects, cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+            , &observed
+#endif
+            ) :
+#endif
         update_rule_kernel(kernel, material, x, y, effects, cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         , botanical ? &observed : nullptr
@@ -3937,7 +3964,16 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (cacheable && !source_chunk->botanical_noop.allocation_refused()) {
         if (cache_resident) source_chunk->botanical_noop.set(source_address.index);
         if (effects != nullptr) {
+            // The coordinator publishes this header before the next phase.
+            // Already-published storage needs no repeated preparation scan.
+            // After coverage invalidation, resident storage is unpublished
+            // and must request publication again before any dirty-box merge.
+#if defined(CYBERSAND_DISABLE_BOTANICAL_PUBLICATION_ELISION)
             effects->botanical_cache_created = true;
+#else
+            if (!source_chunk->botanical_cache_populated)
+                effects->botanical_cache_created = true;
+#endif
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
             if (cache_resident) ++effects->botanical_cache_certifications;
 #endif
@@ -4832,8 +4868,9 @@ TickStats World::tick_phased() {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         const bool packed = detail::BotanicalNoopCache::packed_geometry(
             config_.chunk_size, config_.scheduling_core_size, config_.worker_threads);
-        // Prepare and publish EVERY source chunk with new flags or storage
-        // requests before any job's invalidation. Workers own existing source
+        // Prepare and publish source chunks with previously unpublished flags
+        // or storage requests before any job's invalidation. Already-published
+        // chunks remain covered by the same dirty-box merge. Workers own existing source
         // bytes, never vector allocation or these shared summaries. A missing
         // cache remains a literal evaluation until this owner barrier.
         for (const auto core_index : parallel_->phase_job_indices) {

@@ -838,6 +838,14 @@ private:
     [[nodiscard]] bool update_base_rule_kernel(RuleKernel kernel, Material source_material,
                                                std::int64_t x, std::int64_t y,
                                                JobEffects* effects, const KernelReadCursor& cursor);
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_SPECIALIZED_DISPATCH)
+    [[nodiscard]] bool update_botanical_rule_kernel(Material source_material,
+        std::int64_t x, std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        , BotanicalEvaluation* botanical_evaluation
+#endif
+        );
+#endif
     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
                                           std::int64_t x, std::int64_t y,
                                           JobEffects* effects, const KernelReadCursor& cursor

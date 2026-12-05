@@ -1,16 +1,18 @@
 // MEGAFLORA-002: local paid cellular morphogenesis with bounded development.
 case RuleKernel::Megaflora: {
     namespace mf = megaflora;
-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-    // Ordinary material writes do not participate in this certificate.
+    // The local planner snapshot is valid only until the first attempted
+    // mutation. Even a refused write conservatively ends reuse for this call.
+    // No certificate, cell register or scheduling state is added.
+    [[maybe_unused]] bool planned_reads_fresh = true;
     const auto write_botanical_cell = [&](std::int64_t wx, std::int64_t wy, Material product,
         std::uint16_t a, std::uint8_t b, JobEffects* job) {
+        planned_reads_fresh = false;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         if (botanical_evaluation != nullptr) botanical_evaluation->write_attempted = true;
+#endif
         return write_kernel_cell(wx, wy, product, a, b, job);
     };
-#else
-    const auto& write_botanical_cell = write_kernel_cell;
-#endif
     CYBERSAND_BOTANICAL_COUNT(Visits,1);
     const auto& source_cell=cursor.chunk->cells[cursor.source.index];
     const auto bits = source_cell.state_b_value();
@@ -219,6 +221,25 @@ case RuleKernel::Megaflora: {
             return write_botanical_cell(x,y,Material::Dust,0,0,effects);
         }
     }
+    // Only the original pre-mutation radius-one read plane is reusable.
+    // Retain literal reads for the centre, out-of-plane inputs, and every
+    // observation after an attempted write or aquatic transport.
+    const auto read_planned_neighbour = [&](int dx,int dy) -> mf::Neighbour {
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_PLANNED_READ_REUSE)
+        if (planned_reads_fresh && dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1 &&
+            (dx != 0 || dy != 0)) {
+            const auto cached = ctx.at(dx,dy);
+#if defined(CYBERSAND_VERIFY_LOCAL_NEIGHBOUR)
+            const auto literal = read_neighbour(dx,dy);
+            if (cached.material != literal.material || cached.energy != literal.energy ||
+                cached.state != literal.state || cached.development != literal.development)
+                std::terminate();
+#endif
+            return cached;
+        }
+#endif
+        return read_neighbour(dx,dy);
+    };
     bool changed=false;
     // Receiver-owned uptake respects local inhibition and exact donor debit.
     if(energy<=63U && (tissue==mf::Role::Root || plan.count!=0U)) for(const auto offset:kMooreNeighbours) {
@@ -254,7 +275,7 @@ case RuleKernel::Megaflora: {
         if((bud.dx==0&&bud.dy==0)||bud.dx< -1||bud.dx>1||bud.dy< -1||bud.dy>1) continue;
         const auto tx=x+bud.dx,ty=y+bud.dy;
         CYBERSAND_BOTANICAL_COUNT(GrowthAttempts,1);
-        auto target_cell=read_neighbour(bud.dx,bud.dy);
+        auto target_cell=read_planned_neighbour(bud.dx,bud.dy);
         auto target=target_cell.material;
         const unsigned credit=bud.role==mf::Role::Root?mf::soil_credit(target):0U;
         if(plan.aquatic&&target==Material::Water) {
@@ -266,6 +287,7 @@ case RuleKernel::Megaflora: {
                 const auto* destination=find_chunk(address(vx,vy).chunk);
                 if(destination==nullptr || (temperature(tx,ty)!=config_.ambient_temperature &&
                     destination->temperatures==nullptr)) continue;
+                planned_reads_fresh = false;
                 move_cell(tx,ty,vx,vy,false,effects);
                 changed=cursor.visible(tx,ty)==Material::Empty||changed;
                 break;
@@ -329,7 +351,7 @@ case RuleKernel::Megaflora: {
     for(std::uint8_t i=0;available!=0U&&i<plan.count&&i<plan.buds.size();++i) {
         const auto& bud=plan.buds[i];
         if(bud.weight==0U||bud.max_packet==0U||bud.role==mf::Role::Root) continue;
-        const auto target=read_neighbour(bud.dx,bud.dy);
+        const auto target=read_planned_neighbour(bud.dx,bud.dy);
         const auto m=target.material; const auto b=target.state;
         eligible[i]=mf::is_flora(m)&&
             mf::role(b)==bud.role&&mf::phase(b)==bud.phase&&
@@ -342,7 +364,7 @@ case RuleKernel::Megaflora: {
     for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size()&&routed<available;++i) {
         if(!eligible[i]||total_weight==0U) continue;
         const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
-        const auto target=read_neighbour(bud.dx,bud.dy);
+        const auto target=read_planned_neighbour(bud.dx,bud.dy);
         const auto old=target.energy;
         const auto share=std::max<unsigned>(1U,available*bud.weight/total_weight);
         // Refill an empty downstream packet, rather than parking 255 credits
@@ -358,7 +380,7 @@ case RuleKernel::Megaflora: {
     if(tissue==mf::Role::Root && energy>8U) {
         // Eight finite credits stay as a coppicing reserve; blocked tissue sleeps.
         const auto p=mf::parent(bits); const auto px=x+mf::kDx[p],py=y+mf::kDy[p];
-        const auto parent_cell=read_neighbour(mf::kDx[p],mf::kDy[p]);
+        const auto parent_cell=read_planned_neighbour(mf::kDx[p],mf::kDy[p]);
         const auto pm=parent_cell.material;
         if(mf::is_flora(pm)) {
             const auto old=parent_cell.energy;

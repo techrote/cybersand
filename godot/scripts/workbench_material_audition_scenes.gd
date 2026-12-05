@@ -8,6 +8,7 @@ const Renaissance = preload("res://scripts/workbench_material_renaissance_scenes
 const Laboratory = preload("res://scripts/workbench_material_laboratory_scenes.gd")
 const Megaflora = preload("res://scripts/megaflora_starts.gd")
 const BotanicalRenaissance = preload("res://scripts/megaflora002_starts.gd")
+const LivingLandscapes = preload("res://scripts/living_landscapes_006.gd")
 const BASE_SCENES := [
 	{"id":"density-sorter","label":"Density sorter · 512²","help":"Sand on the left and lighter Dust on the right fall into independent Oil basins through sloped hoppers. Compare Sand 500 below Oil's declared 800 with 1600 and 2400 above it; both heavy settings share the same exchange eligibility. Dust stays an unchanged control. Powder–powder swaps remain forbidden. Repaint a dose to compare within the continuing scene."},
 	{"id":"viscosity-channel","label":"Brine flow channels · 512²","help":"Three finite Brine reservoirs feed covered horizontal throats before dropping into stepped channels. Compare lateral advance: viscosity changes sideways yield, while gravity stays unchanged. Select Brine 24 and compare 0, 96 and 240 when its generic consumer is active. High values can enter existing activity rest; changing the configuration wakes the affected cells. An inertial Brine assignment has no live viscosity control. Applied solver settings are preserved."},
@@ -18,7 +19,7 @@ const BASE_SCENES := [
 	{"id":"material-living-terrarium","label":"Lumen conservatory · 1024×512","help":"Six finite growth forms occupy a vine canopy, flower trellis, wet kelp margin, coral ledge, creeping shoreline and fungal compost. Nibblebytes graze; Bloomboings transport pollen; Lanternsnails recycle waste into Feed; Coilvipers hunt grazers. Life never replenishes. Growth preserves Water. Zoom into the sparse living pixels and add a small fresh dose to extend the experiment."},
 	{"id":"material-mixed-playground","label":"Spillway wilds · 1024×512","help":"An editable research ruin joins wet kelp, a finite nano-scaffold, pulsing service deck, climbing flowers and a decomposer floor. Erase the Oil tank's small Rubber gate above the Aerogel. Paint Fire into the separate Fuel Gas flask. Repair, feed, obstruct and repaint with the ordinary PAINT palette. No hidden emitters or automatic replenishment."},
 ]
-static var SCENES: Array = BASE_SCENES + Laboratory.descriptions() + Megaflora.descriptions() + BotanicalRenaissance.descriptions()
+static var SCENES: Array = BASE_SCENES + Laboratory.descriptions() + Megaflora.descriptions() + BotanicalRenaissance.descriptions() + LivingLandscapes.descriptions()
 
 static func description(id: String) -> Dictionary:
 	for scene: Dictionary in SCENES:
@@ -37,6 +38,7 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	if Laboratory.has_scene(id): return Laboratory.create(id,policy)
 	if Megaflora.has_scene(id): return Megaflora.create(id,policy)
 	if BotanicalRenaissance.has_scene(id): return BotanicalRenaissance.create(id,policy)
+	if LivingLandscapes.has_scene(id): return LivingLandscapes.create(id,policy)
 	var size := Vector2i(1024,512) if id == "industrial-loop" else Vector2i(512,512)
 	var data := Setup.fresh(policy,size)
 	data.material = Setup.SAND
