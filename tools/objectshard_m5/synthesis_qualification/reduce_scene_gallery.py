@@ -209,10 +209,10 @@ def layout(row, expanded=False):
             "Detail inspector overlaps the World or escapes the viewport")
 
 
-def timing_distribution(values):
+def timing_distribution(values, expected_count=120):
     ordered = sorted(values)
     count = len(ordered)
-    require(count == 120, "Rendered distribution omits registered consecutive samples")
+    require(count == expected_count, "Rendered distribution omits registered consecutive samples")
     return {"count": count, "minimum": ordered[0], "p50": ordered[(count*50+99)//100-1],
             "p95": ordered[(count*95+99)//100-1], "p99": ordered[(count*99+99)//100-1],
             "maximum": ordered[-1], "sum": sum(ordered)}
@@ -263,7 +263,77 @@ def rendered_timing(capture, scene):
             "max_fps": timing["max_fps"], "vsync_mode": timing["vsync_mode"],
             "low_processor_usage_mode": timing["low_processor_usage_mode"],
             "presentation_cadence": "One explicit _present call per rendered frame; paused World",
+            "measurement_clock": "Monotonic wall elapsed; scheduling/preemption included; CPU cycles unmeasured",
             "completion_boundary": "RenderingServer.frame_post_draw; not a GPU fence or physical display scanout",
+            "performance_acceptance": "NOT_EVALUATED", "physical_owner_fps": "NOT_RUN"}
+
+
+def live_rendered_timing(scene, capture):
+    timing = scene["live_rendered_timing"]
+    count = scene["intervals"]
+    require(timing["schema"] == "cybersand.m5.gallery.live-rendered-intervals.v1" and
+            timing["case"] == scene["key"] and timing["sample_intervals"] == count and
+            timing["warmup_intervals"] == timing["excluded_intervals"] == 0 and
+            timing["owner_fps_acceptance"] is False and timing["screenshot_cost_included"] is False,
+            "Live rendering omits original intervals or overstates its evidence scope")
+    before, after = timing["before"], timing["after"]
+    for boundary in (before, after):
+        require(boundary["paused"] is True and boundary["process_enabled"] is False and
+                boundary["pending_authoring"] == 0 and boundary["native_edit_pending"] is False,
+                "Live rendering competes with autonomous owner advancement or pending authoring")
+    expected_before = scene.get("after_support", scene["initial"])["counts"].copy()
+    if scene["key"] == "acid-undercut":
+        expected_before[12] += 3
+    require(census(before["counts"]) == expected_before and
+            all(before[key] == scene["initial"][key] for key in ("tick", "physics_step", "native_instance_id")) and
+            all(after[key] == scene["final"][key] for key in ("tick", "physics_step", "native_instance_id", "counts")),
+            "Live rendering is not bound to the registered actual source/final material frontiers")
+    require(timing["display_before"] == timing["display_after"] == capture["display"],
+            "Live-rendered viewport changes or differs from actual captured pixels")
+    integer(timing["max_fps"], "configured live maximum FPS", 0, 100000)
+    integer(timing["vsync_mode"], "actual live VSync mode", 0, 3)
+    require(type(timing["low_processor_usage_mode"]) is bool, "Missing live low-processor configuration")
+    frames, anchor = timing["frames"], timing["anchor"]
+    require(len(frames) == count, "Live rendering omits original continuation intervals")
+    process = integer(anchor["process_frame"], "live anchor process frame", 1, 1 << 40)
+    drawn = integer(anchor["drawn_frame"], "live anchor rendered frame", 1, 1 << 40)
+    previous = integer(anchor["post_draw_usec"], "live anchor timestamp", 1, 1 << 53)
+    sampled = {"owner_call_elapsed_us": [], "presentation_call_elapsed_us": [],
+               "process_to_post_draw_us": [], "post_draw_spacing_us": []}
+    for index, frame in enumerate(frames):
+        phase = scene["key"]
+        if phase == "timber-workshop":
+            phase += "-phase-" + str(next(bound for bound in (16,32,64,120) if index < bound))
+        require(frame["index"] == index and frame["phase"] == phase and frame["accepted"] is True and
+                frame["process_frame"] == process+index+1 and frame["drawn_frame"] == drawn+index+1,
+                "Live native interval/rendered-frame population is incomplete, refused or reordered")
+        require(frame["tick_before"] == before["tick"]+index and
+                frame["tick_after"] == frame["published_tick"] == before["tick"]+index+1 and
+                frame["physics_before"] == before["physics_step"]+index*scene["segments"] and
+                frame["physics_after"] == before["physics_step"]+(index+1)*scene["segments"],
+                "Live presentation is stale or changes the original native/mechanical step counts")
+        started, stepped, presenting, presented, completed = [
+            integer(frame[key], "actual live timestamp", 1, 1 << 53) for key in
+            ("started_usec", "stepped_usec", "presentation_started_usec", "presented_usec", "post_draw_usec")]
+        require(previous <= started <= stepped <= presenting <= presented <= completed and completed > previous,
+                "Live rendered call/notification timestamps are not ordered")
+        sampled["owner_call_elapsed_us"].append(stepped-started)
+        sampled["presentation_call_elapsed_us"].append(presented-presenting)
+        sampled["process_to_post_draw_us"].append(completed-started)
+        sampled["post_draw_spacing_us"].append(completed-previous)
+        previous = completed
+    return {"case": scene["key"], "population_status": "PASS", "sample_intervals": count,
+            "excluded_intervals": 0, "warmup_intervals": 0,
+            "native_intervals": after["tick"]-before["tick"],
+            "selected_mechanical_steps": after["physics_step"]-before["physics_step"],
+            "rendered_pixels": capture["display"]["rendered_viewport_pixels"],
+            "statistics": {name: timing_distribution(values, count) for name, values in sampled.items()},
+            "percentile_method": f"Nearest rank over all {count} original consecutive intervals; integer microseconds",
+            "measurement_clock": "Monotonic wall elapsed; scheduling/preemption included; CPU cycles unmeasured",
+            "spacing_scope": "Includes fixed qualification observations between Timber phases",
+            "completion_boundary": "RenderingServer.frame_post_draw; not a GPU fence or physical display scanout",
+            "max_fps": timing["max_fps"], "vsync_mode": timing["vsync_mode"],
+            "low_processor_usage_mode": timing["low_processor_usage_mode"],
             "performance_acceptance": "NOT_EVALUATED", "physical_owner_fps": "NOT_RUN"}
 
 
@@ -286,6 +356,12 @@ def reduce_report(report):
     def read_observation(value):
         return observe(value, slots)
     rows = report["records"]
+    live_requested = report.get("live_rendering_requested", False)
+    require(type(live_requested) is bool and (not live_requested or
+            (report.get("display") != "headless" and len(report.get("captures", [])) == len(SCENES))),
+            "Live rendering has no complete actual graphical capture population")
+    require(live_requested or all("live_rendered_timing" not in row for row in rows),
+            "Unexpected live intervals are hidden by an unrequested execution mode")
     expected_ids = ["M5-R2-gallery-" + s[0] + "-v1" for s in SCENES] + ["M5-R2-gallery-material-tools-v1"]
     require([row["case_id"] for row in rows] == expected_ids, "Incomplete or replaced registered gallery population")
     worlds = set()
@@ -498,6 +574,7 @@ def reduce_report(report):
                 "Invalid authored state writes material, advances time or replaces the World")
     captures = report.get("captures", [])
     frame_timings = []
+    live_timings = []
     if captures:
         require([capture["case"] for capture in captures] == [scene[0] for scene in SCENES],
                 "Rendered gallery population is incomplete or duplicated")
@@ -513,6 +590,8 @@ def reduce_report(report):
                                    ("header_bottom", "world_origin", "world_scale", "detail_position", "detail_size")})
             layout(captured_layout)
             frame_timings.append(rendered_timing(capture, row))
+            if live_requested:
+                live_timings.append(live_rendered_timing(row, capture))
     return {"schema": "cybersand.m5.gallery.independent-readback.v1", "ok": True,
             "engine": report["engine"], "platform": report["platform"], "scenes": summaries,
             "native_catalogue_slots": slots,"catalogue_198_slot_semantic_coverage": "NOT_RUN",
@@ -520,6 +599,8 @@ def reduce_report(report):
             "captures": report.get("captures", []), "canonical_405_matched_cases": "NOT_RUN",
             "rendered_frame_timing": frame_timings,
             "rendered_timing_status": "PASS" if frame_timings else "NOT_RUN",
+            "live_rendered_timing": live_timings,
+            "live_rendered_timing_status": "PASS" if live_timings else "NOT_RUN",
             "raw_native_backend_differences": numerical_differences,
             "raw_native_backend_comparison": "FAIL" if numerical_differences else "PASS",
             "position_storage_check": "Exact selected binary32 encoding; no empirical epsilon",
@@ -599,6 +680,18 @@ def adverse(report):
             "invalid_rendered_clock": lambda r: r["captures"][0]["rendered_timing"]["frames"][30].update(presented_usec=0),
             "advanced_rendered_world": lambda r: r["captures"][0]["rendered_timing"]["after"].update(tick=0),
             "timing_owner_acceptance_laundering": lambda r: r["captures"][0]["rendered_timing"].update(owner_fps_acceptance=True),
+        })
+    if report.get("live_rendering_requested"):
+        mutations.update({
+            "hidden_live_execution": lambda r: r.update(live_rendering_requested=False),
+            "missing_live_interval": lambda r: r["records"][0]["live_rendered_timing"]["frames"].pop(),
+            "extra_live_native_step": lambda r: r["records"][0]["live_rendered_timing"]["frames"][0].update(tick_after=100),
+            "stale_live_presentation": lambda r: r["records"][0]["live_rendered_timing"]["frames"][0].update(published_tick=0),
+            "missing_live_mechanical_step": lambda r: r["records"][0]["live_rendered_timing"]["frames"][0].update(physics_after=0),
+            "missing_live_rendered_frame": lambda r: r["records"][0]["live_rendered_timing"]["frames"][0].update(drawn_frame=0),
+            "incorrect_live_source_custody": lambda r: r["records"][0]["live_rendered_timing"]["before"]["counts"].__setitem__(43,0),
+            "incorrect_live_owner_timer": lambda r: r["records"][0]["live_rendered_timing"]["frames"][0].update(stepped_usec=0),
+            "live_owner_acceptance_laundering": lambda r: r["records"][0]["live_rendered_timing"].update(owner_fps_acceptance=True),
         })
     results = []
     for name, mutate in mutations.items():
