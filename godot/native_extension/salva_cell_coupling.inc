@@ -182,6 +182,35 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
         const auto b = static_cast<std::size_t>(((y % 64) / fluid_boundary_block_) * side + (x % 64) / fluid_boundary_block_);
         return ((fluid_boundary_masks_[tile][b >> 6U] >> (b & 63U)) & 1ULL) != 0ULL;
     };
+    // Rescue (2026-12-05): a particle whose centre is inside a solid cell of
+    // the coarse boundary (hollow packed outlines can leak) is reported with
+    // a target just above the solid column; the host relocates it.
+    const bool rescue = flag("rescue", false) && have_mask;
+    const auto words_per_tile = static_cast<std::size_t>(((64 / std::max<std::int64_t>(1, fluid_boundary_block_)) * (64 / std::max<std::int64_t>(1, fluid_boundary_block_)) + 63) / 64);
+    const auto solid_cell = [this, &solid_block, width, words_per_tile](std::int64_t x, std::int64_t y) {
+        if (!solid_block(x, y)) return false;
+        const auto tile = static_cast<std::size_t>((y / 64) * (width / 64) + x / 64);
+        const auto side = 64 / fluid_boundary_block_;
+        const auto b = static_cast<std::size_t>(((y % 64) / fluid_boundary_block_) * side + (x % 64) / fluid_boundary_block_);
+        const auto* trims = reinterpret_cast<const std::uint8_t*>(fluid_boundary_masks_[tile].data() + words_per_tile);
+        return (y % fluid_boundary_block_) >= trims[b];
+    };
+    PackedVector2Array rescue_water, rescue_oil;
+    const auto check_rescue = [&](const PackedVector2Array& points, PackedVector2Array& out) {
+        if (!rescue) return;
+        for (int index = 0; index < points.size() && out.size() < 2048; ++index) {
+            const Vector2 point = points[index];
+            if (!point.is_finite()) continue;
+            const auto x = static_cast<std::int64_t>(std::floor(point.x)), y = static_cast<std::int64_t>(std::floor(point.y));
+            if (!inside(x, y) || !solid_cell(x, y)) continue;
+            std::int64_t top = y;
+            for (int step = 0; step < 256 && top > 1 && solid_cell(x, top); ++step) --top;
+            out.push_back(point);
+            out.push_back(Vector2(point.x, static_cast<real_t>(top + 1) - static_cast<real_t>(radius)));
+        }
+    };
+    check_rescue(water_points, rescue_water);
+    check_rescue(oil_points, rescue_oil);
     for (int index = 0; index < water_points.size(); ++index) {
         const Vector2 point = water_points[index];
         if (!point.is_finite()) continue;
@@ -328,6 +357,8 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     for (int index = 0; index < oil_velocities.size(); ++index)
         max_speed = std::max(max_speed, static_cast<double>(oil_velocities[index].length_squared()));
     result["max_speed"] = std::sqrt(max_speed);
+    result["rescue_water"] = rescue_water;
+    result["rescue_oil"] = rescue_oil;
     // Per tile: the fastest Water particle (tile index, speed) for handoff.
     std::unordered_map<std::int64_t, float> tile_speed;
     for (int index = 0; index < water_points.size() && index < water_velocities.size(); ++index) {

@@ -277,6 +277,48 @@ func displace_out_of(rectangles: Array[Rect2]) -> int:
 	displaced += lifted.size()
 	return lifted.size()
 
+# Rescue relocation (packed boundary): pairs [old, target] from the native
+# coupling. Each nearest particle (within one radius of old) is re-added at
+# target with no downward speed and the original retired, as in a lift.
+# Returns -1 when the population cannot mutate now, else the number moved.
+func relocate_pairs(pairs: PackedVector2Array) -> int:
+	if pairs.size() < 2 or not is_instance_valid(_fluid): return 0
+	if _authority != "external" or not _mutation_ready(): return -1
+	var chosen := {}
+	var indices := PackedInt32Array()
+	var targets := PackedVector2Array()
+	for offset: int in range(0, pairs.size() - 1, 2):
+		var found: Variant = _fluid.call("get_particles_in_circle", pairs[offset], _radius)
+		for index: int in found:
+			if index >= 0 and index < _points.size() and not chosen.has(index):
+				chosen[index] = true
+				indices.append(index)
+				targets.append(Vector2(_points[index].x, minf(_points[index].y, pairs[offset + 1].y)))
+				break
+	if indices.is_empty(): return 0
+	var velocities: PackedVector2Array = _fluid.call("get_velocities")
+	var lifted_velocities := PackedVector2Array()
+	for index: int in indices:
+		var velocity: Vector2 = velocities[index] if index < velocities.size() else Vector2.ZERO
+		lifted_velocities.append(Vector2(velocity.x * 0.5, minf(velocity.y, 0.0)))
+	var sorted := PackedInt32Array(indices)
+	sorted.sort()
+	_fluid.call("add_points_and_velocities", targets, lifted_velocities)
+	var before := _expected_count
+	_observe()
+	if not _fault.is_empty() or _points.size() != before + targets.size():
+		_quarantine("rescue_admission_unconfirmed")
+		return 0
+	_expected_count = _points.size()
+	_created += targets.size()
+	_population_revision += 1
+	var receipt: Dictionary = request_retirement(sorted, _population_revision)
+	if not receipt.get("accepted", false):
+		_quarantine("rescue_retirement_refused")
+		return 0
+	displaced += targets.size()
+	return targets.size()
+
 # Top (minimum y) of this population's particles within half_width of x, or
 # INF when the column holds none. Uses the backend's spatial query.
 func column_top(x: float, half_width: float) -> float:

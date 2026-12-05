@@ -300,3 +300,34 @@ The baseline still applies: production defaults, native liquid laws, save schema
 ### Salva solver experiment (2026-12-05)
 
 Profiling a locally built godot-rapier 0.35.2 showed two things. Per-boundary parallel loops cost about 5 ms per Salva step, because godot-rapier registers one boundary per collider. Pressure tolerance and substep settings had no measurable effect. A reviewable, unshipped salva2d patch, its build steps and the measurements are in [tools/salva_patches](../../tools/salva_patches/README.md). It brings size 5 from 18.3 to 7.7 ms and size 2 at 4 steps from 52.4 to 34.9 ms. Adopting it means replacing the pinned runtime (an owner decision) or upstreaming the change.
+
+### Stock-runtime speed-ups: thread cap and wall packing (2026-12-05)
+
+These work with the shipped godot-rapier 0.35.2, without the Salva patch.
+
+**Thread cap (adopted, on by default).** Salva's parallel loops use Rayon's global pool, which defaults to every logical core and competes with the native simulation's workers. `WorkbenchSalvaHost.configure` sets `RAYON_NUM_THREADS` before any Salva step to about a third of the logical cores (minimum 2, maximum 4). `--salva-threads=N` overrides it (0 = no cap), and an explicit environment value wins.
+
+Measured windowed (6 cores / 12 threads, brushed water-silly-adv2, three interleaved repeats each):
+
+| Size / steps | Default pool | 4 threads | Change |
+|---|---|---|---|
+| 5 / 2 | 9.0–9.3 ms | 5.5–5.9 ms | −39% |
+| 3 / 2 | 15.6–16.7 ms | 10.8–10.9 ms | −33% |
+| 2 / 4 | 38.2 ms | 35.1 ms | −8% |
+
+In-game check with the automatic cap at size 5: 5.8–5.9 ms, against 8.6–8.8 ms with `--salva-threads=0`.
+
+**Wall packing (experiments, off by default).** Godot-rapier 0.35.2 makes every collision shape its own Salva boundary; it has no static-body compound merging. Ways to give Salva fewer pieces, measured on the same canvas:
+
+| Salva walls | Pieces | Size 3 step | Particles escaped (600 ticks) |
+|---|---|---|---|
+| Rectangles (default) | 376 | 27.3 ms | 0 |
+| `--salva-boundary-packed`: one segment outline per 64×64 chunk | 110 | 13.9 ms | 22–25 |
+| Packed plus native rescue of buried particles | 110 | 13.5 ms | 194 |
+| `--salva-boundary-oriented`: packed with Rapier's one-sided outlines | 110 | 13.0 ms | 18 |
+| `--salva-boundary-convex`: traced outlines split into convex pieces | 349–408 | 18.6–20.4 ms | 1–3 |
+
+- Segment outlines are hollow. A particle that crosses one is not pushed back, so Water leaks through floors.
+- Rapier's oriented (solid-sided) polylines need one closed index loop per shape, and Godot's segment-pair data never forms one, so "not a closed loop".
+- Convex decomposition of blocky outlines makes about as many pieces as there are rectangles.
+- The leak-free route is godot-rapier main (0.36.1), which merges a static body's shapes into one compound collider: one solid boundary per chunk body. See the next section.

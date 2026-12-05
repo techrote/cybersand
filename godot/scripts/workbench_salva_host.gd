@@ -96,8 +96,26 @@ var oil_density := 600.0
 var oil_viscosity := 0.3
 var _oil_fluid: RefCounted
 
+# Salva thread cap (2026-12-05). Salva's parallel loops run on Rayon's global
+# pool, which defaults to every logical core and then competes with the native
+# pixel simulation's workers. Measured windowed on a 6-core/12-thread CPU,
+# brushed water-silly-adv2, stock runtime, three interleaved repeats each:
+# radius 5 / 2 steps 9.2 -> 5.6 ms with 4 threads (-39%), radius 3 / 2 steps
+# 16.2 -> 10.8 ms (-33%), radius 2 / 4 steps 38.2 -> 35.1 ms (-8%). Rayon reads
+# RAYON_NUM_THREADS once, when the global pool first starts, so this must run
+# before any Salva step. An explicit environment value wins.
+static func salva_thread_cap() -> int:
+	for value: String in OS.get_cmdline_user_args():
+		if value.begins_with("--salva-threads="): return clampi(int(value.substr(16)), 0, 64)
+	return clampi(OS.get_processor_count() / 3, 2, 4)
+
+var salva_threads := 0
+
 func configure(owner: Control) -> void:
 	host = owner
+	salva_threads = salva_thread_cap()
+	if salva_threads > 0 and OS.get_environment("RAYON_NUM_THREADS").is_empty():
+		OS.set_environment("RAYON_NUM_THREADS", str(salva_threads))
 	selected = OS.get_cmdline_user_args().has("--salva-flow")
 	for value: String in OS.get_cmdline_user_args():
 		if value.begins_with("--salva-radius=") and float(value.substr(15)) in RADII:
@@ -107,6 +125,12 @@ func configure(owner: Control) -> void:
 		if value.begins_with("--salva-boundary=") and int(value.substr(17)) in BOUNDARY_BLOCKS:
 			boundary_block = int(value.substr(17))
 		if value == "--salva-boundary-untrimmed": boundary_trim = false
+		if value == "--salva-boundary-packed": boundary.packed = true
+		if value == "--salva-boundary-convex": boundary.convex = true
+		if value.begins_with("--salva-convex-epsilon="): boundary.convex_epsilon = clampf(float(value.substr(23)), 0.5, 8.0)
+		if value == "--salva-boundary-oriented":
+			boundary.packed = true
+			ProjectSettings.set_setting("physics/rapier/logic/oriented_concave_polyline_2d", true)
 		if value == "--salva-no-coupling": coupling_enabled = false
 		if value == "--salva-no-calm-steps": calm_steps_enabled = false
 		if value == "--salva-no-settle": settle_enabled = false
@@ -529,6 +553,7 @@ func _bind_boundary() -> void:
 		return
 	boundary.bind(host.rapier_bridge.physics_space())
 	boundary.columns = maxi(1, host.world_extent.x / Boundary.CHUNK)
+	boundary.block_size = block_size()
 	host.simulation_worker.set_fluid_boundary(block_size(), BOUNDARY_TILE_BUDGET, boundary_trim)
 
 func _pump_boundary() -> void:
@@ -635,6 +660,7 @@ func _post_drying_only() -> void:
 func _coupling_params() -> Dictionary:
 	var params := coupling_params.duplicate()
 	if settle_enabled and not _settled.is_empty(): params["settled_tiles"] = _settled
+	params["rescue"] = boundary.packed
 	if not _pending_deposits.is_empty():
 		params["deposit_water"] = _pending_deposits
 		_pending_deposits = PackedVector2Array()
@@ -659,6 +685,11 @@ func _consume_coupling() -> void:
 	_retire_oil.append_array(result.get("ignited", PackedVector2Array()))
 	coupling_stats.quenched += (result.get("quenched", PackedVector2Array()) as PackedVector2Array).size()
 	coupling_stats.ignited += (result.get("ignited", PackedVector2Array()) as PackedVector2Array).size()
+	# Packed (hollow) boundary: relocate particles reported inside solid cells.
+	var rescue_water: PackedVector2Array = result.get("rescue_water", PackedVector2Array())
+	if not rescue_water.is_empty(): coupling_stats.rescued = int(coupling_stats.get("rescued", 0)) + maxi(0, host.workbench_salva.relocate_pairs(rescue_water))
+	var rescue_oil: PackedVector2Array = result.get("rescue_oil", PackedVector2Array())
+	if not rescue_oil.is_empty() and _oil_fluid != null: coupling_stats.rescued = int(coupling_stats.get("rescued", 0)) + maxi(0, _oil_fluid.relocate_pairs(rescue_oil))
 	_accumulate(_absorb_water, result.get("absorbed_water", PackedInt32Array()))
 	_accumulate(_absorb_oil, result.get("absorbed_oil", PackedInt32Array()))
 	if not _retire_water.is_empty(): _retire_water = host.workbench_salva.retire_near(_retire_water)
