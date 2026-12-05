@@ -319,37 +319,74 @@ void sidecar_veto_fallbacks() {
 }
 
 void pressure_bulk_boundary_invalidation() {
-    // B2 publishes worker-owned direct Water writes before ordinary cellular
-    // jobs. Fresh reconstruction has no derived certificates: compare it
-    // against the warmed native World, including actual serialization.
-    for (const unsigned workers : {1U, 6U}) {
-        auto config = configuration(128, workers);
-        config.scheduling_core_size = 64;
-        auto request = LiquidSolverPolicy::default_request();
-        request[21] = 3;
-        request[22] = 2;  // cached_dormant
-        const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
-        require(decoded.accepted(), "B2 botanical policy admission");
-        config.liquid_solver_policy = *decoded.policy;
-        config.pressure_bulk_transport = true;
-        World cached(config);
-        fixture(cached);
-        unchanged(cached, config, 24);
-        bool moved = false;
-        for (unsigned tick = 0; tick < 40; ++tick) {
-            compare_tick(cached, config, [tick](World& world) {
-                if (tick % 8 == 0) {
-                    // Adjacent to supported woody tissue across signed seams.
-                    world.set(-63, 19, Material::Water);
-                    world.set(1, 19, Material::Water);
+    // B2 admits at most 4x4 activity blocks per chunk. The predecessor's
+    // 128/16 configuration was rejected at construction, before testing any
+    // cache invalidation. Keep the 128-cell signed directory and 64-cell
+    // scheduling seams but use the admitted 128/32 geometry.
+    struct Row {
+        std::uint64_t content, physical, water;
+        QuantityLedgerSnapshot ledger;
+        bool operator==(const Row&) const = default;
+    };
+    for (const bool inertia : {false, true}) {
+        std::vector<Row> reference;
+        for (const unsigned workers : {1U, 2U, 4U, 6U}) {
+            observed_workers = 0;
+            auto config = configuration(128, workers);
+            config.activity_block_size = 32;
+            config.scheduling_core_size = 64;
+            auto request = LiquidSolverPolicy::default_request();
+            request[21] = 3;
+            request[22] = 2;  // cached_dormant
+            const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
+            require(decoded.accepted(), "B2 botanical policy admission");
+            config.liquid_solver_policy = *decoded.policy;
+            config.pressure_bulk_transport = true;
+            config.pressure_bulk_inertia = inertia;
+            config.pressure_bulk_ballistic_pour = inertia ? 8U : 0U;
+            config.ballistic_water.enabled = inertia;
+            if (inertia) config.ballistic_water.capacity = 4096;
+            World cached(config);
+            fixture(cached);
+            unchanged(cached, config, 24);
+            std::vector<Row> trajectory;
+            bool moved = false;
+            for (unsigned tick = 0; tick < 40; ++tick) {
+                compare_tick(cached, config, [tick](World& world) {
+                    if (tick % 8 == 0) {
+                        // Adjacent to supported woody tissue across signed seams.
+                        world.set(-63, 19, Material::Water);
+                        world.set(1, 19, Material::Water);
+                    }
+                    if (tick == 12) world.set(-64, 28, Material::Empty);
+                    if (tick == 20) world.set(1, 27, Material::NanoFeed);
+                });
+                // Only inspect freshly injected donor cells for the motion
+                // predicate: absence before injection is not evidence of flow.
+                if (tick % 8 == 0 &&
+                    (cached.stored_material(-63, 19) != Material::Water ||
+                     cached.stored_material(1, 19) != Material::Water)) moved = true;
+                const auto ledger = cached.quantity_ledger();
+                std::uint64_t produced = ledger.baseline_water, consumed = 0;
+                for (const auto& flow : ledger.kinds) {
+                    produced += flow.produced;
+                    consumed += flow.consumed;
                 }
-                if (tick == 12) world.set(-64, 28, Material::Empty);
-                if (tick == 20) world.set(1, 27, Material::NanoFeed);
-            });
-            if (cached.stored_material(-63, 19) != Material::Water ||
-                cached.stored_material(1, 19) != Material::Water) moved = true;
+                require(produced >= consumed &&
+                    ledger.water_visible + ledger.water_overfill + ledger.water_ballistic ==
+                        produced - consumed, "mixed B2 Water ledger did not close");
+                trajectory.push_back({cached.content_hash(), cached.physical_state_hash(),
+                    cached.water_quantity(domain), ledger});
+            }
+            require(moved, "B2 botanical fixture did not observe Water leaving a freshly injected donor");
+            if (workers == 1U) reference = trajectory;
+            else require(trajectory == reference,
+                         "B2 botanical content/physical/quantity trajectory depends on workers");
+            std::cout << "BOTANICAL_B2 family=" << (inertia ? "inertia-pour" : "bulk")
+                      << " configured=" << workers << " observed=" << observed_workers
+                      << " ticks=" << trajectory.size()
+                      << " physical=" << trajectory.back().physical << '\n';
         }
-        require(moved, "B2 botanical fixture did not observe Water leaving a donor cell");
     }
 }
 
