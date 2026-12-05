@@ -25,6 +25,7 @@ func run() -> void:
 				"actual prepared source before bounded response orchestration"):
 				full_evidence(prepared,owner,"explicit prepared interruption")
 				var source: RigidBody2D = owner._material_bodies[id].node
+				var prepared_observation: Dictionary = observe_prefix(value,source)
 				for phase: String in ["CommittedHeld","SourceGeometryInstalled","DestinationReserved"]:
 					var result: Dictionary = owner.continue_m5_transfer("",1)
 					check(not result.get("accepted",false) and result.get("reason","") == "m5_forward_completion_deferred",
@@ -34,7 +35,8 @@ func run() -> void:
 					full_evidence(custody,owner,phase+" deferred external response")
 					check(complete_inventory(owner).complete_material_counts == initial.complete_material_counts,
 						phase+": complete material inventory preserved")
-					records.append({"stage":phase,"result":result})
+					records.append({"stage":phase,"result":result,"actual":observe_prefix(value,source),
+						"operation_budget":1,"stop_after":""})
 				var partial: Dictionary = owner._m5_operation("commit_placement",source,
 					{"expected_credited":0,"max_additional":4},false)
 				check(partial.get("ok",false) and partial.get("phase","") == "WorldPartiallyCommitted",
@@ -42,12 +44,14 @@ func run() -> void:
 				full_evidence(partial,owner,"known four-atom prefix")
 				check(partial.get("world_credited_atoms",0) == 4 and partial.get("held_inventory",[]).size() == 5
 					and partial.get("native_credit",[]).size() == 4,"exact native prefix and held suffix exposed")
+				var partial_observation: Dictionary = observe_prefix(value,source)
 				var before_refusal: Dictionary = observe_prefix(value,source)
 				var stale: Dictionary = owner._m5_operation("commit_placement",source,
 					{"expected_credited":0,"max_additional":4},false)
 				check(not stale.get("ok",true),"stale prefix refuses through bounded caller")
 				full_evidence(stale,owner,"bounded caller native refusal")
-				unchanged_prefix(before_refusal,observe_prefix(value,source),"stale bounded caller preserves custody")
+				var after_refusal: Dictionary = observe_prefix(value,source)
+				unchanged_prefix(before_refusal,after_refusal,"stale bounded caller preserves custody")
 				var mass: float = PhysicsServer2D.body_get_param(source.get_rid(),PhysicsServer2D.BODY_PARAM_MASS)
 				PhysicsServer2D.body_set_param(source.get_rid(),PhysicsServer2D.BODY_PARAM_MASS,mass+1.0)
 				var invalid_before: Dictionary = observe_prefix(value,source)
@@ -55,7 +59,8 @@ func run() -> void:
 				check(not invalid.get("ok",true) and invalid.get("reason","") == "actual_frozen_credit_source_readback",
 					"actual changed physical source refuses fast continuation")
 				full_evidence(invalid.get("custody",{}),owner,"failed actual resource external response")
-				unchanged_prefix(invalid_before,observe_prefix(value,source),"invalid actual resource preserves committed prefix")
+				var invalid_after: Dictionary = observe_prefix(value,source)
+				unchanged_prefix(invalid_before,invalid_after,"invalid actual resource preserves committed prefix")
 				PhysicsServer2D.body_set_param(source.get_rid(),PhysicsServer2D.BODY_PARAM_MASS,mass)
 				var completed: Dictionary = owner.continue_m5_transfer()
 				check(completed.get("accepted",false) and completed.get("phase","") == "Complete",
@@ -70,7 +75,12 @@ func run() -> void:
 					"bounded responses and material transfer advance neither simulation clock")
 				records.append({"stage":"partial-refusal-recovery","prepared":prepared,"partial":partial,
 					"stale":stale,"invalid_resource":invalid,"completed":completed,
-					"inventory_before":initial,"inventory_after":complete_inventory(owner)})
+					"inventory_before":initial,"inventory_after":complete_inventory(owner),
+					"prepared_observation":prepared_observation,"partial_observation":partial_observation,
+					"stale_before":before_refusal,"stale_after":after_refusal,
+					"invalid_before":invalid_before,"invalid_after":invalid_after,
+					"completed_observation":observe_prefix(value,source),"physical_roster":value.physical,
+					"bounded_full_evidence_requested":false,"initial_physics_step":initial_step})
 	close(value)
 	print("M5_FAST_RETURN_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,
 		"failures":failures,"records":records,"disposition":"EXPERIMENTAL_DRAFT_HOLD"}))
