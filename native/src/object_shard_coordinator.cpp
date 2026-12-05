@@ -316,8 +316,7 @@ bool Coordinator::protected_world_edit(std::int64_t x, std::int64_t y) const noe
 }
 Payload Coordinator::inspect_world(std::int64_t x, std::int64_t y) const noexcept {
     if (!world_) return {};
-    const auto value = world_->stored_payload(x,y);
-    return {value.material, value.state_a, value.state_b, value.temperature};
+    return material_mechanical::inspect_stored<Payload>(*world_,x,y);
 }
 std::uint64_t Coordinator::world_witness(std::int64_t x,std::int64_t y) const noexcept {
     if (!world_ || !world_->object_shard_mutations_) return 0;
@@ -453,14 +452,26 @@ OwnerReadback Coordinator::m4_owner_readback() const noexcept {
 Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
     if (paused() || microfragment_active()) return finish({Outcome::Fenced, {}, 0, Phase::Empty, "Lab promotion/geometry barrier"});
     if (!resident(x,y)) return finish({Outcome::NotResident});
-    if (!coherent_payload(value) || (value.material==Material::Water &&
-        (value.state_a==0 || value.state_a>world_->config().water_experiment_policy.maximum() ||
-         value.state_b>world_->config().water_experiment_policy.coherence_ticks()))) return finish({Outcome::Unsupported});
+    // Native authoring eligibility is distinct from fragment eligibility:
+    // the cumulative World owns both developmental bytes of Megaflora.
+    if (!material_mechanical::native_edit_eligible(value,
+        world_->config().water_experiment_policy.maximum(),
+        world_->config().water_experiment_policy.coherence_ticks(),
+        world_->whole_cell_water_enabled(),world_->wave_flow_enabled()))
+        return finish({Outcome::Unsupported});
+    if (world_->has_failed()) return finish({Outcome::Fenced});
     if (protected_world_edit(x,y)) return finish({Outcome::DestinationUnavailable});
     if (inspect_world(x,y) == value) return finish({Outcome::Accepted,{},0,Phase::Empty,"unchanged World cell"});
     // All cell/temperature storage is reserved at construction.
     const auto before=world_->stored_material(x,y);
-    (void)world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);
+    const bool changed=world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);
+    if (!changed) {
+        // False can mean an unchanged tuple (temperature-only edit), or a
+        // refused write. A refusal must never create an authored ledger credit.
+        const auto actual=inspect_world(x,y);
+        if (actual.material!=value.material || actual.state_a!=value.state_a ||
+            actual.state_b!=value.state_b) return finish({Outcome::Unsupported});
+    }
     world_->set_temperature(x,y,value.temperature);
     if (before!=value.material) {
         // Authored replacement is a new inventory identity. Same-Fire state
@@ -837,7 +848,7 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     // carrier allocations; other complete candidates remain selectable.
     for (const auto at:component_) {
         const auto x=b.x+at%w,y=b.y+at/w;const auto p=inspect_world(x,y);
-        if (!structural_material_supported(p.material) || !coherent_payload(p) || world_->transient_obstacle_at(x,y))
+        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y))
             return Outcome::Unsupported;
     }
     Handle handle;
@@ -848,7 +859,7 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     for (const auto at : component_) {
         const auto x = b.x + at % w, y = b.y + at / w;
         const auto p = inspect_world(x,y);
-        if (!structural_material_supported(p.material) || !coherent_payload(p) || world_->transient_obstacle_at(x,y)) {
+        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y)) {
             (void)registry_.cancel_precommit(handle); return Outcome::Unsupported;
         }
         const auto local = static_cast<std::uint32_t>((y-bounds.y)*bounds.width + x-bounds.x);
@@ -1406,6 +1417,9 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
             (obstacle && obstacle!=own_id) || inspect_world(x,y).material!=Material::Empty)
             return Outcome::DestinationUnavailable;
         const auto value=shard->payload(at);
+        // Registry capacity is wider than the World authoring domain. Refuse
+        // before committing any native credit or retiring source inventory.
+        if (!material_mechanical::native_return_eligible(value)) return Outcome::Unsupported;
         const auto admitted=shard->validate_cell_write(at,{Material::Empty,0,0,value.temperature},Role::Empty,tick);
         if (admitted!=Outcome::Accepted) return admitted;
         reserved_destinations_[index]=1;

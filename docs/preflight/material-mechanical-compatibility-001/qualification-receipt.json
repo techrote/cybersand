@@ -1,0 +1,422 @@
+{
+  "schema": "material-mechanical-qualification-receipt-v1",
+  "disposition": "DRAFT_HOLD",
+  "frozen_donor": {
+    "source": "33ad6feabe6ca86559078074425d66829166c528",
+    "tree": "0a0a9769548253566c929e7e77c08118924b88b6"
+  },
+  "authority": {
+    "source": "9f5ff7bcc191220c945971708c1643c95df15a2d",
+    "tree": "38f1adb2c80023e985863dbd0a6fa44721c101e4"
+  },
+  "r5_source": "26dc800174644d561a82a6406b2afe6d83bfba8b",
+  "runs": [
+    {
+      "source": "89539750a6388e0f9b2203be2d55e5b0d8d80011",
+      "tree": "1a49fc15aa3417a475b79aae9c80d12d89ca322c",
+      "run": 47574591440,
+      "scope": "actual cumulative native optimized/sanitized/Windows and paired performance",
+      "jobs": [
+        {
+          "id": 145844901783,
+          "name": "Matched ordinary botanical and mixed native performance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145844902056,
+          "name": "Linux exact-source optimized",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145844902068,
+          "name": "Pinned Windows native cross build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145844902173,
+          "name": "Linux exact-source sanitizer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145845337884,
+          "name": "Windows native execution and custody",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15956335956,
+          "name": "mm-native-sanitizer-89539750a6388e0f9b2203be2d55e5b0d8d80011-1",
+          "digest": "sha256:9300a4da8902a96dd770e856777da614e69cbd61b054b73c49ed319fb854ef79",
+          "expired": false
+        },
+        {
+          "id": 15955966740,
+          "name": "mm-windows-build-89539750a6388e0f9b2203be2d55e5b0d8d80011-1",
+          "digest": "sha256:9c39920540c2817301eec39b576926f547f852474f1e8cb4b3062ea1d3acd4d3",
+          "expired": false
+        },
+        {
+          "id": 15955687435,
+          "name": "mm-paired-89539750a6388e0f9b2203be2d55e5b0d8d80011-1",
+          "digest": "sha256:9e1dd79c8dd5bd6daa0ca76d9c1309662e0f9f0bf641febcada0a0e12a7b874d",
+          "expired": false
+        },
+        {
+          "id": 15955576777,
+          "name": "mm-native-optimized-89539750a6388e0f9b2203be2d55e5b0d8d80011-1",
+          "digest": "sha256:dc24c47ec713e69211a731cd876411ad6ada6c0fd2370eb21e54cca855e6dfaf",
+          "expired": false
+        },
+        {
+          "id": 15955119672,
+          "name": "mm-windows-run-89539750a6388e0f9b2203be2d55e5b0d8d80011-1",
+          "digest": "sha256:50f2de3b7a9029138b0f7031b404bd4cded825c5d81cb4526a444eff27c66d07",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "source": "cda30cfb1f3c258bad7991c8d0a8b24bb44b2107",
+      "tree": "ffe91eb1b9690bf4ba7d066e001e09c22e8b4e22",
+      "run": 47575426753,
+      "scope": "independent native repeat, same production source inputs",
+      "jobs": [
+        {
+          "id": 145847527325,
+          "name": "Linux exact-source sanitizer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145847527481,
+          "name": "Matched ordinary botanical and mixed native performance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145847527564,
+          "name": "Pinned Windows native cross build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145847527587,
+          "name": "Linux exact-source optimized",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145847941830,
+          "name": "Windows native execution and custody",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15956076757,
+          "name": "mm-paired-cda30cfb1f3c258bad7991c8d0a8b24bb44b2107-1",
+          "digest": "sha256:b428aed67dbeec032bb0e0acc50121fc92116213f04587944890683f0cd42f82",
+          "expired": false
+        },
+        {
+          "id": 15955948183,
+          "name": "mm-windows-run-cda30cfb1f3c258bad7991c8d0a8b24bb44b2107-1",
+          "digest": "sha256:1f091b7e028074e5677a9b4484ea61024819e3d029889c2a408ec87f73785278",
+          "expired": false
+        },
+        {
+          "id": 15955673385,
+          "name": "mm-native-sanitizer-cda30cfb1f3c258bad7991c8d0a8b24bb44b2107-1",
+          "digest": "sha256:d39b0206daf257b569d834957c58aa3dac203fdac0f2a64a487f3b612d966303",
+          "expired": false
+        },
+        {
+          "id": 15955672658,
+          "name": "mm-native-optimized-cda30cfb1f3c258bad7991c8d0a8b24bb44b2107-1",
+          "digest": "sha256:ea4f5d2e7ec4a87fdebcc5f0ccc35417be5b430293672ddb24bcc2e0a868d518",
+          "expired": false
+        },
+        {
+          "id": 15955408363,
+          "name": "mm-windows-build-cda30cfb1f3c258bad7991c8d0a8b24bb44b2107-1",
+          "digest": "sha256:6bbbc7d90fa8289a42ff4de19fba454d58b1d44254b87f1e4315d4449d9d8367",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "source": "cda30cfb1f3c258bad7991c8d0a8b24bb44b2107",
+      "tree": "ffe91eb1b9690bf4ba7d066e001e09c22e8b4e22",
+      "run": 47575426767,
+      "scope": "actual pinned Godot/Rapier same-World source rebuilt",
+      "jobs": [
+        {
+          "id": 145847526499,
+          "name": "Linux pinned Godot Rapier same-World witnesses",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15955244810,
+          "name": "mm-selected-engine-cda30cfb1f3c258bad7991c8d0a8b24bb44b2107-1",
+          "digest": "sha256:6597f7aab188a2551534db8114107851b2bba9be7feeb1201a19c4596b7aa06c",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "source": "7a424f0a71a38077460a1f70eb49cbb35ae77e6a",
+      "tree": "4f31a29d415e400ac02ef3089cda23f37dda05cc",
+      "run": 47575537942,
+      "scope": "original retained native liquid solver tests",
+      "jobs": [
+        {
+          "id": 145847868346,
+          "name": "Original retained liquid solver tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15956332218,
+          "name": "mm-retained-liquid-7a424f0a71a38077460a1f70eb49cbb35ae77e6a-1",
+          "digest": "sha256:b7fd730e66f0a782be11f89cd516a49ac87fc2b7f0976bb7d1cf6b944647a77b",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "source": "33ad6feabe6ca86559078074425d66829166c528",
+      "tree": "0a0a9769548253566c929e7e77c08118924b88b6",
+      "run": 47575744546,
+      "scope": "isolated R5 native overlay; synthetic physical acknowledgements",
+      "jobs": [
+        {
+          "id": 145848533045,
+          "name": "Exact R5 native custody plus schema-5 descriptor overlay (synthetic engine receipts)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15955109782,
+          "name": "mm-r5-overlay-33ad6feabe6ca86559078074425d66829166c528-1",
+          "digest": "sha256:76e68161ee0ba3041182e441cc6fce4de87904d2c0e9c233b4cd84bc64b50ed2",
+          "expired": false
+        }
+      ]
+    }
+  ],
+  "descriptor": {
+    "allocated": 198,
+    "valid": 197,
+    "valid_nonempty": 196,
+    "historical_identical": 132,
+    "appended": 66,
+    "reserved": [
+      10
+    ],
+    "liquid_rows": 16,
+    "gas_descriptors": 6,
+    "flora": 31,
+    "structural_whitelist": 14,
+    "cell_bytes": 8
+  },
+  "native": {
+    "descriptor_checks": 134455,
+    "new_owner_checks": 1296,
+    "cumulative_mechanical_checks": 63606,
+    "other_checks": {
+      "storage": 13672,
+      "contact": 81255,
+      "chemistry": 7778,
+      "coordinator": 20665,
+      "admission": 28092,
+      "external_fire": 7261,
+      "material_census": 22
+    },
+    "acid_grounded_deadline": 42,
+    "physical_hashes": {
+      "cellular": "7767925332956142826",
+      "wave": "16986800493492714222"
+    },
+    "requested_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "observed_at_six": {
+      "cellular": 4,
+      "wave": 5
+    }
+  },
+  "engine": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "backend": "Rapier2D",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "checks": {
+      "owned_session": 1099,
+      "owned_lifecycle": 4580,
+      "owned_chemistry": 2072,
+      "native_cancellation": 75,
+      "material_compatibility": 139
+    },
+    "total_checks": 7965,
+    "failures": 0,
+    "wood_chain": {
+      "initial": 5,
+      "chemical_consumption": 2,
+      "native_return": 3,
+      "unexplained": 0,
+      "native_tick": 732,
+      "mechanical_steps": 2924
+    },
+    "actual_engine_platform": "Linux",
+    "windows_engine": "NOT_RUN"
+  },
+  "retained_liquid": {
+    "tests": 83,
+    "groups": [
+      10,
+      18,
+      18,
+      1,
+      13,
+      8,
+      1,
+      14
+    ]
+  },
+  "r5_overlay": {
+    "descriptor": 134455,
+    "coordinator": 357263,
+    "storage": 13672,
+    "material_census": 22,
+    "total_checks": 505412,
+    "physical_receipts": "SYNTHETIC (native ownership qualification only)",
+    "cover_masks": 65535,
+    "random_covers": 1024
+  },
+  "paired_performance": {
+    "ordering": [
+      "ordinary_1",
+      "ordinary_4",
+      "botanical_1",
+      "botanical_4",
+      "mixed_1",
+      "mixed_4"
+    ],
+    "exact_pairs_per_run": 18,
+    "ratio_meaning": "candidate / frozen authority; lower is better",
+    "original_median_ratios": [
+      [
+        0.9961097265914033,
+        0.9958738828933614
+      ],
+      [
+        1.0130244668375967,
+        1.0008258184953553
+      ],
+      [
+        0.9945825312546274,
+        0.9804550433427669
+      ],
+      [
+        0.9988563167738319,
+        1.0016617172507691
+      ],
+      [
+        1.0031963720548325,
+        1.0082266408973135
+      ],
+      [
+        1.0051063682293981,
+        0.9909014454664915
+      ]
+    ],
+    "repeat_median_ratios": [
+      [
+        1.0024845920042427,
+        0.9964739129952513
+      ],
+      [
+        0.9967245955827114,
+        0.9824632150772359
+      ],
+      [
+        1.0001222496509452,
+        1.0068915283639968
+      ],
+      [
+        1.001398955676709,
+        0.9861672389403884
+      ],
+      [
+        1.004318426213485,
+        1.017983815336562
+      ],
+      [
+        1.0016621331117155,
+        0.9950180194632996
+      ]
+    ],
+    "original_max_individual": [
+      1.0221209027286058,
+      1.0196818195301167
+    ],
+    "repeat_max_individual": [
+      1.0125532784492322,
+      1.0183329063887423
+    ]
+  },
+  "historical_holds": [
+    {
+      "pr": 941,
+      "moving_failed_cases": [
+        "0010",
+        "0307"
+      ],
+      "occupancy_failed_case": "0291",
+      "occupancy_adverse_observations": 25,
+      "original_denominator": 405,
+      "partial_trajectory_ids": 127,
+      "capacity_only_ids": 3,
+      "wholly_unobserved_ids": 275,
+      "exact_original_matched_executions": 0,
+      "provenance": "FAIL: 33 missing inputs, 24 changed hashes",
+      "performance": "native tick p99 regressions in 13 Linux strata and three Windows strata; dense 30% target and universal 8ms indivisible operation objective unmet/unisolated"
+    },
+    {
+      "pr": 887,
+      "ordinary_median_retention": 0.9499123083002411,
+      "required": 0.95,
+      "early_cut_original_refused": true,
+      "ordinary_p99_failures": "EPYC 9V45 one-worker 512 and 1024"
+    },
+    {
+      "pr": 932,
+      "disposition": "HOLD; earlier invalid fixture, Windows long-path and art runtime apparatus refusals retained, no predecessor full admission"
+    }
+  ],
+  "remaining": [
+    "Combined full R5 on cumulative real-engine 405-case qualification not run; parallel lifecycle preflight owns integration.",
+    "No integrated wet/stateful compact expansion or Windows real-engine witness.",
+    "Descriptor identity value boundary is executable; per-engine-command descriptor digest negotiation not implemented.",
+    "Density descriptors preserved; historical unit-cell rigid mass law unchanged.",
+    "No full local checkout due DNS and incomplete incremental pack ancestry; hosted compilation and execution used.",
+    "Sparse authored interaction register not exhaustive physical chemistry/thermal witness.",
+    "No owner acceptance, Ready promotion or merge."
+  ]
+}
