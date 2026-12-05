@@ -1966,14 +1966,14 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
                     if (material == cybersand::Material::Empty) continue;
                     if (material == cybersand::Material::Water || material == cybersand::Material::Oil ||
                         material == cybersand::Material::Lava || material == cybersand::Material::Fire) interest |= 2U;
-                    if (cybersand::MaterialRules::is_hard_surface(material)) set(hard, x, y);
+                    if (cybersand::MaterialRules::is_hard_surface(material)) cybersand::salva_boundary::set(hard, x, y);
                     else if (cybersand::MaterialRules::supports_granular_load(material)) {
-                        set(powder, x, y);
+                        cybersand::salva_boundary::set(powder, x, y);
                         interest |= 1U;
                     }
                 }
             }
-            const auto cells = packed_mask(hard, powder, trim_tops);
+            const auto cells = cybersand::salva_boundary::packed_mask(hard, powder, trim_tops);
             ++fluid_boundary_scanned_tiles_;
             fluid_boundary_interest_[index] = interest;
             auto& cached = fluid_boundary_masks_[index];
@@ -1983,7 +1983,7 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
             changed_any = true;
             auto& completed = fluid_boundary_rectangles_[index];
             completed.clear();
-            for (const auto& r : rectangles(cells))
+            for (const auto& r : cybersand::salva_boundary::rectangles(cells))
                 completed.push_back({tile_x * tile + r.x, tile_y * tile + r.y, r.width, r.height});
             continue;
         }
