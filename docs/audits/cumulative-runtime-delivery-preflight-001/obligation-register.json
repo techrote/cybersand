@@ -7758,5 +7758,31 @@
       "status": "other OS/renderers, physical hardware acceptance and unavailable domains not asserted"
     }
   ],
-  "deduplication_rule": "No obligation removed. Identical declarations and entry blobs may be candidates for future overlap only after command, platform, mode, predicates, inputs, deadlines and runtime identities agree; otherwise execute separately."
+  "deduplication_rule": "No obligation removed. Identical declarations and entry blobs may be candidates for future overlap only after command, platform, mode, predicates, inputs, deadlines and runtime identities agree; otherwise execute separately.",
+  "frozen_foundation_full_scheduler_plan": {
+    "source": "9f5ff7bcc191220c945971708c1643c95df15a2d",
+    "tree": "38f1adb2c80023e985863dbd0a6fa44721c101e4",
+    "run_id": 47475732988,
+    "run_attempt": 1,
+    "artifact_id": 15913977128,
+    "outer_sha256": "b21653c3c982a73e887fbe6e05bd54923ca4ca61ef49820eb368da7952241ed5",
+    "archive_member": "execution-plan.json",
+    "member_sha256": "f93121e98e713049965740b809f7977f18bef11acf3eda66730210b4b6f31ff9",
+    "linux": {
+      "case_count": 680,
+      "shard_count": 43
+    },
+    "windows": {
+      "case_count": 648,
+      "shard_count": 41
+    },
+    "scope": "Original complete dynamic plan, authenticated exact source and tree, CRC and all row counts independently checked; not executed by this preflight. Preserve exact original plan rather than replacing with application subset.",
+    "original_adverse_campaign": {
+      "success": 95,
+      "failure": 6,
+      "skipped": 3,
+      "total": 104
+    },
+    "science_preflight_pr": 959
+  }
 }
