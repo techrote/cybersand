@@ -146,6 +146,7 @@ jobs:
             --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
             --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
             --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
+            --test test_object_shard_m5_dynamic_native_boundary.gd=M5_DYNAMIC_NATIVE_BOUNDARY_RESULT \
             --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
             --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
             --test test_object_shard_m5_renaissance_native.gd=M5_RENAISSANCE_NATIVE \
@@ -192,6 +193,13 @@ jobs:
             --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
             --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
             --output build/m5-synthesis/linux-engine
+      - name: Record original moving comparisons including adverse trajectories
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_motion_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
+            --output build/m5-synthesis/linux-original-motion
       - name: Acquire authenticated executed M5 reference
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -336,6 +344,7 @@ jobs:
             --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
             --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
             --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
+            --test test_object_shard_m5_dynamic_native_boundary.gd=M5_DYNAMIC_NATIVE_BOUNDARY_RESULT \
             --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
             --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
             --test test_object_shard_m5_renaissance_native.gd=M5_RENAISSANCE_NATIVE \
@@ -382,6 +391,13 @@ jobs:
             --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
             --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
             --output build/m5-synthesis/windows-engine
+      - name: Record original moving comparisons including adverse trajectories
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_motion_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --output build/m5-synthesis/windows-original-motion
       - name: Acquire authenticated executed M5 reference
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
