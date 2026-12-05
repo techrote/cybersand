@@ -106,12 +106,22 @@ func gallery_intervals(count: int, key: String) -> bool:
 	return true
 
 
+func gallery_await_render_anchor() -> void:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	# The first startup post-draw notification can still report frame zero.
+	# Establish the retained positive-counter anchor with another completed
+	# display frame; the paused native/mechanical owner does not advance.
+	if Engine.get_process_frames()==0 or Engine.get_frames_drawn()==0:
+		await process_frame
+		await RenderingServer.frame_post_draw
+
+
 func gallery_begin_live_timing(key: String, intervals: int) -> void:
 	workshop._present()
 	var before: Dictionary = gallery_rendered_boundary()
 	var display: Dictionary = workshop._display_observation(true)
-	await process_frame
-	await RenderingServer.frame_post_draw
+	await gallery_await_render_anchor()
 	gallery_live_timing = {"schema":"cybersand.m5.gallery.live-rendered-intervals.v1","case":key,
 		"sample_intervals":intervals,"excluded_intervals":0,"warmup_intervals":0,
 		"scope":"Every original scene continuation interval; one explicit owner call and presentation per rendered frame",
@@ -345,8 +355,7 @@ func gallery_rendered_timing(label: String) -> Dictionary:
 	var before: Dictionary = gallery_rendered_boundary()
 	var display_before: Dictionary = workshop._display_observation(true)
 	workshop._present()
-	await process_frame
-	await RenderingServer.frame_post_draw
+	await gallery_await_render_anchor()
 	var anchor: Dictionary = {"post_draw_usec":Time.get_ticks_usec(),"process_frame":Engine.get_process_frames(),
 		"drawn_frame":Engine.get_frames_drawn()}
 	var frames: Array[Dictionary] = []
