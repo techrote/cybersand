@@ -7,6 +7,7 @@ const NAMES: Array[String] = ["Play · actors and collision", "Rear architecture
 const DEMOS: Array[String] = ["industrial-assembly", "arcology", "cavern"]
 const AuthoringPanel = preload("res://scripts/depth/workbench_strata_authoring_panel.gd")
 const OpticsPanel = preload("res://scripts/depth/workbench_strata_optics_panel.gd")
+const DistrictPanel = preload("res://scripts/depth/workbench_strata_district_panel.gd")
 var controller: Node
 var _syncing: bool = false
 var _active := OptionButton.new()
@@ -150,6 +151,10 @@ func mount(mediator: Node) -> void:
 	_optics = OpticsPanel.new()
 	add_child(_optics)
 	_optics.mount(controller,_tabs)
+	if controller != null and controller.has_method("native_worldgen_catalogue"):
+		var districts: Node = DistrictPanel.new()
+		add_child(districts)
+		districts.mount(controller,_tabs)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_color_override("font_color", Color("cad5e0"))
 	outer.add_child(_status)

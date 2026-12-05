@@ -17,6 +17,7 @@ const OpticalPresets = preload("res://scripts/depth/strata_optics_presets.gd")
 const OpticalShowcases = preload("res://scripts/depth/strata_optical_showcase_scenes.gd")
 const OpticalFixtures = preload("res://scripts/depth/strata_optics_fixtures.gd")
 const WorldgenScenes = preload("res://scripts/depth/strata_worldgen_scenes.gd")
+const NativeDistricts = preload("res://scripts/depth/strata_native_districts.gd")
 const MAX_EDIT_CELLS := 16384
 const MAX_STROKE_POINTS := 1024
 const NONPLAY := ["scripted", "effects", "background"]
@@ -34,6 +35,8 @@ var _layer_ready := false
 var _apply_serial := 0
 var _keep_on_apply := false
 var _demo_overview := false
+var _district_preview: Dictionary = {}
+var _district_preview_serial := 0
 var _window: Window
 var _panel: Control
 var _indicator: Label
@@ -356,6 +359,60 @@ func load_document(record: Dictionary) -> bool:
 	return _say("Preparing complete layered authored start… the current scene remains live until native admission.")
 
 
+func native_worldgen_catalogue() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for id: String in NativeDistricts.ids(): result.append(NativeDistricts.metadata(id))
+	return result
+
+
+func native_worldgen_defaults(id: String) -> Dictionary:
+	return NativeDistricts.defaults(id)
+
+
+func _district_fence() -> String:
+	# Bind the copied proposal to the acknowledged authored start and layered
+	# document, not a mutable native World pointer. No actual simulation state
+	# is captured by a preview of a replacement authored start.
+	return JSON.stringify({"setup":wb.applied,"document":_document,"generation":layer_owner.generation()}, "", true, true).sha256_text()
+
+
+func clear_native_worldgen_preview() -> void:
+	_district_preview.clear()
+
+
+func preview_native_worldgen(id: String, options: Dictionary) -> Dictionary:
+	clear_native_worldgen_preview()
+	if not _host_admits_strata(): return {"error":status_text()}
+	if wb.busy() or authoring_busy() or not _gesture.is_empty() or not _pending.is_empty() or _apply_serial>0:
+		return {"error":"Finish the current Workbench transaction before previewing a replacement."}
+	var fence := _district_fence()
+	var scene := NativeDistricts.make(id,PackedInt32Array(wb.applied.liquid_policy),options)
+	if scene.has("error"): return scene
+	var image := NativeDistricts.preview_image(scene)
+	_district_preview_serial += 1
+	var token := str(_district_preview_serial)+":"+fence
+	_district_preview = {"token":token,"fence":fence,"scene":scene}
+	return {"token":token,"image":image,"id":id,"title":scene.title,
+		"manifest":scene.composition.duplicate(true),"timing":scene.generation_metrics.duplicate(true)}
+
+
+func commit_native_worldgen(token: String) -> bool:
+	if not _host_admits_strata(): return false
+	if wb.busy() or authoring_busy() or not _gesture.is_empty() or not _pending.is_empty() or _apply_serial>0:
+		return _refuse("Finish the current transaction before installing the preview.")
+	if _district_preview.is_empty() or token != _district_preview.token:
+		return _refuse("Generate and review the current district preview first.")
+	if _district_preview.fence != _district_fence():
+		clear_native_worldgen_preview()
+		return _refuse("The current authored scene changed after preview. Generate a new preview.")
+	var scene: Dictionary = _district_preview.scene
+	clear_native_worldgen_preview()
+	if not load_document(scene): return false
+	_demo_overview = true
+	wb._name.text = "strata-"+str(scene.id)+"-"+str(scene.composition.options.seed)
+	return _say(str(scene.title)+" · reviewed native district proposal installing in ordinary Workbench.")
+
+
 func load_demo(id: String, seed: int = -1) -> bool:
 	if not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
@@ -364,6 +421,12 @@ func load_demo(id: String, seed: int = -1) -> bool:
 	if id in WorldgenScenes.ids():
 		if authoring_busy(): return _refuse("Finish or stop the native authoring prefix before generating its replacement.")
 		scene = WorldgenScenes.make(id, policy, seed)
+	if id in NativeDistricts.ids():
+		var options := NativeDistricts.defaults(id)
+		if seed != -1: options.seed = seed
+		var reviewed := preview_native_worldgen(id,options)
+		if reviewed.has("error"): return _refuse(str(reviewed.error))
+		return commit_native_worldgen(str(reviewed.token))
 	if id == OpticalFixtures.ID: scene = OpticalFixtures.make(policy)
 	if scene.has("error"): return _refuse(str(scene.error))
 	if not load_document(scene): return false
@@ -817,6 +880,10 @@ func scene_catalogue() -> Array[Dictionary]:
 	for id: String in WorldgenScenes.ids():
 		var entry := WorldgenScenes.metadata(id)
 		entry.label = "%s · procedural · %d × %d" % [entry.title, entry.extent[0], entry.extent[1]]
+		result.append(entry)
+	for id: String in NativeDistricts.ids():
+		var entry := NativeDistricts.metadata(id)
+		entry.label = "%s · native districts · %d × %d" % [entry.title,entry.extent[0],entry.extent[1]]
 		result.append(entry)
 	var labels := ["Industrial assembly hall", "Science-fiction arcology", "Organic / industrial cavern"]
 	for index: int in Scenes.IDS.size():
