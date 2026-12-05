@@ -4,11 +4,22 @@ extends RefCounted
 # only existing terrain stamps and real Workbench actors: no fixture runner,
 # decorative Water, automatic solver selection or private simulation owner.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Renaissance = preload("res://scripts/workbench_water_renaissance_scenes.gd")
 const SCENES := [
 	{"id":"interference","label":"Two crests · 512²","help":"Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances."},
 	{"id":"impacts","label":"Repeated impacts · 512²","help":"Four real barrels hit the pool at different times. Select a barrel and press R to drop it again into the evolving Water."},
 	{"id":"sparse","label":"Sparse basins · 1024²","help":"Separated pools expose wake/sleep and sparse cost. Paint Water into one basin and inspect native solved chunks and tasks."},
 	{"id":"cascade","label":"Cascades and reservoirs · 2048×1024","help":"A larger active canvas with reservoirs, spillways and real falling barrels. Pan, zoom, paint channels or switch solver, then reload for a matched start."},
+	{"id":"gorge-006","label":"Waterfall gorge · 2048×1024","help":"Three falling curtains descend terraces into a plunge pool. Compare lip drainage, overshoot and pool reflection."},
+	{"id":"reservoir-006","label":"Hydroelectric reservoir · 2048×1024","help":"Unequal head and two outlet heights; compare finite reservoir drawdown and settling downstream."},
+	{"id":"spillway-006","label":"Industrial spillway · 1024²","help":"Narrow opening, staggered baffles and a long discharge channel. Watch jets, pooling and obstruction."},
+	{"id":"floodplain-006","label":"Dam-break floodplain · 2048×1024","help":"Tall released column over a stepped floodplain with Sand banks and low obstacles."},
+	{"id":"coast-006","label":"Coastal wave basin · 2048×1024","help":"Raised crests, long open pool and a stepped beach; compare propagation and reflection."},
+	{"id":"river-006","label":"Meandering river valley · 2048×1024","help":"Alternating ledges direct flow around stone islands and a vegetated downstream basin."},
+	{"id":"cavern-006","label":"Cavern drainage · 1024²","help":"Partly roofed pockets, low passages and a flooded cavern. Gas policy matters; compare only like gas settings."},
+	{"id":"oil-006","label":"Floating Oil laboratory · 1024²","help":"Oil slick above Water with incoming raised crests, a divider and a Sand bank. Material semantics differ between laws."},
+	{"id":"mountain-006","label":"Stepped mountain stream · 2048×1024","help":"A long descending stone staircase and small plunge pools expose shallow spread, sheet breakup and momentum."},
+	{"id":"canal-006","label":"Interconnected canals · 2048×1024","help":"Four unequal water levels communicate through narrow bottom openings; compare redistribution and quiet-pool cost."},
 ]
 
 static func description(id: String) -> Dictionary:
@@ -18,6 +29,7 @@ static func description(id: String) -> Dictionary:
 
 static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	if description(id).is_empty(): return {}
+	if Renaissance.STARTS.has(id): return Renaissance.create(id,policy)
 	var size := Vector2i(512,512)
 	if id == "sparse": size = Vector2i(1024,1024)
 	elif id == "cascade": size = Vector2i(2048,1024)

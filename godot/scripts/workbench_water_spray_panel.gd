@@ -17,6 +17,7 @@ var _pf_c2048 := CheckButton.new()
 var _pf_fast_gas := CheckButton.new()
 var _pf_bulk := CheckButton.new()
 var _pf_pour := CheckButton.new()
+var _pf_pour_rate: SpinBox
 var _pf_inertia := CheckButton.new()
 var _face := CheckButton.new()
 var _fine := CheckButton.new()
@@ -153,6 +154,20 @@ const WAVE_PRESETS := [
 		"workbench_wave_calm":128,"workbench_wave_stick":128}},
 	{"label":"Gameplay default","values":{},"gameplay":true},
 ]
+# Explicit staging only; indices 0–6 are comparison references.
+const WATER_PROFILES := [
+	["FreeMass · original",false,false,0,false],
+	["PF standard · calm reservoirs",false,false,0,false],
+	["PF bulk · responsive rivers",false,true,0,false],
+	["PF bulk + pour · waterfall reference",false,true,8,false],
+	["PF bulk + inertia · owner reference",false,true,8,true],
+	["Gameplay Wave",true,false,0,false],
+	["Wave Fast Lip · reference",true,false,0,false],
+	["PF heavy flow · inertia only",false,true,0,true],
+	["PF industrial drainage · pour 24",false,true,24,false],
+	["PF high-inertia waterfalls · pour 16",false,true,16,true],
+	["Wave balanced lip · exploratory",true,false,0,false],
+]
 const MAX_OVER_LEDGE := {
 	"workbench_wave_spill_sheet_rate":64,"workbench_wave_spill_coyote_ticks":4,
 	"workbench_wave_spill_draw":127,"workbench_wave_spill_draw_head":65535,
@@ -204,6 +219,14 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 		_button(row,"Wave tuning…",func() -> void: _show_controls(_wave_window))
 		_button(row,"Spray / other controls…",func() -> void: _show_controls(_spray_window))
 
+	if embedded:
+		row = row_factory.call(solver_surface)
+		var profile := OptionButton.new()
+		for entry: Array in WATER_PROFILES: profile.add_item(str(entry[0]))
+		profile.select(0)
+		profile.tooltip_text = "Explicit comparison profiles; select then Stage. Native Apply or Load is still required. PF gas policy is retained."
+		row.add_child(profile)
+		_button(row,"Stage Water profile",func() -> void: stage_water_profile(profile.selected))
 	row = row_factory.call(solver_surface)
 	var scene_label := Label.new()
 	scene_label.text = "Water comparison"
@@ -317,7 +340,7 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_pour.text = "Bulk ballistic pour"
 	_pf_pour.tooltip_text = "Experimental, with PF bulk and Ballistic Water: Water falling off an edge while moving sideways turns into Ballistic Water (up to 8 cells per 16-row band per tick). It then accelerates under gravity and lands, instead of falling one cell per tick; Ballistic Water also passes through falling streams. Staged until Apply solver / tuning."
 	_pf_pour.button_pressed = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0)) > 0
-	_pf_pour.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_ballistic_pour"] = 8 if on else 0)
+	_pf_pour.toggled.connect(func(on: bool) -> void: _set_pf_pour_rate(8 if on else 0))
 	_pf_inertia.text = "PF bulk inertia"
 	_pf_inertia.tooltip_text = "Experimental, with PF bulk: Water keeps sideways momentum up to 6 cells per tick and is pushed by its smoothed body pressure, so heaps level and sloshes carry Water over edges; with Bulk ballistic pour, open faces throw Water out at their pressure speed. Off = the previous PF bulk. Staged until Apply solver / tuning."
 	_pf_inertia.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_inertia",false))
@@ -328,6 +351,14 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _pf_fast_gas, _pf_bulk, _pf_pour, _pf_inertia, _fine]:
 		toggle.focus_mode = Control.FOCUS_NONE
 		row.add_child(toggle)
+	_pf_pour_rate = SpinBox.new()
+	_pf_pour_rate.min_value = 0
+	_pf_pour_rate.max_value = 32
+	_pf_pour_rate.step = 1
+	_pf_pour_rate.value = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0))
+	_pf_pour_rate.tooltip_text = "PF bulk ballistic pour budget per band, 0–32. Zero disables. Staged only; 8 is the accepted reference."
+	_pf_pour_rate.value_changed.connect(func(value: float) -> void: _set_pf_pour_rate(int(value)))
+	row.add_child(_pf_pour_rate)
 	for spec: Array in SPINS:
 		var label := Label.new()
 		label.text = spec[1]
@@ -787,8 +818,53 @@ func _update_wave_controls() -> void:
 	# to them. Wave tuning never rewrites their stored numeric values.
 	for toggle: CheckButton in [_signed,_pf_gas,_pf_c2048,_pf_fast_gas,_pf_bulk,_pf_pour,_pf_inertia]:
 		toggle.disabled = enabled
+	if is_instance_valid(_pf_pour_rate): _pf_pour_rate.editable = not enabled
 	if _workbench != null and _workbench._liquids != null:
 		_workbench._liquids.normalize_water.disabled = enabled
+
+func _set_pf_pour_rate(rate: int) -> void:
+	host.workbench_water_options["pressure_bulk_ballistic_pour"] = rate
+	_pf_pour.set_pressed_no_signal(rate > 0)
+	if is_instance_valid(_pf_pour_rate): _pf_pour_rate.set_value_no_signal(rate)
+
+# Stage an entire profile rather than depending on the previous transport toggle history.
+# Gas policy, worker pool, other liquid assignments and authored cells are not replaced.
+func stage_water_profile(index: int) -> bool:
+	if index < 0 or index >= WATER_PROFILES.size() or not host.pending_microscenario_apply.is_empty(): return false
+	var entry: Array = WATER_PROFILES[index]
+	if bool(entry[1]):
+		if not _option_on("workbench_wave_flow"): _set_wave(true)
+		if not _option_on("workbench_wave_flow"): return false
+		for i: int in WAVE_PRESETS.size():
+			if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
+		var overrides := {}
+		if index == 6:
+			overrides = {"workbench_wave_coast":256,"workbench_wave_substeps":3,"workbench_wave_spill_launch_speed":512,"workbench_wave_spill_launch_budget":1024}
+		elif index == 10:
+			overrides = {"workbench_wave_coast":128,"workbench_wave_substeps":2,"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512}
+		for key: String in overrides:
+			host.workbench_water_options[key] = int(overrides[key])
+			if _wave_fields.has(key): _wave_fields[key].set_value_no_signal(int(overrides[key]))
+			if _spill_fields.has(key): _spill_fields[key].set_value_no_signal(int(overrides[key]))
+	else:
+		var family := "freemass_v1" if index == 0 else "pressure_flow_v1"
+		var variant := "reference" if index == 0 else "cached_dormant"
+		if not _stage_solver(family,variant): return false
+		host.workbench_water_options["pressure_bulk_transport"] = bool(entry[2])
+		_pf_bulk.set_pressed_no_signal(bool(entry[2]))
+		_set_pf_pour_rate(int(entry[3]))
+		host.workbench_water_options["pressure_bulk_inertia"] = bool(entry[4])
+		_pf_inertia.set_pressed_no_signal(bool(entry[4]))
+		var ballistic := int(entry[3]) > 0
+		_construction("workbench_ballistic",ballistic)
+		_ballistic.set_pressed_no_signal(ballistic)
+		_construction("workbench_face_release",false)
+		_face.set_pressed_no_signal(false)
+	_update_wave_controls()
+	_sync_studio_solver()
+	_fallback_message = "%s staged; Apply or Load / reset. Native World unchanged." % str(entry[0])
+	_wave_notice.text = _fallback_message
+	return true
 
 func _stage_plain_freemass() -> void:
 	_stage_solver("freemass_v1","reference")

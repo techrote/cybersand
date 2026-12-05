@@ -219,6 +219,25 @@ WorldConfig make_config(const Args& a, int w, int h) {
     cfg.pressure_gas_compartment_capacity = static_cast<std::uint16_t>(a.num("c2048", 0) != 0 ? 2048 : 1024);
     const auto variant = a.get("variant", "2");
     if (variant == "wave") cfg.wave_flow.enabled = true;  // contextual bulk-law reference
+    // Mirrors accepted gameplay and #922's Fast Lip reference; balanced is exploratory.
+    if (variant == "wavegame" || variant == "wavefast" || variant == "wavebalanced") {
+        auto& wave = cfg.wave_flow;
+        wave.enabled = true; wave.substeps = 2; wave.gain = 32; wave.deep_gain = 32; wave.floor_gain = 1024;
+        wave.flux_smoothing = 16; wave.coast = 32; wave.empty_pour_shift = 2; wave.damp_shift = 16;
+        wave.calm_damp_shift = 8; wave.calm = 128; wave.stick = 128; wave.sleep_after = 90; wave.body_push_by_mass = 1;
+        wave.spill.enabled = true; wave.spill.sheet_rate = 64; wave.spill.coyote_ticks = 4; wave.spill.full_face = 1;
+        wave.spill.fall = 3; wave.spill.draw = 127; wave.spill.draw_head = 255; wave.spill.deep_draw = 64;
+        wave.spill.launch_budget = 128;
+        if (variant == "wavefast") {
+            wave.coast = 256; wave.substeps = 3; wave.spill.launch_speed = 512; wave.spill.launch_budget = 1024;
+        } else if (variant == "wavebalanced") {
+            wave.coast = 128; wave.spill.launch_speed = 384; wave.spill.launch_budget = 512;
+        }
+        cfg.inertial_signed_vertical = false;
+        cfg.ballistic_water.enabled = true;
+        cfg.ballistic_water.face_release = false;
+        cfg.ballistic_water.capacity = static_cast<std::uint32_t>(a.num("bcap", wave.spill.launch_budget > 256 ? 32768 : 4096));
+    }
 #ifndef PF_RENAISSANCE_BASELINE
     if (variant == "bulk") { cfg.wave_flow.enabled = true; cfg.bulk_pressure_pockets = true; }
     if (variant == "b2") {
@@ -229,7 +248,7 @@ WorldConfig make_config(const Args& a, int w, int h) {
             cfg.water_experiment_policy = WaterExperimentPolicy(static_cast<std::uint8_t>(a.num("massbits", 8)));
     }
 #endif
-    if (variant != "fm" && variant != "wave") {
+    if (variant != "fm" && variant != "wave" && variant != "wavegame" && variant != "wavefast" && variant != "wavebalanced") {
         auto request = LiquidSolverPolicy::default_request();
         request[21] = 3;
         request[22] = (variant == "bulk" || variant == "b2") ? 2 : std::stoi(variant);
@@ -242,6 +261,33 @@ WorldConfig make_config(const Args& a, int w, int h) {
         cfg.liquid_solver_policy = *decoded.policy;
     }
     return cfg;
+}
+
+// Untimed diagnostics. Visible grid mass is a spatial proxy, not the full
+// conserved ledger; overfill and ballistic quantity are reported separately.
+void hydro_sample(const World& world, const Scene& scene, long long tick) {
+    std::uint64_t mass = 0, mx = 0, my = 0, upper = 0, left = 0;
+    int minx = scene.width, maxx = -1, miny = scene.height, maxy = -1;
+    for (int y = 0; y < scene.height; ++y) for (int x = 0; x < scene.width; ++x) {
+        if (world.get(x,y) != kWater) continue;
+        const auto q = static_cast<std::uint64_t>(world.liquid_mass(x,y));
+        if (!q) continue;
+        mass += q; mx += q * static_cast<std::uint64_t>(x); my += q * static_cast<std::uint64_t>(y);
+        if (y < scene.height / 2) upper += q;
+        if (x < scene.width / 2) left += q;
+        minx = std::min(minx,x); maxx = std::max(maxx,x);
+        miny = std::min(miny,y); maxy = std::max(maxy,y);
+    }
+    const auto q = world.quantity_ledger();
+    std::uint64_t produced = q.baseline_water, consumed = 0;
+    for (const auto& flow : q.kinds) { produced += flow.produced; consumed += flow.consumed; }
+    require(produced >= consumed && q.water_visible + q.water_overfill + q.water_ballistic == produced - consumed,
+            "hydro quantity ledger did not close at tick " + std::to_string(tick));
+    std::cout << "HYDRO tick=" << tick << " grid_mass=" << mass << " upper_mass=" << upper << " left_mass=" << left
+              << " cx=" << (mass ? static_cast<double>(mx)/mass : -1.0) << " cy=" << (mass ? static_cast<double>(my)/mass : -1.0)
+              << " width=" << (mass ? maxx-minx+1 : 0) << " height=" << (mass ? maxy-miny+1 : 0)
+              << " visible=" << q.water_visible << " overfill=" << q.water_overfill << " ballistic=" << q.water_ballistic
+              << " parcels=" << world.ballistic_parcel_count() << " produced=" << produced << " consumed=" << consumed << '\\n';
 }
 
 double pct(std::vector<double> v, double p) {
@@ -304,6 +350,9 @@ int main(int argc, char** argv) {
         Fnv stream;
         std::uint64_t lcg = 0x9E3779B97F4A7C15ULL;
         const auto total = warmup + ticks;
+        const auto hydro = a.num("hydro", 0);
+        require(hydro >= 0, "hydro sample interval must be nonnegative");
+        if (hydro > 0) hydro_sample(world, scene, 0);
         const auto wall_start = Clock::now();
         double measured_wall = 0;
         for (long long t = 1; t <= total; ++t) {
@@ -387,6 +436,7 @@ int main(int argc, char** argv) {
                     pp << '\n';
                 }
             }
+            if (hydro > 0 && (t % hydro == 0 || t == total)) hydro_sample(world, scene, t);
             if ((verify > 0 && t % verify == 0) || t == total) {
                 const auto h = world.physical_state_hash();
                 stream.add(h);
@@ -413,7 +463,7 @@ int main(int argc, char** argv) {
                   << "RESULT scene=" << name << " w=" << scene.width << " h=" << scene.height
                   << " workers=" << cfg.worker_threads << " variant=" << a.get("variant", "2") << " gas=" << a.num("gas", 0)
                   << " bodies=" << bodies << " edits=" << edits << " camera=" << camera << " fine=" << a.num("fine", 0) << " gascad=" << a.num("gascad", 1) << " atm=" << a.num("atm", 16384) << " recheck=" << a.num("recheck", 0)
-                  << " ticks=" << ticks
+                  << " ticks=" << ticks << " hydro=" << hydro
                   << " mean_ms=" << ms(mean / n) << " p50_ms=" << ms(pct(samples, 0.5)) << " p95_ms=" << ms(pct(samples, 0.95))
                   << " p99_ms=" << ms(pct(samples, 0.99)) << " max_ms=" << ms(pct(samples, 1.0))
                   << " prep_ms=" << ms(mp / n) << " gas_ms=" << ms(mg / n) << " head_ms=" << ms(mh / n)

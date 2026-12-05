@@ -86,6 +86,24 @@ for the supported domain and preserved limitations. The
 [original investigation](../audits/2026-12-03-pf-renaissance-001.md) retains the
 selected spike correction, measurements and accepted performance trade-offs.
 
+## Water Dynamics 006 (experimental)
+
+The Solvers & scenes tab adds a **Stage Water profile** action and ten matched
+Water experiments. Select a profile, Stage, then Apply or Load / reset. Scene
+load is destructive to the current authored canvas; save first. Profile choices
+are requests, not active-native acknowledgements. PF profiles retain the existing
+shared gas policy; compare like gas settings. Standard PF uses cached/dormant
+PressureFlow with bulk disabled; the owner reference uses bulk, pour 8 and inertia.
+The pour rate now exposes the admitted 0–32 range. Wave Fast Lip reproduces the
+#922 parameter point (3 rounds, coast 256, throw 512, 1024 releases); balanced
+lip (2 rounds, coast 128, throw 384, 512 releases) is an unqualified candidate.
+High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
+all launch defaults are unchanged. A profile does not modify worker count,
+other material assignments, or introduce a new simulation owner.
+
+See [the experimental campaign](../audits/water-dynamics-006/README.md) for
+reproduction commands and outstanding admission evidence.
+
 ## Body push (Water force on actors)
 
 **Bodies (Rapier actors)** on the Wave tab sets how hard Wave Water pushes
