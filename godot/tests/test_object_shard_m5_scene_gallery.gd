@@ -266,6 +266,20 @@ func gallery_material_tools() -> void:
 	check(record.tool_readback[1].stored_material==3 and int(record.tool_readback[1].actual.state_a)==int(workshop._world.get_water_experiment_policy().maximum),
 		"Water paint carries the selected native full quantity")
 	check(record.tool_readback[2].stored_material==8 and int(record.tool_readback[2].actual.temperature)==1200,"Lava paint preserves its authored thermal state")
+	record["native_inspection"] = []
+	workshop._tool = 0
+	for point: Vector2i in points:
+		var before: Array = complete_inventory(workshop._owner).complete_material_counts
+		tool_click(point,true)
+		var inspected: Dictionary = workshop._cell_inspection.duplicate(true)
+		var direct: Dictionary = workshop._world.object_shard_inspect_cell(point)
+		var after: Array = complete_inventory(workshop._owner).complete_material_counts
+		record.native_inspection.append({"observation":inspected,"direct":direct,"before":before,"after":after})
+		check(inspected.get("representation","")=="native" and not inspected.get("owns_material",true),"click inspector observes native custody without claiming material")
+		check(inspected.payload.material==direct.material and inspected.payload.state_a==direct.state_a
+			and inspected.payload.state_b==direct.state_b and inspected.payload.temperature==direct.temperature,
+			"native cell inspector preserves exact environmental payload")
+		check(before==after,"native inspection changes no material census")
 	# Restart before the thermal coherent witness so unrelated Water/Lava cannot
 	# substitute for the specifically challenged native stateful transfer gate.
 	workshop._replace_world()
@@ -288,6 +302,11 @@ func gallery_material_tools() -> void:
 			if int(shard.materials[index])==7 and int(shard.states_b[index])>0:
 				burning += 1
 	check(burning>0,"actual coherent Wood ignition stores existing combustion state")
+	workshop._tool = 0
+	tool_click(Vector2i(54,60),true)
+	record["burning_inspection"] = workshop._cell_inspection.duplicate(true)
+	check(record.burning_inspection.get("representation","")=="full" and int(record.burning_inspection.payload.state_b)>0,
+		"coherent cell inspector reads actual burning state from selected occupied material")
 	var transfer: Dictionary = workshop._owner.request_m5_transfer(workshop._selected,true)
 	record["stateful_transfer"] = transfer.duplicate(true)
 	record["after_stateful_refusal"] = gallery_observation()
@@ -302,6 +321,39 @@ func gallery_material_tools() -> void:
 			if body.id == before.id and body.states_b != before.states_b:
 				changed_burning_state = true
 	check(changed_burning_state,"retained coherent combustion continues after stateful transfer refusal")
+	workshop._present()
+	check(workshop._cell_inspection.tick==record.burning_inspection.tick and
+		workshop._cell_inspection_label.text.contains("current tick %d" % workshop._world.get_tick_index()),
+		"historical inspected state remains explicitly separate from continuing current time")
+	# Inspect an actual occupied compact cell after source material has left its
+	# full parent. Its former parent bounds must not intercept this selection.
+	workshop._scenario = 0
+	workshop._replace_world()
+	workshop._split_selected()
+	var compact_receipt: Dictionary = workshop._transfer_compact()
+	if check(compact_receipt.get("accepted",false),"compact inspection fixture is materially acknowledged"):
+		var status: Dictionary = workshop._owner.m5_status()
+		var compact: Dictionary = status.microfragments[0]
+		var atom: Dictionary = compact.inventory[0]
+		var pose: Array = compact.observation.pose
+		var transform := Transform2D(float(pose[2]),Vector2(float(pose[0]),float(pose[1])))
+		var cell: int = int(atom.local_index)
+		var local := Vector2(float(cell%int(compact.bounds[2]))+0.5,float(cell/int(compact.bounds[2]))+0.5)
+		var before: Array = workshop._renaissance_census(status)
+		var inspected: Dictionary = workshop._inspect_renaissance_cell(workshop._origin+(transform*local)*workshop._scale)
+		var detached_copy: Dictionary = inspected.duplicate(true)
+		inspected.payload.material = 1
+		var after_status: Dictionary = workshop._owner.m5_status()
+		record["compact_inspection"] = {"observation":detached_copy,"inventory":compact.inventory.duplicate(true),
+			"destination_generation":str(compact.observation.destination_generation),"slot":compact.slot,
+			"before":before,"after":workshop._renaissance_census(after_status),
+			"stored_inspection":workshop._cell_inspection.duplicate(true),"receipt":compact_receipt.duplicate(true)}
+		check(detached_copy.get("representation","")=="compact" and detached_copy.slot==0,
+			"occupied compact cell is selected through its actual completed transform")
+		check(workshop._compact_slot==0 and workshop._compact_picker.selected==0,"compact inspection selects the matching explicit retirement slot")
+		check(before==record.compact_inspection.after and workshop._cell_inspection.payload.material==43
+			and after_status.microfragments[0].inventory[0].material==43,
+			"mutating returned inspection cannot change retained snapshot or authoritative compact material")
 
 
 func run() -> void:

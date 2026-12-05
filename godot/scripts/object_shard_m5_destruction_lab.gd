@@ -62,6 +62,10 @@ var _cursor_cell := Vector2i(-1,-1)
 var _show_supports: bool = true
 var _advanced_controls: VBoxContainer
 var _layout_queued: bool = false
+var _cell_inspection: Dictionary = {}
+var _cell_inspection_label: Label
+var _material_labels: Dictionary = {}
+var _compact_picker: OptionButton
 
 
 
@@ -186,6 +190,12 @@ func _make_ui() -> void:
 	_detail_panel = VBoxContainer.new()
 	_detail_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail_scroll.add_child(_detail_panel)
+	_cell_inspection_label = Label.new()
+	_cell_inspection_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_cell_inspection_label.add_theme_font_size_override("font_size",16)
+	_cell_inspection_label.add_theme_color_override("font_color",Color("#a8c6ce"))
+	_cell_inspection_label.visible = false
+	_detail_panel.add_child(_cell_inspection_label)
 	var selected := Label.new()
 	selected.text = "SELECTED COHERENT MATERIAL"
 	selected.add_theme_font_size_override("font_size",20)
@@ -270,6 +280,8 @@ func _replace_world() -> void:
 	_batch_selection.clear()
 	_diagnostic_events.clear()
 	_component_inspection.clear()
+	_cell_inspection.clear()
+	_cell_inspection_label.visible = false
 	_representation_policy.reset()
 	_last_policy_frontier.clear()
 	_policy_resume_after_retirement = false
@@ -368,8 +380,10 @@ func _present() -> void:
 	if _owner == null or _stopped or not _frame.get("ok",false):
 		return
 	var status: Dictionary = _owner.m5_presentation_status(_representation_overlay) if _owner.has_method("m5_presentation_status") else _owner.m5_status()
-	_display_compacts = status.get("microfragments",[]).duplicate(true)
-	_display_claims = status.get("motion",[]).duplicate(true)
+	# Native presentation values are already detached; these consumers only
+	# read them. Avoid another deep copy of the optional 4,096-claim overlay.
+	_display_compacts = status.get("microfragments",[])
+	_display_claims = status.get("motion",[])
 	var counts: Array = _renaissance_census(status)
 	var lines: Array[String] = []
 	for compact: Dictionary in _display_compacts:
@@ -399,6 +413,14 @@ func _present() -> void:
 		_m5_details.text += "\n\nSELECTED BATCH\n" + str(_batch_selection)
 	if _diagnostics_enabled and _auto_retire_resting:
 		_m5_details.text += "\nCompact policy observation %.3f ms" % (float(_last_policy_usec)/1000.0)
+	if not _cell_inspection.is_empty():
+		_cell_inspection_label.visible = true
+		var cell: Dictionary = _cell_inspection.payload
+		var coordinate: Array = _cell_inspection.local_cell if _cell_inspection.has("local_cell") else _cell_inspection.world_cell
+		_cell_inspection_label.text = "CLICKED MATERIAL\n%s · %s (%d)\n%s cell (%d, %d)\nState A %d · State B %d · temperature %d\nSnapshot at tick %d; current tick %d. Click material again to refresh.\n" % [
+			str(_cell_inspection.owner_label),str(cell.material_name),int(cell.material),
+			"Local" if _cell_inspection.has("local_cell") else "World",int(coordinate[0]),int(coordinate[1]),
+			int(cell.state_a),int(cell.state_b),int(cell.temperature),int(_cell_inspection.tick),int(_frame.tick)]
 	_overlay.queue_redraw()
 
 
@@ -721,11 +743,11 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	column.add_child(_advanced_controls)
 	var compact_row := HFlowContainer.new()
 	_advanced_controls.add_child(compact_row)
-	var slots := OptionButton.new()
+	_compact_picker = OptionButton.new()
 	for slot: int in range(4):
-		slots.add_item("Compact slot %d" % slot)
-	slots.item_selected.connect(func(index: int) -> void: _compact_slot = index)
-	compact_row.add_child(slots)
+		_compact_picker.add_item("Compact slot %d" % slot)
+	_compact_picker.item_selected.connect(func(index: int) -> void: _compact_slot = index)
+	compact_row.add_child(_compact_picker)
 	_button(compact_row,"Retire if eligible",_retire_renaissance_compact)
 	var policy_row := HFlowContainer.new()
 	policy_row.add_theme_constant_override("separation",12)
@@ -932,7 +954,8 @@ func _export_renaissance_diagnostics() -> void:
 	var report: Dictionary = {"schema":"cybersand.m5.renaissance.owner-diagnostic.v1","scene":scene_file_path,
 		"engine":Engine.get_version_info(),"platform":OS.get_name(),"display":_display_observation(),
 		"native_tick":_world.get_tick_index(),"complete_material_counts":_renaissance_census(status),
-		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
+		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,
+		"cell_inspection":_cell_inspection,"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
 	report["representation_policy"] = _representation_policy.status()
 	report["policy_enabled"] = {"route_after_cut":_auto_route_after_cut,"resting_retirement":_auto_retire_resting}
 	report["authored_scene"] = {"scenario":_active_scenario,"key":_gallery_recipe.get("key","original-fixture"),
@@ -978,10 +1001,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_select_renaissance_batch(event.position)
 			elif event.pressed:
 				_batch_selection.clear()
-				var hit: Dictionary = _renaissance_body_at(event.position)
-				if not hit.is_empty():
-					_selected = int(hit.id)
-					_present()
+				_inspect_renaissance_cell(event.position)
 		elif _tool == 6:
 			if event.pressed:
 				_rectangle_start = at
@@ -1027,6 +1047,85 @@ func _renaissance_body_at(screen: Vector2) -> Dictionary:
 		if cell<shard.roles.size() and int(shard.roles[cell]) == 1:
 			return {"id":int(id),"cell":cell,"local":local}
 	return {}
+
+
+func _renaissance_material_name(material: int) -> String:
+	# A cold, read-only lookup from the loaded native catalogue. It is never
+	# consulted by authoring, chemical rules or representation eligibility.
+	if _material_labels.is_empty() and ClassDB.class_exists(&"CyberDemoBridge"):
+		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+		if bridge != null and bridge.has_method("inspect_material_catalogue"):
+			var catalogue: Dictionary = bridge.inspect_material_catalogue()
+			for entry: Dictionary in catalogue.get("materials",[]):
+				_material_labels[int(entry.id)] = str(entry.name)
+	return str(_material_labels.get(material,"material %d" % material))
+
+
+func _renaissance_compact_at(screen: Vector2) -> Dictionary:
+	var world_point: Vector2 = (screen-_origin)/_scale
+	for compact: Dictionary in _display_compacts:
+		if not compact.get("active",false):
+			continue
+		var pose: Array = compact.observation.pose
+		var transform := Transform2D(float(pose[2]),Vector2(float(pose[0]),float(pose[1])))
+		var local := Vector2i((transform.affine_inverse()*world_point).floor())
+		var width: int = int(compact.bounds[2])
+		if not Rect2i(0,0,width,int(compact.bounds[3])).has_point(local):
+			continue
+		for atom: Dictionary in compact.inventory:
+			if int(atom.local_index) == local.y*width+local.x:
+				return {"slot":int(compact.slot),"generation":str(compact.observation.destination_generation),
+					"local":local,"atom":atom.duplicate(true),"pose":pose.duplicate()}
+	return {}
+
+
+func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
+	if _owner == null or _stopped or _renaissance_busy():
+		return {"ok":false,"reason":"completed_material_frontier_required"}
+	# Refresh the detached published geometry once on explicit inspection. No
+	# additional native claim traversal is added to the presentation loop.
+	_present()
+	var at := Vector2i(((screen-_origin)/_scale).floor())
+	if not Rect2i(Vector2i.ZERO,_extent).has_point(at):
+		return {"ok":false,"reason":"outside_world"}
+	var observation: Dictionary = {"ok":true,"tick":int(_frame.tick),"world_cell":[at.x,at.y],
+		"native_instance_id":str(_world.get_instance_id()),"owns_material":false,
+		"scope":"Detached clicked payload; does not admit a transfer or preserve a live save"}
+	var hit: Dictionary = _renaissance_body_at(screen)
+	if not hit.is_empty():
+		var shard: Dictionary = _owner._find_material(int(hit.id))
+		var index: int = int(hit.cell)
+		_selected = int(hit.id)
+		observation.merge({"representation":"full","source_id":str(hit.id),"generation":str(shard.generation),
+			"material_revision":str(shard.material_revision),"geometry_revision":str(shard.geometry_revision),
+			"local_cell":[hit.local.x,hit.local.y],"local_index":index,"owner_label":"Coherent body %s" % str(hit.id),
+			"payload":{"material":int(shard.materials[index]),"state_a":int(shard.states_a[index]),
+				"state_b":int(shard.states_b[index]),"temperature":int(shard.temperature[index])}})
+	else:
+		var compact: Dictionary = _renaissance_compact_at(screen)
+		if not compact.is_empty():
+			_compact_slot = int(compact.slot)
+			_compact_picker.select(_compact_slot)
+			observation.merge({"representation":"compact","slot":compact.slot,"generation":compact.generation,
+				"local_cell":[compact.local.x,compact.local.y],"local_index":int(compact.atom.local_index),
+				"owner_label":"Compact slot %d · generation %s" % [compact.slot,compact.generation],
+				"payload":{"material":int(compact.atom.material),"state_a":int(compact.atom.state_a),
+					"state_b":int(compact.atom.state_b),"temperature":int(compact.atom.temperature)}})
+		else:
+			var native: Dictionary = _world.object_shard_inspect_cell(at)
+			if not native.get("ok",false):
+				return native.duplicate(true)
+			observation.merge({"representation":"native" if native.get("owner","")=="World" else "projected",
+				"owner_label":"Native World" if native.get("owner","")=="World" else str(native.get("owner","unknown")),
+				"native_readback":native.duplicate(true),
+				"payload":{"material":int(native.material),"state_a":int(native.state_a),
+					"state_b":int(native.state_b),"temperature":int(native.temperature)}})
+	observation.payload["material_name"] = _renaissance_material_name(int(observation.payload.material))
+	_cell_inspection = observation.duplicate(true)
+	_detail_scroll.scroll_vertical = 0
+	_notice.text = "%s inspected. Payload snapshot is shown above the coherent-body controls." % observation.owner_label
+	_present()
+	return observation.duplicate(true)
 
 
 func _queue_renaissance_rectangle(first: Vector2i, last: Vector2i) -> void:
