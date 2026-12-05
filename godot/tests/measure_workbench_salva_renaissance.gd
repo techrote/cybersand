@@ -68,8 +68,9 @@ func population_frontier(size: int, basin: int) -> Dictionary:
 		if not point.is_finite():
 			nonfinite += 1
 			continue
-		if not Rect2(0,0,size,size).has_point(point): outside_world += 1
-		if not Rect2(0,0,basin,basin).has_point(point): outside_basin += 1
+		if not Rect2(Vector2.ZERO,Vector2(host.world_extent)).has_point(point): outside_world += 1
+		var basin_extent := Vector2(host.world_extent) if report.has("canvas_git_blob") else Vector2(basin,basin)
+		if not Rect2(Vector2.ZERO,basin_extent).has_point(point): outside_basin += 1
 		var canvas: Vector2 = bench.salva.presentation.get_global_transform_with_canvas() \
 			* bench.salva.presentation.world_to_local(point.floor()+Vector2(0.5,0.5))
 		if view.has_point(point) and canvas_rect.has_point(canvas):
@@ -87,6 +88,71 @@ func population_frontier(size: int, basin: int) -> Dictionary:
 		"logical_viewport_rect":[viewport.position.x,viewport.position.y,viewport.size.x,viewport.size.y],
 		"canvas_to_framebuffer":str(canvas_to_framebuffer),
 		"committed_view_size":str(host.workbench_presentation_frame.get("view_size",Vector2i.ZERO))}
+# The recovered rectangle export is an authentic material plane, not an
+# original complete Workbench save. A new deterministic particle lattice is
+# intentionally labelled as such and shared across boundary alternatives.
+const ADV2_BLOB := "d110d929791429817e41068fdcdb7d59779314ef"
+func load_adv2(path: String, radius: int, population: int) -> Dictionary:
+	var raw := FileAccess.get_file_as_bytes(path)
+	var hash := HashingContext.new()
+	if hash.start(HashingContext.HASH_SHA1) != OK: return {"error":"canvas hash unavailable"}
+	var prefix := ("blob %d" % raw.size()).to_utf8_buffer()
+	prefix.append(0)
+	hash.update(prefix)
+	hash.update(raw)
+	var identity := hash.finish().hex_encode()
+	if identity != ADV2_BLOB: return {"error":"canvas blob identity mismatch","observed_blob":identity}
+	var lines := raw.get_string_from_utf8().strip_edges().split("\n",false)
+	if lines.size()!=1531 or lines[0]!="1280 1024": return {"error":"unexpected authenticated export layout"}
+	var extent := Vector2i(1280,1024)
+	var material := PackedByteArray()
+	material.resize(extent.x*extent.y)
+	var hard: Array = []
+	var water: Array = []
+	var counts := {1:0,3:0}
+	for line_index: int in range(1,lines.size()):
+		var words := lines[line_index].strip_edges().split(" ",false)
+		if words.size()!=5: return {"error":"rectangle arity"}
+		for word: String in words:
+			if not word.is_valid_int(): return {"error":"rectangle field"}
+		var x := int(words[0])
+		var y := int(words[1])
+		var w := int(words[2])
+		var h := int(words[3])
+		var id := int(words[4])
+		if id not in [1,3] or w<1 or h<1 or x<0 or y<0 or x+w>extent.x or y+h>extent.y: return {"error":"rectangle bounds or material"}
+		for yy: int in range(y,y+h):
+			for xx: int in range(x,x+w):
+				var at: int = yy*extent.x+xx
+				if material[at]!=0: return {"error":"rectangle overlap"}
+				material[at]=id
+		counts[id]+=w*h
+		if id==1: hard.append([x,y,w,h,id])
+		else: water.append([x,y,w,h,id])
+	if counts[1]!=138272 or counts[3]!=115001: return {"error":"material population mismatch"}
+	var candidates := PackedVector2Array()
+	var padding: int = radius+6
+	for y: int in range(radius,extent.y-radius,radius*2):
+		for x: int in range(radius,extent.x-radius,radius*2):
+			if material[y*extent.x+x]!=3: continue
+			var blocked := false
+			for dy: int in range(-padding,padding+1):
+				if blocked: break
+				for dx: int in range(-padding,padding+1):
+					if dx*dx+dy*dy>padding*padding or x+dx<0 or y+dy<0 or x+dx>=extent.x or y+dy>=extent.y: continue
+					if material[(y+dy)*extent.x+x+dx]==1:
+						blocked=true
+						break
+			if not blocked: candidates.append(Vector2(x,y))
+	if candidates.size()<population: return {"error":"matched population does not fit authenticated Water plane","eligible":candidates.size()}
+	var points := PackedVector2Array()
+	# Evenly distribute the selected rows over the complete raster-ordered
+	# candidate roster; selection is independent of the actual collider policy.
+	for i: int in range(population):
+		points.append(candidates[floori(float(i)*candidates.size()/population)])
+	return {"extent":extent,"hard":hard,"water":water,"points":points,"eligible":candidates.size(),
+		"blob":identity,"sha256":FileAccess.get_sha256(path),"hard_cells":counts[1],"water_cells":counts[3]}
+
 func run() -> void:
 	output = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
 	if output.is_empty(): output = ProjectSettings.globalize_path("user://workbench-salva-profile")
@@ -105,13 +171,25 @@ func run() -> void:
 	var intervals := int(arg("--profile-intervals","120"))
 	var workers := int(arg("--profile-workers","0"))
 	var horizon := arg("--profile-horizon","fixed_intervals")
-	if radius not in [4,8,12,16] or boundary_mode not in [0,1,2,4,8,16] or segments not in [1,2,3,4,6,8] or terrain not in ["simple","detailed"]:
+	if radius not in [4,5,8,12,16] or boundary_mode not in [0,1,2,4,8,16] or segments not in [1,2,3,4,6,8] or terrain not in ["simple","detailed"]:
 		failures.append("invalid radius, boundary, segments or terrain"); await finish(); return
 	if population<0 or population>8192 or size not in [512,1024,2048] or basin<128 or basin>size \
 		or mode not in ["native","salva"] or bodies<0 or bodies>8 or seconds<0 or seconds>120 or intervals<1 or intervals>7200 \
 		or horizon not in ["dual_minimum","fixed_intervals"] or (mode=="native" and population!=0) \
 		or (horizon=="dual_minimum" and seconds<1) or (horizon=="fixed_intervals" and population==0 and bodies==0):
 		failures.append("bounded profile arguments"); await finish(); return
+	var canvas_path := arg("--profile-canvas","")
+	var recovered: Dictionary = {}
+	var authored_extent := Vector2i(size,size)
+	var authored_view := Vector2i(basin,basin)
+	if not canvas_path.is_empty():
+		if mode!="salva" or native_water or bodies!=0 or boundary_mode not in [0,1,2,4]:
+			failures.append("adv2 matched profile requires external particle Water, no actors or native Water, and boundary 0/1/2/4"); await finish(); return
+		recovered=load_adv2(canvas_path,radius,population)
+		if recovered.has("error"):
+			failures.append(str(recovered)); await finish(); return
+		authored_extent=recovered.extent
+		authored_view=authored_extent
 	ProjectSettings.set_setting("cybersand/native_worker_threads",workers)
 	report = {"schema":"workbench-salva-renaissance-profile-v1","population_requested":population,
 		"particle_radius":radius,"boundary_mode":boundary_mode,"solver_segments_requested":segments,"terrain":terrain,
@@ -126,6 +204,14 @@ func run() -> void:
 		"horizon":horizon,"effective_rayon_num_threads":OS.get_environment("RAYON_NUM_THREADS"),
 		"operating_recommendations_eligible":false,
 		"physical_owner_acceptance":false}
+	if not recovered.is_empty():
+		report["terrain"]="authenticated_adv2_export"
+		report["canvas_git_blob"]=recovered.blob
+		report["canvas_sha256"]=recovered.sha256
+		report["actual_extent"]=[authored_extent.x,authored_extent.y]
+		report["eligible_lattice_candidates"]=recovered.eligible
+		report["original_material_counts"]={"hard":recovered.hard_cells,"water":recovered.water_cells}
+		report["canvas_scope"]="original rectangle plane; regenerated particle initialization, not original complete Workbench save"
 	var ready := FileAccess.open(output.path_join("profile-process.json"),FileAccess.WRITE)
 	ready.store_string(JSON.stringify(report)); ready.close()
 	root.size = Vector2i(1920,1080)
@@ -142,7 +228,7 @@ func run() -> void:
 	host.simulation_worker.set_worker_participation_sampling(true)
 	if not await wait_for(installed,"initial native installation"):
 		await finish(); return
-	var setup := Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(size,size))
+	var setup := Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),authored_extent)
 	setup.edits = [[8,8,12,basin-16,Setup.WALL],[basin-20,8,12,basin-16,Setup.WALL],[8,basin-20,basin-16,12,Setup.WALL]]
 	if native_water: setup.edits.append([basin-160,basin-120,112,80,Setup.WATER])
 	# Deterministic irregular floor, not a copy of the owner adv2 canvas.
@@ -156,8 +242,9 @@ func run() -> void:
 	var lowest_initial_y: int = basin-20-relief-radius-4
 	var initial_columns: int = maxi(1,floori(float(basin-2*margin)/spacing)+1)
 	var highest_initial_y: int = lowest_initial_y-floori(float(maxi(population,1)-1)/initial_columns)*spacing
+	if not recovered.is_empty(): setup.edits=recovered.hard
 	report["fixture_edit_count"] = setup.edits.size()
-	report["fixture_geometry"] = "deterministic synthetic basin; not owner adv2"
+	report["fixture_geometry"] = "authenticated adv2 hard material plane" if not recovered.is_empty() else "deterministic synthetic basin; not owner adv2"
 	var initial_body_y: int = mini(basin-70,highest_initial_y-32) if population>0 else basin-70
 	for index: int in range(bodies): setup.actors.append(Setup.instance(Setup.BARREL,index+1,Vector2(100+index*46,initial_body_y)))
 	report["initial_bodies"] = {"first_x":100,"spacing_x":46,"center_y":initial_body_y,
@@ -167,7 +254,7 @@ func run() -> void:
 		failures.append("profile setup refused"); await finish(); return
 	# The ordinary environment camera frames the same local basin in every
 	# World-size control. It does not alter the native active region or physics.
-	bench._set_view(Vector2.ZERO,Vector2i(basin,basin))
+	bench._set_view(Vector2.ZERO,authored_view)
 	if mode == "salva":
 		if not bool(host.salva_set_particle_radius(float(radius)).get("accepted",false)) \
 				or not bool(host.salva_set_boundary_block(boundary_mode).get("accepted",false)) \
@@ -181,19 +268,28 @@ func run() -> void:
 		var points := PackedVector2Array()
 		var columns: int = initial_columns
 		for index: int in range(population): points.append(Vector2(margin+(index%columns)*spacing,lowest_initial_y-floori(float(index)/columns)*spacing))
-		if not points.is_empty() and points[-1].y<24:
+		if not recovered.is_empty(): points=recovered.points
+		if recovered.is_empty() and not points.is_empty() and points[-1].y<24:
 			failures.append("population does not fit bottom-supported authored basin"); await finish(); return
 		report["initial_condition"] = {"kind":"deterministic_lattice_above_relief","spacing":spacing,"columns":columns,
 			"floor_top_y":basin-20-relief,"lowest_center_y":lowest_initial_y,"rows_extend_upward":true,
 			"highest_center_y":points[-1].y if not points.is_empty() else null,
 			"initial_velocity":[0,0],"same_local_basin_for_extent_comparisons":basin==512}
+		if not recovered.is_empty():
+			report["initial_condition"]={"kind":"matched_regenerated_adv2_water_lattice","spacing":spacing,"hard_clearance_cells":radius+6,"eligible":recovered.eligible,"requested":population,"initial_velocity":[0,0]}
+			var initial := FileAccess.open(output.path_join("initial-particle-centres.json"),FileAccess.WRITE)
+			if initial==null: failures.append("initial particle witness unavailable"); await finish(); return
+			var serialized: Array = []
+			for point: Vector2 in points: serialized.append([point.x,point.y])
+			initial.store_string(JSON.stringify(serialized)+"\n")
+			initial.close()
 		for start: int in range(0,points.size(),2048):
 			var batch := points.slice(start,mini(start+2048,points.size()))
 			var receipt: Dictionary = host.workbench_salva.admit(batch)
 			if not receipt.get("accepted",false) or int(receipt.get("admitted",0))!=batch.size():
 				failures.append("bounded admission: "+str(receipt)); await finish(); return
 	if not await wait_for(func() -> bool:
-		return host.workbench_presentation_frame.get("view_size",Vector2i.ZERO)==Vector2i(basin,basin) \
+		return host.workbench_presentation_frame.get("view_size",Vector2i.ZERO)==authored_view \
 			and host.workbench_presentation_frame.get("camera_requested",Vector2.INF)==Vector2.ZERO \
 			and bench.salva.presentation.presented_count==population,
 		"local basin camera and detached population presentation committed before warmup"):
@@ -221,6 +317,8 @@ func measure(seconds: float, intervals: int, key: String, size: int, horizon: St
 	var presentation_ms := PackedFloat64Array()
 	var boundary_native_ms := PackedFloat64Array()
 	var boundary_install_ms := PackedFloat64Array()
+	var coupling_ms := PackedFloat64Array()
+	var previous_coupling := int(host.salva_diagnostics().get("coupling",{}).get("applied",0))
 	var previous_boundary_rebuild := int(report.boundary_at_start.get("chunks_rebuilt",0))
 	var previous_tick := int(begin.native_tick)
 	var previous_step := int(begin.mechanical_intervals)
@@ -252,6 +350,11 @@ func measure(seconds: float, intervals: int, key: String, size: int, horizon: St
 			maxima.native = maxf(maxima.native,host.latest_snapshot.simulation_time_ms)
 			if native_ms.size()<SAMPLE_LIMIT: native_ms.append(host.latest_snapshot.simulation_time_ms)
 			if boundary_native_ms.size()<SAMPLE_LIMIT: boundary_native_ms.append(float(host.latest_snapshot.fluid_boundary_time_ms))
+		var coupling: Dictionary = host.salva_diagnostics().get("coupling",{})
+		var applied: int = int(coupling.get("applied",0))
+		if applied != previous_coupling:
+			previous_coupling=applied
+			if coupling_ms.size()<SAMPLE_LIMIT: coupling_ms.append(float(coupling.get("native_usec",0))/1000.0)
 		var terrain_state: Dictionary = host._workbench_salva_host.boundary_telemetry()
 		var rebuilt: int = int(terrain_state.get("chunks_rebuilt",0))
 		if rebuilt != previous_boundary_rebuild:
@@ -301,6 +404,7 @@ func measure(seconds: float, intervals: int, key: String, size: int, horizon: St
 		"native_observed_tick_ms":distribution(native_ms),
 		"whole_space_solver_ms":distribution(solver_ms),"particle_observation_ms":distribution(observation_ms),
 		"presentation_cpu_command_ms":distribution(presentation_ms),"isolated_fluid_solver_ms":null,
+		"coupling_native_observed_ms":distribution(coupling_ms),
 		"boundary_native_observed_ms":distribution(boundary_native_ms),
 		"boundary_install_changed_observed_ms":distribution(boundary_install_ms),
 		"boundary_at_end":host._workbench_salva_host.boundary_telemetry(),
@@ -321,7 +425,7 @@ func measure(seconds: float, intervals: int, key: String, size: int, horizon: St
 	if raw != null:
 		raw.store_string(JSON.stringify({"units":"milliseconds","frame":frames,"native":native_ms,
 			"solver":solver_ms,"observation":observation_ms,"presentation":presentation_ms,
-			"boundary_native":boundary_native_ms,"boundary_install_changed":boundary_install_ms})+"\n")
+			"boundary_native":boundary_native_ms,"boundary_install_changed":boundary_install_ms,"coupling_native":coupling_ms})+"\n")
 		raw.close()
 	else: failures.append("retained performance samples could not be written")
 	report["population_at_end"] = population_frontier(size,int(report.basin_extent))

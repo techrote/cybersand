@@ -210,7 +210,7 @@ func _hold(reason: String) -> void:
 func relocation_ready() -> bool:
 	if _phase != "ready" or _ticket != 0 or not _deferred.is_empty() or not _fault.is_empty() or _fluid == null: return false
 	var observed: Dictionary = _fluid.call("telemetry")
-	return bool(observed.get("mutation_ready",false)) and str(observed.get("fault","")).is_empty() and int(_native.get("particle_quantity",-1)) == int(observed.get("count",-2)) * int(_native.get("particle_units",0))
+	return bool(observed.get("mutation_ready",false)) and str(observed.get("fault","")).is_empty() and bool(_native.get("balanced",false)) and int(_native.get("escrow_quantity",-1)) == 0 and int(_native.get("particle_units",0)) > 0 and int(_native.get("particle_quantity",-1)) == int(observed.get("count",-2)) * int(_native.get("particle_units",0))
 
 func convert_to_particles(source: Rect2i, points: PackedVector2Array, velocity: Vector2 = Vector2.ZERO) -> Dictionary:
 	if not relocation_ready() or points.is_empty() or not velocity.is_finite():
