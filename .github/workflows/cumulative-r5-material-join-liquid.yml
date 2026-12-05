@@ -1,0 +1,45 @@
+name: Cumulative R5 material join - retained liquids
+on:
+  push:
+    branches: [preflight/cumulative-r5-material-join-001]
+    paths: ['.github/workflows/cumulative-r5-material-join-liquid.yml']
+permissions:
+  contents: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  original-liquid-tests:
+    name: Original retained liquid solver tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', persist-credentials: false, lfs: false}
+      - name: Compile original native test executable without altering tests
+        run: |
+          set -euo pipefail
+          mkdir -p mm-liquid
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} > mm-liquid/source.txt
+          g++-13 --version > mm-liquid/compiler.txt
+          make -j2 CXX=g++-13 DEBUG_FLAGS='-O2 -g' build/tests 2>&1 | tee mm-liquid/build.log
+      - name: Execute retained metadata, pressure and inertia cases
+        run: |
+          set -euo pipefail
+          rc=0
+          for filter in 'LCB-001 liquid policy' 'LCB-001 pressure' 'LCB-002' 'LCB-003 prepared initial pressure' 'LCB-005 inertial' 'Water IN' 'PF renaissance warm fixed-point' 'BW-001 ballistic Water'; do
+            slug=$(echo "$filter" | tr ' ' '_')
+            status=0
+            timeout 1800 build/tests "$filter" > "mm-liquid/$slug.log" 2>&1 || status=$?
+            printf '%s %s\n' "$slug" "$status" | tee -a mm-liquid/exits.txt
+            cat "mm-liquid/$slug.log"
+            if [ "$status" -ne 0 ]; then rc=1; fi
+          done
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mm-retained-liquid-${{ github.sha }}-${{ github.run_attempt }}
+          path: mm-liquid/
+          if-no-files-found: error
+          retention-days: 90
