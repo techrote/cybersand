@@ -1,0 +1,30 @@
+name: Material feasibility 005 (experimental native)
+on:
+  push:
+    branches: [preflight/material-provenance-botanical-feasibility-005]
+permissions:
+  contents: read
+concurrency:
+  group: material-feasibility-005-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  bounded-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          lfs: false
+      - name: Run independent source-bound material investigations
+        run: python3 tools/material_catalogue/run_science_005.py
+      - name: Retain successes, failures and incomplete observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-feasibility-005-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/material-feasibility-005/
+            !build/material-feasibility-005/objects/
+          retention-days: 90
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+# Independent material feasibility campaign 005
+
+Draft/HOLD. The experimental workflow triggers on this mission branch only. No shared browser workflow, historical workload, simulation law, capacity default or rectangle cap is changed.
+
+Reconciliation checkpoint 51c63c978b1ac76f9b0e20de5f73c991a12fc144 executed in run 47470074992: the original donor guard refused an incomplete detached worktree (missing tools/lcb/derive_capability_matrix.py). Commit 9051ac195370f8f5a10cd229b5de82a1c6f61b80 materializes complete donor tooling. Preserve the failed run.
+
+The static report records actual JSON descriptor and capability-mask comparisons at 9051ac19, not runtime qualification. The new campaign executes existing native behavioral specimens and prepared/restored tests, and a supplementary mixed woody/colony/fungal and aquatic landscape apparatus. The 512-square active-cut and separate bounded mature-cut experiment distinguish zero-work maturity, actual same-species parent/child removal, observed wake and subsequent site reoccupation. Reoccupation is not proof of reconstructed structural support. The 4096x1024 experiment is native-private only and does not extend browser capacity; 8192 is deferred. Timings exclude census/hash. RSS is process-wide, including allocator retention. Exact Water and finite potential are checked at sampled boundaries, not asserted at unsampled intermediate ticks. A censored or unwitnessed recovery returns INCONCLUSIVE. Growth observed at landscape level does not establish every species grew.
+
+Reproduce on clean exact candidate checkout: python3 tools/material_catalogue/run_science_005.py (fresh build/material-feasibility-005 directory). Source tree, compiler, flags, Git input inventory, binary digests, logs and raw observations accompany results. Native default compilation only; no claim of source-matched WASM or optimized-cache performance.
+
+Inherited browser parity: run 47398423842, artifact 15879960380, ZIP SHA-256 31d41cf62ccebf95477fd0bfa04dc501c0b35b7ca6a549e493467bc821c0b844. 2048x1024 final active blocks 566, final visits 66832: the 320-tick result is active growth, not mature rest. This evidence belongs to ebf454ca74a3e974824925c787e281722faa2a4d, not this candidate. Saved-start reconstruction and complete physical continuation are distinct.
