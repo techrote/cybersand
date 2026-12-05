@@ -1,0 +1,38 @@
+name: ObjectShard R5 adoption native checkpoint
+on:
+  push:
+    branches: [preflight/objectshard-r5-adoption-001]
+    paths: ['.github/workflows/objectshard-r5-adoption-native.yml']
+permissions:
+  contents: read
+concurrency:
+  group: objectshard-adoption-native-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  native-focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Source identity and focused native execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/adoption
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          { git rev-parse HEAD HEAD^{tree}; g++-13 --version; } | tee build/adoption/identity.txt
+          make -j2 CXX=g++-13 objectshard-test 2>&1 | tee build/adoption/native.log
+          sha256sum build/test_object_shard_* | tee build/adoption/native-sha256.txt
+      - name: Retain native evidence including failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: objectshard-adoption-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/adoption/
+          if-no-files-found: warn
+          retention-days: 30
