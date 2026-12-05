@@ -205,7 +205,7 @@ func _make_ui() -> void:
 	_button(settings,"New mixed demonstration",_start_mixed)
 	_complete_action = _button(settings,"Complete pending transfer",_request_pending_transfer)
 	_cancel_compact_action = _button(settings,"Cancel pending cut",_request_cancel_compact_cut)
-	_cancel_compact_action.tooltip_text = "Only Prepared/Reserved can cancel. Frozen or credited cuts retain custody for explicit forward completion. Retained cancellation cleanup retries here."
+	_cancel_compact_action.tooltip_text = "Cancel before the original fragment is frozen for replacement. Later cuts must be completed. If cancellation cleanup is held, click again to retry it."
 	_button(settings,"Ordinary material workshop",func() -> void: _leave_scene("res://object_shard_workshop.tscn"))
 	_make_renaissance_controls(column)
 	_status = Label.new()
@@ -1446,7 +1446,7 @@ func _request_selected_cut() -> void:
 func _request_pending_transfer() -> void:
 	if _owner != null and _owner.has_method("continue_m5_micro_split") and _owner._m5_split_pending:
 		if str(_owner.m5_status().get("compact_split",{}).get("phase",""))=="Cancelled":
-			_notice.text = "Native cancellation is acknowledged. Use Cancel pending cut to retry its retained helper cleanup."
+			_notice.text = "The cut is cancelled, but resource cleanup is still held. Use Cancel pending cut to retry cleanup."
 			return
 		_pause_renaissance_edit()
 		_compact_cut_pumping = true
@@ -1530,9 +1530,11 @@ func _publish_compact_cut_receipt(receipt: Dictionary, event_kind: String) -> vo
 		_compact_cut_target["retired"] = true
 		_notice.text = "Compact cut completed: one authored cell removed, two children installed, original resource retired. Select a child cell to inspect its own generation."
 	elif receipt.get("accepted",false) and split.get("phase","")=="Cancelled" and not _last_compact_cut_receipt.pending:
-		_notice.text = "Compact cut cancelled before freeze. The original source, material and RID remain; child reservations and helper references are released."
+		_notice.text = "Compact cut cancelled. The original fragment and all its material remain; reserved child bodies are released."
 	elif split.get("phase","")=="Cancelled" and _last_compact_cut_receipt.pending:
-		_notice.text = "Native cancellation acknowledged; helper cleanup retains the owner barrier: %s. Retry Cancel pending cut explicitly. Time and reset remain blocked." % _last_compact_cut_receipt.reason
+		_notice.text = "The cut is cancelled, but resource cleanup is still held: %s. Retry Cancel pending cut. Simulation and reset remain blocked." % _last_compact_cut_receipt.reason
+	elif _last_compact_cut_receipt.pending and _last_compact_cut_receipt.reason=="micro_split_cancel_after_freeze":
+		_notice.text = "This cut has passed its cancellation point. Its material remains held. Use Complete pending transfer to finish the cut."
 	elif _last_compact_cut_receipt.pending:
 		_notice.text = "Compact cut holds custody at %s: %s. Complete pending transfer explicitly continues; simulation and reset remain blocked." % [str(split.get("phase","unknown")),_last_compact_cut_receipt.reason]
 	else:
