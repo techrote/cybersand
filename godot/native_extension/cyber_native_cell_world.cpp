@@ -14,6 +14,7 @@
 #include <chrono>
 #include <charconv>
 #include <cstdio>
+#include <cstdlib>
 #include <cmath>
 #include <numbers>
 #include <span>
@@ -1225,20 +1226,70 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
     const auto* triples = cells.ptr();
     const auto* expected_ids = expected.ptr();
     const auto* material_mask = allowed.ptr();
+    // Independent research switch; the existing slice ABI and ordinary
+    // scalar/native paths are the control. Apply never uses a cached source.
+    const char* hotpath = std::getenv("CYBERSAND_PAINT_HOTPATH_004");
+    const bool row_reads = mode != 2 && hotpath != nullptr && hotpath[0] == '1' && hotpath[1] == '\0';
+    // Fixed, nonescaping scratch, reused for each row run. No heap allocation
+    // for span planning, no persistent per-cell bytes, no unverified tail in
+    // the receipt: only sequentially admitted cells are copied to values.
+    std::array<cybersand::Material, static_cast<std::size_t>(kSliceLimit)> row_materials;
+    std::array<std::uint16_t, static_cast<std::size_t>(kSliceLimit)> row_bodies;
+    std::int64_t row_begin = 0, row_end = 0;
+    std::int64_t capture_x = 0, capture_y = 0;
+    if (row_reads && mode == 0) {
+        capture_x = static_cast<std::int64_t>(region.position.x) + offset % region.size.x;
+        capture_y = static_cast<std::int64_t>(region.position.y) + offset / region.size.x;
+    }
     for (std::int64_t i = 0; i < length; ++i) {
-        const auto x = mode == 0 ? static_cast<std::int64_t>(region.position.x) + (offset+i)%region.size.x
+        const auto x = mode == 0 ? (row_reads ? capture_x :
+                                    static_cast<std::int64_t>(region.position.x) + (offset+i)%region.size.x)
                                  : static_cast<std::int64_t>(triples[3*i]);
-        const auto y = mode == 0 ? static_cast<std::int64_t>(region.position.y) + (offset+i)/region.size.x
+        const auto y = mode == 0 ? (row_reads ? capture_y :
+                                    static_cast<std::int64_t>(region.position.y) + (offset+i)/region.size.x)
                                  : static_cast<std::int64_t>(triples[3*i+1]);
+        if (row_reads && mode == 0) {
+            ++capture_x;
+            if (capture_x == static_cast<std::int64_t>(region.position.x) + region.size.x) {
+                capture_x = region.position.x;
+                ++capture_y;
+            }
+        }
         if (!in_bounds(x,y)) return finish(fail_phase, "Operation crosses the native canvas boundary.");
         const Vector2i point(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y));
         for (std::int64_t g = 0; g < guard_count; ++g) {
             if (guards[static_cast<std::size_t>(g)].has_point(point))
                 return finish(fail_phase, "Operation intersects protected source cells.");
         }
-        if (world_->transient_obstacle_at(x,y) != 0)
+        if (row_reads && i >= row_end) {
+            // Capture has a known contiguous rectangle. Preflight may contain
+            // arbitrary triples: group only adjacent cells in the same row,
+            // never reorder or skip validation. Sparse runs stay scalar.
+            const auto row_limit = mode == 0
+                ? static_cast<std::int64_t>(region.position.x) + region.size.x
+                : static_cast<std::int64_t>(extent_.x);
+            const auto maximum = std::min(length-i, row_limit-x);
+            auto run = mode == 0 ? maximum : std::int64_t{1};
+            if (mode == 1) {
+                while (run < maximum && triples[3*(i+run)] == x+run &&
+                       triples[3*(i+run)+1] == y) ++run;
+            }
+            if (run >= 4) {
+                const auto n = static_cast<std::size_t>(run);
+                if (!world_->copy_stored_authoring_row(x, y,
+                    std::span<cybersand::Material>(row_materials.data(), n),
+                    std::span<std::uint16_t>(row_bodies.data(), n)))
+                    return finish("invalidated", "Native authoring row source unavailable.");
+                row_begin = i;
+                row_end = i+run;
+            }
+        }
+        const bool cached = row_reads && i < row_end;
+        const auto row_index = static_cast<std::size_t>(i-row_begin);
+        if ((cached ? row_bodies[row_index] : world_->transient_obstacle_at(x,y)) != 0)
             return finish(fail_phase, "Move or remove the body before editing or copying its covered cells.");
-        const auto before = static_cast<std::int64_t>(world_->stored_material(x,y));
+        const auto before = static_cast<std::int64_t>(
+            cached ? row_materials[row_index] : world_->stored_material(x,y));
         if (mode == 2 && before != expected_ids[i])
             return finish("invalidated", "A source cell changed after preflight.");
         std::int64_t desired = 0;
