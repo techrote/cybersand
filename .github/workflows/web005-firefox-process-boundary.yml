@@ -1,0 +1,81 @@
+name: Web 005 Firefox process-boundary experiment
+on:
+  push:
+    branches: [research/web005-firefox-process-boundary]
+    paths:
+      - .github/workflows/web005-firefox-process-boundary.yml
+      - tools/diagnostics/web005_firefox_process_boundary.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  process-placement:
+    if: github.ref_name == 'research/web005-firefox-process-boundary'
+    runs-on: windows-2022
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        cell: [alone-threaded, threaded-threaded-same, threaded-threaded-separate, compat-threaded-same, threaded-compat-same]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Recover exact compatibility archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-compat-2c3fefa21f1aa89136345b124afae6afa4ca45e3
+          github-token: ${{ github.token }}
+          run-id: 47419086109
+          path: packages
+      - name: Recover exact threaded archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-threaded-2c3fefa21f1aa89136345b124afae6afa4ca45e3
+          github-token: ${{ github.token }}
+          run-id: 47419086109
+          path: packages
+      - name: Verify and separately extract immutable historical packages
+        shell: pwsh
+        run: |
+          $pins = @{
+            compat='e5d3f9bb76d0c2facb95ccf3f60f3b6d7e34f2f8721b42a7aa5dcbcc403cd083'
+            threaded='71185ba55853a155bd4e67ab900c956207619b730e249c7ef9835d5c5cc40de6'
+          }
+          New-Item -ItemType Directory -Path evidence,extracted | Out-Null
+          foreach($p in $pins.Keys) {
+            $archive="packages/CyberSand-Web-$p.zip"
+            $hash=(Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+            if($hash -ne $pins[$p]) { throw "Archive identity mismatch $p" }
+            "$hash  CyberSand-Web-$p.zip" | Add-Content evidence/archive-sha256.txt
+            Expand-Archive -Path $archive -DestinationPath extracted
+          }
+          git rev-parse HEAD | Out-File -Encoding ascii evidence/harness-source.txt
+          git rev-parse HEAD^{tree} | Out-File -Encoding ascii evidence/harness-tree.txt
+      - name: Install pinned browser and check harness syntax
+        shell: pwsh
+        run: |
+          npm ci --prefix tools/web
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check tools/diagnostics/web005_firefox_process_boundary.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location tools/web
+          npx playwright install firefox
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+      - name: Execute isolated process-placement condition and declared replacement
+        shell: pwsh
+        run: node tools/diagnostics/web005_firefox_process_boundary.mjs "${{ matrix.cell }}" extracted/CyberSand-Web-compat extracted/CyberSand-Web-threaded evidence
+      - name: Retain terminal, nonterminal and cleanup observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web005-process-boundary-${{ matrix.cell }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: warn
