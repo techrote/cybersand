@@ -253,6 +253,114 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  renaissance-linux-endurance:
+    needs: linux-qualification
+    if: github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-linux-runtime
+          path: build/pixelflyers/linux
+      - name: Stage exact existing Linux native build and pinned engine
+        run: |
+          set -euo pipefail
+          mkdir -p build/renaissance-evidence
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          cp build/pixelflyers/linux/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/godot-linux.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot-linux"
+          "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" --headless --path godot --editor --quit >build/renaissance-evidence/import.log 2>&1
+      - name: Counterbalanced original mixed fixture and sustained expeditions
+        env:
+          CYBERSAND_SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          engine="$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64"
+          mixed=0
+          sustained=0
+          python3 tools/pixelflyers/compare_coupled_mixed.py --godot "$engine" --project godot --native-manifest build/pixelflyers/linux/runtime-provenance.json --output build/renaissance-evidence/mixed || mixed=$?
+          python3 tools/pixelflyers/run_sustained_expeditions.py --godot "$engine" --project godot --output build/renaissance-evidence/routes || sustained=$?
+          echo "{\"mixed_exit\":$mixed,\"sustained_exit\":$sustained}" >build/renaissance-evidence/status.json
+          test "$mixed" -eq 0 && test "$sustained" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-renaissance-linux-endurance-${{ github.sha }}
+          path: build/renaissance-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  renaissance-windows-endurance:
+    needs: windows-evaluator
+    if: github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003'
+    runs-on: windows-2022
+    timeout-minutes: 80
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-windows-evaluator-${{ github.sha }}
+          path: delivery
+      - name: Extract and independently verify exact-source evaluator
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers endurance installed'
+          $Archive = Join-Path $PWD ('delivery\CyberSand-PixelFlyers-' + '${{ github.sha }}'.Substring(0,12) + '-Windows.zip')
+          Expand-Archive -LiteralPath $Archive -DestinationPath $Installed
+          python tools/pixelflyers/package_windows.py --verify --output $Installed
+          if ($LASTEXITCODE -ne 0) { throw 'Endurance package verification failed' }
+      - name: Counterbalanced original mixed fixture and sustained expeditions
+        shell: powershell
+        env:
+          CYBERSAND_SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers endurance installed'
+          $Engine = Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe'
+          $Project = Join-Path $Installed 'godot'
+          New-Item -ItemType Directory -Force build/renaissance-evidence | Out-Null
+          python tools/pixelflyers/compare_coupled_mixed.py --godot $Engine --project $Project --native-manifest (Join-Path $Project 'addons/cybersand_native/bin/runtime-provenance.json') --output build/renaissance-evidence/mixed
+          $Mixed = $LASTEXITCODE
+          python tools/pixelflyers/run_sustained_expeditions.py --godot $Engine --project $Project --output build/renaissance-evidence/routes
+          $Sustained = $LASTEXITCODE
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          $Verified = $LASTEXITCODE
+          @{mixed_exit=$Mixed; sustained_exit=$Sustained; verification_exit=$Verified} | ConvertTo-Json | Set-Content build/renaissance-evidence/status.json
+          if ($Mixed -ne 0 -or $Sustained -ne 0 -or $Verified -ne 0) { throw 'Renaissance endurance gate incomplete; original evidence retained' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-renaissance-windows-endurance-${{ github.sha }}
+          path: build/renaissance-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
   publish-runtimes:
     needs: [linux-qualification, windows-evaluator]
     if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/pixelflyers-aerogenesis-001' && (inputs.publish_runtimes == true || contains(github.event.head_commit.message, '[pxf-publish-runtimes]'))

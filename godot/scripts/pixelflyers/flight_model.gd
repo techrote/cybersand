@@ -147,7 +147,7 @@ func _prepare_geometry(motion: Dictionary, material: Dictionary, surface_data: A
 	for surface: Dictionary in surface_data:
 		var row: Dictionary = _surface_geometry(surface, motion, material, regions)
 		row.offset = Vector2(row.center).rotated(angle)
-		row.drag_offset = Vector2(row.drag_center).rotated(angle)
+		row.drag_offset = row.offset if row.drag_center==row.center else Vector2(row.drag_center).rotated(angle)
 		result.append(row)
 	return result
 

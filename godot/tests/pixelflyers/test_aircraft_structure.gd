@@ -42,10 +42,18 @@ func fixture() -> RefCounted:
 func test_value_lifecycle() -> void:
 	var structure: RefCounted = fixture()
 	var before: Dictionary = structure.snapshot()
+	var copied_mechanical: Dictionary = structure.mechanical_state()
+	var first_mechanical: Dictionary = copied_mechanical.duplicate(true)
+	copied_mechanical.aerodynamic_surfaces[0].area_fraction = -1.0
+	expect(structure.mechanical_state()==first_mechanical,"revision-bound mechanical cache never exposes mutable nested values")
 	var receipt: Dictionary = structure.remove_rect(Rect2i(28, 5, 8, 3))
 	var after: Dictionary = structure.snapshot()
 	expect(receipt.accepted and receipt.changed_cells == 24, "actual material removal receipt")
 	expect(after.occupied_cells == before.occupied_cells - 24, "native material occupancy changes")
+	var current_mechanical: Dictionary = structure.mechanical_state()
+	expect(current_mechanical.revision!=first_mechanical.revision and current_mechanical.occupied_cells==after.occupied_cells,
+		"native revision change refreshes cached mechanical view")
+	expect(first_mechanical.occupied_cells==before.occupied_cells,"detached mechanical view survives subsequent damage")
 	expect(after.mass < before.mass and after.inertia != before.inertia, "mass and inertia follow material geometry")
 	expect(Vector2(after.center_of_mass).x < Vector2(before.center_of_mass).x, "COM moves away from removed surface")
 	expect(float(after.aerodynamic_surfaces[0].area_fraction) < 1.0, "lift region loses real occupied area")
