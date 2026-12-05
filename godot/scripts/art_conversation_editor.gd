@@ -3,7 +3,7 @@ extends ConfirmationDialog
 const HELP := "Edit future model context only. Apply saves the draft; Cancel discards it. Canvas state and original traffic are unchanged."
 var baseline: Array = []
 var draft: Array = []
-var messages := ItemList.new()
+var messages := preload("res://scripts/art_conversation_list.gd").new()
 var content := preload("res://scripts/art_conversation_text_edit.gd").new()
 var role := Label.new()
 var notice := Label.new()
@@ -156,7 +156,7 @@ func _rebuild(next: int) -> void:
 	last_list_slice_usec = 0
 	max_list_slice_usec = 0
 	last_list_slice_items = 0
-	messages.clear()
+	messages.begin_population(draft.size(),next)
 	_select_message(next)
 	_append_message_items(_list_generation)
 
@@ -174,14 +174,15 @@ func _append_message_items(generation: int) -> void:
 			messages.ensure_current_is_visible()
 		if Time.get_ticks_usec()-began >= LIST_BUDGET_USEC: break
 	list_loading = messages.item_count < draft.size()
+	messages.refresh_navigation()
 	var next_title := "Conversation history · loading messages…" if list_loading else "Conversation history"
 	if title != next_title: title = next_title
 	last_list_slice_items = messages.item_count-first
 	last_list_slice_usec = Time.get_ticks_usec()-began
 	max_list_slice_usec = maxi(max_list_slice_usec,last_list_slice_usec)
 	if list_loading:
-		# Rendering an ItemList of 16,384 turns in one call visibly stalls the
-		# editor. Let X/Cancel, typing and Apply run between small list slices.
+		# Prepare every caption in small slices. Only the current page has
+		# physical ItemList rows, so growing history does not relayout every row.
 		await get_tree().process_frame
 		if not is_inside_tree() or generation != _list_generation: return
 		if not visible:

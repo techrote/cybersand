@@ -550,6 +550,7 @@ func large_conversation_checks() -> void:
 	var max_item_delta := 0
 	var min_item_delta: int = dialog.LIST_ITEMS_PER_FRAME
 	var progress_valid := true
+	var peak_visible_rows := dialog.messages.viewport.item_count
 	var last_frame_usec := fill_started
 	var max_frame_gap_usec := 0
 	# This is a frame-paced algorithm, not a minimum-FPS promise. Each active
@@ -565,6 +566,7 @@ func large_conversation_checks() -> void:
 		last_frame_usec = now_usec
 		fill_frames += 1
 		var item_count: int = dialog.messages.item_count
+		peak_visible_rows = maxi(peak_visible_rows,dialog.messages.viewport.item_count)
 		var item_delta := item_count-previous_items
 		previous_items = item_count
 		max_item_delta = maxi(max_item_delta,item_delta)
@@ -596,7 +598,8 @@ func large_conversation_checks() -> void:
 		"max_frame_gap_usec":max_frame_gap_usec,"frame_gap_limit_usec":2000000,
 		"script_items_per_slice":dialog.LIST_ITEMS_PER_FRAME,"script_budget_usec":dialog.LIST_BUDGET_USEC,
 		"last_list_slice_usec":dialog.last_list_slice_usec,"max_list_slice_usec":dialog.max_list_slice_usec,
-		"display":DisplayServer.get_name()}))
+		"peak_visible_rows":peak_visible_rows,"display":DisplayServer.get_name()}))
+	check(peak_visible_rows <= dialog.messages.ROWS_PER_PAGE,"physical ItemList layout stays bounded throughout complete population")
 	check(progress_valid and fill_frames <= completion_frame_limit,
 		"incremental population makes bounded monotonic progress between frames")
 	check(max_frame_gap_usec <= 2000000,
@@ -604,10 +607,27 @@ func large_conversation_checks() -> void:
 	check(list_complete,
 		"incremental population exposes every admitted conversation turn")
 	if list_complete:
-		dialog.messages.select(Provider.MAX_CONVERSATION_TURNS-1)
-		dialog.messages.item_selected.emit(Provider.MAX_CONVERSATION_TURNS-1)
+		var captions_exact := true
+		for index: int in Provider.MAX_CONVERSATION_TURNS:
+			if dialog.messages.get_item_text(index) != "%d · user · List completion message %d" % [index+1,index]:
+				captions_exact = false
+		check(captions_exact,"all 16384 prepared captions retain exact ordered content")
+		# Drive the actual page navigation and actual visible ItemList selection.
+		dialog.messages.next_turns.pressed.emit()
+		check(dialog.messages.page_start==dialog.messages.ROWS_PER_PAGE and dialog.messages.viewport.get_item_text(0).contains("List completion message 128"),"Next turns exposes the next physical page")
+		dialog.messages.previous_turns.pressed.emit()
+		check(dialog.messages.page_start==0 and dialog.messages.viewport.get_item_text(0).contains("List completion message 0"),"Previous turns restores the first physical page")
+		dialog.messages.jump_turn.text = str(Provider.MAX_CONVERSATION_TURNS)
+		dialog.messages.jump_turn.text_submitted.emit(dialog.messages.jump_turn.text)
+		var final_local: int = dialog.messages.viewport.item_count-1
+		dialog.messages.viewport.select(final_local)
+		dialog.messages.viewport.item_selected.emit(final_local)
 		check(dialog.content.text == "List completion message 16383",
 			"last conversation turn remains selectable and editable after full population")
+		check(dialog.selected == Provider.MAX_CONVERSATION_TURNS-1 and dialog.messages.viewport.get_item_text(final_local)==dialog.messages.get_item_text(dialog.selected),"actual visible last row maps to its complete logical turn")
+		dialog.content.text = "Edited final turn through paged list"
+		dialog.flush_message()
+		check(dialog.draft.back().content=="Edited final turn through paged list" and dialog.baseline.back().content=="List completion message 16383" and panel.conversation.back().content=="List completion message 16383","last page edit retains complete isolated draft and immutable history")
 	else:
 		check(false,"last conversation turn selection is unqualified because list population did not complete")
 	dialog.hide()
