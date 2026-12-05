@@ -1,0 +1,90 @@
+{
+  "schema": "cybersand.m5.independent-focused-retrieval-review.v1",
+  "timestamp_utc": "2026-12-05T15:40:04.825751+00:00",
+  "reviewer": "compact_mechanics",
+  "reviewed_head": "3e2896272cd346f2ede2280ecbc60a3f262aa812",
+  "retrieval_sha256": "0e1be9263f2b4d223584ba2db1cd9c16cfb96a33e6c9e8f057e6ee56ab13c46d",
+  "review_scope": "Read-only model review of all six expected fact sets against exact current canonical documents and returned top-five chunks; no runtime qualification",
+  "corpus_documents_checked": 207,
+  "corpus_hash_drift": [],
+  "canonical_hit_at_1": 5,
+  "canonical_hit_at_5": 6,
+  "canonical_expected_facts_supported": 6,
+  "top5_answer_sufficiency_pass": 6,
+  "rows": [
+    {
+      "id": "OBJECTSHARD-M5-01",
+      "status": "PASS",
+      "canonical_rank": 1,
+      "supporting_hit_ranks": [
+        1,
+        3
+      ],
+      "finding": "First gallery chunk now states PR941 continues qualified PR924 and both retain Draft/HOLD outside accepted main. Capacity chunk states ordinary16, compact4 and native4096, with separately bounded geometry. Original lineage omission is resolved."
+    },
+    {
+      "id": "OBJECTSHARD-M5-02",
+      "status": "PASS",
+      "canonical_rank": 1,
+      "supporting_hit_ranks": [
+        1,
+        4,
+        5
+      ],
+      "finding": "Returned lifecycle chunk explicitly rejects sleep-only retirement, requires actual rest and <=0.05-cell corner projection, retains partial/unsafe custody, requires exact credit plus terrain and physical retirement acknowledgement, and advances generation for reuse."
+    },
+    {
+      "id": "OBJECTSHARD-M5-03",
+      "status": "PASS",
+      "canonical_rank": 1,
+      "supporting_hit_ranks": [
+        1,
+        2,
+        3
+      ],
+      "finding": "First bounded-edit chunk explicitly states exact target/frontier and actual resource observations, zero-state ambient Empty/Wall/RedBrick, hot/stateful refusal, active-claim and protected-halo refusal, actual terrain barrier, unsupported fresh full-body promotion after first M5 transfer and exact-source qualification requirement. Both earlier gaps are resolved."
+    },
+    {
+      "id": "OBJECTSHARD-M5-04",
+      "status": "PASS",
+      "canonical_rank": 1,
+      "supporting_hit_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "finding": "Returned performance chunks retain canonical digest order and invalidation, display-only authority limits, complete public defaults and full authority checks, bounded-success scope, local performance limitations and actual adverse tails. New occupied-bounds cache exclusion and existing allocation-exception diagnostic-only caveat remain explicit."
+    },
+    {
+      "id": "OBJECTSHARD-M5-05",
+      "status": "PASS",
+      "canonical_rank": 1,
+      "supporting_hit_ranks": [
+        2,
+        3,
+        4
+      ],
+      "finding": "Returned gallery chunks state bounded native Water contact rather than general buoyancy/wet conversion; exact quantity/reaction accounting is separate. Timber uses exactly three pre-scorched Wood joints with countdown16 and temperature650; unsupported hot/stateful transfer remains refused. Historical question wording about nine scenes does not promote the tenth scene into universal domain qualification."
+    },
+    {
+      "id": "OBJECTSHARD-M5-06",
+      "status": "PASS",
+      "canonical_rank": 3,
+      "supporting_hit_ranks": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "finding": "Returned handover and canonical material-ownership chunks distinguish132 loaded slots from frozen198-slot905, preserve reserved10 and existing material identities, and state that cumulative native biology/edit-custody and198-slot/Megaflora integration remain separately unqualified."
+    }
+  ],
+  "root_repository_mutations": false,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "limitations": [
+    "Lexical top5 success is independently supplemented here by fact review; this is not actual-engine or owner acceptance.",
+    "Facts are scoped to the authenticated frozen lineages named by the canonical documents."
+  ]
+}

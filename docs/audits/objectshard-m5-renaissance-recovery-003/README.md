@@ -27,6 +27,17 @@ Read the [source custody register](source-custody.json),
 The supplied partial archive's 27 commits and 20 blobs match exactly; all 149
 formerly missing blobs survive. The archive remains a partial recovery kit.
 
+The first combined candidate is published as
+[`d9ff3191b0ce224fd85927be123f7a13b0bd8c63`](https://github.com/techrote/cybersand/commit/d9ff3191b0ce224fd85927be123f7a13b0bd8c63),
+exact tree `b1c8fec227464ab639178515582fba2aff71353e`, corresponding to local
+`0a4870d8aaa3e31ace58581d02cbd3f2b5177332` and 1,741 clean source inputs.
+The [integrated ancestry archive](integrated-local-ancestry.json) authenticates
+157 original/local commit payloads and their published mappings; its only
+external original parent is the published #924 head. The [verification receipt](integrated-ancestry-verification.json)
+records no object writes, ref changes or checkout changes. The [related source
+freezes](related-source-freezes.json) bind independently owned references without
+adopting or modifying their branches.
+
 ## Executable integration
 
 Recovered source includes moving/rotated compact recutting, conservative material
@@ -57,12 +68,26 @@ Use the [owner guide](owner-guide.md), canonical
 and mixed whole-owner tails remain separately attributed to tested sources.
 The [Workbench recovery record](workbench-recovery.md) binds genuine rendered
 captures to their actual historical and corrected source identities.
+The [combined graphical qualification](combined-graphical-qualification.json)
+binds the corrected candidate's 5,034 functional assertions, 134 adverse
+rejections and 28 verified actual 1920×1080 captures. It preserves all 1,140
+original live intervals and the original paused-frame population. The earlier
+zero-startup-frame reduction failure remains explicit in that receipt and the
+separate [graphical archive identity](combined-graphical-archive.json).
 
 ## Qualification and limitations
 
 [Historical hosted results](historical-hosted-campaigns.json) confirm seven jobs
 passed in each of R1, R2 and R3. R4 retains five passes and both original-motion
 engine failures. Corrected replay does not overwrite that disposition.
+
+The first corrected-source hosted campaign is
+[47535482991](https://github.com/techrote/cybersand/actions/runs/47535482991).
+Independent [Linux normal](r1-native-normal-independent-review.json) and
+[Windows MSVC](r1-native-msvc-independent-review.json) reviews pass their native
+scopes. Actual selected-Rapier trajectories, matched performance, graphical
+execution and portable Windows delivery remain separately qualified steps;
+an in-progress job is not a pass.
 
 The [original population register](original405-coverage.json) preserves all 405
 IDs: 125 have partial trajectories; 280 do not. Zero exact original matched
@@ -94,6 +119,11 @@ No production manifest is relabelled. The qualification workflow builds fresh
 candidate runtimes and requires their separate source-bound build and execution
 receipts before packaging. Documentation, historical M11 integrity and workflow
 policy checks retain their independent dispositions.
+The [inherited production-provenance review](inherited-production-provenance-review.json)
+identifies the old manifests and exact source differences. Read the [principal
+gate register](principal-recovery-gates.json) and [independent retrieval fact
+review](retrieval-focused-independent-review.json) for the separate documentation,
+ancestry and source-routing checks.
 
 ## Resources
 

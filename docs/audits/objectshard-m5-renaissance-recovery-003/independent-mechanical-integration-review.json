@@ -1,0 +1,101 @@
+{
+  "schema": "cybersand.m5.independent-mechanical-integration-review.v1",
+  "timestamp_utc": "2026-12-05T15:14:53.839399+00:00",
+  "reviewed_head": "f22a28e3ec08a3981d264a146dc6dd10f1364a03",
+  "review_scope": "Current principal working file bytes, read-only source and expected-fact review; not hosted execution",
+  "files_sha256": {
+    ".github/workflows/objectshard-m5-renaissance-002.yml": "99cd9f642604682da3583254117aec94dc562ad461c99664cc43e031eaaf21fc",
+    "tools/objectshard_m5/synthesis_qualification/build_and_run.py": "778287e9ae0c5fc5e93e125c2bd6f07826fc4f0a06914be16ee3870a91ffa136",
+    "docs/operations/objectshard-m5-destruction-evaluation.md": "ce9c46d488ec031e3486eb93b0c62c25f1b01db44c345f1ca33aeee7bda4b6df",
+    "docs/research/objectshard-m5-readback-performance.md": "dd03766b3d6f136c289a61d42ebbb6c640c19757497b7a4b12492eca4601c892"
+  },
+  "programme_registration": {
+    "status": "PASS",
+    "recovered_original_engine_entries": 112,
+    "current_engine_entries": 120,
+    "removed_entries": [],
+    "added_programmes_per_platform": [
+      "prepare_custody",
+      "compact_step_budget",
+      "compact_ui_cancel",
+      "recut_continuing_stress"
+    ],
+    "source_markers_and_independent_dispatch": "PASS",
+    "original_moving_identities": 60,
+    "original_native_rest_identities": 65,
+    "compact_rest_admission_census": 65,
+    "compact_rest_paired_identities": 15,
+    "original_registry_population": 405,
+    "exact_original_matched_executions": 0,
+    "original_fixture_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+    "matched_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "matched_repeats": 3,
+    "push_branch": "renaissance/objectshard-m5-destruction-002",
+    "separate_branch_requires_explicit_dispatch": true
+  },
+  "retrieval": {
+    "file_sha256": "13f396e2eb7375f84a2e98bb27654de153bddf66d1428b5027a5cbb0e1204484",
+    "full_canonical_expected_facts_supported": 6,
+    "top5_sufficient_questions": 4,
+    "top5_partial_questions": 2,
+    "relevant_corpus_hash_drift": [
+      "docs/research/objectshard-m5-readback-performance.md"
+    ],
+    "rows": [
+      {
+        "id": "OBJECTSHARD-M5-01",
+        "canonical_expected_facts_supported": true,
+        "retrieved_top5_answer_sufficiency": "PARTIAL",
+        "gaps": [
+          "Returned top5 chunks omit explicit PR941 continues PR924 lineage; full canonical introduction contains it."
+        ],
+        "canonical_rank": 1
+      },
+      {
+        "id": "OBJECTSHARD-M5-02",
+        "canonical_expected_facts_supported": true,
+        "retrieved_top5_answer_sufficiency": "PASS",
+        "gaps": [],
+        "canonical_rank": 1
+      },
+      {
+        "id": "OBJECTSHARD-M5-03",
+        "canonical_expected_facts_supported": true,
+        "retrieved_top5_answer_sufficiency": "PARTIAL",
+        "gaps": [
+          "Returned top5 chunks omit the explicit fresh full-body promotion prohibition after M5 starts; full canonical owner-controls section contains it.",
+          "Add explicit hot/stateful refusal wording to the bounded native-edit section; current top5 only implies it through ambient-domain eligibility."
+        ],
+        "canonical_rank": 2
+      },
+      {
+        "id": "OBJECTSHARD-M5-04",
+        "canonical_expected_facts_supported": true,
+        "retrieved_top5_answer_sufficiency": "PASS",
+        "gaps": [],
+        "canonical_rank": 1
+      },
+      {
+        "id": "OBJECTSHARD-M5-05",
+        "canonical_expected_facts_supported": true,
+        "retrieved_top5_answer_sufficiency": "PASS",
+        "gaps": [],
+        "canonical_rank": 1
+      },
+      {
+        "id": "OBJECTSHARD-M5-06",
+        "canonical_expected_facts_supported": true,
+        "retrieved_top5_answer_sufficiency": "PASS",
+        "gaps": [],
+        "canonical_rank": 3
+      }
+    ]
+  },
+  "root_source_mutations": false,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

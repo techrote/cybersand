@@ -1,0 +1,353 @@
+{
+  "schema": "cybersand.m5.hosted-native-independent-review.v1",
+  "reviewed_utc": "2026-12-05T15:36:36.492826+00:00",
+  "run_id": 47535482991,
+  "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+  "mode": "normal",
+  "status": "PASS",
+  "archive_sha256": "0b1d26164c018e21e39c8c0b4f5cf2cfbbfed3eff2be7dfeac950021350d83be",
+  "source_inputs_verified": 1741,
+  "ordinary_fixture_assertions": 183122,
+  "ordinary_fixtures": {
+    "storage": 13672,
+    "contact": 81255,
+    "chemistry": 4472,
+    "coordinator": 25459,
+    "admission": 28092,
+    "external_fire": 7261,
+    "material_census": 22,
+    "digest_cache": 2621,
+    "stored_payload": 20268
+  },
+  "native_foundation": {
+    "ok": true,
+    "required_cases": 193,
+    "completed_cases": 193,
+    "exact_order": true,
+    "no_filter": true,
+    "log_sha256": "9f9d44c09aa14b52bf57c8fc897af4bb367f8c9550eebc3bb33d95ddffa2425f",
+    "scope": "Actual complete native test registry; no graphical or owner-hardware claim"
+  },
+  "foundation_adverse_controls": [
+    {
+      "case": "missing_case",
+      "refused": true
+    },
+    {
+      "case": "duplicate_case",
+      "refused": true
+    },
+    {
+      "case": "reordered_cases",
+      "refused": true
+    },
+    {
+      "case": "unknown_case",
+      "refused": true
+    },
+    {
+      "case": "filtered_total",
+      "refused": true
+    },
+    {
+      "case": "missing_terminal",
+      "refused": true
+    },
+    {
+      "case": "duplicate_terminal",
+      "refused": true
+    },
+    {
+      "case": "late_assertion",
+      "refused": true
+    },
+    {
+      "case": "address_sanitizer",
+      "refused": true
+    },
+    {
+      "case": "undefined_behavior",
+      "refused": true
+    }
+  ],
+  "processes": [
+    {
+      "label": "compile-reference",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "label": "reference",
+      "log_sha256": "5ab24733ccbbaff2ba28bf9abb275af151e2109a43a1ae1d7f0928b6b906f7bc",
+      "status": "PASS"
+    },
+    {
+      "label": "compile-original-capture",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "label": "original-capture",
+      "log_sha256": "5f57268de34bb161c20d6f5a111b63d94fbb5e2c411a31df7a19a462cdd16ae1",
+      "status": "PASS"
+    },
+    {
+      "label": "compile-canonical-capture",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "label": "canonical-capture",
+      "log_sha256": "cc30f03ecf670a56ecaf20b3349d41bccea555516d712f1f83fbe291a156ffb3",
+      "status": "PASS"
+    },
+    {
+      "label": "compile-micro-destination-contract",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "label": "micro-destination-contract",
+      "log_sha256": "b0285234477810bdd6bf34592c80e27f25492947bea43c081ba8f625572ccbdc",
+      "status": "PASS"
+    },
+    {
+      "label": "original-reducer",
+      "log_sha256": "d260fb9c4e512e97b467b3e692a3dc3b7f5329527ca149804215bd3593b6f4eb",
+      "status": "PASS"
+    },
+    {
+      "label": "independent-oracle-controls",
+      "log_sha256": "2c1f4788d8d4c4d5c5eef2e3675b182c70de8f060cca004da7d0b4be72df9f0d",
+      "status": "PASS"
+    },
+    {
+      "label": "common-registry",
+      "log_sha256": "f074af1973a1048e1238bf6196279671dc6e47f07628a4f41d5eac37ca6a4307",
+      "status": "PASS"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "log_sha256": "083c09bc55464d508d822557d5bc493d87f8ab49d802fc926f07b97cedeebc2c",
+      "status": "PASS"
+    },
+    {
+      "label": "storage",
+      "log_sha256": "08cd0cd401d94e191b62c5464fb300b5a3295da06621aa1578ee2c97ab77e4af",
+      "status": "PASS"
+    },
+    {
+      "label": "contact",
+      "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7",
+      "status": "PASS"
+    },
+    {
+      "label": "chemistry",
+      "log_sha256": "06a8fc85daa6e3943d6b22f779c2e62bb84c745dcc8e0eeb0dd708fff3233bda",
+      "status": "PASS"
+    },
+    {
+      "label": "coordinator",
+      "log_sha256": "44c742100e6736452ab6892175e63f3ae10a6afdb24ae4e6116f01d065b8c195",
+      "status": "PASS"
+    },
+    {
+      "label": "admission",
+      "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+      "status": "PASS"
+    },
+    {
+      "label": "external_fire",
+      "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f",
+      "status": "PASS"
+    },
+    {
+      "label": "material_census",
+      "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54",
+      "status": "PASS"
+    },
+    {
+      "label": "digest_cache",
+      "log_sha256": "825ad6b1389b01d25005aa710ce422c9281391e73a5e186521470074d3ca8f61",
+      "status": "PASS"
+    },
+    {
+      "label": "stored_payload",
+      "log_sha256": "5cdd9d3e226fc8e4caf67ec6381817a0d075e73bffb141f1f46452d93d1e5d08",
+      "status": "PASS"
+    },
+    {
+      "label": "compile-native-owner",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "label": "native-owner",
+      "log_sha256": "30e451ca1caaba27731bb59842d45a82c201d07fcce3b11ba6d978d368a70e70",
+      "status": "PASS"
+    },
+    {
+      "label": "compile-native-renaissance-owner",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "label": "native-renaissance-owner",
+      "log_sha256": "a45301943ff7381c553c5ac72b64ccec52874f8fbad55826a2d60f162db1ad86",
+      "status": "PASS"
+    },
+    {
+      "label": "compile-native-foundation",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "label": "native-foundation",
+      "log_sha256": "9f9d44c09aa14b52bf57c8fc897af4bb367f8c9550eebc3bb33d95ddffa2425f",
+      "status": "PASS"
+    }
+  ],
+  "compiler_services": [],
+  "compiler_historical_handle_coverage_incomplete": 0,
+  "binaries": [
+    {
+      "test": "reference",
+      "sha256": "3fbcd788c0e72304c9107b3fe6eea94d76b2b4929fcd55c77831f99d5d6e79f4",
+      "size": 446880,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "original-capture",
+      "sha256": "db1021933b6dd6d5591080d0772119b90f24e911cc3b147cf2a026646d41e756",
+      "size": 1058520,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "canonical-capture",
+      "sha256": "438916d3f195e9c11e36d16ab89b8f945af950059724857b2eb14310fb528265",
+      "size": 925712,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "micro-destination-contract",
+      "sha256": "5f5ffff0bf0240b5457aac51ded09db3b22b838e79e48ac0852ae7312fcb603d",
+      "size": 707072,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "storage",
+      "sha256": "bf6c07e35319e612819a22de48e9ee92ff112d7829d621452ba7a5e6715561c8",
+      "size": 15748808,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "contact",
+      "sha256": "6c9c6ee6af2106a36402ae05268f1ec183084bea193a381d1b1ac75f2d4c8d95",
+      "size": 15757048,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "chemistry",
+      "sha256": "d0b487a7c02e5d37e34693d1934755be720a071c941d169a2303bb81b91eec16",
+      "size": 16053224,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "coordinator",
+      "sha256": "1e3d0bca98e91501cdaab673819ab74a4cf0f4403c8b0d5fb7eea936724387fe",
+      "size": 20030536,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "admission",
+      "sha256": "f212681397ff19107a9291c135183195e98250994168f37bf323e11da02a3b70",
+      "size": 16208512,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "external_fire",
+      "sha256": "19ba837674b357ed475914c2c872c7ac087eb6d09470f9553b44badb7d7443ac",
+      "size": 16096384,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "material_census",
+      "sha256": "32b5179abae6aede9925158a87bd77cd12e409a99747dad82fd4e57c85014a30",
+      "size": 16017656,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "digest_cache",
+      "sha256": "4a04ebd34a2e38aeb9d14a84cfed8b4e720dd42619ef78bb26913507e0d9e94e",
+      "size": 15703320,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "stored_payload",
+      "sha256": "3d8a759b76911f33e221e1d532ff5a32ac0ce17cd8bc69266ab584370f57a352",
+      "size": 16015080,
+      "archived_binary_verified": false
+    },
+    {
+      "test": "native-owner",
+      "sha256": "4283d0d8153f2b2520d239b9161143dc42d91d2310a7f0252e8af2f33e1876a1",
+      "size": 12105728,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "native-renaissance-owner",
+      "sha256": "d8220a3d481147117c4a42957e880f88ca2ad3af9cea19fe6d898a98149b9085",
+      "size": 16963472,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "native-foundation",
+      "sha256": "4b006782d9410c9765a76954f4181b16cfefe3eea509d47faeeaf1e44187b7ed",
+      "size": 43584240,
+      "archived_binary_verified": true
+    }
+  ],
+  "native_owner_checks": 50597,
+  "native_owner_parity_cases": 40,
+  "native_owner_configured_workers": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "native_owner_segments": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "native_renaissance_checks": 335726,
+  "native_renaissance_population": {
+    "renaissance-native-targeted-aba": 1,
+    "renaissance-native-watch-lifetime": 1,
+    "renaissance-native-completed-watch-replacement": 1,
+    "renaissance-native-explicit-support-wake": 1,
+    "renaissance-native-bounded-batch-wake": 1,
+    "renaissance-native-simultaneous-materials": 8,
+    "renaissance-native-simultaneous-population": 3,
+    "renaissance-native-contact-support": 20,
+    "renaissance-native-completed-support-withdrawal": 1,
+    "renaissance-native-owner-total": 1
+  },
+  "reader_unit_tests": 33,
+  "original_reducer_controls": {
+    "positive": 1,
+    "negative": 9
+  },
+  "canonical_capture": "PASS native value oracle; physical acknowledgements SYNTHETIC",
+  "original_405_manifest": "All original identities exact; matched executions NOT_RUN",
+  "actual_engine": "NOT_RUN_IN_THIS_JOB",
+  "physical_owner_acceptance": false,
+  "limits": [
+    "Current compiler Job cleanup does not establish complete historical handle coverage.",
+    "Ordinary Linux make-target binaries are hash-recorded by execution but not carried in this artifact.",
+    "Native World/value tests do not establish actual selected-Rapier trajectory acceptance."
+  ]
+}

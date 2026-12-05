@@ -1,0 +1,123 @@
+{
+  "schema": "cybersand.m5.native-evidence-integrity-review.v1",
+  "timestamp_utc": "2026-12-05T15:19:54.504947+00:00",
+  "status": "PASS",
+  "records": [
+    {
+      "record": "native-occupied-bounds-owner-abba.json",
+      "sha256": "7e27aaea1624403acdc3839ff459134afc69dd61c0b851621b239d256352f001",
+      "raw_processes_verified": 28,
+      "recorded_assertion_total": 68152,
+      "independent_numeric_population_reader": "PASS",
+      "sampled_semantics_all_exact": true
+    },
+    {
+      "record": "native-occupied-bounds-tail-replay.json",
+      "sha256": "6061047737ead60c13709b3fdd4bdf04066fd3a9d5b950ddfa8045deb4eab75a",
+      "raw_processes_verified": 24,
+      "recorded_assertion_total": 139440,
+      "independent_numeric_population_reader": "PASS",
+      "sampled_semantics_all_exact": true
+    },
+    {
+      "record": "native-prepare-receipt-owner-abba.json",
+      "sha256": "5cadc90ce0181dac270ceddf67c26b22ddfee003dcf03cba554dbfb9b136fe6a",
+      "raw_processes_verified": 16,
+      "recorded_assertion_total": 92960,
+      "independent_numeric_population_reader": "PASS",
+      "sampled_semantics_all_exact": true
+    },
+    {
+      "record": "native-occupied-bounds-engine.json",
+      "sha256": "9eab27c6e4a3d7f8429d0a889549383d9598da763520ec3cb142c9d8896cbb44",
+      "raw_processes_verified": 4,
+      "recorded_assertion_total": 27701,
+      "independent_custody_readers": "PASS"
+    },
+    {
+      "record": "native-prepare-custody-qualification.json",
+      "sha256": "9f7d70b15fcd89cef21342beb0c45b53db137ff4757e6941be62fefaef7aa04d",
+      "raw_processes_verified": 4,
+      "recorded_assertion_total": 5509,
+      "independent_custody_readers": "PASS"
+    },
+    {
+      "record": "native-admission-profile.json",
+      "raw_processes_verified": 4,
+      "recorded_assertion_total": 23240,
+      "temporary_profiled_source_hashes": "PASS",
+      "original_admissions_unchanged": "PASS"
+    },
+    {
+      "record": "native-occupied-bounds-qualification.json",
+      "native_log_hashes_verified": 10,
+      "historical_assertion_total": 195368,
+      "cache_excluded_from_final_evaluator": true
+    }
+  ],
+  "source_input_bindings": [
+    {
+      "label": "native-occupied-bounds-owner-abba.json",
+      "commit": "697b6057f78da702e95197f0e04815b0210baf84",
+      "tree": "a46d1e8f79ef87e46544bfaf4394e8c12853b781",
+      "input_count": 1681,
+      "matches_original_git_objects": true
+    },
+    {
+      "label": "native-occupied-bounds-tail-replay.json",
+      "commit": "da46a74d8e2d57ff66d8eacc56a8bf643a600174",
+      "tree": "fa2839f39c9ddc8907781e6caa6dced922075751",
+      "input_count": 1681,
+      "matches_original_git_objects": true
+    },
+    {
+      "label": "native-prepare-receipt-owner-abba.json",
+      "commit": "c6871554b6811851c65556118ffb858076aea811",
+      "tree": "f4423652108fdae8af074d1fae713abcda9b5c91",
+      "input_count": 1682,
+      "matches_original_git_objects": true
+    },
+    {
+      "label": "native-occupied-bounds-engine.json",
+      "commit": "697b6057f78da702e95197f0e04815b0210baf84",
+      "tree": "a46d1e8f79ef87e46544bfaf4394e8c12853b781",
+      "input_count": 1681,
+      "matches_original_git_objects": true
+    },
+    {
+      "label": "native-prepare-custody-qualification.json",
+      "commit": "c6871554b6811851c65556118ffb858076aea811",
+      "tree": "f4423652108fdae8af074d1fae713abcda9b5c91",
+      "input_count": 1682,
+      "matches_original_git_objects": true
+    },
+    {
+      "label": "experimental runtime native inputs",
+      "commit": "697b6057f78da702e95197f0e04815b0210baf84",
+      "tree": "a46d1e8f79ef87e46544bfaf4394e8c12853b781",
+      "input_count": 149,
+      "matches_original_git_objects": true
+    },
+    {
+      "label": "native-occupied-bounds-qualification.json",
+      "commit": "697b6057f78da702e95197f0e04815b0210baf84",
+      "tree": "a46d1e8f79ef87e46544bfaf4394e8c12853b781",
+      "input_count": 5,
+      "matches_original_git_objects": true
+    },
+    {
+      "label": "native-occupied-bounds-microbenchmark.json",
+      "commit": "697b6057f78da702e95197f0e04815b0210baf84",
+      "tree": "a46d1e8f79ef87e46544bfaf4394e8c12853b781",
+      "input_count": 5,
+      "matches_original_git_objects": true
+    }
+  ],
+  "reader_json_equivalence": "Reader results normalized through JSON for native-material integer object keys; all other structure/data retained.",
+  "limits": [
+    "Integrity/reduction review reruns no native or actual-engine process.",
+    "All counts remain attributed to original exact-source executions; no final-source qualification is inherited.",
+    "Historical cache experiment remains excluded and its adverse performance remains.",
+    "Pinned final native/Linux/Windows/application/package qualification stays independent."
+  ]
+}

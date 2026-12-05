@@ -1,0 +1,8 @@
+{
+  "archive": "/workspace/scratch/84a6ed9f0f4b/recovery/objectshard-m5-final-graphical-evidence.zip",
+  "archive_crc_and_every_payload_digest": "PASS",
+  "bytes": 9039918,
+  "inventory_sha256": "5f222f1c16bd31eb50d9cc3b58d8992e975145fa8f57201bea095c7e966a15e1",
+  "payload_files": 71,
+  "sha256": "a88ed59057f2b361eb90fdf9b25854ef1daefdfcff4cbf2938b91c923fef3107"
+}
