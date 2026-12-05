@@ -72,6 +72,8 @@ def run(args, out, report):
         admission_dispositions=reduction["admission_dispositions"], refusal_reasons=reduction["refusal_reasons"],
         adverse_controls=len(reduction["adverse_rejections"]),
         independent_reduction_sha256=file_sha(out / "independent-original-compact-rest.json"))
+    if "admission_contract" in reduction:
+        report["admission_contract"]=reduction["admission_contract"]
 
 
 def main():

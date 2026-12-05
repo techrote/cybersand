@@ -12,7 +12,7 @@ import json
 import math
 from pathlib import Path
 from canonical import digest_value, require
-from original_compact_rest_inputs import inputs
+from original_compact_rest_inputs import inputs, CONTRACT_SCHEMA, ADDITIONAL_CASE
 from reduce_common_subset import same_fixture
 from reduce_compact_recut import cells, geometry
 from reduce_engine import atoms
@@ -67,6 +67,14 @@ def admission(record,entry):
     for field in ("world_material_counts","complete_material_counts","coherent_atoms","held_atoms","micro_atoms"):
         require(before["inventory"][field]==after["inventory"][field],"Admission custody changed "+field)
     attempt=record["attempt"];supported=spec["compact_expected_admitted"]
+    profile=record.get("admission_contract");additional=False
+    if profile is None:
+        require("candidate_expected_admitted" not in record,"Unversioned census expectation")
+    else:
+        require(profile==CONTRACT_SCHEMA,"Unknown census admission contract")
+        additional=spec["case_id"]==ADDITIONAL_CASE
+        supported=supported or additional
+        require(record.get("candidate_expected_admitted") is supported,"Candidate admission expectation changed")
     require(attempt.get("accepted",False) is supported,"Compact domain silently widened/narrowed")
     if supported:
         require(attempt["phase"]=="Prepared" and attempt["pending"] and attempt["capture"]==record["inspection"]["capture"] and
@@ -82,6 +90,29 @@ def admission(record,entry):
         require(record["cancelled"]["accepted"] and record["cancelled"]["phase"]=="Cancelled" and
                 record["prepared_resource_absent"] and after["helper"]["pooled_shapes"]==
                 after["helper"]["pooled_shape_references"]==0,"Cancellation did not retire actual reservation")
+        if additional:
+            declared=inputs()["admission_contract"]["additional_prepare_cancel_cases"][0]
+            require(not spec["compact_expected_admitted"] and spec["material"]==43 and spec["terrain"]=="steps" and
+                    entry["input_sha256"]==declared["input_sha256"] and
+                    spec["original_fixture_sha256"]==declared["original_fixture_sha256"] and
+                    spec["exact_row_run_rectangles"]==declared["original_row_run_rectangles"] and
+                    len(physical["shapes"])==len(declared["alternate_rectangles"])==16,
+                    "Single original0336 exact cover extension changed")
+            require(digest_value(physical["resource_id"])>0 and
+                    physical["resource_id"]!=before["physical"]["resource_id"] and
+                    record["prepared_helper"]["pooled_shapes"]==1 and
+                    record["prepared_helper"]["owner_generation"]==digest_value(attempt["owner_generation"]) and
+                    record["prepared_helper"]["last_transaction"]==digest_value(attempt["transaction"]),
+                    "Additional reservation resource/owner identity changed")
+            for key in ("transaction","owner_generation","destination_generation","micro_slot"):
+                require(record["cancelled"][key]==attempt[key],"Additional cancellation identity changed")
+            require(record["cancelled"]["pending"] is False and record["cancelled"]["capture"]==attempt["capture"] and
+                    record["cancelled"]["held_atoms"]==record["cancelled"]["committed_atoms"]==
+                    record["cancelled"]["world_credited_atoms"]==0 and
+                    record["whole_owner_retirement"].get("reason")=="native_owner_retired" and
+                    record["whole_owner_retirement"]["native_tick"]==1 and
+                    record["whole_owner_retirement"]["physics_step"]==0,
+                    "Additional preflight moved material, time or retained resources")
         disposition="PREPARED_AND_CANCELLED_BEFORE_DEBIT"
     else:
         expected="m5_ambient_structural_redbrick_required" if spec["material"]!=43 else (
@@ -91,11 +122,16 @@ def admission(record,entry):
         disposition="UNSUPPORTED_BY_ADMITTED_DOMAIN"
     require(not before["owner_pending"] and not after["owner_pending"] and record["helper_empty"] and
             record["whole_owner_retirement"]["accepted"],"Admission resource cleanup incomplete")
-    return {"case_id":spec["case_id"],"fixture_sha256":spec["original_fixture_sha256"],"input_sha256":entry["input_sha256"],
+    result={"case_id":spec["case_id"],"fixture_sha256":spec["original_fixture_sha256"],"input_sha256":entry["input_sha256"],
             "admission_disposition":disposition,"reason":attempt.get("reason",""),"material":spec["material"],
             "terrain":spec["terrain"],"occupied_cells":spec["occupied_cells"],"exact_rectangles":len(spec["exact_row_run_rectangles"]),
             "material_and_completed_source_unchanged":"PASS","temporary_resources_closed":"PASS",
             "matched_status":"NOT_RUN","original_input_deviations":spec["original_input_deviations"]}
+    if profile is not None:
+        result.update(admission_contract=profile,historical_expected_admitted=spec["compact_expected_admitted"],
+                      candidate_expected_admitted=supported,additional_prepare_cancel_only=additional,
+                      candidate_exact_rectangles=16 if additional else len(spec["exact_row_run_rectangles"]))
+    return result
 
 
 def pair(records,entry):
@@ -143,6 +179,16 @@ def terminal(report,expected,admissions,pairs):
             report["original405_matched_execution_count"]==0 and report["common_registry_sha256"]==expected["common_registry_sha256"],
             "Original65/15 population incomplete or relabelled")
     same_fixture(report["original405_admission_matrix"],expected["original405_admission_matrix"])
+    contract=report.get("admission_contract")
+    if contract is None:
+        require(all("admission_contract" not in row for row in admissions),"Versioned admissions hidden in legacy terminal")
+    else:
+        same_fixture(contract,expected["admission_contract"])
+        require(all(row.get("admission_contract")==CONTRACT_SCHEMA for row in admissions) and
+                [row["case_id"] for row in admissions if row.get("additional_prepare_cancel_only")]==[ADDITIONAL_CASE] and
+                [row["case_id"] for row in pairs]==contract["fixed_paired_case_ids"] and
+                sum(row["admission_disposition"]=="PREPARED_AND_CANCELLED_BEFORE_DEBIT" for row in admissions)==16,
+                "Versioned census population or fixed paired identities changed")
     failed=sum(p["physical_execution_disposition"]=="FAIL" for p in pairs)
     require(report["ok"] is (failed==0) and report["failures"]==[message for _ in range(failed) for message in (
         "paired shared native and mechanical continuation","complete original-rest partial trajectory and actual disposal")],
@@ -152,13 +198,14 @@ def terminal(report,expected,admissions,pairs):
 def reduce_log(path,run_adverse=False):
     expected=inputs();entries={e["input"]["case_id"]:e for e in expected["cases"]}
     admitted_entries=[e for e in expected["cases"] if e["input"]["compact_expected_admitted"]]
-    admissions=[];pairs=[];executions=[];reports=[];first_refused=None;first_prepared=None;first_pair=None
+    admissions=[];pairs=[];executions=[];reports=[];first_refused=None;first_prepared=None;first_pair=None;additional_record=None
     for line in Path(path).open(encoding="utf-8"):
         require(not line.startswith(("SCRIPT ERROR:","ERROR:")),"Engine error cannot qualify")
         if line.startswith(ADMISSION):
             require(len(admissions)<65,"Extra admission")
             record=json.loads(line[len(ADMISSION):]);entry=expected["cases"][len(admissions)]
             admissions.append(admission(record,entry))
+            if record.get("admission_contract")==CONTRACT_SCHEMA and record["case_id"]==ADDITIONAL_CASE:additional_record=record
             if record["expected_admitted"] and first_prepared is None:first_prepared=record
             if not record["expected_admitted"] and first_refused is None:first_refused=record
         elif line.startswith(PAIR):
@@ -178,7 +225,9 @@ def reduce_log(path,run_adverse=False):
             "physical_execution_disposition":"FAIL" if any(p["physical_execution_disposition"]=="FAIL" for p in pairs) else "COMPLETED",
             "physical_equivalence":"INCONCLUSIVE_NO_TOLERANCE","incremental_original_matched_cases":0,
             "prior15_partial_refresh":True,"disposition":"EXPERIMENTAL_DRAFT_HOLD"}
-    result["adverse_rejections"]=adverse(first_refused,first_prepared,first_pair,entries,reports[0],admissions,pairs) if run_adverse else []
+    if "admission_contract" in reports[0]:
+        result.update(schema="cybersand.m5.original-compact-rest-reduction.v2",admission_contract=reports[0]["admission_contract"])
+    result["adverse_rejections"]=adverse(first_refused,first_prepared,first_pair,entries,reports[0],admissions,pairs,additional_record) if run_adverse else []
     result["raw_log_sha256"]=hashlib.sha256(Path(path).read_bytes()).hexdigest()
     return result
 
@@ -191,7 +240,7 @@ def main():
     print(json.dumps({k:result[k] for k in ("ok","admission_count","paired_case_count","admission_dispositions","physical_execution_disposition","original405_matched_executions")}))
 
 
-def adverse(refused,prepared,first_pair,entries,report,summaries,pairs):
+def adverse(refused,prepared,first_pair,entries,report,summaries,pairs,additional=None):
     rejected=[]
     def control(name,value,reader,change):
         changed=copy.deepcopy(value);change(changed)
@@ -231,6 +280,22 @@ def adverse(refused,prepared,first_pair,entries,report,summaries,pairs):
         ("invented_original_match",lambda v:v.update(original405_matched_execution_count=1)),
         ("hidden_original_unsupported_id",lambda v:v["original405_admission_matrix"].pop()),
     ]:control(name,report,lambda v:terminal(v,inputs(),summaries,pairs),change)
+    if additional is not None:
+        ar=lambda v:admission(v,entries[ADDITIONAL_CASE])
+        for name,change in [
+            ("additional_preflight_omits_contract",lambda v:v.pop("admission_contract")),
+            ("additional_preflight_wrong_expectation",lambda v:v.update(candidate_expected_admitted=False)),
+            ("additional_preflight_unrelated_identity",lambda v:v.update(case_id=prepared["case_id"])),
+            ("additional_preflight_exceeds_shape_limit",lambda v:v["prepared_actual"]["shapes"].append(copy.deepcopy(v["prepared_actual"]["shapes"][0]))),
+            ("additional_preflight_cancel_generation",lambda v:v["cancelled"].update(destination_generation="999")),
+            ("additional_preflight_cancel_debit",lambda v:v["cancelled"].update(committed_atoms=1)),
+            ("additional_preflight_resource_leak",lambda v:v.update(prepared_resource_absent=False)),
+        ]:control(name,additional,ar,change)
+        for name,change in [
+            ("census_contract_omitted",lambda v:v.pop("admission_contract")),
+            ("unrelated_census_admission_declared",lambda v:v["admission_contract"]["additional_prepare_cancel_cases"].append(copy.deepcopy(v["admission_contract"]["additional_prepare_cancel_cases"][0]))),
+            ("additional_preflight_promoted_to_pair",lambda v:v["admission_contract"]["fixed_paired_case_ids"].append(ADDITIONAL_CASE)),
+        ]:control(name,report,lambda v:terminal(v,inputs(),summaries,pairs),change)
     return rejected
 
 

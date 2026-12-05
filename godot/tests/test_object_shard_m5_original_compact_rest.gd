@@ -15,12 +15,17 @@ func admission_snapshot(value: Dictionary) -> Dictionary:
 		"helper":owner._m5_micro_destination.diagnostics() if owner._m5_micro_destination!=null else {}}
 
 
-func compact_rest_preflight(entry: Dictionary) -> Dictionary:
+func compact_rest_preflight(entry: Dictionary, contract: Dictionary) -> Dictionary:
 	var spec: Dictionary = entry.input
+	var candidate_expected: bool = bool(spec.compact_expected_admitted)
+	for additional: Dictionary in contract.additional_prepare_cancel_cases:
+		if additional.case_id==spec.case_id:
+			candidate_expected = true
 	var value: Dictionary = paired_fixture(spec)
 	var owner: RefCounted = value.owner
 	var record: Dictionary = {"case_id":spec.case_id,"input_sha256":entry.input_sha256,"input":spec,
-		"preparation":value.preparation,"expected_admitted":spec.compact_expected_admitted}
+		"preparation":value.preparation,"expected_admitted":spec.compact_expected_admitted,
+		"admission_contract":contract.schema,"candidate_expected_admitted":candidate_expected}
 	if not value.valid:
 		record["failure"] = "actual source preparation"
 		close(value)
@@ -32,7 +37,7 @@ func compact_rest_preflight(entry: Dictionary) -> Dictionary:
 	var attempt: Dictionary = owner.request_m5_microfragment(int(value.source_id),"Prepared")
 	record["attempt"] = attempt.duplicate(true)
 	var admitted: bool = attempt.get("accepted",false)
-	check(admitted==bool(spec.compact_expected_admitted),str(spec.case_id)+": prescribed compact admission/refusal")
+	check(admitted==candidate_expected,str(spec.case_id)+": prescribed versioned compact admission/refusal")
 	if admitted:
 		var helper: RefCounted = owner._m5_micro_destination
 		var raw: RID = helper._slots[int(attempt.transaction)].rid
@@ -60,12 +65,16 @@ func compact_rest_preflight(entry: Dictionary) -> Dictionary:
 
 func run() -> void:
 	var selected: Variant = JSON.parse_string(FileAccess.get_file_as_string(COMPACT_REST_PATH))
-	if not check(selected is Dictionary and selected.get("schema","")=="cybersand.m5.original-compact-rest-inputs.v1"
+	if not check(selected is Dictionary and selected.get("schema","")=="cybersand.m5.original-compact-rest-inputs.v2"
 		and selected.get("original_case_count",0)==405 and selected.get("original_matched_executions",-1)==0,
 		"unchanged original405 register and explicit compact-rest scope"):
 		quit(1)
 		return
 	check(selected.cases.size()==65 and selected.original405_admission_matrix.size()==405,"complete original65 admission population")
+	check(selected.admission_contract.schema=="cybersand.m5.original-compact-rest-admission-contract.v2"
+		and selected.admission_contract.fixed_paired_case_ids.size()==15
+		and selected.admission_contract.additional_prepare_cancel_cases.size()==1,
+		"single explicit cover-extension census contract; fixed15 unchanged")
 	var attempts: int = 0
 	var pairs: int = 0
 	var limit: int = 65
@@ -75,7 +84,7 @@ func run() -> void:
 	for entry: Dictionary in selected.cases:
 		if attempts==limit:
 			break
-		var preflight: Dictionary = compact_rest_preflight(entry)
+		var preflight: Dictionary = compact_rest_preflight(entry,selected.admission_contract)
 		attempts += 1
 		print("M5_ORIGINAL_COMPACT_REST_ADMISSION ",JSON.stringify(preflight,"",true,true))
 		if entry.input.compact_expected_admitted:
@@ -93,5 +102,6 @@ func run() -> void:
 	print("M5_ORIGINAL_COMPACT_REST_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures,
 		"attempts":attempts,"pairs":pairs,"requested_cases":65,"original405_matched_execution_count":0,
 		"common_registry_sha256":selected.common_registry_sha256,"original405_admission_matrix":selected.original405_admission_matrix,
+		"admission_contract":selected.admission_contract,
 		"scope":"all65 compact admission census; fixed15 prior admitted partial pairs; original405 NOT_RUN"},"",true,true))
 	quit(0 if failures.is_empty() else 1)
