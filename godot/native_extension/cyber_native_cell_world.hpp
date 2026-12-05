@@ -84,8 +84,10 @@ public:
     [[nodiscard]] bool object_shard_retire();
     // Experimental Main-only physical observation. No caller-made receipt.
     [[nodiscard]] Dictionary object_shard_m5_action(const String& operation,
-        const Dictionary& identity, Object* source_body, const Array& terrain_nodes);
+        const Dictionary& identity, Object* source_body, const Array& terrain_nodes,
+        bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_m5_status() const;
+    [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
     void emit_disc(std::int64_t centre_x, std::int64_t centre_y,
@@ -254,6 +256,7 @@ private:
     [[nodiscard]] Dictionary mechanical_readback() const;
     [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason) const;
     [[nodiscard]] Dictionary mechanical_hold(const char* reason);
+    [[nodiscard]] Dictionary object_shard_m5_readback(bool full, bool include_motion) const;
 
     struct BodyState {
         std::uint16_t id = 0;

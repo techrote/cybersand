@@ -22,7 +22,7 @@ const char* micro_retirement_phase(ObjectShardM5State::MicroRetirement::Phase p)
     return "Invalid";
 }
 
-Dictionary micro_retirement_status(const ObjectShardM5State::MicroRetirement& r) {
+Dictionary micro_retirement_status(const ObjectShardM5State::MicroRetirement& r,bool full=true) {
     Dictionary d;d["phase"]=micro_retirement_phase(r.phase);d["pending"]=r.pending();
     d["transaction"]=number(r.reservation.transaction);d["slot"]=int(r.reservation.slot);
     d["destination_generation"]=number(r.reservation.source.resource.destination_generation);
@@ -39,12 +39,14 @@ Dictionary micro_retirement_status(const ObjectShardM5State::MicroRetirement& r)
     d["projection_residual_limit"]=os::kMicrofragmentRetirementMaxResidual;
     d["bounds"]=values({double(r.capture.bounds.x),double(r.capture.bounds.y),
         double(r.capture.bounds.width),double(r.capture.bounds.height)});
+    if(full) {
     Array atoms;for(const auto& a:r.capture.atoms)atoms.push_back(atom(a));d["captured_atoms"]=atoms;
     d["physical_before"]=r.physical_before.duplicate(true);d["physical_frozen"]=r.physical_frozen.duplicate(true);
     d["progress"]=r.progress.duplicate(true);d["native_credit"]=r.native_credit.duplicate(true);
     d["native_support_prepared"]=r.native_support_prepared.duplicate(true);
     d["native_support"]=r.native_support.duplicate(true);
     d["installed_terrain"]=r.installed_terrain.duplicate(true);d["receipt"]=r.receipt.duplicate(true);
+    }
     d["scope"]="ambient RedBrick resting native deposition; bounded explicit projection residual";
     return d;
 }
