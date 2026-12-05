@@ -17,6 +17,13 @@ by default. This guide describes that branch, not an accepted mainline feature.
 The [dated audit](../audits/objectshard-m5-destruction-renaissance-001/README.md)
 owns executed source identities, failures, reductions and artifact custody.
 
+The **Renaissance-002 successor** continues that qualified reference with an
+authored scene gallery, native environmental tools and more direct interaction.
+The reference campaign below remains bound to its original source; it does not
+qualify the successor's changed application. New scene execution is recorded by
+`godot/tests/test_object_shard_m5_scene_gallery.gd` and independently reduced by
+`tools/objectshard_m5/synthesis_qualification/reduce_scene_gallery.py`.
+
 ## Material owners and completed time
 
 One native World, Registry and Coordinator retain all material authority.
@@ -142,7 +149,81 @@ deposition-event counters. Exported diagnostics are detached observations, not
 a restorable live save. Pending custody blocks destructive reset or replacement. The detail panel
 scrolls within the viewport, including long component inspections.
 
-## Qualification, performance and compatibility
+### Authored destruction gallery in Renaissance-002
+
+Pass `--m5-gallery` to open **Masonry Cascade**, or
+`--m5-scene=fragmentation-tower` to choose a stable gallery key. The existing
+eleven scenario indices and original smoke entry remain unchanged. In the scene
+picker, choose a **Gallery** entry and use **Reset selected scenario**. Reset
+reconstructs the authored start; it does not promise an exact live-state replay.
+
+| Scene / stable key | Initial full bodies | Experiment |
+| --- | ---: | --- |
+| Masonry Cascade / `masonry-cascade` | 12 | Three storeys of separate lintels and legs; remove selected native footings and cut or push surviving masonry. |
+| Suspension Failure / `suspension-failure` | 9 | Six free bridge spans and three falling beams; removable pier caps produce progressive contact and collapse. The title does not imply a cable or joint solver. |
+| Industrial Demolition / `industrial-demolition` | 8 | Four exact steel frames surround separate RedBrick panels; holes remain empty during selection, cutting and collision. |
+| Fragmentation Tower / `fragmentation-tower` | 16 | Four stacks of joined modules saturate ordinary body capacity; each 49-cell side is a useful explicit native/compact routing candidate. |
+| Flooded Foundations / `flooded-foundations` | 8 | Remove a native foundation cap and bring coherent masonry into an existing native Water boundary. |
+| Acid Undercut / `acid-undercut` | 3 | Three native Acid charges erode Wood, RedBrick and SteelPlate bridges; actual chemical separation creates continuing coherent fragments. |
+| Landslide and Rubble / `landslide-rubble` | 8 | Remove a retaining ledge above native Sand and observe falling coherent rubble. |
+| Impact Cascade / `impact-cascade` | 12 | Two falling loads and ten masonry columns exercise bounded gravity, contact and directional impulses. |
+
+Gallery construction uses the existing World/Coordinator authoring boundary.
+Recipe expansion rejects conflicting material owners before mutation, deduplicates
+identical same-owner terrain inputs, and keeps native supports connected to the
+boundary. An unsupported floating Wall is correctly eligible for ordinary
+discovery; it must not be disguised as an uncounted static support. Each scene
+retains the sixteen-body limit and the ordinary geometry/capacity checks.
+
+**Remove marked supports** first checks that every marked target still belongs
+to native Wall. It queues at most 256 authored cells, uses the existing bounded
+pump, and rechecks expected native material before each pump. A marker grants
+no authority to erase subsequently replaced matter. An occupied, changed or
+already removed support produces a visible no-write refusal. The native
+compact-active edit boundary can still refuse targets near protected matter.
+No user-interface marker overrides that boundary.
+
+**Add marked reagent** queues the Acid scene's three empty native inlets with
+their explicit existing strength of 255. Occupied inlets refuse a refill. The
+ordinary Acid law and its material sinks remain unchanged; earlier detached
+material continues in the same World. The scene initially holds the three
+sources to establish visible contact; subsequent material changes and fragment
+admission use the actual mechanical owner.
+
+The material tools now include Wall support, Water, Sand, Lava and coherent Wood
+ignition. **Rectangle material** uses the selected region material with a live
+256-cell preview; red preview means the gesture will refuse before mutation.
+Water uses the live World's full quantity, and Lava is authored at the existing
+1200 temperature value. Ignition calls the existing coherent Wood action.
+Burning, heated and otherwise stateful transfers still require native eligibility
+and remain conservatively refused where unsupported. This is not stateful debris
+or thermodynamic-energy admission.
+
+**Select / inspect** and Shift-click now hit occupied material cells instead of
+accepting empty space inside a frame's bounding box. **Tab** or **Select next
+body** cycles the actual full-body roster. Direction and strength selectors apply
+bounded linear or angular impulses through the selected mechanical owner.
+**Escape** cancels an uncommitted rectangle preview or batch selection. Releasing
+a rectangle outside the World cancels the gesture without writing.
+
+Controls wrap within the available width, important scene instructions remain
+visible, and representation policies/retirement controls expand on demand. Native
+worker selection applies on the next explicit reset; the UI does not claim that
+every configured worker participated. Diagnostic representation outlines start
+off. Material colours and compact rendering remain active. The presentation path
+uses the bounded `m5_presentation_status` when available and only asks for native
+claim positions when their optional overlay is shown; diagnostic export retains
+the complete status and includes the authored scene identity.
+
+The gallery's native liquid construction retains the laboratory's existing
+FreeMass default. Flooded Foundations is a bounded native Water contact witness,
+not acceptance of general buoyancy or wet compact/native conversion. Accepted
+Wave and PressureFlow implementations and Workbench selections are unchanged.
+Mixed wet, granular, chemical or thermal compact-active Worlds can still refuse.
+The independent scene reducer keeps those scopes separate from dry M5 admission,
+the original 405-case trajectory corpus and physical Windows owner acceptance.
+
+## Reference qualification, performance and compatibility
 
 The final executed delivery is source
 `caee385d5dc09e1f193d3db97b12d32a08be118b`, tree
