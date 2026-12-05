@@ -477,7 +477,12 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         os::FragmentPlacementProgress progress;
         const auto result=c.advance_fragment_placement(s.placement,
             static_cast<std::uint32_t>(expected_credited),static_cast<std::uint32_t>(max_additional),progress);
-        Dictionary step;step["contract_version"]=1;
+        // A bounded return may expose this credited prefix before terrain ack.
+        // Refresh existing motion against the authoritative mutation witnesses;
+        // never hide an earlier nonempty cohort behind an unavailable snapshot.
+        // The historical empty, unadmitted first-credit boundary stays explicit.
+        const bool motion_reconciled=!s.debris||s.debris->active()==0||s.debris->reconcile_owner_mutations();
+        Dictionary step;step["contract_version"]=1;step["motion_reconciled"]=motion_reconciled;
         step["placement_transaction"]=number(progress.placement_transaction);
         step["completed_tick"]=number(progress.completed_tick);step["watch_revision"]=number(progress.watch_revision);
         step["credited_before"]=progress.credited_before;step["credited_after"]=progress.credited_after;
@@ -500,8 +505,10 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
             item["native_occupancy"]=world_->transient_obstacle_at(x,y)!=0;s.native_credit.push_back(item);
         }
         if(progress.credited_after>progress.credited_before)++revision_;
-        if(result==os::Outcome::Quarantined)s.phase=Phase::Quarantined;
+        if(result==os::Outcome::Quarantined||!motion_reconciled)s.phase=Phase::Quarantined;
         else if(result==os::Outcome::Accepted)s.phase=progress.world_committed?Phase::Credited:Phase::PartialCredit;
+        if(!motion_reconciled){auto d=object_shard_m5_status();d["ok"]=false;d["accepted"]=false;
+            d["reason"]="native_credit_motion_reconciliation_quarantined";return d;}
         if(result!=os::Outcome::Accepted){auto d=object_shard_m5_status();d["ok"]=false;d["accepted"]=false;
             d["reason"]=os::outcome_name(result);d["outcome"]=os::outcome_name(result);return d;}
     }else if(operation=="terrain"){
