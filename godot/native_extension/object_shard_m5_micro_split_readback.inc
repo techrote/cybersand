@@ -4,7 +4,8 @@ const char* micro_split_phase(ObjectShardM5State::MicroSplit::Phase value) {
     case SP::Empty:return "Empty";case SP::Prepared:return "Prepared";case SP::Reserved:return "Reserved";
     case SP::Frozen:return "Frozen";case SP::Installed:return "Installed";case SP::Credited:return "Credited";
     case SP::ResourceRetired:return "ResourceRetired";case SP::Complete:return "Complete";
-    case SP::Cancelled:return "Cancelled";case SP::Quarantined:return "Quarantined";case SP::Disposed:return "Disposed";
+    case SP::Cancelled:return "Cancelled";case SP::Quarantined:return "Quarantined";
+    case SP::ResourcesDisposed:return "ResourcesDisposed";case SP::Disposed:return "Disposed";
     }return "Invalid";
 }
 Dictionary micro_split_child(const os::MicrofragmentSplitChild& child,
@@ -47,6 +48,7 @@ Dictionary micro_split_status(const os::Coordinator& c,const ObjectShardM5State&
         result["full_resources"]=r.full_resources.duplicate(true);result["full_before"]=r.full_before.duplicate(true);
         result["compact_before"]=r.compact_before.duplicate(true);result["prepared_children"]=r.prepared_children.duplicate(true);
         result["installed_children"]=r.installed_children.duplicate(true);result["source_retirement"]=r.source_retirement.duplicate(true);
+        result["disposal_acknowledgement"]=r.disposal_acknowledgement.duplicate(true);
     }
     return result;
 }

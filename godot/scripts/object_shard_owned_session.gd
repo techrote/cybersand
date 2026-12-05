@@ -1069,6 +1069,11 @@ func request_m5_native_wake(cells: Array[Vector2i]) -> Dictionary:
 # Explicit compact recut. Ordinary routing policies remain unchanged.
 var _m5_split_pending: bool = false
 var _m5_split_transaction: int = 0
+var _m5_split_disposal_pending: bool = false
+var _m5_split_disposal_native_retired: bool = false
+var _m5_split_disposal_world: Object
+var _m5_split_disposal_helper: RefCounted
+var _m5_split_disposal_custody: Dictionary = {}
 
 
 func _m5_split_operation(operation: String, extra: Dictionary = {}) -> Dictionary:
@@ -1194,7 +1199,16 @@ func continue_m5_micro_split(stop_after: String = "", max_operations: int = 10) 
 func cancel_m5_micro_split() -> Dictionary:
 	if not _material_boundary() or not _m5_pending or not _m5_split_pending:
 		return {"accepted":false,"reason":"micro_split_precommit_owner_required"}
-	var cancelled: Dictionary = _m5_split_operation("micro_split_cancel")
+	var current: Dictionary = m5_status()
+	var retained: Dictionary = current.get("compact_split",{})
+	var cancelled: Dictionary
+	if str(retained.get("phase","")) == "Cancelled" and int(retained.get("transaction",0)) == _m5_split_transaction:
+		# Native cancellation already freed registered children. A refused
+		# derived release must retry only the helper's remaining references.
+		cancelled = current.duplicate(true)
+		cancelled["accepted"] = true
+	else:
+		cancelled = _m5_split_operation("micro_split_cancel")
 	if not cancelled.get("accepted",false):
 		return cancelled
 	var released: Dictionary = _m5_micro_destination.release_split_cancelled(_m5_split_transaction)
@@ -1208,19 +1222,67 @@ func cancel_m5_micro_split() -> Dictionary:
 
 func dispose_m5_micro_split_owner() -> Dictionary:
 	# Explicit exceptional recovery only. No failed operation calls this method.
-	if not _material_boundary() or not _m5_pending or not _m5_split_pending:
+	if not _on_owner_thread() or _stepping or _interval_dispatch:
 		return {"accepted":false,"reason":"micro_split_explicit_disposal_boundary"}
-	var held: Dictionary = m5_status()
-	var requested: Dictionary = _m5_split_operation("micro_split_dispose")
-	if not requested.get("accepted",false):
-		return requested
-	_m5_pending = false
-	_m5_split_pending = false
-	shutdown()
-	return {"accepted":not _initialized and not _native_retirement_pending and _native_world == null
-		and _m5_micro_destination == null and _material_bodies.is_empty() and _material_terrain.is_empty() and _material_fault.is_empty(),
+	if not _m5_split_disposal_pending:
+		if not _material_boundary() or not _m5_pending or not _m5_split_pending:
+			return {"accepted":false,"reason":"micro_split_explicit_disposal_boundary"}
+		var held: Dictionary = m5_status()
+		var requested: Dictionary = _m5_split_operation("micro_split_dispose")
+		if not requested.get("accepted",false):
+			return requested
+		_m5_split_disposal_pending = true
+		_m5_split_disposal_world = _native_world
+		_m5_split_disposal_helper = _m5_micro_destination
+		_m5_split_disposal_custody = held.duplicate(true)
+	if (not is_instance_valid(_m5_split_disposal_world)
+		or _m5_split_disposal_world.get_instance_id() != _native_instance
+		or int(_m5_split_disposal_world.object_shard_status().get("world_incarnation",0)) != _material_incarnation
+		or int(_m5_split_disposal_custody.compact_split.transaction) != _m5_split_transaction):
+		return {"accepted":false,"disposal_pending":true,"reason":"micro_split_disposal_identity_changed",
+			"held_material_before_disposal":_m5_split_disposal_custody.duplicate(true)}
+	# Base retirement drops its World reference even when native retirement
+	# refuses. This explicit split path retains that reference and every pending
+	# fence until the native owner has actually acknowledged its RID population.
+	if not _m5_split_disposal_native_retired:
+		var native: Dictionary = _m5_split_disposal_world.mechanical_owner_retire({"generation":_generation})
+		_native_retirement_receipt = native.duplicate(true)
+		if not native.get("accepted",false):
+			return {"accepted":false,"disposal_pending":true,"reason":"micro_split_native_disposal_refused",
+				"resource_retirement":native.duplicate(true),"requires_world_replacement":true,
+				"world_replacement_allowed":false,"held_material_before_disposal":_m5_split_disposal_custody.duplicate(true)}
+		_m5_split_disposal_native_retired = true
+		_native_world = null
+		_native_retirement_pending = false
+	_material_retirement_pending = true
+	super.shutdown()
+	_finish_material_retirement()
+	var complete: bool = (not _initialized and not _native_retirement_pending and _native_world == null
+		and _m5_micro_destination == null and _material_bodies.is_empty() and _material_terrain.is_empty()
+		and _terrain_unreleased.is_empty() and _lease_space_id == 0)
+	var acknowledgement: Dictionary = {}
+	if complete:
+		# Native reset remains fenced after raw RID retirement. The same bound
+		# helper and retained World acknowledge actual pooled/SceneTree closure.
+		acknowledgement = _m5_split_disposal_world.object_shard_m5_action("micro_split_disposal_complete",{
+			"native_instance_id":_native_instance,"owner_generation":_generation,
+			"world_incarnation":_material_incarnation,"split_transaction":_m5_split_transaction,
+			"physics_helper":_m5_split_disposal_helper},null,[],true)
+		complete = acknowledgement.get("accepted",false)
+	if complete:
+		if _material_fault == "micro_resources_pending_whole_owner_retirement":
+			_material_fault = ""
+		_m5_split_disposal_pending = false
+		_m5_pending = false
+		_m5_split_pending = false
+		_m5_split_disposal_world = null
+		_m5_split_disposal_helper = null
+	return {"accepted":complete,"disposal_pending":_m5_split_disposal_pending,
+		"reason":"micro_split_disposal_complete" if complete else "micro_split_derived_disposal_held",
 		"requires_world_replacement":true,"natural_material_retirement":false,
-		"held_material_before_disposal":held,"resource_retirement":_native_retirement_receipt.duplicate(true),
+		"world_replacement_allowed":complete,"held_material_before_disposal":_m5_split_disposal_custody.duplicate(true),
+		"resource_retirement":_native_retirement_receipt.duplicate(true),
+		"disposal_acknowledgement":acknowledgement.duplicate(true),
 		"material_fault":_material_fault,"scope":"explicit whole-owner resource disposal; native matter remains until World replacement"}
 
 
