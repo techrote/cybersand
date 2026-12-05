@@ -49,6 +49,20 @@ jobs:
           python apparatus/tools/preflight/objectshard_science.py --root r5 \
             --archive "$RUNNER_TEMP/r5-evidence" --godot-archive "$RUNNER_TEMP/godot.zip" \
             --platform linux --mode focus --output "$RUNNER_TEMP/r5-focus"
+      - name: Counterfactual continuation segmentation (no original-case credit)
+        run: |
+          for segments in 2 4 8; do
+            python apparatus/tools/preflight/objectshard_science.py --root r5 \
+              --archive "$RUNNER_TEMP/r5-evidence" --godot-archive "$RUNNER_TEMP/godot.zip" \
+              --platform linux --mode probe --probe-segments "$segments" --output "$RUNNER_TEMP/r5-probes/segments-$segments"
+          done
+      - name: Representative original-population shards including cover/capacity
+        run: |
+          for index in 2 12; do
+            python apparatus/tools/preflight/objectshard_science.py --root r5 \
+              --archive "$RUNNER_TEMP/r5-evidence" --godot-archive "$RUNNER_TEMP/godot.zip" \
+              --platform linux --mode shard --shard-count 48 --shard-index "$index" --output "$RUNNER_TEMP/r5-shards/index-$index"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -56,5 +70,7 @@ jobs:
           path: |
             ${{ runner.temp }}/r5-focus/
             ${{ runner.temp }}/r5-lfs/
+            ${{ runner.temp }}/r5-probes/
+            ${{ runner.temp }}/r5-shards/
           retention-days: 90
           if-no-files-found: error

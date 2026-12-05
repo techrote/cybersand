@@ -4,7 +4,7 @@
 No exact-original execution credit: existing preparation/physical deviations remain.
 The supplemental GDScript selects cases only; frozen case methods and reducers are reused.
 """
-import argparse, hashlib, importlib, json, math, shutil, sys
+import argparse, copy, hashlib, importlib, json, math, shutil, sys
 from pathlib import Path
 
 R5 = "26dc800174644d561a82a6406b2afe6d83bfba8b"
@@ -41,7 +41,7 @@ def write(path, obj):
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()
 
-def apparatus(lane):
+def apparatus(lane, probe=False):
     suffix, method, _ = LANES[lane]
     lines = [
         'extends "res://tests/test_object_shard_m5_%s.gd"' % suffix,
@@ -59,6 +59,8 @@ def apparatus(lane):
         '\t\t\tcontinue',
         '\t\thits += 1',
     ]
+    if probe:
+        lines[8] = '\tvar selected: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://m5_science_preflight_input.json"))'
     if lane == "compact_rest":
         lines += ['\t\tadmission = compact_rest_preflight(entry,selected.admission_contract)',
                   '\t\tif entry.input.compact_expected_admitted:',
@@ -115,12 +117,14 @@ def main():
     p.add_argument("--godot-archive", type=Path)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--platform", choices=("linux","windows"), default="linux")
-    p.add_argument("--mode", choices=("focus","shard","plan"), default="focus")
+    p.add_argument("--mode", choices=("focus","shard","plan","probe"), default="focus")
+    p.add_argument("--probe-segments", type=int, choices=(2,4,8,16))
     p.add_argument("--shard-index", type=int, default=0)
     p.add_argument("--shard-count", type=int, default=1)
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
     root, out = a.root.resolve(), a.output.resolve()
+    require((a.mode == "probe") == (a.probe_segments is not None), "Probe segmentation requires explicit separate mode")
     require(0 <= a.shard_index < a.shard_count <= 405, "Invalid shard")
     require(not out.exists() or a.resume, "Existing output requires explicit --resume")
     out.mkdir(parents=True, exist_ok=True)
@@ -132,7 +136,7 @@ def main():
     require(identity["commit"] == R5 and identity["tree"] == TREE, "This executable is frozen R5 only")
     reg, entries, rows = plan(root)
     selected = [r for i,r in enumerate(rows) if
-                (r["case_id"] in FOCUS if a.mode == "focus" else i % a.shard_count == a.shard_index)]
+                (r["case_id"] in FOCUS if a.mode == "focus" else (r["case_id"] in (FOCUS[0],FOCUS[1]) if a.mode == "probe" else i % a.shard_count == a.shard_index))]
     write(out / "register.json", reg)
     write(out / "plan.json", {"source":identity["commit"],"tree":identity["tree"],
           "denominator":405,"matched_executions":0,"all_rows":rows,"selected":selected})
@@ -172,15 +176,25 @@ def main():
         for lane in row["lanes"]:
             if a.mode == "focus" and (lane != ("native" if cid == FOCUS[2] else "motion")):
                 continue
+            if a.mode == "probe" and lane != "motion":
+                continue
+            entry = copy.deepcopy(entries[lane][cid])
+            original_input_sha256 = entry["input_sha256"]
+            if a.mode == "probe":
+                require(entry["input"]["segments_per_interval"] == 1,"Unexpected original segmentation")
+                entry["input"]["segments_per_interval"] = a.probe_segments
+                entry["input"]["original_input_deviations"].append("Counterfactual engineering probe: only continuation segments changed; original 405 status remains NOT_RUN.")
+                entry["input_sha256"] = hashlib.sha256(canonical(entry["input"])).hexdigest()
             folder = out / cid / lane
             folder.mkdir(parents=True, exist_ok=True)
             finished = folder / "reduction.json"
-            source = apparatus(lane)
+            source = apparatus(lane, a.mode == "probe")
             apparatus_hash = hashlib.sha256(source.encode()).hexdigest()
             if a.resume and finished.exists():
                 saved = load(finished)
                 require(saved["runtime"]==runtime and saved["apparatus_sha256"]==apparatus_hash and
                         saved["case_id"]==cid and saved["lane"]==lane and
+                        saved.get("derived_input_sha256")==entry["input_sha256"] and
                         saved["fixture_sha256"]==row["fixture_sha256"] and
                         saved["log_sha256"]==sha(folder/"actual-case.log"), "Resume custody mismatch")
                 results.append(saved)
@@ -196,7 +210,11 @@ def main():
                         prior.rename(archived / prior.name)
             path = root / "godot/m5_science_preflight_case.gd"
             require(not path.exists(), "Supplemental script path occupied")
+            input_path = root / "godot/m5_science_preflight_input.json"
+            require(not input_path.exists(),"Supplemental input path occupied")
             path.write_bytes(source.encode())
+            if a.mode == "probe":
+                input_path.write_bytes(canonical({"cases":[entry]}))
             try:
                 command = prefix + ["--script","res://m5_science_preflight_case.gd","--",
                                     "--rapier-production-owned","--case-id="+cid]
@@ -211,7 +229,6 @@ def main():
                 require(terminal and terminal["case_id"]==cid and terminal["hits"]==1 and
                         terminal["original405_matched_execution_count"]==0 and
                         receipt["returncode"]==int(bool(terminal["failures"])), "Terminal mismatch")
-                entry = entries[lane][cid]
                 reader = importlib.import_module("reduce_"+LANES[lane][0])
                 reduced = {}
                 if terminal["admission"]:
@@ -224,8 +241,34 @@ def main():
                     if lane=="cover_followup":
                         # The frozen cover programme uses the same moving pair reducer.
                         reader = importlib.import_module("reduce_original_motion")
-                    pair, executions = getattr(reader,LANES[lane][2])(terminal["records"],entry)
-                    reduced.update(pair=pair,executions=executions)
+                    if a.mode == "probe":
+                        from reduce_matched_contacts import reduce_execution
+                        from reduce_original_motion import reduce_refusal
+                        from reduce_common_subset import same_fixture
+                        records = {v["representation"]:v for v in terminal["records"]}
+                        require(set(records)=={"full","compact"} and len(terminal["records"])==2,"Missing probe representation")
+                        parts = {}; evidence = {}; domains = {}
+                        for rep, record in records.items():
+                            try:
+                                if "failure" in record:
+                                    require(rep=="compact","Unqualified full refusal")
+                                    item, obs, domain = reduce_refusal(record,entry)
+                                else:
+                                    item, obs, domain = reduce_execution(record,entry,trajectory_contract=(120,a.probe_segments,False))
+                                    item["execution_disposition"] = "COMPLETED"
+                                parts[rep]=item; evidence[rep]=obs; domains[rep]=domain
+                            except (ValueError, KeyError, TypeError, AssertionError) as exc:
+                                parts[rep]={"execution_disposition":"NOT_QUALIFIED","reason":str(exc),"completed_rows_observed":len(record.get("rows",[]))}
+                        if len(domains)==2:
+                            for key in ("atoms","source_bounds","bounds","component_root","mass","parent_mass","parent_pose","proposed_pose"):
+                                same_fixture(domains["full"]["capture"][key],domains["compact"]["capture"][key])
+                            for key in ("full_atoms","full","native","total","tick","step"):
+                                require(domains["full"][key]==domains["compact"][key],"Probe initial custody differs: "+key)
+                        equal=sum(all(x[k]==y[k] for k in ("world_com","pose","velocity")) for x,y in zip(evidence.get("full",[]),evidence.get("compact",[])))
+                        reduced.update(probe={"segments":a.probe_segments,"original_segments":1,"exact_original_matched_execution":"NOT_RUN","scope":"SUPPLEMENTARY_SEGMENTATION_INTERVENTION","equal_exported_motion_samples":equal,"qualified_completed_pair":all(v["execution_disposition"]=="COMPLETED" for v in parts.values()),"parts":parts})
+                    else:
+                        pair, executions = getattr(reader,LANES[lane][2])(terminal["records"],entry)
+                        reduced.update(pair=pair,executions=executions)
                 require(bool(reduced), "No independently reduced actual case evidence")
                 # A fresh focused run may reveal a different adverse outcome. Never
                 # convert an unrecognised failure into a successful measurement.
@@ -233,12 +276,14 @@ def main():
                         sha(library)==rapier["sha256"] and sha(godot)==engine["binary_sha256"], "Runtime/source moved")
                 saved = {"case_id":cid,"lane":lane,"fixture_sha256":row["fixture_sha256"],
                          "apparatus_sha256":apparatus_hash,"runtime":runtime,"log_sha256":sha(log),
+                         "original_derived_input_sha256":original_input_sha256,"derived_input_sha256":entry["input_sha256"],
                          "process":receipt,"engine_failures":terminal["failures"],"reduction":reduced,
                          "original_matched_execution":"NOT_RUN"}
                 write(finished,saved)
                 results.append(saved)
             finally:
                 path.unlink(missing_ok=True)
+                input_path.unlink(missing_ok=True)
             write(out/"progress.json",{"results":results,"exact_original_matched_executions":0})
     write(out/"summary.json",{"mode":a.mode,"selected":selected,"results":results,
           "original_denominator":405,"exact_original_matched_executions":0,
