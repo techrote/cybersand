@@ -20,6 +20,9 @@ const ASYNC_RESPONSE_BYTES := 262144
 const ASYNC_REQUEST_CHARACTERS := 65536
 var _redactor := Redactor.new()
 var _preparation: RefCounted
+# At most one already-prepared large assistant response may await its next
+# ordered main-thread publication slice. No coroutine or background writer.
+var _response_publication: Dictionary = {}
 var _dispatch_guard: Callable
 # A non-direct request owns exactly one completion callable. Its response never
 # enters the ordinary finished signal, whose panel consumer paints immediately.
@@ -1338,6 +1341,7 @@ func cancel(reason: String = "Human Stop") -> void:
 	serial += 1
 	active = false
 	_prepared_assistant = {}
+	_response_publication = {}
 	_dispatch_guard = Callable()
 	if preparing: _preparation.cancel()
 	if request != null:
@@ -1476,7 +1480,13 @@ func _finish_request(id: int, text: String, data: Dictionary, error: String,
 	# finished can synchronously call the panel's JSON/native/UI path, cancel,
 	# or even start a successor. Keep the old receipt separate from its successor.
 	timing.signal_usec = Time.get_ticks_usec() - signal_begin_usec
-	timing.callback_usec = Time.get_ticks_usec() - callback_begin_usec
+	var slice_usec := Time.get_ticks_usec() - callback_begin_usec
+	timing.callback_usec = int(timing.get("publication_main_usec",0))+slice_usec
+	if timing.has("publication_slices"):
+		timing.publication_main_usec = timing.callback_usec
+		timing.publication_slices = int(timing.publication_slices)+1
+		timing.publication_max_slice_usec = maxi(int(timing.publication_max_slice_usec),slice_usec)
+		timing.publication_wall_usec = Time.get_ticks_usec()-int(timing.publication_started_usec)
 
 func _request_completed(result: int, code: int, headers: PackedStringArray, bytes: PackedByteArray,
 		id: int, provider: String, began_usec: int, timing: Dictionary, current: HTTPRequest) -> void:
@@ -1617,6 +1627,56 @@ func _publish_response(prepared: RefCounted, callback_begin_usec: int) -> void:
 	if not prepared.valid_object:
 		_finish_request(id,"",{},"Malformed JSON response: expected a provider response object. Nothing drawn; inspect Traffic.",timing,callback_begin_usec)
 		return
+	# A near-limit successful assistant used to append response, usage,
+	# assistant, message and conversation in one callback. Each durable
+	# append keeps its closed-byte verification; only schedule the already
+	# prepared large successful text across separate owner process frames.
+	if prepared.asynchronous and str(prepared.decoded.error).is_empty() \
+			and str(prepared.decoded.text).length() >= ASYNC_RESPONSE_BYTES:
+		timing.publication_started_usec = callback_begin_usec
+		timing.publication_main_usec = 0
+		timing.publication_slices = 0
+		timing.publication_max_slice_usec = 0
+		_queue_response_publication(prepared,"assistant",callback_begin_usec)
+		return
+	_publish_assistant(prepared,callback_begin_usec,false)
+
+func _queue_response_publication(prepared: RefCounted, phase: String, began_usec: int) -> void:
+	var id: int = prepared.request_id
+	if id != serial or not active: return
+	var timing: Dictionary = prepared.timing
+	var elapsed := Time.get_ticks_usec()-began_usec
+	timing.publication_main_usec = int(timing.publication_main_usec)+elapsed
+	timing.publication_slices = int(timing.publication_slices)+1
+	timing.publication_max_slice_usec = maxi(int(timing.publication_max_slice_usec),elapsed)
+	timing.status = "publishing_response"
+	_response_publication = {"prepared":prepared,"phase":phase,"after_frame":Engine.get_process_frames()}
+
+func _process(_delta: float) -> void:
+	if _response_publication.is_empty() or Engine.get_process_frames() <= int(_response_publication.after_frame): return
+	var next := _response_publication
+	_response_publication = {}
+	var prepared: RefCounted = next.prepared
+	var id: int = prepared.request_id
+	if id != serial or not active or is_queued_for_deletion(): return
+	if not _dispatch_allowed(id): return
+	var began := Time.get_ticks_usec()
+	# A new credential snapshot must never authorize stale prepared text.
+	# The earlier response audit is historical; do not repeat it or emit
+	# the remaining assistant/native result under different credentials.
+	if secrets != prepared.secrets_snapshot:
+		_finish_request(id,"",{},"Credentials changed during response publication. Inspect Traffic and retry.",prepared.timing,began)
+		return
+	if next.phase == "assistant":
+		_publish_assistant(prepared,began,true)
+	elif next.phase == "completion":
+		_finish_request(id,str(prepared.decoded.text),prepared.data,str(prepared.decoded.error),prepared.timing,began)
+
+func _publish_assistant(prepared: RefCounted, callback_begin_usec: int, staged: bool) -> void:
+	var id: int = prepared.request_id
+	var provider: String = prepared.provider_name
+	var headers: PackedStringArray = prepared.headers
+	var timing: Dictionary = prepared.timing
 	var data: Dictionary = prepared.data
 	if provider == "OpenAI":
 		var details: Variant = data.get("error",{})
@@ -1645,7 +1705,10 @@ func _publish_response(prepared: RefCounted, callback_begin_usec: int) -> void:
 	if id != serial: return
 	if not str(decoded.text).is_empty(): log_event("assistant",decoded.text)
 	timing.other_log_usec = Time.get_ticks_usec() - other_log_begin_usec
-	_finish_request(id,str(decoded.text),data,str(decoded.error),timing,callback_begin_usec)
+	if staged:
+		_queue_response_publication(prepared,"completion",callback_begin_usec)
+	else:
+		_finish_request(id,str(decoded.text),data,str(decoded.error),timing,callback_begin_usec)
 
 static func _request_value_weight(value: Variant, depth: int = 0) -> int:
 	# Only immutable JSON values enter a worker. Reject cycles/objects before

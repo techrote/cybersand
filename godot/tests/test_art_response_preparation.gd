@@ -64,6 +64,14 @@ func begin(body: String, mutate_source: bool = false) -> Dictionary:
 	check(provider.last_request_timing.status == "preparing_response" and provider.response_preparation_jobs == 1,"one pending preparation has explicit status")
 	return fixture
 
+func publication_events(id: int) -> Array:
+	var result: Array = []
+	for line: String in FileAccess.get_file_as_string(provider.log_path).split("\n",false):
+		var row: Variant = JSON.parse_string(line)
+		if row is Dictionary and int(row.get("request",-1)) == id:
+			result.append(str(row.get("kind","")))
+	return result
+
 func run() -> void:
 	for short_key: String in ["body","bo"]:
 		var probe := Preparation.new()
@@ -107,6 +115,43 @@ func run() -> void:
 	archive = FileAccess.get_file_as_string(provider.log_path)
 	check(archive.contains('"response_receipt_committed":false') and archive.contains('"phase":"response_preparation"'),"cancellation honestly records received but unpublished response")
 	check(provider.last_request_timing.response_preparation_reaped and provider.last_request_timing.response_preparation_cancelled,"cancelled request records reaping without changing generation outcome")
+	# Keep the existing CPU preparation controls. A separate complete real
+	# assistant response exercises the newly scheduled durable publication.
+	var large_text := "Publication fixture " + "v".repeat(1024*1024)
+	var large_body := JSON.stringify({"model":"synthetic","choices":[{"message":{"content":large_text}}],
+		"usage":{"prompt_tokens":2,"completion_tokens":1}})
+	fixture = await begin(large_body)
+	var publication_id: int = provider.serial
+	var previous_completions := completions
+	check(await until(func() -> bool: return provider._response_publication.get("phase","") == "assistant"),"complete large response exposes first durable publication boundary")
+	check(provider.active and provider.request == null,"publication retains active request ownership without another transport")
+	check(await until(func() -> bool: return not provider.active and fixture.done),"large assistant publication completes naturally")
+	var events := publication_events(publication_id)
+	check(completions == previous_completions+1 and events.count("response")==1 and events.count("assistant")==1,
+		"large response and assistant retain exactly one completion and durable event each")
+	check(events.find("response") < events.find("usage") and events.find("usage") < events.find("assistant"),
+		"large response preserves original durable event ordering")
+	check(int(provider.last_request_timing.get("publication_slices",0))==3
+		and int(provider.last_request_timing.get("publication_main_usec",0))==int(provider.last_request_timing.callback_usec)
+		and int(provider.last_request_timing.get("publication_wall_usec",0))>=int(provider.last_request_timing.callback_usec),
+		"publication records three owner slices and distinguishes elapsed time from callback work")
+	archive = FileAccess.get_file_as_string(provider.log_path)
+	check(archive.contains(large_text),"phased publication preserves the complete assistant text")
+	for phase: String in ["assistant","completion"]:
+		fixture = await begin(large_body)
+		publication_id = provider.serial
+		previous_completions = completions
+		check(await until(func() -> bool: return provider._response_publication.get("phase","")==phase),"real response reaches "+phase+" publication boundary")
+		provider.cancel("Stop between large response publication slices")
+		check(not provider.active and provider._response_publication.is_empty(),"Stop clears the pending publication owner")
+		check(await until(func() -> bool: return fixture.done and Preparation.pending_count()==0),"cancelled publication retires its transport and preparation")
+		for i: int in 3: await process_frame
+		events = publication_events(publication_id)
+		check(completions==previous_completions and events.count("response")==1
+			and events.count("assistant")== (1 if phase=="completion" else 0),
+			"Stop retains only the already durable prefix and emits no later completion at "+phase)
+		check(provider.last_request_timing.status=="cancelled","staged Stop preserves cancelled generation timing")
+	count_before = completions
 	fixture = await begin(body)
 	var path: String = provider.log_path
 	var shutdown_begin := Time.get_ticks_usec()
