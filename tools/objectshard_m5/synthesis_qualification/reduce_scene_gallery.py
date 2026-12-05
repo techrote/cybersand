@@ -128,6 +128,40 @@ def native_cells(rows, material):
     return positions
 
 
+def layout(row, expanded=False):
+    require(vector(row["viewport"], 2, "actual viewport") == [1920, 1080], "Gallery viewport changed")
+    require(row["advanced_visible"] is expanded, "Optional policy visibility differs from the exercised controls")
+    controls = row["controls"]
+    require(isinstance(controls, list) and len(controls) >= (32 if expanded else 28), "Important gallery controls are missing")
+    rectangles = []
+    for control in controls:
+        x, y, width, height = vector(control["rectangle"], 4, "actual control rectangle")
+        require(isinstance(control["label"], str) and x >= 0 and y >= 0 and width > 0 and height > 0
+                and x + width <= 1920 and y + height <= 1080, "Visible gallery control is clipped")
+        require(all(x >= a + w or a >= x + width or y >= b + h or b >= y + height
+                    for a, b, w, h in rectangles), "Visible gallery controls overlap")
+        rectangles.append((x, y, width, height))
+    labels = {control["label"] for control in controls}
+    require({"Reset selected scenario", "Single interval", "Select next body", "Remove marked supports",
+             "Add marked reagent", "Cut selected", "Impulse selected", "Release compact", "Release native"} <= labels,
+            "Essential destruction actions are not exposed")
+    if expanded:
+        require({"Retire if eligible", "Route after cut (experimental)", "Retire eligible resting fragments"} <= labels,
+                "Expanded representation controls are absent")
+    bottom = float(row["header_bottom"])
+    origin = vector(row["world_origin"], 2, "actual World origin")
+    scale = float(row["world_scale"])
+    position = vector(row["detail_position"], 2, "actual detail position")
+    size = vector(row["detail_size"], 2, "actual detail size")
+    require(math.isfinite(bottom) and math.isfinite(scale) and bottom >= max(y + h for _, y, _, h in rectangles)
+            and scale >= 1 and origin[0] >= 0 and origin[1] >= bottom
+            and origin[0] + 512 * scale <= 1920 and origin[1] + 256 * scale <= 1080,
+            "World canvas is obscured by controls or clipped")
+    require(position[0] >= origin[0] + 512 * scale and position[1] >= bottom and
+            size[0] >= 200 and size[1] >= 200 and position[0] + size[0] <= 1920 and position[1] + size[1] <= 1080,
+            "Detail inspector overlaps the World or escapes the viewport")
+
+
 def reduce_report(report):
     require(report.get("schema") == "cybersand.m5.gallery.actual-engine.v1" and
             report.get("ok") is True and report.get("failures") == [] and report.get("retired") is True,
@@ -139,6 +173,7 @@ def reduce_report(report):
     worlds = set()
     summaries = []
     for row, (key, population, workers, authored, removed, environment) in zip(rows, SCENES):
+        layout(row["layout"])
         require(row["key"] == key and row["expected_bodies"] == population and row["workers_requested"] == workers
                 and row["environment"] == environment and row["segments"] == 4 and row["continued"] is True,
                 "Registered scene/configuration/continuation changed")
@@ -218,6 +253,7 @@ def reduce_report(report):
                           "workers_observed": observed_workers, "removed_native_support_cells": removed,
                           "environment": environment, "status": "PASS"})
     tools = rows[-1]
+    layout(tools["expanded_layout"], expanded=True)
     require(tools["tool_readback"][0]["stored_material"] == 1 and tools["tool_readback"][1]["stored_material"] == 3
             and tools["tool_readback"][1]["actual"]["state_a"] == 255 and tools["tool_readback"][2]["stored_material"] == 8
             and tools["tool_readback"][2]["actual"]["temperature"] == 1200, "Environmental authoring payload changed")
@@ -229,6 +265,18 @@ def reduce_report(report):
     later = sum(b["states_b"][i] for b in continued["bodies"].values() for i, m in enumerate(b["materials"]) if m == 7)
     require(burning > 0 and 0 < later < burning and tools["thermal_continued"] is True
             and continued["tick"] == retained["tick"] + 24, "Refused stateful material does not continue its real combustion state")
+    captures = report.get("captures", [])
+    if captures:
+        require([capture["case"] for capture in captures] == [scene[0] for scene in SCENES],
+                "Rendered gallery population is incomplete or duplicated")
+        for capture, row in zip(captures, rows):
+            require(capture["saved"] is True and [capture["width"], capture["height"]] == [1920, 1080]
+                    and capture["display"]["rendered_viewport_pixels"] == [1920, 1080],
+                    "Rendered gallery capture was not saved at the observed viewport")
+            captured_layout = dict(row["layout"])
+            captured_layout.update({key: capture[key] for key in
+                                   ("header_bottom", "world_origin", "world_scale", "detail_position", "detail_size")})
+            layout(captured_layout)
     return {"schema": "cybersand.m5.gallery.independent-readback.v1", "ok": True,
             "engine": report["engine"], "platform": report["platform"], "scenes": summaries,
             "authoring_and_stateful_refusal": "PASS", "actual_assertions": report["checks"],
@@ -262,7 +310,17 @@ def adverse(report):
         "stateful_transfer_admitted": lambda r: r["records"][-1]["stateful_transfer"].update(accepted=True),
         "thermal_inventory_lost": lambda r: r["records"][-1]["after_stateful_refusal"]["counts"].__setitem__(7,1),
         "thermal_time_stalled": lambda r: r["records"][-1]["thermal_after"].update(tick=1),
+        "missing_control": lambda r: r["records"][0]["layout"]["controls"].pop(),
+        "offscreen_control": lambda r: r["records"][0]["layout"]["controls"][0].update(rectangle=[1900,0,40,30]),
+        "clipped_detail_inspector": lambda r: r["records"][0]["layout"].update(detail_size=[1500,600]),
+        "collapsed_optional_controls": lambda r: r["records"][-1]["expanded_layout"].update(advanced_visible=False),
     }
+    if report.get("captures"):
+        mutations.update({
+            "missing_rendered_scene": lambda r: r["captures"].pop(),
+            "unsaved_rendered_scene": lambda r: r["captures"][0].update(saved=False),
+            "wrong_rendered_viewport": lambda r: r["captures"][0]["display"].update(rendered_viewport_pixels=[960,540]),
+        })
     results = []
     for name, mutate in mutations.items():
         changed = copy.deepcopy(report)

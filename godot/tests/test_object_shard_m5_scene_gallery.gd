@@ -325,5 +325,9 @@ func run() -> void:
 	print("M5_RENAISSANCE_GALLERY_RESULT ",JSON.stringify({"schema":"cybersand.m5.gallery.actual-engine.v1",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":gallery_records,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"retired":retired,"captures":gallery_captures,
+		"engine_version_info":Engine.get_version_info(),
+		"executable_path":OS.get_executable_path(),"project_path":ProjectSettings.globalize_path("res://"),
+		"display":DisplayServer.get_name(),"renderer":RenderingServer.get_current_rendering_method(),
+		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
 		"canonical_405_matched_cases":"NOT_RUN","scope":"actual authored scenes and bounded UI/native interactions; no general fluid, CCD or physical owner acceptance"},"",true,true))
 	quit(0 if failures.is_empty() else 1)
