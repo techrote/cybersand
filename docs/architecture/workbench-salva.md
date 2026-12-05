@@ -331,3 +331,19 @@ In-game check with the automatic cap at size 5: 5.8–5.9 ms, against 8.6–8.8 
 - Rapier's oriented (solid-sided) polylines need one closed index loop per shape, and Godot's segment-pair data never forms one, so "not a closed loop".
 - Convex decomposition of blocky outlines makes about as many pieces as there are rectangles.
 - The leak-free route is godot-rapier main (0.36.1), which merges a static body's shapes into one compound collider: one solid boundary per chunk body. See the next section.
+
+**Godot-rapier main (0.36.1, Salva 0.11.0, stock, local build).** Measured in a benchmark-only project copy; not shipped.
+
+- **Integration.** `test_workbench_salva_session` passes. The plain dam case of `test_workbench_salva_physics` holds. Everything that relies on CyberSand's custom fluid collision groups fails:
+  - particle Water falls through the coarse boundary;
+  - Oil no longer floats on Water;
+  - liquid no longer drives the waterwheel.
+- **Speed and leaks with exact walls** (`--salva-boundary=0`, no custom groups; each static chunk body becomes one compound collider and one Salva boundary), 400 ticks, auto thread cap:
+
+  | Size / steps | Physics step | Particles escaped |
+  |---|---|---|
+  | 5 / 2 | 3.6 ms | 1 |
+  | 3 / 2 | 8.4 ms | 74 |
+  | 2 / 4 | 25.3 ms | 142 |
+
+- **Conclusion.** Compound merging gives the boundary-count win, but merged walls leak like hollow outlines, and the fluid group behaviour differs. Adopting 0.36.1 needs both investigated first. This is recorded for techrote/godot-rapier-physics-pixelmod#11.
