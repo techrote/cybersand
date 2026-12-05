@@ -1,0 +1,143 @@
+name: Cumulative liquid E1 portable Windows candidate
+on:
+  push:
+    branches: [qualification/cumulative-liquid-executable-observations-002]
+    paths: ['.github/workflows/cumulative-liquid-e1-portable-windows.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cumulative-liquid-e1-portable-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  E1_SOURCE: 9f5ff7bcc191220c945971708c1643c95df15a2d
+  E1_TREE: 38f1adb2c80023e985863dbd0a6fa44721c101e4
+jobs:
+  portable:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - name: Enable long checkout paths
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot enable Git long paths' }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9f5ff7bcc191220c945971708c1643c95df15a2d
+          lfs: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15913767912'
+          run-id: '47475732988'
+          github-token: ${{ github.token }}
+          path: build/e1-native-candidate
+      - name: Verify original source-built candidate and dependency custody
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          if ((git rev-parse HEAD).Trim() -ne $env:E1_SOURCE -or (git rev-parse 'HEAD^{tree}').Trim() -ne $env:E1_TREE) { throw 'Frozen E1 source identity differs' }
+          python tools/ci/native_candidate_identity.py build/e1-native-candidate
+          if ($LASTEXITCODE -ne 0) { throw 'Original candidate provenance refused' }
+          $dll = 'build/e1-native-candidate/cybersand_native.windows.x86_64.dll'
+          if ((Get-FileHash $dll -Algorithm SHA256).Hash.ToLowerInvariant() -ne '038a65c5d3015e0094096d2a5f06fd8a056a578261aba4e35d84a39dbc1caaaa') { throw 'E1 DLL digest differs' }
+          git lfs install --local
+          if ($LASTEXITCODE -ne 0) { throw 'Git LFS setup failed' }
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Exact retained dependency acquisition failed' }
+          $rapier='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll'
+          if ((Get-FileHash $rapier -Algorithm SHA256).Hash.ToLowerInvariant() -ne '8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22') { throw 'Rapier E1 LFS pointer mismatch' }
+          if ((Get-FileHash 'godot/tools/gentek_reciprocal.exe' -Algorithm SHA256).Hash.ToLowerInvariant() -ne '1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440') { throw 'Reciprocal helper E1 LFS pointer mismatch' }
+          Copy-Item build/e1-native-candidate/candidate-provenance.json evidence/original-candidate-provenance.json
+      - name: Acquire pinned official Godot and signed VC runtime inputs
+        shell: pwsh
+        run: |
+          $zip=Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 --connect-timeout 20 --max-time 600 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9') { throw 'Pinned Godot SHA512 mismatch' }
+          $output=Join-Path $env:RUNNER_TEMP 'godot-win47'
+          Expand-Archive $zip -DestinationPath $output
+          $console=Join-Path $output 'Godot_v4.7-stable_win64_console.exe'
+          if ((& $console --version | Out-String).Trim() -cne '4.7.stable.official.5b4e0cb0f' -or $LASTEXITCODE -ne 0) { throw 'Pinned Godot version mismatch' }
+          $notices=Join-Path $env:RUNNER_TEMP 'godot-notices'
+          New-Item -ItemType Directory -Force $notices | Out-Null
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Godot notice acquisition failed' }
+          }
+          if ((Get-FileHash (Join-Path $notices 'LICENSE.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80' -or (Get-FileHash (Join-Path $notices 'COPYRIGHT.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d') { throw 'Godot notices mismatch' }
+          $runtimeLicense=Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense=Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe -fL --retry 3 -o $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime licence acquisition failed' }
+          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Redistribution licence acquisition failed' }
+          $vc=Join-Path $env:RUNNER_TEMP 'vc-runtime'
+          & tools/ci/stage_windows_vc_runtime.ps1 -Output $vc -License $runtimeLicense -DeveloperLicense $developerLicense
+          if ($LASTEXITCODE -ne 0) { throw 'VC runtime staging refused' }
+      - name: Assemble candidate-only portable package using unchanged packager
+        shell: pwsh
+        run: |
+          $gui=Join-Path $env:RUNNER_TEMP 'godot-win47/Godot_v4.7-stable_win64.exe'
+          $notices=Join-Path $env:RUNNER_TEMP 'godot-notices'
+          $vc=Join-Path $env:RUNNER_TEMP 'vc-runtime'
+          python tools/package_explore001_candidate.py --engine $gui --engine-notices $notices --vc-runtime $vc --native-candidate build/e1-native-candidate --readme docs/audits/cumulative-liquid-executable-closure-002/README.md --output build/e1-evaluator
+          if ($LASTEXITCODE -ne 0) { throw 'Existing candidate packager refused; no bypass' }
+          $archive='evidence/CyberSand-Cumulative-Liquid-E1-Windows-DRAFT.zip'
+          python -c "import pathlib,zipfile,json; p=pathlib.Path('build/e1-evaluator'); m=json.loads((p/'candidate-manifest.json').read_text(encoding='utf-8')); z=zipfile.ZipFile(r'$archive','w',zipfile.ZIP_DEFLATED,compresslevel=6); [z.write(p/n,n) for n in sorted([*m['files_sha256'],'candidate-manifest.json'])]; z.close()"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive assembly failed' }
+          $digest=(Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manifest=(Get-FileHash build/e1-evaluator/candidate-manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  $(Split-Path $archive -Leaf)" | Set-Content evidence/archive.sha256
+          $manifest | Set-Content evidence/manifest.sha256
+          $stage=Join-Path $env:RUNNER_TEMP 'CyberSand E1 Verified Extraction'
+          & tools/acceptance/gentek80_owner.ps1 -Action Extract -ArchivePath (Resolve-Path $archive).Path -ExpectedArchiveSha256 $digest -ExpectedSource $env:E1_SOURCE -ExpectedManifestSha256 $manifest -Destination $stage | Tee-Object -FilePath evidence/extract.log
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path "$stage/candidate-manifest.json")) { throw 'Verified extraction failed' }
+          'Experimental Draft/HOLD. Use Open Workbench.cmd. Archive and extracted immutable payload verified; physical owner acceptance is NOT RUN. See extracted execution logs separately.' | Set-Content evidence/DISPOSITION.txt
+      - name: Test extracted candidate in a private copy with original execution budgets
+        timeout-minutes: 100
+        shell: pwsh
+        run: |
+          $stage=Join-Path $env:RUNNER_TEMP 'CyberSand E1 Verified Extraction'
+          $private=Join-Path $env:RUNNER_TEMP 'CyberSand E1 Private Execution'
+          Copy-Item -LiteralPath $stage -Destination $private -Recurse
+          $env:APPDATA=Join-Path $env:RUNNER_TEMP 'E1-isolated-Roaming'
+          $env:LOCALAPPDATA=Join-Path $env:RUNNER_TEMP 'E1-isolated-Local'
+          New-Item -ItemType Directory -Force $env:APPDATA,$env:LOCALAPPDATA | Out-Null
+          $env:CYBERSAND_SOURCE_REVISION=$env:E1_SOURCE
+          $exe=Join-Path $private 'Godot_v4.7-stable_win64_console.exe'
+          $project=Join-Path $private 'godot'
+          function Invoke-Case([string]$label,[string[]]$arguments,[int]$seconds) {
+            $stdout=(Join-Path $PWD "evidence/$label.stdout.log")
+            $stderr=(Join-Path $PWD "evidence/$label.stderr.log")
+            $child=Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $env:RUNNER_TEMP -NoNewWindow -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+            try {
+              if (!$child.WaitForExit($seconds*1000)) {
+                taskkill.exe /PID $child.Id /T /F
+                throw "$label original watchdog expired"
+              }
+              $child.Refresh()
+              if ($child.ExitCode -ne 0) { throw "$label process failed: $($child.ExitCode)" }
+              if (Select-String -Path $stdout,$stderr -Pattern 'SCRIPT ERROR:|Failed to load script') { throw "$label script error" }
+            } finally {
+              if (!$child.HasExited) { taskkill.exe /PID $child.Id /T /F }
+            }
+          }
+          Invoke-Case 'import' @('--headless','--path',('"' + $project + '"'),'--editor','--quit') 1200
+          Invoke-Case 'pf-bulk-workbench' @('--headless','--path',('"' + $project + '"'),'--script','res://tests/test_pf_bulk_workbench_apply.gd') 3940
+          if (!(Select-String -Path evidence/pf-bulk-workbench.stdout.log,evidence/pf-bulk-workbench.stderr.log -SimpleMatch 'PF_BULK_WORKBENCH: 0 failures')) { throw 'Missing exact native Workbench completion receipt' }
+          $manifest=(Get-Content evidence/manifest.sha256).Trim()
+          & tools/acceptance/gentek80_owner.ps1 -Action VerifyPayload -PackagePath $stage -ExpectedSource $env:E1_SOURCE -ExpectedManifestSha256 $manifest | Tee-Object -FilePath evidence/immutable-after-execution.log
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package verification failed after private execution' }
+          'EXTRACTED_HEADLESS_PF_BULK_PASS; physical owner acceptance NOT RUN' | Set-Content evidence/execution-disposition.txt
+      - name: Retain candidate package and exact evidence without publication
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-liquid-e1-portable-windows-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
