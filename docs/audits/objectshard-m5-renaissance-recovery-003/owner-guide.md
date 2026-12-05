@@ -78,6 +78,12 @@ acknowledgement. No failed operation silently disposes the source material.
 While cleanup is held, its retry instruction remains in the status line even
 after another blocked action reports its own notice.
 
+**F2** and **Ordinary material workshop** also keep this laboratory open while
+the cut or its physical cleanup remains pending. Complete the retained operation
+or retry eligible cancellation cleanup, then navigate again. An accepted exit
+retires the old native owner, compact bodies and shape references before replacing
+the scene.
+
 Open **Representation policies and compact retirement** to inspect optional
 retirement controls. **Retire if eligible** requires actual rest, supported native
 placement and clearance; sleep alone is insufficient. The optional policy for

@@ -79,6 +79,7 @@ def reduce_report(report):
             refusal_checks += 2
         ready = state(row["ready"], before, case)
         require(ready["pending"] is False and ready["split_pending"] is False and ready["pumping"] is False and ready["receipt"]["accepted"] is True, "Exit preceded transaction/resource acknowledgement")
+        cancelled_releases = []
         if phase == "Frozen":
             completion_checks += 1
             require(ready["split"]["phase"] == "Complete" and ready["counts"][43] == 37 and
@@ -96,7 +97,18 @@ def reduce_report(report):
                     ready["resources"] == original["resources"] and ready["accounting"] == original["accounting"], "Cancelled exit changed source matter or physical reservations")
             released = ready["split"]["source_retirement"].get("cancelled_children", [])
             expected_releases = {r["resource_id"] for r in held["resources"]} - {r["resource_id"] for r in original["resources"]}
-            require({str(r["resource_id"]) for r in released} == expected_releases and all(r["body_freed"] is True for r in released), "Cancellation lacks child-resource acknowledgements")
+            uninstalled = {r["resource_id"]: r for r in held["resources"] if not r["installed"]}
+            require({str(r["resource_id"]) for r in released} == expected_releases == set(uninstalled) and
+                    len(released) == len(expected_releases) and released == held["split"]["source_retirement"].get("cancelled_children", []),
+                    "Cancellation lacks unique retained child-resource acknowledgements")
+            for receipt in released:
+                resource = uninstalled[str(receipt["resource_id"])]
+                child = next(c for c in held["split"]["children"] if str(c["transaction"]) == resource["transaction"])
+                require(receipt == resource["retirement"] and receipt["body_freed"] is True and
+                        receipt["scope"] == "cancelled_uncredited_compact_split_child" and
+                        all(str(receipt[k]) == resource[k] == str(child[k]) for k in ("transaction", "destination_generation")),
+                        "Cancelled child acknowledgement differs from held resource/generation")
+            cancelled_releases = released
             require(all(ready["helper"][k] == original["helper"][k] for k in ("slots_cells_shapes", "pooled_shapes", "pooled_shape_references")), "Cancelled exit leaks helper shapes")
         exited = row["exit"]
         require(exited["scene_path"] == ("res://object_shard_workshop.tscn" if destination == "ordinary" else "res://feature_launcher.tscn") and
@@ -112,6 +124,10 @@ def reduce_report(report):
                 str(native["identity"]["native_instance_id"]) == ready["native_instance_id"], "Native retirement belongs to another owner/frontier")
         resource_ack = native["m5_micro_resource_retirement"]
         require(resource_ack["all_bodies_freed"] is True and all(r["body_freed"] is True for r in resource_ack["resources"]), "Physical-body acknowledgement missing")
+        owner_cancellations = [r for r in resource_ack["resources"] if r["scope"] == "cancelled_uncredited_compact_split_child"]
+        require(sorted(owner_cancellations, key=lambda r: str(r["resource_id"])) ==
+                sorted(cancelled_releases, key=lambda r: str(r["resource_id"])),
+                "Whole-owner disposal changed or duplicated prior child cancellation acknowledgements")
         active = {str(c["observation"]["resource_id"]): c for c in ready["compacts"] if c["active"]}
         disposal = [r for r in resource_ack["resources"] if r["scope"] == "explicit_whole_owner_disposal"]
         require({str(r["resource_id"]) for r in disposal} == set(active) == {r["resource_id"] for r in ready["resources"]} and len(disposal) == len(active), "Active compact disposal population differs")
@@ -171,6 +187,9 @@ def adverse(report):
         "pending_native_tick_advanced": lambda r: case(r)["refusals"][1]["after"]["authority"].update(tick=26),
         "cleanup_barrier_hidden": lambda r: case(r, 4)["held"]["authority"].update(pending=False),
         "unacknowledged_native_cancel": lambda r: case(r, 4)["native_cancelled"].update(accepted=False),
+        "cancelled_child_generation_changed": lambda r: case(r, 4)["ready"]["authority"]["split"]["source_retirement"]["cancelled_children"][0].update(destination_generation="999"),
+        "cancelled_child_receipt_duplicated": lambda r: case(r, 4)["ready"]["authority"]["split"]["source_retirement"]["cancelled_children"].append(copy.deepcopy(case(r, 4)["ready"]["authority"]["split"]["source_retirement"]["cancelled_children"][0])),
+        "owner_cancellation_receipt_changed": lambda r: case(r, 4)["exit"]["native_retirement"]["m5_micro_resource_retirement"]["resources"][-1].update(transaction="999"),
         "cancelled_source_material_lost": lambda r: case(r, 4)["ready"]["authority"]["counts"].__setitem__(43, 37),
         "frozen_cut_incomplete": lambda r: case(r, 2)["ready"]["authority"]["split"].update(phase="Frozen"),
         "native_owner_retirement_refused": lambda r: case(r)["exit"]["native_retirement"].update(accepted=False),
@@ -197,16 +216,22 @@ def adverse(report):
     return rejected
 
 
+def read_report(log):
+    lines = Path(log).read_text(encoding="utf-8").splitlines()
+    require(not any(line.lstrip().startswith(("SCRIPT ERROR:", "ERROR:", "FATAL:", "WARNING:")) for line in lines),
+            "Actual navigation engine diagnostics reported")
+    reports = [json.loads(line[len(MARKER):]) for line in lines if line.startswith(MARKER)]
+    require(len(reports) == 1, "Exactly one actual navigation terminal required")
+    return reports[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    lines = args.log.read_text(encoding="utf-8").splitlines()
-    require(not any(line.startswith(("SCRIPT ERROR:", "ERROR:", "WARNING:")) for line in lines), "Actual navigation engine diagnostics reported")
-    reports = [json.loads(line[len(MARKER):]) for line in lines if line.startswith(MARKER)]
-    require(len(reports) == 1, "Exactly one actual navigation terminal required")
-    result = reduce_report(reports[0]); result["adverse_controls"] = adverse(reports[0])
+    report = read_report(args.log)
+    result = reduce_report(report); result["adverse_controls"] = adverse(report)
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.output: args.output.write_text(encoded, encoding="utf-8")
     else: print(encoded, end="")
