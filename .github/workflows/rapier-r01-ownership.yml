@@ -1,0 +1,57 @@
+name: RAPIER R01 ownership research
+on:
+  push:
+    branches:
+      - research/rapier-renaissance-r01-concurrency-review
+    paths:
+      - 'research/rapier-renaissance-r01/src/bin/ownership_witness.rs'
+      - 'research/rapier-renaissance-r01/ownership_run.py'
+      - '.github/workflows/rapier-r01-ownership.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ownership-ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact-version standalone release witnesses
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          rustc +1.98.0 -Vv
+          cargo +1.98.0 tree --locked --manifest-path research/rapier-renaissance-r01/Cargo.toml
+          cargo +1.98.0 build --release --locked --manifest-path research/rapier-renaissance-r01/Cargo.toml --bin ownership_witness
+      - name: Run phase-bound witnesses
+        shell: bash
+        run: python research/rapier-renaissance-r01/ownership_run.py --output r01-ownership.json
+      - name: Retain results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r01-ownership-ubuntu
+          path: r01-ownership.json
+          if-no-files-found: warn
+  ownership-windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact-version standalone release witnesses
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          rustc +1.98.0 -Vv
+          cargo +1.98.0 tree --locked --manifest-path research/rapier-renaissance-r01/Cargo.toml
+          cargo +1.98.0 build --release --locked --manifest-path research/rapier-renaissance-r01/Cargo.toml --bin ownership_witness
+      - name: Run phase-bound witnesses
+        shell: bash
+        run: python research/rapier-renaissance-r01/ownership_run.py --output r01-ownership.json
+      - name: Retain results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r01-ownership-windows
+          path: r01-ownership.json
+          if-no-files-found: warn

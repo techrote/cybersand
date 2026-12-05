@@ -1,0 +1,183 @@
+{
+  "schema": "r01-ownership-abstract-v1",
+  "assumptions": [
+    "one target, one receiver",
+    "claim and pending cancellation are linearizable",
+    "one owner executes at most once",
+    "owner execution terminates success/failure, no nested scheduling represented",
+    "receiver closure discards a result rather than restoring it",
+    "no stutter, no memory-model, no mutex poison or FFI modeled"
+  ],
+  "states": 20,
+  "edges": 27,
+  "terminalCounts": {
+    "cancelled": 1,
+    "restored": 2,
+    "discarded": 2,
+    "failure_observed": 2
+  },
+  "terminals": [
+    {
+      "state": {
+        "phase": "cancelled",
+        "owner": null,
+        "receiver": "closed",
+        "claims": 0,
+        "starts": 0,
+        "finishes": 0,
+        "restores": 0,
+        "discards": 1,
+        "failuresObserved": 0
+      },
+      "trace": [
+        "drop_receiver_pending"
+      ]
+    },
+    {
+      "state": {
+        "phase": "restored",
+        "owner": "joiner",
+        "receiver": "closed",
+        "claims": 1,
+        "starts": 1,
+        "finishes": 1,
+        "restores": 1,
+        "discards": 0,
+        "failuresObserved": 0
+      },
+      "trace": [
+        "atomic_claim_joiner",
+        "start_owner",
+        "finish_ok",
+        "restore_result"
+      ]
+    },
+    {
+      "state": {
+        "phase": "discarded",
+        "owner": "joiner",
+        "receiver": "closed",
+        "claims": 1,
+        "starts": 1,
+        "finishes": 1,
+        "restores": 0,
+        "discards": 1,
+        "failuresObserved": 0
+      },
+      "trace": [
+        "atomic_claim_joiner",
+        "start_owner",
+        "finish_ok",
+        "drop_receiver_ready"
+      ]
+    },
+    {
+      "state": {
+        "phase": "failure_observed",
+        "owner": "joiner",
+        "receiver": "closed",
+        "claims": 1,
+        "starts": 1,
+        "finishes": 1,
+        "restores": 0,
+        "discards": 0,
+        "failuresObserved": 1
+      },
+      "trace": [
+        "atomic_claim_joiner",
+        "start_owner",
+        "finish_err",
+        "observe_failure"
+      ]
+    },
+    {
+      "state": {
+        "phase": "restored",
+        "owner": "worker",
+        "receiver": "closed",
+        "claims": 1,
+        "starts": 1,
+        "finishes": 1,
+        "restores": 1,
+        "discards": 0,
+        "failuresObserved": 0
+      },
+      "trace": [
+        "atomic_claim_worker",
+        "start_owner",
+        "finish_ok",
+        "restore_result"
+      ]
+    },
+    {
+      "state": {
+        "phase": "discarded",
+        "owner": "worker",
+        "receiver": "closed",
+        "claims": 1,
+        "starts": 1,
+        "finishes": 1,
+        "restores": 0,
+        "discards": 1,
+        "failuresObserved": 0
+      },
+      "trace": [
+        "atomic_claim_worker",
+        "start_owner",
+        "finish_ok",
+        "drop_receiver_ready"
+      ]
+    },
+    {
+      "state": {
+        "phase": "failure_observed",
+        "owner": "worker",
+        "receiver": "closed",
+        "claims": 1,
+        "starts": 1,
+        "finishes": 1,
+        "restores": 0,
+        "discards": 0,
+        "failuresObserved": 1
+      },
+      "trace": [
+        "atomic_claim_worker",
+        "start_owner",
+        "finish_err",
+        "observe_failure"
+      ]
+    }
+  ],
+  "allInvariantsHold": true,
+  "acyclic": true,
+  "negativeExamples": [
+    {
+      "weakenedRule": "split check and claim",
+      "trace": [
+        "joiner observes pending",
+        "worker observes pending",
+        "joiner claims based on stale observation",
+        "worker claims based on stale observation"
+      ],
+      "violation": "two claims possible without atomic transition"
+    },
+    {
+      "weakenedRule": "running owner assumed to guarantee completion",
+      "trace": [
+        "worker claims",
+        "joiner blocks",
+        "worker enters unrelated job dependent on joiner return"
+      ],
+      "violation": "progress fails despite unique ownership"
+    },
+    {
+      "weakenedRule": "consume implies quiescence",
+      "trace": [
+        "worker publishes result",
+        "joiner consumes",
+        "worker performs additional application work"
+      ],
+      "violation": "result transfer alone is not a structured join"
+    }
+  ]
+}

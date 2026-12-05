@@ -1,0 +1,76 @@
+{
+  "schema": "r01-hosted-evidence-v1",
+  "disposition": "Research / Draft / HOLD",
+  "recorded_at": "2026-11-30",
+  "dependency_identity": {
+    "rust": "1.98.0 (88d9e12ae 2026-08-18)",
+    "rayon": "1.12.0",
+    "rayon_core": "1.13.0",
+    "crossbeam_deque": "0.8.7",
+    "crossbeam_epoch": "0.9.20",
+    "crossbeam_utils": "0.8.22",
+    "either": "1.17.0"
+  },
+  "runs": [
+    {
+      "run_id": 46435198979,
+      "source_commit": "52bb35aad92cbfe68d6535cfd1cc7a4a98d5accb",
+      "conclusion": "success",
+      "ubuntu_job": 141905203994,
+      "windows_job": 141905203365,
+      "outcomes": {
+        "blocking_all_2_4_8": "expected watchdog stall on both platforms",
+        "cooperative_all_2_4_8": "pass on both platforms",
+        "cooperative_reentrancy": "expected watchdog stall on both platforms",
+        "claimable_target": "pass on both platforms",
+        "outside_pool": "pass on both platforms",
+        "disconnect": "expected panic caught; suite pass on both platforms",
+        "model": "exact JSON replay pass on both platforms",
+        "idle_yields_approx_100ms": {
+          "ubuntu": 68002,
+          "windows": 193572
+        }
+      }
+    },
+    {
+      "run_id": 46435926296,
+      "source_commit": "00d039a5f10aa5d14f636ccf3a2f4f9628609ed4",
+      "conclusion": "success",
+      "ubuntu_job": 141907778695,
+      "windows_job": 141907778083,
+      "artifacts": [
+        {
+          "id": 15386184579,
+          "name": "r01-strict-ubuntu-latest",
+          "digest": "sha256:2c7a4bdd69a216f0c91d7ba21d2ac84db2be3544e04d26da05953f2a2a0e1151",
+          "expires": "2027-02-28"
+        },
+        {
+          "id": 15386603701,
+          "name": "r01-strict-windows-latest",
+          "digest": "sha256:65e014a13b1e5c5d78c96a0f543afc2b9316c4cdf8c44997b45a167a8f4c7794",
+          "expires": "2027-02-28"
+        }
+      ],
+      "strict_outcomes": {
+        "blocking_N_1_2_4_8": "phase-verified timeout on both platforms",
+        "cooperative_N_1_2_4_8": "pass on both platforms",
+        "cooperative_nested_producer_N_1_2_4_8": "pass on both platforms",
+        "nested_ready": "phase-verified timeout after ARMED/NESTED_ENTERED/PRODUCER_SENT on both platforms",
+        "nested_finite": "pass on both platforms",
+        "finite_lifo_1000": "pass; exactly 1000 newer jobs observed before target on both platforms",
+        "panic_handled": "pass; producer panic handled, sender disconnect observed, join panic caught on both platforms",
+        "cross_pool": "pass on both platforms",
+        "wrong_pool": "phase-verified timeout on both platforms",
+        "teardown": "pass after pool drop on both platforms",
+        "receiver_drop": "pass; payload dropped once on both platforms",
+        "idle_yields_approx_100ms": {
+          "ubuntu": 75647,
+          "windows": 226638
+        },
+        "model": "exact JSON replay pass on both platforms"
+      },
+      "note": "Generic N=1 blocking control is not a reachable Rapier v0.35.1 deferred path because Rapier executes deferred BVH inline for a one-worker pool."
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "r01-abstract-progress-v1",
+  "assumptions": [
+    "atomic terminating independent producers",
+    "all parents start waiting with one queued producer per parent",
+    "no external injection, locks, nested tasks or wake transitions in saturation model",
+    "only returned parent workers or cooperative waiting workers can make producer progress",
+    "no stutter transitions; conditional on scheduling enabled transitions"
+  ],
+  "independent": [
+    {
+      "n": 1,
+      "policy": "blocking",
+      "states": 1,
+      "edges": 0,
+      "terminal_success": 0,
+      "dead_end_count": 1,
+      "dead_end_examples": [
+        "q"
+      ]
+    },
+    {
+      "n": 1,
+      "policy": "cooperative",
+      "states": 3,
+      "edges": 2,
+      "terminal_success": 1,
+      "dead_end_count": 0,
+      "dead_end_examples": []
+    },
+    {
+      "n": 2,
+      "policy": "blocking",
+      "states": 1,
+      "edges": 0,
+      "terminal_success": 0,
+      "dead_end_count": 1,
+      "dead_end_examples": [
+        "qq"
+      ]
+    },
+    {
+      "n": 2,
+      "policy": "cooperative",
+      "states": 9,
+      "edges": 12,
+      "terminal_success": 1,
+      "dead_end_count": 0,
+      "dead_end_examples": []
+    },
+    {
+      "n": 3,
+      "policy": "blocking",
+      "states": 1,
+      "edges": 0,
+      "terminal_success": 0,
+      "dead_end_count": 1,
+      "dead_end_examples": [
+        "qqq"
+      ]
+    },
+    {
+      "n": 3,
+      "policy": "cooperative",
+      "states": 27,
+      "edges": 54,
+      "terminal_success": 1,
+      "dead_end_count": 0,
+      "dead_end_examples": []
+    },
+    {
+      "n": 4,
+      "policy": "blocking",
+      "states": 1,
+      "edges": 0,
+      "terminal_success": 0,
+      "dead_end_count": 1,
+      "dead_end_examples": [
+        "qqqq"
+      ]
+    },
+    {
+      "n": 4,
+      "policy": "cooperative",
+      "states": 81,
+      "edges": 216,
+      "terminal_success": 1,
+      "dead_end_count": 0,
+      "dead_end_examples": []
+    },
+    {
+      "n": 5,
+      "policy": "blocking",
+      "states": 1,
+      "edges": 0,
+      "terminal_success": 0,
+      "dead_end_count": 1,
+      "dead_end_examples": [
+        "qqqqq"
+      ]
+    },
+    {
+      "n": 5,
+      "policy": "cooperative",
+      "states": 243,
+      "edges": 810,
+      "terminal_success": 1,
+      "dead_end_count": 0,
+      "dead_end_examples": []
+    },
+    {
+      "n": 6,
+      "policy": "blocking",
+      "states": 1,
+      "edges": 0,
+      "terminal_success": 0,
+      "dead_end_count": 1,
+      "dead_end_examples": [
+        "qqqqqq"
+      ]
+    },
+    {
+      "n": 6,
+      "policy": "cooperative",
+      "states": 729,
+      "edges": 2916,
+      "terminal_success": 1,
+      "dead_end_count": 0,
+      "dead_end_examples": []
+    }
+  ],
+  "nested": {
+    "states": [
+      "P waiting, producer queued, U queued",
+      "P yields into U; U awaits P return",
+      "producer completes independently",
+      "P continuation still suspended in U; U cannot return"
+    ],
+    "cycle": [
+      "P continuation -> U return",
+      "U return -> P continuation"
+    ],
+    "producer_completed": true,
+    "parent_can_return": false
+  },
+  "fifoLifo": [
+    {
+      "newer_jobs": 0,
+      "producer_rank_lifo": 1,
+      "producer_rank_fifo": 1
+    },
+    {
+      "newer_jobs": 1,
+      "producer_rank_lifo": 2,
+      "producer_rank_fifo": 1
+    },
+    {
+      "newer_jobs": 10,
+      "producer_rank_lifo": 11,
+      "producer_rank_fifo": 1
+    },
+    {
+      "newer_jobs": 100,
+      "producer_rank_lifo": 101,
+      "producer_rank_fifo": 1
+    },
+    {
+      "newer_jobs": 1000,
+      "producer_rank_lifo": 1001,
+      "producer_rank_fifo": 1
+    }
+  ]
+}

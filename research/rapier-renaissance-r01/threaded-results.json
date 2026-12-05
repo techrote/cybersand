@@ -1,0 +1,51 @@
+{
+  "scope": "Python toy executor, not Rayon",
+  "timeout_seconds": 1.5,
+  "records": [
+    {
+      "case": "blocking",
+      "expected": "timeout",
+      "observed": "timeout",
+      "markers": [
+        "ARMED"
+      ],
+      "stderr": "",
+      "oracle_pass": true
+    },
+    {
+      "case": "cooperative",
+      "expected": "pass",
+      "observed": "pass",
+      "markers": [
+        "ARMED",
+        "PRODUCER_SENT",
+        "RETURNED"
+      ],
+      "stderr": "",
+      "oracle_pass": true
+    },
+    {
+      "case": "nested-queued",
+      "expected": "timeout",
+      "observed": "timeout",
+      "markers": [
+        "ARMED",
+        "NESTED_ENTERED"
+      ],
+      "stderr": "",
+      "oracle_pass": true
+    },
+    {
+      "case": "nested-ready",
+      "expected": "timeout",
+      "observed": "timeout",
+      "markers": [
+        "ARMED",
+        "NESTED_ENTERED",
+        "PRODUCER_SENT"
+      ],
+      "stderr": "",
+      "oracle_pass": true
+    }
+  ]
+}
