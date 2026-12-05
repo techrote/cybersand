@@ -1,0 +1,152 @@
+name: NATIVE-CREATIVE-AUTHORING-003 exact-source qualification
+
+on:
+  push:
+    branches: [renaissance/native-creative-authoring-003]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-creative-authoring-003-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-native:
+    name: Compile exact-head GDExtension and qualify three authoring arms
+    if: github.repository == 'techrote/cybersand'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    env:
+      GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+      GODOT_URL: https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7
+      GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+      RAPIER_SHA256: 566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - name: Checkout exact immutable experimental source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Install actual Rapier and pin toolchain
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
+          echo "$RAPIER_SHA256  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 15m git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+      - name: Compile the exact source-matched native Linux GDExtension
+        timeout-minutes: 55
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          mkdir -p build/creative-authoring
+          tools/build_pinned_godot_cpp.sh linux 2>&1 | tee build/creative-authoring/build-godot-cpp.log
+          tools/build_native_extension.sh 2>&1 | tee build/creative-authoring/build-cybersand.log
+          cp "$CYBERSAND_NATIVE_OUTPUT" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          file "$CYBERSAND_NATIVE_OUTPUT" | tee build/creative-authoring/native-type.txt
+          grep -q 'ELF 64-bit.*x86-64' build/creative-authoring/native-type.txt
+          sha256sum "$CYBERSAND_NATIVE_OUTPUT" | tee build/creative-authoring/native.sha256
+          git rev-parse HEAD | tee build/creative-authoring/source-sha.txt
+      - name: Install and import pinned Godot 4.7
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 -o "$RUNNER_TEMP/godot.zip" "$GODOT_URL"
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$GODOT_BIN"
+          test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          timeout 240 "$GODOT_BIN" --headless --editor --path godot --import
+          bash tools/ci/prepare_linux_display.sh
+      - name: Real native Workbench contracts and geometry, scalar and native-single
+        timeout-minutes: 35
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          for mode in 0 1; do
+            export XDG_DATA_HOME="$PWD/build/creative-authoring/contracts-user-$mode"
+            mkdir -p "$XDG_DATA_HOME"
+            export CYBERSAND_PAINT_NATIVE_SLICES="$mode"
+            export CYBERSAND_PAINT_NATIVE_BURST=0
+            for test in test_paint_editor_native test_paint_editor_shapes; do
+              xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
+                timeout 14m "$GODOT_BIN" --rendering-method gl_compatibility \
+                --display-driver x11 --audio-driver Dummy --path godot \
+                -s "res://tests/$test.gd" \
+                2>&1 | tee "build/creative-authoring/$test-$mode.log"
+            done
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          root=pathlib.Path("build/creative-authoring")
+          def load_receipt(path,marker):
+              rows=[json.loads(x[len(marker):]) for x in path.read_text(errors="replace").splitlines() if x.startswith(marker)]
+              assert len(rows)==1,(path,len(rows))
+              return rows[0]
+          native=[load_receipt(root/f"test_paint_editor_native-{m}.log","PAINT_EDITOR_NATIVE ") for m in (0,1)]
+          assert all(r["failures"]==[] and r["checks"]>=100 for r in native),native
+          assert native[0]["witness_sha256"]==native[1]["witness_sha256"],"native material witnesses diverged"
+          for m in (0,1):
+              log=root/f"test_paint_editor_shapes-{m}.log"
+              assert "PAINT_EDITOR_SHAPES {" in log.read_text(errors="replace"),log
+          print("NATIVE_CREATIVE_CONTRACT_PARITY",native[0]["witness_sha256"])
+          PY
+      - name: Balanced rendered full Fill trials with independent stored readback
+        timeout-minutes: 45
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          for scenario in 16k 65k 262k; do
+            index=0
+            # ABC/CBA repeated, four independent trials per arm and size.
+            for arm in 0-0 1-0 1-1 1-1 1-0 0-0 0-0 1-0 1-1 1-1 1-0 0-0; do
+              index=$((index+1))
+              export CYBERSAND_PAINT_NATIVE_SLICES="$(echo "$arm" | cut -c1)"
+              export CYBERSAND_PAINT_NATIVE_BURST="$(echo "$arm" | cut -c3)"
+              export FILL_TOTAL_CASE="$scenario"
+              export XDG_DATA_HOME="$PWD/build/creative-authoring/user-$scenario-$index"
+              export FILL_TOTAL_CAPTURE_DIR="$PWD/build/creative-authoring/frames-$scenario-$index"
+              mkdir -p "$XDG_DATA_HOME"
+              xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
+                timeout 5m "$GODOT_BIN" --rendering-method gl_compatibility \
+                --display-driver x11 --audio-driver Dummy --path godot \
+                -s res://tests/bench_native_creative_authoring.gd \
+                2>&1 | tee "build/creative-authoring/fill-$scenario-$index.log"
+            done
+          done
+          python3 tools/ci/summarize_native_creative_authoring.py build/creative-authoring
+      - name: Retain exact-source builds, measurements and failure witnesses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-creative-authoring-003-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/creative-authoring/*.log
+            build/creative-authoring/*.txt
+            build/creative-authoring/*.sha256
+            build/creative-authoring/*.json
+            build/creative-authoring/frames-*/
+          retention-days: 90
+          if-no-files-found: warn
