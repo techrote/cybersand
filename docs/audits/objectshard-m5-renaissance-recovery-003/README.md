@@ -63,7 +63,8 @@ not loaded-owner or final hosted performance acceptance.
 
 Use the [owner guide](owner-guide.md), canonical
 [evaluation contract](../../operations/objectshard-m5-destruction-evaluation.md),
-[mechanical recovery record](mechanical-recovery.md) and
+[mechanical recovery record](mechanical-recovery.md), the separate
+[bounded alternate compact cover](alternate-compact-cover.md), and
 [native optimisation evidence](native-occupied-bounds.md). Microbenchmark gains
 and mixed whole-owner tails remain separately attributed to tested sources.
 The [Workbench recovery record](workbench-recovery.md) binds genuine rendered

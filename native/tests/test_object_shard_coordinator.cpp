@@ -4298,6 +4298,7 @@ void m4_matched_native_batch_performance() {
 }
 
 #include "test_object_shard_microfragment.inc"
+#include "test_object_shard_microfragment_cover.inc"
 #include "test_object_shard_microfragment_split.inc"
 #include "test_object_shard_renaissance.inc"
 #include "test_object_shard_m5_dynamic.inc"
@@ -4345,6 +4346,7 @@ int main() {
     m4_sixteen_attached_owners_preserve_seventeenth_inventory();
     m5_full_roster_reference_hold_preserves_inventory();
     m5_microfragment_single_slot_custody();
+    m5_microfragment_alternate_cover_is_exact_and_compatible();
     m5_microfragment_split_custody();
     m5_renaissance_roster_retirement_and_continuing_cut();
     m5_renaissance_roster_retirement_and_continuing_cut(1./1024.);
