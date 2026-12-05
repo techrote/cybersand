@@ -38,12 +38,17 @@ dimensions; they do not establish Windows 11 / Ryzen 5 5600X / TITAN RTX accepta
 | Acid Undercut | Add three Acid charges and observe existing Wood, RedBrick and SteelPlate erosion. |
 | Landslide and Rubble | Release coherent structures into loose cellular Sand. |
 | Impact Cascade | Release staged falling bodies into lower structures. |
+| Timber Workshop | Resume three pre-scorched Wood joints and watch existing combustion release the supported loads. |
 
 The original eleven scenarios remain available, including Blank authoring,
 Timber splinters, Steel frame and Brick crumble. The water scene is a bounded
 contact and accounting witness, not general buoyancy or fluid-displacement
 qualification. Acid reactions retain destroyed-material accounting and strength
 debit. These scenes execute existing native laws and actual mechanical motion.
+Timber Workshop deliberately starts its three sacrificial joints with burn
+countdown 16 and temperature 650. It attributes consumed Wood and emitted Fire
+and Smoke to the existing reaction ledger. It does not enable stateful M5
+material transfer.
 
 ## Author, select and cut
 
@@ -85,14 +90,24 @@ presentation copies do not own additional matter.
 
 The successor includes the complete simultaneous compact-envelope specimen:
 four 64-atom, sixteen-rectangle fragments plus sixteen full bodies. Its platform
-status belongs to the final qualification register. Its disposal is distinct
-from natural retirement and recycling.
+status belongs to the final qualification register. A separate maximum-population
+witness follows eight natural retirements and four slot reuses across two full
+compact populations, retaining sixteen full bodies. That witness uses
+flat-bottom inverted-comb RedBrick fragments, disjoint receiving columns and the
+existing rest/projection criteria; it does not admit arbitrary fragment shapes.
 
 Water, Sand, Wall, Acid and ignition tools use existing material identities.
 Active compact material still requires the bounded dry Wall/RedBrick World.
 Separate environmental scenes do not authorize Water, Wood, SteelPlate or Acid
 inside that compact domain. Hot or stateful material cannot enter an unsupported
 M5 transfer; refusal preserves custody instead of discarding state or temperature.
+
+The authenticated #924/main lineage currently contains 132 catalogue slots;
+the independently owned cumulative #905 lineage contains 198. This evaluator
+reports the actual loaded catalogue and preserves reserved ID 10. Compatibility
+with the complete 198-slot catalogue and Megaflora remains a separate integration
+and qualification obligation; appended identities alone do not import their
+native laws, authoring, save or mechanical edit-custody behavior.
 
 Support markers identify exact authored cells. Changed or replaced supports
 refuse stale removal. Support removal is an attributed sink; reagent placement

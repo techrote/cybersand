@@ -63,6 +63,9 @@ from reduce_compact_envelope import reduce_report as reduce_compact_envelope, ad
 from reduce_scene_gallery import reduce_report as reduce_scene_gallery, adverse as scene_gallery_adverse
 from reduce_fast_return import reduce_report as reduce_fast_return, adverse_controls as fast_return_adverse
 from reduce_dynamic_native_boundary import reduce_report as reduce_dynamic_native_boundary, adverse as dynamic_native_boundary_adverse
+from reduce_compact_envelope_reuse import reduce_report as reduce_compact_envelope_reuse, adverse as compact_envelope_reuse_adverse
+from reduce_receipt_isolation import reduce_report as reduce_receipt_isolation, adverse_controls as receipt_isolation_adverse
+from reduce_interval_frontier import reduce_report as reduce_interval_frontier, adverse_controls as interval_frontier_adverse
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
@@ -365,6 +368,15 @@ def engine(args):
             elif marker=="M5_DYNAMIC_NATIVE_BOUNDARY_RESULT":
                 reduction=reduce_dynamic_native_boundary(report)
                 reduction["adverse_controls"]=dynamic_native_boundary_adverse(report)
+            elif marker=="M5_COMPACT_ENVELOPE_REUSE_RESULT":
+                reduction=reduce_compact_envelope_reuse(report)
+                reduction["adverse_controls"]=compact_envelope_reuse_adverse(report)
+            elif marker=="M5_RECEIPT_ISOLATION_RESULT":
+                reduction=reduce_receipt_isolation(report)
+                reduction["adverse_controls"]=receipt_isolation_adverse(report)
+            elif marker=="M5_INTERVAL_FRONTIER_RESULT":
+                reduction=reduce_interval_frontier(report)
+                reduction["adverse_controls"]=interval_frontier_adverse(report)
             elif marker=="M5_MICRO_MATERIAL_RESULT":
                 reduction=reduce_micro_report(report)
             elif marker=="M5_MICRO_INHERITANCE_RESULT":

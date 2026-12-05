@@ -205,7 +205,7 @@ def main():
     generated=clean_generated_products(output,baseline)
     manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.renaissance-windows-evaluator.v1',
         'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
-        'default_gallery_scene':'masonry-cascade','gallery_scene_count':8,
+        'default_gallery_scene':'masonry-cascade','gallery_scene_count':9,
         'owner_physical_acceptance':False,'production_admission':False,
         'maximum_engine_launch_path_characters':240,
         'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],
