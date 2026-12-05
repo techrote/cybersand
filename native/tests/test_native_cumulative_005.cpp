@@ -27,6 +27,13 @@ WorldConfig settings(unsigned workers, const std::string& family) {
     c.initial_chunk_reserve = 1;
     c.maximum_chunk_count = c.active_chunk_capacity = 128;
     c.active_core_capacity = 512;
+    // Botanical expansion is intentionally not bounded by the seed directory.
+    // Keep the original 128-chunk negative capacity observation in campaign 47470762506.
+    // This larger fixture-only budget leaves the production defaults untouched.
+    if (family == "flora") {
+        c.maximum_chunk_count = c.active_chunk_capacity = 512;
+        c.active_core_capacity = 2048;
+    }
     c.worker_threads = workers;
     c.parallel_job_threshold = 1;
     c.sleep_after_quiet_ticks = 1;
