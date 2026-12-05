@@ -319,7 +319,9 @@ def cancellation(record):
     for row in (before,held,after):snapshot(row)
     require(record["prepared"]["accepted"] and record["cancelled"]["accepted"] and
             record["cancelled"]["compact_split"]["phase"]=="Cancelled","Pre-freeze cancellation missing")
-    unchanged(before,after);require(before["inventory"]==after["inventory"],"Cancellation changed source ownership")
+    unchanged(before,after)
+    for key in ("world_material_counts","complete_material_counts","coherent_atoms","held_atoms","micro_atoms","tick"):
+        require(before["inventory"][key]==after["inventory"][key],"Cancellation changed source ownership")
     for key in ("pooled_shapes","pooled_shape_references","slots_cells_shapes"):
         require(before["helper"][key]==after["helper"][key],"Cancelled references not released")
     original_ids={r["resource_id"] for r in before["raw_resources"]}
@@ -333,6 +335,17 @@ def cancellation(record):
     if record["unregistered"]:
         require(len(added)==1 and record["unregistered_resource"] in added and
                 not record["registration_refusal"]["accepted"],"Unregistered detached child refusal not executed")
+    if record.get("release_retry",False):
+        failed=record["release_failure"];snapshot(failed["after"]);unchanged(before,failed["after"],True)
+        require(failed["native"]["accepted"] and failed["native"]["compact_split"]["phase"]=="Cancelled" and
+                not failed["receipt"]["accepted"] and failed["owner_pending"] and failed["split_pending"] and
+                not failed["interval_refusal"]["accepted"],"Refused cancellation release lost its explicit retry boundary")
+        require(failed["native"]["compact_split"]["source_retirement"]==
+                record["cancelled"]["compact_split"]["source_retirement"] and
+                before["inventory"]["complete_material_counts"]==failed["after"]["inventory"]["complete_material_counts"],
+                "Cancellation retry repeated native free or material debit")
+        require(not failed["disposal_refusal"]["accepted"] and failed["disposal_refusal"]["reason"]==
+                "micro_split_cancelled_helper_release_retry_required","Cancelled helper retry incorrectly entered whole-owner disposal")
     require(not record["stale_after_cancel"]["accepted"],"Cancelled generation reused")
     result=transition(after,record["reuse"]["receipt"],record["reuse"]["after"])
     require(digest_value(record["reuse"]["receipt"]["compact_split"]["transaction"])>
@@ -356,17 +369,20 @@ def refusal(record):
     return {"case_id":record["case_id"],"refusals":expected,"physical_disposition":"PASS_BOUNDED_REFUSALS"}
 
 
-def disposal(record):
+def disposal(record,fault_required=True):
     snapshot(record["before"]);snapshot(record["before_fault"])
-    fault=record["fault"];raw=next(r for r in record["before_fault"]["raw_resources"] if r["resource_id"]==fault["resource_id"])
-    require(fault["kind"]=="actual_child_mass" and raw["physical"]["mass"]==fault["expected"] and
-            fault["injected"]==fault["expected"]+1,"Actual resource fault changed")
-    require(not record["refused"]["accepted"] and not record["cancel_refusal"]["accepted"],"Corrupt resource silently accepted/cancelled")
-    barrier(record["barrier_after_failure"],True);before=record["before_disposal"];snapshot(before,False)
-    actual=next(r for r in before["raw_resources"] if r["resource_id"]==fault["resource_id"])
-    require(actual["physical"]["mass"]==fault["injected"],"Fault was not applied to actual selected RID")
+    before=record["before_disposal"];snapshot(before,not fault_required)
+    if fault_required:
+        fault=record["fault"];raw=next(r for r in record["before_fault"]["raw_resources"] if r["resource_id"]==fault["resource_id"])
+        require(fault["kind"]=="actual_child_mass" and raw["physical"]["mass"]==fault["expected"] and
+                fault["injected"]==fault["expected"]+1,"Actual resource fault changed")
+        require(not record["refused"]["accepted"] and not record["cancel_refusal"]["accepted"],"Corrupt resource silently accepted/cancelled")
+        barrier(record["barrier_after_failure"],True)
+        actual=next(r for r in before["raw_resources"] if r["resource_id"]==fault["resource_id"])
+        require(actual["physical"]["mass"]==fault["injected"],"Fault was not applied to actual selected RID")
     require(before["m5"]["compact_split"]["pending"] and before["m5"]["pending"],"Failure lost explicit pending custody")
     disposed=record["disposal"];require(disposed["accepted"] and disposed["requires_world_replacement"] and
+            disposed["world_replacement_allowed"] and not disposed["disposal_pending"] and
             not disposed["natural_material_retirement"] and record["helper_empty"],"Explicit disposal incomplete")
     retirement=disposed["resource_retirement"];require(retirement["accepted"] and retirement["phase"]=="held","Native owner did not remain Held")
     rows=retirement["m5_micro_resource_retirement"]["resources"];mapping={r["resource_id"]:r for r in rows}
@@ -380,11 +396,20 @@ def disposal(record):
     held=record["held_native_snapshot"];status=record["held_after_disposal"]
     require(held["paused"] and status["compact_split"]["phase"]=="Disposed" and
             record["native_tick_after_disposal_refusal"] is False,"Physical disposal unpaused native material")
+    acknowledgement=disposed["disposal_acknowledgement"]
+    require(acknowledgement["accepted"] and acknowledgement["compact_split"]["phase"]=="Disposed" and
+            not acknowledgement["compact_split"]["pending"],"Native disposal closure was not actually acknowledged")
+    ack=status["compact_split"]["disposal_acknowledgement"]
+    require(ack==acknowledgement["compact_split"]["disposal_acknowledgement"] and
+            ack["raw_resources_absent"] and ack["helper_slots_empty"] and ack["pooled_shapes_empty"] and
+            ack["full_instances_absent"]==16 and not ack["native_material_disposed"] and
+            digest_value(ack["transaction"])==digest_value(before["m5"]["compact_split"]["transaction"]) and
+            digest_value(ack["world_incarnation"])==digest_value(held["world_incarnation"]) and
+            digest_value(ack["completed_native_tick"])==before["tick"],"Native disposal acknowledgement omitted actual closure/identity")
     counts=list(held["world_material_counts"])
     for shard in held["shards"]:
         if shard["owns_inventory"]:
-            for material in shard["materials"]:
-                if material:counts[material]+=1
+            for value in source_atoms(shard).values():counts[value[0]]+=1
     for micro in status["microfragments"]:
         for a in micro["inventory"]:counts[a["material"]]+=1
     require(counts==before["inventory"]["complete_material_counts"],"Resource retirement was falsely treated as material deposition/disposal")
@@ -394,21 +419,59 @@ def disposal(record):
         all(not s["owns_inventory"] for s in fresh["snapshot"]["shards"]),"Fresh World retains old material")
     require(digest_value(fresh["snapshot"]["world_incarnation"])>digest_value(held["world_incarnation"]) and
         not record["stale_old_split_new_world"]["accepted"],"Old split admitted in fresh World")
-    return {"case_id":record["case_id"],"phase":record["requested_phase"],"actual_resources_disposed":len(mapping),
+    return {"case_id":record["case_id"],"phase":record.get("requested_phase","Reserved"),"actual_resources_disposed":len(mapping),
             "held_material_cells":sum(counts[1:]),"explicit_fresh_world":"PASS","physical_disposition":"PASS_BOUNDED_EXCEPTIONAL_RECOVERY"}
+
+
+def disposal_retry(record):
+    failed=record["disposal_refusal"];owner=record["refused_owner"];post=record["post_native"]
+    require(not failed["accepted"] and failed["disposal_pending"] and not failed["world_replacement_allowed"] and
+            owner["disposal_pending"] and owner["owner_pending"] and owner["split_pending"] and owner["disposal_world_held"] and
+            not record["interval_refusal"]["accepted"],"Disposal refusal lost explicit retained recovery")
+    require(owner["initialized"] is not post and owner["native_reference_held"] is not post,
+            "Native/derived failure frontier was not exercised")
+    require(owner["native"]["pending"] and owner["native"]["compact_split"]["pending"] and
+            owner["native"]["compact_split"]["phase"]==("ResourcesDisposed" if post else "Reserved"),
+            "Native reset fence ended before actual derived closure")
+    require(failed["resource_retirement"]["accepted"] is post and
+            failed["reason"]==("micro_split_derived_disposal_held" if post else "micro_split_native_disposal_refused"),
+            "Wrong disposal failure boundary")
+    if post:
+        require(failed["resource_retirement"]["m5_micro_resource_retirement"]["all_bodies_freed"] and
+                owner["helper"]["pooled_shape_references"]==3 and owner["helper"]["pooled_shapes"]==2,
+                "Post-native helper cleanup refusal was not retained")
+        require(failed["resource_retirement"]==record["disposal"]["resource_retirement"],
+                "Derived cleanup retry repeated native resource retirement")
+    else:
+        require(failed["resource_retirement"]["reason"]=="m5_micro_retirement_unattributed_held_resource",
+                "Native pre-free roster fault was not checked")
+    reset=record["direct_reset_refusal"]
+    require(reset["accepted"] is False and reset["before"]==reset["after"] and
+            reset["before"]["world_incarnation"]==owner["world"]["world_incarnation"],
+            "Direct reset altered pending disposal incarnation/time/material")
+    premature=record["premature_disposal_acknowledgement"]
+    require(not premature["accepted"] and
+            premature["reason"]==("micro_split_derived_disposal_not_complete" if post else "micro_split_actual_resource_disposal_required"),
+            "Incomplete actual disposal was acknowledged")
+    result=disposal(record,False);result["retry_frontier"]="derived_after_native_free" if post else "native_before_free"
+    result["direct_reset_refused_until_actual_closure"]=True
+    return result
 
 
 def reduce_report(report):
     require(report.get("ok") is True and report.get("failures")==[] and report["checks"]>=4180,"Actual recut test failed/incomplete")
-    records=report["records"];require(len(records)==14,"Fixed recut witness population changed")
+    records=report["records"];require(len(records)==17,"Fixed recut witness population changed")
     result=[moving(records[0]),refusal(records[1]),refusal(records[2])]
     require([(r["requested_phase"],r["unregistered"]) for r in records[3:7]]==[
         ("Prepared",False),("Child0Reserved",False),("Reserved",False),("Prepared",True)],"Cancellation population changed")
     result.extend(cancellation(r) for r in records[3:7])
-    require([r["requested_phase"] for r in records[7:]]==FAULTS,"Failure frontier population changed")
-    result.extend(disposal(r) for r in records[7:])
+    require([r["requested_phase"] for r in records[7:14]]==FAULTS,"Failure frontier population changed")
+    result.extend(disposal(r) for r in records[7:14])
+    require(records[14]["release_retry"] and [r["post_native"] for r in records[15:17]]==[False,True],
+            "Explicit recovery retry population changed")
+    result.append(cancellation(records[14]));result.extend(disposal_retry(r) for r in records[15:17])
     return {"schema":"cybersand.m5.compact-recut-reduction.v1","ok":True,"evidence_reduction":"PASS",
-            "cases":result,"case_count":14,"actual_engine_assertions":report["checks"],
+            "cases":result,"case_count":17,"actual_engine_assertions":report["checks"],
             "physical_disposition":"PASS_BOUNDED_RECORDED_DOMAINS","continued_intervals":120,
             "original405_equivalence":"NOT_RUN","general_representation_equivalence":"INCONCLUSIVE_NO_TOLERANCE",
             "source_runtime_custody":"EXTERNAL_EXACT_SOURCE_MANIFEST_REQUIRED","disposition":"EXPERIMENTAL_DRAFT_HOLD"}
@@ -454,6 +517,15 @@ def adverse(report):
     control("implicit_world_replacement",7,disposal,lambda r:r["world_replacement"].update(accepted=False))
     control("old_material_in_fresh_world",7,disposal,lambda r:r["fresh_owner"]["snapshot"]["world_material_counts"].__setitem__(43,1))
     control("old_split_admitted_in_fresh_world",7,disposal,lambda r:r["stale_old_split_new_world"].update(accepted=True))
+    control("cancel_helper_failure_lost_pending",14,cancellation,lambda r:r["release_failure"].update(owner_pending=False))
+    control("cancel_helper_retry_changed_free_receipt",14,cancellation,lambda r:r["release_failure"]["native"]["compact_split"]["source_retirement"].update(body_freed=False))
+    control("disposal_failure_lost_world_reference",15,disposal_retry,lambda r:r["refused_owner"].update(disposal_world_held=False))
+    control("disposal_failure_permits_world_replacement",15,disposal_retry,lambda r:r["disposal_refusal"].update(world_replacement_allowed=True))
+    control("derived_failure_cleared_native_reset_fence",16,disposal_retry,lambda r:r["refused_owner"]["native"]["compact_split"].update(pending=False))
+    control("derived_failure_direct_reset_accepted",16,disposal_retry,lambda r:r["direct_reset_refusal"].update(accepted=True))
+    control("premature_disposal_acknowledgement_accepted",16,disposal_retry,lambda r:r["premature_disposal_acknowledgement"].update(accepted=True))
+    control("missing_actual_disposal_acknowledgement",7,disposal,lambda r:r["disposal"]["disposal_acknowledgement"].update(accepted=False))
+    control("full_node_not_actually_retired",7,disposal,lambda r:r["held_after_disposal"]["compact_split"]["disposal_acknowledgement"].update(full_instances_absent=15))
     return rejected
 
 

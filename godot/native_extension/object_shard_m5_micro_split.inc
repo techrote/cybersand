@@ -70,6 +70,12 @@ if(operation.begins_with("micro_split_")) {
         r=std::move(staged);
         return finished(true,"");
     }
+    // Cancellation already returned all material to the unchanged source and
+    // cleared the Coordinator plan. Its only pending wrapper work is release
+    // of the exact retained helper references; whole-owner disposal is not a
+    // second cancellation path.
+    if(operation=="micro_split_dispose"&&r.phase==SP::Cancelled)
+        return refuse("micro_split_cancelled_helper_release_retry_required");
     std::uint64_t transaction{};
     if(!mechanical_interval_detail::integer(identity,"split_transaction",transaction,true)||transaction!=r.transaction||
         r.source_slot>=s.micro_resources.size()||helper->get_instance_id()!=r.helper_object||
@@ -108,7 +114,7 @@ if(operation.begins_with("micro_split_")) {
         return finished(true,"");
     }
     if(operation=="micro_split_dispose") {
-        if((!r.pending()&&r.phase!=SP::Cancelled)||s.micro_retirement.pending()||s.native_edit.pending||s.continuing_geometry.pending||
+        if(!r.pending()||s.micro_retirement.pending()||s.native_edit.pending||s.continuing_geometry.pending||
             (s.phase!=Phase::Idle&&s.phase!=Phase::Complete&&s.phase!=Phase::Cancelled))
             return refuse("micro_split_disposal_exclusive_custody_required");
         // This authorizes only actual resource retirement followed by explicit

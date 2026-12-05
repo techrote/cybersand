@@ -245,6 +245,10 @@ func recut_cancel_case(phase: String, unregistered: bool = false, release_retry:
 		record["release_failure"] = {"native":native_cancelled.duplicate(true),"receipt":first_release.duplicate(true),
 			"after":recut_snapshot(value),"owner_pending":owner._m5_pending,"split_pending":owner._m5_split_pending,
 			"interval_refusal":owner.run_material_interval(4)}
+		var dispose_refusal: Dictionary = owner.dispose_m5_micro_split_owner()
+		check(not dispose_refusal.get("accepted",false) and dispose_refusal.get("reason","")=="micro_split_cancelled_helper_release_retry_required"
+			and not owner._m5_split_disposal_pending,"cancelled split requires exact helper cleanup retry, not disposal")
+		record.release_failure["disposal_refusal"] = dispose_refusal.duplicate(true)
 		helper._owner = bound
 	var cancelled: Dictionary = owner.cancel_m5_micro_split()
 	check(cancelled.get("accepted",false),"pre-freeze cancellation releases actual detached children")
