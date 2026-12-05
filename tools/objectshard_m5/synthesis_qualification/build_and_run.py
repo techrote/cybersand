@@ -57,6 +57,10 @@ from reduce_native_foundation import expected_cases as foundation_cases, reduce_
 from qualify_accepted_foundation import run as run_accepted_foundation
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
+from reduce_presentation_observation import reduce_report as reduce_presentation_observation, adverse as presentation_adverse
+from reduce_dynamic_destruction import reduce_report as reduce_dynamic_destruction, adverse as dynamic_destruction_adverse
+from reduce_compact_envelope import reduce_report as reduce_compact_envelope, adverse as compact_envelope_adverse
+from reduce_scene_gallery import reduce_report as reduce_scene_gallery, adverse as scene_gallery_adverse
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
@@ -65,11 +69,11 @@ SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/nat
           "godot/third_party/rapier2d.lock.json", "tools/ci/native_candidate_identity.py",
           "tools/rapier_production/native_runtime.py", "tools/rapier_production/run_msvc.py",
           "tools/rapier_synthesis/qualify.py", ".github/workflows/objectshard-m5-synthesis.yml",
-          ".github/workflows/objectshard-m5-renaissance.yml"]
+          ".github/workflows/objectshard-m5-renaissance.yml", ".github/workflows/objectshard-m5-renaissance-002.yml"]
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
-OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census")
+OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census", "digest_cache")
 
 def require(ok, detail):
     if not ok: raise ValueError(detail)
@@ -341,6 +345,18 @@ def engine(args):
             report=terminal(log_text,marker)
             if marker=="M5_SYNTHESIS_RESULT":
                 reduction=reduce_report(report)
+            elif marker=="M5_PRESENTATION_OBSERVATION_RESULT":
+                reduction=reduce_presentation_observation(report)
+                reduction["adverse_controls"]=presentation_adverse(report)
+            elif marker=="M5_DYNAMIC_DESTRUCTION_RESULT":
+                reduction=reduce_dynamic_destruction(report)
+                reduction["adverse_controls"]=dynamic_destruction_adverse(report)
+            elif marker=="M5_COMPACT_ENVELOPE_RESULT":
+                reduction=reduce_compact_envelope(report)
+                reduction["adverse_controls"]=compact_envelope_adverse(report)
+            elif marker=="M5_RENAISSANCE_GALLERY_RESULT":
+                reduction=reduce_scene_gallery(report)
+                reduction["adverse_controls"]=scene_gallery_adverse(report)
             elif marker=="M5_MICRO_MATERIAL_RESULT":
                 reduction=reduce_micro_report(report)
             elif marker=="M5_MICRO_INHERITANCE_RESULT":

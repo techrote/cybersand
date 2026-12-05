@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.m5.renaissance-002.source-authentication.v1",
-  "observed_utc": "2026-12-05T10:18:00Z",
+  "observed_utc": "2026-12-05T10:14:41.559434+00:00",
   "disposition": "EXPERIMENTAL_DRAFT_HOLD",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "starting_source": "9ede8876533ca175b8c41dfa80176bdcdcb26b61",
