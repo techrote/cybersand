@@ -3675,9 +3675,9 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
         // Wet Sand (opt-in): soaked Sand falls on alternate ticks; strict tick
         // parity never leaves a lone grain quiet long enough to sleep mid-fall.
         const bool wet_sand = sand_wetting_enabled_ && material == Material::Sand && state_a(x, y) != 0U;
-        // One parity for every column: per-column parity striped neighbouring
-        // columns into a strobing slug.
-        if (wet_sand && state_a(x, y) >= 200U && (tick_index_ & 1U) != 0U) return false;
+        // A random half of updates (per grain and tick): neither per-column
+        // nor global parity, both of which pulsed falling slugs in step.
+        if (wet_sand && state_a(x, y) >= 200U && (deterministic_random(x, y, 212U) & 1U) != 0U) return false;
         if (try_move(material, x, y, x, y + 1, true, effects)) return true;
         // Wet Sand clumps: it slides sideways only 1 time in 16.
         if (wet_sand && (deterministic_random(x, y, 211U) & 15U) != 0U) return false;
@@ -3746,21 +3746,26 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 
         case RuleKernel::Sand:
             if (sand_wetting_enabled_ && material == Material::Sand) {
-                // Soak on contact with Water (4-neighbourhood, any Water law),
-                // or under soaked Sand (wetness seeps down a submerged pile, so
-                // its buried base stays wet). Otherwise dry by 8 roughly every
-                // 64th update (owner: the first rate dried too quickly). Writes
-                // only when the state changes, so resting wet Sand can sleep.
+                // Graded dampness (owner feedback): Water contact sets 255; Sand
+                // under damp Sand takes the cell above's wetness minus 24, so
+                // dampness reaches about 10 cells from Water and a lone Water
+                // cell cannot keep a whole pile damp. Wetting rises with a
+                // 1-in-4 chance per update (spreads gradually); drying falls
+                // by 8 about every 64th update. Writes only on change.
                 const bool touching = cursor.visible(x, y + 1) == Material::Water ||
                     cursor.visible(x, y - 1) == Material::Water ||
                     cursor.visible(x + 1, y) == Material::Water ||
-                    cursor.visible(x - 1, y) == Material::Water ||
-                    (cursor.visible(x, y - 1) == Material::Sand && state_a(x, y - 1) >= 200U);
+                    cursor.visible(x - 1, y) == Material::Water;
+                std::uint16_t target = touching ? 255U : 0U;
+                if (!touching && cursor.visible(x, y - 1) == Material::Sand) {
+                    const auto above = state_a(x, y - 1);
+                    target = above > 24U ? static_cast<std::uint16_t>(above - 24U) : 0U;
+                }
                 const auto wetness = state_a(x, y);
-                if (touching && wetness < 200U) {
-                    (void)write_cell(x, y, Material::Sand, 255U, 0U, effects);
-                } else if (!touching && wetness != 0U && (deterministic_random(x, y, 213U) & 63U) == 0U) {
-                    (void)write_cell(x, y, Material::Sand, wetness > 8U ? static_cast<std::uint16_t>(wetness - 8U) : 0U, 0U, effects);
+                if (target > wetness && (touching || (deterministic_random(x, y, 214U) & 3U) == 0U)) {
+                    (void)write_cell(x, y, Material::Sand, target, 0U, effects);
+                } else if (target < wetness && (deterministic_random(x, y, 213U) & 63U) == 0U) {
+                    (void)write_cell(x, y, Material::Sand, wetness > target + 8U ? static_cast<std::uint16_t>(wetness - 8U) : target, 0U, effects);
                 }
             }
             return fall_as_powder();

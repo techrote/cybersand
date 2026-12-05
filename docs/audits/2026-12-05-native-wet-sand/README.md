@@ -4,10 +4,13 @@ Status: **experimental, opt-in, default off.** A port of the wet-Sand behaviour 
 
 ## Behaviour
 - **Soaking.** Sand with a Water cell above, below, left or right becomes soaked (`state_a` = 255) when it updates.
-- **Soaked Sand** (`state_a` ≥ 200) falls only on alternate ticks, using one tick parity for all columns (per-column parity striped a falling slug), so it sinks slowly through Water. A lone grain is never quiet long enough for its chunk to fall asleep mid-fall.
+- **Soaked Sand** (`state_a` ≥ 200) skips a random half of its fall updates. Per-column parity and global parity both left a strobing slug when Sand was brushed over Water. The owner should check whether that strobe also happens with the switch off, in which case it is not caused by wet Sand. so it sinks slowly through Water. A lone grain is never quiet long enough for its chunk to fall asleep mid-fall.
 - **Wet Sand** (`state_a` > 0) slides sideways only 1 time in 16, so it clumps and holds steeper banks.
 - **Drying.** Away from Water, each update has a 1-in-64 chance to lower `state_a` by 8, so fully soaked Sand dries in about 2,000 updates (owner feedback). The first rate, 1 in 16 by 16, dried too quickly. Sand only updates while its chunk is awake, so resting wet Sand stays wet and costs nothing.
-- **Submerged piles stay wet.** Sand under soaked Sand also soaks, so wetness seeps down through a pile under Water and its buried base never dries while Water covers the top.
+- **Graded dampness** (second owner round). Water contact sets 255. Sand under damp Sand takes the wetness of the cell above minus 24, so dampness reaches about 10 cells from Water.
+  - Wetting rises with a 1-in-4 chance per update.
+  - Dampness never travels sideways or upwards.
+  - The owner found that ungraded seeping spread far too fast, and that one partly filled Water cell kept a whole pile damp. Grading bounds both.
 - **Rendering.** Sand's visual state byte now carries `state_a`, and the palette shader darkens wet Sand.
 
 ## Switch and ownership
@@ -33,3 +36,6 @@ Owner screenshots and a [comment on #955](https://github.com/techrote/cybersand/
 - **FreeMass:** roughly the same as Wave flow, with the same flicker.
 
 **Unverified hypothesis:** these come mostly from each Water law's density exchange with powders, and soaked Sand's alternate-tick fall may add to it. First check: compare the same scene with `--sand-wetting` off. If the limits persist, sinking needs a per-law fix in how Water yields cells to falling powder.
+
+## Test canvas
+`water-silly-sandex.json` is the owner's Sand-and-Water test canvas (Load start in the Workbench, then launch with `--sand-wetting`).
