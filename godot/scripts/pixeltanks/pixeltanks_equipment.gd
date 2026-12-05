@@ -76,6 +76,22 @@ static func validate_spec(specification: Dictionary) -> String:
 			var value: Variant = specification[key]
 			if not _finite_number(value) or float(value) < bounds[key].x or float(value) > bounds[key].y:
 				return "Invalid bounded equipment parameter: " + key
+	# Geometry is admitted only for its actual implement, not silently ignored.
+	var kind: String = str(specification.get("kind","none"))
+	var geometry: Dictionary = {"boom_length":Vector2(10,26),"stick_length":Vector2(8,22),
+		"bucket_width":Vector2(6,12),"bucket_height":Vector2(5,9),
+		"blade_width":Vector2(3,5),"blade_height":Vector2(10,18)}
+	for key: String in geometry:
+		if not specification.has(key): continue
+		if kind != ("blade" if key.begins_with("blade_") else "excavator"):
+			return "Geometry is not supported by this implement: " + key
+		var value: Variant = specification[key]
+		if not _finite_number(value) or float(value)<geometry[key].x or float(value)>geometry[key].y:
+			return "Invalid implement geometry: " + key
+	for key: String in ["tool_radius","tool_limit"]:
+		if not specification.has(key): continue
+		if kind not in ["blade","excavator"] or not _finite_integer(specification[key],1,6 if key=="tool_radius" else 24):
+			return "Invalid bounded material transfer: " + key
 	if float(specification.get("tether_break_force", 18000.0)) < float(specification.get("tether_max_force", 12000.0)):
 		return "Tether break force must cover its applied-force limit."
 	return ""
@@ -118,7 +134,7 @@ func configure(chassis: RigidBody2D, specification: Dictionary, space: RID = RID
 			var pivot: Vector2 = origin * Vector2(_half_width - 2.0, 1.0)
 			var angle: float = origin.get_rotation()
 			var blade: RigidBody2D = _make_part("blade", pivot + Vector2(8.0, 3.0).rotated(angle),
-				angle, Vector2(3.0, 14.0), maxf(0.25, _carrier_dry_mass * 0.14))
+				angle, Vector2(float(_spec.get("blade_width",3.0)),float(_spec.get("blade_height",14.0))), maxf(0.25, _carrier_dry_mass * 0.14))
 			_make_pin("blade", chassis, blade, pivot, Vector2(-1.0, 0.5), 0.0)
 		"excavator", "crane":
 			_build_arm(origin, str(_spec.kind) == "crane")
@@ -193,21 +209,23 @@ func _build_arm(origin: Transform2D, crane: bool) -> void:
 	var pivot: Vector2 = origin * Vector2(_half_width - 3.0, -4.0)
 	var chassis_angle: float = origin.get_rotation()
 	var boom_angle: float = chassis_angle - 0.65
-	var boom_length: float = 24.0 if crane else 20.0
+	var boom_length: float = 24.0 if crane else float(_spec.get("boom_length",20.0))
 	var boom_end: Vector2 = pivot + Vector2.RIGHT.rotated(boom_angle) * boom_length
 	var boom: RigidBody2D = _make_part("boom", (pivot + boom_end) * 0.5, boom_angle,
 		Vector2(boom_length, 4.0), maxf(0.3, _carrier_dry_mass * 0.16))
 	_make_pin("boom", _chassis, boom, pivot, Vector2(-1.55, 0.25), -0.65)
 	var stick_angle: float = chassis_angle + 0.65
-	var stick_length: float = 20.0 if crane else 18.0
+	var stick_length: float = 20.0 if crane else float(_spec.get("stick_length",18.0))
 	var stick_end: Vector2 = boom_end + Vector2.RIGHT.rotated(stick_angle) * stick_length
 	var stick: RigidBody2D = _make_part("jib" if crane else "stick", (boom_end + stick_end) * 0.5,
 		stick_angle, Vector2(stick_length, 3.0), maxf(0.25, _carrier_dry_mass * 0.12))
 	_make_pin("jib" if crane else "stick", boom, stick, boom_end, Vector2(-0.1, 2.5), 1.3)
 	var bucket_angle: float = chassis_angle + 0.2
+	var bucket_size: Vector2 = Vector2(5.0,6.0) if crane else Vector2(float(_spec.get("bucket_width",9.0)),float(_spec.get("bucket_height",7.0)))
+	var mount_offset: Vector2 = Vector2(3.0,2.0) if crane else bucket_size*0.5-Vector2(1.5,1.5)
 	var bucket: RigidBody2D = _make_part("hook" if crane else "bucket",
-		stick_end + Vector2(3.0, 2.0).rotated(bucket_angle), bucket_angle,
-		Vector2(5.0, 6.0) if crane else Vector2(9.0, 7.0), maxf(0.2, _carrier_dry_mass * 0.10))
+		stick_end + mount_offset.rotated(bucket_angle), bucket_angle,
+		bucket_size, maxf(0.2, _carrier_dry_mass * 0.10))
 	_make_pin("hook" if crane else "bucket", stick, bucket, stick_end, Vector2(-1.8, 1.4), -0.45)
 	_bucket_index = _parts.size() - 1
 
@@ -668,6 +686,21 @@ func _attachment_has_support() -> bool:
 	return support.is_valid() and PhysicsServer2D.body_get_mode(support) == PhysicsServer2D.BODY_MODE_STATIC
 
 
+# Both the operator focus point and native transfer origin use these same
+# actual geometry dimensions. Original catalogue offsets remain identical.
+func _bucket_mouth_local() -> Vector2:
+	return Vector2(float(_spec.get("bucket_width",9.0))*0.5-1.5,float(_spec.get("bucket_height",7.0))*0.5+1.5)
+
+func _blade_tip_local(drive: float) -> Vector2:
+	var side: float = -1.0 if drive<0.0 else 1.0
+	return Vector2(side*(float(_spec.get("blade_width",3.0))*0.5+1.0),float(_spec.get("blade_height",14.0))*0.5-2.0)
+
+func implement_geometry() -> Dictionary:
+	var result: Dictionary = {}
+	for index: int in range(_part_names.size()):
+		result[_part_names[index]] = _sizes[index]
+	return result
+
 func _queue_tool(input: Dictionary) -> void:
 	if not bool(_spec.tool_enabled) or _requests.size() >= 4:
 		return
@@ -683,14 +716,16 @@ func _queue_tool(input: Dictionary) -> void:
 		if absf(drive) < 0.05 and input.get("tool", false) != true:
 			return
 		var pose: Transform2D = _pose(_parts[0])
-		point = pose * Vector2(-2.5 if drive < 0.0 else 2.5, 5.0)
+		point = pose * _blade_tip_local(drive)
 		direction = Vector2i(-1 if drive < 0.0 else 1, -1)
 		operation = "push"
-		radius = 6
-		limit = 24
+		radius = int(_spec.get("tool_radius",6))
+		limit = int(_spec.get("tool_limit",24))
 	elif kind == "excavator" and _bucket_index >= 0:
 		var pose: Transform2D = _pose(_parts[_bucket_index])
-		point = pose * Vector2(3.0, 5.0)
+		point = pose * _bucket_mouth_local()
+		radius = int(_spec.get("tool_radius",4))
+		limit = int(_spec.get("tool_limit",16))
 		if input.get("dump", false) == true:
 			operation = "release"
 		elif input.get("tool", false) == true:

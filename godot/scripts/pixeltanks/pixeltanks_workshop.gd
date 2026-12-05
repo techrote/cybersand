@@ -73,7 +73,7 @@ func _ready() -> void:
 	if mechanogenesis:
 		_architecture.add_item("Raycast virtual tracks · Mechanogenesis")
 		_architecture.select(Definitions.ARCHITECTURES.find("raycast_virtual"))
-		_vehicles.select(Definitions.ids().find("excavator"))
+		_vehicles.select(_vehicle_ids().find("excavator"))
 		_worlds.select(Worlds.ENVIRONMENTS.find("expedition"))
 		_canvases.select(Worlds.CANVASES.find(Vector2i(8192,1024)))
 		for argument: String in OS.get_cmdline_user_args():
@@ -81,7 +81,7 @@ func _ready() -> void:
 				var index: int = Worlds.ENVIRONMENTS.find(argument.get_slice("=",1))
 				if index>=0: _worlds.select(index)
 			if argument.begins_with("--pixeltanks-vehicle="):
-				var index: int = Definitions.ids().find(argument.get_slice("=",1))
+				var index: int = _vehicle_ids().find(argument.get_slice("=",1))
 				if index>=0: _vehicles.select(index)
 		_recommend_canvas(_worlds.selected)
 		_sidebar.visible = false
@@ -126,6 +126,9 @@ func _picker(parent: Node, options: Array) -> OptionButton:
 	parent.add_child(p)
 	return p
 
+func _vehicle_ids() -> Array[String]:
+	return Definitions.workshop_ids() if _mechanogenesis else Definitions.ids()
+
 func _build_ui() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color("#101922")
@@ -150,7 +153,7 @@ func _build_ui() -> void:
 	_button(heading,"Menu · F2",func() -> void: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
 	var row := HFlowContainer.new()
 	root.add_child(row)
-	_vehicles = _picker(row,Definitions.ids())
+	_vehicles = _picker(row,_vehicle_ids())
 	_fleet_picker = _picker(row,["1 · SCOUT"])
 	_fleet_picker.item_selected.connect(_select_fleet)
 	_architecture = _picker(row,["Sampled suspension · Genesis","Physical suspended wheels · reference","24 physical links · laboratory"])
@@ -167,7 +170,7 @@ func _build_ui() -> void:
 		_rearm = true
 		_painting = false
 		_placing = ""
-		_placing_vehicle = Definitions.ids()[_vehicles.selected]
+		_placing_vehicle = _vehicle_ids()[_vehicles.selected]
 		_message = "Click clear space to add "+_placing_vehicle+"; four-machine maximum. Esc cancels.")
 	_button(row,"Retire selected",_retire_vehicle)
 	_pause = _button(row,"Play · P",_toggle_pause)
@@ -291,7 +294,7 @@ func _open(custom: bool = false) -> void:
 	_placing_vehicle = ""
 	_experiment_tick = -1
 	_rearm = true
-	var model: String = Definitions.ids()[_vehicles.selected]
+	var model: String = _vehicle_ids()[_vehicles.selected]
 	var architecture: String = Definitions.ARCHITECTURES[_architecture.selected]
 	var definition: Dictionary = Definitions.entry(model,architecture)
 	if custom:
@@ -316,7 +319,7 @@ func _sync_definition_controls() -> void:
 	var definition: Dictionary = runtime.config.definition
 	_native_workers.value = int(runtime.world.get_worker_threads())
 	for key: String in _tuning: _tuning[key].value = float(definition[key])
-	var model_index: int = Definitions.ids().find(str(definition.id))
+	var model_index: int = _vehicle_ids().find(str(definition.id))
 	if model_index>=0: _vehicles.select(model_index)
 	_architecture.select(Definitions.ARCHITECTURES.find(str(definition.track_architecture)))
 
@@ -758,7 +761,7 @@ func _run_experiment() -> void:
 	var settings: Dictionary = preset.settings
 	_architecture.select(Definitions.ARCHITECTURES.find(str(settings.architecture)))
 	_worlds.select(Worlds.ENVIRONMENTS.find(str(settings.environment)))
-	_vehicles.select(Definitions.ids().find(str(settings.vehicle)))
+	_vehicles.select(_vehicle_ids().find(str(settings.vehicle)))
 	_canvases.select(Worlds.CANVASES.find(settings.extent))
 	_open()
 	if runtime.failed or not runtime.active() or not runtime.last_error.is_empty(): return

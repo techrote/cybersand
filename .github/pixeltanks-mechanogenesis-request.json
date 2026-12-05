@@ -1,8 +1,9 @@
 {
   "mission": "PIXELTANKS-MECHANICAL-RENAISSANCE-002",
-  "campaign": 1,
+  "campaign": "PIXELTANKS-MECHANICAL-RENAISSANCE-002-implements",
   "predecessor_application": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
   "predecessor_documentation": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
   "disposition": "Draft/HOLD; no owner acceptance; no merge",
-  "scope": "Retain all original qualification cases, source builds, and independent Windows extraction; add seven actual landscape cases, opt-in load/slip speed demand governor and virtual treads."
+  "scope": "Retain all original qualification cases, source builds, and independent Windows extraction; add seven actual landscape cases, opt-in load/slip speed demand governor and virtual treads.",
+  "reason": "Requalify exact successor including engineering landscapes, virtual treads, traction assist and four actual machinery configurations; retain all predecessor gates."
 }
