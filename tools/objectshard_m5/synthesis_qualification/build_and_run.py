@@ -44,9 +44,11 @@ from reduce_native_material_chemistry import reduce_report as reduce_native_mate
 from reduce_continuing_mixed import reduce_report as reduce_continuing_mixed, adverse as continuing_mixed_adverse
 from reduce_compact_cost_scopes import reduce_report as reduce_compact_cost_scopes, adverse as compact_cost_adverse
 from reduce_native_population_4096 import reduce_report as reduce_native_population_4096, adverse_controls as native_population_4096_adverse
+from reduce_native_contact_support import reduce_report as reduce_native_contact_support, adverse_controls as native_contact_support_adverse
 from reduce_transition_queue import reduce_report as reduce_transition_queue, adverse as transition_queue_adverse
 from reduce_cut_geometry_boundaries import reduce_report as reduce_cut_geometry_boundaries, adverse as cut_geometry_adverse
 from reduce_destruction_tools import reduce_report as reduce_destruction_tools, adverse as destruction_tools_adverse
+from reduce_native_authoring import reduce_report as reduce_native_authoring, adverse as native_authoring_adverse
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -80,7 +82,7 @@ def verify_include_manifest(identity, manifest):
 
 def write(path, value):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True)+"\n", encoding="utf-8")
+    Path(path).write_text(json.dumps(value, separators=(",",":"), sort_keys=True)+"\n", encoding="utf-8")
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], timeout=60).decode().strip()
@@ -359,6 +361,9 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_NATIVE_4096":
                 reduction=reduce_native_population_4096(report)
                 reduction["adverse_controls"]=native_population_4096_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_CONTACT":
+                reduction=reduce_native_contact_support(report)
+                reduction["adverse_controls"]=native_contact_support_adverse(report)
             elif marker=="M5_RENAISSANCE_BATCH_RESULT":
                 reduction=reduce_transition_queue(report)
                 reduction["adverse_controls"]=transition_queue_adverse(report)
@@ -368,6 +373,9 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_TOOLS_RESULT":
                 reduction=reduce_destruction_tools(report)
                 reduction["adverse_controls"]=destruction_tools_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_AUTHORING_RESULT":
+                reduction=reduce_native_authoring(report)
+                reduction["adverse_controls"]=native_authoring_adverse(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":

@@ -16,6 +16,9 @@ enum class Contact { point, finite };
 // An admitted moving neighbour is not evidence of permanent native support.
 // Retain the historical immediate-deposit behavior as an explicit control.
 enum class PeerSupport { provisional, immediate_deposit_control };
+// A side or ceiling contact is not evidence of native rest. Preserve the
+// historical retire-on-contact approximation as a separately named control.
+enum class RestSupport { completed_hard_below, immediate_contact_control };
 inline int floor_q(int q) noexcept { return q >= 0 ? q/Q : -((-q+Q-1)/Q); }
 inline Pos floor_cell(Pos p) noexcept { return {floor_q(p.x),floor_q(p.y)}; }
 // Strict positive overlap: boundary-only tangency is not penetration.
@@ -61,6 +64,7 @@ struct Stats {
     std::int64_t launch_x{},launch_y{},gravity_y{},clamp_y{},contact_x{},contact_y{},revoked_x{},revoked_y{};
     std::uint64_t motion_ns{},native_ns{},publication_ns{};
     std::uint64_t witnessed_refreshes{},preserved_claims{},managed_edit_boundaries{};
+    std::uint64_t unsupported_contacts{},qualified_support_contacts{},withdrawn_support_contacts{};
 };
 struct Observation {
     std::uint64_t world{},session{},lane_generation{},completed_tick{};
@@ -80,6 +84,7 @@ class Lane {
     const std::size_t cap_;
     Contact contact_;
     PeerSupport peer_support_;
+    RestSupport rest_support_;
     std::uint64_t tick_,revision_,serial_{};
     std::vector<Piece> live_,published_;
     using Witness=cybersand::World::StoredMutationWitness;
@@ -157,7 +162,14 @@ class Lane {
         std::size_t out=0;
         for(auto p:live_){
             if(!current(p)){claims_.erase(key(floor_cell(p.q)));revoke_motion(p);}
-            else if(deposits&&p.parked){claims_.erase(key(floor_cell(p.q)));++stats_.deposited;}
+            else if(deposits&&p.parked){
+                // The native kernel may remove or soften the apparent support
+                // after motion/contact but before this completed observation.
+                if(rest_support_==RestSupport::completed_hard_below &&
+                    !resting_support(floor_cell(p.q))){
+                    p.parked=false;++stats_.withdrawn_support_contacts;live_[out++]=p;
+                }else{claims_.erase(key(floor_cell(p.q)));++stats_.deposited;}
+            }
             else live_[out++]=p;
         }
         live_.resize(out);
@@ -167,6 +179,19 @@ class Lane {
         return !inside(p)||(mutation_frontier_.available() &&
             !w_.stored_mutation_witness(p.x,p.y).available()) ||
             (p!=source&&(masked(p)||read(p).material!=0));
+    }
+    bool resting_support(Pos occupied) {
+        const Pos below{occupied.x,occupied.y+1};
+        // Only the lower domain boundary supports gravity. Side/upper domain
+        // boundaries may obstruct motion but cannot establish downward rest.
+        if(!inside(below))return below.x>=0&&below.x<width_&&below.y==height_;
+        if(mutation_frontier_.available() &&
+            !w_.stored_mutation_witness(below.x,below.y).available())return false;
+        if(masked(below))return true; // actual completed owner-composed occupancy
+        if(claims_.contains(key(below)))
+            return peer_support_==PeerSupport::immediate_deposit_control;
+        return cybersand::MaterialRules::is_hard_surface(
+            static_cast<cybersand::Material>(read(below).material));
     }
     bool relocate(Pos a,Pos b,const Cell& expected) {
         if(!inside(a)||!inside(b)||masked(a)||masked(b)||read(a)!=expected||read(b).material!=0||
@@ -186,9 +211,10 @@ class Lane {
     }
 public:
     Lane(cybersand::World& w,std::uint64_t session,int width,int height,std::size_t cap,Contact contact,
-            PeerSupport peer_support=PeerSupport::provisional):
+            PeerSupport peer_support=PeerSupport::provisional,
+            RestSupport rest_support=RestSupport::completed_hard_below):
         w_(w),world_(w.material_audition_world_id()),session_(session),generation_(next_generation()),width_(width),height_(height),
-        cap_(cap),contact_(contact),peer_support_(peer_support),tick_(w.completed_tick_index()),revision_(w.hard_surface_revision()){
+        cap_(cap),contact_(contact),peer_support_(peer_support),rest_support_(rest_support),tick_(w.completed_tick_index()),revision_(w.hard_surface_revision()){
         if(!world_||!session||width<1||height<1||width>4096||height>4096||cap>65536||
             w.has_failed()||w.is_tick_in_progress())throw std::invalid_argument("World lane envelope");
         live_.reserve(cap);published_.reserve(cap);claims_.reserve(cap);
@@ -346,7 +372,13 @@ public:
                 }
                 if(hit){
                     stats_.contact_x-=p.v.x;stats_.contact_y-=p.v.y;p.v={};
-                    p.parked=!(active_peer&&peer_support_==PeerSupport::provisional);
+                    if(rest_support_==RestSupport::immediate_contact_control)
+                        p.parked=!(active_peer&&peer_support_==PeerSupport::provisional);
+                    else {
+                        p.parked=resting_support(dest);
+                        if(p.parked)++stats_.qualified_support_contacts;
+                        else ++stats_.unsupported_contacts;
+                    }
                     ++stats_.contacts;if(active_peer)++stats_.peer_contacts;
                 }
             }

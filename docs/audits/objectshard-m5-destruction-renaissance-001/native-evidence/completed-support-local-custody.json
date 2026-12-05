@@ -1,0 +1,86 @@
+{
+  "actual_engine_execution": "PENDING_SUCCESSOR_RUNTIME",
+  "base_source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+  "base_tree": "377275886d8ea503f6af94c2719e08520217bc1b",
+  "checks": 335726,
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "completed_support_withdrawal_cases": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "files": [
+    {
+      "bytes": 24073,
+      "path": "/tmp/cybersand-m5-renaissance/tools/objectshard_m5/native_debris/world_lane.hpp",
+      "sha256": "8bbfad6f146c50e172c1a012e1c839eb32ec48c62f4dda2ee6903a37cff7e073"
+    },
+    {
+      "bytes": 28968,
+      "path": "/tmp/cybersand-m5-renaissance/tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",
+      "sha256": "04cf80fff2ebdf5fa126c6e89350b120a2fb453d03d2450c5a9dd910f9629a43"
+    },
+    {
+      "bytes": 8013,
+      "path": "/tmp/cybersand-m5-renaissance/tools/objectshard_m5/native_debris/lab.hpp",
+      "sha256": "84b5a3dfe5cfa29c12a367139d3b30ec7056ac0b6029aa5bca8ec4537b206c11"
+    },
+    {
+      "bytes": 14038704,
+      "path": "/tmp/m5-native-support-probe",
+      "sha256": "7ff489675910bdb3fb2ab2b14b0b8dbcc4179d9c8c8244892c3c96930a9b29e6"
+    },
+    {
+      "bytes": 19296,
+      "path": "/tmp/m5-native-support-probe.log",
+      "sha256": "65a6a1503a9177262902dcd366ee7eb7a1c0b35f0f053a05bd7dc2bfd158ffaf"
+    },
+    {
+      "bytes": 207336,
+      "path": "/tmp/m5-cache-check/build/objectshard-objects/material_rules.o",
+      "sha256": "1ff03b0cc5a22f4814af4766c0d5b06d951cf1f8b64c71e02bc30beacb6443a1"
+    },
+    {
+      "bytes": 1468960,
+      "path": "/tmp/m5-cache-check/build/objectshard-objects/object_shard.o",
+      "sha256": "32ed5e7dfa3034eb3f3e78dff78ff163c13fc3915dc27e5f98fb0eb9dbaba199"
+    },
+    {
+      "bytes": 7520840,
+      "path": "/tmp/m5-cache-check/build/objectshard-objects/object_shard_coordinator.o",
+      "sha256": "6ee9a53ecfaea8df8d694c97bceb05514c05654f4fda47adc20b40f8d25b9498"
+    },
+    {
+      "bytes": 57984,
+      "path": "/tmp/m5-cache-check/build/objectshard-objects/scheduler_geometry.o",
+      "sha256": "36b5605095334b7f9713fbf8406ac8a35107de3d7ebf076ce2cd49706bf30be4"
+    },
+    {
+      "bytes": 3180656,
+      "path": "/tmp/m5-cache-check/build/objectshard-objects/settled_world_discovery.o",
+      "sha256": "c71d76a037c33cbd1b887d25adb680c552478c83eef440e8a171afc1e3b4cd4c"
+    },
+    {
+      "bytes": 15633240,
+      "path": "/tmp/m5-cache-check/build/objectshard-objects/world.o",
+      "sha256": "d61eabf99198370d52310b866355aeb0312272d270d69b50b17f05d9431c79fc"
+    }
+  ],
+  "historical_point_corner_crossing": "PRESERVED_ADVERSE",
+  "independent_reviewers": [
+    "Specialist B",
+    "Specialist C"
+  ],
+  "lane_git_blob": "315b0129ac0956c09a84031a4a0f8798f8f910d4",
+  "link_flags": [
+    "-std=c++20",
+    "-O2",
+    "-pthread",
+    "-I/tmp/m5-cache-check/native/include",
+    "-Itools/objectshard_m5/native_debris"
+  ],
+  "matched_contact_cases": 20,
+  "matched_frozen_native_source_files": 100,
+  "mismatched_frozen_native_sources": [],
+  "probe_git_blob": "4a53293ccdf539b67676e65fd9c1c402f671d9c0",
+  "runtime_source_scope": "Exact D native sources and headers plus separately identified A lane/probe; frozen cache test change is not linked",
+  "schema": "cybersand.m5.native-support-local-custody.v1",
+  "source_matched_hosted_execution": "NOT_CLAIMED_BY_LOCAL_CONTROL"
+}

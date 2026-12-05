@@ -191,11 +191,34 @@ def reduce_report(report):
     consumed, used_sources, admitted_ids = set(), set(), set()
     previous, first_identity, first_tick = None,None,None
     admission_times = []
+    stages_recorded = "admission_stage_contract" in row
+    operations = ("prepare","frozen","geometry","reserve_placement","commit_placement","terrain")
+    stage_times = {name:[] for name in operations}
+    outside_bridge = []
+    if stages_recorded:
+        require(row["admission_stage_contract"] == "cybersand.m5.native-owner-admission-stages.v1",
+                "Unknown actual native admission stage contract")
     for offset, boundary in enumerate(transitions,1):
         key = (digest_value(boundary["world_identity"]),digest_value(boundary["transaction"]))
         require(key in published and key not in consumed,"Unknown or duplicated actual admission transaction")
         consumed.add(key)
         receipt = published[key]
+        if stages_recorded:
+            stages = boundary["operation_timings"]
+            require(isinstance(stages,list) and [s["operation"] for s in stages] == list(operations),
+                    "Missing/reordered measured native owner operation")
+            nested = 0
+            for measured in stages:
+                require(measured["accepted"] is True and digest_value(measured["transaction"]) == key[1],
+                        "Stage duration belongs to a refused or different transaction")
+                duration = amount(measured["duration_usec"],"nested native bridge microseconds")
+                stage_times[measured["operation"]].append(duration)
+                nested += duration
+            whole = amount(boundary["admission_usec"],"whole actual admission microseconds")
+            require(nested <= whole,"Sequential nested native operations exceed containing admission")
+            outside_bridge.append(whole-nested)
+        else:
+            require("operation_timings" not in boundary,"Native operation timing lacks an explicit contract")
         source_id = digest_value(boundary["source_id"])
         require(source_id in initial and source_id not in used_sources and
                 source_id == digest_value(receipt["capture"]["source_id"]),"Large admission has wrong/reused parent")
@@ -237,7 +260,7 @@ def reduce_report(report):
     values = row["samples"]
     require(isinstance(values,list) and 48 <= len(values) <= 400,"Sustained loaded native intervals required")
     retired, direct, previous_observation = set(),0,admitted
-    elapsed,diagnostics,native_ns,motion_ns,publication_ns,workers,memory,active_before = [],[],[],[],[],[],[],[],[]
+    elapsed,diagnostics,native_ns,motion_ns,publication_ns,workers,memory,active_before = [],[],[],[],[],[],[],[]
     previous_updates = digest_value(admitted["status"]["debris"]["updates"])
     for offset,value in enumerate(values,1):
         require(value.get("ok") is True and amount(value["full_body_count"],"full coherent population",1,16) == 16,
@@ -314,6 +337,12 @@ def reduce_report(report):
             "actual_relocations":digest_value(final["debris"]["relocations"]),
             "actual_participating_workers_min":min(workers),"actual_participating_workers_max":max(workers),
             "whole_admission":timing(admission_times,"whole synchronous actual transition; pump budget does not bound it"),
+            "admission_native_bridge_operations":{name:timing(stage_times[name],
+                "sequential native bridge call nested within whole admission") for name in operations}
+                if stages_recorded else "NOT_RECORDED_IN_THIS_EXECUTED_SOURCE",
+            "admission_outside_native_bridge":timing(outside_bridge,
+                "whole admission minus sequential bridge calls; includes unseparated scene geometry and orchestration")
+                if stages_recorded else "NOT_RECORDED_IN_THIS_EXECUTED_SOURCE",
             "loaded_owner_interval":timing(elapsed,"direct owner call; raw diagnostics excluded"),
             "loaded_owner_by_active_population":bins,
             "native_world_tick":timing(native_ns,"nested in owner duration; never add enclosing scopes"),
@@ -344,6 +373,13 @@ def adverse_controls(report):
         "fabricated-extra-motion-update":lambda d:d["records"][0]["samples"][0]["status"]["debris"].__setitem__("updates","0"),
     }
     result = []
+    if "admission_stage_contract" in report["records"][0]:
+        controls.update({
+            "unregistered-admission-stage":lambda d:d["records"][0]["transitions"][0]["operation_timings"][0].__setitem__("operation","invented"),
+            "stage-outside-containing-duration":lambda d:d["records"][0]["transitions"][0]["operation_timings"][0].__setitem__(
+                "duration_usec",d["records"][0]["transitions"][0]["admission_usec"]+1),
+            "stage-wrong-transaction":lambda d:d["records"][0]["transitions"][0]["operation_timings"][0].__setitem__("transaction","0"),
+        })
     for name,mutate in controls.items():
         changed = copy.deepcopy(report)
         mutate(changed)

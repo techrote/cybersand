@@ -10,6 +10,17 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## ObjectShard M5 Destruction Renaissance — 2026-12-05
+
+Continue [Draft PR #924](https://github.com/techrote/cybersand/pull/924) on the
+authenticated #917 substrate. The [evaluation guide](objectshard-m5-destruction-evaluation.md)
+owns continuing destruction, four reusable compact material slots, native motion
+and the bounded authoring successor. Preserve historical H and failed A–D
+campaigns exactly. C/D R2–R6 passes are source-specific, not qualification of
+new edits. Read the dated audit for runtime/package custody and remaining gates.
+Keep the sixteen full-body limit, default Structures-off state, selected backend,
+native semantic interval and independently owned cumulative/solver programmes.
+
 ## Rapier production admission — 2026-12-03
 
 RAPIER-PRODUCTION-ADMISSION-004 continues #863 on the existing integration branch.

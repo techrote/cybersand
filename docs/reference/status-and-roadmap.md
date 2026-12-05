@@ -10,6 +10,18 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## ObjectShard M5 Destruction Renaissance — 2026-12-05
+
+**Implemented experimental successor / Draft/HOLD:** [PR #924](https://github.com/techrote/cybersand/pull/924)
+adds four authoritative compact slots, simultaneous native releases and actual
+compact-to-native retirement with acknowledged capacity reuse on the #917
+substrate. Checkpoints C and D retain Linux/Windows R2–R6 passes while their
+overall failed campaigns remain preserved. The [evaluation guide](../operations/objectshard-m5-destruction-evaluation.md)
+separates these source-specific results from successor native authoring, completed
+support, evaluator and production gates. Full-body limits, ordinary defaults,
+material identities and production saves remain unchanged. Exact live continuation,
+durable crash recovery and physical owner acceptance remain unsupported or pending.
+
 ## Mechanical consumer convergence — 2026-12-03
 
 **Implemented opt-in successor / Draft/HOLD with source-specific qualification:**

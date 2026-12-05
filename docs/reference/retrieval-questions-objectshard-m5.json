@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-05",
+  "purpose": "Supplementary candidate-scoped ObjectShard M5 questions; original frozen questions are unchanged.",
+  "questions": [
+    {
+      "id": "OBJECTSHARD-M5-01",
+      "query": "Does continuing ObjectShard destruction increase the ordinary sixteen-body limit?",
+      "canonical": ["operations/objectshard-m5-destruction-evaluation.md"],
+      "facts": ["Ordinary full capacity remains16; four separately bounded compact material slots and4096 sparse native claims are experimental representations.", "PR924 is Draft/HOLD and not accepted main."],
+      "sources": ["../native/include/cybersand/object_shard_coordinator.hpp", "../godot/scripts/object_shard_owned_session.gd"]
+    },
+    {
+      "id": "OBJECTSHARD-M5-02",
+      "query": "When can a sleeping compact fragment release and reuse its material slot?",
+      "canonical": ["operations/objectshard-m5-destruction-evaluation.md"],
+      "facts": ["Sleep alone is insufficient; supported projection, exact material credit, actual terrain acknowledgement and actual physical resource retirement precede generation-fenced reuse.", "Partial commitment and unsafe projection retain explicit custody."],
+      "sources": ["../native/src/object_shard_microfragment_retirement.inc"]
+    },
+    {
+      "id": "OBJECTSHARD-M5-03",
+      "query": "Can native structural painting continue while compact fragments and native debris are active?",
+      "canonical": ["operations/objectshard-m5-destruction-evaluation.md"],
+      "facts": ["A bounded remote Empty/Wall/RedBrick route uses exact target witnesses, complete actual resource cohorts and a terrain acknowledgement barrier.", "Hot/stateful material, active claims, protected occupancy and nearby targets refuse; successor source needs its own actual-engine qualification.", "Fresh full-body promotion after M5 starts remains unsupported."],
+      "sources": ["../native/src/object_shard_native_edit_with_micro.inc", "../godot/native_extension/object_shard_m5_native_edit.inc"]
+    }
+  ]
+}

@@ -29,6 +29,7 @@ var _last_painted := Vector2i(-1,-1)
 var _display_compacts: Array = []
 var _display_claims: Array = []
 var _retirement_pumping: bool = false
+var _native_edit_pumping: bool = false
 var _diagnostic_events: Array[Dictionary] = []
 var _last_admission_usec: int = 0
 var _representation_overlay: bool = true
@@ -285,7 +286,9 @@ func _complete_pending() -> void:
 	_pause_renaissance_edit()
 	if _owner == null:
 		return
-	if _renaissance_queue != null and _renaissance_queue.has_work():
+	if _owner._m5_native_edit_pending:
+		_native_edit_pumping = true
+	elif _renaissance_queue != null and _renaissance_queue.has_work():
 		_renaissance_queue.resume_known_pending()
 	elif _owner._m5_retirement_pending:
 		_retirement_pumping = true
@@ -552,7 +555,16 @@ func _retire_renaissance_compact() -> void:
 
 
 func _pump_renaissance_work() -> void:
-	if _renaissance_queue != null and _renaissance_queue.has_work():
+	if _native_edit_pumping and _owner != null:
+		_pause_renaissance_edit()
+		var receipt: Dictionary = _owner.continue_m5_native_edit()
+		_record_renaissance_event("native-authoring-terrain",receipt)
+		_native_edit_pumping = false
+		if receipt.get("accepted",false):
+			_notice.text = "Native authoring and selected terrain acknowledged. Earlier fragments remain live."
+		else:
+			_notice.text = "Native authoring held: "+str(receipt.get("reason","unknown"))
+	elif _renaissance_queue != null and _renaissance_queue.has_work():
 		_pause_renaissance_edit()
 		var progress: Dictionary = _renaissance_queue.pump()
 		if not _renaissance_queue.has_work():
@@ -608,6 +620,7 @@ func _retire_world() -> bool:
 		_display_claims.clear()
 		_batch_selection.clear()
 		_retirement_pumping = false
+		_native_edit_pumping = false
 	return retired
 
 
@@ -746,6 +759,28 @@ func _pump_renaissance_authoring() -> void:
 	if _owner == null or _owner._m5_pending:
 		return
 	var start: int = Time.get_ticks_usec()
+	if _owner._m5_enabled and int(_owner.m5_status().get("microfragment_count",0))>0:
+		var changes: Array = []
+		var positions: Dictionary = {}
+		while not _authoring_queue.is_empty() and changes.size()<16:
+			var next: Dictionary = _authoring_queue[0]
+			if positions.has(next.position):
+				break
+			positions[next.position] = true
+			_authoring_queue.pop_front()
+			changes.append({"position":next.position,"material":next.material,
+				"state_a":24 if int(next.material)==12 else 0,"state_b":0,"temperature":200})
+		var receipt: Dictionary = _owner.request_m5_native_edit(changes,"Committed")
+		_last_admission_usec = Time.get_ticks_usec()-start
+		_record_renaissance_event("native-authoring-batch",{"changes":changes,"receipt":receipt,
+			"elapsed_usec":_last_admission_usec,"indivisible_bound_guaranteed":false})
+		_native_edit_pumping = bool(receipt.get("native_edit",{}).get("pending",false)) and receipt.get("accepted",false)
+		if not receipt.get("accepted",false):
+			_notice.text = "Native edit refused: "+str(receipt.get("reason",receipt.get("outcome","unknown")))
+			_authoring_queue.clear()
+		elif _native_edit_pumping:
+			_notice.text = "Native material authored; selected terrain acknowledgement is pending."
+		return
 	var operations: int = 0
 	var committed: int = 0
 	while not _authoring_queue.is_empty() and operations < 16:

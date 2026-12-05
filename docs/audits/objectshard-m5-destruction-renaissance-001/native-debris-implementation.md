@@ -117,15 +117,193 @@ generation while earlier native motion remains active. A versioned record
 distinguishes this successor from H's former broad active-motion refusal.
 The explicit complete-revocation control remains separately exercised.
 
-## Current execution register
+## Executed successor frontiers and preserved failures
 
-At this implementation checkpoint, Python syntax checks and the four original
-engine-oracle plus four lifecycle-oracle tests passed. Native probe and actual
-engine execution await the shared rebuilt native objects/runtime. This section
-must be updated with actual immutable source, command, runtime and result
-identities before claiming an executed Renaissance gate.
+The immutable H substrate remains the regression reference. Renaissance results
+are attributed to their actual source and runtime; an audit-only publication or
+corrected evidence reducer does not change the executed implementation.
 
-The original common 405 matched cases remain outside these supplementary
-specimens. Exact live continuation, exceptional durable crash recovery,
-off-grid carriers, rotating native projection and universal chemistry/thermal
-continuity remain unsupported by this native implementation.
+| Executed source | Native / actual-engine result relevant to this lane |
+|---|---|
+| `def6153ed400717b5bdc28deaf7d31c53562ecb6`, tree `10e91b070efcb8e20be32597183902373ac7ef95` | First integrated source. Actual further cut refused through the legacy action path on both engine platforms. Native Coordinator qualification also failed before the new motion probe could execute. These failures remain historical evidence. |
+| `d7249952e2fbad138b5a604d0f772cefb0add249`, tree `e92a19f01d41a10fdfcc6527f4b2db43e8c21c24` | Native optimized, sanitizer and MSVC campaigns passed. Actual engine cut committed, but retained-parent geometry acknowledgement still used the old broad active-motion fence; both platforms failed the continuation witness. |
+| `21a3f4e1d68e169b81861ccaff4f70a9b816b911`, tree `ba170f94deec175322a47d646a3f6120d7882dff` | Both actual engine platforms passed all four continuing-native cases and ten independent adverse controls, including three material identities, recapture after a committed same-parent cut, and 1,024 simultaneous native cells. Both passed the three-material Acid wells and nine adverse controls. The newly added wake fixture failed one strict physical-hash assertion. |
+| `60d1721d83ea96c66161696c4a829854c0cc25e7`, tree `377275886d8ea503f6af94c2719e08520217bc1b` | Corrected wake passed independent reduction and eleven adverse controls. The actual Windows 4,096-cell process executed 975,790 checks without a fixture failure. Its original independent reducer failed before loaded-sample processing because eight accumulators had nine initializer values. A one-line corrected reducer subsequently reproduced complete custody and all ten adverse refusals from the unchanged original raw log. The full D campaign remains failed because its original reducer, new cache tests and other application controls did not all pass. |
+
+The checkpoint C wake failure was independently read from the retained Linux and
+Windows artifacts. Only the physical hash changed, from
+`55c65f1f5acda6f2` to `0a65a67d2e71a560`, at unchanged native tick 28 and
+mechanical step 108. Complete native/coherent material and prior motion remained
+unchanged. An expired composition receipt caused the first malformed inspection
+to refresh native activity while rebuilding the same protected footprint.
+The successor performs value-only duplicate/schema/World/tick preflight before
+composition. A successful inspection explicitly prepares completed occupancy
+with complete before/after payload, mask and time observations. Every subsequent
+refusal still requires the original strict unchanged physical hash. This is a
+correction to the ownership preparation boundary, not removal of the failure
+oracle.
+
+The wake route admits fresh zero-velocity claims for an explicit bounded list of
+current native cells. It uses exact World identity, tick, payload and
+watch-generation/incarnation/revision witnesses, staged capacity reservation,
+fresh serials and all-or-refuse admission. It writes no material and advances no
+time. It is not automatic collapse, bonding or reaggregation.
+
+## Native material interaction
+
+The actual Acid wells use three previously released and deposited nine-cell
+components: RedBrick, Wood and SteelPlate. The fixture authors exactly 66 Wall
+cells and nine Acid cells with strength 255, records all 120 well cells, retains
+all sixteen coherent inventories, and continues the existing native kernel.
+
+On both checkpoint C actual engine platforms, all 27 target cells dissolved and
+the nine Acid cells retained their material identities while consuming exactly
+648 strength units, 24 per dissolved cell. The independent oracle closes each
+well, all source and sink terms, retained coherent payload, actual terrain
+removal and shared time. Pair-rule precedence and the existing
+`int.kernel.acid.corrosion.v1` behavior remain unchanged. This is a separate
+versioned transformation oracle; the historical closed-inventory reducer is
+unchanged. Neither numerical temperature nor this chemistry witness establishes
+thermodynamic energy continuity.
+
+## Population and coordination evidence
+
+The 4,096-cell specimen uses sixteen independent actual parents and sixteen
+canonical transfers of 256 cells at one completed frontier. Each parent retains
+256 coherent cells. All ordinary coherent limits and the already declared
+4,096-claim research budget remain unchanged. No numerical capacity constant was
+increased to obtain this result.
+
+The corrected independent readback of original checkpoint D Windows execution
+established:
+
+| Observation | Actual result |
+|---|---:|
+| Simultaneously active native claims | 4,096 |
+| Full coherent bodies | 16 |
+| Actual canonical transfers | 16 |
+| Loaded native intervals | 368 |
+| Active-cell interval observations | 868,352 |
+| Actual relocations | 315,392 |
+| Peer contact events | 86,016 |
+| Naturally deposited / revoked claims | 4,096 / 0 |
+| Actual participating native workers | 3–4 |
+| Retained coherent / deposited native RedBrick cells | 4,096 / 4,096 |
+
+Final native matter occupies four dense 16 by 64 columns, from y=156 through
+y=219, with 1,024 cells per column and no unoccupied cells inside each measured
+extent. This result includes sustained activity: 56 intervals began with all
+4,096 claims active, followed by 237 intervals with 1,024–4,095 active claims.
+
+| Measured Windows scope | p50 | p99 | Worst |
+|---|---:|---:|---:|
+| Loaded owner interval, 368 samples | 17.269 ms | 20.514 ms | 23.246 ms |
+| Owner interval while all 4,096 were active, 56 samples | 18.770 ms | 23.246 ms | 23.246 ms |
+| Native claim motion, nested in owner interval | 0.606 ms | 1.289 ms | 1.396 ms |
+| Native World tick, nested in owner interval | 0.475 ms | 0.630 ms | 0.824 ms |
+| Detached native publication, nested in owner interval | 0.133 ms | 0.339 ms | 0.390 ms |
+| Complete synchronous admission, sixteen samples | 108.449 ms | 160.342 ms | 160.342 ms |
+| Separate exhaustive evidence readback | 60.778 ms | 94.505 ms | 97.901 ms |
+
+Corrected reduction of the original checkpoint D Linux raw artifact also passed
+all ten adverse controls. Material, transfer, interval, relocation, contact and
+final dense-column observations were identical to the Windows result. Actual
+native participation was 2–4 workers. Linux loaded owner p50/p99/worst measured
+25.218/29.384/30.762 ms; complete admission measured
+125.876/199.869/199.869 ms. Nested motion, World tick and publication p50 values
+were 0.990, 0.504 and 0.358 ms. Separate exhaustive diagnostics had a 67.223 ms
+p50. The original D campaign and original reducer failure remain unchanged.
+
+The next specimen source additionally records the six sequential native bridge
+operations of each admission through the existing optional owner timer. Its
+separate `cybersand.m5.native-owner-admission-stages.v1` contract validates exact
+operation order, transaction identity, accepted results and containment within
+the whole admission duration. The remaining duration is explicitly unclassified
+outside-bridge work, including scene geometry and orchestration. No native-stage
+timing is fabricated for the earlier D execution, which did not export it.
+
+Nested timings must not be added to their enclosing owner duration. The loaded
+owner calls completed 57.85 intervals per summed measured second; this excludes
+separate diagnostics and is not rendered application throughput. The declared
+8 ms Main pump budget does not bound these already executing synchronous
+admissions. Native motion is a small part of the measured interval cost;
+coordination and geometry remain the practical performance priority.
+
+The lane's sparse storage lower bound was 360,448 bytes. Godot's static
+allocator reading grew from 195,172,875 to 599,130,739 bytes during this
+evidence-rich fixture. That reading includes the process's accumulated
+diagnostic data, is not isolated lane memory, and is not process RSS. Hosted
+measurements do not predict the owner's Ryzen/TITAN hardware.
+
+Raw per-interval retained payload summaries use the separately named
+`cybersand.m5.observed-payload-le-i64-sha256.v1` contract. They are independently
+derived from complete initial and final source arrays, preserve occupied
+coordinates/material/state/temperature/role/incarnation, and deliberately
+exclude advancing due schedules. They do not replace or reinterpret
+`registry-fragment-atom-fnv64-v1`.
+
+## Completed support successor
+
+Source review found a consequential limitation in the original motion
+approximation: any non-peer contact could retire a native claim, even when it
+hit a side wall or ceiling and had no support below. This could leave suspended
+native structural matter. The new `completed_hard_below` rest law keeps the
+zeroed claim after unsupported contact so that gravity continues on the next
+native interval. A claim retires only if an actual hard native cell, actual
+completed protected occupancy, or the lower domain boundary supports it
+directly below.
+
+A moving native neighbor remains provisional. Native chemistry may remove or
+soften support after motion preparation, so the law checks support again at the
+completed native frontier before retiring the claim. A withdrawn support keeps
+the claim live. The historical `immediate_contact_control` remains executable
+and unchanged as a control.
+
+Local actual World execution used the exact D native implementation objects and
+headers, plus the changed lane and probe. It passed 335,726 checks, twenty matched
+point/finite/contact-rest controls, and one explicit support-withdrawal control.
+Independent specialist readback reproduced those results. For each of RedBrick,
+Wood and SteelPlate, the historical side-wall control remains stranded at
+(11,8); the successor retains motion and reaches actual lower support at
+(11,59), after 55 intervals. The ceiling control similarly remains at (8,17);
+the successor reaches (8,59), after 50 intervals. A controlled one-Wall sink
+between motion preparation and native completion preserves the live claim
+instead of retiring it.
+
+The independent corner diagnostic still observes a finite-square crossing in
+the swept-point control. The finite candidate avoids that measured crossing,
+but retains its snapped-prefix, complete contact-dissipation and projection
+limitations. These are local diagnostic results, not general rigid-body CCD.
+Support that disappears after a claim has already retired still requires a
+fresh explicit wake; there is no automatic support-collapse claim.
+
+The additional actual-engine contact fixture uses actual owner impulses to
+establish 420 cells/second translation, canonical source debit/native credit,
+a second owner impulse to stop the retained parent, thin wall and ceiling
+contacts, raw current and below-cell payload observations, full material
+accounting, and eventual lower-terrain deposition. It covers all three
+structural materials and has twenty independent adverse evidence controls.
+Barrier contact has its own witness: prior velocity toward the barrier, a
+stopped still-live claim at the exact adjacent cell, positive contact increment,
+and an actual neighboring Wall readback. Generic contacts among the released
+cells cannot satisfy this specific physical claim. Empty space or a still-live
+native neighbor below is recorded separately as missing stable support.
+Godot 4.7 parse and Python syntax checks passed. Fresh integrated runtime
+execution remains required before this changed default is qualified.
+
+## Remaining native admission limits
+
+Direct native release still requires exact integer-grid placement, zero
+orientation and zero intrinsic spin. The launch calculation uses the completed
+parent COM and point velocity, but the admitted direct-native domain does not
+thereby acquire rotating-parent qualification. No overlapping projected cells
+are dropped or moved to nearby empty locations. Unsupported geometry, angular
+motion, payload state, protected occupancy or capacity must retain the source
+or use another separately admitted representation.
+
+There is no integrated authoritative off-grid carrier. There is no automatic
+bonding, coherent reaggregation or exact future solver continuation. Numerical
+temperature is preserved only in the admitted ambient domain; material-bound
+energy, living state and biological scheduling still need their own versioned
+transfer contract and qualification. The supplementary specimens here do not
+count as original common-405 matched cases.

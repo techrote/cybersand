@@ -10,6 +10,13 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## ObjectShard M5 continuing destruction
+
+The [experimental evaluation guide](../operations/objectshard-m5-destruction-evaluation.md)
+owns representation custody, bounded capacity, reusable compact lifecycle,
+continuing authoring and owner controls. The [focused questions](retrieval-questions-objectshard-m5.json)
+keep that candidate scope distinct from accepted main and physical owner acceptance.
+
 ## Mechanical consumer convergence
 
 For sole ownership, dynamic cohorts, native leases, segmented time and partial

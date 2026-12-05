@@ -75,6 +75,8 @@ def observed_snapshot(row, admitted, full_count):
         require(item["shapes"] == len(item["geometry"]) and 0 < item["shapes"] <= 512, "Full actual shape budget")
         for shape in item["geometry"]:
             require(digest_value(shape["resource"]) > 0 and shape["type"] == 4, "Actual full shape is not a rectangle")
+            for actual_axis, expected_axis in zip(vector(shape["basis"], 4, "actual local shape basis"), (1.0,0.0,0.0,1.0)):
+                close(actual_axis, expected_axis, "actual exact rectangle has no local rotation or scaling")
             x, y, w, h = [grid_integer(v, "actual full rectangle") for v in vector(shape["rectangle"], 4, "full rectangle")]
             require(w > 0 and h > 0 and w*h <= 16384, "Invalid full rectangle")
             covered.update((xx, yy) for yy in range(y, y+h) for xx in range(x, x+w))
@@ -115,6 +117,14 @@ def same_partition(left, right):
 def paused(left, right):
     require(world_key(left) == world_key(right) and left["tick"] == right["tick"] and
             left["physics_step"] == right["physics_step"], "Owner operation changes World or consumes time")
+
+
+def promotion_authority(row):
+    result=copy.deepcopy(row)
+    for scope in ("metrics","lifetime_metrics"):
+        integer(result["full_snapshot"][scope]["snapshot_ns"],"actual snapshot observation cost",0,(1<<63)-1)
+        result["full_snapshot"][scope]["snapshot_ns"]=0
+    return result
 
 
 def one_cut(before_row, after_row, before, after, parent=None):
@@ -311,6 +321,19 @@ def reduce_report(report):
             require(refusal["kind"] == "authored-promotion" and refusal["receipt"].get("accepted") is False and
                     refusal["receipt"]["reason"] == "promotion_after_m5_not_admitted",
                     "Unsupported live promotion was presented as admitted")
+            promotion=row["promotion_observations"];before,after=promotion["before"],promotion["after"]
+            before_inv,_,_=observed_snapshot(before,admitted,16)
+            after_inv,_,_=observed_snapshot(after,admitted,16)
+            same_partition(mixed,before_inv);same_partition(before_inv,after_inv)
+            paused(row["mixed"],before);paused(before,after)
+            require(promotion_authority(before)==promotion_authority(after),
+                    "Refused live promotion changed authority beyond its two snapshot observation cost counters")
+            for scope in ("metrics","lifetime_metrics"):
+                require(after["full_snapshot"][scope]["snapshot_ns"]>=before["full_snapshot"][scope]["snapshot_ns"],
+                        "Snapshot observation cost counter moved backwards during refused promotion")
+            changed=[key for key in before if before[key]!=after[key]]
+            require(set(promotion["changed_snapshot_keys"])==set(changed) and len(promotion["changed_snapshot_keys"])==len(changed) and
+                    set(changed)<= {"full_snapshot"},"Reported changed promotion observations hide another field")
             prepared = row["retirement_prepared"]; pr = prepared["retirement"]
             old = admitted[first_compact]
             require(prepared.get("pending") is True and pr["phase"] == "Prepared" and pr["pending"] is True and
@@ -474,6 +497,8 @@ def adverse(report):
         "hidden_coherent_payload_change": lambda r:r["records"][0]["initial"]["inventory"]["coherent_atoms"][0].update(temperature=201),
         "shadow_full_space": lambda r:r["records"][0]["initial"]["full_physical"][0].update(space="0"),
         "missing_exact_full_geometry": lambda r:r["records"][0]["initial"]["full_physical"][0]["geometry"].pop(),
+        "rotated_full_rectangle": lambda r:r["records"][0]["initial"]["full_physical"][0]["geometry"][0].update(basis=[0.0,1.0,-1.0,0.0]),
+        "scaled_full_rectangle": lambda r:r["records"][0]["initial"]["full_physical"][0]["geometry"][0].update(basis=[2.0,0.0,0.0,1.0]),
         "changed_compact_mass": lambda r:r["records"][0]["events"][1]["after"]["actual_physical"][0].update(mass=26.0),
         "duplicate_compact_resource": lambda r:r["records"][0]["mixed"]["actual_physical"][1].update(
             resource_id=r["records"][0]["mixed"]["actual_physical"][0]["resource_id"]),
@@ -487,6 +512,9 @@ def adverse(report):
         "wrong_reused_slot": lambda r:r["records"][0]["events"][9]["receipt"].update(micro_slot=1),
         "stale_reused_generation": lambda r:r["records"][0]["reused"]["inventory"]["micro_slots"][0]["observation"].update(destination_generation="1"),
         "promotion_wrongly_admitted": lambda r:r["records"][0]["promotion_refusal"]["receipt"].update(accepted=True),
+        "promotion_negative_observer_cost": lambda r:r["records"][0]["promotion_observations"]["after"]["full_snapshot"]["metrics"].update(snapshot_ns=-1),
+        "promotion_changed_other_metric": lambda r:r["records"][0]["promotion_observations"]["after"]["full_snapshot"]["metrics"].update(native_ns=999999),
+        "promotion_changed_authority": lambda r:r["records"][0]["promotion_observations"]["after"]["full_snapshot"]["shards"][0].update(geometry_revision=999999),
         "duplicated_clock": lambda r:r["records"][0]["interval_blocks"][1].update(tick=r["records"][0]["interval_blocks"][0]["tick"]),
         "changed_mechanical_duration": lambda r:r["records"][0]["interval_blocks"][0].update(physics_step=0),
         "missing_painted_native_cell": lambda r:r["records"][0]["authoring"]["native_readback"].pop(),

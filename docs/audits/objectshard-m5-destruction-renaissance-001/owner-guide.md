@@ -20,7 +20,9 @@ Select a compact slot and press **Retire if eligible** after actual rest. Retire
 
 Choose Blank authoring, then Reset selected scenario. Paint RedBrick, Wood or SteelPlate, or draw a RedBrick rectangle. Rectangle gestures are bounded to256 cells. **Promote painted structures** uses ordinary coherent discovery before the first M5 transfer. Fresh coherent discovery remains fenced after M5 begins; existing full structures can still be cut and routed.
 
-Cut coherent cell removes a witnessed structural pixel. Erase support uses an ordinary native edit. Wake native cell requests a fresh zero-velocity claim for explicitly selected eligible native material; it is not automatic collapse or reaggregation. Native painting and chemistry can refuse while compact material or native motion makes that general edit domain unsupported.
+Cut coherent cell removes a witnessed structural pixel. Erase support uses the native owner. With active compact material, the successor bounded authoring route accepts remote ambient Empty, Wall and RedBrick targets only, preserving earlier claims and actual resources. It refuses active claims and a two-cell gap around protected coherent occupancy. The UI batches at most16 targets, commits actual writes and acknowledges reconstructed terrain in a later pump. Complete pending transfer resumes supported forward completion. This successor requires its own exact-source engine qualification.
+
+Wake native cell requests a fresh zero-velocity claim for explicitly selected eligible native material; it is not automatic collapse or reaggregation. Wood, SteelPlate and chemistry authoring still refuse in the compact mixed dry domain. A refused operation reports its actual eligibility reason.
 
 Impulse selected submits a one-shot command to the existing mechanical owner. Moving or rotated sources may be unsuitable for lattice release. Use an admitted compact destination or retain the source; capacity never overrides eligibility.
 

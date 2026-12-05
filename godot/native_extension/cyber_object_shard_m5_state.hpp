@@ -44,6 +44,15 @@ struct ObjectShardM5State {
         std::uint64_t source_object{}, source_resource{}, owner_generation{}, native_generation{};
         std::uint64_t world_incarnation{}, completed_tick{}, material_revision{}, topology_revision{};
     } continuing_geometry;
+    // Prepared observations own no material. A committed authored native edit
+    // remains fenced until its actual selected terrain has been read back.
+    struct NativeEdit {
+        bool pending{}, quarantined{};
+        cybersand::object_shard::NativeEditReservation reservation{};
+        Dictionary capture;
+        Array resources, physical_before, physical_after, compact_before, compact_after;
+        Array native_before, native_after, installed_terrain;
+    } native_edit;
     struct MicroRetirement {
         enum class Phase { Empty, Prepared, Frozen, PartialCredit, Credited, Terrain, Complete, Quarantined };
         Phase phase{Phase::Empty};
@@ -70,7 +79,7 @@ struct ObjectShardM5State {
     std::unique_ptr<m5_debris::world_v2::Lane> debris;
     [[nodiscard]] bool pending() const noexcept {
         return (phase!=Phase::Idle && phase!=Phase::Complete && phase!=Phase::Cancelled) ||
-            micro_retirement.pending() || continuing_geometry.pending;
+            micro_retirement.pending() || continuing_geometry.pending || native_edit.pending;
     }
 };
 } // namespace godot

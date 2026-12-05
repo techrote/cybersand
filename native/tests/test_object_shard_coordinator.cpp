@@ -4300,10 +4300,13 @@ void m4_matched_native_batch_performance() {
 #include "test_object_shard_microfragment.inc"
 #include "test_object_shard_renaissance.inc"
 #include "test_object_shard_domain_cache.inc"
+#include "test_object_shard_native_edit_with_micro.inc"
 #include "test_object_shard_native_debris.inc"
 
 int main() {
     m5_dry_domain_cache_preserves_refusals();
+    for (int interruption=0;interruption<=4;++interruption)
+        m5_native_edit_with_completed_compact(interruption);
     acid_wood_ownership_continuity();
     acid_grounded_missed_lane_retains_native_deadline();
     acid_attached_owner_cuts_and_fragment_handoff();

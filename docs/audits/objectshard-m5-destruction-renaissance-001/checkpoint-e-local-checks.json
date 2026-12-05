@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand.m5.renaissance.local-documentation-check.v1",
+  "base_source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+  "source_scope": "Checkpoint E working tree before source freeze",
+  "ci_provider_policy": "PASS",
+  "bridge_syntax": "PASS g++ C++20 against authenticated pinned GodotCPP generated4.7 headers; build/link/engine separate",
+  "documentation": {
+    "status": "failed",
+    "documents": 206,
+    "navigation_link_documents": 8,
+    "canonical_claims": 365,
+    "local_links": 4819,
+    "heading_anchors": 833,
+    "questions": 33,
+    "errors": [
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json"
+    ],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "retrieval": {
+    "questions": 3,
+    "canonical_hit_at_1": 1,
+    "canonical_hit_at_k": 3,
+    "mrr_at_k": 0.6667,
+    "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+  },
+  "baseline_missing_paths_confirmed_in_D_git_tree": [
+    "SOURCE-PROVENANCE.json",
+    "docs/WEB_THREADING.md",
+    "tools/dev.py",
+    "docs/LOCAL_DEVELOPMENT.md",
+    "validation/browser-results.json"
+  ],
+  "repository_check": "FAIL: same frozen-source reference issues plus intentionally dirty native inputs and D native runtime overlay. No production provenance claim from working-tree diagnosis.",
+  "historical_M11": {
+    "status": "passed",
+    "scope": "historical M11 integrity; no current runtime acceptance",
+    "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+    "records_checked": 18,
+    "source_hashes_checked": 28,
+    "compare_working_tree": false,
+    "working_tree_differences": [],
+    "errors": []
+  }
+}

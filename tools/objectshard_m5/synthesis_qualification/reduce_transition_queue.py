@@ -48,6 +48,19 @@ def claim_values(status, material_pending=False):
     if status.get("pending") is True:
         require(material_pending, "Unexplained pending material custody")
         detached["pending"] = False
+    if "motion" not in status:
+        # The first native credit changes the World before terrain ack admits
+        # any motion. The existing lane correctly refuses a completed readback
+        # at that boundary. Zero cumulative claims can be established from
+        # every actual counter; an unavailable nonempty cohort never qualifies.
+        require(material_pending and status.get("pending") is True and
+                status.get("phase") == "WorldCommitted" and status.get("dynamic") is True and
+                status.get("motion_observation_available") is False and
+                status.get("motion_held") is False and
+                digest_value(status["motion_active"]) == digest_value(status["motion_admitted"]) == 0 and
+                all(digest_value(value) == 0 for value in status["debris"].values()),
+                "Unavailable motion is not an empty, unadmitted first-credit boundary")
+        return {}
     return motion(detached)
 
 
@@ -135,7 +148,11 @@ def partition(row, basis, captured, compact, full_resources):
         tx = digest_value(state["transaction"])
         require(tx in captured and digest_value(state["capture"]["source_id"]) == request["id"] and
                 capture(state["capture"]) == captured[tx]["capture"], "Current owner no longer holds the queued canonical capture")
-        require(atoms(state["held_inventory"]) == current["held"], "Current held suffix differs from actual Registry inventory")
+        # A prepared reservation owns zero matter; a completed destination may
+        # also have exhausted the holder before the app clears its request.
+        # Canonical source captures remain subject to the nonempty atom rule.
+        held = atoms(state["held_inventory"]) if state["held_inventory"] else []
+        require(held == current["held"], "Current held suffix differs from actual Registry inventory")
         debit(captured[tx], current["held"], "committed holder")
         live_credits = state["native_credit"]
         require((request["destination"] == "native" or not live_credits) and
@@ -358,7 +375,16 @@ def reduce_report(report):
                     all(serial in known_claims and known_claims[serial] == value for serial, value in claims.items()),
                     "A later queued operation revoked, moved, invented or replaced an earlier native claim")
             if "debris" in row["m5_status"]:
-                require(owner_identity(row["m5_status"]) == native_identity, "Batch replaced actual native owner/lane identity")
+                status = row["m5_status"]
+                if "motion" in status:
+                    require(owner_identity(status) == native_identity, "Batch replaced actual native owner/lane identity")
+                else:
+                    # claim_values has proved the unadmitted empty boundary;
+                    # no lane-generation readback exists yet, but its actual
+                    # World and native owner must already match later credit.
+                    require(tuple(digest_value(status[key]) for key in
+                                  ("world_identity", "world_incarnation", "owner_generation", "native_instance_id")) ==
+                            native_identity[:4], "Unadmitted lane changed actual World/native owner")
             previous_claims = claims; previous_count = count
             duration = integer(row["external_pump_usec"], "external pump duration", 0, (1 << 63)-1)
             internal = integer(pump["pump_usec"], "queue pump duration", 0, (1 << 63)-1)
@@ -469,6 +495,12 @@ def adverse(report):
         return next(row for row in case(value, "four-distinct")["pumps"] if row["live_native_readback"])
     def held_pump(value):
         return next(row for row in case(value, "capacity-after-success")["pumps"] if row["inventory"]["held_atoms"])
+    def unadmitted_pump(value):
+        # The 8ms pump can end at different safe stages on each platform. The
+        # 1us capacity specimen also captures this same actual first-credit
+        # boundary, so select the witness from the complete executed record.
+        return next(row for record in value["records"] for row in record["pumps"]
+                    if "debris" in row["m5_status"] and "motion" not in row["m5_status"])
     controls = {
         "lost_full_material": lambda d: case(d, "four-distinct")["after_batch"]["inventory"]["coherent_atoms"].pop(),
         "lost_compact_material": lambda d: case(d, "four-distinct")["after_batch"]["inventory"]["micro_slots"][0]["inventory"].pop(),
@@ -477,6 +509,9 @@ def adverse(report):
         "stale_compact_generation": lambda d: case(d, "four-distinct")["intervals"][0]["inventory"]["micro_slots"][0]["observation"].update(destination_generation="99999"),
         "changed_native_credit_payload": lambda d: case(d, "four-distinct")["results"][1]["receipt"]["native_credit"][0].update(material=7),
         "changed_actual_native_payload": lambda d: native_pump(d)["live_native_readback"][0]["actual"].update(temperature=201),
+        "unavailable_active_motion": lambda d: native_pump(d)["m5_status"].pop("motion"),
+        "unadmitted_lane_has_claims": lambda d: unadmitted_pump(d)["m5_status"]["debris"].update(active="1"),
+        "unadmitted_lane_wrong_owner": lambda d: unadmitted_pump(d)["m5_status"].update(owner_generation="99999"),
         "missing_individual_result": lambda d: case(d, "four-distinct")["results"].pop(),
         "capacity_refusal_relabelled_success": lambda d: case(d, "capacity-after-success")["results"][1].update(accepted=True),
         "stale_capture_relabelled_success": lambda d: case(d, "stale-capture")["results"][0].update(accepted=True),

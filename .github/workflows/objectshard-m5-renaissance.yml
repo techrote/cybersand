@@ -153,9 +153,11 @@ jobs:
             --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
             --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
             --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
+            --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
             --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
+            --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
@@ -305,9 +307,11 @@ jobs:
             --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
             --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
             --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
+            --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
             --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
+            --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \

@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**ObjectShard M5 continuing destruction — experimental / Draft/HOLD:** [ownership, reusable compact slots, native debris, authoring controls and qualification boundaries](operations/objectshard-m5-destruction-evaluation.md). [PR #924](https://github.com/techrote/cybersand/pull/924) extends the authenticated #917 substrate; ordinary sixteen-body capacity and Structures-off defaults remain unchanged.
+
 **Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.
 
 **Rapier production convergence and completion — Draft/HOLD:** [selected backend, owned Workbench transactions, bounded reconstruction and downstream adoption](operations/rapier-production-convergence.md). [Principal PR #863](https://github.com/techrote/cybersand/pull/863) requires physical Windows owner acceptance.

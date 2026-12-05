@@ -12,6 +12,7 @@ public:
 };
 }
 void m5_dry_domain_cache_preserves_refusals() {
+    const auto starting_checks=checks, starting_failures=failures;
     WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
     wc.initial_chunk_reserve=64;wc.maximum_chunk_count=256;
     wc.active_chunk_capacity=256;wc.active_core_capacity=256;
@@ -42,8 +43,9 @@ void m5_dry_domain_cache_preserves_refusals() {
         if (kind==4) owner.set(20,20,Material::Acid);
         CHECK(owner.stored_mutation_frontier()!=before);
         CHECK(c.microfragment_domain()==Outcome::Unsupported);
-        CHECK(owner.set_cell_state(20,20,Material::RedBrick,0,0));
+        (void)owner.set_cell_state(20,20,Material::RedBrick,0,0);
         owner.set_temperature(20,20,200);
+        CHECK((c.inspect_world(20,20)==Payload{Material::RedBrick,0,0,200}));
         CHECK(c.microfragment_domain()==Outcome::Accepted);
         const auto scan=CoordinatorTestAccess::micro_domain_scans(c);
         const auto accepted=owner.stored_mutation_frontier();
@@ -71,13 +73,16 @@ void m5_dry_domain_cache_preserves_refusals() {
     CHECK(c.microfragment_domain()==Outcome::Accepted);
     auto* shard=CoordinatorTestAccess::registry(c).find(prepared.shard);
     CHECK(shard!=nullptr);if (!shard) return;
-    const auto original=shard->payload(0);
+    std::size_t occupied=0;
+    while (occupied<shard->area() && !shard->occupied(occupied)) ++occupied;
+    CHECK(occupied<shard->area());if (occupied==shard->area()) return;
+    const auto original=shard->payload(occupied);
     const auto native_frontier=owner.stored_mutation_frontier();
     auto changed=original;changed.temperature=201;
-    CHECK(shard->set_cell(0,changed,Role::Structural,tick)==Outcome::Accepted);
+    CHECK(shard->set_cell(occupied,changed,Role::Structural,tick)==Outcome::Accepted);
     CHECK(owner.stored_mutation_frontier()==native_frontier);
     CHECK(c.microfragment_domain()==Outcome::Unsupported);
-    CHECK(shard->set_cell(0,original,Role::Structural,tick)==Outcome::Accepted);
+    CHECK(shard->set_cell(occupied,original,Role::Structural,tick)==Outcome::Accepted);
     CHECK(c.microfragment_domain()==Outcome::Accepted);
 
     // Watch replacement with identical tuples, insufficient rectangular
@@ -104,7 +109,9 @@ void m5_dry_domain_cache_preserves_refusals() {
     owner.set_temperature(100,80,200);
     CHECK(c.microfragment_domain()==Outcome::Accepted);
     CHECK(owner.completed_tick_index()==0);
-    std::printf("M5_DRY_DOMAIN_CACHE scans=%llu hits=%llu byte_temperature_aba=PASS global_water_exclusion=PASS registry_rescan=PASS watch_reset=PASS physical_scope=PREDICATE_ONLY\n",
+    std::printf("M5_DRY_DOMAIN_CACHE scans=%llu hits=%llu checks=%llu failures=%llu physical_scope=PREDICATE_ONLY\n",
         static_cast<unsigned long long>(CoordinatorTestAccess::micro_domain_scans(c)),
-        static_cast<unsigned long long>(CoordinatorTestAccess::micro_domain_hits(c)));
+        static_cast<unsigned long long>(CoordinatorTestAccess::micro_domain_hits(c)),
+        static_cast<unsigned long long>(checks-starting_checks),
+        static_cast<unsigned long long>(failures-starting_failures));
 }

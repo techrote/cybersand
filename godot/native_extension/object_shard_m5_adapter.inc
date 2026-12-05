@@ -117,6 +117,7 @@ Dictionary body(RigidBody2D* node,const os::Shard& shard,const os::PoseSample& p
     d["frozen"]=frozen;d["geometry_revision"]=number(shard.geometry().revision);return d;
 }
 #include "object_shard_m5_micro_readback.inc"
+#include "object_shard_m5_native_edit_readback.inc"
 } // namespace m5_bridge
 
 
@@ -170,6 +171,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
     d["microfragment_capacity_atoms"]=int(os::kMicrofragmentSlots*os::kMicrofragmentAtoms);
     d["microfragment_capacity_shapes"]=int(os::kMicrofragmentSlots*os::kMicrofragmentShapes);
     d["retirement"]=micro_retirement_status(s.micro_retirement);
+    d["native_edit"]=native_edit_status(c,s);
     d["transaction"]=number(s.reservation.transaction);
     d["destination_generation"]=number(s.reservation.generation);
     d["micro_slot"]=int(s.reservation.micro_slot);
@@ -196,6 +198,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
         M5_COUNT(queries);M5_COUNT(relocations);M5_COUNT(intervals);M5_COUNT(updates);
         M5_COUNT(peer_contacts);M5_COUNT(motion_ns);M5_COUNT(native_ns);M5_COUNT(publication_ns);
         M5_COUNT(witnessed_refreshes);M5_COUNT(preserved_claims);M5_COUNT(managed_edit_boundaries);
+        M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
 #undef M5_COUNT
 #define M5_SIGNED(name) stats[#name]=t.name
         M5_SIGNED(launch_x);M5_SIGNED(launch_y);M5_SIGNED(gravity_y);M5_SIGNED(clamp_y);
@@ -256,6 +259,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         }
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
     }
+    #include "object_shard_m5_native_edit.inc"
     #include "object_shard_m5_native_wake.inc"
 #include "object_shard_m5_continuing_edit.inc"
     #include "object_shard_m5_micro_retirement.inc"
@@ -522,11 +526,15 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     }else return refuse("unknown_operation");
     auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
 }catch(const std::exception& error){
+    if(object_shard_m5_&&object_shard_m5_->native_edit.pending)
+        object_shard_m5_->native_edit.quarantined=true;
     if(object_shard_m5_&&object_shard_m5_->micro_retirement.pending())
         object_shard_m5_->micro_retirement.phase=ObjectShardM5State::MicroRetirement::Phase::Quarantined;
     record_native_failure("M5 owner bridge",error.what());
     Dictionary d;d["ok"]=false;d["accepted"]=false;d["reason"]="m5_exception_committed_state_retained";return d;
 }catch(...){
+    if(object_shard_m5_&&object_shard_m5_->native_edit.pending)
+        object_shard_m5_->native_edit.quarantined=true;
     if(object_shard_m5_&&object_shard_m5_->micro_retirement.pending())
         object_shard_m5_->micro_retirement.phase=ObjectShardM5State::MicroRetirement::Phase::Quarantined;
     record_native_failure("M5 owner bridge","unknown exception");

@@ -272,6 +272,33 @@ struct WorldEditTarget {
     Payload expected{};
     std::uint64_t witness{};
 };
+// Explicit research authoring while a completed compact cohort remains live.
+// These values reserve no matter. A committed edit owns an acknowledgement
+// barrier until the selected owner verifies every affected terrain tile.
+inline constexpr std::uint32_t kNativeEditTargets = 64;
+enum class NativeEditStage : std::uint8_t { Empty, Committed, TerrainInstalled, Quarantined };
+struct NativeEditFrontier {
+    std::uint64_t session{}, world_identity{}, world_incarnation{}, completed_tick{};
+    std::uint64_t watch_generation{}, watch_incarnation{}, revision{};
+    bool operator==(const NativeEditFrontier&) const = default;
+};
+struct NativeEditTarget {
+    std::int64_t x{}, y{};
+    Payload expected{}, replacement{};
+    std::uint64_t witness{};
+};
+struct NativeEditReservation {
+    NativeEditFrontier frontier{};
+    std::uint64_t transaction{};
+    std::uint32_t target_count{};
+    bool operator==(const NativeEditReservation&) const = default;
+};
+struct NativeEditProgress {
+    NativeEditReservation reservation{};
+    NativeEditStage stage{NativeEditStage::Empty};
+    std::uint32_t changed_cells{}, created_cells{}, destroyed_cells{};
+    std::uint64_t completed_revision{};
+};
 struct BatchEditStats {
     std::uint32_t requested_cells{}, unique_cells{}, eligible_cells{}, changed_cells{}, removed_cells{};
     std::uint32_t geometry_rebuilds{}, islands_before{}, islands_after{};
@@ -339,6 +366,17 @@ public:
     [[nodiscard]] BatchEditResult act_on_world_batch(std::uint64_t session,
         std::uint64_t sequence, std::uint64_t material_revision,
         std::span<const WorldEditTarget> targets, ShardAction action, EditSelection selection = {});
+    [[nodiscard]] NativeEditFrontier native_edit_frontier() const noexcept;
+    [[nodiscard]] Outcome commit_native_edit_with_micro(const NativeEditFrontier& frontier,
+        std::span<const NativeEditTarget> targets, std::span<const PoseSample> full_poses,
+        std::span<const MicrofragmentObservation> compact_observations,
+        NativeEditReservation& reservation, NativeEditProgress& progress);
+    [[nodiscard]] bool native_edit_pending() const noexcept;
+    [[nodiscard]] const NativeEditProgress& native_edit_progress() const noexcept { return native_edit_.progress; }
+    [[nodiscard]] std::span<const NativeEditTarget> native_edit_targets() const noexcept;
+    [[nodiscard]] std::span<const TerrainReceipt> native_edit_terrain() const noexcept;
+    [[nodiscard]] Outcome acknowledge_native_edit_terrain(const NativeEditReservation& reservation,
+        std::span<const TerrainReceipt> installed);
     // Retirement without replacing the World may not dispose any owned or
     // prepared inventory. Reset/owner destruction remains explicit disposal.
     [[nodiscard]] bool can_detach() const noexcept;
@@ -484,6 +522,28 @@ private:
         std::vector<Target> targets;
         std::vector<TerrainReceipt> terrain;
     } micro_retirement_{};
+    struct NativeEditBarrier {
+        struct FullFence {
+            PoseSample pose{};
+            std::uint64_t payload_digest{}, material_revision{}, topology_revision{},
+                mask_digest{}, shape_digest{};
+        };
+        struct CompactFence {
+            MicrofragmentObservation observation{};
+            std::array<FragmentAtom,kMicrofragmentAtoms> atoms{};
+            std::uint32_t count{};
+            bool active{};
+        };
+        NativeEditProgress progress{};
+        World::TransientCompositionReceipt composition{};
+        std::array<NativeEditTarget,kNativeEditTargets> targets{};
+        std::array<std::uint64_t,kNativeEditTargets> completed_witnesses{};
+        std::array<TerrainReceipt,kNativeEditTargets> terrain{};
+        std::array<FullFence,OwnerReadback::kBodySlots> full{};
+        std::array<CompactFence,kMicrofragmentSlots> compact{};
+        std::uint32_t terrain_count{}, full_count{};
+    } native_edit_{};
+    [[nodiscard]] bool native_edit_owners_current() const noexcept;
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     [[nodiscard]] bool fragment_hold_pending() const noexcept;
     [[nodiscard]] bool non_fragment_barrier_pending() const noexcept;

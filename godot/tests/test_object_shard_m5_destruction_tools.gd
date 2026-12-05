@@ -19,7 +19,8 @@ func tool_snapshot() -> Dictionary:
 			var half: Vector2 = PhysicsServer2D.shape_get_data(shape)
 			var transform: Transform2D = PhysicsServer2D.body_get_shape_transform(rid,index)
 			geometry.append({"resource":str(shape.get_id()),"type":PhysicsServer2D.shape_get_type(shape),
-				"rectangle":[transform.origin.x-half.x,transform.origin.y-half.y,half.x*2.0,half.y*2.0]})
+				"rectangle":[transform.origin.x-half.x,transform.origin.y-half.y,half.x*2.0,half.y*2.0],
+				"basis":[transform.x.x,transform.x.y,transform.y.x,transform.y.y]})
 		full_physical.append({"id":int(id),"rid":str(rid.get_id()),
 			"space":str(PhysicsServer2D.body_get_space(rid).get_id()),
 			"shapes":PhysicsServer2D.body_get_shape_count(rid),"geometry":geometry,
@@ -30,6 +31,26 @@ func tool_snapshot() -> Dictionary:
 		"physics_step":owner._manual_step_count,"full_count":owner.roster_status().body_ids.size(),
 		"full_snapshot":owner.material_snapshot().duplicate(true),"full_physical":full_physical,
 		"space_id":str(owner._space.get_id())}
+
+
+func exact_integral_counts(actual: Array, expected: Array) -> bool:
+	if actual.size() != expected.size():
+		return false
+	for index: int in range(actual.size()):
+		if not (actual[index] is int or actual[index] is float):
+			return false
+		if not is_finite(float(actual[index])) or float(actual[index]) != floor(float(actual[index])) or int(actual[index]) != int(expected[index]):
+			return false
+	return true
+
+
+func promotion_authority(snapshot: Dictionary) -> Dictionary:
+	var comparable: Dictionary = snapshot.duplicate(true)
+	for scope: String in ["metrics","lifetime_metrics"]:
+		check(comparable.full_snapshot.has(scope) and comparable.full_snapshot[scope].has("snapshot_ns"),
+			"actual snapshot cost counter is explicitly observed")
+		comparable.full_snapshot[scope]["snapshot_ns"] = 0
+	return comparable
 
 
 func tool_check_census(label: String) -> bool:
@@ -165,7 +186,7 @@ func actual_authoring() -> Dictionary:
 	var diagnostic_text: String = FileAccess.get_file_as_string(str(exported.get("path","")))
 	var diagnostic: Variant = JSON.parse_string(diagnostic_text)
 	check(diagnostic is Dictionary and diagnostic.get("schema","")=="cybersand.m5.renaissance.owner-diagnostic.v1"
-		and diagnostic.get("complete_material_counts",[])==complete_inventory(workshop._owner).complete_material_counts,
+		and exact_integral_counts(diagnostic.get("complete_material_counts",[]),complete_inventory(workshop._owner).complete_material_counts),
 		"actual diagnostic file independently reopened with complete census")
 	return {"before":before,"native":native,"native_readback":native_readback,"promoted":promoted,"cut":cut,"support":support,
 		"removed_support":removed_support,"previous_world_identity":previous_world_identity,"previous_owner_retirement":previous_retirement,
@@ -204,7 +225,13 @@ func actual_tools() -> void:
 		"actual workshop contains two material-owning compacts and fifty simultaneous native claims")
 	var promotion_before: Dictionary = tool_snapshot()
 	workshop._promote_renaissance_structures()
-	check(tool_snapshot()==promotion_before,"fresh coherent discovery explicitly refuses after M5")
+	var promotion_after: Dictionary = tool_snapshot()
+	var changed_keys: Array = []
+	for key: Variant in promotion_before:
+		if promotion_before[key] != promotion_after[key]: changed_keys.append(str(key))
+	check(promotion_authority(promotion_before)==promotion_authority(promotion_after),
+		"fresh coherent discovery refusal preserves complete authority except two actual snapshot cost counters")
+	tool_evidence["promotion_observations"] = {"before":promotion_before,"after":promotion_after,"changed_snapshot_keys":changed_keys}
 	tool_evidence["promotion_refusal"] = workshop._diagnostic_events[-1].duplicate(true)
 	var prepared: Dictionary = {}
 	var refusals: Array[Dictionary] = []

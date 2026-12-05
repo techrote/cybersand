@@ -375,7 +375,7 @@ bool Coordinator::fragment_hold_pending() const noexcept {
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
 }
 bool Coordinator::non_fragment_barrier_pending() const noexcept {
-    if (!world_ || quarantined_ || pending_->present ||
+    if (!world_ || quarantined_ || pending_->present || native_edit_pending() ||
         (motion_contacts_.pending && !motion_contacts_.applying)) return true;
     for (const auto& micro:registry_.microfragments())
         if (micro.quarantined || micro.retirement_pending) return true;
@@ -2704,7 +2704,7 @@ Result Coordinator::set_immutable_occupancy(
 }
 
 bool Coordinator::can_detach() const noexcept {
-    if (!attached_ || !world_ || pending_->present || owner_tick_admitted_ ||
+    if (!attached_ || !world_ || pending_->present || native_edit_pending() || owner_tick_admitted_ ||
         registry_.fragment_hold().stage!=FragmentHoldStage::Empty || microfragment_active() ||
         world_->is_tick_in_progress()) return false;
     for (const auto& shard:registry_.shards())
@@ -3370,7 +3370,7 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     if (result!=Outcome::Accepted) return finish({result});
     session_=session;world_incarnation_=session;config_.scenario=scenario;config_.seed=seed;
     pending_->present=false;pending_->cells.clear();pending_->terrain.clear();
-    fragment_hold_barrier_={};fragment_placement_={};micro_retirement_={};
+    fragment_hold_barrier_={};fragment_placement_={};micro_retirement_={};native_edit_={};
     micro_occupancy_.clear();micro_composed_immutable_.clear();
     for (auto& cells:micro_slot_occupancy_) cells.clear();
     for (auto& b:bodies_) b={};
@@ -3449,6 +3449,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
 
 #include "object_shard_microfragment.inc"
 #include "object_shard_microfragment_retirement.inc"
+#include "object_shard_native_edit_with_micro.inc"
 
 } // namespace cybersand::object_shard
 

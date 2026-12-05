@@ -1,0 +1,210 @@
+{
+  "boundaries": [
+    {
+      "boundary": "Destination reservation and per-slot/aggregate capacity",
+      "evidence": "C actual Linux/Windows roster creates four authoritative slots/resources, refuses fifth, and retains complete material; native tests exercise atom/shape budgets.",
+      "id": "R8-01",
+      "limit": "No larger authoritative compact envelope is admitted. Capacity never relaxes eligibility.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Stale source/destination generations and queued captures",
+      "evidence": "C actual installation lifecycle refuses stale/duplicate/late values; retirement/reuse binds old generation1/new5. D Windows queue raw execution plus corrected reduction refuses an actually edited queued capture before preparation.",
+      "id": "R8-02",
+      "limit": "Original D reducer failure remains. Fresh successor execution required.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Changed connectivity after accepted preparation",
+      "evidence": "Prepared ownership fences and native refusal controls retained. D queued-source edit occurs before preparation.",
+      "id": "R8-03",
+      "limit": "An actual topology change after accepted preparation has not executed as an independently reduced engine injection. The queue case is not a substitute.",
+      "status": "NOT_RUN_ACTUAL_ENGINE"
+    },
+    {
+      "boundary": "World identity, payload/topology ABA and watch replacement",
+      "evidence": "C native controls execute real World mutations with synthetic physical receipts. New local authoring controls additionally refuse postcommit World payload ABA, body-local payload ABA, watch replacement and mask replacement.",
+      "id": "R8-04",
+      "limit": "Native fixtures do not establish actual physical resources. New authoring delta still requires hosted engine qualification.",
+      "status": "PASS_NATIVE_CORE_SCOPE"
+    },
+    {
+      "boundary": "Destination obstruction and protected occupancy",
+      "evidence": "C actual native credit is unprotected; retirement independently observes exact Empty targets and native hard support with immutable/full/other-compact flags false. Native tests retain foreign occupancy refusals.",
+      "id": "R8-05",
+      "limit": "Actual illicit target obstruction injected after source debit is NOT_RUN.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Duplicate and late physical acknowledgement",
+      "evidence": "C installation lifecycle and known-prefix controls refuse stale/duplicate cursors and early terrain. D Linux/Windows cut-boundary reduction passes duplicate and late old-source receipts.",
+      "id": "R8-06",
+      "limit": "Native retirement close can be idempotent at the same exact frontier; later frontier/reused generation is fenced. No durable exactly-once claim.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Partial parent geometry installation",
+      "evidence": "D actual cut-boundary specimen removes one real source shape, observes refusal, restores geometry, then completes exact receipt.17 immediate boundaries/22 adverse controls reduced.",
+      "id": "R8-07",
+      "limit": "Fresh successor Linux/Windows replay required; unexpected allocation interruption during shape creation NOT_RUN.",
+      "status": "PASS_SCOPED_D_BOTH_PLATFORMS"
+    },
+    {
+      "boundary": "Hold after actual source debit",
+      "evidence": "C CommittedHeld actual stop retains9 atoms exclusively. Actual compact installation correction continues the same held transaction/resource.",
+      "id": "R8-08",
+      "limit": "Known stops do not establish exceptional process recovery or rollback of solver advancement.",
+      "status": "PASS_KNOWN_FORWARD_COMPLETION"
+    },
+    {
+      "boundary": "Known partial native credit",
+      "evidence": "C full-to-native actual boundary observes4 World/5 held atoms. Compact retirement observes4 World/5 compact atoms, remaining5 credit, terrain acknowledgement, exact resource free, then slot reuse.",
+      "id": "R8-09",
+      "limit": "Only known observed prefixes resume; unknown write/allocator interruption remains quarantine.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Exceptional write/allocation/terrain reconstruction",
+      "evidence": "Core quarantine inspects actual writes for attributable prefixes. New native authoring installs a pending barrier before writes.",
+      "id": "R8-10",
+      "limit": "No actual exceptional write/allocation injection has qualified these paths. No durable recovery or rollback claim.",
+      "status": "NOT_RUN_INJECTION"
+    },
+    {
+      "boundary": "Partial compact installation and changed mass",
+      "evidence": "C actual wrong-layer installation refusal retains matter and completes after correction. Active mass9\u219210 refuses advance/replacement with9 retained atoms and0 native time.",
+      "id": "R8-11",
+      "limit": "Unexpected allocation failure midway through resource installation NOT_RUN.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Physical retirement failure and premature reuse",
+      "evidence": "C actual exact resource free precedes generation5 slot reuse. Native controls refuse wrong resource/early final retirement.",
+      "id": "R8-12",
+      "limit": "Actual selected-backend free_rid failure NOT_RUN. Normal free is not failure recovery.",
+      "status": "PASS_NORMAL_RETIREMENT_NATIVE_REFUSALS"
+    },
+    {
+      "boundary": "Replacement/reset while custody pending",
+      "evidence": "C actual installation holds refuse replacement. D Linux/Windows cut boundary refuses pending reset. Local native authoring fences tick/edit/occupancy/detach/attached reset until terrain ack.",
+      "id": "R8-13",
+      "limit": "Explicit whole-World disposal is distinct from representation retirement and crash recovery.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Foreign-thread mutation/reset",
+      "evidence": "C actual diagnostic_reset and reset_demo_world foreign-thread attempts refuse with unchanged matter/time; owner continuation and resource disposal then execute.",
+      "id": "R8-14",
+      "limit": "Only tested entrypoints/context are qualified; not a universal repository threading proof.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Missing/duplicate completed cohort observations",
+      "evidence": "C native tests reject incomplete/duplicate/wrong-generation cohorts; actual-engine reducers reject corresponding forged evidence.",
+      "id": "R8-15",
+      "limit": "Actual post-solver missing-observation injection NOT_RUN. Evidence mutation is not an engine failure. No solver rollback.",
+      "status": "PASS_NATIVE_PREFLIGHT_SCOPE"
+    },
+    {
+      "boundary": "Shutdown with active material",
+      "evidence": "C actual close frees resources while Registry retains material until explicit World disposal. D queue closes actual resources after12 shared intervals.",
+      "id": "R8-16",
+      "limit": "Abnormal process termination/restart with live or pending material UNSUPPORTED.",
+      "status": "PASS_NORMAL_OWNER_DISPOSAL"
+    },
+    {
+      "boundary": "Continuing coherent cuts during active mixed simulation",
+      "evidence": "C actual Linux/Windows16full/2compact/earlier native World executes6cuts/6transfers, compact native retirement and generation reuse across168 intervals with exact custody.",
+      "id": "R8-17",
+      "limit": "Separated stationary grid-aligned ambient RedBrick only; joints, contacting/moving-parent/last-cell cuts remain unsupported/refused.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "boundary": "Native wake and failed refusal hash equality",
+      "evidence": "C wake strict hash equality failed after duplicate inspection prepared occupancy; actual matter/time unchanged. D value-only preflight plus explicit preparation passes actual Linux/Windows wake reduction/11 adverses.",
+      "id": "R8-18",
+      "limit": "Original C campaign remains FAIL. Wake is explicit fresh motion admission; no automatic wake claim.",
+      "status": "PASS_D_BOTH_PLATFORMS_SUCCESSOR_HISTORICAL_FAILURE_RETAINED"
+    },
+    {
+      "boundary": "Process crash, durable pending transaction and exact live continuation",
+      "evidence": "No such qualification executed; production authored-start save schema unchanged.",
+      "id": "R8-19",
+      "limit": "No durable journal, solver-internal continuation, stale receipt replay or post-crash exactly-once semantics.",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "boundary": "Unsupported states, temperature, living/jointed relationships",
+      "evidence": "C actual three-destination stateA1/stateB1/temp201 refusals plus3 ambient controls. Native7/43/62 payloads preserve exact identity.",
+      "id": "R8-20",
+      "limit": "Compacts retain ambient RedBrick/dry Wall-RedBrick World. Thermal energy, living scheduling, joints/actuators and general chemistry with compacts unadmitted.",
+      "status": "PASS_PREDEBIT_REFUSAL_SCOPE"
+    },
+    {
+      "boundary": "Accepted-only dry predicate cache",
+      "evidence": "Exact D normal/sanitizer/MSVC each fail4 new fixture assertions. Corrected no-op restoration and occupied-cell selection passes23720 checks/102cache controls on frozen D+fixture; local authoring successor24481 total.",
+      "id": "R8-21",
+      "limit": "Runtime cache not implicated by those fixture errors; fresh hosted successor still required. Mutation watch is not a universal solver-state epoch.",
+      "status": "D_FIXTURE_FAILURE_PRESERVED_SUCCESSOR_LOCAL_PASS"
+    },
+    {
+      "boundary": "Sequential batch partial success then refusal then success",
+      "evidence": "D actual3queue cases1236checks0 Windows/1240checks0 Linux. Corrected independent reader passes3cases/23adverses on each, per-pump custody and0 admission semantic time. Fourth compact succeeds, fifth Capacity refuses, later native succeeds.",
+      "id": "R8-22",
+      "limit": "Original D reader FAIL retained. Only empty held inventory and zero-counter unpublished first native credit normalized. No atomic rollback or indivisible8ms guarantee.",
+      "status": "PASS_RETAINED_D_BOTH_PLATFORMS_REDUCTION"
+    },
+    {
+      "boundary": "Native paint/erase while compact material active",
+      "evidence": "Current core64targets, ambient0/1/43, exact completed cohorts/frontier,2cell gap, pending terrain.761new native checks pass including erased empty tile, reuse and4illegal late mutations.",
+      "id": "R8-23",
+      "limit": "Actual selected terrain/resources/earlier claims need independent engine gate. Native physical receipts are synthetic; no exceptional allocator injection.",
+      "status": "PASS_LOCAL_NATIVE_CORE_ENGINE_PENDING"
+    }
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "production_admission_blockers": [
+    "Exceptional allocation/write/crash recovery unqualified.",
+    "Exact live multirepresentation solver continuation unsupported.",
+    "Broader thermal/living/jointed/contacting authoring domains unsupported.",
+    "Fresh source-matched successor optimized/sanitizer/MSVC/Linux+Windows engine and independently extracted evaluator required."
+  ],
+  "rules": [
+    "Actual-engine resource observations are distinct from native World/Registry tests with synthetic physical receipts.",
+    "Evidence mutations test the independent reducer; they do not execute an engine failure.",
+    "Known interruption/forward completion is distinct from unexpected commitment quarantine.",
+    "Earlier failures remain attached to their executed source and are not relabelled."
+  ],
+  "schema": "cybersand.m5.renaissance.failure-recovery-register.v1",
+  "scope": "Checkpoint C independently reduced Linux/Windows results; exact D Linux/Windows readback; separately labelled local successor native tests.",
+  "sources": {
+    "C": {
+      "R2_R6": "PASS_SCOPED_BOTH_PLATFORMS",
+      "linux_job": 145519955137,
+      "run": 47471211438,
+      "source": "21a3f4e1d68e169b81861ccaff4f70a9b816b911",
+      "tree": "ba170f94deec175322a47d646a3f6120d7882dff",
+      "whole_campaign": "FAIL_WAKE_FIXTURE",
+      "windows_job": 145521464695
+    },
+    "D": {
+      "linux_engine": "FAIL_SAME_THREE_ENGINE_GATES",
+      "linux_job": 145528020226,
+      "run": 47473690935,
+      "source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+      "tree": "377275886d8ea503f6af94c2719e08520217bc1b",
+      "whole_campaign": "FAIL_NEW_CACHE_FIXTURE_AND_ENGINE_READER_UI_GATES",
+      "windows_job": 145529571190
+    },
+    "H": {
+      "audit_only": "3925554479c106c06c17ac695cdb4c014e7c1755",
+      "register": "../objectshard-m5-debris-representation-synthesis-001/failure-recovery-register.json",
+      "run": 47433505211,
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf"
+    },
+    "local_successor": {
+      "claim": "Working-tree file hashes; not exact D or hosted execution",
+      "qualification": "native-authoring-local-qualification.json"
+    }
+  }
+}

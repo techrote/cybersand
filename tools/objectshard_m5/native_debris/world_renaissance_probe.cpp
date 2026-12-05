@@ -243,12 +243,160 @@ void simultaneous_population(std::size_t population){
         <<",\"nested_publication_p50_ns\":"<<percentile(publication_times,50)
         <<",\"sparse_storage_lower_bound\":"<<lane.storage_lower_bound()<<"}\n";
 }
+bool independent_square_sweep(Pos from_q,Pos to_q,Pos obstacle){
+    // Independent continuous unit-square diagnostic; deliberately not the
+    // implementation's snapped-prefix/contact predicate.
+    long double enter=0,leave=1;
+    for(int axis=0;axis<2;++axis){
+        const long double begin=axis?from_q.y:from_q.x;
+        const long double end=axis?to_q.y:to_q.x;
+        const long double centre_coordinate=(axis?obstacle.y:obstacle.x)*256.0L+128;
+        const long double low=centre_coordinate-256,high=centre_coordinate+256;
+        const auto delta=end-begin;
+        if(delta==0){if(begin<=low||begin>=high)return false;continue;}
+        auto a=(low-begin)/delta,b=(high-begin)/delta;
+        if(a>b)std::swap(a,b);
+        enter=std::max(enter,a);leave=std::min(leave,b);
+        if(enter>=leave)return false;
+    }
+    return enter<leave;
+}
+Pos actual_single_material(World& world,Material material){
+    Pos found{-1,-1};unsigned count=0;
+    for(int y=0;y<64;++y)for(int x=0;x<64;++x)if(world.stored_material(x,y)==material){
+        found={x,y};++count;
+        check(world.stored_state_a(x,y)==0&&world.stored_state_b(x,y)==0&&
+            world.stored_temperature(x,y)==200,"contact control exact actual payload");
+        check(world.transient_obstacle_at(x,y)==0,"contact control outside protected occupancy");
+    }
+    check(count==1,"contact control complete one-cell material census");return found;
+}
+void contact_support_case(unsigned geometry,Material material,Contact contact,RestSupport rest){
+    World world;setup(world);
+    std::vector<Pos> obstacles;
+    for(int x=0;x<64;++x)obstacles.push_back({x,60});
+    auto wall=[&](int x,int y){world.set(x,y,Material::Wall);obstacles.push_back({x,y});};
+    Pos initial{8,8};Velocity velocity{2048,0};const char* label="thin_side_wall";
+    if(geometry==0){for(int y=0;y<=40;++y)wall(12,y);}
+    else if(geometry==1){
+        label="thin_ceiling";initial={8,20};velocity={0,-2048};
+        for(int x=4;x<=16;++x)wall(x,16);
+    }else if(geometry==2){
+        label="one_cell_vertical_gap";initial={13,4};velocity={0,2048};
+        for(int y=0;y<=50;++y){wall(12,y);wall(14,y);}
+    }else{
+        label="corner_sweep_diagnostic";wall(12,10);velocity={2048,1792};
+    }
+    world.set(initial.x,initial.y,material);
+    os::Coordinator coordinator(world,configuration());
+    Lane lane(world,600+geometry,64,64,1,contact,PeerSupport::provisional,rest);
+    const auto expected=inventory(world);const auto start=world.completed_tick_index();
+    check(lane.admit(initial,velocity)==Admission::accepted,"contact control actual native claim");
+    const Pos attempted{initial.x*256+128+velocity.x,
+        initial.y*256+128+std::min(velocity.y+gravity,speed_cap)};
+    bool intended_square_contact=false;
+    for(const auto& obstacle:obstacles)
+        intended_square_contact|=independent_square_sweep(centre(initial),attempted,obstacle);
+    interval(world,lane,1);
+    const auto first=lane.completed();const auto first_at=actual_single_material(world,material);
+    const bool first_contact=first.stats.contacts!=0;
+    const bool unsupported_first=world.stored_material(first_at.x,first_at.y+1)==Material::Empty;
+    bool observed_square_crossing=false;
+    for(const auto& obstacle:obstacles)
+        observed_square_crossing|=independent_square_sweep(centre(initial),centre(first_at),obstacle);
+    if(geometry<=1){
+        check(first_contact&&unsupported_first,"actual side/ceiling hit lacks downward support");
+        if(rest==RestSupport::immediate_contact_control)
+            check(first.motion.empty()&&first.stats.deposited==1,"historical contact control strands unsupported matter");
+        else check(first.motion.size()==1&&first.motion[0].v.x==0&&first.motion[0].v.y==0&&
+            first.stats.deposited==0&&first.stats.unsupported_contacts==1,
+            "successor retains zeroed motion after unsupported contact");
+    }
+    if(geometry==2)check(!first_contact&&first.motion.size()==1&&first_at.x==13,
+        "strict finite tangency passes the exactly one-cell gap");
+    for(unsigned i=1;i<160&&lane.active();++i){
+        interval(world,lane,1);validate_claims(world,lane.completed());
+        check(inventory(world)==expected,"contact continuation exact complete census");
+    }
+    const auto final=lane.completed();const auto final_at=actual_single_material(world,material);
+    check(final.motion.empty()&&final.stats.revoked==0&&final.stats.admitted==1&&final.stats.deposited==1,
+        "contact control lifecycle closes without lost claims/material");
+    if(rest==RestSupport::completed_hard_below&&geometry<=2)
+        check(final_at.y==59&&world.stored_material(final_at.x,60)==Material::Wall,
+            "successor continues to actual lower hard support");
+    if(rest==RestSupport::immediate_contact_control&&geometry<=1)
+        check(final_at==first_at&&final_at.y<59&&unsupported_first,"historical unsupported deposit preserved");
+    check(inventory(world)==expected&&world.completed_tick_index()==start+final.stats.intervals,
+        "contact support exact material and native semantic time");
+    check(final.stats.launch_x+final.stats.contact_x+final.stats.revoked_x==0&&
+        final.stats.launch_y+final.stats.gravity_y+final.stats.clamp_y+
+        final.stats.contact_y+final.stats.revoked_y==0,"contact momentum ledger includes all dissipation and clamp");
+
+    std::cout<<"{\"case\":\"renaissance-native-contact-support\",\"scope\":\"actual_world_motion_only\","
+        <<"\"geometry\":\""<<label<<"\",\"material\":"<<unsigned(material)
+        <<",\"contact\":\""<<(contact==Contact::finite?"finite":"point")
+        <<"\",\"rest_law\":\""<<(rest==RestSupport::completed_hard_below?"completed_hard_below":"immediate_contact_control")
+        <<"\",\"status\":\"PASS\",\"historical_unsupported_deposit\":"<<
+            ((geometry<=1&&rest==RestSupport::immediate_contact_control)?"true":"false")
+        <<",\"first_position\":["<<first_at.x<<","<<first_at.y<<"],\"final_position\":["<<final_at.x<<","<<final_at.y
+        <<"],\"first_active\":"<<first.motion.size()<<",\"first_contact\":"<<(first_contact?"true":"false")
+        <<",\"first_below_empty\":"<<(unsupported_first?"true":"false")
+        <<",\"independent_attempted_square_contact\":"<<(intended_square_contact?"true":"false")
+        <<",\"contact_without_attempted_square_overlap\":"<<((first_contact&&!intended_square_contact)?"true":"false")
+        <<",\"observed_snapped_sweep_overlap\":"<<(observed_square_crossing?"true":"false")
+        <<",\"first_projection_or_contact_residual_q\":["<<centre(first_at).x-attempted.x<<","<<centre(first_at).y-attempted.y
+        <<"],\"completed_intervals\":"<<final.stats.intervals<<",\"contacts\":"<<final.stats.contacts
+        <<",\"unsupported_contacts\":"<<final.stats.unsupported_contacts
+        <<",\"qualified_support_contacts\":"<<final.stats.qualified_support_contacts
+        <<",\"withdrawn_support_contacts\":"<<final.stats.withdrawn_support_contacts
+        <<",\"contact_dissipation_q\":["<<final.stats.contact_x<<","<<final.stats.contact_y
+        <<"],\"gravity_impulse_q\":"<<final.stats.gravity_y<<",\"vertical_clamp_q\":"<<final.stats.clamp_y
+        <<",\"general_rigid_ccd\":false}\n";
+}
+void completed_support_withdrawal(){
+    World world;setup(world);world.set(8,17,Material::RedBrick);world.set(8,18,Material::Wall);
+    os::Coordinator coordinator(world,configuration());
+    Lane lane(world,650,64,64,1,Contact::finite);
+    auto expected=inventory(world);const auto start=world.completed_tick_index();
+    check(lane.admit({8,17},{0,512})==Admission::accepted&&lane.begin_interval(1),
+        "completed support withdrawal starts actual motion");
+    check(lane.stats().contacts==1&&lane.stats().qualified_support_contacts==1,
+        "pre-native collision actually observed hard support");
+    // Deliberate owner-test injection at the same boundary where a native
+    // kernel can remove support. This is not exposed to ordinary app callers.
+    world.set(8,18,Material::Empty);--expected[1];(void)world.tick();
+    check(lane.finish_interval(),"complete actual native interval after support withdrawal");
+    const auto first=lane.completed();
+    check(first.motion.size()==1&&first.stats.deposited==0&&first.stats.revoked==0&&
+        first.stats.withdrawn_support_contacts==1&&first.motion[0].v.x==0&&first.motion[0].v.y==0,
+        "completed frontier rechecks actual support instead of retiring suspended material");
+    for(unsigned i=0;i<160&&lane.active();++i){
+        interval(world,lane,1);check(inventory(world)==expected,"withdrawn-support complete explicit-sink census");
+    }
+    check(lane.active()==0&&lane.stats().deposited==1&&lane.stats().revoked==0&&
+        actual_single_material(world,Material::RedBrick)==Pos{8,59}&&
+        world.completed_tick_index()==start+lane.stats().intervals,"withdrawn support continues to real lower terrain");
+    std::cout<<"{\"case\":\"renaissance-native-completed-support-withdrawal\",\"status\":\"PASS\","
+        <<"\"scope\":\"actual_world_controlled_native-boundary_mutation\",\"wall_sink\":1,"
+        <<"\"first_active\":1,\"withdrawn_support_contacts\":1,\"final_position\":[8,59],"
+        <<"\"completed_intervals\":"<<lane.stats().intervals<<",\"automatic_wake\":false}\n";
+}
+
 }
 int main(){
     try{
         targeted_mutation_and_aba();watch_lifetime_and_foreign_thread();completed_watch_replacement();explicit_support_wake();bounded_batch_wake();
         for(const auto contact:{Contact::point,Contact::finite})for(unsigned workers:{1U,2U,4U,6U})simultaneous_materials(workers,contact);
         simultaneous_population(64);simultaneous_population(256);simultaneous_population(1024);
+        for(auto material:{Material::RedBrick,Material::Wood,Material::SteelPlate})
+            for(unsigned geometry:{0U,1U})
+                for(auto rest:{RestSupport::immediate_contact_control,RestSupport::completed_hard_below})
+                    contact_support_case(geometry,material,Contact::finite,rest);
+        for(auto contact:{Contact::point,Contact::finite})
+            for(unsigned geometry:{2U,3U})
+                for(auto rest:{RestSupport::immediate_contact_control,RestSupport::completed_hard_below})
+                    contact_support_case(geometry,Material::RedBrick,contact,rest);
+        completed_support_withdrawal();
         std::cout<<"{\"case\":\"renaissance-native-owner-total\",\"status\":\"PASS\",\"checks\":"<<checks<<"}\n";
     }catch(const std::exception& e){std::cerr<<"RENAISSANCE_NATIVE_FAILURE: "<<e.what()<<'\n';return 1;}
 }

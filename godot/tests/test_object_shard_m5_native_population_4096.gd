@@ -174,9 +174,13 @@ func integrated_4096() -> void:
 	var transitions: Array[Dictionary] = []
 	for index: int in range(16):
 		var prior: Dictionary = population_status(value.owner,true)
+		value.owner._m5_stage_timings.clear()
+		value.owner._m5_record_timings = true
 		var started: int = Time.get_ticks_usec()
 		var transfer: Dictionary = value.owner.request_m5_transfer(sources[index],true)
 		var elapsed: int = Time.get_ticks_usec()-started
+		value.owner._m5_record_timings = false
+		var operation_timings: Array = value.owner._m5_stage_timings.duplicate(true)
 		remember_transfer("renaissance-native-population-4096-part-%d" % index,transfer)
 		if not transfer.get("accepted",false):
 			print("M5_NATIVE_4096_ADMISSION_REFUSAL ",JSON.stringify({"part":index,"receipt":transfer}))
@@ -188,7 +192,7 @@ func integrated_4096() -> void:
 		check(complete_material_counts(value.owner) == expected,"actual large admission preserves complete material inventory")
 		transitions.append({"transaction":str(transfer.transaction),"world_identity":str(transfer.world_identity),
 			"source_id":str(sources[index]),"prior_motion":prior,"admission_usec":elapsed,
-			"inventory":population_inventory(value.owner)})
+			"operation_timings":operation_timings,"inventory":population_inventory(value.owner)})
 	var admitted: Dictionary = {"tick":value.world.get_tick_index(),"physics_step":value.owner._manual_step_count,
 		"status":population_status(value.owner,true),"inventory":population_inventory(value.owner),
 		"material_counts":complete_material_counts(value.owner)}
@@ -217,6 +221,7 @@ func integrated_4096() -> void:
 		"final_inventory":population_inventory(value.owner),"final_material_counts":complete_material_counts(value.owner),
 		"native_cells":native_cells,"completion":"all_deposited" if int(final_status.motion_active) == 0 else "active_custody_retained",
 		"maximum_loaded_intervals":400,"payload_observation_contract":PAYLOAD_OBSERVATION,
+		"admission_stage_contract":"cybersand.m5.native-owner-admission-stages.v1",
 		"claim_row_contract":["serial","x","y","vx_q256","vy_q256","claim_material","stored_material",
 			"inspected_material","state_a","state_b","temperature","mask","owner_is_world"],
 		"memory_scope":"Godot OS static allocator observation; not process RSS",

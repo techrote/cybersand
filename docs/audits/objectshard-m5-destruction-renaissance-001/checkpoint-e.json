@@ -1,0 +1,82 @@
+{
+  "schema": "cybersand.m5.renaissance-checkpoint.v1",
+  "checkpoint": "E",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "parent_source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+  "parent_tree": "377275886d8ea503f6af94c2719e08520217bc1b",
+  "execution": "PENDING_FRESH_HOSTED_SOURCE_MATCHED_CAMPAIGN",
+  "changes": [
+    "Bounded remote native authoring with compact material and earlier claims active: exact targets, authored sources/sinks, actual terrain readback and acknowledgement barrier",
+    "Side and ceiling native contact retains motion until completed hard support exists below; support withdrawal rechecked after the World tick",
+    "Corrected D cache fixture and independent4096/queue reader defects, preserving original failures",
+    "Reuse of actual successful adapter status and optional per-admission operation timings; no admission budget claim",
+    "Exact-integral diagnostic JSON comparison, actual geometry basis, narrow snapshot-cost normalization and wrong-continuation fencing",
+    "Canonical evaluation guide and retrieval routes; compact JSON preserves every evidence value"
+  ],
+  "prior_checkpoint_d": {
+    "run": "https://github.com/techrote/cybersand/actions/runs/47473690935",
+    "overall": "FAIL",
+    "both_platform_preserved_passes": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "value-only native wake refusal",
+      "cut geometry boundaries"
+    ],
+    "failures": [
+      "Four new cache fixture assertions",
+      "4096 Python initialization after975790enginechecks0",
+      "Queue reader empty-holder and first-credit motion scope",
+      "UI JSON integer/float Array comparison and snapshot-cost counters"
+    ]
+  },
+  "local_execution": {
+    "native_coordinator_checks": 24481,
+    "native_authoring_checks_included": 761,
+    "native_coordinator_failures": 0,
+    "native_support_probe_checks": 335726,
+    "scope": "Local source-delta native execution, independently reviewed; actual-engine successor qualification remains pending",
+    "tools_diagnostic": {
+      "native_source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+      "godot": "4.7.stable.official.5b4e0cb0f",
+      "native_sha256": "ddc759e895444e9254dd06f5f7f4d8cf77d6b340dbbdf8de960d93d04522b3fd",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "fixture_checks": 199,
+      "fixture_failures": 0,
+      "independent_adverse_controls": 33,
+      "scope": "D native with working-tree GDScript; not exact E qualification",
+      "report_sha256": "5f27ad2e3e4df61263141dcd632f46116b8fbbba2e347b383adb73b958b852b5"
+    }
+  },
+  "trust_boundary": "Existing trusted Main owner supplies full Registry ID to node map; actual resources are validated and sealed through acknowledgement. Not arbitrary caller authentication.",
+  "unchanged_limits": {
+    "full_bodies": 16,
+    "compact_slots": 4,
+    "compact_atoms_per_slot": 64,
+    "compact_shapes_per_slot": 16,
+    "native_claims": 4096,
+    "native_atoms_per_transfer": 256,
+    "persistent_cell_bytes": 8
+  },
+  "new_separately_bounded_authoring": {
+    "core_targets": 64,
+    "UI_targets_per_pump": 16,
+    "materials": [
+      "Empty",
+      "Wall",
+      "ambient_zero_state_RedBrick"
+    ],
+    "protected_gap_cells": 2
+  },
+  "production_admission": false,
+  "physical_owner_acceptance": false,
+  "remaining": [
+    "Wood/Steel/Acid outside compact mixed dry domain",
+    "Zero fully matched original405cases; fifteen partial physically INCONCLUSIVE comparisons",
+    "No durable exceptional recovery, pending transaction save or exact solver continuation",
+    "No per-operation8ms admission guarantee",
+    "Fresh engine, graphical and portable evaluator execution required"
+  ]
+}
