@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand-cumulative-mechanical-worker-lease-evidence-v1",
+  "date": "2026-12-04",
+  "scope": "local development compiler cumulative native runtime; selected backend and Godot4.7; not hosted Windows or physical owner acceptance",
+  "native_source": "45f1ce8de6332f5cc5d480708dfe599608186018",
+  "implementation_source": "1285af7a79ebff63feee4368aafc2902bbc27332 plus listed script delta",
+  "inputs": {
+    "godot/scripts/simulation_worker.gd": "0fee4bdfb1a4d0ed307892bbea3849ac82e718b8d274422099b9e27003d0f8f1",
+    "godot/tests/test_cumulative_mechanical_worker_lease.gd": "30b0421dc574a94709b05d47c30c493b98e01430965ad80adc4a64a4139ccf86"
+  },
+  "runtime": {
+    "native_sha256": "a58cd16ec1e2ab2f8f2a2f69a48f6cf3c28df107906c98f36f346cb17190d60e",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "compiler": "development GCC14.2; pinned godot-cpp101ae; hosted pinned qualification remains separate"
+  },
+  "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/test_cumulative_mechanical_worker_lease.gd",
+  "exit_code": 0,
+  "original_log_sha256": "f9e9fd0b9292f28fdc07eb3e66d43405229f322058b864307873a78f4f4b0433",
+  "result": {
+    "checks": 436,
+    "failures": [],
+    "ok": true,
+    "records": [
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371966088477042,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371964830185798,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers1/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371963571894562,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 1
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments1",
+        "lease_id": 1,
+        "mechanical_segments": 5,
+        "native_instance_id": -9223371962313603326,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments4",
+        "lease_id": 1,
+        "mechanical_segments": 20,
+        "native_instance_id": -9223371961055312090,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      },
+      {
+        "actual_thread_join": true,
+        "case": "workers4/segments16",
+        "lease_id": 1,
+        "mechanical_segments": 80,
+        "native_instance_id": -9223371959763466422,
+        "native_tick_before": 1,
+        "native_ticks": 5,
+        "native_worker_count": 4
+      }
+    ],
+    "scope": "actual worker Thread, cumulative native World and selected Rapier owner; ordinary UI qualification is separate"
+  },
+  "original_regression_controls": [
+    {
+      "fixture": "test_workbench_actor_equipment_extent.gd",
+      "exit_code": 0,
+      "checks": 29,
+      "stdout_result": "Workbench actor equipment extent: 29 checks, 0 failures",
+      "original_log_sha256": "f723968bcf26befb16a4257196a72394da1d2957f5f725d85c5ea070b77dcfa9",
+      "fixture_sha256": "f079f08b819825bc419ce0c745edae0b3eca9417d727aef651d4e233cba10938"
+    },
+    {
+      "fixture": "test_physical_actor_effect_admission.gd",
+      "exit_code": 0,
+      "checks": 32,
+      "stdout_result": "Physical actor effect admission: 32 assertions, 0 failures",
+      "original_log_sha256": "17d014885df14155fe24ec23eb6fc7ea984e3d965772b0e8cdbfb318d7823e67",
+      "fixture_sha256": "b34a7cc0f866aa896e9016beabe203fef21f3e26cc2c5912cb96481d11b535b9"
+    },
+    {
+      "fixture": "test_physical_usables_admission.gd",
+      "exit_code": 0,
+      "checks": 35,
+      "stdout_result": "USABLE002_ADMISSION checks=35 failures=0 native=executed",
+      "original_log_sha256": "c3000dcf134a28cb1bf39eeae39b7bfd8ec4b3b75d7debffca9236f7ec22ef7c",
+      "fixture_sha256": "b14e126b60cc2ad2770da53668def5a309ee44a3468d4a55f5138c51a1063eb9"
+    }
+  ],
+  "cause": "After native actor-free Workbench commit, Main can still display its preceding default-demo identity until consuming the acknowledgement. An old generic body publication could refill the retired mailbox with 33 values. The generic body and equipment entrypoints now refuse after accepted Workbench session identity; its existing set_workbench_sample route is unchanged. Admission does not clear or ignore live bodies.",
+  "negative_controls": [
+    "33-value obsolete generic packet refused before custody transfer; original Thread remains usable.",
+    "Obsolete generic equipment publication refused before custody transfer.",
+    "Generic equipment publication refuses during mechanical ownership."
+  ],
+  "ordinary_application_corroboration": {
+    "receipt_owner": "Specialist C separate ordinary-Workbench evidence",
+    "observed_local_log_sha256": "6226a48338f7d5ae82823e989bb7560dd2cd33cd4acfe1e2d5341167517b40a8",
+    "observed_result": "Actual ordinary Main headless Linux PASS56, same native World, 2304 Wood cells in four admitted bodies; no script errors in log."
+  },
+  "retained_predecessors": [
+    "worker-lease-local.json retains candidate001 FAIL_APPARATUS and candidate002 PASS380",
+    "worker-lease-followup-local.json retains PASS418"
+  ],
+  "acceptance_limits": [
+    "Headless local Linux seam witness only.",
+    "Ordinary application, hosted Windows and physical owner acceptance remain separate."
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "all_equal_observed_work": true,
+  "archive_custody": {
+    "archive_bytes": 27321888,
+    "archive_members": 1684,
+    "archive_sha256": "87e2602873d2ec15fad988762f198ffd87f11b352cd8caf66bab406e15835410",
+    "artifact_id": 15700066714,
+    "artifact_name": "megaflora-performance-001-msvc-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "download_receipt_sha256": "b43b89fa80eeb1064e2438957942bd23e991d8b92f3f596c029a49264761c9c6"
+  },
+  "archive_sha256": "87e2602873d2ec15fad988762f198ffd87f11b352cd8caf66bab406e15835410",
+  "cpu_affinity": null,
+  "cpu_model": "Not reported in this exactness artifact",
+  "full_matrix": false,
+  "literal_pairs": 864,
+  "literal_pairs_by_format": {
+    ".cells": 416,
+    ".cyps": 416,
+    ".ppm": 32
+  },
+  "logical_cpus": 4,
+  "pairs": [
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/species-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/species-c128-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/species-c128-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/species-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/woody-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/woody-c128-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/woody-c128-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/woody-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/fungal-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/fungal-c128-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/fungal-c128-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/fungal-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/wetland-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/wetland-c128-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/wetland-c128-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/wetland-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/dormant-wake-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/dormant-wake-c128-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/dormant-wake-c128-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/dormant-wake-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/mixed-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/mixed-c128-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/mixed-c128-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/mixed-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/species-c48-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/species-c48-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/species-c48-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/species-c48-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/dormant-wake-c48-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/dormant-wake-c48-w1",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "comparisons",
+      "left": "evidence/exact/runs/control/dormant-wake-c48-w4",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/dormant-wake-c48-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/species-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/species-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/woody-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/woody-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/fungal-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/fungal-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/wetland-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/wetland-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/dormant-wake-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/dormant-wake-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/mixed-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/mixed-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/species-c48-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/species-c48-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/control/dormant-wake-c48-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/control/dormant-wake-c48-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/species-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/species-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/woody-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/woody-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/fungal-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/fungal-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/wetland-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/wetland-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/dormant-wake-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/dormant-wake-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/mixed-c128-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/mixed-c128-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/species-c48-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/species-c48-w4",
+      "trace_pairs": 84
+    },
+    {
+      "equal_observed_work": true,
+      "kind": "worker_parity",
+      "left": "evidence/exact/runs/candidate/dormant-wake-c48-w1",
+      "literal_pairs": 27,
+      "right": "evidence/exact/runs/candidate/dormant-wake-c48-w4",
+      "trace_pairs": 84
+    }
+  ],
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "populations": [
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/species-c128-w1",
+      "requested_workers": 1,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/species-c128-w1",
+      "requested_workers": 1,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        4
+      ],
+      "path": "evidence/exact/runs/control/species-c128-w4",
+      "requested_workers": 4,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/species-c128-w4",
+      "requested_workers": 4,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/woody-c128-w1",
+      "requested_workers": 1,
+      "scenario": "woody",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/woody-c128-w1",
+      "requested_workers": 1,
+      "scenario": "woody",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        4
+      ],
+      "path": "evidence/exact/runs/control/woody-c128-w4",
+      "requested_workers": 4,
+      "scenario": "woody",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        2,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/woody-c128-w4",
+      "requested_workers": 4,
+      "scenario": "woody",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/fungal-c128-w1",
+      "requested_workers": 1,
+      "scenario": "fungal",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/fungal-c128-w1",
+      "requested_workers": 1,
+      "scenario": "fungal",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        2,
+        4
+      ],
+      "path": "evidence/exact/runs/control/fungal-c128-w4",
+      "requested_workers": 4,
+      "scenario": "fungal",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/fungal-c128-w4",
+      "requested_workers": 4,
+      "scenario": "fungal",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/wetland-c128-w1",
+      "requested_workers": 1,
+      "scenario": "wetland",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/wetland-c128-w1",
+      "requested_workers": 1,
+      "scenario": "wetland",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "evidence/exact/runs/control/wetland-c128-w4",
+      "requested_workers": 4,
+      "scenario": "wetland",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/wetland-c128-w4",
+      "requested_workers": 4,
+      "scenario": "wetland",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/dormant-wake-c128-w1",
+      "requested_workers": 1,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/dormant-wake-c128-w1",
+      "requested_workers": 1,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "evidence/exact/runs/control/dormant-wake-c128-w4",
+      "requested_workers": 4,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/dormant-wake-c128-w4",
+      "requested_workers": 4,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/mixed-c128-w1",
+      "requested_workers": 1,
+      "scenario": "mixed",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/mixed-c128-w1",
+      "requested_workers": 1,
+      "scenario": "mixed",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        4
+      ],
+      "path": "evidence/exact/runs/control/mixed-c128-w4",
+      "requested_workers": 4,
+      "scenario": "mixed",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 128,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/mixed-c128-w4",
+      "requested_workers": 4,
+      "scenario": "mixed",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/species-c48-w1",
+      "requested_workers": 1,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/species-c48-w1",
+      "requested_workers": 1,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        4
+      ],
+      "path": "evidence/exact/runs/control/species-c48-w4",
+      "requested_workers": 4,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/species-c48-w4",
+      "requested_workers": 4,
+      "scenario": "species",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/control/dormant-wake-c48-w1",
+      "requested_workers": 1,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1
+      ],
+      "path": "evidence/exact/runs/candidate/dormant-wake-c48-w1",
+      "requested_workers": 1,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "evidence/exact/runs/control/dormant-wake-c48-w4",
+      "requested_workers": 4,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    },
+    {
+      "chunk_size": 48,
+      "observations": 84,
+      "observed_worker_population": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "evidence/exact/runs/candidate/dormant-wake-c48-w4",
+      "requested_workers": 4,
+      "scenario": "dormant-wake",
+      "ticks": 1024
+    }
+  ],
+  "processes": 32,
+  "raw_report_sha256": "0768e2832e3940b152578d2ebb2bd146f731187111b313057df773f033d60ddb",
+  "report_member": "evidence/exact/report.json",
+  "review_helper_inputs": {
+    "tools/material_renaissance/benchmark.py": "453dbb5ef3da7feaed8f78e618745192ade9950c998d6d7c9ecb11dfac22c877",
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/timing.py": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+  },
+  "reviewer_sha256": "f1f9e45ac6b5a77de7e033b1d4d32337412994f51437b6b1fb9f2bb83fbca2e8",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "sanitizers": false,
+  "schema": "cybersand.material-closure-003.independent-final-exactness.v1",
+  "scope": "Actual final-source original decompressed bytes and complete intermediate semantic traces independently compared. Diagnostic times are not performance evidence.",
+  "source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_comparisons": 16,
+  "source_identity": {
+    "apparatus": {
+      "path": "native/bench/megaflora_performance_compare.cpp",
+      "sha256": "34c79b52ec9c08ecb2c53406143ddc2bc14f89e135c5744bd9553b7a405fda8c"
+    },
+    "archived_payload": {
+      "candidate": {
+        "apparatus_verified": true,
+        "archived_source_payload_present": true,
+        "native_files_verified": 98
+      },
+      "control": {
+        "apparatus_verified": true,
+        "archived_source_payload_present": true,
+        "native_files_verified": 95
+      }
+    },
+    "binary_scope": "Build receipt binary hashes retained; this artifact need not contain executable bytes.",
+    "candidate": {
+      "actual_archived_binary_member": "evidence/exact/build/candidate/trajectory.exe",
+      "actual_archived_binary_sha256": "924f7b9e30202b68e15a4806758a7215496c09043bbafeab2efcbb42add3bfe2",
+      "commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "compiler": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\nusage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "flags": [
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MD",
+        "/Inative/include"
+      ],
+      "native_input_files": 98,
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "recorded_binary_sha256": "924f7b9e30202b68e15a4806758a7215496c09043bbafeab2efcbb42add3bfe2",
+      "tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5"
+    },
+    "control": {
+      "actual_archived_binary_member": "evidence/exact/build/control/trajectory.exe",
+      "actual_archived_binary_sha256": "f65dce5006e63c0c8cc5d9156be58c54ee815c5f8f5abe4d1cf784a4d3c1e498",
+      "commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "compiler": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\nusage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "flags": [
+        "/nologo",
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/MD",
+        "/Inative/include"
+      ],
+      "native_input_files": 95,
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "recorded_binary_sha256": "f65dce5006e63c0c8cc5d9156be58c54ee815c5f8f5abe4d1cf784a4d3c1e498",
+      "tree": "c20528bd4118028ee78e3400db7cd049287cbb52"
+    }
+  },
+  "status": "passed",
+  "trace_pairs": 2688,
+  "worker_comparisons": 16
+}

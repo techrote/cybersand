@@ -1,0 +1,55 @@
+{
+  "schema": "ci-renaissance-dependency-capacity-independent-review-v1",
+  "reviewer": "Compilation/build specialist; independent of principal implementation",
+  "reviewed_commit": "cb3cfceb64775c5f2c60938132e24d9b7e8ea4f4",
+  "file_sha256": {
+    "tools/ci/native_build_capacity.py": "467456ba00843ecbd15682bda8458e0907be979ee05cb6c906abc18eba90e526",
+    "tools/ci/test_native_build_capacity.py": "a5f79a07d1bf02612eadd4900df03e91e227bc4c2b3d3edaf3ec5c4dc286bce6",
+    ".github/workflows/gdextension.yml": "7b3affc151d89c7df46d21a04ebcfe264c04d95885489b38ae0be794eb696cb9",
+    ".github/workflows/documentation.yml": "27d91d46858bc387fe5d04b42a425603c4aa5b754672f8fa9c50b91aac9d105b"
+  },
+  "controls": {
+    "frozen_suite_passed": 10,
+    "seconds": 0.03,
+    "original_nonempty_source_delta_refused": true,
+    "missing_source_delta_refused": true,
+    "missing_cgroup_observations_fall_back_to_two": true,
+    "actual_dirty_git_source_refused_despite_clean_telemetry_label": true,
+    "complete_positive_observation_still_selects_four": true
+  },
+  "integration": {
+    "linux_maximum": 4,
+    "windows_maximum": 2,
+    "extension_compiler_cap": 2,
+    "linux_regression_cap": 8,
+    "windows_regression_cap": 8,
+    "independent_matrices_fail_fast": false,
+    "dependency_pins_unchanged": true,
+    "native_Makefile_and_all_native_job_definitions_unchanged": true,
+    "native_workflow_registration_note": "Only the explicit qualification branch trigger differs from accepted main."
+  },
+  "source_contract": "Exact expected commit/tree and run/attempt/job; explicit null tracked delta plus independent bounded Git dirty-state refusal before receipt/output.",
+  "resource_contract": "Only hosted Linux with CPU count, affinity, available host memory and explicit complete ancestor cgroup quota/headroom observations can select four; unknown/restricted observations retain two.",
+  "scope": "Capacity admission does not establish fresh behavioural qualification or predict future/peak memory.",
+  "disposition": "SAFETY GO \u2014 final exact-source hosted qualification remains independently required",
+  "performance_source": "linux-hosted-godot-cpp-comparison.json",
+  "performance_limit": "One-host dependency-stage benefit with higher measured child CPU; no full-workflow speedup inferred.",
+  "evidence_files": {
+    "04c1-source-and-observation-witness.json": {
+      "bytes": 736,
+      "sha256": "9711fec9414886c6cdfa2507ab4cd326d2acab13824db85604f4a4c8c7f580c6"
+    },
+    "04c1-controls.log": {
+      "bytes": 106,
+      "sha256": "6ff8cb6673e52248481ba0fa0eca3657ce430b443dbc93e93c7a3e25938b7877"
+    },
+    "cb3-corrected-witness.json": {
+      "bytes": 1676,
+      "sha256": "701f07a9fe76ee05f4e91762f5bbfa549cad0f0f9455adb98bc5d05ed3a5ba3f"
+    },
+    "cb3-controls.log": {
+      "bytes": 109,
+      "sha256": "0d1dee4adf0f0026746ebd16d8fbfecd59a1288e4a275640266d9f15c681c17e"
+    }
+  }
+}

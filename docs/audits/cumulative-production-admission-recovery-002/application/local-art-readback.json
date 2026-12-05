@@ -1,0 +1,165 @@
+{
+  "case_count": 9,
+  "cases": [
+    {
+      "checks": 155,
+      "elapsed_seconds": 2.378124,
+      "exit_code": 0,
+      "failures": [],
+      "log_sha256": "c6c110db6931bea40855d9958bd2d62e81cef6c70783471377abfe96a1814514",
+      "name": "test_art_owned_transport",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "checks": 66,
+      "elapsed_seconds": 2.377927,
+      "exit_code": 0,
+      "failures": [],
+      "log_sha256": "ca10a626bff005ff2f7856cf6d7405cba8d29504e7d40e0ec9ff3c0ab4e4e291",
+      "name": "test_art_conversation_preparation",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "checks": 154,
+      "elapsed_seconds": 19.012103,
+      "exit_code": 0,
+      "failures": [],
+      "log_sha256": "d229d03b87171e6ddb8fbab6136160d49796ff41eb61fce31557eafac2091784",
+      "name": "test_art_conversation_apply_preparation",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "checks": 107,
+      "elapsed_seconds": 2.070755,
+      "exit_code": 0,
+      "failures": 0,
+      "log_sha256": "344728d7ecbdabcb62f3aebdf2edf217d246b2f1bbc3300947c55467b1332b73",
+      "name": "test_art_authoring_proposal",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "checks": 254,
+      "elapsed_seconds": 12.36743,
+      "exit_code": 0,
+      "failures": 0,
+      "log_sha256": "48f09482fc4d82261276fd68a7b992e5d70b739fec14a5ef9a3618ae2f1996b6",
+      "name": "test_art_creative_cohort",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "checks": 739,
+      "elapsed_seconds": 57.622769,
+      "exit_code": 0,
+      "failures": 0,
+      "log_sha256": "af35e8ec5ab4019ecb7664ce230aea05d7cd7bc5860c587583731d4351d1ab4e",
+      "name": "test_art_collaborative_native",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "checks": 54,
+      "elapsed_seconds": 19.707082,
+      "exit_code": 0,
+      "failures": [],
+      "log_sha256": "4d3055935ce054f30197ffd06fa2561c05554c7a781e587752e558b9e113e4cf",
+      "name": "test_art_collaboration_authority",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "checks": 184,
+      "elapsed_seconds": 25.195131,
+      "exit_code": 0,
+      "failures": [],
+      "log_sha256": "30feb18540717a54fb63cbed2c8819b7b760b79b4493b9d0f947b233f10c4bf7",
+      "name": "test_art_collaboration_session",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "checks": 114,
+      "elapsed_seconds": 1.779876,
+      "exit_code": 0,
+      "failures": [],
+      "log_sha256": "bd5b44bb8612bebcbf3e066977b2d97d1d814586cc66ab47373188ac5cb69482",
+      "name": "test_art_collaboration_workspace",
+      "status": "passed",
+      "timed_out": false,
+      "timeout_seconds": 600
+    }
+  ],
+  "checks": 1827,
+  "disposition": "Draft/HOLD",
+  "graphical": false,
+  "model_calls": 0,
+  "observed_utc": "2026-12-04T14:35:51.873260+00:00",
+  "original_receipt": {
+    "bytes": 24591,
+    "completed_file_mtime_utc": "2026-12-04T14:32:15.089041+00:00",
+    "github_artifact": null,
+    "local_path": "/tmp/cybersand-recovery-workbench-evidence/art-headless-27652940dd/summary.json",
+    "sha256": "52a8035cff856d9cf7683d0b1c0d386fc47414f162eae620436cab77b7823a6b"
+  },
+  "owner_physical_acceptance": false,
+  "platform": "linux",
+  "runtime": {
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "payloads": {
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    "provenance_sha256": "fccd7f98b016f5ede60d9e11a9142f3f2c4221c8015745ae7ca231d4e1b2293b",
+    "source_admission": {
+      "application_qualified": false,
+      "materialized_pair": {
+        "native_build_commit": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+        "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+        "native_source_inputs": 150,
+        "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "owner_physical_acceptance": false,
+      "platform": "linux",
+      "provenance": {
+        "backend": {
+          "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "sha256": "812e5e788d6049d3b048c2ed40e56c3537889bc398a4304ae23725c08de7438d"
+        },
+        "native": {
+          "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "runtime_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+          "sha256": "fccd7f98b016f5ede60d9e11a9142f3f2c4221c8015745ae7ca231d4e1b2293b"
+        }
+      },
+      "schema": "cybersand.art-runtime-admission.v1",
+      "scope": "Current native/backend source and materialized bytes only; application gates remain required",
+      "source_commit": "27652940dd3b6b11601e9cd905d7460c72d5dc3d",
+      "source_tree": "8f194e3a346dfb580b54022a43cf084ddfacd32f",
+      "status": "passed"
+    }
+  },
+  "schema": "cybersand.cumulative-recovery.local-art-readback.v1",
+  "scope": "Actual local Linux headless original nine-case collaborative cohort; not hosted Windows, graphical or installed evaluator acceptance",
+  "source": {
+    "commit": "27652940dd3b6b11601e9cd905d7460c72d5dc3d",
+    "tracked_source_clean": true,
+    "tree": "8f194e3a346dfb580b54022a43cf084ddfacd32f"
+  },
+  "status": "passed"
+}

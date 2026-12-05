@@ -1,0 +1,185 @@
+{
+  "schema": "cybersand.cumulative-recovery.native-artifact-authentication.v1",
+  "retrieved_at": "2026-12-04T14:31:24.527Z",
+  "run_id": 47327522963,
+  "attempt": 1,
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "method": "Current GitHub connector artifact queries by exact original names; original IDs,digests,size,source matched.",
+  "artifacts": [
+    {
+      "family": "native-normal",
+      "match": true,
+      "current": [
+        {
+          "id": 15839660117,
+          "name": "native-shard-native-normal-47327522963-1",
+          "size_in_bytes": 47625,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15839660117",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15839660117/zip",
+          "expired": false,
+          "created_at": "2026-12-04T11:53:56Z",
+          "expires_at": "2027-03-04T11:41:52Z",
+          "updated_at": "2026-12-04T11:53:56Z",
+          "digest": "sha256:2b6facfcc6057c38741fd5482f6ecdf7d151799e2c15e4825ed00d25a3be0d0b",
+          "workflow_run": {
+            "id": 47327522963,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "integration/cumulative-production-admission-closure-001",
+            "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+          }
+        }
+      ]
+    },
+    {
+      "family": "asan-ubsan",
+      "match": true,
+      "current": [
+        {
+          "id": 15837933605,
+          "name": "native-shard-asan-ubsan-47327522963-1",
+          "size_in_bytes": 33423,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15837933605",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15837933605/zip",
+          "expired": false,
+          "created_at": "2026-12-04T12:04:20Z",
+          "expires_at": "2027-03-04T11:41:52Z",
+          "updated_at": "2026-12-04T12:04:20Z",
+          "digest": "sha256:50028d479fa3f52e7caf2a46cf5c3aed206092191f0adf59abf0cbc9975e7591",
+          "workflow_run": {
+            "id": 47327522963,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "integration/cumulative-production-admission-closure-001",
+            "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+          }
+        }
+      ]
+    },
+    {
+      "family": "tsan",
+      "match": true,
+      "current": [
+        {
+          "id": 15838889005,
+          "name": "native-shard-tsan-47327522963-1",
+          "size_in_bytes": 31796,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15838889005",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15838889005/zip",
+          "expired": false,
+          "created_at": "2026-12-04T12:09:41Z",
+          "expires_at": "2027-03-04T11:41:52Z",
+          "updated_at": "2026-12-04T12:09:41Z",
+          "digest": "sha256:cab29500abe4927bd73f929f5404e1ecd8f6fed8a6b3fda00d393652de7f0b35",
+          "workflow_run": {
+            "id": 47327522963,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "integration/cumulative-production-admission-closure-001",
+            "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+          }
+        }
+      ]
+    },
+    {
+      "family": "worldgen",
+      "match": true,
+      "current": [
+        {
+          "id": 15840342327,
+          "name": "native-shard-worldgen-47327522963-1",
+          "size_in_bytes": 179359,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15840342327",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15840342327/zip",
+          "expired": false,
+          "created_at": "2026-12-04T12:18:51Z",
+          "expires_at": "2027-03-04T11:41:52Z",
+          "updated_at": "2026-12-04T12:18:51Z",
+          "digest": "sha256:da4c989de0f0f2a40b996700428ad05dc021348b4738c951142d19f17e8b58ae",
+          "workflow_run": {
+            "id": 47327522963,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "integration/cumulative-production-admission-closure-001",
+            "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+          }
+        }
+      ]
+    },
+    {
+      "family": "soliding-normal",
+      "match": true,
+      "current": [
+        {
+          "id": 15837828144,
+          "name": "native-shard-soliding-normal-47327522963-1",
+          "size_in_bytes": 84501,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15837828144",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15837828144/zip",
+          "expired": false,
+          "created_at": "2026-12-04T11:46:50Z",
+          "expires_at": "2027-03-04T11:41:52Z",
+          "updated_at": "2026-12-04T11:46:50Z",
+          "digest": "sha256:aedc9a5a6018dbf90d4e6348136e3f471d4cfaa5b0800b175e41ee6b31a7faaa",
+          "workflow_run": {
+            "id": 47327522963,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "integration/cumulative-production-admission-closure-001",
+            "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+          }
+        }
+      ]
+    },
+    {
+      "family": "soliding-asan",
+      "match": true,
+      "current": [
+        {
+          "id": 15839805597,
+          "name": "native-shard-soliding-asan-47327522963-1",
+          "size_in_bytes": 21596,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15839805597",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15839805597/zip",
+          "expired": false,
+          "created_at": "2026-12-04T11:57:28Z",
+          "expires_at": "2027-03-04T11:41:52Z",
+          "updated_at": "2026-12-04T11:57:28Z",
+          "digest": "sha256:e3c384b2d564ebaf2665b8066e198f9c2e827e11832b4b197c5e4f39000abe85",
+          "workflow_run": {
+            "id": 47327522963,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "integration/cumulative-production-admission-closure-001",
+            "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+          }
+        }
+      ]
+    },
+    {
+      "family": "aggregate",
+      "match": true,
+      "current": [
+        {
+          "id": 15840521552,
+          "name": "native-qualification-47327522963-1",
+          "size_in_bytes": 12491,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15840521552",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15840521552/zip",
+          "expired": false,
+          "created_at": "2026-12-04T12:20:07Z",
+          "expires_at": "2027-03-04T11:41:52Z",
+          "updated_at": "2026-12-04T12:20:07Z",
+          "digest": "sha256:40a588c9a60b3719e7fb929df2a1f3b84a46adce98c3aabfb2aa42c55ea6efc2",
+          "workflow_run": {
+            "id": 47327522963,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "integration/cumulative-production-admission-closure-001",
+            "head_sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+          }
+        }
+      ]
+    }
+  ]
+}

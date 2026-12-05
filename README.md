@@ -1,6 +1,26 @@
 
 # CyberSand
 
+The **cumulative Workbench admission recovery — Draft/HOLD** continues
+[PR #895](https://github.com/techrote/cybersand/pull/895) in
+[PR #896](https://github.com/techrote/cybersand/pull/896). The
+[ordinary Workbench owner guide](docs/operations/cumulative-mechanical-owner-evaluation.md)
+and [recovered admission register](docs/audits/cumulative-production-admission-recovery-002/README.md)
+identify the independently extracted Windows evaluator, retained original
+failures and current corrective qualification. Physical owner acceptance and
+unrestricted production admission remain outstanding.
+
+The **Draft/HOLD ordinary Workbench production candidate** combines the independently
+reviewable persistence, ergonomics and recoverable creative components. Start with
+the [portable owner routes](docs/operations/workbench-production-002-evaluation.md)
+and [source-specific evidence](docs/audits/workbench-production-completion-002/README.md).
+Optional NetGraph corrections remain a separate performance candidate.
+
+The **Draft/HOLD creative workflow evaluator** adds reusable Art proposals, bounded
+remaining-plan approval, and connected Architecture assembly recipes. The
+[first-use guide](docs/operations/art-architecture-workflow-003-evaluation.md)
+separates native qualification from pending model, visual and physical acceptance.
+
 The owner-accepted RAMCACHE and Strata Theatre integration is documented in the [combined Workbench guide](docs/operations/ramcache-strata-integration.md). RAMCACHE remains an opt-in persistent-area mode; Strata starts in Classic and enhanced optical profiles remain optional.
 
 <img width="1196" height="2644" alt="cybersand_material_tiles_preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />
@@ -19,6 +39,36 @@ rig's abilities. M uses its tool, N releases a held item and U reattaches a near
 item. Sampled rigs and the original physical hull trials remain reference choices.
 
 New sandbox and launcher-opened Shared Workbench sessions retain Wave Flow, waterfall spill and ballistic release. In the owner-authorized #920 candidate, a fresh explicit **`--workbench`** launch instead opens PressureFlow Water with PF bulk, ballistic pour 8, inertia and 32,768 Ballistic Water slots. **Fast PF gas** remains off. Open **Water Lab** to choose and apply Water settings. [Water controls and admission scope](docs/operations/workbench-water-lab.md#pressureflow-renaissance-controls)
+
+## Cumulative Material Renaissance — Draft/HOLD
+
+The [performance closure 004 successor](docs/operations/material-performance-closure-004/README.md) owns the independent Draft/HOLD admission work over #876: ordinary-material latency, complete large-forest controls, scientific maturity/recovery protocols and guarded runtime delivery. Its [compact owner route](docs/operations/material-performance-closure-004/owner-evaluation.md) is the preferred ordinary application download once independently qualified.
+
+The [convergence candidate](docs/operations/material-convergence-002/README.md) preserves the complete 198-slot catalogue, 31 botanical species and 23 botanical landscapes. It qualifies botanical computation, mature-world costs, memory and ordinary Workbench delivery against the original gates. Earlier programme sections below retain their historical scope.
+
+## Material Renaissance 002 — experimental successor
+
+[Mission and dispositions](docs/operations/material-renaissance-002/mission.md) · [Owner gallery tour](docs/operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](docs/operations/material-renaissance-002/performance-closure.md).
+
+The separate Draft/HOLD successor preserves #813 and adds six candidate primitives at IDs 161–166: seeded crystals, capillary Oil transport, finite foam, boundary construction, persistent signal memory and paid nutrient delivery. Six ordinary editable gallery starts expose their interactions. Catalogue schema 3 has 167 allocated slots and isolated synthetic fixture 167. All experiments remain explicitly provisional; the original performance failure and physical owner acceptance remain separate gates. The predecessor section below retains its #813 scope.
+
+## Material Renaissance — Draft/HOLD
+
+[MATERIAL-RENAISSANCE-001](docs/systems/material-renaissance.md) adds 29 candidate
+materials to the existing engine: gas and resin chemistry, finite programmable
+growth and repair, excitable circuits, six contrasting plants, spores and four
+material critters. The four ordinary Workbench starts cover an industrial bench,
+programmable garden, living terrarium and mixed playground. Material-menu
+tooltips and Materials Lab Inspect notes explain their recipes and limits.
+
+Start with the [physical evaluation guide](docs/operations/material-renaissance/owner-evaluation.md),
+then the [exotic recipes](docs/operations/material-renaissance/exotic-materials.md)
+and [living-pixel contract](docs/systems/material-renaissance-living.md).
+[PR #813](https://github.com/techrote/cybersand/pull/813) remains Draft/HOLD:
+source `41da04299612101cebc5df9787a697329177d653` has Linux/Windows graphical and
+independently extracted portable-evaluator qualification. Eleven of twelve
+registered median performance gates pass; the sparse-rest four-worker row and
+physical owner acceptance remain HOLD conditions before merging.
 
 ## Player playground
 

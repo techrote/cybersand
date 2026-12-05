@@ -7,6 +7,9 @@ name: World-art integrated unattended capture qualification
 # historical hash); the resolved SHA is recorded in every manifest and in the summary.
 
 on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths: ['tools/fixtures/cumulative-admission-art-request.json']
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -123,6 +126,12 @@ jobs:
     env:
       GODOT_WINDOWS_SHA512: 41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9
     steps:
+      - name: Admit exact source bytes and existing evidence paths
+        shell: bash
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}

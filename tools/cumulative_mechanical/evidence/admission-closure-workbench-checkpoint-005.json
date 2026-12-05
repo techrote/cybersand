@@ -1,0 +1,385 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "checkpoint": 5,
+  "recorded_utc": "2026-12-04",
+  "scope": "Read-only actual Main first-frame inventory, shader experiment review and qualification apparatus review; not new Windows application qualification",
+  "application_source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+  "application_tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+  "source_runtime_custody": "Unchanged dbb95ee8 application and b79e4bb native build authenticated in checkpoint003; runtime overlay is the same 9c3a9548 bytes",
+  "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+  "main_sha256": "bae89617ca5f9430534eb84b607b3294e2f47474bc815608a3a42e42db932338",
+  "first_frame_inventory": {
+    "process": {
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 22.608,
+      "timeout_seconds": 180
+    },
+    "diagnostic_result": {
+      "arm": "full",
+      "display": "X11",
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "first_three_draws_within_bound": true,
+      "gameplay_qualified": false,
+      "main_ready_within_bound": true,
+      "main_sha256": "bae89617ca5f9430534eb84b607b3294e2f47474bc815608a3a42e42db932338",
+      "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+      "native_worker_failed": false,
+      "ok": true,
+      "original_main_bound_msec": 60000,
+      "phases": {
+        "begin_usec": 10145902,
+        "instantiated_usec": 10463459,
+        "main_ready_complete_usec": 17842945,
+        "observed_usec": 21436985,
+        "scene_loaded_usec": 10260314
+      },
+      "probe_sha256": "02629ac21a4c497df128126f3052ef04c124ac0b90c310ac8acd40876bd7667b",
+      "production_owned_requested": true,
+      "renderer": "opengl3",
+      "scope": "matched actual Main startup diagnostic; controls alter presentation only, no gameplay or scientific admission"
+    },
+    "log": {
+      "path": "workbench-evidence/startup-inventory/default-process.log",
+      "sha256": "3b15ca594317d2a32910ab61749e1a2a62ac6fbaf29ba289c200dce41e2b1552"
+    },
+    "probe": {
+      "path": "workbench-evidence/startup-inventory/probe_first_frame_inventory.gd",
+      "sha256": "02629ac21a4c497df128126f3052ef04c124ac0b90c310ac8acd40876bd7667b"
+    },
+    "base_probe_sha256": "64e306a96cf899d9c5bcaaf560b0c8f4be8c400a0b2e0dd631b45bc17d4e5753",
+    "frames": [
+      {
+        "frame": 0,
+        "begin_usec": 18712840,
+        "end_usec": 20931826,
+        "submission_to_return_usec": 2218986,
+        "installed": false,
+        "pending_apply": true,
+        "uploaded_world": 1,
+        "ambient_absent": false,
+        "vapour_modes": [
+          1,
+          0
+        ],
+        "glow_viewport_mode": 4
+      },
+      {
+        "frame": 1,
+        "begin_usec": 20986625,
+        "end_usec": 21203629,
+        "submission_to_return_usec": 217004,
+        "installed": true,
+        "pending_apply": false,
+        "uploaded_world": 2,
+        "ambient_absent": false,
+        "vapour_modes": [
+          1,
+          0
+        ],
+        "glow_viewport_mode": 4
+      },
+      {
+        "frame": 2,
+        "begin_usec": 21227455,
+        "end_usec": 21433963,
+        "submission_to_return_usec": 206508,
+        "installed": true,
+        "pending_apply": false,
+        "uploaded_world": 2,
+        "ambient_absent": false,
+        "vapour_modes": [
+          0,
+          1
+        ],
+        "glow_viewport_mode": 4
+      }
+    ],
+    "first_frame_materials": [
+      {
+        "class": "ColorRect",
+        "material_instance": "-9223371869753699490",
+        "material_rid": "32633161515023",
+        "path": "/root/Main/MaterialVapourTrail1/VapourTrailSource",
+        "shader_instance": "-9223371869971803307",
+        "shader_path": "res://shaders/material_vapour_trail.gdshader",
+        "shader_rid": "32585916874767",
+        "shader_sha256": "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee54314aa3",
+        "viewport": "/root/Main/MaterialVapourTrail1",
+        "visibility_layer": 1,
+        "visible_in_tree": true
+      },
+      {
+        "class": "ColorRect",
+        "material_instance": "-9223371869871140008",
+        "material_rid": "32598801776654",
+        "path": "/root/Main/MaterialVapourTrail0/VapourTrailSource",
+        "shader_instance": "-9223371869971803307",
+        "shader_path": "res://shaders/material_vapour_trail.gdshader",
+        "shader_rid": "32585916874767",
+        "shader_sha256": "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee54314aa3",
+        "viewport": "/root/Main/MaterialVapourTrail0",
+        "visibility_layer": 1,
+        "visible_in_tree": true
+      },
+      {
+        "class": "ColorRect",
+        "material_instance": "-9223371870324124856",
+        "material_rid": "32538672234508",
+        "path": "/root/Main/MaterialGlowViewport/MaterialEmissionSource",
+        "shader_instance": "-9223371870257015986",
+        "shader_path": "res://shaders/material_emission.gdshader",
+        "shader_rid": "32525787332621",
+        "shader_sha256": "3e1336f5d1b9d39f93dd9465ad24d01cbf7d97d43697c927c118111e9d01e369",
+        "viewport": "/root/Main/MaterialGlowViewport",
+        "visibility_layer": 1,
+        "visible_in_tree": true
+      },
+      {
+        "class": "TextureRect",
+        "material_instance": "-9223371946190699011",
+        "material_rid": "442381631496",
+        "path": "/root/Main/Layout/World",
+        "shader_instance": "-9223371946543020553",
+        "shader_path": "res://shaders/material_palette.gdshader",
+        "shader_rid": "365072220169",
+        "shader_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+        "viewport": "/root",
+        "visibility_layer": 1,
+        "visible_in_tree": true
+      },
+      {
+        "class": "TextureRect",
+        "material_instance": "-9223371870173129904",
+        "material_rid": "32555852103693",
+        "path": "/root/Main/Layout/World/MaterialGlow",
+        "shader_instance": "-9223371870106021038",
+        "shader_path": "res://shaders/glow_composite.gdshader",
+        "shader_rid": "32542967201806",
+        "shader_sha256": "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208",
+        "viewport": "/root",
+        "visibility_layer": 1,
+        "visible_in_tree": true
+      },
+      {
+        "class": "ColorRect",
+        "material_instance": "-9223371894667866480",
+        "material_rid": "22243635625995",
+        "path": "/root/Main/Layout/World/BlacksiteNineExposure",
+        "shader_instance": "-9223371894600757614",
+        "shader_path": "res://shaders/blacksite_nine_grade.gdshader",
+        "shader_rid": "22230750724108",
+        "shader_sha256": "54b2dc619619ac604613dc2ea7925053347bf9668bd440f0c3f77893188538b8",
+        "viewport": "/root",
+        "visibility_layer": 1,
+        "visible_in_tree": false
+      },
+      {
+        "class": "ColorRect",
+        "material_instance": "-9223371896026821047",
+        "material_rid": "21732534517769",
+        "path": "/root/Main/Layout/World/NeonReliquaryBackdrop",
+        "shader_instance": "-9223371895959712181",
+        "shader_path": "res://shaders/neon_reliquary_backdrop.gdshader",
+        "shader_rid": "21719649615882",
+        "shader_sha256": "d4d8a7fe7c6d52b54dfb9f5476d6c31d041702235eee9752e946974ae3c62f0b",
+        "viewport": "/root",
+        "visibility_layer": 1,
+        "visible_in_tree": false
+      },
+      {
+        "class": "ColorRect",
+        "material_instance": "-9223371894818861428",
+        "material_rid": "22226455756810",
+        "path": "/root/Main/Layout/World/BlacksiteNineBackdrop",
+        "shader_instance": "-9223371894751752562",
+        "shader_path": "res://shaders/blacksite_nine_backdrop.gdshader",
+        "shader_rid": "22213570854923",
+        "shader_sha256": "a13519703a8972bacf4f83510b55ce06c4104f87e423a96c596abd2d2960c9d1",
+        "viewport": "/root",
+        "visibility_layer": 1,
+        "visible_in_tree": false
+      }
+    ],
+    "hidden_window_count": 16,
+    "subviewports": [
+      {
+        "class": "SubViewport",
+        "hdr": true,
+        "path": "/root/Main/MaterialVapourTrail1",
+        "rid": 32607391711278,
+        "size": "(321, 181)",
+        "update_mode": 0,
+        "visible_rect": "[P: (0.0, 0.0), S: (321.0, 181.0)]"
+      },
+      {
+        "class": "SubViewport",
+        "hdr": true,
+        "path": "/root/Main/MaterialVapourTrail0",
+        "rid": 32564442038317,
+        "size": "(321, 181)",
+        "update_mode": 1,
+        "visible_rect": "[P: (0.0, 0.0), S: (321.0, 181.0)]"
+      },
+      {
+        "class": "SubViewport",
+        "hdr": true,
+        "path": "/root/Main/MaterialGlowViewport",
+        "rid": 32504312496172,
+        "size": "(171, 101)",
+        "update_mode": 4,
+        "visible_rect": "[P: (0.0, 0.0), S: (171.0, 101.0)]"
+      }
+    ],
+    "findings": [
+      "One palette consumer and shader RID stable across first three draws; no duplicate palette resource observed.",
+      "Two vapour materials share one shader RID; exactly one vapour target requests UPDATE_ONCE while the other is disabled.",
+      "Glow emission and composite are distinct expected passes; three backdrop shader consumers and all tool windows remain hidden.",
+      "First draw presents temporary initial World1 while requested Workbench World2 is pending; next draw has installed World2 using the same shaders.",
+      "Deferring the temporary draw alone would relocate the same first-use shader compile; no demonstrated compile-elimination correction.",
+      "Local shared-cache Mesa timing is diagnostic only. It does not establish Windows startup speed or physical-owner GPU performance."
+    ],
+    "official_source_review": {
+      "schema": "cybersand.workbench-startup.official-source-review.v1",
+      "sources": [
+        {
+          "url": "https://github.com/godotengine/godot/blob/4.7-stable/drivers/gles3/shader_gles3.cpp",
+          "git_blob_sha": "4fe333e3cb9bbd7b71ad8cd486b98fc6c31029f8",
+          "scope": "Pinned Godot 4.7-stable source read from official godotengine/godot repository"
+        },
+        {
+          "url": "https://github.com/godotengine/godot/blob/4.7-stable/drivers/gles3/storage/material_storage.cpp",
+          "git_blob_sha": "e81f66ef2276e62bf634a96598016e49846b5553",
+          "scope": "Pinned Godot 4.7-stable source read from official godotengine/godot repository"
+        },
+        {
+          "url": "https://github.com/godotengine/godot/blob/4.7-stable/drivers/gles3/rasterizer_canvas_gles3.cpp",
+          "git_blob_sha": "3b570522c95561f7f8186fad781894265adae3bb",
+          "scope": "Pinned Godot 4.7-stable source read from official godotengine/godot repository"
+        },
+        {
+          "url": "https://github.com/godotengine/godot/blob/4.7-stable/drivers/gles3/shader_gles3.h",
+          "git_blob_sha": "4ff35c1b08ea56cc2a2c52f97dcb426782910609",
+          "scope": "Pinned Godot 4.7-stable source read from official godotengine/godot repository"
+        },
+        {
+          "url": "https://github.com/godotengine/godot/blob/4.7-stable/drivers/gles3/shaders/canvas.glsl",
+          "git_blob_sha": "37d851a3c00336b254b17d3c41b9e84539ce5ef4",
+          "scope": "Pinned Godot 4.7-stable source read from official godotengine/godot repository"
+        }
+      ],
+      "findings": [
+        "CanvasShaderData::set_code calls version_set_code without requesting initialization.",
+        "version_set_code defaults p_initialize to false; version_is_valid checks resource presence only.",
+        "First _version_bind_shader initializes a missing version and synchronously compiles a missing specialization.",
+        "Canvas shader declares one default mode and specialization flags; no evidence of four eagerly compiled palette modes.",
+        "These code paths establish when compilation can occur, not which operation caused the full observed Windows stall."
+      ]
+    }
+  },
+  "independent_reviews": [
+    {
+      "commit": "294237c6fcbeaa88d317517af47a2baf110a10c4",
+      "scope": "Literal runner workflow remedy for original provider refusal",
+      "result": "PASS source review and local checks",
+      "normalized_step_equality": true,
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "steps_per_platform": 11,
+      "declared_minutes_per_platform": 142,
+      "parent_minutes": 150,
+      "scheduling_tests": {
+        "passed": 14,
+        "elapsed_seconds": 11.658,
+        "returncode": 0
+      },
+      "actionlint": {
+        "returncode": 0,
+        "workflow": ".github/workflows/cumulative-production-published-runtime.yml"
+      },
+      "hosted_execution_claimed": false
+    },
+    {
+      "commit": "d003f783d9d0d8b2d434e8bb1e9bc31aaaa1ee98",
+      "scope": "Bounded read-only startup CPU/RSS and compiler module observer",
+      "result": "PASS source review and six existing controls",
+      "tests": {
+        "passed": 6,
+        "elapsed_seconds": 1.462,
+        "returncode": 0
+      },
+      "preserved": [
+        "original command, marker and process timeout",
+        "natural exit/nonzero/timeout result",
+        "independent descendant creation identity",
+        "exact sealed engine path and expected digest",
+        "bounded observer helper retirement"
+      ],
+      "limits": [
+        "Actual Windows API behavior requires hosted readback.",
+        "Loaded compiler identity alone is not proof of startup causality.",
+        "Sampler observes CPU and working-set RSS, not allocation, disk activity, GPU time or owner performance."
+      ]
+    },
+    {
+      "candidate_path": "tools/cumulative_mechanical/experiments/material_palette_angle_noise.gdshader",
+      "candidate_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "control_shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+      "selected_in_application": false,
+      "result": "Independent source and retained raw frame review; not byte-identical in ANGLE probe population",
+      "default_corner_sequence": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "frames_independently_hash_checked": 38,
+      "byte_identical_frames": 32,
+      "differing_bounded_frames": 6,
+      "max_component_absolute_difference": 0.0009765625,
+      "nonfinite_components": 0,
+      "raw_comparison_sha256": "b5ac0481526fb4a337a84fdbd69b65fa0f8eddb9bf018acfa946711d46d2eb8a",
+      "numerical_difference_sha256": "64230a8c00e79bf1228d6dee799bc8ae322097bddda738db5329fdb73c07d74e",
+      "limits": [
+        "Default-three bound is the reviewed invocation; no product control changes it.",
+        "Full OpenGL branch remains original ca77 arithmetic.",
+        "Hosted ANGLE speedup and original startup acceptance are not established by this readback."
+      ]
+    }
+  ],
+  "historical_failure_classification_correction": {
+    "fixture": "test_megaflora002_app",
+    "original_windows_mode": "headless",
+    "original_watchdog_seconds": 1200,
+    "status": "Original timeout remains failure/incomplete; A graphical supplement has changed execution mode and is distinct.",
+    "other_original_fixture": {
+      "name": "test_megaflora_performance_app",
+      "original_mode": "graphical",
+      "watchdog_seconds": 1200
+    }
+  }
+}

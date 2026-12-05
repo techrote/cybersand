@@ -1,15 +1,18 @@
 {
   "artifact": "godot/tools/gentek_reciprocal",
-  "build_commit": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
+  "build_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
   "build_context": {
-    "branch": "integration/swarm004-005-006-unified-20261122",
+    "branch": "integration/cumulative-production-admission-recovery-002",
+    "host_os": "Linux",
+    "job": "linux",
+    "machine": "x86_64",
     "repository": "techrote/cybersand",
-    "run_attempt": "1",
-    "run_id": "45445188802",
-    "workflow": ".github/workflows/swarm456-qualification.yml",
-    "workflow_run": "https://github.com/techrote/cybersand/actions/runs/45445188802"
+    "run_attempt": 1,
+    "run_id": 47361202591,
+    "source_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
+    "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
   },
-  "bytes": 1554128,
+  "bytes": 1562360,
   "draft_hold": true,
   "native_definition_inputs_sha256": {
     "native/experiments/gentek_swarm/admission_main.cpp": "fdbf37cf5f3aa73643c036b8b543ef7e42b796f2813f51c57f2a76f3e93fe4c0",
@@ -62,17 +65,21 @@
     "native/experiments/gentek_swarm/tests.cpp": "ad5dea12e3941eab55816d611ab4ca140aba8c18c2d105e3bde64ab98bb69b96",
     "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
     "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
-    "native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+    "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
     "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
   },
-  "native_definition_sha256": "06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf",
+  "native_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+  "native_execution_sha256": "b218c2ec57d924f8857553fdbf56eb0c9ea330aab80906e35e93ceebc5847690",
   "owner_visual_acceptance": "pending",
   "platform": "linux",
   "programme": "GENTEK-SWARM-004-005-MAINLINE",
-  "qualification_programme": "GENTEK-SWARM-004-005-006-UNIFIED",
+  "qualification_kind": "source-coherence-renewal",
+  "qualification_programme": "CUMULATIVE-PRODUCTION-ADMISSION-RECOVERY-002-RECIPROCAL-COHERENCE",
+  "qualification_scope": "Existing CLI and eight native suites on the actual target OS; one bounded deterministic fixture repeated exactly. Separate graphical and research admission unchanged.",
+  "reciprocal_research_acceptance": false,
   "schema": 1,
-  "sha256": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206",
-  "source": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
-  "source_commit": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
-  "source_tree": "44a7f066a584d14a4069033e80ab58f3b2231d03"
+  "sha256": "4fb6cc14cbb06deb699b2cfabc9b32ee4b4c4cac169aadd8f684c7b50cac308d",
+  "source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+  "source_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
+  "source_tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef"
 }

@@ -1,0 +1,115 @@
+{
+  "actual_member_contents_verified": 1089,
+  "actual_producer_readback": {
+    "artifact_created_inside_job_envelope": true,
+    "artifact_id": 15669558676,
+    "artifact_upload_id_digest_and_size_match": true,
+    "decoded_log_scope": "Exact UTF-8 encoding of GitHub connector decoded job-log content; raw decoded response also retained",
+    "decoded_original_log_bytes": 396048,
+    "decoded_original_log_sha256": "e7280a7ab73061d2f8371d762c1dfc9ad609b5a9df6688dff7b51be95296c57e",
+    "head_sha": "ac41be10a748c51001e69922f3ef9ceeadef7990",
+    "job_id": 143890124241,
+    "name": "linux same-worker fresh godot-cpp ABBA builds",
+    "original_conclusion": "success",
+    "run_attempt": 1,
+    "run_id": 47000118979
+  },
+  "archive_bytes": 14626791,
+  "archive_sha256": "09b3de2cb2569ac4b6ee298ad5901b17a4395f1c088edfca80744ef070141994",
+  "arms": [
+    {
+      "child_cpu_seconds": 672.2847509999999,
+      "elapsed_seconds": 341.195349045,
+      "index": 1,
+      "jobs": 2,
+      "memory_samples_verified": 1239,
+      "minimum_host_memavailable_bytes": 15031640064,
+      "original_receipt_sha256": "57f509479b0579d4dd515d926b47d627241f3cd1a16f9bad7b3ff6a05ec790d0",
+      "peak_sampled_tree_rss_bytes": 458522624
+    },
+    {
+      "child_cpu_seconds": 974.3604260000001,
+      "elapsed_seconds": 265.016430793,
+      "index": 2,
+      "jobs": 4,
+      "memory_samples_verified": 888,
+      "minimum_host_memavailable_bytes": 14975336448,
+      "original_receipt_sha256": "231e04b4ef6c2ca68411a85a56896e66f3616f5fc6e96b1d12916df14dc3f4fa",
+      "peak_sampled_tree_rss_bytes": 674263040
+    },
+    {
+      "child_cpu_seconds": 976.2205300000003,
+      "elapsed_seconds": 265.42613707600003,
+      "index": 3,
+      "jobs": 4,
+      "memory_samples_verified": 894,
+      "minimum_host_memavailable_bytes": 14915772416,
+      "original_receipt_sha256": "ebe63ff7ac23f921c325f9924154d7c162caa7e8f865dbcb909f25b658107f8f",
+      "peak_sampled_tree_rss_bytes": 739332096
+    },
+    {
+      "child_cpu_seconds": 683.8779280000001,
+      "elapsed_seconds": 347.8277285549999,
+      "index": 4,
+      "jobs": 2,
+      "memory_samples_verified": 1270,
+      "minimum_host_memavailable_bytes": 15140102144,
+      "original_receipt_sha256": "6cd5f7c680462645da4b65b67fb8fc10a5e0b897277b894c1ced1a369c971c38",
+      "peak_sampled_tree_rss_bytes": 483168256
+    }
+  ],
+  "artifact_id": 15669558676,
+  "attempt": "1",
+  "compiled_archive_bytes": 84962728,
+  "compiled_archive_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+  "disposition": "PERFORMANCE GO within Linux dependency build experiment; fresh behavioral and whole-workflow admission remain separate",
+  "equal_generated_input_inventories": 2135,
+  "equal_object_inventories": 1089,
+  "independent_review_evidence": {
+    "original_derived_review_sha256": "db70dec8bf1dc640165b4caa5f250f9a09747af30221561adb3c309263d309db",
+    "raw_originals_in_git": false,
+    "verifier_file": "verify_linux_dependency_original.py",
+    "verifier_sha256": "f29cb81b2e7decbdbfea9cbecdf4f0ddc82d06a7b2e17555a51d4d99a9b3ceca"
+  },
+  "limitations": [
+    "Two observations per configuration on one hosted worker; OS caches were not cleared.",
+    "Dependency-build command only; shared setup, checkout, evidence transfer and whole-workflow time are excluded.",
+    "Higher aggregate waited-child CPU is measured but not attributed to individual compiler or ownership processes.",
+    "Memory values are sampled observations, not guaranteed unsampled absolute peaks.",
+    "Original overall workflow conclusion remains failure due to the separately preserved Windows apparatus refusal.",
+    "No application behavior, Windows dependency result or account-wide runner benefit is established.",
+    "Cumulative exact-source ordinary qualification and production admission remain separate."
+  ],
+  "means": {
+    "2": {
+      "child_cpu_seconds": 678.0813395,
+      "wall_seconds": 344.5115387999999
+    },
+    "4": {
+      "child_cpu_seconds": 975.2904780000001,
+      "wall_seconds": 265.2212839345
+    }
+  },
+  "observed_metrics": {
+    "child_cpu_increase_percent": 43.83089773848585,
+    "unweighted_dependency_runner_minutes_saved_per_build": 1.3215042477583325,
+    "wall_reduction_percent": 23.015268266973926
+  },
+  "original_logs_verified": 8,
+  "original_members_verified": 27,
+  "original_reducer_source": "eec544dddc808c8ce23287637fa9839ae69023e7",
+  "original_workflow_conclusion": "failure",
+  "original_workflow_url": "https://github.com/techrote/cybersand/actions/runs/47000118979/attempts/1",
+  "published_build_inputs_verified": 267,
+  "registered_reduction": {
+    "complete": true,
+    "failures": [],
+    "status": "passed"
+  },
+  "review_date": "2026-12-03",
+  "run_id": "47000118979",
+  "schema": "ci-godot-cpp-linux-independent-hosted-review-v1",
+  "scope": "registered same-worker dependency build only; fresh objects, OS caches not cleared",
+  "source": "ac41be10a748c51001e69922f3ef9ceeadef7990",
+  "tree": "b3afbbf864c9db21db1265e1068310405809ed07"
+}

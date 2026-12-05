@@ -1,0 +1,146 @@
+{
+  "schema": "cybersand.mechanical-005.candidate-corrections.v1",
+  "source": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+  "run_id": 47223886001,
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "original_artifacts": {
+    "application-linux": {
+      "id": 15783293495,
+      "name": "rapier-production-application-linux-47223886001-1",
+      "size_in_bytes": 152484782,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15783293495",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15783293495/zip",
+      "expired": false,
+      "created_at": "2026-12-03T23:16:16Z",
+      "expires_at": "2027-03-03T23:04:37Z",
+      "updated_at": "2026-12-03T23:16:16Z",
+      "digest": "sha256:6205acec6352abd3142a0fd6957e939e436cbb3499db6a9af183aea4972a91e0",
+      "workflow_run": {
+        "id": 47223886001,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-mechanical-consumer-convergence-005",
+        "head_sha": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3"
+      }
+    },
+    "application-windows": {
+      "id": 15785280236,
+      "name": "rapier-production-application-windows-47223886001-1",
+      "size_in_bytes": 81699144,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15785280236",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15785280236/zip",
+      "expired": false,
+      "created_at": "2026-12-03T23:24:37Z",
+      "expires_at": "2027-03-03T23:04:37Z",
+      "updated_at": "2026-12-03T23:24:37Z",
+      "digest": "sha256:9658bb13bb4e157ca646e0e4738b6fab6a0a6ad8ab731f29275dd84e0e1bcaae",
+      "workflow_run": {
+        "id": 47223886001,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-mechanical-consumer-convergence-005",
+        "head_sha": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3"
+      }
+    },
+    "evaluator-windows": {
+      "id": 15784302108,
+      "name": "rapier-production-windows-evaluator-47223886001-1",
+      "size_in_bytes": 103458321,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15784302108",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15784302108/zip",
+      "expired": false,
+      "created_at": "2026-12-03T23:24:23Z",
+      "expires_at": "2027-03-03T23:04:37Z",
+      "updated_at": "2026-12-03T23:24:23Z",
+      "digest": "sha256:3a90c73476d101386920b01fa59dd3db212faae35436d04cbf53a68e90063a55",
+      "workflow_run": {
+        "id": 47223886001,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-mechanical-consumer-convergence-005",
+        "head_sha": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3"
+      }
+    },
+    "native-material-normal": {
+      "id": 15783381054,
+      "name": "mechanical-material-objectshard-test-47223886001-1",
+      "size_in_bytes": 7565,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15783381054",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15783381054/zip",
+      "expired": false,
+      "created_at": "2026-12-03T23:05:38Z",
+      "expires_at": "2027-03-03T23:04:37Z",
+      "updated_at": "2026-12-03T23:05:38Z",
+      "digest": "sha256:a9885f34eaa5ca56d1ba7ea5dbb570655f164f50e224be11b4e0cb06cadaabec",
+      "workflow_run": {
+        "id": 47223886001,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-mechanical-consumer-convergence-005",
+        "head_sha": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3"
+      }
+    },
+    "native-material-sanitize": {
+      "id": 15781968399,
+      "name": "mechanical-material-objectshard-sanitize-47223886001-1",
+      "size_in_bytes": 7963,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15781968399",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15781968399/zip",
+      "expired": false,
+      "created_at": "2026-12-03T23:06:58Z",
+      "expires_at": "2027-03-03T23:04:37Z",
+      "updated_at": "2026-12-03T23:06:58Z",
+      "digest": "sha256:cc13e326adcf41fc1f65c334be175343160a45c857a9657e4b01aaa5b2f6d794",
+      "workflow_run": {
+        "id": 47223886001,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-mechanical-consumer-convergence-005",
+        "head_sha": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3"
+      }
+    }
+  },
+  "completed_positive_scopes": {
+    "application_cases_each_platform": 81,
+    "graphical_cases_each_platform": 10,
+    "native_material_checks_per_normal_or_sanitizer_suite": 154737,
+    "chemistry_checks_each_platform": 2072,
+    "continuous_chain_native_intervals": 731,
+    "continuous_chain_native_final_tick_including_initial_terrain_tick": 732,
+    "continuous_chain_segments": 2924,
+    "actual_windows_authenticated_engine_processes": 275,
+    "documentation_and_material_catalogue_run": 47223894571
+  },
+  "failed_scopes": [
+    {
+      "family": "Windows engine-memory miniature fixture",
+      "job_id": 144672951295,
+      "tests_executed": 16,
+      "tests_passed": 15,
+      "reason": "Expected engine identity receipt not observed during original 10-second handshake. Child diagnostics were lost before the failing assertion; specific cause is not established.",
+      "correction": "Use the production command-line configuration transport; retain fixture, stdout, stderr and process outcome before unchanged identity/memory/natural-completion predicates. Cold startup has a separately bounded 30-second allowance. Production sampler unchanged."
+    },
+    {
+      "family": "Actual material graphical capture size",
+      "source": "321bb67ccd34d50890b34f2302e6aeb1f5d244e3",
+      "observed_pixels": [
+        1028,
+        578
+      ],
+      "required_pixels": [
+        1920,
+        1080
+      ],
+      "images": 3,
+      "correction": "Set the real smoke wrapper root viewport to 1920x1080, matching the already qualified vehicle wrapper. No image rescaling or changed renderer default."
+    },
+    {
+      "family": "Evaluator package gate coupling",
+      "reason": "The original package condition omitted the earlier process-memory test outcome; job remained failed even though an archive was assembled.",
+      "correction": "Name the process_memory step and require its successful outcome before package assembly."
+    }
+  ],
+  "independent_extracted_candidate002_reviews": "Still running when this source correction register was prepared; original outcomes remain separately retained and cannot confer final admission.",
+  "successor_obligation": "Run complete cumulative candidate003 on both platforms, including all 16 actual Windows memory tests, required material image dimensions and independent extracted registry/graphical/payload-integrity gates. Strict runtime publication remains separate."
+}

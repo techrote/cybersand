@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "py_compile",
+        "tools/rapier_synthesis/package_artifact_review.py",
+        "tools/rapier_synthesis/package_window_close.py",
+        "tools/rapier_synthesis/package_windows.py",
+        "tools/rapier_synthesis/qualify.py",
+        "tools/rapier_synthesis/test_qualification_guards.py"
+      ],
+      "output": "",
+      "returncode": 0,
+      "seconds": 0.04412520300002143
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/rapier_synthesis/test_qualification_guards.py"
+      ],
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.376s\n\nOK\n",
+      "returncode": 0,
+      "seconds": 0.5248867949999294
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/rapier_synthesis/package_artifact_review.py",
+        "tools/rapier_synthesis/package_window_close.py",
+        "tools/rapier_synthesis/package_windows.py",
+        "tools/rapier_synthesis/qualify.py",
+        "tools/rapier_synthesis/test_qualification_guards.py"
+      ],
+      "output": "",
+      "returncode": 0,
+      "seconds": 0.014154992999920069
+    }
+  ],
+  "ok": true,
+  "owner_physical_acceptance": false,
+  "schema": "cybersand-rapier-synthesis-launcher-local-guards/v1",
+  "scope": "Linux Python syntax, guard logic and real Python child process controls only; generated Windows CMD/PowerShell and GUI require hosted Windows execution",
+  "source_sha256": {
+    "tools/rapier_synthesis/package_artifact_review.py": "7e95bf77fb92d53f865770b0979e5cfaa91acad74e6fe0bef47a3cd6e1277d48",
+    "tools/rapier_synthesis/package_window_close.py": "43d8034499f2ef2c32f64a933f527c6e0988bb0853103e93962d54a200dc5e80",
+    "tools/rapier_synthesis/package_windows.py": "314d1d5322f518748ad098abfa39da2c51d0fc25dd309ce372d0fe8993ff27fb",
+    "tools/rapier_synthesis/qualify.py": "c350597733c62920c4fa5e2097108cf378160514f402aaf89aff704176cffcfc",
+    "tools/rapier_synthesis/test_qualification_guards.py": "f27bb6902ae9da4612b2ab74a8aebc260413b44572aa23cbe6d7d44e40c093aa"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "all_processes_natural_exit_zero": true,
+  "artifact": {
+    "bytes": 51149599,
+    "id": 15854673590,
+    "sha256": "ea71dceb113ca40aad38e44f0ae2abdcd0c8fa1c59f98d730177bcd548630a74"
+  },
+  "consumer_sha256": "f6c9a48c2a8c1be5f8f75e087f379eb2b1843315495edc4dd0b120b48959eaca",
+  "context": {
+    "branch": "integration/cumulative-production-admission-recovery-002",
+    "host_os": "Linux",
+    "job": "linux",
+    "machine": "x86_64",
+    "repository": "techrote/cybersand",
+    "run_attempt": 1,
+    "run_id": 47361202591,
+    "source_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
+    "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
+  },
+  "engine": {
+    "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "receipt_sha256": "4a52bde818947bb6c630ac33a3aa289e5da9683f92d6c1520d17870f920f92a5",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "examples": {
+    "reciprocal": {
+      "can_apply": true,
+      "modes": [
+        "create",
+        "reopen"
+      ],
+      "native_plane_sha256": "ef057497c4d7ff17cb3dbe0b99bb64771406223cab7743351bda0161302ea436",
+      "status": "complete"
+    },
+    "swarm005_irregular": {
+      "can_apply": true,
+      "modes": [
+        "create",
+        "reopen"
+      ],
+      "native_plane_sha256": "88d708134222eca62c33aeb36854a0abd329c338aa0883e87721bd38044f38ab",
+      "status": "complete"
+    },
+    "swarm005_viaduct": {
+      "can_apply": false,
+      "modes": [
+        "blocked"
+      ],
+      "native_plane_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+      "status": "blocked"
+    },
+    "swarm006_industrial_off": {
+      "can_apply": false,
+      "modes": [
+        "evaluate"
+      ],
+      "native_plane_sha256": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+      "status": "blocked"
+    },
+    "swarm006_industrial_on": {
+      "can_apply": true,
+      "modes": [
+        "evaluate",
+        "reopen"
+      ],
+      "native_plane_sha256": "e7f60d94d899ca9d35bb73def6cf6279360c750527197914fa6dabe2f4127890",
+      "status": "complete"
+    },
+    "swarm006_irregular_on": {
+      "can_apply": true,
+      "modes": [
+        "evaluate",
+        "reopen"
+      ],
+      "native_plane_sha256": "b5172fbd248bde257eca6bbca04c2e4680ddc72293fc347d4ede64d6bc080b10",
+      "status": "complete"
+    },
+    "swarm006_irregular_square_on": {
+      "can_apply": true,
+      "modes": [
+        "evaluate",
+        "reopen"
+      ],
+      "native_plane_sha256": "d3288f35bd34cad7331ede9c4530d8c40742bac98fda22e6464e04bb3622c89f",
+      "status": "complete"
+    },
+    "swarm006_viaduct_on": {
+      "can_apply": true,
+      "modes": [
+        "evaluate",
+        "reopen"
+      ],
+      "native_plane_sha256": "9ab79220a15b99b9e26538f516bafd13c625c0bc682577807ac8c20a64b545e2",
+      "status": "complete"
+    },
+    "transaction": {
+      "can_apply": true,
+      "modes": [
+        "create",
+        "reopen"
+      ],
+      "native_plane_sha256": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6",
+      "status": "complete"
+    }
+  },
+  "final_source_audit_sha256": "a6029dce3ae4eca62167afa7e63aea83757c1b530337f45f6b4c066570c27560",
+  "full_readback_sha256": "4aa8faddfa9cbf712e15a84b480c56056a73ea1535bbb18be587df3c01f5ef51",
+  "generated_sidecar_count": 1227,
+  "input_report_sha256": "9b9af464342f67b0d20324fee8b9fcecc62c8c1cafd01f1cdacedd5dca05f99a",
+  "native": {
+    "binding_sha256": "72bb1dcbd76e81e7b6642d264b9aa046d9ac8d131fa1ec048fb0fece010edcbf",
+    "build_manifest_sha256": "a8467c44b0a42862df43f260730b133503f66cc70194d4c4bbe2f492a343b81c",
+    "execution_sha256": "b218c2ec57d924f8857553fdbf56eb0c9ea330aab80906e35e93ceebc5847690",
+    "helper_sha256": "4fb6cc14cbb06deb699b2cfabc9b32ee4b4c4cac169aadd8f684c7b50cac308d",
+    "native_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+    "strict_tests": [
+      "test_assembly",
+      "test_reciprocal_mosaic",
+      "test_reciprocal",
+      "test_swarm005",
+      "test_swarm006_source",
+      "test_swarm006_admission",
+      "test_custody_hash",
+      "test_swarm006_recovery"
+    ]
+  },
+  "new_engine_executions": 0,
+  "physical_owner_acceptance": false,
+  "platform": "linux",
+  "processes": [
+    {
+      "case": "import",
+      "example": null,
+      "log_sha256": "7da99e95f34780ea45399a67a4ffbbf4835bd7901596e75ed5cf16fc75fdd0aa",
+      "process_id": 4567,
+      "receipt_sha256": "2a0671641e3df703b22d3e4d69a9966065079b31121fee684ec0a82ba291d2a1",
+      "timeout_seconds": 180,
+      "wall_seconds": 8.627085233999992
+    },
+    {
+      "case": "runtime-selector",
+      "example": null,
+      "log_sha256": "0fa432a28acf68725c65ce23d671b36e9e75b4cf4b815ccc99d33b9ebdd1ee51",
+      "process_id": 4616,
+      "receipt_sha256": "103b79603529601fd0fb5f32eb1c94777c49c069d0c03ff894201e2e02ed3ffa",
+      "timeout_seconds": 60,
+      "wall_seconds": 0.7025330289999943
+    },
+    {
+      "case": "protocol",
+      "example": null,
+      "log_sha256": "233d5a9b807175dfc5b680c6ea27fb0437d450a318d5f47a7d59ed27673c50bc",
+      "process_id": 4626,
+      "receipt_sha256": "55e738e202b1c29897775691293e414cee041d0876edfe90d363f7820c91fc18",
+      "timeout_seconds": 60,
+      "wall_seconds": 0.6023741559999962
+    },
+    {
+      "case": "controller-mechanical",
+      "example": null,
+      "log_sha256": "2030c69fa0bba3ab400a75d5f9715ed01f2cc8872f31e1a217956965bf21aa78",
+      "process_id": 4636,
+      "receipt_sha256": "a463ea4c86c684c7096d5f74c709a4a4b93f1f1497be3535e5d084b0c9ef86d8",
+      "timeout_seconds": 90,
+      "wall_seconds": 6.567184051000027
+    },
+    {
+      "case": "controls-native",
+      "example": null,
+      "log_sha256": "12999d60e9955b2847e021912f304a26731812698fb8846027cf36278dac2df0",
+      "process_id": 4655,
+      "receipt_sha256": "a4f99f00d58c6fb7e7a366e144cf16fda8d687382b52085bab8557b37df2e501",
+      "timeout_seconds": 180,
+      "wall_seconds": 11.27899611600003
+    },
+    {
+      "case": "input-integrity",
+      "example": null,
+      "log_sha256": "090eff2534056eb92c0cd8637d41af0c5794ce7bd3ba1315f7aca81fcb966910",
+      "process_id": 4688,
+      "receipt_sha256": "8d4c660945ee72630918bc3eb0564e7762fb42a6e19b1a2746e336ca41eb3c07",
+      "timeout_seconds": 180,
+      "wall_seconds": 55.30219451300002
+    },
+    {
+      "case": "create",
+      "example": "transaction",
+      "log_sha256": "3efbbf208edd43b86de5823f93e4fdc79c0afcda1390574b98a48b2a8a106039",
+      "process_id": 4814,
+      "receipt_sha256": "408f3b54b66c3a8393ef195fed0b6820fcf2678ef508bcb23834bb7421b62658",
+      "timeout_seconds": 420,
+      "wall_seconds": 51.75632036099995
+    },
+    {
+      "case": "reopen",
+      "example": "transaction",
+      "log_sha256": "cb0a1e04102903c93ac8f4c0b200913c75949db1742bff8d4fe082643580bd40",
+      "process_id": 4895,
+      "receipt_sha256": "5d6c4a65704efa748bbee3a7299c4b7be4fc60dbd6f1f5c8bfce71551d4505e9",
+      "timeout_seconds": 420,
+      "wall_seconds": 24.943345289000035
+    },
+    {
+      "case": "create",
+      "example": "reciprocal",
+      "log_sha256": "7bed8730e3a3684ff30436f5307022d144161d0fdbd83aeeb76c80af37cb8115",
+      "process_id": 4956,
+      "receipt_sha256": "a8ece7f5454f9f817c11f486cad0755814ed567a88e02f489d5ae89899f8092b",
+      "timeout_seconds": 420,
+      "wall_seconds": 44.150760699000045
+    },
+    {
+      "case": "reopen",
+      "example": "reciprocal",
+      "log_sha256": "e27f41c56e9d4f630da77c247ee30a3281ea0433ddd41e07d40558a4d8993f33",
+      "process_id": 5026,
+      "receipt_sha256": "58243553f15882498897960f2f8d846558594da3f75774eaf187ce9e78f55d46",
+      "timeout_seconds": 420,
+      "wall_seconds": 20.008466915000042
+    },
+    {
+      "case": "create",
+      "example": "swarm005_irregular",
+      "log_sha256": "7b016a75fea99a6cff4af49df8e1fdbf52af1276d58ba7268d5f5c7074167325",
+      "process_id": 5082,
+      "receipt_sha256": "1ffb71c4e4fde7c5c219a41f3d935e81157244e79214c40b125e00976cc52d78",
+      "timeout_seconds": 420,
+      "wall_seconds": 54.200541234999946
+    },
+    {
+      "case": "reopen",
+      "example": "swarm005_irregular",
+      "log_sha256": "5da86c503b4b256908b8a3b5f42b34885a9a6d434e83a215c1268252deff6548",
+      "process_id": 5158,
+      "receipt_sha256": "5916c0837aa51643eba71f24dc22de7ff7548e17167c9efbb20656c1807ccf47",
+      "timeout_seconds": 420,
+      "wall_seconds": 21.168900931000053
+    },
+    {
+      "case": "blocked",
+      "example": "swarm005_viaduct",
+      "log_sha256": "a27c99fa12cb71915770bba4a4d2f1d0e76a5456470e3ea0988e1d54eb3a00b1",
+      "process_id": 5213,
+      "receipt_sha256": "35a8055ed0907bb29dc08af444bda0400f96c201572f3584c89393a359e240c0",
+      "timeout_seconds": 420,
+      "wall_seconds": 27.453326190999974
+    },
+    {
+      "case": "evaluate",
+      "example": "swarm006_industrial_off",
+      "log_sha256": "b09542ed92cb713ce70e763481bc5f4f007df77ec62f1f872e948e274c6b32cb",
+      "process_id": 5277,
+      "receipt_sha256": "32845ed7938a3d2ff47805841ed8b77732aa165fa0a282accbe9d984743fad50",
+      "timeout_seconds": 420,
+      "wall_seconds": 27.75012623400005
+    },
+    {
+      "case": "evaluate",
+      "example": "swarm006_industrial_on",
+      "log_sha256": "ff7bcd3535a59116b8b6f74601a2857b32bbac2ea03ab7e0ed679397db2a7c93",
+      "process_id": 5340,
+      "receipt_sha256": "4219b028d521297e71dcc526c7dab4ddab8cc2bb4c0c7d93482680d83d98a768",
+      "timeout_seconds": 420,
+      "wall_seconds": 63.66542013499998
+    },
+    {
+      "case": "reopen",
+      "example": "swarm006_industrial_on",
+      "log_sha256": "790650176b6005f4ff9b4c12b86243e4d50922cd4990555dc80d1547bd83d4c1",
+      "process_id": 5422,
+      "receipt_sha256": "d84c77f693557600b90c239ca9faa08d93393e23559b988d568e1edc71376fc3",
+      "timeout_seconds": 420,
+      "wall_seconds": 20.858630030000086
+    },
+    {
+      "case": "evaluate",
+      "example": "swarm006_viaduct_on",
+      "log_sha256": "c197811cea6789eac97879251e084c7471402300460d9c3c1b5f4653a78f8333",
+      "process_id": 5477,
+      "receipt_sha256": "7f3d45d44540640a9a317903a1079f9756156a0ef4b13ac765c4061bf7ab8803",
+      "timeout_seconds": 420,
+      "wall_seconds": 64.1196449470001
+    },
+    {
+      "case": "reopen",
+      "example": "swarm006_viaduct_on",
+      "log_sha256": "e5088ae0b0f670036e1c68fe6273d05697e4374ff0fe678a7dcc460b61eaea74",
+      "process_id": 5556,
+      "receipt_sha256": "7b422dfc4a62456d635cc333d572362535019600ea01edcb7b69c728e0c0b8a0",
+      "timeout_seconds": 420,
+      "wall_seconds": 21.121250225999916
+    },
+    {
+      "case": "evaluate",
+      "example": "swarm006_irregular_on",
+      "log_sha256": "07ad483573b10b27e70b9c3d4131fb206390b1e2b5bdb0619beb53764a1038ae",
+      "process_id": 5613,
+      "receipt_sha256": "518bbec04de7cce60417c4b34b0b7228623d31448f5f7fdbe5bd2bb690f8b09b",
+      "timeout_seconds": 420,
+      "wall_seconds": 63.14489122600003
+    },
+    {
+      "case": "reopen",
+      "example": "swarm006_irregular_on",
+      "log_sha256": "34f1d16061780ae432d034c5e95261d11f4613b2d264120dd55d7a2a7a5dfe58",
+      "process_id": 5690,
+      "receipt_sha256": "c3e62cc649d6df158fe2a3da53be5f4c0c8480efac39b7f646823c6394cb9cd8",
+      "timeout_seconds": 420,
+      "wall_seconds": 20.917606578000004
+    },
+    {
+      "case": "evaluate",
+      "example": "swarm006_irregular_square_on",
+      "log_sha256": "8e9af5a3c2883c2ff87822d80ab808b59c38a86d3e91c48ac1a1188407efc6e8",
+      "process_id": 5744,
+      "receipt_sha256": "c4d7fe80ce4e6774abba74574b480f0affb74b17a7bbfe0cc9386c1c96686fc1",
+      "timeout_seconds": 420,
+      "wall_seconds": 58.48238552100008
+    },
+    {
+      "case": "reopen",
+      "example": "swarm006_irregular_square_on",
+      "log_sha256": "708a7f5f156b6c57060b9a4e2a0f812627e464cdb7cdfef480bb21ea8817cb36",
+      "process_id": 5830,
+      "receipt_sha256": "76a10f0a35b87d6c6a0d1694d466221839efb3cf2d236ab9149924444f3b64bd",
+      "timeout_seconds": 420,
+      "wall_seconds": 20.66929639600005
+    }
+  ],
+  "publication_admitted": false,
+  "publication_note": "Windows original consumer qualification remains required.",
+  "reader_source": "tools/cumulative_recovery/verify_reciprocal_consumers.py",
+  "reciprocal_research_acceptance": false,
+  "schema": "cybersand.cumulative-recovery.reciprocal-consumer-summary.v1",
+  "source_archive_sha256": "15a3531cda6694441d4fdfb297d456e6864317ea88ece4adb4d0da8c67b40cdc",
+  "source_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
+  "source_file_count": 1722,
+  "source_stage_sha256": "f413e1c90fc2e18dc840ac697e749521da464c13baad2f4153995163b290012c",
+  "source_tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef",
+  "status": "passed",
+  "verified_material_plane_count": 97,
+  "verified_png_count": 95
+}

@@ -1,0 +1,215 @@
+{
+  "schema": "ci-renaissance-linux-compile-cost-attribution-v1",
+  "run_id": 46994186488,
+  "run_attempt": 1,
+  "source": "598fee78337703965a68debdb2335954e8cabbc3",
+  "artifact_id": 15665954256,
+  "comparison_sha256": "0c374e797d4be402221dd064dcd6121bd2ee67b25453a9c5876d147cf7c5eb7f",
+  "scope": "Derived review of retained originals only; no new builds or inferred per-process CPU measurement",
+  "arms": [
+    {
+      "index": 1,
+      "jobs": 1,
+      "user_cpu_seconds": 84.355609,
+      "system_cpu_seconds": 2.3165500000000003,
+      "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+      "execution_seconds": 87.14336333099999,
+      "original_receipt_sha256": "21c1ae779877517f3c25b29f030b846c4af313102588dfb5e5beb950bc03510e"
+    },
+    {
+      "index": 2,
+      "jobs": 2,
+      "user_cpu_seconds": 93.72659700000001,
+      "system_cpu_seconds": 5.868118000000001,
+      "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+      "execution_seconds": 47.34316623400002,
+      "original_receipt_sha256": "58c68b6431202e54ce8dc6c2dd046f4cace1b02e2af5f352388896f5fad7f39e",
+      "helper_receipt_sha256": "7c21ac303ded9b888bd8b040271e01ddb2963b48516136f5881069c48ce35e30",
+      "helper_elapsed_seconds": 47.11320469599997,
+      "sum_compile_elapsed_seconds": 91.14747404899992,
+      "link_elapsed_seconds": 0.12547480000000633
+    },
+    {
+      "index": 3,
+      "jobs": 2,
+      "user_cpu_seconds": 95.13824299999999,
+      "system_cpu_seconds": 6.857809,
+      "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+      "execution_seconds": 47.95482118099994,
+      "original_receipt_sha256": "09859b6261e592e98611f12994e116e3902df52d7cd39a867c1dd1a6b20421d4",
+      "helper_receipt_sha256": "b4df5ca582f941c21fc293b7cc4129e2aeb0cc09888392882fc70d7885ff96ea",
+      "helper_elapsed_seconds": 47.73394280399998,
+      "sum_compile_elapsed_seconds": 92.79526912899979,
+      "link_elapsed_seconds": 0.18431015999999545
+    },
+    {
+      "index": 4,
+      "jobs": 1,
+      "user_cpu_seconds": 84.59053499999999,
+      "system_cpu_seconds": 2.3586470000000013,
+      "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+      "execution_seconds": 87.02986164600009,
+      "original_receipt_sha256": "fe0c2e11dbef67c0b178178c009b7c2031a0fc1fa0ac06c1e5513988014e68bb"
+    }
+  ],
+  "tu_elapsed": [
+    {
+      "source": "godot/native_extension/cyber_native_cell_world.cpp",
+      "seconds": [
+        11.539707247999957,
+        11.863779867999995
+      ],
+      "mean_seconds": 11.701743557999976
+    },
+    {
+      "source": "godot/native_extension/cyber_world_generator.cpp",
+      "seconds": [
+        10.748048798999946,
+        10.873934719999966
+      ],
+      "mean_seconds": 10.810991759499956
+    },
+    {
+      "source": "godot/native_extension/material_baseline_file.cpp",
+      "seconds": [
+        0.31697977400000354,
+        0.37760786699993787
+      ],
+      "mean_seconds": 0.3472938204999707
+    },
+    {
+      "source": "godot/native_extension/persistent_area_storage.cpp",
+      "seconds": [
+        1.7921401620000097,
+        1.8497769339999195
+      ],
+      "mean_seconds": 1.8209585479999646
+    },
+    {
+      "source": "godot/native_extension/register_types.cpp",
+      "seconds": [
+        14.827373000000023,
+        15.344809434000013
+      ],
+      "mean_seconds": 15.086091217000018
+    },
+    {
+      "source": "native/src/world.cpp",
+      "seconds": [
+        15.810387517000038,
+        16.07771289099992
+      ],
+      "mean_seconds": 15.944050203999979
+    },
+    {
+      "source": "native/src/world_generation.cpp",
+      "seconds": [
+        12.679306683999982,
+        12.884232065999981
+      ],
+      "mean_seconds": 12.781769374999982
+    },
+    {
+      "source": "native/src/generation_fields.cpp",
+      "seconds": [
+        1.755185173999962,
+        1.7670289389999425
+      ],
+      "mean_seconds": 1.7611070564999523
+    },
+    {
+      "source": "native/src/generation_typed_fields.cpp",
+      "seconds": [
+        3.5842338150000046,
+        3.5594217170000775
+      ],
+      "mean_seconds": 3.571827766000041
+    },
+    {
+      "source": "native/src/generation_spatial.cpp",
+      "seconds": [
+        0.9928328319999764,
+        1.0340942839999343
+      ],
+      "mean_seconds": 1.0134635579999554
+    },
+    {
+      "source": "native/src/generation_grammar.cpp",
+      "seconds": [
+        7.033289402999969,
+        7.116683789000035
+      ],
+      "mean_seconds": 7.074986596000002
+    },
+    {
+      "source": "native/src/generation_planes.cpp",
+      "seconds": [
+        5.06318058100004,
+        5.098688996999954
+      ],
+      "mean_seconds": 5.080934788999997
+    },
+    {
+      "source": "native/src/render_snapshot.cpp",
+      "seconds": [
+        1.0764306840000017,
+        1.0144340110000485
+      ],
+      "mean_seconds": 1.0454323475000251
+    },
+    {
+      "source": "native/src/settled_world_discovery.cpp",
+      "seconds": [
+        3.3434960189999856,
+        3.343387589000031
+      ],
+      "mean_seconds": 3.3434418040000082
+    },
+    {
+      "source": "native/src/material_rules.cpp",
+      "seconds": [
+        0.32580629300002784,
+        0.326268902000038
+      ],
+      "mean_seconds": 0.3260375975000329
+    },
+    {
+      "source": "native/src/scheduler_geometry.cpp",
+      "seconds": [
+        0.2590760639999985,
+        0.2634071210000002
+      ],
+      "mean_seconds": 0.26124159249999934
+    }
+  ],
+  "means": {
+    "1": {
+      "user_cpu_seconds": 84.473072,
+      "system_cpu_seconds": 2.337598500000001,
+      "total_child_cpu_seconds": 86.8106705
+    },
+    "2": {
+      "user_cpu_seconds": 94.43242000000001,
+      "system_cpu_seconds": 6.3629635,
+      "total_child_cpu_seconds": 100.79538350000001
+    },
+    "difference_two_minus_one": {
+      "user_cpu_seconds": 9.959348000000006,
+      "system_cpu_seconds": 4.025364999999999,
+      "total_child_cpu_seconds": 13.984713000000013
+    }
+  },
+  "observed": {
+    "parallel_mean_sum_compile_elapsed_seconds": 91.97137158899986,
+    "parallel_mean_link_elapsed_seconds": 0.1548924800000009,
+    "parallel_mean_helper_elapsed_seconds": 47.423573749999974
+  },
+  "interpretation": [
+    "Every parallel arm still compiles the same sixteen translation units once and links once, using exact original flags and source order; no duplicate source compilation is observed.",
+    "Per-TU receipts measure elapsed time, not CPU time. The serial driver does not expose individual TU observations.",
+    "Child rusage includes the Python compiler owner and driver/compiler/assembler/linker descendants. The outer proof process CPU is outside this scope.",
+    "The new helper performs exact-identity process-table observations while compilers run; additional driver starts and concurrent contention also differ. Original data cannot partition the 13.984713 additional child CPU-seconds among these mechanisms.",
+    "The short link and largest per-TU elapsed values identify build-stage concentration but are not a complete timestamped dependency-path reconstruction.",
+    "Keep descendant ownership checks unchanged. A future dedicated same-host attribution control could compare direct serial, helper serial and helper parallel with per-process CPU observations while preserving the same process-result controls. No such control was run here."
+  ]
+}

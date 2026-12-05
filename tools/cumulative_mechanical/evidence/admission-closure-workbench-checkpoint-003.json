@@ -1,0 +1,164 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-checkpoint.v1",
+  "date_utc": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+  "tree": "e29b398b5d57244510766aadedee9ea1bd7d3ac1",
+  "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+  "native_build_tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+  "matched_inputs_current_source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+  "source_inputs_match": true,
+  "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+  "native_manifest_sha256": "da0d42b02c6bbd0b581d0fc979836db775e709f8aef718414f9920098528a193",
+  "native_original_artifact": {
+    "run_id": 47307671197,
+    "attempt": 1,
+    "artifact_id": 15827772604,
+    "zip_sha256": "e260abc3901f9cb00e9bd06f7114a0e876159783385287f5ed984c83a9fe4a3d"
+  },
+  "source_input_count": 150,
+  "build_input_count": 6,
+  "scope": "Exact-source Linux correction and focused ownership checks. Windows and final extracted evaluator execution remain independent requirements.",
+  "correction": {
+    "commit": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+    "boundary": "Persistent ordinary mechanics toolbar",
+    "original": "Every acquired native lease requires replacement after retirement. The toolbar incorrectly displayed that future fence as a current HELD state while its actual owner and open panel were healthy.",
+    "change": "Healthy active owner displays ON; fault/closing owner and retired World awaiting replacement retain HELD. Ownership, native time, saves, renderer and defaults are unchanged.",
+    "baseline_capture_sha256": "b86c197756d738885d63e6043da1c3f39d54600581ffd1f7361c46727154a1ba"
+  },
+  "executions": [
+    {
+      "name": "test_cumulative_mechanical_workbench",
+      "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+      "mode": "actual X11 Compatibility, Mesa llvmpipe,1920x1080",
+      "status": "passed",
+      "checks": 127,
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 29.568,
+      "log_sha256": "b6ddd2f9f0b0fdab55caefae5760dbe8f1e1981c5e71eb1ebefb69639418e057",
+      "result_sha256": "5c6f72f2b9b39ce24e6afa397a834354820f26e2389a905952b420ab74490ed9",
+      "captures": [
+        {
+          "specimen": "cumulative-mechanical-authoring",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "73da79f7d6d610d94ed9dcdb8a668acca635868df1f098e908a0ee8d2c7bad1e"
+        },
+        {
+          "specimen": "cumulative-mechanical-fragments",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "fa8ded8116097e180698ad26deab07dbda7d6c6f533d933e553c808166694dcd"
+        },
+        {
+          "specimen": "cumulative-mechanical-controls",
+          "width": 780,
+          "height": 620,
+          "sha256": "329ea4718f143cb033830f0dc7e946aaf5154c3ea21446e81e11c5cd8e747ac0"
+        },
+        {
+          "specimen": "cumulative-mechanical-inspector",
+          "width": 780,
+          "height": 620,
+          "sha256": "fb741ab36623fd677df53fa6f96a96df26a00c747189921f2383a53ad40b1ef0"
+        }
+      ],
+      "visual_review": "The ordinary toolbar visibly shows Structures ON while actual coherent bodies remain under the active same-World owner.",
+      "original_initialization_deadline_seconds": 60,
+      "fixture_sha256": "f1524f55dc05bcc3501ae43acd6dd5c550cf615493c9a877e6fe56d392158dc8"
+    },
+    {
+      "name": "test_cumulative_mechanical_navigation_recovery",
+      "source": "dbb95ee8cdfd8d01b27b84585916de0fdec64ab8",
+      "mode": "original registered headless mode",
+      "checks": 18,
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 13.644,
+      "diagnostic_error": false,
+      "timeout_seconds": 1200.0,
+      "log_sha256": "9d9a0b3edfca26fe1c4eae1ab8c027c774ef7011b21af6195fd4d6c056ff6d51",
+      "receipt_sha256": "880823dc4fc46b495737f4ff62062a47388024aac253dc54ce2695d7dcee3afd",
+      "scope": "Original actual retirement then injected ordinary scene-change Error; HELD toolbar/ENDED panel, native refusal, authored Restore and successful menu retry.",
+      "fixture_sha256": "32b742a822ac1b8c6ecb456ced9f7279d5bec381ff0909b7510ddd19fb4e047c"
+    },
+    {
+      "source": "343e9a95fd4e5243b3f74cbad1592f203efecc87",
+      "checks": 131,
+      "mode": "original registered headless mode",
+      "name": "test_workbench_authoring_patch",
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 3.006,
+      "diagnostic_error": false,
+      "timeout_seconds": 1200.0,
+      "log_sha256": "1694286c7668999b859cbbe38d5166d1b96c4a9e3606820d5eb6816bb4a39cee",
+      "receipt_sha256": "4808f0459ba89b31eaf3717e4ce9e1f57bfb0dff29d3313ac04b0e02dcb280e9",
+      "fixture_sha256": "1fea8485377fc070fd10e531f7afd664f304cdde1f27110c2410441575117cf3"
+    },
+    {
+      "source": "343e9a95fd4e5243b3f74cbad1592f203efecc87",
+      "checks": 45,
+      "mode": "original registered headless mode",
+      "name": "test_workbench_mechanical_retirement",
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 1.719,
+      "diagnostic_error": false,
+      "timeout_seconds": 1200.0,
+      "log_sha256": "7821b98789b1f56a8690f99b67dc240624b9107a57bc18572a2329ec748b27f2",
+      "receipt_sha256": "4808f0459ba89b31eaf3717e4ce9e1f57bfb0dff29d3313ac04b0e02dcb280e9",
+      "fixture_sha256": "77d94b12600c922e1841e8ed54a5e4c47686155955884f169367d7eae427fe71"
+    },
+    {
+      "source": "343e9a95fd4e5243b3f74cbad1592f203efecc87",
+      "checks": 42,
+      "mode": "original registered headless mode",
+      "name": "test_workbench_session_navigation",
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 16.951,
+      "diagnostic_error": false,
+      "timeout_seconds": 3940.0,
+      "log_sha256": "f3eed82a883daac8fca884b5aaaa8bf86f1a8fa2c903bde21b239c9173efe404",
+      "receipt_sha256": "4808f0459ba89b31eaf3717e4ce9e1f57bfb0dff29d3313ac04b0e02dcb280e9",
+      "fixture_sha256": "d30516267beedb1f5f7471d55c65edced0fc16eff9b2eec5beaefa891e1a7114"
+    }
+  ],
+  "owner_physical_acceptance": false,
+  "production_admitted": false,
+  "independent_delivery_review": {
+    "scope": "Source review and Python custody controls only, not actual archive execution or product qualification.",
+    "commits": [
+      "7defa9071cd945bd5f38e14467ddbc1778544048",
+      "33b2a439cf9e3e58775172e3405a6be5bc23b5bd",
+      "d9a53135936c4ea26f0c0b454f068e9284d1550a",
+      "faefe47aec254ee7978d45996b971fb082aeca78"
+    ],
+    "findings": [],
+    "publication_controls": {
+      "tests": 41,
+      "passed": 41,
+      "natural_exit": 0,
+      "seconds": 9.516
+    },
+    "extracted_replay_controls": {
+      "tests": 8,
+      "passed": 8,
+      "natural_exit": 0,
+      "seconds": 0.043
+    },
+    "reviewed": [
+      "No original Windows producer gate uses continue-on-error; package requires entire successful producer job. Standalone biology remains separate.",
+      "Receipt ZIP basename checked before extraction.",
+      "Allowlisted committed programme selection, exact blob hash and original artifact identity revalidated in publication provenance.",
+      "Eight publication trigger paths equal PUBLICATION_FILES; two-platform bound;142-minute step sum fits150-minute job.",
+      "Unchanged12-case direct-checkout gate retains1800-second total/600-second case limits with committed runtime, engine and frontier checks."
+    ]
+  }
+}

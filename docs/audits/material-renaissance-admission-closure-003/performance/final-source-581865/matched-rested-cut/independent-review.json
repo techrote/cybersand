@@ -1,0 +1,5439 @@
+{
+  "archive_custody": {
+    "archive_bytes": 8408010,
+    "archive_members": 206,
+    "archive_sha256": "b251c08175b517abbd1b783b7e9eb869058af23c151553ac9d2f413efa37306f",
+    "artifact_id": 15701135983,
+    "artifact_name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "download_receipt_sha256": "a309aff7968a0787dffda958ca71f013dd292d11b687f532502d1eff00bba481"
+  },
+  "archive_sha256": "b251c08175b517abbd1b783b7e9eb869058af23c151553ac9d2f413efa37306f",
+  "groups": [
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "common_completed_prefix_ticks": 49152,
+      "complete_full_window_population": true,
+      "damage_speedups": {
+        "active_response": {
+          "candidate_max_ms": [
+            8.756996,
+            8.681086
+          ],
+          "candidate_over_control": 2.219858708580364,
+          "candidate_p95_ms": [
+            7.125899,
+            7.034607
+          ],
+          "candidate_p99_ms": [
+            7.960684,
+            7.8978
+          ],
+          "candidate_ticks_per_second": [
+            327.36747221707355,
+            329.3928773682063
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            22.095204,
+            22.206713
+          ],
+          "control_p95_ms": [
+            12.407904,
+            12.433301
+          ],
+          "control_p99_ms": [
+            17.524205,
+            17.623733
+          ],
+          "control_ticks_per_second": [
+            148.24427460815167,
+            147.61255044414582
+          ]
+        },
+        "final_post_cut_rest": {
+          "candidate_max_ms": [
+            0.019287,
+            0.021591
+          ],
+          "candidate_over_control": 11.108169824448536,
+          "candidate_p95_ms": [
+            0.00067,
+            0.000674
+          ],
+          "candidate_p99_ms": [
+            0.000868,
+            0.000869
+          ],
+          "candidate_ticks_per_second": [
+            1502641.8308523563,
+            1496177.9488881817
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.514676,
+            1.515117
+          ],
+          "control_p95_ms": [
+            0.005537,
+            0.005566
+          ],
+          "control_p99_ms": [
+            0.00624,
+            0.013572
+          ],
+          "control_ticks_per_second": [
+            136063.61763942125,
+            133901.6266027295
+          ]
+        },
+        "post_cut": {
+          "candidate_max_ms": [
+            8.756996,
+            8.681086
+          ],
+          "candidate_over_control": 2.2638525410088577,
+          "candidate_p95_ms": [
+            0.000874,
+            0.000875
+          ],
+          "candidate_p99_ms": [
+            4.171657,
+            4.150324
+          ],
+          "candidate_ticks_per_second": [
+            7724.3208272938155,
+            7771.707702249363
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            22.095204,
+            22.206713
+          ],
+          "control_p95_ms": [
+            0.010549,
+            0.015077
+          ],
+          "control_p99_ms": [
+            9.308034,
+            9.335627
+          ],
+          "control_ticks_per_second": [
+            3430.286717761235,
+            3414.694679586123
+          ]
+        },
+        "pre_cut": {
+          "candidate_max_ms": [
+            10.535671,
+            11.049955
+          ],
+          "candidate_over_control": 3.299914538938389,
+          "candidate_p95_ms": [
+            6.309337,
+            6.311003
+          ],
+          "candidate_p99_ms": [
+            7.059822,
+            7.046355
+          ],
+          "candidate_ticks_per_second": [
+            1014.1843655755755,
+            1016.157315728178
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            23.799226,
+            23.418772
+          ],
+          "control_p95_ms": [
+            19.71124,
+            19.787916
+          ],
+          "control_p99_ms": [
+            21.784522,
+            21.833304
+          ],
+          "control_ticks_per_second": [
+            308.11121151501214,
+            307.1597772776043
+          ]
+        },
+        "response_until_final_rest": {
+          "candidate_max_ms": [
+            8.756996,
+            8.681086
+          ],
+          "candidate_over_control": 2.219858708580364,
+          "candidate_p95_ms": [
+            7.125899,
+            7.034607
+          ],
+          "candidate_p99_ms": [
+            7.960684,
+            7.8978
+          ],
+          "candidate_ticks_per_second": [
+            327.36747221707355,
+            329.3928773682063
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            22.095204,
+            22.206713
+          ],
+          "control_p95_ms": [
+            12.407904,
+            12.433301
+          ],
+          "control_p99_ms": [
+            17.524205,
+            17.623733
+          ],
+          "control_ticks_per_second": [
+            148.24427460815167,
+            147.61255044414582
+          ]
+        }
+      },
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 22.095204,
+                "native_seconds": 4.661225547,
+                "observed_workers_maximum": 1,
+                "p50_ms": 7.307171,
+                "p95_ms": 12.407904,
+                "p99_ms": 17.524205,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 148.24427460815167,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.514676,
+                "native_seconds": 0.115343104,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.005371,
+                "p95_ms": 0.005537,
+                "p99_ms": 0.00624,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 136063.61763942125,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 22.095204,
+                "native_seconds": 4.776568651,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.005382,
+                "p95_ms": 0.010549,
+                "p99_ms": 9.308034,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 3430.286717761235,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 23.799226,
+                "native_seconds": 106.347963902,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.00541,
+                "p95_ms": 19.71124,
+                "p99_ms": 21.784522,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 308.11121151501214,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 22.095204,
+                "native_seconds": 4.661225547,
+                "observed_workers_maximum": 1,
+                "p50_ms": 7.307171,
+                "p95_ms": 12.407904,
+                "p99_ms": 17.524205,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 148.24427460815167,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 111.124532553,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 229634048,
+          "phases": {
+            "active": {
+              "maximum_ms": 23.799226,
+              "native_seconds": 110.826510848,
+              "observed_workers_maximum": 1,
+              "p50_ms": 10.860497,
+              "p95_ms": 21.678437,
+              "p99_ms": 22.084806,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 81.06363659072217,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 23.799226,
+              "native_seconds": 111.124532553,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.005402,
+              "p95_ms": 18.075563,
+              "p99_ms": 21.63827,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 442.31457150613727,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.562729,
+              "native_seconds": 0.298021705,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005379,
+              "p95_ms": 0.005528,
+              "p99_ms": 0.006351,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 134782.12937544263,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.562729,
+              "native_seconds": 0.102891236,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.638964,
+              "p95_ms": 0.656112,
+              "p99_ms": 1.514676,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1525.8831179751792,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.031967,
+              "native_seconds": 0.195130469,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005378,
+              "p95_ms": 0.005525,
+              "p99_ms": 0.00567,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 205047.42393664827,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 110.826510848,
+            "active_tick_p50_ms": 10.860497,
+            "active_tick_p95_ms": 21.678437,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 81.0636365907,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.089870109,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 111.124532553,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 105193544,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930472,
+            "process_seconds": 111.679048981,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.298021705,
+            "rest_tick_p50_ms": 0.005379,
+            "rest_tick_p95_ms": 0.005528,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 442.314571506,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 23.799226,
+            "tick_p50_ms": 0.005402,
+            "tick_p95_ms": 18.075563,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 111.71244129,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 8.756996,
+                "native_seconds": 2.110777822,
+                "observed_workers_maximum": 1,
+                "p50_ms": 3.063623,
+                "p95_ms": 7.125899,
+                "p99_ms": 7.960684,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 327.36747221707355,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.019287,
+                "native_seconds": 0.010444272,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000652,
+                "p95_ms": 0.00067,
+                "p99_ms": 0.000868,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1502641.8308523563,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 8.756996,
+                "native_seconds": 2.121222094,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.000652,
+                "p95_ms": 0.000874,
+                "p99_ms": 4.171657,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 7724.3208272938155,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 10.535671,
+                "native_seconds": 32.308721286,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.000654,
+                "p95_ms": 6.309337,
+                "p99_ms": 7.059822,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1014.1843655755755,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 8.756996,
+                "native_seconds": 2.110777822,
+                "observed_workers_maximum": 1,
+                "p50_ms": 3.063623,
+                "p95_ms": 7.125899,
+                "p99_ms": 7.960684,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 327.36747221707355,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 34.42994338,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 229863424,
+          "phases": {
+            "active": {
+              "maximum_ms": 10.535671,
+              "native_seconds": 34.40319954,
+              "observed_workers_maximum": 1,
+              "p50_ms": 3.144768,
+              "p95_ms": 7.023899,
+              "p99_ms": 7.237906,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 261.1385022359464,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 10.535671,
+              "native_seconds": 34.42994338,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.000653,
+              "p95_ms": 5.617222,
+              "p99_ms": 7.003462,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 1427.5945637642812,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.019287,
+              "native_seconds": 0.02674384,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000652,
+              "p95_ms": 0.000671,
+              "p99_ms": 0.00087,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1501953.3470137422,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.019287,
+              "native_seconds": 0.000164028,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000871,
+              "p95_ms": 0.000897,
+              "p99_ms": 0.008225,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 957153.6566927597,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.012488,
+              "native_seconds": 0.026579812,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000652,
+              "p95_ms": 0.00067,
+              "p99_ms": 0.000725,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1505315.3874828008,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 34.40319954,
+            "active_tick_p50_ms": 3.144768,
+            "active_tick_p95_ms": 7.023899,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 261.138502236,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008170738,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 34.42994338,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 105356440,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001128,
+            "process_seconds": 34.980736912,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.02674384,
+            "rest_tick_p50_ms": 0.000652,
+            "rest_tick_p95_ms": 0.000671,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 1427.59456376,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 10.535671,
+            "tick_p50_ms": 0.000653,
+            "tick_p95_ms": 5.617222,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 35.04001649699998,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 8.681086,
+                "native_seconds": 2.097798852,
+                "observed_workers_maximum": 1,
+                "p50_ms": 3.031088,
+                "p95_ms": 7.034607,
+                "p99_ms": 7.8978,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 329.3928773682063,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.021591,
+                "native_seconds": 0.010489394,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000655,
+                "p95_ms": 0.000674,
+                "p99_ms": 0.000869,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1496177.9488881817,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 8.681086,
+                "native_seconds": 2.108288246,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.000655,
+                "p95_ms": 0.000875,
+                "p99_ms": 4.150324,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 7771.707702249363,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 11.049955,
+                "native_seconds": 32.245991337,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.000657,
+                "p95_ms": 6.311003,
+                "p99_ms": 7.046355,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1016.157315728178,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 8.681086,
+                "native_seconds": 2.097798852,
+                "observed_workers_maximum": 1,
+                "p50_ms": 3.031088,
+                "p95_ms": 7.034607,
+                "p99_ms": 7.8978,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 329.3928773682063,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 34.354279583,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 229896192,
+          "phases": {
+            "active": {
+              "maximum_ms": 11.049955,
+              "native_seconds": 34.327433943,
+              "observed_workers_maximum": 1,
+              "p50_ms": 3.107707,
+              "p95_ms": 6.999974,
+              "p99_ms": 7.212581,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 261.714872568621,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 11.049955,
+              "native_seconds": 34.354279583,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.000656,
+              "p95_ms": 5.605091,
+              "p99_ms": 6.977535,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 1430.738778301221,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.021591,
+              "native_seconds": 0.02684564,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000655,
+              "p95_ms": 0.000674,
+              "p99_ms": 0.000869,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1496257.865336792,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.021591,
+              "native_seconds": 0.000170018,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000872,
+              "p95_ms": 0.000903,
+              "p99_ms": 0.008961,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 923431.636650237,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.018493,
+              "native_seconds": 0.026675622,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000655,
+              "p95_ms": 0.000674,
+              "p99_ms": 0.000699,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1499908.7931295473,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 34.327433943,
+            "active_tick_p50_ms": 3.107707,
+            "active_tick_p95_ms": 6.999974,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 261.714872569,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008193426,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 34.354279583,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 105356440,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001128,
+            "process_seconds": 34.908513835,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.02684564,
+            "rest_tick_p50_ms": 0.000655,
+            "rest_tick_p95_ms": 0.000674,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 1430.7387783,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 11.049955,
+            "tick_p50_ms": 0.000656,
+            "tick_p95_ms": 5.605091,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 34.936520710000025,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 22.206713,
+                "native_seconds": 4.681173775,
+                "observed_workers_maximum": 1,
+                "p50_ms": 7.218037,
+                "p95_ms": 12.433301,
+                "p99_ms": 17.623733,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 147.61255044414582,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.515117,
+                "native_seconds": 0.117205447,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.005409,
+                "p95_ms": 0.005566,
+                "p99_ms": 0.013572,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 133901.6266027295,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 22.206713,
+                "native_seconds": 4.798379222,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.005413,
+                "p95_ms": 0.015077,
+                "p99_ms": 9.335627,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 3414.694679586123,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 23.418772,
+                "native_seconds": 106.677379084,
+                "observed_workers_maximum": 1,
+                "p50_ms": 0.005423,
+                "p95_ms": 19.787916,
+                "p99_ms": 21.833304,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 307.1597772776043,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 22.206713,
+                "native_seconds": 4.681173775,
+                "observed_workers_maximum": 1,
+                "p50_ms": 7.218037,
+                "p95_ms": 12.433301,
+                "p99_ms": 17.623733,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 147.61255044414582,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 111.475758306,
+          "observed_worker_population": [
+            0,
+            1
+          ],
+          "peak_process_rss_bytes": 229625856,
+          "phases": {
+            "active": {
+              "maximum_ms": 23.418772,
+              "native_seconds": 111.172618643,
+              "observed_workers_maximum": 1,
+              "p50_ms": 10.901013,
+              "p95_ms": 21.730677,
+              "p99_ms": 22.115757,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 80.81126548659991,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 23.418772,
+              "native_seconds": 111.475758306,
+              "observed_workers_maximum": 1,
+              "p50_ms": 0.00542,
+              "p95_ms": 18.128302,
+              "p99_ms": 21.692919,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 440.9209746308985,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.515117,
+              "native_seconds": 0.303139663,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005401,
+              "p95_ms": 0.005572,
+              "p99_ms": 0.01288,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 132506.57997861534,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.515117,
+              "native_seconds": 0.102121229,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.636757,
+              "p95_ms": 0.666044,
+              "p99_ms": 1.475178,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1537.3884699331222,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.024398,
+              "native_seconds": 0.201018434,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005401,
+              "p95_ms": 0.005566,
+              "p99_ms": 0.006521,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 199041.44711424824,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 111.172618643,
+            "active_tick_p50_ms": 10.901013,
+            "active_tick_p95_ms": 21.730677,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 80.8112654866,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 1,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.091531794,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 111.475758306,
+            "nominal_scale_tier": 0,
+            "observed_workers": 1,
+            "owned_storage_estimate_bytes": 105193544,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930472,
+            "process_seconds": 112.035693863,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.303139663,
+            "rest_tick_p50_ms": 0.005401,
+            "rest_tick_p95_ms": 0.005572,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 440.920974631,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 23.418772,
+            "tick_p50_ms": 0.00542,
+            "tick_p95_ms": 18.128302,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 112.12723680700003,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 1,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            10.535671,
+            11.049955
+          ],
+          "candidate_over_control": 3.229984192081972,
+          "candidate_p95_ms": [
+            7.023899,
+            6.999974
+          ],
+          "candidate_p99_ms": [
+            7.237906,
+            7.212581
+          ],
+          "candidate_ticks_per_second": [
+            261.1385022359464,
+            261.714872568621
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            23.799226,
+            23.418772
+          ],
+          "control_p95_ms": [
+            21.678437,
+            21.730677
+          ],
+          "control_p99_ms": [
+            22.084806,
+            22.115757
+          ],
+          "control_ticks_per_second": [
+            81.06363659072217,
+            80.81126548659991
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            10.535671,
+            11.049955
+          ],
+          "candidate_over_control": 3.236207322686293,
+          "candidate_p95_ms": [
+            5.617222,
+            5.605091
+          ],
+          "candidate_p99_ms": [
+            7.003462,
+            6.977535
+          ],
+          "candidate_ticks_per_second": [
+            1427.5945637642812,
+            1430.738778301221
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            23.799226,
+            23.418772
+          ],
+          "control_p95_ms": [
+            18.075563,
+            18.128302
+          ],
+          "control_p99_ms": [
+            21.63827,
+            21.692919
+          ],
+          "control_ticks_per_second": [
+            442.31457150613727,
+            440.9209746308985
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.019287,
+            0.021591
+          ],
+          "candidate_over_control": 11.217126303599384,
+          "candidate_p95_ms": [
+            0.000671,
+            0.000674
+          ],
+          "candidate_p99_ms": [
+            0.00087,
+            0.000869
+          ],
+          "candidate_ticks_per_second": [
+            1501953.3470137422,
+            1496257.865336792
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.562729,
+            1.515117
+          ],
+          "control_p95_ms": [
+            0.005528,
+            0.005572
+          ],
+          "control_p99_ms": [
+            0.006351,
+            0.01288
+          ],
+          "control_ticks_per_second": [
+            134782.12937544263,
+            132506.57997861534
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.019287,
+            0.021591
+          ],
+          "candidate_over_control": 613.9139933808872,
+          "candidate_p95_ms": [
+            0.000897,
+            0.000903
+          ],
+          "candidate_p99_ms": [
+            0.008225,
+            0.008961
+          ],
+          "candidate_ticks_per_second": [
+            957153.6566927597,
+            923431.636650237
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.562729,
+            1.515117
+          ],
+          "control_p95_ms": [
+            0.656112,
+            0.666044
+          ],
+          "control_p99_ms": [
+            1.514676,
+            1.475178
+          ],
+          "control_ticks_per_second": [
+            1525.8831179751792,
+            1537.3884699331222
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.012488,
+            0.018493
+          ],
+          "candidate_over_control": 7.437037730825874,
+          "candidate_p95_ms": [
+            0.00067,
+            0.000674
+          ],
+          "candidate_p99_ms": [
+            0.000725,
+            0.000699
+          ],
+          "candidate_ticks_per_second": [
+            1505315.3874828008,
+            1499908.7931295473
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.031967,
+            0.024398
+          ],
+          "control_p95_ms": [
+            0.005525,
+            0.005566
+          ],
+          "control_p99_ms": [
+            0.00567,
+            0.006521
+          ],
+          "control_ticks_per_second": [
+            205047.42393664827,
+            199041.44711424824
+          ]
+        }
+      }
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "common_completed_prefix_ticks": 49152,
+      "complete_full_window_population": true,
+      "damage_speedups": {
+        "active_response": {
+          "candidate_max_ms": [
+            4.736309,
+            5.952744
+          ],
+          "candidate_over_control": 2.1366004034782318,
+          "candidate_p95_ms": [
+            3.861662,
+            3.930034
+          ],
+          "candidate_p99_ms": [
+            4.388467,
+            4.416734
+          ],
+          "candidate_ticks_per_second": [
+            535.5107779181478,
+            531.6075966974831
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            12.0794,
+            12.108945
+          ],
+          "control_p95_ms": [
+            6.78478,
+            6.669769
+          ],
+          "control_p99_ms": [
+            9.806854,
+            9.413268
+          ],
+          "control_ticks_per_second": [
+            248.4408494066803,
+            251.00601622080865
+          ]
+        },
+        "final_post_cut_rest": {
+          "candidate_max_ms": [
+            0.021549,
+            0.018532
+          ],
+          "candidate_over_control": 10.378768192758617,
+          "candidate_p95_ms": [
+            0.000674,
+            0.00068
+          ],
+          "candidate_p99_ms": [
+            0.000869,
+            0.000878
+          ],
+          "candidate_ticks_per_second": [
+            1496831.2271765189,
+            1494368.789154695
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.590617,
+            1.704578
+          ],
+          "control_p95_ms": [
+            0.005521,
+            0.005451
+          ],
+          "control_p99_ms": [
+            0.0075,
+            0.006079
+          ],
+          "control_ticks_per_second": [
+            144569.9356234517,
+            143633.82428113965
+          ]
+        },
+        "post_cut": {
+          "candidate_max_ms": [
+            4.736309,
+            5.952744
+          ],
+          "candidate_over_control": 2.2028518757900795,
+          "candidate_p95_ms": [
+            0.000882,
+            0.000892
+          ],
+          "candidate_p99_ms": [
+            2.379355,
+            2.396868
+          ],
+          "candidate_ticks_per_second": [
+            12595.691267314996,
+            12504.454697676709
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            12.0794,
+            12.108945
+          ],
+          "control_p95_ms": [
+            0.012599,
+            0.013673
+          ],
+          "control_p99_ms": [
+            5.076043,
+            5.05508
+          ],
+          "control_ticks_per_second": [
+            5669.741243290279,
+            5724.645388352501
+          ]
+        },
+        "pre_cut": {
+          "candidate_max_ms": [
+            8.111176,
+            6.372248
+          ],
+          "candidate_over_control": 3.169045691331929,
+          "candidate_p95_ms": [
+            3.553782,
+            3.52575
+          ],
+          "candidate_p99_ms": [
+            3.902215,
+            3.890935
+          ],
+          "candidate_ticks_per_second": [
+            1689.2678425571567,
+            1691.287078108434
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            18.262995,
+            18.345195
+          ],
+          "control_p95_ms": [
+            10.434165,
+            10.460979
+          ],
+          "control_p99_ms": [
+            12.025524,
+            12.081424
+          ],
+          "control_ticks_per_second": [
+            534.1136036329337,
+            532.6286430668181
+          ]
+        },
+        "response_until_final_rest": {
+          "candidate_max_ms": [
+            4.736309,
+            5.952744
+          ],
+          "candidate_over_control": 2.1366004034782318,
+          "candidate_p95_ms": [
+            3.861662,
+            3.930034
+          ],
+          "candidate_p99_ms": [
+            4.388467,
+            4.416734
+          ],
+          "candidate_ticks_per_second": [
+            535.5107779181478,
+            531.6075966974831
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            12.0794,
+            12.108945
+          ],
+          "control_p95_ms": [
+            6.78478,
+            6.669769
+          ],
+          "control_p99_ms": [
+            9.806854,
+            9.413268
+          ],
+          "control_ticks_per_second": [
+            248.4408494066803,
+            251.00601622080865
+          ]
+        }
+      },
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 12.0794,
+                "native_seconds": 2.78134615,
+                "observed_workers_maximum": 2,
+                "p50_ms": 4.1299,
+                "p95_ms": 6.78478,
+                "p99_ms": 9.806854,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 248.4408494066803,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.590617,
+                "native_seconds": 0.108556457,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.003938,
+                "p95_ms": 0.005521,
+                "p99_ms": 0.0075,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 144569.9356234517,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 12.0794,
+                "native_seconds": 2.889902607,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.003941,
+                "p95_ms": 0.012599,
+                "p99_ms": 5.076043,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 5669.741243290279,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 18.262995,
+                "native_seconds": 61.348371914,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.003972,
+                "p95_ms": 10.434165,
+                "p99_ms": 12.025524,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 534.1136036329337,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 12.0794,
+                "native_seconds": 2.78134615,
+                "observed_workers_maximum": 2,
+                "p50_ms": 4.1299,
+                "p95_ms": 6.78478,
+                "p99_ms": 9.806854,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 248.4408494066803,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 64.238274521,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 229720064,
+          "phases": {
+            "active": {
+              "maximum_ms": 18.262995,
+              "native_seconds": 63.960530356,
+              "observed_workers_maximum": 2,
+              "p50_ms": 5.86643,
+              "p95_ms": 11.960605,
+              "p99_ms": 12.285876,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 140.46162453618913,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 18.262995,
+              "native_seconds": 64.238274521,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.003947,
+              "p95_ms": 9.799472,
+              "p99_ms": 11.94141,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 765.1513115273951,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.726726,
+              "native_seconds": 0.277744165,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.003926,
+              "p95_ms": 0.005498,
+              "p99_ms": 0.006837,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 144622.3001660539,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.726726,
+              "native_seconds": 0.104452029,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.641868,
+              "p95_ms": 0.669013,
+              "p99_ms": 1.647102,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1503.0823384005303,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.038054,
+              "native_seconds": 0.173292136,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.003926,
+              "p95_ms": 0.005495,
+              "p99_ms": 0.005648,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 230887.56895465817,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 63.960530356,
+            "active_tick_p50_ms": 5.86643,
+            "active_tick_p95_ms": 11.960605,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 140.461624536,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.084086671,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 64.238274521,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 105193872,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930800,
+            "process_seconds": 64.794032991,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.277744165,
+            "rest_tick_p50_ms": 0.003926,
+            "rest_tick_p95_ms": 0.005498,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 765.151311527,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 18.262995,
+            "tick_p50_ms": 0.003947,
+            "tick_p95_ms": 9.799472,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 64.855162979,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 4.736309,
+                "native_seconds": 1.290356849,
+                "observed_workers_maximum": 2,
+                "p50_ms": 1.846357,
+                "p95_ms": 3.861662,
+                "p99_ms": 4.388467,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 535.5107779181478,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.021549,
+                "native_seconds": 0.010484816,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000653,
+                "p95_ms": 0.000674,
+                "p99_ms": 0.000869,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1496831.2271765189,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 4.736309,
+                "native_seconds": 1.300841665,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.000653,
+                "p95_ms": 0.000882,
+                "p99_ms": 2.379355,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 12595.691267314996,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 8.111176,
+                "native_seconds": 19.397160814,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.000656,
+                "p95_ms": 3.553782,
+                "p99_ms": 3.902215,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1689.2678425571567,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 4.736309,
+                "native_seconds": 1.290356849,
+                "observed_workers_maximum": 2,
+                "p50_ms": 1.846357,
+                "p95_ms": 3.861662,
+                "p99_ms": 4.388467,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 535.5107779181478,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 20.698002479,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 230019072,
+          "phases": {
+            "active": {
+              "maximum_ms": 8.111176,
+              "native_seconds": 20.671218051,
+              "observed_workers_maximum": 2,
+              "p50_ms": 1.99262,
+              "p95_ms": 3.881412,
+              "p99_ms": 4.448438,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 434.6139631363129,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 8.111176,
+              "native_seconds": 20.698002479,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.000655,
+              "p95_ms": 3.164437,
+              "p99_ms": 3.870895,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 2374.721910960691,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.021549,
+              "native_seconds": 0.026784428,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000653,
+              "p95_ms": 0.000674,
+              "p99_ms": 0.000869,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1499677.3498392424,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.021549,
+              "native_seconds": 0.000171974,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.00087,
+              "p95_ms": 0.000897,
+              "p99_ms": 0.014836,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 912928.6985241955,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.010612,
+              "native_seconds": 0.026612454,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000653,
+              "p95_ms": 0.000673,
+              "p99_ms": 0.000798,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1503469.0149206081,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 20.671218051,
+            "active_tick_p50_ms": 1.99262,
+            "active_tick_p95_ms": 3.881412,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 434.613963136,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008204082,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 20.698002479,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 105356768,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001456,
+            "process_seconds": 21.261399266,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.026784428,
+            "rest_tick_p50_ms": 0.000653,
+            "rest_tick_p95_ms": 0.000674,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 2374.72191096,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 8.111176,
+            "tick_p50_ms": 0.000655,
+            "tick_p95_ms": 3.164437,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 21.323029325999983,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 5.952744,
+                "native_seconds": 1.299830936,
+                "observed_workers_maximum": 2,
+                "p50_ms": 1.846408,
+                "p95_ms": 3.930034,
+                "p99_ms": 4.416734,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 531.6075966974831,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.018532,
+                "native_seconds": 0.010502093,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000653,
+                "p95_ms": 0.00068,
+                "p99_ms": 0.000878,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1494368.789154695,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 5.952744,
+                "native_seconds": 1.310333029,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.000654,
+                "p95_ms": 0.000892,
+                "p99_ms": 2.396868,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 12504.454697676709,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 6.372248,
+                "native_seconds": 19.374002453,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.000655,
+                "p95_ms": 3.52575,
+                "p99_ms": 3.890935,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1691.287078108434,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 5.952744,
+                "native_seconds": 1.299830936,
+                "observed_workers_maximum": 2,
+                "p50_ms": 1.846408,
+                "p95_ms": 3.930034,
+                "p99_ms": 4.416734,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 531.6075966974831,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 20.684335482,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 229859328,
+          "phases": {
+            "active": {
+              "maximum_ms": 6.372248,
+              "native_seconds": 20.657512058,
+              "observed_workers_maximum": 2,
+              "p50_ms": 1.949597,
+              "p95_ms": 3.867315,
+              "p99_ms": 4.255381,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 434.90232389920266,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 6.372248,
+              "native_seconds": 20.684335482,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.000655,
+              "p95_ms": 3.16589,
+              "p99_ms": 3.858821,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 2376.290988065497,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.018532,
+              "native_seconds": 0.026823424,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000652,
+              "p95_ms": 0.000678,
+              "p99_ms": 0.000875,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1497497.1129711107,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.018532,
+              "native_seconds": 0.000167629,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000868,
+              "p95_ms": 0.000904,
+              "p99_ms": 0.013228,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 936592.1171157735,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.008655,
+              "native_seconds": 0.026655795,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000652,
+              "p95_ms": 0.000677,
+              "p99_ms": 0.000794,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1501024.448905013,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 20.657512058,
+            "active_tick_p50_ms": 1.949597,
+            "active_tick_p95_ms": 3.867315,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 434.902323899,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008209772,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 20.684335482,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 105356768,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001456,
+            "process_seconds": 21.248321248,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.026823424,
+            "rest_tick_p50_ms": 0.000652,
+            "rest_tick_p95_ms": 0.000678,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 2376.29098807,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 6.372248,
+            "tick_p50_ms": 0.000655,
+            "tick_p95_ms": 3.16589,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 21.32205581400001,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 12.108945,
+                "native_seconds": 2.752922063,
+                "observed_workers_maximum": 2,
+                "p50_ms": 4.106018,
+                "p95_ms": 6.669769,
+                "p99_ms": 9.413268,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 251.00601622080865,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.704578,
+                "native_seconds": 0.109263957,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.003946,
+                "p95_ms": 0.005451,
+                "p99_ms": 0.006079,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 143633.82428113965,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 12.108945,
+                "native_seconds": 2.86218602,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.003948,
+                "p95_ms": 0.013673,
+                "p99_ms": 5.05508,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 5724.645388352501,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 18.345195,
+                "native_seconds": 61.519410243,
+                "observed_workers_maximum": 2,
+                "p50_ms": 0.00394,
+                "p95_ms": 10.460979,
+                "p99_ms": 12.081424,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 532.6286430668181,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 12.108945,
+                "native_seconds": 2.752922063,
+                "observed_workers_maximum": 2,
+                "p50_ms": 4.106018,
+                "p95_ms": 6.669769,
+                "p99_ms": 9.413268,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 251.00601622080865,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 64.381596263,
+          "observed_worker_population": [
+            0,
+            1,
+            2
+          ],
+          "peak_process_rss_bytes": 229728256,
+          "phases": {
+            "active": {
+              "maximum_ms": 18.345195,
+              "native_seconds": 64.103613755,
+              "observed_workers_maximum": 2,
+              "p50_ms": 5.887479,
+              "p95_ms": 12.005634,
+              "p99_ms": 12.34911,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 140.14810513392092,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 18.345195,
+              "native_seconds": 64.381596263,
+              "observed_workers_maximum": 2,
+              "p50_ms": 0.003946,
+              "p95_ms": 9.905367,
+              "p99_ms": 11.982854,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 763.4479859619072,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.707175,
+              "native_seconds": 0.277982508,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.003931,
+              "p95_ms": 0.005454,
+              "p99_ms": 0.00764,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 144498.30059091345,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.707175,
+              "native_seconds": 0.105495743,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.640053,
+              "p95_ms": 0.688094,
+              "p99_ms": 1.704578,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1488.2117091682078,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.040632,
+              "native_seconds": 0.172486765,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.003931,
+              "p95_ms": 0.005449,
+              "p99_ms": 0.005648,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 231965.62356537906,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 64.103613755,
+            "active_tick_p50_ms": 5.887479,
+            "active_tick_p95_ms": 12.005634,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 140.148105134,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 2,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.083634739,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 64.381596263,
+            "nominal_scale_tier": 0,
+            "observed_workers": 2,
+            "owned_storage_estimate_bytes": 105193872,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930800,
+            "process_seconds": 64.95014997,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.277982508,
+            "rest_tick_p50_ms": 0.003931,
+            "rest_tick_p95_ms": 0.005454,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 763.447985962,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 18.345195,
+            "tick_p50_ms": 0.003946,
+            "tick_p95_ms": 9.905367,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 64.9729255090001,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 2,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            8.111176,
+            6.372248
+          ],
+          "candidate_over_control": 3.098667633719383,
+          "candidate_p95_ms": [
+            3.881412,
+            3.867315
+          ],
+          "candidate_p99_ms": [
+            4.448438,
+            4.255381
+          ],
+          "candidate_ticks_per_second": [
+            434.6139631363129,
+            434.90232389920266
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            18.262995,
+            18.345195
+          ],
+          "control_p95_ms": [
+            11.960605,
+            12.005634
+          ],
+          "control_p99_ms": [
+            12.285876,
+            12.34911
+          ],
+          "control_ticks_per_second": [
+            140.46162453618913,
+            140.14810513392092
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            8.111176,
+            6.372248
+          ],
+          "candidate_over_control": 3.1080826131672588,
+          "candidate_p95_ms": [
+            3.164437,
+            3.16589
+          ],
+          "candidate_p99_ms": [
+            3.870895,
+            3.858821
+          ],
+          "candidate_ticks_per_second": [
+            2374.721910960691,
+            2376.290988065497
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            18.262995,
+            18.345195
+          ],
+          "control_p95_ms": [
+            9.799472,
+            9.905367
+          ],
+          "control_p99_ms": [
+            11.94141,
+            11.982854
+          ],
+          "control_ticks_per_second": [
+            765.1513115273951,
+            763.4479859619072
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.021549,
+            0.018532
+          ],
+          "candidate_over_control": 10.366519905407074,
+          "candidate_p95_ms": [
+            0.000674,
+            0.000678
+          ],
+          "candidate_p99_ms": [
+            0.000869,
+            0.000875
+          ],
+          "candidate_ticks_per_second": [
+            1499677.3498392424,
+            1497497.1129711107
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.726726,
+            1.707175
+          ],
+          "control_p95_ms": [
+            0.005498,
+            0.005454
+          ],
+          "control_p99_ms": [
+            0.006837,
+            0.00764
+          ],
+          "control_ticks_per_second": [
+            144622.3001660539,
+            144498.30059091345
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.021549,
+            0.018532
+          ],
+          "candidate_over_control": 618.3012389381181,
+          "candidate_p95_ms": [
+            0.000897,
+            0.000904
+          ],
+          "candidate_p99_ms": [
+            0.014836,
+            0.013228
+          ],
+          "candidate_ticks_per_second": [
+            912928.6985241955,
+            936592.1171157735
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.726726,
+            1.707175
+          ],
+          "control_p95_ms": [
+            0.669013,
+            0.688094
+          ],
+          "control_p99_ms": [
+            1.647102,
+            1.704578
+          ],
+          "control_ticks_per_second": [
+            1503.0823384005303,
+            1488.2117091682078
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.010612,
+            0.008655
+          ],
+          "candidate_over_control": 6.491244983031104,
+          "candidate_p95_ms": [
+            0.000673,
+            0.000677
+          ],
+          "candidate_p99_ms": [
+            0.000798,
+            0.000794
+          ],
+          "candidate_ticks_per_second": [
+            1503469.0149206081,
+            1501024.448905013
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.038054,
+            0.040632
+          ],
+          "control_p95_ms": [
+            0.005495,
+            0.005449
+          ],
+          "control_p99_ms": [
+            0.005648,
+            0.005648
+          ],
+          "control_ticks_per_second": [
+            230887.56895465817,
+            231965.62356537906
+          ]
+        }
+      }
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "common_completed_prefix_ticks": 49152,
+      "complete_full_window_population": true,
+      "damage_speedups": {
+        "active_response": {
+          "candidate_max_ms": [
+            4.506617,
+            4.710423
+          ],
+          "candidate_over_control": 2.0147109929970504,
+          "candidate_p95_ms": [
+            3.571517,
+            3.529133
+          ],
+          "candidate_p99_ms": [
+            4.072753,
+            4.061193
+          ],
+          "candidate_ticks_per_second": [
+            563.398037668328,
+            569.4881359125914
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            10.687316,
+            10.561318
+          ],
+          "control_p95_ms": [
+            5.572746,
+            5.945272
+          ],
+          "control_p99_ms": [
+            8.643926,
+            8.273464
+          ],
+          "control_ticks_per_second": [
+            280.1319387540026,
+            282.1751005775577
+          ]
+        },
+        "final_post_cut_rest": {
+          "candidate_max_ms": [
+            0.028241,
+            0.01803
+          ],
+          "candidate_over_control": 11.249254584891544,
+          "candidate_p95_ms": [
+            0.000682,
+            0.000674
+          ],
+          "candidate_p99_ms": [
+            0.000875,
+            0.000872
+          ],
+          "candidate_ticks_per_second": [
+            1485089.6769329065,
+            1493887.1421284075
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.728139,
+            1.634861
+          ],
+          "control_p95_ms": [
+            0.005554,
+            0.005681
+          ],
+          "control_p99_ms": [
+            0.00815,
+            0.013403
+          ],
+          "control_ticks_per_second": [
+            143253.7357742806,
+            121561.75013909425
+          ]
+        },
+        "post_cut": {
+          "candidate_max_ms": [
+            4.506617,
+            4.710423
+          ],
+          "candidate_over_control": 2.094465675214949,
+          "candidate_p95_ms": [
+            0.000895,
+            0.000878
+          ],
+          "candidate_p99_ms": [
+            2.262192,
+            2.233381
+          ],
+          "candidate_ticks_per_second": [
+            13245.177045646276,
+            13387.796419825594
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            10.687316,
+            10.561318
+          ],
+          "control_p95_ms": [
+            0.014443,
+            0.015332
+          ],
+          "control_p99_ms": [
+            4.511505,
+            4.346225
+          ],
+          "control_ticks_per_second": [
+            6360.0226815682,
+            6355.8569724340605
+          ]
+        },
+        "pre_cut": {
+          "candidate_max_ms": [
+            4.806446,
+            5.21909
+          ],
+          "candidate_over_control": 2.9847715497776774,
+          "candidate_p95_ms": [
+            3.195482,
+            3.093762
+          ],
+          "candidate_p99_ms": [
+            3.598373,
+            3.607143
+          ],
+          "candidate_ticks_per_second": [
+            1799.5708934271047,
+            1808.5782957814363
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            15.278143,
+            12.407502
+          ],
+          "control_p95_ms": [
+            9.042743,
+            8.955649
+          ],
+          "control_p99_ms": [
+            10.006659,
+            10.081533
+          ],
+          "control_ticks_per_second": [
+            604.3795237036243,
+            604.473190493982
+          ]
+        },
+        "response_until_final_rest": {
+          "candidate_max_ms": [
+            4.506617,
+            4.710423
+          ],
+          "candidate_over_control": 2.0147109929970504,
+          "candidate_p95_ms": [
+            3.571517,
+            3.529133
+          ],
+          "candidate_p99_ms": [
+            4.072753,
+            4.061193
+          ],
+          "candidate_ticks_per_second": [
+            563.398037668328,
+            569.4881359125914
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            10.687316,
+            10.561318
+          ],
+          "control_p95_ms": [
+            5.572746,
+            5.945272
+          ],
+          "control_p99_ms": [
+            8.643926,
+            8.273464
+          ],
+          "control_ticks_per_second": [
+            280.1319387540026,
+            282.1751005775577
+          ]
+        }
+      },
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 10.687316,
+                "native_seconds": 2.466694812,
+                "observed_workers_maximum": 4,
+                "p50_ms": 3.674367,
+                "p95_ms": 5.572746,
+                "p99_ms": 8.643926,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 280.1319387540026,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.728139,
+                "native_seconds": 0.109553862,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.003951,
+                "p95_ms": 0.005554,
+                "p99_ms": 0.00815,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 143253.7357742806,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 10.687316,
+                "native_seconds": 2.576248674,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.003953,
+                "p95_ms": 0.014443,
+                "p99_ms": 4.511505,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 6360.0226815682,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 15.278143,
+                "native_seconds": 54.215933391,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.004022,
+                "p95_ms": 9.042743,
+                "p99_ms": 10.006659,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 604.3795237036243,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 10.687316,
+                "native_seconds": 2.466694812,
+                "observed_workers_maximum": 4,
+                "p50_ms": 3.674367,
+                "p95_ms": 5.572746,
+                "p99_ms": 8.643926,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 280.1319387540026,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 56.792182065,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "peak_process_rss_bytes": 229642240,
+          "phases": {
+            "active": {
+              "maximum_ms": 15.278143,
+              "native_seconds": 56.509444083,
+              "observed_workers_maximum": 4,
+              "p50_ms": 5.697378,
+              "p95_ms": 9.936094,
+              "p99_ms": 10.437852,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 158.98227536629932,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 15.278143,
+              "native_seconds": 56.792182065,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.004002,
+              "p95_ms": 8.351372,
+              "p99_ms": 9.908639,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 865.4712358779307,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.740966,
+              "native_seconds": 0.282737982,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.00396,
+              "p95_ms": 0.005573,
+              "p99_ms": 0.007676,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 142067.93058316445,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.740966,
+              "native_seconds": 0.107665822,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.652411,
+              "p95_ms": 0.753973,
+              "p99_ms": 1.728139,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1458.215774361524,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.038868,
+              "native_seconds": 0.17507216,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.003959,
+              "p95_ms": 0.005563,
+              "p99_ms": 0.006002,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 228540.0488575682,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 56.509444083,
+            "active_tick_p50_ms": 5.697378,
+            "active_tick_p95_ms": 9.936094,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 158.982275366,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.083862698,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 56.792182065,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 105193904,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930832,
+            "process_seconds": 57.371011126,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.282737982,
+            "rest_tick_p50_ms": 0.00396,
+            "rest_tick_p95_ms": 0.005573,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 865.471235878,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 15.278143,
+            "tick_p50_ms": 0.004002,
+            "tick_p95_ms": 8.351372,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 57.42991121800003,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 4.506617,
+                "native_seconds": 1.226486345,
+                "observed_workers_maximum": 4,
+                "p50_ms": 1.734905,
+                "p95_ms": 3.571517,
+                "p99_ms": 4.072753,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 563.398037668328,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.028241,
+                "native_seconds": 0.010567712,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000658,
+                "p95_ms": 0.000682,
+                "p99_ms": 0.000875,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1485089.6769329065,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 4.506617,
+                "native_seconds": 1.237054057,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.000658,
+                "p95_ms": 0.000895,
+                "p99_ms": 2.262192,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 13245.177045646276,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 4.806446,
+                "native_seconds": 18.208229595,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.000659,
+                "p95_ms": 3.195482,
+                "p99_ms": 3.598373,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1799.5708934271047,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 4.506617,
+                "native_seconds": 1.226486345,
+                "observed_workers_maximum": 4,
+                "p50_ms": 1.734905,
+                "p95_ms": 3.571517,
+                "p99_ms": 4.072753,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 563.398037668328,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 19.445283652,
+          "observed_worker_population": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "peak_process_rss_bytes": 230072320,
+          "phases": {
+            "active": {
+              "maximum_ms": 4.806446,
+              "native_seconds": 19.418305188,
+              "observed_workers_maximum": 4,
+              "p50_ms": 1.844451,
+              "p95_ms": 3.567669,
+              "p99_ms": 3.725598,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 462.6562366293365,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 4.806446,
+              "native_seconds": 19.445283652,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.000659,
+              "p95_ms": 2.965512,
+              "p99_ms": 3.555232,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 2527.708048884367,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.028241,
+              "native_seconds": 0.026978464,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000657,
+              "p95_ms": 0.000678,
+              "p99_ms": 0.000875,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1488891.287509919,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.028241,
+              "native_seconds": 0.000177587,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000878,
+              "p95_ms": 0.000907,
+              "p99_ms": 0.01254,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 884073.7216125054,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.023373,
+              "native_seconds": 0.026800877,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000657,
+              "p95_ms": 0.000678,
+              "p99_ms": 0.000771,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1492898.9077484293,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 19.418305188,
+            "active_tick_p50_ms": 1.844451,
+            "active_tick_p95_ms": 3.567669,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 462.656236629,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008275713,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 19.445283652,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 105356800,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001488,
+            "process_seconds": 20.011668191,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.026978464,
+            "rest_tick_p50_ms": 0.000657,
+            "rest_tick_p95_ms": 0.000678,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 2527.70804888,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 4.806446,
+            "tick_p50_ms": 0.000659,
+            "tick_p95_ms": 2.965512,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 20.02700741000001,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 4.710423,
+                "native_seconds": 1.213370317,
+                "observed_workers_maximum": 4,
+                "p50_ms": 1.733141,
+                "p95_ms": 3.529133,
+                "p99_ms": 4.061193,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 569.4881359125914,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.01803,
+                "native_seconds": 0.010505479,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000656,
+                "p95_ms": 0.000674,
+                "p99_ms": 0.000872,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1493887.1421284075,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 4.710423,
+                "native_seconds": 1.223875796,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.000656,
+                "p95_ms": 0.000878,
+                "p99_ms": 2.233381,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 13387.796419825594,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 5.21909,
+                "native_seconds": 18.117545741,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.000659,
+                "p95_ms": 3.093762,
+                "p99_ms": 3.607143,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1808.5782957814363,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 4.710423,
+                "native_seconds": 1.213370317,
+                "observed_workers_maximum": 4,
+                "p50_ms": 1.733141,
+                "p95_ms": 3.529133,
+                "p99_ms": 4.061193,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 569.4881359125914,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 19.341421537,
+          "observed_worker_population": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "peak_process_rss_bytes": 230100992,
+          "phases": {
+            "active": {
+              "maximum_ms": 5.21909,
+              "native_seconds": 19.314559655,
+              "observed_workers_maximum": 4,
+              "p50_ms": 1.834728,
+              "p95_ms": 3.575218,
+              "p99_ms": 3.736306,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 465.1413317452616,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 5.21909,
+              "native_seconds": 19.341421537,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.000657,
+              "p95_ms": 2.954204,
+              "p99_ms": 3.56531,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 2541.281668773548,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.01803,
+              "native_seconds": 0.026861882,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000656,
+              "p95_ms": 0.000675,
+              "p99_ms": 0.000872,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1495353.1550767738,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.01803,
+              "native_seconds": 0.000164899,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000875,
+              "p95_ms": 0.000903,
+              "p99_ms": 0.010456,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 952097.9508668943,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.012388,
+              "native_seconds": 0.026696983,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000656,
+              "p95_ms": 0.000675,
+              "p99_ms": 0.000772,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1498708.6743097524,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 19.314559655,
+            "active_tick_p50_ms": 1.834728,
+            "active_tick_p95_ms": 3.575218,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 465.141331745,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008212518,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 19.341421537,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 105356800,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001488,
+            "process_seconds": 19.898077492,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.026861882,
+            "rest_tick_p50_ms": 0.000656,
+            "rest_tick_p95_ms": 0.000675,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 2541.28166877,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 5.21909,
+            "tick_p50_ms": 0.000657,
+            "tick_p95_ms": 2.954204,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 19.927012286000036,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 10.561318,
+                "native_seconds": 2.44883407,
+                "observed_workers_maximum": 4,
+                "p50_ms": 3.666161,
+                "p95_ms": 5.945272,
+                "p99_ms": 8.273464,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 282.1751005775577,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.634861,
+                "native_seconds": 0.12910311,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.005525,
+                "p95_ms": 0.005681,
+                "p99_ms": 0.013403,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 121561.75013909425,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 10.561318,
+                "native_seconds": 2.57793718,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.005528,
+                "p95_ms": 0.015332,
+                "p99_ms": 4.346225,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 6355.8569724340605,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 12.407502,
+                "native_seconds": 54.207532303,
+                "observed_workers_maximum": 4,
+                "p50_ms": 0.005448,
+                "p95_ms": 8.955649,
+                "p99_ms": 10.081533,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 604.473190493982,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 10.561318,
+                "native_seconds": 2.44883407,
+                "observed_workers_maximum": 4,
+                "p50_ms": 3.666161,
+                "p95_ms": 5.945272,
+                "p99_ms": 8.273464,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 282.1751005775577,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 56.785469483,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "peak_process_rss_bytes": 229736448,
+          "phases": {
+            "active": {
+              "maximum_ms": 12.407502,
+              "native_seconds": 56.458202807,
+              "observed_workers_maximum": 4,
+              "p50_ms": 5.65925,
+              "p95_ms": 9.985566,
+              "p99_ms": 10.631355,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 159.12656714758398,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 12.407502,
+              "native_seconds": 56.785469483,
+              "observed_workers_maximum": 4,
+              "p50_ms": 0.005511,
+              "p95_ms": 8.349751,
+              "p99_ms": 9.948069,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 865.5735428006764,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.642028,
+              "native_seconds": 0.327266676,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005433,
+              "p95_ms": 0.005649,
+              "p99_ms": 0.013129,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 122737.8249779394,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.642028,
+              "native_seconds": 0.105645945,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.645068,
+              "p95_ms": 0.679221,
+              "p99_ms": 1.634861,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1486.0958458935645,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.100886,
+              "native_seconds": 0.221620731,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005433,
+              "p95_ms": 0.00561,
+              "p99_ms": 0.006722,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 180538.16454562638,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 56.458202807,
+            "active_tick_p50_ms": 5.65925,
+            "active_tick_p95_ms": 9.985566,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 159.126567148,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 4,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.099785323,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 56.785469483,
+            "nominal_scale_tier": 0,
+            "observed_workers": 4,
+            "owned_storage_estimate_bytes": 105193904,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930832,
+            "process_seconds": 57.351835874,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.327266676,
+            "rest_tick_p50_ms": 0.005433,
+            "rest_tick_p95_ms": 0.005649,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 865.573542801,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 12.407502,
+            "tick_p50_ms": 0.005511,
+            "tick_p95_ms": 8.349751,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 57.420067009000036,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 4,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            4.806446,
+            5.21909
+          ],
+          "candidate_over_control": 2.9166041441746655,
+          "candidate_p95_ms": [
+            3.567669,
+            3.575218
+          ],
+          "candidate_p99_ms": [
+            3.725598,
+            3.736306
+          ],
+          "candidate_ticks_per_second": [
+            462.6562366293365,
+            465.1413317452616
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            15.278143,
+            12.407502
+          ],
+          "control_p95_ms": [
+            9.936094,
+            9.985566
+          ],
+          "control_p99_ms": [
+            10.437852,
+            10.631355
+          ],
+          "control_ticks_per_second": [
+            158.98227536629932,
+            159.12656714758398
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            4.806446,
+            5.21909
+          ],
+          "candidate_over_control": 2.928283415942208,
+          "candidate_p95_ms": [
+            2.965512,
+            2.954204
+          ],
+          "candidate_p99_ms": [
+            3.555232,
+            3.56531
+          ],
+          "candidate_ticks_per_second": [
+            2527.708048884367,
+            2541.281668773548
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            15.278143,
+            12.407502
+          ],
+          "control_p95_ms": [
+            8.351372,
+            8.349751
+          ],
+          "control_p99_ms": [
+            9.908639,
+            9.948069
+          ],
+          "control_ticks_per_second": [
+            865.4712358779307,
+            865.5735428006764
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.028241,
+            0.01803
+          ],
+          "candidate_over_control": 11.269560347218661,
+          "candidate_p95_ms": [
+            0.000678,
+            0.000675
+          ],
+          "candidate_p99_ms": [
+            0.000875,
+            0.000872
+          ],
+          "candidate_ticks_per_second": [
+            1488891.287509919,
+            1495353.1550767738
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.740966,
+            1.642028
+          ],
+          "control_p95_ms": [
+            0.005573,
+            0.005649
+          ],
+          "control_p99_ms": [
+            0.007676,
+            0.013129
+          ],
+          "control_ticks_per_second": [
+            142067.93058316445,
+            122737.8249779394
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.028241,
+            0.01803
+          ],
+          "candidate_over_control": 623.6336058478478,
+          "candidate_p95_ms": [
+            0.000907,
+            0.000903
+          ],
+          "candidate_p99_ms": [
+            0.01254,
+            0.010456
+          ],
+          "candidate_ticks_per_second": [
+            884073.7216125054,
+            952097.9508668943
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.740966,
+            1.642028
+          ],
+          "control_p95_ms": [
+            0.753973,
+            0.679221
+          ],
+          "control_p99_ms": [
+            1.728139,
+            1.634861
+          ],
+          "control_ticks_per_second": [
+            1458.215774361524,
+            1486.0958458935645
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.023373,
+            0.012388
+          ],
+          "candidate_over_control": 7.313045486266466,
+          "candidate_p95_ms": [
+            0.000678,
+            0.000675
+          ],
+          "candidate_p99_ms": [
+            0.000771,
+            0.000772
+          ],
+          "candidate_ticks_per_second": [
+            1492898.9077484293,
+            1498708.6743097524
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.038868,
+            0.100886
+          ],
+          "control_p95_ms": [
+            0.005563,
+            0.00561
+          ],
+          "control_p99_ms": [
+            0.006002,
+            0.006722
+          ],
+          "control_ticks_per_second": [
+            228540.0488575682,
+            180538.16454562638
+          ]
+        }
+      }
+    },
+    {
+      "case": "botanical-rested-cut-recovery-2048x1024",
+      "common_completed_prefix_ticks": 49152,
+      "complete_full_window_population": true,
+      "damage_speedups": {
+        "active_response": {
+          "candidate_max_ms": [
+            4.25827,
+            4.388112
+          ],
+          "candidate_over_control": 2.003203017684805,
+          "candidate_p95_ms": [
+            3.490268,
+            3.427601
+          ],
+          "candidate_p99_ms": [
+            3.987614,
+            3.987312
+          ],
+          "candidate_ticks_per_second": [
+            574.2913968260676,
+            575.1026357210136
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            10.285112,
+            10.334457
+          ],
+          "control_p95_ms": [
+            5.586918,
+            5.596892
+          ],
+          "control_p99_ms": [
+            8.067834,
+            7.855925
+          ],
+          "control_ticks_per_second": [
+            287.13901226718735,
+            286.6390932967157
+          ]
+        },
+        "final_post_cut_rest": {
+          "candidate_max_ms": [
+            0.022479,
+            0.022967
+          ],
+          "candidate_over_control": 11.455155159586566,
+          "candidate_p95_ms": [
+            0.000673,
+            0.000671
+          ],
+          "candidate_p99_ms": [
+            0.00087,
+            0.00087
+          ],
+          "candidate_ticks_per_second": [
+            1503387.1713388155,
+            1501575.3433176836
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.548,
+            1.681524
+          ],
+          "control_p95_ms": [
+            0.005564,
+            0.005563
+          ],
+          "control_p99_ms": [
+            0.010159,
+            0.01321
+          ],
+          "control_ticks_per_second": [
+            131196.84501598994,
+            131127.18925444182
+          ]
+        },
+        "post_cut": {
+          "candidate_max_ms": [
+            4.25827,
+            4.388112
+          ],
+          "candidate_over_control": 2.084607900784394,
+          "candidate_p95_ms": [
+            0.000885,
+            0.000884
+          ],
+          "candidate_p99_ms": [
+            2.177304,
+            2.220934
+          ],
+          "candidate_ticks_per_second": [
+            13500.474797732628,
+            13519.240679045857
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            10.285112,
+            10.334457
+          ],
+          "control_p95_ms": [
+            0.01456,
+            0.014896
+          ],
+          "control_p99_ms": [
+            4.362518,
+            4.347156
+          ],
+          "control_ticks_per_second": [
+            6486.22757704199,
+            6475.30608432979
+          ]
+        },
+        "pre_cut": {
+          "candidate_max_ms": [
+            4.657359,
+            4.845816
+          ],
+          "candidate_over_control": 2.999791791245416,
+          "candidate_p95_ms": [
+            3.045007,
+            3.040529
+          ],
+          "candidate_p99_ms": [
+            3.475964,
+            3.437537
+          ],
+          "candidate_ticks_per_second": [
+            1837.866246945811,
+            1844.110224356512
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            11.975741,
+            12.12603
+          ],
+          "control_p95_ms": [
+            8.900029,
+            8.958104
+          ],
+          "control_p99_ms": [
+            9.931306,
+            10.007765
+          ],
+          "control_ticks_per_second": [
+            615.6587520997593,
+            611.7519242171082
+          ]
+        },
+        "response_until_final_rest": {
+          "candidate_max_ms": [
+            4.25827,
+            4.388112
+          ],
+          "candidate_over_control": 2.003203017684805,
+          "candidate_p95_ms": [
+            3.490268,
+            3.427601
+          ],
+          "candidate_p99_ms": [
+            3.987614,
+            3.987312
+          ],
+          "candidate_ticks_per_second": [
+            574.2913968260676,
+            575.1026357210136
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            10.285112,
+            10.334457
+          ],
+          "control_p95_ms": [
+            5.586918,
+            5.596892
+          ],
+          "control_p99_ms": [
+            8.067834,
+            7.855925
+          ],
+          "control_ticks_per_second": [
+            287.13901226718735,
+            286.6390932967157
+          ]
+        }
+      },
+      "equal_common_prefix_non_time_work_rows": true,
+      "equal_complete_non_time_work_rows": true,
+      "failures": [],
+      "observations": [
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 10.285112,
+                "native_seconds": 2.406499885,
+                "observed_workers_maximum": 6,
+                "p50_ms": 3.662267,
+                "p95_ms": 5.586918,
+                "p99_ms": 8.067834,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 287.13901226718735,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.548,
+                "native_seconds": 0.119621779,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.005418,
+                "p95_ms": 0.005564,
+                "p99_ms": 0.010159,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 131196.84501598994,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 10.285112,
+                "native_seconds": 2.526121664,
+                "observed_workers_maximum": 6,
+                "p50_ms": 0.005421,
+                "p95_ms": 0.01456,
+                "p99_ms": 4.362518,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 6486.22757704199,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 11.975741,
+                "native_seconds": 53.222665784,
+                "observed_workers_maximum": 6,
+                "p50_ms": 0.005412,
+                "p95_ms": 8.900029,
+                "p99_ms": 9.931306,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 615.6587520997593,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 10.285112,
+                "native_seconds": 2.406499885,
+                "observed_workers_maximum": 6,
+                "p50_ms": 3.662267,
+                "p95_ms": 5.586918,
+                "p99_ms": 8.067834,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 287.13901226718735,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 55.748787448,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "peak_process_rss_bytes": 229675008,
+          "phases": {
+            "active": {
+              "maximum_ms": 11.975741,
+              "native_seconds": 55.445436801,
+              "observed_workers_maximum": 6,
+              "p50_ms": 5.581137,
+              "p95_ms": 9.835722,
+              "p99_ms": 10.17447,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 162.03317203983082,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 11.975741,
+              "native_seconds": 55.748787448,
+              "observed_workers_maximum": 6,
+              "p50_ms": 0.005416,
+              "p95_ms": 8.196918,
+              "p99_ms": 9.809377,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 881.6694003586501,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.599752,
+              "native_seconds": 0.303350647,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005396,
+              "p95_ms": 0.005533,
+              "p99_ms": 0.007312,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 132414.42006879914,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.599752,
+              "native_seconds": 0.103906345,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.643878,
+              "p95_ms": 0.671373,
+              "p99_ms": 1.548,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1510.9760621451944,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.027501,
+              "native_seconds": 0.199444302,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005396,
+              "p95_ms": 0.005529,
+              "p99_ms": 0.006134,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 200612.3995460146,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 0,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 55.445436801,
+            "active_tick_p50_ms": 5.581137,
+            "active_tick_p95_ms": 9.835722,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 162.03317204,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.093063615,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 55.748787448,
+            "nominal_scale_tier": 0,
+            "observed_workers": 6,
+            "owned_storage_estimate_bytes": 105193936,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930864,
+            "process_seconds": 56.31324538,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.303350647,
+            "rest_tick_p50_ms": 0.005396,
+            "rest_tick_p95_ms": 0.005533,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 881.669400359,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 11.975741,
+            "tick_p50_ms": 0.005416,
+            "tick_p95_ms": 8.196918,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 56.35090005899997,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 4.25827,
+                "native_seconds": 1.203221925,
+                "observed_workers_maximum": 5,
+                "p50_ms": 1.708263,
+                "p95_ms": 3.490268,
+                "p99_ms": 3.987614,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 574.2913968260676,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.022479,
+                "native_seconds": 0.010439094,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000652,
+                "p95_ms": 0.000673,
+                "p99_ms": 0.00087,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1503387.1713388155,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 4.25827,
+                "native_seconds": 1.213661019,
+                "observed_workers_maximum": 5,
+                "p50_ms": 0.000653,
+                "p95_ms": 0.000885,
+                "p99_ms": 2.177304,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 13500.474797732628,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 4.657359,
+                "native_seconds": 17.828827345,
+                "observed_workers_maximum": 6,
+                "p50_ms": 0.000655,
+                "p95_ms": 3.045007,
+                "p99_ms": 3.475964,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1837.866246945811,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 4.25827,
+                "native_seconds": 1.203221925,
+                "observed_workers_maximum": 5,
+                "p50_ms": 1.708263,
+                "p95_ms": 3.490268,
+                "p99_ms": 3.987614,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 574.2913968260676,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 19.042488364,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "peak_process_rss_bytes": 230096896,
+          "phases": {
+            "active": {
+              "maximum_ms": 4.657359,
+              "native_seconds": 19.015764668,
+              "observed_workers_maximum": 6,
+              "p50_ms": 1.845147,
+              "p95_ms": 3.437932,
+              "p99_ms": 3.669715,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 472.45010426103994,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 4.657359,
+              "native_seconds": 19.042488364,
+              "observed_workers_maximum": 6,
+              "p50_ms": 0.000654,
+              "p95_ms": 2.842836,
+              "p99_ms": 3.423571,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 2581.175267667345,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.022479,
+              "native_seconds": 0.026723696,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000652,
+              "p95_ms": 0.000673,
+              "p99_ms": 0.000869,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1503085.5013468198,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.022479,
+              "native_seconds": 0.000169793,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.00087,
+              "p95_ms": 0.000899,
+              "p99_ms": 0.01144,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 924655.3155901597,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.009391,
+              "native_seconds": 0.026553903,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000652,
+              "p95_ms": 0.000672,
+              "p99_ms": 0.000758,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1506784.1439354508,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 19.015764668,
+            "active_tick_p50_ms": 1.845147,
+            "active_tick_p95_ms": 3.437932,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 472.450104261,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008162564,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 19.042488364,
+            "nominal_scale_tier": 0,
+            "observed_workers": 6,
+            "owned_storage_estimate_bytes": 105356832,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001520,
+            "process_seconds": 19.598185558,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.026723696,
+            "rest_tick_p50_ms": 0.000652,
+            "rest_tick_p95_ms": 0.000673,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 2581.17526767,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 4.657359,
+            "tick_p50_ms": 0.000654,
+            "tick_p95_ms": 2.842836,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 19.630911552000043,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 4.388112,
+                "native_seconds": 1.201524662,
+                "observed_workers_maximum": 6,
+                "p50_ms": 1.728702,
+                "p95_ms": 3.427601,
+                "p99_ms": 3.987312,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 575.1026357210136,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 0.022967,
+                "native_seconds": 0.01045169,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.000651,
+                "p95_ms": 0.000671,
+                "p99_ms": 0.00087,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 1501575.3433176836,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 4.388112,
+                "native_seconds": 1.211976352,
+                "observed_workers_maximum": 6,
+                "p50_ms": 0.000651,
+                "p95_ms": 0.000884,
+                "p99_ms": 2.220934,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 13519.240679045857,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 4.845816,
+                "native_seconds": 17.768460674,
+                "observed_workers_maximum": 6,
+                "p50_ms": 0.000658,
+                "p95_ms": 3.040529,
+                "p99_ms": 3.437537,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 1844.110224356512,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 4.388112,
+                "native_seconds": 1.201524662,
+                "observed_workers_maximum": 6,
+                "p50_ms": 1.728702,
+                "p95_ms": 3.427601,
+                "p99_ms": 3.987312,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 575.1026357210136,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 18.980437026,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "peak_process_rss_bytes": 230060032,
+          "phases": {
+            "active": {
+              "maximum_ms": 4.845816,
+              "native_seconds": 18.953371074,
+              "observed_workers_maximum": 6,
+              "p50_ms": 1.842102,
+              "p95_ms": 3.405382,
+              "p99_ms": 3.586742,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 474.00538748086564,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 4.845816,
+              "native_seconds": 18.980437026,
+              "observed_workers_maximum": 6,
+              "p50_ms": 0.000653,
+              "p95_ms": 2.861185,
+              "p99_ms": 3.390563,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 2589.613712933482,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 0.084134,
+              "native_seconds": 0.027065952,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000651,
+              "p95_ms": 0.000708,
+              "p99_ms": 0.000917,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 1484078.5943904726,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 0.022967,
+              "native_seconds": 0.000171032,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000869,
+              "p95_ms": 0.000968,
+              "p99_ms": 0.011194,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 917956.8735675195,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.084134,
+              "native_seconds": 0.02689492,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.000651,
+              "p95_ms": 0.000705,
+              "p99_ms": 0.000904,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 1487678.7140471137,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 18.953371074,
+            "active_tick_p50_ms": 1.842102,
+            "active_tick_p95_ms": 3.405382,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 474.005387481,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.008161615,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 18.980437026,
+            "nominal_scale_tier": 0,
+            "observed_workers": 6,
+            "owned_storage_estimate_bytes": 105356832,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 105001520,
+            "process_seconds": 19.540097037,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.027065952,
+            "rest_tick_p50_ms": 0.000651,
+            "rest_tick_p95_ms": 0.000708,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 2589.61371293,
+            "source_label": "58186571629d0eba0cd9616b14b04b60921c77a5",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 4.845816,
+            "tick_p50_ms": 0.000653,
+            "tick_p95_ms": 2.861185,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 19.635848182000018,
+          "wall_timeout_seconds": 1800
+        },
+        {
+          "complete": true,
+          "completed_raw_ticks": 49152,
+          "damage": {
+            "changed_flora_cells": 2670,
+            "consecutive_pre_cut_rest_ticks": 24474,
+            "cut_rect": [
+              256,
+              789,
+              1536,
+              3
+            ],
+            "cut_tick": 32768,
+            "direct_edit_block_wakes": null,
+            "phases": {
+              "active_response": {
+                "maximum_ms": 10.334457,
+                "native_seconds": 2.410696992,
+                "observed_workers_maximum": 6,
+                "p50_ms": 3.701976,
+                "p95_ms": 5.596892,
+                "p99_ms": 7.855925,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 286.6390932967157,
+                "visited_cells": 29794123
+              },
+              "final_post_cut_rest": {
+                "maximum_ms": 1.681524,
+                "native_seconds": 0.119685323,
+                "observed_workers_maximum": 0,
+                "p50_ms": 0.005394,
+                "p95_ms": 0.005563,
+                "p99_ms": 0.01321,
+                "scheduled_cores": 0,
+                "ticks": 15694,
+                "ticks_per_second": 131127.18925444182,
+                "visited_cells": 0
+              },
+              "post_cut": {
+                "maximum_ms": 10.334457,
+                "native_seconds": 2.530382315,
+                "observed_workers_maximum": 6,
+                "p50_ms": 0.005399,
+                "p95_ms": 0.014896,
+                "p99_ms": 4.347156,
+                "scheduled_cores": 35426,
+                "ticks": 16385,
+                "ticks_per_second": 6475.30608432979,
+                "visited_cells": 29794123
+              },
+              "pre_cut": {
+                "maximum_ms": 12.12603,
+                "native_seconds": 53.562561396,
+                "observed_workers_maximum": 6,
+                "p50_ms": 0.005396,
+                "p95_ms": 8.958104,
+                "p99_ms": 10.007765,
+                "scheduled_cores": 504894,
+                "ticks": 32767,
+                "ticks_per_second": 611.7519242171082,
+                "visited_cells": 381742398
+              },
+              "response_until_final_rest": {
+                "maximum_ms": 10.334457,
+                "native_seconds": 2.410696992,
+                "observed_workers_maximum": 6,
+                "p50_ms": 3.701976,
+                "p95_ms": 5.596892,
+                "p99_ms": 7.855925,
+                "scheduled_cores": 35426,
+                "ticks": 691,
+                "ticks_per_second": 286.6390932967157,
+                "visited_cells": 29794123
+              }
+            },
+            "post_cut_peak_active_blocks": 398,
+            "post_cut_peak_active_chunks": 37,
+            "return_to_final_rest_tick": 33459,
+            "spatial_scope": "Simultaneously active chunk/block counts; not unique touched regions or activation radius"
+          },
+          "native_budget_seconds": 600,
+          "native_seconds_from_tick_rows": 56.092943711,
+          "observed_worker_population": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "peak_process_rss_bytes": 229629952,
+          "phases": {
+            "active": {
+              "maximum_ms": 12.12603,
+              "native_seconds": 55.788985639,
+              "observed_workers_maximum": 6,
+              "p50_ms": 5.615821,
+              "p95_ms": 9.930889,
+              "p99_ms": 10.317796,
+              "scheduled_cores": 540320,
+              "ticks": 8984,
+              "ticks_per_second": 161.03537099838613,
+              "visited_cells": 411536521
+            },
+            "all": {
+              "maximum_ms": 12.12603,
+              "native_seconds": 56.092943711,
+              "observed_workers_maximum": 6,
+              "p50_ms": 0.005397,
+              "p95_ms": 8.225798,
+              "p99_ms": 9.898633,
+              "scheduled_cores": 540320,
+              "ticks": 49152,
+              "ticks_per_second": 876.2599490809241,
+              "visited_cells": 411536521
+            },
+            "rest": {
+              "maximum_ms": 1.681524,
+              "native_seconds": 0.303958072,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005376,
+              "p95_ms": 0.005548,
+              "p99_ms": 0.012663,
+              "scheduled_cores": 0,
+              "ticks": 40168,
+              "ticks_per_second": 132149.80518760494,
+              "visited_cells": 0
+            },
+            "rest_epoch_wraps": {
+              "maximum_ms": 1.681524,
+              "native_seconds": 0.104786939,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.637627,
+              "p95_ms": 0.711093,
+              "p99_ms": 1.615518,
+              "scheduled_cores": 0,
+              "ticks": 157,
+              "ticks_per_second": 1498.278330279311,
+              "visited_cells": 0
+            },
+            "rest_nonwrap": {
+              "maximum_ms": 0.028912,
+              "native_seconds": 0.199171133,
+              "observed_workers_maximum": 0,
+              "p50_ms": 0.005376,
+              "p95_ms": 0.005543,
+              "p99_ms": 0.007139,
+              "scheduled_cores": 0,
+              "ticks": 40011,
+              "ticks_per_second": 200887.54528498865,
+              "visited_cells": 0
+            }
+          },
+          "raw_work_sha256": "8895ebcf52d3b6202fc5259d2078e08de8afe6258e2f9f61666f549cf793e29a",
+          "returncode": 0,
+          "role": "control",
+          "sequence": 3,
+          "summary": {
+            "active_chunk_capacity": 2048,
+            "active_core_capacity": 8192,
+            "active_native_seconds": 55.788985639,
+            "active_tick_p50_ms": 5.615821,
+            "active_tick_p95_ms": 9.930889,
+            "active_ticks": 8984,
+            "active_ticks_per_second": 161.035370998,
+            "active_visited_cells": 411536521,
+            "activity_block_size": 32,
+            "block_sleeps_excluding_setup": null,
+            "block_wakes_excluding_setup": null,
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "cell_wakeups": null,
+            "completed_ticks": 49152,
+            "completed_window": true,
+            "configured_workers": 6,
+            "content_hash": "28e225130487df24",
+            "cut_cells": 2670,
+            "disposition": "Draft-HOLD",
+            "dormant_cells": null,
+            "exact_water_conserved": true,
+            "final_active_blocks": 0,
+            "final_aerial_bounds": {
+              "height": 531,
+              "width": 2021,
+              "x": 26,
+              "y": 269
+            },
+            "final_bounds": {
+              "height": 563,
+              "width": 2024,
+              "x": 23,
+              "y": 269
+            },
+            "final_candidate_frontier_cells": 920,
+            "final_flora": 58227,
+            "final_flora_in_sleeping_blocks_when_all_sleep": 58227,
+            "final_funded_candidate_frontier_cells": 0,
+            "height": 1024,
+            "initial_flora": 62,
+            "late_native_seconds": 0.092357722,
+            "late_visited_cells": 0,
+            "late_window_ticks": 12288,
+            "max_active_blocks": 398,
+            "max_active_chunks": 58,
+            "max_tick_visits": 83060,
+            "maximum_chunk_count": 2048,
+            "moved_cells": 9744177,
+            "native_budget_seconds": 600,
+            "native_capture_only": true,
+            "native_seconds": 56.092943711,
+            "nominal_scale_tier": 0,
+            "observed_workers": 6,
+            "owned_storage_estimate_bytes": 105193936,
+            "owner_physical_acceptance": false,
+            "parallel_job_threshold": 8,
+            "physics_diagnostics_enabled": false,
+            "planned_ticks": 49152,
+            "pre_growth_owned_storage_estimate_bytes": 104930864,
+            "process_seconds": 56.666113161,
+            "resident_cell_bytes": 17072640,
+            "rest_native_seconds": 0.303958072,
+            "rest_tick_p50_ms": 0.005376,
+            "rest_tick_p95_ms": 0.005548,
+            "rest_ticks": 40168,
+            "scheduling_core_size": 64,
+            "semantic_ticks_per_second": 876.259949081,
+            "source_label": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+            "specimen_empty_rows_above_seed": null,
+            "specimen_ground_y": null,
+            "specimen_seed_inclusive_upward_span": null,
+            "specimen_seed_x": null,
+            "specimen_seed_y": null,
+            "tick_max_ms": 12.12603,
+            "tick_p50_ms": 0.005397,
+            "tick_p95_ms": 8.225798,
+            "visited_cells": 411536521,
+            "width": 2048,
+            "zero_visit_ticks": 40168
+          },
+          "wall_seconds": 56.74862715100005,
+          "wall_timeout_seconds": 1800
+        }
+      ],
+      "qualified_comparison": true,
+      "requested_workers": 6,
+      "speedups": {
+        "active": {
+          "candidate_max_ms": [
+            4.657359,
+            4.845816
+          ],
+          "candidate_over_control": 2.9295810815909302,
+          "candidate_p95_ms": [
+            3.437932,
+            3.405382
+          ],
+          "candidate_p99_ms": [
+            3.669715,
+            3.586742
+          ],
+          "candidate_ticks_per_second": [
+            472.45010426103994,
+            474.00538748086564
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            11.975741,
+            12.12603
+          ],
+          "control_p95_ms": [
+            9.835722,
+            9.930889
+          ],
+          "control_p99_ms": [
+            10.17447,
+            10.317796
+          ],
+          "control_ticks_per_second": [
+            162.03317203983082,
+            161.03537099838613
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            4.657359,
+            4.845816
+          ],
+          "candidate_over_control": 2.9414088696165566,
+          "candidate_p95_ms": [
+            2.842836,
+            2.861185
+          ],
+          "candidate_p99_ms": [
+            3.423571,
+            3.390563
+          ],
+          "candidate_ticks_per_second": [
+            2581.175267667345,
+            2589.613712933482
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            11.975741,
+            12.12603
+          ],
+          "control_p95_ms": [
+            8.196918,
+            8.225798
+          ],
+          "control_p99_ms": [
+            9.809377,
+            9.898633
+          ],
+          "control_ticks_per_second": [
+            881.6694003586501,
+            876.2599490809241
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.022479,
+            0.084134
+          ],
+          "candidate_over_control": 11.290884445326133,
+          "candidate_p95_ms": [
+            0.000673,
+            0.000708
+          ],
+          "candidate_p99_ms": [
+            0.000869,
+            0.000917
+          ],
+          "candidate_ticks_per_second": [
+            1503085.5013468198,
+            1484078.5943904726
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.599752,
+            1.681524
+          ],
+          "control_p95_ms": [
+            0.005533,
+            0.005548
+          ],
+          "control_p99_ms": [
+            0.007312,
+            0.012663
+          ],
+          "control_ticks_per_second": [
+            132414.42006879914,
+            132149.80518760494
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.022479,
+            0.022967
+          ],
+          "candidate_over_control": 612.3151946861885,
+          "candidate_p95_ms": [
+            0.000899,
+            0.000968
+          ],
+          "candidate_p99_ms": [
+            0.01144,
+            0.011194
+          ],
+          "candidate_ticks_per_second": [
+            924655.3155901597,
+            917956.8735675195
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            1.599752,
+            1.681524
+          ],
+          "control_p95_ms": [
+            0.671373,
+            0.711093
+          ],
+          "control_p99_ms": [
+            1.548,
+            1.615518
+          ],
+          "control_ticks_per_second": [
+            1510.9760621451944,
+            1498.278330279311
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.009391,
+            0.084134
+          ],
+          "candidate_over_control": 7.458189961253854,
+          "candidate_p95_ms": [
+            0.000672,
+            0.000705
+          ],
+          "candidate_p99_ms": [
+            0.000758,
+            0.000904
+          ],
+          "candidate_ticks_per_second": [
+            1506784.1439354508,
+            1487678.7140471137
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.027501,
+            0.028912
+          ],
+          "control_p95_ms": [
+            0.005529,
+            0.005543
+          ],
+          "control_p99_ms": [
+            0.006134,
+            0.007139
+          ],
+          "control_ticks_per_second": [
+            200612.3995460146,
+            200887.54528498865
+          ]
+        }
+      }
+    }
+  ],
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+  },
+  "observed_original_status": "passed",
+  "qualification_status": "passed",
+  "raw_custody": {
+    "manifests": 16,
+    "original_bytes": 337218693,
+    "original_members": 96
+  },
+  "raw_report_sha256": "5050df08113b22726c660629ec4b131e252b0822fd3db30f7ba4b4e6e2431375",
+  "review_helper_inputs": {
+    "tools/material_renaissance/benchmark.py": "453dbb5ef3da7feaed8f78e618745192ade9950c998d6d7c9ecb11dfac22c877",
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/timing.py": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+  },
+  "review_status": "passed",
+  "reviewer_sha256": "f1f9e45ac6b5a77de7e033b1d4d32337412994f51437b6b1fb9f2bb83fbca2e8",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure-003.independent-final-matched-review.v1",
+  "scope": "Fresh final-source raw artifact reread. Diagnostic snapshots and timed performance are separate; original 600-second budget retained. No predecessor pass transfer.",
+  "source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_identity": {
+    "apparatus": {
+      "path": "native/bench/megaflora_scale.cpp",
+      "sha256": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c"
+    },
+    "archived_payload": {
+      "candidate": {
+        "archived_source_payload_present": false,
+        "scope": "Declared complete native input inventory independently checked against Git."
+      },
+      "control": {
+        "archived_source_payload_present": false,
+        "scope": "Declared complete native input inventory independently checked against Git."
+      }
+    },
+    "binary_scope": "Build receipt binary hashes retained; this artifact need not contain executable bytes.",
+    "candidate": {
+      "commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "flags": [
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra"
+      ],
+      "native_input_files": 98,
+      "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+      "recorded_binary_sha256": "3c3559517b7ffcc067593f3f239c674d1936b2cd36da3508fde5ed3a55d9da86",
+      "tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5"
+    },
+    "control": {
+      "commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "flags": [
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra"
+      ],
+      "native_input_files": 95,
+      "native_inputs_sha256": "861d126c264c5ff221c54192ab45129ed766e5b01213306a840ee9c306c5d929",
+      "recorded_binary_sha256": "1d31a7f7f6a0994bcc75bf200a171c30ff5791b5fb16a64e6c31c7db2e9168b9",
+      "tree": "c20528bd4118028ee78e3400db7cd049287cbb52"
+    }
+  },
+  "timing_reader_source_sha256": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566"
+}

@@ -49,10 +49,16 @@ MANIFESTS = {
 RAPIER = {
     "linux": (
         "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
-        "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
     ),
-    "windows": (windows.RAPIER, windows.RAPIER_SHA256),
+    "windows": (windows.RAPIER, "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"),
 }
+# These are the explicitly selected, source-built production repairs, not the
+# historical cooperative-join-only binaries retained by the general runner.
+# Keep independent exact byte pins; a changed provenance file cannot select a
+# different library by itself. The selected original archive is checked below.
+RAPIER_SELECTION = "tools/rapier_production/runtime-selection.json"
+RAPIER_BUILD_SOURCE = "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52"
 CASE_MARKERS = {
     "test_liquid_solver_policy": r"(?m)^LIQUID_SOLVER_POLICY: [1-9][0-9]* assertions; 0 failures; completed=.+$",
     "test_microscenarios": r"(?m)^MICROSCENARIOS: [1-9][0-9]* assertions; 0 failures\s*$",
@@ -125,6 +131,7 @@ BUILD_EXACT = {
     "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
     "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
     "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+    RAPIER_SELECTION,
     "godot/addons/cybersand_native/cybersand_native.gdextension",
     "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
 }
@@ -141,6 +148,38 @@ def write_json(path: Path, value: object) -> None:
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise RuntimeError(message)
+
+
+def verify_selected_rapier_provenance(platform: str, manifest: dict, selection: dict) -> None:
+    """Bind the explicit pin to the selected original build, without republishing it."""
+    path, expected = RAPIER[platform]
+    require(manifest.get("schema") == "cybersand.rapier-production.runtime-provenance.v1"
+            and manifest.get("platform") == platform and manifest.get("artifact") == path
+            and manifest.get("sha256") == expected
+            and manifest.get("build_commit") == manifest.get("source_commit") == RAPIER_BUILD_SOURCE,
+            "Selected Rapier provenance differs from the explicit runtime pin")
+    require(selection.get("schema") == "cybersand.rapier-production.runtime-selection.v1",
+            "Unrecognized Rapier selection schema")
+    selected = selection.get("platforms", {}).get(platform, {}).get("backend", {})
+    record = manifest.get("build_record", {})
+    custody = manifest.get("build_custody", {})
+    artifact = custody.get("original_artifact", {})
+    run = artifact.get("workflow_run", {})
+    require(record.get("source_sha") == selected.get("source") == RAPIER_BUILD_SOURCE
+            and record.get("variant") == "production-repair" and record.get("platform") == platform
+            and record.get("artifacts", {}).get(Path(path).name) == expected,
+            "Selected Rapier original build differs from the explicit runtime pin")
+    require(artifact.get("id") == selected.get("artifact_id")
+            and artifact.get("name") == selected.get("artifact_name")
+            and artifact.get("digest") == "sha256:" + str(selected.get("zip_sha256", ""))
+            and run.get("id") == selected.get("run_id") and run.get("head_sha") == RAPIER_BUILD_SOURCE
+            and custody.get("original_manifest_member") == selected.get("manifest_member"),
+            "Selected Rapier original archive differs from canonical selection")
+    original = custody.get("original_manifest_text")
+    require(isinstance(original, str)
+            and hashlib.sha256(original.encode("utf-8")).hexdigest() == custody.get("original_manifest_sha256"),
+            "Selected Rapier original manifest bytes differ")
+    require(json.loads(original) == record, "Selected Rapier retained build record differs from original manifest")
 
 
 def git(*arguments: str) -> bytes:
@@ -405,6 +444,9 @@ def execute(args: argparse.Namespace) -> None:
     require((args.platform == "windows" and sys.platform == "win32") or
             (args.platform == "linux" and sys.platform.startswith("linux")), "Actual target-OS execution is required")
     manifest = verify_bundle(args.bundle, args.platform, args.source_sha, validated=False)
+    rapier_provenance = ROOT / "godot/addons/godot-rapier2d" / ("runtime-provenance." + args.platform + ".json")
+    verify_selected_rapier_provenance(args.platform, json.loads(rapier_provenance.read_text(encoding="utf-8")),
+                                    json.loads((ROOT / RAPIER_SELECTION).read_text(encoding="utf-8")))
     shutil.copyfile(args.bundle / Path(RUNTIMES[args.platform]).name, ROOT / RUNTIMES[args.platform])
     rapier_path, rapier_hash = RAPIER[args.platform]
     require(runner.sha256(ROOT / rapier_path) == rapier_hash, "Rapier runtime differs from its pin")

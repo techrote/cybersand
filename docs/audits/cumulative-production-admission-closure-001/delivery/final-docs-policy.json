@@ -1,0 +1,148 @@
+{
+  "actual_checkout": "ae2b37cba55b594a31128097e408464067f40b52",
+  "actual_parents": [
+    "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+    "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+  ],
+  "actual_tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+  "actual_tree_matches_candidate": true,
+  "attempt": 1,
+  "godot_executed": false,
+  "job_conclusion": "success",
+  "job_id": 145022434133,
+  "material_parity_status": "PASS",
+  "material_test_count": 405,
+  "material_test_seconds": 1016.477,
+  "parity_source_commit_semantics": "Retained catalogue baseline, not current checkout; actual current tree is authenticated separately above.",
+  "qualified_candidate": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "raw_original_log_sha256": "9f5e1f6a4bf12612a45f805ef2e9c41fd81b520dd58a401d6fd0af5ffc7183a0",
+  "retained_catalogue_baseline": "0fd4af5987e77db4da3e37c757cf2c0917ae9e15",
+  "run_id": 47327530265,
+  "schema": "cybersand.cumulative-admission.documentation-readback.v1",
+  "scope": "Original source-matched docs/CI declarations and metadata-parity execution, not physical material or Windows graphical qualification.",
+  "step_outcomes": [
+    {
+      "conclusion": "success",
+      "name": "Set up job"
+    },
+    {
+      "conclusion": "success",
+      "name": "Check out pinned companion workspace documentation"
+    },
+    {
+      "conclusion": "success",
+      "name": "Check out current source and complete audited history"
+    },
+    {
+      "conclusion": "success",
+      "name": "Validate active CI provider policy"
+    },
+    {
+      "conclusion": "success",
+      "name": "Test CI provider policy checker"
+    },
+    {
+      "conclusion": "success",
+      "name": "Validate Actions syntax with pinned actionlint"
+    },
+    {
+      "conclusion": "success",
+      "name": "Audit workflow inventory and scheduling policies"
+    },
+    {
+      "conclusion": "success",
+      "name": "Retain machine-readable workflow inventory"
+    },
+    {
+      "conclusion": "success",
+      "name": "Validate current documentation"
+    },
+    {
+      "conclusion": "skipped",
+      "name": "Validate dependency pins and published runtime provenance"
+    },
+    {
+      "conclusion": "success",
+      "name": "Verify read-only CI coordination and publication custody contracts"
+    },
+    {
+      "conclusion": "success",
+      "name": "Verify soliding object reuse and original compiler contracts"
+    },
+    {
+      "conclusion": "success",
+      "name": "Verify bounded native compilation process ownership"
+    },
+    {
+      "conclusion": "success",
+      "name": "Retain soliding build contract evidence"
+    },
+    {
+      "conclusion": "success",
+      "name": "Check LCB capability matrix is source-derived"
+    },
+    {
+      "conclusion": "success",
+      "name": "Check LCB policy wire/hash contract vectors"
+    },
+    {
+      "conclusion": "success",
+      "name": "Check native LCB setup and run receipt canonical vectors"
+    },
+    {
+      "conclusion": "success",
+      "name": "Check material catalogue shadow compatibility"
+    },
+    {
+      "conclusion": "success",
+      "name": "Check LCB scenario definitions and registry are source-derived"
+    },
+    {
+      "conclusion": "success",
+      "name": "Verify retained M11 records against their audited Git revision"
+    },
+    {
+      "conclusion": "success",
+      "name": "Test validation failure contracts"
+    },
+    {
+      "conclusion": "success",
+      "name": "Test soliding evidence integrity contracts"
+    },
+    {
+      "conclusion": "success",
+      "name": "Test coupled-lockstep evidence reducer contracts"
+    },
+    {
+      "conclusion": "success",
+      "name": "Evaluate current retrieval routes"
+    },
+    {
+      "conclusion": "success",
+      "name": "Validate Git LFS objects and whitespace"
+    },
+    {
+      "conclusion": "success",
+      "name": "Retain retrieval evidence"
+    },
+    {
+      "conclusion": "success",
+      "name": "Retain material catalogue parity evidence"
+    },
+    {
+      "conclusion": "success",
+      "name": "Post Check out current source and complete audited history"
+    },
+    {
+      "conclusion": "success",
+      "name": "Post Check out pinned companion workspace documentation"
+    },
+    {
+      "conclusion": "success",
+      "name": "Complete job"
+    }
+  ],
+  "workflow_inventory_count": 194,
+  "workflow_inventory_errors": [],
+  "world_executed": false
+}

@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-04
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -64,9 +64,10 @@ only when that case's full allowance fits the remaining execution boundary.
 Unstarted cases are explicitly incomplete and fail coverage; an underestimate
 never shortens a running case's watchdog or silently counts missing work.
 
-The source inventory at intake is 246 Linux cases, including 13 rendered cases,
-and 233 applicable Windows cases. Machine discovery remains authoritative as
-the game expands. The dated [scheduling qualification](../audits/2026-11-01-ci-scheduling-qualification.md)
+The 2026-12-02 accepted-main intake at `7b991938a2b6` contains 565 Linux and 533
+applicable Windows cases in 36 and 34 shards. These are a dated observation,
+not hard-coded coverage totals; machine discovery remains authoritative as the
+game expands. The earlier [scheduling qualification](../audits/2026-11-01-ci-scheduling-qualification.md)
 records estimator inputs, selected counts, original results and limitations.
 The [hosted job limit](https://docs.github.com/en/actions/reference/limits) remains
 six hours; an individual case that cannot fit or an oversized matrix is rejected.
@@ -110,6 +111,68 @@ logs and required independent PLAY readbacks. The existing Windows coverage
 reader derives its complete plan from the same source.
 
 ## Early Documentation admission
+
+### Cumulative candidate checkout and scheduling repair
+
+The 2026-12-04 cumulative admission candidate declares the previously implicit
+matrix bounds without changing their populations: one job for each strict
+mature-biology platform, three botanical comparison scenes, four AMD renewal
+allocations and two extended forest controls. The original
+[Documentation failure](https://github.com/techrote/cybersand/actions/runs/47272344481/job/144837731290)
+retains all five missing-`max-parallel` violations. The scheduling checker,
+independent-matrix behavior, watchdogs and scientific requirements are unchanged.
+
+The signed-copy Windows job now configures `core.longpaths=true` and exact LF
+checkout before `actions/checkout` executes, matching the cumulative application
+and production-native jobs. The original
+[MSVC checkout failure](https://github.com/techrote/cybersand/actions/runs/47272344499/job/144837731745)
+contains sixteen filename-length failures in retained Megaflora evidence and
+does not establish an MSVC semantic result. No evidence paths are removed.
+Successful checkout, compilation and complete execution are separate successor
+requirements. [Successor run 47303881589](https://github.com/techrote/cybersand/actions/runs/47303881589)
+checked out `efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3`, compiled with actual
+Windows MSVC and passed all seventeen original signed-copy/C ABI cases. Its
+Linux candidate ASan and UBSan jobs also passed. These results close that
+checkout defect and its signed-copy execution requirement; the broader native
+families and runtime builds retain their separate gates.
+
+[Draft documentation run 47304049473](https://github.com/techrote/cybersand/actions/runs/47304049473)
+passed the complete 193-workflow inventory, thirteen scheduling controls,
+actionlint and documentation checks. Its later bounded-builder control exposed
+a stale synthetic project: it omitted the three integrated ObjectShard
+translation units, so the real build helper refused missing inputs before the
+intended compiler failure and produced no compilation receipt. The corrected
+fixture supplies all nineteen translation units and checks twenty ordered
+compile/link records, the injected compiler diagnostic, retained old runtime
+on failure, atomic successful replacement and executable output. The full
+fourteen-test compiler/process suite and ten capacity controls pass locally.
+The original documentation run remains failed; all stages skipped after that
+failure still require a complete successor run.
+
+The cumulative application workflow now assembles the Windows evaluator in a
+fresh dependent job. It downloads the immutable artifact ID produced by this
+attempt's Windows qualification job, reauthenticates the complete application
+receipt, source custody, engine and both runtime manifests, and repeats every
+original package/launcher check. The producer must pass its process-memory,
+complete application, donor, ordinary comparison/readback, interval, cold-input
+and graphical steps before packaging is admitted. Both independent Windows
+consumers depend on the resulting package; no original population is removed.
+
+The former 90-minute Linux and 120-minute combined Windows parents were shorter
+than their five explicit child wall allowances alone (60 + 30 + 40 + 60 + 20 =
+210 minutes). The corrected application parents allow 300 minutes: 210 for
+those unchanged campaigns, 30 for the two catalogues/eight original cold-input
+processes and retirement, 45 for acquisition/readback/artifacts, and 15 headroom.
+The separate 300-minute package parent allows 220 for the seventeen ten-minute
+smokes and five ten-minute launchers, 20 for import/retained archive controls,
+45 for acquisition/dependencies/assembly/artifacts, and 15 headroom. The
+independent graphical review allows 150 minutes for its retained 110-minute
+process/consumer population plus 30 acquisition/artifact minutes and 10
+headroom. The independent registry retains its existing 100-minute parent and
+70-minute internal wall allowance. Every job remains within the six-hour hosted
+limit. These are containment budgets, not measured startup or performance
+acceptance. All child watchdogs, the cumulative witness's 60-second startup
+predicate and scientific limits remain unchanged.
 
 CI-OPT-002 moves the existing documentation and published-runtime identity checks
 ahead of native-compiling LCB and material-catalogue checks in the
@@ -288,6 +351,59 @@ qualified runs intentionally report insufficient history.
 
 ## Reproducing the apparatus checks
 
+### Complete attempt-history cost accounting
+
+The accounting readers capture each bounded input once, then parse and hash
+those same bytes. Duplicate JSON keys, nonfinite numeric values and inputs above
+32 MiB are refused. This includes API snapshots, source plans, consolidated
+telemetry and original coverage receipts; changing a file during reduction
+cannot attach replacement bytes to previously parsed evidence.
+
+Job execution cost and step timing have separate completeness fields. Step
+timestamps outside their enclosing job, missing clocks or reversed clocks make
+the affected step metrics unavailable with explicit limitations. They do not
+erase a valid job duration. A skipped job containing an executed step is a
+contradictory inventory and is refused. If any original failed step has an
+invalid clock envelope, the first-failure interval is unavailable; a later valid
+failure is not silently substituted for the unknown first one.
+
+[`ci_run_metrics.py`](../../tools/ci/ci_run_metrics.py) binds both run metadata and
+complete paginated job inventories to the selected attempt. It recognizes the
+current and historical Windows shard names and leaves total cost unknown when
+execution clocks are missing. Its result describes an API representation, not
+necessarily work newly executed in that attempt. GitHub may assign new job IDs,
+creation clocks and attempt numbers to retained jobs whose execution clocks,
+runner and steps are unchanged.
+
+Use [`ci_retry_metrics.py`](../../tools/ci/ci_retry_metrics.py) for retry costs.
+Supply consecutive complete attempt records starting with attempt 1, explicit
+attempt-endpoint metadata, every original job page and the exact required job
+names to observe. The input schema is `github-actions-attempt-history-v1`, with
+`repository`, `required_jobs` and `attempts`; each attempt has `run` and
+`job_pages`. The tool hashes the input bytes, applies the accepted rerun execution
+identity, counts actual executions once and retains every original non-success.
+Contradictory retained metadata, incomplete pagination, unresolved old execution
+clocks and changing source identity are rejected.
+
+```sh
+python3 tools/ci/test_ci_run_metrics.py
+python3 tools/ci/test_ci_retry_metrics.py
+python3 tools/ci/ci_retry_metrics.py \
+  --history build/complete-attempt-history.json \
+  --output build/retry-cost.json
+```
+
+The report separates new and retained runner time, workflow-only peak occupancy,
+first observed failed step and time to explicitly registered required metadata.
+Runner-seconds are unweighted API-clock observations, not billing charges. Queue
+timestamps cannot distinguish matrix admission, dispatch, provisioning and shared
+account contention. A successful metadata report never establishes runtime,
+source-tree, case, package or physical-owner qualification; original independent
+reducers remain authoritative. Missing requirements or an unsuccessful final
+workflow cannot produce a reported-success requirements observation.
+
+### Execution and evidence controls
+
 ```sh
 python3 tools/ci/test_execution_policy.py
 python3 tools/ci/test_execution_telemetry.py
@@ -310,3 +426,36 @@ The [2026-11-29 stock submission reader correction](../audits/2026-11-29-stock-s
 retains full source-derived command equality for the official-engine held-limb
 fixture, including its exact target-OS/shard receipt path. Original failed
 aggregate evidence and the supplemental complete Windows replay remain distinct.
+
+
+## CI renaissance candidate resource admission
+
+The independent Draft/HOLD CI-QUALIFICATION-RENAISSANCE-001 candidate retains
+literal Linux/Windows regression caps 8/8, Native cap 6 and `fail-fast: false`.
+Its named GDExtension producers opt into two fresh extension compiler drivers;
+standalone builders retain their serial default. All source/flag/link/runtime
+identities and original process outcomes remain required. The Windows output
+basename stays canonical inside its private atomic-publication directory.
+
+The Linux dependency producer permits a maximum of four SCons workers only after
+`tools/ci/native_build_capacity.py` authenticates clean workflow source and complete
+hosted CPU, memory and inherited cgroup observations. Four usable CPUs and 4 GiB
+available memory are required; unknown or constrained environments retain two.
+The Windows dependency producer remains maximum two. A pre-build resource snapshot
+is not a peak-memory guarantee. Native/sanitizer parallelism does not change.
+
+The audit's [admission plan](../audits/ci-qualification-renaissance-001/admission-and-rollback.md)
+records paired component benefits, measured CPU increases, provisional scheduling
+estimates and unresolved whole-workflow qualification. Neither the resource
+selector nor an advisory status/model report can grant behavioural success.
+
+## Matched shader diagnostic budget
+
+The admission-closure diagnostic retains its four original 600-second child
+process ceilings and adds two independent 600-second complete-finish capture
+probes, one for each sealed shader overlay. The six-child worst-case sum is
+60 minutes. Its 75-minute Windows parent job reserves another 15 minutes for
+checkout, download, extraction, exact custody verification, readback and artifact
+upload. This parent accounting preserves every child ceiling and the original
+60-second graphical application predicate. Each overlay remains explicitly
+diagnostic; success does not qualify a complete source-matched application.

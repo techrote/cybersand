@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand.material-closure.unselected-source-mapping.v1",
+  "selected": false,
+  "principal_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "branch": "experiment/material-closure-003-dispatch-value",
+  "hosted_head": "83f1cb50dcae9e4885a733493875860ed5ed824b",
+  "tested_native_source": "eec95775ec44283f4aae5f31cf0c01913cc97fef",
+  "hosted_native_identical_tree": "1a2bf517de9c411041dd1a1348efbb7d038baa33",
+  "commits": [
+    {
+      "local": "eec95775ec44283f4aae5f31cf0c01913cc97fef",
+      "hosted": "1a2bf517de9c411041dd1a1348efbb7d038baa33",
+      "tree": "fd0bd2674828b732b3fc1371345619e8de89800f",
+      "parent": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "raw_local_commit": "tree fd0bd2674828b732b3fc1371345619e8de89800f\nparent 58186571629d0eba0cd9616b14b04b60921c77a5\nauthor Codex <codex@openai.com> 1796290809 +0000\ncommitter Codex <codex@openai.com> 1796290809 +0000\n\nperf(native): test immutable kernel and material dispatch value\n"
+    },
+    {
+      "local": "5d34291addb2c4c0cb553b549e710f4e3e73e763",
+      "hosted": "c2bd8bf6785c2b665c226a627dd5ab6f4da048db",
+      "tree": "e512e96d3befb33e981ea6c475fbc695be4ead38",
+      "parent": "1a2bf517de9c411041dd1a1348efbb7d038baa33",
+      "raw_local_commit": "tree e512e96d3befb33e981ea6c475fbc695be4ead38\nparent eec95775ec44283f4aae5f31cf0c01913cc97fef\nauthor Codex <codex@openai.com> 1796291040 +0000\ncommitter Codex <codex@openai.com> 1796291040 +0000\n\ndocs(performance): preregister bounded dispatch-value comparison\n"
+    },
+    {
+      "local": "07aebdb117a1fc4d7968351730d8b7f657c3885f",
+      "hosted": "18aed090432292b0d44f268efb4ddd79898f082e",
+      "tree": "c095ceebe91fa9a077db734d4cde61eda071e457",
+      "parent": "c2bd8bf6785c2b665c226a627dd5ab6f4da048db",
+      "raw_local_commit": "tree c095ceebe91fa9a077db734d4cde61eda071e457\nparent 5d34291addb2c4c0cb553b549e710f4e3e73e763\nauthor Codex <codex@openai.com> 1796291539 +0000\ncommitter Codex <codex@openai.com> 1796291539 +0000\n\ntest(performance): bind three-source dispatch comparison to original apparatus\n"
+    },
+    {
+      "local": "6d5d1103c299af5a96847c92ca89df28b2a3c979",
+      "hosted": "0a747227e5ca456aa8257220afe9b19f0561cc87",
+      "tree": "a07fe5050bef3c342bf08df612548a7ba2d4b4c1",
+      "parent": "18aed090432292b0d44f268efb4ddd79898f082e",
+      "raw_local_commit": "tree a07fe5050bef3c342bf08df612548a7ba2d4b4c1\nparent 07aebdb117a1fc4d7968351730d8b7f657c3885f\nauthor Codex <codex@openai.com> 1796293148 +0000\ncommitter Codex <codex@openai.com> 1796293148 +0000\n\nevidence(performance): retain adverse dispatch-value timings and independent exactness review\n"
+    },
+    {
+      "local": "c1193a33bf6bb82855fc2abda69eda768afdfbec",
+      "hosted": "83f1cb50dcae9e4885a733493875860ed5ed824b",
+      "tree": "764364ddd9ed816cf33765b5fea8afebb2b4eee5",
+      "parent": "0a747227e5ca456aa8257220afe9b19f0561cc87",
+      "raw_local_commit": "tree 764364ddd9ed816cf33765b5fea8afebb2b4eee5\nparent 6d5d1103c299af5a96847c92ca89df28b2a3c979\nauthor Codex <codex@openai.com> 1796293271 +0000\ncommitter Codex <codex@openai.com> 1796293271 +0000\n\ndocs(performance): clarify unselected dispatch experiment measurements\n"
+    }
+  ],
+  "publication_note": "Initial update_ref correctly refused a missing reference; create_branch then created the separate experiment ref. Principal integration was never updated."
+}

@@ -1,0 +1,978 @@
+{
+  "ordinary": {
+    "source": {
+      "baseline": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "candidate": "162fec06b38c161f2645dc31ca45386136eaed99",
+      "frozen": "7794b15d44966b255e98065a5b36f49c29bd1f88"
+    },
+    "status": "PASS within registered development subset",
+    "full_original_requirement_closed": false,
+    "original_amd_host": false,
+    "original_AMD_09499123083002411_remains_below_095": true,
+    "all54_processes_natural_exit0": true,
+    "all_raw_stdout_and_registered_work_verified": true,
+    "report_sha256": "9d1ef82d668947a1cb48eb6a14e4663f5d9e6352ad103a9f889ec4ebf42ddb2c",
+    "original_runs_sha256": "f541f4da18f30618d15bd25cc5fd539ef35b7d3bec8dc82d1dfb64d0d119aa5b",
+    "registration": {
+      "cases": [
+        [
+          512,
+          4
+        ],
+        [
+          1024,
+          4
+        ],
+        [
+          512,
+          1
+        ]
+      ],
+      "maximum_p99_ratio": 1.1,
+      "measured_ticks": 128,
+      "median_floor": 0.95,
+      "observations_removed": 0,
+      "order": "three rotating source positions; reverse every three repeats",
+      "repeats_per_role": 6,
+      "seed": 807,
+      "statistic": "ratio of medians of per-process percentiles",
+      "warmup_ticks": 32
+    },
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "groups": [
+      {
+        "side": 512,
+        "workers": 4,
+        "state_and_work_equal": true,
+        "candidate_median_floor_met": true,
+        "candidate_tail_limit_met": true,
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 1.0263196129810257,
+              "p95": 1.0391628113293827,
+              "p99": 0.9979574935076096,
+              "throughput": 0.9613734066514259
+            },
+            "frozen": {
+              "p50": 1.0266346111128957,
+              "p95": 1.016476141122117,
+              "p99": 1.005387221799843,
+              "throughput": 0.9664904082279462
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 0.9996931740577805,
+              "p95": 1.0223189401988533,
+              "p99": 0.9926100828306406,
+              "throughput": 0.9947055847290793
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 4.0641935,
+            "p95_tick_ms": 4.454647,
+            "p99_tick_ms": 4.794843999999999,
+            "per_repeat_p99_ms": [
+              4.543445,
+              4.457347,
+              6.30043,
+              4.931754,
+              4.657934,
+              6.802424
+            ],
+            "repeats": 6,
+            "ticks_per_second": 244.3437889365,
+            "worst_tick_ms": 7.466684
+          },
+          "candidate": {
+            "median_tick_ms": 4.1711615,
+            "p95_tick_ms": 4.6291035,
+            "p99_tick_ms": 4.7850505000000005,
+            "per_repeat_p99_ms": [
+              4.668148,
+              4.811844,
+              4.538791,
+              4.758257,
+              4.900132,
+              6.315716
+            ],
+            "repeats": 6,
+            "ticks_per_second": 234.905620764,
+            "worst_tick_ms": 7.75412
+          },
+          "frozen": {
+            "median_tick_ms": 4.0629465,
+            "p95_tick_ms": 4.55407,
+            "p99_tick_ms": 4.7594104999999995,
+            "per_repeat_p99_ms": [
+              7.103624,
+              4.656641,
+              4.564715,
+              4.775368,
+              4.938454,
+              4.743453
+            ],
+            "repeats": 6,
+            "ticks_per_second": 243.050131449,
+            "worst_tick_ms": 7.52765
+          }
+        },
+        "identical_work": {
+          "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+          "maximum_active_blocks": 256,
+          "mean_active_blocks": 256,
+          "moved_cells": 4404848,
+          "scheduled_cores": 8192,
+          "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+          "visited_cells": 7571256,
+          "water_quantity": 7050240
+        }
+      },
+      {
+        "side": 1024,
+        "workers": 4,
+        "state_and_work_equal": true,
+        "candidate_median_floor_met": true,
+        "candidate_tail_limit_met": true,
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 1.0314727319078667,
+              "p95": 1.0434340494271876,
+              "p99": 1.0119303200190937,
+              "throughput": 0.959412538570137
+            },
+            "frozen": {
+              "p50": 1.0337864359389919,
+              "p95": 1.0349199740302883,
+              "p99": 0.997916116394799,
+              "throughput": 0.9678834078186296
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 0.9977619129534974,
+              "p95": 1.0082267958977957,
+              "p99": 1.014043468578225,
+              "throughput": 0.9912480478742953
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 15.149098,
+            "p95_tick_ms": 16.563192,
+            "p99_tick_ms": 17.534734999999998,
+            "per_repeat_p99_ms": [
+              18.330101,
+              19.078099,
+              22.027979,
+              16.721179,
+              16.739369,
+              16.127947
+            ],
+            "repeats": 6,
+            "ticks_per_second": 65.8965363003,
+            "worst_tick_ms": 24.86419
+          },
+          "candidate": {
+            "median_tick_ms": 15.6258815,
+            "p95_tick_ms": 17.2825985,
+            "p99_tick_ms": 17.74393,
+            "per_repeat_p99_ms": [
+              24.625511,
+              17.813764,
+              17.674096,
+              19.329118,
+              16.993445,
+              16.960813
+            ],
+            "repeats": 6,
+            "ticks_per_second": 63.22196317485,
+            "worst_tick_ms": 25.119181
+          },
+          "frozen": {
+            "median_tick_ms": 15.115193000000001,
+            "p95_tick_ms": 16.699454000000003,
+            "p99_tick_ms": 17.780983499999998,
+            "per_repeat_p99_ms": [
+              18.508971,
+              17.052996,
+              21.804798,
+              19.021602,
+              16.376359,
+              16.600471
+            ],
+            "repeats": 6,
+            "ticks_per_second": 65.31981296935001,
+            "worst_tick_ms": 27.748785
+          }
+        },
+        "identical_work": {
+          "final_tuple_digest": "199d045a8cfceefb35f4ac0ce00db386f1c7ecdf9f9299ab4030b8c47a545557",
+          "maximum_active_blocks": 1024,
+          "mean_active_blocks": 1024,
+          "moved_cells": 17638109,
+          "scheduled_cores": 32768,
+          "setup_tuple_digest": "5904ade03d98e1f8ad05f8a662e9e48327d59c8b1f5b5fa4761ce2a5e66fc44c",
+          "visited_cells": 30288702,
+          "water_quantity": 28200960
+        }
+      },
+      {
+        "side": 512,
+        "workers": 1,
+        "state_and_work_equal": true,
+        "candidate_median_floor_met": true,
+        "candidate_tail_limit_met": true,
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 1.0321070231171243,
+              "p95": 0.9202760200812731,
+              "p99": 0.809689065514845,
+              "throughput": 0.9975906462842331
+            },
+            "frozen": {
+              "p50": 1.0400866587949271,
+              "p95": 1.0667328691091826,
+              "p99": 1.0703354674692585,
+              "throughput": 0.956709981152787
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 0.9923279126692692,
+              "p95": 0.8627052252076809,
+              "p99": 0.756481579956707,
+              "throughput": 1.0427304678918337
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 7.9563745,
+            "p95_tick_ms": 9.6229955,
+            "p99_tick_ms": 11.226738000000001,
+            "per_repeat_p99_ms": [
+              13.316937,
+              10.556584,
+              12.703384,
+              11.896892,
+              9.353024,
+              8.287082
+            ],
+            "repeats": 6,
+            "ticks_per_second": 121.926686637,
+            "worst_tick_ms": 14.014878
+          },
+          "candidate": {
+            "median_tick_ms": 8.211829999999999,
+            "p95_tick_ms": 8.855812,
+            "p99_tick_ms": 9.090167000000001,
+            "per_repeat_p99_ms": [
+              8.860834,
+              9.24883,
+              8.846739,
+              10.287746,
+              8.931504,
+              9.323465
+            ],
+            "repeats": 6,
+            "ticks_per_second": 121.6329221215,
+            "worst_tick_ms": 10.437004
+          },
+          "frozen": {
+            "median_tick_ms": 7.8953325,
+            "p95_tick_ms": 8.3018085,
+            "p99_tick_ms": 8.4928205,
+            "per_repeat_p99_ms": [
+              8.619153,
+              8.350449,
+              11.18064,
+              8.366488,
+              8.34494,
+              9.172308
+            ],
+            "repeats": 6,
+            "ticks_per_second": 127.1366710055,
+            "worst_tick_ms": 12.737048
+          }
+        },
+        "identical_work": {
+          "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+          "maximum_active_blocks": 256,
+          "mean_active_blocks": 256,
+          "moved_cells": 4404848,
+          "scheduled_cores": 8192,
+          "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+          "visited_cells": 7571256,
+          "water_quantity": 7050240
+        }
+      }
+    ]
+  },
+  "botanical": {
+    "forest": {
+      "schema": "cybersand.cumulative-admission.botanical-independent-readback.v1",
+      "artifact_report_sha256": "52c6e92ea81fec294675219b7ff4f1c02bbf50b5731b9cd5b7aaac7007c4c3bd",
+      "candidate_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+      "control_source": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "original_status": "passed",
+      "development_subset": true,
+      "registered_95_percent_gate_evaluated": false,
+      "inherited_botanical_campaign_replaced": false,
+      "scope": "Native timer excludes setup/census/captures/hashes/CSV; complete original windows retained",
+      "hardware": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "logical_cpus": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      "groups": [
+        {
+          "case": "botanical-forest-512x512",
+          "configured_workers": 1,
+          "original_qualified_comparison": true,
+          "original_failures": [],
+          "all_raw_tick_columns_except_native_ns_identical": true,
+          "all_semantic_censuses_identical": true,
+          "original_equal_visited_work": true,
+          "verified_throughput_ratios_candidate_over_control": {
+            "active": 1.0150786459840708,
+            "all": 1.0150770992768725,
+            "rest": 1.0044482047799486,
+            "rest_epoch_wraps": 0.9401219179180185,
+            "rest_nonwrap": 1.0050754573373366
+          },
+          "runs": [
+            {
+              "role": "control",
+              "sequence": 0,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "cae8d6ac99bc76c2c89fd83e863436bac44dcf5201ba030a02861a2419095f71",
+              "log_sha256": "f54b5396c5573ae2527175a8cbf391dcc0f0e541b4a64bdb87bc73985db9a9dd",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 27.460958159,
+              "process_cpu_user_seconds": 27.587844,
+              "process_cpu_system_seconds": 0.052995,
+              "physical_trajectory_sha256": "8d69cc07149de98fd8df4da7f55d9d1c78ac3d87e6ed7dad6936ba8d4729aeab"
+            },
+            {
+              "role": "candidate",
+              "sequence": 1,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "ea7c58b48eed521033c709cc1d5f86b7844cce9c4fded9ee3d6e66404b93222c",
+              "log_sha256": "604a057a9cce4ed7659c061ba61daf89c2247483d29d100c008bf2b0bbe853e0",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 27.025980792,
+              "process_cpu_user_seconds": 27.160967,
+              "process_cpu_system_seconds": 0.043997999999999995,
+              "physical_trajectory_sha256": "8d69cc07149de98fd8df4da7f55d9d1c78ac3d87e6ed7dad6936ba8d4729aeab"
+            },
+            {
+              "role": "candidate",
+              "sequence": 2,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "a7aadf7bae08f650658eb791e1c0d945ec04514f384ccfd3327840b831ba0968",
+              "log_sha256": "f96468499779299820ef4dfdf8f3d3dd9b0602d15a56068091a8eeda15a71937",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 27.044971298,
+              "process_cpu_user_seconds": 27.170535,
+              "process_cpu_system_seconds": 0.053999,
+              "physical_trajectory_sha256": "8d69cc07149de98fd8df4da7f55d9d1c78ac3d87e6ed7dad6936ba8d4729aeab"
+            },
+            {
+              "role": "control",
+              "sequence": 3,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "d875a36752b4b68b77272bbde36c8b2f505d2c5374346d1e59e737f1e367828c",
+              "log_sha256": "2794d2698e04c951deb1610f30bd85f77023f3435673990c7b4bde7602d121f1",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 27.425243513,
+              "process_cpu_user_seconds": 27.549474,
+              "process_cpu_system_seconds": 0.055993999999999995,
+              "physical_trajectory_sha256": "8d69cc07149de98fd8df4da7f55d9d1c78ac3d87e6ed7dad6936ba8d4729aeab"
+            }
+          ]
+        },
+        {
+          "case": "botanical-forest-512x512",
+          "configured_workers": 4,
+          "original_qualified_comparison": true,
+          "original_failures": [],
+          "all_raw_tick_columns_except_native_ns_identical": false,
+          "all_semantic_censuses_identical": true,
+          "original_equal_visited_work": true,
+          "verified_throughput_ratios_candidate_over_control": {
+            "active": 1.0228657714830494,
+            "all": 1.0228613646013947,
+            "rest": 1.0006217322659334,
+            "rest_epoch_wraps": 0.9062278120295704,
+            "rest_nonwrap": 1.0015747920545326
+          },
+          "runs": [
+            {
+              "role": "control",
+              "sequence": 0,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "dd0ac6eb19aed6769a17f2ee9223bcd5e8ae6b8ed4d08189f8657699f85828c3",
+              "log_sha256": "bb53a6054af99126cbb37d973afbdd6eaacbbe8f3d208714c788dae0471e43e5",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 20.277285154,
+              "process_cpu_user_seconds": 35.455601,
+              "process_cpu_system_seconds": 0.7711,
+              "physical_trajectory_sha256": "41c30a9e5f53115b30c30aac74da96370989fd6f1872ed8ee28e64775ec92ce3"
+            },
+            {
+              "role": "candidate",
+              "sequence": 1,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "7333778c17b1aa86cde0a9c66dd959d2fefd18e35f4077a6afe504f0caf8d3db",
+              "log_sha256": "22631b3b813eb3e379c0be793a4fc740f86b7d69f262b1a1c9aefe5bd9d5b92f",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 19.802784372,
+              "process_cpu_user_seconds": 34.751343,
+              "process_cpu_system_seconds": 0.832015,
+              "physical_trajectory_sha256": "d75021878b74f0cebb1c5058f64a46454b08acc2ec7c1276141476af18c1859c"
+            },
+            {
+              "role": "candidate",
+              "sequence": 2,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "aef4c12467490cb30a56c05fce67449d73e0cfd34c60c1c3777c07bd3fad1d86",
+              "log_sha256": "d82d5bd21bcf0430bf88981f11940ba50f1f3b8b899d44920216043b1da12d45",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 19.857006503,
+              "process_cpu_user_seconds": 34.908826,
+              "process_cpu_system_seconds": 0.804913,
+              "physical_trajectory_sha256": "5fa8f064658c2ac5e91caf2b1d20afc25fb4652159adbd2361ac89051dec87ad"
+            },
+            {
+              "role": "control",
+              "sequence": 3,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 9005,
+              "rest_ticks": 23763,
+              "rest_first_tick": 9006,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "4d93cefc468c1195f2be5b1b395868b5ab958e10de6cb0fa347f058e59701277",
+              "log_sha256": "2b2b1aa50725e8e8ba07e0d78761be57f395fce91dc8479a9fa7ef32eb6da10d",
+              "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+              "native_seconds": 20.289110281,
+              "process_cpu_user_seconds": 35.431112,
+              "process_cpu_system_seconds": 0.7988109999999999,
+              "physical_trajectory_sha256": "8e4ec60f74d62badb221b886ec4b6faee03377212a4f0c0e4b6eadfa392a6655"
+            }
+          ]
+        }
+      ],
+      "disposition": "Draft/HOLD",
+      "physical_owner_acceptance": false
+    },
+    "monument": {
+      "schema": "cybersand.cumulative-admission.botanical-independent-readback.v1",
+      "artifact_report_sha256": "2c749f34d4e5a9e6d1d9d93f6e30c4ccb060649bf48622de5079824fb9d63fd1",
+      "candidate_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+      "control_source": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "original_status": "passed",
+      "development_subset": true,
+      "registered_95_percent_gate_evaluated": false,
+      "inherited_botanical_campaign_replaced": false,
+      "scope": "Native timer excludes setup/census/captures/hashes/CSV; complete original windows retained",
+      "hardware": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "logical_cpus": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      "groups": [
+        {
+          "case": "botanical-monument-512x512",
+          "configured_workers": 1,
+          "original_qualified_comparison": true,
+          "original_failures": [],
+          "all_raw_tick_columns_except_native_ns_identical": true,
+          "all_semantic_censuses_identical": true,
+          "original_equal_visited_work": true,
+          "verified_throughput_ratios_candidate_over_control": {
+            "active": 1.0170838922565626,
+            "all": 1.0170653581695213,
+            "rest": 0.9474666498761751,
+            "rest_epoch_wraps": 1.0291987391441544,
+            "rest_nonwrap": 0.9465467908355015
+          },
+          "runs": [
+            {
+              "role": "control",
+              "sequence": 0,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "729fe1e0f57d96daacdaf4142c524588dc529018ea13e4238d4d2522c27afa71",
+              "log_sha256": "9820ea34c0c5f051119a3835640281e0ec3bd438a361ef8684db8ff00f7e0a58",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.425169883,
+              "process_cpu_user_seconds": 15.526321,
+              "process_cpu_system_seconds": 0.049997,
+              "physical_trajectory_sha256": "0b58f4f59ad7414f38c1d3a621eca6a5170b6cd7e9ddd14d625f4fc7e63a096d"
+            },
+            {
+              "role": "candidate",
+              "sequence": 1,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "6042086f755741fd3b3208323a5f8de75f15827e746af458be9b5730e7c77aa6",
+              "log_sha256": "6c95acd902990baca5e12b2cf6cd18a29f86c79e4e32235135798c07e329b124",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.087814571,
+              "process_cpu_user_seconds": 15.190762,
+              "process_cpu_system_seconds": 0.047999,
+              "physical_trajectory_sha256": "0b58f4f59ad7414f38c1d3a621eca6a5170b6cd7e9ddd14d625f4fc7e63a096d"
+            },
+            {
+              "role": "candidate",
+              "sequence": 2,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "24335547d92ebed026290316b3ba956158b3363de862f54e0c8aff317fdafad6",
+              "log_sha256": "4840a3e470ea29ac0471d8a04f6b00576b838edb0afcfcdf098799431f87106b",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.135048192,
+              "process_cpu_user_seconds": 15.231963,
+              "process_cpu_system_seconds": 0.053999,
+              "physical_trajectory_sha256": "0b58f4f59ad7414f38c1d3a621eca6a5170b6cd7e9ddd14d625f4fc7e63a096d"
+            },
+            {
+              "role": "control",
+              "sequence": 3,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "53d58697a2bfaf9971e1694c1d436df414ee10ddb6a1c676ef1bdb54b902c9c1",
+              "log_sha256": "2408dc0571132788a5e4bdf29720eb15d71ae98c56719e31526182653930e828",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.313785388,
+              "process_cpu_user_seconds": 15.418687,
+              "process_cpu_system_seconds": 0.046999,
+              "physical_trajectory_sha256": "0b58f4f59ad7414f38c1d3a621eca6a5170b6cd7e9ddd14d625f4fc7e63a096d"
+            }
+          ]
+        },
+        {
+          "case": "botanical-monument-512x512",
+          "configured_workers": 4,
+          "original_qualified_comparison": true,
+          "original_failures": [],
+          "all_raw_tick_columns_except_native_ns_identical": false,
+          "all_semantic_censuses_identical": true,
+          "original_equal_visited_work": true,
+          "verified_throughput_ratios_candidate_over_control": {
+            "active": 0.9995210810070252,
+            "all": 0.9995223558749254,
+            "rest": 1.004956942961205,
+            "rest_epoch_wraps": 0.960226468741787,
+            "rest_nonwrap": 1.0054750793930762
+          },
+          "runs": [
+            {
+              "role": "control",
+              "sequence": 0,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "769ba3d13a6e10f2910889fbaf50eab488e0e2a5f108db22e7fd68079a4b69fe",
+              "log_sha256": "de32fdc0bb8940c0f22ae420c1543cfccc3a2b6f9b8647c906238f52ad5fc533",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.303928998,
+              "process_cpu_user_seconds": 15.496069,
+              "process_cpu_system_seconds": 0.069044,
+              "physical_trajectory_sha256": "33945388f3bc3fd0eda309025461a2ee3359580c38954142ce6ed62e19cd4ea6"
+            },
+            {
+              "role": "candidate",
+              "sequence": 1,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "7c0a9842aa76ce152f5b34fc82cd429e68727dd237cfd0d5d2ea087e953a767d",
+              "log_sha256": "2a425bfdbec2903c66ae2e0cab7727d8b33d956839d54ed1b59e0ef56c0521f5",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.524001705,
+              "process_cpu_user_seconds": 15.726145,
+              "process_cpu_system_seconds": 0.060092,
+              "physical_trajectory_sha256": "e9353a54b7a7fadfc517b387d25d01b7dbdb184d2337bdb406429bd7c73e8089"
+            },
+            {
+              "role": "candidate",
+              "sequence": 2,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "bb562ff4017222912fd9160be89c7bbe1ea4cda5042f011ae50892beee61da43",
+              "log_sha256": "adfcbfc55ac79b195ba82a072edbfcfbbdd56112a7d54dbd302b5e6e2d71c9d9",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.155167857,
+              "process_cpu_user_seconds": 15.342485,
+              "process_cpu_system_seconds": 0.069033,
+              "physical_trajectory_sha256": "d8e5af4f607bbf0a5808d9bd1c3710ef8cd438395274eb0fd6ea305838d6f8d5"
+            },
+            {
+              "role": "control",
+              "sequence": 3,
+              "returncode": 0,
+              "native_ticks": 32768,
+              "active_ticks": 10087,
+              "rest_ticks": 22681,
+              "rest_first_tick": 10088,
+              "observed_workers_maximum": 4,
+              "summary_sha256": "1c9422ca55c9f8cfaff1e42003f0b75a2468015140213e0af88bf80802d7902c",
+              "log_sha256": "f4193b1895bdead5913f5aa6dc0395d810f67a8109db89d5a40b51c26f9b4e9e",
+              "recipe_sha256": "440fb5dab11fdb63962c748fd8a7ea3a56609c50e06915083ea8985f69678207",
+              "native_seconds": 15.356243994,
+              "process_cpu_user_seconds": 15.560141,
+              "process_cpu_system_seconds": 0.059042,
+              "physical_trajectory_sha256": "ce3d63baff003572072cefe4861ecdefce49b197d86044b114e8ababc0b102d4"
+            }
+          ]
+        }
+      ],
+      "disposition": "Draft/HOLD",
+      "physical_owner_acceptance": false
+    },
+    "fungal": {
+      "schema": "cybersand.cumulative-admission.botanical-independent-readback.v1",
+      "artifact_report_sha256": "cf36fd9e3438919b3dd5af48065341f96081ae0921140d599dd2574eae738f07",
+      "candidate_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+      "control_source": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "original_status": "passed",
+      "development_subset": true,
+      "registered_95_percent_gate_evaluated": false,
+      "inherited_botanical_campaign_replaced": false,
+      "scope": "Native timer excludes setup/census/captures/hashes/CSV; complete original windows retained",
+      "hardware": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "logical_cpus": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "groups": [
+        {
+          "case": "botanical-fungal-512x512",
+          "configured_workers": 1,
+          "original_qualified_comparison": true,
+          "original_failures": [],
+          "all_raw_tick_columns_except_native_ns_identical": true,
+          "all_semantic_censuses_identical": true,
+          "original_equal_visited_work": true,
+          "verified_throughput_ratios_candidate_over_control": {
+            "active": 1.0061573223909146,
+            "all": 1.006240413462191,
+            "rest": 1.058446823388763,
+            "rest_epoch_wraps": 0.9495997862193502,
+            "rest_nonwrap": 1.0606677426148594
+          },
+          "runs": [
+            {
+              "role": "control",
+              "sequence": 0,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "8370403490f4148eb452ef2ad0664d73ef09ce7cea70b945c6608419e09b70e3",
+              "log_sha256": "b0ab48b817d80878c05cf9acc89e7e239506e55ca57175d98d7c0c70c6bcf4f4",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.563164177,
+              "process_cpu_user_seconds": 0.612459,
+              "process_cpu_system_seconds": 0.034025,
+              "physical_trajectory_sha256": "e1111574d67bfc430f5a1cdb46dd6624f34410e26567be53f272a15875f2ce89"
+            },
+            {
+              "role": "candidate",
+              "sequence": 1,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "bc59de620c92bf90fc6801a0269326497f312f8f3fc8809fe520049e4dd9651a",
+              "log_sha256": "314dd007c338f57c4f0a1e373c9c2a1c94992747f86bc050824d40369278c979",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.558561643,
+              "process_cpu_user_seconds": 0.60936,
+              "process_cpu_system_seconds": 0.032019,
+              "physical_trajectory_sha256": "e1111574d67bfc430f5a1cdb46dd6624f34410e26567be53f272a15875f2ce89"
+            },
+            {
+              "role": "candidate",
+              "sequence": 2,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "9cb2e46014450617341c453d9416b57b1d0fccc9a71d2966f045398e2ac4a4ac",
+              "log_sha256": "14b1cfca72ee3c9a9d223bb2d8bc9c43c1aeb46af63cefc486d5d8215f62f5d3",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.559462736,
+              "process_cpu_user_seconds": 0.609777,
+              "process_cpu_system_seconds": 0.031987999999999996,
+              "physical_trajectory_sha256": "e1111574d67bfc430f5a1cdb46dd6624f34410e26567be53f272a15875f2ce89"
+            },
+            {
+              "role": "control",
+              "sequence": 3,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 1,
+              "summary_sha256": "c4ec116c1a87d9f7e9c27029339544964c11597e9edcad6df40377c6c8ace6ca",
+              "log_sha256": "9d72bdd2614604482eb42cc0b5ff2b2cad4ffd092b680e6389a3885054ac29b2",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.561837969,
+              "process_cpu_user_seconds": 0.615266,
+              "process_cpu_system_seconds": 0.030011999999999997,
+              "physical_trajectory_sha256": "e1111574d67bfc430f5a1cdb46dd6624f34410e26567be53f272a15875f2ce89"
+            }
+          ]
+        },
+        {
+          "case": "botanical-fungal-512x512",
+          "configured_workers": 4,
+          "original_qualified_comparison": true,
+          "original_failures": [],
+          "all_raw_tick_columns_except_native_ns_identical": true,
+          "all_semantic_censuses_identical": true,
+          "original_equal_visited_work": true,
+          "verified_throughput_ratios_candidate_over_control": {
+            "active": 1.0075260501427283,
+            "all": 1.0076349983924415,
+            "rest": 1.0768442467527977,
+            "rest_epoch_wraps": 0.9714411504862509,
+            "rest_nonwrap": 1.0789387621711315
+          },
+          "runs": [
+            {
+              "role": "control",
+              "sequence": 0,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 3,
+              "summary_sha256": "99f52c5d43c054577ea1724706f9db932c1d8c9a85bfe2b7664e8c638b915cc2",
+              "log_sha256": "e27452d772d23a4bcf48451456558e4d7251bfb293370198077afd0735a616ef",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.562340333,
+              "process_cpu_user_seconds": 0.614958,
+              "process_cpu_system_seconds": 0.033104999999999996,
+              "physical_trajectory_sha256": "20bb12a26215a44f84b3b831d0f502bfe542e229754ff8baf347b5bd8493dbea"
+            },
+            {
+              "role": "candidate",
+              "sequence": 1,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 3,
+              "summary_sha256": "eec10f2484436b2043751afa3945d3211773614ce6e77f375e2a1fba729e99c6",
+              "log_sha256": "7f7ec8a49e64120fe5383185a8d32a2d2d15130788b546d41d0c14376dde57b3",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.55754909,
+              "process_cpu_user_seconds": 0.6069479999999999,
+              "process_cpu_system_seconds": 0.035054,
+              "physical_trajectory_sha256": "20bb12a26215a44f84b3b831d0f502bfe542e229754ff8baf347b5bd8493dbea"
+            },
+            {
+              "role": "candidate",
+              "sequence": 2,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 3,
+              "summary_sha256": "27749f67add94d60c22f6daa4d2d695c5848433510f3e7ec0c1004f93b525c23",
+              "log_sha256": "c634f81258ea73726fa51831f9f6c01a1dc14c346551af5da0fffcfd62db50cd",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.558213523,
+              "process_cpu_user_seconds": 0.607711,
+              "process_cpu_system_seconds": 0.036982,
+              "physical_trajectory_sha256": "20bb12a26215a44f84b3b831d0f502bfe542e229754ff8baf347b5bd8493dbea"
+            },
+            {
+              "role": "control",
+              "sequence": 3,
+              "returncode": 0,
+              "native_ticks": 8192,
+              "active_ticks": 1669,
+              "rest_ticks": 6523,
+              "rest_first_tick": 1670,
+              "observed_workers_maximum": 3,
+              "summary_sha256": "720314f555bb2cadfe0f8cd0328dfeedab6c2c83dc34991dffe13eca6f8bb9cf",
+              "log_sha256": "d0c4efa8b46ffdfed2b2b3ff9c1c00baee21ca5f073604ea73fee86f94d454a5",
+              "recipe_sha256": "b429d00279d628791fd0a877060ba60fdfa4ba279e317cd5e21fd77ecaf38e16",
+              "native_seconds": 0.561940869,
+              "process_cpu_user_seconds": 0.61285,
+              "process_cpu_system_seconds": 0.032043999999999996,
+              "physical_trajectory_sha256": "20bb12a26215a44f84b3b831d0f502bfe542e229754ff8baf347b5bd8493dbea"
+            }
+          ]
+        }
+      ],
+      "disposition": "Draft/HOLD",
+      "physical_owner_acceptance": false
+    }
+  },
+  "worker_participation": {
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "policy": "Preserve differing observed-worker participation; compare material/work fields separately from timing and participation",
+    "groups": [
+      {
+        "case": "botanical-forest-512x512",
+        "workers": 4,
+        "all_four_runs_completed_8192": false,
+        "differing_raw_fields_except_time": {
+          "observed_workers": 5479
+        },
+        "all_material_state_work_fields_identical": true,
+        "original_report_sha256": "52c6e92ea81fec294675219b7ff4f1c02bbf50b5731b9cd5b7aaac7007c4c3bd"
+      },
+      {
+        "case": "botanical-monument-512x512",
+        "workers": 4,
+        "all_four_runs_completed_8192": false,
+        "differing_raw_fields_except_time": {
+          "observed_workers": 127
+        },
+        "all_material_state_work_fields_identical": true,
+        "original_report_sha256": "2c749f34d4e5a9e6d1d9d93f6e30c4ccb060649bf48622de5079824fb9d63fd1"
+      }
+    ]
+  },
+  "mandatory_original_contracts_retained": [
+    "Original8192-tick maturity and forest campaign failures",
+    "Both preceding candidates zero work at8294 remains distinct from later maturity-conditioned protocol",
+    "AMD0.9499123083002411 remains below unchanged0.95",
+    "Fresh adverse rest/epoch profiles retained; development subsets do not close full material gates"
+  ]
+}

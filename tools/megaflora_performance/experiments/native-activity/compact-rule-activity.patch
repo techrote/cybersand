@@ -1,0 +1,132 @@
+diff --git a/native/src/world.cpp b/native/src/world.cpp
+index 89108ef97..3513845e8 100644
+--- a/native/src/world.cpp
++++ b/native/src/world.cpp
+@@ -108,6 +108,67 @@ void hash_integer(std::uint64_t& hash, Integer value) noexcept {
+     }
+ }
+ 
++// Scanning consults only this descriptor-derived activity byte. This avoids
++// an out-of-translation-unit descriptor call and a full catalogue-row load for
++// every Empty/static cell while preserving all state-dependent predicates.
++// Namespace scope is intentional: no per-call materialization of the table.
++enum class RuleActivity : std::uint8_t { Never, Always, StateB, StateAOrB, OrdinaryWater };
++
++[[nodiscard]] constexpr RuleActivity classify_rule_activity(const MaterialDefinition& definition) noexcept {
++    if (!definition.current_rule_available) return RuleActivity::Never;
++    const auto kernel = definition.kernel;
++    switch (kernel) {
++        case RuleKernel::None:
++            return RuleActivity::Never;
++        case RuleKernel::Combustible:
++            return RuleActivity::StateB;
++        case RuleKernel::Metal:
++            return RuleActivity::StateB;
++        case RuleKernel::Plant:
++        case RuleKernel::Fungus:
++            return RuleActivity::StateAOrB;
++        case RuleKernel::Water:
++            return RuleActivity::OrdinaryWater;
++        case RuleKernel::Sand:
++        case RuleKernel::Gas:
++        case RuleKernel::Cloner:
++        case RuleKernel::Fire:
++        case RuleKernel::Lava:
++        case RuleKernel::Ice:
++        case RuleKernel::Acid:
++        case RuleKernel::Stone:
++        case RuleKernel::Dust:
++        case RuleKernel::Mite:
++        case RuleKernel::Oil:
++        case RuleKernel::Rocket:
++        case RuleKernel::Seed:
++        case RuleKernel::YieldingLiquid:
++        case RuleKernel::Steam:
++        case RuleKernel::Gunpowder:
++        case RuleKernel::Coal:
++        case RuleKernel::Cement:
++        case RuleKernel::Spark:
++        case RuleKernel::MoltenGlass:
++        case RuleKernel::Foam:
++        case RuleKernel::RenaissanceExotic:
++        case RuleKernel::LivingPlant:
++        case RuleKernel::LivingSpore:
++        case RuleKernel::LivingCritter:
++        case RuleKernel::ArtisticMatter:
++        case RuleKernel::LivingLaboratory:
++        case RuleKernel::Megaflora:
++            return RuleActivity::Always;
++    }
++    return RuleActivity::Never;
++}
++
++constexpr auto kRuleActivity = [] {
++    std::array<RuleActivity, kMaterialDefinitions.size()> result{};
++    for (std::size_t index = 0; index < result.size(); ++index)
++        result[index] = classify_rule_activity(kMaterialDefinitions[index]);
++    return result;
++}();
++
+ struct RelativeCell {
+     std::int8_t x;
+     std::int8_t y;
+@@ -1900,51 +1961,14 @@ std::uint8_t World::deterministic_random(std::int64_t x, std::int64_t y,
+ 
+ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
+                            std::uint8_t state_b_value) const noexcept {
+-    const auto& definition = MaterialRules::descriptor(material);
+-    if (!definition.current_rule_available) return false;
+-    const auto kernel = definition.kernel;
+-    // wave_flow_v1 owns Water motion in bulk; the per-cell kernel never runs.
+-    if (kernel == RuleKernel::Water && wave_ != nullptr) return false;
+-    switch (kernel) {
+-        case RuleKernel::None:
+-            return false;
+-        case RuleKernel::Combustible:
+-            return state_b_value != 0;
+-        case RuleKernel::Metal:
+-            return state_b_value != 0;
+-        case RuleKernel::Plant:
+-        case RuleKernel::Fungus:
+-            return state_a_value != 0 || state_b_value != 0;
+-        case RuleKernel::Sand:
+-        case RuleKernel::Water:
+-        case RuleKernel::Gas:
+-        case RuleKernel::Cloner:
+-        case RuleKernel::Fire:
+-        case RuleKernel::Lava:
+-        case RuleKernel::Ice:
+-        case RuleKernel::Acid:
+-        case RuleKernel::Stone:
+-        case RuleKernel::Dust:
+-        case RuleKernel::Mite:
+-        case RuleKernel::Oil:
+-        case RuleKernel::Rocket:
+-        case RuleKernel::Seed:
+-        case RuleKernel::YieldingLiquid:
+-        case RuleKernel::Steam:
+-        case RuleKernel::Gunpowder:
+-        case RuleKernel::Coal:
+-        case RuleKernel::Cement:
+-        case RuleKernel::Spark:
+-        case RuleKernel::MoltenGlass:
+-        case RuleKernel::Foam:
+-        case RuleKernel::RenaissanceExotic:
+-        case RuleKernel::LivingPlant:
+-        case RuleKernel::LivingSpore:
+-        case RuleKernel::LivingCritter:
+-        case RuleKernel::ArtisticMatter:
+-        case RuleKernel::LivingLaboratory:
+-        case RuleKernel::Megaflora:
+-            return true;
++    const auto index = static_cast<std::size_t>(material);
++    if (index >= kRuleActivity.size()) return false;
++    switch (kRuleActivity[index]) {
++        case RuleActivity::Never: return false;
++        case RuleActivity::Always: return true;
++        case RuleActivity::StateB: return state_b_value != 0;
++        case RuleActivity::StateAOrB: return state_a_value != 0 || state_b_value != 0;
++        case RuleActivity::OrdinaryWater: return wave_ == nullptr;
+     }
+     return false;
+ }

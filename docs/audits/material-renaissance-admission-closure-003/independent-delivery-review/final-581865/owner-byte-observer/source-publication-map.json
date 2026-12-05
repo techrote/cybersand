@@ -1,0 +1,69 @@
+{
+  "schema": "material-closure-003-owner-observer-git-publication/v1",
+  "candidate_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "primary_run": 47066389080,
+  "primary_attempt": 1,
+  "branch": "work/material-closure-003-owner-observer",
+  "observer_source": "8767c0604e1567a0237c9ae0e9a030d6a90386e8",
+  "observer_tree": "b7db9a5f8eff383f29658da20cc319c29abcb7bf",
+  "approved_local_implementation": "0ac7b1712700776179d7a3d39442969950952588",
+  "artifact_identity_commit": "2920a9b32a8a359f0f507f48f13f00dfc45fec8d",
+  "mappings": [
+    {
+      "local_commit": "315ea6f38c11e08ade31222dd436005fd4d9df86",
+      "hosted_commit": "7d996487af9b84204cc90c332bb6525ce99960c4",
+      "identical_tree": "c9c4ef2591e6ae7d2a43b1b4600a65c539449736",
+      "local_parents": [
+        "58186571629d0eba0cd9616b14b04b60921c77a5"
+      ],
+      "hosted_parents": [
+        "58186571629d0eba0cd9616b14b04b60921c77a5"
+      ],
+      "local_commit_object_base64": "dHJlZSBjOWM0ZWYyNTkxZTZhZTdkMmE0M2IxYjQ2MDBhNjVjNTM5NDQ5NzM2CnBhcmVudCA1ODE4NjU3MTYyOWQwZWJhMGNkOTYxNmIxNGIwNGI2MDkyMWM3N2E1CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI4ODM1OCArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyODgzNTggKzAwMDAKCmNpKG1hdGVyaWFscyk6IHByZXBhcmUgZGlzdGluY3QgcmVhZC1vbmx5IGZpbmFsIG93bmVyIGFyY2hpdmUgb2JzZXJ2ZXIK",
+      "message": "ci(materials): prepare distinct read-only final owner archive observer\n"
+    },
+    {
+      "local_commit": "f426198fa171390f0b6e05a45ecdee4d838da7d0",
+      "hosted_commit": "07922dbd3da52790ce5ba91855d01d7d173137fe",
+      "identical_tree": "020e51fb8b678cbe1f55066360c8bb0d855581e9",
+      "local_parents": [
+        "315ea6f38c11e08ade31222dd436005fd4d9df86"
+      ],
+      "hosted_parents": [
+        "7d996487af9b84204cc90c332bb6525ce99960c4"
+      ],
+      "local_commit_object_base64": "dHJlZSAwMjBlNTFmYjhiNjc4Y2JlMWY1NTA2NjM2MGM4YmIwZDg1NTU4MWU5CnBhcmVudCAzMTVlYTZmMzhjMTFlMDhhZGUzMTIyMmRkNDM2MDA1ZmQ0ZDlkZjg2CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5NjE0MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTYxNDMgKzAwMDAKCkluZGVwZW5kZW50bHkgcmVwbGF5IGJvdGggb3JpZ2luYWwgV2luZG93cyBjb25zdW1lcnMgYWdhaW5zdCBvbmUgc2VhbGVkIGFyY2hpdmUK",
+      "message": "Independently replay both original Windows consumers against one sealed archive\n"
+    },
+    {
+      "local_commit": "0ac7b1712700776179d7a3d39442969950952588",
+      "hosted_commit": "9b963e59cc604ba22fed21203ab8f36a4f00d72d",
+      "identical_tree": "f7715f2feee1fe72a066d4250e4429c0a40d3fb4",
+      "local_parents": [
+        "f426198fa171390f0b6e05a45ecdee4d838da7d0"
+      ],
+      "hosted_parents": [
+        "07922dbd3da52790ce5ba91855d01d7d173137fe"
+      ],
+      "local_commit_object_base64": "dHJlZSBmNzcxNWYyZmVlZTFmZTcyYTA2NmQ0MjUwZTQ0MjljMGE0MGQzZmI0CnBhcmVudCBmNDI2MTk4ZmExNzEzOTBmMGI2ZTA1YTQ1ZWNkZWU0ZDgzOGRhN2QwCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjI5ODM2MyArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYyOTgzNjMgKzAwMDAKClJldGFpbiB2ZXJpZmllZCByYXcgc2hpcHBlZCBuYXRpdmUgY29tcGFyaXNvbiBtZW1iZXJzIGZvciBpbmRlcGVuZGVudCByZXZpZXcK",
+      "message": "Retain verified raw shipped native comparison members for independent review\n"
+    },
+    {
+      "local_commit": "2920a9b32a8a359f0f507f48f13f00dfc45fec8d",
+      "hosted_commit": "8767c0604e1567a0237c9ae0e9a030d6a90386e8",
+      "identical_tree": "b7db9a5f8eff383f29658da20cc319c29abcb7bf",
+      "local_parents": [
+        "0ac7b1712700776179d7a3d39442969950952588"
+      ],
+      "hosted_parents": [
+        "9b963e59cc604ba22fed21203ab8f36a4f00d72d"
+      ],
+      "local_commit_object_base64": "dHJlZSBiN2RiOWE1ZjhlZmYzODNmMjk2NThkYTIwY2MzMTljMjlhYmNiN2JmCnBhcmVudCAwYWM3YjE3MTI3MDA3NzYxNzlkN2EzZDM5NDQyOTY5OTUwOTUyNTg4CmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5NjMwMDg1MiArMDAwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTYzMDA4NTIgKzAwMDAKCkJpbmQgdGhlIGNvbXBsZXRlZCBmaW5hbCBvd25lciBhbmQgV2luZG93cyBjb25zdW1lciBhcnRpZmFjdCBpZGVudGl0aWVzCg==",
+      "message": "Bind the completed final owner and Windows consumer artifact identities\n"
+    }
+  ],
+  "owner_artifact_id": 15709387705,
+  "independent_consumer_artifact_id": 15716342504,
+  "relocated_consumer_artifact_id": 15715182027,
+  "scope": "Read-only actual full sealed archive, frozen complete consumer and relocated verifier replay; no native execution, publication, or principal source mutation."
+}

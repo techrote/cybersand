@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.cumulative-mechanical.extracted-evaluator-observation.v1",
+  "source": "2a76b5781edf9ee91b5769811c6bf72981fe2322",
+  "run": "https://github.com/techrote/cybersand/actions/runs/47257961362",
+  "job_id": 144800641817,
+  "artifact_id": 15807186339,
+  "original_artifact_sha256": "33df8fdd46a88337879b6eb305ce732e97ec6d1e2ae6bd10c17f3c60166781b1",
+  "status": "FAIL",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "process": {
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\a\\cybersand\\cybersand\\build\\rapier-production-archive-review\\review\\fresh physics ZIP with spaces\\Open Cumulative Workbench.cmd",
+      "-Smoke",
+      "-GraphicalSmoke"
+    ],
+    "cwd": "D:\\a\\cybersand\\cybersand\\build\\rapier-production-archive-review\\review\\unrelated physics working directory",
+    "diagnostics": [
+      "ERROR: CUMULATIVE_MECHANICAL_WORKBENCH actual Main initializes"
+    ],
+    "joined": true,
+    "label": "fresh-zip-cumulative-graphical",
+    "log_sha256": "70af07458cbf4d941b6316f5a5f27c0edcc5e36757a9b197e2ea63cd38cc22ce",
+    "marker_present": true,
+    "pid": 3340,
+    "returncode": 1,
+    "seconds": 82.17199999999997,
+    "status": "fail",
+    "timeout_seconds": 600
+  },
+  "observation": "Fresh extraction inventory, legacy smoke routes, ordinary Workbench routes and cumulative headless route passed. Actual Windows ANGLE graphical route initialized engine but failed actual Main initializes before captures, natural exit1 after60s fixture watchdog. Cause requires investigation; source2a is not final deliverable."
+}

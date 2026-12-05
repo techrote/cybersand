@@ -1,0 +1,147 @@
+name: Cumulative mechanical complete native and Godot qualification
+
+on:
+  push:
+    branches: [integration/cumulative-mechanical-reconciliation-001, integration/cumulative-production-admission-closure-001]
+    paths:
+      - 'tools/cumulative_mechanical/full-campaign.json'
+      - '.github/workflows/cumulative-mechanical-full.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: cumulative-mechanical-full-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  full-native:
+    uses: ./.github/workflows/native.yml
+
+  full-godot:
+    name: full-godot
+    uses: ./.github/workflows/gdextension.yml
+    with:
+      custody_job_prefix: 'full-godot / '
+
+  native-development-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check adverse comparison evidence controls
+        run: python3 -m unittest discover -s tools/cumulative_mechanical -p 'test_native_comparison.py' -v
+      - name: Execute matched native worker and solver observations
+        run: python3 tools/cumulative_mechanical/native_comparison.py --candidate-ref "$GITHUB_SHA" --output build/cumulative-native-comparison
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-native-comparison-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-native-comparison/
+          if-no-files-found: error
+          retention-days: 90
+
+  ordinary-material-development-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retain original ordinary-material fixtures in a three-source comparison
+        run: >-
+          python3 tools/material_performance_closure/ordinary_dispatch.py
+          --baseline-ref 382be4d1f4459edb1d66ae48d7010be0e64c6ec6
+          --frozen-ref 7794b15d44966b255e98065a5b36f49c29bd1f88
+          --candidate-ref "$GITHUB_SHA" --repeats 6 --output build/cumulative-ordinary-material
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-ordinary-material-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-ordinary-material/
+          if-no-files-found: error
+          retention-days: 90
+
+  botanical-development-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scene: [botanical-monument-512x512, botanical-forest-512x512, botanical-fungal-512x512]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare unchanged botanical windows against the cumulative predecessor
+        run: >-
+          python3 tools/megaflora_performance/timing.py
+          --control-ref 7794b15d44966b255e98065a5b36f49c29bd1f88
+          --candidate-ref "$GITHUB_SHA" --case "${{ matrix.scene }}"
+          --workers 1 4 --blocks 1 --output build/cumulative-botanical
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-botanical-${{ matrix.scene }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-botanical/
+          if-no-files-found: error
+          retention-days: 90
+
+  source-and-documentation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate exact historical companions
+        run: python3 tools/ci/prepare_documentation_companions.py --output build/cumulative-source/documentation-companions.json
+      - name: Preserve every source and documentation result
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys, time
+          from pathlib import Path
+          out = Path('build/cumulative-source')
+          out.mkdir(parents=True, exist_ok=True)
+          commands = [
+              ('material-source', ['python3', 'tools/material_catalogue/compatibility.py', '--check']),
+              ('documentation', ['python3', 'tools/ci/check_docs.py', '--json', str(out/'documentation.json')]),
+              ('historical-m11', ['python3', 'tools/ci/check_m11_consistency.py', '--json', str(out/'historical-m11.json')]),
+              ('ci-provider', ['python3', 'tools/ci/check_ci_provider_policy.py']),
+          ]
+          rows = []
+          for label, command in commands:
+              start = time.monotonic()
+              log = out/(label+'.log')
+              with log.open('wb') as stream:
+                  result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+              rows.append({'label':label, 'command':command, 'returncode':result.returncode,
+                           'seconds':time.monotonic()-start, 'log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()})
+          record = {'source':os.environ['GITHUB_SHA'], 'rows':rows, 'disposition':'Draft/HOLD',
+                    'runtime_execution':False, 'physical_owner_acceptance':False,
+                    'ok':all(row['returncode']==0 for row in rows)}
+          (out/'receipt.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record, indent=2))
+          sys.exit(0 if record['ok'] else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-mechanical-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-source/
+          if-no-files-found: error
+          retention-days: 90

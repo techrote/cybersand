@@ -48,6 +48,13 @@ COMPONENTS = (
         "NATIVE_DETAIL_EVIDENCE_DIR": "architecture/collaborative/detail",
     }),
     ("batch-provider-workbench", ("test_batch_lab_provider", "test_batch_lab_workbench"), {}),
+    ("workbench-preferences", (
+        "test_workbench_maintenance_preferences_restart",
+        "test_workbench_maintenance_preferences_restart_reopen",
+    ), {"WB_RESTART_ROOT": "workbench/preferences"}),
+    ("workbench-canvas", (
+        "test_workbench_canvas", "test_workbench_canvas_reopen",
+    ), {"WB_RESTART_ROOT": "workbench/canvas"}),
     ("batch-ui", ("test_batch_lab_ui",), {
         "BATCH_LAB_EVIDENCE_DIR": "batch/ui",
     }),
@@ -71,6 +78,8 @@ DEPENDENCIES = {
     "test_architecture_hierarchy_reopen": ("test_architecture_hierarchy_native",),
     "test_architecture_hierarchy_render": ("test_architecture_hierarchy_native",),
     "test_batch_lab_workbench": ("test_batch_lab_provider",),
+    "test_workbench_maintenance_preferences_restart_reopen": ("test_workbench_maintenance_preferences_restart",),
+    "test_workbench_canvas_reopen": ("test_workbench_canvas",),
 }
 
 WORKBENCH_WATER_GRAPHICAL_CASES = frozenset({
@@ -95,6 +104,11 @@ GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
     "test_architecture_hierarchy_render",
     "test_batch_lab_ui",
+    "test_workbench_maintenance_preferences_restart", "test_workbench_maintenance_preferences_restart_reopen",
+    "test_workbench_canvas", "test_workbench_canvas_reopen", "test_workbench_persistent_reflow",
+    # This existing ordinary application experiment explicitly requires real
+    # rendered frames. Headless dispatch cannot qualify its original contract.
+    "test_megaflora_performance_app",
 })
 
 
@@ -142,6 +156,10 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
         overrides.update({"APPDATA": str(profile / "appdata"),
                           "LOCALAPPDATA": str(profile / "localappdata"),
                           "XDG_DATA_HOME": str(profile / "xdg-data")})
+        if component in {"workbench-preferences", "workbench-canvas"}:
+            # Match the dedicated Workbench qualification's exact profile layout.
+            overrides.update(APPDATA=str(profile / "roaming"),
+                             LOCALAPPDATA=str(profile / "local"), XDG_DATA_HOME=str(profile / "data"))
         for name, value in overrides.items():
             path = Path(value)
             (path.parent if name == "ARCHITECTURE_GAMEPLAY_MANIFEST" else path).mkdir(parents=True, exist_ok=True)

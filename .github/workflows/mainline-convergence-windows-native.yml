@@ -1,0 +1,143 @@
+name: Mainline convergence Windows native comparison
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: mainline-native-windows-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  controls:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/mainline-convergence-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Prepare the pinned Windows cross compiler
+        env:
+          LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+          LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+        run: |
+          set -euo pipefail
+          timeout 600 curl --fail --location --retry 3 --output "$RUNNER_TEMP/mainline-llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/mainline-llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/mainline-llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/mainline-llvm-mingw.tar.xz" -C "$RUNNER_TEMP/mainline-llvm-mingw" --strip-components=1
+      - name: Build and authenticate all four exact native sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 tools/ci/mainline_build_controls.py --source-sha "$GITHUB_SHA" --platform windows \
+            --cxx "$RUNNER_TEMP/mainline-llvm-mingw/bin/x86_64-w64-mingw32-g++" \
+            --out build/mainline-windows-controls --worktree-root "$RUNNER_TEMP/mainline-windows-sources"
+      - name: Package source-bound compiler-free owner controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tools/mainline_convergence -p 'test_*.py'
+          python3 tools/mainline_convergence/windows_native_benchmark.py package \
+            --controls build/mainline-windows-controls --source-sha "$GITHUB_SHA" \
+            --output 'build/mainline-windows-owner/CyberSand Native Comparison' \
+            --archive build/mainline-windows-owner/CyberSand-Native-Comparison.zip \
+            --receipt build/mainline-windows-owner/package-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload
+        if: always()
+        with:
+          name: mainline-windows-native-controls-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline-windows-controls/*.log
+            build/mainline-windows-controls/*.json
+            build/mainline-windows-controls/*/build.json
+            build/mainline-windows-controls/*/*.exe
+            build/mainline-windows-owner/CyberSand-Native-Comparison.zip
+            build/mainline-windows-owner/package-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+
+  execution:
+    needs: controls
+    runs-on: windows-2022
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Download the exact producing artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.controls.outputs.artifact_id }}
+          merge-multiple: true
+          path: build
+      - name: Verify exact control sources and downloaded bytes
+        shell: pwsh
+        run: |
+          python tools/ci/mainline_control_manifest.py build/mainline-windows-controls --source-sha "$env:GITHUB_SHA" --platform windows --output build/mainline-windows-performance/identity.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $receipt = Get-Content build/mainline-windows-owner/package-receipt.json -Raw | ConvertFrom-Json
+          $zip = 'build/mainline-windows-owner/CyberSand-Native-Comparison.zip'
+          if ($receipt.source_sha -cne $env:GITHUB_SHA -or
+              (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -cne $receipt.sha256 -or
+              (Get-Item $zip).Length -ne $receipt.size) { throw 'Downloaded benchmark ZIP identity differs' }
+      - name: Execute actual extracted launcher from an unrelated directory
+        shell: pwsh
+        run: |
+          $extracted = Join-Path $env:RUNNER_TEMP 'Mainline independent native package'
+          if (Test-Path $extracted) { throw 'Extraction directory is not fresh' }
+          Expand-Archive -LiteralPath build/mainline-windows-owner/CyberSand-Native-Comparison.zip -DestinationPath $extracted
+          $payload = Join-Path $extracted 'CyberSand Native Comparison'
+          python tools/mainline_convergence/windows_native_benchmark.py verify $payload --source-sha "$env:GITHUB_SHA"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $unrelated = Join-Path $env:RUNNER_TEMP 'Unrelated native launcher working directory'
+          New-Item -ItemType Directory -Path $unrelated | Out-Null
+          Push-Location $unrelated
+          try {
+            & (Join-Path $payload 'Compare Native.cmd') -Smoke
+            if ($LASTEXITCODE -ne 0) { throw 'Shipped native benchmark launcher failed' }
+          } finally { Pop-Location }
+          python tools/mainline_convergence/windows_native_benchmark.py verify $payload --source-sha "$env:GITHUB_SHA"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem $extracted -Directory -Filter 'CyberSand-native-results-*' | Copy-Item -Destination build/mainline-windows-performance -Recurse
+      - name: Compare complete matched cold and warm native populations
+        shell: pwsh
+        run: |
+          foreach ($control in 'accepted_main','native_donor','admission_donor') {
+            python tools/simulation_qualification/performance.py "build/mainline-windows-controls/$control/engine_bench.exe" build/mainline-windows-controls/cumulative/engine_bench.exe --plan all --reps 3 --max-side 4096 --out "build/mainline-windows-performance/$control.jsonl"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Compare native retirement and retained process memory
+        if: always() && success()
+        shell: pwsh
+        run: |
+          python tools/simulation_qualification/lifecycle.py build/mainline-windows-controls/accepted_main/world_lifecycle.exe build/mainline-windows-controls/cumulative/world_lifecycle.exe --max-side 16384 --reps 3 --out build/mainline-windows-performance/lifecycle.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify complete performance receipts
+        shell: pwsh
+        run: |
+          python tools/mainline_convergence/verify_windows_results.py --directory build/mainline-windows-performance --source-sha "$env:GITHUB_SHA"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Measure native worker scaling and execution host
+        shell: pwsh
+        run: |
+          python tools/mainline_convergence/native_worker_scaling.py --controls build/mainline-windows-controls --identity build/mainline-windows-performance/identity.json --source-sha "$env:GITHUB_SHA" --out build/mainline-windows-performance/worker-scaling.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-windows-native-execution-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline-windows-performance/
+            build/mainline-windows-owner/CyberSand-Native-Comparison.zip
+            build/mainline-windows-owner/package-receipt.json
+          if-no-files-found: error
+          retention-days: 90

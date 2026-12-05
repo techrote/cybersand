@@ -1,0 +1,374 @@
+{
+  "corrected": {
+    "actual_baseline_accepted_identity_crosscheck": {
+      "accepted_actual_jobs_matches": true,
+      "actual_executions": 80,
+      "actual_runner_seconds": 17847.0,
+      "clock_limitations": [
+        {
+          "attempt": 2,
+          "code": "api-attempt-creation-after-start",
+          "created_at": "2026-12-02T00:14:15Z",
+          "run_started_at": "2026-12-02T00:14:13Z"
+        }
+      ],
+      "duplicated_representation_seconds": 17034.0,
+      "event_to_first_failed_step_seconds": 568.0,
+      "history_sha256": "07c475df99c39c8286333195917436cd7b34f4d1940b5575b5fefff2934c0293",
+      "original_non_success_jobs": [
+        {
+          "conclusion": "failure",
+          "id": 143091553216,
+          "name": "windows regression shard 6",
+          "run_attempt": 1
+        },
+        {
+          "conclusion": "failure",
+          "id": 143103054578,
+          "name": "windows sharded execution coverage",
+          "run_attempt": 1
+        }
+      ],
+      "qualification": "not-established-by-metadata"
+    },
+    "adjacent_after_capture_replacement_controls": [
+      {
+        "captured_input_count": 1,
+        "original_sha256": "da9081a3b55ffaf211cb4516ae716eb12368443c2cdd25808dc211ed4d03ffbe",
+        "replacement_executed_after_capture": true,
+        "replacement_sha256": "b065d6d268da349c8d0d13346418b95c2282e5e9abccbdf89c790b0576501c27",
+        "reported_case_seconds": [
+          {
+            "name": "a",
+            "result": "passed",
+            "seconds": 5
+          }
+        ],
+        "reported_coverage": {
+          "schema": "synthetic-test-only",
+          "status": "passed"
+        },
+        "reported_sha256": "da9081a3b55ffaf211cb4516ae716eb12368443c2cdd25808dc211ed4d03ffbe",
+        "reported_tested_sources": [
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            null
+          ]
+        ],
+        "target": "execution-plan.json"
+      },
+      {
+        "captured_input_count": 1,
+        "original_sha256": "d42b73fb3f1fc441ed74ab6d1ecdc350dd4aec6b533d3c5fbcb0a0964bfcce88",
+        "replacement_executed_after_capture": true,
+        "replacement_sha256": "3ef56604803df41d27f095bec76f4e1d03614b3d64fcd580f1b851e1d7e93938",
+        "reported_case_seconds": [
+          {
+            "name": "a",
+            "result": "passed",
+            "seconds": 5
+          }
+        ],
+        "reported_coverage": {
+          "schema": "synthetic-test-only",
+          "status": "passed"
+        },
+        "reported_sha256": "d42b73fb3f1fc441ed74ab6d1ecdc350dd4aec6b533d3c5fbcb0a0964bfcce88",
+        "reported_tested_sources": [
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            null
+          ]
+        ],
+        "target": "current.jsonl"
+      },
+      {
+        "captured_input_count": 1,
+        "original_sha256": "06e9e37040732a7049615ee345a3353371be9e526a0b9c18f916b1c21bd6b181",
+        "replacement_executed_after_capture": true,
+        "replacement_sha256": "e424ebeba456803eea7cca42a0e9df3faa2a9e84a3a4933e286dc8ffbba84247",
+        "reported_case_seconds": [
+          {
+            "name": "a",
+            "result": "passed",
+            "seconds": 5
+          }
+        ],
+        "reported_coverage": {
+          "schema": "synthetic-test-only",
+          "status": "passed"
+        },
+        "reported_sha256": "06e9e37040732a7049615ee345a3353371be9e526a0b9c18f916b1c21bd6b181",
+        "reported_tested_sources": [
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            null
+          ]
+        ],
+        "target": "linux-coverage.json"
+      }
+    ],
+    "controls": {
+      "campaign_status": 28,
+      "elapsed_seconds": 0.282,
+      "metrics": 38,
+      "output_sha256": "4619aa51332a4c5f53a56e985d4ef1168f058bac9c1195a7e7e6c74122161842",
+      "passed": 85,
+      "scheduling_model": 19
+    },
+    "snapshot": {
+      "commit": "c0fc4e784f79c6311c9d0e3974e139b5150594d1",
+      "files": {
+        "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "tools/ci/ci_campaign_status.py": "b4092bd409c18b281b43b96c14af6c2bfb1e2fb0cb6e4621f6ed3342c7a1f3f5",
+        "tools/ci/ci_json.py": "7166fbdb8fa02eaac87972c6a5bfefcdcee13d6c35acaa1dca33ba7209c27d25",
+        "tools/ci/ci_retry_metrics.py": "3e178adbdf6039236d1b68ded7f458765b66b217f49ece579a04cc944d3df5a9",
+        "tools/ci/ci_run_metrics.py": "a34ec1d8464b9e96de32cc5871f6d1d2373fd2a4c6d1378816c97ebfc2fd62a2",
+        "tools/ci/ci_schedule_model.py": "362193b09ad0bce398b518be7008508bf92a430e52b1b838bb17101d937d3fab",
+        "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+        "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+        "tools/ci/godot_attempt_custody.py": "09aee3db00e8fa0d99ef5a9089fc8db391079e4d1dfa4be8214acb1459abb12f",
+        "tools/ci/performance_history.py": "719e5331f8d8255ff62de4b182b87e5c8243ce318e53d338e2d1e802321c63ee",
+        "tools/ci/test_ci_campaign_status.py": "e77fa892af05cd1398710a08003c3ed2233ab0e33d3fa8d9d60e60b665708f6f",
+        "tools/ci/test_ci_retry_metrics.py": "45d616e0aeadf5eaaa71d0b38c7942f21952ce3989a74c3d87c5c4ad09aab822",
+        "tools/ci/test_ci_run_metrics.py": "56b8aea87067b821cf15519ae4f6ef9686a872c647d16d20625fd8fbee51a687",
+        "tools/ci/test_ci_schedule_model.py": "ce44630f3d96daaf9e0761e277014a8e3a300b2630292d550c88660ab215c87d"
+      }
+    },
+    "witnesses": [
+      {
+        "case": "missing middle attempt 2",
+        "reason": "Incomplete, changing or nonconsecutive run/source/attempt history",
+        "refused": true
+      },
+      {
+        "case": "retained alias changed head_sha",
+        "reason": "Job API source differs from run metadata",
+        "refused": true
+      },
+      {
+        "case": "retained alias changed runner_name",
+        "reason": "Contradictory retained execution identity",
+        "refused": true
+      },
+      {
+        "case": "retained alias changed conclusion",
+        "reason": "Contradictory retained execution identity",
+        "refused": true
+      },
+      {
+        "actual_runner_seconds": 130.0,
+        "case": "skipped requirement cannot become success",
+        "qualification": "not-established-by-metadata",
+        "required_metadata_status": "incomplete-or-blocked"
+      },
+      {
+        "actual_runner_seconds": 130.0,
+        "case": "creation origin after attempt start",
+        "event_clock_status": "unavailable-api-origin-after-start",
+        "event_to_required_metadata_seconds": null,
+        "original_failure_count": 1,
+        "qualification": "not-established-by-metadata"
+      },
+      {
+        "actual_runner_seconds": 130.0,
+        "case": "failed step lies outside completed job envelope",
+        "clock_limitations": [
+          {
+            "attempt": 1,
+            "code": "step-clock-unavailable-or-outside-job-envelope",
+            "completed_at": "2026-12-01T00:15:00Z",
+            "job_id": 2,
+            "job_name": "B",
+            "started_at": "2026-12-01T00:01:00Z",
+            "step_name": "Execute",
+            "step_number": 1
+          }
+        ],
+        "event_to_first_failed_step_seconds": null,
+        "event_to_last_observed_completion_seconds": 650.0,
+        "qualification": "not-established-by-metadata"
+      },
+      {
+        "case": "skipped job contains a successful executed step",
+        "reason": "Skipped job contradicts executed step metadata",
+        "refused": true
+      },
+      {
+        "case": "offline parsed bytes replaced before independent hash read",
+        "mutation_hook_triggered": false,
+        "parsed_run_sha256": "e3b975bcca92554190960c9a920fc59595e2d8a4889a951846024f020a97015b",
+        "replacement_run_sha256": "e7ec9bd2dc5e7d96d54f88be70ec59e87c262ad23982a4cc6121d824cabf25ec",
+        "reported_api_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reported_run_sha256": "e3b975bcca92554190960c9a920fc59595e2d8a4889a951846024f020a97015b",
+        "returncode": 0
+      }
+    ]
+  },
+  "disposition": "SAFETY GO \u2014 PERFORMANCE BENEFIT INCONCLUSIVE",
+  "limits": [
+    "Mutation controls use synthetic local evidence; original provider artifacts were not changed.",
+    "Runner seconds are unweighted API execution durations, not billing or monetary costs.",
+    "The API trigger source does not prove actual checkout, runtime, case or owner acceptance.",
+    "Source and report improvements are not fresh behavioral execution."
+  ],
+  "original": {
+    "adjacent_read_hash_witnesses": [
+      {
+        "original_sha256": "da9081a3b55ffaf211cb4516ae716eb12368443c2cdd25808dc211ed4d03ffbe",
+        "replacement_sha256": "b065d6d268da349c8d0d13346418b95c2282e5e9abccbdf89c790b0576501c27",
+        "reported_case_seconds": [
+          {
+            "name": "a",
+            "result": "passed",
+            "seconds": 5
+          }
+        ],
+        "reported_coverage": {
+          "schema": "synthetic-test-only",
+          "status": "passed"
+        },
+        "reported_sha256": "b065d6d268da349c8d0d13346418b95c2282e5e9abccbdf89c790b0576501c27",
+        "reported_tested_sources": [
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            null
+          ]
+        ],
+        "target": "execution-plan.json"
+      },
+      {
+        "original_sha256": "d42b73fb3f1fc441ed74ab6d1ecdc350dd4aec6b533d3c5fbcb0a0964bfcce88",
+        "replacement_sha256": "3ef56604803df41d27f095bec76f4e1d03614b3d64fcd580f1b851e1d7e93938",
+        "reported_case_seconds": [
+          {
+            "name": "a",
+            "result": "passed",
+            "seconds": 5
+          }
+        ],
+        "reported_coverage": {
+          "schema": "synthetic-test-only",
+          "status": "passed"
+        },
+        "reported_sha256": "3ef56604803df41d27f095bec76f4e1d03614b3d64fcd580f1b851e1d7e93938",
+        "reported_tested_sources": [
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            null
+          ]
+        ],
+        "target": "current.jsonl"
+      },
+      {
+        "original_sha256": "06e9e37040732a7049615ee345a3353371be9e526a0b9c18f916b1c21bd6b181",
+        "replacement_sha256": "e424ebeba456803eea7cca42a0e9df3faa2a9e84a3a4933e286dc8ffbba84247",
+        "reported_case_seconds": [
+          {
+            "name": "a",
+            "result": "passed",
+            "seconds": 5
+          }
+        ],
+        "reported_coverage": {
+          "schema": "synthetic-test-only",
+          "status": "passed"
+        },
+        "reported_sha256": "e424ebeba456803eea7cca42a0e9df3faa2a9e84a3a4933e286dc8ffbba84247",
+        "reported_tested_sources": [
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            null
+          ]
+        ],
+        "target": "linux-coverage.json"
+      }
+    ],
+    "controls": {
+      "elapsed_seconds": 0.023,
+      "output_sha256": "c59ca83a36a860daa30289029d4f48f238b956f56b3a0f064478eb0c99763847",
+      "passed": 31
+    },
+    "snapshot": {
+      "files": {
+        "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "tools/ci/ci_campaign_status.py": "fc88a08b5c74dacf4bf105776ed47891e63b6366e36c405c7e56dcabe50779c6",
+        "tools/ci/ci_retry_metrics.py": "fb35f28359918d0cfa65533268e55061c6ba2b94b0038e0c4d099634ab94d17d",
+        "tools/ci/ci_run_metrics.py": "aecdfb356589c0f412995820a8fbe7fafcaef9b8b52a2a2455910aefed60e7c9",
+        "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+        "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+        "tools/ci/godot_attempt_custody.py": "09aee3db00e8fa0d99ef5a9089fc8db391079e4d1dfa4be8214acb1459abb12f",
+        "tools/ci/performance_history.py": "719e5331f8d8255ff62de4b182b87e5c8243ce318e53d338e2d1e802321c63ee",
+        "tools/ci/test_ci_retry_metrics.py": "aafb380305bbe206427b7339160107a0d9ee94ac44995e92886d8c1cfcdb6c64",
+        "tools/ci/test_ci_run_metrics.py": "744fd731cc393b5887fd28f5127e237b6490a02b9fee51e1b9b11617e83c78f9"
+      },
+      "head": "ac1a501e4442c67e021210851a2e675444a4cb2b"
+    },
+    "witnesses": [
+      {
+        "case": "missing middle attempt 2",
+        "reason": "Incomplete, changing or nonconsecutive run/source/attempt history",
+        "refused": true
+      },
+      {
+        "case": "retained alias changed head_sha",
+        "reason": "Job API source differs from run metadata",
+        "refused": true
+      },
+      {
+        "case": "retained alias changed runner_name",
+        "reason": "Contradictory retained execution identity",
+        "refused": true
+      },
+      {
+        "case": "retained alias changed conclusion",
+        "reason": "Contradictory retained execution identity",
+        "refused": true
+      },
+      {
+        "actual_runner_seconds": 130.0,
+        "case": "skipped requirement cannot become success",
+        "qualification": "not-established-by-metadata",
+        "required_metadata_status": "incomplete-or-blocked"
+      },
+      {
+        "actual_runner_seconds": 130.0,
+        "case": "creation origin after attempt start",
+        "event_clock_status": "unavailable-api-origin-after-start",
+        "event_to_required_metadata_seconds": null,
+        "original_failure_count": 1,
+        "qualification": "not-established-by-metadata"
+      },
+      {
+        "actual_runner_seconds": 130.0,
+        "case": "failed step lies outside completed job envelope",
+        "clock_limitations": [],
+        "event_to_first_failed_step_seconds": 900.0,
+        "event_to_last_observed_completion_seconds": 650.0,
+        "qualification": "not-established-by-metadata"
+      },
+      {
+        "actual_runner_seconds": 130.0,
+        "case": "skipped job contains a successful executed step",
+        "qualification": "not-established-by-metadata",
+        "refused": false
+      },
+      {
+        "case": "offline parsed bytes replaced before independent hash read",
+        "parsed_run_sha256": "e3b975bcca92554190960c9a920fc59595e2d8a4889a951846024f020a97015b",
+        "replacement_run_sha256": "e7ec9bd2dc5e7d96d54f88be70ec59e87c262ad23982a4cc6121d824cabf25ec",
+        "reported_api_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reported_run_sha256": "e7ec9bd2dc5e7d96d54f88be70ec59e87c262ad23982a4cc6121d824cabf25ec",
+        "returncode": 0
+      }
+    ]
+  },
+  "qualification": "not-established-by-metadata",
+  "schema": "ci-retry-accounting-independent-review-v1"
+}

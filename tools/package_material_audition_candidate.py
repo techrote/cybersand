@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import secrets
 import subprocess
@@ -44,7 +45,8 @@ def files(directory: Path) -> dict[str, str]:
 
 def verified_execution(directory: Path, manifest: dict, *, graphical: bool,
                        candidate_digest: str | None = None, godot_digest: str | None = None,
-                       platform: str = "windows", cases: tuple | None = None) -> dict:
+                       platform: str = "windows", cases: tuple | None = None,
+                       additional_frames: tuple[str, ...] = ()) -> dict:
     qualification.require(platform in ("windows","linux"), "Unsupported execution platform")
     qualification.require(manifest.get("platform") == platform,"Execution platform differs from its native candidate")
     cases = qualification.CASES if cases is None else cases
@@ -102,6 +104,16 @@ def verified_execution(directory: Path, manifest: dict, *, graphical: bool,
                               "Actual native graphical readback is absent or inconsistent")
         required = {"current-scene-density","current-scene-1000x650","current-scene-1280x720",
                     "density-sorter","viscosity-channel","reaction-contact","industrial-loop"}
+        # Successor missions may add named showcases, while all seven accepted
+        # audition frames remain mandatory. Unlisted, duplicate or unsafe names
+        # never broaden this exact graphical contract.
+        qualification.require(isinstance(additional_frames, tuple) and
+                              all(isinstance(name, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name)
+                                  for name in additional_frames) and
+                              len(set(additional_frames)) == len(additional_frames) and
+                              not required.intersection(additional_frames),
+                              "Additional graphical frame contract is invalid")
+        required.update(additional_frames)
         frames = completed.get("frames",[])
         qualification.require(isinstance(frames,list) and {row.get("name") for row in frames} == required and len(frames) == len(required),
                               "Current-scene graphical framebuffer evidence is incomplete")
@@ -138,7 +150,7 @@ def launcher(source_commit: str, *, laboratory: bool = False) -> bytes:
     return ("\r\n".join(rows) + "\r\n").encode()
 
 
-def verify(package: Path) -> dict:
+def verify(package: Path, *, additional_frames: tuple[str, ...] = ()) -> dict:
     identity = json.loads((package / MANIFEST).read_text(encoding="utf-8"))
     qualification.require(identity.get("schema") == "cybersand.material-audition.evaluator" and
                           identity.get("schema_version") == 1 and identity.get("platform") == "windows",
@@ -156,17 +168,19 @@ def verify(package: Path) -> dict:
     verify_vc_runtime(package)
     verified_execution(package / "qualification/source-execution", candidate, graphical=True,
                        candidate_digest=qualification.sha(package / "qualification/candidate" / qualification.MANIFEST),
-                       godot_digest=qualification.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+                       godot_digest=qualification.sha(package / "Godot_v4.7-stable_win64_console.exe"),
+                       additional_frames=additional_frames)
     return identity
 
 
-def build(args: argparse.Namespace) -> Path:
+def build(args: argparse.Namespace, *, additional_frames: tuple[str, ...] = ()) -> Path:
     qualification.require(os.name == "nt", "Portable evaluator assembly requires actual Windows execution")
     candidate = qualification.verify(ROOT, args.candidate, "windows")
     qualification.require(not candidate.get("toolchain_drift", True), "Development toolchain drift cannot qualify the Windows evaluator")
     verified_execution(args.evidence, candidate, graphical=True,
                        candidate_digest=qualification.sha(args.candidate / qualification.MANIFEST),
-                       godot_digest=qualification.sha(args.engine.with_name(args.engine.stem + "_console.exe")))
+                       godot_digest=qualification.sha(args.engine.with_name(args.engine.stem + "_console.exe")),
+                       additional_frames=additional_frames)
     qualification.require(not args.output.exists() and not args.output.resolve().is_relative_to(ROOT),
                           "Choose a new evaluator directory outside the source checkout")
     console = args.engine.with_name(args.engine.stem + "_console.exe")
@@ -253,7 +267,7 @@ def build(args: argparse.Namespace) -> Path:
                                      "compiler": qualification.sha(dependencies / "cxx/bin/g++.exe")},
                     "files_sha256": files(package)}
         qualification.write(package / MANIFEST, identity)
-        verify(package)
+        verify(package, additional_frames=additional_frames)
         package.rename(args.output)
     return args.output
 
@@ -299,7 +313,8 @@ def verified_launcher(directory: Path, manifest: dict, recorded: dict) -> dict:
 
 
 def verify_extracted_execution(evidence: Path, candidate: dict, archive: Path,
-                              *, candidate_digest: str | None = None, godot_digest: str | None = None) -> dict:
+                              *, candidate_digest: str | None = None, godot_digest: str | None = None,
+                              additional_frames: tuple[str, ...] = ()) -> dict:
     report = json.loads((evidence / "package-execution.json").read_text(encoding="utf-8"))
     qualification.require(report.get("status") == "passed" and report.get("relocated_zip_executed") is True and
                           report.get("relocated_with_bundled_tools") is True,
@@ -311,7 +326,8 @@ def verify_extracted_execution(evidence: Path, candidate: dict, archive: Path,
         package_identity = zipped.read(MANIFEST)
     qualification.require(report.get("package_manifest_sha256") == hashlib.sha256(package_identity).hexdigest(),
                           "Extracted evaluator manifest identity mismatch")
-    verified_execution(evidence,candidate,graphical=True,candidate_digest=candidate_digest,godot_digest=godot_digest)
+    verified_execution(evidence,candidate,graphical=True,candidate_digest=candidate_digest,godot_digest=godot_digest,
+                       additional_frames=additional_frames)
     inventory = report.get("files_sha256",{})
     for name, digest in inventory.items():
         relative = Path(name)
@@ -334,16 +350,26 @@ def verify_extracted_execution(evidence: Path, candidate: dict, archive: Path,
     return report
 
 
-def smoke(package: Path, evidence: Path, archive: Path) -> dict:
+def smoke(package: Path, evidence: Path, archive: Path, *, additional_frames: tuple[str, ...] = (),
+          sealed_archive_sha256: str | None = None) -> dict:
     package,evidence,archive = package.resolve(),evidence.resolve(),archive.resolve()
-    identity = verify(package)
+    identity = verify(package, additional_frames=additional_frames)
     qualification.require(os.name == "nt", "Extracted evaluator execution requires Windows")
     qualification.require(not evidence.exists(), "Choose a new immutable package evidence directory")
-    qualification.require(not archive.exists() and not archive.is_relative_to(package) and archive.suffix == ".zip",
-                          "Choose a new delivered ZIP outside the source package")
-    archive.parent.mkdir(parents=True,exist_ok=True)
-    produced = Path(shutil.make_archive(str(archive.with_suffix("")),"zip",package))
-    qualification.require(produced == archive,"Delivered ZIP path mismatch")
+    qualification.require(not archive.is_relative_to(package) and archive.suffix == ".zip",
+                          "Delivered ZIP must remain outside the source package")
+    if sealed_archive_sha256 is None:
+        qualification.require(not archive.exists(), "Choose a new delivered ZIP outside the source package")
+        archive.parent.mkdir(parents=True,exist_ok=True)
+        produced = Path(shutil.make_archive(str(archive.with_suffix("")),"zip",package))
+        qualification.require(produced == archive,"Delivered ZIP path mismatch")
+    else:
+        qualification.require(archive.is_file() and not archive.is_symlink() and
+                              qualification.sha(archive) == sealed_archive_sha256,
+                              "Sealed delivered ZIP differs from the producer identity")
+        with zipfile.ZipFile(archive) as zipped:
+            qualification.require(zipped.read(MANIFEST) == (package / MANIFEST).read_bytes(),
+                                  "Sealed ZIP manifest differs from its pristine extraction")
     archive_identity = {"file":archive.name,"sha256":qualification.sha(archive),"bytes":archive.stat().st_size}
     with tempfile.TemporaryDirectory(prefix="CyberSand Material Audition Relocated ") as temporary:
         copied = Path(temporary) / "writable evaluation"
@@ -353,7 +379,7 @@ def smoke(package: Path, evidence: Path, archive: Path) -> dict:
                 name = Path(entry.filename)
                 qualification.require(not name.is_absolute() and ".." not in name.parts,"Unsafe delivered ZIP member")
             zipped.extractall(copied)
-        verify(copied)
+        verify(copied, additional_frames=additional_frames)
         result = qualification.execute(
             copied / "source", copied / "qualification/candidate",
             copied / "Godot_v4.7-stable_win64_console.exe", evidence, graphical=True,
@@ -380,7 +406,9 @@ def smoke(package: Path, evidence: Path, archive: Path) -> dict:
         process = qualification.run_process(command,evidence / "shipped-launcher.log",environment,300)
         result["shipped_launcher"] = {"nonce":nonce,"process":process}
         verified_launcher(evidence,identity,result["shipped_launcher"])
-    verify(package)
+    verify(package, additional_frames=additional_frames)
+    qualification.require(qualification.sha(archive) == archive_identity["sha256"],
+                          "Delivered ZIP changed during relocated execution")
     result["package_manifest_sha256"] = qualification.sha(package / MANIFEST)
     result["relocated_with_bundled_tools"] = True
     result["relocated_zip_executed"] = True
@@ -393,7 +421,8 @@ def smoke(package: Path, evidence: Path, archive: Path) -> dict:
     candidate = json.loads((package / "qualification/candidate" / qualification.MANIFEST).read_text(encoding="utf-8"))
     verify_extracted_execution(evidence,candidate,archive,
         candidate_digest=qualification.sha(package / "qualification/candidate" / qualification.MANIFEST),
-        godot_digest=qualification.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+        godot_digest=qualification.sha(package / "Godot_v4.7-stable_win64_console.exe"),
+        additional_frames=additional_frames)
     return result
 
 

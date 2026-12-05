@@ -1,0 +1,47 @@
+{
+  "schema": "material-closure-003-interim-register-independent-delivery-review/v1",
+  "reviewed_snapshot_utc": "2026-12-03T11:13:11Z",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed-with-wording-recommendation",
+  "reviewer": "Specialist C \u2014 Production Provenance and Windows Delivery",
+  "frozen_reducers": {
+    "tools/material_convergence/admission.py": "0dcb0f6cab3146773a0470dda379c76408fec177af220123d081700465b598d8",
+    "tools/material_convergence/closure_register.py": "46dccad86630e27d2c38def8c02cdbefa929ade556c91ec5b8e3fe056c7b6781"
+  },
+  "reviewed_files": {
+    "principal-snapshot-1113.json": "e6507af167b52f131e9b48d71f3e292cf7f6d0ee89aa1e6c0fd381c041c48b8f",
+    "principal-execution-register-1113.json": "27cb15445a68ca0f1c9d6b64c27fa3d434f347cb6d74d94943777f2492f134ca",
+    "reviewed-findings-1113.json": "2c72a86aa5af1e95bee94083f1c6ee0a979f109202de484b8b3abac6d8bd3c23",
+    "closure-checkpoint-1113.json": "3199cdcba3c76b8e62eafe8fb93e9bde99dbcba24e89a76a10b21d1eaf86d7bb"
+  },
+  "reproduced_exact_bare_execution_register": true,
+  "reproduced_exact_combined_register_except_declared_checkpoint_annotation": true,
+  "original_rows_preserved_unchanged": 45,
+  "original_mandatory_rows_preserved": 37,
+  "original_blocking_rows_preserved": 7,
+  "status_counts": {
+    "failed": 4,
+    "incomplete": 7,
+    "invalid": 1,
+    "passed": 30,
+    "skipped": 1,
+    "unsupported": 2
+  },
+  "delivery_checks": [
+    "Actual final-source desktop/runtime byte findings equal the independently executed C reviews.",
+    "Both original full consumers, separate full owner byte observer, complete frozen consumer replay and LFS publication remain incomplete.",
+    "No predecessor application pass, compact producer result or future consumer result is transferred.",
+    "Documentation qualification binds exact 581865 source, separate from synthetic PR merge and stale retained runtime pointers.",
+    "Full45 final review is explicitly not publisher input; original22 execution reducer remains separate.",
+    "Physical owner acceptance and Ready/mainline promotion remain unauthorized."
+  ],
+  "wording_recommendation": {
+    "requirement_id": "final-runtime-lfs-publication",
+    "current_phrase": "The unchanged publication stage independently refuses the real tail artifact.",
+    "recommended_phrase": "A read-only isolated evaluation of the unchanged tail guard refused the actual artifact; this is not an observed hosted publisher execution.",
+    "reason": "The referenced diagnostic explicitly stubs the preceding lease/index/admission checks and records zero writes. The checkpoint correctly says hosted publication has not executed, but keeping the diagnostic scope in this sentence prevents confusion."
+  },
+  "new_target_execution": false,
+  "runtime_publication_performed": false
+}

@@ -20,11 +20,12 @@ const PARAMETERS := ["variation","irregularity","clutter","destruction","branchi
 # The suffix is Makefile.reciprocal's hash of its complete C++/header inputs.
 # A changed definition requires a separately qualified bridge; source labels or
 # a successful child exit do not authorize a different Gentek or larger budget.
-const NATIVE_DEFINITION := "06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf"
+const NATIVE_DEFINITION := "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840"
 # Saved evidence admits only the exact definition/schema pairs emitted by
 # these reviewed serializers. It never authorizes current transport or Apply.
 const SAVED_SWARM004_DEFINITION := "57ff699bf5c9833a2a5e2198ff2ef0b07cfd051069013776e6427f1e9d6694ec"
 const HISTORICAL_DEFINITION_SCHEMAS := {
+	"06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf":[5,6],
 	SAVED_SWARM004_DEFINITION:[5],
 	"12a4816dab749a9c872a4d531836db8ec6a170aab31576d70086efa80eeb3b6b":[5],
 	"fe62e15412459c22c6f81e479fa1ff2917d7359d747581c9891b83fbf2f75618":[5],

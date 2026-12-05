@@ -1,0 +1,781 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ART_UNDO_CHECK source-native extension is required; no fallback acceptance true
+ART_UNDO_CHECK qualification supplies an external native SHA256 pin true
+ART_UNDO_CHECK loaded native file matches the qualification pin true
+ART_UNDO_CHECK requested landscape exists: megaflora002-fungal-undercity true
+ART_UNDO_CHECK requested landscape exists: megaflora002-alien-biosphere true
+ART_UNDO_CHECK requested landscape exists: megaflora002-lantern-grotto true
+ART_UNDO_CHECK expected real ecological starts exposed true
+ART_UNDO_CHECK actual native catalogue has198 slots true
+ART_UNDO_CHECK real palette includes all native flora rows true
+ART_UNDO_CHECK appearance instructions include all native flora rows true
+ART_UNDO_CHECK native species kernel endpoint 167 true
+ART_UNDO_CHECK native interaction inspector admits species 167 true
+ART_UNDO_CHECK complete owner recipe 167 true
+ART_UNDO_CHECK non-placeholder palette row 167 true
+ART_UNDO_CHECK native species kernel endpoint 168 true
+ART_UNDO_CHECK native interaction inspector admits species 168 true
+ART_UNDO_CHECK complete owner recipe 168 true
+ART_UNDO_CHECK non-placeholder palette row 168 true
+ART_UNDO_CHECK native species kernel endpoint 169 true
+ART_UNDO_CHECK native interaction inspector admits species 169 true
+ART_UNDO_CHECK complete owner recipe 169 true
+ART_UNDO_CHECK non-placeholder palette row 169 true
+ART_UNDO_CHECK native species kernel endpoint 170 true
+ART_UNDO_CHECK native interaction inspector admits species 170 true
+ART_UNDO_CHECK complete owner recipe 170 true
+ART_UNDO_CHECK non-placeholder palette row 170 true
+ART_UNDO_CHECK native species kernel endpoint 171 true
+ART_UNDO_CHECK native interaction inspector admits species 171 true
+ART_UNDO_CHECK complete owner recipe 171 true
+ART_UNDO_CHECK non-placeholder palette row 171 true
+ART_UNDO_CHECK native species kernel endpoint 172 true
+ART_UNDO_CHECK native interaction inspector admits species 172 true
+ART_UNDO_CHECK complete owner recipe 172 true
+ART_UNDO_CHECK non-placeholder palette row 172 true
+ART_UNDO_CHECK native species kernel endpoint 173 true
+ART_UNDO_CHECK native interaction inspector admits species 173 true
+ART_UNDO_CHECK complete owner recipe 173 true
+ART_UNDO_CHECK non-placeholder palette row 173 true
+ART_UNDO_CHECK native species kernel endpoint 174 true
+ART_UNDO_CHECK native interaction inspector admits species 174 true
+ART_UNDO_CHECK complete owner recipe 174 true
+ART_UNDO_CHECK non-placeholder palette row 174 true
+ART_UNDO_CHECK native species kernel endpoint 175 true
+ART_UNDO_CHECK native interaction inspector admits species 175 true
+ART_UNDO_CHECK complete owner recipe 175 true
+ART_UNDO_CHECK non-placeholder palette row 175 true
+ART_UNDO_CHECK native species kernel endpoint 176 true
+ART_UNDO_CHECK native interaction inspector admits species 176 true
+ART_UNDO_CHECK complete owner recipe 176 true
+ART_UNDO_CHECK non-placeholder palette row 176 true
+ART_UNDO_CHECK native species kernel endpoint 177 true
+ART_UNDO_CHECK native interaction inspector admits species 177 true
+ART_UNDO_CHECK complete owner recipe 177 true
+ART_UNDO_CHECK non-placeholder palette row 177 true
+ART_UNDO_CHECK native species kernel endpoint 178 true
+ART_UNDO_CHECK native interaction inspector admits species 178 true
+ART_UNDO_CHECK complete owner recipe 178 true
+ART_UNDO_CHECK non-placeholder palette row 178 true
+ART_UNDO_CHECK native species kernel endpoint 179 true
+ART_UNDO_CHECK native interaction inspector admits species 179 true
+ART_UNDO_CHECK complete owner recipe 179 true
+ART_UNDO_CHECK non-placeholder palette row 179 true
+ART_UNDO_CHECK native species kernel endpoint 180 true
+ART_UNDO_CHECK native interaction inspector admits species 180 true
+ART_UNDO_CHECK complete owner recipe 180 true
+ART_UNDO_CHECK non-placeholder palette row 180 true
+ART_UNDO_CHECK native species kernel endpoint 181 true
+ART_UNDO_CHECK native interaction inspector admits species 181 true
+ART_UNDO_CHECK complete owner recipe 181 true
+ART_UNDO_CHECK non-placeholder palette row 181 true
+ART_UNDO_CHECK native species kernel endpoint 182 true
+ART_UNDO_CHECK native interaction inspector admits species 182 true
+ART_UNDO_CHECK complete owner recipe 182 true
+ART_UNDO_CHECK non-placeholder palette row 182 true
+ART_UNDO_CHECK native species kernel endpoint 183 true
+ART_UNDO_CHECK native interaction inspector admits species 183 true
+ART_UNDO_CHECK complete owner recipe 183 true
+ART_UNDO_CHECK non-placeholder palette row 183 true
+ART_UNDO_CHECK native species kernel endpoint 184 true
+ART_UNDO_CHECK native interaction inspector admits species 184 true
+ART_UNDO_CHECK complete owner recipe 184 true
+ART_UNDO_CHECK non-placeholder palette row 184 true
+ART_UNDO_CHECK native species kernel endpoint 185 true
+ART_UNDO_CHECK native interaction inspector admits species 185 true
+ART_UNDO_CHECK complete owner recipe 185 true
+ART_UNDO_CHECK non-placeholder palette row 185 true
+ART_UNDO_CHECK native species kernel endpoint 186 true
+ART_UNDO_CHECK native interaction inspector admits species 186 true
+ART_UNDO_CHECK complete owner recipe 186 true
+ART_UNDO_CHECK non-placeholder palette row 186 true
+ART_UNDO_CHECK native species kernel endpoint 187 true
+ART_UNDO_CHECK native interaction inspector admits species 187 true
+ART_UNDO_CHECK complete owner recipe 187 true
+ART_UNDO_CHECK non-placeholder palette row 187 true
+ART_UNDO_CHECK native species kernel endpoint 188 true
+ART_UNDO_CHECK native interaction inspector admits species 188 true
+ART_UNDO_CHECK complete owner recipe 188 true
+ART_UNDO_CHECK non-placeholder palette row 188 true
+ART_UNDO_CHECK native species kernel endpoint 189 true
+ART_UNDO_CHECK native interaction inspector admits species 189 true
+ART_UNDO_CHECK complete owner recipe 189 true
+ART_UNDO_CHECK non-placeholder palette row 189 true
+ART_UNDO_CHECK native species kernel endpoint 190 true
+ART_UNDO_CHECK native interaction inspector admits species 190 true
+ART_UNDO_CHECK complete owner recipe 190 true
+ART_UNDO_CHECK non-placeholder palette row 190 true
+ART_UNDO_CHECK native species kernel endpoint 191 true
+ART_UNDO_CHECK native interaction inspector admits species 191 true
+ART_UNDO_CHECK complete owner recipe 191 true
+ART_UNDO_CHECK non-placeholder palette row 191 true
+ART_UNDO_CHECK native species kernel endpoint 192 true
+ART_UNDO_CHECK native interaction inspector admits species 192 true
+ART_UNDO_CHECK complete owner recipe 192 true
+ART_UNDO_CHECK non-placeholder palette row 192 true
+ART_UNDO_CHECK native species kernel endpoint 193 true
+ART_UNDO_CHECK native interaction inspector admits species 193 true
+ART_UNDO_CHECK complete owner recipe 193 true
+ART_UNDO_CHECK non-placeholder palette row 193 true
+ART_UNDO_CHECK native species kernel endpoint 194 true
+ART_UNDO_CHECK native interaction inspector admits species 194 true
+ART_UNDO_CHECK complete owner recipe 194 true
+ART_UNDO_CHECK non-placeholder palette row 194 true
+ART_UNDO_CHECK native species kernel endpoint 195 true
+ART_UNDO_CHECK native interaction inspector admits species 195 true
+ART_UNDO_CHECK complete owner recipe 195 true
+ART_UNDO_CHECK non-placeholder palette row 195 true
+ART_UNDO_CHECK native species kernel endpoint 196 true
+ART_UNDO_CHECK native interaction inspector admits species 196 true
+ART_UNDO_CHECK complete owner recipe 196 true
+ART_UNDO_CHECK non-placeholder palette row 196 true
+ART_UNDO_CHECK native species kernel endpoint 197 true
+ART_UNDO_CHECK native interaction inspector admits species 197 true
+ART_UNDO_CHECK complete owner recipe 197 true
+ART_UNDO_CHECK non-placeholder palette row 197 true
+ART_UNDO_CHECK native endpoint specimen world constructs true
+ART_UNDO_CHECK finite endpoint soil admitted true
+ART_UNDO_CHECK actual native seed admitted 167 true
+ART_UNDO_CHECK actual native seed admitted 168 true
+ART_UNDO_CHECK actual native seed admitted 169 true
+ART_UNDO_CHECK actual native seed admitted 170 true
+ART_UNDO_CHECK actual native seed admitted 171 true
+ART_UNDO_CHECK actual native seed admitted 172 true
+ART_UNDO_CHECK actual native seed admitted 173 true
+ART_UNDO_CHECK actual native seed admitted 174 true
+ART_UNDO_CHECK real wet endpoint cup 174 true
+ART_UNDO_CHECK actual native seed admitted 175 true
+ART_UNDO_CHECK actual native seed admitted 176 true
+ART_UNDO_CHECK actual native seed admitted 177 true
+ART_UNDO_CHECK actual native seed admitted 178 true
+ART_UNDO_CHECK real wet endpoint cup 178 true
+ART_UNDO_CHECK actual native seed admitted 179 true
+ART_UNDO_CHECK real wet endpoint cup 179 true
+ART_UNDO_CHECK actual native seed admitted 180 true
+ART_UNDO_CHECK actual native seed admitted 181 true
+ART_UNDO_CHECK actual native seed admitted 182 true
+ART_UNDO_CHECK real wet endpoint cup 182 true
+ART_UNDO_CHECK actual native seed admitted 183 true
+ART_UNDO_CHECK actual native seed admitted 184 true
+ART_UNDO_CHECK actual native seed admitted 185 true
+ART_UNDO_CHECK actual native seed admitted 186 true
+ART_UNDO_CHECK actual native seed admitted 187 true
+ART_UNDO_CHECK actual native seed admitted 188 true
+ART_UNDO_CHECK actual native seed admitted 189 true
+ART_UNDO_CHECK actual native seed admitted 190 true
+ART_UNDO_CHECK actual native seed admitted 191 true
+ART_UNDO_CHECK actual native seed admitted 192 true
+ART_UNDO_CHECK real wet endpoint cup 192 true
+ART_UNDO_CHECK actual native seed admitted 193 true
+ART_UNDO_CHECK actual native seed admitted 194 true
+ART_UNDO_CHECK actual native seed admitted 195 true
+ART_UNDO_CHECK actual native seed admitted 196 true
+ART_UNDO_CHECK real wet endpoint cup 196 true
+ART_UNDO_CHECK actual native seed admitted 197 true
+ART_UNDO_CHECK remove misplaced drape seed true
+ART_UNDO_CHECK real overhead drape support true
+ART_UNDO_CHECK actual hanging epiphyte seed true
+ART_UNDO_CHECK full native endpoint census true
+ART_UNDO_CHECK one actual seed before native growth 167 true
+ART_UNDO_CHECK one actual seed before native growth 168 true
+ART_UNDO_CHECK one actual seed before native growth 169 true
+ART_UNDO_CHECK one actual seed before native growth 170 true
+ART_UNDO_CHECK one actual seed before native growth 171 true
+ART_UNDO_CHECK one actual seed before native growth 172 true
+ART_UNDO_CHECK one actual seed before native growth 173 true
+ART_UNDO_CHECK one actual seed before native growth 174 true
+ART_UNDO_CHECK one actual seed before native growth 175 true
+ART_UNDO_CHECK one actual seed before native growth 176 true
+ART_UNDO_CHECK one actual seed before native growth 177 true
+ART_UNDO_CHECK one actual seed before native growth 178 true
+ART_UNDO_CHECK one actual seed before native growth 179 true
+ART_UNDO_CHECK one actual seed before native growth 180 true
+ART_UNDO_CHECK one actual seed before native growth 181 true
+ART_UNDO_CHECK one actual seed before native growth 182 true
+ART_UNDO_CHECK one actual seed before native growth 183 true
+ART_UNDO_CHECK one actual seed before native growth 184 true
+ART_UNDO_CHECK one actual seed before native growth 185 true
+ART_UNDO_CHECK one actual seed before native growth 186 true
+ART_UNDO_CHECK one actual seed before native growth 187 true
+ART_UNDO_CHECK one actual seed before native growth 188 true
+ART_UNDO_CHECK one actual seed before native growth 189 true
+ART_UNDO_CHECK one actual seed before native growth 190 true
+ART_UNDO_CHECK one actual seed before native growth 191 true
+ART_UNDO_CHECK one actual seed before native growth 192 true
+ART_UNDO_CHECK one actual seed before native growth 193 true
+ART_UNDO_CHECK one actual seed before native growth 194 true
+ART_UNDO_CHECK one actual seed before native growth 195 true
+ART_UNDO_CHECK one actual seed before native growth 196 true
+ART_UNDO_CHECK one actual seed before native growth 197 true
+ART_UNDO_CHECK 96 actual source-native growth ticks true
+ART_UNDO_CHECK native adapter evolves species 167 true
+ART_UNDO_CHECK native adapter evolves species 168 true
+ART_UNDO_CHECK native adapter evolves species 169 true
+ART_UNDO_CHECK native adapter evolves species 170 true
+ART_UNDO_CHECK native adapter evolves species 171 true
+ART_UNDO_CHECK native adapter evolves species 172 true
+ART_UNDO_CHECK native adapter evolves species 173 true
+ART_UNDO_CHECK native adapter evolves species 174 true
+ART_UNDO_CHECK native adapter evolves species 175 true
+ART_UNDO_CHECK native adapter evolves species 176 true
+ART_UNDO_CHECK native adapter evolves species 177 true
+ART_UNDO_CHECK native adapter evolves species 178 true
+ART_UNDO_CHECK native adapter evolves species 179 true
+ART_UNDO_CHECK native adapter evolves species 180 true
+ART_UNDO_CHECK native adapter evolves species 181 true
+ART_UNDO_CHECK native adapter evolves species 182 true
+ART_UNDO_CHECK native adapter evolves species 183 true
+ART_UNDO_CHECK native adapter evolves species 184 true
+ART_UNDO_CHECK native adapter evolves species 185 true
+ART_UNDO_CHECK native adapter evolves species 186 true
+ART_UNDO_CHECK native adapter evolves species 187 true
+ART_UNDO_CHECK native adapter evolves species 188 true
+ART_UNDO_CHECK native adapter evolves species 189 true
+ART_UNDO_CHECK native adapter evolves species 190 true
+ART_UNDO_CHECK native adapter evolves species 191 true
+ART_UNDO_CHECK native adapter evolves species 192 true
+ART_UNDO_CHECK native adapter evolves species 193 true
+ART_UNDO_CHECK native adapter evolves species 194 true
+ART_UNDO_CHECK native adapter evolves species 195 true
+ART_UNDO_CHECK native adapter evolves species 196 true
+ART_UNDO_CHECK native adapter evolves species 197 true
+ART_UNDO_CHECK all31 native species preserve exact shared Water quantity true
+ART_UNDO_CHECK ordinary feature launcher loads true
+ART_UNDO_CHECK ordinary PAINT editor mounted true
+ART_UNDO_CHECK fresh 512 native start admitted true
+ART_UNDO_CHECK fresh World clears both histories and starts paused true
+ART_UNDO_CHECK actual PAINT owner exposes197 valid slots including eraser true
+ART_UNDO_CHECK ordinary PAINT admits all31 species true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete independently captured species row true
+ART_UNDO_CHECK stored native species 167 true
+ART_UNDO_CHECK stored native species 168 true
+ART_UNDO_CHECK stored native species 169 true
+ART_UNDO_CHECK stored native species 170 true
+ART_UNDO_CHECK stored native species 171 true
+ART_UNDO_CHECK stored native species 172 true
+ART_UNDO_CHECK stored native species 173 true
+ART_UNDO_CHECK stored native species 174 true
+ART_UNDO_CHECK stored native species 175 true
+ART_UNDO_CHECK stored native species 176 true
+ART_UNDO_CHECK stored native species 177 true
+ART_UNDO_CHECK stored native species 178 true
+ART_UNDO_CHECK stored native species 179 true
+ART_UNDO_CHECK stored native species 180 true
+ART_UNDO_CHECK stored native species 181 true
+ART_UNDO_CHECK stored native species 182 true
+ART_UNDO_CHECK stored native species 183 true
+ART_UNDO_CHECK stored native species 184 true
+ART_UNDO_CHECK stored native species 185 true
+ART_UNDO_CHECK stored native species 186 true
+ART_UNDO_CHECK stored native species 187 true
+ART_UNDO_CHECK stored native species 188 true
+ART_UNDO_CHECK stored native species 189 true
+ART_UNDO_CHECK stored native species 190 true
+ART_UNDO_CHECK stored native species 191 true
+ART_UNDO_CHECK stored native species 192 true
+ART_UNDO_CHECK stored native species 193 true
+ART_UNDO_CHECK stored native species 194 true
+ART_UNDO_CHECK stored native species 195 true
+ART_UNDO_CHECK stored native species 196 true
+ART_UNDO_CHECK stored native species 197 true
+ART_UNDO_CHECK undo is available at the paused native boundary true
+ART_UNDO_CHECK undo admitted through the shared PAINT owner true
+ART_UNDO_CHECK Save refuses queued undo before native acknowledgement true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK Undo removes all31 species exactly true
+ART_UNDO_CHECK redo is available at the paused native boundary true
+ART_UNDO_CHECK redo admitted through the shared PAINT owner true
+ART_UNDO_CHECK Save refuses queued redo before native acknowledgement true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK Redo restores all31 species exactly true
+ART_UNDO_CHECK human stroke admitted through PAINT true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK human stored material confirmed true
+ART_UNDO_CHECK undo is available at the paused native boundary true
+ART_UNDO_CHECK undo admitted through the shared PAINT owner true
+ART_UNDO_CHECK Save refuses queued undo before native acknowledgement true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK one-cell brush Undo restores its empty source true
+ART_UNDO_CHECK flora authored start saves: Saved starting setup · megaflora-native-authored-start true
+ART_UNDO_CHECK flora authored start reopens: Saved starting setup · megaflora-native-authored-start true
+ART_UNDO_CHECK replacement has an explicit owner request: megaflora-authored-reopen true
+ART_UNDO_CHECK new native generation acknowledges this exact authored replacement: megaflora-authored-reopen true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK authored save/reopen preserves all31 exact native identities true
+ART_UNDO_CHECK mounted Materials Lab reads the198-slot source-native catalogue true
+ART_UNDO_CHECK mounted native Inspect flora 167 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 167 true
+ART_UNDO_CHECK mounted native Inspect flora 168 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 168 true
+ART_UNDO_CHECK mounted native Inspect flora 169 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 169 true
+ART_UNDO_CHECK mounted native Inspect flora 170 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 170 true
+ART_UNDO_CHECK mounted native Inspect flora 171 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 171 true
+ART_UNDO_CHECK mounted native Inspect flora 172 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 172 true
+ART_UNDO_CHECK mounted native Inspect flora 173 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 173 true
+ART_UNDO_CHECK mounted native Inspect flora 174 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 174 true
+ART_UNDO_CHECK mounted native Inspect flora 175 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 175 true
+ART_UNDO_CHECK mounted native Inspect flora 176 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 176 true
+ART_UNDO_CHECK mounted native Inspect flora 177 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 177 true
+ART_UNDO_CHECK mounted native Inspect flora 178 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 178 true
+ART_UNDO_CHECK mounted native Inspect flora 179 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 179 true
+ART_UNDO_CHECK mounted native Inspect flora 180 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 180 true
+ART_UNDO_CHECK mounted native Inspect flora 181 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 181 true
+ART_UNDO_CHECK mounted native Inspect flora 182 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 182 true
+ART_UNDO_CHECK mounted native Inspect flora 183 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 183 true
+ART_UNDO_CHECK mounted native Inspect flora 184 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 184 true
+ART_UNDO_CHECK mounted native Inspect flora 185 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 185 true
+ART_UNDO_CHECK mounted native Inspect flora 186 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 186 true
+ART_UNDO_CHECK mounted native Inspect flora 187 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 187 true
+ART_UNDO_CHECK mounted native Inspect flora 188 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 188 true
+ART_UNDO_CHECK mounted native Inspect flora 189 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 189 true
+ART_UNDO_CHECK mounted native Inspect flora 190 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 190 true
+ART_UNDO_CHECK mounted native Inspect flora 191 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 191 true
+ART_UNDO_CHECK mounted native Inspect flora 192 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 192 true
+ART_UNDO_CHECK mounted native Inspect flora 193 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 193 true
+ART_UNDO_CHECK mounted native Inspect flora 194 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 194 true
+ART_UNDO_CHECK mounted native Inspect flora 195 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 195 true
+ART_UNDO_CHECK mounted native Inspect flora 196 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 196 true
+ART_UNDO_CHECK mounted native Inspect flora 197 true
+ART_UNDO_CHECK mounted Inspect exposes owner recipe 197 true
+ART_UNDO_CHECK existing Workbench loads ecological start: megaflora002-fungal-undercity true
+ART_UNDO_CHECK replacement has an explicit owner request: megaflora002-fungal-undercity true
+ART_UNDO_CHECK new native generation acknowledges this exact authored replacement: megaflora002-fungal-undercity true
+ART_UNDO_CHECK seed start selects actual material and one-cell brush true
+ART_UNDO_CHECK source-native ordinary start validates: megaflora002-fungal-undercity true
+ART_UNDO_CHECK ecological start preserves applied Water law true
+ART_UNDO_CHECK landscape has no plant entities or free emitters true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK complete real native landscape census true
+ART_UNDO_CHECK real native start contains only its authored seed population true
+ART_UNDO_CHECK gallery frame begins at a paused native boundary: megaflora002-fungal-undercity-before true
+ART_UNDO_CHECK actual Workbench framebuffer: megaflora002-fungal-undercity-before true
+ART_UNDO_CHECK save actual Workbench frame: megaflora002-fungal-undercity-before true
+ART_UNDO_CHECK actual gallery framebuffer is retained: megaflora002-fungal-undercity-before true
+ART_UNDO_CHECK ordinary landscape Play starts true
+ART_UNDO_CHECK ordinary Play evolves 2048 native ticks: megaflora002-fungal-undercity true
+ART_UNDO_CHECK ordinary Workbench Pause admitted true
+ART_UNDO_CHECK Play retains the installed landscape native World true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK complete real native landscape census true
+ART_UNDO_CHECK actual living landscape grows beyond its seed cells: megaflora002-fungal-undercity true
+ART_UNDO_CHECK gallery frame begins at a paused native boundary: megaflora002-fungal-undercity true
+ART_UNDO_CHECK actual Workbench framebuffer: megaflora002-fungal-undercity true
+ART_UNDO_CHECK save actual Workbench frame: megaflora002-fungal-undercity true
+ART_UNDO_CHECK actual gallery framebuffer is retained: megaflora002-fungal-undercity true
+ART_UNDO_CHECK existing Workbench loads ecological start: megaflora002-alien-biosphere true
+ART_UNDO_CHECK replacement has an explicit owner request: megaflora002-alien-biosphere true
+ART_UNDO_CHECK new native generation acknowledges this exact authored replacement: megaflora002-alien-biosphere true
+ART_UNDO_CHECK seed start selects actual material and one-cell brush true
+ART_UNDO_CHECK source-native ordinary start validates: megaflora002-alien-biosphere true
+ART_UNDO_CHECK ecological start preserves applied Water law true
+ART_UNDO_CHECK landscape has no plant entities or free emitters true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK complete real native landscape census true
+ART_UNDO_CHECK real native start contains only its authored seed population true
+ART_UNDO_CHECK gallery frame begins at a paused native boundary: megaflora002-alien-biosphere-before true
+ART_UNDO_CHECK actual Workbench framebuffer: megaflora002-alien-biosphere-before true
+ART_UNDO_CHECK save actual Workbench frame: megaflora002-alien-biosphere-before true
+ART_UNDO_CHECK actual gallery framebuffer is retained: megaflora002-alien-biosphere-before true
+ART_UNDO_CHECK ordinary landscape Play starts true
+ART_UNDO_CHECK ordinary Play evolves 2048 native ticks: megaflora002-alien-biosphere true
+ART_UNDO_CHECK ordinary Workbench Pause admitted true
+ART_UNDO_CHECK Play retains the installed landscape native World true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK complete real native landscape census true
+ART_UNDO_CHECK actual living landscape grows beyond its seed cells: megaflora002-alien-biosphere true
+ART_UNDO_CHECK gallery frame begins at a paused native boundary: megaflora002-alien-biosphere true
+ART_UNDO_CHECK actual Workbench framebuffer: megaflora002-alien-biosphere true
+ART_UNDO_CHECK save actual Workbench frame: megaflora002-alien-biosphere true
+ART_UNDO_CHECK actual gallery framebuffer is retained: megaflora002-alien-biosphere true
+ART_UNDO_CHECK existing Workbench loads ecological start: megaflora002-lantern-grotto true
+ART_UNDO_CHECK replacement has an explicit owner request: megaflora002-lantern-grotto true
+ART_UNDO_CHECK new native generation acknowledges this exact authored replacement: megaflora002-lantern-grotto true
+ART_UNDO_CHECK seed start selects actual material and one-cell brush true
+ART_UNDO_CHECK source-native ordinary start validates: megaflora002-lantern-grotto true
+ART_UNDO_CHECK ecological start preserves applied Water law true
+ART_UNDO_CHECK landscape has no plant entities or free emitters true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK authored megaflora is a one-cell seed true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK complete real native landscape census true
+ART_UNDO_CHECK real native start contains only its authored seed population true
+ART_UNDO_CHECK gallery frame begins at a paused native boundary: megaflora002-lantern-grotto-before true
+ART_UNDO_CHECK actual Workbench framebuffer: megaflora002-lantern-grotto-before true
+ART_UNDO_CHECK save actual Workbench frame: megaflora002-lantern-grotto-before true
+ART_UNDO_CHECK actual gallery framebuffer is retained: megaflora002-lantern-grotto-before true
+ART_UNDO_CHECK ordinary landscape Play starts true
+ART_UNDO_CHECK ordinary Play evolves 2048 native ticks: megaflora002-lantern-grotto true
+ART_UNDO_CHECK ordinary Workbench Pause admitted true
+ART_UNDO_CHECK Play retains the installed landscape native World true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK independent stored capture admitted true
+ART_UNDO_CHECK stored capture owns a real native receipt true
+ART_UNDO_CHECK complete tile for large native history comparison true
+ART_UNDO_CHECK complete real native landscape census true
+ART_UNDO_CHECK actual living landscape grows beyond its seed cells: megaflora002-lantern-grotto true
+ART_UNDO_CHECK gallery frame begins at a paused native boundary: megaflora002-lantern-grotto true
+ART_UNDO_CHECK actual Workbench framebuffer: megaflora002-lantern-grotto true
+ART_UNDO_CHECK save actual Workbench frame: megaflora002-lantern-grotto true
+ART_UNDO_CHECK actual gallery framebuffer is retained: megaflora002-lantern-grotto true
+ART_UNDO_CHECK all selected landscapes exercised through actual native Workbench true
+ART_UNDO_CHECK real before/after graphical frames retained for each selected landscape true
+ART_UNDO_CHECK source scripts and pinned native runtime remain unchanged true
+MEGAFLORA_APP_RESULT {"authored_transitions":[{"applied_request_serial":3,"native_tick":0,"previous_generation":3,"request_applied":true,"request_serial":3,"scene":"megaflora-authored-reopen","world_generation":4},{"applied_request_serial":4,"native_tick":0,"previous_generation":4,"request_applied":true,"request_serial":4,"scene":"megaflora002-fungal-undercity","world_generation":5},{"applied_request_serial":5,"native_tick":0,"previous_generation":5,"request_applied":true,"request_serial":5,"scene":"megaflora002-alien-biosphere","world_generation":6},{"applied_request_serial":6,"native_tick":0,"previous_generation":6,"request_applied":true,"request_serial":6,"scene":"megaflora002-lantern-grotto","world_generation":7}],"checks":773,"comparison_frames":[{"file":"megaflora002-fungal-undercity-before.png","height":900,"name":"megaflora002-fungal-undercity-before","publication_witness":{"native_revision":100,"native_tick":0,"render_serial":10,"uploaded_revision":100,"uploaded_world_generation":5,"world_generation":5},"sha256":"e41af14e466dcf9717e084c5d76e081bd0b89cf1460765264aa3dd1e998767e3","width":1600},{"file":"megaflora002-alien-biosphere-before.png","height":900,"name":"megaflora002-alien-biosphere-before","publication_witness":{"native_revision":2150,"native_tick":0,"render_serial":2060,"uploaded_revision":2150,"uploaded_world_generation":6,"world_generation":6},"sha256":"81b63727470346a546c85f282ce13fb5ec7ed78a32b75c827d87ef09fca7c334","width":1600},{"file":"megaflora002-lantern-grotto-before.png","height":900,"name":"megaflora002-lantern-grotto-before","publication_witness":{"native_revision":4200,"native_tick":0,"render_serial":4110,"uploaded_revision":4200,"uploaded_world_generation":7,"world_generation":7},"sha256":"621ae4f1a05469fe037c22f7b17f312f7e6735a7c19971af6773c14f6f3f1e39","width":1600}],"direct_native_smoke":{"active_chunks":12,"after":[110676,0,0,6,0,0,0,0,0,0,0,0,0,0,2397,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7435,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,627,470,457,435,820,354,185,189,508,29,75,33,14,245,633,247,119,509,89,494,996,452,573,317,228,17,211,99,185,189,743],"before":[120819,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"hash":"cbbed789f6919f84","native_backend":"CyberNativeCellWorld","ticks":96,"water_after":1530,"water_before":1530},"display":"X11","disposition":"Draft/HOLD","failures":[],"frames":[{"file":"megaflora002-fungal-undercity.png","height":900,"name":"megaflora002-fungal-undercity","publication_witness":{"native_revision":2149,"native_tick":2049,"render_serial":2059,"uploaded_revision":2149,"uploaded_world_generation":5,"world_generation":5},"sha256":"739b4fdd4f044cdca9865863792d83becb7ebac0eaef8d8c7ebd6df9521d1e7c","width":1600},{"file":"megaflora002-alien-biosphere.png","height":900,"name":"megaflora002-alien-biosphere","publication_witness":{"native_revision":4199,"native_tick":2049,"render_serial":4109,"uploaded_revision":4199,"uploaded_world_generation":6,"world_generation":6},"sha256":"f6db8356aa14b0be5922c174f028cfb01c6e3c31cb99615f949b287821b94566","width":1600},{"file":"megaflora002-lantern-grotto.png","height":900,"name":"megaflora002-lantern-grotto","publication_witness":{"native_revision":6249,"native_tick":2049,"render_serial":6159,"uploaded_revision":6249,"uploaded_world_generation":7,"world_generation":7},"sha256":"cf26b52626d0aa7fa5bc39ceb3b6405b37ae19a4b6db2b2a7419a16f1277bedc","width":1600}],"godot":"4.7.2-stable (official)","landscapes":[{"counts_after":{"counts":[1424841,0,0,0,0,0,0,1502,0,0,0,0,0,0,981,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,147332,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3239,0,0,0,0,0,0,0,0,0,0,0,354693,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2034,2396,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8653,59887,0,0,0,51705,0,0,0,0,0,0,0,0,11751,28138,0,0],"extent":[2048,1024],"megaflora_cells":160134},"counts_before":{"counts":[1568917,0,0,0,0,0,0,9254,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,157396,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4240,0,0,0,0,0,0,0,0,0,0,0,354693,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2568,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,21,0,0,0,12,0,0,0,0,0,0,0,0,12,24,0,0],"extent":[2048,1024],"megaflora_cells":84},"extent":[2048,1024],"first_tick":0,"last_tick":2049,"native_backend":"CyberNativeCellWorld","ordinary_workbench":true,"scene":"megaflora002-fungal-undercity","seed_edits":84,"target_semantic_ticks":2048,"world_generation":5},{"counts_after":{"counts":[1632138,0,0,8036,0,0,0,1,0,0,0,0,0,0,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,157562,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,52564,140842,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,420,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43,0,0,0,2066,0,5225,13718,10364,35574,0,0,0,0,9522,0,0,0,852,2437,1364,24391],"extent":[2048,1024],"megaflora_cells":105556},"counts_before":{"counts":[1729357,0,0,7750,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,166171,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,52564,140842,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,420,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,5,4,3,9,0,0,0,0,8,0,0,0,5,5,3,5],"extent":[2048,1024],"megaflora_cells":48},"extent":[2048,1024],"first_tick":0,"last_tick":2049,"native_backend":"CyberNativeCellWorld","ordinary_workbench":true,"scene":"megaflora002-alien-biosphere","seed_edits":48,"target_semantic_ticks":2048,"world_generation":6},{"counts_after":{"counts":[704896,0,0,0,0,0,0,1724,0,0,0,0,0,0,7998,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,79852,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2161,0,0,0,0,0,0,0,0,0,0,0,124418,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,904,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,733,0,0,0,3722,5003,0,0,0,78453,0,0,0,0,0,0,0,26746,4794,7172,0,0],"extent":[1024,1024],"megaflora_cells":126623},"counts_before":{"counts":[826767,0,0,0,0,0,0,795,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,88520,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8000,0,0,0,0,0,0,0,0,0,0,0,124418,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,5,0,0,0,0,26,0,0,0,0,0,0,0,10,23,7,0,0],"extent":[1024,1024],"megaflora_cells":76},"extent":[1024,1024],"first_tick":0,"last_tick":2049,"native_backend":"CyberNativeCellWorld","ordinary_workbench":true,"scene":"megaflora002-lantern-grotto","seed_edits":76,"target_semantic_ticks":2048,"world_generation":7}],"native_backend":true,"ok":true,"physical_owner_acceptance":false,"source_identity":{"art_batch_executor.gd":"47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8","art_batch_panel.gd":"be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97","display":"X11","expected_native_sha256":"9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0","godot":"4.7.2-stable (official)","material_appearance_lut.gd":"99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee","material_renaissance_help.gd":"69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446","megaflora002_app_sha256":"ba40ae20010f3a494ac0d8a0728d587ce991ea3fed607729f8b86ed6cd298a22","megaflora002_colony_starts.gd":"26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447","megaflora002_fungal_starts.gd":"edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3","megaflora002_starts.gd":"cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965","megaflora002_woody_starts.gd":"4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e","megaflora_app_sha256":"76f125215b39de43605c3aa6ddf7f751fcf41c24b2d16387ab5936b46e2dcb1a","megaflora_help.gd":"118afec3d6601f7351ee3ffc23e28f89815c7a2901f34ecb1ef2fd7a7d114a04","megaflora_starts.gd":"8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae","native_sha256":"9c5a1913652b72f8d10cb94d866803421f6d3ee24db33246912ac0620c9da6d0","os":"Linux","selected_scenes":"megaflora002-fungal-undercity,megaflora002-alien-biosphere,megaflora002-lantern-grotto","shared_workbench.gd":"fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a","simulation_worker.gd":"f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5","source_sha":"a7927aad8b0906006a44f928c56a4657d7662f69","test_sha256":"a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599","workbench_material_audition_scenes.gd":"ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84","workbench_paint_editor_controller.gd":"e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5","workbench_paint_editor_executor.gd":"003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4","workbench_paint_editor_history.gd":"dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8","workbench_setup.gd":"d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"},"workbench_frame_observations":[{"completed_window":true,"elapsed_seconds":201.100104,"frame_ms_max":337.185,"frame_ms_p50":85.634,"frame_ms_p95":143.533,"frames":2150,"physical_owner_acceptance":false,"scene":"megaflora002-fungal-undercity","scope":"ordinary Workbench Play; hosted observation","semantic_ticks":2048,"semantic_ticks_per_second":10.1839827989348,"target_semantic_ticks":2048,"timeout_seconds":240},{"completed_window":true,"elapsed_seconds":192.677349,"frame_ms_max":323.379,"frame_ms_p50":117.23,"frame_ms_p95":162.053,"frames":1584,"physical_owner_acceptance":false,"scene":"megaflora002-alien-biosphere","scope":"ordinary Workbench Play; hosted observation","semantic_ticks":2048,"semantic_ticks_per_second":10.6291684550839,"target_semantic_ticks":2048,"timeout_seconds":240},{"completed_window":true,"elapsed_seconds":139.821047,"frame_ms_max":385.437,"frame_ms_p50":59.377,"frame_ms_p95":92.647,"frames":2150,"physical_owner_acceptance":false,"scene":"megaflora002-lantern-grotto","scope":"ordinary Workbench Play; hosted observation","semantic_ticks":2048,"semantic_ticks_per_second":14.6472941230371,"target_semantic_ticks":2048,"timeout_seconds":240}]}

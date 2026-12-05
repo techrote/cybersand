@@ -1,0 +1,1580 @@
+{
+  "limitations": [
+    "API step times are rounded to seconds. Case/import timings are subsecond process observations.",
+    "Case and preflight telemetry are nested inside regression job costs and must not be added again to runner time.",
+    "Original failed-case time is retained as work, not admitted as a successful timing estimate.",
+    "Wrapper residual includes apparatus, readback, serialization and unclassified work; it is not pure filesystem overhead.",
+    "Reserved slots are fixed scenario assumptions, not observations or reservations of owner-wide capacity.",
+    "Modelled runner work is constant by construction; caps only affect its overlap."
+  ],
+  "model_actual_observations": {
+    "linux": {
+      "build_complete_to_coverage_seconds": 2170.0,
+      "build_complete_to_first_shard_seconds": 90.0,
+      "build_job_seconds": 612.0,
+      "cases": 565,
+      "coverage_complete_seconds": 2801.0,
+      "first_shard_seconds": 721.0,
+      "job_created_to_started_seconds": {
+        "count": 36,
+        "max": 1832.0,
+        "median": 920.5,
+        "p95": 1829.0,
+        "total": 37070.0
+      },
+      "last_shard_seconds": 2738.0,
+      "peak_active_jobs": 8,
+      "plan_complete_to_first_shard_seconds": 564.0,
+      "post_shard_coverage_tail_seconds": 63.0,
+      "ready_seconds": 631.0,
+      "runner_seconds": 7361.0,
+      "shard_span_seconds": 2017.0,
+      "shards": 36
+    },
+    "windows": {
+      "build_complete_to_coverage_seconds": 2181.0,
+      "build_complete_to_first_shard_seconds": 87.0,
+      "build_job_seconds": 269.0,
+      "cases": 533,
+      "coverage_complete_seconds": 2504.0,
+      "first_shard_seconds": 410.0,
+      "job_created_to_started_seconds": {
+        "count": 34,
+        "max": 1794.0,
+        "median": 987.5,
+        "p95": 1783.0,
+        "total": 32661.0
+      },
+      "last_shard_seconds": 2434.0,
+      "peak_active_jobs": 8,
+      "plan_complete_to_first_shard_seconds": 253.0,
+      "post_shard_coverage_tail_seconds": 70.0,
+      "ready_seconds": 323.0,
+      "runner_seconds": 9010.0,
+      "shard_span_seconds": 2024.0,
+      "shards": 34
+    }
+  },
+  "model_limitations": [
+    "Model deltas compare fixed-duration simulations, not measured hosted speedups.",
+    "Only regression matrices are rescheduled. Measured build and plan completion times stay fixed.",
+    "Reserved slots are scenario assumptions, not observed account-wide demand or a reservation request.",
+    "No provider dispatch/provisioning delay is added. API waiting does not identify its cause.",
+    "Host, CPU, network and filesystem variability are not causal cap effects.",
+    "Runner-seconds do not change: the same complete jobs execute once in every model.",
+    "Fixed reducer-tail projections do not model reducer contention or other required gates.",
+    "API PR head may differ from tested merge source; plan source identity is separate.",
+    "This tool does not authenticate producer artifacts or grant test, merge, runtime or owner acceptance."
+  ],
+  "reports": [
+    {
+      "api_head_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "attempt": 1,
+      "input_file_sha256": {
+        "current.jsonl": "ff49d80d3e5374a7f9db4a84ecf1a2b4f8a300701d8c845692e9ea02c81fb3ed",
+        "execution-plan.json": "894203c10604b65c9f4244ebd4366f35585e54e1b61821c126fde67b0f4bee57",
+        "gd1-jobs1.json": "880b9154ae328f73c22a3b7ad61360ec4f08304107f5007ee0ff8c95656c3838",
+        "gd1-jobs2.json": "910e8635d671d3de55a418946c9371a908b89fa761deaa64e47846d55faeb82a",
+        "gd1-jobs3.json": "05f9e23812dcd77da7de0eaa7d52ad40704c9a6bd42c13ef5112831e8e74fb2a",
+        "gd1-run.json": "0258ca3330ce07c745197c307afb0afd8261276710f4f1ceec4d823ad11db147"
+      },
+      "label": "accepted-main-original-attempt",
+      "platforms": {
+        "linux": {
+          "all_non_case_job_seconds": 1818.775,
+          "api_step_gap_seconds": 98.0,
+          "api_step_seconds": [
+            {
+              "executions": 36,
+              "mean_seconds": 1.8888888888888888,
+              "name": "Set up job",
+              "total_seconds": 68.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 24.805555555555557,
+              "name": "Check out exact source",
+              "total_seconds": 893.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 4.333333333333333,
+              "name": "Restore exact Linux runtime",
+              "total_seconds": 156.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.6111111111111112,
+              "name": "Verify and install runtime artifact",
+              "total_seconds": 22.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 2.138888888888889,
+              "name": "Prepare exact Godot runtime",
+              "total_seconds": 77.0
+            },
+            {
+              "executions": 1,
+              "mean_seconds": 2.0,
+              "name": "Prove internal watchdog observes a synchronously blocked Linux main thread",
+              "total_seconds": 2.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.027777777777777776,
+              "name": "Install software rendering display",
+              "total_seconds": 1.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 164.41666666666666,
+              "name": "Run isolated regression shard with actual rendered-pixel tests",
+              "total_seconds": 5919.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 2.0555555555555554,
+              "name": "Retain shard evidence",
+              "total_seconds": 74.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.05555555555555555,
+              "name": "Post Check out exact source",
+              "total_seconds": 2.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.05555555555555555,
+              "name": "Complete job",
+              "total_seconds": 2.0
+            }
+          ],
+          "case_count": 565,
+          "case_share_of_shard_time_percent": 75.13296417828822,
+          "failed_case_observations": [],
+          "job_conclusions": {
+            "success": 36
+          },
+          "observed_case_process_seconds": 5495.225,
+          "observed_import_seconds": 334.696,
+          "outside_wrapper_and_import_per_shard_seconds": 48.04711111111111,
+          "outside_wrapper_job_seconds": 1395.0,
+          "peak_regression_jobs": 8,
+          "regression_wrapper_api_seconds": 5919.0,
+          "shard_runner_seconds": 7314.0,
+          "shards": 36,
+          "span_seconds": 1102.0,
+          "wrapper_remaining_after_cases_and_import_seconds": 89.079
+        },
+        "windows": {
+          "all_non_case_job_seconds": 2329.95,
+          "api_step_gap_seconds": 89.0,
+          "api_step_seconds": [
+            {
+              "executions": 34,
+              "mean_seconds": 1.411764705882353,
+              "name": "Set up job",
+              "total_seconds": 48.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 32.911764705882355,
+              "name": "Check out exact tested source",
+              "total_seconds": 1119.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.29411764705882354,
+              "name": "Select Python 3.12",
+              "total_seconds": 10.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.3823529411764706,
+              "name": "Download exact Windows Rapier producer payload",
+              "total_seconds": 47.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 2.1470588235294117,
+              "name": "Verify committed Windows Rapier bytes and producer custody",
+              "total_seconds": 73.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.3823529411764706,
+              "name": "Download same-run source-built Windows candidate",
+              "total_seconds": 47.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.23529411764705882,
+              "name": "Verify and install candidate without changing retained provenance",
+              "total_seconds": 8.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.9411764705882353,
+              "name": "Download official Windows Godot archive",
+              "total_seconds": 32.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 220.14705882352942,
+              "name": "Verify retained runtime and execute every applicable Windows case",
+              "total_seconds": 7485.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.6470588235294117,
+              "name": "Retain actual Windows execution evidence",
+              "total_seconds": 56.0
+            },
+            {
+              "executions": 33,
+              "mean_seconds": 0.15151515151515152,
+              "name": "Post Select Python 3.12",
+              "total_seconds": 5.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.3823529411764706,
+              "name": "Post Check out exact tested source",
+              "total_seconds": 47.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.0,
+              "name": "Complete job",
+              "total_seconds": 0.0
+            },
+            {
+              "executions": 1,
+              "mean_seconds": 38.0,
+              "name": "Validate Windows execution harness",
+              "total_seconds": 38.0
+            },
+            {
+              "executions": 1,
+              "mean_seconds": 2.0,
+              "name": "Prove internal watchdog observes a synchronously blocked Windows main thread",
+              "total_seconds": 2.0
+            }
+          ],
+          "case_count": 533,
+          "case_share_of_shard_time_percent": 74.41302437952999,
+          "failed_case_observations": [
+            {
+              "name": "test_liquid_desktop_default_host",
+              "natural_completion": true,
+              "result": "failed",
+              "seconds": 14.178,
+              "watchdog_reached": false
+            }
+          ],
+          "job_conclusions": {
+            "failure": 1,
+            "success": 33
+          },
+          "observed_case_process_seconds": 6776.05,
+          "observed_import_seconds": 518.312,
+          "outside_wrapper_and_import_per_shard_seconds": 62.920941176470585,
+          "outside_wrapper_job_seconds": 1621.0,
+          "peak_regression_jobs": 8,
+          "regression_wrapper_api_seconds": 7485.0,
+          "shard_runner_seconds": 9106.0,
+          "shards": 34,
+          "span_seconds": 1316.0,
+          "wrapper_remaining_after_cases_and_import_seconds": 190.638
+        }
+      },
+      "run_id": 46772438207,
+      "tested_source": {
+        "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+        "run_attempt": 1,
+        "run_id": 46772438207,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "total_runner_seconds": 17419.0,
+      "workflow_conclusion": "failure"
+    },
+    {
+      "api_head_sha": "2f8380cba228b0d5d131d605c25483ec49787a16",
+      "attempt": 1,
+      "input_file_sha256": {
+        "current.jsonl": "11c0a3befa505f8bd3649920d6130b27a4a8f2975f75627a35778ab513bb735b",
+        "execution-plan.json": "bb8ffac1d872f517e386ae80b4fd83a979199afb634f6949c00d8adc2be2bb18",
+        "jobs-46763740858-1.json": "b9a133f88ed4ea738d93cac0f9b3d93e62ee9d784de2c61450171a8141137d31",
+        "run-46763740858.json": "0078fb2108d358a06afba4cbd418d0abd758b7adc3ddca458a381b07cd3d1372"
+      },
+      "label": "accepted-custody-pr-successful-original-attempt",
+      "platforms": {
+        "linux": {
+          "all_non_case_job_seconds": 1888.194,
+          "api_step_gap_seconds": 96.0,
+          "api_step_seconds": [
+            {
+              "executions": 36,
+              "mean_seconds": 1.9444444444444444,
+              "name": "Set up job",
+              "total_seconds": 70.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 26.944444444444443,
+              "name": "Check out exact source",
+              "total_seconds": 970.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 4.638888888888889,
+              "name": "Restore exact Linux runtime",
+              "total_seconds": 167.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.6944444444444444,
+              "name": "Verify and install runtime artifact",
+              "total_seconds": 25.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 1.8611111111111112,
+              "name": "Prepare exact Godot runtime",
+              "total_seconds": 67.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.027777777777777776,
+              "name": "Install software rendering display",
+              "total_seconds": 1.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 163.91666666666666,
+              "name": "Run isolated regression shard with actual rendered-pixel tests",
+              "total_seconds": 5901.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 1.5833333333333333,
+              "name": "Retain shard evidence",
+              "total_seconds": 57.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.16666666666666666,
+              "name": "Post Check out exact source",
+              "total_seconds": 6.0
+            },
+            {
+              "executions": 36,
+              "mean_seconds": 0.0,
+              "name": "Complete job",
+              "total_seconds": 0.0
+            },
+            {
+              "executions": 1,
+              "mean_seconds": 1.0,
+              "name": "Prove internal watchdog observes a synchronously blocked Linux main thread",
+              "total_seconds": 1.0
+            }
+          ],
+          "case_count": 565,
+          "case_share_of_shard_time_percent": 74.34867545170493,
+          "failed_case_observations": [],
+          "job_conclusions": {
+            "success": 36
+          },
+          "observed_case_process_seconds": 5472.806,
+          "observed_import_seconds": 331.219,
+          "outside_wrapper_and_import_per_shard_seconds": 49.756083333333336,
+          "outside_wrapper_job_seconds": 1460.0,
+          "peak_regression_jobs": 8,
+          "regression_wrapper_api_seconds": 5901.0,
+          "shard_runner_seconds": 7361.0,
+          "shards": 36,
+          "span_seconds": 2017.0,
+          "wrapper_remaining_after_cases_and_import_seconds": 96.975
+        },
+        "windows": {
+          "all_non_case_job_seconds": 2269.622,
+          "api_step_gap_seconds": 86.0,
+          "api_step_seconds": [
+            {
+              "executions": 34,
+              "mean_seconds": 1.6176470588235294,
+              "name": "Set up job",
+              "total_seconds": 55.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 32.14705882352941,
+              "name": "Check out exact tested source",
+              "total_seconds": 1093.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.14705882352941177,
+              "name": "Select Python 3.12",
+              "total_seconds": 5.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.4705882352941178,
+              "name": "Download exact Windows Rapier producer payload",
+              "total_seconds": 50.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.8823529411764706,
+              "name": "Verify committed Windows Rapier bytes and producer custody",
+              "total_seconds": 64.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.3823529411764706,
+              "name": "Download same-run source-built Windows candidate",
+              "total_seconds": 47.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.4117647058823529,
+              "name": "Verify and install candidate without changing retained provenance",
+              "total_seconds": 14.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.8235294117647058,
+              "name": "Download official Windows Godot archive",
+              "total_seconds": 28.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 218.2941176470588,
+              "name": "Verify retained runtime and execute every applicable Windows case",
+              "total_seconds": 7422.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.5588235294117647,
+              "name": "Retain actual Windows execution evidence",
+              "total_seconds": 53.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.20588235294117646,
+              "name": "Post Select Python 3.12",
+              "total_seconds": 7.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 1.2352941176470589,
+              "name": "Post Check out exact tested source",
+              "total_seconds": 42.0
+            },
+            {
+              "executions": 34,
+              "mean_seconds": 0.0,
+              "name": "Complete job",
+              "total_seconds": 0.0
+            },
+            {
+              "executions": 1,
+              "mean_seconds": 42.0,
+              "name": "Validate Windows execution harness",
+              "total_seconds": 42.0
+            },
+            {
+              "executions": 1,
+              "mean_seconds": 2.0,
+              "name": "Prove internal watchdog observes a synchronously blocked Windows main thread",
+              "total_seconds": 2.0
+            }
+          ],
+          "case_count": 533,
+          "case_share_of_shard_time_percent": 74.8099667036626,
+          "failed_case_observations": [],
+          "job_conclusions": {
+            "success": 34
+          },
+          "observed_case_process_seconds": 6740.378,
+          "observed_import_seconds": 493.955,
+          "outside_wrapper_and_import_per_shard_seconds": 61.233970588235294,
+          "outside_wrapper_job_seconds": 1588.0,
+          "peak_regression_jobs": 8,
+          "regression_wrapper_api_seconds": 7422.0,
+          "shard_runner_seconds": 9010.0,
+          "shards": 34,
+          "span_seconds": 2024.0,
+          "wrapper_remaining_after_cases_and_import_seconds": 187.667
+        }
+      },
+      "run_id": 46763740858,
+      "tested_source": {
+        "commit": "27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a",
+        "run_attempt": 1,
+        "run_id": 46763740858,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "total_runner_seconds": 17571.0,
+      "workflow_conclusion": "success"
+    }
+  ],
+  "schema": "ci-scheduling-observed-cost-attribution-v1",
+  "shared_capacity_models": [
+    {
+      "actual_peak_regression_jobs": 14,
+      "api_head_sha": "2f8380cba228b0d5d131d605c25483ec49787a16",
+      "models": [
+        {
+          "available_regression_slots": 34,
+          "caps": {
+            "linux": 8,
+            "windows": 8
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1696.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1759.0,
+            "windows": 1660.0
+          },
+          "occupancy_fraction": 0.3506919155134741,
+          "peak_regression_jobs": 16,
+          "platform_finish_skew_seconds": 106.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1696.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 791.0,
+                "median": 383.0,
+                "p95": 782.0,
+                "total": 13511.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1590.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1009.0,
+                "median": 390.0,
+                "p95": 980.0,
+                "total": 13896.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 6,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1373.0
+        },
+        {
+          "available_regression_slots": 34,
+          "caps": {
+            "linux": 12,
+            "windows": 12
+          },
+          "change_from_first_model_percent": 13.73820754716981,
+          "change_from_first_model_seconds": 233.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1463.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1526.0,
+            "windows": 1373.0
+          },
+          "occupancy_fraction": 0.42236842105263156,
+          "peak_regression_jobs": 24,
+          "platform_finish_skew_seconds": 160.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1463.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 481.0,
+                "median": 190.0,
+                "p95": 469.0,
+                "total": 7468.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1303.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 578.0,
+                "median": 211.5,
+                "p95": 504.0,
+                "total": 7265.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 6,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1140.0
+        },
+        {
+          "available_regression_slots": 34,
+          "caps": {
+            "linux": 16,
+            "windows": 16
+          },
+          "change_from_first_model_percent": 20.754716981132077,
+          "change_from_first_model_seconds": 352.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1344.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1407.0,
+            "windows": 1373.0
+          },
+          "occupancy_fraction": 0.4715964740450539,
+          "peak_regression_jobs": 32,
+          "platform_finish_skew_seconds": 41.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1344.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 330.0,
+                "median": 147.0,
+                "p95": 329.0,
+                "total": 4582.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1303.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 389.0,
+                "median": 143.5,
+                "p95": 361.0,
+                "total": 4334.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 6,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1021.0
+        },
+        {
+          "available_regression_slots": 34,
+          "caps": {
+            "linux": 14,
+            "windows": 18
+          },
+          "change_from_first_model_percent": 19.10377358490566,
+          "change_from_first_model_seconds": 324.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1372.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1435.0,
+            "windows": 1373.0
+          },
+          "occupancy_fraction": 0.45900857959961866,
+          "peak_regression_jobs": 31,
+          "platform_finish_skew_seconds": 69.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1372.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 431.0,
+                "median": 172.0,
+                "p95": 402.0,
+                "total": 5902.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1303.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 281.0,
+                "median": 0.0,
+                "p95": 267.0,
+                "total": 3430.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 6,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1049.0
+        }
+      ],
+      "schema": "ci-regression-schedule-model-v1",
+      "source": {
+        "commit": "27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a",
+        "run_attempt": 1,
+        "run_id": 46763740858,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "modelled-not-qualification"
+    },
+    {
+      "actual_peak_regression_jobs": 14,
+      "api_head_sha": "2f8380cba228b0d5d131d605c25483ec49787a16",
+      "models": [
+        {
+          "available_regression_slots": 26,
+          "caps": {
+            "linux": 8,
+            "windows": 8
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1696.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1759.0,
+            "windows": 1660.0
+          },
+          "occupancy_fraction": 0.4585971202868508,
+          "peak_regression_jobs": 16,
+          "platform_finish_skew_seconds": 106.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1696.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 791.0,
+                "median": 383.0,
+                "p95": 782.0,
+                "total": 13511.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1590.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1009.0,
+                "median": 390.0,
+                "p95": 980.0,
+                "total": 13896.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 14,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1373.0
+        },
+        {
+          "available_regression_slots": 26,
+          "caps": {
+            "linux": 12,
+            "windows": 12
+          },
+          "change_from_first_model_percent": 13.73820754716981,
+          "change_from_first_model_seconds": 233.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1463.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1526.0,
+            "windows": 1373.0
+          },
+          "occupancy_fraction": 0.5523279352226721,
+          "peak_regression_jobs": 24,
+          "platform_finish_skew_seconds": 160.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1463.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 481.0,
+                "median": 190.0,
+                "p95": 469.0,
+                "total": 7468.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1303.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 578.0,
+                "median": 211.5,
+                "p95": 504.0,
+                "total": 7265.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 14,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1140.0
+        },
+        {
+          "available_regression_slots": 26,
+          "caps": {
+            "linux": 16,
+            "windows": 16
+          },
+          "change_from_first_model_percent": 17.983490566037737,
+          "change_from_first_model_seconds": 305.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1391.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1454.0,
+            "windows": 1373.0
+          },
+          "occupancy_fraction": 0.5895635263612792,
+          "peak_regression_jobs": 26,
+          "platform_finish_skew_seconds": 88.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1391.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 370.0,
+                "median": 167.5,
+                "p95": 367.0,
+                "total": 5702.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1303.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 440.0,
+                "median": 143.5,
+                "p95": 438.0,
+                "total": 4522.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 14,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1068.0
+        },
+        {
+          "available_regression_slots": 26,
+          "caps": {
+            "linux": 14,
+            "windows": 18
+          },
+          "change_from_first_model_percent": 16.922169811320753,
+          "change_from_first_model_seconds": 287.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1409.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1472.0,
+            "windows": 1373.0
+          },
+          "occupancy_fraction": 0.5797917552061198,
+          "peak_regression_jobs": 26,
+          "platform_finish_skew_seconds": 106.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1409.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 439.0,
+                "median": 195.5,
+                "p95": 424.0,
+                "total": 6681.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1303.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 281.0,
+                "median": 0.0,
+                "p95": 267.0,
+                "total": 3430.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 14,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1086.0
+        }
+      ],
+      "schema": "ci-regression-schedule-model-v1",
+      "source": {
+        "commit": "27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a",
+        "run_attempt": 1,
+        "run_id": 46763740858,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "modelled-not-qualification"
+    },
+    {
+      "actual_peak_regression_jobs": 14,
+      "api_head_sha": "2f8380cba228b0d5d131d605c25483ec49787a16",
+      "models": [
+        {
+          "available_regression_slots": 16,
+          "caps": {
+            "linux": 8,
+            "windows": 8
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1696.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1759.0,
+            "windows": 1660.0
+          },
+          "occupancy_fraction": 0.7452203204661325,
+          "peak_regression_jobs": 16,
+          "platform_finish_skew_seconds": 106.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1696.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 791.0,
+                "median": 383.0,
+                "p95": 782.0,
+                "total": 13511.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1590.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1009.0,
+                "median": 390.0,
+                "p95": 980.0,
+                "total": 13896.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 24,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1373.0
+        },
+        {
+          "available_regression_slots": 16,
+          "caps": {
+            "linux": 12,
+            "windows": 12
+          },
+          "change_from_first_model_percent": 4.893867924528302,
+          "change_from_first_model_seconds": 83.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1613.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1676.0,
+            "windows": 1527.0
+          },
+          "occupancy_fraction": 0.7931686046511628,
+          "peak_regression_jobs": 16,
+          "platform_finish_skew_seconds": 156.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1613.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 708.0,
+                "median": 310.5,
+                "p95": 672.0,
+                "total": 11958.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1457.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 808.0,
+                "median": 211.5,
+                "p95": 799.0,
+                "total": 9865.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 24,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1290.0
+        },
+        {
+          "available_regression_slots": 16,
+          "caps": {
+            "linux": 16,
+            "windows": 16
+          },
+          "change_from_first_model_percent": 9.139150943396226,
+          "change_from_first_model_seconds": 155.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1541.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1604.0,
+            "windows": 1403.0
+          },
+          "occupancy_fraction": 0.8400554187192119,
+          "peak_regression_jobs": 16,
+          "platform_finish_skew_seconds": 208.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 678.0,
+              "jobs": 36,
+              "last_finish_seconds": 1541.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 613.0,
+                "median": 342.5,
+                "p95": 600.0,
+                "total": 12071.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1333.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 759.0,
+                "median": 143.5,
+                "p95": 741.0,
+                "total": 5462.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 24,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1218.0
+        },
+        {
+          "available_regression_slots": 16,
+          "caps": {
+            "linux": 14,
+            "windows": 18
+          },
+          "change_from_first_model_percent": 9.139150943396226,
+          "change_from_first_model_seconds": 155.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1541.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1604.0,
+            "windows": 1403.0
+          },
+          "occupancy_fraction": 0.8400554187192119,
+          "peak_regression_jobs": 16,
+          "platform_finish_skew_seconds": 208.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 678.0,
+              "jobs": 36,
+              "last_finish_seconds": 1541.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 613.0,
+                "median": 342.5,
+                "p95": 600.0,
+                "total": 12071.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1333.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 759.0,
+                "median": 143.5,
+                "p95": 741.0,
+                "total": 5462.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 24,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1218.0
+        }
+      ],
+      "schema": "ci-regression-schedule-model-v1",
+      "source": {
+        "commit": "27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a",
+        "run_attempt": 1,
+        "run_id": 46763740858,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "modelled-not-qualification"
+    },
+    {
+      "actual_peak_regression_jobs": 14,
+      "api_head_sha": "2f8380cba228b0d5d131d605c25483ec49787a16",
+      "models": [
+        {
+          "available_regression_slots": 12,
+          "caps": {
+            "linux": 8,
+            "windows": 8
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1998.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 2061.0,
+            "windows": 1860.0
+          },
+          "occupancy_fraction": 0.8144776119402986,
+          "peak_regression_jobs": 12,
+          "platform_finish_skew_seconds": 208.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 631.0,
+              "jobs": 36,
+              "last_finish_seconds": 1998.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 1093.0,
+                "median": 422.0,
+                "p95": 1082.0,
+                "total": 18468.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1790.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1132.0,
+                "median": 515.5,
+                "p95": 1130.0,
+                "total": 17655.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 28,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1675.0
+        },
+        {
+          "available_regression_slots": 12,
+          "caps": {
+            "linux": 12,
+            "windows": 12
+          },
+          "change_from_first_model_percent": 5.605605605605605,
+          "change_from_first_model_seconds": 112.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1886.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1949.0,
+            "windows": 1720.0
+          },
+          "occupancy_fraction": 0.8728406909788867,
+          "peak_regression_jobs": 12,
+          "platform_finish_skew_seconds": 236.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 635.0,
+              "jobs": 36,
+              "last_finish_seconds": 1886.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 981.0,
+                "median": 407.0,
+                "p95": 925.0,
+                "total": 17384.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1650.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1024.0,
+                "median": 211.5,
+                "p95": 1020.0,
+                "total": 12172.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 28,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1563.0
+        },
+        {
+          "available_regression_slots": 12,
+          "caps": {
+            "linux": 16,
+            "windows": 16
+          },
+          "change_from_first_model_percent": 5.605605605605605,
+          "change_from_first_model_seconds": 112.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1886.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1949.0,
+            "windows": 1720.0
+          },
+          "occupancy_fraction": 0.8728406909788867,
+          "peak_regression_jobs": 12,
+          "platform_finish_skew_seconds": 236.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 635.0,
+              "jobs": 36,
+              "last_finish_seconds": 1886.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 981.0,
+                "median": 407.0,
+                "p95": 925.0,
+                "total": 17384.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1650.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1024.0,
+                "median": 211.5,
+                "p95": 1020.0,
+                "total": 12172.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 28,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1563.0
+        },
+        {
+          "available_regression_slots": 12,
+          "caps": {
+            "linux": 14,
+            "windows": 18
+          },
+          "change_from_first_model_percent": 5.605605605605605,
+          "change_from_first_model_seconds": 112.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 1886.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 1949.0,
+            "windows": 1720.0
+          },
+          "occupancy_fraction": 0.8728406909788867,
+          "peak_regression_jobs": 12,
+          "platform_finish_skew_seconds": 236.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 635.0,
+              "jobs": 36,
+              "last_finish_seconds": 1886.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 981.0,
+                "median": 407.0,
+                "p95": 925.0,
+                "total": 17384.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 1650.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1024.0,
+                "median": 211.5,
+                "p95": 1020.0,
+                "total": 12172.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 28,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 1563.0
+        }
+      ],
+      "schema": "ci-regression-schedule-model-v1",
+      "source": {
+        "commit": "27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a",
+        "run_attempt": 1,
+        "run_id": 46763740858,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "modelled-not-qualification"
+    },
+    {
+      "actual_peak_regression_jobs": 14,
+      "api_head_sha": "2f8380cba228b0d5d131d605c25483ec49787a16",
+      "models": [
+        {
+          "available_regression_slots": 8,
+          "caps": {
+            "linux": 8,
+            "windows": 8
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 2547.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 2610.0,
+            "windows": 2266.0
+          },
+          "occupancy_fraction": 0.9201326438848921,
+          "peak_regression_jobs": 8,
+          "platform_finish_skew_seconds": 351.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 638.0,
+              "jobs": 36,
+              "last_finish_seconds": 2547.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 1642.0,
+                "median": 732.5,
+                "p95": 1610.0,
+                "total": 30646.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 2196.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1653.0,
+                "median": 824.0,
+                "p95": 1604.0,
+                "total": 24105.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 32,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 2224.0
+        },
+        {
+          "available_regression_slots": 8,
+          "caps": {
+            "linux": 12,
+            "windows": 12
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 2547.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 2610.0,
+            "windows": 2266.0
+          },
+          "occupancy_fraction": 0.9201326438848921,
+          "peak_regression_jobs": 8,
+          "platform_finish_skew_seconds": 351.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 638.0,
+              "jobs": 36,
+              "last_finish_seconds": 2547.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 1642.0,
+                "median": 732.5,
+                "p95": 1610.0,
+                "total": 30646.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 2196.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1653.0,
+                "median": 824.0,
+                "p95": 1604.0,
+                "total": 24105.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 32,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 2224.0
+        },
+        {
+          "available_regression_slots": 8,
+          "caps": {
+            "linux": 16,
+            "windows": 16
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 2547.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 2610.0,
+            "windows": 2266.0
+          },
+          "occupancy_fraction": 0.9201326438848921,
+          "peak_regression_jobs": 8,
+          "platform_finish_skew_seconds": 351.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 638.0,
+              "jobs": 36,
+              "last_finish_seconds": 2547.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 1642.0,
+                "median": 732.5,
+                "p95": 1610.0,
+                "total": 30646.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 2196.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1653.0,
+                "median": 824.0,
+                "p95": 1604.0,
+                "total": 24105.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 32,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 2224.0
+        },
+        {
+          "available_regression_slots": 8,
+          "caps": {
+            "linux": 14,
+            "windows": 18
+          },
+          "change_from_first_model_percent": 0.0,
+          "change_from_first_model_seconds": 0.0,
+          "dispatch_order_assumption": "observed",
+          "finish_from_attempt_start_seconds": 2547.0,
+          "fixed_reducer_tail_projection_seconds": {
+            "linux": 2610.0,
+            "windows": 2266.0
+          },
+          "occupancy_fraction": 0.9201326438848921,
+          "peak_regression_jobs": 8,
+          "platform_finish_skew_seconds": 351.0,
+          "platforms": {
+            "linux": {
+              "first_start_seconds": 638.0,
+              "jobs": 36,
+              "last_finish_seconds": 2547.0,
+              "wait_after_ready_seconds": {
+                "count": 36,
+                "max": 1642.0,
+                "median": 732.5,
+                "p95": 1610.0,
+                "total": 30646.0
+              }
+            },
+            "windows": {
+              "first_start_seconds": 323.0,
+              "jobs": 34,
+              "last_finish_seconds": 2196.0,
+              "wait_after_ready_seconds": {
+                "count": 34,
+                "max": 1653.0,
+                "median": 824.0,
+                "p95": 1604.0,
+                "total": 24105.0
+              }
+            }
+          },
+          "reserved_slots_assumption": 32,
+          "runner_minutes_fixed": 272.85,
+          "runner_seconds_fixed": 16371.0,
+          "shared_slots_assumption": 40,
+          "span_from_first_ready_seconds": 2224.0
+        }
+      ],
+      "schema": "ci-regression-schedule-model-v1",
+      "source": {
+        "commit": "27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a",
+        "run_attempt": 1,
+        "run_id": 46763740858,
+        "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+      },
+      "status": "modelled-not-qualification"
+    }
+  ],
+  "status": "observations-and-models-not-qualification"
+}

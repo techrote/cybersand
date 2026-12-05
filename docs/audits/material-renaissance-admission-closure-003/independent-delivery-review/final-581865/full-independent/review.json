@@ -1,0 +1,650 @@
+{
+  "actual_complete_consumer_replay": {
+    "archive_bytes": 2196721808,
+    "archive_sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+    "candidate_manifest_sha256": "6c9db494da3a324e1d529754f2cc8a3092d0b975804984954d61b5461f9f6b72",
+    "complete_verify_independent_executed": true,
+    "disposition": "Draft/HOLD",
+    "execution_inputs": 2926,
+    "independent_execution_sha256": "bba143207c37a4491386e044aa0ea469ddc5014f2edb76fd4da0050fe3e10d5e",
+    "native_inputs": 128,
+    "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+    "new_application_execution": false,
+    "package_manifest_sha256": "156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a",
+    "physical_owner_acceptance": false,
+    "publication_validator_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+    "reviewer_sha256": "ad19d19cf0cd10af31c6e558f389d60f4989da7195b423d0bf4279e282f671e1",
+    "runtime_publication_performed": false,
+    "schema": "cybersand.material-closure.complete-consumer-review.v1",
+    "scope": "Complete unchanged consumer checks after the reviewed source-ledger correction; authenticates the original actual Windows execution and archive. Other admission requirements and runtime staging remain separate.",
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "status": "passed"
+  },
+  "actual_complete_consumer_replay_sha256": "3f07c9aa692ee8ee3a19def4ba96fb090f21e238f387d66ea1d3cfa901d7e9d3",
+  "actual_complete_consumer_replay_step": {
+    "completed_at": "2026-12-03T12:14:27Z",
+    "conclusion": "success",
+    "name": "Replay complete publication consumer contract against the actual archive",
+    "number": 7,
+    "started_at": "2026-12-03T12:14:10Z",
+    "status": "completed"
+  },
+  "artifact_reader_sha256": "67d8285f2115b646bf967e3fe649e2af4324db12a43851185450c3614702b07f",
+  "artifacts": {
+    "consumer": {
+      "complete_member_inventory": "consumer-members.json",
+      "complete_member_inventory_sha256": "d51902b106aab2d2d14b03e90c1179ec53459a2534771c45c57d1a60e1ca8b7e",
+      "downloaded_archive_bytes": 32931763,
+      "downloaded_archive_sha256": "527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15716342504/zip",
+        "created_at": "2026-12-03T12:14:29Z",
+        "digest": "sha256:527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15716342504,
+        "name": "megaflora-performance-001-independent-windows-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNTcxNjM0MjUwNA==",
+        "size_in_bytes": 32931763,
+        "updated_at": "2026-12-03T12:14:29Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15716342504",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      },
+      "regular_members": 344,
+      "uncompressed_file_bytes": 48745627
+    },
+    "runtime": {
+      "complete_member_inventory": "runtime-members.json",
+      "complete_member_inventory_sha256": "97e13db478eb89a29535f121465b6052ac70824d75364901e361ed353a13e460",
+      "downloaded_archive_bytes": 11431491,
+      "downloaded_archive_sha256": "df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683/zip",
+        "created_at": "2026-12-03T08:32:32Z",
+        "digest": "sha256:df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15698704683,
+        "name": "megaflora-performance-001-windows-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "size_in_bytes": 11431491,
+        "updated_at": "2026-12-03T08:32:32Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      },
+      "regular_members": 24,
+      "uncompressed_file_bytes": 35495664
+    }
+  },
+  "complete_engineering_archive_locally_replayed": false,
+  "complete_frozen_verify_independent_locally_executed": false,
+  "disposition": "Draft/HOLD",
+  "distinct_hosted_full_archive_observer_required": true,
+  "extended_botanical_frames": 26,
+  "extended_botanical_landscapes": [
+    {
+      "completed_window": true,
+      "elapsed_seconds": 200.795818,
+      "frame_ms_max": 673.831,
+      "frame_ms_p50": 288.15,
+      "frame_ms_p95": 315.643,
+      "frames": 698,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-redwood-forest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4099,
+      "semantic_ticks_per_second": 20.413771764908,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 96.759609,
+      "frame_ms_max": 420.248,
+      "frame_ms_p50": 195.434,
+      "frame_ms_p95": 224.031,
+      "frames": 482,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-tree-sanctuary",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4101,
+      "semantic_ticks_per_second": 42.3833874731759,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 106.410134,
+      "frame_ms_max": 411.135,
+      "frame_ms_p50": 219.655,
+      "frame_ms_p95": 232.851,
+      "frames": 492,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-temperate-woodland",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4099,
+      "semantic_ticks_per_second": 38.5207672043717,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 235.787239,
+      "frame_ms_max": 392.537,
+      "frame_ms_p50": 297.517,
+      "frame_ms_p95": 318.736,
+      "frames": 794,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-tropical-megaforest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4098,
+      "semantic_ticks_per_second": 17.3800754331747,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 52.281112,
+      "frame_ms_max": 577.798,
+      "frame_ms_p50": 286.89,
+      "frame_ms_p95": 312.931,
+      "frames": 183,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-prehistoric-understory",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2057,
+      "semantic_ticks_per_second": 39.3449932740528,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 112.705214,
+      "frame_ms_max": 686.808,
+      "frame_ms_p50": 301.255,
+      "frame_ms_p95": 320.133,
+      "frames": 378,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-overgrown-cloister",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2056,
+      "semantic_ticks_per_second": 18.2422793678383,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 100.607748,
+      "frame_ms_max": 678.578,
+      "frame_ms_p50": 301.183,
+      "frame_ms_p95": 318.222,
+      "frames": 336,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-wetland-mosaic",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2051,
+      "semantic_ticks_per_second": 20.3861038615038,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 167.341308,
+      "frame_ms_max": 392.951,
+      "frame_ms_p50": 305.935,
+      "frame_ms_p95": 325.053,
+      "frames": 550,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-shoreline-kelp",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2050,
+      "semantic_ticks_per_second": 12.2504121935034,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 137.791216,
+      "frame_ms_max": 593.39,
+      "frame_ms_p50": 305.85,
+      "frame_ms_p95": 322.886,
+      "frames": 453,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-fungal-undercity",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2053,
+      "semantic_ticks_per_second": 14.8993532359857,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 118.568945,
+      "frame_ms_max": 877.817,
+      "frame_ms_p50": 309.573,
+      "frame_ms_p95": 326.848,
+      "frames": 385,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-alien-biosphere",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2051,
+      "semantic_ticks_per_second": 17.2979526806113,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 101.300488,
+      "frame_ms_max": 491.16,
+      "frame_ms_p50": 231.124,
+      "frame_ms_p95": 243.404,
+      "frames": 441,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-lantern-grotto",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2055,
+      "semantic_ticks_per_second": 20.2861806549244,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 333.446459,
+      "frame_ms_max": 1852.219,
+      "frame_ms_p50": 537.859,
+      "frame_ms_p95": 810.896,
+      "frames": 622,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-megatransect",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 6.14191557511786,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 1200
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 60.080328,
+      "frame_ms_max": 382.205,
+      "frame_ms_p50": 214.263,
+      "frame_ms_p95": 232.235,
+      "frames": 281,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-recovery-nursery",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2055,
+      "semantic_ticks_per_second": 34.2042074071233,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    }
+  ],
+  "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+  "natural_application_processes": {
+    "extended_botanical": [
+      {
+        "elapsed_seconds": 4.6870000000001255,
+        "exit_code": 0,
+        "log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+        "name": "import",
+        "timeout_seconds": 900
+      },
+      {
+        "elapsed_seconds": 2370.8909999999996,
+        "exit_code": 0,
+        "log_sha256": "e87421211901f7200eabf3b832e6b25f357ce0d2c2d06141a0dc5c555a8106bb",
+        "name": "app",
+        "timeout_seconds": 7200
+      }
+    ],
+    "mature_cut_edit_reopen": [
+      {
+        "elapsed_seconds": 4.405999999999949,
+        "exit_code": 0,
+        "log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+        "name": "import",
+        "timeout_seconds": 900
+      },
+      {
+        "elapsed_seconds": 1743.2500000000005,
+        "exit_code": 0,
+        "log_sha256": "006531c31ee4d4066727916bc4db08dfa2abf9e2f4f0259895db82f1fa53ac53",
+        "name": "app",
+        "timeout_seconds": 3600
+      }
+    ],
+    "original_botanical": [
+      {
+        "elapsed_seconds": 4.578000000000088,
+        "exit_code": 0,
+        "log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59",
+        "name": "import",
+        "timeout_seconds": 900
+      },
+      {
+        "elapsed_seconds": 550.8909999999998,
+        "exit_code": 0,
+        "log_sha256": "bbfb737b5b41bd8cc1632261aba9618ffcf2b3da79447d8ebb641d63b95379fd",
+        "name": "app",
+        "timeout_seconds": 1800
+      }
+    ]
+  },
+  "new_target_execution": false,
+  "observed_utc": "2026-12-03T12:30:04.229018+00:00",
+  "original_archive_revalidation_receipt": {
+    "all_original_members_rehashed": true,
+    "archive_sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+    "package_manifest_sha256": "156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a",
+    "payload_bytes": 3261585679,
+    "payload_files": 31413,
+    "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  "original_botanical_frames": 20,
+  "original_botanical_landscapes": [
+    {
+      "completed_window": true,
+      "elapsed_seconds": 27.254586,
+      "frame_ms_max": 408.156,
+      "frame_ms_p50": 192.756,
+      "frame_ms_p95": 214.155,
+      "frames": 142,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-young-woodland",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 1032,
+      "semantic_ticks_per_second": 37.8651871651985,
+      "target_semantic_ticks": 1024,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 98.861273,
+      "frame_ms_max": 373.602,
+      "frame_ms_p50": 283.162,
+      "frame_ms_p95": 308.165,
+      "frames": 349,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-forest-succession",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4109,
+      "semantic_ticks_per_second": 41.5632924330238,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 12.952625,
+      "frame_ms_max": 335.737,
+      "frame_ms_p50": 191.078,
+      "frame_ms_p95": 218.803,
+      "frames": 71,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-scrubland",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 517,
+      "semantic_ticks_per_second": 39.9146891074203,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 14.017452,
+      "frame_ms_max": 251.083,
+      "frame_ms_p50": 216.305,
+      "frame_ms_p95": 229.55,
+      "frames": 67,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-reed-marsh",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 517,
+      "semantic_ticks_per_second": 36.8825946398818,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 15.100732,
+      "frame_ms_max": 409.594,
+      "frame_ms_p50": 211.064,
+      "frame_ms_p95": 233.455,
+      "frames": 73,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-mangrove-bank",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 519,
+      "semantic_ticks_per_second": 34.3691948178406,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 76.121043,
+      "frame_ms_max": 442.569,
+      "frame_ms_p50": 228.628,
+      "frame_ms_p95": 241.703,
+      "frames": 336,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-kelp-forest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2049,
+      "semantic_ticks_per_second": 26.9176553453163,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 52.943232,
+      "frame_ms_max": 265.427,
+      "frame_ms_p50": 201.652,
+      "frame_ms_p95": 236.012,
+      "frames": 259,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-fungal-cavern",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2052,
+      "semantic_ticks_per_second": 38.7584951368288,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 13.236558,
+      "frame_ms_max": 445.195,
+      "frame_ms_p50": 192.702,
+      "frame_ms_p95": 220.799,
+      "frames": 69,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-alien-garden",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 513,
+      "semantic_ticks_per_second": 38.7562990318178,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 15.804737,
+      "frame_ms_max": 234.811,
+      "frame_ms_p50": 198.393,
+      "frame_ms_p95": 223.519,
+      "frames": 80,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-burned-landscape",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 514,
+      "semantic_ticks_per_second": 32.5218951761108,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 14.618587,
+      "frame_ms_max": 392.766,
+      "frame_ms_p50": 193.06,
+      "frame_ms_p95": 226.401,
+      "frames": 75,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora-recovering-landscape",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 516,
+      "semantic_ticks_per_second": 35.2975290977165,
+      "target_semantic_ticks": 512,
+      "timeout_seconds": 240
+    }
+  ],
+  "original_consumer_receipt_sha256": "bba143207c37a4491386e044aa0ea469ddc5014f2edb76fd4da0050fe3e10d5e",
+  "original_job": {
+    "completed_at": "2026-12-03T12:14:32Z",
+    "conclusion": "success",
+    "id": 144193471474,
+    "name": "Independently downloaded Windows archive and shipped commands",
+    "started_at": "2026-12-03T10:45:38Z",
+    "status": "completed"
+  },
+  "original_receipts": {
+    "evidence/independent-windows/botanical/execution.json": {
+      "gzip": "original-evidence-independent-windows-botanical-execution.json.gz",
+      "gzip_sha256": "27f7ecbe8fb822ce07f1ec012ca31d59534b027fa256e43a26e8280be19bf966",
+      "raw_bytes": 270203,
+      "raw_sha256": "062fac0bfbad00b514a8528d8795741bce103905c83a9b5549d8c492ae994c20"
+    },
+    "evidence/independent-windows/independent-execution.json": {
+      "gzip": "original-evidence-independent-windows-independent-execution.json.gz",
+      "gzip_sha256": "aa7602c22fffc30af03fe47a56a4b3ef0f30c3727e52fac408d9180138855def",
+      "raw_bytes": 7045,
+      "raw_sha256": "bba143207c37a4491386e044aa0ea469ddc5014f2edb76fd4da0050fe3e10d5e"
+    },
+    "evidence/independent-windows/legacy-botanical/execution.json": {
+      "gzip": "original-evidence-independent-windows-legacy-botanical-execution.json.gz",
+      "gzip_sha256": "1a8379d1b7c2115885f2696386fd7c8d092b89205b6f4cd39bea2a8be6a735f6",
+      "raw_bytes": 210981,
+      "raw_sha256": "82088c3b04d941a284cf5275e48fcf75ced929fa0e682b505a271febc78f8f03"
+    },
+    "evidence/independent-windows/mature-application/execution.json": {
+      "gzip": "original-evidence-independent-windows-mature-application-execution.json.gz",
+      "gzip_sha256": "05f1fcacfdcc31d58a2f62556caf1e78fcaf1d7f48ccb5d2218aa9135c8c2525",
+      "raw_bytes": 2814619,
+      "raw_sha256": "fa70c12a786807b3bc68687872ea04cf66afde983436f98db1ee7f1a8c2e08e9"
+    },
+    "evidence/independent-windows/native-comparison/report.json": {
+      "gzip": "original-evidence-independent-windows-native-comparison-report.json.gz",
+      "gzip_sha256": "d1a4ab2de43875d8d78493d909060badae9065067da5b207069a64af978af8cc",
+      "raw_bytes": 656579,
+      "raw_sha256": "8d0dc35ccf6efcb401940c5b5344c3bfe7f167327af3e89aff1fc90dc400dfe5"
+    },
+    "evidence/independent-windows/owner-diagnostics/diagnostics.json": {
+      "gzip": "original-evidence-independent-windows-owner-diagnostics-diagnostics.json.gz",
+      "gzip_sha256": "2bcf68c6df45ebf020974062ae29fc88f229c93a3a77da2cf20dd4ce0661c2e5",
+      "raw_bytes": 1085,
+      "raw_sha256": "adbbc891d7801b525ba90cb7c8a3e98236a57063e17c278a374169c30a716b51"
+    },
+    "evidence/publication-consumer-review.json": {
+      "gzip": "original-evidence-publication-consumer-review.json.gz",
+      "gzip_sha256": "b3db89b4ab8a12ec9e938917b2cf380877ad2172b97f46c237eb14fb97d9b767",
+      "raw_bytes": 1388,
+      "raw_sha256": "3f07c9aa692ee8ee3a19def4ba96fb090f21e238f387d66ea1d3cfa901d7e9d3"
+    }
+  },
+  "physical_owner_acceptance": false,
+  "reviewer_sha256": "57891c67fb7edc64f1fdb48b40c1bb351f36521f94c9878c9f0d0d359591d4b3",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "runtime": {
+    "candidate_manifest_sha256": "6c9db494da3a324e1d529754f2cc8a3092d0b975804984954d61b5461f9f6b72",
+    "execution_inputs": 2926,
+    "native_inputs": 128,
+    "platform": "windows",
+    "runtime": {
+      "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+      "size": 7030272
+    },
+    "scope": "Actual binary format/hash/size and complete selected-source ledgers; build alone does not prove execution.",
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "status": "passed",
+    "toolchain_sha256": "3f2ab9b7375ec73cf71f9156331267d2eab0295296706c4c1e1bb7f1dc2356cd"
+  },
+  "runtime_publication_performed": false,
+  "schema": "cybersand.material-closure.independent-consumer-receipt-byte-review.v1",
+  "scope": "Complete original small consumer artifact and actual shipped commands, launcher, 23-landscape, mature-cut/reopen and frozen complete-replay receipts. The full archive-to-consumer join remains the separate hosted owner observer; actual native rows receive an independent specialist review. No reconstructed archive, new target execution or runtime publication.",
+  "shipped_command_processes": {
+    "botanical": {
+      "elapsed_seconds": 2377.828,
+      "exit_code": 0,
+      "log_sha256": "ad5bf239193b634c9e81de02f348fe80d7b28298a787aece89eab3a32b9699c2",
+      "timeout_seconds": 7800
+    },
+    "diagnostics": {
+      "elapsed_seconds": 6.217999999999961,
+      "exit_code": 0,
+      "log_sha256": "6e2496f6aba2ddf66064d8f9238d647aa5e9afba1e935674d3dd95b16b47f6dc",
+      "timeout_seconds": 1200
+    },
+    "legacy_botanical": {
+      "elapsed_seconds": 557.7029999999999,
+      "exit_code": 0,
+      "log_sha256": "e8b6c56fc932e0cab1d7e00dfca7920d4d5a05aba06d007e45989df91345c715",
+      "timeout_seconds": 3000
+    },
+    "mature_application": {
+      "elapsed_seconds": 1750.078,
+      "exit_code": 0,
+      "log_sha256": "82d1b53901b9b99e4911ff41797c33821e83f5c6efe3419caf74a21fb13eb4fa",
+      "timeout_seconds": 4500
+    },
+    "native_comparison": {
+      "elapsed_seconds": 300.71900000000005,
+      "exit_code": 0,
+      "log_sha256": "a38185e4c0e28282bb7e2c17dfee03983e3d56be92fee9c99a39c9d7b05d6106",
+      "timeout_seconds": 7800
+    },
+    "verify": {
+      "elapsed_seconds": 24.57899999999995,
+      "exit_code": 0,
+      "log_sha256": "805d4c7c72d3e5f9c4ea636eb6b2a6dd73b231eb7256a91d90c57201fa698034",
+      "timeout_seconds": 1200
+    }
+  },
+  "shipped_launcher_frame": {
+    "file": "shipped-launcher-native.png",
+    "height": 578,
+    "sha256": "5ab6e80eeedebc46b3b723bdb78d202ed05fc32492351ba69f2a00623eeeef31",
+    "width": 1028
+  },
+  "shipped_launcher_process": {
+    "command": [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\CyberSand Independent Download 95gsd6vu\\Fresh extraction with spaces\\Open Workbench.cmd",
+      "--quit-after",
+      "1800",
+      "--max-fps",
+      "30",
+      "--log-file",
+      "D:\\a\\cybersand\\cybersand\\evidence\\independent-windows\\shipped-launcher-engine.log"
+    ],
+    "elapsed_seconds": 69.39100000000008,
+    "exit_code": 0,
+    "log_sha256": "8b6e6e395d5fbfbef0bcfec208eb103f2cb0671efbb21390a97cd1db027643ee",
+    "process_id": 7116,
+    "status": "passed",
+    "timeout_seconds": 300
+  },
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

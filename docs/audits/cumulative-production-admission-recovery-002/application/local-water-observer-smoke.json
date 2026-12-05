@@ -1,0 +1,222 @@
+{
+  "clock_rows": [
+    {
+      "body_sample": -1,
+      "callback_wall_usec": {
+        "body_publication": {
+          "count": 1,
+          "maximum": 67,
+          "total": 67
+        },
+        "main_ready": {
+          "count": 1,
+          "maximum": 4125243,
+          "total": 4125243
+        }
+      },
+      "callback_window_wall_usec": {
+        "body_publication": {
+          "count": 1,
+          "maximum": 67,
+          "total": 67
+        },
+        "main_ready": {
+          "count": 1,
+          "maximum": 4125243,
+          "total": 4125243
+        }
+      },
+      "drawn_frames": 0,
+      "engine_elapsed_usec": 9146009,
+      "frame_interval_wall_usec": {},
+      "frame_window_interval_wall_usec": {},
+      "host_unix_seconds": 1796399201.40493,
+      "origin": "ready_returned",
+      "paused": true,
+      "physical_tick": -1,
+      "physics_frames": 1,
+      "presentation_valid": false,
+      "process_frames": 0,
+      "schema": "cybersand.cumulative-recovery.water-callback-clocks.v1",
+      "scope": "Inclusive callback wall durations and signal-to-signal wall intervals; overlapping categories, no CPU-time, GPU-fence or scanout measurement",
+      "sequence": 1,
+      "snapshot": {
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_tick_wall_ms": 0.0,
+        "scheduled_jobs": 0,
+        "serial": 1,
+        "tick": 0,
+        "visited_cells": 0,
+        "world_generation": 1
+      },
+      "stage": "startup",
+      "unmatched_post_draws": 0,
+      "unmatched_pre_draws": 0,
+      "water_proofs": 0,
+      "window_crosses_stage_transition": true,
+      "window_start_engine_elapsed_usec": 0,
+      "window_start_stage": ""
+    },
+    {
+      "body_sample": -1,
+      "callback_wall_usec": {
+        "body_publication": {
+          "count": 169,
+          "maximum": 1698,
+          "total": 9498
+        },
+        "main_physics_process": {
+          "count": 168,
+          "maximum": 17877,
+          "total": 40296
+        },
+        "main_process": {
+          "count": 147,
+          "maximum": 187972,
+          "total": 330839
+        },
+        "main_ready": {
+          "count": 1,
+          "maximum": 4125243,
+          "total": 4125243
+        }
+      },
+      "callback_window_wall_usec": {
+        "body_publication": {
+          "count": 168,
+          "maximum": 1698,
+          "total": 9431
+        },
+        "main_physics_process": {
+          "count": 168,
+          "maximum": 17877,
+          "total": 40296
+        },
+        "main_process": {
+          "count": 147,
+          "maximum": 187972,
+          "total": 330839
+        }
+      },
+      "drawn_frames": 0,
+      "engine_elapsed_usec": 12095321,
+      "frame_interval_wall_usec": {},
+      "frame_window_interval_wall_usec": {},
+      "host_unix_seconds": 1796399204.35421,
+      "origin": "local_blank_mount_smoke",
+      "paused": true,
+      "physical_tick": -1,
+      "physics_frames": 169,
+      "presentation_valid": false,
+      "process_frames": 147,
+      "schema": "cybersand.cumulative-recovery.water-callback-clocks.v1",
+      "scope": "Inclusive callback wall durations and signal-to-signal wall intervals; overlapping categories, no CPU-time, GPU-fence or scanout measurement",
+      "sequence": 2,
+      "snapshot": {
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_tick_wall_ms": 0.0,
+        "scheduled_jobs": 0,
+        "serial": 270,
+        "tick": 0,
+        "visited_cells": 0,
+        "world_generation": 2
+      },
+      "stage": "startup",
+      "unmatched_post_draws": 0,
+      "unmatched_pre_draws": 0,
+      "water_proofs": 0,
+      "window_crosses_stage_transition": false,
+      "window_start_engine_elapsed_usec": 9146231,
+      "window_start_stage": "startup"
+    },
+    {
+      "body_sample": -1,
+      "callback_wall_usec": {
+        "body_publication": {
+          "count": 169,
+          "maximum": 1698,
+          "total": 9498
+        },
+        "main_physics_process": {
+          "count": 168,
+          "maximum": 17877,
+          "total": 40296
+        },
+        "main_process": {
+          "count": 148,
+          "maximum": 187972,
+          "total": 331279
+        },
+        "main_ready": {
+          "count": 1,
+          "maximum": 4125243,
+          "total": 4125243
+        }
+      },
+      "callback_window_wall_usec": {
+        "main_process": {
+          "count": 1,
+          "maximum": 440,
+          "total": 440
+        }
+      },
+      "drawn_frames": 0,
+      "engine_elapsed_usec": 12121727,
+      "frame_interval_wall_usec": {},
+      "frame_window_interval_wall_usec": {},
+      "host_unix_seconds": 1796399204.38064,
+      "origin": "host_exiting",
+      "paused": true,
+      "physical_tick": -1,
+      "physics_frames": 169,
+      "presentation_valid": false,
+      "process_frames": 147,
+      "schema": "cybersand.cumulative-recovery.water-callback-clocks.v1",
+      "scope": "Inclusive callback wall durations and signal-to-signal wall intervals; overlapping categories, no CPU-time, GPU-fence or scanout measurement",
+      "sequence": 3,
+      "snapshot": {
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_tick_wall_ms": 0.0,
+        "scheduled_jobs": 0,
+        "serial": 271,
+        "tick": 0,
+        "visited_cells": 0,
+        "world_generation": 2
+      },
+      "stage": "startup",
+      "unmatched_post_draws": 0,
+      "unmatched_pre_draws": 0,
+      "water_proofs": 0,
+      "window_crosses_stage_transition": false,
+      "window_start_engine_elapsed_usec": 12095606,
+      "window_start_stage": "startup"
+    }
+  ],
+  "command": [
+    "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/cybersand-recovery-workbench/godot",
+    "--script",
+    "/tmp/cybersand-water-observer-smoke.gd"
+  ],
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "log_sha256": "32831a19dbb2704cebab89ea85bb95f1d41bdc9cb7e5791c781e5fe6972d2246",
+  "original_water_qualification": false,
+  "physical_owner_acceptance": false,
+  "probe_sha256": "20f4180ee7a207313a04e9f026e8202886869898069297661535b076aee35ab1",
+  "result": {
+    "checks": 4,
+    "failures": [],
+    "scope": "Local Linux headless blank mount only; not Water population or graphical qualification",
+    "source": "360231d7c38dd2d863545e11093204f15d55ef3c"
+  },
+  "returncode": 0,
+  "scope": "Local Linux headless blank-mount observer smoke; not original Water or graphical qualification",
+  "smoke_script_sha256": "24beef29d713743814e546c7db2d5a8120491add28dc14aea7dfbbd516c7df0e",
+  "source_commit": "360231d7c38dd2d863545e11093204f15d55ef3c",
+  "wall_seconds": 12.681593518002046
+}

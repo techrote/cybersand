@@ -1,0 +1,726 @@
+{
+  "attempts": [
+    {
+      "bytes": 11692,
+      "classification": "Failed development: untyped Array passed to typed bridge; reconstruction raw float equality unnecessarily exact (observed difference 2.98023223876953e-8).",
+      "engine_error_lines": 16,
+      "raw_log": "specimens-001.log",
+      "sha256": "bceb2088586d887522fc6a521e44722266dbefcf95add103f5f3249af1d60bcc",
+      "terminal_records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SPECIMENS",
+          "receipt": {
+            "checks": 1113,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [
+              "native vessel constructs {  }",
+              "native vessel constructs {  }",
+              "native vessel constructs {  }",
+              "native vessel constructs {  }",
+              "native vessel constructs {  }",
+              "traction new generation retains mechanical public state"
+            ],
+            "measurements": [
+              {
+                "elapsed": 3.01666666666666,
+                "family": "traction",
+                "final_generation": 7,
+                "final_state": [
+                  97.2337951660156,
+                  134.266448974609,
+                  -0.338041931390762,
+                  -1.66220331192017,
+                  -0.194766014814377,
+                  -0.00492588896304369,
+                  2.0,
+                  48.0,
+                  8.0,
+                  0.0,
+                  128.0,
+                  150.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  640.0,
+                  8.0,
+                  1.0
+                ],
+                "original_generation": 6
+              },
+              {
+                "elapsed": 3.01666666666666,
+                "family": "flight",
+                "final_generation": 9,
+                "final_state": [
+                  200.267440795898,
+                  107.891395568848,
+                  -0.366653770208359,
+                  46.2307243347168,
+                  -15.7747812271118,
+                  -0.087769091129303,
+                  2.0,
+                  24.0,
+                  3.0,
+                  0.0
+                ],
+                "original_generation": 8
+              },
+              {
+                "elapsed": 3.01666666666666,
+                "family": "rotary",
+                "final_generation": 11,
+                "final_state": [
+                  128.0,
+                  128.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  8.0,
+                  8.0,
+                  1.0,
+                  128.0,
+                  128.0,
+                  0.518462479114532,
+                  0.0,
+                  0.0,
+                  0.0533325597643852,
+                  2.0,
+                  70.0,
+                  7.0,
+                  0.0
+                ],
+                "original_generation": 10
+              }
+            ],
+            "ok": false,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "shared public specimen hosts including real native Water; complete vehicle applications remain unmigrated"
+          }
+        }
+      ]
+    },
+    {
+      "bytes": 3613,
+      "classification": "Passed actual native Water and public mechanical specimen hosts.",
+      "engine_error_lines": 0,
+      "raw_log": "specimens-002.log",
+      "sha256": "c5b1c3c1cbb34fef177cba9420ebaeaecadcf5dd531a1c6ada9178aca3fa350b",
+      "terminal_records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SPECIMENS",
+          "receipt": {
+            "checks": 5855,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "angular_error_max": 1.4623079108711e-08,
+                "family": "native_vessel",
+                "finish": [
+                  133.758590698242,
+                  72.9947967529297,
+                  0.0829103663563728,
+                  3.1426055431366,
+                  -9.88342094421387,
+                  0.0359953828155994,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "linear_error_max": 9.5367431640625e-07,
+                "mechanical_steps": 120,
+                "native_responses": 12,
+                "native_ticks": 120,
+                "quantity": 2106810,
+                "start": [
+                  128.0,
+                  92.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "thrust_turns": 17,
+                "wet": true,
+                "wet_turns": 17,
+                "workers": 1
+              },
+              {
+                "angular_error_max": 1.4623079108711e-08,
+                "family": "native_vessel",
+                "finish": [
+                  133.758590698242,
+                  72.9947967529297,
+                  0.0829103663563728,
+                  3.1426055431366,
+                  -9.88342094421387,
+                  0.0359953828155994,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "linear_error_max": 9.5367431640625e-07,
+                "mechanical_steps": 120,
+                "native_responses": 12,
+                "native_ticks": 120,
+                "quantity": 2106810,
+                "start": [
+                  128.0,
+                  92.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "thrust_turns": 17,
+                "wet": true,
+                "wet_turns": 17,
+                "workers": 2
+              },
+              {
+                "angular_error_max": 1.4623079108711e-08,
+                "family": "native_vessel",
+                "finish": [
+                  133.758590698242,
+                  72.9947967529297,
+                  0.0829103663563728,
+                  3.1426055431366,
+                  -9.88342094421387,
+                  0.0359953828155994,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "linear_error_max": 9.5367431640625e-07,
+                "mechanical_steps": 120,
+                "native_responses": 12,
+                "native_ticks": 120,
+                "quantity": 2106810,
+                "start": [
+                  128.0,
+                  92.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "thrust_turns": 17,
+                "wet": true,
+                "wet_turns": 17,
+                "workers": 4
+              },
+              {
+                "angular_error_max": 1.4623079108711e-08,
+                "family": "native_vessel",
+                "finish": [
+                  133.758590698242,
+                  72.9947967529297,
+                  0.0829103663563728,
+                  3.1426055431366,
+                  -9.88342094421387,
+                  0.0359953828155994,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "linear_error_max": 9.5367431640625e-07,
+                "mechanical_steps": 120,
+                "native_responses": 12,
+                "native_ticks": 120,
+                "quantity": 2106810,
+                "start": [
+                  128.0,
+                  92.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "thrust_turns": 17,
+                "wet": true,
+                "wet_turns": 17,
+                "workers": 6
+              },
+              {
+                "angular_error_max": 0.0,
+                "family": "native_vessel",
+                "finish": [
+                  128.0,
+                  92.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  3.5,
+                  49.0,
+                  12.0,
+                  1.0
+                ],
+                "linear_error_max": 0.0,
+                "mechanical_steps": 120,
+                "native_responses": 0,
+                "native_ticks": 120,
+                "quantity": 0,
+                "start": [
+                  128.0,
+                  92.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ],
+                "thrust_turns": 0,
+                "wet": false,
+                "wet_turns": 0,
+                "workers": 1
+              },
+              {
+                "elapsed": 3.01666666666666,
+                "family": "traction",
+                "final_generation": 7,
+                "final_state": [
+                  97.2337951660156,
+                  134.266448974609,
+                  -0.338041931390762,
+                  -1.66220331192017,
+                  -0.194766014814377,
+                  -0.00492588896304369,
+                  2.0,
+                  48.0,
+                  8.0,
+                  0.0,
+                  128.0,
+                  150.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  640.0,
+                  8.0,
+                  1.0
+                ],
+                "original_generation": 6,
+                "reconstruction_max_field_error": 2.98023223876953e-08
+              },
+              {
+                "elapsed": 3.01666666666666,
+                "family": "flight",
+                "final_generation": 9,
+                "final_state": [
+                  200.267440795898,
+                  107.891395568848,
+                  -0.366653770208359,
+                  46.2307243347168,
+                  -15.7747812271118,
+                  -0.087769091129303,
+                  2.0,
+                  24.0,
+                  3.0,
+                  0.0
+                ],
+                "original_generation": 8,
+                "reconstruction_max_field_error": 0.0
+              },
+              {
+                "elapsed": 3.01666666666666,
+                "family": "rotary",
+                "final_generation": 11,
+                "final_state": [
+                  128.0,
+                  128.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  8.0,
+                  8.0,
+                  1.0,
+                  128.0,
+                  128.0,
+                  0.518462479114532,
+                  0.0,
+                  0.0,
+                  0.0533325597643852,
+                  2.0,
+                  70.0,
+                  7.0,
+                  0.0
+                ],
+                "original_generation": 10,
+                "reconstruction_max_field_error": 0.0
+              }
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "shared public specimen hosts including real native Water; complete vehicle applications remain unmigrated"
+          }
+        }
+      ]
+    },
+    {
+      "bytes": 3052,
+      "classification": "Failed startup despite terminal ok:true: root busy during scene _ready caused initial owner admission failure; retained as evidence that terminal success alone is insufficient.",
+      "engine_error_lines": 2,
+      "raw_log": "workshop-smoke-001.log",
+      "sha256": "95558a3d5ea6fd69fe547b69fd8ee4f2eda13436e0a22cff3039b7c3569b19cd",
+      "terminal_records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_WORKSHOP_READY",
+          "receipt": {
+            "display": "headless",
+            "engine": "4.7-stable (official)",
+            "ok": false,
+            "platform": "Linux",
+            "renderer": "gl_compatibility",
+            "scene": "res://mechanical_consumer_workshop.tscn"
+          }
+        },
+        {
+          "marker": "MECHANICAL_CONSUMER_WORKSHOP_SMOKE",
+          "receipt": {
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "executable_path": "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+            "failures": [],
+            "measurements": [
+              {
+                "family": "water",
+                "generation": 1,
+                "mechanical_steps": 30,
+                "native_tick": 30,
+                "state": [
+                  129.784301757812,
+                  87.9583053588867,
+                  -0.00647728238254786,
+                  5.54157304763794,
+                  -9.80688762664795,
+                  -0.0901401042938232,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ]
+              },
+              {
+                "family": "traction",
+                "generation": 3,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  96.8157348632812,
+                  130.0,
+                  -0.0798425823450089,
+                  1.27731812000275,
+                  0.0,
+                  -0.189381256699562,
+                  2.0,
+                  48.0,
+                  8.0,
+                  0.0,
+                  128.0,
+                  150.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  640.0,
+                  8.0,
+                  1.0
+                ]
+              },
+              {
+                "family": "flight",
+                "generation": 5,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  81.8702011108398,
+                  129.850326538086,
+                  -0.028825169429183,
+                  37.3455085754395,
+                  -0.80843597650528,
+                  -0.105247892439365,
+                  2.0,
+                  24.0,
+                  3.0,
+                  0.0
+                ]
+              },
+              {
+                "family": "rotary",
+                "generation": 7,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  128.0,
+                  128.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  8.0,
+                  8.0,
+                  1.0,
+                  128.0,
+                  128.0,
+                  0.0319485478103161,
+                  0.0,
+                  0.0,
+                  0.113994732499123,
+                  2.0,
+                  70.0,
+                  7.0,
+                  0.0
+                ]
+              }
+            ],
+            "native_worker_choices": [
+              1,
+              2,
+              4,
+              6
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "platform": "Linux",
+            "project_path": "/workspace/scratch/8ca1b4b40038/vehicle-project/",
+            "scene": "res://mechanical_consumer_workshop.tscn",
+            "scope": "actual consumer scene controls, reconstruction, worker replacement and ordinary launcher return",
+            "world_replacements": 8
+          }
+        }
+      ]
+    },
+    {
+      "bytes": 1972,
+      "classification": "Passed deferred ordinary startup, visible specimen controls, reconstruction, worker replacement, launcher return and natural completion.",
+      "engine_error_lines": 0,
+      "raw_log": "workshop-smoke-002.log",
+      "sha256": "c5069e04df3623b2e85208a330182d3766cca6e65046232efd879dff043d8bff",
+      "terminal_records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_WORKSHOP_READY",
+          "receipt": {
+            "display": "headless",
+            "engine": "4.7-stable (official)",
+            "ok": true,
+            "platform": "Linux",
+            "renderer": "gl_compatibility",
+            "scene": "res://mechanical_consumer_workshop.tscn"
+          }
+        },
+        {
+          "marker": "MECHANICAL_CONSUMER_WORKSHOP_SMOKE",
+          "receipt": {
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "executable_path": "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+            "failures": [],
+            "measurements": [
+              {
+                "family": "water",
+                "generation": 2,
+                "mechanical_steps": 30,
+                "native_tick": 30,
+                "state": [
+                  129.784301757812,
+                  87.9583053588867,
+                  -0.00647728238254786,
+                  5.54157304763794,
+                  -9.80688762664795,
+                  -0.0901401042938232,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ]
+              },
+              {
+                "family": "traction",
+                "generation": 4,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  96.8157348632812,
+                  130.0,
+                  -0.0798425823450089,
+                  1.27731812000275,
+                  0.0,
+                  -0.189381256699562,
+                  2.0,
+                  48.0,
+                  8.0,
+                  0.0,
+                  128.0,
+                  150.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  640.0,
+                  8.0,
+                  1.0
+                ]
+              },
+              {
+                "family": "flight",
+                "generation": 6,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  81.8702011108398,
+                  129.850326538086,
+                  -0.028825169429183,
+                  37.3455085754395,
+                  -0.80843597650528,
+                  -0.105247892439365,
+                  2.0,
+                  24.0,
+                  3.0,
+                  0.0
+                ]
+              },
+              {
+                "family": "rotary",
+                "generation": 8,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  128.0,
+                  128.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  8.0,
+                  8.0,
+                  1.0,
+                  128.0,
+                  128.0,
+                  0.0319485478103161,
+                  0.0,
+                  0.0,
+                  0.113994732499123,
+                  2.0,
+                  70.0,
+                  7.0,
+                  0.0
+                ]
+              }
+            ],
+            "native_worker_choices": [
+              1,
+              2,
+              4,
+              6
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "platform": "Linux",
+            "project_path": "/workspace/scratch/8ca1b4b40038/vehicle-project/",
+            "scene": "res://mechanical_consumer_workshop.tscn",
+            "scope": "actual consumer scene controls, reconstruction, worker replacement and ordinary launcher return",
+            "world_replacements": 9
+          }
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-03",
+  "description": "Second tranche native Water and practical shared workshop; local Linux development qualification, not hosted Windows or physical owner acceptance.",
+  "full_vehicle_applications_migrated": false,
+  "new_native_interval_path_qualified": false,
+  "physical_owner_acceptance": false,
+  "root_core_inputs": [
+    "43dc8c404c",
+    "80ff904371"
+  ],
+  "runtime_receipt": "runtime-base/local-runtime-receipt.json",
+  "runtime_sha256": {
+    "backend": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "engine": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3"
+  },
+  "schema": "cybersand.mechanical-consumer-vehicles.development.v1",
+  "source_scope": "Final second-tranche hashes; initial failed attempts are corrective predecessors, not identical-source qualification.",
+  "sources": {
+    "godot/mechanical_consumer_workshop.tscn": "64d5df86caf49ed200a38195d809be245f9acdec3972d37434b2f14d6511eb8b",
+    "godot/scripts/mechanical_consumer_commands.gd": "307438b75a20170166c567f460350582819c1518e17add5ecc9f44cf776d17c7",
+    "godot/scripts/mechanical_consumer_specimen.gd": "a3e34a7467d4ba4f62cb7760f09d38d996338f865133eab6fc95ed3aab631c5e",
+    "godot/scripts/mechanical_consumer_workshop.gd": "793b1b2dd6dd89d73858e71bb2153acaaf32851928c9f2a491913e7ab44c26ac",
+    "godot/tests/test_mechanical_consumer_specimens.gd": "97f40c4a6132d7e9e4001560be95a04768a401d546b1f209f4dac24e1f10e93c"
+  },
+  "windows_execution": false
+}

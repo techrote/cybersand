@@ -6,11 +6,16 @@ extends SceneTree
 const Profiles = preload("res://scripts/transport_profiles.gd")
 const FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-legacy.json"
 const WATER_IN_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-water-in-capability.json"
+const CUMULATIVE_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-material-renaissance.json"
 const LEGACY_FIXTURE_SHA256: String = "c557604e68790f289633b6b8a0d496ed5d5a084f451f2ca1143528da595dcb4d"
+const WATER_IN_FIXTURE_SHA256: String = "414daaabb8a193d325e4ab19533fabf29dd28fd2c76643e33b05ec622f7ab4c7"
+const CUMULATIVE_FIXTURE_SHA256: String = "d59877e5a021301647eeb7ddac014e45fc3134f28b24f2626450935b26ab2ecb"
 const LEGACY_NAMESPACE: Dictionary = {"policy_hash":"6e005e61219c01421e3fb404b1df4773120885d02f94eab1558efa6cc5c2ec10",
 	"capability_matrix_digest":"55141a323670eac6c50971463cd5b0ba2d4e13b036739d9f69b25aac3c4d54c1","physical_state_hash_version":2}
 const WATER_IN_NAMESPACE: Dictionary = {"policy_hash":"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
 	"capability_matrix_digest":"33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237","physical_state_hash_version":2}
+const CUMULATIVE_NAMESPACE: Dictionary = {"policy_hash":"a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+	"capability_matrix_digest":"c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92","physical_state_hash_version":2}
 var assertions: int = 0
 var failures: int = 0
 var sections: Dictionary = {}
@@ -59,9 +64,47 @@ func namespace_matches(identity: Dictionary, known: Dictionary) -> bool:
 	return identity.size()==known.size() and identity.get("policy_hash","")==known.policy_hash \
 		and identity.get("capability_matrix_digest","")==known.capability_matrix_digest \
 		and identity.get("physical_state_hash_version",-1)==known.physical_state_hash_version
+func check_continuation(world: Variant, row: Dictionary, index: int) -> void:
+	if not row.has("physical_continuation_sha256"): return
+	# The original DLL supplied these complete continuation witnesses. Only the
+	# separately frozen catalogue policy identity and dependent footer differ.
+	var bytes: PackedByteArray = bridge.export_physical_state(world)
+	if not expect(bytes.size() >= 87 and bytes.decode_u32(0) == 0x53505943 and bytes.decode_u32(4) == 2,
+		"cumulative continuation retains exact CYPS2 layout"): return
+	var transport_words: int = bytes.decode_u32(47)
+	var policy_offset: int = 51 + 4 * transport_words
+	if not expect(transport_words == int(row.continuation_transport_words) and policy_offset + 4 < bytes.size() - 32,
+		"all inherited transport bytes remain inside the compared prefix"): return
+	var policy_words: int = bytes.decode_u32(policy_offset)
+	var policy_end: int = policy_offset + 4 + 4 * policy_words
+	var policy: Dictionary = world.get_liquid_solver_policy()
+	var envelope: PackedInt32Array = policy.envelope
+	if not expect(policy_words == 70 and policy_words == envelope.size() and policy_end <= bytes.size() - 32
+		and policy.policy_hash == CUMULATIVE_NAMESPACE.policy_hash,"exact cumulative policy extent and identity"): return
+	var policy_equal: bool = true
+	for word: int in range(policy_words):
+		policy_equal = policy_equal and bytes.decode_u32(policy_offset + 4 + word * 4) == (int(envelope[word]) & 0xffffffff)
+	if not expect(policy_equal,"every excluded envelope word equals the actual frozen policy"): return
+	if not expect(sha(bytes.slice(0,bytes.size() - 32)) == bytes.slice(bytes.size() - 32).hex_encode(),
+		"complete serialized state checksum independently verifies before comparison"): return
+	var h := HashingContext.new()
+	h.start(HashingContext.HASH_SHA256)
+	h.update(bytes.slice(0,policy_offset))
+	h.update(bytes.slice(policy_end,bytes.size() - 32))
+	expect(policy_offset + bytes.size() - 32 - policy_end == int(row.physical_continuation_bytes[index])
+		and h.finish().hex_encode() == str(row.physical_continuation_sha256[index]),
+		"every original cell, activity, epoch, traversal, transport and accounting byte continues identically")
 func control_fixture(legacy: Dictionary, identity: Dictionary) -> Dictionary:
 	if namespace_matches(identity,LEGACY_NAMESPACE): return legacy
+	if namespace_matches(identity,CUMULATIVE_NAMESPACE):
+		if sha(FileAccess.get_file_as_bytes(CUMULATIVE_FIXTURE)) != CUMULATIVE_FIXTURE_SHA256: return {}
+		var cumulative: Variant = JSON.parse_string(FileAccess.get_file_as_string(CUMULATIVE_FIXTURE))
+		if not cumulative is Dictionary or not namespace_matches(cumulative.get("namespace",{}),CUMULATIVE_NAMESPACE) \
+			or cumulative.get("legacy_fixture_sha256","") != LEGACY_FIXTURE_SHA256 \
+			or cumulative.get("water_in_fixture_sha256","") != WATER_IN_FIXTURE_SHA256: return {}
+		return cumulative
 	if not namespace_matches(identity,WATER_IN_NAMESPACE): return {}
+	if sha(FileAccess.get_file_as_bytes(WATER_IN_FIXTURE)) != WATER_IN_FIXTURE_SHA256: return {}
 	var candidate: Variant = JSON.parse_string(FileAccess.get_file_as_string(WATER_IN_FIXTURE))
 	if not candidate is Dictionary or not namespace_matches(candidate.get("namespace",{}),WATER_IN_NAMESPACE) \
 		or candidate.get("legacy_fixture_sha256","")!=LEGACY_FIXTURE_SHA256: return {}
@@ -75,6 +118,7 @@ func run() -> void:
 	if not expect(parsed is Dictionary and parsed.get("cohorts",[]).size()==4,"four immutable old-DLL controls"):
 		finish();return
 	expect(sha(FileAccess.get_file_as_bytes(FIXTURE))==LEGACY_FIXTURE_SHA256,"original pre-Water fixture remains byte-for-byte immutable")
+	expect(sha(FileAccess.get_file_as_bytes(WATER_IN_FIXTURE))==WATER_IN_FIXTURE_SHA256,"original Water/IN fixture remains byte-for-byte immutable")
 	var applied: Dictionary = bridge.validate_liquid_policy(defaults).receipt
 	var identity: Dictionary = {"policy_hash":applied.policy_hash,"capability_matrix_digest":applied.capability_matrix_digest,
 		"physical_state_hash_version":int(applied.physical_state_hash_version)}
@@ -84,12 +128,25 @@ func run() -> void:
 		finish();return
 	var unknown: Dictionary = identity.duplicate();unknown.capability_matrix_digest = "0".repeat(64)
 	expect(control_fixture(parsed,unknown).is_empty(),"an unregistered identity cannot accept arbitrary new physical hashes")
+	for changed: Dictionary in [{"policy_hash":"0".repeat(64)},{"physical_state_hash_version":999},{"unregistered":true}]:
+		unknown=identity.duplicate();unknown.merge(changed,true)
+		expect(control_fixture(parsed,unknown).is_empty(),"unknown policy/hash/schema identity refuses")
+	if namespace_matches(identity,CUMULATIVE_NAMESPACE):
+		expect(applied.catalogue_digest == "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d",
+			"cumulative namespace binds authenticated Material Renaissance catalogue")
+		var ids: Array[int] = [3,8,12,16,20,21,24,30,32,33,36,135,142,144,149,161]
+		expect(applied.assignments.size() == ids.size(),"cumulative defaults retain original eleven plus exactly five admitted liquids")
+		for index: int in range(mini(ids.size(),applied.assignments.size())):
+			var item: Dictionary = applied.assignments[index]
+			expect(item.material == ids[index] and item.applied_variant == "reference"
+				and item.applied_family == ("freemass_v1" if index == 0 else "cellular_yield_v1"),"exact cumulative default assignment")
 	cohorts = selected_controls.cohorts
 	var before: int = failures
 	for row: Dictionary in cohorts:
 		var legacy: Variant = configured(row)
 		expect(sha(bridge.export_level(legacy))==row.payload_sha256,"legacy refactor keeps every original tuple at precision "+str(row.mass_bits))
 		expect(legacy.get_physical_state_hash()==row.physical_hash,"legacy physical identity remains unchanged")
+		check_continuation(legacy,row,0)
 		expect(legacy.get_default_demo_identity().native_recipe_id=="cybersand-desktop-default-demo-v1","legacy native origin is copied rather than inferred from scene labels")
 		var world: Variant = configured(row)
 		var laws: Dictionary = world.get_liquid_run_receipt({}).components
@@ -108,6 +165,7 @@ func run() -> void:
 		for tick: int in range(4):
 			expect(legacy.simulation_tick() and world.simulation_tick(),"both ordinary paths execute tick "+str(tick))
 			expect(legacy.get_physical_state_hash()==row.ticks[tick],"legacy four-tick physical control stays exact")
+			check_continuation(legacy,row,tick + 1)
 			expect(bridge.export_level(world)==bridge.export_level(legacy),"all material/state/temperature tuples continue identically")
 	sections.recipe_and_law_parity = failures==before
 	before = failures

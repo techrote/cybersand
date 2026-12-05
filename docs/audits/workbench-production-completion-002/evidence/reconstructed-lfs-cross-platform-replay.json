@@ -1,0 +1,87 @@
+{
+  "helper_files_sha256": {
+    "tools/ci/reuse_verified_lfs.py": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f",
+    "tools/ci/test_reuse_verified_lfs.py": "66ff2fd08a056c066ef0f6833d7cc6d3ffc2cfe01de1426890cbf4e3b793b987"
+  },
+  "implementation": "Reconstructed helper; distinct from the earlier exact-Q2 assembly rehearsal helper.",
+  "physical_owner_acceptance": false,
+  "platforms": [
+    {
+      "artifact_bytes": 148187,
+      "artifact_id": 15680431768,
+      "artifact_sha256": "623f3eacce6e1b5aab10f428b5087f428341f147336922f132a1839d5596eb82",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47021666592/artifacts/15680431768",
+      "dispatcher": {
+        "source_commit": "ce1b4b9e70bf6706ff0b0119c0379fb4e25d7f5a",
+        "source_tree": "7bff4dd8dc141a95ed05bf492d7f9a70632215c1"
+      },
+      "helper_result": "passed",
+      "job_conclusion": "failure",
+      "job_id": 143964625896,
+      "original_test_log_sha256": "b376ce0254b28b56b90332b4644565ba051db7a6f897a739f227d2d391a71c80",
+      "platform": "linux",
+      "preflight_sha256": "0937ca9329354e4bf699490ecf31c56a0f4a57c2af31189a43e80a52c67af316",
+      "process": {
+        "argv": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "/home/runner/work/cybersand/cybersand/packaging-tests/tools/ci/test_reuse_verified_lfs.py"
+        ],
+        "cleanup_confirmed": true,
+        "exit_code": 0,
+        "log_sha256": "b376ce0254b28b56b90332b4644565ba051db7a6f897a739f227d2d391a71c80",
+        "pid": 3198,
+        "seconds": 1.617,
+        "timed_out": false
+      },
+      "run_attempt": 1,
+      "run_id": 47021666592,
+      "test_body_seconds": 1.281,
+      "test_count": 3,
+      "tools": {
+        "source_commit": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
+        "source_tree": "0bcfdf393bab57a7fa94f01adc1e6efb36985fd3"
+      }
+    },
+    {
+      "artifact_bytes": 115536,
+      "artifact_id": 15679358143,
+      "artifact_sha256": "f2682bcf67ee2d53065bdbba9203392400df25f18e0bda7135043320a4399a54",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47021666592/artifacts/15679358143",
+      "dispatcher": {
+        "source_commit": "ce1b4b9e70bf6706ff0b0119c0379fb4e25d7f5a",
+        "source_tree": "7bff4dd8dc141a95ed05bf492d7f9a70632215c1"
+      },
+      "helper_result": "passed",
+      "job_conclusion": "failure",
+      "job_id": 143964626142,
+      "original_test_log_sha256": "0bddc4aef6770e06eafcd14269cf4ae91346deb51a5aca067ba06371af5f2d48",
+      "platform": "windows",
+      "preflight_sha256": "46d5a126a7295a36fae4c51093f6628f827d1fd10ab8d0536c857a0b1af0eb6f",
+      "process": {
+        "argv": [
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "D:\\a\\cybersand\\cybersand\\packaging-tests\\tools\\ci\\test_reuse_verified_lfs.py"
+        ],
+        "cleanup_confirmed": true,
+        "exit_code": 0,
+        "log_sha256": "0bddc4aef6770e06eafcd14269cf4ae91346deb51a5aca067ba06371af5f2d48",
+        "pid": 5656,
+        "seconds": 10.141,
+        "timed_out": false
+      },
+      "run_attempt": 1,
+      "run_id": 47021666592,
+      "test_body_seconds": 9.489,
+      "test_count": 3,
+      "tools": {
+        "source_commit": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
+        "source_tree": "0bcfdf393bab57a7fa94f01adc1e6efb36985fd3"
+      }
+    }
+  ],
+  "qualified_source_commit": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
+  "qualified_source_tree": "0bcfdf393bab57a7fa94f01adc1e6efb36985fd3",
+  "replay_status": "passed",
+  "schema": "workbench-lfs-reuse-cross-platform-original-replay-v1",
+  "scope": "Independently rehashed original archive, preflight and real Git/LFS unittest log on both hosted platforms. Both helper preflights passed; surrounding paired application campaigns failed the original additive fixture and are not admitted by this receipt. No application or package execution is claimed by these helper tests."
+}

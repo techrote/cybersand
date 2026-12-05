@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "programme": "PRODUCTION-CONVERGENCE-CLOSEOUT-001",
+  "classification": "qualification-apparatus dependency failure",
+  "candidate_commit": "5d8dc875967b9036a53320f2ba7a03692e423650",
+  "baseline_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "run_id": 46527829427,
+  "attempt": 1,
+  "job_id": 142233803107,
+  "job_name": "performance",
+  "failed_step": "Prove incomplete World refusal and completed semantic work",
+  "occurrence_utc": "2026-11-30T22:33:19Z",
+  "case": {
+    "variant": "baseline",
+    "workload": "game_mixed",
+    "side": 512,
+    "workers": 1,
+    "warmup": 0,
+    "ticks": 1,
+    "environment": {
+      "ENGINE_BENCH_CORES": "1"
+    }
+  },
+  "observations": {
+    "native_expected_exit": 1,
+    "native_observed_exit": 1,
+    "native_exit_evidence": "The shell's status!=1 branch was not taken; execution reached the marker check.",
+    "native_expected_marker": "engine_bench game_mixed failed: active scheduling-core capacity exhausted",
+    "native_marker_printed": true,
+    "validation_tool_failure": "line 13: rg: command not found",
+    "witness_result": "failed before stdout-empty check or positive control",
+    "production_failure_demonstrated": false,
+    "engine_timing_step": "skipped",
+    "independent_lifecycle": {
+      "executed": true,
+      "rows": 48,
+      "all_exit_zero": true,
+      "all_completed_ticks": 32,
+      "all_requested_ticks": 32
+    }
+  },
+  "correction": {
+    "before": "rg --quiet --fixed-strings --line-regexp",
+    "after": "grep -Fqx --",
+    "predicate": "same exact fixed-string whole-line match",
+    "production_source_change": false,
+    "test_threshold_change": false,
+    "validation": "pending Linux-performance-only corrected rerun"
+  },
+  "preserved_artifact": {
+    "id": 15429254634,
+    "zip_sha256": "0f5fde4c12599c793659859446bdcc1a3213800c7f2c2d8f87bac1f3688536c2",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15429254634"
+  }
+}

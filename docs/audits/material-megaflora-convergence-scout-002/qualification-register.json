@@ -1,0 +1,76 @@
+{
+  "schema": "cybersand.material-megaflora-scout.qualification.v1",
+  "disposition": "CORRECTIVE ENGINEERING REQUIRED",
+  "historical": [
+    {
+      "run": 46491451278,
+      "success": 4,
+      "failure": 1,
+      "skipped": 1
+    },
+    {
+      "run": 46552888724,
+      "success": 6
+    },
+    {
+      "run": 46575554899,
+      "success": 2
+    },
+    {
+      "run": 46575554845,
+      "success": 1
+    },
+    {
+      "run": 46575554743,
+      "success": 1
+    },
+    {
+      "run": 46812216516,
+      "success": 5,
+      "failure": 2
+    },
+    {
+      "run": 46837479025,
+      "success": 11,
+      "failure": 3,
+      "skipped": 2
+    },
+    {
+      "run": 46840640196,
+      "success": 7,
+      "failure": 1,
+      "skipped": 3
+    },
+    {
+      "run": 46850251237,
+      "success": 14,
+      "failure": 3,
+      "skipped": 1,
+      "failed_jobs": [
+        143353175775,
+        143353175781,
+        143413110575
+      ],
+      "skipped_jobs": [
+        143414234047
+      ]
+    }
+  ],
+  "scout_observed": {
+    "catalogue_source": "PASS",
+    "native_enum_source": "PASS",
+    "old_frame_contract": "REFUSES",
+    "corrected_frame_set": "PASS_ISOLATED_RECEIPT_CHECK",
+    "missing_duplicate_unlisted": "REFUSE",
+    "original_frame_hashes": "40/40",
+    "full_verifier": "NOT_RUN",
+    "linux_native": "NOT_RUN",
+    "windows_native": "NOT_RUN",
+    "sanitizers": "NOT_RUN",
+    "performance": "NOT_RUN",
+    "windows_evaluator": "NOT_RUN",
+    "physical_owner": "PENDING"
+  },
+  "retained_failure": "Do not transfer historical pass or erase historical failures",
+  "requested_campaign": "full"
+}

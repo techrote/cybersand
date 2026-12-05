@@ -1,0 +1,74 @@
+{
+  "schema": "cybersand.rapier-production.owner-collision-bench-local.v1",
+  "scope": "Functional owner bench on selected predecessor Linux runtime; failed physical predicates remain explicit. Fresh candidate backend and hosted graphical checks are separate.",
+  "result": {
+    "exit": 0,
+    "log_sha256": "bb7f0e2233af74e7787057847274bd1a0ccc95898ea7897016e31ec123e3059a",
+    "terminal": [
+      {
+        "ok": true,
+        "checks": 942,
+        "failures": []
+      }
+    ],
+    "outcomes": [
+      [
+        {
+          "allowed_penetration_px": 0.25,
+          "displacement_response_first_turn": true,
+          "executed": true,
+          "expectation": "Contact response; penetration no greater than 0.25 px",
+          "first_mover_velocity": "(12000.0, 0.0)",
+          "first_target_velocity": "(0.0, 0.0)",
+          "maximum_mover_center_x": 128.023056030273,
+          "penetration_px": 1.52305603027344,
+          "predicate_met": false,
+          "response_in_first_turn": true,
+          "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+          "velocity_response_first_turn": false
+        },
+        {
+          "allowed_penetration_px": 0.25,
+          "displacement_response_first_turn": true,
+          "executed": true,
+          "expectation": "Contact response; penetration no greater than 0.25 px",
+          "first_mover_velocity": "(12000.0, 0.0)",
+          "first_target_velocity": "(0.0, 0.0)",
+          "maximum_mover_center_x": 122.5,
+          "penetration_px": 0.0,
+          "predicate_met": true,
+          "response_in_first_turn": true,
+          "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+          "velocity_response_first_turn": false
+        },
+        {
+          "displacement_response_first_turn": false,
+          "executed": true,
+          "expectation": "A response in the first crossing turn",
+          "expected_contact": true,
+          "first_mover_velocity": "(30000.0, 0.0)",
+          "first_target_velocity": "(0.0, 30000.0)",
+          "linear_momentum_error": 0.0,
+          "predicate_met": false,
+          "response_in_first_turn": false,
+          "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+          "velocity_response_first_turn": false
+        },
+        {
+          "displacement_response_first_turn": false,
+          "executed": true,
+          "expectation": "Free motion: paths cross at different times",
+          "expected_contact": false,
+          "first_mover_velocity": "(30000.0, 0.0)",
+          "first_target_velocity": "(0.0, 30000.0)",
+          "linear_momentum_error": 0.0,
+          "predicate_met": true,
+          "response_in_first_turn": false,
+          "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+          "velocity_response_first_turn": false
+        }
+      ]
+    ],
+    "errors": []
+  }
+}

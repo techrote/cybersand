@@ -1,0 +1,89 @@
+name: Cumulative recovery original application diagnostics
+on:
+  push:
+    branches: [integration/cumulative-production-admission-recovery-002]
+    paths:
+      - 'tools/fixtures/cumulative-recovery-application-diagnostics.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cumulative-recovery-application-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  original-case:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case:
+          - test_workbench_running_workshop
+          - test_workbench_water_composition_native
+          - test_workbench_presentation_submission
+          - test_megaflora002_app
+          - test_megaflora_performance_app
+    runs-on: windows-2022
+    # Original 1,200-second import and up to 3,940-second case, plus bounded
+    # acquisition, source/runtime readback and artifact retention reserve.
+    timeout-minutes: 145
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 10
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 5
+        with:
+          python-version: '3.12'
+      - name: Materialize exact published runtime pair
+        timeout-minutes: 15
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/recovery-diagnostics/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Prepare independently pinned official engine
+        timeout-minutes: 15
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot-diagnostic.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, str(pathlib.Path('tools/rapier_synthesis').resolve()))
+          from qualify import prepare_engine
+          engine, identity = prepare_engine(pathlib.Path(os.environ['RUNNER_TEMP']) / 'godot-diagnostic.zip')
+          output = pathlib.Path('build/recovery-diagnostics')
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+              stream.write('GODOT_BIN=' + str(engine) + '\n')
+          PY
+      - name: Execute unchanged registered application case
+        timeout-minutes: 90
+        run: |
+          python tools/cumulative_mechanical/run_recovery_application_diagnostics.py \
+            --godot "$GODOT_BIN" --case '${{ matrix.case }}' --expected-source "$GITHUB_SHA" \
+            --output build/recovery-diagnostics/execution
+      - name: Retain natural results, failures and censored frontiers
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 5
+        with:
+          name: cumulative-recovery-${{ matrix.case }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/recovery-diagnostics/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

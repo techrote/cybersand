@@ -1,0 +1,275 @@
+{
+  "control": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "evidence_inventory": [
+    {
+      "bytes": 15344,
+      "relative_path": "baseline-profile-forest512-w1/source-and-phase-review.json",
+      "sha256": "e3809bfa505e01b072de68ac1ade84a5f62cefaf02f501f6bde10e414b319ae3"
+    },
+    {
+      "bytes": 104908,
+      "relative_path": "epoch-veto-quick/report.json",
+      "sha256": "a85fe9d012d6fd299a528af5dde998b7f08f87419de9bc28e7831ec064034307"
+    },
+    {
+      "bytes": 44099,
+      "relative_path": "epoch-veto-mutations/report.json",
+      "sha256": "40065306db8ad94b1aa80bc1ab216aac792e60fc7104b4a694d72222982ef774"
+    },
+    {
+      "bytes": 61267,
+      "relative_path": "epoch-veto-plain-build/report.json",
+      "sha256": "59928d3ee29cc32714009ea69c5a03b980863f12e6df182d65e662b12920a76c"
+    },
+    {
+      "bytes": 838426,
+      "relative_path": "epoch-veto-timing/report.json",
+      "sha256": "d3484ce12325ba26449a16e05b083b0a53fe8a1281a1b3af180f4769fb1dd628"
+    },
+    {
+      "bytes": 808992,
+      "relative_path": "epoch-veto-timing/independent-local-review.json",
+      "sha256": "8444e159759a83e3e056f6fcd15e10346b33d43749a28da2be1c72acd7a61102"
+    },
+    {
+      "bytes": 1566605,
+      "relative_path": "epoch-veto-fungal-followup/report.json",
+      "sha256": "ea00195fbf4390dfc36d016f20f6036bf3ca613f33967a694b9e14881a5f80f8"
+    },
+    {
+      "bytes": 1580678,
+      "relative_path": "epoch-veto-fungal-followup/independent-local-review.json",
+      "sha256": "3835429044529aeb4f80ca78597b3e0b897f34f1c69fb138e48a133c63ac17eb"
+    },
+    {
+      "bytes": 321454,
+      "relative_path": "epoch-veto-census-profile/report.json",
+      "sha256": "529bbc4a8cffe24d2661bd8ddebf57ae0c25cb618514550c2b67c3eff0853537"
+    },
+    {
+      "bytes": 47454,
+      "relative_path": "epoch-veto-mutations-wave/report.json",
+      "sha256": "149c60f32f957355e8ceda1511c1bba9e7582286d5d941387eaed4cf46353564"
+    }
+  ],
+  "hardware": {
+    "affinity": [
+      4
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "implementation_selected_for_production": false,
+  "initial_population": [
+    {
+      "active_p99_candidate_over_control": 0.6658313797780024,
+      "active_throughput_candidate_over_control": 1.3410408093135473,
+      "active_ticks_per_run": 9005,
+      "all_p99_candidate_over_control": 0.680776202089257,
+      "all_tick_work_equal": true,
+      "case": "botanical-forest-512x512",
+      "configured_workers": 1,
+      "content_hash": "611de37796636853",
+      "executions": 8,
+      "final_flora": 47847,
+      "final_rest_start_tick": 9006,
+      "rest_throughput_candidate_over_control": 1.0528576852991314
+    },
+    {
+      "active_p99_candidate_over_control": 1.2522723516503227,
+      "active_throughput_candidate_over_control": 0.9871616516311085,
+      "active_ticks_per_run": 1669,
+      "all_p99_candidate_over_control": 0.9236101482159631,
+      "all_tick_work_equal": true,
+      "case": "botanical-fungal-512x512",
+      "configured_workers": 1,
+      "content_hash": "a0162a6ae863851d",
+      "executions": 8,
+      "final_flora": 8323,
+      "final_rest_start_tick": 1670,
+      "rest_throughput_candidate_over_control": 1.0773170575691249
+    }
+  ],
+  "mechanism_observation": [
+    {
+      "avoided_blocked_proposal_fraction": 0.004104200885307187,
+      "avoided_blocked_proposals": 586609,
+      "avoided_literal_calls": 306720,
+      "avoided_literal_fraction": 0.0032960031319766436,
+      "avoided_planner_fraction": 0.003787792520258814,
+      "avoided_planners": 238830,
+      "candidate_blocked_proposals": 142342311,
+      "candidate_diagnostic_active_p99_ms": 13.274695,
+      "candidate_diagnostic_execute_seconds": 48.674760832,
+      "candidate_literal_calls": 92751444,
+      "candidate_planner_calls": 62813726,
+      "case": "botanical-forest-512x512",
+      "control_diagnostic_active_p99_ms": 13.408405,
+      "control_diagnostic_execute_seconds": 35.793594358,
+      "diagnostic_times_are_not_production_evidence": true,
+      "epoch_release_fraction": 0.8188895652452504,
+      "epoch_releases": 306720,
+      "epoch_scans": 374556,
+      "original_blocked_proposals": 142928920,
+      "original_literal_calls": 93058164,
+      "original_planner_calls": 63052556,
+      "physical_operation_counts_equal": {
+        "growth_writes": 50520,
+        "nutrient_uptakes": 0,
+        "relay_credits": 15364790,
+        "relay_writes": 4045320,
+        "unsupported_retirements": 399,
+        "uptake_credits": 0
+      }
+    },
+    {
+      "avoided_blocked_proposal_fraction": 0.011175574770458519,
+      "avoided_blocked_proposals": 28495,
+      "avoided_literal_calls": 40883,
+      "avoided_literal_fraction": 0.016113406726459556,
+      "avoided_planner_fraction": 0.013372830466623709,
+      "avoided_planners": 28287,
+      "candidate_blocked_proposals": 2521262,
+      "candidate_diagnostic_active_p99_ms": 1.878786,
+      "candidate_diagnostic_execute_seconds": 1.633574025,
+      "candidate_literal_calls": 2496321,
+      "candidate_planner_calls": 2086972,
+      "case": "botanical-fungal-512x512",
+      "control_diagnostic_active_p99_ms": 2.196541,
+      "control_diagnostic_execute_seconds": 1.654525196,
+      "diagnostic_times_are_not_production_evidence": true,
+      "epoch_release_fraction": 0.6256006120887528,
+      "epoch_releases": 40883,
+      "epoch_scans": 65350,
+      "original_blocked_proposals": 2549757,
+      "original_literal_calls": 2537204,
+      "original_planner_calls": 2115259,
+      "physical_operation_counts_equal": {
+        "growth_writes": 8425,
+        "nutrient_uptakes": 0,
+        "relay_credits": 2950909,
+        "relay_writes": 236026,
+        "unsupported_retirements": 0,
+        "uptake_credits": 0
+      }
+    },
+    {
+      "avoided_blocked_proposal_fraction": 0.012939350987505541,
+      "avoided_blocked_proposals": 165780,
+      "avoided_literal_calls": 230058,
+      "avoided_literal_fraction": 0.018314271523734993,
+      "avoided_planner_fraction": 0.014930723523403447,
+      "avoided_planners": 156731,
+      "candidate_blocked_proposals": 12646300,
+      "candidate_diagnostic_active_p99_ms": 7.517879,
+      "candidate_diagnostic_execute_seconds": 7.800830989,
+      "candidate_literal_calls": 12331621,
+      "candidate_planner_calls": 10340483,
+      "case": "botanical-fungal-1024x1024",
+      "control_diagnostic_active_p99_ms": 10.00195,
+      "control_diagnostic_execute_seconds": 8.28083573,
+      "diagnostic_times_are_not_production_evidence": true,
+      "epoch_release_fraction": 0.6821606587417606,
+      "epoch_releases": 230058,
+      "epoch_scans": 337249,
+      "original_blocked_proposals": 12812080,
+      "original_literal_calls": 12561679,
+      "original_planner_calls": 10497214,
+      "physical_operation_counts_equal": {
+        "growth_writes": 38617,
+        "nutrient_uptakes": 0,
+        "relay_credits": 17531277,
+        "relay_writes": 1134433,
+        "unsupported_retirements": 0,
+        "uptake_credits": 0
+      }
+    }
+  ],
+  "mutation_renewal": {
+    "apparatus_commit": "e336198cf8d63a102f05138cafb4ff72f98ec31d",
+    "binary_sha256": "544125d1acb276fd3a3892f4e13e8894e5fb8e39b5ed4f97dd117e9a0bbfbfba",
+    "box_overlaps": 35885,
+    "cache_hits": 3190392,
+    "certifications": 1783481,
+    "checks": 33179,
+    "epoch_releases": 12463,
+    "epoch_scans": 34692,
+    "execution_log_sha256": "6141008e58a7b6724c567b9840ba95860bb2bdcd6c59a0b606482c044312266e",
+    "native_input_equivalence_verified": true,
+    "native_object_source": "e76bd45b56dfd42594252638b9358fa65fd9a254",
+    "status": "passed",
+    "wave_actual_participant_count_recorded": false,
+    "wave_restore_support_claimed": false,
+    "wave_worker_configurations": [
+      1,
+      4
+    ]
+  },
+  "original_requirements_replaced": false,
+  "plain_binary_sha256": {
+    "candidate": "0ceb8c7ce7558543a6b25f9b9066fd0c0a33f252584e50912501204e177c00ab",
+    "control": "2ac05aec76b7ad69b911d869ea7186b2856711b4d72aa4421301abd549a18da0"
+  },
+  "pooled_fungal512_diagnostic_summary": {
+    "active_p99_ratio": 0.8810808273230242,
+    "active_throughput_ratio": 0.9821910545414246,
+    "does_not_replace_original_population": true,
+    "executions": 24
+  },
+  "quick_exactness": {
+    "executed_source": "e5c60c2e558dbd4b6f6414e84ec0c79950b28fe1",
+    "literal_hit_oracle": true,
+    "processes": 32,
+    "source_comparisons": 16,
+    "source_snapshot_file_pairs": 432,
+    "source_trace_observations": 1344,
+    "status": "passed",
+    "worker_comparisons": 16,
+    "worker_snapshot_file_pairs": 432
+  },
+  "recommendation": "NOMINATED_FOR_COMBINED_FINAL_SOURCE_QUALIFICATION_ONLY",
+  "registered_followup_population": [
+    {
+      "active_p99_candidate_over_control": 0.7430790163622553,
+      "active_throughput_candidate_over_control": 0.9965577854790812,
+      "active_ticks_per_run": 1669,
+      "all_p99_candidate_over_control": 0.9659813357831499,
+      "all_tick_work_equal": true,
+      "case": "botanical-fungal-512x512",
+      "configured_workers": 1,
+      "content_hash": "a0162a6ae863851d",
+      "executions": 16,
+      "final_flora": 8323,
+      "final_rest_start_tick": 1670,
+      "rest_throughput_candidate_over_control": 0.8437299380111654
+    },
+    {
+      "active_p99_candidate_over_control": 1.0058680147335528,
+      "active_throughput_candidate_over_control": 0.9843335560844799,
+      "active_ticks_per_run": 3029,
+      "all_p99_candidate_over_control": 0.9489454052944359,
+      "all_tick_work_equal": true,
+      "case": "botanical-fungal-1024x1024",
+      "configured_workers": 1,
+      "content_hash": "721cfc7a1f93b11a",
+      "executions": 16,
+      "final_flora": 38087,
+      "final_rest_start_tick": 3030,
+      "rest_throughput_candidate_over_control": 1.0061136112545461
+    }
+  ],
+  "retained_limitations": [
+    "Initial fungal active p99 ratio1.2522723517 is adverse and not erased by follow-up.",
+    "Follow-up fungal1024 active median retention98.4333556% is a measured1.5666444% cost.",
+    "Observed34.104% forest throughput improvement is not causally explained by0.3296% fewer literal calls; instrumented forest execution regressed and is retained.",
+    "Shared host CPU frequency/contention is uncontrolled; balanced block variation is substantial.",
+    "No original AMD ordinary gate, final-source cumulative qualification, native Windows execution, owner physical acceptance or runtime publication is established by this development experiment.",
+    "Latest Wave test prints actual participants in source but the retained e336198c execution preceded that observer-only addition; requested one/four workers are the current recorded scope."
+  ],
+  "root_action": "Review the mechanism and decide whether to include in the cumulative candidate; renew all applicable exact-source ordinary/botanical/platform/publication gates. Rejection should retain this complete experiment and the independent fixture additions.",
+  "schema": "cybersand.botanical-epoch-veto.development-result.v1",
+  "timed_candidate": "e76bd45b56dfd42594252638b9358fa65fd9a254",
+  "timed_candidate_native_inputs_sha256": "30d234bcc697ac5b88ab4143d3c8c1f8a66fb65349f708405c273e8dd2b10b5c"
+}

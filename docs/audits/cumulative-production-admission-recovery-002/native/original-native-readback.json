@@ -1,0 +1,401 @@
+{
+  "acid": {
+    "diagnostic_ablation_matches_all_256_control_rows": true,
+    "first_trace_difference_tick": 10,
+    "production_changed": false,
+    "scope": "Retained GCC14 diagnostic captures; no new execution or timing qualification",
+    "snapshot_rows": [
+      {
+        "all_stored_cell_and_temperature_bytes_equal": true,
+        "bytes_per_cell_with_temperature": 10,
+        "cells": 262144,
+        "changed_activity_fields": {},
+        "raw_captures": {
+          "control": {
+            "blocks_sha256": "5b3da014bd7e7d8851e92da9ad6058515e0ee2e6ed3e4dfcd92e9e5cbefd7750",
+            "cells_sha256": "07839000d44052a973fd49053cef2d5bca8bd95e797292abc676d015bda0d841"
+          },
+          "current": {
+            "blocks_sha256": "5b3da014bd7e7d8851e92da9ad6058515e0ee2e6ed3e4dfcd92e9e5cbefd7750",
+            "cells_sha256": "07839000d44052a973fd49053cef2d5bca8bd95e797292abc676d015bda0d841"
+          },
+          "without_acid_deadline": {
+            "blocks_sha256": "5b3da014bd7e7d8851e92da9ad6058515e0ee2e6ed3e4dfcd92e9e5cbefd7750",
+            "cells_sha256": "07839000d44052a973fd49053cef2d5bca8bd95e797292abc676d015bda0d841"
+          }
+        },
+        "tick": 9
+      },
+      {
+        "all_stored_cell_and_temperature_bytes_equal": true,
+        "bytes_per_cell_with_temperature": 10,
+        "cells": 262144,
+        "changed_activity_fields": {
+          "earliest_interaction_tick": 32,
+          "next_interaction_tick": 12
+        },
+        "raw_captures": {
+          "control": {
+            "blocks_sha256": "78c207bbe5dd8ec7aae9e3501acb8f4865d1f750f62d047f378c2efb0e006e9f",
+            "cells_sha256": "14070c607122484c78757907096261d2f70599ce22d79e4c7e3479812c0ba202"
+          },
+          "current": {
+            "blocks_sha256": "fb70cfb6b82668ac64b5901fcd4074c7261697a30d20586900a9fe0b0e4c15cf",
+            "cells_sha256": "14070c607122484c78757907096261d2f70599ce22d79e4c7e3479812c0ba202"
+          },
+          "without_acid_deadline": {
+            "blocks_sha256": "78c207bbe5dd8ec7aae9e3501acb8f4865d1f750f62d047f378c2efb0e006e9f",
+            "cells_sha256": "14070c607122484c78757907096261d2f70599ce22d79e4c7e3479812c0ba202"
+          }
+        },
+        "tick": 10
+      },
+      {
+        "all_stored_cell_and_temperature_bytes_equal": true,
+        "bytes_per_cell_with_temperature": 10,
+        "cells": 262144,
+        "changed_activity_fields": {
+          "earliest_interaction_tick": 64,
+          "next_interaction_tick": 15
+        },
+        "raw_captures": {
+          "control": {
+            "blocks_sha256": "b0e58c0c1cc62fd56c92f5baf7f234a1c63a5fa7a32b900fa6299b5892f0d63b",
+            "cells_sha256": "664187d0829c4b5844354135641dcdb65f9c64ad3f821e09c69c8e065cf3c7a2"
+          },
+          "current": {
+            "blocks_sha256": "970d6bc4221a0794ce6f5e0b4ce112345014acc13d76a8476897d0db34a60466",
+            "cells_sha256": "664187d0829c4b5844354135641dcdb65f9c64ad3f821e09c69c8e065cf3c7a2"
+          },
+          "without_acid_deadline": {
+            "blocks_sha256": "b0e58c0c1cc62fd56c92f5baf7f234a1c63a5fa7a32b900fa6299b5892f0d63b",
+            "cells_sha256": "664187d0829c4b5844354135641dcdb65f9c64ad3f821e09c69c8e065cf3c7a2"
+          }
+        },
+        "tick": 64
+      },
+      {
+        "all_stored_cell_and_temperature_bytes_equal": true,
+        "bytes_per_cell_with_temperature": 10,
+        "cells": 262144,
+        "changed_activity_fields": {
+          "earliest_interaction_tick": 80,
+          "next_interaction_tick": 22
+        },
+        "raw_captures": {
+          "control": {
+            "blocks_sha256": "5e862b9c5c254b3ab41a0169212f2abaccad4fd6eadfd0266e9d400afcd81d11",
+            "cells_sha256": "87a8dcf91196468ad879b172122b83362b2f4b566b17942659c7730c6f06b00a"
+          },
+          "current": {
+            "blocks_sha256": "29902af50d7d0fb538ff1e7f1d286026930f6ffd0f97ce1ed09bf54d5724937e",
+            "cells_sha256": "87a8dcf91196468ad879b172122b83362b2f4b566b17942659c7730c6f06b00a"
+          },
+          "without_acid_deadline": {
+            "blocks_sha256": "5e862b9c5c254b3ab41a0169212f2abaccad4fd6eadfd0266e9d400afcd81d11",
+            "cells_sha256": "87a8dcf91196468ad879b172122b83362b2f4b566b17942659c7730c6f06b00a"
+          }
+        },
+        "tick": 256
+      }
+    ],
+    "trace_hashes": {
+      "control": "77d37777b0c5f892e1e25f1ec0c9dbba932ba8953eefa5e6ece29c9cf8fd982f",
+      "current": "6f0883533db32d79be31733a9e5a37b6848fc20d98344069712336a37118fdd6",
+      "without_acid_deadline": "77d37777b0c5f892e1e25f1ec0c9dbba932ba8953eefa5e6ece29c9cf8fd982f"
+    }
+  },
+  "aggregate_exact_receipt_join": true,
+  "archives": [
+    {
+      "artifact_id": 15839660117,
+      "bytes": 47625,
+      "command_output_files_verified": 21,
+      "crc_valid": true,
+      "family": "native-normal",
+      "oracle_comparisons": 43592,
+      "oracle_differences": 0,
+      "processes": [
+        {
+          "elapsed_seconds": 1.1867467980000583,
+          "label": "native-normal-benchmark",
+          "log_sha256": "ec4ba16dd265fbeda41dc44d9b1b191a26183a250aafad7a69b1d1e6f6f83aed",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 23.688027939999984,
+          "label": "native-normal-build-benchmark",
+          "log_sha256": "f2a1a18305c9033db36a5458568b7d7caf8e3bb12024d79165002d777597f99e",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 55.65046526799998,
+          "label": "native-normal-build-tests",
+          "log_sha256": "3a2e180bf32888812cae3971683c1fea2764232fffe723c3c4d6701aa2c0cfeb",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 0.4186884169999985,
+          "label": "native-normal-c-header-check",
+          "log_sha256": "faae0c301255a0637135dc95fc6c41a7d68b97de4d3c5a24e681e89d3c3493a6",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 27.45363483899996,
+          "label": "native-normal-shared",
+          "log_sha256": "acc03e671fd5e92d1043c514107eb4be72fe29b8f6a58dcc6700c6d34ba9c60d",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 397.98822093999996,
+          "label": "native-normal-tests",
+          "log_sha256": "c8a003c34561749b602cf7e731602bd89f1bad8d5125a5b1adcdfbfe0ad37235",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 508.66140087200006,
+          "label": "native-family-native-normal",
+          "log_sha256": "ec0df00e61acaec6f0a50717057d5dc3c373f8f946ad272db808bce725021da9",
+          "natural_completion": true,
+          "returncode": 0
+        }
+      ],
+      "receipt_sha256": "bddf6b9d332a8737716e09eb0e0d24342a1e05004bb15969dda60f6e5ec70a6a",
+      "sha256": "2b6facfcc6057c38741fd5482f6ecdf7d151799e2c15e4825ed00d25a3be0d0b",
+      "test_count": 197,
+      "test_names_sha256": "4f6c4617f8c75e90261b189ffc3821872d70ec563e7c1d60cc66fbda75455d79"
+    },
+    {
+      "artifact_id": 15837933605,
+      "bytes": 33423,
+      "command_output_files_verified": 9,
+      "crc_valid": true,
+      "family": "asan-ubsan",
+      "oracle_comparisons": 43592,
+      "oracle_differences": 0,
+      "processes": [
+        {
+          "elapsed_seconds": 384.542090234,
+          "label": "asan-ubsan-build-tests-sanitized",
+          "log_sha256": "f9eb46f620b0e88d66febcb41c561c28b6742e54d2dd0f4893cbc5b833bd92ee",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 762.1001198460001,
+          "label": "asan-ubsan-tests-sanitized",
+          "log_sha256": "3a0a939b96b97f318e91cc288107d1a32504edc1eb889f51343844e05dcf207b",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 1147.909160474,
+          "label": "native-family-asan-ubsan",
+          "log_sha256": "8a09d98deef81e7de9ee4798beece88a8363bf87e20e224c12487d14ef01aeb9",
+          "natural_completion": true,
+          "returncode": 0
+        }
+      ],
+      "receipt_sha256": "3e2ebde0b7941139ae166ef6aeb82c14ef62305e2673924494c8e624296891df",
+      "sha256": "50028d479fa3f52e7caf2a46cf5c3aed206092191f0adf59abf0cbc9975e7591",
+      "test_count": 197,
+      "test_names_sha256": "4f6c4617f8c75e90261b189ffc3821872d70ec563e7c1d60cc66fbda75455d79"
+    },
+    {
+      "artifact_id": 15838889005,
+      "bytes": 31796,
+      "command_output_files_verified": 9,
+      "crc_valid": true,
+      "family": "tsan",
+      "oracle_comparisons": 43592,
+      "oracle_differences": 0,
+      "processes": [
+        {
+          "elapsed_seconds": 140.662873023,
+          "label": "tsan-build-tests-tsan",
+          "log_sha256": "7c93770038f5dcb06d8c838ccf5474c99ea7e24f2d8e9094f40f1d2d07b4c0ef",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 1329.406029408,
+          "label": "tsan-tests-tsan",
+          "log_sha256": "3f32878f40e6d4e051404d97a1e5c6cb9674436f653df862024f917d012bd2d4",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 1471.458873497,
+          "label": "native-family-tsan",
+          "log_sha256": "f06b2a5d7fc87c7675efaeba8e2f511f722e75672b57ee5219525d2c1bb4378f",
+          "natural_completion": true,
+          "returncode": 0
+        }
+      ],
+      "receipt_sha256": "ea292514082bd2ed0b36e848ff5e353409ac422aa85e543b500b65bc92e84247",
+      "sha256": "cab29500abe4927bd73f929f5404e1ecd8f6fed8a6b3fda00d393652de7f0b35",
+      "test_count": 197,
+      "test_names_sha256": "4f6c4617f8c75e90261b189ffc3821872d70ec563e7c1d60cc66fbda75455d79"
+    },
+    {
+      "artifact_id": 15840342327,
+      "bytes": 179359,
+      "command_output_files_verified": 12,
+      "crc_valid": true,
+      "family": "worldgen",
+      "processes": [
+        {
+          "elapsed_seconds": 151.26326964600003,
+          "label": "worldgen-physics-characterisation-sanitize",
+          "log_sha256": "26a44515ed8e376597e63e82712d7434648e66ea719d2d61f5b02172c7207915",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 1511.170387389,
+          "label": "worldgen-worldgen-sanitize",
+          "log_sha256": "a7eaa7d68c77974368d41d721d4411da3e25cbfbd7afa223a533358d062bfd7e",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 346.6757875950001,
+          "label": "worldgen-worldgen-test",
+          "log_sha256": "3bae1306d7306e2e77af2cf1a6e108a6065d679c854c65417fc551cf986bbaba",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 2014.6925040339997,
+          "label": "native-family-worldgen",
+          "log_sha256": "e9384d167776e0893d7feb5017fed79ade5a1f5d35766373b2f1f50dacdf11fe",
+          "natural_completion": true,
+          "returncode": 0
+        }
+      ],
+      "receipt_sha256": "5eacc8c6be4bac396cd6006df1be7cb275d7573605cc1fe05e0cd42d2867f21d",
+      "sha256": "da4c989de0f0f2a40b996700428ad05dc021348b4738c951142d19f17e8b58ae"
+    },
+    {
+      "artifact_id": 15837828144,
+      "bytes": 84501,
+      "command_output_files_verified": 15,
+      "crc_valid": true,
+      "family": "soliding-normal",
+      "processes": [
+        {
+          "elapsed_seconds": 1.1938962279999998,
+          "label": "soliding-normal-soliding-benchmark-smoke",
+          "log_sha256": "f31d20f813ba2e116e5d31198a239ec22f1d29b8ee3875d42b82dd70d2ad73e9",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 32.16215334,
+          "label": "soliding-normal-soliding-stage3-cost-smoke",
+          "log_sha256": "366837fd303da1d0965785fd141e6f85ce46bf446eadc6795a23ba68fed835a9",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 0.48787964699999975,
+          "label": "soliding-normal-soliding-stage3b-validation-apparatus-test",
+          "log_sha256": "1b960eadee00a631720889b4092c22759d7c8da73573de48ee47b499633f4137",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 66.49715376600001,
+          "label": "soliding-normal-soliding-test",
+          "log_sha256": "95230f3a2d9ca4fb0d5d22531375f54c523404c61ce517fc431a10574f110453",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 101.55738115500002,
+          "label": "native-family-soliding-normal",
+          "log_sha256": "ae85e65fe54abfe13784d98b646b7c10278e77ad441010d27b5d60c50c634977",
+          "natural_completion": true,
+          "returncode": 0
+        }
+      ],
+      "receipt_sha256": "141edad33091559e9d655043a54016011d2ae3e79ae28c0cc9a36c773a1bcb4a",
+      "sha256": "aedc9a5a6018dbf90d4e6348136e3f471d4cfaa5b0800b175e41ee6b31a7faaa"
+    },
+    {
+      "artifact_id": 15839805597,
+      "bytes": 21596,
+      "command_output_files_verified": 12,
+      "crc_valid": true,
+      "family": "soliding-asan",
+      "processes": [
+        {
+          "elapsed_seconds": 518.862655673,
+          "label": "soliding-asan-build-settled-regions-sanitized",
+          "log_sha256": "c036a80f3a0b0b7a29a2b3f0b57365373163aa727cb9e8406bd3d83769fbedd0",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 218.40658576400006,
+          "label": "soliding-asan-build-soliding-sanitized",
+          "log_sha256": "0852975cde9d622af26a34ae6217337db140ee33f40a903504116fe29e69657f",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 1.7249522780000461,
+          "label": "soliding-asan-soliding-sanitize",
+          "log_sha256": "b9af8c5bd901855725910fcabadf639a5f82de531f3733b3ccd9dee2fb349a7d",
+          "natural_completion": true,
+          "returncode": 0
+        },
+        {
+          "elapsed_seconds": 740.0625544899999,
+          "label": "native-family-soliding-asan",
+          "log_sha256": "69638f9ad8adee6758b235f03f5ae2ffeda2cbff54394cad823c24b494674af2",
+          "natural_completion": true,
+          "returncode": 0
+        }
+      ],
+      "receipt_sha256": "49160a92bce4c84e1c0faaae56b6daef8608686ee98616991132ebe510d0156a",
+      "sha256": "e3c384b2d564ebaf2665b8066e198f9c2e827e11832b4b197c5e4f39000abe85"
+    },
+    {
+      "artifact_id": 15840521552,
+      "bytes": 12491,
+      "command_output_files_verified": 0,
+      "crc_valid": true,
+      "family": "aggregate",
+      "processes": [],
+      "sha256": "40a588c9a60b3719e7fb929df2a1f3b84a46adce98c3aabfb2aa42c55ea6efc2"
+    }
+  ],
+  "draft_hold": true,
+  "native_families_verified": 6,
+  "original_acid_literal_result": "FAIL",
+  "original_attempt": 1,
+  "original_run_id": 47327522963,
+  "original_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "physical_owner_acceptance": false,
+  "reader_sha256": "aa8adbd50f5dd1889dec8703cba9b6f3ca321df2ab873c694f544596c5f3e8c7",
+  "recovered_register_sha256": "11e0129a8a10588edb04318f55995ec02bf912b252de57b06d790cbc437ae361",
+  "recovery_source": "027a67d91200a559f78bee08c38cc8ab9dee9b3f",
+  "retained_obligations": [
+    "Acid literal scheduling comparison FAIL",
+    "Original 8192 maturity/rest",
+    "Original AMD and botanical forest/rest/cut cost",
+    "Owned/legacy throughput",
+    "12 CCD predicates",
+    "Separate historical full-law diagnostic-spill TSan timeout"
+  ],
+  "schema": "cybersand.cumulative-recovery.native-evidence.v1",
+  "scope": "Independent raw archive/capture readback; no fresh native execution",
+  "status": "passed"
+}

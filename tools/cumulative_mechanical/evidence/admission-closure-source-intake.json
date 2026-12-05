@@ -1,0 +1,237 @@
+{
+  "schema": "cybersand.cumulative-admission.source-intake.v1",
+  "authenticated_at": "2026-12-04T09:12:00Z",
+  "principal_pr": 894,
+  "principal_head": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+  "successor_pr": 895,
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "pull_requests": [
+    {
+      "number": 892,
+      "head": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "head_ref": "preflight/cumulative-production-convergence-completion-002",
+      "base": "96291e5fb80106b3aa2c024aaeda407618a1efd6",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "[Draft/HOLD] CUMULATIVE-PRODUCTION-CONVERGENCE-PREFLIGHT-COMPLETION-002 — native/CI/Workbench source integration"
+    },
+    {
+      "number": 889,
+      "head": "96291e5fb80106b3aa2c024aaeda407618a1efd6",
+      "head_ref": "preflight/cumulative-production-convergence-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "[Draft/HOLD] CUMULATIVE-PRODUCTION-CONVERGENCE-PREFLIGHT-001 — verified partial union and source-bound integration apparatus"
+    },
+    {
+      "number": 886,
+      "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "head_ref": "integration/rapier-mechanical-consumer-convergence-005",
+      "base": "44a31859e10d270505d17a78d099d6088328581c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "[DRAFT/HOLD] Mechanical consumer convergence: authoritative native intervals and shared consumers"
+    },
+    {
+      "number": 887,
+      "head": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "head_ref": "integration/material-renaissance-performance-closure-004",
+      "base": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004 — exact-source material admission candidate (Draft/HOLD)"
+    },
+    {
+      "number": 878,
+      "head": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "head_ref": "integration/mainline-convergence-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "MAINLINE-CONVERGENCE-002: cumulative native performance and exact Workbench admission"
+    },
+    {
+      "number": 880,
+      "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "head_ref": "integration/workbench-production-completion-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "[Draft/HOLD] WORKBENCH-PRODUCTION-COMPLETION-002 — dependable ordinary Workbench and independent delivery"
+    },
+    {
+      "number": 877,
+      "head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "head_ref": "integration/ci-qualification-renaissance-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "CI-QUALIFICATION-RENAISSANCE-001 — bounded builds, exact retry custody and qualification economics"
+    },
+    {
+      "number": 863,
+      "head": "44a31859e10d270505d17a78d099d6088328581c",
+      "head_ref": "integration/rapier-production-convergence-002",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 — selected backend and production-owned mechanics"
+    },
+    {
+      "number": 851,
+      "head": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "head_ref": "integration/objectshard-m4-admission-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "CYBERSAND — OBJECTSHARD-M4-ADMISSION-CLOSURE-001: cumulative destructible matter candidate [Draft/HOLD]"
+    },
+    {
+      "number": 879,
+      "head": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "head_ref": "maintenance/workbench-session-reliability-001",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "Workbench session reliability: navigation, settings and owned Engine Lab requests"
+    },
+    {
+      "number": 883,
+      "head": "4239af72e7cbd491e587bed1e407ac63727e4e91",
+      "head_ref": "maintenance/workbench-ergonomics-production-002",
+      "base": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "[Draft/HOLD] Workbench ergonomics: menu consistency and response ownership"
+    },
+    {
+      "number": 893,
+      "head": "d13cab99655798dae0a95be142a3885e9cd1b4ef",
+      "head_ref": "integration/salva-workbench-integration-001",
+      "base": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "Draft/HOLD: integrate Salva liquid into ordinary CyberSand Workbench"
+    },
+    {
+      "number": 891,
+      "head": "acccbdfc9294c61c40e3f0721081fd17bb3ee3d8",
+      "head_ref": "preflight/environmental-vehicle-convergence-001",
+      "base": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "title": "[Draft/HOLD] ENVIRONMENTAL-VEHICLE-CONVERGENCE-PREFLIGHT-001 — mixed segmented consumer substrate"
+    }
+  ],
+  "commits": [
+    {
+      "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "tree": "6c37c9df566cdf51b9c793e2b527afead2eb5f70",
+      "parents": [
+        "289a9da23663783ce0017e4fc0a414ce17b17867"
+      ],
+      "subject": "Qualify cumulative Workbench candidate002 with exact native inputs, complete catalogue rendering and explicit biology limits",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+      "tree": "e66b1f429aaec2ff25e55195e263227d7f359121",
+      "parents": [
+        "7794b15d44966b255e98065a5b36f49c29bd1f88",
+        "b009820be21c2fa82f9e87bf47b659f0f3f3a478"
+      ],
+      "subject": "Reconcile cumulative native-material and production mechanical implementations",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "2a76b5781edf9ee91b5769811c6bf72981fe2322",
+      "tree": "dfc1bfd020e0636071acc82d7328cd498859afad",
+      "parents": [
+        "625f3d9fdc9421049db720d60a33baa0157efcfd"
+      ],
+      "subject": "Integrate cumulative ordinary Workbench mechanical custody and source-bound evaluator",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "6a21e6276a58725e108f93ba3768777f4208bd15",
+      "tree": "6b3ecde698190da60192d3d7b9d1b033a48806e3",
+      "parents": [
+        "2a76b5781edf9ee91b5769811c6bf72981fe2322"
+      ],
+      "subject": "Reconcile cumulative native authoring, material semantics and ordinary Workbench lifecycle",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "289a9da23663783ce0017e4fc0a414ce17b17867",
+      "tree": "eb9c6cc932bce0e1f5079ed75de54206a2911826",
+      "parents": [
+        "6a21e6276a58725e108f93ba3768777f4208bd15"
+      ],
+      "subject": "Authenticate cumulative runtime recheck and retain causal material/startup evidence",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "tree": "a5de691cc3ee368e88b26da36f2db5cd60577cdc",
+      "parents": [
+        "0a52b11bb26b435c4517f2037e98df2fac547d6a",
+        "365ed41d541d00664e083b6eb64ce6f7878d21f2"
+      ],
+      "subject": "Reconcile concurrent Workbench corrections with native-material convergence",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+      "tree": "8d1922dd773b4b186e9a24353213ab4118bd1f27",
+      "parents": [
+        "c937ed2b4a02d2279e87532d336d8dac5b860bed"
+      ],
+      "subject": "docs(physics): distinguish active roster from observed awake bodies",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "tree": "0cb9dc8aa289dc51f4b165befa50271ebd5ad1c8",
+      "parents": [
+        "b009820be21c2fa82f9e87bf47b659f0f3f3a478"
+      ],
+      "subject": "Publish source-matched mechanical consumer runtimes after complete candidate003 qualification",
+      "ancestor_of_authenticated_894": false
+    },
+    {
+      "source": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "tree": "baa6053d24f0122d42e41c987097c6cd8d16e65f",
+      "parents": [
+        "3e9a3928802c29be9bbebff4b7866762908ffebb"
+      ],
+      "subject": "Repair final-source material qualification and retain every prior cohort",
+      "ancestor_of_authenticated_894": true
+    },
+    {
+      "source": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "parents": [
+        "164d58671994f3ef797cf9920a4490521cf1bf8f",
+        "2f8380cba228b0d5d131d605c25483ec49787a16"
+      ],
+      "subject": "Merge pull request #845 — CI-RERUN-ARTIFACT-CUSTODY-001",
+      "ancestor_of_authenticated_894": true
+    }
+  ],
+  "classification_notice": "PR heads are current source identities, not interchangeable implementation or runtime evidence. Mechanical b009820 is the selected implementation donor (its final commit is documentation-only); d52688e is its published-runtime successor and is not an ancestor of #894. Candidate e5a3cd5 combines final application corrections and exact qualification inputs. Original failed campaigns retain their original source and result."
+}

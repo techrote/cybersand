@@ -1,0 +1,85 @@
+{
+  "schema": "workbench-q3-windows-source-packaging-observation-v1",
+  "scope": "Fresh remote original job-log and Actions metadata observation after executor loss; no post-outage ZIP download or independent artifact replay is claimed.",
+  "source": {
+    "commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+    "tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+    "run_id": 47010605505,
+    "attempt": 1
+  },
+  "windows_job": {
+    "id": 143927161447,
+    "conclusion": "failure",
+    "original_full_source_step": {
+      "name": "Execute complete Windows A+B+C source populations",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    "package_step": {
+      "name": "Build portable workflow evaluator",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 10
+    }
+  },
+  "source_artifact": {
+    "id": 15677322188,
+    "name": "workbench-production-002-Windows-5bff73ff22318170ed078b6e71b5e9affa8cbd96-47010605505-1",
+    "bytes": 35939866,
+    "sha256": "709b4c60cfa4bd78e4740c4a5a4da9fa6a55b4ef0b3ced04520f7e8f4c89e94d",
+    "producer_source": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+    "url": "https://github.com/techrote/cybersand/actions/runs/47010605505/artifacts/15677322188",
+    "metadata_reread": true,
+    "downloaded_after_executor_loss": false,
+    "independent_zip_replay_after_executor_loss": false
+  },
+  "original_log": {
+    "url": "https://github.com/techrote/cybersand/actions/runs/47010605505/job/143927161447",
+    "retrieved": true,
+    "connector_returned_utf8_text_sha256": "1ef15301b1e4f7f401c5b5bfc32c3bd139c54a82b61ca167ca69cca0b2c76060",
+    "observations": [
+      "Full original Windows A+B+C source step concluded success.",
+      "The original ergonomics reader reported 21 complete graphical processes immediately before assembly.",
+      "Each copied retained payload's SHA-256 and length matched its committed pointer.",
+      "check_source_inputs rejected three modified tracked runtime rows; source-clean gate remained unchanged."
+    ]
+  },
+  "copied_payloads": [
+    {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "bytes": 6901760,
+      "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "bytes": 9987072,
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    },
+    {
+      "path": "godot/tools/gentek_reciprocal.exe",
+      "bytes": 3283968,
+      "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+    }
+  ],
+  "failure": {
+    "gate": "package_art_workbench_final.py::check_source_inputs",
+    "message": "Commit application/package inputs before source-qualified packaging; rejected status rows",
+    "preparation_cause": "Direct copied LFS payloads left dirty tracked status",
+    "source_clean_gate_weakened": false,
+    "application_regression_demonstrated": false
+  },
+  "evaluator": {
+    "archive_produced": false,
+    "extracted_job": 143952671316,
+    "extracted_job_conclusion": "skipped",
+    "physical_owner_acceptance": false
+  },
+  "corrective_successor": {
+    "helper_blob": "37459fb893f576a869ece8039e70cccb6c76a962",
+    "helper_sha256": "974a42f76f79346aeea4e96329b2bca440a313da0371342b4a2e11e06318c64f",
+    "reconstruction_source": "288613bf13d8b854b260cbfd55df9c776fd61be5",
+    "helper_linux_and_windows_execution_required": true,
+    "final_source_and_extracted_campaign_required": true
+  }
+}

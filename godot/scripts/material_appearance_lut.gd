@@ -9,7 +9,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 132
+const MATERIAL_COUNT: int = 198
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -207,6 +207,72 @@ const BASE_RGBA8: Array[int] = [
 	0x1A2E5EFF, # 129 solar panel
 	0x222429FF, # 130 carbon fibre
 	0x1A1A1DFF, # 131 heat-shield tile
+	0xF0CC75AF, # 132 fuel-gas
+	0xBA7AB7BE, # 133 flammable-vapour
+	0x8F9191FF, # 134 ash
+	0xD38A34F2, # 135 resin
+	0xAB6927EB, # 136 cured-resin
+	0xB5E4E9CD, # 137 aerogel
+	0xA6AFBAFF, # 138 conductive-granules
+	0xE0C669FF, # 139 nano-feed
+	0x4F5D64FF, # 140 nano-waste
+	0xB0EBABFF, # 141 nano-seed
+	0x44B397F0, # 142 morph-gel
+	0x57C89CFF, # 143 branchite
+	0x5ACDD7F0, # 144 repair-gel
+	0x67B1BBFF, # 145 scar-tissue
+	0x567CA8FF, # 146 synaptech
+	0xEFB44EFF, # 147 pulse-cell
+	0xB15678FF, # 148 inhibitor-cell
+	0x857A9DF5, # 149 grey-goo
+	0x45AD64FF, # 150 branch-vine
+	0x2BB5A8FF, # 151 tide-kelp
+	0x94BA52FF, # 152 shore-creeper
+	0xCF5EA2FF, # 153 bloom-climber
+	0x70E1DEFF, # 154 lumen-coral
+	0xBA8FDAFF, # 155 mycelium
+	0xEEB9E4FF, # 156 living-spore
+	0xDDB844FF, # 157 nibblebyte
+	0xFF9DD0FF, # 158 bloomboing
+	0xF0B44EFF, # 159 lanternsnail
+	0x9983F2FF, # 160 coilviper
+	0x70CBE1EE, # 161 crystal-solution
+	0xD1B16FFF, # 162 wick-fibre
+	0xB2E4D3EB, # 163 reactive-foam
+	0xF0AA5FFF, # 164 edge-weaver
+	0x866FBDFF, # 165 memory-mesh
+	0x459067FF, # 166 nutrient-vein
+	0x519946FF, # 167 broad-oak
+	0x70AD67FF, # 168 spire-tree
+	0x3F8E9CFF, # 169 blue-conifer
+	0xA08655FF, # 170 drywood-tree
+	0x42955EFF, # 171 mangrove-tree
+	0x66D9ABFF, # 172 lattice-tree
+	0x84BB41FF, # 173 meadow-grass
+	0xA9B95DFF, # 174 marsh-reed
+	0x6F9847FF, # 175 bramble-shrub
+	0x5EB059FF, # 176 climbing-vine
+	0x63A247FF, # 177 carpet-moss
+	0x32AFA0FF, # 178 giant-kelp
+	0x64C078FF, # 179 floating-fern
+	0xC4A2D9FF, # 180 myco-network
+	0xD37CABFF, # 181 tower-fungus
+	0xF08F78FF, # 182 fan-coral
+	0x7ED3F3FF, # 183 prism-flora
+	0x66F0C0FF, # 184 weave-flora
+	0xF5C25DFF, # 185 lantern-bloom
+	0x529468FF, # 186 giant-redwood
+	0x6DA147FF, # 187 banyan-tree
+	0x83BE6AFF, # 188 weeping-willow
+	0x9BB04DFF, # 189 umbrella-acacia
+	0x48A46DFF, # 190 fern-bracken
+	0xA0BB59FF, # 191 bamboo-reed
+	0x7DCA9CFF, # 192 water-lily
+	0x51B987FF, # 193 hanging-epiphyte
+	0xE1A165FF, # 194 shelf-fungus
+	0xD5BEDEFF, # 195 puffball-colony
+	0xEB84A4FF, # 196 spiral-coral
+	0x72EBD1FF, # 197 living-lattice
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -231,6 +297,12 @@ const VALUE_VARIATION: Array[float] = [
 	0.080, 0.050, 0.060, 0.120, 0.090, 0.080, 0.070, 0.040,
 	0.040, 0.060, 0.040, 0.050, 0.040, 0.090, 0.040, 0.050,
 	0.040, 0.050, 0.060,
+	# Renaissance: restrained per-cell variation.
+	0.065, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10,
+	# Laboratory: readable wet fibres, cure fronts, memory and nutrient packets.
+	0.045, 0.085, 0.055, 0.040, 0.035, 0.060,
+	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
+	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
 ]
 
 
@@ -501,12 +573,62 @@ static func create_program_image() -> Image:
 	_set_flair(program, [18], FLAIR_FUNGUS)
 	_set_flair(program, [15], FLAIR_MITE)
 	_set_flair(program, [17], FLAIR_ROCKET)
-	_set_flair(program, range(81, MATERIAL_COUNT), FLAIR_BUILDING)
+	_set_flair(program, range(81, 132), FLAIR_BUILDING)
 	_set_flair(program, [9], FLAIR_ICE)
 	_set_flair(program, [12, 32], FLAIR_REACTIVE_LIQUID)
 	_set_flair(program, [33], FLAIR_MERCURY)
 	_set_flair(program, [28], FLAIR_CHARGED_METAL)
 	_set_flair(program, [5], FLAIR_CLONER)
+
+	# Renaissance: projection displays native condition without changing simulation.
+	_set_program_row(program, 133, Color(0,0,0,0), Vector2(0,0.63), Vector2(0.72, 1.08), Vector2(0.22, 1), Vector2(0, 0), Color(0,0,0,0))
+	_set_program_row(program, 135, Color(0,0,0,0), Vector2(0,0.25), Vector2(0.78, 1.12), Vector2(1, 1), Vector2(0, 0), Color(0,0,0,0))
+	_set_program_row(program, 136, Color(1,0.28,0.025,0.65), Vector2(0.02,0.65), Vector2(1,1.10), Vector2(1,1), Vector2(0,0.18), Color(1.25,0.24,0.016,0))
+	_set_program_row(program, 138, Color(0,0,0,0), Vector2(0,24.0/255.0), Vector2(0.9,1.18), Vector2(1,1), Vector2(0,0.42), Color(0.35,0.85,1.7,0))
+	_set_program_row(program, 142, Color(0,0,0,0), Vector2(0,128.0/255.0), Vector2(0.66,1.05), Vector2(0.62,1), Vector2(0,0), Color(0,0,0,0))
+	_set_program_row(program, 143, Color(0,0,0,0), Vector2(0,48.0/255.0), Vector2(0.68,1.12), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
+	# Synaptech projects excitation only; ready and refractory both project 0.
+	# PulseCell projects its countdown: 24/23 fire, 22..0 must remain unlit.
+	# Keep the edge between byte values so RGBA16F rounding cannot light 22.
+	_set_program_row(program, 146, Color(0,0,0,0), Vector2(0,1.0/255.0), Vector2(0.78,1.25), Vector2(1,1), Vector2(0,0.8), Color(0.12,1.5,1.8,0))
+	_set_program_row(program, 147, Color(0,0,0,0), Vector2(22.25/255.0,22.75/255.0), Vector2(0.8,1.2), Vector2(1,1), Vector2(0,0.55), Color(1.8,0.65,0.18,0))
+	_set_program_row(program, 149, Color(0,0,0,0), Vector2(0,96.0/255.0), Vector2(0.62,1.04), Vector2(0.66,1), Vector2(0,0), Color(0,0,0,0))
+	_set_program_row(program, 154, Color(0,0,0,0), Vector2(0,1), Vector2(1, 1), Vector2(1, 1), Vector2(0.18, 0.18), Color(0.2,1.15,1,0))
+	_set_program_row(program, 155, Color(0,0,0,0), Vector2(0,1), Vector2(1, 1), Vector2(1, 1), Vector2(0.07, 0.07), Color(0.62,0.25,0.92,0))
+	# Flora project state_b morphology: orientation is not growth, heat or burn.
+	# Their value/emission endpoints stay equal; the new-ID shader reads bit 6.
+	_set_program_row(program, 156, Color(0,0,0,0), Vector2(0,48.0/255.0), Vector2(0.76,1.04), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
+	for critter_id: int in [157,158,160]:
+		_set_program_row(program, critter_id, Color(0,0,0,0), Vector2(0,240.0/255.0), Vector2(0.78,1.04), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
+	_set_program_row(program, 159, Color(0,0,0,0), Vector2(0,0.95), Vector2(0.68, 1.05), Vector2(1, 1), Vector2(0.05, 0.24), Color(1.4,0.62,0.12,0))
+	_set_flair(program, [132, 133], FLAIR_SMOKE)
+	_set_flair(program, [134, 139, 140], FLAIR_POWDER)
+	_set_flair(program, [135, 142, 144], FLAIR_PASTE)
+	_set_flair(program, [136, 145, 148], FLAIR_RUBBER)
+	_set_flair(program, [137], FLAIR_FOAM)
+	_set_flair(program, [138, 146, 147], FLAIR_CHARGED_METAL)
+	_set_flair(program, [141, 143, 150, 151, 152, 153], FLAIR_PLANT)
+	_set_flair(program, [154, 155], FLAIR_FUNGUS)
+	_set_flair(program, [156], FLAIR_ORGANIC)
+	_set_flair(program, [157, 158, 159, 160], FLAIR_MITE)
+	_set_flair(program, [149], FLAIR_REACTIVE_LIQUID)
+	# Experimental IDs only. Every predecessor atlas/program row stays intact.
+	_set_program_row(program, 162, Color(0.32,0.20,0.08,0.50), Vector2(0,1.0/255.0), Vector2(1.0,0.64), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
+	_set_program_row(program, 163, Color(0,0,0,0), Vector2(0,95.0/255.0), Vector2(1.15,0.83), Vector2(1,1), Vector2(0.02,0), Color(0.2,0.8,0.65,0))
+	_set_program_row(program, 164, Color(0,0,0,0), Vector2(0,96.0/255.0), Vector2(0.50,1.22), Vector2(1,1), Vector2(0,0.32), Color(1.5,0.62,0.14,0))
+	_set_program_row(program, 165, Color(0,0,0,0), Vector2(0.8,1), Vector2(0.72,1.20), Vector2(1,1), Vector2(0,0.55), Color(0.25,1.3,1.5,0))
+	_set_program_row(program, 166, Color(0,0,0,0), Vector2(0,96.0/255.0), Vector2(0.68,1.24), Vector2(1,1), Vector2(0,0.28), Color(0.72,1.10,0.2,0))
+	_set_flair(program, [161], FLAIR_WATER)
+	_set_flair(program, [162], FLAIR_TIMBER)
+	_set_flair(program, [163], FLAIR_FOAM)
+	_set_flair(program, [164], FLAIR_MITE)
+	# Recorded memory is a still amber state; only actual excitation emits.
+	_set_flair(program, [165], FLAIR_NONE)
+	_set_flair(program, [166], FLAIR_PLANT)
+	# Megaflora bit fields select tissue colours, with equal value endpoints.
+	_set_flair(program, range(167, 198), FLAIR_PLANT)
+	for luminous_id: int in [172, 183, 184, 185, 196, 197]:
+		_set_program_row(program, luminous_id, Color(0,0,0,0), Vector2(0,1), Vector2(1,1), Vector2(1,1), Vector2(0.06,0.06), Color(0.35,0.65,0.55,FLAIR_PLANT))
 	return program
 
 

@@ -1,0 +1,853 @@
+{
+  "archive_bytes": 8408010,
+  "archive_sha256": "b251c08175b517abbd1b783b7e9eb869058af23c151553ac9d2f413efa37306f",
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701135983/zip",
+    "created_at": "2026-12-03T08:40:40Z",
+    "digest": "sha256:b251c08175b517abbd1b783b7e9eb869058af23c151553ac9d2f413efa37306f",
+    "expired": false,
+    "expires_at": "2027-03-03T08:25:30Z",
+    "id": 15701135983,
+    "name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+    "size_in_bytes": 8408010,
+    "updated_at": "2026-12-03T08:40:40Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15701135983",
+    "workflow_run": {
+      "head_branch": "integration/material-renaissance-convergence-002",
+      "head_repository_id": 1350077435,
+      "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "id": 47066389080,
+      "repository_id": 1350077435
+    }
+  },
+  "members": {
+    "botanical-rested-cut-recovery-2048x1024-w1-0-control.log": {
+      "bytes": 2176,
+      "sha256": "8da76ecef326c7f1f959a4a13ebc27332a23f76e9ea1f322543b21ef44c39a17"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w1-1-candidate.log": {
+      "bytes": 2167,
+      "sha256": "e81e24ed4d8811afee24b4dfd3706f02608a1b3e1c9a6c34100d5a839155d4d9"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w1-2-candidate.log": {
+      "bytes": 2168,
+      "sha256": "e3fd279c063492b8fcee7c1b36e05b625a350919096642cf6ee9a13cede3f6ad"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w1-3-control.log": {
+      "bytes": 2175,
+      "sha256": "61b91407402820d029071ecdb0b228aac80324a31f2215386886f422a466a149"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w2-0-control.log": {
+      "bytes": 2170,
+      "sha256": "7403b039e1d058dbc99e3c1d860c463d0e6738c363ca525a699536ad0398a938"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w2-1-candidate.log": {
+      "bytes": 2168,
+      "sha256": "97e4dff4abf8b711877093dcb9e6fd198ce42620c3e58ee35e8091fa8f5d9504"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w2-2-candidate.log": {
+      "bytes": 2168,
+      "sha256": "2ddad2a0041b187612df69ad9b3cd285012dc4f6b0102c2b0c5fc964de6e9af4"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w2-3-control.log": {
+      "bytes": 2171,
+      "sha256": "a5f365d96e733c5ccbe0faa1814f464fff93255e6ef293e33b510c5e4111fecf"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w4-0-control.log": {
+      "bytes": 2169,
+      "sha256": "25ec50e6bee477e49dca9fe0d876bba16d8ddbbec81e3e85782ce706277af355"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w4-1-candidate.log": {
+      "bytes": 2169,
+      "sha256": "a9e744c4dbb5aee392c3b3d87992a35428f22e2aeee40013e650c4273e689465"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w4-2-candidate.log": {
+      "bytes": 2168,
+      "sha256": "64ddeac23c6e2bb82a2d689c61a4884595bc8c5125d0b567d932fa669ae7e947"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w4-3-control.log": {
+      "bytes": 2169,
+      "sha256": "fb5a0d7b1e82b99b7186eedf54db840461cfcbfa6beeb519a2486a2bf10cbd44"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w6-0-control.log": {
+      "bytes": 2169,
+      "sha256": "d4db4820e374f4f06863c5514ce32d14d70c335251f897c3aa8273313d249dcb"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w6-1-candidate.log": {
+      "bytes": 2169,
+      "sha256": "0d42a6cb5838876308b9f2f20f6d3137e1d23000397f087e9ded5fbd5f1d67da"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w6-2-candidate.log": {
+      "bytes": 2169,
+      "sha256": "7c96c920c9532f0d3fcf4e730e899788e38cd02e1fcba5314e4732fae1a1d97b"
+    },
+    "botanical-rested-cut-recovery-2048x1024-w6-3-control.log": {
+      "bytes": 2169,
+      "sha256": "a626d607272e908880e4b1cf8f03e43eae10704967d52c1d5d6d93fdd64e6d93"
+    },
+    "build/candidate/build.json": {
+      "bytes": 16535,
+      "sha256": "32e0b48bec2aba807f8ac3fb5f9661dd511781db97136d6a6097ef14c52059d8"
+    },
+    "build/candidate/link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/candidate/material_rules.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/candidate/scheduler_geometry.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/candidate/settled_world_discovery.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/candidate/world.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/control/build.json": {
+      "bytes": 16130,
+      "sha256": "9bf6d162d3f41abfa1756c50c1daa9b206c41223042d783635c3e15427927a73"
+    },
+    "build/control/link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/control/material_rules.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/control/scheduler_geometry.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/control/settled_world_discovery.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/control/world.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "report.json": {
+      "bytes": 972955,
+      "sha256": "5050df08113b22726c660629ec4b131e252b0822fd3db30f7ba4b4e6e2431375"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "1b9c8a771566bd2fe42520f43abbbbaa5ccd5dcf27e5bdfb29447dde30d47741"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "dc03e948d59c7c3326202ca4012bf97e6477a0a0ef7d774d3ca3be1ab0898d5a"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1832,
+      "sha256": "2a4b50e38b16aab81778b919813cb7617a84bc302c89f2032875786ccdaa86a3"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2079,
+      "sha256": "5927e807f1f16927edddd04f08964a1b62f2ab97c242cb5661bb471db844b997"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 297870,
+      "sha256": "a160dc8d1bd900802ba8a9783abc202282edec7abd24ce3c3afe675bd90b7224"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/0-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "8ee237daeb16e1691c9aaede8f958307f776577582ea7da14bc63fabd96d0934"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "63ca83601b0383b8b458440bdda26235f0c78848a643cc0a16d6041b7acdc618"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1848,
+      "sha256": "b641f13c5da781a5aa19941dccb4c0e90841a1cdda050ce76f14f3c5a7d8c7b7"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2070,
+      "sha256": "cabfe771f7574631ccd2ebd9579d738e042a636660cb0aeafe9e72944e30af56"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 250243,
+      "sha256": "d334c0e804df713282e5a800d4322ca9318b8bb87e69b963038f2695b6442278"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/1-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "cd6dc2f7a862bddedc0637c8e928cfcf53db37ac94f08b80e2cf56a4f13361d1"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "4e14b55feb9fe15391ad8ea1e560480d90b81251f9dc91567d9e411c5ee624f7"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1848,
+      "sha256": "b641f13c5da781a5aa19941dccb4c0e90841a1cdda050ce76f14f3c5a7d8c7b7"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2071,
+      "sha256": "b0050b4286aa85ed2b67c7713576a1cf21baebe23afd9be59ce7d4c12155b274"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 252270,
+      "sha256": "f93aed2f3a6a47ff4f80e475f91c8688938a5351239ebccdf435d875b7b72a7f"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/2-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "41c754bc84f152b534aca6fdeebd2fd4dbae1b52347078fed511e320c67c7fa9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "727f4e2b43c03faa198ce0000a789d1e0b1b868172d904bdcf9102ee319f8e31"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1832,
+      "sha256": "2a4b50e38b16aab81778b919813cb7617a84bc302c89f2032875786ccdaa86a3"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2078,
+      "sha256": "76f814e05f2b576fc9e791821fd0d487fc54718371ca7d0952df1f3dad45ed82"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 299494,
+      "sha256": "908d5bd1766d696e97167c4310e63d242939c3ee03a0b6202a46dd5563fe97ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w1/3-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "fd860bc3c47976c6c19ed2416d1cc00be7fd90071f73b2804ea23c31fcded297"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "59ccaae64ff226f1d3dd9bc9048b3c4fad9d5aa33b9092feb427c2a54d872b7b"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1828,
+      "sha256": "368dfdca2a632b4dd95f552d3a08d145a048ee6d4b9a341b808a7741c81b40c9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2073,
+      "sha256": "d5ee90a614024f6c6f81016e9916f1f46ea49c8e62c8ad3f0525c1b3577a44aa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 292485,
+      "sha256": "cc025979f16d8880af39bdcad201de91216ae1793afa4958ed513e5695303e82"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/0-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "b27d2bd96e403a712178c383c961075d29eb8fea828f77a378e6f4f833714bc3"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "a2fa2c43dae04c32fd0035e80fe7cad355099fde97113c19d99b3347bb929b3b"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1852,
+      "sha256": "28955719a51482470e8f50f527c6718780725a66f5958f11a0e050a5d9b9aadd"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2071,
+      "sha256": "fc20c3198c079fd4bf4791c461bb9213abdb5f60a8d3d18499ac1b7cefdcc65e"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 254182,
+      "sha256": "b328a2d29eaf98a13fb6d1056a49ad7f2277505687c14b94ec359aff978c6ad4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/1-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "992f385d94a9aebf776a5744cad62a8cb7e7e7d0437bed7ed84de47c08a3d25c"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "577e4d45f37914527bee391d6952bb8d9cc6d268b3e9173fda36ba6f984d4140"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1852,
+      "sha256": "28955719a51482470e8f50f527c6718780725a66f5958f11a0e050a5d9b9aadd"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2071,
+      "sha256": "954c5a95563d9da5dba7fbf56ef1d4841b4f254744231203e342c17e335aadae"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 253051,
+      "sha256": "e97d56afd0df3e5dc42cd76dece7d1768af3b51ecb029a09a0240268009aa451"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/2-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "d1baed16b13cb35cd1645793b3f36c48c7b5f4b69e76ce69c678794cfdecf2aa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "dae6d6d07ca147dce1d46a52e3ffdb3e7c673c7e2f54387a2b755250b8ee6a11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1828,
+      "sha256": "368dfdca2a632b4dd95f552d3a08d145a048ee6d4b9a341b808a7741c81b40c9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2073,
+      "sha256": "2877de6b9eb97e48658db3ac65fd12e22c6a8259bb15260c31501b8023ccc60e"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 288817,
+      "sha256": "dc172e27e5547d386c65ddf7340092d6297443a947f81dbb6e78f1921084d98e"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w2/3-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "98e0172d2b8babf93efb89dae25c8f1bc81d04e4968ee9e2d4c103dcf64cf39c"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "754bff4fac2e43ed4efaa4fcb0ea7a0c219a0754787ea992c396cecc4b51851b"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1830,
+      "sha256": "10c01e77864c6868b7f842cf89a0c05445c70888fc2c835d4eff46659c9d0d58"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2072,
+      "sha256": "107dda34eaefabc6d5dbd3748032a4e2998eddad27300f6fef7bcef0ef387d29"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 295083,
+      "sha256": "dba3c5530be908ebcdc7d34be14c45e84f3ec9bc1cef79984fa8494778e38184"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/0-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "d376ce39f6a58c82852e7b5ed862d366b6ddde8ec36727de53d21c4344431f35"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "f2f13da4fd1b553db59f591b0bdc3ace0da437d6fe68beacbb07b15d6608ae20"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1849,
+      "sha256": "3b0fe38495bf5af5d82c6d0832da0776201136cc043527d3bedcc3e49bee79c6"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2072,
+      "sha256": "b084d91f21c3bf39580a4de56c668bf163fc84179f1a3e67f521aae6916c5e36"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 255471,
+      "sha256": "3c113d7fdba6d55e51430b6a49a1f3d0fa136dc93cde644af1bcb2a2c60da2d9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/1-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "824d01a71ed388064d97230a447c044b09ceb92fed7362f3b360214ca7b6a413"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "640d91edbeb8469d6879796d5bad09999fc4124b63c01994fa99b4f8cc599e9a"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1849,
+      "sha256": "3b0fe38495bf5af5d82c6d0832da0776201136cc043527d3bedcc3e49bee79c6"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2071,
+      "sha256": "4b6b188e4676a49175a9ca667ae866ff42a79540e6f10bc8f054655a0f5ed44d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 255254,
+      "sha256": "d0fcf3a8a942f6e3d0676474d28ae312e761b02acac3c12e747e4bb053aeea7c"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/2-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "8b00b49ee1b65a0d56395b442be515416de4a1133d7c88915359ac6a255332c7"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "8fb200016ec24fc414a0e49761be2a896958e70fc3828fb46a34ac8569cb5b74"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1830,
+      "sha256": "10c01e77864c6868b7f842cf89a0c05445c70888fc2c835d4eff46659c9d0d58"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2072,
+      "sha256": "974e760beee23a672534bd3adb903a524821b101ff65e68e21b429005cd74ed4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 291315,
+      "sha256": "6eca4b5157712d640544aeead473ac8e76afe6a16a290837fe93f91b162fcc6f"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w4/3-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "60c40f8da3b76cb173d7f418d614bd9d8e81327c887a937a4c65957d349b35d0"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "3fc35d159c80c27ac96eeb6bbc00d05a9639a2584c7e74cb920add5ed9406c42"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1829,
+      "sha256": "4f4b6abb5a4b87b6bd02ae62e81edfffc82b0677f03c3fd13088e401fe9c22d8"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2071,
+      "sha256": "144cfc111849d25889f6155b99abfda21cd10022d6a0a40d4c52eff7aa0270ce"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 297900,
+      "sha256": "bc326494bcc88e73ed5fd15d94c53c5858311f374362c7ed5f61bf6e6c307405"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/0-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "4560b2e690e6118537e174c25580a446a1b8ecb877accf4e4b5aa47560071419"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "99e16486267b06dbfe6d71fe8b7ef25911bc0ebbef63c44fb7647a11f2a1aa46"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1845,
+      "sha256": "36256c2b35ae14109a2c7d7541195e8b6e1a7882b5aa65eda09fd4f2774ef620"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2072,
+      "sha256": "85447852bc80edb1eb9af5ab8051362f0796735734abcdd69aded510fbccfa3a"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 254822,
+      "sha256": "91393423e188390bb5bb37734fa3ad568abf18263c692db5caf61d470da183e8"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/1-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "6faff6f8ff33df595de1b565a59de75a4be532c84bcafe8e37728e8038e9d3ce"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "74f113c95d401376f0a132b3aeadf93ce7e40f7dcf13100a6680e06cf138faae"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1845,
+      "sha256": "36256c2b35ae14109a2c7d7541195e8b6e1a7882b5aa65eda09fd4f2774ef620"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2072,
+      "sha256": "d402118fd49ffcb4082f849f14654e23ae97e40f312f438dbcc42d6b37cf8e8a"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 257318,
+      "sha256": "686369170f15eb62f901df2839062ee9730dc6f0585bc620dcf56e5254d990c6"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/2-candidate/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "0f9825ec66d398285e9e5720ab27965657269af74b8381532ca70e6de2760d7d"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/events.jsonl.gz": {
+      "bytes": 137,
+      "sha256": "844e17cece133b1a091e56c6ba8d36a6dd39cf5b0f103578f63aaf5e974f4593"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/raw-inventory.json": {
+      "bytes": 1611,
+      "sha256": "e646d740bd22a9d0c77f2319577aa979e856c6ee36d3345b02325d7782d60e3a"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/replay.json": {
+      "bytes": 151,
+      "sha256": "d67b63c81d1224050cb219b11e9d3d84cbababb57f9725e4b38a7202b1f35c21"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects": {
+      "bytes": 3216,
+      "sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/snapshots.jsonl.gz": {
+      "bytes": 1829,
+      "sha256": "4f4b6abb5a4b87b6bd02ae62e81edfffc82b0677f03c3fd13088e401fe9c22d8"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/summary.json": {
+      "bytes": 2072,
+      "sha256": "a0f74f8300cf57b01baac2c6344bf2d9c05fe4b560b29a20993bfbf872851aba"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/tick-0.ppm.gz": {
+      "bytes": 8825,
+      "sha256": "488e1279b6aca10b4529036adc3626ee439216a13007babebda22257402ca4ec"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/tick-256.ppm.gz": {
+      "bytes": 111245,
+      "sha256": "0cb0ddcd4cbc2d67ecf19978199da8e6a758a98aabf753f2e422d222ae927f11"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm.gz": {
+      "bytes": 145045,
+      "sha256": "b384855b61a000025783b53b79a7dd0960af907f96e47fa554ff581247e1f7b9"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/botanical-rested-cut-recovery-2048x1024/ticks.csv.gz": {
+      "bytes": 300085,
+      "sha256": "fd31880a1ad2229617ab3ca5eb59f2f3faad307308c5d482c410f2275ef0eabd"
+    },
+    "runs/botanical-rested-cut-recovery-2048x1024-w6/3-control/measurement-contract.txt": {
+      "bytes": 2756,
+      "sha256": "59f545459260a0c8040741098c2bf302db1aa80dfa567989a1cac59def7686f4"
+    },
+    "source-inputs.json": {
+      "bytes": 24062,
+      "sha256": "9409915c03c998ab00f15276e68c4f46de9c45c2c8448805213494a5d5dfd558"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure-003.independent-artifact-custody.v1",
+  "source": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

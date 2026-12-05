@@ -1,0 +1,182 @@
+{
+  "source_commit": "5eb18cb3c217a26fe336eb7ccbedc5b1422faa50",
+  "native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-Inative/include",
+    "-Wall",
+    "-Wextra",
+    "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+    "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+    "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE"
+  ],
+  "processes": [
+    {
+      "name": "link-mutations",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "native/tests/test_botanical_cache_mutations.cpp",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/world.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/material_rules.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/scheduler_geometry.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/settled_world_discovery.o",
+        "-o",
+        "/tmp/cybersand-mrc002/material-scheduler-independent/mutations"
+      ],
+      "returncode": 0,
+      "seconds": 3.482412364999618,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "mutations",
+      "command": [
+        "/tmp/cybersand-mrc002/material-scheduler-independent/mutations"
+      ],
+      "returncode": 0,
+      "seconds": 50.24177018900082,
+      "log_sha256": "9daa97bae30b33ff0be84b065a60a15b07f7b354650d8e830c795f0f020c55c4"
+    },
+    {
+      "name": "link-quality",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "native/tests/test_material_renaissance_quality.cpp",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/material_rules.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/scheduler_geometry.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/settled_world_discovery.o",
+        "-o",
+        "/tmp/cybersand-mrc002/material-scheduler-independent/quality"
+      ],
+      "returncode": 0,
+      "seconds": 36.72078250300001,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "quality",
+      "command": [
+        "/tmp/cybersand-mrc002/material-scheduler-independent/quality"
+      ],
+      "returncode": 0,
+      "seconds": 2.382478241001081,
+      "log_sha256": "199fe31fd25181f076cb5ee5ddc9d7baaab9be7e60efc43c404d079a9275590e"
+    },
+    {
+      "name": "link-wave",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "native/tests/test_wave_empty_derived.cpp",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/world.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/material_rules.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/scheduler_geometry.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/settled_world_discovery.o",
+        "-o",
+        "/tmp/cybersand-mrc002/material-scheduler-independent/wave"
+      ],
+      "returncode": 0,
+      "seconds": 2.273143700000219,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wave-1",
+      "command": [
+        "/tmp/cybersand-mrc002/material-scheduler-independent/wave",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 1.7660334920001333,
+      "log_sha256": "833aa1beacbabd6389655aef24db1627de3eceae6576ce3da4fd639cd553c7b4"
+    },
+    {
+      "name": "wave-4",
+      "command": [
+        "/tmp/cybersand-mrc002/material-scheduler-independent/wave",
+        "4"
+      ],
+      "returncode": 0,
+      "seconds": 1.6827056769998308,
+      "log_sha256": "f8e03c6e41ae6eea0e77f535fcbc9088a339b5d28bf6e8f88e32b3e04f0ba9d4"
+    },
+    {
+      "name": "link-pressure",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g0",
+        "-pthread",
+        "-Inative/include",
+        "-Wall",
+        "-Wextra",
+        "-DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE",
+        "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        "-DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE",
+        "native/tests/test_workbench_pressure_heads.cpp",
+        "native/tests/test_pressure_moving_mask.cpp",
+        "/tmp/cybersand-mrc002/material-scheduler-independent/pressure-driver.cpp",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/world.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/material_rules.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/scheduler_geometry.o",
+        "/tmp/cybersand-mrc002/performance-compact-rest-contact-oracle/build/candidate/settled_world_discovery.o",
+        "-o",
+        "/tmp/cybersand-mrc002/material-scheduler-independent/pressure"
+      ],
+      "returncode": 0,
+      "seconds": 8.47072592999939,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pressure",
+      "command": [
+        "/tmp/cybersand-mrc002/material-scheduler-independent/pressure"
+      ],
+      "returncode": 0,
+      "seconds": 7.78768146999937,
+      "log_sha256": "5fb42c4b191dc8545e5748bffcb3d662d2eb4d13858722a3a84d1b6cab42d4be"
+    }
+  ],
+  "status": "PASS",
+  "pid": 2,
+  "exact_mutation_rows": true,
+  "exact_wave_worker_rows": true,
+  "public_equal_tree_source": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+  "natural_exit": {
+    "pid": 2,
+    "status": "PASS",
+    "natural_completion": true
+  },
+  "raw_report_sha256": "050c04591343a418ddce5af2e57f34bcea7c31bb9efc61a5c3cf5cbc45bf30df",
+  "scope": "Independent final-source mutation, material quality, Wave worker, and pressure regression witnesses; local Linux correctness only."
+}

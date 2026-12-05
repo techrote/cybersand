@@ -1,0 +1,52 @@
+diff --git a/src/bodies/rapier_body.rs b/src/bodies/rapier_body.rs
+index 13ad75e..f66fad1 100644
+--- a/src/bodies/rapier_body.rs
++++ b/src/bodies/rapier_body.rs
+@@ -402,6 +402,25 @@ impl RapierBody {
+         self.update_collider_filters(collider_handle, space_handle, physics_engine);
+     }
+ 
++    /// Keep late one-way metadata mutation and the installed collider hooks atomic.
++    /// One enabled child makes contact modification necessary for the whole body.
++    #[cfg(feature = "dim2")]
++    pub fn set_shape_as_one_way_collision(
++        &mut self,
++        shape_idx: usize,
++        enable: bool,
++        margin: real,
++        direction: Vector,
++        physics_engine: &mut PhysicsEngine,
++    ) {
++        if shape_idx >= self.base.state.shapes.len() {
++            return;
++        }
++        self.base
++            .set_shape_as_one_way_collision(shape_idx, enable, margin, direction);
++        self.update_colliders_filters(physics_engine);
++    }
++
+     fn update_colliders_filters(&self, physics_engine: &mut PhysicsEngine) {
+         let colliders = physics_engine
+             .body_get_colliders(self.base.get_space_id(), self.base.get_body_handle())
+diff --git a/src/servers/rapier_physics_server_impl.rs b/src/servers/rapier_physics_server_impl.rs
+index 801acb0..7e6ef7d 100644
+--- a/src/servers/rapier_physics_server_impl.rs
++++ b/src/servers/rapier_physics_server_impl.rs
+@@ -996,12 +996,15 @@ impl RapierPhysicsServerImpl {
+         direction: Vector2,
+     ) {
+         let physics_data = physics_data();
+-        if let Some(body) = physics_data.collision_objects.get_mut(&body) {
+-            body.get_mut_base().set_shape_as_one_way_collision(
++        if let Some(body) = physics_data.collision_objects.get_mut(&body)
++            && let Some(body) = body.get_mut_body()
++        {
++            body.set_shape_as_one_way_collision(
+                 shape_idx as usize,
+                 enable,
+                 margin,
+                 direction,
++                &mut physics_data.physics_engine,
+             );
+         }
+     }

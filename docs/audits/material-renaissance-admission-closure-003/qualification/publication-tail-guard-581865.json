@@ -1,0 +1,142 @@
+{
+  "actual_unchanged_population_reduction": {
+    "adverse_group": {
+      "baseline": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0,
+        "maximum_active_blocks": 256,
+        "mean_active_blocks": 256,
+        "median_tick_ms": 5.815742,
+        "nano_cells": 0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 6.287494,
+        "p99_tick_ms": 6.64607,
+        "peak_process_rss_bytes": 52600832,
+        "repeats": 3,
+        "resident_chunks": 28,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 171.2745864,
+        "zero_work_ticks": 0
+      },
+      "candidate": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0,
+        "maximum_active_blocks": 256,
+        "mean_active_blocks": 256,
+        "median_tick_ms": 5.97675,
+        "nano_cells": 0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 6.400321,
+        "p99_tick_ms": 7.396363,
+        "peak_process_rss_bytes": 52604928,
+        "repeats": 3,
+        "resident_chunks": 28,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 167.352289385,
+        "zero_work_ticks": 0
+      },
+      "median_throughput_gate_pass": true,
+      "p95_tail_ratio": 1.0179446692116128,
+      "p99_tail_ratio": 1.11289273209581,
+      "scene": "active_liquids",
+      "side": 512,
+      "tail_review_required": true,
+      "throughput_retention": 0.9770993636741896,
+      "tuple_identity_pass": true,
+      "unchanged_default_workload": true,
+      "workers": 4
+    },
+    "disposition": "HOLD_FOR_TAIL_REVIEW",
+    "mandatory_numeric_and_identity_gates_pass": true,
+    "raw_processes": 108,
+    "registered_performance_eligible": false,
+    "tail_review_required": true
+  },
+  "conclusion": "Existing frozen source refuses publication on the independent 1.10 ordinary tail requirement even when preceding execution admission is represented as passed.",
+  "isolated_stage_guard": {
+    "matched_verification_reached": false,
+    "ordinary_evaluation_stubbed": false,
+    "preceding_checks_stubbed": [
+      "remote source lease",
+      "initial index/diff",
+      "22-gate execution admission"
+    ],
+    "provenance_write_calls": 0,
+    "refusal": "Registered ordinary-material retention or tail review remains HOLD",
+    "runtime_copy_calls": 0,
+    "scope": "Read-only guard diagnostic against actual raw intervals; not complete publication execution.",
+    "status": "refused"
+  },
+  "original_artifact": {
+    "artifact_id": 15701189590,
+    "members": {
+      "accepted-source.txt": {
+        "sha256": "8ff3f6e2a62816e99d6e5ea41a127dbb1bfc38cfeefeda9f78246e22caaefb51",
+        "size_bytes": 41
+      },
+      "baseline-build.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "candidate-build.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "candidate-source.txt": {
+        "sha256": "f52696bbc949ac228be9091e5d3836c78d230b894d2b017690554d89457c2ae0",
+        "size_bytes": 41
+      },
+      "performance.json": {
+        "sha256": "219d9cfa9f2b089bcb3c1407d7637bf7f25f20d4f0a0b730126be15de0448582",
+        "size_bytes": 35065
+      },
+      "performance.runs.jsonl": {
+        "sha256": "987a682cb9df209a45100f8f98eee77c1e946a5f78d120bda2f4d90c7579328f",
+        "size_bytes": 1662706
+      },
+      "probe-binaries.sha256": {
+        "sha256": "c06f699f08ba9d80df041321b80e89f047532f1f895a3914193820ad4a539b71",
+        "size_bytes": 321
+      }
+    },
+    "run_attempt": 1,
+    "run_id": 47066389080,
+    "sha256": "10e47639604e2c402538a7dd70ef4e86c394d69d6e758d85842f35fe61828027",
+    "size_bytes": 185210
+  },
+  "reviewer_sha256": "00bdbffe1153dd40dd10566c6cbcad684539db193a1dafd25af95a87f9fef202",
+  "runtime_publication_established": false,
+  "schema": "cybersand.material-closure-003.publication-tail-guard-review.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_files": {
+    ".github/workflows/megaflora-performance-001.yml": {
+      "sha256": "264bd5ac816f44cedb3cdefcb0d574a00866758cc34402200ca94b03aa0c0365",
+      "size_bytes": 98719
+    },
+    "tools/material_convergence/admission.py": {
+      "sha256": "0dcb0f6cab3146773a0470dda379c76408fec177af220123d081700465b598d8",
+      "size_bytes": 14943
+    },
+    "tools/material_convergence/publication.py": {
+      "sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+      "size_bytes": 42576
+    },
+    "tools/material_renaissance/benchmark.py": {
+      "sha256": "453dbb5ef3da7feaed8f78e618745192ade9950c998d6d7c9ecb11dfac22c877",
+      "size_bytes": 13107
+    },
+    "tools/material_renaissance/publication.py": {
+      "sha256": "e71bd94d25c167f7a3fd5642df527f6b8ac392535fd9cef265a555b52ffdb650",
+      "size_bytes": 23970
+    },
+    "tools/material_renaissance_002/performance_status.py": {
+      "sha256": "fe3e823df97c3d86b4f4d97cd084e788b695be5ae569efe96900aaf6fc91598b",
+      "size_bytes": 10370
+    }
+  },
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed",
+  "supplemental_guard_required": false
+}

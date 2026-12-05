@@ -1,0 +1,43 @@
+{
+  "schema": "cybersand.cumulative-recovery.principal-early-windows-readback.v1",
+  "source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+  "original_run": 47361203732,
+  "scope": "Independent principal readback of original artifacts authenticated against live GitHub metadata; no new engine execution",
+  "cases": [
+    {
+      "case": "test_workbench_running_workshop",
+      "artifact_id": 15855621208,
+      "outer_sha256": "c2e889729dabb67e35e33556915b86b48de37ada0c115ed9c8fdfb054cf7d4f8",
+      "bytes": 3273690,
+      "source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+      "tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef",
+      "member_count": 13,
+      "checks": 18,
+      "seconds": 27.654,
+      "watchdog_seconds": 3940.0,
+      "fixture_sha256": "e28074c7baf24441be0fbac479e8fde4323c82d1f80976e3b2b6628566b95eba",
+      "log_sha256": "ae8dedc4582c901e40483a92fe3d4be38e67d8dcf563129191ecec2c44c935f1",
+      "status": "passed",
+      "original_failure_disposition": "unresolved_nonreproduction",
+      "product_causal_correction": false
+    },
+    {
+      "case": "test_workbench_presentation_submission",
+      "artifact_id": 15855391173,
+      "outer_sha256": "bd1018cbf64bc233968d5d64cd54d3e9d2db4ed291ab3dfc4b688fdb477a6c12",
+      "bytes": 3860931,
+      "source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+      "tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef",
+      "member_count": 47,
+      "checks": 12,
+      "seconds": 82.147,
+      "watchdog_seconds": 1200.0,
+      "fixture_sha256": "2d11be650058058f2fe88d3fdcd9460b073229c2f1700f0d4de464367867b71c",
+      "log_sha256": "30166affece393b5b5ceec9d4cb30536728301efb58d70ebfbef88203a70fe3f",
+      "status": "passed",
+      "original_failure_disposition": "unresolved_nonreproduction",
+      "product_causal_correction": false
+    }
+  ],
+  "disposition": "Draft/HOLD"
+}

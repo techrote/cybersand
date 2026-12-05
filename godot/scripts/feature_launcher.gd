@@ -1,23 +1,28 @@
 extends Control
 
 const Trial = preload("res://scripts/physical_actor_trial.gd")
+const FEATURE_SCENES := {
+	"shared_workbench":"res://main.tscn", "play_session":"res://main.tscn",
+	"blacksite":"res://main.tscn", "showcase":"res://main.tscn",
+	"actors":"res://main.tscn", "sandbox":"res://main.tscn",
+	"liquid_comparison":"res://main.tscn", "materials_lab":"res://materials_lab.tscn",
+	"persistent_areas":"res://persistent_areas.tscn", "wave_flow":"res://wave_flow_evaluation.tscn",
+	"flight_lab":"res://flight_lab.tscn", "thunderbowl":"res://examples/thunderbowl/thunderbowl.tscn",
+	"physical_actors":"res://examples/thunderbowl/physical_thunderbowl.tscn",
+	"physical_usables":"res://examples/thunderbowl/physical_thunderbowl.tscn",
+	"worldgen":"res://worldgen_workbench.tscn", "semantic_depth":"res://semantic_depth.tscn",
+	"depth":"res://depth_lab.tscn", "deepworks":"res://deepworks.tscn",
+	"player_playground":"res://player_playground.tscn",
+}
+var _launch_pending := false
+var launch_error := ""
+var _launch_status: Label
 
 func _ready() -> void:
-	# A worker-count request only applies at the next new Workbench process.
-	# Read before Main constructs its SimulationWorker; defaults are unchanged.
-	var lab_path: String = "user://cybersand-engine-lab-workers.json"
-	if FileAccess.file_exists(lab_path):
-		var candidate: Variant = JSON.parse_string(FileAccess.get_file_as_string(lab_path))
-		if candidate is Dictionary:
-			var saved: Variant = candidate.get("native_threads")
-			# JSON numbers are floats after parsing, including values saved by
-			# Engine Lab as integers. Refuse fractional, non-finite and invalid
-			# values before conversion instead of silently truncating them.
-			if saved is int or saved is float:
-				var requested: float = float(saved)
-				if is_finite(requested) and requested >= 0.0 and requested <= 32.0 \
-						and requested == floor(requested):
-					ProjectSettings.set_setting("cybersand/native_worker_threads",int(requested))
+	# Read before Main constructs the next session's SimulationWorker, including
+	# an ordinary return to this launcher. An already constructed worker keeps
+	# its request; saving the preference never changes the active native pool.
+	preload("res://scripts/workbench_worker_preferences.gd").apply_for_next_session()
 	# Keep existing direct-launch arguments compatible with the desktop wrapper.
 	var first_launch: bool = not get_tree().has_meta("cybersand_launch_args_consumed")
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
@@ -55,6 +60,10 @@ func _ready() -> void:
 	if first_launch and ("--blacksite-nine" in OS.get_cmdline_user_args() or "--showcase" in OS.get_cmdline_user_args()):
 		get_tree().change_scene_to_file.call_deferred("res://main.tscn")
 		return
+	_build_menu()
+
+
+func _build_menu() -> void:
 	var background := ColorRect.new()
 	background.color = Color(0.025, 0.035, 0.055)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -72,6 +81,11 @@ func _ready() -> void:
 	scroll.add_child(column)
 	_label(column, "CYBERSAND / PLAY & EXPERIMENT", 30)
 	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
+	_launch_status = Label.new()
+	_launch_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_launch_status.text = launch_error
+	_launch_status.visible = not launch_error.is_empty()
+	column.add_child(_launch_status)
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
 	_button(column, "Materials Lab — native inspector, candidate authoring and reproducible tests", "materials_lab")
@@ -110,18 +124,42 @@ func _button(parent: Node, text: String, destination: String) -> void:
 	button.pressed.connect(func() -> void: launch(destination))
 	parent.add_child(button)
 
-func launch(destination: String) -> void:
-	var scene: String = "res://main.tscn"
-	if destination == "materials_lab": scene = "res://materials_lab.tscn"
-	elif destination == "persistent_areas": scene = "res://persistent_areas.tscn"
-	elif destination == "wave_flow": scene = "res://wave_flow_evaluation.tscn"
-	elif destination == "flight_lab": scene = "res://flight_lab.tscn"
-	elif destination == "thunderbowl": scene = "res://examples/thunderbowl/thunderbowl.tscn"
-	elif destination in ["physical_actors", "physical_usables"]: scene = "res://examples/thunderbowl/physical_thunderbowl.tscn"
-	elif destination == "worldgen": scene = "res://worldgen_workbench.tscn"
-	elif destination == "semantic_depth": scene = "res://semantic_depth.tscn"
-	elif destination == "depth": scene = "res://depth_lab.tscn"
-	elif destination == "deepworks": scene = "res://deepworks.tscn"
-	elif destination == "player_playground": scene = "res://player_playground.tscn"
-	get_tree().set_meta("cybersand_feature", destination)
-	get_tree().change_scene_to_file(scene)
+func scene_for_feature(destination: String) -> String:
+	if Trial.contains(destination): return "res://main.tscn"
+	return str(FEATURE_SCENES.get(destination,""))
+
+
+func _request_scene_change(scene: String) -> Error:
+	return get_tree().change_scene_to_file(scene)
+
+
+func _refuse_launch(reason: String) -> bool:
+	launch_error = reason
+	# A direct --workbench launch can fail before the menu was built. Keep
+	# the same recovery choices available instead of leaving an empty scene.
+	if _launch_status == null: _build_menu()
+	_launch_status.text = reason
+	_launch_status.show()
+	return false
+
+
+func launch(destination: String) -> bool:
+	# change_scene_to_file removes this menu immediately, then adds the new
+	# scene at the end of the frame. A second click must not change the accepted
+	# destination or try to reach the SceneTree through a detached menu.
+	if _launch_pending or not is_inside_tree(): return false
+	var tree: SceneTree = get_tree()
+	if tree.current_scene != self: return false
+	var scene := scene_for_feature(destination)
+	if scene.is_empty(): return _refuse_launch("Unknown feature; choose one of the available entries.")
+	var had_feature := tree.has_meta("cybersand_feature")
+	var previous_feature: Variant = tree.get_meta("cybersand_feature") if had_feature else null
+	_launch_pending = true
+	launch_error = ""
+	tree.set_meta("cybersand_feature",destination)
+	var error := _request_scene_change(scene)
+	if error == OK: return true
+	_launch_pending = false
+	if had_feature: tree.set_meta("cybersand_feature",previous_feature)
+	else: tree.remove_meta("cybersand_feature")
+	return _refuse_launch("Could not open this feature (%s). The current selection is unchanged; choose an entry to retry." % error_string(error))

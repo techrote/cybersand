@@ -16,6 +16,7 @@ var _verified_physics_frames: int = 0
 var _terrain_installed: bool = false
 var _terrain_ready: bool = false
 var _adopted: bool = false
+var _retirement: RefCounted
 # Optional Main-thread scalar observer. It is not an ownership/ready signal.
 var diagnostic_observer: Callable
 var _diagnostic_started_usec := 0
@@ -26,9 +27,11 @@ func _diagnostic(phase: String, started_usec: int, details: Dictionary = {}) -> 
 
 func prepare(parent: Node, definitions: Array, epoch: int) -> bool:
 	_diagnostic_started_usec = Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
-	if viewport != null or not Session.valid_definitions(definitions) or epoch < 1:
+	if viewport != null or not Session.valid_definitions(definitions) or epoch < 1 \
+			or (_retirement != null and not _retirement.rows().complete):
 		last_error = "Invalid provisional physical owner configuration"
 		return false
+	_retirement = null
 	_diagnostic("definition_validation",_diagnostic_started_usec,{"expected_epoch":epoch,"actors":definitions.size()})
 	var space_started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
 	viewport = SubViewport.new()
@@ -134,6 +137,34 @@ func verify_physics_frame() -> bool:
 		_last_physics_frame = frame
 	return true
 
+# Diagnostic-only worker observations copied into the existing spawn rows.
+# Only bounded integer scalars with a declared kind suffix are kept, only while
+# an observer is attached, and commit observations only for this owner's own
+# preparation token. No readiness, identity, ownership or receipt uses them.
+const DIAGNOSTIC_SUFFIXES: Array[String] = ["_at_usec","_duration_usec","_duration_nsec","_count","_flag","_id"]
+const MAX_DIAGNOSTIC_FIELDS: int = 48
+var _worker_marks: Dictionary = {}
+var _commit_marks: Dictionary = {}
+
+static func bounded_diagnostics(marks: Dictionary) -> Dictionary:
+	var result := {}
+	for key: Variant in marks:
+		if result.size() >= MAX_DIAGNOSTIC_FIELDS: break
+		if not key is String or not marks[key] is int: continue
+		for suffix: String in DIAGNOSTIC_SUFFIXES:
+			if str(key).ends_with(suffix):
+				result[key] = marks[key]
+				break
+	return result
+
+func observe_worker_admission(marks: Dictionary) -> void:
+	_worker_marks = bounded_diagnostics(marks) if diagnostic_observer.is_valid() else {}
+
+func observe_worker_commit(marks: Dictionary, preparation_token: int) -> void:
+	_commit_marks = {}
+	if diagnostic_observer.is_valid() and preparation_token > 0 and marks.get("preparation_token_id",0) == preparation_token:
+		_commit_marks = bounded_diagnostics(marks)
+
 func install_terrain(chunks: PackedInt32Array) -> bool:
 	var started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
 	if _terrain_installed:
@@ -144,8 +175,11 @@ func install_terrain(chunks: PackedInt32Array) -> bool:
 		last_error = "Provisional terrain snapshot refused"
 		return false
 	_terrain_installed = true
-	_diagnostic("terrain_packet",started,{"chunk_values":chunks.size(),
-		"since_preparation_usec":Time.get_ticks_usec()-_diagnostic_started_usec if _diagnostic_started_usec > 0 else 0})
+	if diagnostic_observer.is_valid():
+		var details: Dictionary = {"chunk_values":chunks.size(),
+			"since_preparation_usec":Time.get_ticks_usec()-_diagnostic_started_usec if _diagnostic_started_usec > 0 else 0}
+		details.merge(_worker_marks)
+		_diagnostic("terrain_packet",started,details)
 	return true
 
 func prepare_terrain_budget(chunks: int = 8, microseconds: int = 2000) -> bool:
@@ -170,10 +204,18 @@ func adopt() -> void:
 	_adopted = true
 	for body: RigidBody2D in bodies(): body.freeze = false
 	if session != null: session.adopt_retained_motion()
-	_diagnostic("physical_adopted",_diagnostic_started_usec,{"frozen_physics_frames":_verified_physics_frames})
+	if diagnostic_observer.is_valid():
+		var details: Dictionary = {"frozen_physics_frames":_verified_physics_frames}
+		details.merge(_commit_marks)
+		_diagnostic("physical_adopted",_diagnostic_started_usec,details)
 
 func close() -> void:
-	_close_prepared_owner()
+	# Reference and trial owners implement this hook without an articulated
+	# session. Their bridge must retire before the private viewport is freed.
+	if session != null or _retirement == null:
+		_close_prepared_owner()
+	elif _retirement != null:
+		_retirement.retry()
 	if viewport != null:
 		viewport.free()
 		viewport = null
@@ -183,4 +225,16 @@ func close() -> void:
 func _close_prepared_owner() -> void:
 	if session != null:
 		session.close()
+		# prepare() may refuse and close internally before Main ever receives a
+		# pending candidate. Keep raw-resource/World custody reachable after the
+		# session and viewport disappear, so the caller can retain it on failure.
+		_retirement = session.retirement_custody()
 		session = null
+
+
+func retirement_custody() -> RefCounted:
+	return _retirement
+
+
+func retirement_rows() -> Dictionary:
+	return _retirement.rows() if _retirement != null else {"complete":false,"reason":"candidate_not_closed"}

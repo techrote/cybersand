@@ -39,6 +39,13 @@ class PersistentCommandTests(unittest.TestCase):
                     for bad in [profile_path.replace(profile, "profile-deadbeef"),
                                 profile_path.replace("10", "11"), artifacts + sep + ".." + sep + profile]:
                         self.assertNotIn("--persistent-profile=" + bad, expected)
+                    reflow_name = "test_workbench_persistent_reflow"
+                    reflow_artifacts = shard + reflow_name + "-artifacts"
+                    (original / (reflow_name + "-artifacts") / profile).mkdir(parents=True, exist_ok=True)
+                    reflow = runner.Case(reflow_name, ("--script", "res://reflow.gd"), 120, 1, True)
+                    self.assertEqual(command_proof.shard_case_command("godot", reflow, platform,
+                        project, 10, original)[-4:], ["--", "--persistent-start-paused",
+                        "--persistent-profile=" + reflow_artifacts + sep + profile, "--wb-evidence=" + reflow_artifacts])
                     launcher = runner.Case("test_persistent_areas_ordinary_launcher", ("--script", "res://launcher.gd"), 120, 1)
                     self.assertEqual(command_proof.shard_case_command("godot", launcher, platform,
                         project, 10, original)[-2:], ["--", "--workbench"])
@@ -93,6 +100,20 @@ class LinuxCoverageTests(unittest.TestCase):
 
     def verify(self):
         return subject.verify(self.root, **self.options)
+
+    def test_contradictory_duplicate_exit_and_nonfinite_receipt_are_rejected(self):
+        path = self.reports[0]
+        raw = path.read_text()
+        mutations = (raw.replace('"returncode": 0', '"returncode": 19, "returncode": 0', 1),
+                     raw[:-1] + ', "untrusted_metric": NaN}',
+                     raw[:-1] + ', "untrusted_metric": 1e999}')
+        for changed in mutations:
+            with self.subTest(receipt=changed[-80:]):
+                path.write_text(changed)
+                with self.assertRaises(ValueError):
+                    self.verify()
+        path.write_text(raw)
+        self.assertEqual(self.verify()["status"], "passed")
 
     def test_selected_mixed_attempt_reports_keep_strict_source_and_artifact_binding(self):
         receipt = {"shards": {}}

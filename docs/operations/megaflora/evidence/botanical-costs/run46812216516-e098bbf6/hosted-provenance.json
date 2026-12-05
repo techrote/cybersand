@@ -1,0 +1,38 @@
+{
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15575013836/zip",
+    "created_at": "2026-12-02T06:00:42Z",
+    "digest": "sha256:7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+    "expired": false,
+    "expires_at": "2027-03-02T04:46:04Z",
+    "id": 15575013836,
+    "name": "megaflora-002-botanical-costs-e098bbf679189432328120f0b064029af3fe7bc0-46812216516-1",
+    "size_in_bytes": 14086594,
+    "updated_at": "2026-12-02T06:00:42Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15575013836",
+    "workflow_run": {
+      "head_branch": "renaissance/megaflora-002",
+      "head_repository_id": 1350077435,
+      "head_sha": "e098bbf679189432328120f0b064029af3fe7bc0",
+      "id": 46812216516,
+      "repository_id": 1350077435
+    }
+  },
+  "artifact_sha256_verified": true,
+  "current_candidate_source": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "job_conclusion": "failure",
+  "job_id": 143225010603,
+  "job_log": {
+    "file": "hosted-job.log.gz",
+    "gzip_sha256": "176457b263494342226ef7095552382a4a57cd2e4409a394fce62b354e722917",
+    "raw_bytes": 152735,
+    "raw_utf8_sha256": "9d2df8b4f7ad0a1cb1182c145a64d2ebc5cf20499dcac91b639da00900fee8a3",
+    "verified_lossless": true
+  },
+  "job_log_origin": "Decoded original GitHub Actions job log fetched by the Dendrogenesis lane; retained losslessly as UTF-8",
+  "registered_material_gate_is_separate": true,
+  "run_id": 46812216516,
+  "run_started_at": "2026-12-02T04:46:04Z",
+  "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "source_tree": "973b987d7da27c566d779cdf88815c8c56eb869a"
+}

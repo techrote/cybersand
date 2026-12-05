@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.material-closure.actual-controller-review.v1",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "principal_run_id": 47066389080,
+  "run_attempt": 1,
+  "original_artifact_id": 15717910015,
+  "original_artifact_sha256": "3dc13ba2a44199b9553c7f13e606682b5b04cec39d350a4f1ce5399b271259c3",
+  "original_members": {
+    "admission-register.json": {
+      "bytes": 45558,
+      "sha256": "89353ead5570d819f583bec8cf5fad8dee0eabff9948c598b0b5579eca28aade"
+    },
+    "attempt-1.json": {
+      "bytes": 147359,
+      "sha256": "1d36c20c0d09e697940579c12b75a441e95bfe18b69ecd062234cf1b6587ed7b"
+    }
+  },
+  "frozen_reducer_sha256": "0dcb0f6cab3146773a0470dda379c76408fec177af220123d081700465b598d8",
+  "original_register_reproduced_exactly": true,
+  "fresh_snapshot_preserves_all_gate_identity_and_disposition_fields": true,
+  "fresh_comparison_excludes_only": [
+    "observed_at",
+    "snapshot_sha256"
+  ],
+  "fresh_snapshot_sha256": "7bb96d5ab8385913d8db9363df43c46d8f690eef65f3ea592f6ab40aad9b74b1",
+  "requirement_count": 22,
+  "status_counts": {
+    "passed": 20,
+    "failed": 2
+  },
+  "blocking_requirements": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024"
+  ],
+  "controller_job_id": 144243703338,
+  "controller_conclusion": "failure",
+  "publisher_job_id": 144244313382,
+  "publisher_conclusion": "skipped",
+  "runtime_publication_executed": false,
+  "review_reader_sha256": "2fea9b9a532726b12403d9d6989df352da1698f39dc1bbd1b1e3e8b4a3cc6c1e",
+  "scope": "Original22 execution gates only. The separate45-record review retains scientific, tail, custody and owner requirements. Compact delivery is separate."
+}

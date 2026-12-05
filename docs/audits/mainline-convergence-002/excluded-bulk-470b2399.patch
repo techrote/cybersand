@@ -1,0 +1,458 @@
+diff --git a/native/include/cybersand/liquid_run_receipt_native_capture.hpp b/native/include/cybersand/liquid_run_receipt_native_capture.hpp
+index da7ab9b1f6c0d995a6a8c366d0d676c50b47f74d..0023df762ad3b15d763084f718cf1623b54669f1 100644
+--- a/native/include/cybersand/liquid_run_receipt_native_capture.hpp
++++ b/native/include/cybersand/liquid_run_receipt_native_capture.hpp
+@@ -38,6 +38,40 @@ inline Digest capture_native_payload(const World& world, const SetupDescriptor&
+     return out.finish();
+ }
+ 
++// The fresh builder already owns the immutable canonical tuple count. Use it
++// only for the byte-stream header: every actual stored domain cell is still
++// inspected, and the independently observed count must agree. The builder
++// additionally compares this actual digest with the immutable payload digest.
++// No caller-supplied count or sparse expected-coordinate readback is admitted.
++inline Digest capture_prepared_native_payload(const World& world,
++                                              const normalization::PreparedSetup& prepared) {
++    const auto& setup = prepared.setup_descriptor();
++    validate_setup_descriptor(setup);
++    if (world.has_failed() || world.tick_index() != world.completed_tick_index())
++        throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
++    const auto& config = world.config();
++    const auto& d = setup.domain;
++    std::vector<World::StoredCellValue> row(d.width);
++    const auto expected_count = static_cast<std::uint64_t>(prepared.final_cells().size());
++    normalization::detail::PayloadHashWriter out(config.water_experiment_policy.mass_bits(),
++        config.ambient_temperature, d, expected_count);
++    std::uint64_t actual_count = 0;
++    for (std::uint32_t dy = 0; dy < d.height; ++dy) {
++        const auto y = d.y + dy;
++        world.copy_stored_cells({d.x, y, static_cast<std::int64_t>(d.width), 1}, row);
++        for (std::uint32_t dx = 0; dx < d.width; ++dx) {
++            const auto& value = row[dx];
++            if (value.material != Material::Empty || value.temperature != config.ambient_temperature) {
++                ++actual_count;
++                out.cell(d.x + dx, y, value.material, value.state_a, value.state_b, value.temperature);
++            }
++        }
++    }
++    if (actual_count != expected_count)
++        throw std::logic_error("prepared World canonical cell count differs from immutable setup");
++    return out.finish();
++}
++
+ inline NativeFacts capture_native_facts(const World& world, const SetupDescriptor& setup) {
+     NativeFactValues value;
+     value.prepared_native_payload = capture_native_payload(world, setup);
+diff --git a/native/include/cybersand/prepared_world.hpp b/native/include/cybersand/prepared_world.hpp
+index aa6b463bcda9528166d817b39b60fb307303d009..7a243193c43608f8ad32efe09045aea1ce46e79c 100644
+--- a/native/include/cybersand/prepared_world.hpp
++++ b/native/include/cybersand/prepared_world.hpp
+@@ -149,14 +149,9 @@ public:
+             } catch (const std::runtime_error& capacity) {
+                 return refused(LiquidPolicyRefusalCode::CapacityRefused, capacity.what());
+             }
+-            for (const auto& cell : prepared.final_cells()) {
+-                if (cell.material != Material::Empty &&
+-                    !candidate->set_cell_state(cell.x, cell.y, cell.material, cell.state_a, cell.state_b))
+-                    throw std::logic_error("validated prepared tuple was not installed");
+-                candidate->set_temperature(cell.x, cell.y, cell.temperature);
+-            }
++            candidate->install_prepared_cells(prepared);
+             lap(&PreparationTiming::install_us);
+-            const auto actual_payload = receipt::capture_native_payload(*candidate, prepared.setup_descriptor());
++            const auto actual_payload = receipt::capture_prepared_native_payload(*candidate, prepared);
+             lap(&PreparationTiming::capture_us);
+             if (actual_payload != prepared.native_payload_hash())
+                 throw std::logic_error("prepared World does not match the immutable final setup payload");
+diff --git a/native/include/cybersand/world.hpp b/native/include/cybersand/world.hpp
+index 531a497ef7d00f6b28c3fd5f7ae4df9d3b7fa1de..68da21a970a726e3bab09abe021518faaf1edc60 100644
+--- a/native/include/cybersand/world.hpp
++++ b/native/include/cybersand/world.hpp
+@@ -31,6 +31,7 @@ namespace cybersand {
+ 
+ class RenderSnapshotExchange;
+ class PreparedWorldBuilder;
++namespace normalization { class PreparedSetup; }
+ 
+ enum class SimulationBackend : std::uint8_t {
+     SerialInPlace = 0,
+@@ -608,6 +609,7 @@ private:
+         std::optional<LiquidStateProjection> projection) const;
+     friend class PhysicalStateHashOracle;
+     friend class PreparedWorldBuilder;
++    friend class PreparedWorldInstallationOracle;
+     friend class RenderSnapshotExchange;
+ 
+     struct Chunk;
+@@ -822,6 +824,14 @@ private:
+                                  JobEffects* effects, bool external = false,
+                                  bool reaction_product = false,
+                                  QuantityCause quantity_cause = {});
++    [[nodiscard]] bool write_cell_at(std::int64_t x, std::int64_t y,
++        const Address& target, Chunk& chunk, Material material,
++        std::uint16_t state_a_value, std::uint8_t state_b_value,
++        JobEffects* effects, bool external, bool reaction_product,
++        QuantityCause quantity_cause);
++    // Only PreparedWorldBuilder calls this, after immutable tuple validation
++    // and full thermal reservation on its private, fresh candidate.
++    void install_prepared_cells(const normalization::PreparedSetup& setup);
+     void initialize_quantity_ledger(const QuantityConstructionSeed& seed);
+     void reset_quantity_ledger() noexcept;
+     void record_quantity_transition(Material before, std::uint16_t before_visible,
+diff --git a/native/src/world.cpp b/native/src/world.cpp
+index 763b097b6020948b20d174ed48fb7cdbe5d5c81b..69a3d9d7238e1c8bcfbdc55e1a210ce338d0c1fb 100644
+--- a/native/src/world.cpp
++++ b/native/src/world.cpp
+@@ -2014,6 +2014,26 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
+         preflight_absent_quantity(material, state_a_value, quantity_cause);
+         chunk = &ensure_chunk(target.chunk);
+     }
++    return write_cell_at(x, y, target, *chunk, material, state_a_value, state_b_value,
++                         effects, external, reaction_product, quantity_cause);
++}
++
++// Share the authoritative mutation body without adding another call/argument
++// shuffle to every ordinary live write. Both callers are in this translation
++// unit; the prepared caller also exposes its constant fresh-world arguments.
++#if defined(_MSC_VER)
++__forceinline
++#elif defined(__GNUC__) || defined(__clang__)
++inline __attribute__((always_inline))
++#else
++inline
++#endif
++bool World::write_cell_at(std::int64_t x, std::int64_t y,
++                         const Address& target, Chunk& storage, Material material,
++                         std::uint16_t state_a_value, std::uint8_t state_b_value,
++                         JobEffects* effects, bool external, bool reaction_product,
++                         QuantityCause quantity_cause) {
++    auto* chunk = &storage;
+     auto& cell = chunk->cells[target.index];
+     // Any admitted non-transport write retires provenance, including no-op paint.
+     if (chunk->granular_arrivals) (*chunk->granular_arrivals)[target.index] = 0;
+@@ -2343,6 +2363,51 @@ bool World::set_cell_state(std::int64_t x, std::int64_t y, Material material,
+     return write_cell(x, y, material, state_a_value, state_b_value, nullptr, true);
+ }
+ 
++void World::install_prepared_cells(const normalization::PreparedSetup& setup) {
++    if (tick_failed_ || tick_in_progress_ || tick_index_ != 0 || completed_tick_index_ != 0 ||
++        quantity_.construction.has_value() || setup.mass_bits() != config_.water_experiment_policy.mass_bits() ||
++        setup.ambient_temperature() != config_.ambient_temperature)
++        throw std::logic_error("prepared installation requires a fresh private candidate");
++    const auto cells = setup.final_cells();
++    std::size_t next = 0;
++    while (next < cells.size()) {
++        const auto& first = cells[next];
++        const auto start = address(first.x, first.y);
++        auto* chunk = find_chunk(start.chunk);
++        if (chunk == nullptr || chunk->temperatures == nullptr)
++            throw std::logic_error("prepared installation requires reserved cell and thermal storage");
++        // The immutable payload is sorted by y, then x. Keep that order,
++        // including immediate activity/neighbour/discovery effects: batching
++        // wakeup after filling a chunk would change the scalar initial state.
++        const auto remaining = static_cast<std::int64_t>(config_.chunk_size - start.local_x);
++        do {
++            const auto& value = cells[next];
++            const auto offset = value.x - first.x;
++            auto target = start;
++            target.local_x += static_cast<std::int32_t>(offset);
++            target.index += static_cast<std::size_t>(offset);
++            if (value.material != Material::Empty &&
++                !write_cell_at(value.x, value.y, target, *chunk, value.material,
++                    value.state_a, value.state_b, nullptr, true, false,
++                    {QuantityKind::ExternalEdit, kQuantityNoRule}))
++                throw std::logic_error("validated prepared tuple was not installed");
++            // reserve_temperature_region initializes every lane at ambient;
++            // material installation preserves it. Reuse the same resolved
++            // target, retaining set_temperature's exact changed-write effects.
++            auto& temperature = (*chunk->temperatures)[target.index];
++            if (temperature != value.temperature) {
++                temperature = value.temperature;
++                chunk->changed_this_tick = true;
++                mark_cell_dirty(*chunk, target.local_x, target.local_y);
++                wake_cell_neighborhood(value.x, value.y);
++                dirty_discovery_cell(value.x, value.y, soliding::ProducerReason::DirectMutation);
++            }
++            ++next;
++        } while (next < cells.size() && cells[next].y == first.y &&
++                 cells[next].x - first.x < remaining);
++    }
++}
++
+ void World::set_simulation_region(std::optional<RectI64> region) {
+     if (region.has_value() && (region->width <= 0 || region->height <= 0)) {
+         throw std::invalid_argument("simulation region dimensions must be positive");
+diff --git a/native/tests/prepared_world_installation_reference.hpp b/native/tests/prepared_world_installation_reference.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..3935a411aaa7770465a6de9c55a60d78658b483c
+--- /dev/null
++++ b/native/tests/prepared_world_installation_reference.hpp
+@@ -0,0 +1,43 @@
++#pragma once
++
++// Regression-only scalar constructor. It deliberately retains the pre-bulk
++// public setters and their original per-tuple ordering, independent of the
++// production row-run installation loop. No production caller includes it.
++#include "cybersand/prepared_world.hpp"
++
++namespace cybersand {
++class PreparedWorldInstallationOracle {
++public:
++    static std::unique_ptr<World> scalar_world(
++        const WorldConfig& config, const normalization::PreparedSetup& setup) {
++        auto world = std::make_unique<World>(config);
++        const auto& domain = setup.domain();
++        const auto halo = static_cast<std::int64_t>(std::max(config.chunk_size, config.maximum_rule_radius));
++        world->reserve_temperature_region({domain.x - halo, domain.y - halo,
++            static_cast<std::int64_t>(domain.width) + 2 * halo,
++            static_cast<std::int64_t>(domain.height) + 2 * halo});
++        for (const auto& cell : setup.final_cells()) {
++            if (cell.material != Material::Empty &&
++                !world->set_cell_state(cell.x, cell.y, cell.material, cell.state_a, cell.state_b))
++                throw std::logic_error("scalar reference tuple was not installed");
++            world->set_temperature(cell.x, cell.y, cell.temperature);
++        }
++        const auto quantity = world->water_quantity({domain.x, domain.y, domain.width, domain.height});
++        QuantityConstructionSeed seed;
++        seed.mass_bits = setup.mass_bits();
++        seed.baseline_water = seed.expected_final_water = quantity;
++        seed.original_setup_identity = seed.prepared_setup_identity = setup.setup_hash();
++        seed.original_payload_digest = seed.prepared_payload_digest = setup.native_payload_hash();
++        if (const auto& normalization = setup.normalization_receipt()) {
++            seed.baseline_water = normalization->totals().water_before;
++            seed.normalization_produced = normalization->totals().positive_delta;
++            seed.normalization_consumed = normalization->totals().negative_delta;
++            seed.original_setup_identity = normalization->setup_before_hash();
++            seed.original_payload_digest = normalization->payload_before_hash();
++            seed.normalization_receipt_digest = normalization->receipt_hash();
++        }
++        world->initialize_quantity_ledger(seed);
++        return world;
++    }
++};
++} // namespace cybersand
+diff --git a/native/tests/test_liquid_run_receipt.cpp b/native/tests/test_liquid_run_receipt.cpp
+index 3b9d0ed73c4ce2d7fedd13b481f97cbfac9254d2..9eae5646057777ca8c612a64dec33f6e784e940b 100644
+--- a/native/tests/test_liquid_run_receipt.cpp
++++ b/native/tests/test_liquid_run_receipt.cpp
+@@ -1,4 +1,6 @@
+ #include "cybersand/prepared_world.hpp"
++#include "cybersand/material_rules.hpp"
++#include "prepared_world_installation_reference.hpp"
+ #include <filesystem>
+ #include <cstdlib>
+ #include <type_traits>
+@@ -114,6 +116,205 @@ void prepared_world_transactions() {
+     }
+     expect(live->physical_state_hash()==retained_hash,"prepared candidate work changed retained live World");
+ }
++
++void prepared_payload_full_scan_guards() {
++    normalization::FinalSetupInput input;
++    input.setup = descriptor();
++    input.cells = {{1,1,Material::Water,255,0,200}, {2,1,Material::Sand,17,23,444},
++                   {7,7,Material::Empty,0,0,-99}, {0,0,Material::Empty,0,0,200}};
++    auto normalized = boxed(normalization::PreparedSetup::prepare(input,
++        normalization::WaterQuantityRegime::Fractional, normalization::NormalizationOptIn::None));
++    expect(std::holds_alternative<normalization::PreparedSetup>(*normalized), "capture guard setup refused");
++    const auto& prepared = std::get<normalization::PreparedSetup>(*normalized);
++    expect(prepared.final_cells().size() == 3, "capture guard canonical count fixture is wrong");
++    auto config = std::make_unique<WorldConfig>();
++    const auto fresh = [&] { return PreparedWorldInstallationOracle::scalar_world(*config, prepared); };
++    auto reference = fresh();
++    expect(capture_prepared_native_payload(*reference, prepared) == prepared.native_payload_hash() &&
++           capture_prepared_native_payload(*reference, prepared) == capture_native_payload(*reference, input.setup),
++           "single-pass payload differs from immutable bytes or independent two-pass capture");
++    const auto count_refuses = [&](auto mutate) {
++        auto world = fresh(); mutate(*world);
++        bool rejected = false;
++        try { (void)capture_prepared_native_payload(*world, prepared); }
++        catch (const std::logic_error& error) {
++            rejected = std::string_view(error.what()) ==
++                "prepared World canonical cell count differs from immutable setup";
++        }
++        expect(rejected, "single-pass payload accepted a missing or extra canonical cell");
++    };
++    count_refuses([](World& world) { world.set(6,6,Material::Wall); });
++    count_refuses([](World& world) { world.set(1,1,Material::Empty); });
++    count_refuses([](World& world) { world.set_temperature(0,0,201); });
++    count_refuses([](World& world) { world.set_temperature(7,7,200); });
++    const auto digest_rejects = [&](auto mutate) {
++        auto world = fresh(); mutate(*world);
++        const auto actual = capture_prepared_native_payload(*world, prepared);
++        expect(actual == capture_native_payload(*world, input.setup),
++               "single-pass changed payload differs from independent two-pass capture");
++        expect(actual != prepared.native_payload_hash(),
++               "prepared digest guard accepted changed actual cells with equal canonical count");
++    };
++    digest_rejects([](World& world) { (void)world.set_cell_state(2,1,Material::Sand,18,23); });
++    digest_rejects([](World& world) { world.set_temperature(2,1,445); });
++    digest_rejects([](World& world) { world.set(2,1,Material::Stone); });
++    digest_rejects([](World& world) {
++        world.set(1,1,Material::Empty); world.set(6,6,Material::Water);
++    });
++    reference->configure_transient_obstacles({0,0,8,8});
++    (void)reference->set_transient_obstacle(2,1,1);
++    expect(capture_prepared_native_payload(*reference, prepared) == prepared.native_payload_hash(),
++           "single-pass capture inspected visible mask state instead of stored authority");
++    input.cells.clear();
++    auto empty_setup = boxed(normalization::PreparedSetup::prepare(input,
++        normalization::WaterQuantityRegime::Fractional, normalization::NormalizationOptIn::None));
++    expect(std::holds_alternative<normalization::PreparedSetup>(*empty_setup), "empty capture setup refused");
++    const auto& empty = std::get<normalization::PreparedSetup>(*empty_setup);
++    auto empty_world = PreparedWorldInstallationOracle::scalar_world(*config, empty);
++    expect(capture_prepared_native_payload(*empty_world, empty) == empty.native_payload_hash() &&
++           capture_prepared_native_payload(*empty_world, empty) == capture_native_payload(*empty_world, input.setup),
++           "single-pass empty payload differs");
++}
++
++void prepared_installation_scalar_equivalence() {
++    struct Case { const char* name; bool wave; int water_family; std::uint32_t workers;
++                  std::int32_t chunk; bool serial; bool discovery; int ticks; };
++    const Case cases[] = {
++        {"current", false, 1, 1, 64, false, false, 800},
++        {"wave", true, 1, 4, 128, false, false, 800},
++        {"pressure", false, 3, 1, 64, false, false, 320},
++        {"inertial", false, 4, 4, 128, false, false, 320},
++        {"serial-nonpower", false, 1, 1, 96, true, false, 320},
++        {"discovery", false, 1, 4, 64, false, true, 320},
++        {"normalized-whole", false, 2, 1, 64, false, false, 320},
++    };
++    std::size_t compared_ticks = 0;
++    for (const auto& item : cases) {
++        auto config = std::make_unique<WorldConfig>();
++        config->worker_threads = item.workers;
++        config->chunk_size = item.chunk;
++        config->maximum_chunk_count = config->active_chunk_capacity = 256;
++        config->active_core_capacity = 256;
++        config->backend = item.serial ? SimulationBackend::SerialInPlace : SimulationBackend::PhasedInPlace;
++        config->wave_flow.enabled = item.wave;
++        config->settled_discovery_enabled = item.discovery;
++        config->physics_diagnostics.enabled = true;
++        if (item.water_family != 1) {
++            auto words = LiquidSolverPolicy::default_request();
++            words[21] = item.water_family;
++            const auto policy = LiquidSolverPolicy::decode(std::span<const std::int32_t>(words));
++            expect(policy.accepted(), "scalar installation policy fixture refused");
++            config->liquid_solver_policy = *policy.policy;
++            if (item.water_family == 4) config->maximum_rule_radius = 3;
++        }
++        normalization::FinalSetupInput input;
++        input.setup.domain = {-70, -67, 160, 144};
++        input.ambient_temperature = config->ambient_temperature;
++        input.mass_bits = config->water_experiment_policy.mass_bits();
++        // Negative origins, chunk/block seams and sparse row gaps exercise
++        // address reuse. Reverse author order also requires canonical sorting.
++        for (std::int64_t y = -65; y < 73; ++y) for (std::int64_t x = -68; x < 88; ++x) {
++            Material material = Material::Empty;
++            if (y == 71 || x == -67 || x == 86) material = Material::Wall;
++            else if (y > 48 && x < -20) material = Material::Water;
++            else if (y > 39 && y < 48 && x > 22 && x < 56) material = Material::Sand;
++            else if (y == 32 && x > -6 && x < 14) material = Material::Oil;
++            else if (y == 31 && x == 0) material = Material::Fire;
++            else if (y == -1 && (x == -1 || x == 63 || x == 64)) material = Material::Stone;
++            const bool thermal = (x == -32 && y == -32) || (x == 32 && y == 32) ||
++                                 (x == -65 && y == 50);
++            if (material == Material::Empty && !thermal) continue;
++            const auto& descriptor = MaterialRules::descriptor(material);
++            const auto mass = static_cast<std::uint16_t>(item.wave && x == -60 ? 1024U :
++                item.water_family == 2 && x == -60 ? 127U : 255U);
++            input.cells.push_back({x, y, material,
++                static_cast<std::uint16_t>(material == Material::Water ? mass : descriptor.initial_state_a),
++                descriptor.initial_state_b,
++                thermal ? static_cast<std::int16_t>(x < 0 ? -273 : 1777) : config->ambient_temperature});
++        }
++        std::reverse(input.cells.begin(), input.cells.end());
++        const auto opt_in = item.water_family == 2 ? normalization::NormalizationOptIn::WaterNormalizeV1
++                                                  : normalization::NormalizationOptIn::None;
++        auto result = boxed(PreparedWorldBuilder::prepare(*config, input, opt_in));
++        expect(std::holds_alternative<PreparedWorld>(*result), "bulk preparation fixture refused");
++        auto& prepared = std::get<PreparedWorld>(*result);
++        auto reference = PreparedWorldInstallationOracle::scalar_world(*config, prepared.setup());
++        const auto setup = prepared.setup().setup_descriptor();
++        auto candidate = prepared.take_world();
++        const auto same = [&] {
++            expect(candidate->physical_state_hash() == reference->physical_state_hash(),
++                   "bulk/scalar physical state differs");
++            expect(candidate->state_hash() == reference->state_hash() &&
++                   candidate->content_hash() == reference->content_hash(), "bulk/scalar cell state differs");
++            expect(candidate->quantity_ledger() == reference->quantity_ledger(), "bulk/scalar quantity differs");
++            expect(candidate->hard_surface_revision() == reference->hard_surface_revision(),
++                   "bulk/scalar hard-surface revision differs");
++            const auto* a = candidate->physics_diagnostics();
++            const auto* b = reference->physics_diagnostics();
++            expect(a && b && a->used == b->used && a->overflow == b->overflow,
++                   "bulk/scalar physics totals differ");
++            for (std::size_t i = 0; i < a->entries.size(); ++i)
++                expect(a->entries[i].key == b->entries[i].key && a->entries[i].count == b->entries[i].count,
++                       "bulk/scalar physics event counts differ");
++        };
++        same();
++        if (!item.wave && !item.discovery)
++            expect(candidate->save_physical_state() == reference->save_physical_state(),
++                   "bulk/scalar initial continuation bytes differ");
++        expect(capture_native_payload(*candidate, setup) == capture_native_payload(*reference, setup),
++               "bulk/scalar native payload digest differs");
++        expect(capture_prepared_native_payload(*candidate, prepared.setup()) ==
++                   capture_native_payload(*reference, setup) &&
++               capture_prepared_native_payload(*reference, prepared.setup()) == prepared.setup().native_payload_hash(),
++               "single-pass capture differs across exact scalar/bulk setup families");
++        const auto a_dirty = candidate->take_dirty_chunks();
++        const auto b_dirty = reference->take_dirty_chunks();
++        expect(a_dirty.size() == b_dirty.size(), "bulk/scalar dirty chunk counts differ");
++        for (std::size_t i = 0; i < a_dirty.size(); ++i) {
++            const auto& a = a_dirty[i]; const auto& b = b_dirty[i];
++            expect(a.chunk == b.chunk && a.local_rect.x == b.local_rect.x && a.local_rect.y == b.local_rect.y &&
++                   a.local_rect.width == b.local_rect.width && a.local_rect.height == b.local_rect.height,
++                   "bulk/scalar dirty rectangles differ");
++        }
++        const auto a_hard = candidate->take_hard_surface_invalidation();
++        const auto b_hard = reference->take_hard_surface_invalidation();
++        expect(a_hard.full_refresh == b_hard.full_refresh && a_hard.tiles == b_hard.tiles,
++               "bulk/scalar hard-surface invalidation differs");
++        for (int tick = 0; tick < item.ticks; ++tick) {
++            const auto a = candidate->tick(); const auto b = reference->tick();
++            expect(a.tick == b.tick && a.visited_cells == b.visited_cells && a.moved_cells == b.moved_cells &&
++                   a.active_chunks_before == b.active_chunks_before && a.active_chunks_after == b.active_chunks_after &&
++                   a.active_blocks_after == b.active_blocks_after && a.dirty_chunks == b.dirty_chunks &&
++                   a.scheduled_cores == b.scheduled_cores && a.phase_jobs == b.phase_jobs &&
++                   a.chunk_allocations == b.chunk_allocations &&
++                   a.temperature_field_allocations == b.temperature_field_allocations &&
++                   a.deferred_events == b.deferred_events, "bulk/scalar progression/activity differs");
++            expect(candidate->state_hash() == reference->state_hash() &&
++                   candidate->content_hash() == reference->content_hash(), "bulk/scalar tick state differs");
++            if ((tick + 1) % 32 == 0) same();
++            ++compared_ticks;
++        }
++        same();
++        if (!item.wave && !item.discovery)
++            expect(candidate->save_physical_state() == reference->save_physical_state(),
++                   "bulk/scalar final continuation bytes differ");
++        else {
++            for (const auto* world : {candidate.get(), reference.get()}) {
++                bool save_refused = false;
++                try { (void)world->save_physical_state(); }
++                catch (const std::logic_error& error) {
++                    save_refused = std::string_view(error.what()) == (item.wave
++                        ? "wave_flow_v1 physical-state save is not admitted"
++                        : "physical state persistence does not support settled discovery");
++                }
++                expect(save_refused, "bulk/scalar unsupported continuation contract changed");
++            }
++        }
++        std::cout << "[info] prepared bulk/scalar case=" << item.name << " ticks=" << item.ticks << " exact\n";
++    }
++    std::cout << "[info] prepared bulk/scalar cases=" << std::size(cases)
++              << " compared_ticks=" << compared_ticks << " differences=0\n";
++}
+ }
+ void test_liquid_run_receipt_native_identity() {
+     assertions = 0;
+@@ -248,5 +449,7 @@ void test_liquid_run_receipt_native_identity() {
+                       again.canonical_bytes().begin(),again.canonical_bytes().end()),
+            "failed attempts changed the applied receipt");
+     prepared_world_transactions();
++    prepared_payload_full_scan_guards();
++    prepared_installation_scalar_equivalence();
+     std::cout << assertions << " receipt assertions passed; host fields remain explicitly qualified\n";
+ }

@@ -110,7 +110,7 @@ func present_mapping(world_to_local: Transform2D) -> void:
 
 func _point(local: Vector2, allow_outside: bool = false) -> Vector2:
 	var host: Control = bench.host
-	if not allow_outside and host.world_cell_from_local_point(local,true).x < 0:
+	if not allow_outside and host.world_cell_from_pointer_position(local,true).x < 0:
 		return Vector2.INF
 	return host.world_position_from_local_point(local,true)
 
