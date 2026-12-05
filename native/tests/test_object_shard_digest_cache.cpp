@@ -96,9 +96,22 @@ void fragment_clock_and_move() {
     CHECK(p->payload_digest()!=before);exact(*p);exact(*staged);
     Registry moved(std::move(r));exact(*moved.find(parent));exact(*moved.find(child));
 }
+void moved_storage_observation() {
+    Registry r;Handle h;CHECK(r.prepare({17,-4,4,4},1,h)==Outcome::Accepted);
+    auto* original=r.find(h);
+    CHECK(original->set_cell(3,{Material::Wood,0,0,200},Role::Structural,1)==Outcome::Accepted);
+    exact(*original);
+    // Public C++ move operations transfer vector storage. A read of the valid
+    // moved-from value must hash its remaining bounds and empty carrier area,
+    // rather than return the cached digest of material now in another object.
+    Shard moved(std::move(*original));
+    CHECK(original->area()==0);CHECK(moved.area()==16);exact(*original);exact(moved);
+    Shard assigned;assigned=std::move(moved);
+    CHECK(moved.area()==0);CHECK(assigned.area()==16);exact(moved);exact(assigned);
+}
 }
 int main() {
-    mutations_and_refusals();partial_commit_and_reset();fragment_clock_and_move();
+    mutations_and_refusals();partial_commit_and_reset();fragment_clock_and_move();moved_storage_observation();
     std::printf("{\"test\":\"object_shard_exact_digest_cache\",\"checks\":%llu,\"failures\":%llu}\n",
         static_cast<unsigned long long>(checks),static_cast<unsigned long long>(failures));
     return failures?EXIT_FAILURE:EXIT_SUCCESS;
