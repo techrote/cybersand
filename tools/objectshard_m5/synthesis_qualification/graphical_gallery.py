@@ -165,12 +165,26 @@ def run(args, out, report):
         row["rendered_frame_timing"] = reduction["rendered_frame_timing"][len(actual)]
         actual.append(row)
     require(len({item["sha256"] for item in actual}) == len(expected), "Different gallery scenes reuse identical rendered bytes")
-    require({p.name for p in captures.iterdir()} == {item["file"] for item in actual},
+    focused = []
+    require([item["zoom"] for item in terminal["view_captures"]] == [2, 4], "Both actual focus views are required")
+    for item in terminal["view_captures"]:
+        path = Path(item["path"]).resolve()
+        require(path.parent == captures and path.name == "m5-view-%dx.png" % item["zoom"] and item["saved"] is True,
+                "Focus capture escaped its registered evidence path")
+        require(item["display"] == terminal["captures"][0]["display"], "Focus view changed the actual display")
+        row = png_identity(path, item["display"]["rendered_viewport_pixels"])
+        row.update(zoom=item["zoom"], display_observation=item["display"],
+                   outside_clip_pixel=item["outside_clip_pixel"], outside_clip_rgba=item["outside_clip_rgba"])
+        focused.append(row)
+    require(len({item["sha256"] for item in focused + actual}) == len(expected) + 2,
+            "Focus captures duplicate another rendered view")
+    require({p.name for p in captures.iterdir()} == {item["file"] for item in actual + focused},
             "Unregistered captures appeared in the evidence directory")
     require(campaign.source() == identity and campaign.digest(native) == report["native_runtime_sha256"] and
             campaign.digest(rapier_path) == report["rapier_runtime_sha256"] and campaign.digest(executable) == executable_sha,
             "Executable source/runtime changed during actual rendering")
     report.update(ok=True, status="PASS", captures=actual, display=terminal["display"],
+                  view_captures=focused, view_controls=reduction["view_controls"],
                   renderer=terminal["renderer"], rendering_driver=terminal["rendering_driver"],
                   independent_reduction_sha256=campaign.digest(out / "independent-gallery.json"),
                   actual_assertions=terminal["checks"], adverse_controls=len(reduction["adverse_controls"]),

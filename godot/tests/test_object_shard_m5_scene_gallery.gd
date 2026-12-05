@@ -11,6 +11,8 @@ var gallery_captures: Array[Dictionary] = []
 var gallery_catalogue: Dictionary = {}
 var gallery_live_requested: bool = false
 var gallery_live_timing: Dictionary = {}
+var gallery_view_controls: Dictionary = {}
+var gallery_view_captures: Array[Dictionary] = []
 
 
 func gallery_native_catalogue() -> Dictionary:
@@ -403,6 +405,110 @@ func gallery_capture(label: String) -> void:
 		"detail_size":[workshop._detail_scroll.size.x,workshop._detail_scroll.size.y]})
 
 
+func gallery_view_observation() -> Dictionary:
+	var state: Dictionary = gallery_rendered_boundary()
+	state["full_physical"] = tool_snapshot().full_physical
+	state["full_payloads"] = gallery_observation().full
+	return state
+
+
+func gallery_view_capture(zoom: int, clip: Rect2) -> void:
+	var directory: String = OS.get_environment("CYBERSAND_M5_GALLERY_CAPTURE")
+	if directory.is_empty() or DisplayServer.get_name()=="headless":
+		return
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var rendered: Image = root.get_texture().get_image()
+	var path: String = directory.path_join("m5-view-%dx.png" % zoom)
+	var saved: bool = rendered!=null and rendered.save_png(path)==OK
+	check(saved,"actual rendered focus capture %dx" % zoom)
+	var logical_point := Vector2(clip.end.x+8.0,clip.get_center().y)
+	var scale_pixels := Vector2(rendered.get_size())/root.get_visible_rect().size
+	var pixel := Vector2i((logical_point*scale_pixels).floor())
+	var outside_colour: Color = rendered.get_pixelv(pixel)
+	var rgba: Array = [outside_colour.r8,outside_colour.g8,outside_colour.b8,outside_colour.a8]
+	check(rgba==[13,21,27,255],"actual focused World texture and overlays are clipped before the inspector margin")
+	gallery_view_captures.append({"zoom":zoom,"path":path,"saved":saved,
+		"width":rendered.get_width(),"height":rendered.get_height(),"display":workshop._display_observation(true),
+		"outside_clip_logical":[logical_point.x,logical_point.y],"outside_clip_pixel":[pixel.x,pixel.y],"outside_clip_rgba":rgba,
+		"source":"Actual root Viewport image; no resize, crop or synthetic replacement"})
+
+
+func gallery_exercise_view_controls() -> void:
+	var before: Dictionary = gallery_view_observation()
+	var default_origin: Vector2 = workshop._origin
+	var default_scale: float = workshop._scale
+	var clip: Rect2 = workshop._world_view_rect
+	var detail_position: Vector2 = workshop._detail_scroll.position
+	var selected: Dictionary = workshop._selected_shard()
+	var id: int = int(selected.id)
+	var index: int = -1
+	for cell: int in range(selected.roles.size()):
+		if int(selected.roles[cell])==1:
+			index = cell
+			break
+	var local := Vector2(float(index%int(selected.width))+0.5,float(index/int(selected.width))+0.5)
+	var cases: Array[Dictionary] = []
+	for zoom: int in [2,4]:
+		workshop._set_renaissance_view(zoom)
+		await process_frame
+		var sprite: Sprite2D = workshop._sprites[id]
+		var screen: Vector2 = sprite.to_global(local)
+		var hit: Dictionary = workshop._renaissance_body_at(screen)
+		var inspected: Dictionary = workshop._inspect_renaissance_cell(screen)
+		var native_point: Vector2 = workshop._world_sprite.to_local(screen)
+		var hidden_screen: Vector2 = Vector2(clip.end.x+8.0,clip.get_center().y)
+		var hidden_world: Vector2i = Vector2i(workshop._world_sprite.to_local(hidden_screen).floor())
+		var queued_before: int = workshop._authoring_queue.size()
+		var prior_tool: int = workshop._tool
+		workshop._tool = 3
+		var hidden_click := InputEventMouseButton.new()
+		hidden_click.button_index = MOUSE_BUTTON_LEFT
+		hidden_click.pressed = true
+		hidden_click.position = hidden_screen
+		workshop._unhandled_input(hidden_click)
+		var hidden_drag := InputEventMouseMotion.new()
+		hidden_drag.button_mask = MOUSE_BUTTON_MASK_LEFT
+		hidden_drag.position = hidden_screen
+		workshop._unhandled_input(hidden_drag)
+		workshop._tool = prior_tool
+		var hidden_inspection: Dictionary = workshop._inspect_renaissance_cell(hidden_screen)
+		check(hit.get("id",-1)==id and hit.get("cell",-1)==index
+			and inspected.get("representation","")=="full" and int(inspected.local_index)==index,
+			"focused occupied-cell picking uses the exact selected mechanical transform")
+		check(Rect2i(Vector2i.ZERO,workshop._extent).has_point(hidden_world)
+			and workshop._authoring_queue.size()==queued_before and hidden_inspection.get("reason","")=="outside_view",
+			"click and drag outside clipped view cannot edit hidden in-World matter")
+		check(workshop._world_view_rect==clip and workshop._detail_scroll.position==detail_position
+			and workshop._scale==default_scale*float(zoom) and workshop._world_clip.clip_contents
+			and workshop._world_content.global_transform==Transform2D.IDENTITY,
+			"focus changes only presentation origin/scale inside the unchanged clipping rectangle")
+		cases.append({"zoom":zoom,"origin":[workshop._origin.x,workshop._origin.y],"scale":workshop._scale,
+			"focus":[workshop._view_focus_world.x,workshop._view_focus_world.y],
+			"clip":[clip.position.x,clip.position.y,clip.size.x,clip.size.y],"clip_enabled":workshop._world_clip.clip_contents,
+			"content_global_transform":[workshop._world_content.global_transform.x.x,workshop._world_content.global_transform.x.y,
+				workshop._world_content.global_transform.y.x,workshop._world_content.global_transform.y.y,
+				workshop._world_content.global_position.x,workshop._world_content.global_position.y],
+			"detail_position":[workshop._detail_scroll.position.x,workshop._detail_scroll.position.y],
+			"selected_id":str(id),"selected_local_index":index,"selected_local_point":[local.x,local.y],
+			"screen_point":[screen.x,screen.y],"world_point":[native_point.x,native_point.y],"hit":hit,"inspection":inspected,
+			"hidden_screen":[hidden_screen.x,hidden_screen.y],"hidden_world_cell":[hidden_world.x,hidden_world.y],
+			"queued_before":queued_before,"queued_after":workshop._authoring_queue.size(),"hidden_inspection":hidden_inspection})
+		await gallery_view_capture(zoom,clip)
+	workshop._set_renaissance_view(1)
+	await process_frame
+	var after: Dictionary = gallery_view_observation()
+	check(before==after,"focus, input refusal and whole-World restoration preserve complete native/mechanical custody")
+	check(workshop._origin==default_origin and workshop._scale==default_scale and workshop._view_zoom==1,
+		"whole-World restoration reproduces the original default coordinate map")
+	gallery_view_controls = {"before":before,"after":after,"cases":cases,
+		"default_origin":[default_origin.x,default_origin.y],"default_scale":default_scale,
+		"clip":[clip.position.x,clip.position.y,clip.size.x,clip.size.y],"detail_position":[detail_position.x,detail_position.y],
+		"restored_origin":[workshop._origin.x,workshop._origin.y],"restored_scale":workshop._scale,"restored_zoom":workshop._view_zoom,
+		"extent":[workshop._extent.x,workshop._extent.y],"rendered_status":"PASS" if gallery_view_captures.size()==2 else "NOT_RUN",
+		"scope":"Presentation-only focus; native cells outside the view and original World extent retain their owners"}
+
+
 func gallery_button_rects(node: Node, values: Array[Dictionary]) -> void:
 	if node is BaseButton and node.is_visible_in_tree():
 		var rectangle: Rect2 = node.get_global_rect()
@@ -433,6 +539,7 @@ func gallery_layout() -> Dictionary:
 		"detail_position":[workshop._detail_scroll.position.x,workshop._detail_scroll.position.y],
 		"detail_size":[workshop._detail_scroll.size.x,workshop._detail_scroll.size.y],
 		"advanced_visible":workshop._advanced_controls.visible,
+		"cut_target":"compact" if not workshop._compact_cut_target.is_empty() else "full",
 		"scope":"Actual Control geometry; graphical appearance and OS gestures require separate rendered evidence"}
 
 
@@ -602,6 +709,8 @@ func run() -> void:
 			await gallery_case(index)
 			gallery_records[-1]["layout"] = await gallery_layout()
 			await gallery_capture(str(Gallery.ENTRIES[index].key))
+			if index==0:
+				await gallery_exercise_view_controls()
 		gallery_material_tools()
 		workshop._advanced_controls.visible = true
 		gallery_records[-1]["expanded_layout"] = await gallery_layout()
@@ -612,6 +721,7 @@ func run() -> void:
 	print("M5_RENAISSANCE_GALLERY_RESULT ",JSON.stringify({"schema":"cybersand.m5.gallery.actual-engine.v1",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":gallery_records,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"retired":retired,"captures":gallery_captures,
+		"view_controls":gallery_view_controls,"view_captures":gallery_view_captures,
 		"engine_version_info":Engine.get_version_info(),
 		"native_catalogue":gallery_native_catalogue(),
 		"live_rendering_requested":gallery_live_requested,
