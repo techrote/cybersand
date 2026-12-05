@@ -193,3 +193,58 @@ backend resource retirement and strictly advancing reused slot generations.
 It also retains all refused rest preparations and the exact completed native and
 mechanical clocks. First execution is `NOT_RUN` at this registration checkpoint;
 its later source-bound execution must report actual success or failure separately.
+
+## Frozen continuing-lifecycle stress execution
+
+The registered workload completed on exact commit
+`6b7c367b25e4a70fa45dbcc9144ff94f3eb8e9f9`, tree
+`0283337e0c6e47c8dabaacf2076f0e3418da8988`. All 1,689 source inputs and the
+recorded recovered native, selected Rapier and Godot runtime bytes remained
+unchanged. The actual process exited zero in 20.37 seconds with no engine
+diagnostics. This is exploratory Linux execution, not Windows qualification or
+an owner-machine performance measurement.
+
+Independent reduction of the complete retained raw log found:
+
+- 1,022 actual assertions, 171 native intervals and 736 independently checked
+  snapshots in the same World, owner and native motion-lane generation.
+- Three fifteen-cell recuts, six naturally settled seven-cell depositions,
+  six reused slot generations and nine actual compact resources created and
+  acknowledged as freed. Staged recut still uses the existing four-slot envelope;
+  two active compacts is the maximum at the recorded completed observations.
+- All fifteen earlier native claims remain active and fall at least 517 cells.
+  All 42 deposited cells still have their exact ambient RedBrick payload and
+  unprotected native ownership at the final completed frontier.
+- 264 conservative natural-rest refusals retained. No pose, velocity, sleeping
+  flag, angle bound, projection residual limit or natural support predicate was
+  changed to obtain acceptance.
+- Final authored material partition: 548 created, seven explicit authored sinks,
+  484 full-coherent cells, zero compact cells and 57 native cells. All accounting
+  and actual full/compact geometry checks close independently.
+- Twenty adverse evidence controls rejected, including hidden pending custody,
+  foreign native lane identity, altered earlier native deposits, missing physical
+  retirement and changed material totals.
+
+The exact source and reduction receipts are retained in
+[mechanical-stress-custody.json](mechanical-stress-custody.json). The compressed
+raw archive is `qualified-stress-6b7c367b25e4.tar.gz`, 5,157,188 bytes, SHA-256
+`e410797f146e36820e683bd63f08e3b1e21c0cbf24d59b38a761a7e3d0a799cd`.
+
+The first registration source `99f37e3a4` emitted a complete terminal containing
+the same 1,022 assertion claims, but its actual process exited `-9`; it is retained
+as `FAIL_PROCESS_EXIT`, not accepted qualification. Its 278,443,799-byte raw log
+has SHA-256 `f03a0cc68224207c9394cfdb06a890a24ba702feb33633f314a94db684708810`.
+The cause of that termination was not independently established. The successor
+encoded exact occupied source arrays sparsely and stopped repeatedly serializing
+historical capture copies. The physical workload and predicates were unchanged;
+the corrected final raw log is 89,457,035 bytes. Both processes remain recoverable.
+
+The [remaining original identity review](remaining280-admission-review.json)
+retains all 280 original hashes. Its overlapping compact blockers are 226
+non-RedBrick identities, 146 outside the admitted dry hard terrain domain and 25
+over the sixteen-rectangle slot cover. The native cohort records 264 moving
+releases requiring an independently observed exact-grid source and 81 obstructed
+destinations requiring a separately admitted custody protocol. This stress test
+therefore adds zero original comparison identities; the original 405 denominator,
+125 partially exercised identities, zero exact original matched executions and
+all physical failures remain unchanged.

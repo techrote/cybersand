@@ -1,0 +1,356 @@
+{
+  "completion": {
+    "adverse_controls": 20,
+    "checks": 1022,
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "exact_source_and_runtime_unchanged": true,
+    "independent_reduction_sha256": "b4c189ae21f4cba5fe234815cb5351bbfe19bd1ce2054dc8ef4b9c4e415d6156",
+    "process": {
+      "command": [
+        "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/e6cc12d4008b/m5-dynamic/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_recut_continuing_stress.gd",
+        "--",
+        "--rapier-production-owned"
+      ],
+      "cwd": "/workspace/scratch/e6cc12d4008b/m5-dynamic",
+      "diagnostics": [],
+      "joined": true,
+      "log_bytes": 89457035,
+      "log_sha256": "5d829901d840a067a27f5446fcc09c050f8367026c38cd9eb9164a4d284d101d",
+      "log_storage": "streamed directly to file",
+      "pid": 29,
+      "returncode": 0,
+      "seconds": 20.37181301899909,
+      "status": "PROCESS_EXITED",
+      "terminal_count": 1,
+      "timeout_seconds": 600
+    },
+    "qualification": "EXPLORATORY_LOCAL",
+    "source": "6b7c367b25e4a70fa45dbcc9144ff94f3eb8e9f9",
+    "source_inputs": 1689,
+    "tree": "0283337e0c6e47c8dabaacf2076f0e3418da8988"
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "earlier_process_failure": {
+    "archive": "stress-initial-process-failure-99f37e3a4.tar.gz",
+    "archive_bytes": 12223715,
+    "archive_sha256": "4f2de8ab43ca690d33fad0403b693b26bc7b59587b0147e5e4e8dc0ba61de7e7",
+    "cause": "NOT_INDEPENDENTLY_ESTABLISHED",
+    "disposition": "FAIL_PROCESS_EXIT",
+    "raw_log_bytes": 278443799,
+    "raw_log_sha256": "f03a0cc68224207c9394cfdb06a890a24ba702feb33633f314a94db684708810",
+    "returncode": -9,
+    "source": "99f37e3a4ef33e2222fd1ec26697054b1db1f673",
+    "terminal_claimed_checks": 1022,
+    "terminal_claimed_failures": [],
+    "tree": "161a7371a2bc071b46cc28d5772506f54d00d2cf"
+  },
+  "evidence_archive": {
+    "bytes": 5157188,
+    "file": "qualified-stress-6b7c367b25e4.tar.gz",
+    "sha256": "e410797f146e36820e683bd63f08e3b1e21c0cbf24d59b38a761a7e3d0a799cd"
+  },
+  "independent": {
+    "actual_compact_resources_created_and_freed": 9,
+    "actual_native_intervals": 171,
+    "adverse_controls": [
+      {
+        "control": "missing_cycle",
+        "reason": "Predeclared actual stress population changed",
+        "rejected": true
+      },
+      {
+        "control": "changed_rest_bound",
+        "reason": "Predeclared actual stress population changed",
+        "rejected": true
+      },
+      {
+        "control": "dropped_native_readback",
+        "reason": "Incomplete direct native material readback",
+        "rejected": true
+      },
+      {
+        "control": "native_material_changed",
+        "reason": "Direct native material differs from earlier claim",
+        "rejected": true
+      },
+      {
+        "control": "native_claim_retired",
+        "reason": "Active native population differs",
+        "rejected": true
+      },
+      {
+        "control": "child_material_lost",
+        "reason": "Flattened material view differs from authoritative slots",
+        "rejected": true
+      },
+      {
+        "control": "unforced_rest_omitted",
+        "reason": "Retirement attempts outside declared completed interval population",
+        "rejected": true
+      },
+      {
+        "control": "sleep_forged",
+        "reason": "Actual resting observation absent",
+        "rejected": true
+      },
+      {
+        "control": "native_credit_incomplete",
+        "reason": "Incomplete native credit prefix",
+        "rejected": true
+      },
+      {
+        "control": "resource_not_freed",
+        "reason": "Recut source physical retirement missing",
+        "rejected": true
+      },
+      {
+        "control": "unknown_parent_impulse",
+        "reason": "Unexpected physical command",
+        "rejected": true
+      },
+      {
+        "control": "lost_retirement_refusal",
+        "reason": "Natural retirement attempt omitted, duplicated or reordered",
+        "rejected": true
+      },
+      {
+        "control": "wrong_final_census",
+        "reason": "Complete native/full/held/compact material census does not close",
+        "rejected": true
+      },
+      {
+        "control": "pending_completed_interval",
+        "reason": "Native observation has an unregistered held or pending frontier",
+        "rejected": true
+      },
+      {
+        "control": "hidden_pending_preparation",
+        "reason": "Native observation has an unregistered held or pending frontier",
+        "rejected": true
+      },
+      {
+        "control": "pooled_shape_leak",
+        "reason": "Physical shape custody differs",
+        "rejected": true
+      },
+      {
+        "control": "owner_retirement_not_acknowledged",
+        "reason": "Empty compact helper or explicit final owner retirement differs",
+        "rejected": true
+      },
+      {
+        "control": "substituted_native_lane",
+        "reason": "Same-World native owner or lane identity changed",
+        "rejected": true
+      },
+      {
+        "control": "lost_prior_native_deposit",
+        "reason": "Incomplete independent native credit readback",
+        "rejected": true
+      },
+      {
+        "control": "changed_prior_native_deposit",
+        "reason": "Retired native material was erased, changed or protected by another representation",
+        "rejected": true
+      }
+    ],
+    "checks": 1022,
+    "compact_slot_capacity": 4,
+    "cycles": 3,
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "earlier_active_native_claims": 15,
+    "evidence_reduction": "PASS",
+    "final_exact_deposited_native_cells": 42,
+    "final_material_partition": {
+      "authored": 548,
+      "authored_sinks": 7,
+      "coherent": 484,
+      "compact": 0,
+      "native": 57
+    },
+    "independent_snapshots": 736,
+    "log_sha256": "5d829901d840a067a27f5446fcc09c050f8367026c38cd9eb9164a4d284d101d",
+    "maximum_compacts_at_completed_observations": 2,
+    "native_claim_minimum_fall_cells": 517,
+    "natural_refusals": 264,
+    "natural_retirements": [
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "3",
+        "native_tick": "58",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0016784667968754185,
+        "resource": "609"
+      },
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "4",
+        "native_tick": "58",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0017172606222770372,
+        "resource": "611"
+      },
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "6",
+        "native_tick": "115",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0016784667968754185,
+        "resource": "852"
+      },
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "7",
+        "native_tick": "115",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0016784667968754185,
+        "resource": "854"
+      },
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "9",
+        "native_tick": "172",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0016784750934566183,
+        "resource": "1109"
+      },
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "10",
+        "native_tick": "172",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0016784750934566183,
+        "resource": "1111"
+      }
+    ],
+    "ok": true,
+    "original405_new_comparison_identities": 0,
+    "owner_physical_acceptance": false,
+    "physical_disposition": "PASS_BOUNDED_DOMAIN",
+    "recuts": [
+      {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_prepared_point_error": 0.0,
+        "point_velocity": "PASS",
+        "source_atoms": 15
+      },
+      {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_prepared_point_error": 0.0,
+        "point_velocity": "PASS",
+        "source_atoms": 15
+      },
+      {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_prepared_point_error": 0.0,
+        "point_velocity": "PASS",
+        "source_atoms": 15
+      }
+    ],
+    "representation_equivalence": "INCONCLUSIVE",
+    "schema": "cybersand.m5.recut-continuing-stress-reduction.v1",
+    "slot_reuses": [
+      {
+        "new_generation": 5,
+        "old_generation": 2,
+        "slot": 0
+      },
+      {
+        "new_generation": 6,
+        "old_generation": 3,
+        "slot": 1
+      },
+      {
+        "new_generation": 7,
+        "old_generation": 4,
+        "slot": 2
+      },
+      {
+        "new_generation": 8,
+        "old_generation": 5,
+        "slot": 0
+      },
+      {
+        "new_generation": 9,
+        "old_generation": 6,
+        "slot": 1
+      },
+      {
+        "new_generation": 10,
+        "old_generation": 7,
+        "slot": 2
+      }
+    ]
+  },
+  "independent_source_review": "Workbench specialist reviewed exact material closure, actual retirement, generation/resource reuse, pending frontiers and final native readback; source review does not replace exact execution",
+  "owner_physical_acceptance": false,
+  "qualification_scope": "Exploratory source-bound Linux execution using recovered GCC14.2 native runtime; canonical hosted and Windows qualification remain separate",
+  "runtime": {
+    "godot": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native": "7822c45b7b478cd401650335f5d3135c157a2db26852cfddd00c04a22826f9ef",
+    "native_build_inputs_unchanged": true,
+    "native_build_source": "882e1433bed7e1026331804c7706c6455b5a25bb",
+    "rapier": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "source": "6b7c367b25e4a70fa45dbcc9144ff94f3eb8e9f9",
+    "timestamp": "2026-12-05T15:08:04.163187+00:00"
+  },
+  "schema": "cybersand.m5.mechanical-stress-custody.v1"
+}
