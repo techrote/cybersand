@@ -73,3 +73,34 @@ The corrected reader executed against the complete retained raw log with
 Fresh integrated actual-engine execution, frozen-source hosted execution and
 independent Windows extraction remain separate gates. No historical failure,
 source identity, rectangle limit, ordinary capacity or production default changed.
+
+## One physical child installation per requested operation
+
+The recovered `continue_m5_micro_split("", 1)` loop could perform two actual
+child installations and their native acknowledgement in one `Frozen` iteration.
+The new actual-engine witness reproduced that defect before correction: the
+one-operation case installed `[0,0,0,2,0,0,0,0]` new children over eight calls and
+failed its declared bound. The original failing log is retained with SHA-256
+`6112f6eb58946709f7220f29eae0f6323928e43147bd1ec17c356e9ee7326134`.
+
+The corrected owner installs one child per operation and retains `Frozen`
+custody until a separate operation acknowledges both installed resources. The
+source still owns all material during installation. Cancellation/refusal and
+actual shape-reference retirement remain distinct from material commitment.
+Default budget ten still completes the same transaction in one call. Budget
+one now uses ten calls, and budget two uses five.
+
+`test_object_shard_m5_compact_step_budget.gd` independently executes budgets
+1, 2 and 10 with sixteen real full bodies and the original four compact slots.
+The unchanged physical/material readers validate every intermediate frontier,
+exact one-cell authored sink, child mass/motion and actual final disposal.
+Its companion `reduce_compact_step_budget.py` checks the operation sequence,
+installation deltas, deferred custody and unchanged native/mechanical clocks.
+The original seventeen recut cases retain their original population and reader.
+
+The first corrected local probe passed 865 assertions and twelve adverse
+controls. One-operation call maximum was 6.405 ms in this hosted probe; the
+ten-operation complete call was 16.434 ms. These few observations do not
+establish a throughput improvement, an 8 ms general admission guarantee or
+physical owner-machine frame performance. Frozen-source re-execution and the
+independent Workbench pump update are separate integration obligations.

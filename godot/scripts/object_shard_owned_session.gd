@@ -1179,6 +1179,7 @@ func continue_m5_micro_split(stop_after: String = "", max_operations: int = 10) 
 			"Reserved":
 				receipt = _m5_split_operation("micro_split_freeze")
 			"Frozen":
+				var installed_one: bool = false
 				for child_index: int in range(2):
 					var child: Dictionary = split.children[child_index]
 					var raw: Dictionary = _m5_micro_destination._slots[int(child.transaction)]
@@ -1187,12 +1188,18 @@ func continue_m5_micro_split(stop_after: String = "", max_operations: int = 10) 
 					var installed: Dictionary = _m5_micro_destination.install_physics(int(child.transaction),int(child.destination_generation))
 					if not installed.get("accepted",false):
 						return _m5_refusal_with_custody(installed)
+					# One requested operation installs one actual child. Keep the
+					# native Frozen fence until a later operation acknowledges
+					# the complete installed pair; material remains at source.
+					receipt = m5_status()
+					receipt["accepted"] = true
+					receipt["installed_child"] = installed
+					installed_one = true
 					if stop_after == "Child%dInstalled" % child_index:
-						var observed: Dictionary = m5_status()
-						observed["accepted"] = true
-						observed["installed_child"] = installed
-						return observed
-				receipt = _m5_split_operation("micro_split_installed")
+						return receipt
+					break
+				if not installed_one:
+					receipt = _m5_split_operation("micro_split_installed")
 			"Installed":
 				receipt = _m5_split_operation("micro_split_credit")
 			"Credited":
