@@ -2,6 +2,8 @@ extends "res://scripts/object_shard_owned_session.gd"
 
 # Observe, never alter, the selected original case's normal interval protocol.
 # World and solver clocks are separately preserved at every boundary.
+var trace_representation: String = ""
+
 func trace0291(phase: String, receipt: Dictionary = {}) -> void:
 	if not is_instance_valid(_native_world):
 		return
@@ -21,7 +23,7 @@ func trace0291(phase: String, receipt: Dictionary = {}) -> void:
 		bodies.append({"id":str(id),"rid":str(rid.get_id()),"geometry_revision":body.revision,
 			"pose":[pose.origin.x,pose.origin.y,pose.get_rotation()],"velocity":[velocity.x,velocity.y,
 				PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)]})
-	print("M5_0291_BOUNDARY ",JSON.stringify({"phase":phase,"tick":tick,"step":_manual_step_count,
+	print("M5_0291_BOUNDARY ",JSON.stringify({"representation":trace_representation,"phase":phase,"tick":tick,"step":_manual_step_count,
 		"point":[point.x,point.y],"cell":_native_world.object_shard_inspect_cell(point),
 		"mask":_native_world.rigid_body_id_at(point.x,point.y),"claims":state.get("motion",[]),
 		"debris":state.get("debris",{}),"native_status":_native_world.mechanical_interval_status(),

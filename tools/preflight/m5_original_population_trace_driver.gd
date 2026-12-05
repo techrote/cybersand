@@ -1,5 +1,7 @@
 extends "res://tests/test_object_shard_m5_original_native.gd"
 
+var trace_representation: String = ""
+
 func paired_fixture(specification: Dictionary) -> Dictionary:
 	var view := SubViewport.new()
 	view.world_2d = World2D.new()
@@ -9,6 +11,7 @@ func paired_fixture(specification: Dictionary) -> Dictionary:
 	view.add_child(host)
 	var world: Object = ClassDB.instantiate(&"CyberNativeCellWorld")
 	var owner: RefCounted = preload("res://m5_original_population_trace_owner.gd").new()
+	owner.set("trace_representation",trace_representation)
 	var region: Array = specification.world_region
 	var result: Dictionary = {"view":view,"host":host,"world":world,"owner":owner,"valid":false,"preparation":{}}
 	if not check(world.diagnostic_reset({"extent":Vector2i(region[2],region[3]),"workbench":true,
@@ -54,7 +57,9 @@ func run() -> void:
 	for entry: Dictionary in selected.cases:
 		if entry.input.case_id != "M5-v1-0291-32-compact-43-rest":
 			continue
+		trace_representation = "full"
 		native_case(entry,false)
+		trace_representation = "native"
 		native_case(entry,true)
 	check(records.size()==2,"case0291 both representation controls")
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"case0291 owners retired")

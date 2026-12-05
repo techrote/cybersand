@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import shutil
 import sys
 from pathlib import Path
 from objectshard_science import R5, TREE, require, sha, load, write, canonical, plan
@@ -130,10 +131,13 @@ def reduce_trace(log, terminal, entry):
                 phases.append(json.loads(line[len(TRACE_MARKER):]))
     require(phases,"No actual boundary observations")
     # Both controls must run through the actual frozen protocol. Keep raw records.
-    hits=[p for p in phases if p["mask"]!=0]
-    revoked=[p for p in phases if p.get("debris",{}).get("revoked",0)]
-    compact=lambda p: {k:p[k] for k in ("phase","tick","step","mask","cell","debris","solver")}
-    return {"pair":pair,"executions":executions,"boundary_count":len(phases),
+    native_phases=[p for p in phases if p["representation"]=="native"]
+    full_phases=[p for p in phases if p["representation"]=="full"]
+    require(native_phases and full_phases,"Missing separate actual representation controls")
+    hits=[p for p in native_phases if p["mask"]!=0 and int(p["cell"].get("material",-1))==43]
+    revoked=[p for p in native_phases if int(p.get("debris",{}).get("revoked",0))>0]
+    compact=lambda p: {k:p[k] for k in ("representation","phase","tick","step","mask","cell","debris","solver")}
+    return {"pair":pair,"executions":executions,"boundary_count":len(phases),"native_boundaries":len(native_phases),"full_boundaries":len(full_phases),
             "first_mask":compact(hits[0]) if hits else None,
             "first_revoked":compact(revoked[0]) if revoked else None,
             "original_matched_execution":"NOT_RUN","physical_correction":"NONE",
