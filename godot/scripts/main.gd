@@ -421,6 +421,9 @@ var microscenario_error: String = ""
 var microscenario_hud_hidden: bool = false
 var _microscenario_saved_help: String = ""
 var pending_microscenario_apply: Dictionary = {}
+var _startup_trace: bool = OS.get_environment("CYBERSAND_WORKBENCH_STARTUP_TRACE") == "1"
+var _startup_ready_usec: int = 0
+var _startup_first_process_seen: bool = false
 var _microscenario_request_serial: int = 0
 var microscenario_capture_seen: int = 0
 var microscenario_definition: Dictionary = {}
@@ -1138,7 +1141,7 @@ func persistent_cancel_hot_stage(serial: int, reason: String) -> void:
 	# Native refusal leaves the source intact. No installed/camera callback has
 	# run, so clearing this exact pending serial cannot restore another area.
 	simulation_worker.persistent_cancel_resident_handoff(pending_microscenario_apply.get("persistent_worker_ticket",0))
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	microscenario_error = reason
 
 func _apply_microscenario_definition(definition: Dictionary, mode: String, actor_configuration: Dictionary = {},
@@ -1527,6 +1530,8 @@ func water_controlled_run_active() -> bool:
 		or (not pending_water_exit.is_empty() and not water_blind_set.is_empty()))
 
 func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> void:
+	# Do not discard the only Main adoption owner of an admitted scenario.
+	if not pending_microscenario_apply.is_empty(): return
 	if not result.get("ok",false): return
 	if not _water_blind_application_allowed(result,blind_label): return
 	if _liquid_water_active and tower_context.get("water_active",false):
@@ -1540,7 +1545,7 @@ func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> voi
 		str(checked.policy.scenario_id),int(checked.policy.seed))
 	if recipe.is_empty(): return
 	var previous_paused: bool=paused
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	paused=true
 	pending_water_apply={"result":result.duplicate(true),"recipe":recipe.duplicate(true),
 		"blind_label":blind_label,"hash":str(checked.hash),
@@ -1655,13 +1660,14 @@ func tower_floor_select(index: int) -> void:
 	tower_command({"floor":tower_floor})
 
 func tower_reset() -> void:
+	if not pending_microscenario_apply.is_empty(): return
 	if _liquid_tower_active and tower_active and not tower_context.get("micro_active",false) and not tower_context.get("water_active",false):
 		_apply_prepared_liquid_tower(microscenario_liquid_policy,microscenario_liquid_setup.get("normalization","") == "water-normalize-v1",
 			int(microscenario_liquid_setup.get("maximum_rule_radius",2)),CyberTransportProfiles.resolve(tower_profile))
 		return
 	_liquid_tower_active = false
 	_force_sampled_player_for_lab()
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	_water_exit_request_serial += 1
 	pending_water_exit={"kind":"fresh","request_serial":_water_exit_request_serial}
 	pending_water_apply.clear()
@@ -1692,11 +1698,12 @@ func tower_focus_tube(index: int) -> void:
 	camera_origin=Vector2(clampf(float(tubes[index][0])-100.0,0.0,1024.0-current_view_size.x),CyberExperimentTower.floor_y(tower_floor))
 
 func tower_apply_profile(resolved: Dictionary) -> void:
+	if not pending_microscenario_apply.is_empty(): return
 	if _liquid_tower_active and not tower_context.get("micro_active",false) and not tower_context.get("water_active",false):
 		_apply_prepared_liquid_tower(microscenario_liquid_policy,microscenario_liquid_setup.get("normalization","") == "water-normalize-v1",
 			int(microscenario_liquid_setup.get("maximum_rule_radius",2)),resolved)
 		return
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	_water_exit_request_serial += 1
 	pending_water_exit={"kind":"profile","request_serial":_water_exit_request_serial}
 	pending_water_apply.clear()
@@ -2178,7 +2185,32 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 		reset_world()
 
 
+# Monotonic process-clock stage markers. A post-draw callback is not a
+# physical monitor/visible-frame witness and does not grant readiness.
+func _startup_phase(phase: String) -> void:
+	if _startup_trace:
+		print("WORKBENCH_STARTUP_PHASE ",JSON.stringify({"phase":phase,
+			"main_instance":get_instance_id(),"worker_instance":simulation_worker.get_instance_id(),
+			"usec":Time.get_ticks_usec(),"ready_enter_usec":_startup_ready_usec,
+			"request_serial":int(pending_microscenario_apply.get("serial",0)),
+			"uploaded_generation":last_uploaded_world_generation,
+			"uploaded_serial":last_uploaded_render_snapshot_serial}))
+
+func _startup_pre_draw() -> void:
+	_startup_phase("first_render_pre_draw")
+
+func _startup_post_draw() -> void:
+	_startup_phase("first_render_post_draw")
+
+func _startup_generation_post_draw() -> void:
+	_startup_phase("generation_render_post_draw")
+
 func _ready() -> void:
+	if _startup_trace:
+		_startup_ready_usec = Time.get_ticks_usec()
+		_startup_phase("ready_enter")
+		RenderingServer.frame_pre_draw.connect(_startup_pre_draw,CONNECT_ONE_SHOT)
+		RenderingServer.frame_post_draw.connect(_startup_post_draw,CONNECT_ONE_SHOT)
 	if _flight_pacing:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
 		RenderingServer.frame_post_draw.connect(_service_held_flight_callback)
@@ -2203,7 +2235,9 @@ func _ready() -> void:
 			_workbench_submission_refusal = "engine_atomic_admission_unavailable"
 	_material_deadline.configure(_material_deadline_hz)
 	_configure_material_steps()
+	_startup_phase("shader_selection_begin")
 	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
+	_startup_phase("shader_selection_end")
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
 	# fresh scene's _ready starts its worker. The envelope contains copied values.
@@ -2229,6 +2263,7 @@ func _ready() -> void:
 		set_process(false)
 		call_deferred("open_depth_lab")
 		return
+	_startup_phase("ui_setup_begin")
 	setup_tower_panel()
 	setup_brush_preview()
 	setup_player_representation_button()
@@ -2290,7 +2325,9 @@ func _ready() -> void:
 	update_worker_frame_state()
 	_publish_physical_body_state()
 	simulation_worker.set_render_snapshot_hz(render_snapshot_hz)
+	_startup_phase("worker_start_begin")
 	worker_start_error = simulation_worker.start_worker(CHARACTER_SPAWN)
+	_startup_phase("worker_start_end")
 	if worker_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
@@ -2301,6 +2338,7 @@ func _ready() -> void:
 		character_position = latest_snapshot.character_position
 		sync_hard_surface_colliders()
 
+	_startup_phase("initial_image_begin")
 	var initial_cells: PackedByteArray = PackedByteArray()
 	if latest_snapshot != null:
 		render_channels = latest_snapshot.render_channels
@@ -2325,9 +2363,12 @@ func _ready() -> void:
 			latest_snapshot.render_patch_cells,
 			latest_snapshot.render_channels
 		)
+	_startup_phase("initial_image_end")
 	create_render_textures()
+	_startup_phase("initial_textures_end")
 	material_appearance_lut = CyberMaterialAppearanceLut.create_texture()
 	material_appearance_program = CyberMaterialAppearanceLut.create_program_texture()
+	_startup_phase("material_luts_end")
 	world_view.texture = texture
 	configure_material_textures(world_shader)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
@@ -2340,6 +2381,7 @@ func _ready() -> void:
 		)
 	)
 	setup_glow_pipeline()
+	_startup_phase("glow_pipeline_end")
 	snapshot_blend_start_usec = Time.get_ticks_usec()
 	if latest_snapshot != null and initial_render_uploaded:
 		last_uploaded_render_snapshot_serial = latest_snapshot.render_snapshot_serial
@@ -2357,8 +2399,10 @@ func _ready() -> void:
 		return
 	var feature: String = str(get_tree().get_meta("cybersand_feature", ""))
 	if feature == "shared_workbench":
+		_startup_phase("workbench_setup_begin")
 		shared_workbench = load("res://scripts/shared_workbench.gd").new()
 		shared_workbench.setup(self,recovery.get("workbench",{}))
+		_startup_phase("workbench_setup_end")
 		# These legacy launchers are normally hidden behind the Workbench. If a
 		# caller reveals either, refresh its text and enabled state immediately.
 		actor_prototype_button.visibility_changed.connect(refresh_actor_prototypes)
@@ -2388,6 +2432,12 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	if RenderingServer.frame_pre_draw.is_connected(_startup_pre_draw):
+		RenderingServer.frame_pre_draw.disconnect(_startup_pre_draw)
+	if RenderingServer.frame_post_draw.is_connected(_startup_post_draw):
+		RenderingServer.frame_post_draw.disconnect(_startup_post_draw)
+	if RenderingServer.frame_post_draw.is_connected(_startup_generation_post_draw):
+		RenderingServer.frame_post_draw.disconnect(_startup_generation_post_draw)
 	# Retire optional presentation/flight callbacks before their consumers.
 	# A previously queued deferred flight callback sees the empty ticket.
 	if simulation_worker.workbench_sample_completed.is_connected(_service_held_flight_callback):
@@ -2415,6 +2465,7 @@ func _exit_tree() -> void:
 	_close_prepared_reference_bodies()
 	_close_physical_actors()
 	simulation_worker.stop_worker()
+	_clear_pending_microscenario_receipt()
 	rapier_bridge.shutdown()
 
 
@@ -2423,6 +2474,9 @@ var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY
 var _launcher_ready_frames: int = 0
 
 func _process(delta: float) -> void:
+	if _startup_trace and not _startup_first_process_seen:
+		_startup_first_process_seen = true
+		_startup_phase("first_process_entry")
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
 	var causal_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if _pubpres_trace_enabled:
@@ -2447,6 +2501,7 @@ func _process(delta: float) -> void:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	consume_worker_snapshot()
+	_reconcile_live_scenario_outcome()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
@@ -2566,6 +2621,7 @@ func _write_launcher_ready_receipt() -> void:
 		return
 	output.store_string(JSON.stringify(receipt)+"\n")
 	output.close()
+	_startup_phase("launcher_ready_acknowledged")
 	print("WORKBENCH_LAUNCH_READY ", JSON.stringify(receipt))
 	if OS.get_environment("CYBERSAND_LAUNCH_QUIT_AFTER_READY") == "1": get_tree().quit()
 
@@ -3940,6 +3996,10 @@ func consume_worker_snapshot() -> void:
 			"native_tick":snapshot.tick_index,"worker_handoff_usec":snapshot.worker_handoff_usec})
 	_reconcile_actor_prototype_reset()
 	tower_context = snapshot.lab_context
+	if not pending_microscenario_apply.is_empty():
+		var pending_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+		if not pending_outcome.is_empty() and pending_outcome.status == "committed" and snapshot.physics_world_generation > int(pending_outcome.get("world_generation",snapshot.physics_world_generation)):
+			_retire_unadoptable_committed_scenario("A newer World replaced the committed scenario before application adoption.")
 	if shared_workbench != null and not str(tower_context.get("workbench_refusal","")).is_empty():
 		if not paused: cancel_playable_course_input()
 		paused = true
@@ -3948,12 +4008,14 @@ func consume_worker_snapshot() -> void:
 		and int(tower_context.get("liquid_solver_policy",{}).get("session_generation",0)) != _liquid_default_generation:
 		_liquid_default_active = false
 	if not pending_microscenario_apply.is_empty():
+		if _startup_trace and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial) and tower_context.get("scenario_request_applied",false):
+			_startup_phase("scenario_snapshot_observed")
 		if (pending_microscenario_apply.get("route","") == "native_default"
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and tower_context.get("scenario_request_applied",false)
 			and tower_context.get("native_default_demo",{}).get("prepared",false)):
 			_prepared_liquid_default_installed()
-			pending_microscenario_apply.clear()
+			_clear_pending_microscenario_receipt()
 		elif (pending_microscenario_apply.get("route","") == "water" and tower_context.get("water_active",false)
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and bool(tower_context.get("scenario_request_applied",false))
@@ -3961,7 +4023,7 @@ func consume_worker_snapshot() -> void:
 			_prepared_liquid_water_installed()
 			if tower_context.get("microscenario",{}).get("failed",false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error","unavailable"))
-			pending_microscenario_apply.clear()
+			_clear_pending_microscenario_receipt()
 		elif (pending_microscenario_apply.get("route","") == "tower" and not tower_context.get("micro_active",false)
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and bool(tower_context.get("scenario_request_applied",false))
@@ -3969,7 +4031,7 @@ func consume_worker_snapshot() -> void:
 			_prepared_liquid_tower_installed()
 			if tower_context.get("microscenario",{}).get("failed",false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error","unavailable"))
-			pending_microscenario_apply.clear()
+			_clear_pending_microscenario_receipt()
 		elif (tower_context.get("micro_active", false)
 			and int(tower_context.get("scenario_request_serial", 0)) == int(pending_microscenario_apply.serial)
 			and bool(tower_context.get("scenario_request_applied", false))
@@ -3978,13 +4040,15 @@ func consume_worker_snapshot() -> void:
 			_microscenario_installed(pending_microscenario_apply.definition)
 			if tower_context.get("microscenario", {}).get("failed", false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error", "unavailable"))
-			pending_microscenario_apply.clear()
+			_clear_pending_microscenario_receipt()
 			if resume_play and not snapshot.simulation_failed and microscenario_error.is_empty():
 				paused = false
 				update_worker_frame_state()
 		elif (int(tower_context.get("scenario_request_serial", 0)) == int(pending_microscenario_apply.serial)
 			and not bool(tower_context.get("scenario_request_applied", true))):
-			_refuse_pending_microscenario(str(tower_context.status))
+			var outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+			if outcome.is_empty() or outcome.status not in ["pending","committed"]:
+				_refuse_pending_microscenario(str(tower_context.status))
 	var capture_serial: int = int(tower_context.get("micro_capture_serial", 0))
 	if capture_serial > microscenario_capture_seen and not tower_context.get("micro_capture", {}).is_empty():
 		microscenario_capture_seen = capture_serial
@@ -4031,8 +4095,11 @@ func consume_worker_snapshot() -> void:
 		paused = true
 		if shared_workbench != null:
 			cancel_playable_course_input()
-			_close_pending_physical_candidate()
-			pending_microscenario_apply.clear()
+			var live_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.get("serial",0)))
+			# A failed retained World does not retire a newer recovery request.
+			if live_outcome.is_empty() or live_outcome.status not in ["pending","committed"]:
+				_close_pending_physical_candidate()
+				_clear_pending_microscenario_receipt()
 			microscenario_error = "Native tick %d stopped: %s. Reset or restore rebuilds the starting setup." % [
 				snapshot.failed_tick_index,snapshot.last_tick_error]
 	if not player_uses_barrel():
@@ -6045,12 +6112,21 @@ func consume_render_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 				workbench_pose_trace.observe_event(_cadence_upload.duplicate())
 			# Only an accepted World replacement invalidates presentation history.
 			# Full refreshes also occur during resync and every fallback frame.
-			if snapshot.render_world_generation != last_uploaded_world_generation:
+			var new_render_generation: bool = snapshot.render_world_generation != last_uploaded_world_generation
+			if new_render_generation:
 				_presentation_previous_occupied.clear()
 				_presentation_previous_unknown = true
 				reset_vapour_trail()
 			last_uploaded_world_generation = snapshot.render_world_generation
 			last_uploaded_render_snapshot_serial = snapshot.render_snapshot_serial
+			if _startup_trace and new_render_generation:
+				print("WORKBENCH_GENERATION_UPLOAD ",JSON.stringify({"main_instance":get_instance_id(),
+					"worker_instance":simulation_worker.get_instance_id(),"world_generation":snapshot.render_world_generation,
+					"snapshot_serial":snapshot.serial,"render_serial":snapshot.render_snapshot_serial,
+					"generated_usec":snapshot.render_generated_usec,"published_usec":snapshot.worker_handoff_usec,
+					"upload_begin_usec":upload_started_usec,"upload_end_usec":uploaded_usec}))
+				if not RenderingServer.frame_post_draw.is_connected(_startup_generation_post_draw):
+					RenderingServer.frame_post_draw.connect(_startup_generation_post_draw,CONNECT_ONE_SHOT)
 			if shared_workbench != null: _uploaded_workbench_frame = snapshot.render_context.get("workbench_display",{})
 			_engine_lab_ack_uploaded_snapshot(snapshot.render_snapshot_serial)
 		else:
@@ -6288,6 +6364,42 @@ func physical_actor_definitions(model_id: StringName, producer: StringName, demo
 	return definitions
 
 
+# Main acknowledges only a terminal worker receipt, after installation or
+# retirement. Success still requires the original matching snapshot contract.
+func _clear_pending_microscenario_receipt() -> void:
+	if not pending_microscenario_apply.is_empty():
+		var serial: int = int(pending_microscenario_apply.get("serial",0))
+		if _startup_trace:
+			print("WORKBENCH_SCENARIO_OUTCOME ",JSON.stringify({"main_instance":get_instance_id(),
+				"worker_instance":simulation_worker.get_instance_id(),"observed_usec":Time.get_ticks_usec(),
+				"receipt":simulation_worker.live_scenario_outcome(serial)}))
+		_startup_phase("scenario_pending_retired")
+		simulation_worker.acknowledge_live_scenario_outcome(serial)
+	pending_microscenario_apply.clear()
+
+# A native commit cannot be rolled back by clearing Main's pending graph.
+# Quarantine presentation/control when that exact generation was overtaken.
+func _retire_unadoptable_committed_scenario(reason: String) -> void:
+	paused = true
+	microscenario_error = reason
+	_close_pending_physical_candidate()
+	_clear_pending_microscenario_receipt()
+	if shared_workbench != null and physical_actor_session != null:
+		physical_actor_session.set_suspended(true)
+	update_worker_frame_state()
+
+func _reconcile_live_scenario_outcome() -> void:
+	if pending_microscenario_apply.is_empty(): return
+	var outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.get("serial",0)))
+	if outcome.is_empty() or outcome.status == "pending": return
+	if outcome.status == "committed":
+		# A stopped owner cannot provide another snapshot. Do not pretend a
+		# committed native replacement was rolled back or made visible.
+		if not outcome.owner_running:
+			_retire_unadoptable_committed_scenario("Native scenario committed but the stopped owner did not complete application adoption.")
+		return
+	_refuse_pending_microscenario(str(outcome.reason))
+
 # Both a synchronous queue refusal and a published owner refusal must close
 # the same pending transaction and restore the retained application state.
 func _refuse_pending_microscenario(reason: String) -> void:
@@ -6297,7 +6409,7 @@ func _refuse_pending_microscenario(reason: String) -> void:
 	microscenario_mode = str(pending_microscenario_apply.get("previous_mode", microscenario_mode))
 	microscenario_error = reason
 	_close_pending_physical_candidate()
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	if shared_workbench != null and physical_actor_session != null:
 		physical_actor_session.set_suspended(paused)
 		update_worker_frame_state()

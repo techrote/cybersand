@@ -5,12 +5,14 @@ on:
       - 'research/workbench-request-readiness-baseline-001'
       - 'research/workbench-request-readiness-causal-closure-001'
       - 'research/windows-application-reliability-003'
+      - 'integration/workbench-application-reliability-004'
 permissions:
   contents: read
   actions: read
 env:
   PYTHONUTF8: '1'
   PYTHONDONTWRITEBYTECODE: '1'
+  CYBERSAND_WORKBENCH_STARTUP_TRACE: ${{ github.ref_name == 'integration/workbench-application-reliability-004' && '1' || '0' }}
   CYBERSAND_WORKBENCH_READINESS_TRACE: ${{ github.ref_name == 'research/workbench-request-readiness-causal-closure-001' && '1' || '0' }}
 jobs:
   plan:
