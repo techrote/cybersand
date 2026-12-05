@@ -1970,7 +1970,13 @@ bool inside_rigid_body(vec2 world_pixel, vec4 body_data, float body_rotation) {
 // Darkening tint per absorbing powder and liquid slot (absorption.hpp rows).
 vec3 absorption_tint(int material_id, int slot) {
 	if (material_id == 2 && slot == 1) return vec3(0.60, 0.57, 0.53); // Sand + Brine: greyer, salt-crusted
+	if (material_id == 14) return vec3(0.55, 0.42, 0.34); // Dust + Water: brown mud
+	if (material_id == 26) return vec3(0.62, 0.66, 0.78); // Gunpowder + Water: dull, cool
 	return vec3(0.46, 0.47, 0.54); // Sand + Water
+}
+
+bool absorbs_liquid(int material_id) {
+	return material_id == 2 || material_id == 14 || material_id == 26;
 }
 
 bool is_temporally_smoothed_material(int material_id) {
@@ -2796,7 +2802,7 @@ void fragment() {
 		inside_view ? condition : 0.0, world_pixel, false);
 	// Absorption (opt-in; native/include/cybersand/absorption.hpp): the state
 	// byte packs the liquid slot (bits 6-7) and wetness / 4 (bits 0-5).
-	if (inside_view && material_id == 2 && condition > 0.002) {
+	if (inside_view && absorbs_liquid(material_id) && condition > 0.002) {
 		int packed = int(round(condition * 255.0));
 		float wet = float(packed & 63) / 63.0;
 		colour.rgb *= mix(vec3(1.0), absorption_tint(material_id, packed >> 6), clamp(wet * 2.0, 0.0, 1.0));

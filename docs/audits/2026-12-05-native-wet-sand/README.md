@@ -27,6 +27,33 @@ The Sand kernel runs one shared rule over the table. Rows:
 
 **Workbench.** A "Wet Sand" switch next to "Thruster fire" toggles absorption live, through the simulation worker between ticks. `--sand-wetting` sets its start state.
 
+## ENDAMPEN mechanisms (fifth round)
+The owner named the absorption system "ENDAMPEN". Four optional mechanisms were added. Each is opt-in twice: a table row must list it, and the World mask `World::set_absorption_mechanisms` (default 0) must enable it. They act only while absorption itself is on.
+
+| Bit | Mechanism | What it does | Exemplar row |
+|---|---|---|---|
+| 1 | Damp cohesion | A grain whose wetness is inside its row's band, with a same-powder neighbour in the band at its side, does not fall into a gap below. Overhangs and arches hold until they dry out of the band or soak above it; that is the crumble. | Sand + Water, band 48-230 |
+| 2 | Heat drying | A Fire, Lava, Spark or MoltenGlass neighbour removes 48 wetness per update. | all rows |
+| 4 | Damp quench | Wetness at or above the row's threshold refuses ignition, from the powder's own kernel and from Fire's `ignite`. | Gunpowder + Water and Dust + Water, threshold 96 |
+| 8 | Mud slurry | Soaked powder (at or above `soaked_threshold`) no longer clumps or sinks slowly. It slumps diagonally and spreads sideways on half of its updates. | Dust + Water, threshold 160 |
+
+**New rows:** Gunpowder + Water (dull, cool tint) and Dust + Water (brown mud tint). Dust's own fall moves were replaced with the identical `fall_as_powder`, so Dust is unchanged with absorption off. Dust and Gunpowder now project `state_a` as their visual byte; it is 0 unless absorption writes it.
+
+**Known limits:**
+- A cohesive ledge near Water keeps its wetness steady, so it can rest and hold indefinitely, even floating, until disturbed.
+- Dust is lighter than Water, so mud forms on the surface or beside pools, not under them.
+- Heat drying makes no Steam. As before, no liquid quantity is consumed.
+
+**Controls.** In the Workbench, "Endampen ▾" next to "Wet Sand" holds a checkbox per mechanism; changes apply live. Launching with `--endampen-all` starts with all four on.
+
+**Evidence.** `test_absorption_mechanisms` covers:
+- damp Gunpowder beside Lava staying put under quench;
+- the same Gunpowder igniting with heat drying, or with no mechanisms;
+- a floating damp Sand ledge holding with cohesion and falling without;
+- a soaked Dust column slumping wider with slurry.
+
+The core suite passes: 197 tests. The Workbench launches without script or shader errors, headless and windowed (gl_compatibility).
+
 ## Behaviour
 - **Soaking.** Sand with a Water cell above, below, left or right becomes soaked (`state_a` = 255) when it updates.
 - **Soaked Sand** (`state_a` ≥ 200) skips a random half of its fall updates. Per-column parity and global parity both left a strobing slug when Sand was brushed over Water. The owner should check whether that strobe also happens with the switch off, in which case it is not caused by wet Sand. so it sinks slowly through Water. A lone grain is never quiet long enough for its chunk to fall asleep mid-fall.

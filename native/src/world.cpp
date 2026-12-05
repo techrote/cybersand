@@ -2364,6 +2364,12 @@ void World::set_sand_wetting_enabled(bool enabled) noexcept { sand_wetting_enabl
 
 bool World::sand_wetting_enabled() const noexcept { return sand_wetting_enabled_; }
 
+void World::set_absorption_mechanisms(std::uint8_t mechanisms) noexcept {
+    absorption_mechanisms_ = static_cast<std::uint8_t>(mechanisms & kAbsorbAllMechanisms);
+}
+
+std::uint8_t World::absorption_mechanisms() const noexcept { return absorption_mechanisms_; }
+
 std::size_t World::transient_occupancy_capacity() const noexcept {
     return transient_obstacles_->occupied_indices.capacity();
 }
@@ -3658,9 +3664,18 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
     const auto slow_interaction_due = [&temporal_lane_due](std::uint32_t stream) {
         return temporal_lane_due(120U, stream);
     };
-    const auto ignite = [this, effects, &cursor](std::int64_t target_x, std::int64_t target_y,
+    // True when a cell is damp enough that its row's quench refuses ignition.
+    const auto absorption_quenched = [this](Material target, std::int64_t tx, std::int64_t ty) {
+        if (!sand_wetting_enabled_ || !absorbs_anything(target)) return false;
+        const auto a = state_a(tx, ty);
+        const auto* p = absorption_profile_for_slot(target, absorption_slot(a));
+        return absorption_mechanism_on(p, absorption_mechanisms_, kAbsorbQuench) &&
+               absorption_wetness(a) >= p->quench_threshold;
+    };
+    const auto ignite = [this, effects, &cursor, &absorption_quenched](std::int64_t target_x, std::int64_t target_y,
                                         std::uint8_t duration) {
         const auto target = cursor.visible(target_x, target_y);
+        if (absorption_quenched(target, target_x, target_y)) return false;
         if (target == Material::Dust || target == Material::Seed) {
             return write_cell(target_x, target_y, Material::Fire, duration, 0, effects);
         }
@@ -3672,22 +3687,123 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
         return write_cell(target_x, target_y, target, state_a(target_x, target_y), burn,
                           effects);
     };
-    const auto fall_as_powder = [this, material, x, y, direction, effects]() {
+    const auto fall_as_powder = [this, material, x, y, direction, effects, &cursor]() {
         // Absorption (opt-in, cybersand/absorption.hpp): damp powder slides
         // sideways less, and soaked powder falls on a random half of updates
         // (per grain and tick; column or global parity pulsed slugs in step).
         const AbsorptionProfile* damp = nullptr;
-        if (sand_wetting_enabled_ && absorbs_anything(material) &&
-            absorption_wetness(state_a(x, y)) != 0U)
-            damp = absorption_profile_for_slot(material, absorption_slot(state_a(x, y)));
-        if (damp != nullptr && absorption_wetness(state_a(x, y)) >= damp->soaked_threshold &&
+        std::uint8_t wetness = 0U;
+        if (sand_wetting_enabled_ && absorbs_anything(material)) {
+            wetness = absorption_wetness(state_a(x, y));
+            if (wetness != 0U)
+                damp = absorption_profile_for_slot(material, absorption_slot(state_a(x, y)));
+        }
+        const bool slurry = damp != nullptr && wetness >= damp->soaked_threshold &&
+            absorption_mechanism_on(damp, absorption_mechanisms_, kAbsorbSlurry);
+        if (absorption_mechanism_on(damp, absorption_mechanisms_, kAbsorbCohesion) &&
+            wetness >= damp->cohesion_min && wetness <= damp->cohesion_max &&
+            cursor.visible(x, y + 1) == Material::Empty) {
+            // Cohesion: damp grains bound to a damp same-powder neighbour at
+            // the side hold over a gap (overhangs, arches). Leaving the band
+            // (drying out or soaking through) releases them; that is the crumble.
+            const auto bound = [&](std::int64_t nx) {
+                if (cursor.visible(nx, y) != material) return false;
+                const auto w = absorption_wetness(state_a(nx, y));
+                return w >= damp->cohesion_min && w <= damp->cohesion_max;
+            };
+            if (bound(x - 1) || bound(x + 1)) return false;
+        }
+        if (damp != nullptr && !slurry && wetness >= damp->soaked_threshold &&
             (deterministic_random(x, y, 212U) & 1U) != 0U) return false;
         if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+        if (slurry) {
+            // Slurry: soaked powder slumps like mud, spreading sideways.
+            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
+            if (try_move(material, x, y, x - direction, y + 1, true, effects)) return true;
+            if ((deterministic_random(x, y, 216U) & 1U) == 0U &&
+                try_move(material, x, y, x + direction, y, true, effects)) return true;
+            return false;
+        }
         if (damp != nullptr &&
             (deterministic_random(x, y, 211U) & ((1U << damp->slide_chance_log2) - 1U)) != 0U)
             return false;
         if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
         return try_move(material, x, y, x - direction, y + 1, true, effects);
+    };
+    // Powder/liquid absorption ("ENDAMPEN", cybersand/absorption.hpp). Runs
+    // for powders with table rows while absorption is enabled.
+    const auto update_absorption = [&]() {
+        if (!sand_wetting_enabled_ || !absorbs_anything(material)) return;
+        // Absorption (owner-approved round-3 wet Sand, generalised):
+        // touching a profile's liquid sets wetness 255 for that slot.
+        // Otherwise wetness is the dampest same-powder neighbour's
+        // wetness minus that profile's direction cost, so dampness
+        // reaches a bounded distance and a cluster with no liquid
+        // decays to dry. Wetting rises 1 update in 2^wet_chance_log2;
+        // drying falls by dry_step 1 update in 2^dry_chance_log2. A
+        // cell off its target keeps its block awake so settled piles
+        // keep drying. Writes only on change.
+        const std::array<std::pair<std::int64_t, std::int64_t>, 4> around{{
+            {x, y + 1}, {x, y - 1}, {x + 1, y}, {x - 1, y}}};
+        const AbsorptionProfile* contact = nullptr;
+        for (const auto& [nx, ny] : around) {
+            contact = absorption_profile(material, cursor.visible(nx, ny));
+            if (contact != nullptr) break;
+        }
+        const auto current = state_a(x, y);
+        const auto wetness = absorption_wetness(current);
+        const auto* own = wetness != 0U
+            ? absorption_profile_for_slot(material, absorption_slot(current)) : nullptr;
+        if (wetness != 0U &&
+            absorption_mechanism_on(own, absorption_mechanisms_, kAbsorbHeatDrying) &&
+            find_neighbour([](Material candidate, auto, auto) { return is_hot(candidate); })) {
+            // Heat drying: hot neighbours drive the moisture out fast.
+            (void)write_cell(x, y, material,
+                             absorption_state(own->slot, wetness > 48U ? static_cast<std::uint8_t>(wetness - 48U) : 0U),
+                             state_b(x, y), effects);
+            return;
+        }
+        const AbsorptionProfile* profile = contact;
+        std::uint8_t target = 255U;
+        if (contact == nullptr) {
+            // Wick from the dampest same-powder neighbour; its slot wins.
+            target = 0U;
+            const auto from = [&](std::int64_t nx, std::int64_t ny, bool down, bool up) {
+                if (cursor.visible(nx, ny) != material) return;
+                const auto other = state_a(nx, ny);
+                const auto w = absorption_wetness(other);
+                if (w == 0U) return;
+                const auto* p = absorption_profile_for_slot(material, absorption_slot(other));
+                if (p == nullptr) return;
+                const auto cost = down ? p->cost_down : (up ? p->cost_up : p->cost_side);
+                if (w > cost && static_cast<std::uint8_t>(w - cost) > target) {
+                    target = static_cast<std::uint8_t>(w - cost);
+                    profile = p;
+                }
+            };
+            from(x, y - 1, true, false);
+            from(x - 1, y, false, false);
+            from(x + 1, y, false, false);
+            from(x, y + 1, false, true);
+        }
+        if (target > wetness && profile != nullptr) {
+            if (contact != nullptr ||
+                (deterministic_random(x, y, 214U) & ((1U << profile->wet_chance_log2) - 1U)) == 0U)
+                (void)write_cell(x, y, material, absorption_state(profile->slot, target),
+                                 state_b(x, y), effects);
+            else
+                keep_cell_active(x, y, effects);
+        } else if (target < wetness && own != nullptr) {
+            if ((deterministic_random(x, y, 213U) & ((1U << own->dry_chance_log2) - 1U)) == 0U) {
+                const auto next = wetness > target + own->dry_step
+                    ? static_cast<std::uint8_t>(wetness - own->dry_step) : target;
+                (void)write_cell(x, y, material,
+                                 absorption_state(next == target && profile != nullptr ? profile->slot : own->slot, next),
+                                 state_b(x, y), effects);
+            } else {
+                keep_cell_active(x, y, effects);
+            }
+        }
     };
     const auto flow_as_yielding_liquid =
         [this, material, x, y, direction, effects](std::uint32_t random_stream) {
@@ -3750,69 +3866,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
             return false;
 
         case RuleKernel::Sand:
-            if (sand_wetting_enabled_ && absorbs_anything(material)) {
-                // Absorption (owner-approved round-3 wet Sand, generalised):
-                // touching a profile's liquid sets wetness 255 for that slot.
-                // Otherwise wetness is the dampest same-powder neighbour's
-                // wetness minus that profile's direction cost, so dampness
-                // reaches a bounded distance and a cluster with no liquid
-                // decays to dry. Wetting rises 1 update in 2^wet_chance_log2;
-                // drying falls by dry_step 1 update in 2^dry_chance_log2. A
-                // cell off its target keeps its block awake so settled piles
-                // keep drying. Writes only on change.
-                const std::array<std::pair<std::int64_t, std::int64_t>, 4> around{{
-                    {x, y + 1}, {x, y - 1}, {x + 1, y}, {x - 1, y}}};
-                const AbsorptionProfile* contact = nullptr;
-                for (const auto& [nx, ny] : around) {
-                    contact = absorption_profile(material, cursor.visible(nx, ny));
-                    if (contact != nullptr) break;
-                }
-                const auto current = state_a(x, y);
-                const auto wetness = absorption_wetness(current);
-                const auto* own = wetness != 0U
-                    ? absorption_profile_for_slot(material, absorption_slot(current)) : nullptr;
-                const AbsorptionProfile* profile = contact;
-                std::uint8_t target = 255U;
-                if (contact == nullptr) {
-                    // Wick from the dampest same-powder neighbour; its slot wins.
-                    target = 0U;
-                    const auto from = [&](std::int64_t nx, std::int64_t ny, bool down, bool up) {
-                        if (cursor.visible(nx, ny) != material) return;
-                        const auto other = state_a(nx, ny);
-                        const auto w = absorption_wetness(other);
-                        if (w == 0U) return;
-                        const auto* p = absorption_profile_for_slot(material, absorption_slot(other));
-                        if (p == nullptr) return;
-                        const auto cost = down ? p->cost_down : (up ? p->cost_up : p->cost_side);
-                        if (w > cost && static_cast<std::uint8_t>(w - cost) > target) {
-                            target = static_cast<std::uint8_t>(w - cost);
-                            profile = p;
-                        }
-                    };
-                    from(x, y - 1, true, false);
-                    from(x - 1, y, false, false);
-                    from(x + 1, y, false, false);
-                    from(x, y + 1, false, true);
-                }
-                if (target > wetness && profile != nullptr) {
-                    if (contact != nullptr ||
-                        (deterministic_random(x, y, 214U) & ((1U << profile->wet_chance_log2) - 1U)) == 0U)
-                        (void)write_cell(x, y, material, absorption_state(profile->slot, target),
-                                         state_b(x, y), effects);
-                    else
-                        keep_cell_active(x, y, effects);
-                } else if (target < wetness && own != nullptr) {
-                    if ((deterministic_random(x, y, 213U) & ((1U << own->dry_chance_log2) - 1U)) == 0U) {
-                        const auto next = wetness > target + own->dry_step
-                            ? static_cast<std::uint8_t>(wetness - own->dry_step) : target;
-                        (void)write_cell(x, y, material,
-                                         absorption_state(next == target && profile != nullptr ? profile->slot : own->slot, next),
-                                         state_b(x, y), effects);
-                    } else {
-                        keep_cell_active(x, y, effects);
-                    }
-                }
-            }
+            update_absorption();
             return fall_as_powder();
 
         case RuleKernel::Water:
@@ -3946,7 +4000,8 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
         }
 
         case RuleKernel::Gunpowder:
-            if (lifecycle_due && find_neighbour([](Material candidate, auto, auto) {
+            update_absorption();
+            if (lifecycle_due && !absorption_quenched(material, x, y) && find_neighbour([](Material candidate, auto, auto) {
                     return is_hot(candidate);
                 })) {
                 return write_kernel_cell(x, y, Material::Fire, 64, 0, effects);
@@ -4167,14 +4222,15 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
             return try_move(material, x, y, x, y + 1, true, effects);
 
         case RuleKernel::Dust:
-            if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
+            update_absorption();
+            if (contact_chemistry_due && !absorption_quenched(material, x, y) &&
+                find_neighbour([](Material candidate, auto, auto) {
                     return is_hot(candidate);
                 })) {
                 return write_kernel_cell(x, y, Material::Fire, 40, 0, effects);
             }
-            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-            return try_move(material, x, y, x - direction, y + 1, true, effects);
+            // Same moves as before (fall_as_powder adds only absorption effects).
+            return fall_as_powder();
 
         case RuleKernel::Oil: {
             auto burn = state_b(x, y);

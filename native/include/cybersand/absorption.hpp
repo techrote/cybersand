@@ -27,6 +27,17 @@
 
 namespace cybersand {
 
+// Optional mechanisms ("ENDAMPEN"). A row lists the ones that apply to its pair;
+// each is also switched on or off for the whole World with
+// `World::set_absorption_mechanisms`, so every one is opt-in.
+enum AbsorptionMechanism : std::uint8_t {
+    kAbsorbCohesion = 1U << 0U,   // damp band holds overhangs (sandcastles)
+    kAbsorbHeatDrying = 1U << 1U, // Fire/Lava/Spark/MoltenGlass dry it fast
+    kAbsorbQuench = 1U << 2U,     // damp enough: will not ignite
+    kAbsorbSlurry = 1U << 3U,     // soaked: flows sideways like mud
+    kAbsorbAllMechanisms = 0x0FU,
+};
+
 struct AbsorptionProfile {
     Material powder;
     Material liquid;
@@ -38,14 +49,27 @@ struct AbsorptionProfile {
     std::uint8_t dry_chance_log2;   // drying: 1 update in 2^n ...
     std::uint8_t dry_step;          // ... lowers wetness by this much
     std::uint8_t slide_chance_log2; // damp powder slides sideways 1 in 2^n
-    std::uint8_t soaked_threshold;  // at or above: falls on a random half of updates
+    std::uint8_t soaked_threshold;  // at or above: slow sinking, or slurry flow
+    std::uint8_t mechanisms = 0U;   // AbsorptionMechanism bits for this pair
+    std::uint8_t cohesion_min = 0U; // cohesion holds within [min, max]
+    std::uint8_t cohesion_max = 0U;
+    std::uint8_t quench_threshold = 0U; // at or above: refuses ignition
 };
 
-inline constexpr std::array<AbsorptionProfile, 2> kAbsorptionProfiles{{
-    // Wet Sand: the owner-approved round-3 behaviour.
-    {Material::Sand, Material::Water, 0, 12, 16, 40, 2, 6, 8, 4, 200},
+inline constexpr std::array<AbsorptionProfile, 4> kAbsorptionProfiles{{
+    // Wet Sand: the owner-approved round-3 behaviour, plus sandcastle cohesion
+    // for moderately damp Sand (soaked Sand is too wet to hold).
+    {Material::Sand, Material::Water, 0, 12, 16, 40, 2, 6, 8, 4, 200,
+     kAbsorbCohesion | kAbsorbHeatDrying, 48, 230, 0},
     // Brine-soaked Sand: proves the table is general. Wicks less far.
-    {Material::Sand, Material::Brine, 1, 20, 28, 64, 2, 6, 8, 4, 200},
+    {Material::Sand, Material::Brine, 1, 20, 28, 64, 2, 6, 8, 4, 200,
+     kAbsorbHeatDrying, 0, 0, 0},
+    // Damp Gunpowder will not ignite until it dries (heat dries it first).
+    {Material::Gunpowder, Material::Water, 0, 14, 20, 48, 2, 6, 8, 4, 200,
+     kAbsorbQuench | kAbsorbHeatDrying, 0, 0, 96},
+    // Mud: soaked Dust slumps and flows sideways; damp Dust will not ignite.
+    {Material::Dust, Material::Water, 0, 10, 14, 32, 2, 6, 8, 2, 160,
+     kAbsorbSlurry | kAbsorbQuench | kAbsorbHeatDrying, 0, 0, 96},
 }};
 
 inline constexpr std::uint16_t kAbsorptionWetnessMask = 0x00FFU;
@@ -69,6 +93,12 @@ inline constexpr unsigned kAbsorptionSlotShift = 8U;
     for (const auto& profile : kAbsorptionProfiles)
         if (profile.powder == powder && profile.slot == slot) return &profile;
     return nullptr;
+}
+
+[[nodiscard]] constexpr bool absorption_mechanism_on(const AbsorptionProfile* profile,
+                                                    std::uint8_t world_mechanisms,
+                                                    AbsorptionMechanism mechanism) noexcept {
+    return profile != nullptr && (profile->mechanisms & world_mechanisms & mechanism) != 0U;
 }
 
 [[nodiscard]] constexpr std::uint8_t absorption_wetness(std::uint16_t state_a) noexcept {

@@ -3543,6 +3543,63 @@ void test_absorption_profiles_are_general() {
     require(other == 0, "Sand under Brine soaked into another slot");
 }
 
+void test_absorption_mechanisms() {
+    using cybersand::absorption_state;
+    const auto bed = [](World& world, std::uint8_t mechanisms) {
+        world.reserve_region({0, 0, 128, 128});
+        world.set_sand_wetting_enabled(true);
+        world.set_absorption_mechanisms(mechanisms);
+        for (std::int64_t x = 20; x <= 100; ++x) world.set(x, 100, Material::Wall);
+    };
+    // Quench: damp Gunpowder beside Lava does not ignite; with heat drying it
+    // dries and then ignites; with no mechanisms it ignites as before.
+    for (const std::uint8_t mechanisms :
+         {std::uint8_t{cybersand::kAbsorbQuench},
+          std::uint8_t{cybersand::kAbsorbQuench | cybersand::kAbsorbHeatDrying}, std::uint8_t{0U}}) {
+        World world;
+        bed(world, mechanisms);
+        for (std::int64_t x = 50; x < 54; ++x)
+            require(world.set_cell_state(x, 99, Material::Gunpowder, absorption_state(0U, 255U), 0U),
+                    "quench setup failed");
+        world.set(54, 99, Material::Wall);
+        world.set(49, 99, Material::Lava);
+        for (int tick = 0; tick < 200; ++tick) (void)world.tick();
+        const bool kept = world.stored_material(50, 99) == Material::Gunpowder;
+        if (mechanisms == cybersand::kAbsorbQuench) require(kept, "damp Gunpowder ignited despite quench");
+        else require(!kept, "Gunpowder failed to ignite once dry or unquenched");
+    }
+    // Cohesion: a floating damp Sand ledge holds; with it off, it falls.
+    for (const bool cohesion : {true, false}) {
+        World world;
+        bed(world, cohesion ? cybersand::kAbsorbCohesion : 0U);
+        for (std::int64_t x = 40; x < 60; ++x)
+            require(world.set_cell_state(x, 60, Material::Sand, absorption_state(0U, 128U), 0U),
+                    "cohesion setup failed");
+        for (int tick = 0; tick < 60; ++tick) (void)world.tick();
+        std::size_t held = 0;
+        for (std::int64_t x = 40; x < 60; ++x)
+            if (world.stored_material(x, 60) == Material::Sand) ++held;
+        if (cohesion) require(held == 20, "damp Sand ledge did not hold with cohesion");
+        else require(held == 0, "Sand ledge held without cohesion");
+    }
+    // Slurry: a soaked Dust column slumps wider than a damp-clumping one.
+    std::array<std::size_t, 2> width{};
+    for (const bool slurry : {true, false}) {
+        World world;
+        bed(world, slurry ? cybersand::kAbsorbSlurry : 0U);
+        for (std::int64_t y = 80; y < 100; ++y)
+            for (std::int64_t x = 58; x < 62; ++x)
+                require(world.set_cell_state(x, y, Material::Dust, absorption_state(0U, 255U), 0U),
+                        "slurry setup failed");
+        for (int tick = 0; tick < 300; ++tick) (void)world.tick();
+        std::size_t columns = 0;
+        for (std::int64_t x = 21; x < 100; ++x)
+            if (world.stored_material(x, 99) == Material::Dust) ++columns;
+        width[slurry ? 0 : 1] = columns;
+    }
+    require(width[0] > width[1] + 4, "soaked Dust did not slump wider with slurry");
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4310,6 +4367,7 @@ int main(int argc, char** argv) {
         {"opt-in wet Sand soaks under Water", test_wet_sand_opt_in},
         {"wet Sand spreads sideways a bounded distance and dries", test_wet_sand_spreads_sideways_and_dries},
         {"absorption profiles are general (Sand + Brine)", test_absorption_profiles_are_general},
+        {"absorption mechanisms: quench, heat drying, cohesion, slurry", test_absorption_mechanisms},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},
         {"smoke", test_smoke_rises},

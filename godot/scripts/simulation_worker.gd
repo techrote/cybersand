@@ -577,6 +577,8 @@ static func apply_world_execution_settings(world: Object, scenario_owns_interest
 	# Starts on with --sand-wetting; the Workbench switch changes it live.
 	if world.has_method(&"set_sand_wetting_enabled"):
 		world.set_sand_wetting_enabled(absorption_enabled)
+	if world.has_method(&"set_absorption_mechanisms"):
+		world.set_absorption_mechanisms(absorption_mechanisms)
 	world.set_interest_center(interest_center)
 	if not scenario_owns_interest:
 		world.set_simulation_window(view_origin, view_size, horizontal_buffer, vertical_buffer)
@@ -1379,12 +1381,22 @@ var _participation_sampling_enabled: bool = false # Mutex-owned request; default
 ## Absorption (wet Sand) request. Static so a rebuilt World keeps the choice;
 ## the worker applies changes between ticks (`_absorption_dirty`).
 static var absorption_enabled: bool = OS.get_cmdline_user_args().has("--sand-wetting")
+## Optional ENDAMPEN mechanisms (bits: 1 cohesion, 2 heat drying, 4 quench,
+## 8 slurry; see native absorption.hpp). --endampen-all starts with all four.
+static var absorption_mechanisms: int = 15 if OS.get_cmdline_user_args().has("--endampen-all") else 0
 var _absorption_dirty: bool = false # Mutex-owned.
 
 
 func set_absorption_enabled(enabled: bool) -> void:
 	_mutex.lock()
 	absorption_enabled = enabled
+	_absorption_dirty = true
+	_mutex.unlock()
+
+
+func set_absorption_mechanisms(mechanisms: int) -> void:
+	_mutex.lock()
+	absorption_mechanisms = mechanisms
 	_absorption_dirty = true
 	_mutex.unlock()
 
@@ -4046,9 +4058,12 @@ func _worker_loop() -> void:
 				var absorption_changed: bool = _absorption_dirty
 				_absorption_dirty = false
 				var absorption_request: bool = absorption_enabled
+				var mechanisms_request: int = absorption_mechanisms
 				_mutex.unlock()
 				if absorption_changed and _world.has_method(&"set_sand_wetting_enabled"):
 					_world.set_sand_wetting_enabled(absorption_request)
+				if absorption_changed and _world.has_method(&"set_absorption_mechanisms"):
+					_world.set_absorption_mechanisms(mechanisms_request)
 				var native_tick_started_usec: int = Time.get_ticks_usec()
 				if _world.has_method(&"has_failed"):
 					_simulation_failed = not bool(_world.simulation_tick())

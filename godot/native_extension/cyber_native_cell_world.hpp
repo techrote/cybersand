@@ -88,6 +88,9 @@ public:
     // every tick, so prepared and rebuilt Worlds keep it.
     void set_sand_wetting_enabled(bool enabled);
     [[nodiscard]] bool get_sand_wetting_enabled() const;
+    // Optional absorption mechanisms (AbsorptionMechanism bits); re-applied too.
+    void set_absorption_mechanisms(int mechanisms);
+    [[nodiscard]] int get_absorption_mechanisms() const;
     [[nodiscard]] bool get_liquid_surface_adhesion_enabled() const;
 
     [[nodiscard]] std::int64_t get_revision() const;
@@ -411,6 +414,7 @@ private:
     bool cadence_lod_enabled_ = true;
     bool liquid_surface_adhesion_enabled_ = true;
     bool sand_wetting_enabled_ = false;
+    std::uint8_t absorption_mechanisms_ = 0U;
     bool render_snapshot_full_refresh_required_ = true;
 
     [[nodiscard]] static bool character_box_collides_in(const cybersand::World* world, Vector2i extent, Vector2 origin, Vector2 size, std::int64_t mode);

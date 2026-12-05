@@ -378,6 +378,11 @@ public:
     // Solver-agnostic: it reads neighbouring cells, whichever law moves Water.
     void set_sand_wetting_enabled(bool enabled) noexcept;
     [[nodiscard]] bool sand_wetting_enabled() const noexcept;
+    // Optional absorption mechanisms (AbsorptionMechanism bits in
+    // cybersand/absorption.hpp); default none. They act only while
+    // absorption itself (set_sand_wetting_enabled) is on.
+    void set_absorption_mechanisms(std::uint8_t mechanisms) noexcept;
+    [[nodiscard]] std::uint8_t absorption_mechanisms() const noexcept;
 
     // Dynamic rigid bodies are represented by a transient collision field,
     // separate from authoritative material storage. The field is immutable
@@ -770,6 +775,7 @@ private:
     std::optional<CoreRange> applied_core_region_;
     bool liquid_surface_adhesion_enabled_ = true;
     bool sand_wetting_enabled_ = false;
+    std::uint8_t absorption_mechanisms_ = 0U;
     std::uint64_t tick_index_ = 0;
     std::uint64_t completed_tick_index_ = 0;
     std::uint8_t update_epoch_ = 0;

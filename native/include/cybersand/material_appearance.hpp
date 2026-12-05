@@ -36,7 +36,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // plant energy
         VisualStateSource::StateA, // acid mass/state
         VisualStateSource::StateB, // stone collapse state
-        VisualStateSource::Zero,   // dust
+        VisualStateSource::StateA, // dust absorption (0 unless enabled)
         VisualStateSource::StateA, // mite heading/state
         VisualStateSource::StateB, // oil burn progress
         VisualStateSource::StateA, // rocket flight state
@@ -48,7 +48,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // salt
         VisualStateSource::Zero,   // brine
         VisualStateSource::Zero,   // sodium
-        VisualStateSource::Zero,   // gunpowder
+        VisualStateSource::StateA, // gunpowder absorption (0 unless enabled)
         VisualStateSource::StateB, // coal burn progress
         VisualStateSource::StateB, // metal charge
         VisualStateSource::Zero,   // rust
