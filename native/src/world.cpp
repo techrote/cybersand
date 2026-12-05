@@ -1913,6 +1913,15 @@ Material World::stored_material(std::int64_t x, std::int64_t y) const noexcept {
     return material_at(x, y);
 }
 
+World::StoredPayload World::stored_payload(std::int64_t x, std::int64_t y) const noexcept {
+    const auto target = address(x, y);
+    const auto* chunk = find_chunk(target.chunk);
+    if (chunk == nullptr) return {Material::Empty, 0, 0, config_.ambient_temperature};
+    const auto& cell = chunk->cells[target.index];
+    return {cell.material_value(), cell.state_a_value(), cell.state_b_value(),
+            chunk->temperatures == nullptr ? config_.ambient_temperature : (*chunk->temperatures)[target.index]};
+}
+
 std::uint16_t World::stored_state_a(std::int64_t x, std::int64_t y) const noexcept {
     const auto target = address(x, y);
     const auto* chunk = find_chunk(target.chunk);

@@ -110,8 +110,8 @@ class Lane {
     bool inside(Pos p)const noexcept{return p.x>=0&&p.y>=0&&p.x<width_&&p.y<height_;}
     std::uint64_t key(Pos p)const noexcept{return std::uint64_t(p.y)*std::uint64_t(width_)+std::uint64_t(p.x);}
     bool masked(Pos p)const{return w_.transient_obstacle_at(p.x,p.y)!=0;}
-    Cell read(Pos p)const{return {w_.stored_state_a(p.x,p.y),w_.stored_temperature(p.x,p.y),
-        static_cast<std::uint8_t>(w_.stored_material(p.x,p.y)),w_.stored_state_b(p.x,p.y)};}
+    Cell read(Pos p)const{const auto v=w_.stored_payload(p.x,p.y);return {v.state_a,v.temperature,
+        static_cast<std::uint8_t>(v.material),v.state_b};}
     void revoke_all() noexcept {
         for(const auto& p:live_)revoke_motion(p);
         live_.clear();claims_.clear();published_.clear();
