@@ -209,6 +209,64 @@ def layout(row, expanded=False):
             "Detail inspector overlaps the World or escapes the viewport")
 
 
+def timing_distribution(values):
+    ordered = sorted(values)
+    count = len(ordered)
+    require(count == 120, "Rendered distribution omits registered consecutive samples")
+    return {"count": count, "minimum": ordered[0], "p50": ordered[(count*50+99)//100-1],
+            "p95": ordered[(count*95+99)//100-1], "p99": ordered[(count*99+99)//100-1],
+            "maximum": ordered[-1], "sum": sum(ordered)}
+
+
+def rendered_timing(capture, scene):
+    timing = capture["rendered_timing"]
+    require(timing["schema"] == "cybersand.m5.gallery.rendered-frames.v1" and timing["case"] == scene["key"]
+            and timing["warmup_frames"] == 30 and timing["sample_frames"] == 120 and
+            timing["screenshot_cost_included"] is False and timing["owner_fps_acceptance"] is False,
+            "Rendered timing changes its fixed population or overstates its evidence scope")
+    require(timing["display_before"] == timing["display_after"] == capture["display"],
+            "Rendered timing viewport is unstable or differs from actual captured pixels")
+    before = timing["before"]
+    require(before == timing["after"] and before["paused"] is True and before["process_enabled"] is False and
+            before["pending_authoring"] == 0 and before["native_edit_pending"] is False and
+            all(before[key] == scene["final"][key] for key in ("tick", "physics_step", "native_instance_id", "counts")),
+            "Rendered timing advances, replaces or obscures its actual paused material/mechanical frontier")
+    integer(timing["max_fps"], "configured maximum FPS", 0, 100000)
+    integer(timing["vsync_mode"], "actual window VSync mode", 0, 3)
+    require(type(timing["low_processor_usage_mode"]) is bool, "Missing actual low-processor configuration")
+    frames, anchor = timing["frames"], timing["anchor"]
+    require(len(frames) == 150, "Incomplete rendered warmup/sample frame population")
+    process_frame = integer(anchor["process_frame"], "actual anchor process frame", 1, 1 << 40)
+    drawn_frame = integer(anchor["drawn_frame"], "actual anchor rendered frame", 1, 1 << 40)
+    previous = integer(anchor["post_draw_usec"], "actual anchor timestamp", 1, 1 << 53)
+    sampled = {"presentation_cpu_us": [], "process_to_post_draw_us": [],
+               "post_draw_spacing_us": [], "preceding_frame_wait_us": []}
+    for index, frame in enumerate(frames):
+        require(frame["index"] == index and frame["phase"] == ("warmup" if index < 30 else "sample") and
+                frame["process_frame"] == process_frame+index+1 and frame["drawn_frame"] == drawn_frame+index+1,
+                "Rendered samples are skipped, duplicated, synthetic headless frames or selectively excluded")
+        started, presented, completed = [integer(frame[key], "actual rendered timestamp", 1, 1 << 53)
+                                         for key in ("started_usec", "presented_usec", "post_draw_usec")]
+        require(previous <= started <= presented <= completed and completed > previous,
+                "Rendered timestamp order or frame completion is invalid")
+        if index >= 30:
+            sampled["presentation_cpu_us"].append(presented-started)
+            sampled["process_to_post_draw_us"].append(completed-started)
+            sampled["post_draw_spacing_us"].append(completed-previous)
+            sampled["preceding_frame_wait_us"].append(started-previous)
+        previous = completed
+    return {"case": scene["key"], "population_status": "PASS", "warmup_frames": 30, "sample_frames": 120,
+            "observed_frames": 150, "rendered_pixels": capture["display"]["rendered_viewport_pixels"],
+            "sample_elapsed_us": frames[-1]["post_draw_usec"]-frames[29]["post_draw_usec"],
+            "statistics": {name: timing_distribution(values) for name, values in sampled.items()},
+            "percentile_method": "Nearest rank over all 120 fixed consecutive samples; integer microseconds",
+            "max_fps": timing["max_fps"], "vsync_mode": timing["vsync_mode"],
+            "low_processor_usage_mode": timing["low_processor_usage_mode"],
+            "presentation_cadence": "One explicit _present call per rendered frame; paused World",
+            "completion_boundary": "RenderingServer.frame_post_draw; not a GPU fence or physical display scanout",
+            "performance_acceptance": "NOT_EVALUATED", "physical_owner_fps": "NOT_RUN"}
+
+
 def reduce_report(report):
     require(report.get("schema") == "cybersand.m5.gallery.actual-engine.v1" and
             report.get("ok") is True and report.get("failures") == [] and report.get("retired") is True,
@@ -439,6 +497,7 @@ def reduce_report(report):
                 and item["native_instance_id"] == compact["observation"]["native_instance_id"],
                 "Invalid authored state writes material, advances time or replaces the World")
     captures = report.get("captures", [])
+    frame_timings = []
     if captures:
         require([capture["case"] for capture in captures] == [scene[0] for scene in SCENES],
                 "Rendered gallery population is incomplete or duplicated")
@@ -453,11 +512,14 @@ def reduce_report(report):
             captured_layout.update({key: capture[key] for key in
                                    ("header_bottom", "world_origin", "world_scale", "detail_position", "detail_size")})
             layout(captured_layout)
+            frame_timings.append(rendered_timing(capture, row))
     return {"schema": "cybersand.m5.gallery.independent-readback.v1", "ok": True,
             "engine": report["engine"], "platform": report["platform"], "scenes": summaries,
             "native_catalogue_slots": slots,"catalogue_198_slot_semantic_coverage": "NOT_RUN",
             "authoring_and_stateful_refusal": "PASS", "actual_assertions": report["checks"],
             "captures": report.get("captures", []), "canonical_405_matched_cases": "NOT_RUN",
+            "rendered_frame_timing": frame_timings,
+            "rendered_timing_status": "PASS" if frame_timings else "NOT_RUN",
             "raw_native_backend_differences": numerical_differences,
             "raw_native_backend_comparison": "FAIL" if numerical_differences else "PASS",
             "position_storage_check": "Exact selected binary32 encoding; no empirical epsilon",
@@ -531,6 +593,12 @@ def adverse(report):
             "missing_rendered_scene": lambda r: r["captures"].pop(),
             "unsaved_rendered_scene": lambda r: r["captures"][0].update(saved=False),
             "wrong_rendered_viewport": lambda r: r["captures"][0]["display"].update(rendered_viewport_pixels=[960,540]),
+            "missing_timed_frame": lambda r: r["captures"][0]["rendered_timing"]["frames"].pop(30),
+            "sampled_warmup_laundering": lambda r: r["captures"][0]["rendered_timing"]["frames"][29].update(phase="sample"),
+            "stale_rendered_counter": lambda r: r["captures"][0]["rendered_timing"]["frames"][30].update(drawn_frame=0),
+            "invalid_rendered_clock": lambda r: r["captures"][0]["rendered_timing"]["frames"][30].update(presented_usec=0),
+            "advanced_rendered_world": lambda r: r["captures"][0]["rendered_timing"]["after"].update(tick=0),
+            "timing_owner_acceptance_laundering": lambda r: r["captures"][0]["rendered_timing"].update(owner_fps_acceptance=True),
         })
     results = []
     for name, mutate in mutations.items():

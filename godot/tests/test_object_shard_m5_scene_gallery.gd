@@ -4,6 +4,8 @@ extends "res://tests/test_object_shard_m5_destruction_tools.gd"
 ## witnesses. This supplements, and does not replace, the retained 405 trajectories.
 const Gallery = preload("res://scripts/object_shard_m5_scene_gallery.gd")
 const GALLERY_WORKERS: Array[int] = [1,2,4,6,1,2,4,6,2]
+const GALLERY_RENDER_WARMUP: int = 30
+const GALLERY_RENDER_SAMPLES: int = 120
 var gallery_records: Array[Dictionary] = []
 var gallery_captures: Array[Dictionary] = []
 var gallery_catalogue: Dictionary = {}
@@ -263,6 +265,60 @@ func gallery_case(index: int) -> void:
 	check(not record.native_edit_pending and str(record.material_fault).is_empty(),key+":no held material boundary hidden by UI")
 
 
+func gallery_rendered_boundary() -> Dictionary:
+	return {"tick":workshop._world.get_tick_index(),"physics_step":workshop._owner._manual_step_count,
+		"native_instance_id":str(workshop._world.get_instance_id()),
+		"counts":workshop._renaissance_census(workshop._owner.m5_status()),
+		"paused":workshop._paused,"process_enabled":workshop.is_processing(),
+		"pending_authoring":workshop._authoring_queue.size(),"native_edit_pending":workshop._native_edit_pumping}
+
+
+func gallery_rendered_timing(label: String) -> Dictionary:
+	# A fixed paused population isolates actual presentation and rendered-frame
+	# completion. Calling _present on every measured frame is explicit benchmark
+	# cadence; ordinary lab presentation remains throttled to 10 Hz. Readbacks,
+	# material scans, PNG export and the following JSON serialization stay outside
+	# the complete warmup/sample interval. frame_post_draw is an engine boundary,
+	# not a GPU fence, display scanout measurement or owner-machine FPS claim.
+	var before: Dictionary = gallery_rendered_boundary()
+	var display_before: Dictionary = workshop._display_observation(true)
+	workshop._present()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var anchor: Dictionary = {"post_draw_usec":Time.get_ticks_usec(),"process_frame":Engine.get_process_frames(),
+		"drawn_frame":Engine.get_frames_drawn()}
+	var frames: Array[Dictionary] = []
+	frames.resize(GALLERY_RENDER_WARMUP+GALLERY_RENDER_SAMPLES)
+	for index: int in range(GALLERY_RENDER_WARMUP+GALLERY_RENDER_SAMPLES):
+		await process_frame
+		var started: int = Time.get_ticks_usec()
+		workshop._present()
+		var presented: int = Time.get_ticks_usec()
+		await RenderingServer.frame_post_draw
+		var completed: int = Time.get_ticks_usec()
+		frames[index] = {"index":index,"phase":"warmup" if index<GALLERY_RENDER_WARMUP else "sample",
+			"process_frame":Engine.get_process_frames(),"drawn_frame":Engine.get_frames_drawn(),
+			"started_usec":started,"presented_usec":presented,"post_draw_usec":completed}
+	var after: Dictionary = gallery_rendered_boundary()
+	var display_after: Dictionary = workshop._display_observation(true)
+	check(before==after and before.paused and not before.process_enabled and before.pending_authoring==0
+		and not before.native_edit_pending,label+":rendered timing preserves the exact paused material/mechanical frontier")
+	check(display_before==display_after,label+":actual rendered viewport is stable throughout the frame population")
+	check(frames.size()==GALLERY_RENDER_WARMUP+GALLERY_RENDER_SAMPLES
+		and frames[-1].process_frame-anchor.process_frame==frames.size()
+		and frames[-1].drawn_frame-anchor.drawn_frame==frames.size(),label+":complete actual rendered frame population observed")
+	return {"schema":"cybersand.m5.gallery.rendered-frames.v1","case":label,
+		"warmup_frames":GALLERY_RENDER_WARMUP,"sample_frames":GALLERY_RENDER_SAMPLES,
+		"warmup_policy":"One anchor frame followed by all 30 fixed warmup frames; retain all 120 consecutive samples",
+		"presentation_cadence":"One explicit _present call per rendered frame; paused World; ordinary presentation remains 10 Hz",
+		"completion_boundary":"RenderingServer.frame_post_draw; no GPU fence or physical display scanout observation",
+		"screenshot_cost_included":false,"owner_fps_acceptance":false,
+		"max_fps":Engine.max_fps,"vsync_mode":DisplayServer.window_get_vsync_mode(),
+		"low_processor_usage_mode":OS.low_processor_usage_mode,
+		"display_before":display_before,"display_after":display_after,
+		"before":before,"after":after,"anchor":anchor,"frames":frames}
+
+
 func gallery_capture(label: String) -> void:
 	var directory: String = OS.get_environment("CYBERSAND_M5_GALLERY_CAPTURE")
 	if directory.is_empty() or DisplayServer.get_name()=="headless":
@@ -271,6 +327,7 @@ func gallery_capture(label: String) -> void:
 	await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw
+	var timing: Dictionary = await gallery_rendered_timing(label)
 	DirAccess.make_dir_recursive_absolute(directory)
 	var path: String = directory.path_join("m5-gallery-"+label+".png")
 	var rendered: Image = root.get_texture().get_image()
@@ -278,7 +335,7 @@ func gallery_capture(label: String) -> void:
 	check(saved,"actual rendered gallery capture: "+label)
 	gallery_captures.append({"case":label,"path":path,"saved":saved,
 		"width":rendered.get_width() if rendered!=null else 0,"height":rendered.get_height() if rendered!=null else 0,
-		"display":workshop._display_observation(true),
+		"display":workshop._display_observation(true),"rendered_timing":timing,
 		"header_bottom":workshop._control_column.global_position.y+workshop._control_column.size.y,
 		"world_origin":[workshop._origin.x,workshop._origin.y],"world_scale":workshop._scale,
 		"detail_position":[workshop._detail_scroll.position.x,workshop._detail_scroll.position.y],
