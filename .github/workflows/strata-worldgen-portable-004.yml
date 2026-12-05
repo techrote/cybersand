@@ -8,6 +8,9 @@ on:
       - '.github/workflows/strata-worldgen-portable-004.yml'
       - 'tools/package_strata_worldgen.py'
       - 'godot/tools/launch_strata4.gd'
+      - 'godot/scripts/depth/strata_native_districts.gd'
+      - 'godot/scripts/depth/workbench_strata_controller.gd'
+      - 'godot/scripts/depth/workbench_strata_district_panel.gd'
   workflow_dispatch:
 
 permissions:

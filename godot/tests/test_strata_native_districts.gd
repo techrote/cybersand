@@ -57,6 +57,13 @@ func _initialize() -> void:
 				if check(not candidate.has("error") and candidate.has_all(["native_cells","native_chunks"]),id+" bounded placement extent/density "+str([extent,density])):
 					check(candidate.native_cells<=Districts.MAX_NATIVE_CELLS and candidate.native_chunks<=Districts.MAX_CHUNKS,
 						id+" finite native preparation budget")
+					var layers := {"play":[],"scripted":[],"effects":[],"background":[]}
+					Districts._build_play(id,candidate,layers)
+					var canvas := Vector2i(int(candidate.extent[0]),int(candidate.extent[1]))
+					for plane: String in layers:
+						var reason := Recipes._rectangles(layers[plane],canvas)
+						check(reason.is_empty(),id+" "+plane+" bounds at "+str([extent,density])+": "+reason)
+
 		var built := Districts.make(id,PackedInt32Array([1]),options)
 		if not check(not built.has("error"),id+" native generation and strict admission: "+str(built.get("error",""))): continue
 		var repeat := Districts.make(id,PackedInt32Array([1]),options)

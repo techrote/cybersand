@@ -295,7 +295,7 @@ static func _build_play(id: String, planned: Dictionary, layers: Dictionary) -> 
 				Base._r(p,x+18,tier+14,22,g+22-tier-14,58)
 			Base._deck(p,180,g-284,w-360,62)
 		"subterranean-megastructure":
-			for x: int in range(200,w-150,240):
+			for x: int in range(200,w-198-16,240):
 				var tier := g-140-Base._lane(seed,x,92,96)
 				Base._deck(p,x,tier,198,58)
 				Base._r(p,x+80,tier+14,30,g+22-tier-14,100)

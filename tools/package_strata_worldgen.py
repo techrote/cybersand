@@ -146,7 +146,7 @@ def extracted(archive,installation,evidence):
     records=[]
     for scene in ("industrial-valley","industrial-canyon-metropolis"):
         cmd=installation/(scene+".cmd")
-        run=subprocess.run(["cmd.exe","/d","/c",str(cmd),"--smoke"],cwd=installation,
+        run=subprocess.run(["cmd.exe","/d","/c",cmd.name,"--smoke"],cwd=installation,
             stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=600)
         (evidence/(scene+".log")).write_bytes(run.stdout)
         marker=[s for s in run.stdout.decode("utf-8",errors="replace").splitlines() if s.startswith("STRATA_DIRECT_LAUNCH_READY ")]
