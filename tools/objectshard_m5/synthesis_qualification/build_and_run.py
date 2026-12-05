@@ -76,6 +76,7 @@ from reduce_recut_retirement_reuse import reduce_report as reduce_recut_retireme
 from reduce_recut_continuing_stress import reduce_report as reduce_recut_continuing_stress, adverse as recut_continuing_stress_adverse
 from reduce_compact_step_budget import reduce_report as reduce_compact_step_budget, adverse as compact_step_budget_adverse
 from reduce_compact_ui_cancel import reduce_report as reduce_compact_ui_cancel, adverse as compact_ui_cancel_adverse
+from stress_evidence import aggregate_report as aggregate_stress_report
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "native/bench", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
@@ -520,6 +521,7 @@ def engine(args):
             if reduction is not None:
                 write(out/(label+".independent-reduction.json"),reduction)
                 print("M5_INDEPENDENT_REDUCTION "+json.dumps(reduction,sort_keys=True),flush=True)
+            report=aggregate_stress_report(marker,report,reduction,row,out,identity)
         except (ValueError,KeyError,TypeError,json.JSONDecodeError) as error:
             errors.append({"test":filename,"reason":str(error)})
             if isinstance(report,dict):
