@@ -47,6 +47,11 @@ func submit(values: Dictionary) -> Dictionary:
 	var admission: Dictionary = worker.paint_queue(request(values))
 	if not check(admission.status == "queued", "native request admitted: " + str(admission)): return admission
 	var receipt: Dictionary = await result()
+	if receipt.get("status") == "completed":
+		if OS.get_environment("CYBERSAND_PAINT_NATIVE_SLICES") == "1":
+			check(int(receipt.get("native_slice_calls",0)) == int(receipt.slices), "every successful step used native slice ABI")
+		else:
+			check(not receipt.has("native_slice_calls"), "control retains original receipt shape")
 	if receipt.get("kind")=="capture" and receipt.get("status")=="completed":
 		var hash := HashingContext.new()
 		hash.start(HashingContext.HASH_SHA256)
@@ -104,6 +109,15 @@ func test_native() -> void:
 		var stale := request({"kind":"edit","cells":PackedInt32Array([100,100,58])})
 		stale[field]-=1
 		check(worker.paint_queue(stale).status=="refused","stale "+field+" refused")
+	# The first invalid item lives in slice two, after a full valid slice.
+	# Complete preflight still must refuse with no writes anywhere.
+	var crossing := rectangle(Rect2i(110,110,128,33),58)
+	crossing[4096*3] = crossing[4095*3]
+	crossing[4096*3+1] = crossing[4095*3+1]
+	edit = await submit({"kind":"edit","cells":crossing})
+	check(edit.get("status") == "refused" and edit.get("checked") == 4096 and edit.get("applied") == 0, "cross-slice duplicate refuses full operation")
+	capture = await submit({"kind":"capture","region":Rect2i(110,110,128,33)})
+	check(capture.get("materials",PackedInt32Array()).count(0) == 4224,"cross-slice refusal leaves full area unchanged")
 	var large := rectangle(Rect2i(120,120,128,128),2)
 	check(worker.paint_queue(request({"kind":"edit","cells":large})).status=="queued","large shape admitted")
 	check(not worker.queue_emit_cells(PackedInt32Array([2,2]),58),"legacy brush cannot interleave")
