@@ -49,3 +49,15 @@ using receipt completion as an alternate readiness path. A full queue returns
 refusal, not silent loss. Legacy overlapping Tower/Water transitions wait for
 the existing admitted scene owner; reversing this requires a qualified
 replacement/cancellation handshake, not a bare dictionary clear.
+
+## Follow-up generation and timing fence
+
+Bind successful worker receipts to the exact physics World generation and first
+matching snapshot publication. If the latest immutable snapshot proves that
+a newer generation overtook an unadopted commit, retire the pending graph and
+pause; do not claim rollback of an already committed native World. Record the
+receipt clock at Main retirement and the first upload/draw callback for each
+observed replacement generation. Explicitly pass the diagnostic selector into
+the isolated paint/lifecycle child environments. A post-draw callback is not
+physical scanout; multiple uploads before one draw may coalesce. These are
+source changes requiring the fresh exact-head focused campaign.

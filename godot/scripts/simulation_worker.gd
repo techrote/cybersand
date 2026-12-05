@@ -556,6 +556,8 @@ func _finish_live_scenario_locked(command: Dictionary, status: String, reason: S
 	receipt.status = status
 	receipt.reason = reason
 	receipt.completed_usec = Time.get_ticks_usec()
+	# Only the worker-side successful apply path reads its current generation.
+	if status == "committed": receipt.world_generation = _world_generation
 	return true
 
 func live_scenario_outcome(serial: int) -> Dictionary:
@@ -4909,6 +4911,15 @@ func _publish_snapshot(
 		if _physics_causal_trace and trace_generation > 0 and _published_physics_snapshot != null:
 			snapshot.physics_handoff_usec = snapshot.worker_handoff_usec
 			_trace_workbench_handoff_locked(snapshot,trace_generation,"combined")
+	# Bind the first matching publication to the exact committed generation.
+	# This is independent of Main observing or uploading that mailbox.
+	if _scenario_request_applied:
+		var scenario_receipt: Dictionary = _live_scenario_receipts.get(_scenario_request_serial,{})
+		if not scenario_receipt.is_empty() and scenario_receipt.status == "committed" and int(scenario_receipt.get("world_generation",-1)) == snapshot.physics_world_generation and not scenario_receipt.has("published_usec"):
+			scenario_receipt.published_usec = snapshot.worker_handoff_usec
+			scenario_receipt.published_snapshot_serial = snapshot.serial
+			scenario_receipt.render_generation = snapshot.render_world_generation
+			scenario_receipt.render_serial = snapshot.render_snapshot_serial
 	_published_snapshot = snapshot
 	_mutex.unlock()
 

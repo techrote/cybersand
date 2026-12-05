@@ -2202,6 +2202,9 @@ func _startup_pre_draw() -> void:
 func _startup_post_draw() -> void:
 	_startup_phase("first_render_post_draw")
 
+func _startup_generation_post_draw() -> void:
+	_startup_phase("generation_render_post_draw")
+
 func _ready() -> void:
 	if _startup_trace:
 		_startup_ready_usec = Time.get_ticks_usec()
@@ -2433,6 +2436,8 @@ func _exit_tree() -> void:
 		RenderingServer.frame_pre_draw.disconnect(_startup_pre_draw)
 	if RenderingServer.frame_post_draw.is_connected(_startup_post_draw):
 		RenderingServer.frame_post_draw.disconnect(_startup_post_draw)
+	if RenderingServer.frame_post_draw.is_connected(_startup_generation_post_draw):
+		RenderingServer.frame_post_draw.disconnect(_startup_generation_post_draw)
 	# Retire optional presentation/flight callbacks before their consumers.
 	# A previously queued deferred flight callback sees the empty ticket.
 	if simulation_worker.workbench_sample_completed.is_connected(_service_held_flight_callback):
@@ -3991,6 +3996,10 @@ func consume_worker_snapshot() -> void:
 			"native_tick":snapshot.tick_index,"worker_handoff_usec":snapshot.worker_handoff_usec})
 	_reconcile_actor_prototype_reset()
 	tower_context = snapshot.lab_context
+	if not pending_microscenario_apply.is_empty():
+		var pending_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+		if not pending_outcome.is_empty() and pending_outcome.status == "committed" and snapshot.physics_world_generation > int(pending_outcome.get("world_generation",snapshot.physics_world_generation)):
+			_retire_unadoptable_committed_scenario("A newer World replaced the committed scenario before application adoption.")
 	if shared_workbench != null and not str(tower_context.get("workbench_refusal","")).is_empty():
 		if not paused: cancel_playable_course_input()
 		paused = true
@@ -6103,12 +6112,21 @@ func consume_render_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 				workbench_pose_trace.observe_event(_cadence_upload.duplicate())
 			# Only an accepted World replacement invalidates presentation history.
 			# Full refreshes also occur during resync and every fallback frame.
-			if snapshot.render_world_generation != last_uploaded_world_generation:
+			var new_render_generation: bool = snapshot.render_world_generation != last_uploaded_world_generation
+			if new_render_generation:
 				_presentation_previous_occupied.clear()
 				_presentation_previous_unknown = true
 				reset_vapour_trail()
 			last_uploaded_world_generation = snapshot.render_world_generation
 			last_uploaded_render_snapshot_serial = snapshot.render_snapshot_serial
+			if _startup_trace and new_render_generation:
+				print("WORKBENCH_GENERATION_UPLOAD ",JSON.stringify({"main_instance":get_instance_id(),
+					"worker_instance":simulation_worker.get_instance_id(),"world_generation":snapshot.render_world_generation,
+					"snapshot_serial":snapshot.serial,"render_serial":snapshot.render_snapshot_serial,
+					"generated_usec":snapshot.render_generated_usec,"published_usec":snapshot.worker_handoff_usec,
+					"upload_begin_usec":upload_started_usec,"upload_end_usec":uploaded_usec}))
+				if not RenderingServer.frame_post_draw.is_connected(_startup_generation_post_draw):
+					RenderingServer.frame_post_draw.connect(_startup_generation_post_draw,CONNECT_ONE_SHOT)
 			if shared_workbench != null: _uploaded_workbench_frame = snapshot.render_context.get("workbench_display",{})
 			_engine_lab_ack_uploaded_snapshot(snapshot.render_snapshot_serial)
 		else:
@@ -6350,9 +6368,25 @@ func physical_actor_definitions(model_id: StringName, producer: StringName, demo
 # retirement. Success still requires the original matching snapshot contract.
 func _clear_pending_microscenario_receipt() -> void:
 	if not pending_microscenario_apply.is_empty():
+		var serial: int = int(pending_microscenario_apply.get("serial",0))
+		if _startup_trace:
+			print("WORKBENCH_SCENARIO_OUTCOME ",JSON.stringify({"main_instance":get_instance_id(),
+				"worker_instance":simulation_worker.get_instance_id(),"observed_usec":Time.get_ticks_usec(),
+				"receipt":simulation_worker.live_scenario_outcome(serial)}))
 		_startup_phase("scenario_pending_retired")
-		simulation_worker.acknowledge_live_scenario_outcome(int(pending_microscenario_apply.get("serial",0)))
+		simulation_worker.acknowledge_live_scenario_outcome(serial)
 	pending_microscenario_apply.clear()
+
+# A native commit cannot be rolled back by clearing Main's pending graph.
+# Quarantine presentation/control when that exact generation was overtaken.
+func _retire_unadoptable_committed_scenario(reason: String) -> void:
+	paused = true
+	microscenario_error = reason
+	_close_pending_physical_candidate()
+	_clear_pending_microscenario_receipt()
+	if shared_workbench != null and physical_actor_session != null:
+		physical_actor_session.set_suspended(true)
+	update_worker_frame_state()
 
 func _reconcile_live_scenario_outcome() -> void:
 	if pending_microscenario_apply.is_empty(): return
@@ -6362,10 +6396,7 @@ func _reconcile_live_scenario_outcome() -> void:
 		# A stopped owner cannot provide another snapshot. Do not pretend a
 		# committed native replacement was rolled back or made visible.
 		if not outcome.owner_running:
-			paused = true
-			microscenario_error = "Native scenario committed but the stopped owner did not complete application adoption."
-			_close_pending_physical_candidate()
-			_clear_pending_microscenario_receipt()
+			_retire_unadoptable_committed_scenario("Native scenario committed but the stopped owner did not complete application adoption.")
 		return
 	_refuse_pending_microscenario(str(outcome.reason))
 
