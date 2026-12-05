@@ -3937,7 +3937,16 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (cacheable && !source_chunk->botanical_noop.allocation_refused()) {
         if (cache_resident) source_chunk->botanical_noop.set(source_address.index);
         if (effects != nullptr) {
+            // The coordinator publishes this header before the next phase.
+            // Already-published storage needs no repeated preparation scan.
+            // After coverage invalidation, resident storage is unpublished
+            // and must request publication again before any dirty-box merge.
+#if defined(CYBERSAND_DISABLE_BOTANICAL_PUBLICATION_ELISION)
             effects->botanical_cache_created = true;
+#else
+            if (!source_chunk->botanical_cache_populated)
+                effects->botanical_cache_created = true;
+#endif
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
             if (cache_resident) ++effects->botanical_cache_certifications;
 #endif
@@ -4832,8 +4841,9 @@ TickStats World::tick_phased() {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         const bool packed = detail::BotanicalNoopCache::packed_geometry(
             config_.chunk_size, config_.scheduling_core_size, config_.worker_threads);
-        // Prepare and publish EVERY source chunk with new flags or storage
-        // requests before any job's invalidation. Workers own existing source
+        // Prepare and publish source chunks with previously unpublished flags
+        // or storage requests before any job's invalidation. Already-published
+        // chunks remain covered by the same dirty-box merge. Workers own existing source
         // bytes, never vector allocation or these shared summaries. A missing
         // cache remains a literal evaluation until this owner barrier.
         for (const auto core_index : parallel_->phase_job_indices) {
