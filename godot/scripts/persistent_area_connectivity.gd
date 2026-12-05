@@ -16,22 +16,44 @@ const AREAS := {
 }
 
 
-static func adjacent(area_id: String) -> Array[String]:
+# Additional reciprocal editor routes. A/B/C retain their original exits.
+const EXTRA_EDGES := {
+	"a":[{"to":"g","region":Rect2(160,0,280,72),"direction":Vector2.UP}],
+	"b":[{"to":"f","region":Rect2(160,440,280,72),"direction":Vector2.DOWN}],
+	"c":[{"to":"d","region":Rect2(440,160,72,280),"direction":Vector2.RIGHT}],
+	"d":[{"to":"c","region":Rect2(0,160,72,280),"direction":Vector2.LEFT},
+		{"to":"e","region":Rect2(440,160,72,280),"direction":Vector2.RIGHT}],
+	"e":[{"to":"d","region":Rect2(0,160,72,280),"direction":Vector2.LEFT},
+		{"to":"f","region":Rect2(440,160,72,280),"direction":Vector2.RIGHT}],
+	"f":[{"to":"e","region":Rect2(0,160,72,280),"direction":Vector2.LEFT},
+		{"to":"g","region":Rect2(440,160,72,280),"direction":Vector2.RIGHT},
+		{"to":"b","region":Rect2(160,0,280,72),"direction":Vector2.UP}],
+	"g":[{"to":"f","region":Rect2(0,160,72,280),"direction":Vector2.LEFT},
+		{"to":"a","region":Rect2(160,440,280,72),"direction":Vector2.DOWN}],
+}
+const EXPEDITION_IDS := ["a","b","c","d","e","f","g"]
+
+
+static func _edges(area_id: String, expedition: bool) -> Array:
+	var original: Array = AREAS.get(area_id,{}).get("edges",[])
+	return original + EXTRA_EDGES.get(area_id,[]) if expedition else original
+
+
+static func adjacent(area_id: String, expedition: bool = false) -> Array[String]:
 	var result: Array[String] = []
-	for edge: Dictionary in AREAS.get(area_id,{}).get("edges",[]):
+	for edge: Dictionary in _edges(area_id,expedition):
 		result.append(str(edge.to))
 	return result
 
 
 static func rank(area_id: String, view_origin: Vector2, view_size: Vector2,
-		previous_origin: Vector2, explicit_intent: String = "", recent: Array = []) -> Array[Dictionary]:
+		previous_origin: Vector2, explicit_intent: String = "", recent: Array = [], expedition: bool = false) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if not AREAS.has(area_id): return result
+	if not AREAS.has(area_id) and not (expedition and area_id in EXPEDITION_IDS): return result
 	var centre := view_origin + view_size * 0.5
 	var motion := view_origin - previous_origin
-	var focused := view_size.x < float(AREAS[area_id].bounds.size.x) * 0.9 \
-		or view_size.y < float(AREAS[area_id].bounds.size.y) * 0.9
-	for edge: Dictionary in AREAS[area_id].edges:
+	var focused := view_size.x < 512.0 * 0.9 or view_size.y < 512.0 * 0.9
+	for edge: Dictionary in _edges(area_id,expedition):
 		var priority := 10
 		var reason := "declared adjacency"
 		if str(edge.to) in recent:
@@ -111,14 +133,14 @@ static func should_cancel_private(current: Dictionary, ranked: Array[Dictionary]
 	return alternative and current_priority <= 50
 
 
-static func metadata() -> Dictionary:
+static func metadata(expedition: bool = false) -> Dictionary:
 	var result := {}
-	for id: String in AREAS:
-		var area: Dictionary = AREAS[id]
+	var ids: Array = EXPEDITION_IDS if expedition else AREAS.keys()
+	for id: String in ids:
 		var edges := []
-		for edge: Dictionary in area.edges:
+		for edge: Dictionary in _edges(id,expedition):
 			edges.append({"to":edge.to,"region":[edge.region.position.x,edge.region.position.y,
 				edge.region.size.x,edge.region.size.y],"direction":[edge.direction.x,edge.direction.y]})
-		result[id] = {"bounds":[area.bounds.position.x,area.bounds.position.y,area.bounds.size.x,area.bounds.size.y],
+		result[id] = {"bounds":[0,0,512,512],
 			"edges":edges,"traveller":"editor_camera"}
 	return result

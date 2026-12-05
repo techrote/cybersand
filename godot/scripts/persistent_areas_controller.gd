@@ -30,6 +30,8 @@ var message := "Opening the persistent-area profile…"
 var profile_path := ""
 var manifest: Dictionary = {}
 var clock: Dictionary = AreaClock.fresh()
+var _area_ids: Array = AreaClock.AREA_IDS
+var _expedition := false
 var operation: Dictionary = {}
 var last_result: Dictionary = {}
 # Qualification-only observation. Empty in the product. A test may request at
@@ -119,7 +121,12 @@ var _io_metrics := {"profile_read_calls":0,"profile_read_bytes":0,"native_deseri
 func setup(controller: Control) -> void:
 	host = controller
 	name = "PersistentAreasController"
+	_expedition = "--persistent-expedition" in OS.get_cmdline_user_args()
+	_area_ids = AreaClock.EXPEDITION_IDS if _expedition else AreaClock.AREA_IDS
+	clock = AreaClock.fresh(_area_ids)
 	panel = AreaPanel.new()
+	panel.area_specs = Fixtures.areas_for(_area_ids)
+	panel.expedition = _expedition
 	var layout: Control = host.get_node("Layout")
 	layout.add_child(panel)
 	layout.move_child(panel,0)
@@ -138,7 +145,7 @@ func setup(controller: Control) -> void:
 	panel.recoverable_save_requested.connect(request_save_recoverable)
 	panel.recovery_exit_requested.connect(request_recovery_exit)
 	_configure_profile_controls()
-	profile_path = ProjectSettings.globalize_path("user://persistent-areas/three-areas-v1")
+	profile_path = ProjectSettings.globalize_path("user://persistent-areas/seven-area-expedition-v1" if _expedition else "user://persistent-areas/three-areas-v1")
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--persistent-profile="):
 			profile_path = ProjectSettings.globalize_path(argument.trim_prefix("--persistent-profile="))
@@ -238,7 +245,7 @@ func _reset_prediction_origin() -> void:
 func _sample_prediction(now_msec: int) -> void:
 	_reset_prediction_origin()
 	var candidates := Connectivity.rank(active_area,host.camera_origin,Vector2(host.current_view_size),
-		_previous_camera,_prefetch_intent,_recent_areas)
+		_previous_camera,_prefetch_intent,_recent_areas,_expedition)
 	_previous_camera = host.camera_origin
 	var observations := {}
 	for candidate: Dictionary in candidates:
@@ -267,7 +274,7 @@ func status() -> Dictionary:
 	var cache_status := _cache.status(clock) if _cache_open else {}
 	var native_failed: bool = host!=null and host.simulation_worker.has_failed()
 	var healthy_retained := false
-	for id: String in Fixtures.IDS:
+	for id: String in _area_ids:
 		areas[id] = {"accounted_tick":int(clock.areas[id].accounted_ticks),
 			"debt_ticks":AreaClock.debt(clock,id),
 			"state":"Active" if id == active_area and active_ready else ("Inactive" if manifest.get("areas",{}).has(id) else "Not initialized")}
@@ -284,7 +291,7 @@ func status() -> Dictionary:
 			areas[id]["dirty"] = _uncached_authoring_dirty or _resident_clock_dirty
 			areas[id]["durability"] = "Changes not yet saved" if areas[id].dirty else "Durably saved"
 	return {"ready":active_ready,"busy":busy,"active_area":active_area,"state":lifecycle,"message":message,
-		"profile":profile_path,"session_id":manifest.get("session_id",""),
+		"profile":profile_path,"expedition":_expedition,"session_id":manifest.get("session_id",""),
 		"durable_generation":int(manifest.get("revision",0)),"game_tick":int(clock.game_ticks),
 		"accounted_tick":int(clock.areas.get(active_area,{}).get("accounted_ticks",0)),
 		"debt_ticks":maxi(0,AreaClock.debt(clock,active_area)),"areas":areas,
@@ -337,7 +344,7 @@ func evidence() -> Dictionary:
 		"status":status(),"clock":clock.duplicate(true),"manifest":manifest.duplicate(true),
 		"metrics":metrics.duplicate(true),"last_result":last_result.duplicate(true),"events":_events.duplicate(true),
 		"retained_area_resources":_resource_samples.duplicate(true),"cache_io":_io_metrics.duplicate(true),
-		"connectivity":Connectivity.metadata(),"process_id":OS.get_process_id(),
+		"connectivity":Connectivity.metadata(_expedition),"process_id":OS.get_process_id(),
 		"godot_tracked_static_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),
 		"memory_scope":"Godot tracked static bytes are not process RSS. Native cache allocation estimates and growth reservations are separate; process working set/RSS is collected by the external evaluator."}
 
@@ -372,7 +379,7 @@ func operation_allowed(action: String, _payload: Dictionary = {}) -> String:
 
 
 func request_travel(area_id: String) -> bool:
-	if not area_id in Fixtures.IDS: return _refuse("Unknown persistent area.")
+	if not area_id in _area_ids: return _refuse("Unknown persistent area.")
 	var blocked := _start_block_reason()
 	if not blocked.is_empty(): return _refuse(blocked)
 	if area_id == active_area: return _refuse("This area is already active; use Pay catch-up debt or Simulate Ahead.")
@@ -516,7 +523,7 @@ func _run_recoverable_save() -> void:
 	for receipt: Dictionary in observed.result.get("inactive",[]):
 		var id := str(receipt.get("identity",{}).get("area_id",""))
 		if bool(receipt.get("failed",false)): continue
-		if not id in Fixtures.IDS or id==failed_area or receipt.get("identity",{})!=_area_identity(id) \
+		if not id in _area_ids or id==failed_area or receipt.get("identity",{})!=_area_identity(id) \
 				or int(_cache.entry(id).hot.get("handle",-1))!=int(receipt.get("handle",-2)):
 			_release_publication()
 			await _fail("A healthy inactive native owner differs from its exact cached identity.",true,false)
@@ -530,7 +537,7 @@ func _run_recoverable_save() -> void:
 		var entry: Dictionary = _cache.entry(id)
 		updates[id] = {"capture":captured.result.capsule,"authoring":entry.authoring,
 			"incarnation":entry.incarnation,"mutation_generation":int(entry.mutation_generation)}
-	for id: String in Fixtures.IDS:
+	for id: String in _area_ids:
 		var entry: Dictionary = _cache.entry(id)
 		if id!=failed_area and not updates.has(id) and entry.hot.is_empty() and not entry.warm.is_empty():
 			updates[id] = {"capture":entry.warm,"authoring":entry.authoring,
@@ -577,7 +584,7 @@ func _recovery_manifest_error(value: Dictionary, pending: Dictionary) -> String:
 			or int(value.get("revision",-1))!=int(pending.expected_revision) \
 			or str(value.get("active_area",""))!=str(pending.failed_area) or value.get("clock",{})!=pending.expected_state.clock:
 		return "The recovery manifest does not match its retained session, revision or game-time frontier."
-	for id: String in Fixtures.IDS:
+	for id: String in _area_ids:
 		if not pending.expected_updates.has(id):
 			if value.areas[id]!=pending.previous_manifest.areas[id]: return "Recovery changed an area outside its captured healthy set."
 			continue
@@ -650,12 +657,12 @@ func _acknowledge_recoverable_save() -> void:
 
 func _recovery_close_state() -> Dictionary:
 	if host==null or not host.simulation_worker.has_failed() or busy or not _profile_open \
-			or int(manifest.get("revision",0))<1 or not active_area in Fixtures.IDS \
+			or int(manifest.get("revision",0))<1 or not active_area in _area_ids \
 			or _publication_uncertain or _force_profile_reopen or _writeback.busy() \
 			or not _recovery_save_pending.is_empty() or not _unresolved_worker.is_empty() \
 			or not _resident_handoff.is_empty() or not _resident_advancement.is_empty() or _owner_cleanup_required:
 		return {}
-	for id: String in Fixtures.IDS:
+	for id: String in _area_ids:
 		if _cache_open and id!=active_area and bool(_cache.entry(id).dirty): return {}
 	if not _recovery_save_summary.is_empty():
 		if int(manifest.revision)!=int(_recovery_save_summary.acknowledged_revision): return {}
@@ -758,7 +765,7 @@ func _open_profile() -> void:
 		if not remembered.get("ok",false):
 			await _fail(str(remembered.error),true)
 			return
-	await _finish("All three areas are durable. Edit this area, travel, and return to its retained native state.")
+	await _finish("All profile areas are durable. Edit this area, travel, and return to its retained native state.")
 	if active_ready:
 		print("PERSISTENT_AREAS_READY ",JSON.stringify({"session":manifest.session_id,"area":active_area,"revision":manifest.revision}))
 
@@ -769,8 +776,8 @@ func _seed_profile() -> Dictionary:
 		return _error("Native Workbench policy interface is unavailable.")
 	var policy: PackedInt32Array = host.shared_workbench._liquids.bridge.default_liquid_policy()
 	var updates := {}
-	for id: String in Fixtures.IDS:
-		_set_phase("Loading","Preparing initial area %s; simulation and authoring remain paused until all three are durable…" % id.to_upper())
+	for id: String in _area_ids:
+		_set_phase("Loading","Preparing initial area %s; simulation and authoring remain paused until every profile area is durable…" % id.to_upper())
 		var authoring := {"setup":Fixtures.create(id,policy),"definition":{},"generated_packet":{},"material_baseline":{},
 			"camera":{"origin":[0,0],"size":[512,512],"zoom":1,"mode":2}}
 		var installed := await _install(authoring,{},id,false)
@@ -786,12 +793,12 @@ func _seed_profile() -> Dictionary:
 		# A captured immutable capsule remains retained in updates until the
 		# complete first manifest is durable. No editable state or elapsed time
 		# exists yet, and an interrupted incomplete profile never reseeds.
-		if id != Fixtures.IDS.back():
+		if id != _area_ids.back():
 			var released := await _worker({"kind":"release","operation_id":operation.operation_id})
 			if not released.get("ok",false): return released
-	var stored := await _publish(AreaClock.fresh(),updates,"a")
+	var stored := await _publish(AreaClock.fresh(_area_ids),updates,"a")
 	if not stored.get("ok",false): return stored
-	await _qualification_resources("bootstrap_first_durable",updates,Fixtures.IDS.back())
+	await _qualification_resources("bootstrap_first_durable",updates,_area_ids.back())
 	return {"ok":true}
 
 
@@ -823,7 +830,7 @@ func _run_operation(requested_future_ticks: int) -> void:
 		if operation.kind == "exit":
 			await _finish_exit()
 		else:
-			await _finish("All three areas are saved. Inactive areas already have independent durable checkpoints.")
+			await _finish("All profile areas are saved. Inactive areas already have independent durable checkpoints.")
 		return
 	var result := await _restore_target(str(operation.target_area),requested_future_ticks,false)
 	if not result.get("ok",false):
@@ -901,12 +908,18 @@ func _refresh_resident(id: String, receipt: Dictionary, authoring: Dictionary = 
 func _run_cached_operation(requested_future_ticks: int) -> void:
 	# Any speculative thread must return its ownership before an explicit
 	# transition. Completed reusable state is retained; obsolete intent yields.
+	var wait_started := Time.get_ticks_usec()
 	await _wait_prefetch(operation.kind=="travel")
+	operation["prefetch_retirement_wait_us"] = Time.get_ticks_usec()-wait_started
+	wait_started = Time.get_ticks_usec()
 	var frozen := await _freeze_live()
+	operation["freeze_owner_wait_us"] = Time.get_ticks_usec()-wait_started
 	if not frozen.get("ok",false):
 		await _fail(str(frozen.error))
 		return
+	wait_started = Time.get_ticks_usec()
 	var remembered := await _remember_active()
+	operation["resident_bind_wait_us"] = Time.get_ticks_usec()-wait_started
 	if not remembered.get("ok",false):
 		await _fail(str(remembered.error),true)
 		return
@@ -1176,7 +1189,7 @@ func _accept_hot_handoff(source_receipt: Dictionary, target_receipt: Dictionary)
 				if _prefetch_state.get("ready_area","")==target: _prefetch_state.erase("ready_area")
 		_recent_areas.erase(source)
 		_recent_areas.push_front(source)
-		if _recent_areas.size()>3: _recent_areas.pop_back()
+		if _recent_areas.size()>(4 if _expedition else 3): _recent_areas.pop_back()
 	active_area = target
 	_cache.set_active(target)
 	_last_world_generation = int(host.latest_snapshot.render_world_generation)
@@ -1394,7 +1407,7 @@ func _refresh_native_receipts() -> Dictionary:
 	if observed.result.get("active") is Dictionary and not observed.result.active.is_empty(): receipts.append(observed.result.active)
 	for receipt: Dictionary in receipts:
 		var id := str(receipt.get("identity",{}).get("area_id",""))
-		if id in Fixtures.IDS and not _cache.entry(id).hot.is_empty():
+		if id in _area_ids and not _cache.entry(id).hot.is_empty():
 			var refreshed := _refresh_resident(id,receipt)
 			if not refreshed.get("ok",false): return refreshed
 	return {"ok":true}
@@ -1415,7 +1428,7 @@ func _reserve_publication() -> Dictionary:
 	if not _publication_reservation_id.is_empty():
 		return {"ok":true} if _publication_reservation_id==str(operation.operation_id) \
 			else _error("Another immutable publication still owns its bounded working headroom.")
-	var reserved := _cache.reserve_publication(str(operation.operation_id),AreaCache.MAX_PUBLICATION_HEADROOM_BYTES)
+	var reserved := _cache.reserve_publication(str(operation.operation_id),_cache.publication_headroom_cap())
 	if reserved.get("ok",false): _publication_reservation_id = str(operation.operation_id)
 	return reserved
 
@@ -1431,7 +1444,7 @@ func _capture_and_flush_residents(background: bool) -> Dictionary:
 	await _wait_writeback()
 	if _publication_uncertain: return _error("The previous publication is uncertain; retry storage before saving.")
 	var updates := {}
-	for id: String in Fixtures.IDS:
+	for id: String in _area_ids:
 		var entry: Dictionary = _cache.entry(id)
 		if not entry.dirty and int(entry.durable.completed_tick)==int(clock.areas[id].native_ticks): continue
 		if entry.hot.is_empty():
@@ -1501,7 +1514,7 @@ func _resident_publication_error(value: Dictionary, pending: Dictionary) -> Stri
 			or str(value.get("active_area",""))!=str(pending.expected_state.active_area) \
 			or value.get("clock",{})!=pending.expected_state.clock:
 		return "The resident publication differs from its retained session, revision, selection or game-time frontier."
-	for id: String in Fixtures.IDS:
+	for id: String in _area_ids:
 		if not pending.expected_updates.has(id):
 			if value.areas[id]!=pending.previous_manifest.areas[id]: return "Resident publication changed an area outside its captured set."
 			continue
@@ -1686,7 +1699,7 @@ func export_diagnostics() -> void:
 
 
 func request_prefetch(area_id: String) -> bool:
-	if not area_id in Connectivity.adjacent(active_area) or area_id==active_area: return false
+	if not area_id in Connectivity.adjacent(active_area,_expedition) or area_id==active_area: return false
 	_reset_prediction_origin()
 	_prefetch_intent = area_id
 	if not _cache_configuration.enabled or not _cache_configuration.prefetch: return false
@@ -1704,7 +1717,7 @@ func _request_prediction(prediction: Dictionary) -> void:
 	var target := str(prediction.get("area_id",""))
 	if _prefetch_busy or busy or not active_ready or not _cache_open \
 			or not _cache_configuration.enabled or not _cache_configuration.prefetch \
-			or _io_busy or _writeback.busy() or target==active_area or not target in Connectivity.adjacent(active_area): return
+			or _io_busy or _writeback.busy() or target==active_area or not target in Connectivity.adjacent(active_area,_expedition): return
 	var observed: Dictionary = _cache.prediction_observation(target)
 	if observed.is_empty() or (observed.residency=="HOT" and AreaClock.debt(clock,target)==0): return
 	_prefetch_sequence += 1
@@ -2323,7 +2336,7 @@ func _run_io(method: String, arguments: Array) -> Variant:
 	if method == "_open_with_identity":
 		var digest := FileAccess.get_sha256(str(arguments[1]))
 		if digest.length() != 64: return _error("The installed native runtime cannot be identified; profile opening was refused.")
-		return _store.open_profile(str(arguments[0]),PROFILE_ID,DOMAIN_ID+":"+digest)
+		return _store.open_profile(str(arguments[0]),AreaClock.EXPEDITION_PROFILE_ID if _expedition else PROFILE_ID,DOMAIN_ID+":"+digest)
 	if method == "_qualification_inventory":
 		if _store._io == null: return _error("No open profile storage owner for qualification inventory.")
 		return _store._io.call("list_files")
@@ -2709,6 +2722,9 @@ func _record_operation_terminal(terminal_status: String, error: String = "") -> 
 		"residency":str(operation.get("residency","COLD")),"prefetch_hit":bool(operation.get("prefetch_hit",false)),
 		"prefetch_operation_id":str(operation.get("prefetch_operation_id","")),
 		"hot_handoff_us":int(operation.get("hot_handoff_us",0)),"pause_drain_us":int(operation.get("pause_drain_us",0)),
+		"prefetch_retirement_wait_us":int(operation.get("prefetch_retirement_wait_us",0)),
+		"freeze_owner_wait_us":int(operation.get("freeze_owner_wait_us",0)),
+		"resident_bind_wait_us":int(operation.get("resident_bind_wait_us",0)),
 		"max_main_frame_ms":float(operation.get("max_main_frame_ms",0.0)),
 		"worst_frame_start_usec":int(operation.get("worst_frame_start_usec",0)),
 		"worst_frame_end_usec":int(operation.get("worst_frame_end_usec",0)),
