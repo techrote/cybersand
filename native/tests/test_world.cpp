@@ -1,3 +1,4 @@
+#include "cybersand/absorption.hpp"
 #include "cybersand/c_api.h"
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
@@ -3509,6 +3510,39 @@ void test_wet_sand_spreads_sideways_and_dries() {
     require(damp == 0, "isolated damp Sand did not dry");
 }
 
+void test_absorption_profiles_are_general() {
+    // The absorption table is not Sand/Water-specific: Sand under Brine soaks
+    // into its own slot, and the visual byte carries the slot for the tint.
+    static_assert(cybersand::absorption_profile(Material::Sand, Material::Water) != nullptr);
+    static_assert(cybersand::absorption_profile(Material::Sand, Material::Brine) != nullptr);
+    static_assert(cybersand::absorption_profile(Material::Sand, Material::Oil) == nullptr);
+    static_assert(cybersand::absorption_visual(cybersand::absorption_state(1U, 255U)) == ((1U << 6U) | 63U));
+    static_assert(cybersand::absorption_visual(0U) == 0U);
+    World world;
+    world.reserve_region({0, 0, 128, 128});
+    world.set_sand_wetting_enabled(true);
+    for (std::int64_t x = 40; x <= 80; ++x) world.set(x, 100, Material::Wall);
+    for (std::int64_t y = 80; y < 100; ++y) {
+        world.set(40, y, Material::Wall);
+        world.set(80, y, Material::Wall);
+    }
+    for (std::int64_t y = 95; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Sand);
+    for (std::int64_t y = 88; y < 95; ++y)
+        for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Brine);
+    for (int tick = 0; tick < 60; ++tick) (void)world.tick();
+    std::size_t brine_wet = 0, other = 0;
+    for (std::int64_t y = 80; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x)
+            if (world.stored_material(x, y) == Material::Sand) {
+                const auto a = world.stored_state_a(x, y);
+                if (cybersand::absorption_wetness(a) == 0U) continue;
+                if (cybersand::absorption_slot(a) == 1U) ++brine_wet; else ++other;
+            }
+    require(brine_wet >= 30, "Sand under Brine did not soak into the Brine slot");
+    require(other == 0, "Sand under Brine soaked into another slot");
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4275,6 +4309,7 @@ int main(int argc, char** argv) {
         {"serialized relocation preserves payload", test_serialized_relocation_preserves_payload},
         {"opt-in wet Sand soaks under Water", test_wet_sand_opt_in},
         {"wet Sand spreads sideways a bounded distance and dries", test_wet_sand_spreads_sideways_and_dries},
+        {"absorption profiles are general (Sand + Brine)", test_absorption_profiles_are_general},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},
         {"smoke", test_smoke_rises},

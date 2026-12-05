@@ -78,6 +78,7 @@ var _camera := OptionButton.new()
 var _focus_pending: bool = false
 var _brush := SpinBox.new()
 var _fire := CheckButton.new()
+var _wet_sand := CheckButton.new()
 var _stream := CheckButton.new()
 var _fields := {}
 var _position := []
@@ -343,6 +344,14 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 		fire_enabled = enabled
 		if not applied.is_empty(): applied.fire = enabled)
 	row.add_child(_fire)
+	# Powder/liquid absorption (wet Sand demonstrator); --sand-wetting sets the start state.
+	_wet_sand.text = "Wet Sand"
+	_wet_sand.tooltip_text = "Sand soaks up Water and Brine: darker, clumps, sinks slowly, dries away from liquid."
+	_wet_sand.focus_mode = Control.FOCUS_NONE
+	_wet_sand.set_pressed_no_signal(CyberSimulationWorker.absorption_enabled)
+	_wet_sand.toggled.connect(func(enabled: bool) -> void:
+		host.simulation_worker.set_absorption_enabled(enabled))
+	row.add_child(_wet_sand)
 	# All Water configuration and equipment live in one bounded, scrollable window.
 	# Only a single entry point remains in the Workbench toolbar.
 	water_lab.build(self)

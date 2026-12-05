@@ -2,6 +2,31 @@
 
 Status: **experimental, opt-in, default off.** A port of the wet-Sand behaviour first built for Salva particle Water (draft PR #923, `docs/audits/2026-12-05-salva-core/`) to the **standard native Water solvers**. It is solver-agnostic: Sand reads its four neighbours, so it works with Wave flow, PressureFlow, CellularYield or any other law that moves Water cells.
 
+## General absorption mechanism (fourth round)
+Wet Sand is now the demonstrator of a general powder/liquid absorption table, `native/include/cybersand/absorption.hpp` (owner decision, 2026-12-05). Each row is a (powder, liquid) profile with:
+- a liquid slot (0-3 per powder, picks the tint);
+- per-direction wicking costs (down, sideways, up);
+- wetting and drying chances and the drying step;
+- how rarely damp powder slides sideways;
+- the soaked threshold for slower sinking.
+
+The Sand kernel runs one shared rule over the table. Rows:
+- **Sand + Water (slot 0)** is exactly the owner-approved round-3 behaviour.
+- **Sand + Brine (slot 1)** proves the table is general: it wicks less far and has a greyer, salt-crusted tint.
+
+**Storage.** `state_a` bits 0-7 hold wetness and bits 8-9 the slot. The visual byte packs the slot (bits 6-7) and wetness / 4 (bits 0-5). Tints live in `absorption_tint` in `material_palette.gdshader`.
+
+**Deliberately absent:**
+- consuming liquid quantity (it would need quantity-ledger accounting);
+- weight or density change;
+- effects on chemistry;
+- mixing liquids within one cell;
+- catalogue integration (Codex).
+
+**Adding a pair.** The powder's `state_a` must be otherwise unused, and its kernel must call the absorption step. Today only the Sand kernel does; it also runs Salt, Sodium and Rust, but they have no rows.
+
+**Workbench.** A "Wet Sand" switch next to "Thruster fire" toggles absorption live, through the simulation worker between ticks. `--sand-wetting` sets its start state.
+
 ## Behaviour
 - **Soaking.** Sand with a Water cell above, below, left or right becomes soaked (`state_a` = 255) when it updates.
 - **Soaked Sand** (`state_a` ≥ 200) skips a random half of its fall updates. Per-column parity and global parity both left a strobing slug when Sand was brushed over Water. The owner should check whether that strobe also happens with the switch off, in which case it is not caused by wet Sand. so it sinks slowly through Water. A lone grain is never quiet long enough for its chunk to fall asleep mid-fall.
@@ -19,14 +44,14 @@ Status: **experimental, opt-in, default off.** A port of the wet-Sand behaviour 
 - Launch: `--sand-wetting`, applied by `simulation_worker.gd` with the other World settings.
 
 ## Evidence
-- Native: `test_wet_sand_opt_in` checks that Sand under a Water pool soaks when the switch is on and keeps state 0 when off. The core suite passes: 194 tests.
+- Native: `test_wet_sand_opt_in` checks that Sand under a Water pool soaks when the switch is on and keeps state 0 when off. `test_wet_sand_spreads_sideways_and_dries` and `test_absorption_profiles_are_general` cover rounds 3 and 4. The core suite passes: 196 tests.
 - `wet-on-off-tick500.jpg`: the owner's Sand canvas (the blocky water-silly-adv2 copy plus a Sand bed) with native Wave Water at tick 500, windowed. Top: `--sand-wetting` (a dark wet band down the drain funnel and along the Water edges). Bottom: off.
 - Sampled every 2nd cell: about 310 wet of 6,661 Sand samples at tick 500, and 187 at tick 900 as exposed Sand dries; 0 with the switch off.
 - Worker tick time was 5.7–9.0 ms against 6.6–8.0 ms, the same within noise.
 
 ## Not yet (for an integrator)
-- No Workbench UI toggle yet; launch flag only. Not wired into level saves or gameplay presets.
-- Only `Material::Sand` takes part (not Dust, Salt and the like), and only native Water wets it (not Brine or other liquids).
+- Workbench switch exists (fourth round). Not wired into level saves or gameplay presets.
+- Only `Material::Sand` has rows, wetted by Water or Brine. Further powders and liquids are table rows plus a shader tint.
 - Washing (fast Water carrying Sand) and the Salva-specific coupling are not ported. They depend on particle velocities.
 
 ## Owner observations on the first build (2026-12-05), for an integrator

@@ -573,10 +573,10 @@ static func apply_world_execution_settings(world: Object, scenario_owns_interest
 		world.simulation_window_enabled = window_enabled
 	world.cadence_lod_enabled = cadence_enabled
 	world.set_liquid_surface_adhesion_enabled(adhesion_enabled)
-	# Opt-in wet Sand (2026-12-05): Sand touching Water soaks, clumps and sinks
-	# slowly; it dries away from Water. Launch with --sand-wetting.
+	# Opt-in powder/liquid absorption, demonstrated by wet Sand (2026-12-05).
+	# Starts on with --sand-wetting; the Workbench switch changes it live.
 	if world.has_method(&"set_sand_wetting_enabled"):
-		world.set_sand_wetting_enabled(OS.get_cmdline_user_args().has("--sand-wetting"))
+		world.set_sand_wetting_enabled(absorption_enabled)
 	world.set_interest_center(interest_center)
 	if not scenario_owns_interest:
 		world.set_simulation_window(view_origin, view_size, horizontal_buffer, vertical_buffer)
@@ -1376,6 +1376,18 @@ var _worker_overruns: int = 0
 var _scheduler_thread_capacity_hint: int = 1
 var _backend_name: String = "gdscript-serial-fallback"
 var _participation_sampling_enabled: bool = false # Mutex-owned request; default off.
+## Absorption (wet Sand) request. Static so a rebuilt World keeps the choice;
+## the worker applies changes between ticks (`_absorption_dirty`).
+static var absorption_enabled: bool = OS.get_cmdline_user_args().has("--sand-wetting")
+var _absorption_dirty: bool = false # Mutex-owned.
+
+
+func set_absorption_enabled(enabled: bool) -> void:
+	_mutex.lock()
+	absorption_enabled = enabled
+	_absorption_dirty = true
+	_mutex.unlock()
+
 var _participation_bridge: Variant
 var _participation_sample: Dictionary = {} # Worker-exclusive immutable value.
 var _participation_sample_sequence: int = 0
@@ -4030,6 +4042,13 @@ func _worker_loop() -> void:
 							local_jetpack_active,
 							_world
 						)
+				_mutex.lock()
+				var absorption_changed: bool = _absorption_dirty
+				_absorption_dirty = false
+				var absorption_request: bool = absorption_enabled
+				_mutex.unlock()
+				if absorption_changed and _world.has_method(&"set_sand_wetting_enabled"):
+					_world.set_sand_wetting_enabled(absorption_request)
 				var native_tick_started_usec: int = Time.get_ticks_usec()
 				if _world.has_method(&"has_failed"):
 					_simulation_failed = not bool(_world.simulation_tick())

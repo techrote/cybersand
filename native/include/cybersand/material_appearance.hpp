@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cybersand/absorption.hpp"
 #include "cybersand/material.hpp"
 #include "cybersand/water_experiment_policy.hpp"
 
@@ -23,7 +24,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     kVisualStateSources{{
         VisualStateSource::Zero,   // empty
         VisualStateSource::Zero,   // wall
-        VisualStateSource::StateA, // sand wetness (0 unless wet Sand is enabled)
+        VisualStateSource::StateA, // sand absorption: slot + wetness (0 unless enabled)
         VisualStateSource::StateA, // water mass
         VisualStateSource::StateA, // smoke lifetime
         VisualStateSource::Zero,   // cloner
@@ -162,9 +163,9 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     if (index >= kVisualStateSources.size()) return 0;
     switch (kVisualStateSources[index]) {
         case VisualStateSource::StateA:
-            return material == Material::Water
-                       ? water_policy.normalized_mass(state_a)
-                       : static_cast<std::uint8_t>(state_a);
+            if (material == Material::Water) return water_policy.normalized_mass(state_a);
+            if (absorbs_anything(material)) return absorption_visual(state_a);
+            return static_cast<std::uint8_t>(state_a);
         case VisualStateSource::StateB:
             return state_b;
         case VisualStateSource::Zero:
