@@ -240,40 +240,87 @@ func set_collision_groups(layer: int, mask: int) -> void:
 # retired through the ordinary deferred retirement. The count is unchanged
 # after the next step. Returns -1 when the population cannot mutate now (the
 # caller keeps the rectangles for later), else the number lifted.
-func displace_out_of(rectangles: Array[Rect2]) -> int:
-	if rectangles.is_empty(): return 0
+func displace_out_of(rectangles: Array[Rect2], transfer_idle: bool = false, solid_query: Callable = Callable()) -> int:
 	if not is_instance_valid(_fluid): return 0
-	if _authority != "external" or not _mutation_ready(): return -1
-	var hits := {}
-	for rectangle: Rect2 in rectangles:
-		var found: Variant = _fluid.call("get_particles_in_aabb", Rect2(rectangle.position - Vector2.ONE * _radius * 0.5, rectangle.size + Vector2.ONE * _radius))
-		for index: int in found:
-			if index >= 0 and index < _points.size() and not hits.has(index): hits[index] = rectangle
+	if not _mutation_ready(): return -1
+	# A replaced collider packet may supersede several previous packets. Test
+	# the current installed geometry, rather than accumulating stale additions.
+	var hits := PackedInt32Array()
+	for index: int in range(_points.size()):
+		var point: Vector2 = _points[index]
+		var blocked := false
+		if solid_query.is_valid():
+			blocked = bool(solid_query.call(point, _radius))
+		else:
+			for rectangle: Rect2 in rectangles:
+				var closest := point.clamp(rectangle.position, rectangle.end)
+				if point.distance_squared_to(closest) < _radius * _radius:
+					blocked = true
+					break
+		if blocked: hits.append(index)
 	if hits.is_empty(): return 0
+	# A native journal's external debit/return is exclusive. Only the idle
+	# journal permits an internal same-quantity relocation.
+	if _authority == "native_transfer" and not transfer_idle: return -1
 	var velocities: PackedVector2Array = _fluid.call("get_velocities")
-	var indices := PackedInt32Array()
+	if velocities.size() != _points.size(): return -1
+	var spacing: float = _radius * 1.75
+	var buckets: Dictionary = {}
+	if not _seed_occupied_positions(buckets, spacing): return -1
+	var query := PhysicsShapeQueryParameters2D.new()
+	var query_shape := CircleShape2D.new()
+	query_shape.radius = _radius * 0.75
+	query.shape = query_shape
+	query.collision_mask = 0xffffffff
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	var state: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(_space)
+	if state == null: return -1
+	var bounds := Rect2(Vector2.ONE * _radius, Vector2(_extent) - Vector2.ONE * _radius * 2.0)
 	var lifted := PackedVector2Array()
 	var lifted_velocities := PackedVector2Array()
 	for index: int in hits:
-		var rectangle: Rect2 = hits[index]
-		indices.append(index)
-		lifted.append(Vector2(_points[index].x, rectangle.position.y - _radius))
-		var velocity: Vector2 = velocities[index] if index < velocities.size() else Vector2.ZERO
-		lifted_velocities.append(Vector2(velocity.x, minf(velocity.y, 0.0)))
-	indices.sort()
-	_fluid.call("add_points_and_velocities", lifted, lifted_velocities)
+		var point: Vector2 = _points[index]
+		var found := false
+		# Bounded lift, with lateral clearance alternatives. Preflight every
+		# destination before mutating; an obstructed population stays owned.
+		for rise: int in range(1, 17):
+			for offset: int in [0, -1, 1, -2, 2]:
+				var candidate := point + Vector2(float(offset) * _radius, -float(rise) * _radius)
+				if not bounds.has_point(candidate) or _near_particle(buckets, candidate, spacing): continue
+				if solid_query.is_valid() and bool(solid_query.call(candidate, _radius)): continue
+				if not solid_query.is_valid():
+					var blocked := false
+					for rectangle: Rect2 in rectangles:
+						if candidate.distance_squared_to(candidate.clamp(rectangle.position, rectangle.end)) < _radius * _radius:
+							blocked = true
+							break
+					if blocked: continue
+				query.transform = Transform2D(0.0, candidate)
+				if not state.intersect_shape(query, 1).is_empty(): continue
+				lifted.append(candidate)
+				_bucket_insert(buckets, candidate, spacing)
+				var velocity: Vector2 = velocities[index]
+				lifted_velocities.append(Vector2(velocity.x, minf(velocity.y, 0.0)))
+				found = true
+				break
+			if found: break
+		if not found: return -2
+	# add then observe then request deferred deletion; never retire first.
 	var before := _expected_count
+	_fluid.call("add_points_and_velocities", lifted, lifted_velocities)
 	_observe()
 	if not _fault.is_empty() or _points.size() != before + lifted.size():
 		_quarantine("lift_admission_unconfirmed")
-		return 0
+		return -2
 	_expected_count = _points.size()
 	_created += lifted.size()
 	_population_revision += 1
-	var receipt: Dictionary = request_retirement(indices, _population_revision)
+	var token := "internal_relocation:%d:%d" % [_native_generation, _population_revision]
+	var receipt: Dictionary = request_retirement(hits, _population_revision, token)
 	if not receipt.get("accepted", false):
 		_quarantine("lift_retirement_refused")
-		return 0
+		return -2
 	displaced += lifted.size()
 	return lifted.size()
 

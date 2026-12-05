@@ -5,6 +5,7 @@ const Presentation = preload("res://scripts/workbench_salva_presentation.gd")
 class FakeHost:
 	extends Control
 	var camera_origin := Vector2.ZERO
+	var texture: Texture2D
 	var current_view_size := Vector2i(128,128)
 	func view_content_rect() -> Rect2:
 		return Rect2(0,0,512,512)

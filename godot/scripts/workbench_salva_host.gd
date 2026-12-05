@@ -363,6 +363,7 @@ func before_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictio
 	if block_size() > 0 and (not boundary.ready() or not _boundary_available \
 			or (block_size() == 1 and _boundary_revision != snapshot.hard_surface_revision)):
 		return {"accepted": false, "reason": "salva_boundary_pending"}
+	if not _relocations_can_step(): return {"accepted":false,"reason":"salva_relocation_pending"}
 	_join_bodies_to_boundary_layer()
 	if host.physical_actor_session == null and not single_step and snapshot.tick_index <= _last_native_tick:
 		return {"accepted": false, "reason": "salva_native_tick_pending"}
@@ -452,12 +453,14 @@ func hybrid_convert(source: Rect2i, points: PackedVector2Array, velocity: Vector
 	if _hybrid == null: return {"accepted": false, "reason": "Enable experimental Hybrid Water first."}
 	if host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty():
 		return {"accepted": false, "reason": "Wait for the current Workbench transaction."}
+	if not _relocation_pending.is_empty(): return {"accepted":false,"reason":"salva_relocation_pending"}
 	return _hybrid.convert_to_particles(source, points, velocity)
 
 func hybrid_return(destination: Rect2i, region: Rect2, maximum_count: int = 1) -> Dictionary:
 	if _hybrid == null: return {"accepted": false, "reason": "Enable experimental Hybrid Water first."}
 	if host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty():
 		return {"accepted": false, "reason": "Wait for the current Workbench transaction."}
+	if not _relocation_pending.is_empty(): return {"accepted":false,"reason":"salva_relocation_pending"}
 	return _hybrid.return_particles(destination, region, maximum_count)
 
 func hybrid_retry_deposit(destination: Rect2i) -> Dictionary:
@@ -546,27 +549,33 @@ func _pump_boundary() -> void:
 	# Cold and subsequent installs are budgeted. Salva will not step or admit
 	# liquid until the actual changed-chunk roster has finished.
 	boundary.process(64, 2000)
-	# Each owner gets its own pending additions. Successful Water relocation
-	# must not be replayed merely because Oil or journaled Water was busy.
+	# Mark each existing population once, not one queue per changed rectangle.
+	# Recheck actual installed geometry at a coherent packet frontier.
 	if not boundary.added.is_empty():
 		for population: RefCounted in _populations():
-			var key: int = population.get_instance_id()
-			var pending: Array[Rect2] = []
-			pending.assign(_relocation_pending.get(key,[]))
-			pending.append_array(boundary.added)
-			_relocation_pending[key] = pending
+			_relocation_pending[population.get_instance_id()] = true
 		boundary.added.clear()
 	if boundary.ready():
+		_boundary_revision = int(identity.get("revision",-1))
 		for population: RefCounted in _populations():
 			var key: int = population.get_instance_id()
 			if not _relocation_pending.has(key): continue
-			var pending: Array[Rect2] = []
-			pending.assign(_relocation_pending[key])
-			if population.displace_out_of(pending) >= 0: _relocation_pending.erase(key)
-	if boundary.ready(): _boundary_revision = int(identity.get("revision",-1))
+			var transfer_idle := population != _hybrid_fluid or (_hybrid != null and _hybrid.relocation_ready())
+			var none: Array[Rect2] = []
+			var moved: int = population.displace_out_of(none, transfer_idle, boundary.blocks)
+			if moved >= 0: _relocation_pending.erase(key)
+			elif moved == -2: last_receipt = {"accepted":false,"reason":"salva_relocation_clearance_or_observation_held"}
+
+# A queued backend deletion must get its one completion step; otherwise an
+# unresolved overlap blocks advance. No new admissions until this is cleared.
+func _relocations_can_step() -> bool:
+	for population: RefCounted in _populations():
+		if _relocation_pending.has(population.get_instance_id()) and int(population.telemetry().get("pending_retire",0)) == 0:
+			return false
+	return true
 
 func _boundary_blocks(point: Vector2, radius: float) -> bool:
-	if not _boundary_available or not boundary.ready(): return true
+	if not _boundary_available or not boundary.ready() or not _relocation_pending.is_empty(): return true
 	if block_size() == 1 and host.latest_snapshot != null \
 			and _boundary_revision != host.latest_snapshot.hard_surface_revision: return true
 	return boundary.blocks(point,radius)
@@ -633,7 +642,7 @@ func set_boundary_block(block: int) -> Dictionary:
 func boundary_telemetry() -> Dictionary:
 	var result := boundary.telemetry()
 	result["block"] = block_size()
-	result["ready"] = block_size() == 0 or (boundary.ready() and _boundary_available)
+	result["ready"] = block_size() == 0 or (boundary.ready() and _boundary_available and _relocation_pending.is_empty())
 	result["request"] = _boundary_request
 	result["installed_hard_revision"] = _boundary_revision
 	result["automatic_cell_coupling"] = coupling_enabled
@@ -769,7 +778,7 @@ func set_contact_exchange(enabled: bool, environment: Dictionary = {}) -> Dictio
 func _contact_ready() -> bool:
 	if _contact_scope.is_empty() or _hybrid == null or _hybrid_fluid == null or host == null or host.paused: return false
 	if int(_contact_scope.generation) != _bound_native_generation or host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty(): return false
-	return _hybrid.state().get("phase","") == "ready" and not _hybrid.state().get("request_pending",true)
+	return _relocation_pending.is_empty() and _hybrid.relocation_ready()
 
 func _consider_contact_take(contacts: PackedInt32Array) -> void:
 	if not _contact_ready() or _completed_steps - _contact_last_step < 12: return
