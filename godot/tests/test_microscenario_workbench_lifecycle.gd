@@ -59,6 +59,17 @@ func run() -> void:
 	expect(not desktop.status_label.visible,"normal status refresh restored telemetry in clean view")
 	desktop.microscenario_toggle_hud()
 
+	# A live application request to a stopped worker must not report success
+	# or leave a pending transition that no owner can acknowledge.
+	var retained_pause: bool = desktop.paused
+	var retained_mode: String = desktop.microscenario_mode
+	desktop.simulation_worker.stop_worker()
+	expect(not desktop.simulation_worker.queue_lab({"step":true},true),"stopped live owner refuses command")
+	expect(not desktop.microscenario_apply_definition(definition,"Inspect"),"stopped owner refuses application transition")
+	expect(desktop.pending_microscenario_apply.is_empty() and desktop._pending_physical_candidate == null,
+		"queue refusal retires pending transaction and prepared graph")
+	expect(not desktop.microscenario_error.is_empty() and desktop.paused == retained_pause
+		and desktop.microscenario_mode == retained_mode,"queue refusal reports error and restores retained state")
 	desktop.simulation_worker.stop_worker()
 	desktop.rapier_bridge.shutdown()
 	desktop.queue_free()

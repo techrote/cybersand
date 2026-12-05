@@ -540,14 +540,19 @@ var _water_current_integer: int = 0
 var _water_explicit_source: int = 0
 var _water_explicit_sink: int = 0
 
-func queue_lab(command: Dictionary) -> void:
+func queue_lab(command: Dictionary, require_running: bool = false) -> bool:
+	# Legacy direct laboratory callers may stage a command before starting the
+	# owner. Live application callers require an accepting worker instead.
 	_mutex.lock()
+	if require_running and not _running:
+		_mutex.unlock()
+		return false
 	if _persistent_lease and (not command.has("scenario_reset") or \
 			str(command.get("controlled_liquid_setup",{}).get("persistent_operation_id","")) != _persistent_operation_id \
 			or not _persistent_prepared_info.is_empty() or not _lab_request.is_empty() or _world_change_inflight):
 		_persistent_refusal = "The area continuation owner is frozen; retry after the operation."
 		_mutex.unlock()
-		return
+		return false
 	if _persistent_lease: _persistent_refusal = ""
 	_material_audition.refuse_pending("A scene control command superseded the pending configuration.","scene_command")
 	_lab_request_revision += 1
@@ -559,6 +564,7 @@ func queue_lab(command: Dictionary) -> void:
 	_cancel_physical_usables_locked()
 	if command.has("step") or command.has("reset") or command.has("water_reset") or command.has("scenario_reset") or command.has("default_liquid_reset") or command.has("floor"): _paused = true
 	_mutex.unlock()
+	return true
 
 # Per-step owner execution settings, applied before the scenario's own
 # apply_interest(). A fixed-interest MicroScenario owns the window flag and
@@ -1505,6 +1511,9 @@ func stop_worker() -> void:
 	_running = false
 	_published_physics_snapshot = null
 	_material_audition.refuse_pending("The native owner stopped before activation.","stopped")
+	# Retire any unlatched scene command. A subsequent worker start must not
+	# apply a command that belonged to the retired owner.
+	_lab_request = {}
 	_lab_request_revision += 1
 	_paint_epoch += 1
 	_invalidate_art_locked("Simulation worker stopped")
@@ -3769,6 +3778,9 @@ func _worker_loop() -> void:
 		_mutex.unlock()
 
 		if not local_running:
+			# Stop can arrive between the initial running check and the latch.
+			# Retire both candidate kinds on either owner-loop exit path.
+			_persistent_retire_candidate()
 			_retire_prepared_physical_liquid()
 			return
 
