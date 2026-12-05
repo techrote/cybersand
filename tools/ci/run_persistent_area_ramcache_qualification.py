@@ -67,7 +67,8 @@ class Campaign(donor.Campaign):
         # lifecycle (including an unchanged live World before publication).
         # The explicit cache fixtures independently qualify retained HOT
         # authority and its synchronous/asynchronous storage recovery.
-        if script in ("test_persistent_area_owner_timeout.gd", "test_persistent_areas_workbench.gd"):
+        if script in ("test_persistent_area_owner_timeout.gd", "test_persistent_areas_workbench.gd") \
+                and "--persistent-expedition" not in arguments:
             arguments = [*arguments, "--persistent-cache-off"]
         return super().command(script, arguments, graphical)
 
@@ -109,6 +110,38 @@ class Campaign(donor.Campaign):
             self.ramcache_workbench("reopen", workers)
         self.responsiveness()
         self.cold_comparison()
+        self.report["expedition"] = {"status": "not_requested"}
+        if getattr(self.args, "include_expedition", False):
+            self.expedition_workbench()
+
+    def expedition_workbench(self) -> None:
+        """Run seven-area native write/reopen in two independent processes."""
+        folder = self.output / "world-continuity-expedition"
+        if (folder / "profile").exists() or (folder / "expected-expedition-reopen.json").exists():
+            raise RuntimeError("Expedition qualification requires a new isolated evidence/profile directory")
+        proof = {}
+        for mode in ("write", "reopen"):
+            arguments = [f"--persistent-profile={folder / 'profile'}", f"--persistent-evidence={folder}",
+                         f"--persistent-test-mode={mode}", "--persistent-test-workers=1",
+                         "--persistent-start-paused", "--persistent-expedition"]
+            if not self.args.headless:
+                arguments.append("--persistent-require-graphics")
+            row = self.run("world-continuity-expedition-" + mode,
+                self.command("test_persistent_areas_workbench.gd", arguments, not self.args.headless),
+                marker="PERSISTENT_AREAS_WORKBENCH", timeout=1800)
+            receipt = json.loads((folder / f"workbench-{mode}.json").read_text(encoding="utf-8"))
+            if receipt.get("expedition") is not True or receipt.get("mode") != mode \
+                    or receipt.get("failures") != [] or receipt.get("process_id") != row["pid"] \
+                    or row["completion"]["pid"] != row["pid"] \
+                    or receipt.get("assertions", 0) + 1 != row["completion"]["checks"] \
+                    or receipt.get("graphical") != (not self.args.headless):
+                raise RuntimeError("Expedition receipt differs from the measured native process")
+            if mode == "reopen" and row["pid"] == proof["write"]["pid"]:
+                raise RuntimeError("Expedition reopen requires a distinct OS process")
+            proof[mode] = {"pid": row["pid"], "assertions": row["completion"]["checks"],
+                           "whole_process_peak_rss_bytes": row["os_peak_rss_bytes"],
+                           "receipt": str((folder / f"workbench-{mode}.json").relative_to(self.output))}
+        self.report["expedition"] = {"status": "passed", "graphical": not self.args.headless, "runs": proof}
 
     def cross_authoring(self) -> None:
         folder = self.output / "cross-authoring"
@@ -340,6 +373,8 @@ def main() -> int:
     parser.add_argument("--headless", action="store_true", help="Diagnostic only")
     parser.add_argument("--require-clean-source", action="store_true")
     parser.add_argument("--native-build-ledger", type=Path)
+    parser.add_argument("--include-expedition", action="store_true",
+                        help="Additionally qualify the opt-in seven-area write/reopen campaign")
     args = parser.parse_args()
     report = Campaign(args).execute()
     print(json.dumps({"status": report["status"], "evidence": str(args.evidence)}))
