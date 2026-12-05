@@ -1,0 +1,45 @@
+name: ObjectShard original exact initial state - native precommit
+on:
+  push:
+    branches: [preflight/objectshard-original-scientific-population-002]
+    paths:
+      - 'native/include/cybersand/object_shard.hpp'
+      - 'native/include/cybersand/object_shard_coordinator.hpp'
+      - 'native/src/object_shard.cpp'
+      - 'native/src/object_shard_coordinator.cpp'
+      - 'native/tests/test_object_shard_original_population.cpp'
+      - 'tools/objectshard_m5/synthesis_qualification/original_initial_precommit.py'
+      - '.github/workflows/objectshard-original-exact-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  precommit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build native Coordinator and Registry
+        run: make -j2 CXX=g++-13 build/test_object_shard_original_population build/test_object_shard_storage build/test_object_shard_admission
+      - name: Verify ordinary storage and admission regressions
+        run: |
+          set -euo pipefail
+          mkdir -p build/original-initial
+          build/test_object_shard_storage | tee build/original-initial/ordinary-storage.log
+          build/test_object_shard_admission | tee build/original-initial/ordinary-admission.log
+      - name: Execute all 405 original native precommit inputs
+        run: python3 tools/objectshard_m5/synthesis_qualification/original_initial_precommit.py --binary build/test_object_shard_original_population --output build/original-initial
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-exact-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/original-initial/
+            build/test_object_shard_original_population
+          if-no-files-found: error
+          retention-days: 90
