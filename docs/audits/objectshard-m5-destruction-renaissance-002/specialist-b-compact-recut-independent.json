@@ -39,7 +39,9 @@
     "derived_failure_direct_reset_accepted",
     "premature_disposal_acknowledgement_accepted",
     "missing_actual_disposal_acknowledgement",
-    "full_node_not_actually_retired"
+    "full_node_not_actually_retired",
+    "unaffected_full_pose_changed_after_fault",
+    "unaffected_compact_geometry_changed_after_fault"
   ],
   "case_count": 17,
   "cases": [

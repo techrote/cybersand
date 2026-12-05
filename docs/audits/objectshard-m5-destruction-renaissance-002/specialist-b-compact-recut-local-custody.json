@@ -20,23 +20,40 @@
       "bytes": 14453,
       "sha256": "4edcb7eb136b7384ff12b82f665ed14b6d10f84118252a477d57e5901373f281"
     },
+    "m5-compact-recut-reader-r16-strengthened.log": {
+      "bytes": 100,
+      "sha256": "abdf7091f9c8d4610f062f91f31bbfc683dfb5d0a696253172ae07d5b7ba93df"
+    },
     "m5-compact-recut-reader-r16.log": {
       "bytes": 100,
       "sha256": "0c5c3e6fbbb8883476100de41f348c1ebe3ab8f997ab7a99036b42b3f4d31bf1"
     },
+    "m5-compact-recut-reduction-r16-strengthened.json": {
+      "bytes": 10297,
+      "sha256": "850384465d9e8d4958265e96ebc6c5d7911dfe099f42b548081fcd6afaa06c15"
+    },
     "m5-compact-recut-reduction-r16.json": {
       "bytes": 10194,
       "sha256": "cdcdcdd4ecbe3dc2f8dd74da5289b7fef5b06b9387f1278770249cfd25b44439"
+    },
+    "m5-compact-recut-unaffected-review.log": {
+      "bytes": 97,
+      "sha256": "6061a4ba2ca648c22c560c648af21aa2d08ce6f49e3caeb74a21781a535f4ae9"
     }
   },
   "disposition": "EXPERIMENTAL_DRAFT_HOLD",
   "engine": {
-    "adverse_rejections": 39,
+    "adverse_rejections": 41,
     "assertions": 5051,
     "cases": 17,
     "continued_intervals": 120,
     "execution": "PASS",
     "independent_reduction": "PASS"
+  },
+  "independent_reader": {
+    "commit": "96233ea3e",
+    "scope": "Post-execution stronger independent reduction of unchanged82524875f runtime/raw log; original39 adverse controls retained, two unaffected-cohort controls added.",
+    "sha256": "4906d3972ccb529d5dc0e70dc498a700911be2c34e707d2d803880944cc55ac6"
   },
   "native_coordinator": {
     "checks": 25459,
