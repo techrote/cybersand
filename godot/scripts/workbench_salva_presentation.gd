@@ -174,13 +174,19 @@ func present(snapshot: Dictionary) -> void:
 	# the interior stays above threshold and a free surface sits a little more
 	# than r outside the outermost particle centres.
 	var reach := radius_value*4.8
+	# Particles rest about a radius above the coarse boundary, which left a dark
+	# gap under the surface on floors and Sand. Drawing each kernel a little
+	# lower (and slightly wider) lets the pixel liquid meet the ground; the
+	# free surface drops by the same amount. Presentation only.
+	var sink := radius_value*0.6
+	reach *= 1.1
 	for index: int in presented_count:
 		var point := positions[index]
 		var at := index*8
 		_field_buffer[at] = reach
 		_field_buffer[at+3] = point.x
 		_field_buffer[at+5] = reach
-		_field_buffer[at+7] = point.y
+		_field_buffer[at+7] = point.y + sink
 	_field_mesh.buffer = _field_buffer
 	_field_mesh.visible_instance_count = presented_count
 	upload_count += 1

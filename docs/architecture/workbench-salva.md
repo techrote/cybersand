@@ -197,7 +197,29 @@ Status: **experimental, Draft**. The owner asked for Salva liquid to interact wi
 
   The worker-side packet costs about 0.04 ms per tick with sleeping-tile skipping (0.4–1.0 ms before it).
 - **Sand bank.** On a settled Sand bank, no particle centre entered the bank's core in 630 samples over 300 ticks with 4- or 8-cell blocks. With exact terrain, 117 of 720 samples did (`godot/tests/test_workbench_salva_sand_boundary.gd`).
-- **Known look.** Particles rest on the block staircase of a Sand slope, so a gap of a few cells shows between the water surface and slanted Sand. Flat floors touch.
+- **Known look.** Particles rest about a radius above the boundary, which showed as a dark gap under the surface. The presentation now draws each kernel 0.6 r lower and 10% wider. Flat floors and Sand beds touch; Sand slopes keep a thin line.
+
+### Small particle sizes (2026-12-05)
+
+The owner asked whether the boundary savings allow particle sizes 4, 3 or 2. Sizes 2 and 3 were added (Particle size picker, `--salva-radius=N`); Steps per tick now offers up to 8 (`--salva-segments=N`).
+
+Measured on water-silly-adv2 (brush strokes), coarse boundary, windowed, packaged launch settings, calm steps off, 600 ticks. "Escaped" counts particles that left the canvas through a wall.
+
+| Size | Steps | Particles | Physics step | Escaped |
+|---|---|---|---|---|
+| 5 | 2 | 1,135 | 10.9 ms | 0 |
+| 4 | 2 | 1,786 | 12.8 ms | 1 |
+| 4 | 4 | 1,786 | 25.1 ms | 1 |
+| 3 | 2 | 3,172 | 14.6 ms | 1 |
+| 3 | 3 | 3,172 | 20.6 ms | 1 |
+| 3 | 4 | 3,172 | 27.3 ms | 0 |
+| 3 | 6 | 3,172 | 42.3 ms | 0 |
+| 2 | 2 | 7,169 | 24.8 ms | 70 |
+| 2 | 3 | 7,169 | 33.8 ms | 9 |
+| 2 | 4 | 7,169 | 39.8 ms | 5 |
+| 2 | 6 | 7,169 | 54.5 ms | 3 |
+
+Automatic steps: size 2 → 4, size 3 → 2, size 4 → 4 (the qualified profile the physics tests use; 2 can be chosen by hand), sizes 5–6 → 2, 7 and above → 1. Size 3 at 2 steps gives visibly finer droplets and spray for about a third more cost than size 5. Size 2 costs 2–4× more and leaks through thin brush-stroke walls.
 
 ### Cell coupling: wet and washed Sand, native liquids, Lava and Fire (2026-12-05)
 

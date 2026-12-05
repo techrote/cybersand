@@ -42,7 +42,7 @@ const RADIUS: float = 4.0
 # one interpolated pixel surface from them. Solver segments follow the radius
 # (a bigger particle tolerates a longer step). Hybrid native exchange keeps
 # the qualified radius-4 lattice.
-const RADII := [4.0, 5.0, 6.0, 7.0, 8.0, 12.0, 16.0]
+const RADII := [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 12.0, 16.0]
 var particle_radius: float = RADIUS
 # 0: steps per tick follow the particle size; 1..4: fixed (owner experiment).
 var steps_override := 0
@@ -80,7 +80,7 @@ func configure(owner: Control) -> void:
 		if value.begins_with("--salva-radius=") and float(value.substr(15)) in RADII:
 			particle_radius = float(value.substr(15))
 		if value.begins_with("--salva-segments="):
-			steps_override = clampi(int(value.substr(17)), 0, 4)
+			steps_override = clampi(int(value.substr(17)), 0, 8)
 		if value.begins_with("--salva-boundary=") and int(value.substr(17)) in BOUNDARY_BLOCKS:
 			boundary_block = int(value.substr(17))
 		if value == "--salva-boundary-untrimmed": boundary_trim = false
@@ -117,7 +117,12 @@ func requested_radius() -> float:
 # Measured on the owner's blocky adv2 canvas (2026-12-05): 5 and 6 keep every
 # particle at 2 segments, 7+ at 1. Radius 4 keeps its qualified 4 (at 2 one
 # particle and at 1 fifty passed a wall). The Steps per tick override can go lower.
+# Small sizes (2026-12-05, brushed water-silly-adv2 with the coarse boundary,
+# windowed): radius 3 at 2 steps 14.6 ms (1 escaped in 600 ticks), radius 2 at
+# 4 steps 39.8 ms (5 escaped; 70 at 2 steps). Radius 4 keeps its qualified 4.
 static func segments_for(radius: float) -> int:
+	if radius < 3.0: return 4
+	if radius < 4.0: return 2
 	if radius < 5.0: return 4
 	return 2 if radius < 7.0 else 1
 
@@ -126,7 +131,7 @@ func steps_per_tick() -> int:
 
 # Takes effect on the next tick (the session claims its segments before each step).
 func set_steps_override(steps: int) -> Dictionary:
-	steps_override = clampi(steps, 0, 4)
+	steps_override = clampi(steps, 0, 8)
 	calm_active = false
 	_calm_count = 0
 	if host != null and host.workbench_salva != null:
