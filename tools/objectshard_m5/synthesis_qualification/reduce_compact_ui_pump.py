@@ -10,8 +10,10 @@ from canonical import integer, require
 from reduce_compact_ui import selection
 
 MARKER = "M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT "
-PHASES = ["Prepared", "Prepared", "Reserved", "Frozen", "Installed", "Credited",
-          "ResourceRetired", "Complete", "Complete"]
+PHASES_V1 = ["Prepared", "Prepared", "Reserved", "Frozen", "Installed", "Credited",
+             "ResourceRetired", "Complete", "Complete"]
+PHASES_V2 = ["Prepared", "Prepared", "Reserved", "Frozen", "Frozen", "Frozen", "Installed", "Credited",
+             "ResourceRetired", "Complete", "Complete"]
 DEFERRED = "micro_split_forward_completion_deferred"
 CAPTURES = ["ordinary-prepared", "ordinary-frozen", "ordinary-completed", "fault-held", "retry-completed"]
 
@@ -70,9 +72,9 @@ def material(state, original):
     return active
 
 
-def timeline(row, fault):
+def timeline(row, fault, phases):
     operations = row["completed"]["pipeline"]
-    expected = PHASES.copy()
+    expected = phases.copy()
     if fault:
         expected.insert(3, "Reserved")
     require([r["phase"] for r in operations] == expected, "Bounded stage population or final owner acknowledgement changed")
@@ -105,7 +107,7 @@ def timeline(row, fault):
     return operations
 
 
-def reduce_case(row, fault):
+def reduce_case(row, fault, phases):
     selection(row["selected"])
     before, prepared, after = row["before"], row["prepared"], row["completed"]
     require(before["pending"] is False and not before["pipeline"] and prepared == row["blocked"]
@@ -133,7 +135,7 @@ def reduce_case(row, fault):
         states.extend([failed, restored, retry])
     for state in states + [after]:
         material(state, before)
-    operations = timeline(row, fault)
+    operations = timeline(row, fault, phases)
     active = [c for c in after["compacts"] if c["active"]]
     require(after["pending"] is False and after["pumping"] is False and after["target"]["retired"] is True
             and after["cut_disabled"] is True and after["receipt"]["accepted"] is True,
@@ -158,15 +160,20 @@ def reduce_case(row, fault):
 
 def reduce_report(report):
     require(report["ok"] is True and not report["failures"] and report["retired"] is True, "Actual staged UI execution failed")
+    schemas = {"cybersand.m5.compact-ui-pump.actual-engine.v1":PHASES_V1,
+               "cybersand.m5.compact-ui-pump.actual-engine.v2":PHASES_V2}
+    require(report.get("schema") in schemas, "Unregistered compact operation budget contract")
+    phases = schemas[report["schema"]]
     rows = report["records"]
     require([r["case"] for r in rows] == ["ordinary-visible-cut", "explicit-retry-after-source-mutation"], "Original two cases missing")
-    operations = reduce_case(rows[0], False) + reduce_case(rows[1], True)
+    operations = reduce_case(rows[0], False, phases) + reduce_case(rows[1], True, phases)
     summary = {}
     for key in ["owner_elapsed_usec", "other_main_thread_elapsed_usec", "whole_elapsed_usec"]:
         values = [op[key] for op in operations]
         summary[key] = {"population": len(values), "p50": statistics.median(values), "maximum": max(values)}
     rendered = rendering(report)
-    return {"schema":"cybersand.m5.compact-ui-pump.independent.v1", "ok":True, "status":"PASS",
+    return {"schema":"cybersand.m5.compact-ui-pump.independent.v2" if phases is PHASES_V2 else "cybersand.m5.compact-ui-pump.independent.v1", "ok":True, "status":"PASS",
+            "source_report_schema":report["schema"], "ordinary_operation_frontiers":len(phases),
             "checks":report["checks"], "engine":report["engine"], "platform":report["platform"], "display":report["display"],
             "bounded_owner_calls":len(operations), "exact_material_custody":"PASS", "pending_time_and_reset_fence":"PASS",
             "explicit_retry_after_actual_fault":"PASS", "per_call_wall_time_usec":summary,

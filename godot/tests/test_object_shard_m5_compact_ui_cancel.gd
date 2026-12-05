@@ -176,7 +176,7 @@ func run() -> void:
 	if is_instance_valid(workshop):
 		workshop.queue_free()
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"cancellation UI releases actual selected-space leases")
-	print("M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT ",JSON.stringify({"schema":"cybersand.m5.compact-ui-cancel.actual-engine.v1",
+	print("M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT ",JSON.stringify({"schema":"cybersand.m5.compact-ui-cancel.actual-engine.v2",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":cancellation_evidence,"retired":retired,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"display":DisplayServer.get_name(),
 		"engine_version_info":Engine.get_version_info(),"executable_path":OS.get_executable_path(),

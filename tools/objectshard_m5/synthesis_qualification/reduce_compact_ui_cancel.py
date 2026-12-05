@@ -9,14 +9,12 @@ from pathlib import Path
 
 from canonical import require
 from reduce_compact_ui import selection
-from reduce_compact_ui_pump import material
+from reduce_compact_ui_pump import material, PHASES_V1, PHASES_V2
 
 MARKER = "M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT "
 CASES = ["cancel-prepared", "cancel-reserved", "cleanup-retry", "cancel-frozen", "cancel-credited"]
 CAPTURES = ["prepared-cancelled", "reserved-cancelled", "cancelled-cleanup-held",
             "cancelled-cleanup-completed", "frozen-refusal", "credited-refusal"]
-PHASES = ["Prepared", "Prepared", "Reserved", "Frozen", "Installed", "Credited",
-          "ResourceRetired", "Complete", "Complete"]
 
 
 def authority(row):
@@ -29,7 +27,7 @@ def conserved(left, right):
     require(all(left[key] == right[key] for key in keys), "Cancellation changed retained authoritative custody")
 
 
-def complete(row, original):
+def complete(row, original, phases):
     state = authority(row["completed"])
     material(state, original)
     require(state["split"]["phase"] == "Complete" and state["pending"] is False
@@ -50,7 +48,7 @@ def complete(row, original):
                  for compact in state["compacts"] for atom in compact["inventory"])
     require(got == wanted, "Recovery cut changed source material beyond its one selected authored cell")
     operations = state["pipeline"]
-    require([op["phase"] for op in operations] == PHASES and operations[0]["operation"] == "prepare"
+    require([op["phase"] for op in operations] == phases and operations[0]["operation"] == "prepare"
             and all(op["operation"] == "continue" for op in operations[1:]),
             "Recovery cut omitted or added an authoritative operation frontier")
     require(all(a["process_frame"] < b["process_frame"] for a, b in zip(operations, operations[1:])),
@@ -66,7 +64,7 @@ def complete(row, original):
             and continued["pending"] is False, "Recovered children did not execute all twelve continuation intervals")
 
 
-def cancellation(row):
+def cancellation(row, phases):
     selection(row["selected"])
     before, prepared, held, first = [authority(row[key]) for key in ["before", "prepared", "held", "first_cancel"]]
     require(before["counts"][43] == 38 and before["pending"] is False
@@ -135,7 +133,7 @@ def cancellation(row):
         resumed = authority(row["explicit_completion"])
         require(resumed["pending"] is True and resumed["pumping"] is True
                 and resumed["split"] == first["split"], "Explicit Complete changed transaction instead of resuming it")
-    complete(row, before)
+    complete(row, before, phases)
 
 
 def rendering(report):
@@ -182,14 +180,17 @@ def rendering(report):
 
 
 def reduce_report(report):
-    require(report.get("schema") == "cybersand.m5.compact-ui-cancel.actual-engine.v1"
+    schemas = {"cybersand.m5.compact-ui-cancel.actual-engine.v1":PHASES_V1,
+               "cybersand.m5.compact-ui-cancel.actual-engine.v2":PHASES_V2}
+    require(report.get("schema") in schemas
             and report["ok"] is True and not report["failures"] and report["retired"] is True,
             "Actual cancellation UI execution or owner retirement failed")
     require([row["case"] for row in report["records"]] == CASES, "Original five cancellation cases are incomplete")
     for row in report["records"]:
-        cancellation(row)
+        cancellation(row, schemas[report["schema"]])
     rendered = rendering(report)
-    return {"schema":"cybersand.m5.compact-ui-cancel.independent.v1", "ok":True, "status":"PASS",
+    return {"schema":"cybersand.m5.compact-ui-cancel.independent.v2", "ok":True, "status":"PASS",
+            "source_report_schema":report["schema"],
             "checks":report["checks"], "cases":CASES, "engine":report["engine"], "platform":report["platform"],
             "display":report["display"], "precommit_cancellation":"PASS", "cancelled_cleanup_retry":"PASS",
             "post_freeze_refusal_and_forward_completion":"PASS", "source_material_preserved":"PASS",
