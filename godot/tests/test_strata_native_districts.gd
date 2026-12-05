@@ -37,9 +37,12 @@ func _coalescer_control() -> void:
 
 func _initialize() -> void:
 	_coalescer_control()
+	var native_hierarchy := OS.get_environment("STRATA_NATIVE_HIERARCHY")=="1"
+	if native_hierarchy and not check(Districts.native_sampler_available(),"source-built hierarchy is registered"): quit(1); return
 	check(Legacy.ids().size()==11 and Districts.ids().size()==6,"original eleven plus six distinct native families")
 	for id: String in Districts.ids():
 		var options := Districts.defaults(id)
+		options.native_sampler = native_hierarchy
 		var planned := Districts.plan(id,options)
 		if not check(not planned.has("error"),id+" default placement plan"): continue
 		var invalid := options.duplicate(true)
@@ -66,6 +69,7 @@ func _initialize() -> void:
 		check(built.composition.regions.size()==3,id+" three default native regions")
 		var source_manifest: Dictionary = built.composition
 		for region: Dictionary in source_manifest.regions:
+			check(region.sampler == ("strata_district-v1" if native_hierarchy else "accepted-gen007-pairs"),id+" explicit sampler identity")
 			check(region.material_sha256.length()==64 and region.recipe_hash.length()==64 and
 				region.chunk_receipts.size()==(int(region.side)/128)*(int(region.side)/128) and region.rectangles>0,
 				id+" complete native region source receipt")
@@ -91,6 +95,7 @@ func _initialize() -> void:
 			"hashes":built.source_metadata.provenance.plane_geometry_sha256})
 	check(Districts.plan("../escape",{}).has("error"),"unknown identity refused")
 	var max_options := Districts.defaults("industrial-canyon-metropolis")
+	max_options.native_sampler=native_hierarchy
 	max_options.extent=2
 	max_options.density=3
 	max_options.spacing=2

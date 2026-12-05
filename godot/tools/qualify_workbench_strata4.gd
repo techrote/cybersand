@@ -84,13 +84,17 @@ func run() -> void:
 			var before := await play_bytes()
 			var identity := play_identity()
 			var prior: Dictionary = wb.applied.duplicate(true)
-			var review: Dictionary = strata.preview_native_worldgen(scene_id,NativeDistricts.defaults(scene_id))
+			var options := NativeDistricts.defaults(scene_id)
+			options.native_sampler = OS.get_environment("STRATA_NATIVE_HIERARCHY")=="1"
+			var review: Dictionary = strata.preview_native_worldgen(scene_id,options)
 			if not check(not review.has("error"),"bounded native composition preview: "+str(review.get("error",""))): finish(); return
 			check(review.image is Image and not review.image.is_empty(),"material schematic is available")
 			check(wb.applied==prior and await play_bytes()==before,"preview writes no Play state")
 			stable_identity(identity,play_identity(),"preview retains actual owner")
 			check(not strata.commit_native_worldgen("stale-token"),"unreviewed token refused")
 			check(wb.applied==prior,"invalid token changes no authored state")
+			for region: Dictionary in review.manifest.regions:
+				check(region.sampler == ("strata_district-v1" if options.native_sampler else "accepted-gen007-pairs"),"explicit native sampler receipt")
 			record.composition = review.manifest
 			record.generation_metrics = review.timing
 			if not check(strata.commit_native_worldgen(str(review.token)),"reviewed native composition submitted: "+str(wb.message)): finish(); return

@@ -2,7 +2,8 @@ extends RefCounted
 
 ## Finite hierarchical composition of the existing schema-4 GEN-007 samplers.
 ## Each macro district is a detached native recipe, never another live World.
-## Original eleven worldgen recipes and native binary inputs remain untouched.
+## Original eleven worldgen recipes remain untouched. The experimental native
+## hierarchy is explicit opt-in and requires a matching source-built runtime.
 const Base = preload("res://scripts/depth/strata_worldgen_scenes.gd")
 const Recipes = preload("res://scripts/depth/strata_showcase_scenes.gd")
 const Project = preload("res://scripts/architectural_generator_project.gd")
@@ -56,7 +57,7 @@ static func defaults(id: String) -> Dictionary:
 	var spec := _spec(id)
 	if spec.is_empty(): return {}
 	return {"seed":spec[2], "extent":1, "density":2, "spacing":1,
-		"variation":true, "palette":"family", "depth_detail":true}
+		"variation":true, "palette":"family", "depth_detail":true, "native_sampler":false}
 
 static func metadata(id: String) -> Dictionary:
 	var spec := _spec(id)
@@ -68,8 +69,9 @@ static func _integer(value: Variant, lo: int, hi: int) -> bool:
 	return Setup._integer(value,lo,hi)
 
 static func validate_options(options: Variant) -> String:
-	if not options is Dictionary or not options.has_all(["seed","extent","density","spacing","variation","palette","depth_detail"]) or options.size() != 7:
-		return "District controls require exactly seven explicit fields."
+	if not options is Dictionary or not options.has_all(["seed","extent","density","spacing","variation","palette","depth_detail"]) or options.size() not in [7,8] or (options.size()==8 and not options.has("native_sampler")):
+		return "District controls require seven base fields and optional explicit native sampler."
+	if not options.get("native_sampler",false) is bool: return "Native sampler selection must be boolean."
 	if not _integer(options.seed,0,2147483647): return "Seed must be an exact integer from 0 to 2147483647."
 	if not _integer(options.extent,0,2): return "Only 1536 × 1024, 2048 × 1536 and 2048 × 2048 are admitted. Larger layered extents require a separate memory/ownership contract."
 	if not _integer(options.density,1,3) or not _integer(options.spacing,0,2):
@@ -80,6 +82,7 @@ static func validate_options(options: Variant) -> String:
 
 static func _normal(options: Dictionary) -> Dictionary:
 	var result := options.duplicate(true)
+	result.native_sampler = options.get("native_sampler",false)
 	for key: String in ["seed","extent","density","spacing"]: result[key] = int(result[key])
 	return result
 
@@ -130,6 +133,7 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 	var chunks := 0
 	var prior: Array = []
 	for region: Dictionary in regions:
+		region.native_family = [0,3,2,1,4,5][ids().find(id)]
 		var box := Rect2i(region.origin[0],region.origin[1],region.side,region.side)
 		if not Rect2i(1,1,w-2,h-2).encloses(box):
 			return {"error":"Native district exceeds its protected canvas."}
@@ -144,7 +148,30 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 	return {"id":id,"options":options,"extent":extent,"ground":ground,
 		"regions":regions,"native_cells":total,"native_chunks":chunks}
 
+static func native_sampler_available() -> bool:
+	if not ClassDB.class_exists(&"CyberWorldGenerator"): return false
+	var generator: Variant = ClassDB.instantiate(&"CyberWorldGenerator")
+	var catalogue: Dictionary = generator.get_catalogue()
+	for module: Dictionary in catalogue.get("modules",[]):
+		if module.get("id")=="strata_district" and module.get("version")==1 and module.get("minimum_recipe_schema")==4: return true
+	return false
+
 static func _compile_region(region: Dictionary, options: Dictionary) -> Dictionary:
+	if options.get("native_sampler",false):
+		if not native_sampler_available(): return {"error":"Experimental strata_district v1 unavailable; a source-matched native build is required."}
+		var side: int = region.side
+		var bay: int = [32,64,128][int(options.spacing)]
+		var family: int = region.native_family
+		var palette: String = options.palette
+		if palette=="family": palette=["steel","stone","steel","basalt","stone","steel"][family]
+		var colours: Array = {"steel":[62,66,121],"stone":[98,111,120],"basalt":[100,101,123]}[palette]
+		var parameters := {"family":family,"bay_width":bay,"floor_height":bay,"wall":3,
+			"density":options.density,"variation":1 if options.variation else 0,
+			"wall_material":colours[0],"floor_material":colours[1],"window_material":colours[2]}
+		return {"ok":true,"recipe":{"schema":4,"seed":region.seed,"chunk_size":128,"candidate":"strata",
+			"architecture":{"version":1,"automatic_tunnels":false,"automatic_doors":false,"door_width":0},
+			"parameters":{"surface_y":-100},"modules":[{"id":"native-hierarchy","module":"strata_district",
+				"version":1,"bounds":[0,0,side,side],"parameters":parameters}]}}
 	var project := Project.default_project()
 	project.seed = int(region.seed)
 	project.extent = [int(region.side),int(region.side)]
@@ -250,6 +277,7 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 	if packed.has("error"): return packed
 	var manifest := {"slot":region.slot,"plane":region.plane,"origin":region.origin.duplicate(),
 		"side":side,"styles":region.styles.duplicate(),"seed":region.seed,"recipe_hash":Store.recipe_hash(compiled.recipe),
+		"sampler":"strata_district-v1" if options.get("native_sampler",false) else "accepted-gen007-pairs",
 		"native_fingerprint":str(configured.get("fingerprint","")),"material_sha256":Store.digest(cells),
 		"chunk_receipts":chunk_receipts,"operations":operations,
 		"rectangles":packed.rows.size(),"ordered_rectangle_sha256":JSON.stringify(packed.rows).sha256_text()}

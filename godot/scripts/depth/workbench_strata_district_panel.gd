@@ -1,5 +1,7 @@
 extends Node
 
+const Districts = preload("res://scripts/depth/strata_native_districts.gd")
+
 # Value-only UI. The ordinary Workbench controller owns preview and commit.
 var controller: Node
 var _ids: Array[String] = []
@@ -11,6 +13,7 @@ var _spacing := OptionButton.new()
 var _palette := OptionButton.new()
 var _variation := CheckBox.new()
 var _depth := CheckBox.new()
+var _native_sampler := CheckBox.new()
 var _preview := TextureRect.new()
 var _receipt := Label.new()
 var _commit := Button.new()
@@ -56,6 +59,10 @@ func mount(mediator: Node, tabs: TabContainer) -> void:
 	_depth.text = "Additional layered environmental detail"
 	rows.add_child(_variation)
 	rows.add_child(_depth)
+	_native_sampler.text = "Experimental native strata_district v1 hierarchy"
+	_native_sampler.disabled = not Districts.native_sampler_available()
+	_native_sampler.tooltip_text = "Requires the exact source-built candidate runtime. No fallback or silent substitution."
+	rows.add_child(_native_sampler)
 	var request := Button.new()
 	request.text = "Generate read-only material schematic"
 	rows.add_child(request)
@@ -76,6 +83,7 @@ func mount(mediator: Node, tabs: TabContainer) -> void:
 	_seed.value_changed.connect(func(_v: float) -> void: _invalidate())
 	_variation.toggled.connect(func(_v: bool) -> void: _invalidate())
 	_depth.toggled.connect(func(_v: bool) -> void: _invalidate())
+	_native_sampler.toggled.connect(func(_v: bool) -> void: _invalidate())
 	request.pressed.connect(_generate)
 	_commit.pressed.connect(_install)
 	_reset()
@@ -99,6 +107,7 @@ func _reset() -> void:
 	_palette.select(0)
 	_variation.set_pressed_no_signal(bool(value.variation))
 	_depth.set_pressed_no_signal(bool(value.depth_detail))
+	_native_sampler.set_pressed_no_signal(false)
 	_setting = false
 	_invalidate()
 
@@ -107,7 +116,7 @@ func _generate() -> void:
 	_invalidate()
 	var options := {"seed":int(_seed.value),"extent":_extent.selected,"density":_density.selected+1,
 		"spacing":_spacing.selected,"variation":_variation.button_pressed,
-		"palette":["family","steel","stone","basalt"][_palette.selected],"depth_detail":_depth.button_pressed}
+		"palette":["family","steel","stone","basalt"][_palette.selected],"depth_detail":_depth.button_pressed,"native_sampler":_native_sampler.button_pressed}
 	var result: Dictionary = controller.preview_native_worldgen(_ids[_family.selected],options)
 	if result.has("error"):
 		_receipt.text = str(result.error)
