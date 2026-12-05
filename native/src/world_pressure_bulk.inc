@@ -1012,6 +1012,13 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         scratch.out[i] = 0; scratch.dir[i] = 0;
                         scratch.chunk[i] = slot.chunk; scratch.index[i] = at;
                         // The pressure_lateral_gradient sample of this cell.
+                        // Experiment: the extra transport sweeps never apply a pressure
+                        // acceleration, create a face launch or build head prefix sums.
+                        // Leave the original path as the default until paired native
+                        // qualification establishes trajectory and performance parity.
+#if defined(CYBERSAND_EXPERIMENT_BULK_PRUNE_TRANSPORT_SAMPLES)
+                        if (!extra) {
+#endif
                         scratch.sample_ok[i] = 0;
                         if (!masked && material == Material::Water) {
                             const auto h = slot.chunk->pressure->head[at];
@@ -1025,6 +1032,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
                             scratch.sample[i] = gauge_value * kHeadScale;
                             scratch.sample_ok[i] = 1;
                         }
+#if defined(CYBERSAND_EXPERIMENT_BULK_PRUNE_TRANSPORT_SAMPLES)
+                        }
+#endif
                     }
                 }
                 if (!extra && kGradRadius > 1) {
@@ -1218,6 +1228,13 @@ void World::advance_pressure_bulk(TickStats& stats) {
                                   (ly + 1 < task.last_row && material_at(x, y + 1) == Material::Empty))) continue;
                     if (level > 0 && fast[i] < level) continue;  // only Water this fast moves again
                     std::int64_t flow = scratch.flow[i];
+                    // Falling runs retain their launch velocity. An extra sweep
+                    // uses transport, not another pressure-acceleration sample.
+                    const bool falling = scratch.drop[i] != 0U;
+                    const bool in_air = scratch.air[i] != 0U;
+#if defined(CYBERSAND_EXPERIMENT_BULK_PRUNE_TRANSPORT_SAMPLES)
+                    if (!extra && !in_air) {
+#endif
                     // Array stencil equal to pressure_lateral_gradient; the generic
                     // path near a gap or the row edge (non-resident reads as 0).
                     std::int64_t gradient = 0;
@@ -1267,8 +1284,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
                     // Water in a falling run keeps the sideways velocity it left with
                     // (heads and friction mean nothing in mid-air), so a pour stays a
                     // coherent stream; its lowest cell does not level sideways.
-                    const bool falling = scratch.drop[i] != 0U;
-                    const bool in_air = scratch.air[i] != 0U;
                     if (!extra && !in_air && (gradient > band || gradient < -band)) {
                         const auto scale = maximum * P::kAccelDenominator;
                         const auto numerator = gradient * P::kAccelNumerator;
@@ -1278,6 +1293,9 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         if ((remainder < 0 ? -remainder : remainder) * 256 > roll * scale) delta += remainder < 0 ? -1 : 1;
                         flow += delta;
                     }
+#if defined(CYBERSAND_EXPERIMENT_BULK_PRUNE_TRANSPORT_SAMPLES)
+                    }
+#endif
                     if (!extra && !in_air && scratch.sample[i] >= kFaceHead * kHeadScale * maximum) {
                         // Open face: deep Water beside open Empty at atmospheric
                         // pressure, or beside a sheet already falling over a lip

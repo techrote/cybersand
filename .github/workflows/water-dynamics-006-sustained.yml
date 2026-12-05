@@ -1,0 +1,72 @@
+name: Water Dynamics 006 sustained and discriminating native comparisons
+on:
+  push:
+    branches: [renaissance/water-dynamics-006]
+    paths:
+      - '.github/workflows/water-dynamics-006-sustained.yml'
+      - 'native/bench/pf_renaissance_bench.cpp'
+      - 'tools/water_dynamics/**'
+permissions:
+  contents: read
+concurrency:
+  group: water-dynamics-sustained-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  sustained:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scene: lip-006-canvas, scale: 1, workers: 4, ticks: 600, repeat: 2}
+          - {scene: gorge-006-canvas, scale: 1, workers: 4, ticks: 600, repeat: 2}
+          - {scene: reservoir-006-canvas, scale: 1, workers: 4, ticks: 1200, repeat: 2}
+          - {scene: canal-006-canvas, scale: 1, workers: 4, ticks: 600, repeat: 2}
+          - {scene: gorge-006-canvas, scale: 2, workers: 6, ticks: 600, repeat: 2}
+          - {scene: reservoir-006-canvas, scale: 2, workers: 6, ticks: 600, repeat: 2}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Source and resource inventory
+        run: |
+          set -euo pipefail
+          mkdir -p build/water-sustained
+          git rev-parse HEAD HEAD^{tree} | tee build/water-sustained/source.txt
+          { df -h; free -h; lscpu; g++-13 --version; } > build/water-sustained/resources.txt
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 tools/water_dynamics/validate_gallery.py
+          python3 -m py_compile tools/water_dynamics/run_comparison.py tools/water_dynamics/reduce_original.py
+      - name: Compile native World benchmark
+        run: |
+          set -euo pipefail
+          g++-13 -std=c++20 -O2 -DNDEBUG -Wall -Wextra -pthread -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp \
+            native/src/settled_world_discovery.cpp native/bench/pf_renaissance_bench.cpp \
+            -o build/water-sustained/bench 2>&1 | tee build/water-sustained/compile.log
+      - name: Counterbalanced original references and budget isolation
+        env:
+          SCENE: ${{ matrix.scene }}
+          SCALE: ${{ matrix.scale }}
+          WORKERS: ${{ matrix.workers }}
+          TICKS: ${{ matrix.ticks }}
+          REPEAT: ${{ matrix.repeat }}
+        run: |
+          set -euo pipefail
+          python3 tools/water_dynamics/run_comparison.py build/water-sustained/bench build/water-sustained/results \
+            --scene "$SCENE" --scale "$SCALE" --workers "$WORKERS" --fine 0 --ticks "$TICKS" \
+            --warmup 0 --hydro 60 --repeat "$REPEAT" --timeout 1200 \
+            --profile fm pf pf_bulk pf_inertia pf_high pf_inertia12 wave wave_fast wave_balanced wave_budget256_large wave_budget256_small
+      - name: Retain original results, including negatives
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: water-sustained-${{ matrix.scene }}-s${{ matrix.scale }}-w${{ matrix.workers }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/water-sustained/*.txt
+            build/water-sustained/*.log
+            build/water-sustained/results/
+          if-no-files-found: warn
