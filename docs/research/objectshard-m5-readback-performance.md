@@ -71,3 +71,30 @@ original native owner and Renaissance owner probes remain unchanged. A local
 ABBA run preserves every non-timing observation exactly; its large-population
 whole-interval medians are mixed, so this scoped result does not claim a general
 application speedup.
+
+The native/mechanical interval retains freshly constructed receipts privately
+instead of recursively copying the same values at each internal assignment.
+The caller-facing interval status, prepared identity, segment and completed
+interval remain detached. Cancellation also explicitly copies its outgoing
+receipt because it now shares a privately retained value. Native preparation
+retains its privately constructed cohort until the existing fresh commit
+comparison; the complete native pose receipt enters the freshly constructed
+result without an additional copy. Every authority, generation, material and
+consumed-time check still runs.
+
+The actual-engine M5_RECEIPT_ISOLATION_RESULT witness exercises two coherent
+bodies and a concurrent population of sixteen coherent bodies, one compact
+fragment and native debris. It corrupts returned nested observations at 184
+frontiers across one-, four- and sixteen-segment intervals, then continues real
+selected-backend and native stepping. Its independent reader compares returned
+and subsequent authority observations and rejects twelve altered evidence
+controls. This is an isolation gate, with no new trajectory equivalence claim.
+
+That witness also exposed an earlier snapshot defect: publishing cached packed
+arrays through a Dictionary could share a mutable wrapper. Calling fill() on
+the published material array corrupted later snapshot inventories without
+changing authoritative native payloads. The native bridge now explicitly
+duplicates all eight cached packed carrier arrays at publication. Internal
+owner synchronization can therefore retain its private detached snapshot row.
+The original false copy-on-write assumption and the failed observation witness
+remain recorded; the correction does not debit, credit or replace native matter.
