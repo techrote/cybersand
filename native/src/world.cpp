@@ -4019,13 +4019,64 @@ void World::begin_tick(TickStats& stats) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
         NativePhaseTimer epoch_timer(stats.native_work.epoch_clear_ns);
 #endif
+        const auto in_directory = [this](ChunkCoord coord) noexcept {
+            // Convert before subtracting: legal sparse coordinates can be
+            // farther apart than the signed range. Match find_chunk membership.
+            const auto dx = static_cast<std::uint64_t>(coord.x) - static_cast<std::uint64_t>(chunk_directory_x_);
+            const auto dy = static_cast<std::uint64_t>(coord.y) - static_cast<std::uint64_t>(chunk_directory_y_);
+            return dx < static_cast<std::uint64_t>(chunk_directory_width_) &&
+                   dy < static_cast<std::uint64_t>(chunk_directory_height_);
+        };
+        // Fixed bounded fan-out amortizes dispatch over at least four slots
+        // per task. The directory owns no chunks and lists each in-window
+        // resident exactly once; dispatch returns before its borrowed context
+        // or World storage can change. Sparse outliers are cleared by the owner.
+        constexpr std::size_t epoch_clear_tasks = 16U;
+        constexpr std::size_t minimum_parallel_directory = 4U * epoch_clear_tasks;
+        const auto directory_size = chunk_directory_.size();
+        if (parallel_ != nullptr && parallel_->pool != nullptr &&
+            directory_size >= minimum_parallel_directory) {
+            struct EpochContext {
+                Chunk* const* directory;
+                std::size_t size;
+                std::size_t tasks;
+            } context{chunk_directory_.data(), directory_size, epoch_clear_tasks};
+            const auto clear_slice = +[](void* raw, std::size_t task) noexcept {
+                const auto& c = *static_cast<EpochContext*>(raw);
+                const auto first = c.size * task / c.tasks, last = c.size * (task + 1U) / c.tasks;
+                for (auto i = first; i < last; ++i)
+                    if (auto* chunk = c.directory[i]; chunk != nullptr &&
+                        (chunk->epochs_may_be_nonzero || chunk->changed_this_tick))
+                        for (auto& cell : chunk->cells) cell.set_epoch(0);
+            };
+            parallel_->pool->dispatch(context.tasks, &context, clear_slice);
+            for (auto& [coord, chunk] : chunks_) {
+                if (in_directory(coord)) continue;
+                if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick)
+                    for (auto& cell : chunk->cells) cell.set_epoch(0);
+            }
+#if defined(CYBERSAND_EPOCH_CLEAR_VERIFY)
+            std::size_t in_window = 0, listed = 0;
+            for (const auto* entry : chunk_directory_) listed += entry != nullptr ? 1U : 0U;
+            for (const auto& [coord, chunk] : chunks_) {
+                if (in_directory(coord)) {
+                    ++in_window;
+                    if (find_chunk(coord) != chunk.get()) std::terminate();
+                }
+                for (const auto& cell : chunk->cells) if (cell.epoch_value() != 0) std::terminate();
+            }
+            if (in_window != listed) std::terminate();  // each in-window chunk listed exactly once
+#endif
+        } else {
+            for (auto& [coord, chunk] : chunks_) {
+                (void)coord;
+                if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick)
+                    for (auto& cell : chunk->cells) cell.set_epoch(0);
+            }
+        }
         for (auto& [coord, chunk] : chunks_) {
             (void)coord;
-            // A chunk that has stayed untouched since its last full reset is
-            // already canonical. Include between-tick edits and the preceding
-            // tick's worker/Wave writes before clearing their change witness.
             if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick) {
-                for (auto& cell : chunk->cells) cell.set_epoch(0);
                 chunk->epochs_may_be_nonzero = false;
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
                 ++stats.native_work.epoch_clear_chunks;
@@ -4036,8 +4087,6 @@ void World::begin_tick(TickStats& stats) {
             else ++stats.native_work.epoch_skip_chunks;
 #endif
 #if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
-            // Qualification-only oracle: no skipped nonzero stamp may survive
-            // a wrap, including on Empty or excluded-region cells.
             for (const auto& cell : chunk->cells)
                 if (cell.epoch_value() != 0U) std::terminate();
 #endif
