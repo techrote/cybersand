@@ -266,7 +266,8 @@ WorldConfig make_config(const Args& a, int w, int h) {
 // Untimed diagnostics. Visible grid mass is a spatial proxy, not the full
 // conserved ledger; overfill and ballistic quantity are reported separately.
 void hydro_sample(const World& world, const Scene& scene, long long tick) {
-    std::uint64_t mass = 0, mx = 0, my = 0, upper = 0, left = 0;
+    std::uint64_t mass = 0, mx = 0, my = 0, upper = 0, left = 0, probe_mass = 0;
+    const auto& p = scene.probe;
     int minx = scene.width, maxx = -1, miny = scene.height, maxy = -1;
     for (int y = 0; y < scene.height; ++y) for (int x = 0; x < scene.width; ++x) {
         if (world.get(x,y) != kWater) continue;
@@ -275,6 +276,7 @@ void hydro_sample(const World& world, const Scene& scene, long long tick) {
         mass += q; mx += q * static_cast<std::uint64_t>(x); my += q * static_cast<std::uint64_t>(y);
         if (y < scene.height / 2) upper += q;
         if (x < scene.width / 2) left += q;
+        if (x >= p[0] && x < p[0] + p[2] && y >= p[1] && y < p[1] + p[3]) probe_mass += q;
         minx = std::min(minx,x); maxx = std::max(maxx,x);
         miny = std::min(miny,y); maxy = std::max(maxy,y);
     }
@@ -283,11 +285,19 @@ void hydro_sample(const World& world, const Scene& scene, long long tick) {
     for (const auto& flow : q.kinds) { produced += flow.produced; consumed += flow.consumed; }
     require(produced >= consumed && q.water_visible + q.water_overfill + q.water_ballistic == produced - consumed,
             "hydro quantity ledger did not close at tick " + std::to_string(tick));
+    std::vector<BallisticParcel> parcels(world.ballistic_parcel_count());
+    require(world.copy_ballistic_parcels(parcels) == parcels.size(), "parcel snapshot incomplete");
+    double max_abs_vx = 0.0, max_abs_vy = 0.0;
+    for (const auto& parcel : parcels) {
+        max_abs_vx = std::max(max_abs_vx, std::abs(static_cast<double>(parcel.vx)) / BallisticWaterConfig::kQ);
+        max_abs_vy = std::max(max_abs_vy, std::abs(static_cast<double>(parcel.vy)) / BallisticWaterConfig::kQ);
+    }
     std::cout << "HYDRO tick=" << tick << " grid_mass=" << mass << " upper_mass=" << upper << " left_mass=" << left
+              << " probe_mass=" << probe_mass << " max_abs_vx=" << max_abs_vx << " max_abs_vy=" << max_abs_vy
               << " cx=" << (mass ? static_cast<double>(mx)/mass : -1.0) << " cy=" << (mass ? static_cast<double>(my)/mass : -1.0)
               << " width=" << (mass ? maxx-minx+1 : 0) << " height=" << (mass ? maxy-miny+1 : 0)
               << " visible=" << q.water_visible << " overfill=" << q.water_overfill << " ballistic=" << q.water_ballistic
-              << " parcels=" << world.ballistic_parcel_count() << " produced=" << produced << " consumed=" << consumed << '\\n';
+              << " parcels=" << world.ballistic_parcel_count() << " produced=" << produced << " consumed=" << consumed << '\n';
 }
 
 double pct(std::vector<double> v, double p) {
@@ -328,6 +338,13 @@ int main(int argc, char** argv) {
         if (file_scene && name == "stress-canvas") scene.edit = {1600, 900};
         if (file_scene && name == "reservoir-lab") scene.edit = {58, 240};
         if (file_scene && name == "bench-canvas") scene.edit = {512, 470};
+        if (a.kv.count("probe_x") || a.kv.count("probe_y") || a.kv.count("probe_w") || a.kv.count("probe_h")) {
+            const auto x = a.num("probe_x", -1), y = a.num("probe_y", -1);
+            const auto w = a.num("probe_w", -1), h = a.num("probe_h", -1);
+            require(x >= 0 && y >= 0 && x < scene.width && y < scene.height &&
+                    w > 0 && h > 0 && w <= scene.width-x && h <= scene.height-y, "invalid hydro probe rectangle");
+            scene.probe = {static_cast<int>(x),static_cast<int>(y),static_cast<int>(w),static_cast<int>(h)};
+        }
         const auto cfg = make_config(a, scene.width, scene.height);
         World world(cfg);
         const RectI64 extent{0, 0, scene.width, scene.height};
@@ -463,7 +480,7 @@ int main(int argc, char** argv) {
                   << "RESULT scene=" << name << " w=" << scene.width << " h=" << scene.height
                   << " workers=" << cfg.worker_threads << " variant=" << a.get("variant", "2") << " gas=" << a.num("gas", 0)
                   << " bodies=" << bodies << " edits=" << edits << " camera=" << camera << " fine=" << a.num("fine", 0) << " gascad=" << a.num("gascad", 1) << " atm=" << a.num("atm", 16384) << " recheck=" << a.num("recheck", 0)
-                  << " ticks=" << ticks << " hydro=" << hydro
+                  << " ticks=" << ticks
                   << " mean_ms=" << ms(mean / n) << " p50_ms=" << ms(pct(samples, 0.5)) << " p95_ms=" << ms(pct(samples, 0.95))
                   << " p99_ms=" << ms(pct(samples, 0.99)) << " max_ms=" << ms(pct(samples, 1.0))
                   << " prep_ms=" << ms(mp / n) << " gas_ms=" << ms(mg / n) << " head_ms=" << ms(mh / n)

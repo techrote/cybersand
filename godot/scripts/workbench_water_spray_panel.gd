@@ -338,7 +338,7 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_bulk.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_transport",false))
 	_pf_bulk.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_transport"] = on)
 	_pf_pour.text = "Bulk ballistic pour"
-	_pf_pour.tooltip_text = "Experimental, with PF bulk and Ballistic Water: Water falling off an edge while moving sideways turns into Ballistic Water (up to 8 cells per 16-row band per tick). It then accelerates under gravity and lands, instead of falling one cell per tick; Ballistic Water also passes through falling streams. Staged until Apply solver / tuning."
+	_pf_pour.tooltip_text = "Experimental, with PF bulk and Ballistic Water: Water falling off an edge while moving sideways turns into Ballistic Water (up to the selected pour rate (default 8) per 16-row band per tick). It then accelerates under gravity and lands, instead of falling one cell per tick; Ballistic Water also passes through falling streams. Staged until Apply solver / tuning."
 	_pf_pour.button_pressed = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0)) > 0
 	_pf_pour.toggled.connect(func(on: bool) -> void: _set_pf_pour_rate(8 if on else 0))
 	_pf_inertia.text = "PF bulk inertia"
@@ -355,6 +355,7 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_pour_rate.min_value = 0
 	_pf_pour_rate.max_value = 32
 	_pf_pour_rate.step = 1
+	_pf_pour_rate.prefix = "Pour rate"
 	_pf_pour_rate.value = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0))
 	_pf_pour_rate.tooltip_text = "PF bulk ballistic pour budget per band, 0–32. Zero disables. Staged only; 8 is the accepted reference."
 	_pf_pour_rate.value_changed.connect(func(value: float) -> void: _set_pf_pour_rate(int(value)))
@@ -835,6 +836,7 @@ func stage_water_profile(index: int) -> bool:
 	if bool(entry[1]):
 		if not _option_on("workbench_wave_flow"): _set_wave(true)
 		if not _option_on("workbench_wave_flow"): return false
+		_wave.set_pressed_no_signal(true)
 		for i: int in WAVE_PRESETS.size():
 			if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 		var overrides := {}

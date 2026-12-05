@@ -1,3 +1,13 @@
+---
+title: Water Dynamics Renaissance 006 — source checkpoint
+status: Planned
+document-kind: evidence
+scope: Draft Water Lab profiles, matched authored scenes, native comparison apparatus and unexecuted qualification
+canonical-for: []
+last-reviewed: 2026-12-05
+related-documents: [../../operations/workbench-water-lab.md, ../../architecture/pressure-optimization.md, ../../architecture/wave-flow-v1.md]
+---
+
 # Water Dynamics Renaissance 006 — source checkpoint
 
 Experimental / Draft / HOLD. Base: `05e8049054bc3b7ef8c87a809ffd1c57fcba972e` (accepted #920, includes #679).
@@ -5,7 +15,7 @@ No merge, Ready promotion, launch change, or alteration to #922/#929/#932/#923.
 
 ## Scope
 
-Ten new ordinary editable starts, the existing four retained; eleven explicit
+Eleven new ordinary editable starts, the existing four retained; eleven explicit
 profile requests in the Water Lab. PF controls use existing laws and numeric
 pour bounds. Gas settings are retained in UI (native comparison gas is off).
 Wave Fast Lip uses the #922 point; balanced lip is an experimental compromise,
@@ -29,12 +39,12 @@ repository native source list and the same flags as the #920 audit. Run:
 python tools/water_dynamics/run_comparison.py PATH_TO_BENCH fresh-output --scene gorge-006-canvas canal-006-canvas --workers 1 4 6 --ticks 600 --repeat 2
 ```
 
-The full default matrix includes all ten starts and eleven profiles; choose
+The full default matrix includes all eleven starts and eleven profiles; choose
 `--fine 0 1` for a separate opt-in scheduling-geometry investigation. The
 driver enforces quantity accounting at the final tick and at behavior samples.
-Performance and spatial diagnostic lanes are separate. Upper-half mass is a
-drainage proxy, not actual discharge across an instrumented lip; centroid and
-bounding extent do not measure wave velocity. Record initial quantity, per-tick
+Performance and spatial diagnostic lanes are separate. Upper-half and fixed source-region mass are net drawdown proxies, not actual
+flux through an instrumented lip; centroid and bounding extent do not measure
+wave velocity. Parcel velocity maxima are separate from grid flow. Record initial quantity, per-tick
 active chunks/blocks, p50/p95/p99, ballistic occupancy, visible/overfill/parcel
 ledger and raw logs. No cross-law hash equivalence is claimed. No numeric
 acceptance threshold has been changed.

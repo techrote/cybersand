@@ -18,7 +18,7 @@ func _initialize() -> void:
 		var again := Gallery.create(entry.id,PackedInt32Array([1]))
 		if data != again: errors.append("unstable start "+str(entry.id))
 		if data.edits.is_empty(): errors.append("empty start "+str(entry.id))
-	if Renaissance.STARTS.size() != 10 or ids.size() != 14: errors.append("wrong gallery population")
+	if Renaissance.STARTS.size() != 11 or ids.size() != 15: errors.append("wrong gallery population")
 	for error: String in errors: push_error(error)
 	print("Water dynamics gallery errors=",errors.size())
 	quit(0 if errors.is_empty() else 1)

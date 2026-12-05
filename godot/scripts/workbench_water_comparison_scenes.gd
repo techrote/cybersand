@@ -10,6 +10,7 @@ const SCENES := [
 	{"id":"impacts","label":"Repeated impacts · 512²","help":"Four real barrels hit the pool at different times. Select a barrel and press R to drop it again into the evolving Water."},
 	{"id":"sparse","label":"Sparse basins · 1024²","help":"Separated pools expose wake/sleep and sparse cost. Paint Water into one basin and inspect native solved chunks and tasks."},
 	{"id":"cascade","label":"Cascades and reservoirs · 2048×1024","help":"A larger active canvas with reservoirs, spillways and real falling barrels. Pan, zoom, paint channels or switch solver, then reload for a matched start."},
+	{"id":"lip-006","label":"Compact waterfall lip · 512²","help":"Small open shelf and plunge pool. A compact counterpart to the large gorge for repeatable comparisons."},
 	{"id":"gorge-006","label":"Waterfall gorge · 2048×1024","help":"Three falling curtains descend terraces into a plunge pool. Compare lip drainage, overshoot and pool reflection."},
 	{"id":"reservoir-006","label":"Hydroelectric reservoir · 2048×1024","help":"Unequal head and two outlet heights; compare finite reservoir drawdown and settling downstream."},
 	{"id":"spillway-006","label":"Industrial spillway · 1024²","help":"Narrow opening, staggered baffles and a long discharge channel. Watch jets, pooling and obstruction."},

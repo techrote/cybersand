@@ -88,7 +88,7 @@ selected spike correction, measurements and accepted performance trade-offs.
 
 ## Water Dynamics 006 (experimental)
 
-The Solvers & scenes tab adds a **Stage Water profile** action and ten matched
+The Solvers & scenes tab adds a **Stage Water profile** action and eleven matched
 Water experiments. Select a profile, Stage, then Apply or Load / reset. Scene
 load is destructive to the current authored canvas; save first. Profile choices
 are requests, not active-native acknowledgements. PF profiles retain the existing

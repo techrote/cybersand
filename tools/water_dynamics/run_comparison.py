@@ -3,7 +3,10 @@
 import argparse
 import csv
 import itertools
+import hashlib
 import json
+import math
+import re
 from pathlib import Path
 import subprocess
 
@@ -23,6 +26,45 @@ PROFILES = {
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "native/bench/data/water_dynamics"
 SCENES = sorted(p.stem for p in DATA.glob("*-canvas.txt"))
+# Fixed authored source regions (x,y,width,height). A mass decrease is net
+# drawdown within a region, not flux through an individual face.
+PROBES = {
+    "lip-006": (8, 0, 232, 224),
+    "gorge-006": (8, 0, 562, 224),
+    "reservoir-006": (8, 0, 944, 720),
+    "spillway-006": (8, 0, 442, 350),
+    "floodplain-006": (8, 0, 452, 1016),
+    "coast-006": (8, 0, 1016, 1016),
+    "river-006": (8, 0, 632, 210),
+    "cavern-006": (8, 148, 592, 372),
+    "oil-006": (8, 0, 496, 1016),
+    "mountain-006": (8, 0, 272, 180),
+    "canal-006": (8, 0, 492, 1016),
+}
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+def validated(result, hydro, ticks, total, expected_hydro, scene, workers, fine, samples):
+    if len(result) != 1 or len(ticks) != total:
+        return False
+    row = result[0]
+    if (row.get("scene") != scene or int(row["workers"]) != workers or int(row["fine"]) != fine
+            or int(row["ticks"]) != samples or not re.fullmatch("[0-9a-f]{16}", row["final_hash"])):
+        return False
+    times = [float(row[k]) for k in ("p50_ms", "p95_ms", "p99_ms", "max_ms")]
+    if not all(math.isfinite(t) and t > 0 for t in times) or times != sorted(times):
+        return False
+    if [int(t["tick"]) for t in ticks] != list(range(1, total+1)):
+        return False
+    if [int(h["tick"]) for h in hydro] != expected_hydro:
+        return False
+    for h in hydro:
+        if (int(h["visible"]) + int(h["overfill"]) + int(h["ballistic"])
+                != int(h["produced"]) - int(h["consumed"])):
+            return False
+    return True
 
 def records(stdout, kind):
     return [dict(token.split("=", 1) for token in line.split()[1:])
@@ -48,6 +90,10 @@ def main():
     bench = a.bench.resolve(strict=True)
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
+    source = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    identity = {"source": source, "bench_sha256": sha256(bench),
+                "scene_sha256": {scene: sha256(DATA / (scene + ".txt")) for scene in a.scene}}
+    (out / "identity.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
     lanes = ["performance"] + (["behavior"] if a.hydro else [])
     failures = 0
     with (out / "register.jsonl").open("w", encoding="utf-8") as register:
@@ -61,6 +107,8 @@ def main():
                 cmd = [str(bench), scene, f"data={DATA}", f"workers={workers}", f"fine={fine}",
                        f"ticks={a.ticks}", f"warmup={a.warmup}", f"hydro={hydro}", f"verify={hydro}",
                        f"csv={csv_path}", "ledger=1", "gas=0", *PROFILES[profile]]
+                probe = PROBES[scene.removesuffix("-canvas")]
+                cmd += [f"probe_{key}={value}" for key, value in zip(("x", "y", "w", "h"), probe)]
                 row = dict(key=key, command=cmd, profile=profile, scene=scene, workers=workers,
                            fine=fine, repeat=repeat, lane=lane, status="FAIL")
                 try:
@@ -76,11 +124,10 @@ def main():
                     expected = [0] + list(range(hydro, total + 1, hydro)) if hydro else []
                     if hydro and expected[-1] != total:
                         expected.append(total)
-                    if result.returncode == 0 and len(rr) == 1 and len(ticks) == total and \
-                            [int(t["tick"]) for t in ticks] == list(range(1, total+1)) and \
-                            [int(h["tick"]) for h in hh] == expected:
+                    if result.returncode == 0 and validated(rr, hh, ticks, total, expected,
+                                                            scene, workers, fine, a.ticks):
                         row["status"] = "EXECUTED"
-                except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+                except (OSError, KeyError, ValueError, subprocess.TimeoutExpired) as error:
                     row["error"] = repr(error)
                 failures += row["status"] != "EXECUTED"
                 register.write(json.dumps(row) + "\n")
