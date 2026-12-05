@@ -69,13 +69,23 @@ jobs:
     if: github.repository == 'techrote/cybersand' && github.event_name == 'push' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workspace/source
     outputs:
       armed: ${{ steps.gate.outputs.armed }}
     steps:
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          lfs: false
       - name: Check out exact candidate source and audited history
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
+          path: workspace/source
           fetch-depth: 0
           lfs: false
       - name: Validate request and exact branch lease before any runtime build
@@ -88,9 +98,11 @@ jobs:
             python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
             git merge-base --is-ancestor 05e8049054bc3b7ef8c87a809ffd1c57fcba972e "$GITHUB_SHA"
             git diff --check 05e8049054bc3b7ef8c87a809ffd1c57fcba972e "$GITHUB_SHA"
-            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py
-            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check
             mkdir -p build/wave-fast-lip-preflight
+            git -C .. rev-parse HEAD > build/wave-fast-lip-preflight/companion-source.txt
+            test "$(cat build/wave-fast-lip-preflight/companion-source.txt)" = 6a58311982941b75f46e22109a0829e5acb83c7e
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py --json build/wave-fast-lip-preflight/documentation.json
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check 2>&1 | tee build/wave-fast-lip-preflight/material-compatibility.log
             timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --output build/wave-fast-lip-preflight/frozen.json
             timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-pf-renaissance.json --output build/wave-fast-lip-preflight/pf.json
             echo 'armed=true' >> "$GITHUB_OUTPUT"
@@ -99,13 +111,13 @@ jobs:
             echo 'No explicit Wave Fast lip #922 preflight publish request. Build and publication disabled.' >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Retain prepublication retrieval evidence
-        if: always() && steps.gate.outputs.armed == 'true'
+      - name: Retain prepublication documentation and retrieval evidence, including failures
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: wave-fast-lip-prepublication-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/wave-fast-lip-preflight/
-          if-no-files-found: error
+          path: workspace/source/build/wave-fast-lip-preflight/
+          if-no-files-found: ignore
           retention-days: 90
 
   native-pressure:

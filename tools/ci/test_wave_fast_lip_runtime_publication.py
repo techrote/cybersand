@@ -258,6 +258,20 @@ class ProfileTests(unittest.TestCase):
         self.assertNotIn("overwrite: true", workflow)
         self.assertNotIn("refs/heads/main", workflow)
 
+    def test_admission_preserves_pinned_companion_documentation_context(self):
+        official = (ROOT / ".github/workflows/documentation.yml").read_text(encoding="utf-8")
+        workflow = (ROOT / subject.WORKFLOW).read_text(encoding="utf-8")
+        admission = workflow.split("\n  admission:\n", 1)[1].split("\n  native-pressure:\n", 1)[0]
+        companion = "6a58311982941b75f46e22109a0829e5acb83c7e"
+        self.assertIn("ref: " + companion, official)
+        self.assertIn("ref: " + companion, admission)
+        self.assertIn("working-directory: workspace/source", admission)
+        self.assertIn("path: workspace\n", admission)
+        self.assertIn("path: workspace/source\n", admission)
+        self.assertIn("check_docs.py --json build/wave-fast-lip-preflight/documentation.json", admission)
+        self.assertIn("path: workspace/source/build/wave-fast-lip-preflight/", admission)
+        self.assertIn(".github/workflows/documentation.yml", subject.BUILD_EXACT)
+
     def test_windows_source_inventory_keeps_complete_makefile_population(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
         sources = re.search(r"(?m)^TEST_SOURCES\s*:?=\s*(.+)$", makefile).group(1).split()

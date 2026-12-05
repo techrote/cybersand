@@ -72,7 +72,7 @@ engine.BUILD_EXACT = (set(engine.BUILD_EXACT) - {_historical_workflow, _historic
     "tools/ci/pf_renaissance_publish_request.json",
     "native/bench/pf_renaissance_bench.cpp",
     "native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt",
-    ".github/workflows/wave-flow.yml",
+    ".github/workflows/wave-flow.yml", ".github/workflows/documentation.yml",
     "tools/ci/check_docs.py", "tools/docs/retrieval_eval.py",
     "tools/material_catalogue/compatibility.py",
     "docs/architecture/wave-flow-v1.md", "docs/architecture/pressure-optimization.md",
