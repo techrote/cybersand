@@ -68,6 +68,22 @@ struct Compartments {
         }
         return requested-amount;
     }
+    // Actuated, distributed internal equalization manifold. Transfer at most
+    // the caller's integer budget toward equal quantities; no external cell or
+    // ingress/discharge ledger is touched. Stage both sides atomically. This
+    // is not an unvented pressure law or a resolved sloshing velocity field.
+    std::uint32_t equalize(std::uint16_t quantum,std::uint32_t limit) {
+        if (!limit || !valid(quantum)) return 0;
+        const auto aft=quantity(0),fore=quantity(1);
+        const auto difference=aft>fore ? aft-fore : fore-aft;
+        const auto amount=static_cast<std::uint32_t>(std::min<std::uint64_t>(limit,difference/2U));
+        if (!amount) return 0;
+        const std::size_t source=aft>fore ? 0U : 1U;
+        auto staged=*this;
+        if (staged.drain(source,amount)!=amount || staged.receive(1U-source,amount,quantum)!=amount) return 0;
+        cells=staged.cells;
+        return amount;
+    }
     void relax(double gx,double gy,std::uint16_t quantum,std::uint64_t tick) {
         if (!valid(quantum) || !std::isfinite(gx) || !std::isfinite(gy)) return;
         // Bounded hydrostatic free-surface approximation. Order all 84 cells

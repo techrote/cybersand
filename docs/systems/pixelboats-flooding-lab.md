@@ -32,7 +32,18 @@ quantity is external World Water plus all compartment Water. Native external-edi
 accounting records the exchange boundary; the compartment receipt records
 cumulative ingress and discharge. No sample reads hidden water under a body mask.
 
-Two independently selectable ports permit asymmetric flooding. Total configured
+Two independently selectable external ports (bits 0–1) permit asymmetric flooding.
+Experimental #940 adds bit 2 (value 4), the internal equalization manifold.
+When open, this actuated plumbing transfers integer quantity from the more
+filled compartment toward equal inventory at up to 12 full cells per physical
+second (quantized, at most one full cell per semantic step). Both local grids
+are staged together before commit. The external World, ingress/discharge
+ledgers and total owned mass are unchanged. Closing the manifold isolates the
+compartments again. This is not passive pressure equilibrium, damage-linked
+permeation, or resolved slosh. Existing masks 0–3 and the saved grid schema
+retain their behavior. Older runtimes refuse the new bit.
+
+Total configured
 ingress is split equally between ports. One open port therefore receives half the
 configured maximum rate. Actual flow is limited by local Water, compartment room
 and accumulated bounded per-tick credit. Intake and discharge inspect at most
@@ -70,7 +81,7 @@ The per-hull native input is:
 ```text
 pixelboat_flood = {
   version: 1,
-  valve_mask: 0..3,
+  valve_mask: 0..7,
   bilge: boolean,
   ingress_per_second: 0..32 full cells / physical second,
   bilge_per_second: 0..64 full cells / physical second

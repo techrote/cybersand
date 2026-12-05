@@ -88,6 +88,48 @@ void equivalence_witnesses() {
     }
 }
 
+void manifold_witnesses() {
+    using namespace cybersand::pixelboat;
+    constexpr std::uint16_t q=255;
+    Compartments tank;
+    tank.receive(0,84U*q,q);
+    const auto initial=tank.quantity();
+    const auto isolated=tank.cells;
+    expect(tank.equalize(q,0)==0 && tank.cells==isolated,"closed manifold preserves exact cells");
+    expect(tank.equalize(0,100)==0 && tank.cells==isolated,"invalid quantum cannot mutate manifold");
+    expect(tank.equalize(q,51)==51,"bounded aft to fore transfer");
+    expect(tank.quantity(0)==initial-51 && tank.quantity(1)==51,"both internal owners debit and credit exactly");
+    for (unsigned tick=0;tick<600;++tick) {
+        const auto moved=tank.equalize(q,51);
+        tank.relax(0.,1.,q,tick);
+        expect(moved<=51 && tank.quantity()==initial && tank.valid(q),"equalization conserves integer inventory under relaxation");
+    }
+    expect(tank.quantity(0)==tank.quantity(1),"metered manifold reaches balanced inventory");
+    const auto balanced=tank.mass_properties(q,.02);
+    expect(near(balanced.mass,1.68) && std::abs(balanced.x)<.1 && std::isfinite(balanced.inertia),"equalized inventory has correct mass and near-central COM");
+    const auto stable=tank.cells;
+    expect(tank.equalize(q,51)==0 && tank.cells==stable,"balanced inventory has no churn");
+    tank.drain(0,1000);
+    expect(tank.equalize(q,51)==51 && tank.quantity(0)>initial/2U-1000,"manifold works in reverse after aft drain");
+    std::mt19937 rng(0x9404);
+    for (std::uint16_t quantum:std::array<std::uint16_t,4>{1,17,255,65535}) {
+        Compartments sample;
+        for (unsigned tick=0;tick<2000;++tick) {
+            const auto side=static_cast<std::size_t>(rng()%2U);
+            sample.receive(side,static_cast<std::uint32_t>(rng()%(3U*quantum+1U)),quantum);
+            sample.drain(1U-side,static_cast<std::uint32_t>(rng()%(2U*quantum+1U)));
+            const auto a=sample.quantity(0),b=sample.quantity(1);
+            const auto difference=a>b?a-b:b-a;
+            const auto limit=static_cast<std::uint32_t>(rng()%(quantum+1U));
+            const auto moved=sample.equalize(quantum,limit);
+            const auto c=sample.quantity(0),d=sample.quantity(1);
+            expect(moved==std::min<std::uint64_t>(limit,difference/2U),"exact bounded transfer amount");
+            expect(c+d==a+b && sample.valid(quantum),"arbitrary quantization preserves inventory and capacity");
+            expect((c>d?c-d:d-c)==difference-2U*moved,"transfer reduces imbalance without overshoot");
+        }
+    }
+}
+
 }
 int main() {
     using namespace cybersand::pixelboat;
@@ -143,6 +185,7 @@ int main() {
     expect(tank.receive(0,100,0)==0,"zero quantum rejected");
     expect(tank.mass_properties(q,std::numeric_limits<double>::infinity()).mass==0,"invalid density rejected");
     equivalence_witnesses();
+    manifold_witnesses();
     std::cout<<"{\"suite\":\"pixelboat_compartments\",\"checks\":"<<checks
         <<",\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":"<<failures<<"}\n";
     return failures?1:0;

@@ -123,17 +123,17 @@ func _build() -> void:
 	anchor_mode = OptionButton.new()
 	wb._picker(_row(body),anchor_mode,["Laboratory tether","Physical anchor"])
 	_fields(body,TETHER_FIELDS)
-	_caption(body,"X deploys or retrieves the selected anchor mode. Attachment offsets are hull-local cells from its authored fitting. C deploys or retrieves the wet drag body. Tethers can become slack, load and break. The finite roster carries two physical payloads; replenish them by restoring the world start.")
+	_caption(body,"X deploys or retrieves the selected anchor mode. Attachment offsets are hull-local cells from its authored fitting. C deploys or retrieves the wet drag body. Tethers can become slack, load and break. The finite roster carries two physical payloads. G releases one; hold H to winch nearby released cargo back to its own cradle.")
 	_button(_row(body),"Apply constraint parameters",apply_fields)
 	body = _tab(tabs,"Flooding")
 	row = _row(body)
 	valve = OptionButton.new()
-	wb._picker(row,valve,["Both valves closed","Aft valve open","Fore valve open","Both valves open"])
+	wb._picker(row,valve,["Both valves closed","Aft valve open","Fore valve open","Both valves open","Internal equalizer only","Aft + equalizer","Fore + equalizer","Both + equalizer"])
 	bilge = CheckButton.new()
 	bilge.text = "Bilge pump"
 	row.add_child(bilge)
 	_fields(body,[["ingress_per_second","Ingress rate",0,32,0.5,12],["bilge_per_second","Bilge rate",0,64,0.5,18]])
-	_caption(body,"Internal compartments receive material after external Water is removed. Bilge water returns only where the world accepts it. V toggles bilge during piloting; Ctrl Pump changes weight.")
+	_caption(body,"Internal compartments receive material after external Water is removed. The equalization manifold transfers between the two retained grids without touching the World. Bilge water returns only where the world accepts it. V toggles bilge during piloting; Ctrl Pump changes weight.")
 	_button(_row(body),"Apply flooding parameters",apply_fields)
 	body = _tab(tabs,"Experiments")
 	row = _row(body)
@@ -247,7 +247,7 @@ func _sync_fields(force: bool = true) -> void:
 		anchor_mode.select(1 if str(values.get("anchor_mode","laboratory")) == "physical" else 0)
 		_published_fields.anchor_mode = anchor_mode.selected
 	if _may_refresh_field("valve_mask",valve.selected,valve.has_focus() or valve.get_popup().visible,replace_all):
-		valve.select(clampi(int(flood.get("valve_mask",0)),0,3))
+		valve.select(clampi(int(flood.get("valve_mask",0)),0,7))
 		_published_fields.valve_mask = valve.selected
 	if _may_refresh_field("bilge",bilge.button_pressed,bilge.has_focus(),replace_all):
 		bilge.set_pressed_no_signal(bool(flood.get("bilge",false)))

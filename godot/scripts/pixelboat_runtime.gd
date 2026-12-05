@@ -66,7 +66,7 @@ func parameters(value: Dictionary) -> bool:
 
 static func _valid_flood_settings(value: Variant) -> bool:
 	if not value is Dictionary or value.size()!=5 or not value.has_all(["version","valve_mask","bilge","ingress_per_second","bilge_per_second"]): return false
-	return value.version is int and value.version==1 and value.valve_mask is int and value.valve_mask>=0 and value.valve_mask<=3 and value.bilge is bool \
+	return value.version is int and value.version==1 and value.valve_mask is int and value.valve_mask>=0 and value.valve_mask<=7 and value.bilge is bool \
 		and Profile._range(value.ingress_per_second,0.0,32.0) and Profile._range(value.bilge_per_second,0.0,64.0)
 
 func accept_flood(value: Dictionary) -> bool:
