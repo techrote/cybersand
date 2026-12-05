@@ -28,9 +28,9 @@ qualify the successor's changed application. New scene execution is recorded by
 
 The separate `graphical_gallery.py` helper requires a passing engine campaign
 from the exact current commit and tree, its complete source inventory and its
-native/engine/selected-Rapier runtime receipt. It executes the same eight scenes
+native/engine/selected-Rapier runtime receipt. It executes the same nine scenes
 on a real Compatibility display, preserves the process receipt and raw log,
-runs the independent scene and adverse readers, and verifies eight distinct
+runs the independent scene and adverse readers, and verifies nine distinct
 PNG files against the actual viewport observations. Linux requires 1920×1080.
 A constrained hosted Windows desktop retains its original smaller pixels and
 reports `target_resolution_exercised: false`; it does not supply owner 1080p
@@ -76,6 +76,13 @@ the admitted source revisions. Persistent Cell storage stays eight bytes.
 Numerical temperature does not establish thermodynamic energy conservation.
 Stateful, hot, living and externally constrained transfers remain unsupported.
 
+The current #924-derived runtime has **132 loaded native catalogue slots**. Its
+256-slot material-accounting arrays are a separate storage contract. The frozen
+[#905 cumulative desktop consumer](https://github.com/techrote/cybersand/pull/905)
+has the 198-slot catalogue and requires its own source-specific compatibility
+execution. The gallery records the actual loaded allocation and reserved ID 10;
+it does not infer 198-slot semantic coverage from the current runtime.
+
 ## Experimental capacity and eligibility
 
 | Representation | Declared bound | Admitted domain |
@@ -95,8 +102,14 @@ components remain at their existing source.
 Compact retirement and native authoring while compact material is active also
 require the resulting native hard-material census to stay at or below 32,768
 cells. This separate conservative bound is not the ordinary terrain-rectangle
-limit. The declared four-slot aggregate maximum is not evidence of a loaded
-four-by-64-atom, four-by-16-rectangle actual-engine qualification.
+limit. The successor adds an actual-engine maximum-envelope witness with all
+four slots at 64 atoms and 16 rectangles each. A separate flat-base specimen
+exercises natural retirement, generation reuse and 512 deposited cells across
+the original and replacement populations. These are separately registered as
+`M5_COMPACT_ENVELOPE_RESULT` and `M5_COMPACT_ENVELOPE_REUSE_RESULT`; the original
+asymmetric maximum specimen does not inherit the second fixture's rest result.
+Their local specialist observations and canonical source-bound Linux/Windows
+campaign status remain distinct in the integration qualification register.
 
 Native motion is a finite-cell approximation. The successor support law retains
 claims after side or ceiling contact unless actual hard support exists below at
@@ -108,7 +121,15 @@ collapse of all unsupported native structures.
 
 Managed cuts capture current source material and actual physical resources,
 commit through the existing Coordinator, install changed parent geometry and
-acknowledge the actual installed result. Existing unrelated compact resources
+acknowledge the actual installed result. With compact owners active, the successor
+admits a moving, subcell-positioned or rotated full parent only when its complete
+structural payload is ambient zero-state RedBrick and its actual installed
+resource, geometry, mass and completed pose are fresh. The complete compact cohort
+must be observed at the same finished semantic interval. Parent–compact contact
+or a compact occupied projection within two cells of the transformed padded
+parent bounds causes a conservative refusal. This concerns cuts on full coherent
+parents; direct cutting of an active compact fragment remains unadmitted.
+Existing unrelated compact resources
 and native claims remain in the same continuing World. A modified parent must
 be recaptured before another transfer.
 
@@ -164,8 +185,11 @@ fresh capture after each committed material change.
 
 Promotion of newly painted structures uses ordinary discovery before the first
 M5 transfer. Fresh promotion after M5 starts remains unsupported. Existing full
-structures can still be cut and routed in the admitted stationary, grid-aligned
-domain. Pausing does not erase a parent's velocity or make a moving cut eligible.
+structures can still be cut through the admitted full-parent domain above.
+Pausing does not erase a parent's velocity or waive actual completed observations.
+The moving-parent cut extension does not broaden native projection or compact
+retirement criteria. Exact managed-mutation reconciliation preserves nearby
+native claims; its direct boundary witness remains separate from general cutting.
 A previously cut component may later transfer with its completed parent's motion
 through the compact route. G adds opt-in routing after a cut and conservative resting
 retirement, with exact-source qualification. Off-grid
@@ -197,6 +221,7 @@ reconstructs the authored start; it does not promise an exact live-state replay.
 | Acid Undercut / `acid-undercut` | 3 | Three native Acid charges erode Wood, RedBrick and SteelPlate bridges; actual chemical separation creates continuing coherent fragments. |
 | Landslide and Rubble / `landslide-rubble` | 8 | Remove a retaining ledge above native Sand and observe falling coherent rubble. |
 | Impact Cascade / `impact-cascade` | 12 | Two falling loads and ten masonry columns exercise bounded gravity, contact and directional impulses. |
+| Timber Workshop / `timber-workshop` | 6 | Three timber cantilevers carry two masonry loads and one steel load; actual Wood combustion removes sacrificial joints, creates three continuing platforms and drops the loads. |
 
 Gallery construction uses the existing World/Coordinator authoring boundary.
 Recipe expansion rejects conflicting material owners before mutation, deduplicates
@@ -228,6 +253,37 @@ Water uses the live World's full quantity, and Lava is authored at the existing
 Burning, heated and otherwise stateful transfers still require native eligibility
 and remain conservatively refused where unsupported. This is not stateful debris
 or thermodynamic-energy admission.
+
+**Timber Workshop** starts with three explicitly authored pre-scorched Wood
+joints: burn countdown 16 and stored temperature 650. The initial pause gives
+time to inspect those payloads. Resume lets the existing combustion law finish
+the countdown, remove real occupied Wood cells and reconstruct the resulting
+collision geometry. The platforms separate through ordinary full-body admission;
+the independently supported brick and steel loads then fall onto the lower timber
+bases. Neither a scripted cut nor disabled gravity causes this failure. A small
+initial gap separates the free timber from its rooted native footing so ordinary
+discovery can establish the six coherent owners before settling.
+
+The bounded thermal witness retains observations at 16, 32, 64 and 120 native
+intervals. It checks all three source geometry changes, the six-to-nine body
+transition, the load motion in both native completed observations and actual
+selected-backend transforms, and the complete 256-slot authoring/reaction ledger.
+Wood consumed by combustion is a recorded material sink; emitted Fire and its
+native Smoke products are separately accounted. This is a controlled authored
+burn state, not a general heat-conduction or stateful M5 transfer claim. The
+existing ignite tool can expose further Wood, and material inspection shows the
+retained state when a later transfer refuses.
+
+Actual body origins are checked against the prescribed binary32 storage
+conversion used by the selected runtime; no empirical position epsilon is fitted.
+Raw native and backend motion values remain in the evidence, with a separate
+PASS/FAIL result for exact numerical equality. Fresh geometry handoffs can retain
+raw differences, including in velocity. The mechanical equivalence observation
+remains **INCONCLUSIVE**. The gallery does not close the original 405-trajectory
+qualification obligation. Material checks independently scan all stored World
+resident cells, retain separately any native material outside the visible World,
+compare the census with the published snapshot, reconstruct full payload
+ownership, and close the complete native authoring/reaction ledger.
 
 **Select / inspect** and Shift-click now hit occupied material cells instead of
 accepting empty space inside a frame's bounding box. **Tab** or **Select next

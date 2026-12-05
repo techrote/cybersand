@@ -3,13 +3,31 @@ extends "res://tests/test_object_shard_m5_destruction_tools.gd"
 ## Actual authored scene population, native environmental inputs and user control
 ## witnesses. This supplements, and does not replace, the retained 405 trajectories.
 const Gallery = preload("res://scripts/object_shard_m5_scene_gallery.gd")
-const GALLERY_WORKERS: Array[int] = [1,2,4,6,1,2,4,6]
+const GALLERY_WORKERS: Array[int] = [1,2,4,6,1,2,4,6,2]
 var gallery_records: Array[Dictionary] = []
 var gallery_captures: Array[Dictionary] = []
+var gallery_catalogue: Dictionary = {}
+
+
+func gallery_native_catalogue() -> Dictionary:
+	if gallery_catalogue.is_empty():
+		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+		var declared: Dictionary = bridge.inspect_material_catalogue()
+		var materials: Array[Dictionary] = []
+		for material: Dictionary in declared.materials:
+			materials.append({"id":material.id,"name":material.name,"valid":material.valid})
+		gallery_catalogue = {"schema_version":declared.schema_version,"allocated_slots":declared.allocated_slots,
+			"materials":materials,"scope":"Actual loaded catalogue identities; scene reactions cover their explicitly admitted materials"}
+	return gallery_catalogue
 
 
 func gallery_observation() -> Dictionary:
 	var frame: Dictionary = workshop._owner.material_snapshot()
+	# Read actual stored native cells independently of the convenience snapshot
+	# carrier. Its cached census is never the sole material-authority oracle.
+	var native_scan: Dictionary = workshop._world.diagnostic_snapshot(Vector2i.ZERO,workshop._extent,false)
+	var resident: Dictionary = workshop._world.inspect_material_census(2097152)
+	var catalogue: Dictionary = gallery_native_catalogue()
 	var water: Dictionary = workshop._world.water_experiment_observation(Vector2i.ZERO,workshop._extent)
 	var water_units: int = int(water.get("water_integer",0))
 	var full: Array[Dictionary] = []
@@ -41,15 +59,30 @@ func gallery_observation() -> Dictionary:
 							"native_water_cell":[neighbour.x,neighbour.y],"actual_water":workshop._world.object_shard_inspect_cell(neighbour)})
 	var acid: Array[Dictionary] = []
 	if int(frame.world_material_counts[12])>0:
-		var native: Dictionary = workshop._world.diagnostic_snapshot(Vector2i.ZERO,workshop._extent,false)
-		var cells: PackedByteArray = native.cells
+		var cells: PackedByteArray = native_scan.cells
 		for cell: int in range(cells.size()):
 			if int(cells[cell])==12:
 				var point := Vector2i(cell%workshop._extent.x,cell/workshop._extent.x)
 				acid.append({"position":[point.x,point.y],"actual":workshop._world.object_shard_inspect_cell(point)})
+	var physical: Array = tool_snapshot().full_physical
+	for body: Dictionary in physical:
+		var node: RigidBody2D = workshop._owner._material_bodies[int(body.id)].node
+		var transform: Transform2D = PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var velocity: Vector2 = PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		body["position"] = [transform.origin.x,transform.origin.y]
+		body["rotation"] = transform.get_rotation()
+		body["linear_velocity"] = [velocity.x,velocity.y]
+		body["angular_velocity"] = PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
 	return {"tick":workshop._world.get_tick_index(),"physics_step":workshop._owner._manual_step_count,
 		"counts":complete_inventory(workshop._owner).complete_material_counts,"world_counts":Array(frame.world_material_counts),
-		"full":full,"physical":tool_snapshot().full_physical,"accounting":frame.accounting.duplicate(true),
+		"full":full,"physical":physical,"accounting":frame.accounting.duplicate(true),
+		"world_scan":{"counts":Array(native_scan.counts),"completed_tick":native_scan.completed_ticks,
+			"catalogue_slots":catalogue.allocated_slots,
+			"attempted_tick":native_scan.attempted_ticks,"failed":native_scan.failed,"extent":[workshop._extent.x,workshop._extent.y],
+			"origin":[0,0],"state_hash":native_scan.hash,"scope":"Independent scan of actual stored World cells, including native empty space"},
+		"resident_scan":{"ok":resident.ok,"schema":resident.schema,"outcome":resident.outcome,"tick":resident.tick,
+			"maximum_cells":resident.maximum_cells,"resident_chunks":resident.resident_chunks,"scanned_cells":resident.scanned_cells,
+			"material_counts":Array(resident.material_counts),"outside_viewport_counts":Array(resident.outside_viewport_counts)},
 		"water":water,"water_units":water_units,"water_contacts":water_contacts,"acid":acid,
 		"liquid_policy":workshop._world.get_liquid_solver_policy(),
 		"wave":workshop._world.get_wave_flow_status(),"full_count":workshop._owner._material_bodies.size(),
@@ -118,7 +151,7 @@ func gallery_case(index: int) -> void:
 		check(record.occupied_selection.empty.is_empty() and not record.occupied_selection.frame.is_empty(),
 			"occupied-cell selection passes through empty frame bounds")
 	var support: Array[Vector2i] = Gallery.support_cells(recipe,0)
-	if not support.is_empty():
+	if not support.is_empty() and key!="timber-workshop":
 		record["support_before"] = gallery_native_cells(support)
 		var queued: Dictionary = workshop._remove_gallery_supports()
 		record["support_queue"] = queued
@@ -145,7 +178,24 @@ func gallery_case(index: int) -> void:
 		record["reagent_repeat_refusal"] = workshop._add_gallery_reagent()
 		check(not record.reagent_repeat_refusal.get("accepted",true),"occupied Acid inlet refuses repeated overwrite")
 	var intervals: int = 180 if key=="acid-undercut" else 120
-	record["continued"] = gallery_intervals(intervals,key)
+	if key=="timber-workshop":
+		record["hot_joint_inspections"] = []
+		for point: Vector2i in recipe.thermal_joints:
+			var inspected: Dictionary = workshop._inspect_renaissance_cell(workshop._world_sprite.to_global(Vector2(point)+Vector2(0.5,0.5)))
+			record.hot_joint_inspections.append(inspected)
+			check(inspected.get("representation","")=="full" and int(inspected.payload.material)==7
+				and int(inspected.payload.state_b)==16 and int(inspected.payload.temperature)==650,
+				"authored sacrificial joint retains its real coherent thermal payload")
+		record["thermal_phases"] = []
+		var previous: int = 0
+		var continued: bool = true
+		for phase: int in [16,32,64,120]:
+			continued = gallery_intervals(phase-previous,key+"-phase-%d" % phase) and continued
+			record.thermal_phases.append({"interval":phase,"observation":gallery_observation()})
+			previous = phase
+		record["continued"] = continued
+	else:
+		record["continued"] = gallery_intervals(intervals,key)
 	record["final"] = gallery_observation()
 	record["intervals"] = intervals
 	check(int(record.final.tick)==int(initial.tick)+intervals,key+":complete actual continuation population")
@@ -166,6 +216,27 @@ func gallery_case(index: int) -> void:
 		for acid: Dictionary in record.final.acid:
 			strength += int(acid.actual.state_a)
 		check(record.final.acid.size()==3 and strength==3*255-24*total_loss,"actual Acid charge debit exactly accounts for structural dissolution")
+	elif key=="timber-workshop":
+		var wood_loss: int = int(initial.counts[7])-int(record.final.counts[7])
+		check(wood_loss==3 and int(record.final.accounting.destroyed[7])-int(initial.accounting.destroyed[7])==wood_loss,
+			"three actual Wood joints are consumed by the existing reaction ledger")
+		check(int(record.final.full_count)==9,"real combustion separates three additional continuing full fragments")
+		var supported_loads: int = 0
+		for before: Dictionary in initial.full:
+			for after: Dictionary in record.final.full:
+				if before.id!=after.id:
+					continue
+				if before.materials.count(7)>0:
+					check(int(after.geometry_revision)>int(before.geometry_revision) and after.materials.count(7)==544,
+						"thermal source installs its actual changed occupied geometry")
+				elif before.materials.count(43)>0 or before.materials.count(62)>0:
+					supported_loads += 1
+					check(float(after.position[1])>162.0,"supported load falls below the authored upper Wood shelf")
+		check(supported_loads==3,"all three independent thermal loads continue after support loss")
+		for material: int in [1,43,62]:
+			check(record.final.counts[material]==initial.counts[material],"thermal failure preserves inert support/load material")
+		check(int(record.final.accounting.authored_destroyed[7])==int(initial.accounting.authored_destroyed[7]),
+			"thermal collapse uses no scripted Wood erasure")
 	else:
 		for material: int in [1,2,7,43,62]:
 			check(int(record.final.counts[material])==int(expected[material]),key+":continued nonreactive material custody %d" % material)
@@ -354,6 +425,24 @@ func gallery_material_tools() -> void:
 		check(before==record.compact_inspection.after and workshop._cell_inspection.payload.material==43
 			and after_status.microfragments[0].inventory[0].material==43,
 			"mutating returned inspection cannot change retained snapshot or authoritative compact material")
+	record["authored_state_refusals"] = []
+	var active_recipe: Dictionary = workshop._gallery_recipe
+	for kind: String in ["outside_part","burn_overflow","repeated_override"]:
+		var invalid: Dictionary = Gallery.recipe(Gallery.scenario_for_key("timber-workshop"))
+		match kind:
+			"outside_part": invalid.parts[0].state_overrides[0].position = Vector2i(1,1)
+			"burn_overflow": invalid.parts[0].state_overrides[0].state_b = 256
+			"repeated_override": invalid.parts[0].state_overrides.append(invalid.parts[0].state_overrides[0].duplicate(true))
+		var before: Array = complete_inventory(workshop._owner).complete_material_counts
+		var tick: int = workshop._world.get_tick_index()
+		workshop._gallery_recipe = invalid
+		var refused: Dictionary = workshop._author_gallery_recipe()
+		workshop._gallery_recipe = active_recipe
+		var after: Array = complete_inventory(workshop._owner).complete_material_counts
+		record.authored_state_refusals.append({"case":kind,"receipt":refused,"before":before,"after":after,
+			"tick_before":tick,"tick_after":workshop._world.get_tick_index(),"native_instance_id":str(workshop._world.get_instance_id())})
+		check(not refused.get("accepted",true) and refused.get("reason","")=="invalid_authored_recipe"
+			and before==after and tick==workshop._world.get_tick_index(),"invalid authored thermal state refuses before any World mutation: "+kind)
 
 
 func run() -> void:
@@ -378,6 +467,7 @@ func run() -> void:
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":gallery_records,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"retired":retired,"captures":gallery_captures,
 		"engine_version_info":Engine.get_version_info(),
+		"native_catalogue":gallery_native_catalogue(),
 		"executable_path":OS.get_executable_path(),"project_path":ProjectSettings.globalize_path("res://"),
 		"display":DisplayServer.get_name(),"renderer":RenderingServer.get_current_rendering_method(),
 		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
