@@ -536,6 +536,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             config->wave_flow.spill.*(knob.member) = static_cast<std::int32_t>(value);
         }
         if (config->wave_flow.spill.enabled && !spill_parcels) config->wave_flow.spill.launch_budget = 0;
+        // A fast-draining Wave lip throws more than the gameplay budget per
+        // tick. At the default 4096 slots the pool saturates and refused throws
+        // stay in the grid, so raise capacity as PF bulk inertia does.
+        if (config->wave_flow.spill.enabled && spill_parcels && config->wave_flow.spill.launch_budget > 256)
+            config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
         // WCX-FR workbench tuning: explicit integers inside the native admission
         // bounds; absent keys keep the ballistic_water_v1 defaults.
         struct FaceKnob { const char* key; std::int64_t low, high; };

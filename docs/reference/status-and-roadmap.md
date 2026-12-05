@@ -12,22 +12,23 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## PressureFlow renaissance production admission — 2026-12-04
 
-**Approved admission / implemented candidate:** the owner accepted the selected
-Water feel and authorized merging [#920](https://github.com/techrote/cybersand/pull/920)
-when source reconciliation, protected transitions, runtime publication and all
-applicable final-head gates pass. The
+**Accepted mainline:** [#920](https://github.com/techrote/cybersand/pull/920)
+merged at `05e8049054bc3b7ef8c87a809ffd1c57fcba972e` on 2026-12-05.
+The owner accepted its selected Water feel and authorized admission. The
 [canonical contract](../architecture/pressure-optimization.md#pf-renaissance-candidate-pressureflow-performance-renaissance-001-2026-12-03)
 separates exact PressureFlow optimizations, optional approximate gas and the
-B2 alternate transport law. The explicit `--workbench` PF profile is intentional;
-other entry points retain their existing defaults. This prepublication checkpoint
-is not a claim of an accepted-main merge or fresh owner-machine testing.
+B2 alternate transport law. The selected PF profile remains selectable. The
+independent [Fast lip Wave preflight](../audits/2026-12-05-wave-fast-lip-production-admission-preflight-001.md)
+changes its explicit `--workbench` evaluation launch only; it is Draft/HOLD and
+requires new source-matched runtime publication, final qualification and owner
+admission authority. Ordinary defaults remain unchanged.
 
 The [reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
 owns the four reviewed native source transitions, inherited-check diagnosis and
 qualification obligations. Downstream native, material, mechanical, ObjectShard,
 Web, thermodynamics and vehicle work must refresh from the actual admitted
-history and its qualified runtime after merge; this task grants no admission
-authority for those separate candidates.
+history and its qualified runtime; neither #920 admission nor the independent
+Wave preflight grants admission authority for separate candidates.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

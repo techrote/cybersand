@@ -1,0 +1,8 @@
+{
+  "schema": "wave-fast-lip-runtime-publish-request-v1",
+  "family": "wave_flow_v1",
+  "variant": "gameplay-fast-lip-with-selectable-pf-bulk",
+  "scope": "wave-fast-lip-production-admission-preflight-001",
+  "intent": "publish-source-matched-runtimes",
+  "request_sequence": 2
+}

@@ -1,0 +1,577 @@
+name: 'Wave Fast lip #922 preflight source-matched native runtime publication'
+
+# Temporary branch-scoped publisher. Runtime/manifests are deliberately absent
+# from this filter, and existing ready-for-review acceptance gates are unchanged.
+# Native PF renaissance, LCB-002/LCB-001 pressure, parallel-heads and pair-table groups precede
+# fresh builds and all ten focused Godot controls on actual target OS.
+# Exact PF, opt-in approximate gas and B2 remain distinct. Full Ready CI stays required.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/wave-fast-lip-runtime-publication.yml'
+      - 'tools/ci/wave_fast_lip_runtime_publication.py'
+      - 'tools/ci/lcb001_shared_contract_runtime_publication.py'
+      - 'tools/ci/test_wave_fast_lip_runtime_publication.py'
+  push:
+    branches: [preflight/wave-fast-lip-production-admission-001]
+    # Explicit source-bound publication request; normal native edits do not dispatch a publisher.
+    # Workflow/helper changes run lightweight guards; absent request means no build.
+    paths:
+      - 'tools/ci/wave_fast_lip_publish_request.json'
+      - '.github/workflows/wave-fast-lip-runtime-publication.yml'
+      - 'tools/ci/wave_fast_lip_runtime_publication.py'
+      - 'tools/ci/lcb001_shared_contract_runtime_publication.py'
+      - 'tools/ci/test_wave_fast_lip_runtime_publication.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wave-fast-lip-runtime-publication-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GODOT_URL: https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publisher-guards:
+    name: validate staged publisher without building runtimes
+    if: github.repository == 'techrote/cybersand' && ((github.event_name == 'push' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001') || (github.event_name == 'pull_request' && github.head_ref == 'preflight/wave-fast-lip-production-admission-001' && github.base_ref == 'main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact preparation head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Run adversarial publisher guards and CI-provider policy
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_wave_fast_lip_runtime_publication.py
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/test_pf_renaissance_runtime_publication.py
+          python3 tools/ci/check_ci_provider_policy.py
+
+  admission:
+    needs: publisher-guards
+    name: 'require an explicit Wave Fast lip #922 preflight publication request'
+    if: github.repository == 'techrote/cybersand' && github.event_name == 'push' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workspace/source
+    outputs:
+      armed: ${{ steps.gate.outputs.armed }}
+    steps:
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          lfs: false
+      - name: Check out exact candidate source and audited history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: workspace/source
+          fetch-depth: 0
+          lfs: false
+      - name: Validate request and exact branch lease before any runtime build
+        id: gate
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_wave_fast_lip_runtime_publication.py
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          if test -f 'tools/ci/wave_fast_lip_publish_request.json'; then
+            python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+            git merge-base --is-ancestor 05e8049054bc3b7ef8c87a809ffd1c57fcba972e "$GITHUB_SHA"
+            git diff --check 05e8049054bc3b7ef8c87a809ffd1c57fcba972e "$GITHUB_SHA"
+            mkdir -p build/wave-fast-lip-preflight
+            git -C .. rev-parse HEAD > build/wave-fast-lip-preflight/companion-source.txt
+            test "$(cat build/wave-fast-lip-preflight/companion-source.txt)" = 6a58311982941b75f46e22109a0829e5acb83c7e
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py --json build/wave-fast-lip-preflight/documentation.json
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check 2>&1 | tee build/wave-fast-lip-preflight/material-compatibility.log
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --output build/wave-fast-lip-preflight/frozen.json
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-pf-renaissance.json --output build/wave-fast-lip-preflight/pf.json
+            echo 'armed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'armed=false' >> "$GITHUB_OUTPUT"
+            echo 'No explicit Wave Fast lip #922 preflight publish request. Build and publication disabled.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Retain prepublication documentation and retrieval evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-prepublication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/source/build/wave-fast-lip-preflight/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  native-pressure:
+    name: native PF renaissance, LCB-002, LCB-001 pressure, parallel-heads and pair-table groups
+    needs: admission
+    if: needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    # One complete current-policy compile plus five focused native case groups.
+    timeout-minutes: 240
+    steps:
+      - name: Check out exact requested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Build the Makefile native tests and run the pressure groups
+        run: |
+          set -euo pipefail
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          mkdir -p build/wave-fast-lip-native
+          git rev-parse HEAD HEAD^{tree} > build/wave-fast-lip-native/source.txt
+          g++-13 --version > build/wave-fast-lip-native/compiler.txt
+          timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)" \
+            make CXX=g++-13 build/tests
+          timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" \
+            ./build/tests 'LCB-002' 2>&1 | tee build/wave-fast-lip-native/lcb002.log
+          python3 tools/ci/wave_fast_lip_runtime_publication.py verify-native --source-sha "$GITHUB_SHA" \
+            --filter 'LCB-002' --log build/wave-fast-lip-native/lcb002.log --output build/wave-fast-lip-native/lcb002-receipt.json
+          timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" \
+            ./build/tests 'LCB-001 pressure' 2>&1 | tee build/wave-fast-lip-native/lcb001-pressure.log
+          python3 tools/ci/wave_fast_lip_runtime_publication.py verify-native --source-sha "$GITHUB_SHA" \
+            --filter 'LCB-001 pressure' --log build/wave-fast-lip-native/lcb001-pressure.log --output build/wave-fast-lip-native/lcb001-pressure-receipt.json
+          for group in 'PF renaissance' 'Workbench parallel' 'Pair reaction'; do
+            slug="$(echo "$group" | tr 'A-Z ' 'a-z-')"
+            timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" \
+              ./build/tests "$group" 2>&1 | tee "build/wave-fast-lip-native/$slug.log"
+            python3 tools/ci/wave_fast_lip_runtime_publication.py verify-native --source-sha "$GITHUB_SHA" \
+              --filter "$group" --log "build/wave-fast-lip-native/$slug.log" --output "build/wave-fast-lip-native/$slug-receipt.json"
+          done
+          sha256sum build/tests > build/wave-fast-lip-native/binary-sha256.txt
+      - name: Retain original native evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/wave-fast-lip-native/
+          if-no-files-found: error
+          retention-days: 90
+
+  native-wave:
+    name: Wave and Waterwall native ${{ matrix.mode }}
+    needs: admission
+    if: needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [normal, asan-ubsan, tsan]
+    steps:
+      - name: Check out exact requested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Run existing Wave and spill native apparatus
+        env:
+          WAVE_MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          mkdir -p build/wave-fast-lip-native
+          git rev-parse HEAD HEAD^{tree} > build/wave-fast-lip-native/source.txt
+          g++-13 --version > build/wave-fast-lip-native/compiler.txt
+          case "$WAVE_MODE" in
+            normal) suffix=test ;;
+            asan-ubsan) suffix=sanitize ;;
+            tsan) suffix=thread-sanitize ;;
+            *) exit 2 ;;
+          esac
+          for group in wave-flow wave-spill; do
+            timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" \
+              make CXX=g++-13 "$group-$suffix" 2>&1 | tee "build/wave-fast-lip-native/$group.log"
+          done
+      - name: Retain native Wave and spill evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-native-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/wave-fast-lip-native/
+          if-no-files-found: error
+          retention-days: 90
+
+  matched-drainage:
+    name: Matched drainage ${{ matrix.scene }}
+    needs: admission
+    if: needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [water-silly-adv2-canvas, deep, vessels]
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Build and execute matched complete native ticks
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          out=build/wave-fast-lip-drainage
+          mkdir -p "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/source.txt"
+          g++-13 --version > "$out/compiler.txt"
+          lscpu > "$out/cpu.txt"
+          timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)" \
+            g++-13 -std=c++20 -O3 -DNDEBUG -pthread -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp \
+            native/src/settled_world_discovery.cpp native/bench/pf_renaissance_bench.cpp \
+            -o "$out/bench" 2>&1 | tee "$out/build.log"
+          sha256sum "$out/bench" native/bench/pf_renaissance_bench.cpp \
+            native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt > "$out/sha256.txt"
+          # ABC/CBA twice: equal completed workloads, four independent processes per arm.
+          # No warmup ticks hidden from the physical-duration comparison.
+          i=0
+          for arm in A B C C B A A B C C B A; do
+            i=$((i+1))
+            prefix="$out/$(printf '%02d' "$i")-$arm"
+            case "$arm" in
+              A) opts=(variant=wavegame bcap=4096) ;;
+              B) opts=(variant=wavegame w.coast=256 w.substeps=3 ws.launch_speed=512 ws.launch_budget=1024 bcap=32768) ;;
+              C) opts=(variant=b2 pour=8 inertia=1 bcap=32768 facerel=0 gas=0 gascad=1 recheck=0) ;;
+            esac
+            frames=()
+            if test "$SCENE" = water-silly-adv2-canvas; then
+              mkdir -p "$prefix.frames"
+              frames=(framedir="$prefix.frames" frameevery=300)
+            fi
+            printf '%s\n' "$SCENE" "$arm" "${opts[@]}" > "$prefix.options.txt"
+            timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" \
+              /usr/bin/time -v "$out/bench" "$SCENE" workers=6 ticks=1200 warmup=0 verify=300 ledger=1 \
+              bodies=0 edits=0 camera=0 csv="$prefix.csv" "${opts[@]}" "${frames[@]}" \
+              2>&1 | tee "$prefix.log"
+            test "$(grep -c '^RESULT .*ticks=1200 ' "$prefix.log")" = 1
+            test "$(grep -c '^CHECK tick=' "$prefix.log")" = 4
+            test "$(wc -l < "$prefix.csv")" = 1201
+          done
+          test "$(find "$out" -maxdepth 1 -name '[0-9][0-9]-*.csv' | wc -l)" = 12
+      - name: Retain all matched raw process evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-drainage-${{ matrix.scene }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/wave-fast-lip-drainage/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux:
+    needs: [admission, native-pressure]
+    name: 'build and execute the Linux Wave Fast lip #922 preflight runtime'
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001' && needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    # Complete native build, import and ten unshortened current-policy cases.
+    timeout-minutes: 360
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+
+      - name: Validate publisher guards and unchanged source
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_wave_fast_lip_runtime_publication.py
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+
+      - name: Fetch pinned Linux Rapier only
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
+          echo "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+
+      - name: Prepare pinned SCons and godot-cpp
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 10m git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Build exact Linux runtime and record canonical inputs
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          timeout 35m tools/build_pinned_godot_cpp.sh linux
+          timeout 20m tools/build_native_extension.sh
+          {
+            echo 'Build host: GitHub-hosted Ubuntu 24.04; Linux x86_64 target'
+            echo "godot-cpp=$GODOT_CPP_COMMIT; SCons=4.10.1"
+            g++-13 --version | head -n 1
+            ld --version | head -n 1
+            sha256sum "$GODOT_CPP_ROOT/bin/libgodot-cpp.linux.template_debug.x86_64.a"
+          } > "$RUNNER_TEMP/toolchain.txt"
+          python3 tools/ci/wave_fast_lip_runtime_publication.py record --platform linux --source-sha "$GITHUB_SHA" --runtime "$CYBERSAND_NATIVE_OUTPUT" --toolchain "$RUNNER_TEMP/toolchain.txt" --bundle build/wave-fast-lip-linux
+
+      - name: 'Execute all required Wave Fast lip #922 preflight cases on Linux'
+        run: |
+          set -euo pipefail
+          timeout 10m curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output "$RUNNER_TEMP/godot-linux.zip" "$GODOT_URL"
+          python3 tools/ci/wave_fast_lip_runtime_publication.py test --platform linux --source-sha "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-linux.zip" --bundle build/wave-fast-lip-linux
+
+      - name: Record artifact attempt
+        if: always()
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Retain Linux runtime and execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-runtime-attempt-${{ github.run_attempt }}-linux-${{ github.run_id }}
+          path: build/wave-fast-lip-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-build:
+    needs: [admission, native-pressure]
+    name: 'cross-build the Windows Wave Fast lip #922 preflight runtime'
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001' && needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+
+      - name: Validate publisher guards and unchanged source
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_wave_fast_lip_runtime_publication.py
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+
+      - name: Prepare pinned SCons and godot-cpp
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 10m git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Prepare exact LLVM-MinGW
+        run: |
+          set -euo pipefail
+          timeout 10m curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -x "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+
+      - name: Build exact Windows runtime and record canonical inputs
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          set -euo pipefail
+          timeout 35m tools/build_pinned_godot_cpp.sh windows
+          timeout 20m tools/build_native_extension_windows.sh
+          mkdir -p build/wave-fast-lip-windows
+          "$LLVM_MINGW_ROOT/bin/llvm-objdump" -p "$CYBERSAND_NATIVE_OUTPUT" > build/wave-fast-lip-windows/windows-imports.txt
+          {
+            echo 'Build host: GitHub-hosted Ubuntu 24.04; Windows x86_64 target'
+            echo "godot-cpp=$GODOT_CPP_COMMIT; SCons=4.10.1"
+            echo "LLVM-MinGW=20260826 UCRT; archive SHA-256=$LLVM_MINGW_SHA256"
+            "$WINDOWS_CXX" --version | head -n 1
+            "$LLVM_MINGW_ROOT/bin/ld.lld" --version
+            sha256sum "$GODOT_CPP_ROOT/bin/libgodot-cpp.windows.template_debug.x86_64.a"
+          } > "$RUNNER_TEMP/toolchain.txt"
+          python3 tools/ci/wave_fast_lip_runtime_publication.py record --platform windows --source-sha "$GITHUB_SHA" --runtime "$CYBERSAND_NATIVE_OUTPUT" --toolchain "$RUNNER_TEMP/toolchain.txt" --bundle build/wave-fast-lip-windows
+
+      - name: Record artifact attempt
+        if: always()
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Retain Windows build for actual Windows execution
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-build-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/wave-fast-lip-windows/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-execution:
+    name: 'execute Windows Wave Fast lip #922 preflight cases'
+    needs: windows-build
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001'
+    runs-on: windows-2022
+    timeout-minutes: 300
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    outputs:
+      artifact_attempt: ${{ steps.artifact.outputs.attempt }}
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Validate publisher guards and unchanged source
+        run: |
+          set -euo pipefail
+          python tools/ci/test_wave_fast_lip_runtime_publication.py
+          python tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+
+      - name: Restore exact Windows build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: wave-fast-lip-build-windows-${{ github.run_id }}-${{ needs.windows-build.outputs.artifact_attempt }}
+          path: build/wave-fast-lip-windows
+
+      - name: Fetch pinned Windows Rapier only
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" --exclude=""
+          echo "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7  godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" | sha256sum --check --strict
+
+      - name: 'Execute all required Wave Fast lip #922 preflight cases on Windows'
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+          python tools/ci/wave_fast_lip_runtime_publication.py test --platform windows --source-sha "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --bundle build/wave-fast-lip-windows
+
+      - name: Record artifact attempt
+        if: always()
+        id: artifact
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Retain Windows runtime and execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-runtime-attempt-${{ github.run_attempt }}-windows-${{ github.run_id }}
+          path: build/wave-fast-lip-windows/
+          if-no-files-found: error
+          retention-days: 90
+
+  publish:
+    name: fast-forward the source branch with both validated runtimes
+    needs: [linux, windows-execution, native-wave, matched-drainage]
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the exact built source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+
+      - name: Require the feature branch to remain at the built source
+        run: |
+          set -euo pipefail
+          python3 tools/ci/test_wave_fast_lip_runtime_publication.py
+          python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          git lfs install --local
+
+      - name: Restore passed Linux runtime and evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: wave-fast-lip-runtime-attempt-${{ needs.linux.outputs.artifact_attempt }}-linux-${{ github.run_id }}
+          path: build/wave-fast-lip-linux
+
+      - name: Restore passed Windows runtime and evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: wave-fast-lip-runtime-attempt-${{ needs.windows-execution.outputs.artifact_attempt }}-windows-${{ github.run_id }}
+          path: build/wave-fast-lip-windows
+
+      - name: Verify complete matching provenance and stage only the four runtime paths
+        run: |
+          set -euo pipefail
+          python3 tools/ci/wave_fast_lip_runtime_publication.py stage --source-sha "$GITHUB_SHA" --linux-bundle build/wave-fast-lip-linux --windows-bundle build/wave-fast-lip-windows
+          git add -- godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/runtime-provenance.linux.json godot/addons/cybersand_native/runtime-provenance.json
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-index --source-sha "$GITHUB_SHA"
+          git diff --check --cached
+          git diff --exit-code
+
+      - name: Commit and fast-forward only the unchanged feature branch
+        run: |
+          set -euo pipefail
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-index --source-sha "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build(pf): publish source-matched renaissance Linux and Windows runtimes'
+          test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
+          # The exact single-parent check proves this update only appends to
+          # the built SHA. The lease atomically refuses any changed remote tip,
+          # including a concurrent reset; it cannot overwrite concurrent work.
+          # The LFS pre-push hook uploads only the new runtime objects.
+          git push --force-with-lease="refs/heads/preflight/wave-fast-lip-production-admission-001:$GITHUB_SHA" origin HEAD:refs/heads/preflight/wave-fast-lip-production-admission-001
+          {
+            echo '### Wave Fast lip #922 preflight runtime publication'
+            echo "Built source: $GITHUB_SHA"
+            echo "Runtime publication commit: $(git rev-parse HEAD)"
+            echo 'Both source-matched runtimes passed import and all ten focused cases on their actual target OS; native PF renaissance, LCB-002/LCB-001 pressure, parallel-heads and pair-table groups passed before the builds. B2 and Fast PF gas remain explicitly approximate opt-ins.'
+            echo 'The existing full ready-for-review validation gates remain required on the resulting PR head.'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -22,13 +22,13 @@
     },
     {
       "id": "PF-REN-02",
-      "query": "What does a fresh explicit --workbench launch select for PF bulk, gas, ballistic pour and capacity?",
+      "query": "What does the Fast lip candidate select at explicit --workbench launch, and how is the accepted PF bulk profile retained?",
       "canonical": [
         "reference/configuration-reference.md",
         "operations/workbench-water-lab.md"
       ],
       "facts": [
-        "The explicit owner launch selects PressureFlow cached_dormant, PF bulk, pour 8, inertia and Ballistic Water with 32,768 parcel slots; ordinary other entry points retain their selected gameplay profile.",
+        "The candidate explicit owner launch selects gameplay Wave on FreeMass with coast 256, three rounds, throw speed 512, budget 1024 and 32,768 parcel slots. PF bulk, pour 8 and inertia remain staged for a PressureFlow cached_dormant selection. Other entry points retain their existing gameplay profile.",
         "Fast PF gas stays off with cadence 1, atmosphere 16,384 and recheck 0.",
         "The 32,768 parcel slots are independent of the unchanged 32,768 terrain-rectangle presentation limit; ordinary native Ballistic capacity remains 4,096."
       ],

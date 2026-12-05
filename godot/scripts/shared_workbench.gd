@@ -1177,12 +1177,14 @@ func new_canvas() -> bool:
 	if host.simulation_worker.has_failed(): return host.workbench_restart(candidate)
 	return apply(candidate,false,0,false,false,{},{},applied.is_empty())
 
-# Owner-approved launch configuration (2026-12-04): --workbench starts with
-# PressureFlow Water (cached_dormant, as in the owner's water-silly setup).
-# main.gd pairs it with PF bulk, ballistic pour 8 and inertia. Other entry
-# points and an already applied Water policy retain their selected law.
+# Explicit owner evaluation launch: the Fast lip candidate starts on Wave's
+# FreeMass carrier. PF bulk, pour 8 and inertia remain staged in main.gd for
+# a later PressureFlow selection. Other entry points and an already applied
+# Water policy retain their selected law.
 func _owner_test_policy(base: PackedInt32Array) -> PackedInt32Array:
 	if not OS.get_cmdline_user_args().has("--workbench"): return base
+	# Wave Flow rides the FreeMass carrier; a staged Wave keeps the base policy.
+	if bool(host.workbench_water_options.get("workbench_wave_flow", false)): return base
 	for choice: Dictionary in _liquids.bridge.liquid_policy_assignment_choices(base, Setup.WATER):
 		if str(choice.get("family", "")) == "pressure_flow_v1" and str(choice.get("variant", "")) == "cached_dormant" 				and bool(choice.get("accepted", false)):
 			return PackedInt32Array(choice.request)

@@ -12,19 +12,19 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 ## PressureFlow production reconciliation — 2026-12-04
 
-The owner authorized admission of [#920](https://github.com/techrote/cybersand/pull/920)
-and accepted its selected Water feel. Continue on
-`claude/pressureflow-performance-renaissance-001`; do not reconstruct the solver
-from individual research commits or reopen its selected law. The
-[reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
-binds actual source, the four protected transitions, documentation checks and
-remaining runtime/final-head obligations. At this prepublication checkpoint,
-mainline merge and new runtime qualification remain pending.
+The owner-authorized [#920](https://github.com/techrote/cybersand/pull/920) merged
+at `05e8049054bc3b7ef8c87a809ffd1c57fcba972e` on 2026-12-05. Adopt accepted
+main, not individual research commits, and do not reopen its selected law.
+The [historical reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
+retains reviewed transitions and the admission preparation record. The separate
+[Fast lip Wave preflight](../audits/2026-12-05-wave-fast-lip-production-admission-preflight-001.md)
+continues on `preflight/wave-fast-lip-production-admission-001`, Draft/HOLD.
+Its source-matched runtime and final admission gates remain outstanding.
 
 Freeze all publisher inputs, including the dated evidence records, before
 arming the branch-leased runtime request. Push nothing while publication runs.
-Verify its actual runtime objects/provenance, then qualify the stable Ready head
-and use a history-preserving merge so reviewed source commits remain reachable.
+Verify its actual runtime objects/provenance, then obtain explicit owner permission for Ready qualification and, only after
+all gates and admission authorization, use a history-preserving merge.
 Late gate results belong in PR metadata if changing an audit would invalidate
 build inputs. Keep the [explicit Workbench profile](../reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
 and ordinary defaults distinct; retained donor Windows/local results are not
