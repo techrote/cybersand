@@ -1,0 +1,1609 @@
+{
+  "apparatus": {
+    "original_local_graphical_runner": {
+      "bytes": 8071,
+      "path": "/workspace/scratch/84a6ed9f0f4b/recovery/run_workbench_graphical.py",
+      "sha256": "16f5b97a8204793d844cfe6c38c8fc4a63567fe28400a3cc3b6115ffd9cd6aeb"
+    },
+    "raw_evidence_policy": "Named mission artifact directories retain full evidence for separate durable publication; this source audit does not assert inclusion in a delivered archive.",
+    "registered_cancel_helper_runner": {
+      "bytes": 9361,
+      "path": "/workspace/scratch/84a6ed9f0f4b/recovery/run_registered_cancel_graphical.py",
+      "sha256": "3553b43adf2374e61c595bca9887252e156a37535da6a952c3cf5f101738e117"
+    },
+    "telemetry_snapshot": {
+      "bytes": 3463,
+      "path": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-telemetry-at-audit.json",
+      "sha256": "ac8e8f68bce0a592d2c0f9814b295280fca30ac15c380d09fa1aa6dfbdf2fdec"
+    }
+  },
+  "cancellation_scope": {
+    "cases": [
+      "cancel-prepared",
+      "cancel-reserved",
+      "cleanup-retry",
+      "cancel-frozen",
+      "cancel-credited"
+    ],
+    "continued_intervals_per_completed_case": 12,
+    "fault_injection": "Explicit native cancellation, then deliberate detached helper owner binding; retained cleanup barrier observed, exact binding restored, explicit Cancel retried. Not spontaneous backend failure.",
+    "independent_specialist_review": "B inspected cancellation implementation/reader and graphical helper; no concrete defect found",
+    "normal_corrected_frontiers": 11
+  },
+  "disposition": "Experimental / Draft / HOLD",
+  "documentation_check": {
+    "command": "python tools/ci/check_docs.py",
+    "errors": [
+      "Focused document has no corpus or explicit excluded entry: operations/objectshard-m5-gallery-r3-visual-review.md",
+      "Focused document has no corpus or explicit excluded entry: operations/objectshard-m5-gallery-r2-visual-review.md",
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json"
+    ],
+    "scope": "Observed specialist worktree check; principal owns canonical documentation/corpus updates and cumulative gate. No assertion that the whole repository documentation gate passes.",
+    "status": "FAIL"
+  },
+  "executions": [
+    {
+      "artifact_directory": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/recovered-ui",
+      "id": "recovered-ui",
+      "programmes": [
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-pump.actual-engine.v1",
+          "adverse_controls_rejected": 16,
+          "bounded_owner_calls": 19,
+          "diagnostics": [],
+          "functional_checks": 110,
+          "independent_reduction": {
+            "bytes": 2668,
+            "path": "compact-ui-pump-headless.independent.json",
+            "sha256": "43c088507cd895213000a79a35f10de52cb320445129e59ffc5ac7f40ac160de"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-pump.independent.v1",
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_pump.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 709,
+            "path": "compact-ui-pump-headless.process.json",
+            "sha256": "3640260bae3fb4929936f589f449b6ca880392864dece7ad0f1987d024dc3fa5"
+          },
+          "process_seconds": 2.022595831000217,
+          "programme": "compact-ui-pump-headless",
+          "raw_log": {
+            "bytes": 1816015,
+            "path": "compact-ui-pump-headless.log",
+            "sha256": "099f7957633d1a77a62b32c4a238d0bfd4a107d942e6b7a5339d4d790859eb11"
+          },
+          "rendered": {
+            "captures": 0,
+            "observed_frames": 0,
+            "status": "NOT_RUN"
+          },
+          "status": "PASS"
+        }
+      ],
+      "runtime.json": {
+        "bytes": 795,
+        "path": "runtime.json",
+        "sha256": "fbac5f6dd5c9e54d03e5413bc151a59580c4724fa9a3e48b6949d01080e7374c"
+      },
+      "source": {
+        "clean": true,
+        "commit": "5a23f9ec1069e075839d6bfccc28ab40ed931e03",
+        "tree": "59083d42d2c72529de6f98ee47c64cf61766c692"
+      },
+      "source_inputs": 1680,
+      "source_manifest": {
+        "bytes": 194860,
+        "path": "source.json",
+        "sha256": "8e660a7508fdef17ec741bb9551b85769cfed35c9d779dddaeea1958fb2f29c2"
+      }
+    },
+    {
+      "Xorg.log": {
+        "bytes": 55260,
+        "path": "Xorg.log",
+        "sha256": "d6d02d863ed801bb822a248ffee270af15e4334d4c3f1c497b5f649b46764d9f"
+      },
+      "artifact_directory": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/recovered-ui-graphical",
+      "captures": {
+        "gallery": [
+          {
+            "bytes": 188355,
+            "file": "m5-gallery-acid-undercut.png",
+            "sha256": "cf7d1f99a7c0d3613e835f465252defa5bed478a395393ec05431a39ebd7891e"
+          },
+          {
+            "bytes": 191086,
+            "file": "m5-gallery-flooded-foundations.png",
+            "sha256": "e6d98f48e7fc4216f9101a3b0bbbabe75be19bb67f9ed9d8f4f2078a6db0e544"
+          },
+          {
+            "bytes": 192035,
+            "file": "m5-gallery-fragmentation-tower.png",
+            "sha256": "348d02445784cb2924053eec2bd25021c61fa94701060620a877be0ca62f00d7"
+          },
+          {
+            "bytes": 190851,
+            "file": "m5-gallery-impact-cascade.png",
+            "sha256": "eda5e4690efba7121408bd7370fbd4ae8ae18f05b80a29ff6e4341c7e0a4204b"
+          },
+          {
+            "bytes": 189960,
+            "file": "m5-gallery-industrial-demolition.png",
+            "sha256": "fdb47046ba42d1930100217042f2a360662492b8008c159f66c039bc04d09f42"
+          },
+          {
+            "bytes": 192243,
+            "file": "m5-gallery-landslide-rubble.png",
+            "sha256": "4950a1c2616af02418a1738efc58c66ac4e008e0ce61c8c9ee72a7bc18e62e6c"
+          },
+          {
+            "bytes": 188993,
+            "file": "m5-gallery-masonry-cascade.png",
+            "sha256": "11df214e4d665de1b17da838ea8e1225574d6270e17a3c44a6de218feffa597c"
+          },
+          {
+            "bytes": 188853,
+            "file": "m5-gallery-suspension-failure.png",
+            "sha256": "0efab902ff0d36aa4a094d95d855a645f8514d03d1965a2266731eda312532fc"
+          },
+          {
+            "bytes": 194544,
+            "file": "m5-gallery-timber-workshop.png",
+            "sha256": "875945c5e7cf7cec113352d0e07f0a5b9a6081001597c892d4f83bb6a5ac7216"
+          },
+          {
+            "bytes": 188700,
+            "file": "m5-view-2x.png",
+            "sha256": "5b6dcbf2c20e64c0a5b9ddbdc059cdb3ec398ad29db46e00632b176ae4f1b508"
+          },
+          {
+            "bytes": 188669,
+            "file": "m5-view-4x.png",
+            "sha256": "ee1d56f6b67a4aa568026cdae8304a462b759e2ff8ccf830e34295740ac30e63"
+          }
+        ],
+        "pump": [
+          {
+            "bytes": 212788,
+            "file": "m5-compact-ui-pump-fault-held.png",
+            "sha256": "06a669b8252489ab6714a3d5db84bc401fbf423db892949f76798677de09534e"
+          },
+          {
+            "bytes": 213723,
+            "file": "m5-compact-ui-pump-ordinary-completed.png",
+            "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7"
+          },
+          {
+            "bytes": 209041,
+            "file": "m5-compact-ui-pump-ordinary-frozen.png",
+            "sha256": "17b6f8513eba222c24484552a59db612bf3ba82a26f783cf2ac52935b50a1982"
+          },
+          {
+            "bytes": 207014,
+            "file": "m5-compact-ui-pump-ordinary-prepared.png",
+            "sha256": "501e977870ea2644bc1d7b46cc1457dd7c582cbe2827e52bfc894bedf1c76dac"
+          },
+          {
+            "bytes": 213723,
+            "file": "m5-compact-ui-pump-retry-completed.png",
+            "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7"
+          }
+        ],
+        "recut": [
+          {
+            "bytes": 196889,
+            "file": "m5-recut-gallery-authored-beam.png",
+            "sha256": "16d4e9b3228fc0cf13db0b5cc0e57851a83165c579b2e051e123f42a6b45b5be"
+          },
+          {
+            "bytes": 224519,
+            "file": "m5-recut-gallery-capacity-refusal.png",
+            "sha256": "c4f117902568851ba8c42b5d4bc617236fb7ea98785bc5430cb0f22056f86c45"
+          },
+          {
+            "bytes": 227605,
+            "file": "m5-recut-gallery-clearance-refusal.png",
+            "sha256": "cafe58b48550591bf018f965ab978aa2d5f52d4e31b5d5a6d63fe433484a40f0"
+          },
+          {
+            "bytes": 224857,
+            "file": "m5-recut-gallery-first-generation.png",
+            "sha256": "8b0d563faecdfe278e175846a58386487dc296fede0ae023822ad8df31816dbf"
+          },
+          {
+            "bytes": 194002,
+            "file": "m5-recut-gallery-released-compact.png",
+            "sha256": "0c99da7f73e0bad6cf35e69c75895bc0b8dbf5a65e6f38285e0e346cae5ff2d2"
+          },
+          {
+            "bytes": 225599,
+            "file": "m5-recut-gallery-second-generation.png",
+            "sha256": "0cfadaca701e001bbb830df30925031a205401b331c514c4a77cad666172b886"
+          }
+        ]
+      },
+      "display_server": {
+        "alive_before_shutdown": true,
+        "configuration_sha256": "d2fe50179580f31a41a876e4e592767674fa7c2d405a3ed6198b0e34beb617ce",
+        "display": "127.0.0.1:171",
+        "reaped": true,
+        "returncode": 0,
+        "server_pid": 26,
+        "server_sha256": "bca1ceb412614f4e0cb13a68b5d78e86b32ac25f7f2f66b40de73517c8f239eb"
+      },
+      "graphical-report.json": {
+        "bytes": 6012,
+        "path": "graphical-report.json",
+        "sha256": "734623c676af8d8caf9358fbaff748f15003044d3de1b94b6a79de475db156bb"
+      },
+      "id": "recovered-ui-graphical",
+      "png-inventory.json": {
+        "bytes": 5802,
+        "path": "png-inventory.json",
+        "sha256": "8ab0ab848f0f400cbb1730b61ca882581774e63386edb9fe17ab9d01aad15598"
+      },
+      "png_count": 22,
+      "png_validation": "Complete PNG framing, every chunk CRC, nonempty image data and exact 1920x1080 dimensions passed",
+      "programmes": [
+        {
+          "actual_engine_schema": "cybersand.m5.gallery.actual-engine.v1",
+          "adverse_controls_rejected": 67,
+          "approximate_motion_equivalence": "INCONCLUSIVE",
+          "diagnostics": [],
+          "functional_checks": 4236,
+          "independent_reduction": {
+            "bytes": 240533,
+            "path": "gallery/independent.json",
+            "sha256": "3455baf3c455751b1524569e03c052b451e8d68003a2aabd8899af0a709d29a6"
+          },
+          "independent_schema": "cybersand.m5.gallery.independent-readback.v1",
+          "live_rendered_timing_status": "NOT_RUN",
+          "native_catalogue_slots": 132,
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_scene_gallery.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 802,
+            "path": "gallery/gallery.process.json",
+            "sha256": "8be84b533a233a7b4b22c6b18ef7967cebe7164c812288384f1731b9ea76cf61"
+          },
+          "process_seconds": 29.940639910000755,
+          "programme": "gallery",
+          "raw_log": {
+            "bytes": 3315151,
+            "path": "gallery/gallery.log",
+            "sha256": "9cfd2eafb80264e718041648a9e449cb803b356c1ad045cf779df599cf1bc5e7"
+          },
+          "raw_native_backend_comparison": "FAIL",
+          "rendered_timing_status": "PASS",
+          "scenes": [
+            {
+              "native_intervals": 120,
+              "scene": "masonry-cascade",
+              "status": "PASS",
+              "workers_configured": 1,
+              "workers_observed": 1
+            },
+            {
+              "native_intervals": 120,
+              "scene": "suspension-failure",
+              "status": "PASS",
+              "workers_configured": 2,
+              "workers_observed": 2
+            },
+            {
+              "native_intervals": 120,
+              "scene": "industrial-demolition",
+              "status": "PASS",
+              "workers_configured": 4,
+              "workers_observed": 3
+            },
+            {
+              "native_intervals": 120,
+              "scene": "fragmentation-tower",
+              "status": "PASS",
+              "workers_configured": 6,
+              "workers_observed": 3
+            },
+            {
+              "native_intervals": 120,
+              "scene": "flooded-foundations",
+              "status": "PASS",
+              "workers_configured": 1,
+              "workers_observed": 1
+            },
+            {
+              "native_intervals": 180,
+              "scene": "acid-undercut",
+              "status": "PASS",
+              "workers_configured": 2,
+              "workers_observed": 2
+            },
+            {
+              "native_intervals": 120,
+              "scene": "landslide-rubble",
+              "status": "PASS",
+              "workers_configured": 4,
+              "workers_observed": 3
+            },
+            {
+              "native_intervals": 120,
+              "scene": "impact-cascade",
+              "status": "PASS",
+              "workers_configured": 6,
+              "workers_observed": 3
+            },
+            {
+              "native_intervals": 120,
+              "scene": "timber-workshop",
+              "status": "PASS",
+              "workers_configured": 2,
+              "workers_observed": 2
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-pump.actual-engine.v1",
+          "adverse_controls_rejected": 23,
+          "bounded_owner_calls": 19,
+          "diagnostics": [],
+          "functional_checks": 109,
+          "independent_reduction": {
+            "bytes": 3765,
+            "path": "pump/independent.json",
+            "sha256": "e30727af9351f161fde7ca4e89838b7f2f66f1ee19efca398acf0344e8bd908e"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-pump.independent.v1",
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_pump.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 800,
+            "path": "pump/pump.process.json",
+            "sha256": "26cfb0b1a70d62966b817c87c7df28b7f106797fc9e56b4a17fba0a57d012e58"
+          },
+          "process_seconds": 3.7305648870024015,
+          "programme": "pump",
+          "raw_log": {
+            "bytes": 3446133,
+            "path": "pump/pump.log",
+            "sha256": "5680c84760629ae379dd4ff1b6f09296e6b57dcd0f90f26969382839981c2a42"
+          },
+          "rendered": {
+            "boundary": "RenderingServer.frame_post_draw; no GPU fence or physical display scanout",
+            "bounded_continuations_rendered": 17,
+            "captures": 5,
+            "observed_frames": 18,
+            "render_checks": 201,
+            "rendered_pixels": [
+              1920,
+              1080
+            ],
+            "status": "PASS",
+            "target_resolution_exercised": true,
+            "wait_to_post_draw_usec": {
+              "count": 18,
+              "maximum": 20442,
+              "p50": 11140.0
+            }
+          },
+          "status": "PASS"
+        },
+        {
+          "actual_engine_schema": "cybersand.m5.recut-gallery.actual-engine.v1",
+          "adverse_controls_rejected": 14,
+          "diagnostics": [],
+          "functional_checks": 396,
+          "independent_reduction": {
+            "bytes": 2245,
+            "path": "recut/independent.json",
+            "sha256": "44c73e716b48a0fd7021aa85ed0e1503a5ebd752c82f8ca6e95a97da2c3b744b"
+          },
+          "independent_schema": "cybersand.m5.recut-gallery.independent.v1",
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_recut_gallery.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 800,
+            "path": "recut/recut.process.json",
+            "sha256": "8c817f07d072e588fb6c55a438a92fead8ee0984e7084c1ee368e51d92b20a92"
+          },
+          "process_seconds": 2.7790999919998285,
+          "programme": "recut",
+          "raw_log": {
+            "bytes": 1486904,
+            "path": "recut/recut.log",
+            "sha256": "b5c5e0ec2bc8d87ac9f7f353c354a1d9962e4071b01aa40bc863cad41e88112d"
+          },
+          "status": "PASS"
+        }
+      ],
+      "runtime.json": {
+        "bytes": 441,
+        "path": "runtime.json",
+        "sha256": "132f84df069f5aac3620d3ce1e430ca743ae74560e2713c65ae472e0c9c1f5aa"
+      },
+      "source": {
+        "clean": true,
+        "commit": "5a23f9ec1069e075839d6bfccc28ab40ed931e03",
+        "tree": "59083d42d2c72529de6f98ee47c64cf61766c692"
+      },
+      "source_inputs": 1680,
+      "source_manifest": {
+        "bytes": 194860,
+        "path": "source.json",
+        "sha256": "8e660a7508fdef17ec741bb9551b85769cfed35c9d779dddaeea1958fb2f29c2"
+      },
+      "xdpyinfo.txt": {
+        "bytes": 26139,
+        "path": "xdpyinfo.txt",
+        "sha256": "00a6be3133229284cad2ecada7fb59c982b29f377d5dd414f78f14d548f4901d"
+      }
+    },
+    {
+      "artifact_directory": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/cancellation-r1",
+      "id": "cancellation-r1",
+      "programmes": [
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-cancel.actual-engine.v2",
+          "adverse_controls_rejected": 16,
+          "diagnostics": [],
+          "functional_checks": 288,
+          "independent_reduction": {
+            "bytes": 2758,
+            "path": "compact_ui_cancel.independent.json",
+            "sha256": "52e46afa31c7beee7e0e892bd0f3caa8df4b54c95be5973ad4755b135a5659b0"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-cancel.independent.v2",
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_cancel.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 705,
+            "path": "compact_ui_cancel.process.json",
+            "sha256": "3238ffe4c95c16dbb60290a6b74f3a809c2cbaffa23d2074ebed36aa0628c28a"
+          },
+          "process_seconds": 2.878853269998217,
+          "programme": "compact_ui_cancel",
+          "raw_log": {
+            "bytes": 5757256,
+            "path": "compact_ui_cancel.log",
+            "sha256": "dd4f0566ed5680872cfb2fe7c87b046c92ff55b1ca62e41ead705ffe30ebc5d0"
+          },
+          "rendered": {
+            "captures": 0,
+            "status": "NOT_RUN"
+          },
+          "status": "PASS"
+        },
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-pump.actual-engine.v2",
+          "adverse_controls_rejected": 16,
+          "bounded_owner_calls": 23,
+          "diagnostics": [],
+          "functional_checks": 114,
+          "independent_reduction": {
+            "bytes": 2775,
+            "path": "compact_ui_pump.independent.json",
+            "sha256": "b056c11a86d4f00d8d4cb162b923ef064c3da5f34a93be7a3e2c029520dbf787"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-pump.independent.v2",
+          "ordinary_operation_frontiers": 11,
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_pump.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 701,
+            "path": "compact_ui_pump.process.json",
+            "sha256": "c941f4b375126a18daf0beec8a89b2c176f6dafab8e73dec3adb3b238929089e"
+          },
+          "process_seconds": 1.6204428000019107,
+          "programme": "compact_ui_pump",
+          "raw_log": {
+            "bytes": 2116864,
+            "path": "compact_ui_pump.log",
+            "sha256": "c610c67c99dfbb28f9abacbf47caae199759bf7b7c591667b3cf7c2a0469cbb8"
+          },
+          "rendered": {
+            "captures": 0,
+            "observed_frames": 0,
+            "status": "NOT_RUN"
+          },
+          "status": "PASS"
+        }
+      ],
+      "source": {
+        "clean": true,
+        "commit": "a12989707f0d1f02464e21d4cd3f790e39c88716",
+        "tree": "8d7472325cbf277cba493d64add60747d5dbb155"
+      },
+      "source_inputs": 1689,
+      "source_manifest": {
+        "bytes": 196094,
+        "path": "source.json",
+        "sha256": "5d572ae1d66de8efb7e856c008739b802f4b8d4657e4eb2b34e4b79bd3b8a761"
+      }
+    },
+    {
+      "Xorg.log": {
+        "bytes": 54663,
+        "path": "Xorg.log",
+        "sha256": "2b04fe8f8789b01f715d44df7aa50f4f2338e5dd2fb42a9e394e4ed6acac2330"
+      },
+      "artifact_directory": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/cancellation-graphical-r1",
+      "captures": {
+        "cancel": [
+          {
+            "bytes": 210265,
+            "file": "m5-compact-ui-cancel-cancelled-cleanup-completed.png",
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b"
+          },
+          {
+            "bytes": 209855,
+            "file": "m5-compact-ui-cancel-cancelled-cleanup-held.png",
+            "sha256": "070e4f0986bf2963f65da9718185328f993f1e6884a9d6e70beac84461f899c8"
+          },
+          {
+            "bytes": 213748,
+            "file": "m5-compact-ui-cancel-credited-refusal.png",
+            "sha256": "5162011774f44a40994196c736637dc0c1459020b5d5e6bdef83d18e649b4b4d"
+          },
+          {
+            "bytes": 211789,
+            "file": "m5-compact-ui-cancel-frozen-refusal.png",
+            "sha256": "cfca02c9c52bb2251cf69a22e737b26e5c64b2bf1cbdd68915a322447a209fe1"
+          },
+          {
+            "bytes": 210265,
+            "file": "m5-compact-ui-cancel-prepared-cancelled.png",
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b"
+          },
+          {
+            "bytes": 210265,
+            "file": "m5-compact-ui-cancel-reserved-cancelled.png",
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b"
+          }
+        ],
+        "pump": [
+          {
+            "bytes": 212788,
+            "file": "m5-compact-ui-pump-fault-held.png",
+            "sha256": "06a669b8252489ab6714a3d5db84bc401fbf423db892949f76798677de09534e"
+          },
+          {
+            "bytes": 213723,
+            "file": "m5-compact-ui-pump-ordinary-completed.png",
+            "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7"
+          },
+          {
+            "bytes": 209041,
+            "file": "m5-compact-ui-pump-ordinary-frozen.png",
+            "sha256": "17b6f8513eba222c24484552a59db612bf3ba82a26f783cf2ac52935b50a1982"
+          },
+          {
+            "bytes": 207014,
+            "file": "m5-compact-ui-pump-ordinary-prepared.png",
+            "sha256": "501e977870ea2644bc1d7b46cc1457dd7c582cbe2827e52bfc894bedf1c76dac"
+          },
+          {
+            "bytes": 213723,
+            "file": "m5-compact-ui-pump-retry-completed.png",
+            "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7"
+          }
+        ]
+      },
+      "display_server": {
+        "alive_before_shutdown": true,
+        "configuration_sha256": "d2fe50179580f31a41a876e4e592767674fa7c2d405a3ed6198b0e34beb617ce",
+        "display": "127.0.0.1:171",
+        "reaped": true,
+        "returncode": 0,
+        "server_pid": 26,
+        "server_sha256": "bca1ceb412614f4e0cb13a68b5d78e86b32ac25f7f2f66b40de73517c8f239eb"
+      },
+      "graphical-report.json": {
+        "bytes": 3878,
+        "path": "graphical-report.json",
+        "sha256": "231bffc865916011b41a6e9f4a1ae6e5c415221d20ef89c6feacc0c160b69977"
+      },
+      "id": "cancellation-graphical-r1",
+      "png-inventory.json": {
+        "bytes": 3081,
+        "path": "png-inventory.json",
+        "sha256": "7898caca3c2766335ec7845cf9cbebb8002cc4f68430b8fb548559c3ad699bdb"
+      },
+      "png_count": 11,
+      "png_validation": "Complete PNG framing, every chunk CRC, nonempty image data and exact 1920x1080 dimensions passed",
+      "programmes": [
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-cancel.actual-engine.v2",
+          "adverse_controls_rejected": 20,
+          "diagnostics": [],
+          "functional_checks": 287,
+          "independent_reduction": {
+            "bytes": 3331,
+            "path": "cancel/independent.json",
+            "sha256": "7550df2292c77f149b7f12567811bb474fed3684dcc0b15bf37244f938ea6ead"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-cancel.independent.v2",
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_cancel.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 805,
+            "path": "cancel/cancel.process.json",
+            "sha256": "973f862079e04f5097a0e86ec6a4836924a2b1689c4b0590ceb372b597105f4f"
+          },
+          "process_seconds": 5.4596535630007565,
+          "programme": "cancel",
+          "raw_log": {
+            "bytes": 10297960,
+            "path": "cancel/cancel.log",
+            "sha256": "12165b0da22cc141888a015a6c45692bdf5040dc27fe660b42ff957e73f1fe27"
+          },
+          "rendered": {
+            "captures": 6,
+            "observed_frames": 57,
+            "render_checks": 312,
+            "rendered_pixels": [
+              1920,
+              1080
+            ],
+            "status": "PASS"
+          },
+          "status": "PASS"
+        },
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-pump.actual-engine.v2",
+          "adverse_controls_rejected": 23,
+          "bounded_owner_calls": 23,
+          "diagnostics": [],
+          "functional_checks": 113,
+          "independent_reduction": {
+            "bytes": 3870,
+            "path": "pump/independent.json",
+            "sha256": "7a42f64be81c17ace5e78210eda2c669d400a23fe59af7e0f647705ad6d730c4"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-pump.independent.v2",
+          "ordinary_operation_frontiers": 11,
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_pump.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 800,
+            "path": "pump/pump.process.json",
+            "sha256": "b68b879d054f7040bb0a8f7256907ab27147d39e13bfa9d516f7f38b9cde0311"
+          },
+          "process_seconds": 2.9758460450029816,
+          "programme": "pump",
+          "raw_log": {
+            "bytes": 4050152,
+            "path": "pump/pump.log",
+            "sha256": "9ffec9eb20522128ce8e3e366cbc800a527ab213881b81ff1802a3c936fedac8"
+          },
+          "rendered": {
+            "boundary": "RenderingServer.frame_post_draw; no GPU fence or physical display scanout",
+            "bounded_continuations_rendered": 21,
+            "captures": 5,
+            "observed_frames": 22,
+            "render_checks": 209,
+            "rendered_pixels": [
+              1920,
+              1080
+            ],
+            "status": "PASS",
+            "target_resolution_exercised": true,
+            "wait_to_post_draw_usec": {
+              "count": 22,
+              "maximum": 14208,
+              "p50": 10174.5
+            }
+          },
+          "status": "PASS"
+        }
+      ],
+      "runtime.json": {
+        "bytes": 441,
+        "path": "runtime.json",
+        "sha256": "05fb3470ab2007df1442f5bb4b3f5f6159e953d9b9cf67216b744c04a8f28761"
+      },
+      "source": {
+        "clean": true,
+        "commit": "a12989707f0d1f02464e21d4cd3f790e39c88716",
+        "tree": "8d7472325cbf277cba493d64add60747d5dbb155"
+      },
+      "source_inputs": 1689,
+      "source_manifest": {
+        "bytes": 196094,
+        "path": "source.json",
+        "sha256": "5d572ae1d66de8efb7e856c008739b802f4b8d4657e4eb2b34e4b79bd3b8a761"
+      },
+      "xdpyinfo.txt": {
+        "bytes": 26139,
+        "path": "xdpyinfo.txt",
+        "sha256": "00a6be3133229284cad2ecada7fb59c982b29f377d5dd414f78f14d548f4901d"
+      }
+    },
+    {
+      "Xorg.log": {
+        "bytes": 54663,
+        "path": "Xorg.log",
+        "sha256": "cb43f2f22efc68571cce3fd52a0cc0a4aaf2f7537c008a9b0bb912894870ac04"
+      },
+      "artifact_directory": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/cancellation-graphical-r2",
+      "captures": {
+        "cancel": [
+          {
+            "bytes": 210265,
+            "file": "m5-compact-ui-cancel-cancelled-cleanup-completed.png",
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b"
+          },
+          {
+            "bytes": 220559,
+            "file": "m5-compact-ui-cancel-cancelled-cleanup-held.png",
+            "sha256": "e3941c8f5cd68c06517daf8d4bee87ad1475d5bb6489e3ee64a4d8698ac0e7d8"
+          },
+          {
+            "bytes": 225569,
+            "file": "m5-compact-ui-cancel-credited-refusal.png",
+            "sha256": "5db696da0f1e14b86f7a62af01ed88879323d0815639a59fee92dc54d1192811"
+          },
+          {
+            "bytes": 223568,
+            "file": "m5-compact-ui-cancel-frozen-refusal.png",
+            "sha256": "f67170928b7810f8ecc97e70eaa3c0b89f735f25d0895115282c3dbb07c57b58"
+          },
+          {
+            "bytes": 210265,
+            "file": "m5-compact-ui-cancel-prepared-cancelled.png",
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b"
+          },
+          {
+            "bytes": 210265,
+            "file": "m5-compact-ui-cancel-reserved-cancelled.png",
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b"
+          }
+        ],
+        "pump": [
+          {
+            "bytes": 228117,
+            "file": "m5-compact-ui-pump-fault-held.png",
+            "sha256": "a7622da00511fa19b1b7fd689e6f4cb50eef827d56a72de7c2ad71e4e85452cf"
+          },
+          {
+            "bytes": 213723,
+            "file": "m5-compact-ui-pump-ordinary-completed.png",
+            "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7"
+          },
+          {
+            "bytes": 223754,
+            "file": "m5-compact-ui-pump-ordinary-frozen.png",
+            "sha256": "9f06479887c26eecbf2eed6ac5dff9a529fd7177d759955244fac53ceb25614f"
+          },
+          {
+            "bytes": 218968,
+            "file": "m5-compact-ui-pump-ordinary-prepared.png",
+            "sha256": "9eb45b0ed449e83a4f978351452e10815f8e7a0cdfec748b89300f3bfa5ad2e0"
+          },
+          {
+            "bytes": 213723,
+            "file": "m5-compact-ui-pump-retry-completed.png",
+            "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7"
+          }
+        ]
+      },
+      "display_server": {
+        "alive_before_shutdown": true,
+        "configuration_sha256": "d2fe50179580f31a41a876e4e592767674fa7c2d405a3ed6198b0e34beb617ce",
+        "display": "127.0.0.1:171",
+        "reaped": true,
+        "returncode": 0,
+        "server_pid": 26,
+        "server_sha256": "bca1ceb412614f4e0cb13a68b5d78e86b32ac25f7f2f66b40de73517c8f239eb"
+      },
+      "graphical-report.json": {
+        "bytes": 3877,
+        "path": "graphical-report.json",
+        "sha256": "9682bba8fbaf1b80219f355a11cbdb7c42becde1fa0345d66dc0e12b7d7f8c3d"
+      },
+      "id": "cancellation-graphical-r2",
+      "png-inventory.json": {
+        "bytes": 3531,
+        "path": "png-inventory.json",
+        "sha256": "64b0602841d1da520c5324fe62bf7512f21c38de2b4cd7ca5cf0c86546c7efde"
+      },
+      "png_count": 11,
+      "png_validation": "Complete PNG framing, every chunk CRC, nonempty image data and exact 1920x1080 dimensions passed",
+      "programmes": [
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-cancel.actual-engine.v3",
+          "adverse_controls_rejected": 21,
+          "diagnostics": [],
+          "functional_checks": 288,
+          "independent_reduction": {
+            "bytes": 3449,
+            "path": "cancel/independent.json",
+            "sha256": "edaa3332a521e09ec41f2c569d8dd3b4f8b3b5becf1420e7beb3f17fc769ba99"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-cancel.independent.v3",
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_cancel.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 804,
+            "path": "cancel/cancel.process.json",
+            "sha256": "ee70bc3bc5a183cfad07796277720cfb03a25a1b0c5c52515163ba1cf9374eb6"
+          },
+          "process_seconds": 5.701712165999197,
+          "programme": "cancel",
+          "raw_log": {
+            "bytes": 10301433,
+            "path": "cancel/cancel.log",
+            "sha256": "8f45ac6bbb07c4c82a13334c963301783a1d95a70d95d5edaf3afd256dd2612a"
+          },
+          "rendered": {
+            "captures": 6,
+            "observed_frames": 57,
+            "render_checks": 312,
+            "rendered_pixels": [
+              1920,
+              1080
+            ],
+            "status": "PASS"
+          },
+          "status": "PASS"
+        },
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-pump.actual-engine.v2",
+          "adverse_controls_rejected": 23,
+          "bounded_owner_calls": 23,
+          "diagnostics": [],
+          "functional_checks": 113,
+          "independent_reduction": {
+            "bytes": 3869,
+            "path": "pump/independent.json",
+            "sha256": "c04987d2154961196dd63f4b77eb6fff420e326785a876fc505c3ca688ff3ce5"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-pump.independent.v2",
+          "ordinary_operation_frontiers": 11,
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_pump.gd",
+            "--",
+            "--rapier-production-owned"
+          ],
+          "process_receipt": {
+            "bytes": 800,
+            "path": "pump/pump.process.json",
+            "sha256": "3e890ea6cb7e805f130c53a045ab3d61649654746b3225601a6bb638ede934f0"
+          },
+          "process_seconds": 3.2316536830003315,
+          "programme": "pump",
+          "raw_log": {
+            "bytes": 4050103,
+            "path": "pump/pump.log",
+            "sha256": "c368315e1b1f6d7c06704caff3c7e5c7c64ccee475bb8fb891cd409e2a6c230f"
+          },
+          "rendered": {
+            "boundary": "RenderingServer.frame_post_draw; no GPU fence or physical display scanout",
+            "bounded_continuations_rendered": 21,
+            "captures": 5,
+            "observed_frames": 22,
+            "render_checks": 209,
+            "rendered_pixels": [
+              1920,
+              1080
+            ],
+            "status": "PASS",
+            "target_resolution_exercised": true,
+            "wait_to_post_draw_usec": {
+              "count": 22,
+              "maximum": 25437,
+              "p50": 9624.5
+            }
+          },
+          "status": "PASS"
+        }
+      ],
+      "runtime.json": {
+        "bytes": 441,
+        "path": "runtime.json",
+        "sha256": "bf3fc8fd427756e97225992e93258c2f5b819d9a646dca30b20d0100a97fbe24"
+      },
+      "source": {
+        "clean": true,
+        "commit": "10294715ae82a542fc54b12a34259352988ec12e",
+        "tree": "918a80f07ab80b027990453218bae8e56b4282f6"
+      },
+      "source_inputs": 1689,
+      "source_manifest": {
+        "bytes": 196094,
+        "path": "source.json",
+        "sha256": "9e1b5bc8cf4a2d840ce619aa8d15dc84fc0dd0a16839874e0d1e31df2d2518df"
+      },
+      "xdpyinfo.txt": {
+        "bytes": 26139,
+        "path": "xdpyinfo.txt",
+        "sha256": "00a6be3133229284cad2ecada7fb59c982b29f377d5dd414f78f14d548f4901d"
+      }
+    },
+    {
+      "Xorg.log": {
+        "bytes": 54664,
+        "path": "Xorg.log",
+        "sha256": "dfe6a2a6208496cdd92a2da02cdee52fb6677f1a867b8d07c74b70559511c2e4"
+      },
+      "artifact_directory": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/registered-cancel-entry-r1",
+      "captures": {
+        "cancel": [
+          {
+            "bytes": 210265,
+            "case": "prepared-cancelled",
+            "display_observation": {
+              "configured_target": [
+                1920,
+                1080
+              ],
+              "logical_size": [
+                1920.0,
+                1080.0
+              ],
+              "rendered_viewport_pixels": [
+                1920,
+                1080
+              ],
+              "screen_pixels": [
+                1920,
+                1080
+              ],
+              "window_pixels": [
+                1920,
+                1080
+              ]
+            },
+            "file": "m5-compact-ui-cancel-prepared-cancelled.png",
+            "height": 1080,
+            "owner_pending": false,
+            "phase": "Cancelled",
+            "process_frame": 1,
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b",
+            "width": 1920
+          },
+          {
+            "bytes": 210265,
+            "case": "reserved-cancelled",
+            "display_observation": {
+              "configured_target": [
+                1920,
+                1080
+              ],
+              "logical_size": [
+                1920.0,
+                1080.0
+              ],
+              "rendered_viewport_pixels": [
+                1920,
+                1080
+              ],
+              "screen_pixels": [
+                1920,
+                1080
+              ],
+              "window_pixels": [
+                1920,
+                1080
+              ]
+            },
+            "file": "m5-compact-ui-cancel-reserved-cancelled.png",
+            "height": 1080,
+            "owner_pending": false,
+            "phase": "Cancelled",
+            "process_frame": 15,
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b",
+            "width": 1920
+          },
+          {
+            "bytes": 220559,
+            "case": "cancelled-cleanup-held",
+            "display_observation": {
+              "configured_target": [
+                1920,
+                1080
+              ],
+              "logical_size": [
+                1920.0,
+                1080.0
+              ],
+              "rendered_viewport_pixels": [
+                1920,
+                1080
+              ],
+              "screen_pixels": [
+                1920,
+                1080
+              ],
+              "window_pixels": [
+                1920,
+                1080
+              ]
+            },
+            "file": "m5-compact-ui-cancel-cancelled-cleanup-held.png",
+            "height": 1080,
+            "owner_pending": true,
+            "phase": "Cancelled",
+            "process_frame": 30,
+            "sha256": "e3941c8f5cd68c06517daf8d4bee87ad1475d5bb6489e3ee64a4d8698ac0e7d8",
+            "width": 1920
+          },
+          {
+            "bytes": 210265,
+            "case": "cancelled-cleanup-completed",
+            "display_observation": {
+              "configured_target": [
+                1920,
+                1080
+              ],
+              "logical_size": [
+                1920.0,
+                1080.0
+              ],
+              "rendered_viewport_pixels": [
+                1920,
+                1080
+              ],
+              "screen_pixels": [
+                1920,
+                1080
+              ],
+              "window_pixels": [
+                1920,
+                1080
+              ]
+            },
+            "file": "m5-compact-ui-cancel-cancelled-cleanup-completed.png",
+            "height": 1080,
+            "owner_pending": false,
+            "phase": "Cancelled",
+            "process_frame": 32,
+            "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b",
+            "width": 1920
+          },
+          {
+            "bytes": 223568,
+            "case": "frozen-refusal",
+            "display_observation": {
+              "configured_target": [
+                1920,
+                1080
+              ],
+              "logical_size": [
+                1920.0,
+                1080.0
+              ],
+              "rendered_viewport_pixels": [
+                1920,
+                1080
+              ],
+              "screen_pixels": [
+                1920,
+                1080
+              ],
+              "window_pixels": [
+                1920,
+                1080
+              ]
+            },
+            "file": "m5-compact-ui-cancel-frozen-refusal.png",
+            "height": 1080,
+            "owner_pending": true,
+            "phase": "Frozen",
+            "process_frame": 48,
+            "sha256": "f67170928b7810f8ecc97e70eaa3c0b89f735f25d0895115282c3dbb07c57b58",
+            "width": 1920
+          },
+          {
+            "bytes": 225569,
+            "case": "credited-refusal",
+            "display_observation": {
+              "configured_target": [
+                1920,
+                1080
+              ],
+              "logical_size": [
+                1920.0,
+                1080.0
+              ],
+              "rendered_viewport_pixels": [
+                1920,
+                1080
+              ],
+              "screen_pixels": [
+                1920,
+                1080
+              ],
+              "window_pixels": [
+                1920,
+                1080
+              ]
+            },
+            "file": "m5-compact-ui-cancel-credited-refusal.png",
+            "height": 1080,
+            "owner_pending": true,
+            "phase": "Credited",
+            "process_frame": 65,
+            "sha256": "5db696da0f1e14b86f7a62af01ed88879323d0815639a59fee92dc54d1192811",
+            "width": 1920
+          }
+        ]
+      },
+      "display_server": {
+        "alive_before_shutdown": true,
+        "configuration_sha256": "d2fe50179580f31a41a876e4e592767674fa7c2d405a3ed6198b0e34beb617ce",
+        "display": "127.0.0.1:171",
+        "reaped": true,
+        "returncode": 0,
+        "server_pid": 27,
+        "server_sha256": "bca1ceb412614f4e0cb13a68b5d78e86b32ac25f7f2f66b40de73517c8f239eb"
+      },
+      "graphical-report.json": {
+        "bytes": 7937,
+        "path": "graphical-report.json",
+        "sha256": "408d62ca7acba280e22e1a13cde95e196d8a5507459e042717762ba15e76b4df"
+      },
+      "id": "registered-cancel-entry-r1",
+      "png_count": 6,
+      "png_validation": "Complete PNG framing, every chunk CRC, nonempty image data and exact 1920x1080 dimensions passed",
+      "programmes": [
+        {
+          "actual_engine_schema": "cybersand.m5.compact-ui-cancel.actual-engine.v3",
+          "adverse_controls_rejected": 21,
+          "diagnostics": [],
+          "functional_checks": 288,
+          "independent_reduction": {
+            "bytes": 3449,
+            "path": "cancel/independent-compact-ui-cancel.json",
+            "sha256": "edaa3332a521e09ec41f2c569d8dd3b4f8b3b5becf1420e7beb3f17fc769ba99"
+          },
+          "independent_schema": "cybersand.m5.compact-ui-cancel.independent.v3",
+          "process_command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "res://tests/test_object_shard_m5_compact_ui_cancel.gd"
+          ],
+          "process_receipt": {
+            "bytes": 792,
+            "path": "cancel/actual-linux-rendered-compact-ui-cancel.process.json",
+            "sha256": "3a2922966fcf94aba483fd2e2098373e2a4e1d720195b76192523467c8a0f817"
+          },
+          "process_seconds": 5.54974683600085,
+          "programme": "actual-linux-rendered-compact-ui-cancel",
+          "raw_log": {
+            "bytes": 10301555,
+            "path": "cancel/actual-linux-rendered-compact-ui-cancel.log",
+            "sha256": "fbdeeff2ad223bdf2b111c2bc6cd64ffc4395ff008b1fa6462b5f9681f501be7"
+          },
+          "rendered": {
+            "captures": 6,
+            "observed_frames": 57,
+            "render_checks": 312,
+            "rendered_pixels": [
+              1920,
+              1080
+            ],
+            "status": "PASS"
+          },
+          "status": "PASS"
+        }
+      ],
+      "runtime.json": {
+        "bytes": 441,
+        "path": "runtime.json",
+        "sha256": "ffd126fcae53a34eefd5540a99e4c1e25e1e76a9cce93d99085220936e88718a"
+      },
+      "source": {
+        "clean": true,
+        "commit": "877cb9c72530d4daad07ef271968a99f23206030",
+        "tree": "3c91d10296c8461346f72bda1f80e6798a410bef"
+      },
+      "source_inputs": 1689,
+      "source_manifest": {
+        "bytes": 196094,
+        "path": "source.json",
+        "sha256": "9fb573b5d9a09dccd8ddc026a41edd1a2a607fbf15fb932c114e88fd4dbc7afa"
+      },
+      "xdpyinfo.txt": {
+        "bytes": 26139,
+        "path": "xdpyinfo.txt",
+        "sha256": "00a6be3133229284cad2ecada7fb59c982b29f377d5dd414f78f14d548f4901d"
+      }
+    }
+  ],
+  "historical_reader_compatibility": [
+    {
+      "actual_source_report_schema": "cybersand.m5.compact-ui-pump.actual-engine.v1",
+      "adverse_rejections": 16,
+      "checks": 110,
+      "path": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/legacy-pump-readback.json",
+      "reader_schema": "cybersand.m5.compact-ui-pump.independent.v1",
+      "sha256": "b7ad4aa3ad07787bd6f3ad5606b2529674d84e7dd83b618f2d5e8f1a41425b27",
+      "status": "PASS"
+    },
+    {
+      "actual_source_report_schema": "cybersand.m5.compact-ui-cancel.actual-engine.v2",
+      "adverse_rejections": 16,
+      "checks": 288,
+      "path": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/legacy-cancel-readback.json",
+      "reader_schema": "cybersand.m5.compact-ui-cancel.independent.v3",
+      "sha256": "90f21f103a30834a28c3bcb6c78015526bb615b0a4b1dc4bb82b6d02df2caee1",
+      "status": "PASS"
+    }
+  ],
+  "mission": "OBJECTSHARD-M5-RENAISSANCE-RECOVERY-003",
+  "new_engineering": [
+    {
+      "checkpoint": {
+        "commit": "20cf23ab1e1fa524328dadbd44a6f8d9b28588be",
+        "parents": [
+          "5a23f9ec1069e075839d6bfccc28ab40ed931e03"
+        ],
+        "subject": "Qualify visible compact cancellation and physical cleanup retries",
+        "tree": "bb1f5d9d962130a863e18603b792ff70a779eef8"
+      },
+      "scope": "Five-case actual cancellation witness, independent reader and control documentation"
+    },
+    {
+      "checkpoint": {
+        "commit": "1277d96f09b915bce8db98bf421fbeafe0d45209",
+        "parents": [
+          "9ece90b6a0c1211f273bab403398c037513dc3c8"
+        ],
+        "subject": "Bound each compact recut operation to one physical child installation",
+        "tree": "0889ee1cb44eb8126a24023ae91693bf98d6c781"
+      },
+      "scope": "Specialist B bounds each child resource installation separately"
+    },
+    {
+      "checkpoint": {
+        "commit": "d069b5623e2e447cb860519181e694e08a4d85ae",
+        "parents": [
+          "56c36e1ec0d653b7069ba014ebc2cd5ef55908d8"
+        ],
+        "subject": "Bind UI recut witnesses to individually bounded child installation steps",
+        "tree": "68f2cf40fa64ce8bd16074cf957a244a0be1f73c"
+      },
+      "scope": "Versioned historical/corrected UI phase readers and witnesses"
+    },
+    {
+      "checkpoint": {
+        "commit": "a12989707f0d1f02464e21d4cd3f790e39c88716",
+        "parents": [
+          "d069b5623e2e447cb860519181e694e08a4d85ae"
+        ],
+        "subject": "Explain retained compact cancellation and completion in laboratory controls",
+        "tree": "8d7472325cbf277cba493d64add60747d5dbb155"
+      },
+      "scope": "Visible Cancel cleanup and explicit Complete guidance"
+    },
+    {
+      "checkpoint": {
+        "commit": "e05ec165120a4062c53e9bf49f83ad82e239d463",
+        "parents": [
+          "a12989707f0d1f02464e21d4cd3f790e39c88716"
+        ],
+        "subject": "Document recovered destruction laboratory controls and owner comparison",
+        "tree": "d146dc8ffd040e6df034381f741b18627606a59d"
+      },
+      "scope": "Ten-scene owner guide, scope and comparison procedure"
+    },
+    {
+      "checkpoint": {
+        "commit": "10294715ae82a542fc54b12a34259352988ec12e",
+        "parents": [
+          "e05ec165120a4062c53e9bf49f83ad82e239d463"
+        ],
+        "subject": "Keep pending compact cleanup instructions visible after refused controls",
+        "tree": "918a80f07ab80b027990453218bae8e56b4282f6"
+      },
+      "scope": "Pending-only cleanup instruction remains visible after refused controls; v3 actual witness/adverse mutation"
+    },
+    {
+      "checkpoint": {
+        "commit": "877cb9c72530d4daad07ef271968a99f23206030",
+        "parents": [
+          "10294715ae82a542fc54b12a34259352988ec12e"
+        ],
+        "subject": "Add optional rendered compact cancellation programme to qualified gallery",
+        "tree": "3c91d10296c8461346f72bda1f80e6798a410bef"
+      },
+      "scope": "Optional separately reduced actual graphical cancellation programme; original gallery/recut/pump retained"
+    }
+  ],
+  "original_uncommitted_inventory": {
+    "bytes": 930,
+    "path": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-original-uncommitted.json",
+    "sha256": "150d6002eac80fc93913f5f5f63fe114a1a30508ebe0aebab2da383373f065a7"
+  },
+  "original_uncommitted_patch": {
+    "bytes": 7738,
+    "path": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-original-uncommitted.patch",
+    "sha256": "fc7872a638f0229282ec1196c91ab4609cd8808f798531944028dc1e6e8089a8"
+  },
+  "package_review": {
+    "actual_windows_execution": "NOT_RUN_BY_THIS_REVIEW",
+    "file": "tools/objectshard_m5/synthesis_qualification/package_windows.py",
+    "findings": [
+      "Original60 moving and65 native-rest evidence guards unchanged",
+      "Separate compact-rest requires65 admission identities,15 paired cases,0 original405 matched executions and preserves physical FAIL independently of reader PASS",
+      "Fresh extracted evaluator runs compact_step_budget, compact_ui_cancel, compact_ui_pump and recut_retirement_reuse with independent adverse readers",
+      "Owner guide is owner-guide.md and both002/003 audit directories staged"
+    ],
+    "original_verify_scientific_evidence_function_sha256": "db2378e461301288f056f5c45f70df3b2efa78867b81af61901feb1e63f7c04d",
+    "reviewed_git_blob_sha1": "b077f564f6c36729907e9809ee03685ddcc8cb55",
+    "status": "PASS_SOURCE_REVIEW_ONLY"
+  },
+  "recorded_utc": "2026-12-05T15:03:00.716651+00:00",
+  "recovered_files": [
+    {
+      "git_blob_sha1": "62c4853d50c7014a3c3af3a905774f8b61fe4d0b",
+      "path": "godot/scripts/object_shard_m5_destruction_lab.gd",
+      "sha256": "2d54435a62357b63f17fc188f75fb5010b2ed7ab5668b089c26f5370ffbd3d05"
+    },
+    {
+      "git_blob_sha1": "11f56f89d864287be6ebea620b278833856968dc",
+      "path": "godot/tests/test_object_shard_m5_compact_ui_pump.gd",
+      "sha256": "bf41f1c2dcda2b543ef1d9aa10e6fbaa66069883291a8749e767a8b93a2a692e"
+    }
+  ],
+  "recovery": [
+    {
+      "checkpoint": {
+        "commit": "c0329c9ec20f581d5de25a7a005194708f15d7d9",
+        "parents": [
+          "7d528de9c7fb657eac2433d9929844d210be5ce2",
+          "58734f83f0b779c564c77cdf07181976469b341c"
+        ],
+        "subject": "docs(objectshard): retain natural recut retirement and reuse evidence",
+        "tree": "a2329e4817bc8027959fb524396df81f5f6b4588"
+      },
+      "classification": "EXACT_RECOVERY",
+      "scope": "Original strongest surviving principal source and exact Git metadata"
+    },
+    {
+      "checkpoint": {
+        "commit": "0ae6100d100ce7cc6342162062dcc0871bf18214",
+        "parents": [
+          "88ac0df695351418538b565c845e3a1720ffe456"
+        ],
+        "subject": "Capture actual rendered compact cut stages in the graphical campaign",
+        "tree": "582fc29e20c9ad861d67a6279859d6399391c101"
+      },
+      "classification": "EXACT_RECOVERY",
+      "scope": "Original surviving Workbench HEAD"
+    },
+    {
+      "checkpoint": {
+        "commit": "cc47f7c5eabe9911ba8b435afe92f65b95b38236",
+        "parents": [
+          "0ae6100d100ce7cc6342162062dcc0871bf18214"
+        ],
+        "subject": "Recover unpublished compact cancellation laboratory controls",
+        "tree": "c109f201cc8292355f6b139cd3a443665c76fe44"
+      },
+      "classification": "EXACT_RECOVERY",
+      "scope": "Exact pre-existing uncommitted UI/test bytes preserved in a newly authored recovery commit; commit metadata is new"
+    },
+    {
+      "checkpoint": {
+        "commit": "5a23f9ec1069e075839d6bfccc28ab40ed931e03",
+        "parents": [
+          "cc47f7c5eabe9911ba8b435afe92f65b95b38236",
+          "c0329c9ec20f581d5de25a7a005194708f15d7d9"
+        ],
+        "subject": "Integrate recovered cancellation UI with strongest exact M5 checkpoint",
+        "tree": "59083d42d2c72529de6f98ee47c64cf61766c692"
+      },
+      "classification": "EXACT_RECOVERY",
+      "scope": "Non-destructive integration of surviving principal source and exact recovered authored UI"
+    }
+  ],
+  "remaining_dispositions": {
+    "full198_catalogue": "NOT_RUN",
+    "full_original405": "NOT_RUN",
+    "general_motion_equivalence": "INCONCLUSIVE",
+    "latest_combined_native_optimization_all_ten_scene_graphics": "NOT_RUN_BY_THIS_SPECIALIST_SOURCE",
+    "physical_owner_acceptance": "NOT_RUN",
+    "portable_windows_execution": "NOT_RUN",
+    "retained_physical_trajectories": "FAIL_RETAINED",
+    "source_catalogue_slots": 132
+  },
+  "runtime": {
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "limit": "Authenticated source-equivalent local GCC14 runtime; no final pinned CI, current Windows or Specialist A newer cache qualification is inherited.",
+    "native_build_checkpoint": "882e1433bed7e1026331804c7706c6455b5a25bb",
+    "native_sha256": "7822c45b7b478cd401650335f5d3135c157a2db26852cfddd00c04a22826f9ef",
+    "native_source_match": "No differences in native/src, native/include or godot/native_extension between original build and every enumerated Workbench source",
+    "selected_rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "scene_recovery": {
+    "authored_removed_total": 3,
+    "compact_generations": [
+      [
+        19,
+        19
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "compact_slots": 4,
+    "final_compact_cells": [
+      19,
+      9,
+      9
+    ],
+    "final_full_cells": 39,
+    "first_cut": {
+      "authored_removed": 1,
+      "compact": 39,
+      "full": 39
+    },
+    "free_destinations_while_source_active": 2,
+    "gallery_total": 10,
+    "initial_beam_cells": 79,
+    "name": "Recut Workshop",
+    "original_nine_preserved": true,
+    "source_kind": "Original surviving authored source"
+  },
+  "schema": "cybersand.objectshard-m5-recovery-workbench-custody.v1",
+  "specialist": "C",
+  "visual_review": {
+    "boundary": "Xorg dummy, Mesa software GL, Godot Compatibility, frame_post_draw. No GPU fence, physical scanout, TITAN RTX FPS, owner comfort or Windows acceptance claim.",
+    "capture": {
+      "bytes": 220559,
+      "path": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/cancellation-graphical-r2/cancel/captures/m5-compact-ui-cancel-cancelled-cleanup-held.png",
+      "sha256": "e3941c8f5cd68c06517daf8d4bee87ad1475d5bb6489e3ee64a4d8698ac0e7d8"
+    },
+    "finding": "Principal independently inspected actual 1920x1080 capture; pending cleanup guidance remains visible above canvas after refused Reset"
+  }
+}
