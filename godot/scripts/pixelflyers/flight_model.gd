@@ -11,7 +11,7 @@ const MAX_SURFACES: int = 16
 const MODELS: Array[String] = ["thrust", "lumped", "surfaces"]
 const ASSISTANCE: Array[String] = ["manual", "attitude", "velocity", "hover", "altitude", "glide"]
 const GLIDE_ASSIST_REFERENCE_SPEED: float = 80.0
-const OPTIONAL_PROFILE_KEYS: Array[String] = ["assistance_scale"]
+const OPTIONAL_PROFILE_KEYS: Array[String] = ["assistance_scale", "manual_aero_control_speed"]
 const CONTINUATION_KEYS: Array[String] = ["version", "thrust_level", "boost_remaining", "boost_cooldown", "assist_mode", "assist_angle", "assist_altitude"]
 const CONTROL_KEYS: Array[String] = ["thrust", "torque", "pump", "unweight", "brace", "boost", "airbrake", "flaps", "glide", "trim", "assistance", "target_velocity", "target_altitude", "powered"]
 const SURFACE_KEYS: Array[String] = ["id", "offset", "area", "incidence", "lift_slope", "camber", "drag_coefficient", "induced_drag", "stall_angle"]
@@ -28,7 +28,7 @@ const LIMITS: Dictionary = {
 	"boost_cooldown": [0.02, 30.0], "airbrake_drag": [0.0, 8.0], "flap_lift": [-1.0, 2.0],
 	"flap_drag": [0.0, 4.0], "trim_angle": [0.0, 0.35],
 	"assist_strength": [0.0, 100.0], "assist_damping": [0.0, 40.0],
-	"assistance_scale": [0.0, 1.0],
+	"assistance_scale": [0.0, 1.0], "manual_aero_control_speed": [0.0, 2400.0],
 	"assist_velocity_response": [0.05, 5.0], "assist_altitude_response": [0.1, 10.0],
 	"assist_turn_rate": [0.0, 6.0]}
 
@@ -56,7 +56,7 @@ static func default_profile(model: String = "thrust") -> Dictionary:
 		"pump_multiplier": 2.0, "unweight_multiplier": 0.2, "brace_damping": 5.0,
 		"boost_multiplier": 2.0, "boost_duration": 0.35, "boost_cooldown": 1.3,
 		"airbrake_drag": 1.2, "flap_lift": 0.35, "flap_drag": 0.12, "trim_angle": 0.12,
-		"assistance": "manual", "assistance_scale": 1.0, "assist_strength": 14.0, "assist_damping": 7.0,
+		"assistance": "manual", "assistance_scale": 1.0, "manual_aero_control_speed": 0.0, "assist_strength": 14.0, "assist_damping": 7.0,
 		"assist_velocity_response": 0.6, "assist_altitude_response": 1.5, "assist_turn_rate": 1.5,
 		"surfaces": [
 			{"id": "main_wing", "offset": [0.0, 0.0], "area": 28.0, "incidence": 0.03,
@@ -334,7 +334,15 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 	force_entries.append({"force": body_drag, "offset": com, "kind": "body_drag", "id": "fuselage"})
 	var steering: float = float(controls.get("torque", 0.0))
 	var control_authority: float = float(material.get("control_authority", 1.0))
-	var commanded_torque: float = steering * float(_profile.torque) * control_authority
+	# Zero retains the original direct actuator. A positive reference speed
+	# opts into bounded dynamic-pressure authority; passive damping and explicit
+	# assistance retain their separate contracts. This is a planar proxy, not
+	# a solved control-surface hinge or propwash model.
+	var reference_speed: float = float(_profile.manual_aero_control_speed)
+	var manual_control_scale: float = 1.0
+	if reference_speed > 0.0:
+		manual_control_scale = clampf(density * pow(airspeed / maxf(reference_speed, 0.001), 2.0), 0.0, 1.0)
+	var commanded_torque: float = steering * float(_profile.torque) * control_authority * manual_control_scale
 	var damping: float = float(_profile.angular_damping) + (float(_profile.brace_damping) if bool(controls.get("brace", false)) else 0.0)
 	var damping_torque: float = -angular_velocity * inertia * minf(damping, 0.8 / dt)
 	var assist: Dictionary = _assistance(motion, controls, weight, dt, powered, airspeed, density)
@@ -377,7 +385,7 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 	return {"valid": true, "reason": "", "model": _profile.model, "forces": force_entries,
 		"total_force": net_force, "total_torque": total_torque, "control_torque": control_torque,
 		"aerodynamic_torque": _aerodynamic_torque(force_entries, com), "offset_torque": offset_torque,
-		"steering_torque": commanded_torque, "control_authority": control_authority, "damping_torque": damping_torque, "stabilisation_torque": assist.torque,
+		"steering_torque": commanded_torque, "manual_control_scale": manual_control_scale, "control_authority": control_authority, "damping_torque": damping_torque, "stabilisation_torque": assist.torque,
 		"torque_limited": not is_equal_approx(control_torque, requested_control_torque), "force_scale": scale,
 		"propulsion_force_scale": propulsion_scale,
 		"lift": lift_force, "drag": drag_force, "thrust": thrust, "effective_weight": weight,

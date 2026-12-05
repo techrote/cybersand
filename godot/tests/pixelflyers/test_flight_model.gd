@@ -500,6 +500,46 @@ func test_rotational_drag_budget() -> void:
 		"after_velocity": after_velocity, "after_angular_velocity": after_omega, "after_point_velocity": after_point_velocity}
 
 
+func test_manual_pressure_authority() -> void:
+	var flight = Flight.new()
+	var legacy: Dictionary = Flight.default_profile("lumped")
+	legacy.erase("manual_aero_control_speed")
+	check(Flight.validate(legacy).is_empty() and flight.configure(legacy), "legacy direct steering profile retained")
+	var controls: Dictionary = {"torque": 0.5, "assistance": "manual"}
+	var ordinary: Dictionary = flight.advance(motion(Vector2.ZERO), controls, air(), DT)
+	check(ordinary.valid and ordinary.steering_torque == 300.0, "legacy stationary manual torque unchanged")
+	check(not flight.configure({"manual_aero_control_speed": -1.0}), "negative manual reference refused")
+	check(flight.configure({"model": "lumped", "manual_aero_control_speed": 100.0}), "pressure steering opt-in admitted")
+	var fast: Dictionary = flight.advance(motion(Vector2(100,0)), controls, air(), DT)
+	var slow: Dictionary = flight.advance(motion(Vector2(50,0)), controls, air(), DT)
+	var thin: Dictionary = flight.advance(motion(Vector2(100,0)), controls, air(0.5), DT)
+	var damage: Dictionary = flight.advance(motion(Vector2(100,0)), controls, air(), DT, {"control_authority":0.25})
+	var tail: Dictionary = flight.advance(motion(Vector2(100,0)), controls, air(1.0,Vector2(50,0)), DT)
+	var vacuum: Dictionary = flight.advance(motion(Vector2(100,0)), controls, air(0.0), DT)
+	var carried: Dictionary = flight.advance(motion(Vector2(100,0)), controls, air(1.0,Vector2(100,0)), DT)
+	var excess: Dictionary = flight.advance(motion(Vector2(1000,0)), controls, air(), DT)
+	check(fast.valid and fast.steering_torque == 300.0, "reference speed reaches rated torque")
+	check(slow.steering_torque == 75.0 and tail.steering_torque == 75.0, "half relative speed gives quarter authority")
+	check(thin.steering_torque == 150.0 and damage.steering_torque == 75.0, "density and structural linkage scale separately")
+	check(vacuum.steering_torque == 0.0 and carried.steering_torque == 0.0, "no dynamic pressure means no manual aero torque")
+	check(excess.steering_torque == 300.0 and excess.manual_control_scale == 1.0, "manual authority capped at rated torque")
+	check(Flight.validate_continuation(flight.continuation_state(), flight.configuration()).is_empty(), "pressure authority needs no new actuator state")
+	measurements.manual_pressure = {"reference":fast.steering_torque,"half_speed":slow.steering_torque,"half_density":thin.steering_torque,"damaged":damage.steering_torque}
+
+
+func test_wind_sample_consistency() -> void:
+	var field = Atmosphere.new()
+	for id: String in ["expedition", "thermal_frontier", "canyon", "archipelago", "storm_front", "stratos"]:
+		check(field.configure(Atmosphere.preset(id)), "wind reuse preset " + id)
+		for index: int in range(64):
+			var position := Vector2(float(index * 127), float(100 + index * 13 % 800))
+			var seconds: float = float(index * 17) / 60.0
+			var sample: Dictionary = field.sample(position, seconds)
+			check(sample.valid and Vector2(sample.wind).distance_to(field.velocity(position, seconds)) < 0.001,
+				"full and velocity-only field agree: " + id + "/" + str(index))
+			check(sample.wind == field.sample(position, seconds).wind, "repeat semantic sample " + id + "/" + str(index))
+
+
 func test_bounded_stress() -> void:
 	var flight = Flight.new()
 	flight.configure({"model": "surfaces"})
@@ -550,6 +590,8 @@ func run() -> void:
 	test_actuator_continuation()
 	test_regional_control_and_drag()
 	test_surface_atmosphere()
+	test_manual_pressure_authority()
+	test_wind_sample_consistency()
 	test_bounded_stress()
 	var report: Dictionary = {"suite": "pixelflyers_flight_model", "engine": Engine.get_version_info().string,
 		"assertions": assertions, "failures": failures, "passed": failures.is_empty(),
