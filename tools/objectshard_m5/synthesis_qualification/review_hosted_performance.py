@@ -2,6 +2,8 @@
 
 Consumes a published matched comparison and all sibling raw process logs.
 Does not import the campaign reducer or use its PASS flags as an oracle.
+Requires the complete decomposition and preparation fields published by the
+second and later campaigns. The first campaign retains its original reader.
 """
 from __future__ import annotations
 import argparse
@@ -123,9 +125,24 @@ def check_run(raw, reduced, profile, workers):
     require(reduced["process_memory"]["measured"] is True and
             reduced["process_memory"]["child_returncode"] == 0 and
             reduced["process_memory"]["peak_rss_bytes"] > 0, "Actual process memory unavailable or child failed")
-    return {"bridge_by_operation_usec": {k: quantiles(v) for k, v in stages.items()},
-            "owner_outside_bridge_usec": quantiles(outside),
-            "longest_measured_bridge_usec": max((v for values in stages.values() for v in values), default=0)}
+    decomposition = {
+        "bridge_by_operation_usec": {k: quantiles(v) for k, v in stages.items()},
+        "owner_outside_bridge_usec": quantiles(outside),
+        "longest_measured_bridge_usec": max((v for values in stages.values() for v in values), default=0),
+    }
+    for published, independent in (
+            ("bridge_call_usec_by_operation", "bridge_by_operation_usec"),
+            ("owner_work_outside_measured_bridge_calls_usec", "owner_outside_bridge_usec"),
+            ("longest_measured_bridge_call_usec", "longest_measured_bridge_usec")):
+        require(published in reduced and reduced[published] == decomposition[independent],
+                "Published admission decomposition differs from raw samples: " + published)
+    for field in ("preparation_usec", "shutdown_usec"):
+        require(field in raw and field in reduced,
+                "Missing measured preparation or shutdown duration: " + field)
+        quantiles([raw[field]])  # Reuse exact finite, nonnegative numeric validation.
+        require(reduced[field] == raw[field],
+                "Published duration differs from raw execution: " + field)
+    return decomposition
 
 
 def ratio_summary(rows, metric, quantile="p50"):
@@ -214,6 +231,9 @@ def review(path):
             "platform": source["platform"], "raw_processes_independently_recomputed": 168,
             "matched_pairs": 84, "strata": strata, "semantic_differences": mismatches,
             "raw_log_sha256": raw_inputs, "admission_decomposition": decompositions,
+            "published_additional_timings_bound_to_raw": [
+                "bridge_call_usec_by_operation", "owner_work_outside_measured_bridge_calls_usec",
+                "longest_measured_bridge_call_usec", "preparation_usec", "shutdown_usec"],
             "statistic": "Each stratum uses median of its three paired candidate/baseline quantile ratios; positive delta is slower/higher. Ranges and all regressed repeat counts retained. Not pooled quantiles.",
             "limitations": ["This review applies only to the exact candidate source/tree and runtime inputs recorded above; other checkpoints need separate execution.",
                            "Runtime/source attribution remains a build/execution-manifest obligation; this reader independently verifies raw measurement and sampled-custody consistency.",

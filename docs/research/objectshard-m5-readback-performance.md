@@ -188,3 +188,13 @@ The matched local ABBA run records pooled whole-owner medians of 1,259.5 to
 unchanged in this run; the empty-case p99 and some maxima regress. These remain
 exploratory local observations, with every run and adverse tail retained.
 Canonical hosted comparison must establish the integrated result.
+
+The [third hosted Linux independent review](../audits/objectshard-m5-destruction-renaissance-002/third-hosted-linux-independent-performance-review.md)
+checks all 168 raw processes and 84 matched pairs at frozen source
+82dfc8009af095d5d09113c3a1151e326d770773, before the stored-payload and bounded
+synchronization changes. All sampled traces match. Dense loaded medians improve
+23.10–25.13% and p99 improves 20.13–21.32% across configured workers 1, 2, 4 and 6;
+the 30% objectives remain unmet. The review retains every component-level
+regression, actual worker participation, memory change and admission timing.
+It establishes neither physical owner acceptance nor the 8 ms indivisible
+operation target.
