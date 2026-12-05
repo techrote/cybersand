@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "source_failed": "ba89068f8dd61cc3815e114508a49de61cf25d8b",
+  "run_failed": 47511448594,
+  "linux": {
+    "job": 145657385136,
+    "artifact": 15930619883,
+    "archive_sha256": "b9f429b653fcee15eeb89a3017cff8ebfd2c17eab33bc1ab8c2133913ace3a4e",
+    "original_case_log_sha256": "c8856254eb96c5087f5e49edf7077145eb35c9234c723a051e038d7808c26b66",
+    "travel": 1.6888
+  },
+  "windows": {
+    "job": 145664901481,
+    "artifact": 15931883194,
+    "archive_sha256": "bbf175a1b3d1d318c99b6c16d3b8307bf635486aa75231bc20058cbfb31e572d",
+    "original_case_log_sha256": "f39c652391d7eddc32ef60a9d2417aadd1d3d8bd6398773d442d87124aabb167",
+    "travel": 1.6889
+  },
+  "diagnostic": {
+    "source": "efff431a8783c53f76fce9661b4aad231b9028af",
+    "run": 47528334270,
+    "artifact": 15936391197,
+    "archive_sha256": "fc81093c060bb9682cd263a072bc74fd0f5d806a7e45afdd83e5bafd1c353355",
+    "recovered_linux_bundle": 15935884136,
+    "bundle_sha256": "2cf7a35103b4477f599fb58a823e3c5e45285d437f835b570c64f94fa7d0fce7",
+    "trials": [
+      {
+        "id": "original",
+        "travel": 1.6888427734375,
+        "relocations": 77,
+        "peak_sinkage_q8": 674
+      },
+      {
+        "id": "assist_off",
+        "travel": 1.78337097167969,
+        "relocations": 77,
+        "peak_sinkage_q8": 674
+      },
+      {
+        "id": "firm_departure",
+        "travel": 26.8414459228516,
+        "relocations": 0,
+        "peak_sinkage_q8": 0
+      },
+      {
+        "id": "scout_control",
+        "travel": 34.5510101318359,
+        "relocations": 128,
+        "peak_sinkage_q8": 768
+      },
+      {
+        "id": "no_ballast_control",
+        "travel": 12.1510467529297,
+        "relocations": 154,
+        "peak_sinkage_q8": 1024
+      }
+    ],
+    "predicate": "travel > 5.0 unchanged",
+    "turns_each": 240,
+    "original_turn_181": {
+      "hull_contacts": 4,
+      "slip": 0.99,
+      "applied_traction": 766.6667
+    },
+    "firm_turn_181": {
+      "hull_contacts": 0,
+      "slip": 0
+    }
+  },
+  "local": {
+    "environment": "recovered Debian Linux container; engine 4.7.stable.official.5b4e0cb0f; retained runtime bytes",
+    "original_failed_reproduced": true,
+    "corrected_landscapes": {
+      "checks": 107,
+      "failures": [],
+      "turns": 1680,
+      "travel": 26.8414
+    },
+    "corrected_implements": {
+      "checks": 41,
+      "failures": [],
+      "turns": 480
+    },
+    "scope": "local recovered source-compatible application; not final source-bound CI or owner acceptance"
+  },
+  "storage": {
+    "local_free_before": "30 GB",
+    "hosted_runner_available_before_bytes": 90081824768
+  },
+  "owner_accepted": false
+}

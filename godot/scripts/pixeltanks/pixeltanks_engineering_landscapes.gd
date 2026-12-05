@@ -100,7 +100,16 @@ static func definition(id: String,extent: Vector2i) -> Dictionary:
 		if id=="deep_quarry" and u>.3 and u<.7: rock=SANDSTONE
 		if id=="industrial_construction": rock=CONCRETE
 		if id=="swamp_recovery" and u>.33 and u<.56: rock=CLAY
-		_rect(rows,extent,Rect2i(x,y+cap.x,4,extent.y-y-cap.x-8),rock)
+		# The loaded Mammoth grounded on its own early PackedEarth ruts at
+		# the departure terminal. Build a flush structural loading apron across
+		# the whole original flat approach; the graded/soft route beyond it is
+		# unchanged. No additional bearing force or altered vehicle rating.
+		var apron_depth: int=16 if id=="cargo_route" and u<.12 else 0
+		if apron_depth>0:
+			_rect(rows,extent,Rect2i(x,y,4,apron_depth),CONCRETE)
+			_rect(rows,extent,Rect2i(x,y+apron_depth,4,extent.y-y-apron_depth-8),rock)
+		else:
+			_rect(rows,extent,Rect2i(x,y+cap.x,4,extent.y-y-cap.x-8),rock)
 		if cap.x>0: _rect(rows,extent,Rect2i(x,y,4,cap.x),cap.y)
 		var waterline: int=_waterline(id,u,extent)
 		if waterline>0 and y>waterline: _rect(rows,extent,Rect2i(x,waterline,4,y-waterline),WATER)
