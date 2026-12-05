@@ -87,7 +87,8 @@ def plan(root):
     for lane, (suffix, _, _) in LANES.items():
         generated = importlib.import_module(suffix + "_inputs").inputs()
         committed = load(root / ("godot/tests/fixtures/object_shard_m5_" + suffix + ".json"))
-        require(canonical(generated) == canonical(committed), "Committed fixture differs from generator: " + lane)
+        normalized = json.loads(json.dumps(generated))
+        require(canonical(normalized) == canonical(committed), "Committed fixture differs from generator: " + lane + "; differing top-level fields: " + str([k for k in set(normalized)|set(committed) if normalized.get(k)!=committed.get(k)]))
         require(generated["original_case_count"] == 405 and generated["original_matched_executions"] == 0, "Original matching relabelled")
         entries[lane] = {}
         for entry in generated["cases"] + generated.get("capacity_refusals", []):
