@@ -6,7 +6,8 @@
 #include "cybersand/material_rules.hpp"
 #include <atomic>
 #include <chrono>
-#include <unordered_set>
+#include <thread>
+#include <unordered_map>
 
 namespace m5_debris::world_v2 {
 enum class Contact { point, finite };
@@ -57,6 +58,7 @@ struct Stats {
     // Unit-square structural policy, represented q256 linear momentum only.
     std::int64_t launch_x{},launch_y{},gravity_y{},clamp_y{},contact_x{},contact_y{},revoked_x{},revoked_y{};
     std::uint64_t motion_ns{},native_ns{},publication_ns{};
+    std::uint64_t witnessed_refreshes{},preserved_claims{},managed_edit_boundaries{};
 };
 struct Observation {
     std::uint64_t world{},session{},lane_generation{},completed_tick{};
@@ -72,7 +74,10 @@ class Lane {
     PeerSupport peer_support_;
     std::uint64_t tick_,revision_,serial_{};
     std::vector<Piece> live_,published_;
-    std::unordered_set<std::uint64_t> claims_;
+    using Witness=cybersand::World::StoredMutationWitness;
+    std::unordered_map<std::uint64_t,Witness> claims_;
+    Witness mutation_frontier_{};
+    const std::thread::id owner_thread_{std::this_thread::get_id()};
     Stats stats_{};
     bool held_{},interval_open_{};
     using Clock=std::chrono::steady_clock;
@@ -99,6 +104,7 @@ class Lane {
         live_.clear();claims_.clear();published_.clear();
     }
     bool identity() noexcept {
+        if(std::this_thread::get_id()!=owner_thread_)return false;
         if(held_||w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
             w_.completed_tick_index()!=tick_){held_=true;revoke_all();return false;}
         return true;
@@ -106,6 +112,22 @@ class Lane {
     bool fence() noexcept {
         if(!identity())return false;
         const auto now=w_.hard_surface_revision();
+        const auto mutation=w_.stored_mutation_frontier();
+        // A live claim may not acquire authority from a newly installed watch,
+        // nor survive a disposed/replaced watch even if every tuple is equal.
+        if(mutation.watch_generation!=mutation_frontier_.watch_generation ||
+            mutation.incarnation!=mutation_frontier_.incarnation){
+            const bool tracked=mutation_frontier_.available(),empty=live_.empty();
+            revoke_all();revision_=now;mutation_frontier_=mutation;
+            if(tracked){held_=true;return false;}return empty;
+        }
+        if(mutation.available()){
+            if(mutation!=mutation_frontier_ || now!=revision_){
+                prune(false);publish();revision_=now;mutation_frontier_=mutation;
+                ++stats_.witnessed_refreshes;stats_.preserved_claims+=live_.size();
+            }
+            return true;
+        }
         if(now!=revision_){
             const bool empty=live_.empty();revoke_all();revision_=now;return empty;
         }
@@ -113,7 +135,15 @@ class Lane {
     }
     bool current(const Piece& p)const {
         const auto c=floor_cell(p.q);
-        return inside(c)&&!masked(c)&&read(c)==p.cell;
+        if(!inside(c)||masked(c)||read(c)!=p.cell)return false;
+        const auto found=claims_.find(key(c));
+        return found!=claims_.end() && (!found->second.available() ||
+            found->second==w_.stored_mutation_witness(c.x,c.y));
+    }
+    void publish() noexcept {
+        // Both vectors reserve cap_ at construction; no allocation is needed.
+        published_=live_;
+        for(auto& p:published_)p.q=centre(floor_cell(p.q));
     }
     void prune(bool deposits) {
         std::size_t out=0;
@@ -126,7 +156,9 @@ class Lane {
     }
     bool blocked(Pos p,Pos source) {
         ++stats_.queries;
-        return !inside(p)||(p!=source&&(masked(p)||read(p).material!=0));
+        return !inside(p)||(mutation_frontier_.available() &&
+            !w_.stored_mutation_witness(p.x,p.y).available()) ||
+            (p!=source&&(masked(p)||read(p).material!=0));
     }
     bool relocate(Pos a,Pos b,const Cell& expected) {
         if(!inside(a)||!inside(b)||masked(a)||masked(b)||read(a)!=expected||read(b).material!=0||
@@ -136,8 +168,12 @@ class Lane {
         if(read(b)!=expected||read(a).material!=0||revision_==UINT64_MAX||
             w_.hard_surface_revision()!=revision_+1)return false;
         revision_=w_.hard_surface_revision();
-        auto node=claims_.extract(key(a));node.value()=key(b);
+        auto node=claims_.extract(key(a));node.key()=key(b);
+        const auto witness=w_.stored_mutation_witness(b.x,b.y);
+        if(node.mapped().available()&&!witness.available())return false;
+        node.mapped()=witness;
         if(!claims_.insert(std::move(node)).inserted)return false;
+        mutation_frontier_=w_.stored_mutation_frontier();
         ++stats_.relocations;return true;
     }
 public:
@@ -148,6 +184,7 @@ public:
         if(!world_||!session||width<1||height<1||width>4096||height>4096||cap>65536||
             w.has_failed()||w.is_tick_in_progress())throw std::invalid_argument("World lane envelope");
         live_.reserve(cap);published_.reserve(cap);claims_.reserve(cap);
+        mutation_frontier_=w.stored_mutation_frontier();
     }
     Lane(const Lane&)=delete; Lane& operator=(const Lane&)=delete;
     bool held()const noexcept{return held_;}
@@ -155,26 +192,45 @@ public:
     const Stats& stats()const noexcept{return stats_;}
     std::size_t storage_lower_bound()const noexcept {
         return (live_.capacity()+published_.capacity())*sizeof(Piece)+
-            claims_.bucket_count()*sizeof(void*)+claims_.size()*sizeof(std::uint64_t);
+            claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(Witness));
     }
     // ALL other exclusive owner edit paths must fence before editing.
     // Hard-surface revision additionally catches unmediated hard/empty ABA.
     // There is no general hard-to-hard or same-state mutation serial in World.
     bool before_external_edit() noexcept {
+        if(std::this_thread::get_id()!=owner_thread_)return false;
         if(interval_open_)return false;
         if(!identity())return false;revoke_all();return true;
     }
+    // Owner-managed edits and further destination credits may preserve earlier
+    // motion only when every claim is covered by the existing authoritative
+    // per-coordinate mutation journal. The caller still owns material mutation;
+    // this is neither a transfer receipt nor permission to bypass Coordinator.
+    bool before_managed_edit() noexcept {
+        if(std::this_thread::get_id()!=owner_thread_)return false;
+        if(interval_open_||!fence())return false;
+        if(!live_.empty()&&!mutation_frontier_.available())return false;
+        ++stats_.managed_edit_boundaries;return true;
+    }
+    bool reconcile_owner_mutations() noexcept {
+        if(std::this_thread::get_id()!=owner_thread_)return false;
+        if(interval_open_||!fence())return false;
+        prune(false);publish();return true;
+    }
     Admission admit(Pos p,Velocity v){
+        if(std::this_thread::get_id()!=owner_thread_)return Admission::held;
         if(interval_open_)return Admission::held;
         if(!fence())return Admission::held;
         if(live_.size()==cap_||serial_==UINT64_MAX||stats_.admitted>=1'000'000'000ULL)return Admission::capacity;
         if(!inside(p)||v.x < -speed_cap||v.x>speed_cap||v.y < -speed_cap||v.y>speed_cap)
             return Admission::invalid;
         if(masked(p)||claims_.contains(key(p)))return Admission::occupied;
+        const auto witness=w_.stored_mutation_witness(p.x,p.y);
+        if(mutation_frontier_.available()&&!witness.available())return Admission::unsupported;
         auto c=read(p);
         if(!admissible(c)||!cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(c.material)))
             return Admission::unsupported;
-        claims_.insert(key(p));live_.push_back({++serial_,c,centre(p),v,false});
+        claims_.emplace(key(p),witness);live_.push_back({++serial_,c,centre(p),v,false});
         // Admission occurs at an already completed native frontier. Publish
         // its exact occupied centre and inherited motion immediately, so the
         // detached population and launch ledger describe the same frontier.
@@ -189,6 +245,7 @@ public:
     // it to exact already-present payload at its completed semantic frontier.
     Admission adopt_material(std::uint64_t expected_world,std::uint64_t expected_tick,
             Pos position,Cell expected,Velocity velocity) {
+        if(std::this_thread::get_id()!=owner_thread_)return Admission::held;
         if(interval_open_)return Admission::held;
         if(!fence())return Admission::held;
         if(expected_world!=world_||expected_tick!=tick_||!inside(position))return Admission::invalid;
@@ -200,6 +257,7 @@ public:
     // This phase never calls World::tick. No interleaved external edits or
     // admissions are permitted; all coordinates are actual occupied World cells.
     bool begin_interval(unsigned segments=1) {
+        if(std::this_thread::get_id()!=owner_thread_)return false;
         if(interval_open_||segments<1||segments>16||!fence())return false;
         try{
             if(stats_.updates+live_.size()>1'000'000'000ULL){held_=true;revoke_all();return false;}
@@ -242,6 +300,7 @@ public:
     // advance semantic time. A missing tick remains pending for forward
     // completion; a skipped tick/changed World invalidates every motion claim.
     bool finish_interval(std::uint64_t native_elapsed_ns=0) {
+        if(std::this_thread::get_id()!=owner_thread_)return false;
         if(!interval_open_||held_)return false;
         if(w_.has_failed()||w_.material_audition_world_id()!=world_||
             w_.completed_tick_index()>tick_+1){
@@ -251,15 +310,18 @@ public:
         try{
             stats_.native_ns=native_elapsed_ns;
             ++tick_;++stats_.intervals;auto start=Clock::now();
-            if(w_.hard_surface_revision()!=revision_){revoke_all();revision_=w_.hard_surface_revision();}
-            else prune(true);
-            published_=live_;
-            // Only publish the acknowledged grid centre, not the fractional
-            // integration accumulator (which is not occupied World geometry).
-            for(auto& p:published_)p.q=centre(floor_cell(p.q));
+            const auto mutation=w_.stored_mutation_frontier();
+            const bool replaced=mutation.watch_generation!=mutation_frontier_.watch_generation ||
+                mutation.incarnation!=mutation_frontier_.incarnation;
+            if(replaced || (!mutation.available()&&w_.hard_surface_revision()!=revision_)){
+                if(replaced&&mutation_frontier_.available())held_=true;
+                revoke_all();
+            }else prune(true);
+            revision_=w_.hard_surface_revision();mutation_frontier_=mutation;
+            publish();
             stats_.publication_ns=ns(start);
             interval_open_=false;
-            return true;
+            return !held_;
         }catch(...){interval_open_=false;held_=true;w_.quarantine_external_coupling();revoke_all();return false;}
     }
     bool interval_pending()const noexcept{return interval_open_;}
@@ -274,8 +336,10 @@ public:
         }catch(...){interval_open_=false;held_=true;w_.quarantine_external_coupling();revoke_all();return false;}
     }
     Observation completed()const {
+        if(std::this_thread::get_id()!=owner_thread_)throw std::logic_error("foreign-thread motion observation");
         if(interval_open_||held_||w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
-            w_.completed_tick_index()!=tick_||w_.hard_surface_revision()!=revision_)
+            w_.completed_tick_index()!=tick_||w_.hard_surface_revision()!=revision_||
+            w_.stored_mutation_frontier()!=mutation_frontier_)
             throw std::logic_error("stale motion observation");
         return {world_,session_,generation_,tick_,published_,stats_};
     }

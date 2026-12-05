@@ -158,7 +158,7 @@ std::uint64_t owned_population(Coordinator& coordinator, Material material) {
             count += shard.occupied(at) && shard.payload(at).material == material;
     for (const auto& atom:coordinator.registry().fragment_hold().inventory())
         count+=atom.payload.material==material;
-    for (const auto& atom:coordinator.registry().microfragment().inventory())
+    for (const auto& micro:coordinator.registry().microfragments()) for (const auto& atom:micro.inventory())
         count+=atom.payload.material==material;
     return count;
 }
@@ -170,7 +170,7 @@ void check_population_balance(Coordinator& coordinator) {
             ++actual[static_cast<std::uint8_t>(shard.payload(at).material)];
     for (const auto& atom:coordinator.registry().fragment_hold().inventory())
         ++actual[static_cast<std::uint8_t>(atom.payload.material)];
-    for (const auto& atom:coordinator.registry().microfragment().inventory())
+    for (const auto& micro:coordinator.registry().microfragments()) for (const auto& atom:micro.inventory())
         ++actual[static_cast<std::uint8_t>(atom.payload.material)];
     bool balanced = true;
     for (std::size_t index = 1; index < kQuantityMaterialSlots; ++index) {
@@ -4296,6 +4296,7 @@ void m4_matched_native_batch_performance() {
 }
 
 #include "test_object_shard_microfragment.inc"
+#include "test_object_shard_renaissance.inc"
 #include "test_object_shard_native_debris.inc"
 
 int main() {
@@ -4334,6 +4335,7 @@ int main() {
     m4_sixteen_attached_owners_preserve_seventeenth_inventory();
     m5_full_roster_reference_hold_preserves_inventory();
     m5_microfragment_single_slot_custody();
+    m5_renaissance_roster_retirement_and_continuing_cut();
     m5_native_debris_translation_preserves_exact_custody();
     m5_native_debris_state_and_material_refusals();
     m5_partial_native_prefix_custody_and_forward_completion();

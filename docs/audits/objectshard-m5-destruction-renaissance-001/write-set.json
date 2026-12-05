@@ -1,0 +1,51 @@
+{
+  "schema": "cybersand.m5.destruction-write-set.v1",
+  "principal": {
+    "owns": [
+      "Common GDExtension declarations",
+      "Continuing-cut actual bridge",
+      "Selected owner orchestration and bounded queue",
+      "Destruction Workbench/scenarios",
+      "Hosted qualification workflow and delivery"
+    ],
+    "reviewers": [
+      "Specialist B: session retirement/actual bridge",
+      "Specialist C: complete custody/continuing edits"
+    ]
+  },
+  "specialists": [
+    {
+      "name": "A",
+      "owns": [
+        "tools/objectshard_m5/native_debris",
+        "World stored-mutation witness seam",
+        "Native release actual-engine fixtures and reducers"
+      ],
+      "reviewer": "C"
+    },
+    {
+      "name": "B",
+      "owns": [
+        "Compact actual resource/shape helper",
+        "Per-slot GDExtension resource records/readback",
+        "Compact retirement bridge",
+        "Compact actual-engine specimens"
+      ],
+      "reviewer": "C and principal"
+    },
+    {
+      "name": "C",
+      "owns": [
+        "ObjectShard Registry/Coordinator contracts and implementations",
+        "Native custody tests",
+        "Independent mixed and retirement evidence reducers"
+      ],
+      "reviewers": [
+        "A for native mutation seams",
+        "B for physical lifecycle",
+        "principal for integration"
+      ]
+    }
+  ],
+  "commits": "Principal serializes combined checkpoints; no author is sole qualification authority."
+}

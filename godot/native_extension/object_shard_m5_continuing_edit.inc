@@ -1,0 +1,95 @@
+// Included inside object_shard_m5_action after the common exclusive-owner fence.
+// Caller values only detect staleness. Actual physical receipts are read here.
+if(operation=="cut") {
+    if(!object_shard_m5_||object_shard_m5_->pending())
+        return refuse("m5_continuing_edit_boundary");
+    auto& state=*object_shard_m5_;
+    auto* source_node=Object::cast_to<RigidBody2D>(source_body);
+    std::uint64_t id{},source_generation{},cell{};
+    if(!mechanical_interval_detail::integer(identity,"id",id,true)||
+       !mechanical_interval_detail::integer(identity,"generation",source_generation,true)||
+       !mechanical_interval_detail::integer(identity,"cell",cell)||
+       !identity.has("target")||identity["target"].get_type()!=Variant::DICTIONARY)
+        return refuse("m5_cut_source_identity");
+    const os::Handle handle{proof.session,id,source_generation};
+    const auto* shard=c.registry().find(handle);
+    if(!shard||cell>=shard->area()||!shard->structural(static_cast<std::uint32_t>(cell))||
+       !source_node||!source_node->is_inside_tree()||source_node->get_world_2d().is_null())
+        return refuse("m5_cut_structural_source_required");
+    const os::BodyView* source=nullptr;
+    for(std::size_t i=0;i<proof.copied_count;++i)
+        if(proof.bodies[i].shard==handle){source=&proof.bodies[i];break;}
+    if(!source)return refuse("m5_cut_completed_source_missing");
+    const RID admitted_space=source_node->get_world_2d()->get_space();
+    const auto actual_source=body(source_node,*shard,source->pose,false,admitted_space);
+    if(admitted_space!=state.space||!bool(actual_source.get("verified",false)))
+        return refuse("m5_cut_actual_source_readback");
+    const Dictionary target=identity["target"];
+    os::ShardEditRequest request;request.shard=handle;request.sequence=c.next_transaction();
+    std::uint64_t incarnation{};
+    if(!mechanical_interval_detail::integer(target,"body_generation",request.body_generation,true)||
+       !mechanical_interval_detail::integer(target,"geometry_revision",request.geometry_revision,true)||
+       !mechanical_interval_detail::integer(target,"pose_serial",request.pose_serial)||
+       !mechanical_interval_detail::integer(target,"material_revision",request.material_revision,true)||
+       !mechanical_interval_detail::integer(target,"incarnation",incarnation,true)||
+       incarnation>std::numeric_limits<std::uint32_t>::max())return refuse("m5_cut_source_revision");
+    request.cell=static_cast<std::uint32_t>(cell);request.incarnation=static_cast<std::uint32_t>(incarnation);
+    request.expected=shard->payload(request.cell);
+    if(!target.has("expected")||target["expected"].get_type()!=Variant::DICTIONARY)
+        return refuse("m5_cut_expected_payload_required");
+    const Dictionary expected=target["expected"];
+    for(const auto* key:{"material","state_a","state_b","temperature"})
+        if(!expected.has(key)||expected[key].get_type()!=Variant::INT)return refuse("m5_cut_expected_payload_required");
+    if(static_cast<std::int64_t>(expected["material"])!=static_cast<int>(request.expected.material)||
+       static_cast<std::int64_t>(expected["state_a"])!=request.expected.state_a||
+       static_cast<std::int64_t>(expected["state_b"])!=request.expected.state_b||
+       static_cast<std::int64_t>(expected["temperature"])!=request.expected.temperature)
+        return refuse("m5_cut_stale_payload");
+    std::array<os::MicrofragmentObservation,os::kMicrofragmentSlots> observations{};
+    std::size_t count=0;Array observed_resources;
+    const auto slots=c.registry().microfragments();
+    for(std::size_t slot=0;slot<slots.size();++slot) {
+        const auto& micro=slots[slot];if(!micro.active)continue;
+        const auto& resource=state.micro_resources[slot];
+        if(micro.quarantined||!resource.resource.is_valid()||
+           resource.resource.get_id()!=micro.observation.resource.resource_id||
+           resource.destination_generation!=micro.observation.resource.destination_generation||
+           resource.transaction!=micro.observation.transaction)
+            return refuse("m5_cut_compact_resource_identity");
+        os::MicrofragmentInstallation installed;Dictionary physical;
+        if(!micro_body(resource.resource,micro.capture,admitted_space,true,installed,physical))
+            return refuse("m5_cut_compact_actual_readback");
+        const auto& actual=installed.observation;const auto& prior=micro.observation;
+        if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(actual.rotation,prior.rotation)||
+           !near(actual.vx,prior.vx)||!near(actual.vy,prior.vy)||
+           !near(actual.angular_velocity,prior.angular_velocity)||actual.sleeping!=prior.sleeping)
+            return refuse("m5_cut_compact_completed_frontier_changed");
+        const Array contacts=physical.get("contact_resource_ids",Array());
+        for(int64_t i=0;i<contacts.size();++i)
+            if(contacts[i]==Variant(number(source_node->get_rid().get_id())))
+                return refuse("m5_cut_parent_compact_contact");
+        observations[count++]=prior;observed_resources.push_back(physical);
+    }
+    if(state.debris&&!state.debris->before_managed_edit())return refuse("m5_cut_motion_witness_boundary");
+    Dictionary removed=atom({request.cell,request.cell,request.expected,
+        shard->role(request.cell),shard->schedule(request.cell)});
+    removed["source_id"]=number(handle.id);removed["source_generation"]=number(handle.generation);
+    const auto before=c.world_material_revision();
+    const auto applied=c.act_on_shard_batch_with_micro(std::span(&request,1),
+        std::span(observations.data(),count));
+    if(c.world_material_revision()!=before||applied.stats.changed_cells)++revision_;
+    auto receipt=shard_lab_->result(applied.result);
+    receipt["accepted"]=applied.result.outcome==os::Outcome::Accepted;
+    receipt["owner"]=number(id);receipt["cell"]=static_cast<std::int64_t>(cell);
+    receipt["source_physical"]=actual_source;receipt["compact_physical_cohort"]=observed_resources;
+    receipt["removed_cells"]=applied.stats.removed_cells;
+    Array sinks;if(applied.stats.removed_cells==1)sinks.push_back(removed);
+    receipt["authored_sinks"]=sinks;
+    const bool motion_reconciled=!state.debris||state.debris->reconcile_owner_mutations();
+    receipt["motion_witnesses_reconciled"]=motion_reconciled;
+    if(!motion_reconciled){receipt["accepted"]=false;receipt["ok"]=false;
+        receipt["reason"]="m5_cut_committed_motion_reconciliation_required";}
+    receipt["world_revision"]=number(revision_);
+    receipt["scope"]="remote stationary ambient RedBrick cut with complete compact physical cohort";
+    return receipt;
+}

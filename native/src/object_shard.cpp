@@ -644,7 +644,17 @@ Outcome Registry::reserve_fragment_hold(FragmentCapture&& capture,std::uint64_t 
     if (destination!=FragmentDestination::ReferenceHold && destination!=FragmentDestination::NativeDebris &&
         destination!=FragmentDestination::Microfragment)
         return Outcome::Unsupported;
-    if (destination==FragmentDestination::Microfragment && microfragment_.active) return Outcome::Capacity;
+    std::uint32_t micro_slot=UINT32_MAX;
+    if (destination==FragmentDestination::Microfragment) {
+        for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot)
+            if (!microfragments_[slot].active) {micro_slot=slot;break;}
+        if (micro_slot==UINT32_MAX || capture.atoms.size()>kMicrofragmentAtoms) return Outcome::Capacity;
+        std::size_t atoms=capture.atoms.size(),shapes=0;
+        for (const auto& slot:microfragments_) if (slot.active) {
+            atoms+=slot.capture.atoms.size();shapes+=slot.installed.shape_count;
+        }
+        if (atoms>kMicrofragmentTotalAtoms || shapes>=kMicrofragmentTotalShapes) return Outcome::Capacity;
+    }
     if (!transaction || !occupancy_revision || !occupancy_world_token || capture.atoms.empty())
         return Outcome::Invalid;
     if (capture.atoms.size()>16'384 || capture.atoms.size()>limits_.max_area) return Outcome::Capacity;
@@ -658,7 +668,7 @@ Outcome Registry::reserve_fragment_hold(FragmentCapture&& capture,std::uint64_t 
     token.payload_digest=capture.payload_digest;token.component_digest=capture.component_digest;
     token.geometry_revision=capture.geometry_revision;token.occupancy_revision=occupancy_revision;
     token.occupancy_world_token=occupancy_world_token;
-    token.reserved_atoms=static_cast<std::uint32_t>(capture.atoms.size());
+    token.reserved_atoms=static_cast<std::uint32_t>(capture.atoms.size());token.micro_slot=micro_slot;
     fragment_hold_.reservation=token;fragment_hold_.capture=std::move(capture);
     fragment_hold_.committed_atoms=0;fragment_hold_.stage=FragmentHoldStage::Reserved;
     ++construction_allocations_;
@@ -943,7 +953,8 @@ Counts Registry::inventory_counts() const noexcept {
         counts.cargo += shard.counts_.cargo;
     }
     for (const auto& atom:fragment_hold_.inventory()) adjust(counts,atom.role,true);
-    for (const auto& atom:microfragment_.inventory()) adjust(counts,atom.role,true);
+    for (const auto& slot:microfragments_)
+        for (const auto& atom:slot.inventory()) adjust(counts,atom.role,true);
     return counts;
 }
 MemoryUsage Registry::memory_usage() const noexcept {
@@ -959,8 +970,10 @@ MemoryUsage Registry::memory_usage() const noexcept {
     }
     result.live_bytes+=live(fragment_hold_.capture.atoms);
     result.retained_bytes+=retained(fragment_hold_.capture.atoms);
-    result.live_bytes+=live(microfragment_.capture.atoms);
-    result.retained_bytes+=retained(microfragment_.capture.atoms);
+    for (const auto& slot:microfragments_) {
+        result.live_bytes+=live(slot.capture.atoms);
+        result.retained_bytes+=retained(slot.capture.atoms);
+    }
     result.construction_allocations = construction_allocations_;
     result.peak_bytes = std::max(peak_retained_bytes_, result.retained_bytes);
     return result;
@@ -968,7 +981,7 @@ MemoryUsage Registry::memory_usage() const noexcept {
 Outcome Registry::reset(std::uint64_t new_session, std::uint64_t new_world, Counts& disposed) noexcept {
     if (new_session <= session_ || new_world == 0) return Outcome::Stale;
     disposed = inventory_counts();
-    fragment_hold_={};microfragment_={};
+    fragment_hold_={};for (auto& slot:microfragments_) slot={};
     for (auto& shard : shards_) { shard.clear_inventory(); shard.phase_ = Phase::Retired; }
     session_ = new_session;
     world_incarnation_ = new_world;

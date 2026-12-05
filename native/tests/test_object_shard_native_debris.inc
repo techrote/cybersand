@@ -139,7 +139,7 @@ void m5_native_debris_translation_preserves_exact_custody() {
 }
 
 void m5_native_debris_state_and_material_refusals() {
-    const std::array<Payload,4> unsupported{{{Material::Wood,0,0,200},
+    const std::array<Payload,4> unsupported{{{Material::PaintedSteel,0,0,200},
         {Material::RedBrick,1,0,200},{Material::RedBrick,0,1,200},{Material::RedBrick,0,0,201}}};
     for (const auto payload:unsupported) {
         WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;

@@ -28,6 +28,10 @@ var _m5_pending: bool = false
 var _m5_source_id: int = 0
 var _m5_transaction: int = 0
 var _m5_micro_destination: RefCounted
+var _m5_retirement_pending: bool = false
+var _m5_retirement_transaction: int = 0
+var _m5_stage_timings: Array[Dictionary] = []
+var _m5_record_timings: bool = false
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
@@ -182,6 +186,10 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 
 
 func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+	# A prepared or frozen transfer intentionally differs from its last live
+	# mechanical observation. Refuse before validating or stepping that resource.
+	if _m5_pending:
+		return {"accepted":false,"reason":"m5_transfer_pending"}
 	if _m5_micro_destination != null:
 		var compact_ready: Dictionary = _m5_micro_destination.validate_before_interval()
 		if not compact_ready.get("accepted",false):
@@ -615,6 +623,9 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 		"incarnation":int(shard.incarnations[cell]),
 		"expected":{"material":int(shard.materials[cell]),"state_a":int(shard.states_a[cell]),
 			"state_b":int(shard.states_b[cell]),"temperature":int(shard.temperature[cell])}}
+	if _m5_enabled and operation == "erase" and int(m5_status().get("microfragment_count",0)) > 0:
+		return _m5_operation("cut",_material_bodies[id].node,
+			{"id":id,"generation":int(shard.generation),"cell":cell,"target":target})
 	return _native_world.object_shard_workbench_action({"operation":operation,"position":position,"target":target,
 		"native_instance_id":_native_instance,"shard_session":_material_session,
 		"world_incarnation":_material_incarnation})
@@ -625,10 +636,19 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}) -> D
 		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
 	request.merge(extra,true)
 	var terrain: Array = []
-	if operation == "terrain":
+	if operation in ["terrain","micro_retire_terrain"]:
 		for id: Variant in _material_terrain:
 			terrain.append({"id":int(id),"node":_material_terrain[id].node})
-	return _native_world.object_shard_m5_action(operation,request,node,terrain)
+	var started: int = Time.get_ticks_usec()
+	var receipt: Dictionary = _native_world.object_shard_m5_action(operation,request,node,terrain)
+	var elapsed: int = Time.get_ticks_usec() - started
+	receipt["owner_operation_usec"] = elapsed
+	if _m5_record_timings:
+		_m5_stage_timings.append({"operation":operation,"duration_usec":elapsed,
+			"accepted":bool(receipt.get("ok",false)),"transaction":str(receipt.get("transaction",""))})
+		if _m5_stage_timings.size() > 128:
+			_m5_stage_timings.pop_front()
+	return receipt
 
 
 func m5_status() -> Dictionary:
@@ -692,12 +712,12 @@ func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = ""
 	return continue_m5_transfer(stop_after)
 
 
-func continue_m5_transfer(stop_after: String = "") -> Dictionary:
+func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> Dictionary:
 	if not _material_boundary() or not _m5_pending or not _material_bodies.has(_m5_source_id):
 		return {"accepted":false,"reason":"m5_pending_owner_required"}
 	var record: Dictionary = _material_bodies[_m5_source_id]
 	var node: RigidBody2D = record.node
-	for operation_index: int in range(6):
+	for operation_index: int in range(clampi(max_operations,1,6)):
 		var status: Dictionary = m5_status()
 		var receipt: Dictionary = {}
 		match str(status.get("phase","")):
@@ -789,6 +809,73 @@ func cancel_m5_preparation() -> Dictionary:
 			return activated
 		_m5_pending = false
 	return receipt
+
+
+func request_m5_micro_retirement(slot: int, stop_after: String = "") -> Dictionary:
+	if not _material_boundary() or _m5_pending or _m5_micro_destination == null:
+		return {"accepted":false,"reason":"m5_retirement_owner_boundary"}
+	var status: Dictionary = m5_status()
+	var rows: Array = status.get("microfragments",[])
+	if slot < 0 or slot >= rows.size() or not bool(rows[slot].get("active",false)):
+		return {"accepted":false,"reason":"m5_retirement_active_slot_required"}
+	var prepared: Dictionary = _m5_operation("micro_retire_prepare",null,
+		{"micro_slot":slot,"destination_generation":int(rows[slot].observation.destination_generation)})
+	if not prepared.get("ok",false):
+		return prepared
+	_m5_pending = true
+	_m5_retirement_pending = true
+	_m5_retirement_transaction = int(prepared.retirement.transaction)
+	if stop_after == "Prepared":
+		return prepared
+	return continue_m5_micro_retirement(stop_after)
+
+
+func continue_m5_micro_retirement(stop_after: String = "", max_operations: int = 6) -> Dictionary:
+	if not _material_boundary() or not _m5_retirement_pending or not _m5_pending:
+		return {"accepted":false,"reason":"m5_retirement_pending_owner_required"}
+	for operation_index: int in range(clampi(max_operations,1,6)):
+		var status: Dictionary = m5_status()
+		var retirement: Dictionary = status.get("retirement",{})
+		var request: Dictionary = {"retirement_transaction":_m5_retirement_transaction}
+		var receipt: Dictionary = {}
+		match str(retirement.get("phase","")):
+			"Prepared":
+				receipt = _m5_operation("micro_retire_freeze",null,request)
+			"Frozen", "WorldPartiallyCommitted":
+				request["expected_credited"] = int(retirement.get("world_credited_atoms",0))
+				request["max_additional"] = 64
+				receipt = _m5_operation("micro_retire_credit",null,request)
+			"WorldCommitted":
+				if not _read_material_frame():
+					return {"accepted":false,"reason":"m5_retirement_world_readback"}
+				var terrain: Dictionary = _install_material_terrain()
+				if not terrain.get("accepted",false):
+					return terrain
+				receipt = _m5_operation("micro_retire_terrain",null,request)
+			"TerrainInstalled":
+				receipt = _m5_operation("micro_retire_resource",null,request)
+			"Complete":
+				if not _read_material_frame():
+					return {"accepted":false,"reason":"m5_retirement_completion_readback"}
+				var released: Dictionary = _m5_micro_destination.release_acknowledged(
+					int(retirement.original_transaction),int(retirement.destination_generation))
+				if not released.get("accepted",false):
+					return released
+				_m5_pending = false
+				_m5_retirement_pending = false
+				status["accepted"] = true
+				status["derived_shape_retirement"] = released
+				return status
+			"Quarantined":
+				return {"accepted":false,"reason":"m5_retirement_quarantined","custody":status}
+			_:
+				return {"accepted":false,"reason":"m5_retirement_unknown_phase","custody":status}
+		if not receipt.get("ok",false):
+			receipt["custody"] = m5_status()
+			return receipt
+		if not stop_after.is_empty() and str(receipt.get("retirement",{}).get("phase","")) == stop_after:
+			return receipt
+	return {"accepted":false,"deferred":true,"reason":"m5_retirement_forward_completion_deferred","custody":m5_status()}
 
 
 func material_snapshot(include_world: bool = false) -> Dictionary:

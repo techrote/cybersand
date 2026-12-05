@@ -864,6 +864,7 @@ World& World::operator=(World&&) noexcept = default;
 void World::enable_object_shard_mutation_watch(RectI64 bounds) {
     require_healthy();
     if (tick_in_progress_ || object_shard_mutations_ != nullptr ||
+        object_shard_mutation_watch_generation_ == std::numeric_limits<std::uint64_t>::max() ||
         bounds.width <= 0 || bounds.height <= 0 || bounds.width > 1024 || bounds.height > 1024 ||
         bounds.x < std::numeric_limits<std::int64_t>::min() + 1024 ||
         bounds.y < std::numeric_limits<std::int64_t>::min() + 1024 ||
@@ -877,6 +878,21 @@ void World::enable_object_shard_mutation_watch(RectI64 bounds) {
         for (auto x = bounds.x; x < bounds.x + bounds.width; ++x)
             journal->observe(x, y, stored_material(x, y));
     object_shard_mutations_ = std::move(journal);
+    ++object_shard_mutation_watch_generation_;
+}
+
+World::StoredMutationWitness World::stored_mutation_frontier() const noexcept {
+    if (!object_shard_mutations_ || object_shard_mutations_->exhausted()) return {};
+    return {object_shard_mutation_watch_generation_, object_shard_mutations_->incarnation(),
+        object_shard_mutations_->revision()};
+}
+
+World::StoredMutationWitness World::stored_mutation_witness(
+        std::int64_t x, std::int64_t y) const noexcept {
+    if (!object_shard_mutations_ || object_shard_mutations_->exhausted()) return {};
+    const auto revision = object_shard_mutations_->witness(x, y);
+    if (revision == 0) return {};
+    return {object_shard_mutation_watch_generation_, object_shard_mutations_->incarnation(), revision};
 }
 
 void World::initialize_settled_discovery() {

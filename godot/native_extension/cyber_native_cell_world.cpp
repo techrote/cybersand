@@ -472,7 +472,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
         return false;
     }
     if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
-        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
         last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
         return false;
     }
@@ -2441,7 +2441,7 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         return false;
     }
     if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
-        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
         last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
         return false;
     }

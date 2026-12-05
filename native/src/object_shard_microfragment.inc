@@ -3,7 +3,9 @@
 
 Outcome Registry::credit_microfragment(const MicrofragmentInstallation& installation) noexcept {
     auto& hold=fragment_hold_;
-    if (microfragment_.active) return Outcome::Capacity;
+    if (installation.reservation.micro_slot>=kMicrofragmentSlots) return Outcome::Invalid;
+    auto& microfragment=microfragments_[installation.reservation.micro_slot];
+    if (microfragment.active) return Outcome::Capacity;
     if (hold.stage!=FragmentHoldStage::Complete || hold.reservation!=installation.reservation ||
         hold.reservation.destination!=FragmentDestination::Microfragment ||
         hold.committed_atoms!=hold.capture.atoms.size() || hold.world_credited_atoms ||
@@ -11,13 +13,13 @@ Outcome Registry::credit_microfragment(const MicrofragmentInstallation& installa
         return Outcome::Stale;
     // All fallible physical/mask validation precedes this noexcept vector move.
     // The same atoms cease held custody exactly as micro custody becomes live.
-    microfragment_.installed=installation;
-    microfragment_.observation=installation.observation;
-    microfragment_.completed_native_tick=installation.observation.completed_tick;
-    microfragment_.last_completed_physics_step=installation.observation.physics_step;
-    microfragment_.segments_since_tick=0;
-    microfragment_.capture=std::move(hold.capture);
-    microfragment_.active=true;
+    microfragment.installed=installation;
+    microfragment.observation=installation.observation;
+    microfragment.completed_native_tick=installation.observation.completed_tick;
+    microfragment.last_completed_physics_step=installation.observation.physics_step;
+    microfragment.segments_since_tick=0;
+    microfragment.capture=std::move(hold.capture);
+    microfragment.active=true;
     hold={};
     peak_retained_bytes_=std::max(peak_retained_bytes_,memory_usage().retained_bytes);
     return Outcome::Accepted;
@@ -60,8 +62,10 @@ Outcome Coordinator::microfragment_domain() const {
 
 Outcome Coordinator::prepare_microfragment_hold(Handle parent_handle,FragmentReservation& result) {
     result={};
-    if (registry_.microfragment_.active || registry_.fragment_hold_.stage!=FragmentHoldStage::Empty)
-        return Outcome::Capacity;
+    if (registry_.microfragment_count()==kMicrofragmentSlots ||
+        registry_.fragment_hold_.stage!=FragmentHoldStage::Empty) return Outcome::Capacity;
+    std::uint32_t slot=0;
+    while (slot<kMicrofragmentSlots && registry_.microfragments_[slot].active) ++slot;
     if (next_transaction_==std::numeric_limits<std::uint64_t>::max())
         return Outcome::GenerationExhausted;
     FragmentCandidate candidate;
@@ -74,7 +78,7 @@ Outcome Coordinator::prepare_microfragment_hold(Handle parent_handle,FragmentRes
     const auto geometry=microfragment_detail::cover(candidate.capture,rectangles,rectangle_count);
     if (geometry!=Outcome::Accepted) return geometry;
     for (const auto& cell:immutable_occupancy_)
-        if (cell.body_id==kMicrofragmentBodyId) return Outcome::Capacity;
+        if (cell.body_id==microfragment_body_id(slot)) return Outcome::Capacity;
     if (pending_conflict(config_.world_bounds)) return Outcome::PendingEvent;
     for (const auto& fence:ingress_fences_)
         if (fence.shard_id==parent_handle.id) return Outcome::PendingEvent;
@@ -84,15 +88,16 @@ Outcome Coordinator::prepare_microfragment_hold(Handle parent_handle,FragmentRes
     if (!world_->transient_composition_current(candidate.composition)) return Outcome::Stale;
     // These bounded buffers are reserved before source debit. The combined
     // mask cannot exceed the already configured World occupancy capacity.
-    micro_occupancy_.reserve(kMicrofragmentAtoms*9U);
+    micro_slot_occupancy_[slot].reserve(kMicrofragmentAtoms*9U);
+    micro_occupancy_.reserve(kMicrofragmentTotalAtoms*9U);
     micro_composed_immutable_.reserve(immutable_occupancy_.capacity());
     MicrofragmentObservation proposed;
     proposed.x=candidate.proposed_pose.x;proposed.y=candidate.proposed_pose.y;
     proposed.rotation=candidate.proposed_pose.rotation;
     proposed.vx=candidate.proposed_pose.vx;proposed.vy=candidate.proposed_pose.vy;
     proposed.angular_velocity=candidate.proposed_pose.angular_velocity;
-    const auto projected=build_microfragment_mask(candidate.capture,proposed);
-    micro_occupancy_.clear();micro_composed_immutable_.clear();
+    const auto projected=build_microfragment_mask(candidate.capture,proposed,slot);
+    micro_slot_occupancy_[slot].clear();
     if (projected!=Outcome::Accepted) return projected;
     const auto reserved=registry_.reserve_fragment_hold(std::move(candidate.capture),next_transaction_,
         candidate.composition.revision,candidate.composition.world_token,result,FragmentDestination::Microfragment);
@@ -115,7 +120,9 @@ Coordinator::effective_immutable_occupancy() const noexcept {
 }
 
 Outcome Coordinator::build_microfragment_mask(const FragmentCapture& capture,
-        const MicrofragmentObservation& observation) {
+        const MicrofragmentObservation& observation,std::uint32_t slot) {
+    if (slot>=kMicrofragmentSlots) return Outcome::Invalid;
+    auto& destination=micro_slot_occupancy_[slot];
     if (!microfragment_detail::eligible(capture) || !microfragment_detail::finite(observation))
         return Outcome::Unsupported;
     const auto bounds=config_.world_bounds;
@@ -146,7 +153,7 @@ Outcome Coordinator::build_microfragment_mask(const FragmentCapture& capture,
                 std::abs(-dx*sine+dy*cosine)>=half+.5-1e-9) continue;
             if (!resident(x,y)) return Outcome::NotResident;
             if (count==micro_mask_scratch_.size()) return Outcome::Capacity;
-            micro_mask_scratch_[count++]={x,y,kMicrofragmentBodyId};
+            micro_mask_scratch_[count++]={x,y,microfragment_body_id(slot)};
         }
     }
     const auto row_order=[](const auto& a,const auto& b) {
@@ -157,16 +164,29 @@ Outcome Coordinator::build_microfragment_mask(const FragmentCapture& capture,
         micro_mask_scratch_.begin()+static_cast<std::ptrdiff_t>(count),
         [](const auto& a,const auto& b){return a.x==b.x && a.y==b.y;});
     const auto unique=static_cast<std::size_t>(end-micro_mask_scratch_.begin());
-    if (unique>micro_occupancy_.capacity()) return Outcome::Capacity;
-    micro_occupancy_.assign(micro_mask_scratch_.begin(),end);
+    if (unique>destination.capacity()) return Outcome::Capacity;
+    destination.assign(micro_mask_scratch_.begin(),end);
     return Outcome::Accepted;
 }
 
 Outcome Coordinator::merge_microfragment_occupancy() {
-    micro_composed_immutable_.clear();
+    micro_composed_immutable_.clear();micro_occupancy_.clear();
+    for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) {
+        const auto& source=micro_slot_occupancy_[slot];
+        if (source.empty()) continue;
+        for (const auto& cell:immutable_occupancy_)
+            if (cell.body_id==microfragment_body_id(slot)) return Outcome::Capacity;
+        if (source.size()>micro_occupancy_.capacity()-micro_occupancy_.size()) return Outcome::Capacity;
+        micro_occupancy_.insert(micro_occupancy_.end(),source.begin(),source.end());
+    }
     if (micro_occupancy_.empty()) return Outcome::Accepted;
-    for (const auto& cell:immutable_occupancy_)
-        if (cell.body_id==kMicrofragmentBodyId) return Outcome::Capacity;
+    std::sort(micro_occupancy_.begin(),micro_occupancy_.end(),[](const auto& a,const auto& b) {
+        if (a.y!=b.y) return a.y<b.y;
+        if (a.x!=b.x) return a.x<b.x;
+        return a.body_id<b.body_id;
+    });
+    micro_occupancy_.erase(std::unique(micro_occupancy_.begin(),micro_occupancy_.end(),
+        [](const auto& a,const auto& b){return a.x==b.x && a.y==b.y;}),micro_occupancy_.end());
     std::size_t base=0,micro=0;
     while (base<immutable_occupancy_.size() || micro<micro_occupancy_.size()) {
         if (micro_composed_immutable_.size()==micro_composed_immutable_.capacity())
@@ -188,7 +208,9 @@ Outcome Coordinator::merge_microfragment_occupancy() {
 }
 
 Outcome Coordinator::admit_microfragment(const MicrofragmentInstallation& installation) {
-    auto& micro=registry_.microfragment_;
+    if (installation.reservation.micro_slot>=kMicrofragmentSlots) return Outcome::Invalid;
+    const auto slot=installation.reservation.micro_slot;
+    auto& micro=registry_.microfragments_[slot];
     if (micro.active) {
         // Identical same-frontier delivery is idempotent, never a second credit.
         return world_ && world_->completed_tick_index()==installation.observation.completed_tick &&
@@ -240,7 +262,13 @@ Outcome Coordinator::admit_microfragment(const MicrofragmentInstallation& instal
         return Outcome::Stale;
     const auto domain=microfragment_domain();
     if (domain!=Outcome::Accepted) return domain;
-    const auto projected=build_microfragment_mask(hold.capture,observed);
+    for (const auto& existing:registry_.microfragments_) if (existing.active) {
+        const auto& resource=existing.observation.resource;
+        if (resource.resource_id==observed.resource.resource_id) return Outcome::Invalid;
+        if (resource.space_id!=observed.resource.space_id ||
+            resource.owner_generation!=observed.resource.owner_generation) return Outcome::Stale;
+    }
+    const auto projected=build_microfragment_mask(hold.capture,observed,slot);
     if (projected!=Outcome::Accepted) return projected;
     // The owner is still paused. The raw physical resource already exists, but
     // owns zero material until the actual native mask has been accepted.
@@ -250,7 +278,7 @@ Outcome Coordinator::admit_microfragment(const MicrofragmentInstallation& instal
             registry_.fragment_hold_.stage=FragmentHoldStage::Quarantined;
             quarantined_=true;
         } else {
-            micro_occupancy_.clear();micro_composed_immutable_.clear();
+            micro_slot_occupancy_[slot].clear();(void)merge_microfragment_occupancy();
         }
         return mask;
     }
@@ -268,52 +296,72 @@ Outcome Coordinator::admit_microfragment(const MicrofragmentInstallation& instal
 
 Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
         const MicrofragmentObservation& observation) {
-    auto& micro=registry_.microfragment_;
-    if (!micro.active) return finish({Outcome::Stale});
-    if (micro.quarantined || quarantined_) return finish({Outcome::Quarantined});
+    return accept_motion_with_micro(poses,std::span<const MicrofragmentObservation>{&observation,1});
+}
+
+Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
+        std::span<const MicrofragmentObservation> observations) {
+    if (!microfragment_active()) return finish({Outcome::Stale});
+    if (quarantined_) return finish({Outcome::Quarantined});
     if (!attached_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
         owner_tick_admitted_ || paused() || micro_cohort_dispatch_)
         return finish({Outcome::Fenced});
-    const auto& before=micro.observation;
-    if (observation.resource!=before.resource ||
-        observation.transaction!=before.transaction ||
-        observation.reservation_generation!=before.reservation_generation ||
-        observation.component_digest!=micro.capture.component_digest ||
-        observation.geometry_revision!=kMicrofragmentGeometryRevision ||
-        observation.completed_tick!=world_->completed_tick_index() ||
-        before.physics_step==std::numeric_limits<std::uint64_t>::max() ||
-        observation.physics_step!=before.physics_step+1 ||
-        observation.pose_serial<=before.pose_serial || micro.segments_since_tick>=16)
-        return finish({Outcome::Stale,{},0,Phase::Suspended,"stale compact cohort frontier"});
+    std::array<const MicrofragmentObservation*,kMicrofragmentSlots> ordered{};
+    // Identity/duplicate/staleness checks have no material or pose effects.
+    // The owner must not step again after refusing a completed solver cohort.
+    if (observations.size()!=registry_.microfragment_count())
+        return finish({Outcome::Stale,{},0,Phase::Suspended,"complete compact cohort required"});
+    for (const auto& observation:observations) {
+        std::uint32_t slot=0;
+        while (slot<kMicrofragmentSlots && (!registry_.microfragments_[slot].active ||
+            registry_.microfragments_[slot].observation.resource!=observation.resource)) ++slot;
+        if (slot==kMicrofragmentSlots || ordered[slot]) return finish({Outcome::Stale});
+        const auto& micro=registry_.microfragments_[slot];const auto& before=micro.observation;
+        if (observation.transaction!=before.transaction ||
+            observation.reservation_generation!=before.reservation_generation ||
+            observation.component_digest!=micro.capture.component_digest ||
+            observation.geometry_revision!=kMicrofragmentGeometryRevision ||
+            observation.completed_tick!=world_->completed_tick_index() ||
+            before.physics_step==std::numeric_limits<std::uint64_t>::max() ||
+            observation.physics_step!=before.physics_step+1 ||
+            observation.pose_serial<=before.pose_serial || micro.segments_since_tick>=16)
+            return finish({Outcome::Stale,{},0,Phase::Suspended,"stale compact cohort frontier"});
+        ordered[slot]=&observation;
+    }
     const auto retain_failure=[&](const char* detail) {
-        micro.rejected_observation=observation;
-        micro.quarantined=true;quarantined_=true;micro_cohort_dispatch_=false;
+        for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) if (ordered[slot]) {
+            auto& micro=registry_.microfragments_[slot];
+            micro.rejected_observation=*ordered[slot];micro.quarantined=true;
+        }
+        quarantined_=true;micro_cohort_dispatch_=false;
         return finish({Outcome::Quarantined,{},0,Phase::Suspended,detail});
     };
-    if (!microfragment_detail::finite(observation))
-        return retain_failure("nonfinite actual compact observation; complete inventory retained");
-    const auto translation=std::hypot(observation.x-before.x,observation.y-before.y);
-    const auto rotation=std::abs(std::remainder(observation.rotation-before.rotation,6.283185307179586));
-    double radius=0.;
-    for (const auto& atom:micro.capture.atoms)
-        radius=std::max(radius,std::hypot(
-            static_cast<double>(atom.local_index%micro.capture.bounds.width)+.5,
-            static_cast<double>(atom.local_index/micro.capture.bounds.width)+.5)+.7071067811865476);
-    // A conservative measured motion envelope, not a CCD or collision claim.
-    if (translation>config_.max_translation_per_step || rotation>.25 ||
-        translation+radius*rotation>config_.max_translation_per_step)
-        return retain_failure("actual compact motion outside admitted envelope; time is not rolled back");
-    const auto projected=build_microfragment_mask(micro.capture,observation);
-    if (projected!=Outcome::Accepted)
-        return retain_failure("actual compact occupied projection refused; complete inventory retained");
-    // Stage values only: no transient composition, relocation, chemistry or
-    // World tick occurs until accept_motion installs ALL completed full poses.
-    // Both representations therefore reach rebuild_mask at one real frontier.
-    micro.observation=observation;
-    ++micro.segments_since_tick;
+    // Validate every actual observation before publishing any member. Derived
+    // masks may stage, but only accept_motion composes the complete cohort.
+    for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) if (ordered[slot]) {
+        const auto& micro=registry_.microfragments_[slot];
+        const auto& observation=*ordered[slot];const auto& before=micro.observation;
+        if (!microfragment_detail::finite(observation))
+            return retain_failure("nonfinite actual compact observation; complete inventory retained");
+        const auto translation=std::hypot(observation.x-before.x,observation.y-before.y);
+        const auto rotation=std::abs(std::remainder(observation.rotation-before.rotation,6.283185307179586));
+        double radius=0.;
+        for (const auto& atom:micro.capture.atoms)
+            radius=std::max(radius,std::hypot(
+                static_cast<double>(atom.local_index%micro.capture.bounds.width)+.5,
+                static_cast<double>(atom.local_index/micro.capture.bounds.width)+.5)+.7071067811865476);
+        if (translation>config_.max_translation_per_step || rotation>.25 ||
+            translation+radius*rotation>config_.max_translation_per_step)
+            return retain_failure("actual compact motion outside admitted envelope; time is not rolled back");
+        if (build_microfragment_mask(micro.capture,observation,slot)!=Outcome::Accepted)
+            return retain_failure("actual compact occupied projection refused; complete inventory retained");
+    }
+    for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) if (ordered[slot]) {
+        auto& micro=registry_.microfragments_[slot];micro.observation=*ordered[slot];++micro.segments_since_tick;
+    }
     micro_cohort_dispatch_=true;
     Result accepted;
-    try { accepted=accept_motion(poses); }
+    try {accepted=accept_motion(poses);}
     catch (...) {return retain_failure("combined actual cohort installation failed; forward custody held");}
     micro_cohort_dispatch_=false;
     if (accepted.outcome!=Outcome::Accepted)
@@ -321,3 +369,59 @@ Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
     return accepted;
 }
 
+BatchEditResult Coordinator::act_on_shard_batch_with_micro(std::span<const ShardEditRequest> requests,
+        std::span<const MicrofragmentObservation> observations,EditSelection selection) {
+    const auto refuse=[&](Outcome outcome,const char* detail) {
+        BatchEditResult out;out.result=finish({outcome,{},0,Phase::Suspended,detail});return out;
+    };
+    if (!attached_ || !world_ || !microfragment_active())
+        return refuse(Outcome::Unsupported,"continuing compact edit requires an active attached compact cohort");
+    if (requests.empty() || requests.size()>kMaximumEditCells || micro_edit_dispatch_)
+        return refuse(Outcome::Invalid,"bounded nonempty single-parent cut required");
+    if (paused() || owner_tick_admitted_ || world_->is_tick_in_progress() || world_->has_failed() ||
+        !world_->transient_composition_current(accepted_composition_))
+        return refuse(Outcome::Fenced,"completed uncommitted native/mechanical frontier required");
+    if (observations.size()!=registry_.microfragment_count())
+        return refuse(Outcome::Stale,"complete current compact readback required");
+    std::array<bool,kMicrofragmentSlots> seen{};
+    for (const auto& observation:observations) {
+        std::uint32_t slot=0;
+        while (slot<kMicrofragmentSlots && (!registry_.microfragments_[slot].active ||
+            registry_.microfragments_[slot].observation!=observation)) ++slot;
+        if (slot==kMicrofragmentSlots || seen[slot])
+            return refuse(Outcome::Stale,"changed or duplicate compact readback");
+        const auto& micro=registry_.microfragments_[slot];
+        if (micro.completed_native_tick!=world_->completed_tick_index() || micro.segments_since_tick)
+            return refuse(Outcome::Fenced,"compact edit cannot split a native semantic interval");
+        seen[slot]=true;
+    }
+    const auto parent=requests.front().shard;
+    const auto* shard=registry_.find(parent);const auto* physical=body(parent);
+    if (!shard || !physical || !physical->has_body || shard->geometry_dirty())
+        return refuse(Outcome::Stale,"current installed full parent required");
+    const auto& pose=physical->pose;
+    if (!std::isfinite(pose.x) || !std::isfinite(pose.y) || pose.x!=std::floor(pose.x) ||
+        pose.y!=std::floor(pose.y) || pose.rotation!=0. || pose.vx!=0. || pose.vy!=0. || pose.angular_velocity!=0.)
+        return refuse(Outcome::Unsupported,"continuing cut requires stationary grid-aligned full parent");
+    for (const auto& request:requests) {
+        if (request.shard!=parent) return refuse(Outcome::Unsupported,"one full parent per continuing cut");
+        if (request.expected.material!=Material::RedBrick || request.expected.state_a || request.expected.state_b ||
+            request.expected.temperature!=200) return refuse(Outcome::Unsupported,"ambient zero-state RedBrick erase only");
+    }
+    for (std::size_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
+        const auto value=shard->payload(at);
+        if (shard->role(at)!=Role::Structural || value.material!=Material::RedBrick ||
+            value.state_a || value.state_b || value.temperature!=200)
+            return refuse(Outcome::Unsupported,"complete full parent must remain in admitted inert domain");
+    }
+    // Two-cell gap excludes compact contact with ANY occupied source cell,
+    // including padded bounds. No native/support paint is enabled by this API.
+    const auto bounds=shard->bounds();
+    for (const auto& cells:micro_slot_occupancy_) for (const auto& cell:cells)
+        if (cell.x>=pose.x-2. && cell.x<pose.x+bounds.width+2. &&
+            cell.y>=pose.y-2. && cell.y<pose.y+bounds.height+2.)
+            return refuse(Outcome::DestinationUnavailable,"compact projection is too close to edited full parent");
+    micro_edit_dispatch_=true;
+    struct Reset {bool& flag;~Reset(){flag=false;}} reset{micro_edit_dispatch_};
+    return act_on_shard_batch(requests,ShardAction::Erase,selection);
+}

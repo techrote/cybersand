@@ -72,7 +72,7 @@ def reduce_micro_transfer(record, actual, motion_domain="stationary"):
             "Compact destination owns wrong matter or changes full-body roster")
     slot = record["microfragment"]
     require(slot.get("active") is True and slot.get("quarantined") is False and
-            (slot["capacity_slots"], slot["capacity_atoms"], slot["capacity_shapes"]) == (1, 64, 16),
+            slot["capacity_slots"] in (1, 4) and (slot["capacity_atoms"], slot["capacity_shapes"]) == (64, 16),
             "Compact material slot is inactive or changed its declared budget")
     require(atoms(slot["inventory"]) == capture["atoms"], "Compact material credit differs from exact Registry capture")
     installation, observation = slot["installation"], slot["observation"]
@@ -98,7 +98,8 @@ def reduce_micro_transfer(record, actual, motion_domain="stationary"):
                     "atoms": source["count"], "component_digest": source["canonical"]["canonical_component_digest"],
                     "source_partition": "PASS", "micro_credit": "PASS", "parent_geometry": "PASS",
                     "actual_physical": physical, "native_tick": source["tick"],
-                    "budget": {"slots": 1, "atoms": 64, "shapes": 16}, "initial_parent_motion": motion_domain.upper()}
+                    "budget": {"slots": slot["capacity_slots"], "atoms": 64, "shapes": 16},
+                    "initial_parent_motion": motion_domain.upper()}
 
 
 def reduce_compact_disposal(disposal, capture, resource, space, owner_generation, tick, shape_count):
@@ -163,8 +164,11 @@ def reduce_micro_report(report):
                 digest_value(reduced["actual_physical"]["resource"]) not in resources and
                 all(b.get("installed") is True and digest_value(b["space"]) == source["space"] and b["shapes"] > 0 for b in roster),
                 "Actual sixteen-body same-space roster or separate compact resource absent")
-        require(row["native_capacity_refusal"].get("accepted") is False and row["native_capacity_refusal"].get("outcome") == "Capacity",
-                "Experimental compact slot did not refuse a second admission")
+        refusal = row["native_capacity_refusal"]
+        require(refusal.get("accepted") is False and
+                ((transfer["microfragment"]["capacity_slots"] == 1 and refusal.get("outcome") == "Capacity") or
+                 (transfer["microfragment"]["capacity_slots"] == 4 and refusal.get("reason") == "m5_source_missing")),
+                "Historical one-slot capacity or successor missing-source refusal did not occur")
         completed, segments = row["completed_intervals"], row["segments"]
         require(completed == len(row["rows"]) == len(row["interval_usec"]) == len(row["observation_usec"]) == 180 and segments == 4,
                 "Actual completed micro interval population changed")

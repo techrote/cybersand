@@ -260,22 +260,40 @@ Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& reque
         if (!Thread::is_main_thread() || !object_shard_m5_)
             return mechanical_result(false, "m5_micro_retirement_owner_required");
         auto& state=*object_shard_m5_;
-        if (state.micro_resource_retirement.is_empty()) {
-            if (!state.micro_resource.is_valid())
-                return mechanical_result(false, "m5_micro_retirement_resource_required");
+        if (!state.micro_resources_retired()) {
             auto* server=PhysicsServer2D::get_singleton();
-            Dictionary retired;
-            retired["resource_id"]=String::utf8(std::to_string(state.micro_resource.get_id()).c_str());
-            retired["space_id"]=String::utf8(std::to_string(server->body_get_space(state.micro_resource).get_id()).c_str());
-            retired["owner_generation"]=String::utf8(std::to_string(mechanical_.generation).c_str());
-            retired["completed_tick"]=String::utf8(std::to_string(world_->completed_tick_index()).c_str());
-            retired["shape_count"]=server->body_get_shape_count(state.micro_resource);
-            server->free_rid(state.micro_resource);
-            state.micro_resource=RID();
-            retired["body_freed"]=true;
-            retired["scope"]="explicit_whole_owner_disposal";
-            retired["natural_material_retirement"]=false;
-            state.micro_resource_retirement=retired;
+            if(!server)return mechanical_result(false,"m5_micro_retirement_server_required");
+            const auto slots=shard_lab_->coordinator_->registry().microfragments();
+            // Validate the complete roster before the first irreversible free.
+            for(std::size_t slot=0;slot<slots.size();++slot)if(slots[slot].active) {
+                const auto& stored=state.micro_resources[slot];
+                if(!stored.resource.is_valid()||
+                    stored.resource.get_id()!=slots[slot].observation.resource.resource_id||
+                    stored.transaction!=slots[slot].observation.transaction||
+                    stored.destination_generation!=slots[slot].observation.resource.destination_generation)
+                    return mechanical_result(false,"m5_micro_retirement_resource_required");
+            }
+            Array rows;
+            for(std::size_t slot=0;slot<slots.size();++slot)if(slots[slot].active) {
+                auto& stored=state.micro_resources[slot];Dictionary retired;
+                retired["slot"]=int(slot);
+                retired["transaction"]=String::utf8(std::to_string(stored.transaction).c_str());
+                retired["destination_generation"]=String::utf8(std::to_string(stored.destination_generation).c_str());
+                retired["resource_id"]=String::utf8(std::to_string(stored.resource.get_id()).c_str());
+                retired["space_id"]=String::utf8(std::to_string(server->body_get_space(stored.resource).get_id()).c_str());
+                retired["owner_generation"]=String::utf8(std::to_string(mechanical_.generation).c_str());
+                retired["completed_tick"]=String::utf8(std::to_string(world_->completed_tick_index()).c_str());
+                retired["shape_count"]=server->body_get_shape_count(stored.resource);
+                server->free_rid(stored.resource);stored.resource=RID();
+                retired["body_freed"]=true;retired["scope"]="explicit_whole_owner_disposal";
+                retired["natural_material_retirement"]=false;stored.retirement=retired;rows.push_back(retired);
+            }
+            if(rows.is_empty())return mechanical_result(false,"m5_micro_retirement_roster_missing");
+            // The first receipt remains a compatibility view; every resource
+            // has its own retained identity in the complete receipt cohort.
+            state.micro_resource_retirement=Dictionary(rows[0]).duplicate(true);
+            state.micro_resource_retirement["resources"]=rows;
+            state.micro_resource_retirement["all_bodies_freed"]=true;
         }
     }
     // The material/consumed-time ledger survives mechanical resource retirement.

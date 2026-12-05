@@ -105,6 +105,25 @@ struct FragmentPlacementProgress {
     std::uint32_t credited_before{}, credited_after{}, total_atoms{};
     bool world_committed{};
 };
+// Research-only resting compact deposition. Native material credit precedes
+// terrain acknowledgement and actual physical retirement; the slot stays held.
+inline constexpr double kMicrofragmentRetirementMaxResidual = 0.05;
+enum class MicrofragmentRetirementStage : std::uint8_t {
+    Empty, Reserved, PartiallyCommitted, WorldCommitted, TerrainInstalled, Retired, Quarantined
+};
+struct MicrofragmentRetirementReservation {
+    std::uint32_t slot{UINT32_MAX};
+    std::uint64_t transaction{}, completed_tick{}, watch_incarnation{}, watch_revision{}, component_digest{};
+    MicrofragmentObservation source{};
+    std::int64_t projected_x{}, projected_y{};
+    double maximum_projection_residual{};
+    bool operator==(const MicrofragmentRetirementReservation&) const = default;
+};
+struct MicrofragmentRetirementProgress {
+    std::uint64_t transaction{}, completed_tick{}, watch_revision{};
+    std::uint32_t credited_before{}, credited_after{}, total_atoms{};
+    MicrofragmentRetirementStage stage{MicrofragmentRetirementStage::Empty};
+};
 struct TerrainChunk {
     TerrainReceipt identity{};
     std::int64_t x{}, y{};
@@ -203,6 +222,7 @@ struct Snapshot {
     // Owner-local experimental readback; only inventory() is authoritative.
     const FragmentHold* fragment_hold{};
     const MicrofragmentCustody* microfragment{};
+    std::span<const MicrofragmentCustody> microfragments{};
     std::span<const BodyView> bodies{};
     Accounting accounting{};
     Metrics metrics{};
@@ -306,6 +326,9 @@ public:
     // Atomic within one owner; a multi-owner gesture uses separate receipts.
     [[nodiscard]] BatchEditResult act_on_shard_batch(std::span<const ShardEditRequest> requests,
         ShardAction action, EditSelection selection = {});
+    // Explicit continuing-destruction route: separated stationary RedBrick.
+    [[nodiscard]] BatchEditResult act_on_shard_batch_with_micro(std::span<const ShardEditRequest> requests,
+        std::span<const MicrofragmentObservation> observations, EditSelection selection = {});
     [[nodiscard]] BatchEditResult act_on_world_batch(std::uint64_t session,
         std::uint64_t sequence, std::uint64_t material_revision,
         std::span<const WorldEditTarget> targets, ShardAction action, EditSelection selection = {});
@@ -330,8 +353,24 @@ public:
     [[nodiscard]] Outcome admit_microfragment(const MicrofragmentInstallation& installation);
     [[nodiscard]] Result accept_motion_with_micro(std::span<const PoseSample> poses,
         const MicrofragmentObservation& observation);
-    [[nodiscard]] bool microfragment_active() const noexcept { return registry_.microfragment().active; }
+    [[nodiscard]] Result accept_motion_with_micro(std::span<const PoseSample> poses,
+        std::span<const MicrofragmentObservation> observations);
+    [[nodiscard]] bool microfragment_active() const noexcept { return registry_.microfragment_count()!=0; }
     [[nodiscard]] Outcome microfragment_domain() const;
+    [[nodiscard]] Outcome prepare_microfragment_retirement(std::uint32_t slot,
+        std::uint64_t destination_generation, MicrofragmentRetirementReservation& result);
+    [[nodiscard]] Outcome cancel_microfragment_retirement(const MicrofragmentRetirementReservation& reservation) noexcept;
+    [[nodiscard]] Outcome advance_microfragment_retirement(const MicrofragmentRetirementReservation& reservation,
+        std::uint32_t expected_credited, std::uint32_t max_additional, MicrofragmentRetirementProgress& progress);
+    [[nodiscard]] std::span<const TerrainReceipt> microfragment_retirement_terrain() const noexcept;
+    [[nodiscard]] Outcome acknowledge_microfragment_retirement_terrain(
+        const MicrofragmentRetirementReservation& reservation,std::span<const TerrainReceipt> installed);
+    [[nodiscard]] Outcome acknowledge_microfragment_retirement(
+        const MicrofragmentRetirementReservation& reservation,const MicrofragmentResource& retired_resource);
+    [[nodiscard]] const MicrofragmentRetirementReservation& microfragment_retirement_reservation() const noexcept {
+        return micro_retirement_.reservation;
+    }
+    [[nodiscard]] MicrofragmentRetirementStage microfragment_retirement_stage() const noexcept { return micro_retirement_.stage; }
     [[nodiscard]] Outcome acknowledge_fragment_hold(const FragmentPhysicalReceipt& receipt);
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome prepare_fragment_placement(const FragmentReservation& source, FragmentPlacementReservation& result);
@@ -378,6 +417,9 @@ public:
     // Reserve one existing derived-geometry ID only while micro admission is
     // live. Ordinary full-body IDs and every World capacity remain unchanged.
     static constexpr std::uint16_t kMicrofragmentBodyId = kFirstMutableBodyId - 1;
+    [[nodiscard]] static constexpr std::uint16_t microfragment_body_id(std::uint32_t slot) noexcept {
+        return static_cast<std::uint16_t>(kMicrofragmentBodyId-slot);
+    }
     static constexpr int kStandaloneRelocationRadius = 8;
     static constexpr int kAttachedRelocationRadius = 64;
     static constexpr std::uint32_t kMaximumRelocationProbes = 1'048'576;
@@ -386,10 +428,11 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
     std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
-    bool micro_cohort_dispatch_{};
+    std::array<std::vector<World::TransientCompositionCell>,kMicrofragmentSlots> micro_slot_occupancy_;
+    bool micro_cohort_dispatch_{}, micro_edit_dispatch_{};
     std::array<World::TransientCompositionCell,kMicrofragmentAtoms*9U> micro_mask_scratch_{};
     [[nodiscard]] Outcome build_microfragment_mask(const FragmentCapture& capture,
-        const MicrofragmentObservation& observation);
+        const MicrofragmentObservation& observation,std::uint32_t slot);
     [[nodiscard]] Outcome merge_microfragment_occupancy();
     [[nodiscard]] std::span<const World::TransientCompositionCell> effective_immutable_occupancy() const noexcept;
     World::TransientCompositionReceipt accepted_composition_{};
@@ -415,6 +458,15 @@ private:
         std::vector<Target> targets;
         std::vector<TerrainReceipt> terrain;
     } fragment_placement_{};
+    struct MicrofragmentRetirementBarrier {
+        struct Target {std::int64_t x{},y{};std::uint64_t witness{};};
+        MicrofragmentRetirementStage stage{MicrofragmentRetirementStage::Empty};
+        MicrofragmentRetirementReservation reservation{};
+        World::TransientCompositionReceipt composition{};
+        std::uint64_t credited_watch_revision{};
+        std::vector<Target> targets;
+        std::vector<TerrainReceipt> terrain;
+    } micro_retirement_{};
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     [[nodiscard]] bool fragment_hold_pending() const noexcept;
     [[nodiscard]] bool non_fragment_barrier_pending() const noexcept;

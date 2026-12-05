@@ -140,9 +140,15 @@ def reduce_lifecycle(report, allow_failed=False):
                     first["transaction"] == str(row["first_transaction"]) and
                     second["transaction"] == str(row["second_transaction"]) and
                     first["transaction"] != second["transaction"], "Repeated transfer custody identity mismatch")
-            require(row["refusal"].get("accepted") is False and
-                    row["refusal"].get("reason") == "active_motion_requires_explicit_edit_barrier",
-                    "Active destination capacity refusal absent")
+            if row.get("active_release_policy") == "witnessed-simultaneous-v1":
+                require(row["refusal"].get("accepted") is False and
+                        row["refusal"].get("reason") == "Stale" and
+                        row.get("refusal_scope") == "stale_source_with_earlier_active_motion",
+                        "Successor stale-source refusal during active native motion absent")
+            else:
+                require("active_release_policy" not in row and row["refusal"].get("accepted") is False and
+                        row["refusal"].get("reason") == "active_motion_requires_explicit_edit_barrier",
+                        "Historical active destination capacity refusal absent")
             require(row.get("automatic_native_wake") is False, "Unqualified native wake claimed")
             first_rest = retired(row["first_rest"], first["atoms"])
             second_rest = retired(row["second_rest"], first["atoms"] + second["atoms"])

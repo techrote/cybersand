@@ -100,7 +100,8 @@ def body(record, inventory, width, expected_pose, resource, instance, space,
     return verify_exact_rectangles(inventory, width, rectangles)
 
 
-def reduce_source_partition(record, motion_domain="stationary"):
+def reduce_source_partition(record, motion_domain="stationary", material_domain=(43,)):
+    require(material_domain in ((43,), (7, 43, 62)), "Unregistered material transfer domain")
     require(record.get("schema") == "cybersand.m5.actual-owner.v1" and
             record.get("ok") is True and record.get("phase") == "Complete" and
             record.get("pending") is False, "Completed actual-owner receipt required")
@@ -110,9 +111,9 @@ def reduce_source_partition(record, motion_domain="stationary"):
     require(c.get("contract_version") == 1 and
             c.get("digest_scheme") == "registry-fragment-atom-fnv64-v1" and
             c.get("owns_material") is False, "Capture authority or digest scheme mismatch")
-    require(all(a["material"] == 43 and a["state_a"] == a["state_b"] == 0 and
+    require(all(a["material"] in material_domain and a["state_a"] == a["state_b"] == 0 and
                 a["temperature"] == 200 and a["role"] == 1 for a in c["atoms"]),
-            "Outside actual ambient RedBrick destination domain")
+            "Outside registered ambient structural destination domain")
     before, after = record["source_before"], record["source_after"]
     require(before.get("owns_inventory") is True and after.get("owns_inventory") is True,
             "Missing authoritative retained source")
@@ -188,8 +189,8 @@ def reduce_source_partition(record, motion_domain="stationary"):
             "motion_domain": motion_domain}
 
 
-def reduce_transfer(record, motion_domain="stationary"):
-    source = reduce_source_partition(record, motion_domain)
+def reduce_transfer(record, motion_domain="stationary", material_domain=(43,)):
+    source = reduce_source_partition(record, motion_domain, material_domain)
     c, canonical, selected = source["capture"], source["canonical"], source["selected"]
     count, tick, pose, width = (source[key] for key in ("count", "tick", "pose", "width"))
     resource, space = source["resource"], source["space"]

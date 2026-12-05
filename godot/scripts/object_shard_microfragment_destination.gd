@@ -6,7 +6,6 @@ extends RefCounted
 const MAX_SLOTS: int = 32
 const MAX_CELLS: int = 1024
 const MAX_SHAPES: int = 256
-const MAX_TRANSACTIONS: int = 4096
 const SERVER: StringName = &"RapierPhysicsServer2D"
 var _owner: WeakRef
 var _space: RID
@@ -14,7 +13,7 @@ var _generation: int = 0
 var _native_instance: int = 0
 var _world_incarnation: int = 0
 var _slots: Dictionary = {}
-var _transactions: Dictionary = {}
+var _last_transaction: int = 0
 var _shapes: Dictionary = {}
 var _fault: String = ""
 var _last_step: int = -1
@@ -126,8 +125,11 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 		if typeof(specification[key]) != TYPE_INT or int(specification[key]) <= 0:
 			return _refuse("identity")
 	var tx: int = int(specification.transaction)
-	if _transactions.has(tx) or _transactions.size() >= MAX_TRANSACTIONS:
-		return _refuse("transaction_reuse_or_capacity")
+	# Native transactions are strictly increasing within this owner lifetime.
+	# A scalar high-water fence rejects every old receipt without accumulating a
+	# permanent history entry for each successfully retired fragment.
+	if tx <= _last_transaction:
+		return _refuse("transaction_reuse_or_order")
 	var owner: RefCounted = _current_owner()
 	if (typeof(specification.completed_tick) != TYPE_INT or int(specification.completed_tick) != owner._native_world.get_tick_index()
 		or typeof(specification.component_digest) != TYPE_STRING or str(specification.component_digest).is_empty()
@@ -200,7 +202,7 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 		_release_shapes(keys)
 		return _refuse("reservation_readback")
 	_slots[tx] = slot
-	_transactions[tx] = true
+	_last_transaction = tx
 	return {"accepted":true,"transaction":tx,"reservation_generation":slot.reservation_generation,"resource_id":rid.get_id(),
 		"cells":int(mass),"shape_count":rectangles.size() / 4,"rectangles":rectangles.duplicate(),"installed":false,"material_credit":false}
 
@@ -356,6 +358,36 @@ func cancel_prepared(transaction: int, reservation_generation: int) -> Dictionar
 	return {"accepted":true,"material_credit":false,"resource_retired":true}
 
 
+func release_acknowledged(transaction: int, reservation_generation: int) -> Dictionary:
+	# The actual native owner has already freed the exact raw body after World
+	# credit and terrain acknowledgement. This helper only releases derived shape
+	# references. A caller-supplied receipt can never authorize that operation.
+	if not _at_boundary() or not _slots.has(transaction):
+		return _refuse("retirement_boundary")
+	var slot: Dictionary = _slots[transaction]
+	if not slot.installed or int(slot.reservation_generation) != reservation_generation:
+		return _refuse("retirement_slot_generation")
+	var owner: RefCounted = _current_owner()
+	var receipt: Dictionary = {}
+	for compact: Dictionary in owner.m5_status().get("microfragments",[]):
+		var observed: Dictionary = compact.get("resource_retirement",{})
+		if (str(observed.get("transaction","")) == str(transaction)
+			and str(observed.get("destination_generation","")) == str(reservation_generation)
+			and str(observed.get("resource_id","")) == str(slot.rid.get_id())):
+			receipt = observed
+			break
+	for field: String in ["body_freed","native_material_committed","terrain_acknowledged","slot_released"]:
+		if not receipt.get(field,false):
+			return _refuse("actual_native_retirement_receipt_required")
+	if str(receipt.get("owner_generation","")) != str(_generation):
+		return _refuse("retirement_owner_generation")
+	_release_shapes(slot.shape_keys)
+	_slots.erase(transaction)
+	return {"accepted":true,"transaction":transaction,"reservation_generation":reservation_generation,
+		"resource_retired":true,"derived_shape_references_released":true,"material_credit":false,
+		"receipt":receipt.duplicate(true)}
+
+
 func _release_shapes(keys: Array[Vector2i]) -> void:
 	for key: Vector2i in keys:
 		_shapes[key].references -= 1
@@ -374,11 +406,15 @@ func close_after_owner_retirement() -> Dictionary:
 		or owner._stepping or owner._interval_dispatch or owner._native_world != null or owner._native_retirement_pending):
 		return _refuse("native_owner_retirement_required")
 	var native_retirement: Dictionary = owner._native_retirement_receipt.get("m5_micro_resource_retirement",{})
+	var native_resources: Dictionary = {}
+	for retired: Dictionary in native_retirement.get("resources",[native_retirement]):
+		if retired.get("body_freed",false):
+			native_resources[str(retired.get("resource_id",""))] = retired
 	for slot: Dictionary in _slots.values():
 		# The native material owner releases its exact stored compact RID at
 		# acknowledged whole-owner retirement. Physical-only controls still
 		# release their own resources here. Pooled shape resources own no matter.
-		if not (native_retirement.get("body_freed",false) and str(native_retirement.get("resource_id","")) == str(slot.rid.get_id())):
+		if not native_resources.has(str(slot.rid.get_id())):
 			PhysicsServer2D.free_rid(slot.rid)
 		_release_shapes(slot.shape_keys)
 	_slots.clear()
@@ -387,6 +423,11 @@ func close_after_owner_retirement() -> Dictionary:
 
 
 func diagnostics() -> Dictionary:
+	var references: int = 0
+	for shape: Dictionary in _shapes.values():
+		references += int(shape.references)
 	return {"slots_cells_shapes":_usage(),"limits":Vector3i(MAX_SLOTS,MAX_CELLS,MAX_SHAPES),"pooled_shapes":_shapes.size(),
+		"pooled_shape_references":references,
 		"fault":_fault,"owner_generation":_generation,"space_id":_space.get_id(),"completed_tick":_last_tick,
-		"physics_step":_last_step,"scope":"physical_resources_only","authoritative_material_cells":0}
+		"physics_step":_last_step,"last_transaction":_last_transaction,
+		"scope":"physical_resources_only","authoritative_material_cells":0}

@@ -133,7 +133,11 @@ void m5_microfragment_single_slot_custody() {
     CHECK(c.edit(240,240,{Material::Acid}).outcome==Outcome::Fenced);
     CHECK(!c.can_detach());
     FragmentReservation other;
-    CHECK(c.prepare_microfragment_hold(parents[1],other)==Outcome::Capacity);
+    // Renaissance successor: the second exact compact reservation is now
+    // independently available; cancellation preserves the historical specimen.
+    CHECK(c.prepare_microfragment_hold(parents[1],other)==Outcome::Accepted);
+    CHECK(other.micro_slot==1 && c.registry().microfragment_count()==1);
+    CHECK(c.cancel_fragment_hold(other)==Outcome::Cancelled);
     CHECK(c.prepare_fragment_hold(parents[1],other)==Outcome::Accepted);
     CHECK(c.cancel_fragment_hold(other)==Outcome::Cancelled);
     CHECK(c.begin_owner_world_tick().outcome==Outcome::Fenced);

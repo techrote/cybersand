@@ -12,6 +12,39 @@ Dictionary micro_observation(const os::MicrofragmentObservation& p) {
     d["pose"]=values({p.x,p.y,p.rotation,p.vx,p.vy,p.angular_velocity});return d;
 }
 
+const char* micro_retirement_phase(ObjectShardM5State::MicroRetirement::Phase p) {
+    using P=ObjectShardM5State::MicroRetirement::Phase;
+    switch(p) {
+    case P::Empty:return "Empty";case P::Prepared:return "Prepared";case P::Frozen:return "Frozen";
+    case P::PartialCredit:return "WorldPartiallyCommitted";case P::Credited:return "WorldCommitted";
+    case P::Terrain:return "TerrainInstalled";case P::Complete:return "Complete";case P::Quarantined:return "Quarantined";
+    }
+    return "Invalid";
+}
+
+Dictionary micro_retirement_status(const ObjectShardM5State::MicroRetirement& r) {
+    Dictionary d;d["phase"]=micro_retirement_phase(r.phase);d["pending"]=r.pending();
+    d["transaction"]=number(r.reservation.transaction);d["slot"]=int(r.reservation.slot);
+    d["destination_generation"]=number(r.reservation.source.resource.destination_generation);
+    d["original_transaction"]=number(r.reservation.source.transaction);
+    d["completed_tick"]=number(r.reservation.completed_tick);
+    d["world_credited_atoms"]=int(r.credited);d["total_atoms"]=int(r.capture.atoms.size());
+    d["source_observation"]=micro_observation(r.reservation.source);
+    d["component_digest"]=number(r.reservation.component_digest);
+    d["projected_origin"]=values({double(r.reservation.projected_x),double(r.reservation.projected_y)});
+    d["maximum_projection_residual"]=r.reservation.maximum_projection_residual;
+    d["projection_residual_limit"]=os::kMicrofragmentRetirementMaxResidual;
+    d["bounds"]=values({double(r.capture.bounds.x),double(r.capture.bounds.y),
+        double(r.capture.bounds.width),double(r.capture.bounds.height)});
+    Array atoms;for(const auto& a:r.capture.atoms)atoms.push_back(atom(a));d["captured_atoms"]=atoms;
+    d["physical_before"]=r.physical_before.duplicate(true);d["physical_frozen"]=r.physical_frozen.duplicate(true);
+    d["progress"]=r.progress.duplicate(true);d["native_credit"]=r.native_credit.duplicate(true);
+    d["native_support"]=r.native_support.duplicate(true);
+    d["installed_terrain"]=r.installed_terrain.duplicate(true);d["receipt"]=r.receipt.duplicate(true);
+    d["scope"]="ambient RedBrick resting native deposition; bounded explicit projection residual";
+    return d;
+}
+
 bool micro_body(RID rid,const os::FragmentCapture& capture,RID space,bool installed,
         os::MicrofragmentInstallation& result,Dictionary& evidence) {
     evidence.clear();evidence["verified"]=false;
@@ -72,6 +105,7 @@ bool micro_body(RID rid,const os::FragmentCapture& capture,RID space,bool instal
     evidence["admitted_space_id"]=number(space.get_id());evidence["shapes"]=shapes;
     evidence["mass"]=mass;evidence["inertia"]=inertia;evidence["com"]=values({com.x,com.y});
     evidence["pose"]=values({p.x,p.y,p.rotation,p.vx,p.vy,p.angular_velocity});
+    evidence["sleeping"]=p.sleeping;
     evidence["contact_resource_ids"]=contacts;
     evidence["shape_policy"]="owner-created enabled exact rectangles; external raw-RID mutation unsupported";
     return true;

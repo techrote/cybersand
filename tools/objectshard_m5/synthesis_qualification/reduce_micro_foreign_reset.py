@@ -24,7 +24,7 @@ CASES = {
 
 def installed_slot(slot, source, resource, owner_generation, destination_generation, transaction):
     require(slot.get("active") is True and slot.get("quarantined") is False and
-            (slot["capacity_slots"], slot["capacity_atoms"], slot["capacity_shapes"]) == (1, 64, 16),
+            slot["capacity_slots"] in (1, 4) and (slot["capacity_atoms"], slot["capacity_shapes"]) == (64, 16),
             "Foreign-reset control changed the admitted compact budget or authority")
     capture = source["capture"]
     require(atoms(slot["inventory"]) == capture["atoms"] and slot["resource_retirement"] == {},

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools/rapier_synthesis"))
 sys.path.insert(0, str(ROOT / "tools/rapier_production"))
+sys.path.insert(0, str(ROOT / "tools/objectshard_m5/native_debris"))
 import qualify
 import native_runtime
 from canonical import verify_capture
@@ -33,6 +34,10 @@ from reduce_micro_foreign_reset import reduce_micro_foreign_reset
 from reduce_partial_native_credit import reduce_partial_native_credit
 from reduce_material_eligibility import reduce_material_eligibility
 from reduce_acid_severance import reduce_acid_severance
+from reduce_renaissance_native import reduce_report as reduce_renaissance_native, adverse_controls as native_renaissance_adverse
+from reduce_micro_roster import reduce_report as reduce_micro_roster, adverse as micro_roster_adverse
+from reduce_micro_reuse import reduce_report as reduce_micro_reuse, adverse as micro_reuse_adverse
+from reduce_micro_contacts import reduce_report as reduce_micro_contacts, adverse as micro_contacts_adverse
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -42,7 +47,8 @@ SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/nat
           "third_party/native-toolchain.lock.json", "third_party/godot-runtime.lock.json",
           "godot/third_party/rapier2d.lock.json", "tools/ci/native_candidate_identity.py",
           "tools/rapier_production/native_runtime.py", "tools/rapier_production/run_msvc.py",
-          "tools/rapier_synthesis/qualify.py", ".github/workflows/objectshard-m5-synthesis.yml"]
+          "tools/rapier_synthesis/qualify.py", ".github/workflows/objectshard-m5-synthesis.yml",
+          ".github/workflows/objectshard-m5-renaissance.yml"]
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
@@ -175,6 +181,11 @@ def native(args):
             "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
             *world_objects,"-o",owner],out))
     records.append(execute_native("native-owner",owner,out,1200))
+    renaissance=out/("native-renaissance-owner"+suffix)
+    records.append(compile_native("compile-native-renaissance-owner",
+        [compiler,*flags,"tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",*object_files]+
+        (["/Fe:"+str(renaissance)] if mode=="msvc" else ["-o",str(renaissance)]),out))
+    records.append(execute_native("native-renaissance-owner",renaissance,out,1200))
     require(source()==identity,"Native source changed during execution")
     summary={"schema":"cybersand.m5.synthesis-native-campaign.v1","source":identity["commit"],
         "tree":identity["tree"],"mode":mode,"ok":True,"records":records,"ordinary_objectshard_tests":list(OBJECT_TESTS),
@@ -298,6 +309,18 @@ def engine(args):
                 reduction=reduce_cost_scopes(report)
             elif marker=="M5_SYNTHESIS_NATIVE_POPULATION":
                 reduction=reduce_native_population(report)
+            elif marker=="M5_RENAISSANCE_NATIVE":
+                reduction=reduce_renaissance_native(report)
+                reduction["adverse_controls"]=native_renaissance_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMPACT_RESULT":
+                reduction=reduce_micro_roster(report)
+                reduction["adverse_controls"]=micro_roster_adverse(report)
+            elif marker=="M5_RENAISSANCE_REUSE_RESULT":
+                reduction=reduce_micro_reuse(report)
+                reduction["adverse_controls"]=micro_reuse_adverse(report)
+            elif marker=="M5_RENAISSANCE_CONTACT_RESULT":
+                reduction=reduce_micro_contacts(report)
+                reduction["adverse_controls"]=micro_contacts_adverse(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":
