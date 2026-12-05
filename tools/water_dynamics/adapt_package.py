@@ -16,9 +16,9 @@ def main():
     if hashes(root)!=manifest["files_sha256"]: raise ValueError("original package inventory mismatch")
     source=manifest["source_commit"]
     script=root/"Start-WaterLab.ps1"
-    script.write_text(r'''$ErrorActionPreference='Stop'
+    launcher=r'''$ErrorActionPreference='Stop'
 $root=$PSScriptRoot
-$source='SOURCE'
+$source='__WATER_SOURCE_PIN__'
 & "$root/tools/acceptance/gentek80_owner.ps1" -Action VerifyPayload -PackagePath $root -ExpectedSource $source
 $base=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('CyberSand-WaterDynamics-'+$source.Substring(0,12))
 $run=Join-Path $base ('run-'+[Guid]::NewGuid().ToString('N'))
@@ -42,7 +42,10 @@ try {
     # Only this invocation's generated project copy; saves live separately.
     Remove-Item -LiteralPath $run -Recurse -Force
 }
-'''.replace("SOURCE",source),encoding="utf-8")
+'''.replace("__WATER_SOURCE_PIN__",source)
+    if "$env:CYBERSAND_SOURCE_REVISION=$source" not in launcher or "__WATER_SOURCE_PIN__" in launcher:
+        raise ValueError("launcher source pin substituted incorrectly")
+    script.write_text(launcher,encoding="utf-8")
     (root/"Verify and Open Workbench.cmd").write_text(
         '@echo off\ncd /d "%~dp0"\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-WaterLab.ps1"\nexit /b %errorlevel%\n',
         encoding="utf-8",newline="\r\n")
