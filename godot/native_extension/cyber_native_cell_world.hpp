@@ -59,7 +59,7 @@ public:
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
-    [[nodiscard]] Dictionary mechanical_interval_status() const;
+    [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
     // Optional same-World native operations, worker exclusive and value-only.
     [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds);
     [[nodiscard]] Dictionary object_shard_status() const;

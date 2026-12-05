@@ -168,7 +168,7 @@ Dictionary CyberNativeCellWorld::mechanical_readback() const {
     return out;
 }
 
-Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
+Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readback) const {
     Dictionary out;
     if (!mechanical_owner()) { out["ok"] = false; out["reason"] = "native_owner_thread"; return out; }
     const char* phase = "idle";
@@ -205,7 +205,13 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
     out["committed_native_operations"] = static_cast<std::int64_t>(mechanical_.committed_native_operations);
     out["native_tick_completed"] = mechanical_.phase == MechanicalPhase::Complete;
     out["fault"] = mechanical_.fault;
-    out["readback"] = mechanical_readback();
+    // Internal scalar-frontier checks do not consume a second cohort export.
+    // Authoritative commit still takes its own independent fresh readback.
+    // Adverse held/partial/retired states always retain complete diagnostics.
+    if (include_readback || mechanical_.phase == MechanicalPhase::Held ||
+        mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Retired)
+        out["readback"] = mechanical_readback();
+    else out["observation_scope"] = "native-interval-frontier";
     return out;
 }
 
