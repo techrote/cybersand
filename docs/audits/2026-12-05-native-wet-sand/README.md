@@ -4,9 +4,10 @@ Status: **experimental, opt-in, default off.** A port of the wet-Sand behaviour 
 
 ## Behaviour
 - **Soaking.** Sand with a Water cell above, below, left or right becomes soaked (`state_a` = 255) when it updates.
-- **Soaked Sand** (`state_a` ≥ 200) falls only on alternate ticks, by strict tick parity, so it sinks slowly through Water. A lone grain is never quiet long enough for its chunk to fall asleep mid-fall.
+- **Soaked Sand** (`state_a` ≥ 200) falls only on alternate ticks, using one tick parity for all columns (per-column parity striped a falling slug), so it sinks slowly through Water. A lone grain is never quiet long enough for its chunk to fall asleep mid-fall.
 - **Wet Sand** (`state_a` > 0) slides sideways only 1 time in 16, so it clumps and holds steeper banks.
-- **Drying.** Away from Water, each update has a 1-in-16 chance to lower `state_a` by 16, so fully soaked Sand dries in about 256 updates. Sand only updates while its chunk is awake, so resting wet Sand stays wet and costs nothing.
+- **Drying.** Away from Water, each update has a 1-in-64 chance to lower `state_a` by 8, so fully soaked Sand dries in about 2,000 updates (owner feedback). The first rate, 1 in 16 by 16, dried too quickly. Sand only updates while its chunk is awake, so resting wet Sand stays wet and costs nothing.
+- **Submerged piles stay wet.** Sand under soaked Sand also soaks, so wetness seeps down through a pile under Water and its buried base never dries while Water covers the top.
 - **Rendering.** Sand's visual state byte now carries `state_a`, and the palette shader darkens wet Sand.
 
 ## Switch and ownership
@@ -24,3 +25,11 @@ Status: **experimental, opt-in, default off.** A port of the wet-Sand behaviour 
 - No Workbench UI toggle yet; launch flag only. Not wired into level saves or gameplay presets.
 - Only `Material::Sand` takes part (not Dust, Salt and the like), and only native Water wets it (not Brine or other liquids).
 - Washing (fast Water carrying Sand) and the Salva-specific coupling are not ported. They depend on particle velocities.
+
+## Owner observations on the first build (2026-12-05), for an integrator
+Owner screenshots and a [comment on #955](https://github.com/techrote/cybersand/pull/955). The owner described the drying as "amazing". Per-solver sinking behaviour:
+- **Wave flow:** only a tiny trickle of Sand sinks into standing Water (isolated grains inside the pool). Brushing Sand over Water made a flickering, strobing slug until it landed. The per-column alternate-tick fall was the suspected cause of the stripes; it now uses one parity for all columns. Not re-verified.
+- **PressureFlow:** Sand does not sink at all. It only reaches the pool floor by falling into voids and cavitation made by waves and sloshing. Tall wet Sand spires stand in and above the Water.
+- **FreeMass:** roughly the same as Wave flow, with the same flicker.
+
+These come from each Water law's density exchange with powders, not from wet Sand itself: the same sinking limits apply with the switch off. Making Sand sink believably needs a per-law fix in how Water yields cells to falling powder.
