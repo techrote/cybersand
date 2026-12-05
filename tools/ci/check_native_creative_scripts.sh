@@ -39,7 +39,8 @@ for script in \
     tests/test_paint_editor_shapes.gd \
     tests/bench_native_creative_authoring.gd \
     tests/bench_native_authoring_hotpath_004.gd \
-    tests/test_creative_procedural_gallery.gd; do
+    tests/test_creative_procedural_gallery.gd \
+    tests/run_native_creative_owner.gd; do
     run_check "$(basename "$script" .gd)" --script "res://$script" --check-only
 done
 printf 'NATIVE_CREATIVE_SCRIPT_COMPILE_PASS %s\n' "$(git rev-parse HEAD)" | tee "$output/receipt.txt"

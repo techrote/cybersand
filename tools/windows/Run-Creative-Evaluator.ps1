@@ -129,7 +129,7 @@ if ($Action -eq 'Open') {
                 throw "Invalid rendered receipt: $label"
             }
             $rows.Add($r)
-            @($rows) | ConvertTo-Json -Depth 20 | Set-Content -Encoding UTF8 (Join-Path $runRoot 'raw-trials.json')
+            $rows.ToArray() | ConvertTo-Json -Depth 20 | Set-Content -Encoding UTF8 (Join-Path $runRoot 'raw-trials.json')
         }
     }
     $medians=@()
