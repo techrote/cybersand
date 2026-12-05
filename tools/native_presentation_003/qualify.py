@@ -74,6 +74,7 @@ def main() -> int:
     parser.add_argument("--expected-head", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--engine-dir", type=Path, required=True)
+    parser.add_argument("--prepare-only", action="store_true")
     opt = parser.parse_args()
     out = opt.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -110,7 +111,7 @@ def main() -> int:
         raise RuntimeError("engine version mismatch: "+version)
     evidence = {"head":head,"tree":git("rev-parse","HEAD^{tree}").decode().strip(),
                 "intake":BASE,"host":platform.platform(),"godot":version,
-                "engine_sha256":digest(binary),"native_sha256":ledger["sha256"],
+                "engine_sha256":digest(binary),"engine_path":str(binary),"native_sha256":ledger["sha256"],
                 "native_source_input_count":len(sources),"rapier_sha256":spec["rapier_sha"],
                 "scope":"Focused graphical correctness, hosted software graphics not physical NVIDIA evidence.",
                 "cases":{}}
@@ -124,7 +125,11 @@ def main() -> int:
         ("pressure-policy",base+["--headless","--script","res://tests/test_native_presentation_003.gd"],180,"NATIVE_PRESENTATION_003:"),
         ("graphics",base+["--rendering-method","gl_compatibility","--rendering-driver",spec["driver"],
                           "--audio-driver","Dummy","--script","res://tests/test_native_presentation_003_render.gd"],900,"NATIVE_PRESENTATION_RENDER:"),
+        ("depth-graphics",base+["--rendering-method","gl_compatibility","--rendering-driver",spec["driver"],
+                          "--audio-driver","Dummy","--script","res://tests/test_depth_compact_publication_render.gd"],900,"DEPTH_PUBLICATION:"),
     ]
+    if opt.prepare_only:
+        cases = cases[:1]
     for name,cmd,timeout,marker in cases:
         evidence["cases"][name]=run(cmd,out/(name+".log"),env,timeout,marker)
         (out/"qualification.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf-8")
