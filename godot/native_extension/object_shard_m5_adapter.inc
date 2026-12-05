@@ -122,9 +122,21 @@ Dictionary body(RigidBody2D* node,const os::Shard& shard,const os::PoseSample& p
 
 
 Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
+    return object_shard_m5_readback(true,true);
+}
+
+Dictionary CyberNativeCellWorld::object_shard_m5_presentation_status(bool include_motion) const {
+    return object_shard_m5_readback(false,include_motion);
+}
+
+Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include_motion) const {
     using namespace m5_bridge;
     Dictionary d;d["schema"]="cybersand.m5.actual-owner.v1";d["experimental"]=true;
     d["enabled"]=bool(object_shard_m5_);d["ordinary_full_body_limit"]=16;
+    if(!full) {
+        d["observation_scope"]="bounded presentation; completed ownership, no live resource verification";
+        d["motion_requested"]=include_motion;
+    }
     if(!Thread::is_main_thread()||!mechanical_owner()||!shard_owner()||!world_) {
         d["ok"]=false;d["reason"]="exclusive_main_owner_required";return d;
     }
@@ -153,9 +165,11 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
         compact["completed_native_tick"]=number(micro.completed_native_tick);
         compact["retirement_pending"]=micro.retirement_pending;
         compact["world_credited_atoms"]=int(micro.world_credited_atoms);
-        compact["installation"]=resource.installation.duplicate(true);
-        compact["resource_retirement"]=resource.retirement.duplicate(true);
-        if(micro.active&&resource.resource.is_valid()) {
+        if(full) {
+            compact["installation"]=resource.installation.duplicate(true);
+            compact["resource_retirement"]=resource.retirement.duplicate(true);
+        }
+        if(full&&micro.active&&resource.resource.is_valid()) {
             os::MicrofragmentInstallation actual;Dictionary physical;
             micro_body(resource.resource,micro.capture,s.space,true,actual,physical);compact["physical"]=physical;
         }
@@ -170,14 +184,16 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
     d["microfragment_capacity_slots"]=int(os::kMicrofragmentSlots);
     d["microfragment_capacity_atoms"]=int(os::kMicrofragmentSlots*os::kMicrofragmentAtoms);
     d["microfragment_capacity_shapes"]=int(os::kMicrofragmentSlots*os::kMicrofragmentShapes);
-    d["retirement"]=micro_retirement_status(s.micro_retirement);
-    d["native_edit"]=native_edit_status(c,s);
+    d["retirement"]=micro_retirement_status(s.micro_retirement,full);
+    d["native_edit"]=native_edit_status(c,s,full);
     d["transaction"]=number(s.reservation.transaction);
     d["destination_generation"]=number(s.reservation.generation);
     d["micro_slot"]=int(s.reservation.micro_slot);
     d["source_resource_id"]=number(s.source_resource);d["source_object_id"]=number(s.source_object);
     d["world_incarnation"]=number(s.reservation.world_incarnation);
-    d["owner_generation"]=number(s.owner_generation);d["capture"]=capture(s.candidate);
+    d["owner_generation"]=number(s.owner_generation);
+    if(full) {
+    d["capture"]=capture(s.candidate);
     d["source_before"]=s.source_before.duplicate(true);
     if(const auto* source=c.registry().find(s.reservation.source))d["source_after"]=inventory(*source);
     d["physical_before"]=s.physical_before.duplicate(true);d["physical_frozen"]=s.physical_frozen.duplicate(true);
@@ -185,6 +201,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
     d["last_credit_progress"]=s.last_credit_progress.duplicate(true);
     d["physical_credit_source"]=s.physical_credit_source.duplicate(true);
     d["native_credit"]=s.native_credit.duplicate(true);d["installed_terrain"]=s.installed_terrain.duplicate(true);
+    }
     const auto& hold=c.registry().fragment_hold();Array held;
     for(const auto& a:hold.inventory())held.push_back(atom(a));
     d["held_inventory"]=held;d["held_atoms"]=held.size();d["committed_atoms"]=hold.committed_atoms;
@@ -208,7 +225,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
         d["debris_stats"]=stats;d["motion_active"]=number(s.debris->active());
         d["motion_storage_lower_bound"]=number(s.debris->storage_lower_bound());
         d["motion_held"]=s.debris->held();
-        try{
+        if(include_motion) try{
             const auto observation=s.debris->completed();Array motion;
             for(const auto& p:observation.motion){
                 Dictionary item;const auto cell=m5_debris::world_v2::floor_cell(p.q);
@@ -224,10 +241,13 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
 }
 
 Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
-        const Dictionary& identity,Object* source_body,const Array& terrain_nodes) try {
+        const Dictionary& identity,Object* source_body,const Array& terrain_nodes,bool full_evidence) try {
     using namespace m5_bridge;
     auto refuse=[&](const char* reason){
-        Dictionary d;d["ok"]=false;d["accepted"]=false;d["reason"]=reason;return d;
+        // Opt-in bounded orchestration may only abbreviate successful,
+        // uninterrupted progress. Refusals expose the current full custody.
+        auto d=full_evidence?Dictionary{}:object_shard_m5_status();
+        d["ok"]=false;d["accepted"]=false;d["reason"]=reason;return d;
     };
     auto outcome=[&](os::Outcome value){
         auto d=refuse(os::outcome_name(value));d["outcome"]=os::outcome_name(value);return d;
@@ -239,6 +259,13 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         mechanical_.phase==MechanicalPhase::Ready||mechanical_.phase==MechanicalPhase::Prepared||mechanical_.phase==MechanicalPhase::AwaitingNativeTick||
         mechanical_.phase==MechanicalPhase::Partial||mechanical_.phase==MechanicalPhase::Held)
         return refuse("mechanical_interval_pending");
+    // This flag changes successful return serialization only. Every actual
+    // owner/phase/resource/material check below is identical in both modes.
+    // Refusals and exceptional custody retain their complete existing evidence.
+    auto successful_status=[&]() {
+        const bool partial=object_shard_m5_&&object_shard_m5_->phase==Phase::PartialCredit;
+        return full_evidence||partial?object_shard_m5_status():object_shard_m5_presentation_status(false);
+    };
     auto& c=*shard_lab_->coordinator_;const auto proof=c.m4_owner_readback();
     std::uint64_t native{},generation{},world_id{};
     // Godot RefCounted ObjectIDs use the high uint64 bit. Variant carries the
@@ -259,7 +286,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
                 object_shard_m5_->debris->before_managed_edit();
             if(!allowed)return refuse("motion_claim_boundary");
         }
-        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+        auto d=successful_status();d["ok"]=true;d["accepted"]=true;return d;
     }
     #include "object_shard_m5_native_edit.inc"
     #include "object_shard_m5_native_wake.inc"
@@ -336,7 +363,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         s.launch_velocities=std::move(launch);
         s.physical_frozen={};s.physical_after={};s.last_credit_progress={};s.physical_credit_source={};
         s.native_credit.clear();s.installed_terrain.clear();
-        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+        auto d=successful_status();d["ok"]=true;d["accepted"]=true;return d;
     }
 
     if(!object_shard_m5_)return refuse("no_transfer");
@@ -526,7 +553,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(!motion_complete){auto d=object_shard_m5_status();d["ok"]=false;d["accepted"]=false;
             d["reason"]="material_credited_motion_admission_incomplete";return d;}
     }else return refuse("unknown_operation");
-    auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+    auto d=successful_status();d["ok"]=true;d["accepted"]=true;return d;
 }catch(const std::exception& error){
     if(object_shard_m5_&&object_shard_m5_->native_edit.pending)
         object_shard_m5_->native_edit.quarantined=true;

@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Source-matched Linux/Windows rendered M5 gallery with independent readback.
+
+Linux requires an existing display, for example xvfb-run around this command.
+Windows uses the actual engine display. Neither route is owner GPU acceptance.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import struct
+import zlib
+
+import build_and_run as campaign
+from reduce_scene_gallery import MARKER, SCENES, adverse, reduce_report
+
+
+def png_identity(path, expected=(1920, 1080)):
+    """Validate complete PNG framing and every chunk CRC before recording bytes."""
+    data = path.read_bytes()
+    campaign.require(data[:8] == b"\x89PNG\r\n\x1a\n", "Capture is not a PNG")
+    offset, chunks, dimensions, image_bytes = 8, [], None, 0
+    while offset < len(data):
+        campaign.require(offset + 12 <= len(data), "Truncated capture chunk")
+        length = struct.unpack(">I", data[offset:offset + 4])[0]
+        end = offset + 12 + length
+        campaign.require(end <= len(data), "Truncated capture payload")
+        kind, payload = data[offset + 4:offset + 8], data[offset + 8:offset + 8 + length]
+        crc = struct.unpack(">I", data[end - 4:end])[0]
+        campaign.require(zlib.crc32(kind + payload) & 0xffffffff == crc, "Capture chunk CRC mismatch")
+        if not chunks:
+            campaign.require(kind == b"IHDR" and length == 13, "Capture has no initial IHDR")
+            dimensions = struct.unpack(">II", payload[:8])
+        if kind == b"IDAT":
+            image_bytes += length
+        chunks.append(kind)
+        offset = end
+        if kind == b"IEND":
+            campaign.require(length == 0 and end == len(data), "Capture has data after IEND")
+            break
+    campaign.require(chunks and chunks[-1] == b"IEND" and image_bytes > 0, "Capture is incomplete")
+    campaign.require(dimensions == tuple(expected), "Capture dimensions differ from its actual rendered observation")
+    return {"file": path.name, "bytes": len(data), "sha256": campaign.digest(path),
+            "width": dimensions[0], "height": dimensions[1]}
+
+
+def run(args, out, report):
+    require = campaign.require
+    identity = campaign.source()
+    qualification = args.qualification.resolve()
+    q = json.loads(qualification.read_text(encoding="utf-8"))
+    platform = "windows" if os.name == "nt" else "linux"
+    require(q.get("ok") is True and q.get("platform") == platform and
+            q.get("source") == identity["commit"] and q.get("tree") == identity["tree"],
+            "Passing exact-source engine campaign for this platform required")
+    require(json.loads((qualification.parent / "source.json").read_text(encoding="utf-8")) == identity,
+            "Qualified source input inventory differs from the current executable source")
+    runtime_path = qualification.parent / "runtime-identity.json"
+    runtime = json.loads(runtime_path.read_text(encoding="utf-8"))
+    require(runtime["source"] == identity["commit"] and runtime["tree"] == identity["tree"] and
+            runtime["platform"] == platform, "Qualified runtime receipt source/platform mismatch")
+    godot, engine = campaign.qualify.prepare_engine(args.godot_archive.resolve())
+    godot = Path(godot).resolve()
+    require(engine == runtime["engine"], "Rendered engine/archive differs from the qualified bytes")
+    executable = godot.with_name(godot.name.replace("_console.exe", ".exe")) if platform == "windows" else godot
+    executable_sha = engine["runtime_sha256"] if platform == "windows" else engine["binary_sha256"]
+    require(campaign.digest(executable) == executable_sha, "Actual engine executable identity mismatch")
+    native = (campaign.ROOT / "godot" / runtime["native"]["runtime_path"]).resolve()
+    require(native.is_relative_to(campaign.ROOT / "godot/addons/cybersand_native/bin") and
+            campaign.digest(native) == q["native_runtime_sha256"] == runtime["native"]["runtime_sha256"] and
+            native.stat().st_size == runtime["native"]["runtime_size"],
+            "Rendered native extension differs from qualified bytes")
+    rapier_manifest = campaign.ROOT / "godot/addons/godot-rapier2d" / ("runtime-provenance." + platform + ".json")
+    rapier = json.loads(rapier_manifest.read_text(encoding="utf-8"))
+    rapier_path = campaign.ROOT / rapier["artifact"]
+    selected = campaign.qualify.selected_rapier()
+    require(selected == runtime["selected_rapier"] and
+            campaign.digest(rapier_manifest) == runtime["rapier_manifest_sha256"] and
+            campaign.digest(rapier_path) == rapier["sha256"] == runtime["rapier_runtime_sha256"] == q["rapier_runtime_sha256"] and
+            rapier_path.stat().st_size == rapier["size"], "Rendered selected Rapier custody differs")
+    require("oid sha256:" + rapier["sha256"] in campaign.git("show", "HEAD:" + rapier["artifact"]),
+            "Rendered selected Rapier pointer differs")
+    require(campaign.digest(godot) == rapier["godot_sha256"] and engine["version"] == rapier["godot_version"],
+            "Rendered engine differs from selected Rapier engine")
+    report.update(source=identity["commit"], tree=identity["tree"], platform=platform,
+                  qualification_sha256=campaign.digest(qualification), runtime_receipt_sha256=campaign.digest(runtime_path),
+                  engine=engine, native_runtime_sha256=campaign.digest(native),
+                  rapier_runtime_sha256=campaign.digest(rapier_path), selected_rapier=selected)
+    campaign.write(out / "source.json", identity)
+    campaign.write(out / "runtime-identity.json", runtime)
+    captures = out / "captures"
+    captures.mkdir()
+    environment_keys = ["CYBERSAND_M5_GALLERY_CAPTURE", "LIBGL_ALWAYS_SOFTWARE"]
+    prior = {key: os.environ.get(key) for key in environment_keys}
+    os.environ[environment_keys[0]] = str(captures)
+    if platform == "linux":
+        os.environ[environment_keys[1]] = "1"
+    command = [str(godot), "--audio-driver", "Dummy", "--path", str(campaign.ROOT / "godot"),
+               "--rendering-method", "gl_compatibility", "--resolution", "1920x1080"]
+    if args.rendering_driver:
+        command.extend(["--rendering-driver", args.rendering_driver])
+    command.extend(["--script", "res://tests/test_object_shard_m5_scene_gallery.gd"])
+    label = "actual-" + platform + "-rendered-gallery"
+    try:
+        process = campaign.qualify.execute(label, command, out, 900, MARKER.strip(), cwd=campaign.ROOT)
+    finally:
+        for key, value in prior.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+    report["process"] = process
+    require(process["status"] == "pass", "Actual rendered gallery failed; original process receipt and log retained")
+    terminal = campaign.terminal((out / (label + ".log")).read_text(encoding="utf-8"), MARKER.strip())
+    require(terminal.get("display") not in (None, "", "headless") and terminal.get("renderer") == "gl_compatibility",
+            "Gallery did not execute on an actual Compatibility display")
+    observed_engine = terminal["engine_version_info"]
+    version = engine["version"].split(".")
+    require(observed_engine["major"] == int(version[0]) and observed_engine["minor"] == int(version[1]) and
+            observed_engine["status"] == version[-3] and observed_engine["build"] == version[-2] and
+            len(version[-1]) >= 9 and observed_engine["hash"].startswith(version[-1]) and
+            terminal["platform"].lower() == platform, "Actual rendered engine version/platform mismatch")
+    require(Path(terminal["executable_path"]).resolve() == executable and
+            Path(terminal["project_path"]).resolve() == (campaign.ROOT / "godot").resolve(),
+            "Actual rendered executable/project path mismatch")
+    reduction = reduce_report(terminal)
+    reduction["adverse_controls"] = adverse(terminal)
+    campaign.write(out / "independent-gallery.json", reduction)
+    expected = [scene[0] for scene in SCENES]
+    require([item["case"] for item in terminal.get("captures", [])] == expected,
+            "All eight registered rendered gallery captures are required in order")
+    actual = []
+    for item in terminal["captures"]:
+        path = Path(item["path"]).resolve()
+        require(path.parent == captures and path.name == "m5-gallery-" + item["case"] + ".png" and item["saved"] is True,
+                "Capture escaped its registered evidence path or was not saved")
+        observed = item["display"]
+        dimensions = [item["width"], item["height"]]
+        window = observed["window_pixels"]
+        require(dimensions == observed["rendered_viewport_pixels"] and observed["configured_target"] == [1920, 1080]
+                and len(window) == 2 and all(type(value) is int and value > 0 for value in window)
+                and dimensions[0] <= window[0] and dimensions[1] <= window[1],
+                "Actual capture/window observation dimensions disagree")
+        if platform == "linux":
+            require(dimensions == [1920, 1080], "Linux display did not exercise the required 1920 by 1080 target")
+        else:
+            require(1024 <= dimensions[0] <= 1920 and 576 <= dimensions[1] <= 1080,
+                    "Hosted Windows display is outside the reviewed actual-pixel domain")
+        row = png_identity(path, dimensions)
+        scene_layout = terminal["records"][len(actual)]["layout"]
+        logical = scene_layout["viewport"]
+        require(observed["logical_size"] == logical, "Rendered logical viewport differs from observed Control geometry")
+        scale = [dimensions[axis] / logical[axis] for axis in (0, 1)]
+        row["logical_viewport"] = logical
+        row["logical_to_rendered_scale"] = scale
+        row["minimum_control_pixels"] = [min(control["rectangle"][axis + 2] * scale[axis]
+                                              for control in scene_layout["controls"]) for axis in (0, 1)]
+        row["control_count"] = len(scene_layout["controls"])
+        row.update(case=item["case"], display_observation=observed)
+        actual.append(row)
+    require(len({item["sha256"] for item in actual}) == 8, "Different gallery scenes reuse identical rendered bytes")
+    require({p.name for p in captures.iterdir()} == {item["file"] for item in actual},
+            "Unregistered captures appeared in the evidence directory")
+    require(campaign.source() == identity and campaign.digest(native) == report["native_runtime_sha256"] and
+            campaign.digest(rapier_path) == report["rapier_runtime_sha256"] and campaign.digest(executable) == executable_sha,
+            "Executable source/runtime changed during actual rendering")
+    report.update(ok=True, status="PASS", captures=actual, display=terminal["display"],
+                  renderer=terminal["renderer"], rendering_driver=terminal["rendering_driver"],
+                  independent_reduction_sha256=campaign.digest(out / "independent-gallery.json"),
+                  actual_assertions=terminal["checks"], adverse_controls=len(reduction["adverse_controls"]),
+                  target_resolution_exercised=all((item["width"], item["height"]) == (1920, 1080) for item in actual))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot-archive", type=Path, required=True)
+    parser.add_argument("--qualification", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--rendering-driver", choices=["opengl3", "opengl3_angle"])
+    args = parser.parse_args()
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    report = {"schema": "cybersand.m5.renaissance-graphical-gallery.v1", "ok": False, "status": "INCOMPLETE",
+              "scope": "Actual hosted Compatibility rendering and bounded gallery readback; no owner GPU/FPS acceptance",
+              "owner_physical_acceptance": False, "production_admission": False}
+    try:
+        run(args, out, report)
+    except Exception as error:
+        report.update(status="FAIL", error=type(error).__name__ + ": " + str(error))
+        raise
+    finally:
+        campaign.write(out / "graphical-gallery.json", report)
+        print("M5_GRAPHICAL_GALLERY " + json.dumps(report, sort_keys=True), flush=True)
+
+
+if __name__ == "__main__":
+    main()

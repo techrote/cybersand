@@ -1,0 +1,385 @@
+extends "res://tests/test_object_shard_m5_destruction_tools.gd"
+
+## Actual authored scene population, native environmental inputs and user control
+## witnesses. This supplements, and does not replace, the retained 405 trajectories.
+const Gallery = preload("res://scripts/object_shard_m5_scene_gallery.gd")
+const GALLERY_WORKERS: Array[int] = [1,2,4,6,1,2,4,6]
+var gallery_records: Array[Dictionary] = []
+var gallery_captures: Array[Dictionary] = []
+
+
+func gallery_observation() -> Dictionary:
+	var frame: Dictionary = workshop._owner.material_snapshot()
+	var water: Dictionary = workshop._world.water_experiment_observation(Vector2i.ZERO,workshop._extent)
+	var water_units: int = int(water.get("water_integer",0))
+	var full: Array[Dictionary] = []
+	var water_contacts: Array[Dictionary] = []
+	for shard: Dictionary in frame.shards:
+		if not shard.owns_inventory:
+			continue
+		for index: int in range(shard.materials.size()):
+			if int(shard.materials[index]) == 3:
+				water_units += int(shard.states_a[index])
+		full.append({"id":str(shard.id),"generation":str(shard.generation),"material_revision":str(shard.material_revision),
+			"position":[shard.position_x,shard.position_y],"rotation":shard.rotation,"velocity":[shard.vx,shard.vy],
+			"angular_velocity":shard.angular_velocity,"mass":shard.mass,"inertia":shard.inertia,
+			"width":shard.width,"height":shard.height,"materials":Array(shard.materials),
+			"states_a":Array(shard.states_a),"states_b":Array(shard.states_b),"temperature":Array(shard.temperature),
+			"roles":Array(shard.roles),"geometry_revision":str(shard.geometry_revision),
+			"applied_physics_revision":str(shard.applied_physics_revision),"has_body":shard.has_body})
+		if water_units>0:
+			var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
+			for cell: int in range(shard.roles.size()):
+				if int(shard.roles[cell])!=1:
+					continue
+				var center: Vector2 = pose*(Vector2(cell%int(shard.width),cell/int(shard.width))+Vector2(0.5,0.5))
+				var point := Vector2i(center.floor())
+				for offset: Vector2i in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+					var neighbour: Vector2i = point+offset
+					if water_contacts.size()<64 and workshop._world.stored_material_at(neighbour.x,neighbour.y)==3:
+						water_contacts.append({"body_id":str(shard.id),"local_cell":cell,"structural_world_cell":[point.x,point.y],
+							"native_water_cell":[neighbour.x,neighbour.y],"actual_water":workshop._world.object_shard_inspect_cell(neighbour)})
+	var acid: Array[Dictionary] = []
+	if int(frame.world_material_counts[12])>0:
+		var native: Dictionary = workshop._world.diagnostic_snapshot(Vector2i.ZERO,workshop._extent,false)
+		var cells: PackedByteArray = native.cells
+		for cell: int in range(cells.size()):
+			if int(cells[cell])==12:
+				var point := Vector2i(cell%workshop._extent.x,cell/workshop._extent.x)
+				acid.append({"position":[point.x,point.y],"actual":workshop._world.object_shard_inspect_cell(point)})
+	return {"tick":workshop._world.get_tick_index(),"physics_step":workshop._owner._manual_step_count,
+		"counts":complete_inventory(workshop._owner).complete_material_counts,"world_counts":Array(frame.world_material_counts),
+		"full":full,"physical":tool_snapshot().full_physical,"accounting":frame.accounting.duplicate(true),
+		"water":water,"water_units":water_units,"water_contacts":water_contacts,"acid":acid,
+		"liquid_policy":workshop._world.get_liquid_solver_policy(),
+		"wave":workshop._world.get_wave_flow_status(),"full_count":workshop._owner._material_bodies.size(),
+		"native_instance_id":str(workshop._world.get_instance_id()),"space_id":str(workshop._owner._space.get_id())}
+
+
+func gallery_intervals(count: int, key: String) -> bool:
+	for interval: int in range(count):
+		var before: int = workshop._world.get_tick_index()
+		var before_physics: int = workshop._owner._manual_step_count
+		if not check(workshop._step(),key+":actual shared interval accepted"):
+			return false
+		check(workshop._world.get_tick_index()==before+1,key+":exactly one native interval")
+		check(workshop._owner._manual_step_count==before_physics+workshop._segments,key+":configured selected mechanical segments")
+	return true
+
+
+func gallery_drained() -> bool:
+	for pump: int in range(40):
+		if workshop._authoring_queue.is_empty() and not workshop._native_edit_pumping:
+			return not workshop._stopped
+		workshop._pump_renaissance_work()
+	return false
+
+
+func gallery_native_cells(points: Array[Vector2i]) -> Array[Dictionary]:
+	var observed: Array[Dictionary] = []
+	for point: Vector2i in points:
+		observed.append({"position":[point.x,point.y],"actual":workshop._world.object_shard_inspect_cell(point),
+			"stored_material":workshop._world.stored_material_at(point.x,point.y),
+			"mask":workshop._world.rigid_body_id_at(point.x,point.y)})
+	return observed
+
+
+func gallery_case(index: int) -> void:
+	var scenario: int = Gallery.FIRST_SCENARIO+index
+	var recipe: Dictionary = Gallery.recipe(scenario)
+	var key: String = str(recipe.key)
+	workshop._scenario = scenario
+	workshop._workers = GALLERY_WORKERS[index]
+	workshop._replace_world()
+	var record: Dictionary = {"case_id":"M5-R2-gallery-"+key+"-v1","key":key,
+		"workers_requested":GALLERY_WORKERS[index],"segments":workshop._segments,
+		"environment":recipe.environment,"expected_bodies":recipe.expected_bodies,
+		"startup_failures":workshop._failures.duplicate(),"notice":workshop._notice.text}
+	gallery_records.append(record)
+	if not check(not workshop._stopped,key+":actual scene authoring and population accepted"):
+		return
+	check(workshop._active_workers==GALLERY_WORKERS[index],key+":native requested worker configuration installed")
+	check(workshop._owner._material_bodies.size()==int(recipe.expected_bodies),key+":exact authored coherent population")
+	check(not workshop._auto_route_after_cut and not workshop._auto_retire_resting,key+":representation policies remain opt-in")
+	record["authored_receipt"] = workshop._gallery_authored_receipt.duplicate(true)
+	var initial: Dictionary = gallery_observation()
+	record["initial"] = initial
+	var expected: Array = initial.counts.duplicate()
+	for material: int in [1,2,3,7,12,43,62]:
+		var expected_count: int = int(workshop._gallery_authored_receipt.authored_material_counts.get(material,0))+(2048 if material==1 else 0)
+		check(int(initial.counts[material])==expected_count,key+":native plus coherent exact authored material %d" % material)
+	for physical: Dictionary in initial.physical:
+		check(physical.installed and not physical.geometry.is_empty(),key+":actual selected-space material resource")
+	if key == "industrial-demolition":
+		var empty_point: Vector2 = workshop._world_sprite.to_global(Vector2(50.5,143.5))
+		var frame_point: Vector2 = workshop._world_sprite.to_global(Vector2(48.5,138.5))
+		record["occupied_selection"] = {"empty":workshop._renaissance_body_at(empty_point),"frame":workshop._renaissance_body_at(frame_point),
+			"empty_mask":workshop._world.rigid_body_id_at(50,143),"empty_native":workshop._world.object_shard_inspect_cell(Vector2i(50,143))}
+		check(record.occupied_selection.empty.is_empty() and not record.occupied_selection.frame.is_empty(),
+			"occupied-cell selection passes through empty frame bounds")
+	var support: Array[Vector2i] = Gallery.support_cells(recipe,0)
+	if not support.is_empty():
+		record["support_before"] = gallery_native_cells(support)
+		var queued: Dictionary = workshop._remove_gallery_supports()
+		record["support_queue"] = queued
+		check(queued.get("accepted",false) and not queued.get("committed",true),key+":support gesture queues before material mutation")
+		check(gallery_observation().counts==initial.counts,key+":queue preparation preserves exact complete census")
+		check(gallery_drained(),key+":bounded native support authoring completes")
+		expected[1] -= support.size()
+		record["after_support"] = gallery_observation()
+		record["support_after"] = gallery_native_cells(support)
+		check(record.after_support.counts==expected,key+":support erasure is exact explicit native Wall sink")
+		var refused: Dictionary = workshop._remove_gallery_supports()
+		record["support_repeat_refusal"] = refused
+		check(not refused.get("accepted",true) and str(refused.get("reason",""))=="marked_support_changed",key+":stale support marker cannot erase replacement matter")
+		check(gallery_observation().counts==expected and workshop._authoring_queue.is_empty(),key+":repeated support refusal makes no write")
+	if key == "acid-undercut":
+		record["reagent_queue"] = workshop._add_gallery_reagent()
+		check(record.reagent_queue.get("accepted",false) and gallery_drained(),"actual marked Acid charges complete")
+		var points: Array[Vector2i] = []
+		for cell: Dictionary in recipe.reagent:
+			points.append(cell.position)
+		record["reagent_readback"] = gallery_native_cells(points)
+		expected[12] += recipe.reagent.size()
+		check(gallery_observation().counts==expected,"three native Acid sources close authored material census")
+		record["reagent_repeat_refusal"] = workshop._add_gallery_reagent()
+		check(not record.reagent_repeat_refusal.get("accepted",true),"occupied Acid inlet refuses repeated overwrite")
+	var intervals: int = 180 if key=="acid-undercut" else 120
+	record["continued"] = gallery_intervals(intervals,key)
+	record["final"] = gallery_observation()
+	record["intervals"] = intervals
+	check(int(record.final.tick)==int(initial.tick)+intervals,key+":complete actual continuation population")
+	if key == "acid-undercut":
+		var losses: Dictionary = {}
+		var total_loss: int = 0
+		for material: int in [7,43,62]:
+			losses[material] = int(initial.counts[material])-int(record.final.counts[material])
+			total_loss += int(losses[material])
+			check(int(losses[material])>=0,"native corrosion never creates structural target material")
+		record["observed_corrosion_losses"] = losses
+		check(total_loss>0,"actual gallery Acid input causes structural material loss through existing chemistry")
+		check(int(record.final.full_count)>int(initial.full_count),"actual chemical severance admits additional continuing coherent fragments")
+		for material: int in [7,43,62]:
+			check(int(record.final.accounting.destroyed[material])-int(initial.accounting.destroyed[material])==int(losses[material]),
+				"actual structural chemical loss is attributed to native reaction accounting")
+		var strength: int = 0
+		for acid: Dictionary in record.final.acid:
+			strength += int(acid.actual.state_a)
+		check(record.final.acid.size()==3 and strength==3*255-24*total_loss,"actual Acid charge debit exactly accounts for structural dissolution")
+	else:
+		for material: int in [1,2,7,43,62]:
+			check(int(record.final.counts[material])==int(expected[material]),key+":continued nonreactive material custody %d" % material)
+	if key == "flooded-foundations":
+		check(int(initial.water_units)>0 and int(record.final.water_units)==int(initial.water_units),"Water quantity includes actual native overfill and coherent payloads")
+		check(str(record.final.water.state_hash)!=str(initial.water.state_hash),"native Water scene actually evolves")
+		check(initial.water_contacts.is_empty() and not record.final.water_contacts.is_empty(),"falling coherent material reaches actual native Water boundary")
+	if not bool(recipe.hold_sources):
+		var moved: bool = false
+		for before: Dictionary in initial.full:
+			for after: Dictionary in record.final.full:
+				if before.id == after.id and (before.position != after.position or before.rotation != after.rotation):
+					moved = true
+		check(moved,key+":gravity produces actual coherent motion")
+	workshop._present()
+	record["events"] = workshop._diagnostic_events.duplicate(true)
+	record["native_edit_pending"] = workshop._owner._m5_native_edit_pending
+	record["material_fault"] = workshop._owner._material_fault
+	check(not record.native_edit_pending and str(record.material_fault).is_empty(),key+":no held material boundary hidden by UI")
+
+
+func gallery_capture(label: String) -> void:
+	var directory: String = OS.get_environment("CYBERSAND_M5_GALLERY_CAPTURE")
+	if directory.is_empty() or DisplayServer.get_name()=="headless":
+		return
+	workshop._present()
+	await process_frame
+	await process_frame
+	await RenderingServer.frame_post_draw
+	DirAccess.make_dir_recursive_absolute(directory)
+	var path: String = directory.path_join("m5-gallery-"+label+".png")
+	var rendered: Image = root.get_texture().get_image()
+	var saved: bool = rendered!=null and rendered.save_png(path)==OK
+	check(saved,"actual rendered gallery capture: "+label)
+	gallery_captures.append({"case":label,"path":path,"saved":saved,
+		"width":rendered.get_width() if rendered!=null else 0,"height":rendered.get_height() if rendered!=null else 0,
+		"display":workshop._display_observation(true),
+		"header_bottom":workshop._control_column.global_position.y+workshop._control_column.size.y,
+		"world_origin":[workshop._origin.x,workshop._origin.y],"world_scale":workshop._scale,
+		"detail_position":[workshop._detail_scroll.position.x,workshop._detail_scroll.position.y],
+		"detail_size":[workshop._detail_scroll.size.x,workshop._detail_scroll.size.y]})
+
+
+func gallery_button_rects(node: Node, values: Array[Dictionary]) -> void:
+	if node is BaseButton and node.is_visible_in_tree():
+		var rectangle: Rect2 = node.get_global_rect()
+		values.append({"label":node.text,"rectangle":[rectangle.position.x,rectangle.position.y,rectangle.size.x,rectangle.size.y]})
+	for child: Node in node.get_children():
+		gallery_button_rects(child,values)
+
+
+func gallery_layout() -> Dictionary:
+	await process_frame
+	await process_frame
+	workshop._layout()
+	await process_frame
+	var viewport: Vector2 = root.get_visible_rect().size
+	var controls: Array[Dictionary] = []
+	gallery_button_rects(workshop._control_column,controls)
+	for control: Dictionary in controls:
+		var rect: Array = control.rectangle
+		check(float(rect[0])>=0.0 and float(rect[1])>=0.0 and float(rect[2])>0.0 and float(rect[3])>0.0
+			and float(rect[0])+float(rect[2])<=viewport.x and float(rect[1])+float(rect[3])<=viewport.y,
+			"actual 1080p control remains reachable: "+str(control.label))
+	var header_bottom: float = workshop._control_column.global_position.y+workshop._control_column.size.y
+	check(workshop._origin.y>=header_bottom,"World canvas starts below wrapping controls")
+	check(workshop._detail_scroll.position.x+workshop._detail_scroll.size.x<=viewport.x
+		and workshop._detail_scroll.position.y+workshop._detail_scroll.size.y<=viewport.y,"detail scroll remains within actual viewport")
+	return {"viewport":[viewport.x,viewport.y],"controls":controls,"header_bottom":header_bottom,
+		"world_origin":[workshop._origin.x,workshop._origin.y],"world_scale":workshop._scale,
+		"detail_position":[workshop._detail_scroll.position.x,workshop._detail_scroll.position.y],
+		"detail_size":[workshop._detail_scroll.size.x,workshop._detail_scroll.size.y],
+		"advanced_visible":workshop._advanced_controls.visible,
+		"scope":"Actual Control geometry; graphical appearance and OS gestures require separate rendered evidence"}
+
+
+func gallery_material_tools() -> void:
+	workshop._scenario = 3
+	workshop._workers = 1
+	workshop._replace_world()
+	var record: Dictionary = {"case_id":"M5-R2-gallery-material-tools-v1","initial":gallery_observation()}
+	gallery_records.append(record)
+	workshop._tool = 6
+	workshop._rectangle_material = 1
+	tool_click(Vector2i(110,221),true)
+	tool_click(Vector2i(114,223),false)
+	check(gallery_drained(),"region tool creates bounded authored Wall supports")
+	workshop._tool = 10
+	tool_click(Vector2i(200,200),true)
+	tool_click(Vector2i(200,200),false)
+	workshop._tool = 12
+	tool_click(Vector2i(250,210),true)
+	tool_click(Vector2i(250,210),false)
+	check(gallery_drained(),"new native material tools complete through ordinary authoring")
+	var points: Array[Vector2i] = [Vector2i(110,221),Vector2i(200,200),Vector2i(250,210)]
+	record["tool_readback"] = gallery_native_cells(points)
+	check(record.tool_readback[0].stored_material==1,"region support material preserved")
+	check(record.tool_readback[1].stored_material==3 and int(record.tool_readback[1].actual.state_a)==int(workshop._world.get_water_experiment_policy().maximum),
+		"Water paint carries the selected native full quantity")
+	check(record.tool_readback[2].stored_material==8 and int(record.tool_readback[2].actual.temperature)==1200,"Lava paint preserves its authored thermal state")
+	record["native_inspection"] = []
+	workshop._tool = 0
+	for point: Vector2i in points:
+		var before: Array = complete_inventory(workshop._owner).complete_material_counts
+		tool_click(point,true)
+		var inspected: Dictionary = workshop._cell_inspection.duplicate(true)
+		var direct: Dictionary = workshop._world.object_shard_inspect_cell(point)
+		var after: Array = complete_inventory(workshop._owner).complete_material_counts
+		record.native_inspection.append({"observation":inspected,"direct":direct,"before":before,"after":after})
+		check(inspected.get("representation","")=="native" and not inspected.get("owns_material",true),"click inspector observes native custody without claiming material")
+		check(inspected.payload.material==direct.material and inspected.payload.state_a==direct.state_a
+			and inspected.payload.state_b==direct.state_b and inspected.payload.temperature==direct.temperature,
+			"native cell inspector preserves exact environmental payload")
+		check(before==after,"native inspection changes no material census")
+	# Restart before the thermal coherent witness so unrelated Water/Lava cannot
+	# substitute for the specifically challenged native stateful transfer gate.
+	workshop._replace_world()
+	for y: int in range(3):
+		for x: int in range(7):
+			if x==3 and y!=1:
+				continue
+			workshop._authoring_queue.append({"position":Vector2i(50+x,60+y),"material":7})
+	check(gallery_drained(),"authored timber body writes complete")
+	workshop._promote_renaissance_structures()
+	check(workshop._owner._material_bodies.size()==1,"ordinary timber promotion supplies actual coherent source")
+	workshop._split_selected()
+	workshop._tool = 13
+	tool_click(Vector2i(54,60),true)
+	tool_click(Vector2i(54,60),false)
+	record["ignited"] = gallery_observation()
+	var burning: int = 0
+	for shard: Dictionary in record.ignited.full:
+		for index: int in range(shard.materials.size()):
+			if int(shard.materials[index])==7 and int(shard.states_b[index])>0:
+				burning += 1
+	check(burning>0,"actual coherent Wood ignition stores existing combustion state")
+	workshop._tool = 0
+	tool_click(Vector2i(54,60),true)
+	record["burning_inspection"] = workshop._cell_inspection.duplicate(true)
+	check(record.burning_inspection.get("representation","")=="full" and int(record.burning_inspection.payload.state_b)>0,
+		"coherent cell inspector reads actual burning state from selected occupied material")
+	var transfer: Dictionary = workshop._owner.request_m5_transfer(workshop._selected,true)
+	record["stateful_transfer"] = transfer.duplicate(true)
+	record["after_stateful_refusal"] = gallery_observation()
+	check(not transfer.get("accepted",false) and not transfer.get("ok",false),"burning detached material refuses unsupported native state transfer")
+	check(record.after_stateful_refusal.counts==record.ignited.counts,"unsupported thermal transfer retains complete actual material")
+	record["events"] = workshop._diagnostic_events.duplicate(true)
+	record["thermal_continued"] = gallery_intervals(24,"thermal-state-retention")
+	record["thermal_after"] = gallery_observation()
+	var changed_burning_state: bool = false
+	for body: Dictionary in record.thermal_after.full:
+		for before: Dictionary in record.ignited.full:
+			if body.id == before.id and body.states_b != before.states_b:
+				changed_burning_state = true
+	check(changed_burning_state,"retained coherent combustion continues after stateful transfer refusal")
+	workshop._present()
+	check(workshop._cell_inspection.tick==record.burning_inspection.tick and
+		workshop._cell_inspection_label.text.contains("current tick %d" % workshop._world.get_tick_index()),
+		"historical inspected state remains explicitly separate from continuing current time")
+	# Inspect an actual occupied compact cell after source material has left its
+	# full parent. Its former parent bounds must not intercept this selection.
+	workshop._scenario = 0
+	workshop._replace_world()
+	workshop._split_selected()
+	var compact_receipt: Dictionary = workshop._transfer_compact()
+	if check(compact_receipt.get("accepted",false),"compact inspection fixture is materially acknowledged"):
+		var status: Dictionary = workshop._owner.m5_status()
+		var compact: Dictionary = status.microfragments[0]
+		var atom: Dictionary = compact.inventory[0]
+		var pose: Array = compact.observation.pose
+		var transform := Transform2D(float(pose[2]),Vector2(float(pose[0]),float(pose[1])))
+		var cell: int = int(atom.local_index)
+		var local := Vector2(float(cell%int(compact.bounds[2]))+0.5,float(cell/int(compact.bounds[2]))+0.5)
+		var before: Array = workshop._renaissance_census(status)
+		var inspected: Dictionary = workshop._inspect_renaissance_cell(workshop._origin+(transform*local)*workshop._scale)
+		var detached_copy: Dictionary = inspected.duplicate(true)
+		inspected.payload.material = 1
+		var after_status: Dictionary = workshop._owner.m5_status()
+		record["compact_inspection"] = {"observation":detached_copy,"inventory":compact.inventory.duplicate(true),
+			"destination_generation":str(compact.observation.destination_generation),"slot":compact.slot,
+			"before":before,"after":workshop._renaissance_census(after_status),
+			"stored_inspection":workshop._cell_inspection.duplicate(true),"receipt":compact_receipt.duplicate(true)}
+		check(detached_copy.get("representation","")=="compact" and detached_copy.slot==0,
+			"occupied compact cell is selected through its actual completed transform")
+		check(workshop._compact_slot==0 and workshop._compact_picker.selected==0,"compact inspection selects the matching explicit retirement slot")
+		check(before==record.compact_inspection.after and workshop._cell_inspection.payload.material==43
+			and after_status.microfragments[0].inventory[0].material==43,
+			"mutating returned inspection cannot change retained snapshot or authoritative compact material")
+
+
+func run() -> void:
+	workshop = Workshop.instantiate()
+	root.add_child(workshop)
+	workshop.set_process(false)
+	workshop._paused = true
+	workshop._segments = 4
+	if check(not workshop._stopped,"original laboratory remains executable before gallery qualification"):
+		for index: int in range(Gallery.ENTRIES.size()):
+			gallery_case(index)
+			gallery_records[-1]["layout"] = await gallery_layout()
+			await gallery_capture(str(Gallery.ENTRIES[index].key))
+		gallery_material_tools()
+		workshop._advanced_controls.visible = true
+		gallery_records[-1]["expanded_layout"] = await gallery_layout()
+	var retired: bool = workshop._retire_world()
+	check(retired,"final actual gallery owner retires")
+	workshop.queue_free()
+	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"all authored gallery Worlds release selected-space leases")
+	print("M5_RENAISSANCE_GALLERY_RESULT ",JSON.stringify({"schema":"cybersand.m5.gallery.actual-engine.v1",
+		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":gallery_records,
+		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"retired":retired,"captures":gallery_captures,
+		"engine_version_info":Engine.get_version_info(),
+		"executable_path":OS.get_executable_path(),"project_path":ProjectSettings.globalize_path("res://"),
+		"display":DisplayServer.get_name(),"renderer":RenderingServer.get_current_rendering_method(),
+		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
+		"canonical_405_matched_cases":"NOT_RUN","scope":"actual authored scenes and bounded UI/native interactions; no general fluid, CCD or physical owner acceptance"},"",true,true))
+	quit(0 if failures.is_empty() else 1)

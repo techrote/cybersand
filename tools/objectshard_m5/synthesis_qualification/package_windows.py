@@ -25,7 +25,7 @@ import importlib.util
 _spec=importlib.util.spec_from_file_location('m5_retained_package',ROOT/'tools/rapier_synthesis/package_windows.py')
 retained=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(retained)
 inventory=retained.inventory;clean_generated_products=retained.clean_generated_products;checked=retained.checked
-AUDIT='docs/audits/objectshard-m5-destruction-renaissance-001'
+AUDIT='docs/audits/objectshard-m5-destruction-renaissance-002'
 SCENE='res://object_shard_m5_destruction.tscn'
 
 
@@ -81,7 +81,7 @@ def review_windows_display(root,gui_name,evidence,manifest):
     clean_generated_products(root,manifest['files_sha256'])
     owner=default_owner(root,cwd,gui_name,SCENE,evidence,timeout=120,
         launcher='Open Destruction Laboratory.cmd',ready_marker='OBJECT_SHARD_M5_RENAISSANCE_READY',
-        label='extracted-default-owner',required_ready={'experimental':True})
+        label='extracted-default-owner',required_ready={'experimental':True,'scene_key':'masonry-cascade','startup_failures':[]})
     owner_text=(evidence/'extracted-default-owner.log').read_text(encoding='utf-8', errors='replace')
     owner_unavailable=(unsupported_renderer(owner_text) and owner.get('joined') and not owner.get('forced_cleanup')
         and not owner.get('error') and 'M5_PACKAGE_ENGINE_START' in owner_text and 'SCRIPT ERROR:' not in owner_text)
@@ -110,6 +110,11 @@ def launchers(output,source,console):
         'Physics workshop':'Destruction laboratory',
     }
     for a,b in replacements.items():script=script.replace(a,b)
+    # Only ordinary interactive launch opens the authored gallery. Retain the
+    # original four-scene smoke command and its assertion population exactly.
+    interactive="--rendering-method gl_compatibility --resolution 1920x1080 '"+SCENE+"'\n"
+    campaign.require(script.count(interactive)==1,'Retained interactive launcher entry changed')
+    script=script.replace(interactive,interactive.rstrip('\n')+' -- --m5-gallery\n',1)
     # The retained console bootstrap failed before Godot at the 299-character
     # extraction path in campaign 47420484032. Refuse the bounded unsupported
     # launch domain explicitly instead of reporting an opaque native error.
@@ -133,6 +138,7 @@ def main():
     p.add_argument('--qualification',type=Path,required=True)
     p.add_argument('--native-manifest',type=Path,required=True)
     p.add_argument('--dependencies',type=Path,required=True)
+    p.add_argument('--comparison',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--zip',type=Path,required=True)
     args=p.parse_args()
@@ -143,6 +149,14 @@ def main():
     require(q.get('schema')=='cybersand.m5.synthesis-engine-campaign.v1' and q.get('ok') is True and
         q.get('platform')=='windows' and q.get('source')==source and q.get('tree')==identity['tree'],
         'Passing exact-source complete Windows Renaissance campaign required')
+    comparison=json.loads(args.comparison.read_text(encoding='utf-8'))
+    require(comparison.get('schema')=='cybersand.m5.renaissance-matched-performance.v1' and
+        comparison.get('ok') is True and comparison.get('errors')==[] and
+        comparison.get('platform')=='windows' and comparison.get('source')==source and
+        comparison.get('tree')==identity['tree'] and
+        comparison.get('baseline_source')=='caee385d5dc09e1f193d3db97b12d32a08be118b' and
+        comparison.get('executed_processes')==comparison.get('expected_processes')==168,
+        'Complete exact-source Windows comparative execution required; performance acceptance remains separate')
     native=campaign.native_runtime.verify(ROOT,args.native_manifest.resolve(),'windows')
     require(native['runtime_sha256']==q['native_runtime_sha256'],'Delivered native bytes differ from actual qualification')
     supplement=json.loads((args.native_manifest.parent/'m5-source-inputs.json').read_text())
@@ -175,7 +189,9 @@ def main():
     vc_sha=desktop.stage_vc_runtime(args.dependencies/'vc',output)
     for name,path in [('hosted-qualification.json',args.qualification),('native-candidate.json',args.native_manifest),
         ('native-build-custody.json',args.native_manifest.parent/'build-custody.json'),
-        ('native-source-inputs.json',args.native_manifest.parent/'m5-source-inputs.json')]:shutil.copy2(path,output/name)
+        ('native-source-inputs.json',args.native_manifest.parent/'m5-source-inputs.json'),
+        ('matched-performance.json',args.comparison),
+        ('matched-performance-inputs.json',args.comparison.parent/'inputs.json')]:shutil.copy2(path,output/name)
     guide=campaign.git('show',source+':'+AUDIT+'/owner-guide.md')
     (output/'READ-ME.md').write_text(guide+'\n\nExact evaluator source: `'+source+'`; tree `'+identity['tree']+'`.\n',encoding='utf-8')
     launchers(output,source,console.name)
@@ -189,10 +205,12 @@ def main():
     generated=clean_generated_products(output,baseline)
     manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.renaissance-windows-evaluator.v1',
         'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
+        'default_gallery_scene':'masonry-cascade','gallery_scene_count':8,
         'owner_physical_acceptance':False,'production_admission':False,
         'maximum_engine_launch_path_characters':240,
         'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],
-        'vc_runtime_sha256':vc_sha,'qualification_sha256':sha(args.qualification),'packaged_smoke':rows,
+        'vc_runtime_sha256':vc_sha,'qualification_sha256':sha(args.qualification),
+        'matched_performance_sha256':sha(args.comparison),'packaged_smoke':rows,
         'native_historical_provenance':'godot/addons/cybersand_native/runtime-provenance.reference.json',
         'native_candidate_manifest':'native-candidate.json','omitted_regenerated_imports':omitted,
         'generated_smoke_products':generated,'files_sha256':inventory(output)}

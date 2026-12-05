@@ -16,6 +16,9 @@ The [experimental evaluation guide](../operations/objectshard-m5-destruction-eva
 owns representation custody, bounded capacity, reusable compact lifecycle,
 continuing authoring and owner controls. The [focused questions](retrieval-questions-objectshard-m5.json)
 keep that candidate scope distinct from accepted main and physical owner acceptance.
+The [readback performance reference](../research/objectshard-m5-readback-performance.md)
+defines exact payload caching, bounded display observations and the distinction
+between scoped local timings and integrated application qualification.
 
 ## Mechanical consumer convergence
 

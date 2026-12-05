@@ -1,0 +1,111 @@
+{
+  "schema": "cybersand.m5.fast-return-interruption-local.v1",
+  "implementation_commit": "e59f16d0c679871e6d321bf116ef3a09525a9aa1",
+  "witness_reducer_commit": "89468e7f7f844bf665c58f3c56fa34c9146d3d2a",
+  "source_tree": "ddb03f729e1e2216708f52b5d8b621ea8cadf896",
+  "platform": "Linux x86_64, Godot 4.7 selected Rapier, GCC14.2 exploratory native build; canonical GCC13.3 hosted qualification is separate",
+  "runtime_sha256": "da69fb9725f6ed91b47b6c7537903470e77addf5d5884e34fb57a52acb83544c",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "actual_fixture": {
+    "ok": true,
+    "checks": 847,
+    "failures": [],
+    "log_sha256": "9d5e717b7513b7b33f39a0e5aa7013028cb2782b73ebfe4716ef2c39964839d5"
+  },
+  "independent_reduction": {
+    "actual_physical_refusal": "PASS",
+    "adverse_controls": {
+      "count": 15,
+      "refused": [
+        "missing_frontier",
+        "boolean_assertion_count",
+        "not_bounded_request",
+        "lost_full_source_evidence",
+        "early_source_mask_release",
+        "lost_held_atom",
+        "changed_actual_native_payload",
+        "accepted_stale_cursor",
+        "refusal_mutated_native_world",
+        "physical_fault_not_observed",
+        "lost_failure_full_custody",
+        "replayed_committed_prefix",
+        "lost_global_material",
+        "extra_physical_time",
+        "duplicated_actual_resource"
+      ]
+    },
+    "complete_material_count": 303,
+    "deferred_frontiers": [
+      "CommittedHeld",
+      "SourceGeometryInstalled",
+      "DestinationReserved"
+    ],
+    "exact_source_partition": {
+      "admitted_space": "26",
+      "atoms": 9,
+      "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+      "component_digest": "5722751751767071771",
+      "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+      "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+      "material_tuple_partition": "PASS",
+      "motion_admission": "PASS",
+      "native_credit_payload": "PASS",
+      "native_terrain_covers_credit": "PASS",
+      "native_tick": 1,
+      "parent_shapes_after": {
+        "occupied_collision_cells": 9,
+        "rectangles": 1
+      },
+      "parent_shapes_before": {
+        "occupied_collision_cells": 18,
+        "rectangles": 2
+      },
+      "physical_source_geometry": "PASS",
+      "retained_schedule_lineage": "PASS",
+      "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+      "source_id": "1",
+      "source_resource": "281",
+      "transaction": "18",
+      "world_identity": "3"
+    },
+    "fixture_checks": 847,
+    "full_external_evidence": "PASS",
+    "known_native_prefix": 4,
+    "limits": "Source-matched hosted qualification and physical owner acceptance remain separate",
+    "ok": true,
+    "remaining_native_suffix": 5,
+    "schema": "cybersand.m5.fast-return-independent-reduction.v1",
+    "stale_prefix_no_write": "PASS"
+  },
+  "unchanged_original_regressions": [
+    {
+      "name": "original-partial",
+      "ok": true,
+      "checks": 626,
+      "failures": [],
+      "log_sha256": "a68dd3d14b7881e2ac0d19c0fa5d4cae3c89dbf960028f8ff88f028feb4511e2",
+      "reduction_ok": true,
+      "adverse_controls": 30
+    },
+    {
+      "name": "original-lifecycle",
+      "ok": true,
+      "checks": 6026,
+      "failures": [],
+      "log_sha256": "d4bbb10e5c3c12fa881b3b512db4992fc4628013c33ea71d6b53b5906c09fef5",
+      "reduction_ok": true
+    }
+  ],
+  "reader_development_records": [
+    {
+      "status": "READER_ASSUMPTION_CORRECTED",
+      "finding": "An initial reader incorrectly required source native protection to be absent at Prepared/CommittedHeld. Actual source and baseline contract retain the original source mask until physical replacement geometry acknowledgement. The final reader independently requires positive consistent protection until that boundary and exact empty native targets; it requires zero protection afterward."
+    },
+    {
+      "status": "READER_ASSUMPTION_CORRECTED",
+      "finding": "An initial reader required a motion array during known-prefix native credit. The existing full status explicitly reports motion_observation_available=false until the completed lane frontier is reconciled. The final reader requires that explicit unavailability with zero active claims for this registered fixture; it never relabels unavailable motion as an empty successful observation."
+    }
+  ],
+  "scope": "All original physical/material assertions and reducers remain unchanged. This validates response completeness and conservative interrupted custody, not general crash recovery, a new material state domain, aggregate capacity or physical owner acceptance."
+}
