@@ -78,6 +78,7 @@ from reduce_compact_step_budget import reduce_report as reduce_compact_step_budg
 from reduce_compact_ui_cancel import reduce_report as reduce_compact_ui_cancel, adverse as compact_ui_cancel_adverse
 from reduce_graphical_lifecycle import reduce_report as reduce_graphical_lifecycle, adverse as graphical_lifecycle_adverse
 from reduce_navigation_retirement import reduce_report as reduce_navigation_retirement, adverse as navigation_retirement_adverse, read_report as read_navigation_retirement
+from reduce_original_cover_followup import reduce_report as reduce_original_cover_followup, adverse as original_cover_followup_adverse, read_log as read_original_cover_followup
 from stress_evidence import aggregate_report as aggregate_stress_report
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "native/bench", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
@@ -412,6 +413,10 @@ def engine(args):
                 report=read_navigation_retirement(out/(label+".log"))
                 reduction=reduce_navigation_retirement(report)
                 reduction["adverse_controls"]=navigation_retirement_adverse(report)
+            elif marker=="M5_ORIGINAL_COVER_FOLLOWUP_RESULT":
+                report=read_original_cover_followup(out/(label+".log"))
+                reduction=reduce_original_cover_followup(report)
+                reduction["adverse_controls"]=original_cover_followup_adverse(report)
             elif marker=="M5_RENAISSANCE_COMPACT_UI_RESULT":
                 reduction=reduce_compact_ui(report)
                 reduction["adverse_controls"]=compact_ui_adverse(report)

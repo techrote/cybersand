@@ -78,6 +78,12 @@ separate [graphical archive identity](combined-graphical-archive.json).
 
 ## Qualification and limitations
 
+The [Recovery003 R3 candidate contract](r3-candidate.md) records the integrated
+navigation-retirement correction, actual-producer package verification and
+bounded alternate cover. It preserves the [R2 campaign FAIL](r2-hosted-disposition.json)
+and requires a fresh 64-programme campaign plus seven programmes from the
+independently extracted Windows evaluator.
+
 [Historical hosted results](historical-hosted-campaigns.json) confirm seven jobs
 passed in each of R1, R2 and R3. R4 retains five passes and both original-motion
 engine failures. Corrected replay does not overwrite that disposition.

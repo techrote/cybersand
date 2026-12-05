@@ -1,0 +1,117 @@
+{
+  "schema": "cybersand.m5.recovery003-hosted-disposition.v1",
+  "campaign": "Recovery003-R2",
+  "workflow_run_id": 47541022004,
+  "source": "94de261f2f44d287f3f4f984d6c8b7986ba6dd93",
+  "tree": "0acc14a2ef97536394365b2a4ce85704ee246cd6",
+  "input_count": 1746,
+  "jobs": [
+    {
+      "id": 145739081851,
+      "name": "windows-build",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145739081963,
+      "name": "native-linux (normal)",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145739082013,
+      "name": "previous-checkpoint-readback",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145739082021,
+      "name": "native-linux (sanitizer)",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145739082059,
+      "name": "native-msvc",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145739082157,
+      "name": "linux-engine",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145741054122,
+      "name": "windows-engine",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        {
+          "number": 16,
+          "name": "Assemble and independently extract the qualified experimental Windows evaluator"
+        }
+      ]
+    }
+  ],
+  "hosted_conclusion": "FAIL",
+  "main_engine_programmes_per_platform": 62,
+  "original_scientific_execution": "COMPLETED_WITH_RETAINED_PHYSICAL_FAILURES",
+  "matched_performance": {
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "processes_per_platform": 168,
+    "pairs_per_platform": 84,
+    "strata_per_platform": 28,
+    "sampled_semantic_differences": 0
+  },
+  "graphical": {
+    "pngs_per_platform": 37,
+    "linux_rendered_pixels": [
+      1920,
+      1080
+    ],
+    "windows_rendered_pixels": [
+      1028,
+      578
+    ],
+    "owner_hardware_legibility": "NOT_RUN"
+  },
+  "packaging": {
+    "disposition": "FAIL",
+    "archive_produced": false,
+    "fresh_extraction": "NOT_RUN",
+    "reason": "The compact-rest producer emits COMPLETED for execution; the package consumer erroneously required PASS or FAIL."
+  },
+  "independent_application_defect": {
+    "disposition": "FAIL",
+    "reason": "F2 could destroy the laboratory after refused physical retirement, leaving one selected-space lease and an ObjectDB leak warning.",
+    "scenarios": [
+      "Prepared",
+      "Frozen",
+      "Cancelled with withheld disposal"
+    ],
+    "later_fix": "navigation-retirement.md"
+  },
+  "scientific": {
+    "moving_completed": 118,
+    "moving_total": 120,
+    "moving_physical": "FAIL",
+    "protected_occupancy_case": "case0291",
+    "protected_occupancy": "FAIL",
+    "exact_original405_matched": 0,
+    "full_original405": "NOT_RUN",
+    "representation_equivalence": "INCONCLUSIVE",
+    "owner_physical_acceptance": false
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

@@ -95,6 +95,7 @@ def exercise_extracted_recovery(root, console_name, evidence, manifest):
     from reduce_recut_retirement_reuse import reduce_report as reuse, adverse as reuse_adverse
     from reduce_graphical_lifecycle import reduce_report as lifecycle, adverse as lifecycle_adverse
     from reduce_navigation_retirement import reduce_report as navigation, adverse as navigation_adverse, read_report as read_navigation
+    from reduce_original_cover_followup import reduce_report as cover, adverse as cover_adverse, read_log as read_cover
     population = (
         ('compact_step_budget','M5_COMPACT_STEP_BUDGET_RESULT',budget,budget_adverse),
         ('compact_ui_cancel','M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT',cancel,cancel_adverse),
@@ -102,6 +103,7 @@ def exercise_extracted_recovery(root, console_name, evidence, manifest):
         ('recut_retirement_reuse','M5_RECUT_RETIREMENT_REUSE_RESULT',reuse,reuse_adverse),
         ('graphical_lifecycle','M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT',lifecycle,lifecycle_adverse),
         ('navigation_retirement','M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT',navigation,navigation_adverse),
+        ('original_cover_followup','M5_ORIGINAL_COVER_FOLLOWUP_RESULT',cover,cover_adverse),
     )
     prefix=[str(root/console_name),'--headless','--audio-driver','Dummy','--path',str(root/'godot')]
     rows=[]
@@ -111,6 +113,7 @@ def exercise_extracted_recovery(root, console_name, evidence, manifest):
         process=checked(prefix+['--script','res://tests/test_object_shard_m5_'+name+'.gd',
             '--','--rapier-production-owned'],logfile,marker+' ',timeout=1200)
         terminal=(read_navigation(logfile) if name=='navigation_retirement' else
+                  read_cover(logfile) if name=='original_cover_followup' else
                   campaign.terminal(logfile.read_text(encoding='utf-8',errors='replace'),marker))
         reduction=reader(terminal)
         reduction['adverse_controls']=adverse(terminal)
