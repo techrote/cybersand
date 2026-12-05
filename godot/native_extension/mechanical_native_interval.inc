@@ -333,7 +333,10 @@ Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& reque
         }
     }
     if(split_disposal) {
-        object_shard_m5_->micro_split.phase=ObjectShardM5State::MicroSplit::Phase::Disposed;
+        // Raw RIDs are absent, but pooled references and full scene bodies may
+        // still exist. Keep native reset fenced until their actual closure is
+        // acknowledged by the same bound split helper and owner.
+        object_shard_m5_->micro_split.phase=ObjectShardM5State::MicroSplit::Phase::ResourcesDisposed;
         object_shard_m5_->micro_resource_retirement["split_material_disposal"]="only upon explicit World replacement; Registry custody retained";
     }
     // The material/consumed-time ledger survives mechanical resource retirement.

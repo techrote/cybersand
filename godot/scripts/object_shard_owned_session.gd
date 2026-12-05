@@ -1072,6 +1072,7 @@ var _m5_split_transaction: int = 0
 var _m5_split_disposal_pending: bool = false
 var _m5_split_disposal_native_retired: bool = false
 var _m5_split_disposal_world: Object
+var _m5_split_disposal_helper: RefCounted
 var _m5_split_disposal_custody: Dictionary = {}
 
 
@@ -1232,6 +1233,7 @@ func dispose_m5_micro_split_owner() -> Dictionary:
 			return requested
 		_m5_split_disposal_pending = true
 		_m5_split_disposal_world = _native_world
+		_m5_split_disposal_helper = _m5_micro_destination
 		_m5_split_disposal_custody = held.duplicate(true)
 	if (not is_instance_valid(_m5_split_disposal_world)
 		or _m5_split_disposal_world.get_instance_id() != _native_instance
@@ -1258,6 +1260,15 @@ func dispose_m5_micro_split_owner() -> Dictionary:
 	var complete: bool = (not _initialized and not _native_retirement_pending and _native_world == null
 		and _m5_micro_destination == null and _material_bodies.is_empty() and _material_terrain.is_empty()
 		and _terrain_unreleased.is_empty() and _lease_space_id == 0)
+	var acknowledgement: Dictionary = {}
+	if complete:
+		# Native reset remains fenced after raw RID retirement. The same bound
+		# helper and retained World acknowledge actual pooled/SceneTree closure.
+		acknowledgement = _m5_split_disposal_world.object_shard_m5_action("micro_split_disposal_complete",{
+			"native_instance_id":_native_instance,"owner_generation":_generation,
+			"world_incarnation":_material_incarnation,"split_transaction":_m5_split_transaction,
+			"physics_helper":_m5_split_disposal_helper},null,[],true)
+		complete = acknowledgement.get("accepted",false)
 	if complete:
 		if _material_fault == "micro_resources_pending_whole_owner_retirement":
 			_material_fault = ""
@@ -1265,11 +1276,13 @@ func dispose_m5_micro_split_owner() -> Dictionary:
 		_m5_pending = false
 		_m5_split_pending = false
 		_m5_split_disposal_world = null
+		_m5_split_disposal_helper = null
 	return {"accepted":complete,"disposal_pending":_m5_split_disposal_pending,
 		"reason":"micro_split_disposal_complete" if complete else "micro_split_derived_disposal_held",
 		"requires_world_replacement":true,"natural_material_retirement":false,
 		"world_replacement_allowed":complete,"held_material_before_disposal":_m5_split_disposal_custody.duplicate(true),
 		"resource_retirement":_native_retirement_receipt.duplicate(true),
+		"disposal_acknowledgement":acknowledgement.duplicate(true),
 		"material_fault":_material_fault,"scope":"explicit whole-owner resource disposal; native matter remains until World replacement"}
 
 

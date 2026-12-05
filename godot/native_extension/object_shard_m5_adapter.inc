@@ -257,9 +257,13 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     if(!Thread::is_main_thread()||!mechanical_owner()||!mechanical_.bound||!shard_owner()||
         !world_||world_->has_failed()||world_->is_tick_in_progress()||shard_quarantined_)
         return refuse("exclusive_completed_main_owner_required");
+    const bool split_disposal_ack=operation=="micro_split_disposal_complete"&&object_shard_m5_&&
+        object_shard_m5_->micro_split.disposal_requested&&
+        (object_shard_m5_->micro_split.phase==ObjectShardM5State::MicroSplit::Phase::ResourcesDisposed||
+         object_shard_m5_->micro_split.phase==ObjectShardM5State::MicroSplit::Phase::Disposed);
     if(mechanical_.internal_operation||mechanical_.committing_tick||
         mechanical_.phase==MechanicalPhase::Ready||mechanical_.phase==MechanicalPhase::Prepared||mechanical_.phase==MechanicalPhase::AwaitingNativeTick||
-        mechanical_.phase==MechanicalPhase::Partial||mechanical_.phase==MechanicalPhase::Held)
+        mechanical_.phase==MechanicalPhase::Partial||(mechanical_.phase==MechanicalPhase::Held&&!split_disposal_ack))
         return refuse("mechanical_interval_pending");
     // This flag changes successful return serialization only. Every actual
     // owner/phase/resource/material check below is identical in both modes.

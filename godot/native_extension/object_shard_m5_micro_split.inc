@@ -77,6 +77,36 @@ if(operation.begins_with("micro_split_")) {
         c.microfragment_split_plan().completed_native_tick!=world_->completed_tick_index())
         return refuse("micro_split_stale_transaction_or_helper");
     auto& source_resource=s.micro_resources[r.source_slot];
+    if(operation=="micro_split_disposal_complete") {
+        if(!r.disposal_requested||mechanical_.phase!=MechanicalPhase::Held||
+            (r.phase!=SP::ResourcesDisposed&&r.phase!=SP::Disposed)||!s.micro_resources_retired())
+            return refuse("micro_split_actual_resource_disposal_required");
+        if(helper->get("_slots").get_type()!=Variant::DICTIONARY||
+            helper->get("_shapes").get_type()!=Variant::DICTIONARY||
+            !Dictionary(helper->get("_slots")).is_empty()||!Dictionary(helper->get("_shapes")).is_empty())
+            return refuse("micro_split_derived_disposal_not_complete");
+        for(std::int64_t index=0;index<r.full_resources.size();++index) {
+            const Dictionary resource=r.full_resources[index];
+            const auto instance=static_cast<std::uint64_t>(String(resource["instance_id"]).to_int());
+            if(!instance||ObjectDB::get_instance(instance))return refuse("micro_split_full_body_disposal_not_complete");
+        }
+        if(r.phase==SP::ResourcesDisposed) {
+            Dictionary acknowledgement;
+            acknowledgement["transaction"]=number(r.transaction);
+            acknowledgement["owner_generation"]=number(generation);
+            acknowledgement["world_incarnation"]=number(proof.world_incarnation);
+            acknowledgement["native_instance_id"]=number(get_instance_id());
+            acknowledgement["helper_object_id"]=number(helper->get_instance_id());
+            acknowledgement["completed_native_tick"]=number(world_->completed_tick_index());
+            acknowledgement["raw_resources_absent"]=true;
+            acknowledgement["helper_slots_empty"]=true;acknowledgement["pooled_shapes_empty"]=true;
+            acknowledgement["full_instances_absent"]=r.full_resources.size();
+            acknowledgement["native_material_disposed"]=false;
+            r.disposal_acknowledgement=acknowledgement;
+            r.phase=SP::Disposed;
+        }
+        return finished(true,"");
+    }
     if(operation=="micro_split_dispose") {
         if((!r.pending()&&r.phase!=SP::Cancelled)||s.micro_retirement.pending()||s.native_edit.pending||s.continuing_geometry.pending||
             (s.phase!=Phase::Idle&&s.phase!=Phase::Complete&&s.phase!=Phase::Cancelled))

@@ -66,7 +66,7 @@ struct ObjectShardM5State {
         }
     } micro_retirement;
     struct MicroSplit {
-        enum class Phase { Empty, Prepared, Reserved, Frozen, Installed, Credited, ResourceRetired, Complete, Cancelled, Quarantined, Disposed };
+        enum class Phase { Empty, Prepared, Reserved, Frozen, Installed, Credited, ResourceRetired, Complete, Cancelled, Quarantined, ResourcesDisposed, Disposed };
         Phase phase{Phase::Empty};
         std::uint64_t transaction{}, helper_object{};
         std::uint32_t source_slot{UINT32_MAX};
@@ -76,7 +76,7 @@ struct ObjectShardM5State {
         std::array<cybersand::object_shard::MicrofragmentSplitChild,2> children;
         std::array<bool,2> reserved{};
         bool disposal_requested{};
-        Dictionary source_before, source_frozen, source_retirement;
+        Dictionary source_before, source_frozen, source_retirement, disposal_acknowledgement;
         Array full_resources, full_before, compact_before, prepared_children, installed_children;
         [[nodiscard]] bool pending() const noexcept {
             return phase!=Phase::Empty && phase!=Phase::Complete && phase!=Phase::Cancelled && phase!=Phase::Disposed;

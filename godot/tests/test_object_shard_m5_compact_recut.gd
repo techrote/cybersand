@@ -410,6 +410,18 @@ func recut_disposal_retry_case(post_native: bool) -> void:
 	record["interval_refusal"] = owner.run_material_interval(4)
 	check(not record.interval_refusal.get("accepted",false),"pending disposal cannot resume simulation")
 	check(value.world.get_tick_index()==int(record.before_fault.tick),"refused disposal neither steps nor resets World")
+	var reset_before: Dictionary = value.world.object_shard_snapshot(true).duplicate(true)
+	var blocked_reset: bool = value.world.diagnostic_reset({"extent":Vector2i(512,256),"workbench":true,"workers":4})
+	var reset_after: Dictionary = value.world.object_shard_snapshot(true).duplicate(true)
+	check(not blocked_reset,"direct native reset refuses until actual helper and full-body disposal acknowledgement")
+	check(reset_before==reset_after,"refused direct reset preserves incarnation, time and complete native custody")
+	record["direct_reset_refusal"] = {"accepted":blocked_reset,"before":reset_before,"after":reset_after}
+	var premature: Dictionary = value.world.object_shard_m5_action("micro_split_disposal_complete",{
+		"native_instance_id":owner._native_instance,"owner_generation":owner._generation,
+		"world_incarnation":owner._material_incarnation,"split_transaction":owner._m5_split_transaction,
+		"physics_helper":helper},null,[],true)
+	check(not premature.get("accepted",false),"native disposal acknowledgement refuses before actual derived closure")
+	record["premature_disposal_acknowledgement"] = premature.duplicate(true)
 	if post_native:
 		helper._owner = bound
 	else:
