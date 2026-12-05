@@ -83,3 +83,48 @@ an integration pass. Linux graphical, Windows, extracted portable delivery,
 physical liquid behavior and owner-action evidence require their own receipts.
 No physical owner acceptance, Ready promotion, mainline merge or default
 selection is claimed.
+
+## Salva core with big particles (plan and phase 1, 2026-12-05)
+
+Status: **experimental, Draft**. The owner asked for Salva as the core liquid solver, with existing native solvers at boundaries, surfaces and interaction zones "as and when required". The engine's aim is a fun emulation of physics, not a rigorous simulation.
+
+**Measured cost** (AMD Ryzen 5 5600X; Workbench physics step time from `rapier_physics_bridge.last_step_time_ms()`, which includes Salva; owner canvases water-silly and water-silly-adv2 with native Water replaced by a particle lattice at spacing 2r):
+
+| Radius | Steps per tick | water-silly | water-silly-adv2 |
+|---|---|---|---|
+| 4 | 4 | 1,490 particles: 44 ms | — |
+| 8 | 2 | 378 particles: 20 ms | 459 particles: 48 ms |
+| 16 | 1 | 100 particles: 13 ms | 119 particles: 32 ms |
+
+- Headless runs are about 2.5× slower than windowed runs for the same work. Measure in a window.
+- A particle's cost grows with its reach (each boundary sample within the kernel counts). So the same Water area costs roughly the same at any radius and segment count.
+- The savings come from fewer solver segments per tick, which a big particle tolerates.
+- **Terrain shape count dominates.** Each particle samples every hard-surface collider shape within its kernel, and the bridge merges only identical row runs. A diagonal or curved stroke therefore becomes a stack of one-row rectangles. Measured on three canvases:
+
+  | Canvas | Terrain shapes | Radius 8, 2 steps | Radius 16, 1 step |
+  |---|---|---|---|
+  | water-silly | 190 | 20 ms | 13 ms |
+  | water-silly-adv2 (brush strokes) | 1,223 | 48–68 ms | 32–53 ms |
+  | Blocky copy of adv2 (8×8 blocks, `setup-water-silly-adv2-clean.json`) | 233 | 7.5 ms | 4.3 ms |
+
+  The blocky copy has the same layout and Water and behaves the same: slosh, pour over the lip, drain through the tank hole, fill the lower basin. It runs cheaper than native Wave (about 9 ms) and PF bulk (about 19 ms) on the original. With the packaged launch settings (compatibility renderer, `--rapier-production-owned`) the blocky copy at radius 8 runs at 6.8 ms.
+- For comparison, native Wave runs water-silly-adv2 in about 9 ms per tick and PF bulk in about 19 ms.
+
+**Design** (phases):
+
+1. **Big particles and one pixel surface** (this change).
+   - Particle radius 4, 8, 12 or 16 (Water Lab → Salva Flow → Particle size, or `--salva-radius=N`).
+   - Solver segments follow the radius: 4, 2, 1, 1.
+   - The presentation adds each particle's (1−d²)² kernel, reach 2r, into a world-pixel field (one texel per cell). A threshold shader draws every texel above half density as Water, with a lighter band just inside the free surface.
+   - The body reads as one pixel liquid rather than discs. **Inspect individual particles** still shows the discs.
+   - Hybrid native exchange keeps the qualified radius-4 lattice and refuses other sizes.
+   - **Load start as particles** (Salva Flow page) reloads the current start with every native Water cell turned into particle Water on one 2r lattice. If a size change is still rebuilding the owner, it is queued.
+2. **Automatic cell handoff.**
+   - Particles that rest in a pool for a while return to native Water through the hybrid journal, where cells are cheap and sleep.
+   - Particles that touch non-solid native matter (Sand, Lava, Oil, gas pockets) deposit locally, so native rules apply.
+   - Large native bodies set in motion (an opened gate, a broken wall) convert to particles within an active zone.
+   - Needs the journal's quantity lattice generalised beyond radius 4.
+3. **Cheaper boundaries** (the biggest lever). Build the hard-surface colliders from a terrain mask snapped to small blocks, or from simplified outlines, instead of exact row runs. Native cells stay exact; only collision shapes coarsen, by a few cells, which suits a fun emulation. The blocky adv2 copy shows the expected gain: 5× fewer shapes, 9× cheaper.
+4. **Persistence.** Saving converts particles to cells (or refuses, as now). Fall back to native particles if Salva limits bite.
+
+The baseline still applies: production defaults, native liquid laws, save schemas and ADR-009 authority are unchanged. Salva Flow stays opt-in.

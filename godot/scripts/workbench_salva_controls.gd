@@ -27,6 +27,7 @@ var _last_status_ms := -1000
 var _last_snapshot: Dictionary = {}
 var last_authoring: Dictionary = {}
 var last_environment: Dictionary = {}
+var _pending_start_load := false
 
 func mount(workbench: Control, pages: Dictionary) -> void:
 	bench = workbench
@@ -58,6 +59,23 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	for scene: Dictionary in Scenes.SCENES: scene_picker.add_item(scene.label)
 	row.add_child(scene_picker)
 	_button(row,"Load / reset environment",func() -> void: load_environment(str(Scenes.SCENES[scene_picker.selected].id)))
+	# Salva core (2026-12-05): big particles cost about as much per tick as the
+	# same Water area of small ones but give a bolder, sloshier bulk; one
+	# interpolated pixel surface hides the particles.
+	_label(row,"Particle size")
+	var size_picker := OptionButton.new()
+	size_picker.name = "SalvaParticleSize"
+	for radius: int in [4, 8, 12, 16]:
+		size_picker.add_item("%d%s" % [radius, " · fine" if radius == 4 else (" · big" if radius == 16 else "")], radius)
+	size_picker.select(size_picker.get_item_index(int(host.salva_particle_radius())) if host.has_method("salva_particle_radius") else 0)
+	size_picker.tooltip_text = "Particle radius in cells. Bigger particles: fewer of them, fewer solver segments (4 → 2 → 1), bolder motion. Changing size needs no particle Water present (Clear particle liquid first)."
+	size_picker.item_selected.connect(func(index: int) -> void:
+		var receipt: Dictionary = host.salva_set_particle_radius(float(size_picker.get_item_id(index)))
+		if not receipt.get("accepted", false):
+			size_picker.select(size_picker.get_item_index(int(host.salva_particle_radius())))
+		bench.message = str(receipt.get("reason", "")))
+	row.add_child(size_picker)
+	_button(row,"Load start as particles",load_start_as_particles).tooltip_text = "Reload this start with its native Water replaced by particle Water of the chosen size (one even lattice). Terrain and other materials stay native."
 	row = HFlowContainer.new()
 	page.add_child(row)
 	_button(row,"Choose Water brush",select_water)
@@ -336,6 +354,49 @@ func save_block_reason() -> String:
 		return "Save refused: particle-owned liquid is not captured by authored native saves. Clear the particles and acknowledge retirement with Step, or reset the World first."
 	return ""
 
+# Salva core (2026-12-05): the current start, with every native Water cell
+# turned into particle Water on one 2r lattice of the selected particle size.
+func load_start_as_particles() -> bool:
+	if bench.applied.is_empty(): return bench.refuse("Load a start first.")
+	if bench.busy() or not host.pending_microscenario_apply.is_empty() or not _pending_scene.is_empty():
+		# A particle-size change rebuilds the mechanical owner first: run when it is done.
+		_pending_start_load = true
+		bench.message = "Load start as particles queued until the current Workbench transaction finishes…"
+		return true
+	_pending_start_load = false
+	var setup: Dictionary = bench.applied.duplicate(true)
+	var rects: Dictionary = Setup.rectangles(setup)
+	if rects.has("error"): return bench.refuse(str(rects.error))
+	var water := {}
+	var runs: Array = rects.runs
+	var width := int(setup.extent[0])
+	for i: int in range(0, runs.size(), 5):
+		if int(runs[i+4]) != WATER: continue
+		for y: int in range(int(runs[i+1]), int(runs[i+1]) + int(runs[i+3])):
+			for x: int in range(int(runs[i]), int(runs[i]) + int(runs[i+2])): water[y * width + x] = true
+	if water.is_empty(): return bench.refuse("This start has no native Water to convert.")
+	var radius: float = host.salva_particle_radius() if host.has_method("salva_particle_radius") else 4.0
+	var spacing := maxi(1, int(round(2.0 * radius)))
+	var points := PackedVector2Array()
+	for key: int in water:
+		var x: int = key % width
+		var y: int = key / width
+		if x % spacing == 0 and y % spacing == 0: points.append(Vector2(x + 0.5 * spacing, y + 0.5 * spacing))
+	if points.size() > MAX_AUTHOR_POINTS: points = points.slice(0, MAX_AUTHOR_POINTS)
+	var edits: Array = []
+	for item: Variant in setup.edits:
+		var copy: Array = (item as Array).duplicate()
+		if not copy.is_empty() and int(copy[-1]) == WATER: copy[-1] = 0
+		edits.append(copy)
+	setup.edits = edits
+	if not bench.apply(setup): return false
+	_pending_scene = {"id":"start_particles","setup":setup,"regions":[],"points":points,
+		"camera_origin":host.camera_origin,"view_size":host.current_view_size,
+		"help":"Start loaded as particle Water: %d particles of radius %d." % [points.size(), int(radius)]}
+	_pending_install = true
+	bench.message = "Preparing native terrain for particle Water…"
+	return true
+
 func load_environment(id: String) -> bool:
 	if bench.busy() or bench._liquids == null: return bench.refuse("Wait for the Workbench owner transaction.")
 	var policy := PackedInt32Array(bench.applied.get("liquid_policy",[]))
@@ -401,6 +462,15 @@ func _finish_environment() -> void:
 		_hybrid_environment = environment.hybrid.duplicate(true)
 		_hybrid_environment["world_generation"] = host.latest_snapshot.physics_world_generation
 	var seeded := 0
+	var lattice: PackedVector2Array = environment.get("points", PackedVector2Array())
+	if not lattice.is_empty(): service.particle_limit = maxi(int(service.particle_limit), mini(MAX_AUTHOR_POINTS, lattice.size()))
+	for start: int in range(0, lattice.size(), 2048):
+		var admitted: Dictionary = service.admit(lattice.slice(start, mini(start + 2048, lattice.size())))
+		if not admitted.get("accepted", false):
+			bench.refuse("Particle Water admission refused: " + str(admitted.get("reason", "")))
+			_pending_scene.clear()
+			return
+	seeded = int(service.snapshot().get("count",0))
 	for region: Rect2 in environment.regions:
 		var job := {"tool":"Rectangle","anchor":Vector2i(region.position),
 			"cursor":Vector2i(region.end)-Vector2i.ONE,"material":WATER,"radius":0}
@@ -464,6 +534,8 @@ func refresh() -> void:
 		_pending_scene.clear()
 		_pending_install = false
 	_finish_environment()
+	if _pending_start_load and not bench.busy() and host.pending_microscenario_apply.is_empty() and _pending_scene.is_empty() 			and (not is_selected() or is_enabled()):
+		load_start_as_particles()
 	var service := owner()
 	if service != null:
 		_last_snapshot = service.snapshot()

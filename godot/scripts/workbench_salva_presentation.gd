@@ -13,6 +13,29 @@ var _instances := MultiMeshInstance2D.new()
 var _surface_texture: ImageTexture
 var _inspection_texture: ImageTexture
 var _frontier: Array = []
+# Salva core (2026-12-05): one interpolated pixel surface. Particles add soft
+# kernels into a world-pixel field (one texel per cell); a threshold shader
+# draws every texel above half density as Water, with a lighter band along
+# the top free surface. Big particles then read as one body of pixel
+# Water, not discs. Inspection keeps the original per-particle discs.
+const FIELD_SHADER := """shader_type canvas_item;
+uniform vec4 water : source_color = vec4(0.212, 0.498, 0.757, 1.0);
+uniform vec4 crest : source_color = vec4(0.42, 0.68, 0.92, 1.0);
+uniform float threshold = 0.5;
+uniform float band_cells = 2.0;
+void fragment() {
+	float f = texture(TEXTURE, UV).r;
+	if (f < threshold) discard;
+	// A lighter top surface where the cell band_cells above is dry, like the
+	// native Water's free surface; low spots inside the body stay Water.
+	float above = texture(TEXTURE, UV - vec2(0.0, band_cells * TEXTURE_PIXEL_SIZE.y)).r;
+	COLOR = above < threshold ? crest : water;
+}
+"""
+var _field_viewport := SubViewport.new()
+var _field_mesh := MultiMesh.new()
+var _field_instances := MultiMeshInstance2D.new()
+var _field_rect := TextureRect.new()
 
 func mount(owner: Control) -> void:
 	host = owner
@@ -39,11 +62,46 @@ func mount(owner: Control) -> void:
 	image.fill(Color.WHITE)
 	_inspection_texture = ImageTexture.create_from_image(image)
 	_instances.texture = _surface_texture
+	# Soft kernel (1 - d^2)^2 in RGB; additive blending sums neighbouring kernels.
+	var kernel := Image.create(64,64,false,Image.FORMAT_RGBA8)
+	for y: int in 64:
+		for x: int in 64:
+			var d2 := Vector2((x+0.5-32.0)/32.0,(y+0.5-32.0)/32.0).length_squared()
+			var k := 0.0 if d2 >= 1.0 else (1.0-d2)*(1.0-d2)
+			kernel.set_pixel(x,y,Color(k,k,k,1.0))
+	_field_viewport.transparent_bg = true
+	_field_viewport.disable_3d = true
+	_field_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_field_viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR
+	_field_viewport.size = Vector2i(2,2)
+	add_child(_field_viewport)
+	var field_quad := QuadMesh.new()
+	field_quad.size = Vector2.ONE
+	_field_mesh.transform_format = MultiMesh.TRANSFORM_2D
+	_field_mesh.mesh = field_quad
+	_field_instances.multimesh = _field_mesh
+	_field_instances.texture = ImageTexture.create_from_image(kernel)
+	var additive := CanvasItemMaterial.new()
+	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_field_instances.material = additive
+	_field_viewport.add_child(_field_instances)
+	_field_rect.texture = _field_viewport.get_texture()
+	_field_rect.stretch_mode = TextureRect.STRETCH_SCALE
+	_field_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_field_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var threshold := ShaderMaterial.new()
+	threshold.shader = Shader.new()
+	threshold.shader.code = FIELD_SHADER
+	_field_rect.material = threshold
+	add_child(_field_rect)
+	_instances.visible = false
 
 func set_inspection(enabled: bool) -> void:
 	if inspect_particles == enabled: return
 	inspect_particles = enabled
 	_instances.texture = _inspection_texture if enabled else _surface_texture
+	_instances.visible = enabled
+	_field_rect.visible = not enabled
 	_instances.modulate = Color("83cff3") if enabled else Color("367fc1")
 	_frontier.clear()
 
@@ -57,6 +115,12 @@ func present(snapshot: Dictionary) -> void:
 	var scale_value := content.size / Vector2(extent)
 	var origin := Vector2(host.camera_origin).floor()
 	_instances.transform = Transform2D(Vector2(scale_value.x,0),Vector2(0,scale_value.y),content.position-origin*scale_value)
+	# The field covers exactly the visible world rectangle, one texel per cell.
+	var field_size := Vector2i(clampi(extent.x,1,4096),clampi(extent.y,1,4096))
+	if _field_viewport.size != field_size: _field_viewport.size = field_size
+	_field_instances.transform = Transform2D(Vector2(1,0),Vector2(0,1),-origin)
+	_field_rect.position = content.position
+	_field_rect.size = content.size
 	var positions: PackedVector2Array = snapshot.get("positions",PackedVector2Array())
 	var frontier := [snapshot.get("generation",-1),snapshot.get("population_revision",-1),
 		snapshot.get("steps",-1),positions.size(),inspect_particles]
@@ -82,6 +146,21 @@ func present(snapshot: Dictionary) -> void:
 		buffer[at+5] = diameter
 		buffer[at+7] = point.y
 	_mesh.buffer = buffer
+	# Kernel reach 2.4r: neighbours on the 2r particle lattice overlap well, so
+	# the interior stays above threshold and a free surface sits a little more
+	# than r outside the outermost particle centres.
+	var field_buffer := PackedFloat32Array()
+	field_buffer.resize(presented_count*8)
+	var reach := radius_value*4.8
+	for index: int in presented_count:
+		var point := positions[index]
+		var at := index*8
+		field_buffer[at] = reach
+		field_buffer[at+3] = point.x
+		field_buffer[at+5] = reach
+		field_buffer[at+7] = point.y
+	_field_mesh.instance_count = presented_count
+	_field_mesh.buffer = field_buffer
 	upload_count += 1
 	visible = presented_count > 0
 	last_render_usec = Time.get_ticks_usec()-started
@@ -90,6 +169,7 @@ func clear() -> void:
 	_frontier.clear()
 	presented_count = 0
 	_mesh.instance_count = 0
+	_field_mesh.instance_count = 0
 	hide()
 
 func world_to_local(point: Vector2) -> Vector2:

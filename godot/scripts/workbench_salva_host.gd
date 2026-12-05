@@ -6,6 +6,13 @@ const PhysicalSession = preload("res://scripts/physical_actor_session.gd")
 const FluidSession = preload("res://scripts/workbench_salva_session.gd")
 const HybridWater = preload("res://scripts/workbench_hybrid_water.gd")
 const RADIUS: float = 4.0
+# Salva core (2026-12-05): selectable particle radius. Big particles keep a
+# fun, sloshy bulk at a fraction of the particle count; the presentation draws
+# one interpolated pixel surface from them. Solver segments follow the radius
+# (a bigger particle tolerates a longer step). Hybrid native exchange keeps
+# the qualified radius-4 lattice.
+const RADII := [4.0, 8.0, 12.0, 16.0]
+var particle_radius: float = RADIUS
 var host: Control
 var selected := false
 var last_receipt: Dictionary = {}
@@ -26,6 +33,9 @@ var _hybrid_lifecycle_receipt: Dictionary = {}
 func configure(owner: Control) -> void:
 	host = owner
 	selected = OS.get_cmdline_user_args().has("--salva-flow")
+	for value: String in OS.get_cmdline_user_args():
+		if value.begins_with("--salva-radius=") and float(value.substr(15)) in RADII:
+			particle_radius = float(value.substr(15))
 	_rebind_needed = selected
 
 func set_enabled(value: bool) -> Dictionary:
@@ -50,7 +60,23 @@ func set_enabled(value: bool) -> Dictionary:
 	return last_receipt.duplicate(true)
 
 func requested_radius() -> float:
-	return RADIUS if selected else 0.0
+	return particle_radius if selected else 0.0
+
+static func segments_for(radius: float) -> int:
+	return 1 if radius >= 12.0 else (2 if radius >= 8.0 else 4)
+
+# Changing the radius rebuilds the particle space (Salva copies the radius
+# when a space is created), so it requires no particle-owned Water.
+func set_particle_radius(radius: float) -> Dictionary:
+	if not radius in RADII: return _receipt(false, "Unsupported particle size.")
+	if is_equal_approx(radius, particle_radius): return _receipt(true, "Particle size unchanged.")
+	if not selected:
+		particle_radius = radius
+		return _receipt(true, "Particle size %d staged for Salva Flow." % int(radius))
+	var off: Dictionary = set_enabled(false)
+	if not off.get("accepted", false): return off
+	particle_radius = radius
+	return set_enabled(true)
 
 func pump() -> void:
 	if _hybrid != null:
@@ -66,12 +92,12 @@ func pump() -> void:
 		_receipt(false, "Waiting for the current Workbench World to finish installation.")
 		return
 	var parent: Node
-	var radius := RADIUS
+	var radius := particle_radius
 	if host.physical_actor_session != null:
 		parent = host.physical_actor_session
 		var actual_radius: float = host.workbench_salva.radius_for(parent)
 		if not host.rapier_bridge is Bridge or not host.rapier_bridge.production_owner_active() \
-				or not is_equal_approx(actual_radius, RADIUS):
+				or not is_equal_approx(actual_radius, particle_radius):
 			if _owner_rebuild_requested:
 				_receipt(false, "The retained mechanical owner could not be configured for Salva Flow.")
 				return
@@ -94,6 +120,7 @@ func pump() -> void:
 	if not bound.get("accepted", false):
 		last_receipt = bound
 		return
+	host.workbench_salva.mechanical_segments = segments_for(radius)
 	var enabled: Dictionary = host.workbench_salva.set_enabled(true)
 	if not enabled.get("accepted", false):
 		last_receipt = enabled
@@ -119,7 +146,7 @@ func _create_empty_space() -> bool:
 	viewport.size = Vector2i(2, 2)
 	viewport.disable_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	viewport.world_2d = host.workbench_salva.create_world(RADIUS)
+	viewport.world_2d = host.workbench_salva.create_world(particle_radius)
 	host.add_child(viewport)
 	var bridge := Bridge.new()
 	bridge.production_owned_requested = true
@@ -254,6 +281,8 @@ func hybrid_enable() -> Dictionary:
 	if host == null or not selected or _rebind_needed or not host.workbench_salva.is_enabled():
 		return {"accepted": false, "reason": "Select Salva Flow and wait for its actual Workbench owner first."}
 	if _hybrid != null: return {"accepted": true, "reason": "Hybrid Water is already attached.", "state": hybrid_state()}
+	if not is_equal_approx(particle_radius, RADIUS):
+		return {"accepted": false, "reason": "Hybrid Water exchange uses the radius-4 particle lattice; choose particle size 4 first."}
 	if host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty():
 		return {"accepted": false, "reason": "Wait for the current Workbench transaction."}
 	var parent: Node = host.physical_actor_session if host.physical_actor_session != null else _empty_viewport

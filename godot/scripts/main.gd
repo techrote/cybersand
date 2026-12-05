@@ -107,6 +107,12 @@ func salva_set_enabled(enabled: bool) -> Dictionary:
 func salva_wants_world_radius() -> float:
 	return _workbench_salva_host.requested_radius()
 
+func salva_particle_radius() -> float:
+	return _workbench_salva_host.particle_radius
+
+func salva_set_particle_radius(radius: float) -> Dictionary:
+	return _workbench_salva_host.set_particle_radius(radius)
+
 func salva_diagnostics() -> Dictionary:
 	return _workbench_salva_host.diagnostics()
 
