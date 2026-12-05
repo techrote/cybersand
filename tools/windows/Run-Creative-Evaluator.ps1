@@ -15,6 +15,17 @@ if ($manifest.schema -ne 'native-creative-evaluator-v1' -or $manifest.source_com
 if ($manifest.source_commit -notmatch '^[0-9a-f]{40}$' -or $manifest.source_tree -notmatch '^[0-9a-f]{40}$') {
     throw 'Invalid source identity.'
 }
+# Stock Windows PowerShell can lack the Get-FileHash cmdlet. Match the
+# qualified PixelBoats launcher: streaming .NET SHA-256, no module autoload.
+function Get-CreativeSha256([string]$path) {
+    $hasher=[Security.Cryptography.SHA256]::Create()
+    try {
+        $stream=[IO.File]::OpenRead($path)
+        try {
+            return ([BitConverter]::ToString($hasher.ComputeHash($stream))).Replace('-','').ToLowerInvariant()
+        } finally { $stream.Dispose() }
+    } finally { $hasher.Dispose() }
+}
 function Verify-Package {
     foreach ($entry in $manifest.files_sha256.PSObject.Properties) {
         $name=[string]$entry.Name
@@ -23,7 +34,7 @@ function Verify-Package {
         }
         $path=Join-Path $root $name
         if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing file: $name" }
-        if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) {
+        if ((Get-CreativeSha256 $path) -ne $entry.Value) {
             throw "Immutable package file changed: $name"
         }
     }

@@ -4,6 +4,7 @@ extends SceneTree
 # A second process reads the saved start, not a retained in-memory World.
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
 const SAVE_NAME := "native-creative-gallery-003"
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
@@ -110,17 +111,25 @@ func screenshot() -> Image:
 	await RenderingServer.frame_post_draw
 	return root.get_texture().get_image()
 
-func changed_pixels(before: Image,after: Image) -> int:
-	var content: Rect2=host.view_content_rect()
-	var transform: Transform2D=host.world_view.get_global_transform_with_canvas()
-	var a: Vector2=transform*content.position
-	var b: Vector2=transform*content.end
-	var low:=Vector2i(a.min(b).ceil())
-	var high:=Vector2i(a.max(b).floor())
+# Root.get_texture() is in framebuffer pixels, not the unscaled canvas_items
+# coordinate space. Use the same viewport-aware screen mapping as Main's
+# material shader. Restrict the witness to cells whose authoritative IDs
+# actually changed, so a UI repaint or unrelated specimen cannot pass it.
+func changed_pixels(before: Image,after: Image,region: Rect2i,changed_cells: Dictionary,
+		mapping: Transform2D,screen: Transform2D,content: Rect2) -> int:
+	if before.get_size()!=after.get_size(): return 0
+	var a: Vector2=mapping*Vector2(region.position)
+	var b: Vector2=mapping*Vector2(region.end)
+	var low:=Vector2i(a.min(b).floor())
+	var high:=Vector2i(a.max(b).ceil())
 	var area:=Rect2i(low,high-low).intersection(Rect2i(Vector2i.ZERO,before.get_size()))
 	var changed: int=0
 	for y: int in range(area.position.y+1,area.end.y,2):
 		for x: int in range(area.position.x+1,area.end.x,2):
+			var pixel:=Vector2(x,y)
+			if not PixelCamera.content_contains_screen_sample(pixel+Vector2(0.5,0.5),content,screen): continue
+			var cell: Vector2i=PixelCamera.screen_to_cell(pixel,mapping)
+			if not changed_cells.has(cell): continue
 			var c: Color=before.get_pixel(x,y)
 			var d: Color=after.get_pixel(x,y)
 			if absf(c.r-d.r)+absf(c.g-d.g)+absf(c.b-d.b)>0.12: changed+=1
@@ -130,10 +139,26 @@ func gesture(tool: String,a: Vector2i,b: Vector2i,plan: Dictionary,label: String
 	if not verify_plan(plan,label): return false
 	var cells: PackedInt32Array=plan.cells
 	var region: Rect2i=plan.bounds
+	var changed_cells := {}
+	for i: int in range(0,cells.size(),3):
+		if expected[cells[i+1]*512+cells[i]]!=cells[i+2]:
+			changed_cells[Vector2i(cells[i],cells[i+1])]=true
+	if not check(changed_cells.size()>=8,label+" nontrivial authoritative changed-cell fixture"): return false
 	editor.select_tool(tool)
+	if not await until(func()->bool:
+		var state: Dictionary=host.simulation_worker.paint_state()
+		return host.last_uploaded_revision==int(state.revision) and host.last_uploaded_world_generation==int(state.generation),
+		label+" baseline revision and generation uploaded"): return false
 	editor._overlay.visible=false
+	await RenderingServer.frame_post_draw
 	var before: Image=await screenshot()
+	var mapping: Transform2D=host.presentation_camera_screen_transform()
+	var screen: Transform2D=host._world_view_screen_transform()
+	var content: Rect2=host.view_content_rect()
 	editor._overlay.visible=true
+	if not check(PixelCamera.is_axis_aligned(mapping) and PixelCamera.is_axis_aligned(screen)
+			and content.has_area() and before.get_width()>0 and before.get_height()>0,
+			label+" valid framebuffer camera mapping"): return false
 	var press:=InputEventMouseButton.new()
 	press.button_index=MOUSE_BUTTON_LEFT
 	press.pressed=true
@@ -156,23 +181,37 @@ func gesture(tool: String,a: Vector2i,b: Vector2i,plan: Dictionary,label: String
 		label+" exact native receipt"): return false
 	record(cells)
 	check(await capture(region)==expected_region(region),label+" independent stored material region")
-	if not await until(func()->bool:return host.last_uploaded_revision==int(host.simulation_worker.paint_state().revision),
-		label+" revision uploaded"): return false
+	if not await until(func()->bool:
+		var state: Dictionary=host.simulation_worker.paint_state()
+		return host.last_uploaded_revision==int(state.revision) and host.last_uploaded_world_generation==int(state.generation),
+		label+" revision and generation uploaded"): return false
 	editor._overlay.visible=false
 	var changed: int=0
 	var after: Image
 	for i: int in range(12):
 		after=await screenshot()
-		changed=changed_pixels(before,after)
+		# Do not compare unrelated views after a resize/camera move.
+		if not host.presentation_camera_screen_transform().is_equal_approx(mapping) \
+				or not host._world_view_screen_transform().is_equal_approx(screen) \
+				or not host.view_content_rect().is_equal_approx(content) \
+				or before.get_size()!=after.get_size():
+			editor._overlay.visible=true
+			return check(false,label+" stable framebuffer camera mapping")
+		changed=changed_pixels(before,after,region,changed_cells,mapping,screen,content)
 		if changed>=8: break
 	editor._overlay.visible=true
 	check(changed>=8,label+" actual changed WorldView pixels")
 	var dir: String=OS.get_environment("CREATIVE_GALLERY_CAPTURE_DIR")
 	if not dir.is_empty():
 		DirAccess.make_dir_recursive_absolute(dir)
+		before.save_png(dir.path_join(label+"-before.png"))
 		preview.save_png(dir.path_join(label+"-preview.png"))
 		after.save_png(dir.path_join(label+"-applied.png"))
-	specimens.append({"name":label,"cells":int(plan.count),"visible_samples":changed})
+	specimens.append({"name":label,"cells":int(plan.count),"visible_samples":changed,
+		"authoritative_changed_cells":changed_cells.size(),"framebuffer_size":str(before.get_size()),
+		"camera_mapping":str(mapping),"screen_transform":str(screen),"content_rect":str(content),
+		"world_bounds":str(region),"uploaded_revision":host.last_uploaded_revision,
+		"uploaded_generation":host.last_uploaded_world_generation})
 	return true
 
 func make_plan(tool: String,a: Vector2i,b: Vector2i) -> Dictionary:

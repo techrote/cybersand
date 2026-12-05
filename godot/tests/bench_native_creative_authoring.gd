@@ -111,8 +111,8 @@ func interior_frame_samples(seed: Vector2i, side: int, screenshot: Image) -> Arr
 	for dy: int in [-2,-1,0,1,2]:
 		for dx: int in [-2,-1,0,1,2]:
 			var cell: Vector2i = seed + Vector2i(dx,dy)*spread
-			var local: Vector2 = cell_position(cell)
-			var screen: Vector2 = host.world_view.get_global_transform_with_canvas() * local
+			# The shader's world-to-framebuffer mapping includes final window stretch.
+			var screen: Vector2 = host.presentation_camera_screen_transform() * (Vector2(cell)+Vector2(0.5,0.5))
 			var pixel: Vector2i = Vector2i(screen.round())
 			if not extent.has_point(pixel): continue
 			locations.append({"cell":cell,"pixel":pixel,"before":screenshot.get_pixelv(pixel)})
@@ -123,7 +123,7 @@ func interior_frame_samples(seed: Vector2i, side: int, screenshot: Image) -> Arr
 # rendered WorldView content bounds and compare pixels inside that region.
 func visible_world_screen_rect(screenshot: Image) -> Rect2i:
 	var local: Rect2 = host.view_content_rect()
-	var canvas: Transform2D = host.world_view.get_global_transform_with_canvas()
+	var canvas: Transform2D = host._world_view_screen_transform()
 	var a: Vector2 = canvas * local.position
 	var b: Vector2 = canvas * local.end
 	var low: Vector2i = Vector2i(a.min(b).floor())

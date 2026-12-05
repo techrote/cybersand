@@ -626,22 +626,47 @@ jobs:
         with:
           name: CyberSand-Creative-Workbench-003-Windows-${{ github.sha }}
           path: candidate
-      - name: Verify inner archive and launch from a clean path with spaces
+      - name: Verify immutable inner archive and launch from short and spaced paths
         shell: pwsh
         run: |
-          $zip='candidate/CyberSand-Creative-Workbench-003-Windows.zip'
+          function Get-ArchiveSha256([string]$path) {
+            $hasher=[Security.Cryptography.SHA256]::Create()
+            try {
+              $stream=[IO.File]::OpenRead($path)
+              try { return ([BitConverter]::ToString($hasher.ComputeHash($stream))).Replace('-','').ToLowerInvariant() }
+              finally { $stream.Dispose() }
+            } finally { $hasher.Dispose() }
+          }
+          $zip=(Resolve-Path -LiteralPath 'candidate/CyberSand-Creative-Workbench-003-Windows.zip').Path
           $expected=((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
-          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Inner archive hash mismatch' }
-          $root=Join-Path $env:RUNNER_TEMP 'Creative Owner Extracted'
-          Expand-Archive -Path $zip -DestinationPath $root
-          "CREATIVE_EXTRACTED=$root" | Out-File -Append -FilePath $env:GITHUB_ENV
+          if ($expected -notmatch '^[0-9a-f]{64}$' -or (Get-ArchiveSha256 $zip) -ne $expected) { throw 'Inner archive hash mismatch' }
           $env:CREATIVE_OWNER_SMOKE_SECONDS='5'
           $env:CREATIVE_RENDER_DRIVER='opengl3_angle'
-          foreach ($cmd in @('Verify Source and Runtime.cmd','Open Creative Workbench.cmd','Run Gallery Qualification.cmd')) {
-            & (Join-Path $root $cmd)
-            if ($LASTEXITCODE -ne 0) { throw "Extracted $cmd failed ($LASTEXITCODE)" }
+          $unrelated=Join-Path $env:RUNNER_TEMP 'creative-unrelated-cwd'
+          New-Item -ItemType Directory -Path $unrelated -Force | Out-Null
+          $errors=[System.Collections.Generic.List[string]]::new()
+          foreach ($name in @('CreativeOwner','Creative Owner Extracted')) {
+            $root=Join-Path $env:RUNNER_TEMP $name
+            try {
+              Expand-Archive -LiteralPath $zip -DestinationPath $root
+              Push-Location -LiteralPath $unrelated
+              try {
+                & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'Run-Creative-Evaluator.ps1') -Action Verify -ExpectedSource '${{ github.sha }}'
+                if ($LASTEXITCODE -ne 0) { throw 'Stock Windows PowerShell verification from unrelated CWD failed' }
+                foreach ($cmd in @('Verify Source and Runtime.cmd','Open Creative Workbench.cmd','Run Gallery Qualification.cmd','Verify Source and Runtime.cmd')) {
+                  & (Join-Path $root $cmd)
+                  if ($LASTEXITCODE -ne 0) { throw "Extracted $cmd failed ($LASTEXITCODE)" }
+                }
+              } finally { Pop-Location }
+              Write-Host "CREATIVE_EXTRACTED_OWNER_GALLERY_PASS ${{ github.sha }} path=$name (hosted ANGLE; not physical acceptance)"
+            } catch {
+              $errors.Add("$name : $_")
+              Write-Host "CREATIVE_EXTRACTED_FAILURE path=$name : $_"
+            } finally {
+              if ((Get-ArchiveSha256 $zip) -ne $expected) { throw 'Inner archive mutated during extracted evaluation' }
+            }
           }
-          Write-Host "CREATIVE_EXTRACTED_OWNER_GALLERY_PASS ${{ github.sha }} (hosted ANGLE; not physical acceptance)"
+          if ($errors.Count -ne 0) { throw ($errors -join '; ') }
       - name: Retain extracted diagnostics including failure witnesses
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -650,5 +675,7 @@ jobs:
           path: |
             ${{ runner.temp }}/Creative Owner Extracted/diagnostics/
             ${{ runner.temp }}/Creative Owner Extracted/candidate-manifest.json
+            ${{ runner.temp }}/CreativeOwner/diagnostics/
+            ${{ runner.temp }}/CreativeOwner/candidate-manifest.json
           if-no-files-found: warn
           retention-days: 90
