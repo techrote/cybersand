@@ -193,9 +193,15 @@ func exercise_expedition_write() -> void:
 	var prepared_handle := int(controller._cache.entry("g").hot.handle)
 	var deserializations := int(controller._io_metrics.native_deserializations)
 	if not await travel("g"): return
-	if not check(int(controller._cache.entry("g").hot.handle)==prepared_handle
-		and int(controller._io_metrics.native_deserializations)==deserializations
-		and controller.operation.get("prefetch_hit",false),"extended-area arrival reuses actual privately prepared owner"): return
+	# The qualification-only inventory may legitimately let the newly active
+	# area's next prediction finish. Compare the completed travel interval,
+	# not a later global counter that includes unrelated preparations.
+	var arrival: Dictionary = controller.metrics.operation_records.back()
+	if not check(arrival.operation_id==controller.operation.operation_id and arrival.target_area=="g"
+		and int(controller._cache.entry("g").hot.handle)==prepared_handle
+		and int(arrival.io_before.native_deserializations)==deserializations
+		and int(arrival.io_after.native_deserializations)==deserializations
+		and bool(arrival.prefetch_hit),"extended-area arrival reuses actual privately prepared owner"): return
 	if not await expedition_config({"prefetch":false}): return
 	if not await travel("a"): return
 	check(int(controller.clock.game_ticks)==0,"zero-debt private preparation and travel add no time")
@@ -580,7 +586,24 @@ func travel(id: String) -> bool:
 	else:
 		if not check(controller.request_travel(id),"travel request to "+id): return false
 	if not await operation_finished("native travel to "+id): return false
-	check(controller.active_area==id and host.world_extent==Vector2i(512,512),"actual acknowledged selected area "+id)
+	if not check(controller.active_area==id and host.world_extent==Vector2i(512,512),"actual acknowledged selected area "+id): return false
+	if expedition and graphical:
+		# Observe a real post-ack framebuffer before disk inventory. This is
+		# an upper bound on first presentation, not an assertion that the
+		# destination had not already appeared during strict publication.
+		var terminal: Dictionary = controller.metrics.operation_records.back()
+		await RenderingServer.frame_post_draw
+		var observed_usec := Time.get_ticks_usec()
+		var frame := root.get_texture().get_image()
+		if not check(frame != null and not frame.is_empty(),"post-ack expedition framebuffer exists"): return false
+		var sample := {"kind":"travel_post_ack_frame","area_id":id,"process_id":OS.get_process_id(),
+			"operation_id":terminal.operation_id,"render_world_generation":int(host.latest_snapshot.render_world_generation),
+			"snapshot_serial":int(host.latest_snapshot.serial),"travel_started_usec":int(terminal.start_usec),
+			"travel_terminal_usec":int(terminal.end_usec),"post_ack_frame_observed_usec":observed_usec,
+			"intent_to_observed_frame_us":observed_usec-int(terminal.start_usec),
+			"post_ack_observation_scope":"Upper bound; actual first visible frame may precede terminal."}
+		samples.append(sample)
+		print("GEN006_TRAVEL_POST_ACK_FRAME ",JSON.stringify(sample))
 	if not await travel_profile_inventory(id): return false
 	await screenshot("area-"+id+"-"+str(controller.manifest.revision))
 	return true
@@ -589,8 +612,17 @@ func travel(id: String) -> bool:
 func travel_profile_inventory(area_id: String) -> bool:
 	# Qualification-only, after the acknowledged transition has ended. This
 	# read-only bounded native inventory is excluded from its travel latency.
+	# Speculation may restart immediately after a successful arrival. Wait
+	# for the real store owner to retire instead of attempting overlapping
+	# I/O. This does not cancel or disable product prediction or weaken the
+	# native storage gate. No frame is yielded between predicate and request.
+	var inventory_wait_started := Time.get_ticks_usec()
+	if not await until(func() -> bool:
+		return not controller._prefetch_busy and not controller._io_busy and not controller._writeback.busy(),
+		"native profile owner available for post-travel inventory",90000): return false
 	var inventory: Dictionary = await controller._io("_qualification_inventory",[])
-	if not check(inventory.get("ok",false),"bounded profile inventory after travel to "+area_id): return false
+	if not check(inventory.get("ok",false),"bounded profile inventory after travel to "+area_id+
+		" / "+str(inventory.get("error",""))): return false
 	var checkpoint_count := 0
 	var checkpoint_bytes := 0
 	for file: Dictionary in inventory.get("files",[]):
@@ -604,6 +636,7 @@ func travel_profile_inventory(area_id: String) -> bool:
 		"debt_ticks":AreaClock.debt(controller.clock,area_id),
 		"profile_bytes":int(inventory.get("bytes",0)),"profile_file_count":inventory.get("files",[]).size(),
 		"checkpoint_files":checkpoint_count,"checkpoint_bytes":checkpoint_bytes,
+		"inventory_wait_and_read_us":Time.get_ticks_usec()-inventory_wait_started,
 		"files":inventory.get("files",[]).duplicate(true)}
 	samples.append(sample)
 	print("GEN006_TRAVEL_PROFILE_INVENTORY ",JSON.stringify(sample))
