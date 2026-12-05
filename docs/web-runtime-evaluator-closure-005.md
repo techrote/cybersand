@@ -1,0 +1,19 @@
+# WEB-RUNTIME-AND-EVALUATOR-CLOSURE-005
+
+Draft/HOLD; branch from 2c3fefa21f1aa89136345b124afae6afa4ca45e3 / tree 3f6dde192b1a17d39b564750ded9858cd494ac7e. Stacked over #912. No production publication, default worker/law change, owner acceptance or merge.
+
+## Recovered evidence
+
+Run 47419086109 / job 145347301825, artifact 15887726866 (verified outer SHA256 5b4b6dd533e9c8a13710bc0cdda09c28ecec6bda4397be3a32fb7ec0c02a603a): Chromium Compatibility reached cold launcher at 4.249 s; failure snapshot 97.061 s, 862 process frames versus 6 at cold launcher, retained WASM capacity 165.625 MiB versus 138 MiB, zero created workers. Median retained RAF interval 99.995 ms at failure. No page errors in this report; no terminal native result. This does not establish the exact last tick or prove a deadlock.
+
+Same-source successful Chromium Threaded artifact 15888052312: botanical 768 ticks in 68.067 s, reported native tick sum 1.571105 s; Firefox Compatibility artifact 15887997661: 25.669 s / 9.11438 s. Identical six botanical checkpoint physical hashes, material digests and saved-start digest in these controls. Native time excludes export, hashing and host/frame delay. Strong candidate explanation: one tick per process frame has a callback cost incompatible with 90 s in slow rendered CI; original failure still counts.
+
+## Implementation
+
+Keep ordinary product, worker policy, physics, all 96 regular native ticks, 768 botanical ticks, six checkpoints, save/import rejection, Rapier and all original deadlines. Only the explicit botanical probe changes: cap four ticks per callback, yield at least every four ticks or after 8 ms of measured slice work (an individual native call cannot be preempted). Same-source single pacing control via web_native_pacing=single. Separate control job retains real failures; normal four-way authority campaign remains unchanged. Bounded phase console records, per-sample callback wait/tick-call/observation times and terminal publication marker distinguish scheduler pacing, native calls and evidence work. No production performance claim. The last sampled botanical milestone bounds but does not prove the exact last completed tick on timeout.
+
+The Windows Art failure at job 145345991709 listed 23 differing native compiler inputs. Original retained runtime package check is intentionally unchanged. A separate branch-scoped source-built workflow reuses the pinned cross-build and native_candidate_identity gate, downloads same-attempt DLL, verifies pinned Godot/Rapier, packages with the existing candidate packager, and runs installed Workbench, combined authoring, actual installed Art owner readiness/retirement, and source-built regression witnesses. This is a distinct experimental portable Workbench candidate, not a successful retained Art Collaborative evaluator or production DLL. The existing Art qualification and production provenance gate remain HOLD.
+
+## Required follow-up
+
+Observe terminal exact-source browser and Windows jobs. Compare complete four-way canonical authority; same-source single versus bounded outcomes, callback counts, times and all botanical hashes. Do not count a single-control timeout as a pass. Actual Web package identity is separate from original archives (15887117307 / 15887135069), whose inner ZIP SHA256 are e5d3f9bb76d0c2facb95ccf3f60f3b6d7e34f2f8721b42a7aa5dcbcc403cd083 and 71185ba55853a155bd4e67ab900c956207619b730e249c7ef9835d5c5cc40de6. Both original archives independently downloaded/extracted with matching outer and inner identities; bundled preview servers start, local Chromium navigation refused by administrator policy. No local browser execution pass. Firefox #909 is independent; executable-code allocation and linear memory are distinct. No original donor modified. Further process-isolation and failed-start experiments remain NOT-RUN until independently executed. No physical owner acceptance.
