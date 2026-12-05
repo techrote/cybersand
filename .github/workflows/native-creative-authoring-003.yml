@@ -79,17 +79,20 @@ jobs:
           echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
           bash tools/ci/check_native_creative_scripts.sh "$GODOT_BIN" build/creative-authoring/compile
           bash tools/ci/prepare_linux_display.sh
-      - name: Real native Workbench contracts and geometry, scalar and native-single
+      - name: Real native Workbench contracts and geometry, all three arms
         timeout-minutes: 35
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           set -euo pipefail
-          for mode in 0 1; do
+          for mode in 0 1 2; do
             export XDG_DATA_HOME="$PWD/build/creative-authoring/contracts-user-$mode"
             mkdir -p "$XDG_DATA_HOME"
-            export CYBERSAND_PAINT_NATIVE_SLICES="$mode"
+            export CYBERSAND_PAINT_NATIVE_SLICES=0
             export CYBERSAND_PAINT_NATIVE_BURST=0
+            export CYBERSAND_PAINT_CONTRACT_GATES=1
+            if [ "$mode" -ge 1 ]; then export CYBERSAND_PAINT_NATIVE_SLICES=1; fi
+            if [ "$mode" -eq 2 ]; then export CYBERSAND_PAINT_NATIVE_BURST=1; fi
             for test in test_paint_editor_native test_paint_editor_shapes; do
               xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
                 timeout 14m "$GODOT_BIN" --rendering-method gl_compatibility \
@@ -106,10 +109,11 @@ jobs:
               rows=[json.loads(x[len(marker):]) for x in path.read_text(errors="replace").splitlines() if x.startswith(marker)]
               assert len(rows)==1,(path,len(rows))
               return rows[0]
-          native=[load_receipt(root/f"test_paint_editor_native-{m}.log","PAINT_EDITOR_NATIVE ") for m in (0,1)]
-          assert all(r["failures"]==[] and r["checks"]>=100 for r in native),native
-          assert native[0]["witness_sha256"]==native[1]["witness_sha256"],"native material witnesses diverged"
-          for m in (0,1):
+          native=[load_receipt(root/f"test_paint_editor_native-{m}.log","PAINT_EDITOR_NATIVE ") for m in (0,1,2)]
+          assert all(r["failures"]==[] and r["checks"]>=100 and r["contract_gate_witnesses"]==2 for r in native),native
+          assert [r["native_burst"] for r in native]==[False,False,True],native
+          assert len({r["witness_sha256"] for r in native})==1,"native material witnesses diverged"
+          for m in (0,1,2):
               log=root/f"test_paint_editor_shapes-{m}.log"
               assert "PAINT_EDITOR_SHAPES {" in log.read_text(errors="replace"),log
           print("NATIVE_CREATIVE_CONTRACT_PARITY",native[0]["witness_sha256"])
@@ -120,6 +124,8 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           set -euo pipefail
+          # No qualification barriers in latency measurements.
+          export CYBERSAND_PAINT_CONTRACT_GATES=0
           for scenario in 16k 65k 262k; do
             index=0
             # ABC/CBA repeated, four independent trials per arm and size.

@@ -177,6 +177,11 @@ var _paint_native_wall_usec: int = 0
 var _paint_native_max_cycle_usec: int = 0
 var _paint_native_max_steps: int = 0
 var _paint_native_max_apply_steps: int = 0
+# Qualification-only barriers, disabled unless explicitly enabled before startup.
+var _paint_contract_gates: bool = OS.get_environment("CYBERSAND_PAINT_CONTRACT_GATES") == "1"
+var _paint_contract_phase: String = ""
+var _paint_contract_engaged: bool = false
+var _paint_contract_released: bool = false
 
 # WB-ART-002: one bounded chunk/result, ordinary owner loop; no authorizing session.
 var _art_epoch := 1
@@ -3353,6 +3358,61 @@ func paint_stop() -> Dictionary:
 	return result
 
 
+# Test-only synchronization adapted from the independently reviewed #703
+# native owner barriers. No synthetic receipt or native mutation occurs.
+# The test wait remains bounded and cannot extend the actual burst quantum.
+func paint_contract_arm_gate(phase: String) -> bool:
+	if not _paint_contract_gates or phase not in ["before_consume","after_first_write"]: return false
+	_mutex.lock()
+	var allowed: bool = _running and _paint_contract_phase.is_empty() and not _paint_contract_engaged
+	if allowed:
+		_paint_contract_phase = phase
+		_paint_contract_released = false
+	_mutex.unlock()
+	return allowed
+
+
+func paint_contract_gate_engaged() -> bool:
+	_mutex.lock()
+	var engaged: bool = _paint_contract_engaged
+	_mutex.unlock()
+	return engaged
+
+
+func paint_contract_release_gate() -> bool:
+	_mutex.lock()
+	var engaged: bool = _paint_contract_engaged
+	if engaged: _paint_contract_released = true
+	_mutex.unlock()
+	return engaged
+
+
+func _paint_contract_wait_gate(phase: String) -> void:
+	_mutex.lock()
+	var armed: bool = _paint_contract_phase == phase
+	if armed: _paint_contract_engaged = true
+	_mutex.unlock()
+	if not armed: return
+	var deadline_usec: int = Time.get_ticks_usec() + 15000000
+	while Time.get_ticks_usec() < deadline_usec:
+		_mutex.lock()
+		var released: bool = _paint_contract_released or not _running
+		_mutex.unlock()
+		if released: break
+		OS.delay_usec(250)
+	_mutex.lock()
+	_paint_contract_phase = ""
+	_paint_contract_engaged = false
+	_paint_contract_released = false
+	_mutex.unlock()
+
+
+func _paint_contract_after_step(receipt: Dictionary) -> void:
+	if _paint_contract_gates and receipt.is_empty() \
+			and int(_paint_owner.applied) == PaintEditorExecutor.SLICE_CELLS:
+		_paint_contract_wait_gate("after_first_write")
+
+
 # Caller owns _mutex and the worker owns the World. Refresh the complete
 # context before each additional bounded slice, not just the Stop epoch.
 func _paint_step_context_locked(local_paused: bool) -> Dictionary:
@@ -3373,6 +3433,7 @@ func _paint_step_context_locked(local_paused: bool) -> Dictionary:
 
 func _consume_paint(local_paused: bool) -> void:
 	# Only the existing exclusive simulation owner calls the executor.
+	if _paint_contract_gates: _paint_contract_wait_gate("before_consume")
 	_mutex.lock()
 	var context := _paint_step_context_locked(local_paused)
 	_paint_context = context.duplicate()
@@ -3393,6 +3454,7 @@ func _consume_paint(local_paused: bool) -> void:
 	var receipt: Dictionary = {}
 	if not _paint_native_burst:
 		receipt = _paint_owner.step(_world, context)
+		if _paint_contract_gates: _paint_contract_after_step(receipt)
 	else:
 		# Soft 6ms elapsed-work budget, hard four-step cap. A single native
 		# step is not preemptible; do not begin another after the budget.
@@ -3409,6 +3471,7 @@ func _consume_paint(local_paused: bool) -> void:
 			receipt = _paint_owner.step(_world, context)
 			steps += 1
 			if int(_paint_owner.applied) > before: apply_steps += 1
+			if _paint_contract_gates: _paint_contract_after_step(receipt)
 			if not receipt.is_empty(): break
 		var elapsed: int = Time.get_ticks_usec() - started_usec
 		_paint_native_cycles += 1

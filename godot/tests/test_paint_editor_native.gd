@@ -13,6 +13,7 @@ var measurements: Array = []
 var witnesses: Array = []
 var replacement_retirement := {}
 var source_identity: Dictionary = {}
+var contract_gate_witnesses: int = 0
 func sources() -> Dictionary:
 	var out := {}
 	for name: String in ["main.gd","simulation_worker.gd","shared_workbench.gd","workbench_setup.gd","workbench_paint_editor_executor.gd","workbench_paint_editor_controller.gd","workbench_paint_editor_history.gd","workbench_paint_editor_shapes.gd","workbench_paint_editor_overlay.gd"]:
@@ -39,6 +40,7 @@ func request(values: Dictionary) -> Dictionary:
 	out.expected_generation = int(state.generation)
 	out.expected_revision = int(state.revision)
 	out.expected_tick = int(state.tick)
+	out.expected_authoring_generation = int(state.authoring_generation)
 	return out
 func result() -> Dictionary:
 	if not check(await wait_for(func() -> bool: return worker.paint_state().receipt_ready),"native acknowledgement arrives"): return {}
@@ -52,6 +54,15 @@ func submit(values: Dictionary) -> Dictionary:
 			check(int(receipt.get("native_slice_calls",0)) == int(receipt.slices), "every successful step used native slice ABI")
 		else:
 			check(not receipt.has("native_slice_calls"), "control retains original receipt shape")
+		if OS.get_environment("CYBERSAND_PAINT_NATIVE_BURST") == "1":
+			var profile: Dictionary = receipt.get("native_burst_profile",{})
+			check(int(profile.get("maximum_steps_per_cycle",0)) in [1,2,3,4]
+				and int(profile.get("maximum_apply_steps_per_cycle",-1)) in [0,1,2,3,4]
+				and int(profile.get("hard_step_limit",0)) == 4
+				and int(profile.get("soft_budget_usec",0)) == 6000,
+				"native burst retains bounded owner quantum")
+		else:
+			check(not receipt.has("native_burst_profile"), "single-step modes retain receipt shape")
 	if receipt.get("kind")=="capture" and receipt.get("status")=="completed":
 		var hash := HashingContext.new()
 		hash.start(HashingContext.HASH_SHA256)
@@ -119,17 +130,43 @@ func test_native() -> void:
 	capture = await submit({"kind":"capture","region":Rect2i(110,110,128,33)})
 	check(capture.get("materials",PackedInt32Array()).count(0) == 4224,"cross-slice refusal leaves full area unchanged")
 	var large := rectangle(Rect2i(120,120,128,128),2)
+	var gates: bool = OS.get_environment("CYBERSAND_PAINT_CONTRACT_GATES") == "1"
+	if gates:
+		if not check(worker.paint_contract_arm_gate("before_consume"), "pre-consume barrier armed"): return
+		if not check(await wait_for(func()->bool:return worker.paint_contract_gate_engaged(),15000),
+			"owner reached actual pre-consume barrier"): return
 	check(worker.paint_queue(request({"kind":"edit","cells":large})).status=="queued","large shape admitted")
 	check(not worker.queue_emit_cells(PackedInt32Array([2,2]),58),"legacy brush cannot interleave")
 	check(worker.paint_queue(request({"kind":"edit","cells":large})).status=="refused","single bounded operation slot")
 	worker.paint_stop()
+	if gates: check(worker.paint_contract_release_gate(), "pre-consume barrier released")
 	edit=await result()
 	check(edit.get("status")=="cancelled" and edit.get("applied")==0,"Stop during preflight writes nothing")
+	if gates:
+		contract_gate_witnesses += 1
+		if not check(worker.paint_contract_arm_gate("after_first_write"), "first-write barrier armed"): return
 	check(worker.paint_queue(request({"kind":"edit","cells":large})).status=="queued","large shape retry admitted")
-	check(await wait_for(func()->bool:return int(worker.paint_state().get("applied",0))>=4096),"native application prefix observed")
-	worker.paint_stop()
+	if gates:
+		if not check(await wait_for(func()->bool:return worker.paint_contract_gate_engaged(),15000),
+			"owner reached actual first-write barrier"):
+			worker.paint_stop()
+			worker.paint_contract_release_gate()
+			return
+	else:
+		check(await wait_for(func()->bool:return int(worker.paint_state().get("applied",0))>=4096),"native application prefix observed")
+	var stop_ack: Dictionary = worker.paint_stop()
+	if gates:
+		check(not bool(stop_ack.get("acknowledged",true)), "Stop has an inflight acknowledged native prefix")
+		check(worker.paint_contract_release_gate(), "first-write barrier released")
 	edit=await result()
 	check(edit.get("status")=="partial" and edit.get("applied",0)>=4096 and edit.get("applied",0)<16384,"Stop reports truthful partial prefix")
+	if gates:
+		check(edit.get("applied")==4096 and edit.get("termination")=="cancelled",
+			"first-write barrier retains exactly one original 4096-cell slice")
+		check(edit.get("cells",PackedInt32Array()).size()==4096*3
+			and edit.get("before",PackedInt32Array()).size()==4096
+			and edit.get("after",PackedInt32Array()).size()==4096, "exact cancellation prefix receipt")
+		contract_gate_witnesses += 1
 	var recovery: PackedInt32Array = edit.cells.duplicate()
 	for i: int in range(recovery.size()/3): recovery[i*3+2]=edit.before[i]
 	inverse=await submit({"kind":"edit","cells":recovery,"expected_before":edit.after})
@@ -228,5 +265,5 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	check(source_identity==sources(),"tested source and native bytes unchanged during execution")
-	print("PAINT_EDITOR_NATIVE ",JSON.stringify({"checks":checks,"failures":failures,"workers":configured,"measurements":measurements,"native_material_witnesses":witnesses,"witness_sha256":JSON.stringify(witnesses).sha256_text(),"source_identity":source_identity,"replacement_retirement":replacement_retirement}))
+	print("PAINT_EDITOR_NATIVE ",JSON.stringify({"checks":checks,"failures":failures,"workers":configured,"measurements":measurements,"native_material_witnesses":witnesses,"witness_sha256":JSON.stringify(witnesses).sha256_text(),"source_identity":source_identity,"replacement_retirement":replacement_retirement,"contract_gate_witnesses":contract_gate_witnesses,"native_burst":OS.get_environment("CYBERSAND_PAINT_NATIVE_BURST") == "1"}))
 	quit(int(not failures.is_empty()))
