@@ -1,6 +1,7 @@
 extends Control
 
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
+const AdaptiveMaterialPolicy = preload("res://scripts/adaptive_material_publication.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
@@ -1935,6 +1936,7 @@ var previous_texture: Texture2D
 var _material_blit_publisher: MaterialPublisher
 var _material_full_ring: FullImageRingPublisher
 var _material_publication_mode: String = ""
+var _adaptive_material = AdaptiveMaterialPolicy.new()
 var _material_publication_fallback: String = ""
 var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
@@ -7999,7 +8001,60 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	upload_time_ms = float(Time.get_ticks_usec() - start_usec) / 1000.0
 
 
+func _try_adaptive_material_transition() -> bool:
+	if _material_publication_mode != "adaptive":
+		return false
+	var action: String = _adaptive_material.choose(world_extent, _material_pending_rectangles,
+		MaterialPublisher.supported_driver(), _material_blit_publisher != null)
+	if action.is_empty():
+		return false
+	var started: int = Time.get_ticks_usec()
+	# At this boundary Main already advanced the CPU certificates, and the
+	# old current CPU history is exactly the new preceding shader plane.
+	# Refuse a transition before allocating if that history is unavailable.
+	var prior: Image = _presentation_previous_image
+	if prior == null:
+		if _presentation_previous_content_shape != Vector3i(image.get_width(),image.get_height(),image.get_format()) \
+				or _presentation_previous_bytes.size() != world_extent.x*world_extent.y*render_channels:
+			_adaptive_material.complete(action,false)
+			return false
+		prior = _material_previous_cpu_image()
+	if prior == null or prior.is_empty() or prior.get_size() != image.get_size() or prior.get_format() != image.get_format():
+		_adaptive_material.complete(action,false)
+		return false
+	if action == "promote":
+		var candidate: MaterialPublisher = MaterialPublisher.create_pair(image,prior)
+		if candidate == null:
+			_adaptive_material.complete(action,false)
+			return false
+		texture = candidate.current
+		previous_texture = candidate.previous
+		_material_blit_publisher = candidate
+		_material_full_ring = null
+		_material_publication_last = candidate.last_update.duplicate()
+	else:
+		var compact_current: ImageTexture = ImageTexture.create_from_image(image.duplicate())
+		var compact_previous: ImageTexture = ImageTexture.create_from_image(prior.duplicate())
+		if compact_current == null or compact_previous == null or not compact_current.get_rid().is_valid() \
+				or not compact_previous.get_rid().is_valid():
+			_adaptive_material.complete(action,false)
+			return false
+		texture = compact_current
+		previous_texture = compact_previous
+		_material_blit_publisher = null
+		_material_full_ring = null
+		_material_publication_last = {"mode":"full","initialization":true,
+			"submitted_bytes":world_extent.x*world_extent.y*render_channels*2}
+	_adaptive_material.complete(action,true)
+	_material_publication_last["adaptive_transition"] = action
+	_material_publication_last["adaptive_transition_usec"] = Time.get_ticks_usec()-started
+	_material_publication_fallback = ""
+	return true
+
+
 func update_render_texture() -> void:
+	if _try_adaptive_material_transition():
+		return
 	if _material_full_ring != null:
 		# finish_texture_upload has swapped Main's old pair. The third texture
 		# was absent from that pair; upload there, then bind the exact new pair.
@@ -8069,11 +8124,12 @@ func _material_previous_cpu_image() -> Image:
 func _create_material_texture_pair(current: Image, previous: Image) -> void:
 	if _material_publication_mode.is_empty():
 		_material_publication_mode = OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower()
-		if _material_publication_mode not in ["auto", "full", "blit"]: _material_publication_mode = "full"
+		if _material_publication_mode not in ["auto", "full", "blit", "adaptive"]: _material_publication_mode = "full"
+	_adaptive_material.reset()
 	_material_publication_fallback = ""
 	_material_full_ring = null
 	var publisher: MaterialPublisher
-	if _material_publication_mode != "full":
+	if _material_publication_mode in ["auto", "blit"]:
 		if MaterialPublisher.supported_driver():
 			publisher = MaterialPublisher.create_pair(current, previous)
 			if publisher == null:
@@ -8134,7 +8190,9 @@ func material_publication_status() -> Dictionary:
 	result["full_image_slots_requested"] = OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS")
 	result["full_image_slots"] = 3 if _material_full_ring != null else (0 if _material_blit_publisher != null else 2)
 	result["fallback_reason"] = _material_publication_fallback
-	result["policy"] = ""
+	result["policy"] = "bounded_adaptive" if _material_publication_mode == "adaptive" else ""
+	if _material_publication_mode == "adaptive":
+		result["adaptive"] = _adaptive_material.status()
 	result["driver"] = RenderingServer.get_current_rendering_driver_name()
 	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8"
 	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
@@ -8154,7 +8212,7 @@ func material_publication_status() -> Dictionary:
 
 
 func set_material_publication_mode(mode: String) -> bool:
-	if mode not in ["auto", "full", "blit"] or image == null: return false
+	if mode not in ["auto", "full", "blit", "adaptive"] or image == null: return false
 	_material_publication_mode = mode
 	_create_material_texture_pair(image, _material_previous_cpu_image())
 	_bind_material_texture_consumers()
