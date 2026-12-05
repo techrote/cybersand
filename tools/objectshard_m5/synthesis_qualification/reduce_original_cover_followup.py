@@ -116,7 +116,7 @@ def adverse(report):
 def read_log(path):
     reports=[]
     for line in Path(path).open(encoding="utf-8"):
-        require(not line.lstrip().startswith(("ERROR:","SCRIPT ERROR:","WARNING:","Parse Error:")),"Unregistered actual-engine diagnostic")
+        require(not line.lstrip().startswith(("ERROR:","SCRIPT ERROR:","WARNING:","FATAL:","Parse Error:")),"Unregistered actual-engine diagnostic")
         if line.startswith(MARKER):reports.append(json.loads(line[len(MARKER):]))
     require(len(reports)==1,"Exactly one actual cover terminal required")
     return reports[0]

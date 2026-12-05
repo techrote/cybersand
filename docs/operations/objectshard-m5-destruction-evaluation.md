@@ -116,9 +116,11 @@ rectangles whenever they fit within the 16-rectangle slot. Only an existing
 capacity refusal tries the same exact cover across the other axis. It retains
 the same four-slot, 64-atom and 16-rectangle bounds and all material, motion,
 clearance and resource predicates. This is new engineering, separate from the
-frozen R2 evaluator; actual-engine qualification of the additional original
-32-cell comb identities is pending. Their original matched status remains
-NOT_RUN. The independent raw-resource helper retains its historical cover.
+frozen R2 evaluator. The [local source-bound follow-up](../audits/objectshard-m5-renaissance-recovery-003/alternate-compact-cover.md)
+completes two additional original 32-cell partial comparisons and retains all
+three 64-cell Capacity controls. Original matched status remains NOT_RUN;
+general physical equivalence remains INCONCLUSIVE and Windows qualification is
+separate. The independent raw-resource helper retains its historical cover.
 
 The compact mixed World remains the bounded ambient dry Wall/RedBrick domain.
 Separate Wood, SteelPlate and Acid native-only results do not admit those laws
