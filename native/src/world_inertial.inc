@@ -176,7 +176,7 @@ bool World::update_inertial(Material material, std::int64_t x, std::int64_t y, J
             ty > y + P::kExecutionRadius)
             throw std::logic_error("IN read/write outside complete execution radius");
         footprint.read(tx,ty);
-        if (const auto body = transient_obstacle_at(tx, ty); body != 0U) {
+        if (const auto body = obstacle_at(tx, ty); body != 0U) {
             constexpr auto width = 2 * P::kExecutionRadius + 1;
             const auto target_bit = std::uint64_t{1} <<
                 ((ty - y + P::kExecutionRadius) * width + tx - x + P::kExecutionRadius);
@@ -321,7 +321,7 @@ bool World::update_inertial(Material material, std::int64_t x, std::int64_t y, J
                 throw std::logic_error("IN read/write outside complete execution radius");
             bool permitted = eligible(dx, dy);
             footprint.read(tx,ty);
-            const auto target = stored_material(tx, ty);
+            const auto target = material_at(tx, ty);
             if (permitted && target != Material::Empty &&
                 !exchange_permitted(material, target, cx, cy, tx, ty, effects, &footprint))
                 permitted = false;
@@ -364,7 +364,7 @@ bool World::update_inertial(Material material, std::int64_t x, std::int64_t y, J
                 move_cell(cx, cy, tx, ty, true, effects);
             } else {
                 move_cell(cx, cy, tx, ty, false, effects);
-                if (stored_material(tx, ty) == material && stored_material(cx, cy) == Material::Empty)
+                if (material_at(tx, ty) == material && material_at(cx, cy) == Material::Empty)
                     carrier = mix_after_motion(material, cx, cy, tx, ty, state_a(tx, ty), effects, &footprint);
             }
             cx = carrier.first;
@@ -392,7 +392,7 @@ bool World::update_inertial(Material material, std::int64_t x, std::int64_t y, J
     // Store at the cell's final position (move_cell carried the old values).
     footprint.read(cx,cy);
     footprint.write(cx,cy);
-    if (stored_material(cx,cy) != material)
+    if (material_at(cx,cy) != material)
         throw std::logic_error("IN final state lost actual material carrier");
     book.maximum_read_reach = footprint.reads;
     book.maximum_write_reach = footprint.writes;

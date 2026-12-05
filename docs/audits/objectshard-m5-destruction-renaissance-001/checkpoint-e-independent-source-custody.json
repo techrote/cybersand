@@ -1,0 +1,45 @@
+{
+  "compiled_include_inputs": 44,
+  "critical_input_sha256": {
+    "godot/native_extension/object_shard_m5_native_edit.inc": "f120ff6b1168a8e2f45725a82c4605b9c8a9e40328963a9234fbcfe7925cdb9b",
+    "godot/native_extension/object_shard_m5_native_edit_readback.inc": "a4a01ce2732bafd2914ff45cacec6224abac38cdcc43ecb5344233c3729ed0a7",
+    "godot/scripts/object_shard_m5_destruction_lab.gd": "2fe3f91bf109b92d78729864d342f5b158313d3471a801d1b97164c43bb4f0e0",
+    "godot/scripts/object_shard_m5_transition_queue.gd": "8fedb554702a7e844bb2887403dae9cb95487e6264c0272a251323623ca7b4cf",
+    "native/src/object_shard_native_edit_with_micro.inc": "1a64cd67180035c2fd40fb8ce841ac9a94f74659f0fedd97859ff7d000067739",
+    "native/tests/test_object_shard_native_edit_with_micro.inc": "75cfeca59802cbd47ebaa379c72cef7c6ea2d8052563fc6e63c3f43e5791166b",
+    "tools/objectshard_m5/native_debris/world_lane.hpp": "8bbfad6f146c50e172c1a012e1c839eb32ec48c62f4dda2ee6903a37cff7e073"
+  },
+  "execution_input_count": 1604,
+  "github_commit_tree": "INDEPENDENTLY_MATCHED",
+  "local_input_manifest_sha256": "b75eddb0c48b71b21fb3cd70d47d6352b90ad7c756d0b470f7ec6af613f038d7",
+  "native_normal_artifact": {
+    "all1604_inputs_equal": "PASS",
+    "campaign": "FAIL_HISTORICAL_REST_CONTROL_DEFAULT",
+    "coordinator_checks": 24481,
+    "coordinator_failures": 0,
+    "entries": 50,
+    "id": 15913938314,
+    "independent_download_sha_and_crc": "PASS",
+    "ordinary_seven_checks": 159255,
+    "ordinary_seven_failures": 0,
+    "sha256": "3ebd7ee221449af44d6e1b93baf986110ffbacdf6be7b3b712dcd3e016f5e27a"
+  },
+  "reviewer": "Specialist C",
+  "runtime_custody": {
+    "windows": {
+      "actual_engine": "PENDING",
+      "artifact_id": 15913873687,
+      "artifact_sha256": "f9a1fd3ab0d4055493de373d65ca1e63aac45efc1058dc9a9f8ad4e3107ea6b1",
+      "bytes": 8697344,
+      "compiled_includes_checked": 44,
+      "complete_m5_inputs_checked": 1604,
+      "identity": "INDEPENDENT_BYTE_AND_SOURCE_MATCH",
+      "native_runtime_sha256": "18d19a4938761c4a8142d26247c3497cb58306073a7e62422534809f82732017",
+      "native_source_input_count": 141
+    }
+  },
+  "schema": "cybersand.m5.renaissance.independent-source-custody.v1",
+  "scope": "Read-only source verification; does not infer runtime success or qualify later accepted-main integration.",
+  "source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+  "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae"
+}

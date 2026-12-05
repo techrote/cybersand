@@ -88,7 +88,8 @@ def reduce_case(row):
     ceiling=row["geometry"]=="ceiling"
     require(row["case_id"]=="M5-R3-native-supported-contact-%d-%s"%(material,row["geometry"]) and
             row["mechanical_segments"]==4,"Changed actual contact specimen identity")
-    barrier={(x,36) for x in range(4,101)} if ceiling else {(60,y) for y in range(10,191)}
+    # These exact roots keep the thin obstacle in actual native terrain.
+    barrier={(x,36) for x in range(0,101)} if ceiling else {(60,y) for y in range(10,220)}
     got_barrier=set()
     for cell in row["barrier"]:
         at=(grid_integer(cell["x"],"barrier x"),grid_integer(cell["y"],"barrier y")); actual=cell["actual"]
@@ -204,7 +205,7 @@ def reduce_case(row):
                 if cell["below_stored"]==0 or (point[0],point[1]+1) in active_points:
                     unsupported_barrier_contacts+=1
         previous=observed; payload_reads+=len(observed)
-        owner_us.append(integer(sample["interval_usec"],"loaded owner microseconds",0))
+        owner_us.append(integer(sample["interval_usec"],"loaded owner microseconds",0,(1<<63)-1))
         native_us.append(digest_value(lane["native_ns"])/1000)
         motion_us.append(digest_value(lane["motion_ns"])/1000)
         publication_us.append(digest_value(lane["publication_ns"])/1000)
@@ -232,6 +233,8 @@ def reduce_case(row):
                 (cell["material"],cell["state_a"],cell["state_b"],cell["temperature"],cell["mask"],cell["below_mask"])==
                 (material,0,0,200,0,0) and 217<=point[1]<=219,
                 "Missing/substituted/protected or still suspended final native payload")
+        require(point[0] in (24,25,26) if ceiling else point[0]<=59,
+                "Retired native matter crossed the actual thin barrier")
         deposited[point]=cell
     require(len(deposited)==9,"Complete actual final native partition is not nine cells")
     for (x,y),cell in deposited.items():
@@ -251,7 +254,7 @@ def reduce_case(row):
             "completed_hard_support_deposition":"PASS","completed_intervals":len(samples),
             "independent_active_payload_readbacks":payload_reads,
             "maximum_observed_cell_displacement":[max_dx,max_dy],
-            "admission_usec":integer(row["admission_usec"],"actual admission microseconds",0),
+            "admission_usec":integer(row["admission_usec"],"actual admission microseconds",0,(1<<63)-1),
             "owner_interval":timing(owner_us,"loaded direct owner call; diagnostics excluded"),
             "native_world_tick":timing(native_us,"nested owner scope; do not add to owner interval"),
             "native_motion":timing(motion_us,"nested owner scope"),
@@ -277,6 +280,13 @@ def reduce_report(report):
 
 def adverse_controls(report):
     reduce_report(report)
+    def retired_barrier_crossing(value):
+        # Move the entire final rightmost supported column across the wall,
+        # preserving its census and internal stack so support alone cannot catch it.
+        cells=value["records"][0]["deposited"]
+        rightmost=max(cell["x"] for cell in cells)
+        for cell in cells:
+            if cell["x"]==rightmost: cell["x"]=61
     mutations={
         "wrong_source_translation":lambda r:r["records"][0]["moving_physical"]["pose"].__setitem__(3,0),
         "rotated_installed_rectangle":lambda r:r["records"][0]["initial_physical"]["geometry"][0].update(basis=[0,1,-1,0]),
@@ -298,6 +308,7 @@ def adverse_controls(report):
         "peer_contacts_substituted_for_wall":lambda r:r["records"][0].update(barrier_contact_observations=0),
         "unsupported_wall_retention_removed":lambda r:r["records"][0].update(unsupported_barrier_retention_observations=0),
         "false_barrier_probe_material":lambda r:r["records"][0]["samples"][0]["native_readback"][0]["barrier_actual"].update(material=255),
+        "retired_material_crossed_barrier":retired_barrier_crossing,
     }
     result=[]
     for name,mutate in mutations.items():

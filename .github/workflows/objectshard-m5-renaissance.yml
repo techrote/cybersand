@@ -139,7 +139,7 @@ jobs:
             'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
       - name: Execute actual-engine synthesis and separately scoped compact-mechanics controls
         run: |
-          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py engine \
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py engine --accepted-foundation \
             --platform linux --godot-archive "$RUNNER_TEMP/godot.zip" \
             --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
@@ -158,6 +158,7 @@ jobs:
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
             --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
+            --test test_object_shard_m5_matched_contacts.gd=M5_RENAISSANCE_MATCHED_CONTACTS_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
@@ -293,7 +294,7 @@ jobs:
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
       - name: Independently verify source custody and execute actual Windows Godot
         run: |
-          python tools/objectshard_m5/synthesis_qualification/build_and_run.py engine \
+          python tools/objectshard_m5/synthesis_qualification/build_and_run.py engine --accepted-foundation \
             --platform windows --godot-archive "$RUNNER_TEMP/godot.zip" \
             --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
@@ -312,6 +313,7 @@ jobs:
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
             --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
+            --test test_object_shard_m5_matched_contacts.gd=M5_RENAISSANCE_MATCHED_CONTACTS_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \

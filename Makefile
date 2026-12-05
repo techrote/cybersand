@@ -42,7 +42,7 @@ $(BUILD_DIR)/test_object_shard_%_sanitized: native/tests/test_object_shard_%.cpp
 objectshard-sanitize: $(addsuffix _sanitized,$(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS)))
 	@set -e; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$${name}_sanitized; done
 
-TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
+TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pf_renaissance.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
 TEST_HEADERS := $(wildcard native/tests/*.inc native/tests/*.hpp)
 # Soliding's six core-linked fixtures share only exact-configuration objects.
 # No compiled artifacts or previous test outcomes are restored between CI jobs.

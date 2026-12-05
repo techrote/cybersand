@@ -14,6 +14,10 @@ var _spray := CheckButton.new()
 var _jet := CheckButton.new()
 var _pf_gas := CheckButton.new()
 var _pf_c2048 := CheckButton.new()
+var _pf_fast_gas := CheckButton.new()
+var _pf_bulk := CheckButton.new()
+var _pf_pour := CheckButton.new()
+var _pf_inertia := CheckButton.new()
 var _face := CheckButton.new()
 var _fine := CheckButton.new()
 var _wave := CheckButton.new()
@@ -300,10 +304,28 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_c2048.button_pressed = int(host.workbench_water_options.get("pressure_gas_compartment_capacity",1024)) == 2048
 	_pf_c2048.toggled.connect(func(on: bool) -> void:
 		host.workbench_water_options["pressure_gas_compartment_capacity"] = 2048 if on else 1024)
+	_pf_fast_gas.text = "Fast PF gas"
+	_pf_fast_gas.tooltip_text = "Experimental (PF renaissance): approximate PressureFlow gas. The gas pass runs every 4th tick, and air already known to be open is not re-flooded except on every 8th pass. Much cheaper with gas on; trapped pockets are kept, pocket pressure can lag a few ticks and short splash bubbles may vent. Off = exact default. Staged until Apply solver / tuning."
+	_pf_fast_gas.button_pressed = int(host.workbench_water_options.get("pressure_gas_cadence",1)) > 1
+	_pf_fast_gas.toggled.connect(func(on: bool) -> void:
+		host.workbench_water_options["pressure_gas_cadence"] = 4 if on else 1
+		host.workbench_water_options["pressure_gas_atmosphere_recheck"] = 8 if on else 0)
+	_pf_bulk.text = "PF bulk"
+	_pf_bulk.tooltip_text = "Experimental (PF renaissance B2): keep PressureFlow's pressure field and air pockets but move Water with bulk transport instead of the per-cell PressureFlow kernel. This is an approximate alternate transport law; Water no longer reacts or mixes through its own kernel. Needs PressureFlow Water. Staged until Apply solver / tuning."
+	_pf_bulk.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_transport",false))
+	_pf_bulk.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_transport"] = on)
+	_pf_pour.text = "Bulk ballistic pour"
+	_pf_pour.tooltip_text = "Experimental, with PF bulk and Ballistic Water: Water falling off an edge while moving sideways turns into Ballistic Water (up to 8 cells per 16-row band per tick). It then accelerates under gravity and lands, instead of falling one cell per tick; Ballistic Water also passes through falling streams. Staged until Apply solver / tuning."
+	_pf_pour.button_pressed = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0)) > 0
+	_pf_pour.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_ballistic_pour"] = 8 if on else 0)
+	_pf_inertia.text = "PF bulk inertia"
+	_pf_inertia.tooltip_text = "Experimental, with PF bulk: Water keeps sideways momentum up to 6 cells per tick and is pushed by its smoothed body pressure, so heaps level and sloshes carry Water over edges; with Bulk ballistic pour, open faces throw Water out at their pressure speed. Off = the previous PF bulk. Staged until Apply solver / tuning."
+	_pf_inertia.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_inertia",false))
+	_pf_inertia.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_inertia"] = on)
 	_fine.text = "Fine cores"
 	_fine.tooltip_text = "32-cell scheduling cores (default 64). Changes deterministic update geometry. Staged until Apply solver / tuning or an explicit Load."
 	_fine.toggled.connect(func(on: bool) -> void: _construction("workbench_fine_cores", on))
-	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _fine]:
+	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _pf_fast_gas, _pf_bulk, _pf_pour, _pf_inertia, _fine]:
 		toggle.focus_mode = Control.FOCUS_NONE
 		row.add_child(toggle)
 	for spec: Array in SPINS:
@@ -763,7 +785,7 @@ func _update_wave_controls() -> void:
 	_face.disabled = spill_on
 	# These settings belong to the non-Wave laws and stay staged for returning
 	# to them. Wave tuning never rewrites their stored numeric values.
-	for toggle: CheckButton in [_signed,_pf_gas,_pf_c2048]:
+	for toggle: CheckButton in [_signed,_pf_gas,_pf_c2048,_pf_fast_gas,_pf_bulk,_pf_pour,_pf_inertia]:
 		toggle.disabled = enabled
 	if _workbench != null and _workbench._liquids != null:
 		_workbench._liquids.normalize_water.disabled = enabled
@@ -1034,6 +1056,8 @@ func _construction_status(wave: Dictionary, changes: Array[String], actual_value
 			_construction_number(actual,str(spec[0]),str(spec[1]),int(spec[5]),changes,actual_values)
 	if not _option_on("workbench_wave_flow") and _requested_water_family() == "pressure_flow_v1":
 		_construction_number(actual,"pressure_gas_compartment_capacity","PF compartment capacity",1024,changes,actual_values)
+		_construction_number(actual,"pressure_gas_cadence","PF gas cadence",1,changes,actual_values)
+		_construction_number(actual,"pressure_gas_atmosphere_recheck","PF gas recheck",0,changes,actual_values)
 
 func _construction_number(actual: Dictionary, key: String, label: String, fallback: int,
 		changes: Array[String], actual_values: Array[String]) -> void:

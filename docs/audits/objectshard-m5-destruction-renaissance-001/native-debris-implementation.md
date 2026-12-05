@@ -129,6 +129,7 @@ corrected evidence reducer does not change the executed implementation.
 | `d7249952e2fbad138b5a604d0f772cefb0add249`, tree `e92a19f01d41a10fdfcc6527f4b2db43e8c21c24` | Native optimized, sanitizer and MSVC campaigns passed. Actual engine cut committed, but retained-parent geometry acknowledgement still used the old broad active-motion fence; both platforms failed the continuation witness. |
 | `21a3f4e1d68e169b81861ccaff4f70a9b816b911`, tree `ba170f94deec175322a47d646a3f6120d7882dff` | Both actual engine platforms passed all four continuing-native cases and ten independent adverse controls, including three material identities, recapture after a committed same-parent cut, and 1,024 simultaneous native cells. Both passed the three-material Acid wells and nine adverse controls. The newly added wake fixture failed one strict physical-hash assertion. |
 | `60d1721d83ea96c66161696c4a829854c0cc25e7`, tree `377275886d8ea503f6af94c2719e08520217bc1b` | Corrected wake passed independent reduction and eleven adverse controls. The actual Windows 4,096-cell process executed 975,790 checks without a fixture failure. Its original independent reducer failed before loaded-sample processing because eight accumulators had nine initializer values. A one-line corrected reducer subsequently reproduced complete custody and all ten adverse refusals from the unchanged original raw log. The full D campaign remains failed because its original reducer, new cache tests and other application controls did not all pass. |
+| `e0b04e960fb0a02b1d48b9adafd381157381a719`, tree `ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae` | The native optimized, sanitizer and MSVC campaigns failed the historical immediate-deposit negative control: its constructor inherited the new completed-support default. The successor explicitly selects the original rest law for that historical peer-contact comparison. Its local replay passed 50,597 checks. Windows actual-engine execution independently passed the 4,096-cell population and all thirteen adverse controls, including admission stages, but failed all six new contact cases during source admission because their detached Wall barriers were promoted. The original E campaign remains failed. |
 
 The checkpoint C wake failure was independently read from the retained Linux and
 Windows artifacts. Only the physical hash changed, from
@@ -235,6 +236,33 @@ evidence-rich fixture. That reading includes the process's accumulated
 diagnostic data, is not isolated lane memory, and is not process RSS. Hosted
 measurements do not predict the owner's Ryzen/TITAN hardware.
 
+Checkpoint E's Windows execution retained the same complete 4,096-cell material
+and motion outcome and independently passed all thirteen population adverse
+controls. The additional sixteen admission observations separated the following
+sequential scopes. They are measurements of this hosted execution, not a
+controlled hardware-matched speedup claim against D.
+
+| E Windows admission scope, sixteen samples | p50 | p99 / worst |
+|---|---:|---:|
+| Complete synchronous transition | 71.821 ms | 104.354 ms |
+| Native bridge prepare | 7.960 ms | 11.919 ms |
+| Native bridge source freeze/debit | 6.580 ms | 9.816 ms |
+| Native bridge geometry acknowledgement | 6.076 ms | 8.257 ms |
+| Native bridge destination reservation | 5.070 ms | 7.381 ms |
+| Native bridge material credit | 4.477 ms | 5.337 ms |
+| Native bridge terrain acknowledgement/adoption | 6.375 ms | 8.733 ms |
+| Remaining scene geometry and owner orchestration | 36.492 ms | 54.855 ms |
+
+The six native bridge scopes summed to 593.742 ms across all sixteen admissions;
+the explicitly unclassified remainder was 602.479 ms of the 1,196.221 ms total.
+That remainder includes actual scene geometry, synchronization and orchestration;
+it is not isolated solver computation. Individual percentiles must not be added.
+Several indivisible bridge operations still exceeded the 8 ms Main pump budget.
+Loaded owner p50/p99/worst measured 17.455/32.756/36.300 ms over 368 intervals.
+Nested native motion, World tick and publication p50 values were 0.703, 0.458 and
+0.153 ms. Source/tree, job, archive hash and the complete reduction are retained
+in `native-evidence/checkpoint-e-native4096-windows-stages.json`.
+
 Raw per-interval retained payload summaries use the separately named
 `cybersand.m5.observed-payload-le-i64-sha256.v1` contract. They are independently
 derived from complete initial and final source arrays, preserve occupied
@@ -282,14 +310,45 @@ establish 420 cells/second translation, canonical source debit/native credit,
 a second owner impulse to stop the retained parent, thin wall and ceiling
 contacts, raw current and below-cell payload observations, full material
 accounting, and eventual lower-terrain deposition. It covers all three
-structural materials and has twenty independent adverse evidence controls.
+structural materials and has twenty-one independent adverse evidence controls.
 Barrier contact has its own witness: prior velocity toward the barrier, a
 stopped still-live claim at the exact adjacent cell, positive contact increment,
 and an actual neighboring Wall readback. Generic contacts among the released
 cells cannot satisfy this specific physical claim. Empty space or a still-live
 native neighbor below is recorded separately as missing stable support.
+Final retired material is independently checked against the barrier side as
+well, so disappearance from the active-claim roster cannot hide a crossing.
 Godot 4.7 parse and Python syntax checks passed. Fresh integrated runtime
 execution remains required before this changed default is qualified.
+
+A separately labelled actual-engine old-law control ran the new fixture against
+the exact D native runtime and selected Rapier bytes. Its initial setup exposed
+two fixture defects: an unattached Wall barrier was legitimately promoted into a
+second coherent body, and a conditional empty command array lost its GDScript
+element type. The successor roots the vertical barrier to the existing floor
+and the ceiling to the World boundary, records the exact larger Wall footprint,
+and uses an explicitly typed command array. These changes do not modify the
+native support law. The corrected diagnostic executed 11,380 checks over all six
+material/contact cases. Each old-law wall case left three cells at x=59,
+y=60..62; each ceiling case left three at y=37, x=24..26. Six other cells reached
+the floor. The new independent physical oracle refuses all six records at the
+specific live Wall-contact/support gate. Its source/runtime hashes and 24
+expected physical failures are recorded in
+`native-evidence/old-law-contact-engine-control.json`; the complete raw log and
+exact executed fixture are retained outside Git for the raw-evidence deliverable.
+This is deliberately a mixed-source negative control, not a qualified successor
+runtime.
+
+The accepted #920 source at `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`
+preserves the public stored-material/protected-occupancy read semantics through
+new inline helpers. Its existing relocation route still validates an occupied
+source, empty destination and unprotected destination before `move_cell`.
+Its new opt-in bulk Water paths write Water/Empty directly and update their own
+quantity, activity and pressure bookkeeping; they do not establish complete
+ObjectShard journal coverage. The dry accepted-domain cache must therefore
+retain its uncached all-material guard. Neither these source observations nor
+the dry debris specimens qualify a fluid-coupling or universal write-witness
+claim. The independently owned Water laws remain unchanged by this lane.
 
 ## Remaining native admission limits
 

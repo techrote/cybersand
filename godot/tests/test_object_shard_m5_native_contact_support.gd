@@ -87,11 +87,13 @@ func native_contact_case(material: int, ceiling: bool) -> void:
 	value["material"] = material
 	value["ceiling"] = ceiling
 	var authored: Array[Vector2i] = []
+	# Anchor the barriers to the World boundary or existing floor. Detached
+	# Wall is eligible structural matter and would otherwise be promoted.
 	if ceiling:
-		for x: int in range(4,101):
+		for x: int in range(0,101):
 			authored.append(Vector2i(x,36))
 	else:
-		for y: int in range(10,191):
+		for y: int in range(10,220):
 			authored.append(Vector2i(60,y))
 	for at: Vector2i in authored:
 		check(value.world.object_shard_edit_cell(at,1,0,0,200).get("ok",false),"actual thin hard barrier authored")
@@ -100,8 +102,11 @@ func native_contact_case(material: int, ceiling: bool) -> void:
 			check(value.world.object_shard_edit_cell(Vector2i(20+x,60+y),material,0,0,200).get("ok",false),
 				"actual contact source structural material authored")
 	check(value.world.object_shard_edit_cell(Vector2i(23,61),material,0,0,200).get("ok",false),"actual contact source bridge")
-	if not check(value.owner.synchronize_population().get("accepted",false)
+	var source_admission: Dictionary = value.owner.synchronize_population()
+	if not check(source_admission.get("accepted",false)
 		and value.owner.roster_status().body_ids.size()==1,"actual one-body source installed"):
+		records.append({"case_id":"contact-source-admission-failed","material":material,
+			"ceiling":ceiling,"receipt":source_admission,"roster":value.owner.roster_status()})
 		close(value)
 		return
 	var id: int = int(value.owner.roster_status().body_ids[0])
@@ -155,7 +160,10 @@ func native_contact_case(material: int, ceiling: bool) -> void:
 		if int(value.owner.m5_status().motion_active)==0:
 			break
 		started = Time.get_ticks_usec()
-		var advanced: Dictionary = value.owner.run_material_interval(4,stop_commands if index==0 else [])
+		var interval_commands: Array[Dictionary] = []
+		if index==0:
+			interval_commands.append_array(stop_commands)
+		var advanced: Dictionary = value.owner.run_material_interval(4,interval_commands)
 		var elapsed: int = Time.get_ticks_usec()-started
 		if not check(advanced.get("accepted",false),"actual shared native and selected-backend contact interval"):
 			records.append({"case_id":"contact-interval-failed","material":material,"ceiling":ceiling,
@@ -202,6 +210,8 @@ func native_contact_case(material: int, ceiling: bool) -> void:
 	for cell: Dictionary in deposited:
 		check(int(cell.y)>=217 and int(cell.y)<=219 and int(cell.below_material) in [1,material],
 			"all final native fragments reach actual lower hard support")
+		check(int(cell.x) in [24,25,26] if ceiling else int(cell.x)<=59,
+			"retired native material remains on the admitted side of the thin barrier")
 	var barrier_readback: Array[Dictionary] = []
 	for point: Vector2i in authored:
 		barrier_readback.append({"x":point.x,"y":point.y,

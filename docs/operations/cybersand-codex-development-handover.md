@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-04
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -35,6 +35,26 @@ Workbench, material and vehicle feature stacks remain separate. Keep Draft/HOLD.
 Continue the single [production branch and Draft/HOLD PR #863](rapier-production-convergence.md). Preserve accepted-main maintenance, Godot 4.7 / addon 0.35.2 / Rapier2D 0.35.1, the cooperative BVH correction, Structures default OFF and original failed evidence. Candidate overlays require source/runtime custody; physical Windows acceptance is unavailable to hosted automation.
 
 Completion-003 retains the same Draft PR and adds source-bound [admission evidence](../../tools/rapier_production/completion-admission-register.json), strict current MSVC Job retirement, cross-World contact isolation, native property/roster frontiers and bounded owner diagnostics. The production runbook distinguishes passed candidate campaigns from pending final runtime publication, independently extracted Windows execution and physical owner acceptance.
+
+## PressureFlow production reconciliation — 2026-12-04
+
+The owner authorized admission of [#920](https://github.com/techrote/cybersand/pull/920)
+and accepted its selected Water feel. Continue on
+`claude/pressureflow-performance-renaissance-001`; do not reconstruct the solver
+from individual research commits or reopen its selected law. The
+[reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
+binds actual source, the four protected transitions, documentation checks and
+remaining runtime/final-head obligations. At this prepublication checkpoint,
+mainline merge and new runtime qualification remain pending.
+
+Freeze all publisher inputs, including the dated evidence records, before
+arming the branch-leased runtime request. Push nothing while publication runs.
+Verify its actual runtime objects/provenance, then qualify the stable Ready head
+and use a history-preserving merge so reviewed source commits remain reachable.
+Late gate results belong in PR metadata if changing an audit would invalidate
+build inputs. Keep the [explicit Workbench profile](../reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
+and ordinary defaults distinct; retained donor Windows/local results are not
+new-source qualification. The historical audit remains unchanged.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 

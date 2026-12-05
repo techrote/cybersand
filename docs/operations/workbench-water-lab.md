@@ -3,9 +3,9 @@ title: Workbench Water Lab — consolidated controls
 status: Current
 document-kind: guide
 canonical-for: [workbench-water-lab-controls]
-scope: Water Lab controls and Waterwall-stack review repairs above PR 631; experimental, merge held
-last-reviewed: 2026-11-20
-related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md]
+scope: Water Lab controls, existing Wave behavior and candidate PF renaissance construction overrides
+last-reviewed: 2026-12-04
+related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../reference/configuration-reference.md]
 ---
 
 # Workbench Water Lab
@@ -25,7 +25,7 @@ Open it to access a resizable, scrollable, non-modal five-tab Water Lab:
 |---|---|
 | Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; four authored comparison scenes and pool workers |
 | Wave tuning | Bounded Wave controls, Body push (Water force on Rapier actors), presets, Reset, Revert and native values |
-| Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, fine cores, impact spray, jet tuning |
+| Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, Fast PF gas, PF bulk/pour/inertia, fine cores, impact spray, jet tuning |
 | Equipment | Valves, drains, nozzles, aiming, pumps, supply, placement and built-in equipment starts |
 | Advanced policy | Full native-backed liquid policy assignment editor, original presets, geometry and one-shot normalization |
 
@@ -44,13 +44,47 @@ scene, equipment and tuning actions use the same Window-aware field commitment.
 
 When a saved setup requests an invalid liquid policy, the native preparation reports the refusal. The running World retains its applied policy and any paint already committed. [Refusal regression](../audits/2026-11-19-wave-oil-lava.md#ready-for-review-validation-20-november)
 
-**Fresh Workbench sessions use Wave Flow with Waterfall spill and Ballistic release.** Loading an ordinary authored canvas uses the current Water selection. To switch back to Wave after trying another solver, select it and press **Apply solver / tuning** or **Load / reset scene**. The active native column confirms the accepted law. Returning
+**Fresh launcher-opened Workbench sessions retain Wave Flow with Waterfall spill and Ballistic release.** The explicit `--workbench` launch uses the owner-approved PF profile described below. Loading an ordinary authored canvas uses the current Water selection. To switch back to Wave after trying another solver, select it and press **Apply solver / tuning** or **Load / reset scene**. The active native column confirms the accepted law. Returning
 to PF/Inertial/FreeMass restores Water's law-specific requests over the current
 policy. Edits to Brine or other liquids made while Wave is active remain current.
 Remembered Water parameters return only where they belong to Water or to a
 currently dormant family; an already active shared family keeps its current
 parameters, including its defaults. Native validation still decides admission.
 The [water ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) compares the fresh settings against Sloshy + Max over-ledge on the same authored canvas.
+
+## PressureFlow renaissance controls
+
+**Owner-authorized #920 admission candidate, 2026-12-04.** The selected Water
+feel has owner approval; source-matched publication and final-head qualification
+still determine mainline admission. A fresh explicit **`--workbench`** launch
+opens PressureFlow Water (`cached_dormant`) with **PF bulk**, **Bulk ballistic
+pour** at 8 and **PF bulk inertia** enabled. Ballistic Water has 32,768 parcel
+slots in that profile. This does not change the separate terrain-rectangle
+presentation limit or the existing Wave profile at other entry points.
+
+In **Transport & spray**, these switches stage a construction change until
+**Apply solver / tuning** or an explicit scene load:
+
+| Control | Effect and limit |
+|---|---|
+| Fast PF gas | Off keeps the ordinary exact gas execution. On stages cadence 4 and atmosphere recheck 8; air-pocket response can lag and small splash bubbles may vent. It does not enable PF bulk. |
+| PF bulk | Uses the PressureFlow head field with a separate approximate bulk transport law. Requires PressureFlow Water. Water no longer uses its per-cell coherence, reactions or flow mixing. |
+| Bulk ballistic pour | With PF bulk and Ballistic Water, enables stream and face launches; the toggle stages pour 8. |
+| PF bulk inertia | Retains sideways momentum, with a selected cap of six cells per tick, and enables the selected face-launch and landing behavior. Requires PF bulk. |
+
+**Fast PF gas remains off in the owner launch.** PF bulk is not an exact
+PressureFlow speedup: turn it off to compare the ordinary PressureFlow kernel.
+The exact head-repair, lookup and fixed-point-gas optimizations operate
+separately. Check the native Applied/Requested readback after applying settings.
+
+A saved starting canvas remains an authored starting recipe. Native exact
+B2 continuation requires the same construction options when restoring; its
+fall-speed and inertia parcel state have separate native save/hash coverage.
+See [configuration and capacity](../reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
+and the [source-backed solver contract](../architecture/pressure-optimization.md#configuration-continuation-and-admission-limits)
+for the supported domain and preserved limitations. The
+[original investigation](../audits/2026-12-03-pf-renaissance-001.md) retains the
+selected spike correction, measurements and accepted performance trade-offs.
 
 ## Body push (Water force on actors)
 
@@ -161,7 +195,7 @@ separate evidence requirements.
 
 ## Faster horizontal spread on the water ramp
 
-Open Shared Workbench, enter **water-ramp** in the setup name field, press **Load**, then **Run**. The Windows evaluation package installs this named canvas on first launch if the name is free. Fresh sessions already use Wave, spill, blobs and ballistic release. To return to that setup after trying another law, select **Wave Flow**, stage **Gameplay default**, then press **Apply solver / tuning**. Reload the canvas to start the Water from the top again.
+Open Shared Workbench, enter **water-ramp** in the setup name field, press **Load**, then **Run**. The Windows evaluation package installs this named canvas on first launch if the name is free. Fresh launcher-opened sessions use Wave, spill, blobs and ballistic release; the explicit `--workbench` PF launch is the exception above. To return to the Wave setup after trying another law, select **Wave Flow**, stage **Gameplay default**, then press **Apply solver / tuning**. Reload the canvas to start the Water from the top again.
 
 The gameplay profile runs **two rounds per tick**, with Gain 32, Deep gain 32, Floor gain 1024, flux smoothing 16, Coast 32, Empty pour shift 2 and Feed head limit 255. **Floor gain** adds horizontal momentum to the first few rows of a shallow front over continuous, level solid ground. **Gain** drives the general Water response and **Deep gain** controls the restoring force in a pool. **Feed head limit** bounds how strongly pool feed can persist against a rising Water level. Water can still run up a slope on impact. See the [measured ramp and flat-floor comparisons](../audits/2026-11-19-wave-water-ramp-003.md). To reduce frame cost, stage **Rounds** at 1 and Apply.
 

@@ -337,6 +337,38 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             !pressure_owner_changes)
             throw std::invalid_argument("Retained gas capacity change requires a fresh World");
         config->pressure_gas_compartment_capacity = static_cast<std::uint16_t>(gas_capacity);
+        // PF renaissance G2: experimental approximate gas cadence (1 = exact).
+        if (options.has("pressure_gas_cadence") && options["pressure_gas_cadence"].get_type() != Variant::INT)
+            throw std::invalid_argument("Pressure gas cadence must be a signed integer");
+        const auto gas_cadence = static_cast<std::int64_t>(options.get("pressure_gas_cadence", std::int64_t{1}));
+        if (gas_cadence < 1 || gas_cadence > 16)
+            throw std::invalid_argument("Pressure gas cadence outside 1..16");
+        config->pressure_gas_cadence = static_cast<std::uint8_t>(gas_cadence);
+        for (const char* key : {"pressure_gas_atmosphere_recheck", "pressure_gas_atmosphere_cells"})
+            if (options.has(key) && options[key].get_type() != Variant::INT)
+                throw std::invalid_argument(std::string(key) + " must be a signed integer");
+        const auto recheck = static_cast<std::int64_t>(options.get("pressure_gas_atmosphere_recheck", std::int64_t{0}));
+        if (recheck < 0 || recheck > 64) throw std::invalid_argument("Pressure gas atmosphere recheck outside 0..64");
+        config->pressure_gas_atmosphere_recheck = static_cast<std::uint8_t>(recheck);
+        const auto atmosphere = static_cast<std::int64_t>(options.get("pressure_gas_atmosphere_cells",
+            static_cast<std::int64_t>(cybersand::PressureFlowParameters::kCompartmentVolumeLimit)));
+        if (atmosphere < 256 || atmosphere > cybersand::PressureFlowParameters::kCompartmentVolumeLimit)
+            throw std::invalid_argument("Pressure gas atmosphere threshold outside 256..16384");
+        config->pressure_gas_atmosphere_cells = static_cast<std::uint32_t>(atmosphere);
+        // PF renaissance B2: experimental bulk transport on PressureFlow heads.
+        if (options.has("pressure_bulk_transport") && options["pressure_bulk_transport"].get_type() != Variant::BOOL)
+            throw std::invalid_argument("pressure_bulk_transport must be boolean");
+        config->pressure_bulk_transport = destination_pressure &&
+            static_cast<bool>(options.get("pressure_bulk_transport", false));
+        if (options.has("pressure_bulk_ballistic_pour") && options["pressure_bulk_ballistic_pour"].get_type() != Variant::INT)
+            throw std::invalid_argument("pressure_bulk_ballistic_pour must be an integer");
+        const auto pour = static_cast<std::int64_t>(options.get("pressure_bulk_ballistic_pour", 0));
+        if (pour < 0 || pour > 32) throw std::invalid_argument("pressure_bulk_ballistic_pour outside 0..32");
+        config->pressure_bulk_ballistic_pour = config->pressure_bulk_transport ? static_cast<std::uint8_t>(pour) : 0U;
+        if (options.has("pressure_bulk_inertia") && options["pressure_bulk_inertia"].get_type() != Variant::BOOL)
+            throw std::invalid_argument("pressure_bulk_inertia must be boolean");
+        config->pressure_bulk_inertia = config->pressure_bulk_transport &&
+            static_cast<bool>(options.get("pressure_bulk_inertia", false));
         config->workbench_parallel_pressure_heads = workbench;
         // Bound the finite reservation, halo, eligible chunks and active task list.
         // Ordinary controlled/demo replacements keep their established limits.
@@ -398,6 +430,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         config->inertial_signed_vertical = options.get("workbench_inertial_signed", false);
         config->ballistic_water.face_release = config->ballistic_water.enabled &&
             static_cast<bool>(options.get("workbench_face_release", false));
+        // Opt-in PF bulk inertia: a torrent off an open face needs room for
+        // its Ballistic Water. At the default 4096 the pool saturates and the
+        // refused launches fall as grid strands that stack into spikes where
+        // the torrent lands.
+        if (config->pressure_bulk_inertia && config->ballistic_water.enabled)
+            config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
         config->wave_flow.enabled = options.get("workbench_wave_flow", false);
         if (config->wave_flow.enabled && config->transport_policy.configured) {
             if (!prepared_liquid_detail::is_workbench_baseline_transport(config->transport_policy))

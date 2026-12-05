@@ -142,8 +142,11 @@ void compact_release() {
     for(unsigned control=0;control<2;++control) {
         World world;setup(world);
         for(int y=8;y<11;++y)for(int x=8;x<11;++x)world.set(x,y,Material::RedBrick);
+        // This historical peer-contact comparison fixes the original rest
+        // law; the Renaissance completed-support law has separate controls.
         Lane lane(world,6+control,64,64,9,Contact::finite,control?
-            PeerSupport::immediate_deposit_control:PeerSupport::provisional);
+            PeerSupport::immediate_deposit_control:PeerSupport::provisional,
+            RestSupport::immediate_contact_control);
         for(int y=8;y<11;++y)for(int x=8;x<11;++x)
             check(lane.admit({x,y},{0,512})==Admission::accepted,"compact component motion admission");
         const auto initial=inventory(world);

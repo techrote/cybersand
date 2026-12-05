@@ -142,10 +142,10 @@
     },
     {
       "boundary": "Accepted-only dry predicate cache",
-      "evidence": "Exact D normal/sanitizer/MSVC each fail4 new fixture assertions. Corrected no-op restoration and occupied-cell selection passes23720 checks/102cache controls on frozen D+fixture; local authoring successor24481 total.",
+      "evidence": "Exact D normal/sanitizer/MSVC each fail4 new fixture assertions. Corrected no-op restoration and occupied-cell selection passes23720 checks/102cache controls on frozen D+fixture; local authoring successor24481 total. E fresh normal/MSVC/sanitizer Coordinator gates pass; independent normal raw log reports24481/0.",
       "id": "R8-21",
-      "limit": "Runtime cache not implicated by those fixture errors; fresh hosted successor still required. Mutation watch is not a universal solver-state epoch.",
-      "status": "D_FIXTURE_FAILURE_PRESERVED_SUCCESSOR_LOCAL_PASS"
+      "limit": "Full E native campaign still fails later historical rest-law control. Accepted-main successor needs fresh compilation; watch is not a universal native-state epoch.",
+      "status": "E_COORDINATOR_PASS_ORIGINAL_D_FIXTURE_FAILURE_RETAINED"
     },
     {
       "boundary": "Sequential batch partial success then refusal then success",
@@ -156,10 +156,17 @@
     },
     {
       "boundary": "Native paint/erase while compact material active",
-      "evidence": "Current core64targets, ambient0/1/43, exact completed cohorts/frontier,2cell gap, pending terrain.761new native checks pass including erased empty tile, reuse and4illegal late mutations.",
+      "evidence": "Current core64targets, ambient0/1/43, exact completed cohorts/frontier,2cell gap, pending terrain.761new native checks pass including erased empty tile, reuse and4illegal late mutations. These same core tests are included in fresh E Coordinator passes on normal/MSVC/sanitizer; actual-engine authoring remains pending.",
       "id": "R8-23",
       "limit": "Actual selected terrain/resources/earlier claims need independent engine gate. Native physical receipts are synthetic; no exceptional allocator injection.",
-      "status": "PASS_LOCAL_NATIVE_CORE_ENGINE_PENDING"
+      "status": "PASS_E_NATIVE_CORE_ENGINE_PENDING"
+    },
+    {
+      "boundary": "Historical collision control must retain its selected rest law",
+      "evidence": "All three E native modes stop at retained immediate-deposit negative control after ordinary Coordinator passes. Original two-branch peer comparison had inherited new completed-hard-support default. Explicit immediate_contact_control restores original adverse law/expected suspended6; reviewed successor local50597checks pass against frozen D objects plus current lane.",
+      "id": "R8-24",
+      "limit": "This correction changes the historical fixture policy selection, not the new runtime support law. Fresh integrated successor execution remains required.",
+      "status": "E_NATIVE_FAILURE_PRESERVED_SUCCESSOR_FIXTURE_CORRECTION"
     }
   ],
   "disposition": "EXPERIMENTAL_DRAFT_HOLD",
@@ -176,7 +183,7 @@
     "Earlier failures remain attached to their executed source and are not relabelled."
   ],
   "schema": "cybersand.m5.renaissance.failure-recovery-register.v1",
-  "scope": "Checkpoint C independently reduced Linux/Windows results; exact D Linux/Windows readback; separately labelled local successor native tests.",
+  "scope": "C/D exact historical results; E raw native and runtime custody readback; E actual-engine and accepted-main successor pending.",
   "sources": {
     "C": {
       "R2_R6": "PASS_SCOPED_BOTH_PLATFORMS",
@@ -195,6 +202,18 @@
       "tree": "377275886d8ea503f6af94c2719e08520217bc1b",
       "whole_campaign": "FAIL_NEW_CACHE_FIXTURE_AND_ENGINE_READER_UI_GATES",
       "windows_job": 145529571190
+    },
+    "E": {
+      "coordinator_normal": "24481 checks / 0 failures",
+      "engine": "PENDING",
+      "native_campaign": "FAIL_HISTORICAL_REST_CONTROL_DEFAULT",
+      "native_msvc_job": 145537387441,
+      "native_normal_job": 145537387283,
+      "native_sanitizer_job": 145537387385,
+      "ordinary_seven_normal": "159255 checks / 0 failures; independently downloaded raw log",
+      "run": 47476592170,
+      "source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+      "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae"
     },
     "H": {
       "audit_only": "3925554479c106c06c17ac695cdb4c014e7c1755",

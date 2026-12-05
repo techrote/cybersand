@@ -101,8 +101,9 @@ Unexpected partial failure quarantines the boundary; it does not invent rollback
 Source: `native/src/object_shard_native_edit_with_micro.inc`,
 `godot/native_extension/object_shard_m5_native_edit.inc`, and
 `godot/native_extension/object_shard_m5_native_edit_readback.inc`.
-Native controls and syntax checks precede fresh actual-engine qualification;
-the audit must identify which executed source includes this successor.
+Checkpoint E executed this bounded authoring route in the actual Windows engine,
+with complete independent custody and 34 adverse reader controls. This evidence
+belongs to E; subsequent runtime changes require fresh exact-source execution.
 
 ## Owner controls and practical limits
 
@@ -132,12 +133,14 @@ a restorable live save. Pending custody blocks destructive reset or replacement.
 
 ## Qualification, performance and compatibility
 
-Checkpoint C and D retained actual Linux and Windows passes for multiple
+Checkpoints C, D and E retained actual Linux and Windows passes for multiple
 authoritative compact resources, simultaneous native releases, compact-to-native
 credit and resource retirement, slot generation reuse, and continuing mixed
 destruction. Their overall campaigns still contain explicitly retained failures.
-These results qualify only their exact executed sources. The successor native
-authoring and completed-support changes require a fresh campaign.
+These results qualify only their exact executed sources. E also executes the
+authoring and completed-support changes; its whole campaign remains failed on
+the explicitly retained historical-law control and new contact-fixture setup.
+Corrected fixtures and the accepted-main refresh require a fresh campaign.
 
 The original 405-case identities remain preserved. Fifteen added paired samples
 are partial comparisons with explicit input differences; they do not become
@@ -151,9 +154,15 @@ per-operation bound. Hosted timing is not an estimate of Ryzen 5600X/TITAN RTX
 performance.
 
 The [source-selection register](../audits/objectshard-m5-destruction-renaissance-001/source-selection.json)
-retains the authenticated #917 substrate while unmerged cumulative, liquid,
-thermal, biological and vehicle programmes remain independently owned. No
-liquid law, material identity, production save schema or ordinary full capacity
-is changed here. Exact solver continuation, pending-transaction persistence,
+retains the initially authenticated #917 substrate. During this mission #920
+was accepted into main at `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`.
+Checkpoint F prepares an attributable same-branch refresh against that accepted
+native-solver and Workbench foundation, with both histories retained. Its native
+World registry executes all 193 cases, rather than inheriting #920's result.
+The [adoption map](../audits/objectshard-m5-destruction-renaissance-001/cumulative-adoption-map.md)
+distinguishes this accepted source from still independent cumulative, thermal,
+biological and vehicle work. M5 adds no competing liquid law, material identity,
+production save schema or ordinary full capacity change.
+Exact solver continuation, pending-transaction persistence,
 exceptional crash recovery, broad moving/rotating demotion, general fluid
 coupling and production admission remain separate work.

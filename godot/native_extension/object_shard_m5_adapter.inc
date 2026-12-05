@@ -250,6 +250,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         !mechanical_interval_detail::integer(identity,"world_incarnation",world_id,true)||
         native!=get_instance_id()||generation!=mechanical_.generation||world_id!=proof.world_incarnation)
         return refuse("stale_owner_identity");
+    #include "object_shard_m5_full_payload_readback.inc"
     if(operation=="edit_barrier"||operation=="revoke_motion"){
         if(object_shard_m5_&&object_shard_m5_->pending())return refuse("committed_or_prepared_custody_pending");
         if(object_shard_m5_&&object_shard_m5_->debris) {

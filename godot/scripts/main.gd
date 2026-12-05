@@ -816,7 +816,8 @@ func workbench_restart(candidate: Dictionary) -> bool:
 	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
 		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
 		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
-		"pressure_gas_compartment_capacity"]
+		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
+		"pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia"]
 	for key: String in construction_keys:
 		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
@@ -976,7 +977,9 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# Its selected law wins on load. Validate retained/live Apply as requested.
 	var wave_requested := bool(settings.get("workbench_wave_flow",false))
 	var check_authored_law := not preserve_cells and apply_staged_water and wave_requested
-	var has_pressure_capacity := water_options.has("pressure_gas_compartment_capacity")
+	var has_pressure_capacity := false
+	for key: String in ["pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia"]:
+		has_pressure_capacity = has_pressure_capacity or water_options.has(key)
 	var water_family := ""
 	if check_authored_law or (not wave_requested and has_pressure_capacity):
 		var checked: Dictionary = shared_workbench._liquids.bridge.validate_liquid_policy(policy)
@@ -990,8 +993,11 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	if adopt_authored_law: settings.workbench_wave_flow = false
 	# C2048 belongs to PressureFlow. Keep its staged value for comparison, but
 	# every other law uses the ordinary non-pressure construction capacity.
-	if has_pressure_capacity and water_family == "pressure_flow_v1":
+	if water_options.has("pressure_gas_compartment_capacity") and water_family == "pressure_flow_v1":
 		settings["pressure_gas_compartment_capacity"] = water_options.pressure_gas_compartment_capacity
+	# PF renaissance approximate gas modes (all default-exact when absent).
+	for key: String in ["pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia"]:
+		if water_options.has(key) and water_family == "pressure_flow_v1": settings[key] = water_options[key]
 	if settings.get("workbench_face_release",false) and settings.get("workbench_ballistic",false):
 		for key: String in FACE_TUNING:
 			if water_options.has(key): settings[key] = water_options[key]
@@ -2216,6 +2222,14 @@ func _ready() -> void:
 				defaults.workbench_wave_spill_full_face = false
 			if defaults.get("workbench_face_release") == true or defaults.get("workbench_inertial_signed") == true:
 				defaults.workbench_wave_flow = false
+			# Owner-approved launch configuration (2026-12-04): --workbench
+			# opens PressureFlow Water (shared_workbench.gd) with PF bulk,
+			# ballistic pour 8 and inertia. Other entry points retain the
+			# gameplay defaults; recovery and explicit selections remain above.
+			if OS.get_cmdline_user_args().has("--workbench"):
+				defaults.merge({"pressure_bulk_transport": true, "pressure_bulk_ballistic_pour": 8, "pressure_bulk_inertia": true}, false)
+				defaults.workbench_ballistic = true
+				defaults.workbench_wave_flow = false  # PressureFlow Water, not Wave
 			workbench_water_options = defaults
 	if not recovery.is_empty() or get_tree().get_meta("cybersand_feature","") == "shared_workbench": paused = true
 	if OS.get_cmdline_user_args().has("--depth-lab") and not get_tree().has_meta("cybersand_depth_lab_visited"):

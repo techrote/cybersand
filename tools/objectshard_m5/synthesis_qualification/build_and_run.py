@@ -49,6 +49,9 @@ from reduce_transition_queue import reduce_report as reduce_transition_queue, ad
 from reduce_cut_geometry_boundaries import reduce_report as reduce_cut_geometry_boundaries, adverse as cut_geometry_adverse
 from reduce_destruction_tools import reduce_report as reduce_destruction_tools, adverse as destruction_tools_adverse
 from reduce_native_authoring import reduce_report as reduce_native_authoring, adverse as native_authoring_adverse
+from reduce_matched_contacts import reduce_report as reduce_matched_contacts, adverse as matched_contacts_adverse
+from reduce_native_foundation import expected_cases as foundation_cases, reduce_log as reduce_foundation, adverse as foundation_adverse
+from qualify_accepted_foundation import run as run_accepted_foundation
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -202,9 +205,33 @@ def native(args):
             print("M5_NATIVE_RENAISSANCE_OBSERVATION "+json.dumps({"source":identity["commit"],
                 "tree":identity["tree"],"mode":mode,"observation":json.loads(line)},sort_keys=True),flush=True)
 
+    # Accepted main #920 shares World storage and execution with destruction.
+    # Reuse only this job's exact-mode World objects, and execute the complete
+    # actual native registry without a case filter on the combined source.
+    declared=re.search(r"^TEST_SOURCES := (.+)$",(ROOT/"Makefile").read_text(),re.MULTILINE)
+    require(declared is not None,"Native foundation build registry is unavailable")
+    test_sources=declared.group(1).split()
+    require(len(set(test_sources))==len(test_sources) and all(
+        re.fullmatch(r"native/tests/test_[a-z0-9_]+\.cpp",p) and (ROOT/p).is_file() for p in test_sources),
+        "Native foundation build input registry changed")
+    required_foundation=foundation_cases(ROOT)
+    foundation=out/("native-foundation"+suffix)
+    records.append(compile_native("compile-native-foundation",[compiler,*flags,
+        "native/src/render_snapshot.cpp","native/src/c_api.cpp",*test_sources,*object_files[:len(WORLD)]]+
+        (["/Fe:"+str(foundation)] if mode=="msvc" else ["-o",str(foundation)]),out))
+    records.append(execute_native("native-foundation",foundation,out,2400))
+    foundation_text=(out/"native-foundation.log").read_text(encoding="utf-8").replace("\r\n","\n")
+    foundation_result=reduce_foundation(foundation_text,required_foundation)
+    foundation_result["adverse_controls"]=foundation_adverse(foundation_text,required_foundation)
+    foundation_result.update(source=identity["commit"],tree=identity["tree"],mode=mode,
+        registry=required_foundation,build_inputs=test_sources,binary_sha256=digest(foundation))
+    write(out/"native-foundation-reduction.json",foundation_result)
+    print("M5_NATIVE_FOUNDATION "+json.dumps(foundation_result,sort_keys=True),flush=True)
+
     require(source()==identity,"Native source changed during execution")
     summary={"schema":"cybersand.m5.synthesis-native-campaign.v1","source":identity["commit"],
         "tree":identity["tree"],"mode":mode,"ok":True,"records":records,"ordinary_objectshard_tests":list(OBJECT_TESTS),
+        "native_foundation":foundation_result,
         "scope":"Native Registry/World and value oracles; synthetic physical receipts",
         "actual_engine":"NOT_RUN_IN_THIS_JOB"}
     write(out/"native-campaign.json",summary)
@@ -376,6 +403,9 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_NATIVE_AUTHORING_RESULT":
                 reduction=reduce_native_authoring(report)
                 reduction["adverse_controls"]=native_authoring_adverse(report)
+            elif marker=="M5_RENAISSANCE_MATCHED_CONTACTS_RESULT":
+                reduction=reduce_matched_contacts(report)
+                reduction["adverse_controls"]=matched_contacts_adverse(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":
@@ -418,11 +448,15 @@ def engine(args):
             print((out/(label+".log")).read_text(errors="replace")[-12000:],flush=True)
         results.append({"test":filename,"test_sha256":digest(path),"process":row,"report":report,
             "independent_reduction":reduction})
+    accepted_foundation = run_accepted_foundation(ROOT, prefix, out, qualify.execute) if args.accepted_foundation else None
+    if accepted_foundation is not None:
+        errors.extend(accepted_foundation["errors"])
     require(source()==identity,"Source changed during actual-engine execution")
     summary={"schema":"cybersand.m5.synthesis-engine-campaign.v1","source":identity["commit"],
         "tree":identity["tree"],"platform":args.platform,"ok":not errors,"results":results,"errors":errors,
         "native_runtime_sha256":native_record["runtime_sha256"],"rapier_runtime_sha256":rapier["sha256"],
-        "physical_owner_acceptance":False,"disposition":"EXPERIMENTAL_DRAFT_HOLD"}
+        "physical_owner_acceptance":False,"disposition":"EXPERIMENTAL_DRAFT_HOLD",
+        "accepted_foundation":accepted_foundation}
     write(out/"engine-campaign.json",summary)
     print("M5_ENGINE_CAMPAIGN "+json.dumps({"source":identity["commit"],"platform":args.platform,
         "ok":summary["ok"],"errors":errors}),flush=True)
@@ -440,6 +474,7 @@ def main():
     e.add_argument("--native-manifest",type=Path,required=True)
     e.add_argument("--test",action="append",required=True);e.add_argument("--output",type=Path,required=True)
     e.add_argument("--scene",action="append",default=[])
+    e.add_argument("--accepted-foundation",action="store_true")
     args=parser.parse_args();{"native":native,"build":build,"engine":engine}[args.command](args)
 
 if __name__=="__main__": main()

@@ -1,0 +1,114 @@
+{
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "frontier": "E native results available; E actual-engine and accepted-main successor pending",
+  "gates": [
+    {
+      "evidence": "E source/tree and1604inputs independently match; accepted main #920 merged during mission.",
+      "gate": "R0",
+      "limit": "Accepted-main integration gets a new exact source and qualification.",
+      "status": "SOURCE_AUTHENTICATED_REFRESH_PENDING"
+    },
+    {
+      "evidence": "Historical synthesis fixtures replayed in C/D actual engines.",
+      "gate": "R1",
+      "limit": "E final engine aggregate pending; historical H is immutable.",
+      "status": "C_D_SCOPED_PASS_E_PENDING"
+    },
+    {
+      "evidence": "Actual2/4 authoritative slots, unique generations/RIDs/occupancy, one selected space.",
+      "gate": "R2",
+      "limit": "4slots/64atoms/16rectangles per slot; no larger compact admission.",
+      "status": "C_D_SCOPED_PASS_E_PENDING"
+    },
+    {
+      "evidence": "Distinct/same-parent native releases preserve earlier claims and exact custody;7/43/62.",
+      "gate": "R3",
+      "limit": "Recapture changed parents; direct native projection still grid/zero-angle/zero-spin.",
+      "status": "C_D_SCOPED_PASS_E_PENDING"
+    },
+    {
+      "evidence": "Natural near-grid RedBrick rest;4+5 prefix, actual terrain/resource retirement, slot0 generation1->5.",
+      "gate": "R4",
+      "limit": "Observed almost-zero rotation; not general arbitrarily rotated demotion.",
+      "status": "C_D_SCOPED_PASS_E_PENDING"
+    },
+    {
+      "evidence": "Actual further coherent cuts while compact and earlier native populations active.",
+      "gate": "R5",
+      "limit": "Stationary separated ambient RedBrick parent; last-cell/contacting/moving cuts refused.",
+      "status": "C_D_SCOPED_PASS_E_PENDING"
+    },
+    {
+      "evidence": "16full mixed World,6cuts/6transfers,168intervals, compact native retirement/live reuse.",
+      "gate": "R6",
+      "limit": "Exact census with authored cut sinks; no general automatic routing.",
+      "status": "C_D_SCOPED_PASS_E_PENDING"
+    },
+    {
+      "evidence": "Wood/RedBrick/SteelPlate native transfer and actual Acid wells independently reduced.",
+      "gate": "R7",
+      "limit": "No active compact chemistry expansion; stateful/hot/living transfer unsupported.",
+      "status": "C_D_SCOPED_PASS_E_PENDING"
+    },
+    {
+      "evidence": "Known prefix forward completion, capacity, stale/partial geometry and individual batch outcomes.",
+      "gate": "R8",
+      "limit": "Exceptional allocation/write/crash, real free_rid failure, post-solver observation loss remain unqualified.",
+      "status": "SCOPED_PASS_WITH_UNRUN_FAILURES"
+    },
+    {
+      "evidence": "Actual compact/full/native contact cohorts and original adverse17/32 comparisons preserved.",
+      "gate": "R9",
+      "limit": "Contact/resource/census evidence is not physical equivalence.",
+      "status": "SUPPLEMENTARY_PHYSICS_PASS_FIDELITY_INCOMPLETE"
+    },
+    {
+      "evidence": "15 original fixture hashes exercised with actual paired extra-parent/source-birth deviations.",
+      "gate": "R10",
+      "limit": "All405 fully matched integrated cases remain NOT_RUN at this frontier.",
+      "status": "PARTIAL_COMPARISONS_INCONCLUSIVE"
+    },
+    {
+      "evidence": "Actual16x256 releases:4096 peak claims,368loaded intervals,315392 relocations; corrected reader+10adverses eachOS.",
+      "gate": "R11",
+      "limit": "Original D initializer failure retained; no16384/65536 or >4 authoritative compacts qualified.",
+      "status": "D4096_RETAINED_READBACK_PASS_E_PENDING"
+    },
+    {
+      "evidence": "Loaded owner/backend/native/motion/diagnostic scopes and staged queue timing separately observed.",
+      "gate": "R12",
+      "limit": "Indivisible admissions and pump may exceed8ms; no owner-hardware extrapolation.",
+      "status": "MEASURED_BOUNDED_POLICY_NOT_LATENCY_GUARANTEE"
+    },
+    {
+      "evidence": "Interactive authoring/cut/route/step/retirement plus new native edit pending-terrain path implemented.",
+      "gate": "R13",
+      "limit": "D tool fixture2failures retained; new actual E authoring/UI execution required.",
+      "status": "IMPLEMENTED_ACTUAL_E_GATE_PENDING"
+    },
+    {
+      "evidence": "E7ordinary159255checks and Coordinator24481 pass; normal/sanitizer/MSVC fail old rest-law control.",
+      "gate": "R14",
+      "limit": "Fresh corrected/source-matched Linux+Windows campaigns required.",
+      "status": "E_CAMPAIGN_FAIL_WITH_SCOPED_NATIVE_PASS"
+    },
+    {
+      "evidence": "Historical H package retains its exact-source extraction and lifecycle results.",
+      "gate": "R15",
+      "limit": "Fresh Renaissance package, byte custody, independent extraction/GUI close still required.",
+      "status": "NOT_QUALIFIED_FOR_RENAISSANCE"
+    }
+  ],
+  "reviewer": "Specialist C",
+  "rules": [
+    "No historical failure is relabelled after a correction.",
+    "Implementation, actual runtime and independent reduction are separate requirements.",
+    "Native fixtures with synthetic physical receipts do not qualify actual selected resources.",
+    "Evidence mutations qualify the reader; they do not execute a physical failure.",
+    "No automatic mainline merge, Ready promotion, production default/save/Cell/material ID change or physical owner acceptance."
+  ],
+  "run": 47476592170,
+  "schema": "cybersand.m5.renaissance.qualification-register-draft.v1",
+  "source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+  "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae"
+}

@@ -149,7 +149,7 @@ World::BallisticCell World::classify_ballistic_cell(std::int64_t x, std::int64_t
     if (chunk == nullptr) return BallisticCell::Outside;
     if (wave_ != nullptr && !ballistic_region_selects(selected_core_region_, scheduler_geometry_, x, y))
         return BallisticCell::Outside;
-    if (const auto id = transient_obstacle_at(x, y); id != 0U) {
+    if (const auto id = obstacle_at(x, y); id != 0U) {
         if (id == parcel.source_body && parcel.age <= BallisticWaterConfig::kSelfContactGraceTicks)
             return BallisticCell::Free;
         body = id;
@@ -167,6 +167,8 @@ World::BallisticCell World::classify_ballistic_cell(std::int64_t x, std::int64_t
             (config_.wave_flow.spill.catch_falling == 0 || parcel.age <= BallisticWaterConfig::kSelfContactGraceTicks) &&
             (chunk->wave->meta[target.index] >> WaveChunk::kDepthShift) == WaveChunk::kFalling)
             return BallisticCell::Free;
+        // PF bulk (B2): likewise for Water in a falling run.
+        if (config_.pressure_bulk_ballistic_pour != 0U && pressure_bulk_falling(x, y)) return BallisticCell::Free;
         return BallisticCell::Water;
     }
     if (MaterialRules::descriptor(material).state == MaterialState::Gas) return BallisticCell::Free;
@@ -191,7 +193,7 @@ BallisticLaunchResult World::admit_ballistic_spawn(std::int64_t spawn_x, std::in
     const auto cx = ballistic_cell(spawn_x), cy = ballistic_cell(spawn_y);
     const auto* chunk = find_chunk(address(cx, cy).chunk);
     if (chunk == nullptr) { result.outcome = BallisticLaunchOutcome::NonResident; return result; }
-    if (transient_obstacle_at(cx, cy) != 0U) { result.outcome = BallisticLaunchOutcome::Masked; return result; }
+    if (obstacle_at(cx, cy) != 0U) { result.outcome = BallisticLaunchOutcome::Masked; return result; }
     if (wave_ != nullptr && !ballistic_region_selects(selected_core_region_, scheduler_geometry_, cx, cy)) {
         result.outcome = BallisticLaunchOutcome::Paused;
         return result;
@@ -208,7 +210,11 @@ BallisticLaunchResult World::admit_ballistic_spawn(std::int64_t spawn_x, std::in
             const auto meta = chunk->wave->meta[address(cx, cy).index];
             return (meta & WaveChunk::kWet) == 0U || (meta >> WaveChunk::kDepthShift) == WaveChunk::kFalling;
         }();
-    if (!falling_spawn && material != Material::Empty && MaterialRules::descriptor(material).state != MaterialState::Gas) {
+    // PF bulk (B2) only: the World converts its own falling-stream Water in place.
+    const bool bulk_spawn = internal && config_.pressure_bulk_ballistic_pour != 0U && material == Material::Water &&
+                            (bulk_face_spawn_ || pressure_bulk_falling(cx, cy));
+    if (!falling_spawn && !bulk_spawn && material != Material::Empty &&
+        MaterialRules::descriptor(material).state != MaterialState::Gas) {
         result.outcome = BallisticLaunchOutcome::InvalidRequest;
         return result;
     }
@@ -315,7 +321,7 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
     const bool inertial_water = inertial_family(Material::Water);
     std::uint32_t remaining = parcel.quantity;
     const auto try_cell = [&](std::int64_t tx, std::int64_t ty) {
-        if (remaining == 0U || transient_obstacle_at(tx, ty) != 0U) return;
+        if (remaining == 0U || obstacle_at(tx, ty) != 0U) return;
         if (wave_ != nullptr && !ballistic_region_selects(selected_core_region_, scheduler_geometry_, tx, ty)) return;
         const auto target = address(tx, ty);
         const auto* chunk = find_chunk(target.chunk);
@@ -369,8 +375,8 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
             // squeeze through a diagonal gap. A ring cell needs an open cell
             // between it and the parcel (wave_flow_v1 Worlds only).
             const auto passable = [&](std::int64_t px, std::int64_t py) {
-                if (transient_obstacle_at(px, py) != 0U || find_chunk(address(px, py).chunk) == nullptr) return false;
-                const auto material = stored_material(px, py);
+                if (obstacle_at(px, py) != 0U || find_chunk(address(px, py).chunk) == nullptr) return false;
+                const auto material = material_at(px, py);
                 return material == Material::Empty || material == Material::Water ||
                        MaterialRules::descriptor(material).state == MaterialState::Gas;
             };
@@ -386,6 +392,42 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
         }
         try_cell(cx + offset[0], cy + offset[1]);
     }
+    if (remaining != 0U && config_.pressure_bulk_inertia) {
+        // PF bulk inertia: what a landing parcel cannot place around its cell
+        // (it arrived inside a falling stream, or the body is full) joins the
+        // full Water it hit as overfill. The bulk relay carries that up its run
+        // and vents it at the lowest nearby surface, instead of the remainder
+        // climbing a falling stream or a drain column as a spike.
+        const auto put_over = [&](std::int64_t tx, std::int64_t ty) {
+            if (remaining == 0U || obstacle_at(tx, ty) != 0U) return;
+            const auto target = address(tx, ty);
+            auto* chunk = find_chunk(target.chunk);
+            if (chunk == nullptr || chunk->pressure == nullptr) return;
+            auto& cell = chunk->cells[target.index];
+            if (cell.material_value() != Material::Water || cell.state_a_value() < maximum) return;
+            auto& side = chunk->pressure->cells[target.index];
+            const auto room = side.overfill < maximum ? maximum - side.overfill : 0U;  // the relay's per-cell bound
+            const auto amount = std::min<std::uint32_t>(remaining, room);
+            if (amount == 0U) return;
+            const auto over = static_cast<std::uint16_t>(side.overfill + amount);
+            record_quantity_transition(Material::Water, cell.state_a_value(), side.overfill, Material::Water,
+                                       cell.state_a_value(), over, nullptr, {}, false);
+            side.overfill = over;
+            cell.set_epoch(update_epoch_);
+            invalidate_pressure_input(target.chunk, target.local_x, target.local_y, target.local_x, target.local_y, false);
+            chunk->changed_this_tick = true;
+            mark_cell_dirty(*chunk, target.local_x, target.local_y);
+            wake_cell_neighborhood(tx, ty);
+            remaining -= amount;
+            ++l.deposit_writes;
+            quantity_.water_ballistic -= amount;
+            l.deposited_quantity += amount;
+            l.deposit_px += ballistic_checked_product(amount, parcel.vx);
+            l.deposit_py += ballistic_checked_product(amount, parcel.vy);
+        };
+        if (merge != nullptr) put_over(merge->first, merge->second);
+        put_over(cx, cy);
+    }
     if (remaining != 0U) {
         // Bulk Water can flow into a parcel's cell (parcels never occupy cells).
         // An engulfed parcel displaces upward through its own unmasked Water
@@ -393,7 +435,7 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
         // Solids, bodies and non-resident chunks stop the bounded search.
         for (std::int64_t rise = 1; rise <= kBallisticColumnReach && remaining != 0U; ++rise) {
             const auto ty = cy - rise;
-            if (transient_obstacle_at(cx, ty) != 0U) break;
+            if (obstacle_at(cx, ty) != 0U) break;
             const auto target = address(cx, ty);
             const auto* chunk = find_chunk(target.chunk);
             if (chunk == nullptr) break;
@@ -480,10 +522,10 @@ void World::release_water_faces() {
         });
     }
     const auto water_at = [&](std::int64_t x, std::int64_t y) {
-        return stored_material(x, y) == Material::Water && transient_obstacle_at(x, y) == 0U;
+        return material_at(x, y) == Material::Water && obstacle_at(x, y) == 0U;
     };
     const auto open_at = [&](std::int64_t x, std::int64_t y) {
-        return stored_material(x, y) == Material::Empty && transient_obstacle_at(x, y) == 0U &&
+        return material_at(x, y) == Material::Empty && obstacle_at(x, y) == 0U &&
                find_chunk(address(x, y).chunk) != nullptr;
     };
     for (std::size_t listed = 0; listed < coords.size(); ++listed) {
@@ -513,7 +555,9 @@ void World::release_water_faces() {
                             continue;
                     }
                     const auto x = coord.x * size + lx, y = coord.y * size + ly;
-                    if (transient_obstacle_at(x, y) != 0U) continue;
+                    if (obstacle_at(x, y) != 0U) continue;
+                    // PF bulk: falling Water has no hydrostatic pressure to shed.
+                    if (config_.pressure_bulk_transport && pressure_bulk_falling(x, y)) continue;
                     if ((tick_index_ + mix64(static_cast<std::uint64_t>(x) * 0x9e3779b97f4a7c15ULL)) % c.face_period != 0U)
                         continue;
                     // A vertical face: open beside this cell and beside the cell above it.
@@ -667,7 +711,7 @@ bool World::step_ballistic_parcel(BallisticParcel& p) {
         // film as a floor (Coulomb slide) and merges only once it has slowed.
         const bool skim = kind == BallisticCell::Water && c.film_skim && ncy > cy && ncx == cx &&
             std::abs(p.vy) * 2 < std::abs(p.vx) && std::abs(p.vx) > 2 * c.settle_speed_q &&
-            stored_material(ncx, ncy + 1) != Material::Water;
+            material_at(ncx, ncy + 1) != Material::Water;
         if (kind == BallisticCell::Water && !skim) {
             surface = true;
             surface_cell = {ncx, ncy};
@@ -750,7 +794,9 @@ void World::validate_ballistic_ledger() const {
     std::uint64_t quantity = 0;
     std::int64_t px = 0, py = 0;
     for (const auto& p : ballistic_parcels_) {
-        if (p.quantity == 0U || p.quantity > config_.water_experiment_policy.maximum() ||
+        if (p.quantity == 0U ||
+            p.quantity > config_.water_experiment_policy.maximum() *
+                (config_.pressure_bulk_inertia ? PressureFlowParameters::kBulkOverpack : 1U) ||
             std::abs(p.vx) > config_.ballistic_water.max_speed_q || std::abs(p.vy) > config_.ballistic_water.max_speed_q)
             throw std::invalid_argument("ballistic parcel outside its state domain");
         quantity += p.quantity;
