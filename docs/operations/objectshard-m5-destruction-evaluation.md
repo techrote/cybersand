@@ -54,6 +54,16 @@ software rendering demonstrates executable appearance, not owner GPU speed or
 physical owner acceptance. The original `graphical_lab.py` and its four captures
 remain a separate unchanged witness.
 
+Add `--recut-gallery` to run the appended tenth scene in a second source-matched
+engine process. It preserves the original nine scene records, all 1,350 paused
+frame observations and all 1,140 optional live intervals. The separate process
+captures six actual stages under `recut-gallery-captures`, including the first
+clearance refusal, two compact generations and the final capacity refusal.
+`reduce_recut_gallery.py` independently checks its material identities, exact
+authored sinks, selected resources, unchanged unaffected owners and every bounded
+clearance attempt. The process and its reader fail independently; an archive
+containing its images is not itself physical qualification.
+
 ## Material owners and completed time
 
 One native World, Registry and Coordinator retain all material authority.
@@ -223,6 +233,7 @@ reconstructs the authored start; it does not promise an exact live-state replay.
 | Landslide and Rubble / `landslide-rubble` | 8 | Remove a retaining ledge above native Sand and observe falling coherent rubble. |
 | Impact Cascade / `impact-cascade` | 12 | Two falling loads and ten masonry columns exercise bounded gravity, contact and directional impulses. |
 | Timber Workshop / `timber-workshop` | 6 | Three timber cantilevers carry two masonry loads and one steel load; actual Wood combustion removes sacrificial joints, creates three continuing platforms and drops the loads. |
+| Recut Workshop / `recut-workshop` | 1 | An eight-block 79-cell RedBrick beam yields a 39-cell compact and two further compact generations through exact selected neck cuts; existing four-slot capacity remains unchanged. |
 
 Gallery construction uses the existing World/Coordinator authoring boundary.
 Recipe expansion rejects conflicting material owners before mutation, deduplicates
@@ -230,6 +241,19 @@ identical same-owner terrain inputs, and keeps native supports connected to the
 boundary. An unsupported floating Wall is correctly eligible for ordinary
 discovery; it must not be disguised as an uncounted static support. Each scene
 retains the sixteen-body limit and the ordinary geometry/capacity checks.
+
+**Recut Workshop** is appended at index 20. It starts focused at 4× with the
+existing clockwise impulse strength 60 selected. One explicit impulse, one
+full-parent centre cut and ordinary compact release produce a moving 39-cell
+fragment beside a 39-cell full parent. The scene explicitly requests gravity 24
+for a slower fall and uses a rooted native Wall pedestal with one initial air
+cell separating authored discovery. It does not freeze bodies, set poses, force
+sleep or erase material automatically. After actual clearance, exact middle-neck
+cuts produce 19+19, then 19+9+9 across three compact slots. A further cut needs two
+free slots and refuses Capacity. The separate bounded witness tries at most
+twelve twelve-interval clearance blocks per generation, retaining every refusal
+and stopping on the existing authoritative admission predicate. This is an
+admitted-domain witness, not a fitted trajectory tolerance.
 
 **Remove marked supports** first checks that every marked target still belongs
 to native Wall. It queues at most 256 authored cells, uses the existing bounded

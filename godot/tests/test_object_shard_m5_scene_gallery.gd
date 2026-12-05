@@ -705,7 +705,9 @@ func run() -> void:
 	workshop._paused = true
 	workshop._segments = 4
 	if check(not workshop._stopped,"original laboratory remains executable before gallery qualification"):
-		for index: int in range(Gallery.ENTRIES.size()):
+		# Preserve the original nine input/timing populations. The appended recut
+		# scene owns a separate actual-engine witness and result register.
+		for index: int in range(GALLERY_WORKERS.size()):
 			await gallery_case(index)
 			gallery_records[-1]["layout"] = await gallery_layout()
 			await gallery_capture(str(Gallery.ENTRIES[index].key))

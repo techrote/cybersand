@@ -80,6 +80,8 @@ var _world_view_rect := Rect2()
 var _view_zoom: int = 1
 var _view_focus_world := Vector2(256,128)
 var _view_picker: OptionButton
+var _impulse_direction_picker: OptionButton
+var _impulse_strength_picker: OptionButton
 
 
 
@@ -327,6 +329,17 @@ func _replace_world() -> void:
 	_rate_started_tick = _world.get_tick_index()
 	_observed_rate = 0.0
 	_layout()
+	if _gallery_recipe.has("recut_recipe"):
+		_impulse_direction = int(_gallery_recipe.recut_recipe.spin_direction)
+		_impulse_speed = float(_gallery_recipe.recut_recipe.spin_strength)
+		_impulse_direction_picker.select(_impulse_direction)
+		for item: int in range(_impulse_strength_picker.item_count):
+			if _impulse_strength_picker.get_item_id(item)==int(_impulse_speed):
+				_impulse_strength_picker.select(item)
+		_tool = 0
+		_tool_picker.select(0)
+		_set_renaissance_view(int(_gallery_recipe.initial_zoom))
+		_notice.text = str(_gallery_recipe.domain)
 	if _scenario == 7:
 		_seed_renaissance_mixed()
 
@@ -792,11 +805,13 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	rectangle_material.item_selected.connect(func(index: int) -> void: _rectangle_material = rectangle_material.get_item_id(index))
 	row.add_child(rectangle_material)
 	var direction := OptionButton.new()
+	_impulse_direction_picker = direction
 	for label: String in ["Push up","Push right","Push down","Push left","Spin clockwise","Spin anticlockwise"]:
 		direction.add_item(label)
 	direction.item_selected.connect(func(index: int) -> void: _impulse_direction = index)
 	row.add_child(direction)
 	var strength := OptionButton.new()
+	_impulse_strength_picker = strength
 	for speed: int in [8,18,36,60]:
 		strength.add_item("Impulse " + str(speed),speed)
 	strength.select(1)
@@ -892,6 +907,9 @@ func _renaissance_selection_centre() -> Vector2:
 			if compact.get("active",false) and int(compact.slot)==int(_compact_cut_target.slot) and str(compact.observation.destination_generation)==str(_compact_cut_target.generation):
 				var pose: Array = compact.observation.pose
 				return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(compact.bounds[2],compact.bounds[3])*0.5)
+		if _compact_cut_target.get("retired",false):
+			var pose: Array = _compact_cut_target.pose
+			return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(_compact_cut_target.bounds[2],_compact_cut_target.bounds[3])*0.5)
 	if not _cell_inspection.is_empty() and _cell_inspection.get("representation","")=="native":
 		return Vector2(_cell_inspection.world_cell[0],_cell_inspection.world_cell[1])+Vector2(0.5,0.5)
 	var selected: Dictionary = _selected_shard()
@@ -1393,7 +1411,7 @@ func _publish_compact_cut_receipt(receipt: Dictionary, event_kind: String) -> vo
 			"Capacity": guidance = " Two compact slots must already be free; existing fragments keep custody."
 			"Unsupported": guidance = " Select an ambient zero-state RedBrick neck cell whose removal makes exactly two connected children."
 			"micro_split_stale_selection", "Stale": guidance = " Reselect the current compact cell at a completed interval."
-			"DestinationUnavailable", "micro_split_contact": guidance = " The transformed fragment needs no contact and two clear cells around its occupied domain."
+			"DestinationUnavailable", "micro_split_contact", "micro_split_actual_contact_free_source_required": guidance = " Let the fragment clear its support and neighbours, pause, then select the neck again. The owner requires no contact and two clear cells."
 		_notice.text = "Compact cut refused: %s.%s" % [_last_compact_cut_receipt.reason,guidance]
 	_present()
 

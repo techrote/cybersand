@@ -45,6 +45,7 @@ Material outside the focused view continues in the same World.
 | Landslide and Rubble | Release coherent structures into loose cellular Sand. |
 | Impact Cascade | Release staged falling bodies into lower structures. |
 | Timber Workshop | Resume three pre-scorched Wood joints and watch existing combustion release the supported loads. |
+| Recut Workshop | Spin an eight-block beam and cut two successive compact generations while keeping three ordinary slots. |
 
 The original eleven scenarios remain available, including Blank authoring,
 Timber splinters, Steel frame and Brick crumble. The water scene is a bounded
@@ -118,6 +119,26 @@ does not resume simulation or dispose held material. A successfully retired
 selection stays labelled as the old source until you select a new target.
 Older evaluators without the recut backend refuse explicitly. Consult the
 source-bound qualification register for this evaluator's platform results.
+
+**Recut Workshop** provides the larger two-generation experiment directly.
+It starts paused and focused at 4×, with clockwise **Impulse 60** already selected.
+Press **Impulse selected** once, **Cut selected**, then **Release compact**.
+The 79-cell beam leaves a 39-cell full half above its native pedestal and a
+39-cell compact half with inherited spin. Resume until the compact has cleared
+the pedestal and parent, pause, inspect its middle neck, and use **Cut compact
+cell**. Its two 19-cell children need time to clear each other before one can
+be cut again into two nine-cell children. **View: whole World** helps locate
+falling material; **Focus selection** enlarges the selected neck.
+
+This scene explicitly uses gravity 24 for a slower fall; its native pedestal,
+body contact and inherited motion remain active. There are no scripted poses,
+forced sleep or automatic erasures. The bounded witness retains every failed
+contact/clearance attempt. Its final ownership is 39 full + 19 + 9 + 9 compact
+cells, with three attributed cut cells and three active compact slots. A further
+recut refuses **Capacity** because it needs two free slots. Waiting too long can
+bring the material into terrain contact; reset to replay rather than forcing an
+ineligible transfer. The original nine scenes and their timing populations remain
+separate from this appended experiment.
 
 ## Material and capacity boundaries
 

@@ -10,7 +10,7 @@ from canonical import integer, require
 MARKER = "M5_RENAISSANCE_COMPACT_UI_RESULT "
 
 
-def census(state, expected_brick, pending=False):
+def census(state, expected_brick, pending=False, expected_wall=2048):
     require(state["native_scan_ok"] is True and len(state["native_counts"]) == 256,
             "Complete actual native resident census required")
     counts = [integer(value, "native material count", 0, 1 << 30) for value in state["native_counts"]]
@@ -36,7 +36,7 @@ def census(state, expected_brick, pending=False):
                     and atom["temperature"] == 200 and atom["role"] == 1, "Compact module changed material/state")
             counts[43] += 1
     expected = [0] * 256
-    expected[1], expected[43] = 2048, expected_brick
+    expected[1], expected[43] = expected_wall, expected_brick
     require(counts == state["counts"] == expected, "Native/full/compact custody does not close")
     require(len(state["physical"]) == len(active), "Actual compact resources differ from material slots")
     require(state["pending"] is pending and state["authoring_queue"] == 0, "UI hides pending custody")
