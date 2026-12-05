@@ -1,9 +1,12 @@
 {
   "mission": "PIXELTANKS-MECHANICAL-RENAISSANCE-002",
-  "campaign": "PIXELTANKS-MECHANICAL-RENAISSANCE-002-implements",
+  "campaign": "PIXELTANKS-MECHANICAL-RENAISSANCE-002-productive-cycles",
   "predecessor_application": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
   "predecessor_documentation": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
   "disposition": "Draft/HOLD; no owner acceptance; no merge",
-  "scope": "Retain all original qualification cases, source builds, and independent Windows extraction; add seven actual landscape cases, opt-in load/slip speed demand governor and virtual treads.",
-  "reason": "Requalify exact successor including engineering landscapes, virtual treads, traction assist and four actual machinery configurations; retain all predecessor gates."
+  "scope": "Preserve all inherited native, application, seven-landscape, four-machine, source build, package and independent Windows extraction gates; add four productive machinery work cycles.",
+  "reason": "Requalify corrected heavy-haul departure roadbed and productive grading, bucket excavation/haul/placement, finite uphill winch assistance and loaded wet-basin recovery. Original cargo-route travel predicate unchanged.",
+  "failed_campaign": 47511448594,
+  "diagnostic_campaign": 47528334270,
+  "corrected_source": "1d654258c71c30cf59d0a9eac3877b241842f954"
 }
