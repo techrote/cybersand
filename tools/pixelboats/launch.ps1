@@ -4,12 +4,14 @@ param(
     [Parameter(Mandatory=$true)][string]$ExpectedSource,
     [string]$ExpectedManifestSha256,
     [ValidateSet('Boat','Workbench')][string]$Mode='Boat',
+    [ValidateSet('','archipelago','coastal_trench','reef_passage','cargo_route')][string]$Expedition='',
     [switch]$VerifyOnly,
     [switch]$SmokeTest
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $global:LASTEXITCODE = 0
+if ($Expedition -and $Mode -ne 'Boat') { throw 'Expedition requires Boat mode' }
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $verifier = Join-Path $root 'tools/acceptance/gentek80_owner.ps1'
 $verifyArgs = @{Action='VerifyPayload';PackagePath=$root;ExpectedSource=$ExpectedSource}
@@ -35,6 +37,7 @@ try {
 $userBase = [Environment]::GetFolderPath('LocalApplicationData')
 if ([string]::IsNullOrWhiteSpace($userBase)) { throw 'Windows user data directory is unavailable' }
 $profile = Join-Path $userBase ('CyberSand-Pixelboats-'+$ExpectedSource.Substring(0,12))
+if ($Expedition) { $profile = $profile+'-exp-'+$Expedition }
 $env:LOCALAPPDATA = Join-Path $profile 'Local'
 $env:APPDATA = Join-Path $profile 'Roaming'
 $logs = Join-Path $profile ('Logs/'+[Guid]::NewGuid().ToString('N'))
@@ -67,12 +70,18 @@ try {
         $engineArgs += @('--audio-driver','Dummy','--quit-after','300')
     }
     $engineArgs += @('--',$route)
+    if ($Expedition) { $engineArgs += @('--pixelboats-expedition',$Expedition) }
     Write-Output "Launching $Mode; saved starts: $profile; logs: $logs"
     $process = Start-Process -FilePath $engine -WorkingDirectory $runtime -ArgumentList $engineArgs -RedirectStandardOutput (Join-Path $logs 'game.stdout.log') -RedirectStandardError (Join-Path $logs 'game.stderr.log') -PassThru -Wait
     if ($process.ExitCode -ne 0) { throw "Pixelboats exited with code $($process.ExitCode)" }
     if ($SmokeTest) {
         $output = (Get-Content -LiteralPath (Join-Path $logs 'game.stdout.log') -Raw) + (Get-Content -LiteralPath (Join-Path $logs 'game.stderr.log') -Raw)
         if ($output -notmatch 'Rapier2D' -or $output -match '(?im)SCRIPT ERROR:|^ERROR:') { throw 'Owner launch smoke diagnostics failed; inspect logs' }
+        if ($Expedition) {
+            $models = @{archipelago='pixelboat_rescue';coastal_trench='pixelboat_tug';reef_passage='pixelboat_survey';cargo_route='pixelboat_platform'}
+            $ready = @($output -split "\r?\n" | Where-Object { $_.StartsWith('PIXELBOATS_SCENE_READY ') } | ForEach-Object { $_.Substring('PIXELBOATS_SCENE_READY '.Length) | ConvertFrom-Json } | Where-Object { $_.scene -ceq $Expedition -and $_.model -ceq $models[$Expedition] -and $_.width -eq 8192 -and $_.height -eq 1024 -and $_.world_generation -gt 0 })
+            if ($ready.Count -ne 1) { throw 'Expedition launch did not admit exact native world and vessel' }
+        }
     }
     & $verifier @verifyArgs
     if ($LASTEXITCODE -ne 0) { throw 'Sealed payload changed during launch' }

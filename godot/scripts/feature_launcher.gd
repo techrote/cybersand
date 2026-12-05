@@ -1,6 +1,7 @@
 extends Control
 
 const Trial = preload("res://scripts/physical_actor_trial.gd")
+const BoatConfig = preload("res://scripts/pixelboats_config.gd")
 
 func _ready() -> void:
 	# A worker-count request only applies at the next new Workbench process.
@@ -22,7 +23,15 @@ func _ready() -> void:
 	var first_launch: bool = not get_tree().has_meta("cybersand_launch_args_consumed")
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
 	if first_launch and "--pixelboats" in OS.get_cmdline_user_args():
-		launch.call_deferred("pixelboats")
+		var args: PackedStringArray = OS.get_cmdline_user_args()
+		var index: int = args.find("--pixelboats-expedition")
+		if index>=0:
+			if index+1>=args.size() or args.count("--pixelboats-expedition")!=1 or not BoatConfig.EXPEDITIONS.has(args[index+1]):
+				push_error("Refused unknown or ambiguous Pixelboats expedition")
+				get_tree().quit(2)
+				return
+			launch.call_deferred("pixelboats:"+args[index+1])
+		else: launch.call_deferred("pixelboats")
 		return
 	if first_launch and "--wave-flow" in OS.get_cmdline_user_args():
 		launch.call_deferred("wave_flow")
@@ -77,6 +86,8 @@ func _ready() -> void:
 	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
 	_button(column, "Pixelboats — pilot Inlet Runner through simulated waves in the Workbench", "pixelboats")
+	for route: String in BoatConfig.EXPEDITIONS:
+		_button(column,"Pixelboats expedition — "+str(BoatConfig.item(BoatConfig.SCENES,route).label)+" · 8192 × 1024","pixelboats:"+route)
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
 	_button(column, "Materials Lab — native inspector, candidate authoring and reproducible tests", "materials_lab")
 	_button(column, "Play session — shared desktop course, five mechanical players and solver choices", "play_session")
@@ -115,8 +126,17 @@ func _button(parent: Node, text: String, destination: String) -> void:
 	parent.add_child(button)
 
 func launch(destination: String) -> void:
-	if destination == "pixelboats":
+	if destination.begins_with("pixelboats:"):
+		var route := destination.trim_prefix("pixelboats:")
+		if not BoatConfig.EXPEDITIONS.has(route):
+			push_error("Unknown Pixelboats expedition")
+			return
+		get_tree().set_meta("cybersand_pixelboats_start",route)
+		get_tree().set_meta("cybersand_pixelboats_start_model",BoatConfig.EXPEDITIONS[route])
+		destination="shared_workbench"
+	elif destination == "pixelboats":
 		get_tree().set_meta("cybersand_pixelboats_start","inlet")
+		get_tree().remove_meta("cybersand_pixelboats_start_model")
 		destination = "shared_workbench"
 	var scene: String = "res://main.tscn"
 	if destination == "materials_lab": scene = "res://materials_lab.tscn"

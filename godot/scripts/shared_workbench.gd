@@ -427,10 +427,15 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty() and get_tree().has_meta("cybersand_pixelboats_start"):
 		var boating_scene := str(get_tree().get_meta("cybersand_pixelboats_start","inlet"))
+		var boating_model := StringName(str(get_tree().get_meta("cybersand_pixelboats_start_model","")))
 		get_tree().remove_meta("cybersand_pixelboats_start")
-		pixelboats.load_scene.call_deferred(boating_scene)
+		get_tree().remove_meta("cybersand_pixelboats_start_model")
+		pixelboats.load_scene.call_deferred(boating_scene,{},Vector2i.ZERO,boating_model)
 	elif recovery.is_empty(): new_canvas.call_deferred()
-	else: apply.call_deferred(recovery)
+	else:
+		get_tree().remove_meta("cybersand_pixelboats_start")
+		get_tree().remove_meta("cybersand_pixelboats_start_model")
+		apply.call_deferred(recovery)
 
 
 func _ensure_art_batches() -> Window:

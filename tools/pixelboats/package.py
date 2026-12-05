@@ -33,12 +33,18 @@ def build(args) -> None:
     selector = args.output / "tools/pubpres_mainline/common.py"
     selector.parent.mkdir(parents=True,exist_ok=True)
     selector.write_bytes(subprocess.check_output(["git","show","HEAD:tools/pubpres_mainline/common.py"],cwd=ROOT))
-    for name,mode in (("Open Pixelboats.cmd","Boat"),("Open Shared Workbench.cmd","Workbench"),
-                      ("Open Workbench.cmd","Workbench"),("Verify and Open Workbench.cmd","Workbench")):
+    entries = (("Open Pixelboats.cmd","Boat",""),("Open Shared Workbench.cmd","Workbench",""),
+               ("Open Workbench.cmd","Workbench",""),("Verify and Open Workbench.cmd","Workbench",""),
+               ("Open Rocky Archipelago.cmd","Boat","archipelago"),
+               ("Open Coastal Trench.cmd","Boat","coastal_trench"),
+               ("Open Reef Passage.cmd","Boat","reef_passage"),
+               ("Open Water Cargo Route.cmd","Boat","cargo_route"))
+    for name,mode,expedition in entries:
+        extra = f" -Expedition {expedition}" if expedition else ""
         (args.output / name).write_text('@echo off\nsetlocal\ncd /d "%~dp0"\n'
             'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '
             '"%~dp0tools\\pixelboats\\launch.ps1" '
-            f'-ExpectedSource {candidate["source_commit"]} -Mode {mode} %*\n'
+            f'-ExpectedSource {candidate["source_commit"]} -Mode {mode}{extra} %*\n'
             'set "RC=%errorlevel%"\n'
             'if not "%RC%"=="0" (echo Launch failed; retain this message and logs. & if "%CI%"=="" pause)\n'
             'exit /b %RC%\n',
@@ -47,7 +53,7 @@ def build(args) -> None:
     manifest = json.loads(manifest_path.read_text())
     manifest.update(purpose="PIXELBOATS-RENAISSANCE-001 Windows owner evaluation; Draft/HOLD",
                     qualification_report_sha256=sha(args.qualification),owner_accepted=False,
-                    entry_points=["Open Pixelboats.cmd","Open Shared Workbench.cmd"])
+                    entry_points=[name for name,mode,expedition in entries])
     manifest["files_sha256"] = {p.relative_to(args.output).as_posix():sha(p)
         for p in sorted(args.output.rglob("*")) if p.is_file() and p != manifest_path}
     write(manifest_path,manifest)

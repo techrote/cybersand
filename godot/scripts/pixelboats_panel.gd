@@ -337,7 +337,9 @@ func installed() -> void:
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
 		wb.message = "%s ready · P to play. W/S thrust, A/D torque, Ctrl Pump, Space Unweight. F9 opens Physics Lab. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		var admitted_actor: Dictionary = wb.actor(wb.applied,_first_boat())
 		print("PIXELBOATS_SCENE_READY ",JSON.stringify({"scene":_installed_scene,"boat":_first_boat(),
+			"model":str(admitted_actor.get("model","")),"width":wb.host.world_extent.x,"height":wb.host.world_extent.y,
 			"world_generation":int(wb.host.last_uploaded_world_generation),"paused":wb.host.paused}))
 
 func _submit_driver(settings: Dictionary, restart: bool, save_when_accepted: bool) -> bool:

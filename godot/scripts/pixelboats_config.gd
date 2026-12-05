@@ -6,6 +6,9 @@ extends RefCounted
 const VERSION := 1
 const MODEL := "pixelboat_motor"
 const KEY := "pixelboats"
+# Authored expedition starts use the same Workbench and selected physical vessel.
+const EXPEDITIONS := {"archipelago":"pixelboat_rescue","coastal_trench":"pixelboat_tug",
+	"reef_passage":"pixelboat_survey","cargo_route":"pixelboat_platform"}
 const SCENES := [
 	{"id":"inlet","label":"Wavy Boats inlet","help":"Leave the sheltered harbour, cross the submerged breakwater and meet the swell. Paint or erase the shore while piloting."},
 	{"id":"flotation","label":"Still-water harbour","help":"Let the boat settle, change loading, coast and watch the natural rocking. The wave driver starts off."},

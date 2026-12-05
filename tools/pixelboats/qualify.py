@@ -314,8 +314,11 @@ def main() -> int:
                         help="Run the explicit extracted-application matrix after complete source qualification")
     parser.add_argument("--regressions", action="store_true")
     parser.add_argument("--case", action="append", choices=FOCUSED + REGRESSIONS)
+    parser.add_argument("--expedition", choices=("archipelago","coastal_trench","reef_passage","cargo_route"))
     parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
+    if args.expedition and (args.case != ["test_pixelboats_large_world"] or args.package or args.package_application or args.regressions or args.graphical):
+        raise ValueError("An expedition is a separate headless source-bound physical traversal case")
     if args.package_application and (args.package is None or not args.graphical or args.case or args.development):
         raise ValueError("Packaged application qualification requires a sealed package, graphical execution and the complete application matrix")
     platform = "windows" if sys.platform == "win32" else "linux"
@@ -357,6 +360,8 @@ def main() -> int:
               "godot_sha256":sha(engine),"native_sha256":sha(runtime),"rapier_sha256":rapier["sha256"],
               "package":package_manifest,"results":[],"requested_cases":list(requested),
               "qualification_scope":"packaged_application" if args.package_application else ("selected_cases" if args.case else "complete_source")}
+    if args.expedition:
+        report["expedition"] = args.expedition
     if args.package_application:
         upstream = package_manifest.get("qualification_report_sha256", "")
         if not re.fullmatch(r"[0-9a-f]{64}", str(upstream)):
@@ -374,6 +379,7 @@ def main() -> int:
             case = available[name]
             graphical = args.graphical and name in ("test_pixelboats_workbench", "test_pixelboats_large_world_display")
             flags = case.flags
+            if args.expedition and name == "test_pixelboats_large_world": flags += ("--","--expedition",args.expedition)
             if graphical and platform == "windows": flags += ("--rendering-driver","opengl3_angle")
             timeout = max(case.timeout, 2100) if name == "test_pixelboats_large_world" else \
                 (max(case.timeout, 1200) if name == "test_pixelboats_voyage_principal" else case.timeout)
@@ -395,6 +401,11 @@ def main() -> int:
             row,bad = runner.run_case(str(engine),case,args.output,"pixelboats",env=env)
             try:
                 row["completion"] = completion(case.name,(args.output / row["log"]).read_text(encoding="utf-8",errors="replace"))
+                if case.name == "test_pixelboats_large_world":
+                    models = {"archipelago":"pixelboat_rescue","coastal_trench":"pixelboat_tug","reef_passage":"pixelboat_survey","cargo_route":"pixelboat_platform","long_coast":"pixelboat_motor"}
+                    route = args.expedition or "long_coast"
+                    if (row["completion"].get("route") != route or row["completion"].get("vessel") != models[route] or row["completion"].get("source_revision") != source):
+                        raise ValueError("Physical route, vessel or source does not match the requested traversal")
             except (ValueError,KeyError,json.JSONDecodeError) as error:
                 row.update(status="failed",completion_error=str(error))
                 bad = True
