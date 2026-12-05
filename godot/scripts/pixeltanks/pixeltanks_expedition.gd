@@ -1,9 +1,10 @@
 extends RefCounted
 # Construction only: native World owns every cell and all later deformation.
 # Surface samples below guide navigation, never collision or soil simulation.
-const IDS: Array[String] = ["expedition","quarry_works","floodplain","vertical_frontier","proving_ground","open_sandbox"]
-const NAMES: Array[String] = ["Mechanogenesis Expedition","Quarry Works","Floodplain Engineering","Vertical Frontier","Mechanical Proving Ground","Open Sandbox"]
-const RECOMMENDED: Array[Vector2i] = [Vector2i(8192,1024),Vector2i(4096,1024),Vector2i(4096,1024),Vector2i(4096,2048),Vector2i(1024,512),Vector2i(2048,1024)]
+const Engineering = preload("res://scripts/pixeltanks/pixeltanks_engineering_landscapes.gd")
+const IDS: Array[String] = ["expedition","quarry_works","floodplain","vertical_frontier","proving_ground","open_sandbox","mountain_excavation","floodplain_works","deep_quarry","swamp_recovery","alpine_expedition","industrial_construction","cargo_route"]
+const NAMES: Array[String] = ["Mechanogenesis Expedition","Quarry Works","Floodplain Engineering","Vertical Frontier","Mechanical Proving Ground","Open Sandbox","Mountain Excavation","Floodplain Works","Deep Quarry","Swamp Recovery","Alpine Expedition","Industrial Construction","Long-distance Cargo Route"]
+const RECOMMENDED: Array[Vector2i] = [Vector2i(8192,1024),Vector2i(4096,1024),Vector2i(4096,1024),Vector2i(4096,2048),Vector2i(1024,512),Vector2i(2048,1024),Vector2i(8192,1024),Vector2i(4096,1024),Vector2i(4096,1024),Vector2i(4096,1024),Vector2i(8192,1024),Vector2i(4096,1024),Vector2i(8192,1024)]
 const PROFILES: Dictionary = {
 	"expedition":[0,.72,.045,.72,.10,.68,.16,.59,.21,.64,.28,.79,.33,.79,.39,.61,.46,.65,.51,.81,.56,.81,.63,.47,.69,.47,.76,.65,.82,.69,.88,.62,.95,.69,1,.69],
 	"quarry_works":[0,.64,.10,.64,.20,.69,.30,.79,.38,.79,.48,.87,.59,.87,.68,.78,.77,.78,.88,.64,1,.64],
@@ -27,6 +28,7 @@ const BRIEFS: Dictionary = {
 	"open_sandbox":"Paint actual material, place machines and cargo, then operate them. Saves preserve the altered World and cargo.",
 }
 static func height_at(id: String, u: float) -> float:
+	if id in Engineering.IDS: return Engineering.height_at(id,u)
 	var profile: Array = PROFILES.get(id,[0,.72,1,.72])
 	for i: int in range(2,profile.size(),2):
 		if u<=float(profile[i]):
@@ -34,6 +36,7 @@ static func height_at(id: String, u: float) -> float:
 	return float(profile[-1])
 
 static func definition(id: String, extent: Vector2i) -> Dictionary:
+	if id in Engineering.IDS: return Engineering.definition(id,extent)
 	if id not in IDS: return {}
 	var rows: Array[Dictionary] = []
 	var landmarks: Array[Dictionary] = []

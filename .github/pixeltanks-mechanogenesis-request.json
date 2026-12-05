@@ -1,7 +1,12 @@
 {
-  "mission": "PIXELTANKS-MECHANOGENESIS-001",
-  "campaign": 5,
-  "preflight": "182035d6b43b223b7824e23790f9999cfe5f4a95",
+  "mission": "PIXELTANKS-MECHANICAL-RENAISSANCE-002",
+  "campaign": "PIXELTANKS-MECHANICAL-RENAISSANCE-002-productive-cycles",
+  "predecessor_application": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
+  "predecessor_documentation": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
   "disposition": "Draft/HOLD; no owner acceptance; no merge",
-  "scope": "Remove the sole remaining machinery script-static generation owner using the accepted MainLoop lifetime pattern; unchanged 537-assertion restoration gate; early Windows retirement feedback with authenticated prior native inputs, plus all fresh native builds, 48-case Linux/Windows qualification and independently extracted complete owner evaluator"
+  "scope": "Preserve all inherited native, application, seven-landscape, four-machine, source build, package and independent Windows extraction gates; add four productive machinery work cycles.",
+  "reason": "Requalify corrected heavy-haul departure roadbed and productive grading, bucket excavation/haul/placement, finite uphill winch assistance and loaded wet-basin recovery. Original cargo-route travel predicate unchanged.",
+  "failed_campaign": 47511448594,
+  "diagnostic_campaign": 47528334270,
+  "corrected_source": "1d654258c71c30cf59d0a9eac3877b241842f954"
 }

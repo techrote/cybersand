@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "scope": "Local actual engine development, source-compatible retained native binaries, not a new full-source Windows or owner qualification",
+  "fixture_sha256": "9c682ebf714a9f70ed980b115d0d182e506821056b969476832e9a229ab8bb79",
+  "landscape_sha256": "c83b5257a3b647522874c5e86eb86da24c17d6dc6d076baf4dee45fc30f635ae",
+  "native_linux": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "checks": 195,
+  "failures": [],
+  "semantic_steps": 7476,
+  "cases": [
+    {
+      "case": "grading_dozer",
+      "steps": 1561,
+      "acknowledged_pushes": 229,
+      "native_relocations": 381,
+      "work_distance": 79.8277740478516,
+      "initial_sand": 1040,
+      "max_native_queries": 20,
+      "max_examined": 13684,
+      "max_moves": 7
+    },
+    {
+      "case": "front_loader",
+      "steps": 2187,
+      "collected": 30,
+      "placed_in_receiver": 30,
+      "initial_sand": 1040,
+      "haul_start": [
+        184.4739,
+        354.9705
+      ],
+      "haul_end": [
+        71.40031,
+        346.9488
+      ],
+      "unassisted": false,
+      "assistance_attachments": 1,
+      "peak_winch_force": 1494.79525993817,
+      "peak_winch_power": 23916.7241590107
+    },
+    {
+      "case": "precision_excavator",
+      "steps": 3188,
+      "collected": 27,
+      "placed_in_receiver": 27,
+      "initial_sand": 1040,
+      "haul_start": [
+        189.9942,
+        357.4981
+      ],
+      "haul_end": [
+        66.64275,
+        340.9149
+      ],
+      "unassisted": false,
+      "assistance_attachments": 2,
+      "peak_winch_force": 1037.28246725165,
+      "peak_winch_power": 16596.5194760264
+    },
+    {
+      "case": "recovery_crawler",
+      "steps": 540,
+      "peer_mass": 16,
+      "wet_contact_rows": 8,
+      "peer_travel": 30.2275390625,
+      "peak_winch_force": 611.693108316252,
+      "peak_winch_power": 9787.08973306,
+      "initial_sand": 850
+    }
+  ],
+  "negative_development": [
+    "Front Loader initial unassisted grade stall at x140.5039, 30 cells captured but insufficient uphill travel and failed receiver placement.",
+    "Precision Excavator initial approach requested x194, stopped near x192; collected 24 cells and lifted them but unassisted haul stalled near x144.36. Final physically appropriate cut approach x190 and explicit ordinary winch fallback retain complete productive haul/placement gate.",
+    "First combined strengthened fixture attempted nonexistent telemetry keys collected/released; actual keys removed/deposited. Runtime script errors correctly retained in local log; corrected combined execution has no script errors and four completed cases."
+  ],
+  "owner_accepted": false
+}

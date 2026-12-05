@@ -18,7 +18,25 @@ struct ShearInput {
     std::int32_t body_speed_q8 = 0;
     std::uint16_t duration_q8 = 256;
     std::uint16_t displacement_cap = 128;
+    // Only native excavation dose is scaled; traction and pressure remain unchanged.
+    std::uint16_t erosion_work_scale_q8 = 256;
 };
+
+// Consolidation resistance experiment, dimensionless and deterministic. The
+// existing material's compaction strength governs how much slip work can
+// disaggregate a repeatedly compressed bed. Wetting weakens this effect;
+// it never changes native Water quantity or adds a mechanical force.
+[[nodiscard]] constexpr std::uint16_t consolidation_work_scale_q8(
+    std::uint16_t compaction_q8, std::uint16_t material_strength,
+    std::uint8_t moisture) noexcept {
+    constexpr std::uint32_t maximum_compaction = 255U * 256U;
+    const auto compaction = std::min<std::uint32_t>(compaction_q8, maximum_compaction);
+    const auto strength = std::min<std::uint32_t>(material_strength, 192U);
+    const auto wet_factor = 256U - (std::uint32_t{moisture} * 3U / 4U);
+    const auto reduction = std::uint64_t{strength} * compaction * wet_factor /
+        (std::uint64_t{maximum_compaction} * 256U);
+    return static_cast<std::uint16_t>(256U - reduction);
+}
 
 struct ShearParameters {
     std::uint16_t friction_q8 = 154;
@@ -57,6 +75,7 @@ inline ShearResponse evaluate_shear(const ShearInput& input,
         input.slip_speed_q8 < -maximum_speed_q8 || input.slip_speed_q8 > maximum_speed_q8 ||
         input.body_speed_q8 < -maximum_speed_q8 || input.body_speed_q8 > maximum_speed_q8 ||
         input.duration_q8 > 256U || input.displacement_cap > 128U ||
+        input.erosion_work_scale_q8 < 64U || input.erosion_work_scale_q8 > 256U ||
         parameters.friction_q8 > 512U ||
         parameters.mobilization_distance_q8 == 0U ||
         parameters.mobilization_distance_q8 > 4096U ||
@@ -93,7 +112,11 @@ inline ShearResponse evaluate_shear(const ShearInput& input,
     // Quantize pressure once, before integrating duration. Splitting an admitted
     // step into smaller Q8 durations preserves this work exactly.
     const auto pressure_q8 = static_cast<std::uint64_t>(input.load) * 256U / input.area;
-    const auto total = state.fractional_dose_q24 + pressure_q8 * distance_q16;
+    // Scale before duration integration so fixed-state subdivision remains exact.
+    // Keep the original resistance identity and bounded residual; no deferred
+    // whole-cell work is hidden in history when consolidation suppresses it.
+    const auto erosion_pressure_q8 = pressure_q8 * input.erosion_work_scale_q8 / 256U;
+    const auto total = state.fractional_dose_q24 + erosion_pressure_q8 * distance_q16;
     const auto whole = total / threshold;
     result.requested_cells = static_cast<std::uint32_t>(
         std::min<std::uint64_t>(whole, input.displacement_cap));

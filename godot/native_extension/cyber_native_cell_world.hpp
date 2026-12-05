@@ -164,6 +164,7 @@ public:
     // Opt-in mechanical workload. Calls remain exclusive-owner, between ticks.
     [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
     [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
+    [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
     [[nodiscard]] Dictionary mechanical_terramechanics_step(const PackedFloat64Array& rows,
                                                           std::int64_t expected_tick, bool unloaded);
     [[nodiscard]] Dictionary mechanical_terramechanics_fleet_step(const PackedFloat64Array& rows,

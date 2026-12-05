@@ -266,6 +266,58 @@ void narrow_wide_and_repeated_passes() {
             "column history persists after load moves");
 }
 
+void compacted_bed_resists_repeated_shear() {
+    terrain::LabConfig baseline_config, experimental_config;
+    experimental_config.consolidated_shear=true;
+    World old_world(world_config()), new_world(world_config());
+    seed_bed(old_world,baseline_config,Material::PackedEarth);
+    seed_bed(new_world,experimental_config,Material::PackedEarth);
+    const auto before=census(old_world,baseline_config.prepared_region);
+    auto old_owner=std::make_unique<terrain::TerrainLab>(old_world,baseline_config);
+    auto new_owner=std::make_unique<terrain::TerrainLab>(new_world,experimental_config);
+    terrain::Contact contact;
+    contact.normal_load=256; contact.velocity_q8=0; contact.slip_q8=0;
+    terrain::Response a,b;
+    for (int i=0;i<200;++i) {
+        a=old_owner->apply(contact); b=new_owner->apply(contact);
+        check_receipt(a,baseline_config); check_receipt(b,experimental_config);
+        require(a.removed_cells==0 && b.removed_cells==0,
+                "below-bearing stationary compaction cannot invent soil motion");
+    }
+    require(a.mean_compaction_q8==b.mean_compaction_q8 && b.mean_compaction_q8==65280,
+            "matched dry repeated loading reaches existing compaction limit");
+    contact.slip_q8=64;
+    std::uint32_t old_moves=0,new_moves=0;
+    for (int i=0;i<4;++i) {
+        a=old_owner->apply(contact); b=new_owner->apply(contact);
+        check_receipt(a,baseline_config); check_receipt(b,experimental_config);
+        old_moves+=a.shear_moves; new_moves+=b.shear_moves;
+    }
+    require(old_moves>0 && new_moves==0,
+            "compaction reduces actual native slip excavation, not applied traction");
+    const auto first_old=old_moves;
+    for (int i=0;i<12;++i) {
+        a=old_owner->apply(contact); b=new_owner->apply(contact);
+        check_receipt(a,baseline_config); check_receipt(b,experimental_config);
+        old_moves+=a.shear_moves; new_moves+=b.shear_moves;
+    }
+    require(new_moves>0 && new_moves<old_moves && old_moves>=first_old,
+            "repeated slip still displaces cells at finite lower rate");
+    require(census(old_world,baseline_config.prepared_region)==before &&
+            census(new_world,experimental_config.prepared_region)==before,
+            "both real native histories conserve material, state and temperature");
+    std::string error;
+    auto wrong=std::make_unique<terrain::TerrainLab>(new_world,baseline_config);
+    require(!wrong->restore_state(new_owner->save_state(),error),
+            "consolidation profile cannot restore into legacy constitutive owner");
+    auto matching=std::make_unique<terrain::TerrainLab>(new_world,experimental_config);
+    require(matching->restore_state(new_owner->save_state(),error) &&
+            matching->state_hash()==new_owner->state_hash(),
+            "opt-in native history restores with the same constitutive profile");
+    std::cout<<"CONSOLIDATED_NATIVE "<<old_moves<<" "<<new_moves<<" "<<
+        maximum_depth(old_world,contact)<<" "<<maximum_depth(new_world,contact)<<'\n';
+}
+
 void stationary_load_settles_and_spin_stays_local() {
     terrain::LabConfig config;
     World pressure_world(world_config());
@@ -1183,6 +1235,7 @@ int main() {
         group("complete native payload and Water conservation", complete_payload_conservation);
         group("body masks and blocked destinations", masks_and_barriers_preserve_authority);
         group("footprint and repeated-pass memory", narrow_wide_and_repeated_passes);
+        group("compaction-dependent repeated native shear", compacted_bed_resists_repeated_shear);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);
         group("invalid zero tiny and extreme contacts", invalid_zero_tiny_and_extreme_contacts);
@@ -1208,7 +1261,7 @@ int main() {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 24 integration groups passed\n";
+        std::cout << "terramechanics native lab: 25 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

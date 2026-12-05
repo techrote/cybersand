@@ -76,9 +76,9 @@ func recenter_grade(span: float = 128.0, height_offset: float = 0.0) -> Error:
 
 func tool_focus_point() -> Vector2:
 	if _bucket_index >= 0 and _bucket_index < _parts.size():
-		return _pose(_parts[_bucket_index]) * Vector2(3.0, 5.0)
+		return _pose(_parts[_bucket_index]) * _bucket_mouth_local()
 	if str(_spec.get("kind", "none")) == "blade" and not _parts.is_empty():
-		return _pose(_parts[0]) * Vector2(2.5, 5.0)
+		return _pose(_parts[0]) * _blade_tip_local(1.0)
 	return _tether_origin() if configured else Vector2.ZERO
 
 func operation_descriptor() -> Dictionary:
@@ -273,7 +273,7 @@ func _queue_tool(input: Dictionary) -> void:
 	if excavation == null or not bool(_spec.tool_enabled) or _requests.size() >= 4 or _parts.is_empty(): return
 	var drive: float = clampf(float(input.get("drive", 0.0)), -1.0, 1.0) if _finite_number(input.get("drive", 0.0)) else 0.0
 	if absf(drive) < 0.05 and input.get("tool", false) != true: return
-	var tip: Vector2 = _pose(_parts[0]) * Vector2(-2.5 if drive < 0.0 else 2.5, 5.0)
+	var tip: Vector2 = _pose(_parts[0]) * _blade_tip_local(drive)
 	for proposal: Dictionary in excavation.propose_grade(tip, -1 if drive < 0.0 else 1):
 		if _requests.size() >= 4: break
 		_request_serial += 1
@@ -323,6 +323,7 @@ func refresh_observation() -> Dictionary:
 	result["support_work"] = _support_work.duplicate(true)
 	result["hook_rating"] = {"max_mass": _hook_max_mass, "reason": _hook_reason}
 	result["operation"] = operation_descriptor()
+	result["implement_geometry"] = implement_geometry()
 	for index: int in range(_rotary.size()):
 		result.actuators[index]["power_limited"] = bool(_rotary[index].get("power_limited", false))
 		result.actuators[index]["stalled"] = float(_rotary[index].get("stall_seconds", 0.0)) >= 0.4

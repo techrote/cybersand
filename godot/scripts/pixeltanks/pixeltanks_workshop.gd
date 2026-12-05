@@ -41,6 +41,9 @@ var _rearm: bool = true
 var _slow: bool = false
 var _precision_drive: bool = false
 var _precision_button: Button
+var _terrain_assist_button: Button
+var _consolidated_soil_button: CheckButton
+var _terrain_assist: bool = false
 var _slow_credit: float = 0.0
 var _refresh_clock: float = 0.0
 var _zoom: int = 1
@@ -71,7 +74,7 @@ func _ready() -> void:
 	if mechanogenesis:
 		_architecture.add_item("Raycast virtual tracks · Mechanogenesis")
 		_architecture.select(Definitions.ARCHITECTURES.find("raycast_virtual"))
-		_vehicles.select(Definitions.ids().find("excavator"))
+		_vehicles.select(_vehicle_ids().find("excavator"))
 		_worlds.select(Worlds.ENVIRONMENTS.find("expedition"))
 		_canvases.select(Worlds.CANVASES.find(Vector2i(8192,1024)))
 		for argument: String in OS.get_cmdline_user_args():
@@ -79,7 +82,7 @@ func _ready() -> void:
 				var index: int = Worlds.ENVIRONMENTS.find(argument.get_slice("=",1))
 				if index>=0: _worlds.select(index)
 			if argument.begins_with("--pixeltanks-vehicle="):
-				var index: int = Definitions.ids().find(argument.get_slice("=",1))
+				var index: int = _vehicle_ids().find(argument.get_slice("=",1))
 				if index>=0: _vehicles.select(index)
 		_recommend_canvas(_worlds.selected)
 		_sidebar.visible = false
@@ -124,6 +127,9 @@ func _picker(parent: Node, options: Array) -> OptionButton:
 	parent.add_child(p)
 	return p
 
+func _vehicle_ids() -> Array[String]:
+	return Definitions.workshop_ids() if _mechanogenesis else Definitions.ids()
+
 func _build_ui() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color("#101922")
@@ -148,7 +154,7 @@ func _build_ui() -> void:
 	_button(heading,"Menu · F2",func() -> void: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
 	var row := HFlowContainer.new()
 	root.add_child(row)
-	_vehicles = _picker(row,Definitions.ids())
+	_vehicles = _picker(row,_vehicle_ids())
 	_fleet_picker = _picker(row,["1 · SCOUT"])
 	_fleet_picker.item_selected.connect(_select_fleet)
 	_architecture = _picker(row,["Sampled suspension · Genesis","Physical suspended wheels · reference","24 physical links · laboratory"])
@@ -165,7 +171,7 @@ func _build_ui() -> void:
 		_rearm = true
 		_painting = false
 		_placing = ""
-		_placing_vehicle = Definitions.ids()[_vehicles.selected]
+		_placing_vehicle = _vehicle_ids()[_vehicles.selected]
 		_message = "Click clear space to add "+_placing_vehicle+"; four-machine maximum. Esc cancels.")
 	_button(row,"Retire selected",_retire_vehicle)
 	_pause = _button(row,"Play · P",_toggle_pause)
@@ -175,6 +181,14 @@ func _build_ui() -> void:
 	_precision_button=_button(row,"Precision drive",func() -> void: _precision_drive=_precision_button.button_pressed)
 	_precision_button.toggle_mode=true
 	_precision_button.tooltip_text="Slower drive demand for positioning and loaded travel."
+	if _mechanogenesis:
+		_terrain_assist_button=_button(row,"Terrain assist",func() -> void: _terrain_assist=_terrain_assist_button.button_pressed)
+		_terrain_assist_button.toggle_mode=true
+		_terrain_assist_button.tooltip_text="Experimental load/slip belt demand governor; rated braking retained. Unavailable for articulation."
+		_consolidated_soil_button=CheckButton.new()
+		_consolidated_soil_button.text="Consolidated soil (next build)"
+		_consolidated_soil_button.tooltip_text="Experimental native compaction-dependent shear excavation. Applied only when building a new world; retained in continuation."
+		row.add_child(_consolidated_soil_button)
 	_button(row,"Save continuation",_save)
 	_button(row,"Reopen",_load)
 	_advanced_controls.append(_button(row,"Export log",_export))
@@ -285,7 +299,7 @@ func _open(custom: bool = false) -> void:
 	_placing_vehicle = ""
 	_experiment_tick = -1
 	_rearm = true
-	var model: String = Definitions.ids()[_vehicles.selected]
+	var model: String = _vehicle_ids()[_vehicles.selected]
 	var architecture: String = Definitions.ARCHITECTURES[_architecture.selected]
 	var definition: Dictionary = Definitions.entry(model,architecture)
 	if custom:
@@ -293,6 +307,7 @@ func _open(custom: bool = false) -> void:
 	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
 		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":model,
 		"architecture":architecture,"definition":definition,"workers":int(_native_workers.value)}
+	if is_instance_valid(_consolidated_soil_button) and _consolidated_soil_button.button_pressed: settings["consolidated_shear"]=true
 	if not runtime.configure(settings):
 		_message = runtime.last_error
 		return
@@ -309,8 +324,9 @@ func _sync_definition_controls() -> void:
 	if runtime == null or not runtime.active(): return
 	var definition: Dictionary = runtime.config.definition
 	_native_workers.value = int(runtime.world.get_worker_threads())
+	if is_instance_valid(_consolidated_soil_button): _consolidated_soil_button.set_pressed_no_signal(bool(runtime.config.get("consolidated_shear",false)))
 	for key: String in _tuning: _tuning[key].value = float(definition[key])
-	var model_index: int = Definitions.ids().find(str(definition.id))
+	var model_index: int = _vehicle_ids().find(str(definition.id))
 	if model_index>=0: _vehicles.select(model_index)
 	_architecture.select(Definitions.ARCHITECTURES.find(str(definition.track_architecture)))
 
@@ -439,6 +455,7 @@ func _input_state() -> Dictionary:
 		"winch":Input.is_physical_key_pressed(KEY_C),"outriggers":Input.is_physical_key_pressed(KEY_O),
 		"reel":_axis(KEY_Z,KEY_V),"tool":Input.is_physical_key_pressed(KEY_M),
 		"dump":Input.is_physical_key_pressed(KEY_N)}
+	if _mechanogenesis: action["terrain_assist"] = _terrain_assist and not _equipment_mode
 	var content: Rect2 = _content_rect()
 	var mouse: Vector2 = _canvas_pointer_position()
 	if content.has_point(mouse) and content.size.x > 0.0 and content.size.y > 0.0:
@@ -751,7 +768,7 @@ func _run_experiment() -> void:
 	var settings: Dictionary = preset.settings
 	_architecture.select(Definitions.ARCHITECTURES.find(str(settings.architecture)))
 	_worlds.select(Worlds.ENVIRONMENTS.find(str(settings.environment)))
-	_vehicles.select(Definitions.ids().find(str(settings.vehicle)))
+	_vehicles.select(_vehicle_ids().find(str(settings.vehicle)))
 	_canvases.select(Worlds.CANVASES.find(settings.extent))
 	_open()
 	if runtime.failed or not runtime.active() or not runtime.last_error.is_empty(): return
@@ -832,6 +849,7 @@ func _apply_definition() -> void:
 	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
 		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":str(definition.id),
 		"architecture":str(definition.track_architecture),"definition":definition,"workers":int(_native_workers.value)}
+	if is_instance_valid(_consolidated_soil_button) and _consolidated_soil_button.button_pressed: settings["consolidated_shear"]=true
 	if not runtime.configure(settings):
 		_definition_status.text = runtime.last_error
 		return
@@ -978,6 +996,10 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	for button: Button in _pose_controls: button.visible=str(equipment_state.get("kind","none"))=="excavator"
 	var details: Array[String] = []
 	if _precision_drive: details.append("Precision drive")
+	if _terrain_assist and not _equipment_mode:
+		if int(runtime.config.definition.get("section_count",1))>1: details.append("Terrain assist unavailable for articulation")
+		elif bool(vehicle_state.get("terrain_assist_active",false)): details.append("Terrain assist · %.0f%% demand" % (100.0*float(vehicle_state.get("terrain_assist_scale",1.0))))
+		else: details.append("Terrain assist selected")
 	if not _equipment_pose.is_empty(): details.append(_equipment_pose.capitalize()+" target advancing")
 	var feet: Array=equipment_state.get("outriggers",[])
 	if not feet.is_empty():

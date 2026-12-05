@@ -147,6 +147,9 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     for (auto v : {c.history_capacity, c.examination_budget, std::uint32_t{c.move_budget},
                   std::uint32_t{c.scan_up}, std::uint32_t{c.scan_down},
                   std::uint32_t{c.berm_margin}, std::uint32_t{c.lift_height}}) hash_number(h, v);
+    // The original mode retains its exact v3 checkpoint fingerprint.
+    // Experimental mode is domain-separated and cannot consume legacy soil.
+    if (c.consolidated_shear) hash_number(h,0x31524548534e4f43ULL);
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
@@ -285,6 +288,10 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
         h->soil.moisture = s.wet ? 255 : h->soil.moisture;
         h->last_contact = sequence_;
         const auto& p = soil_profile(s.terrain);
+        // Sample the entry state: the current contact cannot use future compaction.
+        const auto erosion_scale = config_.consolidated_shear && !rigid_terrain(s.terrain)
+            ? consolidation_work_scale_q8(h->soil.compaction_q8,p.compaction_strength,h->soil.moisture)
+            : std::uint16_t{256};
         const auto depth = static_cast<std::uint32_t>(std::clamp<std::int64_t>(
             s.y - h->soil.reference_y, 0, 32)) * 256U;
         const auto pr = evaluate_pressure(pressure_law(p, s.terrain),
@@ -301,7 +308,7 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
         sample.pressure_requests = credit / 256U;
         h->pressure_residual_q8 = static_cast<std::uint16_t>(credit % 256U);
         auto sh = evaluate_shear({c.normal_load, area, c.slip_q8, c.velocity_q8,
-                                 c.duration_q8, static_cast<std::uint16_t>(move_limit)}, shear_law(p), h->shear);
+                                 c.duration_q8, static_cast<std::uint16_t>(move_limit), erosion_scale}, shear_law(p), h->shear);
         if (!sh.valid) { sample.blocked = true; continue; }
         sum_traction += sh.traction_proxy_q8; sum_capacity += sh.traction_limit_q8;
         sum_resistance += sh.resistance_proxy_q8;
