@@ -215,6 +215,18 @@
   ],
   "excluded": [
     {
+      "path": "research/rapier-renaissance-r03/provenance-contract.example.json",
+      "reason": "RAPIER-RENAISSANCE-R03 Draft/HOLD example provenance contract; architectural research proposal only, not an accepted runtime manifest."
+    },
+    {
+      "path": "research/rapier-renaissance-r03/capability-matrix.json",
+      "reason": "RAPIER-RENAISSANCE-R03 Draft/HOLD machine-readable research capability evidence; explicit retrieval only, not selected-runtime or accepted application guidance."
+    },
+    {
+      "path": "research/rapier-renaissance-r03/platform-architecture.md",
+      "reason": "Draft/HOLD source-bound research and experimental platform evidence; not selected-runtime or accepted application guidance."
+    },
+    {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
     },
@@ -756,39 +768,39 @@
     },
     {
       "path": "research/gentek-showcase-megatruss-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-showcase-cathedral-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-showcase-megablock-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-metabolist-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "operations/gentek-interlaced-viaduct.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "operations/gentek-rosework-showcase.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-interlock-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-suspended-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "operations/gentek-showcase-integration-001.md",
-      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663\u2013#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
     },
     {
       "path": "research/gentek-80-integration-001.md",

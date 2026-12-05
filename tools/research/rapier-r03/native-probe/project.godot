@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+config/name="Rapier R03 isolated RID probe"
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+
+[physics]
+2d/physics_engine="Rapier2D"
+2d/run_on_separate_thread=false
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

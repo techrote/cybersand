@@ -1,0 +1,142 @@
+name: Rapier R03 source-build probe
+
+on:
+  push:
+    branches:
+      - research/rapier-renaissance-r03-platform-architecture
+    paths:
+      - .github/workflows/rapier-r03-platform-probe.yml
+      - tools/research/rapier-r03/wasm_module_probe.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web-source-build:
+    name: Godot Rapier 0.36.1 / ${{ matrix.profile }} / emsdk 4.0.20
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - profile: threaded
+            web_feature: experimental-wasm
+            config: threaded
+          - profile: compat
+            web_feature: experimental-wasm-nothreads
+            config: nothreads
+    env:
+      UPSTREAM_SHA: 7bd25b62de20078419f059e6a157df5ded350902
+      RUST_TOOLCHAIN: nightly-2025-12-12
+      EMSDK_VERSION: 4.0.20
+      TARGET: wasm32-unknown-emscripten
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install exact Godot 4.7 runtime for api-custom generation
+        uses: appsinacup/action_setup_godot@8eeed21ba847d6ace719525581d2ac4e398f117b
+        with:
+          version: 4.7-stable
+          enable_cache: "false"
+
+      - name: Install CyberSand Web Emscripten revision
+        uses: emscripten-core/setup-emsdk@6ab9eb1bda2574c4ddb79809fc9247783eaf9021
+        with:
+          version: ${{ env.EMSDK_VERSION }}
+
+      - name: Fetch exact Godot Rapier source
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/appsinacup/godot-rapier-physics.git
+          git -C upstream fetch --depth=1 origin "$UPSTREAM_SHA"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_SHA"
+
+      - name: Install pinned Rust Web toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component rust-src
+          rustup target add "$TARGET" --toolchain "$RUST_TOOLCHAIN"
+          rustc +"$RUST_TOOLCHAIN" -Vv
+          cargo +"$RUST_TOOLCHAIN" -V
+          emcc -v
+          "${GODOT4:-godot}" --version
+
+      - name: Select Web feature profile
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if [ "${{ matrix.config }}" = nothreads ]; then
+            cp upstream/.cargo/config.nothreads.toml upstream/.cargo/config.toml
+          fi
+
+      - name: Build export and editor variants
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "probe/${{ matrix.profile }}/export" "probe/${{ matrix.profile }}/editor"
+          cd upstream
+          BASE_FEATURES="serde-serialize,single-dim2,${{ matrix.web_feature }},api-custom"
+          export GDRUST_GODOT_BIN="${GODOT4:-godot}"
+          cargo +"$RUST_TOOLCHAIN" tree --locked --target "$TARGET" -e features --features "$BASE_FEATURES" > "../probe/${{ matrix.profile }}/feature-tree.txt"
+          cargo +"$RUST_TOOLCHAIN" build --locked --target "$TARGET" --profile release-wasm --features "$BASE_FEATURES" -Zbuild-std
+          cp "target/$TARGET/release-wasm/godot_rapier.wasm" "../probe/${{ matrix.profile }}/export/godot_rapier.wasm"
+          cp "target/$TARGET/release-wasm/libgodot_rapier.a" "../probe/${{ matrix.profile }}/export/libgodot_rapier.a"
+          cargo +"$RUST_TOOLCHAIN" build --locked --target "$TARGET" --profile release-wasm --features "$BASE_FEATURES,register-docs" -Zbuild-std
+          cp "target/$TARGET/release-wasm/godot_rapier.wasm" "../probe/${{ matrix.profile }}/editor/godot_rapier.wasm"
+          cp "target/$TARGET/release-wasm/libgodot_rapier.a" "../probe/${{ matrix.profile }}/editor/libgodot_rapier.a"
+
+      - name: Inspect side modules and record build identity
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python3 tools/research/rapier-r03/wasm_module_probe.py             "probe/${{ matrix.profile }}/export/godot_rapier.wasm"             --profile "${{ matrix.profile }}"             --output "probe/${{ matrix.profile }}/export-wasm.json"
+          python3 tools/research/rapier-r03/wasm_module_probe.py             "probe/${{ matrix.profile }}/editor/godot_rapier.wasm"             --profile "${{ matrix.profile }}"             --output "probe/${{ matrix.profile }}/editor-wasm.json"
+          PROFILE="${{ matrix.profile }}" WEB_FEATURE="${{ matrix.web_feature }}"           GODOT_VERSION="$("${GODOT4:-godot}" --version)"           EMCC_VERSION="$(emcc -v 2>&1 | tr '\n' ' ')"           RUST_VERSION="$(rustc +"$RUST_TOOLCHAIN" -Vv | tr '\n' ' ')"           python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("upstream")
+          out = Path("probe") / os.environ["PROFILE"]
+          sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          result = {
+              "schema": "cybersand-rapier-r03-web-source-build/v1",
+              "disposition": "research-only-not-selected",
+              "upstream_repository": "appsinacup/godot-rapier-physics",
+              "upstream_commit": os.environ["UPSTREAM_SHA"],
+              "profile": os.environ["PROFILE"],
+              "features": ["serde-serialize", "single-dim2", os.environ["WEB_FEATURE"], "api-custom"],
+              "target": os.environ["TARGET"],
+              "rust_toolchain": os.environ["RUST_TOOLCHAIN"],
+              "rust_version": os.environ["RUST_VERSION"],
+              "emscripten_requested": os.environ["EMSDK_VERSION"],
+              "emcc_version": os.environ["EMCC_VERSION"],
+              "godot_version": os.environ["GODOT_VERSION"],
+              "cargo_lock_sha256": sha(root / "Cargo.lock"),
+              "cargo_toml_sha256": sha(root / "Cargo.toml"),
+              "cargo_config_sha256": sha(root / ".cargo/config.toml"),
+              "artifacts": {},
+          }
+          for variant in ("export", "editor"):
+              for name in ("godot_rapier.wasm", "libgodot_rapier.a"):
+                  path = out / variant / name
+                  result["artifacts"][f"{variant}/{name}"] = {
+                      "size_bytes": path.stat().st_size,
+                      "sha256": sha(path),
+                  }
+          (out / "build-identity.json").write_text(json.dumps(result, indent=2) + "\n")
+          PY
+          sha256sum             "probe/${{ matrix.profile }}/export/godot_rapier.wasm"             "probe/${{ matrix.profile }}/editor/godot_rapier.wasm"             "probe/${{ matrix.profile }}/export/libgodot_rapier.a"             "probe/${{ matrix.profile }}/editor/libgodot_rapier.a"             > "probe/${{ matrix.profile }}/SHA256SUMS"
+
+      - name: Upload research evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-r03-web-${{ matrix.profile }}-${{ github.sha }}
+          path: probe/${{ matrix.profile }}
+          if-no-files-found: error
