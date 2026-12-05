@@ -99,6 +99,7 @@ func _case(channels: int) -> void:
 	var b: Control = candidate.host
 	var serial: int = 0
 	var expected: Image = a.image.duplicate()
+	var initial_frame := PackedByteArray()
 	for index: int in range(Policy.SPARSE_RUN+Policy.SPARSE_RUN+3):
 		serial += 1
 		var rect := Rect2i(64+index%4,64,2,2)
@@ -126,6 +127,12 @@ func _case(channels: int) -> void:
 			var adaptive_frame: Image = candidate.viewport.get_texture().get_image()
 			check(full_frame != null and adaptive_frame != null and not full_frame.is_empty() and full_frame.get_data() == adaptive_frame.get_data(),
 				"actual material palette framebuffer equivalence")
+			if full_frame != null:
+				if index == 0:
+					initial_frame = full_frame.get_data()
+				elif index == Policy.SPARSE_RUN+1:
+					check(not initial_frame.is_empty() and full_frame.get_data() != initial_frame,
+						"dense edit changes actual displayed framebuffer")
 			if not output.is_empty() and full_frame != null and adaptive_frame != null:
 				full_frame.save_png(output.path_join("r%d-%03d-full.png" % [channels*8,serial]))
 				adaptive_frame.save_png(output.path_join("r%d-%03d-adaptive.png" % [channels*8,serial]))

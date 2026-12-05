@@ -1,0 +1,66 @@
+name: Native Presentation Renaissance 003 focused qualification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-presentation-003-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  focused:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.head.ref == 'renaissance/native-presentation-003') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/renaissance/native-presentation-003')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      GALLIVM_PERF: nopt
+      PYTHONUTF8: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare software graphical display
+        if: runner.os == 'Linux'
+        run: bash tools/ci/prepare_linux_display.sh
+      - name: Exact-head Linux Compatibility receipts
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \
+            python tools/native_presentation_003/qualify.py --expected-head "${{ github.event.pull_request.head.sha || github.sha }}" \
+              --output native-presentation-evidence --engine-dir "$RUNNER_TEMP/native-presentation-engine"
+      - name: Exact-head Windows Compatibility ANGLE receipts
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          python tools/native_presentation_003/qualify.py --expected-head "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --output native-presentation-evidence --engine-dir "$RUNNER_TEMP/native-presentation-engine"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-presentation-003-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: native-presentation-evidence/
+          if-no-files-found: warn
