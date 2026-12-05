@@ -22,6 +22,7 @@
 
 #include <algorithm>
 #include <array>
+#include <deque>
 #include <cstdint>
 #include <memory>
 #include <thread>
@@ -112,6 +113,17 @@ public:
     [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false);
     [[nodiscard]] PackedInt32Array get_hard_surface_rectangles() const;
     [[nodiscard]] PackedInt32Array get_hard_surface_chunk_rectangles() const;
+    // Salva core (2026-12-05): a coarse liquid boundary in the hard packet's
+    // 64x64 chunk format. A block is solid when it holds any hard cell or is
+    // at least half granular (packed Sand and other powders). Each call
+    // rescans at most tile_budget tiles (all on a cold start), so moving
+    // Sand updates within a bounded number of calls at a bounded cost.
+    [[nodiscard]] PackedInt32Array get_fluid_boundary_chunk_rectangles(std::int64_t block, std::int64_t tile_budget, bool trim_tops = true) const;
+    [[nodiscard]] Dictionary diagnostic_fluid_boundary_stats() const;
+    // Salva core cell coupling: wet/erode Sand, absorb native Water/Oil,
+    // quench Lava and Fire, ignite particle Oil. Owner thread, between ticks.
+    Dictionary apply_salva_coupling(const PackedVector2Array& water_points, const PackedVector2Array& water_velocities,
+        const PackedVector2Array& oil_points, const PackedVector2Array& oil_velocities, double radius, const Dictionary& params);
 
     void set_interest_center(Vector2i world_cell);
     void set_simulation_window(Vector2i view_origin, Vector2i view_size,
@@ -363,6 +375,31 @@ private:
     mutable std::uint64_t hard_surface_recovery_full_refreshes_ = 0;
     mutable std::uint64_t hard_surface_last_invalidated_tiles_ = 0;
     mutable std::uint64_t hard_surface_last_changed_tiles_ = 0;
+    mutable std::vector<std::vector<std::uint64_t>> fluid_boundary_masks_;
+    mutable std::vector<std::vector<HardSurfaceRectangle>> fluid_boundary_rectangles_;
+    // Per tile, from the same scan: bit 0 granular cells, bit 1 Water, Oil,
+    // Lava or Fire cells. Salva coupling skips particles in tiles with neither.
+    mutable std::vector<std::uint8_t> fluid_boundary_interest_;
+    // Per tile: scanned while its chunk slept (so it needs no rescan until the
+    // chunk wakes or hard terrain changes).
+    mutable std::vector<std::uint8_t> fluid_boundary_settled_;
+    // Salva wet Sand drying, per 64x64 tile (soaked grains keep sinking, so
+    // cell positions go stale): the tick a tile last soaked a cell. A tile
+    // untouched for soaked_ticks turns its soaked (255) Sand damp (160); after
+    // damp_ticks more, dry (0). Particle Water rewets anything still touched.
+    std::vector<std::uint64_t> salva_wet_tile_tick_;
+    std::vector<std::uint8_t> salva_wet_tile_stage_;
+    std::size_t salva_wet_cursor_ = 0;
+    mutable std::uint64_t fluid_boundary_hard_revision_ = UINT64_MAX, fluid_boundary_skipped_tiles_ = 0;
+    mutable const cybersand::World* fluid_boundary_world_ = nullptr;
+    mutable Vector2i fluid_boundary_extent_{};
+    mutable std::int64_t fluid_boundary_block_ = 0;
+    mutable bool fluid_boundary_trim_ = true;
+    mutable std::size_t fluid_boundary_cursor_ = 0;
+    mutable std::uint64_t fluid_boundary_scanned_tiles_ = 0, fluid_boundary_changed_tiles_ = 0;
+    mutable std::uint64_t fluid_boundary_last_usec_ = 0, fluid_boundary_rectangle_count_ = 0;
+    mutable PackedInt32Array fluid_boundary_packet_;
+    mutable std::vector<std::uint8_t> fluid_boundary_cells_;
     mutable std::uint64_t render_cells_revision_ = UINT64_MAX;
     mutable std::uint64_t hard_surface_rectangles_revision_ = UINT64_MAX;
     mutable std::uint64_t hard_surface_chunk_rectangles_revision_ = UINT64_MAX;

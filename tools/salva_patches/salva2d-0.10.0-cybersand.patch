@@ -1,0 +1,284 @@
+diff -ruN '--exclude=target' '--exclude=.cargo-ok' '--exclude=.cargo_vcs_info.json' salva2d-0.10.0/src/integrations/rapier/fluids_pipeline.rs salva2d-0.10.0-cybersand/src/integrations/rapier/fluids_pipeline.rs
+--- salva2d-0.10.0/src/integrations/rapier/fluids_pipeline.rs	2006-07-24 02:21:28.000000000 +0100
++++ salva2d-0.10.0-cybersand/src/integrations/rapier/fluids_pipeline.rs	2026-12-05 14:01:36.814965100 +0000
+@@ -245,11 +245,21 @@
+         boundaries: &mut BoundarySet,
+     ) {
+         let bodies = &self.bodies;
++        let skip_masked = crate::cybersand_env("SALVA_SKIP_MASKED", 0u32) != 0;
+         for (collider, coupling) in &mut self.coupling.entries {
+             if let (Some(collider), Some(boundary)) = (
+                 self.colliders.get(*collider),
+                 boundaries.get_mut(coupling.boundary),
+             ) {
++                // CyberSand experiment: a boundary no fluid can interact with
++                // (collision groups) is cleared without visiting particles.
++                if skip_masked && !fluids.iter().any(|f| f.interaction_groups.test(boundary.interaction_groups)) {
++                    boundary.positions.clear();
++                    boundary.velocities.clear();
++                    boundary.volumes.clear();
++                    coupling.features.clear();
++                    continue;
++                }
+                 // Update the boundary's ability to receive forces.
+                 let body = collider.parent().and_then(|p| bodies.get(p));
+                 if let Some(body) = body {
+diff -ruN '--exclude=target' '--exclude=.cargo-ok' '--exclude=.cargo_vcs_info.json' salva2d-0.10.0/src/lib.rs salva2d-0.10.0-cybersand/src/lib.rs
+--- salva2d-0.10.0/src/lib.rs	2006-07-24 02:21:28.000000000 +0100
++++ salva2d-0.10.0-cybersand/src/lib.rs	2026-12-05 15:11:47.640853000 +0000
+@@ -274,3 +274,32 @@
+         RowVector2::new(-v.y, v.x)
+     }
+ }
++
++/// CyberSand experiment (2026-12-05): read a numeric tuning override from the
++/// environment, e.g. SALVA_CFL=0.8. Absent or invalid values keep the default.
++pub fn cybersand_env<T: core::str::FromStr>(name: &str, default: T) -> T {
++    // Snapshot the SALVA_* variables once: per-boundary lookups of the live
++    // environment cost ~0.7 ms per step with 1,600 boundaries.
++    static ENV: std::sync::OnceLock<std::collections::HashMap<String, String>> = std::sync::OnceLock::new();
++    ENV.get_or_init(|| std::env::vars().filter(|(k, _)| k.starts_with("SALVA_")).collect())
++        .get(name).and_then(|v| v.parse::<T>().ok()).unwrap_or(default)
++}
++
++/// CyberSand experiment: accumulate a sub-phase time (slot 0..8) and print
++/// averages every SALVA_PROFILE calls of slot 0.
++pub fn cybersand_profile(slot: usize, micros: u128) {
++    use std::sync::Mutex;
++    static ACC: Mutex<([u128; 8], u64)> = Mutex::new(([0; 8], 0));
++    let every = cybersand_env("SALVA_PROFILE", 0u64);
++    if every == 0 { return; }
++    let mut acc = ACC.lock().unwrap();
++    acc.0[slot] += micros;
++    if slot == 0 {
++        acc.1 += 1;
++        if acc.1 >= every {
++            let n = acc.1 as u128;
++            eprintln!("SALVA_SUB fluid_kernels={} boundary_kernels={} boundary_volumes={}", acc.0[0] / n, acc.0[1] / n, acc.0[2] / n);
++            *acc = ([0; 8], 0);
++        }
++    }
++}
+diff -ruN '--exclude=target' '--exclude=.cargo-ok' '--exclude=.cargo_vcs_info.json' salva2d-0.10.0/src/liquid_world.rs salva2d-0.10.0-cybersand/src/liquid_world.rs
+--- salva2d-0.10.0/src/liquid_world.rs	2006-07-24 02:21:28.000000000 +0100
++++ salva2d-0.10.0-cybersand/src/liquid_world.rs	2026-12-05 14:55:45.634688900 +0000
+@@ -88,6 +88,9 @@
+         gravity: &Vector<Real>,
+         coupling: &mut impl CouplingManager,
+     ) {
++        if crate::cybersand_env("SALVA_PROFILE", 0u64) > 0 {
++            self.counters.enable();
++        }
+         self.counters.reset();
+         self.counters.step_time.start();
+         self.timestep_manager.reset(dt);
+@@ -98,6 +101,13 @@
+             fluid.apply_particles_removal();
+         }
+ 
++        // CyberSand experiment: wall-clock per phase (microseconds).
++        let mut phase = [0u128; 7];
++        let mut mark = std::time::Instant::now();
++        let mut lap = |slot: usize, mark: &mut std::time::Instant, phase: &mut [u128; 7]| {
++            phase[slot] += mark.elapsed().as_micros();
++            *mark = std::time::Instant::now();
++        };
+         // Perform substeps.
+         while !self.timestep_manager.is_done() {
+             self.nsubsteps_since_sort += 1;
+@@ -108,6 +118,7 @@
+             self.hgrid.clear();
+             geometry::insert_fluids_to_grid(self.fluids.as_slice(), &mut self.hgrid);
+             self.counters.cd.grid_insertion_time.pause();
++            lap(0, &mut mark, &mut phase);
+ 
+             self.counters.cd.boundary_update_time.resume();
+             coupling.update_boundaries(
+@@ -119,6 +130,7 @@
+                 &mut self.boundaries,
+             );
+             self.counters.cd.boundary_update_time.pause();
++            lap(1, &mut mark, &mut phase);
+ 
+             self.counters.cd.grid_insertion_time.resume();
+             geometry::insert_boundaries_to_grid(self.boundaries.as_slice(), &mut self.hgrid);
+@@ -134,6 +146,7 @@
+                 &self.hgrid,
+             );
+ 
++            lap(2, &mut mark, &mut phase);
+             self.counters.cd.ncontacts = self.contact_manager.ncontacts();
+             self.counters.stages.collision_detection_time.pause();
+ 
+@@ -144,12 +157,14 @@
+                 self.fluids.as_slice(),
+                 self.boundaries.as_slice(),
+             );
++            lap(6, &mut mark, &mut phase);
+ 
+             self.solver.compute_densities(
+                 &self.contact_manager,
+                 self.fluids.as_slice(),
+                 self.boundaries.as_mut_slice(),
+             );
++            lap(3, &mut mark, &mut phase);
+ 
+             self.solver.step(
+                 &mut self.counters,
+@@ -161,12 +176,14 @@
+                 self.boundaries.as_slice(),
+             );
+ 
++            lap(4, &mut mark, &mut phase);
+             coupling.transmit_forces(
+                 &self.timestep_manager,
+                 &self.boundaries,
+                 self.boundary_force_coefficient,
+             );
+             self.counters.stages.solver_time.pause();
++            lap(5, &mut mark, &mut phase);
+         }
+ 
+         //        if self.nsubsteps_since_sort >= 100 {
+@@ -176,7 +193,27 @@
+         //        }
+ 
+         self.counters.step_time.pause();
+-        //        println!("Counters: {}", self.counters);
++        // CyberSand experiment: SALVA_PROFILE=N prints the stage counters of
++        // every Nth step to stderr.
++        let every = crate::cybersand_env("SALVA_PROFILE", 0u64);
++        if every > 0 {
++            use std::sync::Mutex;
++            static ACC: Mutex<([u128; 7], u64, u128)> = Mutex::new(([0; 7], 0, 0));
++            let total: u128 = phase.iter().sum();
++            let mut acc = ACC.lock().unwrap();
++            for k in 0..7 { acc.0[k] += phase[k]; }
++            acc.1 += 1;
++            acc.2 += self.contact_manager.ncontacts() as u128;
++            if acc.1 >= every {
++                let n = acc.1 as u128;
++                eprintln!("SALVA_AVG steps={} total_us={} grid={} boundary={} contacts={} kernels_density={} solver={} forces={} ncontacts={}",
++                    n, (acc.0.iter().sum::<u128>()) / n, acc.0[0] / n, acc.0[1] / n, acc.0[2] / n, acc.0[3] / n, acc.0[4] / n, acc.0[5] / n, acc.2 / n);
++                eprintln!("SALVA_AVG2 kernels={} densities={} boundaries={} boundary_points={}", acc.0[6] / n, acc.0[3] / n,
++                    self.boundaries.len(), self.boundaries.iter().map(|b| b.1.positions.len()).sum::<usize>());
++                *acc = ([0; 7], 0, 0);
++            }
++            let _ = total;
++        }
+     }
+ 
+     /// Add a fluid to the liquid world.
+diff -ruN '--exclude=target' '--exclude=.cargo-ok' '--exclude=.cargo_vcs_info.json' salva2d-0.10.0/src/solver/helper.rs salva2d-0.10.0-cybersand/src/solver/helper.rs
+--- salva2d-0.10.0/src/solver/helper.rs	2006-07-24 02:21:28.000000000 +0100
++++ salva2d-0.10.0-cybersand/src/solver/helper.rs	2026-12-05 15:06:18.581546300 +0000
+@@ -49,6 +49,20 @@
+     boundaries: &[Boundary],
+ ) {
+     for contacts in boundary_boundary_contacts.iter_mut() {
++        // CyberSand (2026-12-05): boundaries are many (one per collider) and
++        // tiny (about one sample per nearby particle). A parallel launch per
++        // boundary cost ~3 ms per step for ~1,800 points; serial is ~us.
++        if crate::cybersand_env("SALVA_PAR_BOUNDARY", 0u32) == 0 {
++            for contacts in contacts.contacts_mut() {
++                for c in contacts.get_mut().unwrap() {
++                    let pi = boundaries[c.i_model].positions[c.i];
++                    let pj = boundaries[c.j_model].positions[c.j];
++                    c.weight = KernelDensity::points_apply(&pi, &pj, kernel_radius);
++                    c.gradient = KernelGradient::points_apply_diff1(&pi, &pj, kernel_radius);
++                }
++            }
++            continue;
++        }
+         par_iter_mut!(contacts.contacts_mut()).for_each(|contacts| {
+             for c in contacts.get_mut().unwrap() {
+                 let bound1 = &boundaries[c.i_model];
+diff -ruN '--exclude=target' '--exclude=.cargo-ok' '--exclude=.cargo_vcs_info.json' salva2d-0.10.0/src/solver/pressure/dfsph_solver.rs salva2d-0.10.0-cybersand/src/solver/pressure/dfsph_solver.rs
+--- salva2d-0.10.0/src/solver/pressure/dfsph_solver.rs	2006-07-24 02:21:28.000000000 +0100
++++ salva2d-0.10.0-cybersand/src/solver/pressure/dfsph_solver.rs	2026-12-05 15:06:18.584062900 +0000
+@@ -34,10 +34,10 @@
+     fn default() -> Self {
+         Self {
+             min_pressure_iter: 1,
+-            max_pressure_iter: 50,
+-            max_density_error: na::convert::<_, Real>(0.05),
++            max_pressure_iter: crate::cybersand_env("SALVA_PRESSURE_ITER", 50usize),
++            max_density_error: na::convert::<_, Real>(crate::cybersand_env("SALVA_DENSITY_ERROR", 0.05f64)),
+             min_divergence_iter: 1,
+-            max_divergence_iter: 50,
++            max_divergence_iter: crate::cybersand_env("SALVA_DIVERGENCE_ITER", 50usize),
+             max_divergence_error: na::convert::<_, Real>(0.1),
+         }
+     }
+@@ -135,6 +135,22 @@
+         boundaries: &mut [Boundary],
+     ) {
+         for boundary_id in 0..boundaries.len() {
++            // CyberSand: skip empty boundaries, and compute small ones
++            // serially (a parallel launch per boundary dominated the step).
++            if boundaries[boundary_id].volumes.is_empty() {
++                continue;
++            }
++            if crate::cybersand_env("SALVA_PAR_BOUNDARY", 0u32) == 0 {
++                let contacts = &boundary_boundary_contacts[boundary_id];
++                for (i, volume) in boundaries[boundary_id].volumes.iter_mut().enumerate() {
++                    let mut denominator = na::zero::<Real>();
++                    for c in contacts.particle_contacts(i).read().unwrap().iter() {
++                        denominator += c.weight;
++                    }
++                    *volume = if denominator.is_zero() { na::zero() } else { na::one::<Real>() / denominator };
++                }
++                continue;
++            }
+             par_iter_mut!(boundaries[boundary_id].volumes)
+                 .enumerate()
+                 .for_each(|(i, volume)| {
+@@ -682,6 +698,7 @@
+         fluids: &[Fluid],
+         boundaries: &[Boundary],
+     ) {
++        let t0 = std::time::Instant::now();
+         helper::update_fluid_contacts::<KernelDensity, KernelGradient>(
+             kernel_radius,
+             &mut contact_manager.fluid_fluid_contacts,
+@@ -689,12 +706,14 @@
+             fluids,
+             boundaries,
+         );
+-
++        let t1 = std::time::Instant::now();
+         helper::update_boundary_contacts::<KernelDensity, KernelGradient>(
+             kernel_radius,
+             &mut contact_manager.boundary_boundary_contacts,
+             boundaries,
+         );
++        crate::cybersand_profile(0, (t1 - t0).as_micros());
++        crate::cybersand_profile(1, t1.elapsed().as_micros());
+     }
+ 
+     fn compute_densities(
+@@ -703,7 +722,9 @@
+         fluids: &[Fluid],
+         boundaries: &mut [Boundary],
+     ) {
++        let t0 = std::time::Instant::now();
+         self.compute_boundary_volumes(&contact_manager.boundary_boundary_contacts, boundaries);
++        crate::cybersand_profile(2, t0.elapsed().as_micros());
+ 
+         for fluid_id in 0..fluids.len() {
+             par_iter_mut!(self.densities[fluid_id])
+diff -ruN '--exclude=target' '--exclude=.cargo-ok' '--exclude=.cargo_vcs_info.json' salva2d-0.10.0/src/timestep_manager.rs salva2d-0.10.0-cybersand/src/timestep_manager.rs
+--- salva2d-0.10.0/src/timestep_manager.rs	2006-07-24 02:21:28.000000000 +0100
++++ salva2d-0.10.0-cybersand/src/timestep_manager.rs	2026-12-05 14:01:36.813964800 +0000
+@@ -22,9 +22,9 @@
+     /// Initialize a new timestep manager with default parameters.
+     pub fn new(particle_radius: Real) -> Self {
+         Self {
+-            cfl_coeff: na::convert::<_, Real>(0.4),
++            cfl_coeff: na::convert::<_, Real>(crate::cybersand_env("SALVA_CFL", 0.4f64)),
+             min_num_substeps: 1,
+-            max_num_substeps: 10,
++            max_num_substeps: crate::cybersand_env("SALVA_MAX_SUBSTEPS", 10u32),
+             particle_radius,
+             dt: na::zero::<Real>(),
+             inv_dt: na::zero::<Real>(),

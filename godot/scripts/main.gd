@@ -107,6 +107,18 @@ func salva_set_enabled(enabled: bool) -> Dictionary:
 func salva_wants_world_radius() -> float:
 	return _workbench_salva_host.requested_radius()
 
+func salva_particle_radius() -> float:
+	return _workbench_salva_host.particle_radius
+
+func salva_set_particle_radius(radius: float) -> Dictionary:
+	return _workbench_salva_host.set_particle_radius(radius)
+
+func salva_steps_override() -> int:
+	return _workbench_salva_host.steps_override
+
+func salva_set_steps(steps: int) -> Dictionary:
+	return _workbench_salva_host.set_steps_override(steps)
+
 func salva_diagnostics() -> Dictionary:
 	return _workbench_salva_host.diagnostics()
 
@@ -127,6 +139,18 @@ func salva_hybrid_state() -> Dictionary:
 
 func salva_hybrid_snapshot() -> Dictionary:
 	return _workbench_salva_host.hybrid_snapshot()
+
+func salva_set_boundary_block(block: int) -> Dictionary:
+	return _workbench_salva_host.set_boundary_block(block)
+
+func salva_boundary_block() -> int:
+	return _workbench_salva_host.boundary_block
+
+func salva_oil() -> RefCounted:
+	return _workbench_salva_host.oil()
+
+func salva_oil_snapshot() -> Dictionary:
+	return _workbench_salva_host.oil_snapshot()
 
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
 var workbench_pose_trace = WorkbenchPoseTrace.new()

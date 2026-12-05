@@ -23,7 +23,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     kVisualStateSources{{
         VisualStateSource::Zero,   // empty
         VisualStateSource::Zero,   // wall
-        VisualStateSource::Zero,   // sand
+        VisualStateSource::StateA, // sand wetness (Salva particle Water)
         VisualStateSource::StateA, // water mass
         VisualStateSource::StateA, // smoke lifetime
         VisualStateSource::Zero,   // cloner

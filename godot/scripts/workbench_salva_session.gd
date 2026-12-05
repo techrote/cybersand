@@ -11,6 +11,14 @@ var density := 1000.0
 # Genuine selected-backend XSPH effect. Not native Water chemistry or SI tuning.
 var viscosity_coefficient := 0.1
 var mechanical_segments := 4
+var displaced := 0
+# 0 keeps the backend default. Salva core sets the coarse boundary layer so
+# the particles sample block walls, not exact pixel-run terrain.
+var collision_mask := 0
+var collision_layer := 0
+# Optional point test (Callable(point, radius) -> bool) that refuses admission
+# inside the coarse liquid boundary.
+var admission_blocker: Callable
 var _parent: Node
 var _bridge: CyberRapierOwnedSession
 var _world: World2D
@@ -209,10 +217,142 @@ func _ensure_fluid() -> bool:
 		_fluid.set("effects",effects)
 	_fluid.set_process(false)
 	_fluid.set_physics_process(false)
+	if collision_mask > 0:
+		_fluid.set("collision_layer", collision_layer)
+		_fluid.set("collision_mask", collision_mask)
 	if _fluid.get_world_2d() != _world or absf(float(_fluid.get("radius")) - _radius) > 0.0001:
 		_fault = "fluid_space_or_radius_mismatch"
 		return false
 	return true
+
+func set_collision_groups(layer: int, mask: int) -> void:
+	collision_layer = layer
+	collision_mask = mask
+	if is_instance_valid(_fluid):
+		_fluid.set("collision_layer", layer if mask > 0 else 1)
+		_fluid.set("collision_mask", mask if mask > 0 else 1)
+
+# Lifts particles out of newly solid boundary rectangles (Sand landing on the
+# liquid). The backend has no in-place move (set_points_and_velocities
+# appends, measured 2026-12-05, and delete_points takes effect at the next
+# step), so a lift is a relocation: lifted copies are added now, just above
+# their rectangle and with no downward speed, and the covered originals are
+# retired through the ordinary deferred retirement. The count is unchanged
+# after the next step. Returns -1 when the population cannot mutate now (the
+# caller keeps the rectangles for later), else the number lifted.
+func displace_out_of(rectangles: Array[Rect2]) -> int:
+	if rectangles.is_empty(): return 0
+	if not is_instance_valid(_fluid): return 0
+	if _authority != "external" or not _mutation_ready(): return -1
+	var hits := {}
+	for rectangle: Rect2 in rectangles:
+		var found: Variant = _fluid.call("get_particles_in_aabb", Rect2(rectangle.position - Vector2.ONE * _radius * 0.5, rectangle.size + Vector2.ONE * _radius))
+		for index: int in found:
+			if index >= 0 and index < _points.size() and not hits.has(index): hits[index] = rectangle
+	if hits.is_empty(): return 0
+	var velocities: PackedVector2Array = _fluid.call("get_velocities")
+	var indices := PackedInt32Array()
+	var lifted := PackedVector2Array()
+	var lifted_velocities := PackedVector2Array()
+	for index: int in hits:
+		var rectangle: Rect2 = hits[index]
+		indices.append(index)
+		lifted.append(Vector2(_points[index].x, rectangle.position.y - _radius))
+		var velocity: Vector2 = velocities[index] if index < velocities.size() else Vector2.ZERO
+		lifted_velocities.append(Vector2(velocity.x, minf(velocity.y, 0.0)))
+	indices.sort()
+	_fluid.call("add_points_and_velocities", lifted, lifted_velocities)
+	var before := _expected_count
+	_observe()
+	if not _fault.is_empty() or _points.size() != before + lifted.size():
+		_quarantine("lift_admission_unconfirmed")
+		return 0
+	_expected_count = _points.size()
+	_created += lifted.size()
+	_population_revision += 1
+	var receipt: Dictionary = request_retirement(indices, _population_revision)
+	if not receipt.get("accepted", false):
+		_quarantine("lift_retirement_refused")
+		return 0
+	displaced += lifted.size()
+	return lifted.size()
+
+# Rescue relocation (packed boundary): pairs [old, target] from the native
+# coupling. Each nearest particle (within one radius of old) is re-added at
+# target with no downward speed and the original retired, as in a lift.
+# Returns -1 when the population cannot mutate now, else the number moved.
+func relocate_pairs(pairs: PackedVector2Array) -> int:
+	if pairs.size() < 2 or not is_instance_valid(_fluid): return 0
+	if _authority != "external" or not _mutation_ready(): return -1
+	var chosen := {}
+	var indices := PackedInt32Array()
+	var targets := PackedVector2Array()
+	for offset: int in range(0, pairs.size() - 1, 2):
+		var found: Variant = _fluid.call("get_particles_in_circle", pairs[offset], _radius)
+		for index: int in found:
+			if index >= 0 and index < _points.size() and not chosen.has(index):
+				chosen[index] = true
+				indices.append(index)
+				targets.append(Vector2(_points[index].x, minf(_points[index].y, pairs[offset + 1].y)))
+				break
+	if indices.is_empty(): return 0
+	var velocities: PackedVector2Array = _fluid.call("get_velocities")
+	var lifted_velocities := PackedVector2Array()
+	for index: int in indices:
+		var velocity: Vector2 = velocities[index] if index < velocities.size() else Vector2.ZERO
+		lifted_velocities.append(Vector2(velocity.x * 0.5, minf(velocity.y, 0.0)))
+	var sorted := PackedInt32Array(indices)
+	sorted.sort()
+	_fluid.call("add_points_and_velocities", targets, lifted_velocities)
+	var before := _expected_count
+	_observe()
+	if not _fault.is_empty() or _points.size() != before + targets.size():
+		_quarantine("rescue_admission_unconfirmed")
+		return 0
+	_expected_count = _points.size()
+	_created += targets.size()
+	_population_revision += 1
+	var receipt: Dictionary = request_retirement(sorted, _population_revision)
+	if not receipt.get("accepted", false):
+		_quarantine("rescue_retirement_refused")
+		return 0
+	displaced += targets.size()
+	return targets.size()
+
+# Top (minimum y) of this population's particles within half_width of x, or
+# INF when the column holds none. Uses the backend's spatial query.
+func column_top(x: float, half_width: float) -> float:
+	if not is_instance_valid(_fluid): return INF
+	var found: Variant = _fluid.call("get_particles_in_aabb", Rect2(x - half_width, 0.0, 2.0 * half_width, float(_extent.y)))
+	var top := INF
+	for index: int in found:
+		if index >= 0 and index < _points.size(): top = minf(top, _points[index].y)
+	return top
+
+func snapshot_positions() -> PackedVector2Array:
+	return _points
+
+# Completed-observation velocities (a backend copy; call once per tick at most).
+func velocities() -> PackedVector2Array:
+	return _fluid.call("get_velocities") if is_instance_valid(_fluid) else PackedVector2Array()
+
+# Retires the particle nearest each position (within 1.5 radii). Returns the
+# positions that could not be matched or retired now, for a later retry.
+func retire_near(positions: PackedVector2Array) -> PackedVector2Array:
+	if positions.is_empty() or not is_instance_valid(_fluid): return PackedVector2Array()
+	if not _mutation_ready(): return positions
+	var chosen := {}
+	for point: Vector2 in positions:
+		var found: Variant = _fluid.call("get_particles_in_circle", point, _radius * 1.5)
+		for index: int in found:
+			if not chosen.has(index):
+				chosen[index] = true
+				break
+	if chosen.is_empty(): return PackedVector2Array()
+	var indices := PackedInt32Array(chosen.keys())
+	indices.sort()
+	var receipt: Dictionary = request_retirement(indices, _population_revision)
+	return PackedVector2Array() if receipt.get("accepted", false) else positions
 
 func _mutation_ready() -> bool:
 	return _enabled and _fault.is_empty() and _binding_current() and _prepared_step < 0 \
@@ -254,6 +394,7 @@ func _admit(requested: PackedVector2Array, velocity: Vector2, transfer_token: St
 	for point: Vector2 in requested:
 		if admitted.size() >= limit - _expected_count: break
 		if not bounds.has_point(point) or _near_particle(buckets, point, spacing): continue
+		if admission_blocker.is_valid() and bool(admission_blocker.call(point, _radius)): continue
 		query.transform = Transform2D(0.0, point)
 		if not state.intersect_shape(query, 1).is_empty(): continue
 		admitted.append(point)
@@ -276,7 +417,8 @@ func _admit(requested: PackedVector2Array, velocity: Vector2, transfer_token: St
 	_last_admission_usec = Time.get_ticks_usec() - started
 	var receipt: Dictionary = _receipt("admitted" if admitted.size() == requested.size() else "partially_admitted")
 	receipt.merge({"requested": requested.size(), "admitted": admitted.size(),
-		"refused_points": requested.size() - admitted.size(), "transfer_token": transfer_token})
+		"refused_points": requested.size() - admitted.size(), "transfer_token": transfer_token,
+		"admitted_points": admitted})
 	return receipt
 
 func _bucket_insert(buckets: Dictionary, point: Vector2, spacing: float) -> void:
