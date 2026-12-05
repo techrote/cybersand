@@ -197,8 +197,14 @@ def source_state(root, apparatus_overlay=False):
             "apparatus_sha256": sha(root / APPARATUS), "apparatus_is_supplemental_overlay": apparatus_overlay}
 
 
-def runtime(root, manifest, platform, godot):
+def runtime(root, manifest, platform, godot, source_identity):
     native = campaign.native_runtime.verify(root, manifest, platform)
+    supplement_path = manifest.parent / "m5-source-inputs.json"
+    supplement = json.loads(supplement_path.read_text(encoding="utf-8"))
+    require(supplement.get("commit") == native["manifest"]["source_commit"] == source_identity["source"] and
+            supplement.get("tree") == native["manifest"]["source_tree"] == source_identity["tree"] and
+            supplement.get("inputs") == source_identity["inputs"],
+            "Complete compiled M5 input inventory differs from this comparative checkout")
     provenance = root / ("godot/addons/godot-rapier2d/runtime-provenance." + platform + ".json")
     rapier = json.loads(provenance.read_text())
     library = root / rapier["artifact"]
@@ -209,7 +215,8 @@ def runtime(root, manifest, platform, godot):
     destination = root / "godot" / native["runtime_path"]
     shutil.copy2(native["library"], destination)
     require(sha(destination) == native["runtime_sha256"], "Native runtime overlay differs")
-    return {"native": native, "rapier_sha256": rapier["sha256"], "engine_sha256": sha(godot)}
+    return {"native": native, "rapier_sha256": rapier["sha256"], "engine_sha256": sha(godot),
+            "complete_m5_source_inventory_sha256": sha(supplement_path), "complete_m5_source_inputs_match": True}
 
 
 def compare(pairs):
@@ -283,7 +290,7 @@ def main():
     identities = {label: source_state(root, label == "baseline") for label, root in roots.items()}
     require(identities["baseline"]["apparatus_sha256"] == identities["candidate"]["apparatus_sha256"], "Apparatus not matched")
     godot, engine = campaign.qualify.prepare_engine(args.godot_archive.resolve())
-    runtimes = {label: runtime(roots[label], manifest.resolve(), args.platform, godot) for label, manifest in (
+    runtimes = {label: runtime(roots[label], manifest.resolve(), args.platform, godot, identities[label]) for label, manifest in (
         ("baseline", args.baseline_native_manifest), ("candidate", args.candidate_native_manifest))}
     require(runtimes["baseline"]["rapier_sha256"] == runtimes["candidate"]["rapier_sha256"], "Mechanical backend changed")
     require(runtimes["baseline"]["native"]["runtime_sha256"] == BASELINE_BINARIES[args.platform] and
