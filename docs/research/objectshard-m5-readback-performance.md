@@ -52,3 +52,12 @@ observation, partial-credit accounting and all refusing predicates execute
 unchanged. This avoids repeatedly constructing full history and native-motion
 arrays during a single admitted multi-stage operation; it does not stage or
 weaken authoritative commitment.
+
+The native debris lane reads only material for occupancy/support predicates.
+It no longer locates the same World chunk for unused state and temperature
+fields in those predicates. Full payload equality and watched-coordinate
+identity checks remain in every custody/current/relocation validation. The
+original native owner and Renaissance owner probes remain unchanged. A local
+ABBA run preserves every non-timing observation exactly; its large-population
+whole-interval medians are mixed, so this scoped result does not claim a general
+application speedup.
