@@ -1,4 +1,4 @@
-# CUMULATIVE-FOUNDATION-PREFLIGHT-001 — checkpoint F0
+# CUMULATIVE-FOUNDATION-PREFLIGHT-001 — checkpoint F1
 **Experimental / Draft / HOLD.** Do not merge or promote. No ObjectShard R5, native product changes, runtime pointer changes, default change or physical owner acceptance.
 
 ## Authenticated base
@@ -26,8 +26,11 @@ Earlier same-host matched observation [47361202959](https://github.com/techrote/
 ## Actual checkpoint changes
 - Distinguish wall watchdog from physical tick budget and explicit nonfinite/fault termination in the original route receipt. Preserve all original bounds, predicates, controls and failure outcomes.
 - Explicit original/observed four-case focused Windows selector; preserve registered cases and source/runtime verification, original dependency failure propagation; include unit tests for population, flags, and deadlines. No full qualification claim.
-- Branch-specific focused workflow reuses original pinned GDExtension source-build, Windows Godot and Rapier custody; original run first, existing observation-only probe only after original failure; retains all artifacts. No full campaign. The aggregate envelope covers all original per-case allowances plus terminal reserve, not a changed route budget.
+- Branch-specific focused workflow reuses original pinned GDExtension source-build, Windows Godot and Rapier custody; original run first, existing observation-only probe only after original failure; retains all artifacts. No full campaign. F0 first attempt used an 8400-second aggregate envelope, which could censor later cases if earlier cases consumed their full ceilings. Retain that run as historical, not a complete-capacity claim. F1 allocates 14000 seconds independently to each arm, within the 16800-second hosted execution ceiling, and uses a separate conditional observation job sharing the exact producer artifacts. This is not a same-physical-host comparison. Each case retains its original deadline, cleanup and readback allowance; the 180-second route watchdog is unchanged.
 - Local Git checkout fails DNS (github.com); no installed Godot/SCons. Historical runtime ZIPs recovered but not fresh local execution. Newly dispatched execution must be read back; no product-level throughput correction yet.
+
+## Complete original campaign census
+The two pages of run 47475732988 contain 104 unique jobs: 95 successes, six failures, three skips. The first-page count was not the full campaign. Preserve Architecture Windows shard 1, Water composition native Windows shard 0, mature Megaflora performance Windows shard 31 and Linux shard 28, and both aggregate coverage/custody refusals. The #905 11-job delivery campaign is a different scope, not a complete historical Godot regression comparison.
 
 ## Historical runtime custody
 Exact #932 source-build artifact 15913767912 (Windows), ZIP SHA-256 c09eec23429c118688289c0e50aeaeb4c5f0c55f8bf5fd3140703442809123d7; 15913483213 (Linux), ZIP SHA-256 86fdddadc85c01a7f4d3eaec4c5c6143fa3b36e6930cfdc8be88a39b9f96ae61. Historical evidence, not new checkpoint qualification. Windows tested native DLL SHA-256 038a65c5d3015e0094096d2a5f06fd8a056a578261aba4e35d84a39dbc1caaaa; Rapier 8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22. Preserve existing manifests; no stale pointer import.

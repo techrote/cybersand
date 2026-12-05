@@ -167,11 +167,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  # Each arm independently admits all unchanged case deadlines and reserves.
+  # The second arm is conditional and shares source/runtime, not physical host.
   windows-regression:
-    name: focused original Windows Architecture and conditional observation
+    name: focused original Windows Architecture
     needs: [windows-build]
+    outputs:
+      original_outcome: ${{ steps.original.outcome }}
     runs-on: windows-2022
-    timeout-minutes: 340
+    timeout-minutes: 310
     defaults:
       run:
         shell: bash
@@ -259,26 +263,129 @@ jobs:
           python tools/ci/test_rapier_pair.py
           python tools/ci/test_rapier_same_host.py
 
-      - name: Execute the four original registered Architecture cases
+      - name: Execute the four registered Architecture cases (original)
         id: original
-        timeout-minutes: 145
+        timeout-minutes: 240
         run: |
           set -euo pipefail
-          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output build/godot-regressions/architecture-original --architecture-arm original --execution-seconds 8400
+          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output build/godot-regressions/architecture-original --architecture-arm original --execution-seconds 14000
 
-      - name: Repeat the same component with the existing read-only timing probe
-        if: ${{ !cancelled() && steps.original.outcome == 'failure' }}
-        timeout-minutes: 145
-        run: |
-          set -euo pipefail
-          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output build/godot-regressions/architecture-observed --architecture-arm observed --execution-seconds 8400
-
-      - name: Retain all focused results, including failed producer and reopen
+      - name: Retain complete focused original receipts and failures
         timeout-minutes: 5
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: cumulative-foundation-architecture-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/godot-regressions/
+          name: cumulative-foundation-architecture-original-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/architecture-original/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-observed:
+    name: conditional Windows Architecture observation (separate hosted runner)
+    needs: [windows-build, windows-regression]
+    if: ${{ always() && needs.windows-build.result == 'success' && needs.windows-regression.outputs.original_outcome == 'failure' }}
+    runs-on: windows-2022
+    timeout-minutes: 310
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      # Use the runner's installed MinGW toolchain; an ordinary Bash job does
+      # not initialize the MSVC INCLUDE/LIB environment required by cl.exe.
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      # This existing preparation step is independent of the checkout. Configure
+      # long paths here before checkout, inside its unchanged 20-minute allowance.
+      # All setup/retention steps still fit the original 70-minute reserve.
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Check out exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          # Material authoring validates the immutable compatibility ancestry.
+          fetch-depth: 0
+
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Download exact Windows Rapier producer payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+
+      - name: Verify committed Windows Rapier bytes and producer custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "build/godot-regressions/architecture-observed/acquisition/install.json"
+
+      - name: Download same-run source-built Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+
+      - name: Verify and install candidate without changing retained provenance
+        timeout-minutes: 5
+        run: |
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+
+      - name: Validate Windows execution harness
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python tools/ci/test_godot_regression_sharding.py
+          python tools/ci/test_windows_godot_regressions.py
+          python tools/ci/test_native_candidate_identity.py
+          python tools/ci/test_lfs_runtime_artifact.py
+          python tools/ci/test_godot_timeout_diagnostics.py
+          python tools/ci/test_godot_process_monitor.py
+          python tools/ci/test_physical_progress_watchdog.py
+          python tools/ci/test_physical_stress.py
+          python tools/ci/test_rapier_candidate_identity.py
+          python tools/ci/test_rapier_pair.py
+          python tools/ci/test_rapier_same_host.py
+
+      - name: Execute the four registered Architecture cases (observed)
+        id: observed
+        timeout-minutes: 240
+        run: |
+          set -euo pipefail
+          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output build/godot-regressions/architecture-observed --architecture-arm observed --execution-seconds 14000
+
+      - name: Retain complete focused observed receipts and failures
+        timeout-minutes: 5
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-architecture-observed-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/architecture-observed/
           if-no-files-found: error
           retention-days: 90

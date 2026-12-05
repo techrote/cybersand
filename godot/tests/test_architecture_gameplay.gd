@@ -211,8 +211,9 @@ func run_route(descriptor: Dictionary) -> void:
 	var start_usec:=Time.get_ticks_usec()
 	# The physical tick budget is fixed by the route. A separate finite watchdog
 	# retains stalled/failed attempts instead of waiting for a nonexistent tick.
+	var watchdog_start_msec:=Time.get_ticks_msec()
 	var wall_budget_msec:=mini(180000,Watchdogs.milliseconds("operation_seconds"))
-	var watchdog:=Time.get_ticks_msec()+wall_budget_msec
+	var watchdog:=watchdog_start_msec+wall_budget_msec
 	var last_progress:=Time.get_ticks_msec()
 	var last_reported:=actor_begin
 	# Preserve the original wall and physical limits, but distinguish them.
