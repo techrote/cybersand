@@ -35,12 +35,13 @@ void native_owner() {
         const Payload p{m,a,b,213};
         const auto x=8+static_cast<int>(id%32),y=8+static_cast<int>(id/32);
         const auto before=c.accounting().authored_created[id];
+        const auto population=c.world().quantity_ledger().material_cells[id];
         require(c.edit(x,y,p).outcome==Outcome::Accepted,"catalogue native edit rejected");
         require(c.inspect_world(x,y)==p,"native owner tuple mismatch");
         require(c.accounting().authored_created[id]==before+1,"missing native authored credit");
         require(c.edit(x,y,p).outcome==Outcome::Accepted,"idempotent edit rejected");
         require(c.accounting().authored_created[id]==before+1,"duplicate native authored credit");
-        require(c.world().quantity_ledger().material_cells[id]==1,"native population mismatch");
+        require(c.world().quantity_ledger().material_cells[id]==population+1,"native population mismatch");
         if (flora) require(!mm::structural_capture_eligible(p),"stateful flora admitted to rigid capture");
         ++authored;
     }
@@ -86,6 +87,7 @@ void persisted_owner() {
     auto restored=World::restore_physical_state(config,bytes);
     require(bool(restored),"native restore failed");
     require(restored->physical_state_hash()==w.physical_state_hash(),"native save/reopen physical hash");
+    require(restored->save_physical_state()==bytes,"noncanonical native save/reopen");
     for (unsigned id=167;id<198;++id) {
         const auto x=static_cast<int>(id-160);
         const Payload p{static_cast<Material>(id),mf::pack(79,3),mf::encode(mf::Role::Stem,4,0),213};
@@ -94,7 +96,7 @@ void persisted_owner() {
     restored->configure_transient_obstacles(region);
     require(restored->set_transient_obstacle(7,10,1),"native mask setup");
     require(restored->get(7,10)==Material::Wall,"mask not visible");
-    require(mm::inspect_stored<Payload>(*restored,7,10).material==Material::BroadOak,
+    require(mm::inspect_stored<Payload>(*restored,7,10)==Payload{Material::BroadOak,mf::pack(79,3),mf::encode(mf::Role::Stem,4,0),213},
         "visible occupancy replaced stored material identity");
     std::puts("PERSISTED_OWNER species=31 mask=exact");
 }
