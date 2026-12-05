@@ -173,3 +173,18 @@ altered-evidence controls. Eighteen actual off-owner requests refuse through the
 existing native owner fence before inspection of mutable pending state. Existing
 owner, chemistry, cancellation and lifecycle
 gates remain required.
+
+The [bounded synchronization local register](../audits/objectshard-m5-destruction-renaissance-002/bounded-sync-snapshot-local.json)
+binds the corrected complete-lookup implementation to 108,120 actual-engine
+checks across nineteen scripts and thirteen independent readers. It retains
+the original chemistry reader's failure on the earlier incomplete lookup, even
+though that process had reported success. No original scientific reader was
+changed to accept missing source carriers.
+
+The matched local ABBA run records pooled whole-owner medians of 1,259.5 to
+925 microseconds for the empty case, 3,951.5 to 3,572 for sixteen intact bodies,
+4,698.5 to 4,438.5 for mixed compact/native debris, and 9,615 to 9,561.5 for
+4,096 claims. All sampled raw traces agree. The dense median is effectively
+unchanged in this run; the empty-case p99 and some maxima regress. These remain
+exploratory local observations, with every run and adverse tail retained.
+Canonical hosted comparison must establish the integrated result.

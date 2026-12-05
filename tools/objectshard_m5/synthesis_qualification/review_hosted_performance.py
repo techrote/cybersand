@@ -216,8 +216,9 @@ def review(path):
             "raw_log_sha256": raw_inputs, "admission_decomposition": decompositions,
             "statistic": "Each stratum uses median of its three paired candidate/baseline quantile ratios; positive delta is slower/higher. Ranges and all regressed repeat counts retained. Not pooled quantiles.",
             "limitations": ["This review applies only to the exact candidate source/tree and runtime inputs recorded above; other checkpoints need separate execution.",
-                           "Sampled semantic equality is limited to the registered workload and observations; original405 remains NOT_RUN.",
-                           "Hosted p99/maxima include scheduling noise; no physical owner FPS or indivisible8ms bound.",
+                           "Runtime/source attribution remains a build/execution-manifest obligation; this reader independently verifies raw measurement and sampled-custody consistency.",
+                           "Sampled semantic equality is limited to the registered workload and observations; original 405 remains NOT_RUN.",
+                           "Hosted p99/maxima include scheduling noise; no physical owner FPS or indivisible 8 ms bound.",
                            "Configured workers and observed participating native workers are distinct.",
                            "Passing data reduction does not mean every performance objective passed."]}
 
