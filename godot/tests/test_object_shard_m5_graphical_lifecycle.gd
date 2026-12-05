@@ -128,6 +128,9 @@ func lifecycle_capture(label: String) -> void:
 	if directory.is_empty():
 		return
 	var before: Dictionary = lifecycle_frontier()
+	var notice: String = lifecycle_lab._notice.text
+	lifecycle_option(lifecycle_lab._view_picker,0 if label in ["authored-lifecycle","continued-authoring"] else 2)
+	lifecycle_lab._notice.text = notice
 	var drawn_before: int = Engine.get_frames_drawn()
 	await lifecycle_render_frame()
 	await lifecycle_render_frame()
@@ -335,6 +338,7 @@ func lifecycle_exercise() -> void:
 	await lifecycle_capture("reused-compact-children")
 	for interval: int in range(24):
 		lifecycle_record.continuing.append(await lifecycle_interval())
+	lifecycle_option(lifecycle_lab._view_picker,0)
 	lifecycle_tool(3)
 	for point: Vector2i in [Vector2i(430,40),Vector2i(431,40),Vector2i(432,40)]:
 		var paint: Dictionary = {"point":[point.x,point.y],"before":lifecycle_state()}

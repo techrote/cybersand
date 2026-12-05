@@ -143,6 +143,8 @@ def reduce_report(report):
             if actual[item["resource"]]["contacts"]:
                 contacts.setdefault(item["resource"], set()).add(row["physics_step"])
         status = row["m5"]
+        require(status.get("microfragments", []) == row["inventory"]["micro_slots"],
+                "Displayed native compact status differs from authoritative inventory")
         require(status.get("pending", False) is False and status.get("motion_held", False) is False and
                 status.get("motion", []) == [], "Completed observation hides pending or unrelated native claim work")
         if status.get("enabled"):
@@ -201,7 +203,8 @@ def reduce_report(report):
         event = cut["event"]; receipt = event["receipt"]
         require(receipt.get("ok") is True and receipt["operation"] == "erase" and
                 digest_value(receipt["owner"]) == digest_value(cut["source_id"]) == digest_value(event["id"]) and
-                receipt["cell"] == event["cell"] and cut["origin"] == case["origins"][number], "Actual coherent cut receipt differs")
+                receipt["cell"] == event["cell"] and cut["origin"] == case["origins"][number] and
+                grid_point(receipt["position"]) == (cut["origin"][0] + 24, cut["origin"][1]), "Actual coherent cut receipt differs")
         removed = full.pop((digest_value(receipt["owner"]), receipt["cell"]), None)
         require(removed is not None and removed[:5] == (43, 0, 0, 200, 1), "Authored bridge did not remove one exact cell")
         sinks += 1; total[43] -= 1
@@ -311,6 +314,20 @@ def reduce_report(report):
     require((len(full), native[43], len(active), total[43], created, sinks) == (314, 17, 2, 345, 349, 4) and
             len(resources) == 6 and len(freed) == 4 and len(reuses) == 3 and case["helper_empty"] is True and
             case["whole_owner_retirement"].get("accepted") is True, "Final exact material/resource closure differs")
+    cleanup = case["whole_owner_retirement"]["m5_micro_resource_retirement"]
+    disposal = [row for row in cleanup["resources"] if row["scope"] == "explicit_whole_owner_disposal"]
+    require(cleanup.get("all_bodies_freed") is True and len(disposal) == 2 and
+            {digest_value(row["resource_id"]) for row in disposal} == {item["resource"] for item in active.values()},
+            "Final active children lack actual whole-owner resource disposal")
+    for row in disposal:
+        item = next(item for item in active.values() if item["resource"] == digest_value(row["resource_id"]))
+        require(row.get("body_freed") is True and row.get("material_slot_active_at_disposal") is True and
+                row.get("natural_material_retirement") is False and row["slot"] == item["slot"] and
+                digest_value(row["destination_generation"]) == item["generation"] and
+                digest_value(row["space_id"]) == item["space"] and
+                digest_value(row["owner_generation"]) == digest_value(item["observation"]["owner_generation"]) and
+                digest_value(row["transaction"]) == digest_value(item["observation"]["transaction"]) and
+                digest_value(row["completed_tick"]) == case["final"]["tick"], "Final child disposal identity or acknowledgement differs")
     inputs = report["inputs"]
     require(inputs and {row["kind"] for row in inputs} == {"button", "mouse"} and
             all(row.get("label", "") not in ("Complete pending transfer", "Resume") for row in inputs),
@@ -368,6 +385,8 @@ def adverse(report):
         ("post_m5_native_cell_missing", lambda r: r["record"]["painted_native"].pop()),
         ("two_recut_operations_one_frame", lambda r: r["record"]["recuts"][0]["frames"][1].update(process_frame=r["record"]["recuts"][0]["frames"][0]["process_frame"])),
         ("owner_resource_cleanup_missing", lambda r: r["record"].update(helper_empty=False)),
+        ("final_child_disposal_missing", lambda r: r["record"]["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"].pop()),
+        ("final_child_not_freed", lambda r: r["record"]["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"][-1].update(body_freed=False)),
     ]
     if report["rendering_requested"]:
         mutations += [
