@@ -248,8 +248,14 @@ def full_cohort(observation,expected):
     return snapshots
 
 
-def reduce_execution(row,entry):
+def reduce_execution(row,entry,*,trajectory_contract=None):
     specification=entry["input"]
+    # Historical eight-case execution retains its exact 180x4 contract. A new
+    # reader may supply its independently authenticated original-fixture clocks.
+    intervals,segments,require_native_contact=(180,4,True) if trajectory_contract is None else trajectory_contract
+    require(type(intervals) is int and intervals>0 and segments in (1,2,4,8,16) and
+            type(require_native_contact) is bool and specification["native_intervals"]==intervals and
+            specification["segments_per_interval"]==segments,"Registered paired trajectory contract differs")
     same_fixture(row["input"],specification)
     require(row["input_sha256"]==entry["input_sha256"] and row["case_id"]==specification["case_id"] and
             "failure" not in row and row["representation"] in ("full","compact"),"Paired actual execution missing or failed")
@@ -327,9 +333,9 @@ def reduce_execution(row,entry):
                 "Actual ordinary child schedule or payload differs from captured component")
     observations=[];contact_counts=Counter();worker_counts=Counter();loaded=[]
     rows=row["rows"]
-    require(len(rows)==specification["native_intervals"]==180,"Incomplete actual paired trajectory")
+    require(len(rows)==specification["native_intervals"]==intervals,"Incomplete actual paired trajectory")
     for offset,observation in enumerate([initial]+rows):
-        tick,step=domain["tick"]+offset,domain["step"]+4*offset
+        tick,step=domain["tick"]+offset,domain["step"]+segments*offset
         require(observation["tick"]==tick and observation["physics_step"]==step and
                 digest_value(observation["world_identity"])==domain["world"] and digest_value(observation["space_id"])==space and
                 digest_value(observation["target_full_id"])==child,"Paired completed cohort skipped time or changed owner")
@@ -366,14 +372,15 @@ def reduce_execution(row,entry):
             workers=integer(observation["workers_observed"],"actual native participating workers",0,6)
             worker_counts[workers]+=1;contact_counts.update(contacts)
             observations.append({**target,"sleeping":observation["physical"]["sleeping"],"contacts":dict(contacts)})
-    require(contact_counts["native_terrain"]>0,"Paired contact workload never contacted actual native terrain")
+    if require_native_contact:
+        require(contact_counts["native_terrain"]>0,"Paired contact workload never contacted actual native terrain")
     last=row["final"];expected_final={k:v for k,v in rows[-1].items() if k!="interval_usec"}
     same_fixture(last,expected_final)
     final_shards=full_cohort(last,expected_full)
     final_retained=schedules(row["final_retained_payload"],final_shards[source],last["retained_physical"],
-                             domain["tick"]+180,domain["step"]+720,domain["world"])
+                             domain["tick"]+intervals,domain["step"]+segments*intervals,domain["world"])
     final_target=[] if compact else schedules(row["final_target_payload"],final_shards[child],last["physical"],
-                                              domain["tick"]+180,domain["step"]+720,domain["world"])
+                                              domain["tick"]+intervals,domain["step"]+segments*intervals,domain["world"])
     for initial_atoms,final_atoms in ((actual_retained,final_retained),(initial_target_atoms,final_target)):
         require(len(initial_atoms)==len(final_atoms),"Actual final schedule population changed")
         for before,after in zip(initial_atoms,final_atoms):
@@ -390,14 +397,14 @@ def reduce_execution(row,entry):
         receipt=disposed["resources"][0]
         require(digest_value(receipt["resource_id"])==target_initial["resource"] and receipt["body_freed"] is True and
                 receipt["natural_material_retirement"] is False and receipt["scope"]=="explicit_whole_owner_disposal" and
-                digest_value(receipt["completed_tick"])==domain["tick"]+180,"Wrong or relabelled actual compact shutdown receipt")
+                digest_value(receipt["completed_tick"])==domain["tick"]+intervals,"Wrong or relabelled actual compact shutdown receipt")
     return {"case_id":row["case_id"],"representation":row["representation"],"input_sha256":row["input_sha256"],
             "actual_canonical_digest":domain["canonical"]["canonical_component_digest"],"occupied_cells":len(selected["atoms"]),
             "retained_source_cells":93,"material_partition":"PASS","actual_geometry_and_mass":"PASS",
             "actual_birth_incarnation_and_schedules":"OBSERVED_AND_BOUND","shared_completed_cohort":"PASS",
             "requested_ccd_mode":2,"actual_selected_backend_ccd_mode":initial["physical"]["ccd"],
             "general_rigid_body_ccd":"NOT_QUALIFIED_BY_ENABLED_MODE_READBACK",
-            "native_intervals":180,"mechanical_segments_per_interval":4,"reported_contact_samples":dict(contact_counts),
+            "native_intervals":intervals,"mechanical_segments_per_interval":segments,"reported_contact_samples":dict(contact_counts),
             "actual_worker_population":dict(worker_counts),"loaded_intervals":len(loaded),
             "owner_interval_timing":timing([r["interval_usec"] for r in rows],"complete owner interval; diagnostic observers excluded"),
             "loaded_owner_interval_timing":timing(loaded,"target still mechanically awake at completed observation") if loaded else None,

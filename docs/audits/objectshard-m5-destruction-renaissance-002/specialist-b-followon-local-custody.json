@@ -1,0 +1,73 @@
+{
+  "actual_comparative_process_exit": 1,
+  "comparative_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE",
+  "comparative_evidence_reader_exit": 0,
+  "comparative_physical_disposition": "FAIL",
+  "comparative_refused_trajectories": 2,
+  "comparative_trajectories_completed": 118,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "failed_attempts": {
+    "r1": "Process killed while retaining all60 pair diagnostics before final JSON stringify; no complete campaign terminal",
+    "r2": "All60 streamed; embedded original numeric metadata rounded one ULP by Godot JSON, exact input reader refused",
+    "r3": "Exact original fixture serialized as opaque canonical text; all60 streamed; two actual compact trajectory refusals retained"
+  },
+  "historical_eight_pair_reader_and_adverse": "PASS_UNCHANGED_DEFAULT_ASSERTIONS",
+  "native_implementation_checkpoint": "21894cad4b6523d8b88d63d296baec03a64ad85d",
+  "native_runtime_sha256": "6c7bbc8ce984eb5676f395c028af590a83e0d615450595708f4aeb9eeb3a4e68",
+  "nearby_native_actual_checks": 363,
+  "nearby_native_actual_failures": 0,
+  "original405_matched_executions": 0,
+  "qualification_scope": "Local exploratory GCC14.2/selected Godot4.7+Rapier; hosted GCC13.3 and Windows reexecution remain independent",
+  "raw_evidence": {
+    "m5-dynamic-native-boundary-engine-r1.log": {
+      "bytes": 860885,
+      "sha256": "a28aa696a30f28381df481914413aded07322548f050bf8346e4beded4c68e37"
+    },
+    "m5-dynamic-native-boundary-independent-r1.json": {
+      "bytes": 1636,
+      "sha256": "49b1887e74a52fcc610062ad85433d626a2cb49c14208f0dbb9510aae3177acf"
+    },
+    "m5-historical-matched-contacts-reread.json": {
+      "bytes": 46392,
+      "sha256": "024452f92305018e3a7ef9b25a042a4f90b2a6238203f66c26c830bb5562661f"
+    },
+    "m5-original-motion-engine-r1.log": {
+      "bytes": 7873,
+      "sha256": "92ebd303d70021b2c0ded2cd2ac8251439f9127a919a5f5ac3fa270d4f0edee9"
+    },
+    "m5-original-motion-engine-r2.log": {
+      "bytes": 614891547,
+      "sha256": "a8a30e4773eee60f05ed957d8dcdcc111664ea9215499c5b31dfc0feafc1babc"
+    },
+    "m5-original-motion-engine-r3.log": {
+      "bytes": 614911984,
+      "sha256": "80be07e393ed766b2d4b25a5dc6ee8d0473c9fe8d346fb923f97e5b6ada22756"
+    },
+    "m5-original-motion-independent-r3.json": {
+      "bytes": 858386,
+      "sha256": "9d1253542611c636a2c336a2fcd80c1d991d2346de3d487c700e1bc7637fb2d0"
+    },
+    "m5-original-motion-reducer-r1.log": {
+      "bytes": 2602,
+      "sha256": "7a01f437451dcf5ca02e409427f5a78c83a040d019c2e2098fc628fa2f927389"
+    },
+    "m5-original-motion-reducer-r2.log": {
+      "bytes": 2602,
+      "sha256": "7a01f437451dcf5ca02e409427f5a78c83a040d019c2e2098fc628fa2f927389"
+    },
+    "m5-original-motion-reducer-r3.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "schema": "cybersand.m5.specialist-b-followon-local-custody.v1",
+  "test_source_sha256": {
+    "godot/tests/fixtures/object_shard_m5_original_motion.json": "0d3b10b2c2c8420f23d80e4ee475cde31ec69932b286a1087c54f537df99e9f2",
+    "godot/tests/test_object_shard_m5_dynamic_native_boundary.gd": "82200b05186870d6a21c9381b628937c48a530f3c3a9f8d102bb2a042fd3479a",
+    "godot/tests/test_object_shard_m5_original_motion.gd": "c2c84bff867e49b4989a88f16de5257e9d9602bb28f1e9d74b5f54a7cf8dcfbc",
+    "tools/objectshard_m5/synthesis_qualification/original_motion_inputs.py": "29008a513a68be45b56ec1e4288ddb7a892dd611ff7f5238f7fdb04f6e4bf33c",
+    "tools/objectshard_m5/synthesis_qualification/reduce_dynamic_native_boundary.py": "7ffd60c7978c8a5c6ed72e66dcdafb9ba50ac4c07974dced580e173b4995a707",
+    "tools/objectshard_m5/synthesis_qualification/reduce_matched_contacts.py": "db285a939c207d3525ac2bb9faee3520952b27115d4052322c5da23b06956f80",
+    "tools/objectshard_m5/synthesis_qualification/reduce_original_motion.py": "0ff0986238f97612db22e2a68de847ffa70f17eccbe4b9685719b4153c893042"
+  }
+}

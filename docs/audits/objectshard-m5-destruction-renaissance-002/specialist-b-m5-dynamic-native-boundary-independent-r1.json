@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand.m5.dynamic-native-boundary.v1",
+  "ok": true,
+  "case_id": "M5-R2-moving-native-padding-boundary-001",
+  "full_bodies": 16,
+  "compacts": 1,
+  "native_claims": 9,
+  "native_intervals": 6,
+  "cuts": [
+    {
+      "cell": 12,
+      "surviving_point_velocities_checked": 8,
+      "erased_unit_cell_momentum": [
+        0.7115783148270776,
+        -2.2134529245697667,
+        -140.47532487355792
+      ],
+      "linear_and_angular_residual": [
+        -5.291097338044892e-09,
+        -3.682769129653707e-07,
+        -1.772386022480532e-05
+      ],
+      "nearest_native_claim_distance_cells": 1.9569313825363874,
+      "native_claims_inside_padded_extent": 9
+    },
+    {
+      "cell": 21,
+      "surviving_point_velocities_checked": 7,
+      "erased_unit_cell_momentum": [
+        -0.03748437964018869,
+        -2.2509372588367285,
+        -111.9945350218054
+      ],
+      "linear_and_angular_residual": [
+        -4.077643485089766e-07,
+        -2.0301629888308526e-07,
+        4.354692691777018e-06
+      ],
+      "nearest_native_claim_distance_cells": 2.006862617933609,
+      "native_claims_inside_padded_extent": 9
+    }
+  ],
+  "actual_native_cell_and_mask_readback": "PASS",
+  "exact_material_custody": "PASS",
+  "physical_resource_disposal": "PASS",
+  "source_runtime_custody": "EXTERNAL_MANIFEST_REQUIRED",
+  "scope": "local full-owned cell erasure; no native material projection or wet-domain expansion",
+  "adverse_controls": [
+    "masked_native_claim",
+    "erased_native_material",
+    "foreign_native_owner",
+    "missing_native_claim",
+    "changed_native_payload",
+    "missing_moving_cut"
+  ]
+}
