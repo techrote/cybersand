@@ -1,0 +1,64 @@
+name: Material mechanical R5 adoption overlay
+on:
+  push:
+    branches: [preflight/material-mechanical-compatibility-001]
+    paths: ['native/**', 'docs/preflight/material-mechanical-compatibility-001/ordered-hunks.json', 'docs/preflight/material-mechanical-compatibility-001/apply_ordered_hunks.py', '.github/workflows/material-mechanical-r5-001.yml']
+permissions:
+  contents: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  R5: 26dc800174644d561a82a6406b2afe6d83bfba8b
+  AUTHORITY: 9f5ff7bcc191220c945971708c1643c95df15a2d
+jobs:
+  overlay:
+    name: Exact R5 native custody plus schema-5 descriptor overlay (synthetic engine receipts)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, lfs: false}
+      - name: Reconstruct isolated exact R5 native witness
+        run: |
+          set -euo pipefail
+          mkdir -p mm-r5
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} "$R5" "$R5^{tree}" "$AUTHORITY" "$AUTHORITY^{tree}" > mm-r5/source.txt
+          git worktree add --detach "$RUNNER_TEMP/r5" "$R5"
+          for h in material.hpp material_capabilities.hpp material_appearance.hpp liquid_policy_catalogue.hpp; do
+            path="native/include/cybersand/$h"
+            test "$(git rev-parse "$AUTHORITY:$path")" = "$(git rev-parse "HEAD:$path")"
+            git show "$AUTHORITY:$path" > "$RUNNER_TEMP/r5/$path"
+            git hash-object "$RUNNER_TEMP/r5/$path" >> mm-r5/authority-blobs.txt
+          done
+          cp native/include/cybersand/material_mechanical_compat.hpp "$RUNNER_TEMP/r5/native/include/cybersand/"
+          cp native/tests/test_material_mechanical_descriptor.cpp "$RUNNER_TEMP/r5/native/tests/"
+          python3 docs/preflight/material-mechanical-compatibility-001/apply_ordered_hunks.py --root "$RUNNER_TEMP/r5" --mode r5 | tee mm-r5/dry-run.log
+          python3 docs/preflight/material-mechanical-compatibility-001/apply_ordered_hunks.py --root "$RUNNER_TEMP/r5" --mode r5 --write | tee mm-r5/apply.log
+          git -C "$RUNNER_TEMP/r5" diff --binary > mm-r5/overlay.patch
+          (cd "$RUNNER_TEMP/r5" && sha256sum native/include/cybersand/material_mechanical_compat.hpp native/tests/test_material_mechanical_descriptor.cpp) > mm-r5/added.sha256
+      - name: Run actual R5 native compact custody and original refusals, not a merged simulation
+        run: |
+          set -euo pipefail
+          evidence="$GITHUB_WORKSPACE/mm-r5"
+          cd "$RUNNER_TEMP/r5"
+          rc=0
+          g++-13 -std=c++20 -O2 -I native/include native/tests/test_material_mechanical_descriptor.cpp -o "$RUNNER_TEMP/r5-descriptor" > "$evidence/descriptor-build.log" 2>&1 || rc=1
+          if [ -x "$RUNNER_TEMP/r5-descriptor" ]; then "$RUNNER_TEMP/r5-descriptor" | tee "$evidence/descriptor.log" || rc=1; fi
+          make -j2 CXX=g++-13 build/test_object_shard_coordinator build/test_object_shard_storage build/test_object_shard_material_census > "$evidence/build.log" 2>&1 || rc=1
+          for test in coordinator storage material_census; do
+            status=0
+            if [ -x "build/test_object_shard_$test" ]; then
+              timeout 1200 "build/test_object_shard_$test" > "$evidence/$test.log" 2>&1 || status=$?
+              cat "$evidence/$test.log"
+            else status=127; fi
+            echo "$test $status" >> "$evidence/exits.txt"
+            if [ "$status" -ne 0 ]; then rc=1; fi
+          done
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mm-r5-overlay-${{ github.sha }}-${{ github.run_attempt }}
+          path: mm-r5/
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,70 @@
+{
+  "schema": "ordered-material-hunks-v1",
+  "base": "9f5ff7bcc191220c945971708c1643c95df15a2d",
+  "r5": "26dc800174644d561a82a6406b2afe6d83bfba8b",
+  "hunks": [
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "old": "#include \"cybersand/precision_storage.hpp\"\n",
+      "new": "#include \"cybersand/precision_storage.hpp\"\n#include \"cybersand/material_mechanical_compat.hpp\"\n",
+      "count": 1,
+      "scope": "both"
+    },
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "old": "[[nodiscard]] constexpr bool structural_material_supported(Material material) noexcept {\n    // Explicitly admitted inert architecture and the continuing Wood lifecycle.\n    // Do not infer admission from hard-surface appearance or MaterialState.\n    switch (material) {\n    case Material::Wood: case Material::Wall: case Material::RedBrick:\n    case Material::Concrete: case Material::GraniteBlock:\n    case Material::IndustrialBrick: case Material::ReinforcedConcrete:\n    case Material::SteelPlate: case Material::PaintedSteel:\n    case Material::CorrugatedSteel: case Material::SteelGrating:\n    case Material::CeramicTile: case Material::ChemicalGlass: case Material::DarkGlass:\n        return true;\n    default: return false;\n    }\n}",
+      "new": "[[nodiscard]] constexpr bool structural_material_supported(Material material) noexcept {\n    return material_mechanical::structural_supported(material);\n}",
+      "count": 1,
+      "scope": "both"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "old": "    return {world_->stored_material(x,y), world_->stored_state_a(x,y), world_->stored_state_b(x,y), world_->stored_temperature(x,y)};",
+      "new": "    return material_mechanical::inspect_stored<Payload>(*world_,x,y);",
+      "count": 1,
+      "scope": "cumulative"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "old": "    const auto value = world_->stored_payload(x,y);\n    return {value.material, value.state_a, value.state_b, value.temperature};",
+      "new": "    return material_mechanical::inspect_stored<Payload>(*world_,x,y);",
+      "count": 1,
+      "scope": "r5"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "old": "    if (!coherent_payload(value) || (value.material==Material::Water &&\n        (value.state_a==0 || value.state_a>world_->config().water_experiment_policy.maximum() ||\n         value.state_b>world_->config().water_experiment_policy.coherence_ticks()))) return finish({Outcome::Unsupported});",
+      "new": "    // Native authoring eligibility is distinct from fragment eligibility:\n    // the cumulative World owns both developmental bytes of Megaflora.\n    if (!material_mechanical::native_edit_eligible(value,\n        world_->config().water_experiment_policy.maximum(),\n        world_->config().water_experiment_policy.coherence_ticks(),\n        world_->whole_cell_water_enabled(),world_->wave_flow_enabled()))\n        return finish({Outcome::Unsupported});\n    if (world_->has_failed()) return finish({Outcome::Fenced});",
+      "count": 1,
+      "scope": "both"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "old": "    (void)world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);\n    world_->set_temperature(x,y,value.temperature);",
+      "new": "    const bool changed=world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);\n    if (!changed) {\n        // False can mean an unchanged tuple (temperature-only edit), or a\n        // refused write. A refusal must never create an authored ledger credit.\n        const auto actual=inspect_world(x,y);\n        if (actual.material!=value.material || actual.state_a!=value.state_a ||\n            actual.state_b!=value.state_b) return finish({Outcome::Unsupported});\n    }\n    world_->set_temperature(x,y,value.temperature);",
+      "count": 1,
+      "scope": "both"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "old": "!structural_material_supported(p.material) || !coherent_payload(p)",
+      "new": "!material_mechanical::structural_capture_eligible(p)",
+      "count": 2,
+      "scope": "both"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "old": "        const auto value=shard->payload(at);\n        const auto admitted=shard->validate_cell_write(at,{Material::Empty,0,0,value.temperature},Role::Empty,tick);",
+      "new": "        const auto value=shard->payload(at);\n        // Registry capacity is wider than the World authoring domain. Refuse\n        // before committing any native credit or retiring source inventory.\n        if (!material_mechanical::native_return_eligible(value)) return Outcome::Unsupported;\n        const auto admitted=shard->validate_cell_write(at,{Material::Empty,0,0,value.temperature},Role::Empty,tick);",
+      "count": 1,
+      "scope": "both"
+    },
+    {
+      "path": "native/include/cybersand/object_shard_microfragment.hpp",
+      "old": "        if (atom.role!=Role::Structural || atom.payload.material!=Material::RedBrick ||\n            atom.payload.state_a || atom.payload.state_b || atom.payload.temperature!=200 ||",
+      "new": "        if (atom.role!=Role::Structural || !material_mechanical::compact_atom_eligible(atom.payload) ||",
+      "count": 1,
+      "scope": "r5"
+    }
+  ]
+}

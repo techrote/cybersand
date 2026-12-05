@@ -1,0 +1,156 @@
+name: Material mechanical compatibility preflight
+on:
+  push:
+    branches: [preflight/material-mechanical-compatibility-001]
+    paths: ['native/**', 'Makefile', 'docs/preflight/material-mechanical-compatibility-001/paired_performance.py', '.github/workflows/material-mechanical-compatibility-001.yml']
+permissions:
+  contents: read
+concurrency:
+  group: material-mechanical-compatibility-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  native:
+    name: Linux exact-source ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [optimized, sanitizer]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', persist-credentials: false, lfs: false}
+      - name: Compile and execute all native ObjectShard witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p mm-evidence
+          git rev-parse HEAD HEAD^{tree} > mm-evidence/source.txt
+          g++-13 --version > mm-evidence/compiler.txt
+          if [ '${{ matrix.mode }}' = sanitizer ]; then
+            flags=(-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined)
+            target=objectshard-sanitize
+            mixed=cumulative-mechanical-sanitize
+          else
+            flags=(-O2 -g)
+            target=objectshard-test
+            mixed=cumulative-mechanical-test
+          fi
+          rc=0
+          g++-13 -std=c++20 -I native/include "${flags[@]}" native/tests/test_material_mechanical_descriptor.cpp -o /tmp/mm-descriptor 2>&1 | tee mm-evidence/descriptor-build.log || rc=1
+          if [ -x /tmp/mm-descriptor ]; then /tmp/mm-descriptor 2>&1 | tee mm-evidence/descriptor-run.log || rc=1; fi
+          make -j2 CXX=g++-13 "$target" 2>&1 | tee mm-evidence/objectshard.log || rc=1
+          make -j2 CXX=g++-13 "$mixed" 2>&1 | tee mm-evidence/cumulative-mechanical.log || rc=1
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mm-native-${{ matrix.mode }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: mm-evidence/
+          if-no-files-found: error
+          retention-days: 90
+  paired:
+    name: Matched ordinary botanical and mixed native performance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, persist-credentials: false, lfs: false}
+      - name: Execute alternating frozen control/candidate processes
+        run: python3 docs/preflight/material-mechanical-compatibility-001/paired_performance.py --source "$GITHUB_SHA" --out mm-perf
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mm-paired-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            mm-perf/*.log
+            mm-perf/receipt.json
+          if-no-files-found: error
+          retention-days: 90
+  windows-build:
+    name: Pinned Windows native cross build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {ref: '${{ github.sha }}', persist-credentials: false, lfs: false}
+      - name: Prepare the existing repository-pinned compiler
+        env:
+          LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+          LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+        run: |
+          set -euo pipefail
+          timeout 600 curl --fail --location --retry 3 --output "$RUNNER_TEMP/mm-llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/mm-llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/mm-llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/mm-llvm-mingw.tar.xz" -C "$RUNNER_TEMP/mm-llvm-mingw" --strip-components=1
+      - name: Compile exact Windows binaries and custody receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p mm-windows/obj mm-windows/bin
+          git rev-parse HEAD HEAD^{tree} > mm-windows/source.txt
+          cxx="$RUNNER_TEMP/mm-llvm-mingw/bin/x86_64-w64-mingw32-g++"
+          "$cxx" --version > mm-windows/compiler.txt
+          for src in world material_rules scheduler_geometry settled_world_discovery object_shard object_shard_coordinator; do
+            "$cxx" -std=c++20 -O2 -g -pthread -I native/include -c "native/src/$src.cpp" -o "mm-windows/obj/$src.o" 2>&1 | tee "mm-windows/build-$src.log"
+          done
+          "$cxx" -std=c++20 -O2 -static -I native/include native/tests/test_material_mechanical_descriptor.cpp -o mm-windows/bin/descriptor.exe 2>&1 | tee mm-windows/build-descriptor.log
+          for test in storage contact chemistry coordinator admission external_fire material_census material_compatibility; do
+            "$cxx" -std=c++20 -O2 -static -pthread -I native/include "native/tests/test_object_shard_$test.cpp" mm-windows/obj/*.o -o "mm-windows/bin/$test.exe" 2>&1 | tee "mm-windows/build-$test.log"
+          done
+          (cd mm-windows && sha256sum bin/*.exe > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mm-windows-build-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            mm-windows/bin/
+            mm-windows/*.log
+            mm-windows/*.txt
+            mm-windows/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 90
+  windows-execute:
+    name: Windows native execution and custody
+    needs: windows-build
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mm-windows-build-${{ github.sha }}-${{ github.run_attempt }}
+          path: mm-windows
+      - name: Validate downloaded bytes and execute every native test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-Content mm-windows/source.txt)[0] -cne $env:GITHUB_SHA) { throw 'Source mismatch' }
+          New-Item -ItemType Directory mm-evidence | Out-Null
+          Copy-Item mm-windows/source.txt mm-evidence/source.txt
+          Copy-Item mm-windows/SHA256SUMS mm-evidence/SHA256SUMS
+          $lines = @(Get-Content mm-windows/SHA256SUMS)
+          if ($lines.Count -ne 9) { throw 'Incomplete binary manifest' }
+          $failed = $false
+          foreach ($line in $lines) {
+            if ($line -notmatch '^([0-9a-f]{64})  (bin/[a-z_]+\.exe)$') { throw 'Malformed binary manifest' }
+            $expected = $Matches[1]; $file = Join-Path mm-windows $Matches[2]
+            if ((Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant() -cne $expected) { throw 'Binary hash mismatch' }
+            $log = Join-Path mm-evidence ((Split-Path $file -Leaf) + '.log')
+            & $file 2>&1 | Tee-Object -FilePath $log
+            $exit = $LASTEXITCODE
+            Add-Content mm-evidence/exit-codes.txt "$file $exit"
+            if ($exit -ne 0) { $failed = $true }
+          }
+          if ($failed) { exit 1 }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mm-windows-run-${{ github.sha }}-${{ github.run_attempt }}
+          path: mm-evidence/
+          if-no-files-found: error
+          retention-days: 90
