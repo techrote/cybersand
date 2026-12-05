@@ -1,0 +1,58 @@
+{
+  "actual_engine_checks": 1581,
+  "actual_engine_failures": 0,
+  "actual_native_intervals": 327,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "final_native_redbrick_cells": 512,
+  "independent_adverse_controls": 19,
+  "maximum_active_atoms": 256,
+  "maximum_active_rectangles": 64,
+  "native_runtime_sha256": "6c7bbc8ce984eb5676f395c028af590a83e0d615450595708f4aeb9eeb3a4e68",
+  "natural_compact_retirements": 8,
+  "ordinary_full_bodies": 16,
+  "prior_implementation_and_test_checkpoint": "ecc4b6804ecca07f05f335c0fd144d512c923036",
+  "raw_evidence": {
+    "m5-compact-envelope-reuse-engine-r1.log": {
+      "bytes": 25996975,
+      "sha256": "e15e80f4d772d40047db99d011f20a4709705d828efe2cd2d98f7fc7b8d90c47"
+    },
+    "m5-compact-envelope-reuse-engine-r2.log": {
+      "bytes": 41518375,
+      "sha256": "14cb0fb808f9f07d2f8613cf11e1eaebf40d0d274fe47013e9d10feb598b8ddc"
+    },
+    "m5-compact-envelope-reuse-engine-r3.log": {
+      "bytes": 41617085,
+      "sha256": "d1adc2ab741d54c5dfc4e695150c1701e87339ee15f7f80f290206628ecad048"
+    },
+    "m5-compact-envelope-reuse-independent-r2.json": {
+      "bytes": 8113,
+      "sha256": "5994956f58b5c4f078c8b972902813f090044de0adbbcca4dcd7e4950174501f"
+    },
+    "m5-compact-envelope-reuse-reducer-r1.log": {
+      "bytes": 1271,
+      "sha256": "98d5e5061f9dc0035df6366a0443e1b214261c019468dc1ea325a76f0c24e3fd"
+    },
+    "m5-compact-envelope-reuse-reducer-r2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "remaining_obligations": [
+    "resulting-source hosted Linux and Windows",
+    "physical owner acceptance",
+    "other shapes and arbitrary resting orientations remain separately unqualified"
+  ],
+  "retained_attempts": {
+    "engine-r1": "Three natural retirements and replacements completed; fourth original actual body was still awake, so the unchanged rest gate refused",
+    "engine-r2": "Added bounded actual extra resting intervals, preserving refusal; all8 retirements and4 slot reuses passed",
+    "engine-r3": "Same lifecycle plus direct final readback of all512 deposited native cells",
+    "reducer-r1": "Final sleeping body may expose no current contact IDs; corrected new reader to require earlier completed actual contact observations plus exact native support witnesses"
+  },
+  "reused_slots": 4,
+  "runtime_scope": "Local GCC14.2 exploratory extension; selected Godot4.7/Rapier unchanged; hosted Linux13.3 and Windows independently pending",
+  "schema": "cybersand.m5.specialist-b-max-reuse-local-custody.v1",
+  "test_source_sha256": {
+    "godot/tests/test_object_shard_m5_compact_envelope_reuse.gd": "74902b96ee65ad810226c9ee7302c27f64d1ff99566c0f045d33cd33bdcfa347",
+    "tools/objectshard_m5/synthesis_qualification/reduce_compact_envelope_reuse.py": "ce4471d5ee0ebd9a0e6f47e8061111a76e6022eae520aaf28c3266c565f00798"
+  }
+}
