@@ -99,8 +99,9 @@ func repeated_release() -> void:
 	if not value.valid:
 		close(value)
 		return
-	# Both cuts precede the first release. A subsequent authored edit would
-	# explicitly revoke live motion claims and would not test capacity refusal.
+	# This retained sequential control still waits for natural deposition.
+	# Renaissance permits witnessed simultaneous admission in its separate
+	# specimen; a genuinely stale source remains refused during earlier motion.
 	var first: int = cut(value,0)
 	var second: int = cut(value,1)
 	if first == 0 or second == 0:
@@ -115,10 +116,12 @@ func repeated_release() -> void:
 		return
 	var before_refusal: Dictionary = value.owner.m5_status().duplicate(true)
 	var before_tick: int = value.world.get_tick_index()
-	var refused: Dictionary = value.owner.request_m5_transfer(second,true)
+	var pending_source: Dictionary = value.owner._find_material(second)
+	var refused: Dictionary = value.owner._m5_operation("prepare",value.owner._material_bodies[second].node,
+		{"id":second,"generation":int(pending_source.generation)+1,"dynamic":true})
 	check(not refused.get("accepted",false)
-		and str(refused.get("reason","")) == "active_motion_requires_explicit_edit_barrier",
-		"second destination refuses while earlier native claims remain active")
+		and str(refused.get("reason","")) == "Stale",
+		"stale second source refuses while earlier native claims remain active")
 	check(value.world.get_tick_index() == before_tick and complete_material_counts(value.owner) == expected,
 		"active-motion refusal changes no material or time")
 	check(value.owner.m5_status().transaction == before_refusal.transaction,
@@ -159,7 +162,8 @@ func repeated_release() -> void:
 			"second_rest":second_rest,"first_transaction":first_transfer.transaction,
 			"second_transaction":second_transfer.transaction,"initial_material_counts":expected,
 			"final_material_counts":complete_material_counts(value.owner),
-			"refusal":refused,"automatic_native_wake":false})
+			"refusal":refused,"refusal_scope":"stale_source_with_earlier_active_motion",
+			"active_release_policy":"witnessed-simultaneous-v1","automatic_native_wake":false})
 	close(value)
 
 
@@ -364,9 +368,9 @@ func controlled_motion_revocation() -> void:
 	check(not value.world.diagnostic_fill_rect(Vector2i(24,40),Vector2i.ONE,43),
 		"unmediated identical-payload edit refuses while native claim active")
 	check(value.world.get_physical_state_hash() == before_hash,"refused native edit leaves exact state")
-	var barrier: Dictionary = owner._m5_operation("edit_barrier",null)
+	var barrier: Dictionary = owner._m5_operation("revoke_motion",null)
 	check(barrier.get("ok",false) and int(barrier.get("motion_active",-1)) == 0,
-		"explicit owner edit barrier revokes motion claims")
+		"explicit owner revocation control revokes motion claims")
 	check(int(barrier.debris.revoked) == 9 and complete_material_counts(owner) == expected,
 		"motion revocation destroys no native material")
 	motion_balance(barrier,"explicit edit barrier")

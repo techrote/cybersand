@@ -1,0 +1,474 @@
+{
+  "schema": "cybersand.m5.destruction-source-selection.v2",
+  "authenticated_on": "2026-12-05",
+  "repository": "https://github.com/techrote/cybersand",
+  "branch": "renaissance/objectshard-m5-destruction-001",
+  "selected_base": {
+    "commit": "3925554479c106c06c17ac695cdb4c014e7c1755",
+    "tree": "876af0770be75e1a586916ef1d4ef631815fe9d5",
+    "pr": 917
+  },
+  "immutable_executed_H": {
+    "commit": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf",
+    "tree": "fa87d9906e3f9ce1e06b03054ed8bf80ecc2b1d8",
+    "run": 47433505211,
+    "status": "completed",
+    "conclusion": "success",
+    "source_relationship": "The selected base is an audit-only descendant. Historical execution remains attributed to H."
+  },
+  "retained_backend": {
+    "godot": "4.7",
+    "addon": "0.35.2",
+    "rapier2d": "0.35.1",
+    "correction": "selected cooperative deferred-BVH",
+    "cell_bytes": 8,
+    "structures_default": false
+  },
+  "ordinary_limits": {
+    "full_bodies": 16,
+    "cells_per_full_body": 16384,
+    "aggregate_coherent_area": 65536,
+    "rectangles_per_full_body": 512,
+    "aggregate_coherent_material_shapes": 1024,
+    "global_terrain_rectangles": 32768
+  },
+  "evidence_scope": "Exact repository object/ref/API readback and native/runtime input custody are separate from physical qualification. Consult qualification.json for terminal exact-source results; no pass is inferred from source ancestry.",
+  "initial_authentication": {
+    "current_main": {
+      "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+      "message": "Merge pull request #845 \u2014 CI-RERUN-ARTIFACT-CUSTODY-001\n\nOwner-authorized qualified maintenance mergedown. Preserve all four implementation commits and immutable historical failure evidence. Exact PR merge-source 27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a: hosted GDExtension run 46763740858 passed 565 Linux and 533 Windows cases; synthetic failed-job-only retry run 46763740695 attempt 2 passed; native, docs, palette and source advisory passed. Closes #837."
+    },
+    "decision": "Retain the functioning #917 executable substrate. The authenticated cumulative, mechanical, native liquid and Workbench successors remain open and unmerged. No competing general cumulative branch is created.",
+    "references": [
+      {
+        "pr": 920,
+        "title": "PF renaissance: PressureFlow speedups, Fast PF gas and PF bulk Water (B2) with inertia",
+        "head": "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/920",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 923,
+        "title": "Salva core phase 1: big particles, interpolated pixel surface, load start as particles",
+        "head": "6e3fcee34e8bc7ff0f75aa9293942e326eda7ce0",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/923",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 922,
+        "title": "Wave: Fast lip drain Workbench preset (owner launch opens it)",
+        "head": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/922",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 917,
+        "title": "[Draft/HOLD] ObjectShard M5 multirepresentation destruction synthesis",
+        "head": "3925554479c106c06c17ac695cdb4c014e7c1755",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/917",
+        "disposition": "selected exact base"
+      },
+      {
+        "pr": 921,
+        "title": "[Draft/HOLD] Windows runtime lifecycle causal closure \u2014 import and extension isolation",
+        "head": "3021e28ada0a52b9e845bf27491f148ac20ceebe",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/921",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 913,
+        "title": "[Draft/HOLD] Corrected ordinary Workbench admission \u2014 source-bound qualification",
+        "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/913",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 911,
+        "title": "[Draft/HOLD] MAINLINE-BACKLOG-RENAISSANCE-001 \u2014 qualified staged admission and historical recovery",
+        "head": "659f524f6ba16a03ab9ccaf587ee1e4f5b4755dc",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/911",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 916,
+        "title": "RAPIER-CCD-CAUSAL-CORRECTION-003 \u2014 retained Windows replay apparatus",
+        "head": "73f4f44ea282f8e3a26b1757e5156f83d0ce0be2",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/916",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 908,
+        "title": "[Draft/HOLD] OBJECTSHARD-M5-TRANSITION-INTEGRATION-002 \u2014 actual Registry capture, native custody and World placement",
+        "head": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/908",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 907,
+        "title": "[Draft/HOLD] OBJECTSHARD-M5-NATIVE-DEBRIS-WORLD-002 \u2014 bounded native debris destination",
+        "head": "de3f5bdb1a31c3dca06389b7e415c8aaefa02a68",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/907",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 906,
+        "title": "M5 microfragment convergence 002 \u2014 matched Rapier shadow, finite geometry and destination seam (Draft/HOLD)",
+        "head": "f17fbb2bdb45043c677871d298dfc83dab1b277b",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/906",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 905,
+        "title": "Cumulative production delivery closure 003 \u2014 bounded provenance and CI recovery",
+        "head": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/905",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 896,
+        "title": "Cumulative production admission recovery: evidence, helper renewal and Windows delivery",
+        "head": "c35778c484d75c5224dd771217566db80700b88b",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/896",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 900,
+        "title": "THERMODYNAMICS-WORLD-INTEGRATION-PREFLIGHT-002 \u2014 qualified bounded native authority and transport [Draft/HOLD]",
+        "head": "2cbb44fbd18296e9693244963f42d0556655d760",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/900",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 897,
+        "title": "[Draft/HOLD] Environmental vehicle preflight completion 002 \u2014 executable mixed occupancy, segmented flight fix, Astra handover",
+        "head": "99e59380deb02a19d8fade7ecb3ce84da943c4c1",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/897",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 895,
+        "title": "Cumulative production admission closure: executable Workbench and qualified Windows delivery",
+        "head": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/895",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 886,
+        "title": "[DRAFT/HOLD] Mechanical consumer convergence: authoritative native intervals and shared consumers",
+        "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/886",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 887,
+        "title": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004 \u2014 exact-source material admission candidate (Draft/HOLD)",
+        "head": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/887",
+        "disposition": "read-only compatibility reference; not imported"
+      },
+      {
+        "pr": 863,
+        "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 \u2014 selected backend and production-owned mechanics",
+        "head": "44a31859e10d270505d17a78d099d6088328581c",
+        "state": "open",
+        "merged_at": null,
+        "url": "https://github.com/techrote/cybersand/pull/863",
+        "disposition": "read-only compatibility reference; not imported"
+      }
+    ],
+    "scope": "Session-start repository observations; retained unchanged as history, superseded by the explicit accepted-main refresh below."
+  },
+  "current_main": {
+    "sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "url": "https://github.com/techrote/cybersand/commit/05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "message": "Merge pull request #920 from techrote/claude/pressureflow-performance-renaissance-001\n\nPF renaissance: PressureFlow speedups, Fast PF gas and PF bulk Water (B2) with inertia",
+    "created_at": "2026-12-05T02:16:46Z",
+    "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+    "readback": "Principal API read 2026-12-05 05:35:59 UTC; Specialist C independently read the same main at05:28 UTC."
+  },
+  "current_references": [
+    {
+      "pr": 920,
+      "title": "PF renaissance: PressureFlow speedups, Fast PF gas and PF bulk Water (B2) with inertia",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "merged_at": "2026-12-05T02:16:46Z",
+      "head_sha": "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d",
+      "base_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "url": "https://github.com/techrote/cybersand/pull/920"
+    },
+    {
+      "pr": 900,
+      "title": "THERMODYNAMICS-WORLD-INTEGRATION-PREFLIGHT-002 \u2014 qualified bounded native authority and transport [Draft/HOLD]",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "2cbb44fbd18296e9693244963f42d0556655d760",
+      "base_sha": "ff7198a0ce2fde7735164baea28e4dbf5fdb3b86",
+      "url": "https://github.com/techrote/cybersand/pull/900"
+    },
+    {
+      "pr": 863,
+      "title": "[Draft/HOLD] RAPIER-PRODUCTION-CONVERGENCE-002 \u2014 selected backend and production-owned mechanics",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "44a31859e10d270505d17a78d099d6088328581c",
+      "base_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "url": "https://github.com/techrote/cybersand/pull/863"
+    },
+    {
+      "pr": 886,
+      "title": "[DRAFT/HOLD] Mechanical consumer convergence: authoritative native intervals and shared consumers",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "base_sha": "44a31859e10d270505d17a78d099d6088328581c",
+      "url": "https://github.com/techrote/cybersand/pull/886"
+    },
+    {
+      "pr": 917,
+      "title": "[Draft/HOLD] ObjectShard M5 multirepresentation destruction synthesis",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "3925554479c106c06c17ac695cdb4c014e7c1755",
+      "base_sha": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+      "url": "https://github.com/techrote/cybersand/pull/917"
+    },
+    {
+      "pr": 923,
+      "title": "Salva core phase 1: big particles, interpolated pixel surface, load start as particles",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "581e88dc2a47b8863e6eb24da6fc470efaa46f8a",
+      "base_sha": "d13cab99655798dae0a95be142a3885e9cd1b4ef",
+      "url": "https://github.com/techrote/cybersand/pull/923"
+    },
+    {
+      "pr": 922,
+      "title": "Wave: Fast lip drain Workbench preset (owner launch opens it)",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+      "base_sha": "c9be78dcd15b8d196ce180e06398891f623d45db",
+      "url": "https://github.com/techrote/cybersand/pull/922"
+    },
+    {
+      "pr": 913,
+      "title": "[Draft/HOLD] Corrected ordinary Workbench admission \u2014 source-bound qualification",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+      "base_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "url": "https://github.com/techrote/cybersand/pull/913"
+    },
+    {
+      "pr": 895,
+      "title": "Cumulative production admission closure: executable Workbench and qualified Windows delivery",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "base_sha": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "url": "https://github.com/techrote/cybersand/pull/895"
+    },
+    {
+      "pr": 896,
+      "title": "Cumulative production admission recovery: evidence, helper renewal and Windows delivery",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "c35778c484d75c5224dd771217566db80700b88b",
+      "base_sha": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "url": "https://github.com/techrote/cybersand/pull/896"
+    },
+    {
+      "pr": 905,
+      "title": "Cumulative production delivery closure 003 \u2014 bounded provenance and CI recovery",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+      "base_sha": "c35778c484d75c5224dd771217566db80700b88b",
+      "url": "https://github.com/techrote/cybersand/pull/905"
+    },
+    {
+      "pr": 906,
+      "title": "M5 microfragment convergence 002 \u2014 matched Rapier shadow, finite geometry and destination seam (Draft/HOLD)",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "f17fbb2bdb45043c677871d298dfc83dab1b277b",
+      "base_sha": "743f3371cd0cff3e210c6eda1a06a2dd08d213af",
+      "url": "https://github.com/techrote/cybersand/pull/906"
+    },
+    {
+      "pr": 907,
+      "title": "[Draft/HOLD] OBJECTSHARD-M5-NATIVE-DEBRIS-WORLD-002 \u2014 bounded native debris destination",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "de3f5bdb1a31c3dca06389b7e415c8aaefa02a68",
+      "base_sha": "141d0afc42db3daa3434564cc9eb19a0210ad748",
+      "url": "https://github.com/techrote/cybersand/pull/907"
+    },
+    {
+      "pr": 908,
+      "title": "[Draft/HOLD] OBJECTSHARD-M5-TRANSITION-INTEGRATION-002 \u2014 actual Registry capture, native custody and World placement",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "c6543a0c5f8f6eec92b6849c538b17449b23e058",
+      "base_sha": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "url": "https://github.com/techrote/cybersand/pull/908"
+    },
+    {
+      "pr": 911,
+      "title": "[Draft/HOLD] MAINLINE-BACKLOG-RENAISSANCE-001 \u2014 qualified staged admission and historical recovery",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "659f524f6ba16a03ab9ccaf587ee1e4f5b4755dc",
+      "base_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "url": "https://github.com/techrote/cybersand/pull/911"
+    },
+    {
+      "pr": 921,
+      "title": "[Draft/HOLD] Windows runtime lifecycle causal closure \u2014 import and extension isolation",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "3021e28ada0a52b9e845bf27491f148ac20ceebe",
+      "base_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+      "url": "https://github.com/techrote/cybersand/pull/921"
+    }
+  ],
+  "accepted_refresh": {
+    "source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+    "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c",
+    "ordered_parents": [
+      "e0b04e960fb0a02b1d48b9adafd381157381a719",
+      "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    ],
+    "accepted_delta_paths": 66,
+    "byte_identical_accepted_paths": 52,
+    "composed_paths": 14,
+    "protected_review": "protected-source-adoption-review.json",
+    "protected_reviewed_paths": 27,
+    "protected_byte_identical_paths": 25,
+    "protected_composed_paths": [
+      "native/src/world.cpp",
+      "native/src/world_quantity.inc"
+    ],
+    "production_protected_transition_approval": "OUTSTANDING",
+    "composed_protected_paths_unchanged_F_to_I": true,
+    "final_composed_protected_lf_sha256": {
+      "native/src/world.cpp": "7891f0bd91b71166ff007ae083b5ba5ae79d6c3f1f5db9ffaf6f757f69371cb6",
+      "native/src/world_quantity.inc": "9ec93447e412e90f35f7b801a06f89ec0d123efc5cbb6b25e63d00b982386a51"
+    }
+  },
+  "selected_successor": {
+    "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+    "tree": "a710810202326a855600dac39127351d6a0c9d41",
+    "parent": "10199f08846f06d1f91eea3437dd1e015f778a79",
+    "run": 47485245231,
+    "status": "HOSTED_CAMPAIGN_ALL_SEVEN_JOBS_PASS",
+    "delta_from_H": [
+      "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "tools/objectshard_m5/synthesis_qualification/qualify_accepted_foundation.py",
+      "tools/objectshard_m5/synthesis_qualification/package_windows.py"
+    ],
+    "change": "Seven explicit UTF-8 log reads; existing errors=replace policy retained. All remaining AST independently matched.",
+    "runtime_and_fixture_delta_from_G": [],
+    "independent_readback": "See qualification.json and exact-source I custody, reduction and package reports"
+  },
+  "decision": "Continue the actual #917 substrate and its cumulative inheritance, with accepted-main #920 integrated through the exact two-parent F source on the same mission branch. Selected Rapier and deferred-BVH authority remain unchanged. Newer open/unmerged programmes are compatibility references, not imported successors. Final executed and audit-only publication identities remain distinct.",
+  "prior_candidate_H": {
+    "source": "10199f08846f06d1f91eea3437dd1e015f778a79",
+    "tree": "691e7a262fc876aba7a16b7ebfe75dbed1b30368",
+    "parent": "25fbf19673ca2e0e00408bf05c2093465462025d",
+    "run": 47484618573,
+    "status": "HOSTED_CAMPAIGN_ALL_SEVEN_JOBS_PASS_WITH_RETAINED_DIAGNOSTIC_TEXT_DECODING_DEFECT",
+    "delta_from_G": [
+      "tools/objectshard_m5/synthesis_qualification/reduce_representation_policy.py",
+      "docs/audits/objectshard-m5-destruction-renaissance-001/owner-guide.md"
+    ],
+    "runtime_and_fixture_delta_from_G": []
+  },
+  "final_cumulative_reference_refresh": {
+    "readback": "2026-12-05 06:19:19 UTC",
+    "main": {
+      "sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "url": "https://github.com/techrote/cybersand/commit/05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "message": "Merge pull request #920 from techrote/claude/pressureflow-performance-renaissance-001\n\nPF renaissance: PressureFlow speedups, Fast PF gas and PF bulk Water (B2) with inertia",
+      "created_at": "2026-12-05T02:16:46Z"
+    },
+    "salva": {
+      "pr": 923,
+      "state": "open",
+      "merged": false,
+      "head": "e9114e5572a51618534c1ee300a8d82f7ba44d1d",
+      "updated_at": "2026-12-05T05:45:05Z",
+      "url": "https://github.com/techrote/cybersand/pull/923"
+    },
+    "decision": "Accepted main remains05e8049054bc3b7ef8c87a809ffd1c57fcba972e, already integrated through F. The newer Salva head remains open/unmerged and is not imported; exact I runtime source stays frozen."
+  }
+}

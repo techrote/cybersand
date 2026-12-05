@@ -1,0 +1,59 @@
+{
+  "schema": "cybersand.m5.renaissance.principal-artifact-byte-readback.v1",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "run": 47485245231,
+  "status": "PASS_SEVEN_ORIGINAL_COMPRESSED_ARTIFACTS",
+  "records": [
+    {
+      "artifact_id": 15919195647,
+      "local_file": "windows-engine.zip",
+      "bytes": 69542353,
+      "sha256": "bc97c2fc8f84b1ff7a7664740e5cb602b3c2aca987caa50242fe60787af244e1",
+      "matches_hosted_digest": true
+    },
+    {
+      "artifact_id": 15918951351,
+      "local_file": "windows-evaluator.zip",
+      "bytes": 114384850,
+      "sha256": "ff5ae8dccf6c799f54c5d8f55c19ea49bb9d700db9cfa8562ac115ea26b12034",
+      "matches_hosted_digest": true
+    },
+    {
+      "artifact_id": 15918850922,
+      "local_file": "native-sanitizer.zip",
+      "bytes": 68473548,
+      "sha256": "124b18053b4bbfd8ba1139ac2ad10a88644b66da0f8db23907c21113c9844f47",
+      "matches_hosted_digest": true
+    },
+    {
+      "artifact_id": 15918692612,
+      "local_file": "linux-engine.zip",
+      "bytes": 70037279,
+      "sha256": "721cd504ac96ce7cccb56907d58dd62e6706f42cc90c3c71486296b0e0f1487f",
+      "matches_hosted_digest": true
+    },
+    {
+      "artifact_id": 15918143122,
+      "local_file": "native-normal.zip",
+      "bytes": 27506355,
+      "sha256": "7c56696af4740427aa7d0e096005d196b34ccf367b5beee63a04deb41e3ab34f",
+      "matches_hosted_digest": true
+    },
+    {
+      "artifact_id": 15917703895,
+      "local_file": "windows-native.zip",
+      "bytes": 3252499,
+      "sha256": "e647bf61e72ba8189cea5495474e492034009236b22eed8f09c142ea7bcb5fc6",
+      "matches_hosted_digest": true
+    },
+    {
+      "artifact_id": 15917623224,
+      "local_file": "native-msvc.zip",
+      "bytes": 7440074,
+      "sha256": "71e8eb511600d00cedbc818ff9d303135538868a70a047a33eaa3ccd07fb1f49",
+      "matches_hosted_digest": true
+    }
+  ],
+  "scope": "All seven original downloaded artifact bytes independently hashed by principal; contents/process interpretation and raw reducer replay separately recorded"
+}

@@ -26,6 +26,8 @@ struct MutationJournalTestAccess {
     }
 };
 struct CoordinatorTestAccess {
+    static std::uint64_t micro_domain_scans(const Coordinator& c) { return c.micro_domain_full_scans_; }
+    static std::uint64_t micro_domain_hits(const Coordinator& c) { return c.micro_domain_cache_hits_; }
     static Bounds acid_scan_bounds(const Coordinator& coordinator) { return coordinator.acid_scan_bounds(); }
     static World& world(Coordinator& coordinator) { return *coordinator.world_; }
     static Registry& registry(Coordinator& coordinator) { return coordinator.registry_; }
@@ -158,7 +160,7 @@ std::uint64_t owned_population(Coordinator& coordinator, Material material) {
             count += shard.occupied(at) && shard.payload(at).material == material;
     for (const auto& atom:coordinator.registry().fragment_hold().inventory())
         count+=atom.payload.material==material;
-    for (const auto& atom:coordinator.registry().microfragment().inventory())
+    for (const auto& micro:coordinator.registry().microfragments()) for (const auto& atom:micro.inventory())
         count+=atom.payload.material==material;
     return count;
 }
@@ -170,7 +172,7 @@ void check_population_balance(Coordinator& coordinator) {
             ++actual[static_cast<std::uint8_t>(shard.payload(at).material)];
     for (const auto& atom:coordinator.registry().fragment_hold().inventory())
         ++actual[static_cast<std::uint8_t>(atom.payload.material)];
-    for (const auto& atom:coordinator.registry().microfragment().inventory())
+    for (const auto& micro:coordinator.registry().microfragments()) for (const auto& atom:micro.inventory())
         ++actual[static_cast<std::uint8_t>(atom.payload.material)];
     bool balanced = true;
     for (std::size_t index = 1; index < kQuantityMaterialSlots; ++index) {
@@ -4296,9 +4298,15 @@ void m4_matched_native_batch_performance() {
 }
 
 #include "test_object_shard_microfragment.inc"
+#include "test_object_shard_renaissance.inc"
+#include "test_object_shard_domain_cache.inc"
+#include "test_object_shard_native_edit_with_micro.inc"
 #include "test_object_shard_native_debris.inc"
 
 int main() {
+    m5_dry_domain_cache_preserves_refusals();
+    for (int interruption=0;interruption<=4;++interruption)
+        m5_native_edit_with_completed_compact(interruption);
     acid_wood_ownership_continuity();
     acid_grounded_missed_lane_retains_native_deadline();
     acid_attached_owner_cuts_and_fragment_handoff();
@@ -4334,6 +4342,8 @@ int main() {
     m4_sixteen_attached_owners_preserve_seventeenth_inventory();
     m5_full_roster_reference_hold_preserves_inventory();
     m5_microfragment_single_slot_custody();
+    m5_renaissance_roster_retirement_and_continuing_cut();
+    m5_renaissance_roster_retirement_and_continuing_cut(1./1024.);
     m5_native_debris_translation_preserves_exact_custody();
     m5_native_debris_state_and_material_refusals();
     m5_partial_native_prefix_custody_and_forward_completion();

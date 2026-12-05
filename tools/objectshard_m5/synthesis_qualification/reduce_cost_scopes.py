@@ -16,7 +16,7 @@ def mixed_custody(row):
             micro["world_identity"]==native["world_identity"] and micro["transaction"]!=native["transaction"],"Measured transfers mix ownership or duplicate custody")
     slot=micro["microfragment"];installed=slot["installation"]
     require(slot["active"] is True and atoms(slot["inventory"])==source["capture"]["atoms"] and
-            (slot["capacity_slots"],slot["capacity_atoms"],slot["capacity_shapes"])==(1,64,16) and
+            slot["capacity_slots"] in (1,4) and (slot["capacity_atoms"],slot["capacity_shapes"])==(64,16) and
             installed.get("verified") is True and installed.get("installed") is True and
             digest_value(installed["space_id"])==source["space"] and digest_value(installed["resource_id"])!=source["resource"],"Actual measured compact destination absent")
     require(initial["complete"]==final["complete"] and not initial["micro"] and not initial["held"] and not final["held"] and

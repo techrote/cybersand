@@ -224,12 +224,14 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
     for (const auto& origin : source.ballistic_parcels_) {
         const bool fits = config_.ballistic_water.enabled &&
             ballistic_parcels_.size() < config_.ballistic_water.capacity &&
-            (!whole_cell_water_enabled() || origin.quantity == maximum) && origin.quantity <= maximum;
+            (!whole_cell_water_enabled() || origin.quantity == maximum) &&
+            origin.quantity <= maximum * (config_.pressure_bulk_inertia ? PressureFlowParameters::kBulkOverpack : 1U);
         if (!fits) { transfer.discarded_in_flight_water += origin.quantity; continue; }
         auto parcel = origin;
         // A retained crest adopts the new owner's flight law on Workbench Apply.
         const auto grace = config_.wave_flow.enabled && config_.wave_flow.spill.enabled
-            ? config_.wave_flow.spill.coyote_ticks : 0;
+            ? config_.wave_flow.spill.coyote_ticks
+            : (config_.pressure_bulk_inertia ? static_cast<int>(PressureFlowParameters::kBulkCoyoteFace) : 0);
         parcel.coyote_left = static_cast<std::uint8_t>(std::min<int>(parcel.coyote_left, grace));
         parcel.age = 0;
         parcel.source_body = 0;
@@ -363,6 +365,9 @@ void World::reset_pressure_cell(Chunk& chunk, std::size_t index, Material before
         }
     }
     state = {};
+    // PF bulk fall speed belongs to the Water that left (it is saved only for
+    // Water cells, so a stale value would not survive a restore).
+    if (!chunk.pressure->fall.empty()) chunk.pressure->fall[index] = 0;
     if (after == Material::Empty && !external) state.gas = kVacuumLabel;
 }
 
@@ -400,8 +405,29 @@ void World::prepare_pressure_tick() {
     auto* cache = state.cache.get();
     const auto gas_start = Clock::now();
     bool gas_ran = false;
+    // Experimental cadence (WorldConfig::pressure_gas_cadence): off-cadence
+    // ticks never run the topology pass and keep any pending gas dirt. The
+    // decision depends only on the tick index, never on derived cache state,
+    // so restore and continuous execution take identical decisions.
+    const bool gas_cadence_tick = config_.pressure_gas_cadence <= 1U ||
+        tick_index_ % config_.pressure_gas_cadence == 0U;
+    const bool gas_deferred_dirty = !gas_cadence_tick && cache != nullptr && cache->gas_dirty;
+    if (config_.bulk_pressure_pockets) {
+        // B1: Wave moves Water. Only the (uncached) gas topology runs: the
+        // derived gas cache relies on producer dirty queues Wave does not fill.
+        if (gas_cadence_tick && (state.bulk_gas_dirty || !state.gas_fixed_point)) {
+            state.bulk_gas_dirty = false;
+            resolve_gas_topology(false);
+            ++state.optimization.gas_reference_passes;
+        } else ++state.optimization.gas_reuses;
+        const auto end = Clock::now();
+        const auto spent = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count());
+        state.optimization.gas_nanoseconds += spent;
+        state.optimization.preparation_nanoseconds += spent;
+        return;
+    }
     if (state.parameters.gas_enabled) {
-        if (cache == nullptr || !cache->complete || cache->gas_dirty) {
+        if (gas_cadence_tick && (cache == nullptr || !cache->complete || cache->gas_dirty)) {
             resolve_gas_topology();
             ++state.optimization.gas_reference_passes;
             gas_ran = true;
@@ -410,10 +436,15 @@ void World::prepare_pressure_tick() {
     const auto head_start = Clock::now();
     if (cache != nullptr) {
         if (cache->membership_dirty) rebuild_pressure_index();
-        cache->gas_dirty = state.parameters.gas_enabled && !state.gas_fixed_point;
+        cache->gas_dirty = state.parameters.gas_enabled && (gas_deferred_dirty || !state.gas_fixed_point);
         cache->use_heads = false;
         if (cache->complete) {
-            if (gas_ran) {
+            // PF renaissance P2a: a fixed-point gas pass changed no compartment
+            // (so no gauge), no label and allocated no chunk; every gas-derived
+            // head, wake and certificate input is then exactly what the cache
+            // already holds. Mask and producer edits keep their own precise
+            // invalidation, so only a changing gas pass revokes everything.
+            if (gas_ran && !state.gas_fixed_point) {
                 // The motion stencil samples gas gauges directly at x+-2.
                 // A remote compartment change can alter that gradient without
                 // changing any lidded Water head. Revoke those assumptions
@@ -431,13 +462,37 @@ void World::prepare_pressure_tick() {
                 for (const auto word : column.dirty) count += static_cast<std::uint64_t>(std::popcount(word));
                 estimated += count * (column.last - column.first) * static_cast<std::uint64_t>(config_.chunk_size);
             }
+            const auto dirty_column_cells = estimated;
             // A changed base column may alter a complete row interpolation.
             // Reserve the full resident row closure before publishing any head.
             if (!cache->dirty_columns.empty() || !cache->dirty_rows.empty())
                 estimated += static_cast<std::uint64_t>(chunks_.size()) *
                     static_cast<std::uint64_t>(config_.chunk_size) * static_cast<std::uint64_t>(config_.chunk_size);
-            if (estimated <= cache->config.head_repair_cell_budget) cache->use_heads = true;
-            else cache->status = PressureOptimizationStatus::ReferenceBudgetFallback;
+            // O1b (execution v5): at or below the dense floor the v4 choice
+            // is unchanged. Above it, a dense repair (dirty columns cover >=
+            // 3/4 of the indexed cells) uses the cheaper reference operator,
+            // except an admitted warm-up after an index rebuild, so a large
+            // settled World warms once and then stays cached.
+            const auto indexed = static_cast<std::uint64_t>(cache->column_order.size()) *
+                static_cast<std::uint64_t>(config_.chunk_size) * static_cast<std::uint64_t>(config_.chunk_size);
+            const bool dense = estimated > kDenseRepairFloorCells && dirty_column_cells * 4U >= indexed * 3U;
+            const bool fresh = cache->fresh_index;
+            cache->fresh_index = false;
+            const bool warmup = fresh && dense && cache->warmup_wait == 0U;
+            if (estimated <= cache->config.head_repair_cell_budget && (!dense || warmup)) {
+                cache->use_heads = true;
+                if (!dense && !fresh) cache->warmup_backoff = 0;
+            } else {
+                cache->status = PressureOptimizationStatus::ReferenceBudgetFallback;
+                if (dense && cache->warmed_last_tick) {
+                    cache->warmup_backoff = std::clamp<std::uint32_t>(cache->warmup_backoff * 2U,
+                        kWarmupBackoffMinimumTicks, kWarmupBackoffMaximumTicks);
+                    cache->warmup_wait = cache->warmup_backoff;
+                } else if (cache->warmup_wait != 0U) {
+                    --cache->warmup_wait;
+                }
+            }
+            cache->warmed_last_tick = warmup && cache->use_heads;
         }
         if (!cache->use_heads) {
             ++state.optimization.reference_fallbacks;
@@ -466,7 +521,7 @@ void World::resolve_gas_topology(bool allow_cache) {
     auto& state = *pressure_;
     state.gas_fixed_point = false;
     constexpr auto kNone = State::kNone;
-    const auto limit = static_cast<std::uint64_t>(PressureFlowParameters::kCompartmentVolumeLimit);
+    const auto limit = static_cast<std::uint64_t>(config_.pressure_gas_atmosphere_cells);
     const auto size = config_.chunk_size;
     const auto area = static_cast<std::uint64_t>(size) * static_cast<std::uint64_t>(size);
 
@@ -569,6 +624,11 @@ void World::resolve_gas_topology(bool allow_cache) {
     // body_ids are cleared together with that set. No geometry can change in
     // the phased gas discovery and parallel read-only seed prepass.
     const bool has_masks = !masks.occupied_indices.empty();
+    // G4 shortcut: off by default and on every full recheck pass. Passes run
+    // only on cadence ticks, so recheck counts passes in units of the cadence.
+    const auto recheck = static_cast<std::uint64_t>(config_.pressure_gas_atmosphere_recheck);
+    const auto cadence = static_cast<std::uint64_t>(std::max<std::uint8_t>(1U, config_.pressure_gas_cadence));
+    const bool atmosphere_shortcut = recheck >= 2U && (tick_index_ / cadence) % recheck != 0U;
     std::size_t head = 0;
     bool stop = false;
     bool retry_requested = false;
@@ -599,7 +659,7 @@ void World::resolve_gas_topology(bool allow_cache) {
         if (stop) return;
         if (state.queue.size() == state.queue.capacity())
             throw std::logic_error("pressure gas queue exceeded its reserved bound");
-        if (has_masks && transient_obstacle_at(x, y) != 0U) return;
+        if (has_masks && obstacle_at(x, y) != 0U) return;
         auto& region = state.regions[current];
         // A BFS dequeue already knows its own chunk address. Reuse direct
         // in-chunk neighbour offsets without recalculating floor division,
@@ -655,6 +715,12 @@ void World::resolve_gas_topology(bool allow_cache) {
         const auto label = chunk->pressure->cells[target.index].gas;
         if (label == kAtmosphereLabel) {
             ++region.atmosphere_cells;
+            if (atmosphere_shortcut) {
+                // Known open air: this region is atmosphere; stop flooding.
+                region.atmosphere = true;
+                stop = true;
+                return;
+            }
         } else if (label == 0U) {
             ++region.fresh_cells;
         } else if (label != kVacuumLabel) {
@@ -681,7 +747,7 @@ void World::resolve_gas_topology(bool allow_cache) {
 
     const auto seed_needed = [&](std::int64_t x, std::int64_t y) {
         ++state.optimization.gas_seed_probes;
-        if (has_masks && transient_obstacle_at(x, y) != 0U) return false;
+        if (has_masks && obstacle_at(x, y) != 0U) return false;
         const auto target = address(x, y);
         const auto* chunk = chunk_at(target.chunk);
         if (chunk == nullptr) {
@@ -751,7 +817,7 @@ void World::resolve_gas_topology(bool allow_cache) {
     const auto seed_cell = [&](const Chunk& chunk, std::size_t index, std::int64_t x, std::int64_t y) {
         const auto material = chunk.cells[index].material_value();
         if (material == Material::Water) {
-            if (has_masks && transient_obstacle_at(x, y) != 0U) return;
+            if (has_masks && obstacle_at(x, y) != 0U) return;
             const std::array<std::pair<std::int64_t, std::int64_t>, 4> around{{
                 {x, y - 1}, {x - 1, y}, {x + 1, y}, {x, y + 1}}};
             for (const auto& [nx, ny] : around) {
@@ -791,7 +857,7 @@ void World::resolve_gas_topology(bool allow_cache) {
             // occupied_indices is the authoritative sparse set maintained by
             // set/clear_transient_obstacle; no mask probe is needed when empty.
             const auto open = [&](std::int64_t nx, std::int64_t ny) {
-                if (has_masks && transient_obstacle_at(nx, ny) != 0U) return false;
+                if (has_masks && obstacle_at(nx, ny) != 0U) return false;
                 const auto at = address(nx, ny);
                 const auto* other = at.chunk == coord ? &chunk : find_chunk(at.chunk);
                 return other == nullptr || other->cells[at.index].material_value() == Material::Empty;
@@ -800,7 +866,7 @@ void World::resolve_gas_topology(bool allow_cache) {
                 // Unlike the cross-chunk fallback, no address or directory
                 // lookup is needed for a neighbour inside this resident chunk.
                 return chunk.cells[index].material_value() == Material::Empty &&
-                       (!has_masks || transient_obstacle_at(nx, ny) == 0U);
+                       (!has_masks || obstacle_at(nx, ny) == 0U);
             };
             for (std::int32_t local_y = 0; local_y < size; ++local_y) {
                 for (std::int32_t local_x = 0; local_x < size; ++local_x) {
@@ -811,7 +877,7 @@ void World::resolve_gas_topology(bool allow_cache) {
                     if (material == Material::Water) {
                         const auto x = origin_x + local_x;
                         const auto y = origin_y + local_y;
-                        if (has_masks && transient_obstacle_at(x, y) != 0U) continue;
+                        if (has_masks && obstacle_at(x, y) != 0U) continue;
                         if (local_x > 0 && local_x + 1 < size &&
                             local_y > 0 && local_y + 1 < size) {
                             candidate = open_local(index - stride, x, y - 1) ||
@@ -1233,7 +1299,7 @@ void World::compute_pressure_heads() {
     const auto top_pressure = [&](std::int64_t x, std::int64_t y) -> std::optional<std::int64_t> {
         std::int64_t weight = 0;
         for (std::int64_t cy = y - 1;; --cy) {
-            if (transient_obstacle_at(x, cy) != 0U) return std::nullopt;
+            if (obstacle_at(x, cy) != 0U) return std::nullopt;
             const auto target = address(x, cy);
             const auto* chunk = find_chunk(target.chunk);
             if (chunk == nullptr) return weight;
@@ -1310,7 +1376,7 @@ void World::compute_pressure_heads() {
                     const auto index = static_cast<std::size_t>(local_y) * static_cast<std::size_t>(size) +
                                        static_cast<std::size_t>(local_x);
                     const auto material = chunk.cells[index].material_value();
-                    const bool water = material == Material::Water && transient_obstacle_at(x, y) == 0U;
+                    const bool water = material == Material::Water && obstacle_at(x, y) == 0U;
                     if (water) {
                         if (!open) {
                             open = true;
@@ -1325,7 +1391,7 @@ void World::compute_pressure_heads() {
                     }
                     put_base(chunk, position, index, kNoHead);
                     if (open) {
-                        const bool supported = !(material == Material::Empty && transient_obstacle_at(x, y) == 0U);
+                        const bool supported = !(material == Material::Empty && obstacle_at(x, y) == 0U);
                         close_run(position, local_y, y - 1, supported);
                     }
                 }
@@ -1548,7 +1614,7 @@ void World::compute_pressure_heads() {
                         bool actionable = sidecar.flow != 0 || sidecar.overfill != 0;
                         if (!actionable) {
                             const auto sample = [&](std::int64_t nx) -> std::optional<std::int64_t> {
-                                if (transient_obstacle_at(nx, y) != 0U) return std::nullopt;
+                                if (obstacle_at(nx, y) != 0U) return std::nullopt;
                                 // #201 P1b: same-chunk samples skip the chunk map
                                 // lookup; the cell and its value are identical.
                                 const Chunk* other = nullptr;
@@ -1868,8 +1934,8 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     // Stage 3a: gravity. Falling into Water fills visible capacity only; a whole
     // tuple move or density swap carries the sidecar through move_cell.
     const auto fall = [&](std::int64_t tx, std::int64_t ty) {
-        if (stored_material(x, y) != Material::Water) return false;
-        if (transient_obstacle_at(tx, ty) == 0U && stored_material(tx, ty) == Material::Water) {
+        if (material_at(x, y) != Material::Water) return false;
+        if (obstacle_at(tx, ty) == 0U && material_at(tx, ty) == Material::Water) {
             const auto source = ref(x, y);
             const auto destination = ref(tx, ty);
             if (source.chunk == nullptr || destination.chunk == nullptr) return false;
@@ -1891,11 +1957,11 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
         return moved;
     };
     (void)fall(x, y + 1);
-    if (stored_material(x, y) != Material::Water) return changed;
+    if (material_at(x, y) != Material::Water) return changed;
     (void)fall(x + direction, y + 1);
-    if (stored_material(x, y) != Material::Water) return changed;
+    if (material_at(x, y) != Material::Water) return changed;
     (void)fall(x - direction, y + 1);
-    if (stored_material(x, y) != Material::Water) return changed;
+    if (material_at(x, y) != Material::Water) return changed;
 
     auto self = ref(x, y);
     if (self.chunk == nullptr) return changed;
@@ -1905,8 +1971,8 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     // unsaturated Water or Empty above, relays up a saturated column toward less
     // overfill, and spreads sideways only under a lid.
     if (self_side->overfill != 0U) {
-        const auto above_masked = transient_obstacle_at(x, y - 1) != 0U;
-        const auto above = above_masked ? Material::Wall : stored_material(x, y - 1);
+        const auto above_masked = obstacle_at(x, y - 1) != 0U;
+        const auto above = above_masked ? Material::Wall : material_at(x, y - 1);
         std::int64_t o = self_side->overfill;
         if (above == Material::Empty) {
             const auto target = ref(x, y - 1);
@@ -1950,7 +2016,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
             std::int64_t best_score = 0;
             for (const auto side : {direction, -direction}) {
                 const auto nx = x + side;
-                if (transient_obstacle_at(nx, y) != 0U || stored_material(nx, y) != Material::Water) continue;
+                if (obstacle_at(nx, y) != 0U || material_at(nx, y) != Material::Water) continue;
                 const auto target = ref(nx, y);
                 if (target.chunk == nullptr) continue;
                 const auto visible = target.chunk->cells[target.at.index].state_a_value();
@@ -2034,12 +2100,12 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
         // Surface skin: a resting top-of-run cell relaxes sub-row steps with the
         // FreeMass 3/4 rule and tolerance, so bulk static friction never leaves
         // terraced resting surfaces. Saturated cells and overfill never move here.
-        const auto above = transient_obstacle_at(x, y - 1) != 0U ? Material::Wall : stored_material(x, y - 1);
+        const auto above = obstacle_at(x, y - 1) != 0U ? Material::Wall : material_at(x, y - 1);
         if (above != Material::Water) {
             const auto level_with = [&](std::int64_t nx) {
-                if (stored_material(x, y) != Material::Water) return;
-                if (transient_obstacle_at(nx, y) != 0U) return;
-                const auto neighbour = stored_material(nx, y);
+                if (material_at(x, y) != Material::Water) return;
+                if (obstacle_at(nx, y) != 0U) return;
+                const auto neighbour = material_at(nx, y);
                 if (neighbour != Material::Empty && neighbour != Material::Water) return;
                 const auto source = ref(x, y);
                 const auto target = ref(nx, y);
@@ -2064,7 +2130,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
             level_with(x + direction);
             if (!config_.transport_policy.configured || config_.transport_policy.horizontal[3] == 2)
                 level_with(x - direction);
-            if (stored_material(x, y) != Material::Water) return changed;
+            if (material_at(x, y) != Material::Water) return changed;
         }
         return store(false);
     }
@@ -2073,7 +2139,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     // this tick's velocity (never the stale stored value).
     const auto step = flow > 0 ? 1 : -1;
     const auto tx = x + step;
-    if (const auto body = transient_obstacle_at(tx, y); body != 0U) {
+    if (const auto body = obstacle_at(tx, y); body != 0U) {
         record_physics(PhysicsEvent::BodyContact, Material::Water, Material::Empty, step, 0, effects);
         record_transient_contact(body, Material::Water, step, 0, x, y);
         if (effects != nullptr) effects->pf_contact_loss += static_cast<std::uint64_t>(flow < 0 ? -flow : flow);
@@ -2081,7 +2147,7 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
         flow = 0;
         return store(true);
     }
-    const auto target_material = stored_material(tx, y);
+    const auto target_material = material_at(tx, y);
     if (target_material != Material::Empty && target_material != Material::Water) {
         if (effects != nullptr) effects->pf_contact_loss += static_cast<std::uint64_t>(flow < 0 ? -flow : flow);
         else pressure_->flow.contact_loss += static_cast<std::uint64_t>(flow < 0 ? -flow : flow);
@@ -2091,8 +2157,8 @@ bool World::update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* ef
     const auto target = ref(tx, y);
     if (target.chunk == nullptr) return store(true);
     const auto available = quantity(self);
-    const bool retain_source = stored_material(x, y - 1) == Material::Water &&
-                               transient_obstacle_at(x, y - 1) == 0U;
+    const bool retain_source = material_at(x, y - 1) == Material::Water &&
+                               obstacle_at(x, y - 1) == 0U;
     const auto magnitude = flow < 0 ? -flow : flow;
     const auto want_numerator = magnitude * available;
     auto want = want_numerator / PressureFlowParameters::kFlowScale;
@@ -2235,6 +2301,7 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             hash_integer(hash, p.x); hash_integer(hash, p.y); hash_integer(hash, p.vx); hash_integer(hash, p.vy);
             hash_integer(hash, p.quantity); hash_integer(hash, p.age); hash_integer(hash, p.source_body);
             hash_integer(hash, p.contacts); hash_integer(hash, p.deferrals);
+            if (config_.pressure_bulk_inertia) hash_integer(hash, p.coyote_left);
         }
         if (!quiescent) {
             const auto& l = ballistic_ledger_;
@@ -2257,6 +2324,19 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
         // physical hash stream remains byte-for-byte unchanged for C1024.
         if (config_.pressure_gas_compartment_capacity != PressureFlowParameters::kCompartmentCapacity)
             hash_integer(hash, config_.pressure_gas_compartment_capacity);
+        // Approximate gas cadence is a different physical trajectory domain.
+        if (config_.pressure_gas_cadence != 1U && pressure_->parameters.gas_enabled)
+            hash_integer(hash, std::uint64_t{0x6761732d63616465ULL} ^ config_.pressure_gas_cadence);
+        if (config_.pressure_gas_atmosphere_cells != PressureFlowParameters::kCompartmentVolumeLimit &&
+            pressure_->parameters.gas_enabled)
+            hash_integer(hash, std::uint64_t{0x6761732d61746d6fULL} ^ config_.pressure_gas_atmosphere_cells);
+        if (config_.bulk_pressure_pockets) hash_integer(hash, std::uint64_t{0x62756c6b2d706f63ULL});
+        if (config_.pressure_bulk_transport) hash_integer(hash, std::uint64_t{0x62756c6b2d747270ULL});
+        if (config_.pressure_bulk_inertia) hash_integer(hash, std::uint64_t{0x62756c6b2d696e72ULL});
+        if (config_.pressure_bulk_ballistic_pour != 0U && config_.ballistic_water.enabled)
+            hash_integer(hash, std::uint64_t{0x62756c6b2d706f00ULL} ^ config_.pressure_bulk_ballistic_pour);
+        if (config_.pressure_gas_atmosphere_recheck >= 2U && pressure_->parameters.gas_enabled)
+            hash_integer(hash, std::uint64_t{0x6761732d72636b00ULL} ^ config_.pressure_gas_atmosphere_recheck);
     }
     hash_integer(hash, static_cast<std::uint64_t>(pending_explosions_.size()));
     for (const auto& event : pending_explosions_) {
@@ -2345,6 +2425,8 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             hash_integer(hash, temperature);
             hash_integer(hash, side.overfill);
             hash_integer(hash, side.flow);
+            if (chunk->pressure != nullptr && !chunk->pressure->fall.empty() && material == Material::Water)
+                hash_integer(hash, chunk->pressure->fall[index]);
             hash_integer(hash, side.gas);
             if (inertial_enabled_) {
                 hash_integer(hash,motion.vx); hash_integer(hash,motion.vy);
@@ -2604,10 +2686,15 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         if (chunk.temperatures != nullptr)
             for (const auto value : *chunk.temperatures) out.put(value);
         if (chunk.pressure != nullptr) {
-            for (const auto& side : chunk.pressure->cells) {
+            const bool bulk_fall = !chunk.pressure->fall.empty();
+            for (std::size_t index = 0; index < chunk.pressure->cells.size(); ++index) {
+                const auto& side = chunk.pressure->cells[index];
                 out.put(side.overfill);
                 out.put(side.flow);
                 out.put(side.gas);
+                // PF bulk fall speed; stale values under non-Water cells mean nothing.
+                if (bulk_fall) out.put(chunk.cells[index].material_value() == Material::Water
+                                           ? chunk.pressure->fall[index] : std::uint8_t{0});
             }
         }
         if (chunk.inertial != nullptr) for (const auto& s:*chunk.inertial) {
@@ -2667,6 +2754,7 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         for (const auto& p : ballistic_parcels_) {
             out.put(p.x); out.put(p.y); out.put(p.vx); out.put(p.vy); out.put(p.quantity); out.put(p.age);
             out.put(p.source_body); out.put(p.contacts); out.put(p.deferrals);
+            if (config_.pressure_bulk_inertia) out.put(p.coyote_left);  // B2 inertia coyote time
         }
         const auto& l = ballistic_ledger_;
         for (const auto v : {l.launched_parcels, l.launched_quantity, l.injected_parcels, l.injected_quantity,
@@ -2897,12 +2985,18 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 side.gas = in.get<std::uint32_t>();
                 const auto& cell = chunk.cells[index];
                 const auto material = cell.material_value();
+                if (!chunk.pressure->fall.empty()) {
+                    chunk.pressure->fall[index] = in.get<std::uint8_t>();
+                    if (chunk.pressure->fall[index] != 0U && material != Material::Water)
+                        refuse_state("fall speed on a non-Water cell");
+                }
                 if (side.overfill != 0U && (material != Material::Water || cell.state_a_value() != maximum_water ||
                                             side.overfill > maximum_water))
                     refuse_state("overfill outside its invariant");
-                if (side.flow != 0 && (material != Material::Water ||
-                                       side.flow > PressureFlowParameters::kFlowScale ||
-                                       side.flow < -PressureFlowParameters::kFlowScale))
+                // PF bulk (B2) keeps up to kBulkFlowCells cells per tick sideways.
+                const auto flow_limit = PressureFlowParameters::kFlowScale *
+                                        (w.config_.pressure_bulk_transport ? PressureFlowParameters::kBulkFlowCells : 1);
+                if (side.flow != 0 && (material != Material::Water || side.flow > flow_limit || side.flow < -flow_limit))
                     refuse_state("flow outside its invariant");
                 if (side.gas != 0U && material != Material::Empty) refuse_state("gas label on a non-Empty cell");
                 if (side.gas != 0U && side.gas != kAtmosphereLabel && side.gas != kVacuumLabel) {
@@ -3050,6 +3144,10 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             p.vx = in.get<std::int32_t>(); p.vy = in.get<std::int32_t>();
             p.quantity = in.get<std::uint32_t>(); p.age = in.get<std::uint32_t>();
             p.source_body = in.get<std::uint16_t>(); p.contacts = in.get<std::uint8_t>(); p.deferrals = in.get<std::uint8_t>();
+            if (w.config_.pressure_bulk_inertia) {
+                p.coyote_left = in.get<std::uint8_t>();
+                if (p.coyote_left > PressureFlowParameters::kBulkCoyoteFace) refuse_state("ballistic parcel coyote time out of range");
+            }
             if (p.source_body > kMaximumTransientBodies) refuse_state("ballistic parcel body identity out of range");
             w.ballistic_parcels_.push_back(p);
         }

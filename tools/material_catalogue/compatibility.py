@@ -638,6 +638,37 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# PR #920: owner-authorized PF renaissance; reviewed after source commit.
+REVIEWED_TRANSITIONS += ({'path': 'native/src/world_quantity.inc',
+  'from_lf_sha256': '4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489',
+  'to_lf_sha256': 'c1e3666e8c84fdfe13e314a020f97188be86154a6a53134a5fe6833bb20e98d2',
+  'source_commit': 'fac5e44a38f7f2dcef4794e362ba37478fd80e0b',
+  'record': 'docs/audits/2026-12-04-pf-production-reconciliation-001.md',
+  'issue': 920,
+  'pr': 920},
+ {'path': 'native/src/world.cpp',
+  'from_lf_sha256': '9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10',
+  'to_lf_sha256': '6027f44c6bf9b7ebbbe1df177d0711dbdb5f86128be3e436b10419e3e23e22b5',
+  'source_commit': 'fac5e44a38f7f2dcef4794e362ba37478fd80e0b',
+  'record': 'docs/audits/2026-12-04-pf-production-reconciliation-001.md',
+  'issue': 920,
+  'pr': 920},
+ {'path': 'native/src/world_pressure.inc',
+  'from_lf_sha256': '70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817',
+  'to_lf_sha256': '86c420d8d8c06c5907a5373792eea6329513baba47be2f1ef7c603489a1208d2',
+  'source_commit': 'fac5e44a38f7f2dcef4794e362ba37478fd80e0b',
+  'record': 'docs/audits/2026-12-04-pf-production-reconciliation-001.md',
+  'issue': 920,
+  'pr': 920},
+ {'path': 'native/src/world_inertial.inc',
+  'from_lf_sha256': '51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491',
+  'to_lf_sha256': '1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231',
+  'source_commit': 'fac5e44a38f7f2dcef4794e362ba37478fd80e0b',
+  'record': 'docs/audits/2026-12-04-pf-production-reconciliation-001.md',
+  'issue': 920,
+  'pr': 920})
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

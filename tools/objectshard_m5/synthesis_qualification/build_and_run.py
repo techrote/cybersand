@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools/rapier_synthesis"))
 sys.path.insert(0, str(ROOT / "tools/rapier_production"))
+sys.path.insert(0, str(ROOT / "tools/objectshard_m5/native_debris"))
 import qualify
 import native_runtime
 from canonical import verify_capture
@@ -33,6 +34,27 @@ from reduce_micro_foreign_reset import reduce_micro_foreign_reset
 from reduce_partial_native_credit import reduce_partial_native_credit
 from reduce_material_eligibility import reduce_material_eligibility
 from reduce_acid_severance import reduce_acid_severance
+from reduce_renaissance_native import reduce_report as reduce_renaissance_native, adverse_controls as native_renaissance_adverse
+from reduce_micro_roster import reduce_report as reduce_micro_roster, adverse as micro_roster_adverse
+from reduce_micro_reuse import reduce_report as reduce_micro_reuse, adverse as micro_reuse_adverse
+from reduce_micro_contacts import reduce_report as reduce_micro_contacts, adverse as micro_contacts_adverse
+from reduce_common_renaissance import reduce_common_renaissance
+from reduce_native_wake import reduce_report as reduce_native_wake, adverse_controls as native_wake_adverse
+from reduce_native_material_chemistry import reduce_report as reduce_native_material_chemistry, adverse_controls as native_material_chemistry_adverse
+from reduce_continuing_mixed import reduce_report as reduce_continuing_mixed, adverse as continuing_mixed_adverse
+from reduce_compact_cost_scopes import reduce_report as reduce_compact_cost_scopes, adverse as compact_cost_adverse
+from reduce_native_population_4096 import reduce_report as reduce_native_population_4096, adverse_controls as native_population_4096_adverse
+from reduce_native_contact_support import reduce_report as reduce_native_contact_support, adverse_controls as native_contact_support_adverse
+from reduce_transition_queue import reduce_report as reduce_transition_queue, adverse as transition_queue_adverse
+from reduce_cut_geometry_boundaries import reduce_report as reduce_cut_geometry_boundaries, adverse as cut_geometry_adverse
+from reduce_destruction_tools import reduce_report as reduce_destruction_tools, adverse as destruction_tools_adverse
+from reduce_native_authoring import reduce_report as reduce_native_authoring, adverse as native_authoring_adverse
+from reduce_matched_contacts import reduce_report as reduce_matched_contacts, adverse as matched_contacts_adverse
+from reduce_representation_policy import reduce_report as reduce_representation_policy, adverse as representation_policy_adverse
+from reduce_brick_crumble import reduce_report as reduce_brick_crumble, adverse as brick_crumble_adverse
+from reduce_original_input_refusal import reduce_report as reduce_original_input_refusal, adverse as original_input_refusal_adverse
+from reduce_native_foundation import expected_cases as foundation_cases, reduce_log as reduce_foundation, adverse as foundation_adverse
+from qualify_accepted_foundation import run as run_accepted_foundation
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -42,7 +64,8 @@ SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/nat
           "third_party/native-toolchain.lock.json", "third_party/godot-runtime.lock.json",
           "godot/third_party/rapier2d.lock.json", "tools/ci/native_candidate_identity.py",
           "tools/rapier_production/native_runtime.py", "tools/rapier_production/run_msvc.py",
-          "tools/rapier_synthesis/qualify.py", ".github/workflows/objectshard-m5-synthesis.yml"]
+          "tools/rapier_synthesis/qualify.py", ".github/workflows/objectshard-m5-synthesis.yml",
+          ".github/workflows/objectshard-m5-renaissance.yml"]
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
@@ -65,7 +88,7 @@ def verify_include_manifest(identity, manifest):
 
 def write(path, value):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True)+"\n", encoding="utf-8")
+    Path(path).write_text(json.dumps(value, separators=(",",":"), sort_keys=True)+"\n", encoding="utf-8")
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], timeout=60).decode().strip()
@@ -90,7 +113,7 @@ def execute(label, command, out, timeout=1800, marker=None, cwd=ROOT):
     row = qualify.execute(label, [str(x) for x in command], out, timeout, marker=marker, cwd=cwd)
     if row["status"] != "pass":
         print("M5_FAILURE_TAIL "+label, flush=True)
-        print((out/(label+".log")).read_text(errors="replace")[-12000:], flush=True)
+        print((out/(label+".log")).read_text(encoding="utf-8", errors="replace")[-12000:], flush=True)
     require(row["status"]=="pass", label+" failed; original receipt retained")
     return row
 
@@ -175,9 +198,43 @@ def native(args):
             "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
             *world_objects,"-o",owner],out))
     records.append(execute_native("native-owner",owner,out,1200))
+    renaissance=out/("native-renaissance-owner"+suffix)
+    records.append(compile_native("compile-native-renaissance-owner",
+        [compiler,*flags,"tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",*object_files]+
+        (["/Fe:"+str(renaissance)] if mode=="msvc" else ["-o",str(renaissance)]),out))
+    records.append(execute_native("native-renaissance-owner",renaissance,out,1200))
+    for line in (out/"native-renaissance-owner.log").read_text(encoding="utf-8").splitlines():
+        if line.startswith("{"):
+            print("M5_NATIVE_RENAISSANCE_OBSERVATION "+json.dumps({"source":identity["commit"],
+                "tree":identity["tree"],"mode":mode,"observation":json.loads(line)},sort_keys=True),flush=True)
+
+    # Accepted main #920 shares World storage and execution with destruction.
+    # Reuse only this job's exact-mode World objects, and execute the complete
+    # actual native registry without a case filter on the combined source.
+    declared=re.search(r"^TEST_SOURCES := (.+)$",(ROOT/"Makefile").read_text(),re.MULTILINE)
+    require(declared is not None,"Native foundation build registry is unavailable")
+    test_sources=declared.group(1).split()
+    require(len(set(test_sources))==len(test_sources) and all(
+        re.fullmatch(r"native/tests/test_[a-z0-9_]+\.cpp",p) and (ROOT/p).is_file() for p in test_sources),
+        "Native foundation build input registry changed")
+    required_foundation=foundation_cases(ROOT)
+    foundation=out/("native-foundation"+suffix)
+    records.append(compile_native("compile-native-foundation",[compiler,*flags,
+        "native/src/render_snapshot.cpp","native/src/c_api.cpp",*test_sources,*object_files[:len(WORLD)]]+
+        (["/Fe:"+str(foundation)] if mode=="msvc" else ["-o",str(foundation)]),out))
+    records.append(execute_native("native-foundation",foundation,out,2400))
+    foundation_text=(out/"native-foundation.log").read_text(encoding="utf-8").replace("\r\n","\n")
+    foundation_result=reduce_foundation(foundation_text,required_foundation)
+    foundation_result["adverse_controls"]=foundation_adverse(foundation_text,required_foundation)
+    foundation_result.update(source=identity["commit"],tree=identity["tree"],mode=mode,
+        registry=required_foundation,build_inputs=test_sources,binary_sha256=digest(foundation))
+    write(out/"native-foundation-reduction.json",foundation_result)
+    print("M5_NATIVE_FOUNDATION "+json.dumps(foundation_result,sort_keys=True),flush=True)
+
     require(source()==identity,"Native source changed during execution")
     summary={"schema":"cybersand.m5.synthesis-native-campaign.v1","source":identity["commit"],
         "tree":identity["tree"],"mode":mode,"ok":True,"records":records,"ordinary_objectshard_tests":list(OBJECT_TESTS),
+        "native_foundation":foundation_result,
         "scope":"Native Registry/World and value oracles; synthetic physical receipts",
         "actual_engine":"NOT_RUN_IN_THIS_JOB"}
     write(out/"native-campaign.json",summary)
@@ -264,20 +321,22 @@ def engine(args):
         filename,marker=specification.split("=",1)
         suffix="tscn" if is_scene else "gd"
         require(re.fullmatch(r"[a-zA-Z0-9_]+\."+suffix,filename) is not None and marker,"Invalid registered test")
-        require(not is_scene or filename=="object_shard_m5_synthesis.tscn", "Unregistered experimental scene")
+        require(not is_scene or filename in ("object_shard_m5_synthesis.tscn","object_shard_m5_destruction.tscn"), "Unregistered experimental scene")
         path=ROOT/("godot" if is_scene else "godot/tests")/filename
         require(path.is_file(),"Registered engine test missing: "+filename)
         label=Path(filename).stem
-        command=[*prefix,"res://"+filename,"--","--rapier-production-owned","--m5-synthesis-smoke"] if is_scene else \
+        command=[*prefix,"res://"+filename,"--","--rapier-production-owned",("--m5-renaissance-smoke" if filename=="object_shard_m5_destruction.tscn" else "--m5-synthesis-smoke")] if is_scene else \
             [*prefix,"--script","res://tests/"+filename,"--","--rapier-production-owned"]
         row=qualify.execute(label,[str(x) for x in command],out,1200,marker=marker)
         report=None;reduction=None
         try:
-            log_text=(out/(label+".log")).read_text(errors="replace")
+            log_text=(out/(label+".log")).read_text(encoding="utf-8", errors="replace")
             observed=[line[len(marker)+1:] for line in log_text.splitlines() if line.startswith(marker+" ")]
             if len(observed)==1:
                 report=json.loads(observed[0])
                 write(out/(label+".terminal.json"),report)
+                if row["status"]!="pass":
+                    print("M5_FAILURE_SUMMARY "+json.dumps({"test":filename,"checks":report.get("checks"),"failures":report.get("failures",[])[:40]},sort_keys=True))
             require(row["status"]=="pass","Actual engine process failed")
             report=terminal(log_text,marker)
             if marker=="M5_SYNTHESIS_RESULT":
@@ -298,6 +357,67 @@ def engine(args):
                 reduction=reduce_cost_scopes(report)
             elif marker=="M5_SYNTHESIS_NATIVE_POPULATION":
                 reduction=reduce_native_population(report)
+            elif marker=="M5_RENAISSANCE_NATIVE":
+                reduction=reduce_renaissance_native(report)
+                reduction["adverse_controls"]=native_renaissance_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMPACT_RESULT":
+                reduction=reduce_micro_roster(report)
+                reduction["adverse_controls"]=micro_roster_adverse(report)
+            elif marker=="M5_RENAISSANCE_REUSE_RESULT":
+                reduction=reduce_micro_reuse(report)
+                reduction["adverse_controls"]=micro_reuse_adverse(report)
+            elif marker=="M5_RENAISSANCE_CONTACT_RESULT":
+                reduction=reduce_micro_contacts(report)
+                reduction["adverse_controls"]=micro_contacts_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMMON_RESULT":
+                reduction=reduce_common_renaissance(report)
+                write(out/"common-405-renaissance-execution-register.json",annotate_partial(reduction,{
+                    "source":identity["commit"],"tree":identity["tree"],"platform":args.platform,
+                    "native_runtime_sha256":native_record["runtime_sha256"],"log_sha256":row["log_sha256"],
+                    "test":filename,"workflow_run":os.environ.get("GITHUB_RUN_ID"),
+                    "workflow_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}))
+            elif marker=="M5_RENAISSANCE_NATIVE_CHEMISTRY":
+                reduction=reduce_native_material_chemistry(report)
+                reduction["adverse_controls"]=native_material_chemistry_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_WAKE":
+                reduction=reduce_native_wake(report)
+                reduction["adverse_controls"]=native_wake_adverse(report)
+            elif marker=="M5_RENAISSANCE_MIXED_RESULT":
+                reduction=reduce_continuing_mixed(report)
+                reduction["adverse_controls"]=continuing_mixed_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMPACT_COST_RESULT":
+                reduction=reduce_compact_cost_scopes(report)
+                reduction["adverse_controls"]=compact_cost_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_4096":
+                reduction=reduce_native_population_4096(report)
+                reduction["adverse_controls"]=native_population_4096_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_CONTACT":
+                reduction=reduce_native_contact_support(report)
+                reduction["adverse_controls"]=native_contact_support_adverse(report)
+            elif marker=="M5_RENAISSANCE_BATCH_RESULT":
+                reduction=reduce_transition_queue(report)
+                reduction["adverse_controls"]=transition_queue_adverse(report)
+            elif marker=="M5_RENAISSANCE_CUT_GEOMETRY_RESULT":
+                reduction=reduce_cut_geometry_boundaries(report)
+                reduction["adverse_controls"]=cut_geometry_adverse(report)
+            elif marker=="M5_RENAISSANCE_TOOLS_RESULT":
+                reduction=reduce_destruction_tools(report)
+                reduction["adverse_controls"]=destruction_tools_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_AUTHORING_RESULT":
+                reduction=reduce_native_authoring(report)
+                reduction["adverse_controls"]=native_authoring_adverse(report)
+            elif marker=="M5_RENAISSANCE_MATCHED_CONTACTS_RESULT":
+                reduction=reduce_matched_contacts(report)
+                reduction["adverse_controls"]=matched_contacts_adverse(report)
+            elif marker=="M5_RENAISSANCE_POLICY_RESULT":
+                reduction=reduce_representation_policy(report)
+                reduction["adverse_controls"]=representation_policy_adverse(report)
+            elif marker=="M5_RENAISSANCE_CRUMBLE_RESULT":
+                reduction=reduce_brick_crumble(report)
+                reduction["adverse_controls"]=brick_crumble_adverse(report)
+            elif marker=="M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL":
+                reduction=reduce_original_input_refusal(report)
+                reduction["adverse_controls"]=original_input_refusal_adverse(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":
@@ -329,15 +449,26 @@ def engine(args):
             if isinstance(report,dict):
                 print("M5_FAILURE_SUMMARY "+json.dumps({"test":filename,"ok":report.get("ok"),
                     "checks":report.get("checks"),"failures":report.get("failures",[])},sort_keys=True),flush=True)
+            if isinstance(report,dict):
+                for failed_record in report.get("records",[]):
+                    if failed_record.get("failure"):
+                        print("M5_FAILURE_DETAIL "+json.dumps({"test":filename,
+                            "case_id":failed_record.get("case_id"),"failure":failed_record["failure"]},sort_keys=True),flush=True)
+                    for refusal in failed_record.get("retirement_refusals",[])[-2:]:
+                        print("M5_RETIREMENT_REFUSAL "+json.dumps(refusal,sort_keys=True),flush=True)
             print("M5_FAILURE_TAIL "+label+": "+str(error),flush=True)
-            print((out/(label+".log")).read_text(errors="replace")[-12000:],flush=True)
+            print((out/(label+".log")).read_text(encoding="utf-8", errors="replace")[-12000:],flush=True)
         results.append({"test":filename,"test_sha256":digest(path),"process":row,"report":report,
             "independent_reduction":reduction})
+    accepted_foundation = run_accepted_foundation(ROOT, prefix, out, qualify.execute) if args.accepted_foundation else None
+    if accepted_foundation is not None:
+        errors.extend(accepted_foundation["errors"])
     require(source()==identity,"Source changed during actual-engine execution")
     summary={"schema":"cybersand.m5.synthesis-engine-campaign.v1","source":identity["commit"],
         "tree":identity["tree"],"platform":args.platform,"ok":not errors,"results":results,"errors":errors,
         "native_runtime_sha256":native_record["runtime_sha256"],"rapier_runtime_sha256":rapier["sha256"],
-        "physical_owner_acceptance":False,"disposition":"EXPERIMENTAL_DRAFT_HOLD"}
+        "physical_owner_acceptance":False,"disposition":"EXPERIMENTAL_DRAFT_HOLD",
+        "accepted_foundation":accepted_foundation}
     write(out/"engine-campaign.json",summary)
     print("M5_ENGINE_CAMPAIGN "+json.dumps({"source":identity["commit"],"platform":args.platform,
         "ok":summary["ok"],"errors":errors}),flush=True)
@@ -355,6 +486,7 @@ def main():
     e.add_argument("--native-manifest",type=Path,required=True)
     e.add_argument("--test",action="append",required=True);e.add_argument("--output",type=Path,required=True)
     e.add_argument("--scene",action="append",default=[])
+    e.add_argument("--accepted-foundation",action="store_true")
     args=parser.parse_args();{"native":native,"build":build,"engine":engine}[args.command](args)
 
 if __name__=="__main__": main()

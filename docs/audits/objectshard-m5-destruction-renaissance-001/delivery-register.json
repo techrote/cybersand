@@ -1,0 +1,32 @@
+{
+  "schema": "cybersand.m5.renaissance.delivery-register.v1",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "executed_tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "qualification_run": 47485245231,
+  "produced_windows_evaluator": {
+    "file": "CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b.zip",
+    "bytes": 121598572,
+    "sha256": "72883babdd46d3274a99b72f407995739b7ad71382692c1df8722fbd67f81dbe",
+    "manifest_sha256": "5d82f3faa4f4c3814a8743c5f8c53f0c69c87b832eb590bbcc8b453600012887",
+    "manifest_entries": 1842,
+    "hosted_artifact_id": 15918951351,
+    "hosted_artifact_sha256": "ff5ae8dccf6c799f54c5d8f55c19ea49bb9d700db9cfa8562ac115ea26b12034",
+    "owner_download_url": "https://chatgpt.com/library?file_id=libfile_9a517fdefb5c819196ed7b08996624f8&account_id=personal",
+    "produced_archive_repacked": false,
+    "independent_review": "checkpoint-i-package-review.json",
+    "principal_original_compressed_artifact_review": "checkpoint-i-principal-artifact-byte-readback.json"
+  },
+  "companion_guide": "owner-guide.md",
+  "evidence_replay": "evidence-replay.md",
+  "raw_archive_publication": "Final PR924 delivery links identify the separately preserved raw replay bundle, including original hosted ZIPs, the local causal archive and the final published audit snapshot. The bundle manifest binds the exact audit commit/tree without a self-referential archive hash.",
+  "local_causal_archive": {
+    "file": "CyberSand-M5-Renaissance-Local-Causal-Evidence-G.tar.gz",
+    "bytes": 4912874,
+    "sha256": "e2b697ee664d1d741c060a13e1428d1ca0293e03569e8dba9f90dc4a09d9d9fe",
+    "owner_download_url": "https://chatgpt.com/library?file_id=libfile_5615ca3becac8191bf15e4299fd64de3&account_id=personal",
+    "scope": "Original local causal failures and corrections; mixed F runtime/G script diagnostics remain separately attributed"
+  },
+  "owner_hardware_acceptance": false,
+  "production_admission": false
+}

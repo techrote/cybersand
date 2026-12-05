@@ -472,7 +472,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
         return false;
     }
     if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
-        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
         last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
         return false;
     }
@@ -2441,7 +2441,7 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         return false;
     }
     if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
-        (!object_shard_m5_ || object_shard_m5_->micro_resource_retirement.is_empty())) {
+        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
         last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
         return false;
     }
@@ -3163,6 +3163,12 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     construction["workbench_face_period"] = static_cast<std::int64_t>(config.ballistic_water.face_period);
     construction["workbench_face_min_height"] = static_cast<std::int64_t>(config.ballistic_water.face_min_height);
     construction["pressure_gas_compartment_capacity"] = static_cast<std::int64_t>(config.pressure_gas_compartment_capacity);
+    construction["pressure_gas_cadence"] = static_cast<std::int64_t>(config.pressure_gas_cadence);
+    construction["pressure_gas_atmosphere_recheck"] = static_cast<std::int64_t>(config.pressure_gas_atmosphere_recheck);
+    construction["pressure_gas_atmosphere_cells"] = static_cast<std::int64_t>(config.pressure_gas_atmosphere_cells);
+    construction["pressure_bulk_transport"] = config.pressure_bulk_transport;
+    construction["pressure_bulk_ballistic_pour"] = static_cast<std::int64_t>(config.pressure_bulk_ballistic_pour);
+    construction["pressure_bulk_inertia"] = config.pressure_bulk_inertia;
     out["construction_options"] = construction;
     out["scheduling_core_size"] = static_cast<std::int64_t>(config.scheduling_core_size);
     out["version"] = static_cast<std::int64_t>(cybersand::WaveFlowParameters::kVersion);

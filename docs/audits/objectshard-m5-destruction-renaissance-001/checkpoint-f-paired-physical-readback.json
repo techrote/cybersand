@@ -1,0 +1,895 @@
+{
+  "schema": "cybersand.m5.renaissance.paired-physical-independent-readback.v1",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "reviewer": "Specialist B: compact mechanics; independent execution comes from hosted Linux job and separately authored raw-data oracle",
+  "executed_source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "executed_tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c",
+  "workflow_run": "47478855692",
+  "job": "145544714988",
+  "job_url": "https://github.com/techrote/cybersand/actions/runs/47478855692/job/145544714988",
+  "source_test": "godot/tests/test_object_shard_m5_matched_contacts.gd",
+  "independent_oracle": "tools/objectshard_m5/synthesis_qualification/reduce_matched_contacts.py",
+  "artifact_independent_extraction": "PASS_EXTRACTED_RAW_TERMINAL_AND_POSITIVE_ORACLE_REPLAY",
+  "actual_executions": 16,
+  "actual_native_intervals": 2880,
+  "matched_supplementary_pairs": 8,
+  "original405_matched_executions": 0,
+  "actual_schedule_observation": "PASS",
+  "complete_material_custody": "PASS",
+  "exact_installed_geometry_and_mass": "PASS",
+  "adverse_control_count": 30,
+  "adverse_controls": [
+    "changed_registered_input",
+    "lost_actual_source_cell",
+    "changed_actual_source_mass",
+    "wrong_actual_cut",
+    "changed_canonical_schedule",
+    "changed_observed_full_schedule",
+    "stale_schedule_frontier",
+    "invented_future_schedule",
+    "missing_actual_child",
+    "wrong_actual_child_space",
+    "changed_actual_shape_basis",
+    "phantom_actual_shape",
+    "changed_actual_mass",
+    "changed_actual_inertia",
+    "changed_actual_compact_direct_com",
+    "changed_actual_collision_policy",
+    "unattributed_actual_contact",
+    "lost_retained_full_resource",
+    "lost_native_inventory",
+    "changed_actual_terrain_basis",
+    "lost_completed_cohort",
+    "duplicated_native_interval",
+    "duplicated_mechanical_interval",
+    "lost_compact_atom",
+    "stale_compact_generation",
+    "stale_compact_cohort",
+    "wrong_completed_compact_pose",
+    "missing_actual_shutdown",
+    "invented_natural_retirement",
+    "relabelled_original405"
+  ],
+  "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE",
+  "historical_adverse_comparisons": "PRESERVED",
+  "cases": [
+    {
+      "case_id": "M5-R9-paired-actual-17-compact-floor-rest-001",
+      "original_reference_ids": [
+        "M5-v1-0231-17-compact-43-rest"
+      ],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 180,
+      "position_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0
+      },
+      "orientation_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0
+      },
+      "linear_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 0
+      },
+      "angular_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 0
+      },
+      "contact_category_disagreement_intervals": 0,
+      "sleep_disagreement_intervals": 0,
+      "parent_actual_rotation": 0,
+      "parent_actual_linear_velocity": [
+        0,
+        0
+      ],
+      "parent_actual_angular_velocity": 0,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    },
+    {
+      "case_id": "M5-R9-paired-actual-32-compact-floor-rest-001",
+      "original_reference_ids": [
+        "M5-v1-0291-32-compact-43-rest"
+      ],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 180,
+      "position_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0
+      },
+      "orientation_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0
+      },
+      "linear_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 0
+      },
+      "angular_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 0
+      },
+      "contact_category_disagreement_intervals": 0,
+      "sleep_disagreement_intervals": 0,
+      "parent_actual_rotation": 0,
+      "parent_actual_linear_velocity": [
+        0,
+        0
+      ],
+      "parent_actual_angular_velocity": 0,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    },
+    {
+      "case_id": "M5-R9-paired-actual-17-splinter-wall-rotation-001",
+      "original_reference_ids": [
+        "M5-v1-0250-17-splinter-43-parent_rotation"
+      ],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 44,
+      "position_difference": {
+        "p50": 0.16486715268691657,
+        "p95": 0.1867773660795048,
+        "p99": 0.22175919294482832,
+        "rms": 0.14099182197049603,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0.24140211196749747
+      },
+      "orientation_difference": {
+        "p50": 0.02027946710586548,
+        "p95": 0.021299362182617188,
+        "p99": 0.029716134071350098,
+        "rms": 0.016109317310685843,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0.03018099069595337
+      },
+      "linear_velocity_difference": {
+        "p50": 0.008738654698336982,
+        "p95": 1.585226937525935,
+        "p99": 3.9116218816876773,
+        "rms": 0.9051527147215409,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 8.469947794444552
+      },
+      "angular_velocity_difference": {
+        "p50": 0.0005981139838695526,
+        "p95": 0.15879570256220177,
+        "p99": 0.6538422405719757,
+        "rms": 0.11521134537348429,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 1.1713330149650574
+      },
+      "contact_category_disagreement_intervals": 24,
+      "sleep_disagreement_intervals": 4,
+      "parent_actual_rotation": 0.019999992102384567,
+      "parent_actual_linear_velocity": [
+        23.97527411167239,
+        -0.13988364527743544
+      ],
+      "parent_actual_angular_velocity": 1.2000000476837158,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    },
+    {
+      "case_id": "M5-R9-paired-actual-32-splinter-wall-rotation-001",
+      "original_reference_ids": [
+        "M5-v1-0310-32-splinter-43-parent_rotation"
+      ],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 78,
+      "position_difference": {
+        "p50": 0.15091948014686876,
+        "p95": 0.16735087247012717,
+        "p99": 0.3330316725793884,
+        "rms": 0.12256033178570229,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0.3988239604551126
+      },
+      "orientation_difference": {
+        "p50": 2.847375799319707e-05,
+        "p95": 0.0027639875188469887,
+        "p99": 0.021135508715815376,
+        "rms": 0.003780408484754406,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0.038934036158025265
+      },
+      "linear_velocity_difference": {
+        "p50": 7.530019312687943e-09,
+        "p95": 0.005243965883673737,
+        "p99": 2.60541729848838,
+        "rms": 5.055562035520558,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 67.7233925986022
+      },
+      "angular_velocity_difference": {
+        "p50": 6.233945998301849e-10,
+        "p95": 0.0031379727739454383,
+        "p99": 0.09280776977539062,
+        "rms": 0.3083175474326832,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 4.133376240730286
+      },
+      "contact_category_disagreement_intervals": 104,
+      "sleep_disagreement_intervals": 0,
+      "parent_actual_rotation": 0.019999990239739418,
+      "parent_actual_linear_velocity": [
+        23.980262068316605,
+        -0.07987740713216489
+      ],
+      "parent_actual_angular_velocity": 1.1999999284744263,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    },
+    {
+      "case_id": "M5-R9-paired-actual-17-L-floor-rotation-001",
+      "original_reference_ids": [
+        "M5-v1-0265-17-L-43-parent_rotation"
+      ],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 180,
+      "position_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0
+      },
+      "orientation_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0
+      },
+      "linear_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 0
+      },
+      "angular_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 0
+      },
+      "contact_category_disagreement_intervals": 0,
+      "sleep_disagreement_intervals": 0,
+      "parent_actual_rotation": 0.024999983608722687,
+      "parent_actual_linear_velocity": [
+        -0.03414683453909711,
+        -0.18739862681321082
+      ],
+      "parent_actual_angular_velocity": 1.5,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    },
+    {
+      "case_id": "M5-R9-paired-actual-32-L-steps-rotation-001",
+      "original_reference_ids": [
+        "M5-v1-0325-32-L-43-parent_rotation"
+      ],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 180,
+      "position_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0
+      },
+      "orientation_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0
+      },
+      "linear_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 0
+      },
+      "angular_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 0
+      },
+      "contact_category_disagreement_intervals": 0,
+      "sleep_disagreement_intervals": 0,
+      "parent_actual_rotation": 0.024999983608722687,
+      "parent_actual_linear_velocity": [
+        11.963772503637161,
+        -3.13609123804339
+      ],
+      "parent_actual_angular_velocity": 1.5,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    },
+    {
+      "case_id": "M5-R9-paired-actual-17-irregular-floor-rotation-001",
+      "original_reference_ids": [
+        "M5-v1-0280-17-irregular-43-parent_rotation"
+      ],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 180,
+      "position_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0
+      },
+      "orientation_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0
+      },
+      "linear_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 0
+      },
+      "angular_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 0
+      },
+      "contact_category_disagreement_intervals": 0,
+      "sleep_disagreement_intervals": 0,
+      "parent_actual_rotation": 0.033333294093608856,
+      "parent_actual_linear_velocity": [
+        -0.040487732097226274,
+        -0.24554798623010604
+      ],
+      "parent_actual_angular_velocity": 2,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    },
+    {
+      "case_id": "M5-R9-paired-actual-32-hollow-steps-rotation-001",
+      "original_reference_ids": [],
+      "supplementary_actual_preparation": "MATCHED",
+      "original405_matched_status": "NOT_RUN",
+      "intervals": 180,
+      "equal_exported_motion_intervals": 180,
+      "position_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells",
+        "worst": 0
+      },
+      "orientation_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians",
+        "worst": 0
+      },
+      "linear_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "cells/second",
+        "worst": 0
+      },
+      "angular_velocity_difference": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "rms": 0,
+        "samples": 180,
+        "units": "radians/second",
+        "worst": 0
+      },
+      "contact_category_disagreement_intervals": 0,
+      "sleep_disagreement_intervals": 0,
+      "parent_actual_rotation": 0.016666661947965622,
+      "parent_actual_linear_velocity": [
+        5.975592364876074,
+        -0.09000658512315574
+      ],
+      "parent_actual_angular_velocity": 1,
+      "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+    }
+  ],
+  "scope": [
+    "Eight exactly paired supplementary actual preparation sequences; not full execution of original405 initial conditions.",
+    "Actual canonical payloads and clocks, retained source custody, installed exact geometry, configured and effective mass properties, same-space resources, completed motion/contact cohorts and actual disposal are independently reduced.",
+    "Six pairs exported identical motion for all180 intervals. Both rotating splinters diverged; their worst differences and contact disagreements remain visible.",
+    "No physical equivalence tolerance is admitted. Matching material custody does not establish mechanical fidelity.",
+    "Actual selected-backend CCD readback is mode1 in both representations. An enabled mode does not establish general rigid-body CCD.",
+    "All original405 matched statuses remain unchanged. Original17/32 adverse comparisons are preserved.",
+    "The overall F Linux engine job failed only the separately added ordinary launcher harness lacking its required --workbench argument. All38 destruction/owner processes and35 reductions passed; the harness correction requires successor execution."
+  ],
+  "cross_review": "Specialist C reviewed the paired fixture/oracle before F and required effective direct-state COM binding plus an adverse mutation; both are present in F. Principal independently read the hosted Linux success.",
+  "raw_terminal_checks": 4970,
+  "process_log_sha256": "23ccae1041c92e24a03ed81a90e8d2f9ba46464994b6d2c8ba0f9db909910afa",
+  "engine_archive_sha256": "927cbbf6e9e70e39d6bd216bc995acc953ecdc9492a99ab648f6daa0a1b32aaa",
+  "native_runtime_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+  "independently_checked_source_inputs": [
+    {
+      "path": "godot/tests/test_object_shard_m5_matched_contacts.gd",
+      "sha256": "c837273344330ba47cbeed28ddc2b7a5d3ccddb0c7d98bbef556eca66f60d2ec"
+    },
+    {
+      "path": "godot/tests/fixtures/object_shard_m5_matched_contacts.json",
+      "sha256": "699b95da56434ac6bce29599f8b49cc3f37519e277efce010cb1155d34a38b63"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_matched_contacts.py",
+      "sha256": "fb49c849fab3ec7ca4fb37c7ad3736dccbd114bec780050782032d45fcab2161"
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/matched_contacts_inputs.py",
+      "sha256": "c6f384dd90830bb9998ce871743305f62a062b43380f3a659cefd3c3f21f2158"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_full_payload_readback.inc",
+      "sha256": "608475d2fc719c16965967d6e784156c7ccf67bb30c75731e60a518afe820444"
+    },
+    {
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "sha256": "9a14aa9b4fbf211ae2abf9670cff4562320546536b05f33e6fb6272f171f232d"
+    },
+    {
+      "path": "godot/scripts/object_shard_microfragment_destination.gd",
+      "sha256": "fa0e95e741176116071f5ec74ef7592a475ab676381c8861e902382d528d9edc"
+    },
+    {
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "sha256": "3e1b7586242824f256ac0ddbfd3545fc9e63b0f2e629fa4a64a32b7a95495a65"
+    }
+  ],
+  "positive_raw_replay_sha256": "1050c192e5ba1400f0307b6d64de5f3e9a608ae2a0d9e1c211092f0b3df86989",
+  "adverse_execution": "30 controls executed in original exact-source hosted process; local artifact replay reran positive reduction only",
+  "windows_independent_log_readback": {
+    "job": "145547151851",
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/47478855692/job/145547151851",
+    "readback": "INDEPENDENT_HOSTED_JOB_LOG; artifact byte extraction is a separate custody gate",
+    "ok": true,
+    "actual_executions": 16,
+    "actual_native_intervals": 2880,
+    "matched_supplementary_pairs": 8,
+    "adverse_controls": 30,
+    "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE",
+    "cases": [
+      {
+        "case_id": "M5-R9-paired-actual-17-compact-floor-rest-001",
+        "equal_exported_motion_intervals": 180,
+        "position_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0
+        },
+        "linear_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 0
+        },
+        "orientation_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0
+        },
+        "angular_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 0
+        },
+        "contact_category_disagreement_intervals": 0,
+        "sleep_disagreement_intervals": 0
+      },
+      {
+        "case_id": "M5-R9-paired-actual-32-compact-floor-rest-001",
+        "equal_exported_motion_intervals": 180,
+        "position_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0
+        },
+        "linear_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 0
+        },
+        "orientation_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0
+        },
+        "angular_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 0
+        },
+        "contact_category_disagreement_intervals": 0,
+        "sleep_disagreement_intervals": 0
+      },
+      {
+        "case_id": "M5-R9-paired-actual-17-splinter-wall-rotation-001",
+        "equal_exported_motion_intervals": 44,
+        "position_difference": {
+          "p50": 0.16486678746624525,
+          "p95": 0.1867773660795048,
+          "p99": 0.221759112680617,
+          "rms": 0.14099176619794898,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0.24140202879580241
+        },
+        "linear_velocity_difference": {
+          "p50": 0.008738654698336982,
+          "p95": 1.585226937525935,
+          "p99": 3.9116218816876773,
+          "rms": 0.9051527147215409,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 8.469947794444552
+        },
+        "orientation_difference": {
+          "p50": 0.02027946710586548,
+          "p95": 0.021299362182617188,
+          "p99": 0.029716134071350098,
+          "rms": 0.016109306995240852,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0.030180931091308594
+        },
+        "angular_velocity_difference": {
+          "p50": 0.0005981139838695526,
+          "p95": 0.15879570256220177,
+          "p99": 0.6538422405719757,
+          "rms": 0.11521134537348429,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 1.1713330149650574
+        },
+        "contact_category_disagreement_intervals": 24,
+        "sleep_disagreement_intervals": 4
+      },
+      {
+        "case_id": "M5-R9-paired-actual-32-splinter-wall-rotation-001",
+        "equal_exported_motion_intervals": 78,
+        "position_difference": {
+          "p50": 0.15091948014686876,
+          "p95": 0.16735087360144776,
+          "p99": 0.3330316725793884,
+          "rms": 0.12256033238381442,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0.3988239604551126
+        },
+        "linear_velocity_difference": {
+          "p50": 7.530019312687943e-09,
+          "p95": 0.005243965883673737,
+          "p99": 2.60541729848838,
+          "rms": 5.055562035520558,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 67.7233925986022
+        },
+        "orientation_difference": {
+          "p50": 2.847375799319707e-05,
+          "p95": 0.0027639875188469887,
+          "p99": 0.021135508715815376,
+          "rms": 0.0037804085168043977,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0.03893403627444059
+        },
+        "angular_velocity_difference": {
+          "p50": 6.233945998301849e-10,
+          "p95": 0.0031379727739454383,
+          "p99": 0.09280776977539062,
+          "rms": 0.3083175474326832,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 4.133376240730286
+        },
+        "contact_category_disagreement_intervals": 104,
+        "sleep_disagreement_intervals": 0
+      },
+      {
+        "case_id": "M5-R9-paired-actual-17-L-floor-rotation-001",
+        "equal_exported_motion_intervals": 180,
+        "position_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0
+        },
+        "linear_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 0
+        },
+        "orientation_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0
+        },
+        "angular_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 0
+        },
+        "contact_category_disagreement_intervals": 0,
+        "sleep_disagreement_intervals": 0
+      },
+      {
+        "case_id": "M5-R9-paired-actual-32-L-steps-rotation-001",
+        "equal_exported_motion_intervals": 180,
+        "position_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0
+        },
+        "linear_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 0
+        },
+        "orientation_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0
+        },
+        "angular_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 0
+        },
+        "contact_category_disagreement_intervals": 0,
+        "sleep_disagreement_intervals": 0
+      },
+      {
+        "case_id": "M5-R9-paired-actual-17-irregular-floor-rotation-001",
+        "equal_exported_motion_intervals": 180,
+        "position_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0
+        },
+        "linear_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 0
+        },
+        "orientation_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0
+        },
+        "angular_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 0
+        },
+        "contact_category_disagreement_intervals": 0,
+        "sleep_disagreement_intervals": 0
+      },
+      {
+        "case_id": "M5-R9-paired-actual-32-hollow-steps-rotation-001",
+        "equal_exported_motion_intervals": 180,
+        "position_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells",
+          "worst": 0
+        },
+        "linear_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "cells/second",
+          "worst": 0
+        },
+        "orientation_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians",
+          "worst": 0
+        },
+        "angular_velocity_difference": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "rms": 0,
+          "samples": 180,
+          "units": "radians/second",
+          "worst": 0
+        },
+        "contact_category_disagreement_intervals": 0,
+        "sleep_disagreement_intervals": 0
+      }
+    ]
+  },
+  "cross_platform_scope": "Both actual-engine platforms passed sixteen paired executions and thirty adverse controls. Six pairs exported identical within-platform motion; both rotating splinters diverged on each platform. No cross-platform bitwise equivalence or owner-hardware acceptance is claimed."
+}

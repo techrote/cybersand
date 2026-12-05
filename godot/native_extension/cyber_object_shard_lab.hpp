@@ -66,7 +66,7 @@ private:
     [[nodiscard]] Dictionary fail(const char* reason);
     [[nodiscard]] Dictionary advance_native(const Array& poses, bool semantic_step,
         const String& constraint_policy = String(), const Array& owner_ids = Array(),
-        const cybersand::object_shard::MicrofragmentObservation* micro = nullptr);
+        std::span<const cybersand::object_shard::MicrofragmentObservation> micro = {});
 };
 
 } // namespace godot

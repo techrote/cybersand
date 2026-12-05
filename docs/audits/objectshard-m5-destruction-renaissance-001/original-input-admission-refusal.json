@@ -1,0 +1,396 @@
+{
+  "actual_findings": [
+    "Application attachment at completed native tick zero returns SameWorldAttachmentRefused without material mutation, clock advancement or resource creation.",
+    "After one actual native tick, the identical occupied input promotes to one full body without an extra retained parent. Actual source atom observations report incarnation2/birth1/due2.",
+    "Actual whole-parent inspection, native preparation and compact preparation each refuse Unsupported. Source material, physical resource, geometry and clocks remain unchanged."
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "execution": {
+    "completed_mechanical_steps_per_world": 0,
+    "completed_native_ticks_per_world": 1,
+    "path": "/tmp/m5-c-original-input-f-runtime/execution.log",
+    "returncode": 0,
+    "script_checks": 52,
+    "script_failures": 0,
+    "sha256": "3ebbc804142b208c8a9cae309737ded7051c461de943075ef4df932446f4eaef",
+    "worlds": 3
+  },
+  "independent_reduction": {
+    "cross_review": {
+      "actual_positive_and_all22_adverse_replay": "PASS_EQUAL_RESULT",
+      "independent_replay_sha256": "32a8fe0bbc01057fc43c46210c3b150dd8df1ad1294bcabec1bc8a0abc1bdcd6",
+      "reviewer": "Specialist B",
+      "source_review": "PASS_NO_BLOCKING_FINDINGS"
+    },
+    "path": "/tmp/m5-c-original-input-f-runtime/independent-reduction.json",
+    "result": {
+      "actual_input_refusal_cases": 3,
+      "adverse_controls": [
+        "changed_original_fixture",
+        "changed_original_digest",
+        "missing_zero_native_material",
+        "zero_refusal_advanced_time",
+        "zero_refusal_changed_world",
+        "zero_attachment_accepted",
+        "zero_owner_initialized",
+        "zero_physical_resource",
+        "skipped_native_frontier",
+        "extra_retained_full_parent",
+        "forged_actual_birth",
+        "forged_actual_incarnation",
+        "stale_full_payload_frontier",
+        "changed_actual_mass",
+        "whole_parent_capture_accepted",
+        "wrong_capture_refusal",
+        "missing_actual_refusal",
+        "refusal_acquired_custody",
+        "refusal_advanced_physics",
+        "changed_final_schedule",
+        "missing_actual_retirement",
+        "false_original_matched_pass"
+      ],
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "matched_executions": 0,
+      "ok": true,
+      "ordinary_identity_semantics": "UNCHANGED",
+      "original_fixture_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+      "records": [
+        {
+          "actual_tick_zero_attachment": "REFUSED_WITHOUT_MUTATION_OR_TIME",
+          "additional_retained_parent_cells": 0,
+          "atom_lineage": [
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "1",
+              "world_coordinate": [
+                64,
+                32
+              ]
+            }
+          ],
+          "case_id": "M5-v1-0006-1-single-43-rest",
+          "complete_material_custody": "PASS",
+          "fixture_sha256": "99a81e9bcbd3be92ce261a3271f54cb0b27d370a6f750d0625384843ff68cd67",
+          "matched_status": "NOT_RUN",
+          "mechanical_steps": 0,
+          "native_ticks": 1,
+          "ordinary_tick_one_source": "ACTUAL_GEOMETRY_MATERIAL_AND_SCHEDULE_READBACK",
+          "original_matched_physical_trajectory": "NOT_RUN",
+          "whole_parent_inspection_native_and_compact_preparation": "UNSUPPORTED_WITHOUT_MATERIAL_TRANSFER"
+        },
+        {
+          "actual_tick_zero_attachment": "REFUSED_WITHOUT_MUTATION_OR_TIME",
+          "additional_retained_parent_cells": 0,
+          "atom_lineage": [
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "1",
+              "world_coordinate": [
+                64,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "2",
+              "world_coordinate": [
+                65,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "3",
+              "world_coordinate": [
+                64,
+                33
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "4",
+              "world_coordinate": [
+                65,
+                33
+              ]
+            }
+          ],
+          "case_id": "M5-v1-0051-4-compact-43-rest",
+          "complete_material_custody": "PASS",
+          "fixture_sha256": "4596e33947aefa740f21b5a62fc643fbc153de5794fe9966f6ded5030764980b",
+          "matched_status": "NOT_RUN",
+          "mechanical_steps": 0,
+          "native_ticks": 1,
+          "ordinary_tick_one_source": "ACTUAL_GEOMETRY_MATERIAL_AND_SCHEDULE_READBACK",
+          "original_matched_physical_trajectory": "NOT_RUN",
+          "whole_parent_inspection_native_and_compact_preparation": "UNSUPPORTED_WITHOUT_MATERIAL_TRANSFER"
+        },
+        {
+          "actual_tick_zero_attachment": "REFUSED_WITHOUT_MUTATION_OR_TIME",
+          "additional_retained_parent_cells": 0,
+          "atom_lineage": [
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "1",
+              "world_coordinate": [
+                64,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "2",
+              "world_coordinate": [
+                65,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "3",
+              "world_coordinate": [
+                66,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "4",
+              "world_coordinate": [
+                67,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "5",
+              "world_coordinate": [
+                68,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "6",
+              "world_coordinate": [
+                69,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "7",
+              "world_coordinate": [
+                70,
+                32
+              ]
+            },
+            {
+              "actual": [
+                2,
+                1,
+                2
+              ],
+              "original": [
+                1,
+                0,
+                1
+              ],
+              "original_atom_id": "8",
+              "world_coordinate": [
+                71,
+                32
+              ]
+            }
+          ],
+          "case_id": "M5-v1-0126-8-splinter-43-rest",
+          "complete_material_custody": "PASS",
+          "fixture_sha256": "9d91383510bd605f9dd70975c67256ffa0738daaabb20725fd2dc6dd35c6590b",
+          "matched_status": "NOT_RUN",
+          "mechanical_steps": 0,
+          "native_ticks": 1,
+          "ordinary_tick_one_source": "ACTUAL_GEOMETRY_MATERIAL_AND_SCHEDULE_READBACK",
+          "original_matched_physical_trajectory": "NOT_RUN",
+          "whole_parent_inspection_native_and_compact_preparation": "UNSUPPORTED_WITHOUT_MATERIAL_TRANSFER"
+        }
+      ],
+      "schema": "cybersand.m5.original-input-admission-refusal.v1",
+      "scope": "Supplementary actual admission boundary; no schedule fabrication or matched comparison claim",
+      "source_runtime_custody": "REQUIRES_EXACT_BUILD_AND_LAUNCH_RECEIPTS"
+    },
+    "sha256": "32a8fe0bbc01057fc43c46210c3b150dd8df1ad1294bcabec1bc8a0abc1bdcd6"
+  },
+  "input_files": {
+    "fixture": {
+      "git_blob": "331f776d633d830ef21ef83cf6832f1598e061bb",
+      "path": "godot/tests/test_object_shard_m5_original_input_refusal.gd",
+      "sha256": "2526fa78b076330afd8e4ae9e194766b1b6bccb7a9f014d5706fa6da29558fe6"
+    },
+    "original_generator": {
+      "git_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+      "path": "tools/objectshard_m5/representation_transitions/fixtures.py",
+      "sha256": "11ac037a7826b2df9a613a320127bf046557b88aa3a43eb1bea43916c5541716"
+    },
+    "original_subset": {
+      "git_blob": "c8b418ec3f2587d8ee8729d9d2e6552644c11595",
+      "path": "godot/tests/fixtures/object_shard_m5_common_subset.json",
+      "sha256": "7b787d89e11158810a414699c5edf2034b6e4b3e356766039dfe070e20858ea7"
+    },
+    "reducer": {
+      "git_blob": "7bbc8b33fce2640d0e83fd1fa3444d246bee6ffd",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_original_input_refusal.py",
+      "sha256": "83307401367bd83b2ead68527d872e6f0d76c3b7ad621230dac23d4f1f9a937c"
+    }
+  },
+  "limitations": [
+    "No original matched physical trajectory was executed.",
+    "No atom schedule, incarnation or ordinary initialization rule was changed.",
+    "Native tick-zero material authoring does not confer coherent Registry ownership or a live mechanical resource.",
+    "The actual whole-parent capture refusal is an additional independent obstacle to matching original isolated input through the admitted M5 route."
+  ],
+  "original_405_status": {
+    "existing_partial_cases": "UNCHANGED",
+    "fully_matched_executions": 0,
+    "statuses": "ALL ORIGINAL FULLY MATCHED CASES REMAIN NOT_RUN"
+  },
+  "preserved_diagnostic_failure": {
+    "correction": "Exact signed 64-bit canonical decimal object-identity validation; unsigned material/world authority digests unchanged",
+    "reason": "Godot RefCounted ObjectID exported as signed GDScript int was incorrectly passed to unsigned canonical material-digest reader",
+    "runtime_or_fixture_change": false,
+    "stage": "first independent reduction"
+  },
+  "schema": "cybersand.m5.original-input-refusal-independent-readback.v1",
+  "source_causes": [
+    {
+      "contract": "object_shard_attach rejects completed_tick_index()==0 before attaching.",
+      "path": "godot/native_extension/cyber_native_cell_world.cpp"
+    },
+    {
+      "contract": "prepare_next and inspect_fragment refuse completed frontier zero; capture_component seeds at the actual completed tick.",
+      "path": "native/src/object_shard_coordinator.cpp"
+    },
+    {
+      "contract": "Shard::prepare allocates empty schedules with incarnation1; first identity-changing structural set_cell increments to2. Registry::capture_fragment requires split_pending and at least2 components and retains the largest.",
+      "path": "native/src/object_shard.cpp"
+    }
+  ],
+  "source_runtime": {
+    "compiled_native_inputs": 143,
+    "godot_executable": "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "runtime_input_verification": "independent source-matched F artifact readback; fixture/reducer are the subsequent G source candidate",
+    "runtime_path": "/tmp/m5-F-evidence/linux-native/libcybersand_native.linux.x86_64.so",
+    "runtime_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+    "selected_rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "source_commit": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+    "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c"
+  }
+}

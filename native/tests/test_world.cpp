@@ -4136,6 +4136,7 @@ void test_lcb_pressure_variants_obligation_acceptance();
 void test_lcb_pressure_variants_basins_acceptance();
 void test_lcb_pressure_variants_vent_acceptance();
 void test_pressure_moving_mask_retired_labels();
+void test_pf_renaissance_gas_modes();
 void test_lcb_pressure_wake_summaries();
 void test_lcb_pressure_gas_exact_hotpath();
 void test_lcb_pressure_moving_region();
@@ -4310,6 +4311,7 @@ int main(int argc, char** argv) {
         {"LCB-002 acceptance communicating narrow and broad passages", test_lcb_pressure_variants_basins_acceptance},
         {"LCB-002 acceptance isolated vent into certified target", test_lcb_pressure_variants_vent_acceptance},
         {"LCB-002 moving gas masks retire and preserve exact identities", test_pressure_moving_mask_retired_labels},
+        {"PF renaissance warm fixed-point gas and approximate gas modes", test_pf_renaissance_gas_modes},
         {"LCB-002 P1 wake summaries skip quiet scans and stay exact", test_lcb_pressure_wake_summaries},
         {"LCB-001 gas exact hotpath seams, masks and worker parity", test_lcb_pressure_gas_exact_hotpath},
         {"LCB-002 #201 moving region keeps exact warm pressure caches", test_lcb_pressure_moving_region},

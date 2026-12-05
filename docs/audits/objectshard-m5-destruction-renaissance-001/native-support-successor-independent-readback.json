@@ -1,0 +1,114 @@
+{
+  "actual_fixture_checks": 15328,
+  "adverse_evidence_controls": 21,
+  "automatic_wake": false,
+  "case_count": 6,
+  "failures": 0,
+  "fixture_and_reader_source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "fixture_sha256": "fef0a01a7df35746fb8a3fd44ae3f21c75148476a28ad57e924a47f80ec7c3cf",
+  "general_rigid_body_ccd": false,
+  "native_artifact_id": 15915206573,
+  "native_artifact_sha256": "3f25401fb48b88b68be5e1569f444603406717039981850e55107e9bd3380b0f",
+  "native_runtime_sha256": "84f075fa299e30b24cd17a8582cc55271c1e858538609de9e066db017a7960b9",
+  "native_source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+  "native_tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae",
+  "observations": [
+    {
+      "actual_adjacent_wall_contacts": 3,
+      "barrier_crossings": 0,
+      "case_id": "M5-R3-native-supported-contact-43-wall",
+      "geometry": "wall",
+      "hard_support_deposition": "PASS",
+      "inherited_motion_residual": [
+        0.0,
+        0.0
+      ],
+      "material": 43,
+      "material_custody": "PASS",
+      "native_intervals": 109,
+      "retained_after_wall_contact": 3
+    },
+    {
+      "actual_adjacent_wall_contacts": 3,
+      "barrier_crossings": 0,
+      "case_id": "M5-R3-native-supported-contact-43-ceiling",
+      "geometry": "ceiling",
+      "hard_support_deposition": "PASS",
+      "inherited_motion_residual": [
+        0.0,
+        0.0
+      ],
+      "material": 43,
+      "material_custody": "PASS",
+      "native_intervals": 114,
+      "retained_after_wall_contact": 3
+    },
+    {
+      "actual_adjacent_wall_contacts": 3,
+      "barrier_crossings": 0,
+      "case_id": "M5-R3-native-supported-contact-7-wall",
+      "geometry": "wall",
+      "hard_support_deposition": "PASS",
+      "inherited_motion_residual": [
+        0.0,
+        0.0
+      ],
+      "material": 7,
+      "material_custody": "PASS",
+      "native_intervals": 109,
+      "retained_after_wall_contact": 3
+    },
+    {
+      "actual_adjacent_wall_contacts": 3,
+      "barrier_crossings": 0,
+      "case_id": "M5-R3-native-supported-contact-7-ceiling",
+      "geometry": "ceiling",
+      "hard_support_deposition": "PASS",
+      "inherited_motion_residual": [
+        0.0,
+        0.0
+      ],
+      "material": 7,
+      "material_custody": "PASS",
+      "native_intervals": 114,
+      "retained_after_wall_contact": 3
+    },
+    {
+      "actual_adjacent_wall_contacts": 3,
+      "barrier_crossings": 0,
+      "case_id": "M5-R3-native-supported-contact-62-wall",
+      "geometry": "wall",
+      "hard_support_deposition": "PASS",
+      "inherited_motion_residual": [
+        0.0,
+        0.0
+      ],
+      "material": 62,
+      "material_custody": "PASS",
+      "native_intervals": 109,
+      "retained_after_wall_contact": 3
+    },
+    {
+      "actual_adjacent_wall_contacts": 3,
+      "barrier_crossings": 0,
+      "case_id": "M5-R3-native-supported-contact-62-ceiling",
+      "geometry": "ceiling",
+      "hard_support_deposition": "PASS",
+      "inherited_motion_residual": [
+        0.0,
+        0.0
+      ],
+      "material": 62,
+      "material_custody": "PASS",
+      "native_intervals": 114,
+      "retained_after_wall_contact": 3
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "positive_reduction_equals_author_reduction": true,
+  "raw_log_sha256": "c17c00046e9baa5606b030ce68ce29ec4de977265af401bcf6620d4a31111990",
+  "reader_sha256": "fdbea5a0fa2defa6049c510b2edaf60df4203094d3139014d7dd32e8d5f09fae",
+  "reviewer": "Specialist C",
+  "schema": "cybersand.m5.renaissance.native-support-successor-independent-readback.v1",
+  "scope": "Exact E Linux native and selected backend with corrected F script fixture/oracle. Preserves failed E fixture. Not qualification of combined F native source."
+}

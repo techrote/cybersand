@@ -1,0 +1,239 @@
+{
+  "schema": "cybersand.m5.old-law-contact-engine-control.v1",
+  "classification": "DIAGNOSTIC_KNOWN_ADVERSE",
+  "qualification": "Mixed-source diagnostic only; does not qualify checkpoint E runtime",
+  "script_base_source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+  "script_base_tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae",
+  "fixture_delta": "Root thin barriers to floor/World boundary; explicit typed interval commands; additional source-admission print",
+  "fixture_sha256": "37a031f05da27ad40e32ea8b17f19db38d37e7edfd2ea45a776daf54a244eff8",
+  "native_source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+  "native_tree": "377275886d8ea503f6af94c2719e08520217bc1b",
+  "native_sha256": "ddc759e895444e9254dd06f5f7f4d8cf77d6b340dbbdf8de960d93d04522b3fd",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "fixture_checks": 11380,
+  "fixture_failures": [
+    "actual motion toward adjacent observed Wall stops and remains live without stable support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "actual motion toward adjacent observed Wall stops and remains live without stable support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "actual motion toward adjacent observed Wall stops and remains live without stable support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "actual motion toward adjacent observed Wall stops and remains live without stable support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "actual motion toward adjacent observed Wall stops and remains live without stable support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "actual motion toward adjacent observed Wall stops and remains live without stable support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support",
+    "all final native fragments reach actual lower hard support"
+  ],
+  "raw_log_file": "old-law-contact-engine-control.log.gz",
+  "raw_log_sha256": "504d6851554b67882d517b11052c000295cacc3b0456ad9816c1cfba3f3f9e0e",
+  "compressed_log_sha256": "bf0a8c8ce5099328f9123cc9e4deef72cef87de661322dea646bbc91468e26b5",
+  "raw_log_bytes": 5993845,
+  "compressed_log_bytes": 172333,
+  "cases": [
+    {
+      "case_id": "M5-R3-native-supported-contact-43-wall",
+      "material": 43,
+      "geometry": "wall",
+      "completed_loaded_intervals": 106,
+      "stranded_cells": [
+        {
+          "x": 59,
+          "y": 60,
+          "material": 43
+        },
+        {
+          "x": 59,
+          "y": 61,
+          "material": 43
+        },
+        {
+          "x": 59,
+          "y": 62,
+          "material": 43
+        }
+      ],
+      "floor_deposited_cells": 6,
+      "native_deposited": "9",
+      "native_revoked": "0",
+      "generic_unsupported_retained_observations": 6,
+      "actual_wall_live_claim_observations": 0,
+      "oracle_disposition": "REFUSED: dense native peer contacts do not establish actual Wall contact/support witness"
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-43-ceiling",
+      "material": 43,
+      "geometry": "ceiling",
+      "completed_loaded_intervals": 109,
+      "stranded_cells": [
+        {
+          "x": 24,
+          "y": 37,
+          "material": 43
+        },
+        {
+          "x": 25,
+          "y": 37,
+          "material": 43
+        },
+        {
+          "x": 26,
+          "y": 37,
+          "material": 43
+        }
+      ],
+      "floor_deposited_cells": 6,
+      "native_deposited": "9",
+      "native_revoked": "0",
+      "generic_unsupported_retained_observations": 6,
+      "actual_wall_live_claim_observations": 0,
+      "oracle_disposition": "REFUSED: dense native peer contacts do not establish actual Wall contact/support witness"
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-7-wall",
+      "material": 7,
+      "geometry": "wall",
+      "completed_loaded_intervals": 106,
+      "stranded_cells": [
+        {
+          "x": 59,
+          "y": 60,
+          "material": 7
+        },
+        {
+          "x": 59,
+          "y": 61,
+          "material": 7
+        },
+        {
+          "x": 59,
+          "y": 62,
+          "material": 7
+        }
+      ],
+      "floor_deposited_cells": 6,
+      "native_deposited": "9",
+      "native_revoked": "0",
+      "generic_unsupported_retained_observations": 6,
+      "actual_wall_live_claim_observations": 0,
+      "oracle_disposition": "REFUSED: dense native peer contacts do not establish actual Wall contact/support witness"
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-7-ceiling",
+      "material": 7,
+      "geometry": "ceiling",
+      "completed_loaded_intervals": 109,
+      "stranded_cells": [
+        {
+          "x": 24,
+          "y": 37,
+          "material": 7
+        },
+        {
+          "x": 25,
+          "y": 37,
+          "material": 7
+        },
+        {
+          "x": 26,
+          "y": 37,
+          "material": 7
+        }
+      ],
+      "floor_deposited_cells": 6,
+      "native_deposited": "9",
+      "native_revoked": "0",
+      "generic_unsupported_retained_observations": 6,
+      "actual_wall_live_claim_observations": 0,
+      "oracle_disposition": "REFUSED: dense native peer contacts do not establish actual Wall contact/support witness"
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-62-wall",
+      "material": 62,
+      "geometry": "wall",
+      "completed_loaded_intervals": 106,
+      "stranded_cells": [
+        {
+          "x": 59,
+          "y": 60,
+          "material": 62
+        },
+        {
+          "x": 59,
+          "y": 61,
+          "material": 62
+        },
+        {
+          "x": 59,
+          "y": 62,
+          "material": 62
+        }
+      ],
+      "floor_deposited_cells": 6,
+      "native_deposited": "9",
+      "native_revoked": "0",
+      "generic_unsupported_retained_observations": 6,
+      "actual_wall_live_claim_observations": 0,
+      "oracle_disposition": "REFUSED: dense native peer contacts do not establish actual Wall contact/support witness"
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-62-ceiling",
+      "material": 62,
+      "geometry": "ceiling",
+      "completed_loaded_intervals": 109,
+      "stranded_cells": [
+        {
+          "x": 24,
+          "y": 37,
+          "material": 62
+        },
+        {
+          "x": 25,
+          "y": 37,
+          "material": 62
+        },
+        {
+          "x": 26,
+          "y": 37,
+          "material": 62
+        }
+      ],
+      "floor_deposited_cells": 6,
+      "native_deposited": "9",
+      "native_revoked": "0",
+      "generic_unsupported_retained_observations": 6,
+      "actual_wall_live_claim_observations": 0,
+      "oracle_disposition": "REFUSED: dense native peer contacts do not establish actual Wall contact/support witness"
+    }
+  ],
+  "fixture_file": "old-law-contact-engine-control.fixture.gd",
+  "raw_evidence_storage": "External raw-evidence deliverable; excluded from Git under repository AGENTS instructions",
+  "local_raw_evidence_directory": "/tmp/m5-local-evidence/native-debris",
+  "command": [
+    "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/tmp/m5-a-contact-old-control",
+    "--script",
+    "res://tests/test_object_shard_m5_native_contact_support.gd",
+    "--",
+    "--rapier-production-owned"
+  ],
+  "oracle_call": "reduce_native_contact_support.reduce_case on each unchanged actual record: all six refused at intended live Wall/support witness"
+}

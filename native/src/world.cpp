@@ -198,6 +198,9 @@ struct World::PressureChunk {
     std::vector<std::uint32_t> visit;
     std::vector<std::int32_t> base_head;
     std::vector<std::uint8_t> rest_certificate;
+    // PF bulk (B2) only: downward speed of falling Water, 1/16 cell per tick
+    // (0 = at rest); empty in every other World.
+    std::vector<std::uint8_t> fall;
     std::size_t column_group = std::numeric_limits<std::size_t>::max();
     std::size_t row_group = std::numeric_limits<std::size_t>::max();
     ChunkCoord coordinate{};
@@ -268,7 +271,7 @@ struct World::KernelReadCursor {
 
     [[nodiscard]] Material visible(std::int64_t x, std::int64_t y) const noexcept {
         // Preserve World::get's transient body-mask contact authority.
-        if (world.transient_obstacle_at(x, y) != 0U) return Material::Wall;
+        if (world.obstacle_at(x, y) != 0U) return Material::Wall;
 
         // Avoid signed-overflow when checking the relative distance of arbitrary
         // int64 coordinates. All rule reads are within 3; larger jumps fall back.
@@ -304,7 +307,7 @@ struct World::KernelReadCursor {
         }
         // Preserve missing-chunk Empty values, signed coordinates, non-pow2
         // chunk geometry and any rule read crossing a chunk boundary.
-        return world.stored_material(x, y);
+        return world.material_at(x, y);
     }
 };
 
@@ -690,6 +693,27 @@ World::World(WorldConfig config)
     if (config_.pressure_gas_compartment_capacity != PressureFlowParameters::kCompartmentCapacity &&
         (!pressure_requested || !pressure_parameters_from(config_.liquid_solver_policy).gas_enabled))
         throw std::invalid_argument("C2048 requires an applied gas-enabled PressureFlow Water policy");
+    if (config_.pressure_gas_cadence < 1 || config_.pressure_gas_cadence > 16)
+        throw std::invalid_argument("pressure gas cadence outside 1..16");
+    if (config_.pressure_gas_atmosphere_cells < 256U ||
+        config_.pressure_gas_atmosphere_cells > PressureFlowParameters::kCompartmentVolumeLimit)
+        throw std::invalid_argument("pressure gas atmosphere threshold outside 256..16384 cells");
+    if (config_.pressure_gas_atmosphere_recheck > 64U)
+        throw std::invalid_argument("pressure gas atmosphere recheck outside 0..64 passes");
+    if (config_.bulk_pressure_pockets &&
+        (!config_.wave_flow.enabled || !pressure_requested ||
+         !pressure_parameters_from(config_.liquid_solver_policy).gas_enabled))
+        throw std::invalid_argument("bulk pressure pockets require wave_flow and gas-enabled PressureFlow Water");
+    if (config_.pressure_bulk_transport &&
+        (!pressure_requested || config_.wave_flow.enabled || config_.bulk_pressure_pockets ||
+         config_.activity_block_size <= 0 ||
+         (config_.chunk_size + config_.activity_block_size - 1) / config_.activity_block_size > 4))
+        throw std::invalid_argument("pressure bulk transport requires PressureFlow Water, no wave_flow and <= 4x4 activity blocks per chunk");
+    if (config_.pressure_bulk_ballistic_pour > 32U ||
+        (config_.pressure_bulk_ballistic_pour != 0U && !config_.pressure_bulk_transport))
+        throw std::invalid_argument("pressure bulk ballistic pour requires pressure bulk transport and 0..32 cells per band");
+    if (config_.pressure_bulk_inertia && !config_.pressure_bulk_transport)
+        throw std::invalid_argument("pressure bulk inertia requires pressure bulk transport");
     for (const auto& item : config_.liquid_solver_policy.assignments()) {
         if (item.family != LiquidSolverFamily::InertialCellularV1) continue;
         inertial_materials_[item.material] = true;
@@ -854,6 +878,7 @@ World::World(WorldConfig config)
         wave_->tasks.reserve(config_.maximum_chunk_count * 2U);
         wave_->scratch.reserve(config_.maximum_chunk_count * 2U);
     }
+    if (config_.pressure_bulk_transport) reserve_pressure_bulk();
     initialize_settled_discovery();
 }
 
@@ -864,6 +889,7 @@ World& World::operator=(World&&) noexcept = default;
 void World::enable_object_shard_mutation_watch(RectI64 bounds) {
     require_healthy();
     if (tick_in_progress_ || object_shard_mutations_ != nullptr ||
+        object_shard_mutation_watch_generation_ == std::numeric_limits<std::uint64_t>::max() ||
         bounds.width <= 0 || bounds.height <= 0 || bounds.width > 1024 || bounds.height > 1024 ||
         bounds.x < std::numeric_limits<std::int64_t>::min() + 1024 ||
         bounds.y < std::numeric_limits<std::int64_t>::min() + 1024 ||
@@ -877,6 +903,21 @@ void World::enable_object_shard_mutation_watch(RectI64 bounds) {
         for (auto x = bounds.x; x < bounds.x + bounds.width; ++x)
             journal->observe(x, y, stored_material(x, y));
     object_shard_mutations_ = std::move(journal);
+    ++object_shard_mutation_watch_generation_;
+}
+
+World::StoredMutationWitness World::stored_mutation_frontier() const noexcept {
+    if (!object_shard_mutations_ || object_shard_mutations_->exhausted()) return {};
+    return {object_shard_mutation_watch_generation_, object_shard_mutations_->incarnation(),
+        object_shard_mutations_->revision()};
+}
+
+World::StoredMutationWitness World::stored_mutation_witness(
+        std::int64_t x, std::int64_t y) const noexcept {
+    if (!object_shard_mutations_ || object_shard_mutations_->exhausted()) return {};
+    const auto revision = object_shard_mutations_->witness(x, y);
+    if (revision == 0) return {};
+    return {object_shard_mutation_watch_generation_, object_shard_mutations_->incarnation(), revision};
 }
 
 void World::initialize_settled_discovery() {
@@ -996,7 +1037,7 @@ std::uint64_t World::discovery_mask_occupancy_count(
     std::uint64_t count = 0;
     for (std::uint32_t local_y = 0; local_y < bounds.height; ++local_y) {
         for (std::uint32_t local_x = 0; local_x < bounds.width; ++local_x) {
-            if (transient_obstacle_at(
+            if (obstacle_at(
                     bounds.x + static_cast<std::int64_t>(local_x),
                     bounds.y + static_cast<std::int64_t>(local_y)) != 0U) {
                 ++count;
@@ -1199,7 +1240,7 @@ soliding::DiscoveryCell World::read_discovery_cell(
         cell.state_a_value(),
         cell.state_b_value(),
         temperature,
-        world.transient_obstacle_at(x, y) != 0U,
+        world.obstacle_at(x, y) != 0U,
     };
 }
 
@@ -1616,7 +1657,7 @@ WorkerPoolDiagnostics World::worker_pool_diagnostics() const noexcept {
 }
 SimulationBackend World::backend() const noexcept { return config_.backend; }
 
-World::Address World::address(std::int64_t x, std::int64_t y) const noexcept {
+inline World::Address World::address(std::int64_t x, std::int64_t y) const noexcept {
     if (chunk_shift_ >= 0) {
         // Power-of-two chunks: C++20 arithmetic shift is floor division and
         // the mask is the non-negative remainder, for every int64 coordinate.
@@ -1644,19 +1685,29 @@ World::Address World::address(std::int64_t x, std::int64_t y) const noexcept {
     };
 }
 
-World::Chunk* World::find_chunk(ChunkCoord coord) noexcept {
+inline World::Chunk* World::find_chunk(ChunkCoord coord) noexcept {
     return const_cast<Chunk*>(static_cast<const World*>(this)->find_chunk(coord));
 }
 
-const World::Chunk* World::find_chunk(ChunkCoord coord) const noexcept {
+inline const World::Chunk* World::find_chunk(ChunkCoord coord) const noexcept {
     // Unsigned offsets reject both sides of the window in one comparison.
     const auto dx = static_cast<std::uint64_t>(coord.x - chunk_directory_x_);
     const auto dy = static_cast<std::uint64_t>(coord.y - chunk_directory_y_);
     if (dx < static_cast<std::uint64_t>(chunk_directory_width_) &&
-        dy < static_cast<std::uint64_t>(chunk_directory_height_))
+        dy < static_cast<std::uint64_t>(chunk_directory_height_)) [[likely]]
         return chunk_directory_[dy * static_cast<std::uint64_t>(chunk_directory_width_) + dx];
+    return find_chunk_outside_directory(coord);
+}
+
+const World::Chunk* World::find_chunk_outside_directory(ChunkCoord coord) const noexcept {
     const auto found = chunks_.find(coord);
     return found == chunks_.end() ? nullptr : found->second.get();
+}
+
+inline Material World::material_at(std::int64_t x, std::int64_t y) const noexcept {
+    const auto target = address(x, y);
+    const auto* chunk = find_chunk(target.chunk);
+    return chunk == nullptr ? Material::Empty : chunk->cells[target.index].material_value();
 }
 
 void World::cover_chunk_directory(ChunkCoord first, ChunkCoord last) {
@@ -1702,6 +1753,7 @@ World::Chunk& World::ensure_chunk(ChunkCoord coord) {
         chunk->pressure = std::make_unique<PressureChunk>(chunk->cells.size(), pressure_->cache != nullptr,
             pressure_->cache != nullptr && pressure_->cache->dormant);
         chunk->pressure->coordinate = coord;
+        if (config_.pressure_bulk_transport) chunk->pressure->fall.assign(chunk->cells.size(), 0U);
         if (pressure_->cache != nullptr) pressure_->cache->cold();
     }
     if (inertial_enabled_) chunk->inertial = std::make_unique<std::vector<InertialSlot>>(chunk->cells.size());
@@ -1736,14 +1788,14 @@ void World::ensure_temperature_field(Chunk& chunk) {
 }
 
 Material World::get(std::int64_t x, std::int64_t y) const noexcept {
-    if (transient_obstacle_at(x, y) != 0U) return Material::Wall;
-    return stored_material(x, y);
+    if (obstacle_at(x, y) != 0U) return Material::Wall;
+    return material_at(x, y);
 }
 
 bool World::granular_sample_stable(std::int64_t sx, std::int64_t sy,
                                     bool include_transient_obstacles) const noexcept {
     const auto material_at = [this, include_transient_obstacles](std::int64_t x, std::int64_t y) {
-        return include_transient_obstacles ? get(x, y) : stored_material(x, y);
+        return include_transient_obstacles ? get(x, y) : this->material_at(x, y);
     };
     const auto material = material_at(sx, sy);
     if (MaterialRules::is_hard_surface(material)) return true;
@@ -1777,7 +1829,7 @@ bool World::granular_support_at(std::int64_t x, std::int64_t y, bool side,
                                 bool include_transient_obstacles) const noexcept {
     const auto material_at = [this, include_transient_obstacles](std::int64_t sx,
                                                                  std::int64_t sy) {
-        return include_transient_obstacles ? get(sx, sy) : stored_material(sx, sy);
+        return include_transient_obstacles ? get(sx, sy) : this->material_at(sx, sy);
     };
     const auto stable = [this, include_transient_obstacles](std::int64_t sx, std::int64_t sy) {
         return granular_sample_stable(sx, sy, include_transient_obstacles);
@@ -1814,7 +1866,7 @@ World::GranularContactAdmission World::granular_contact_admission_at(
         bool free=true;
         for (int y=-1;y<=2 && free;++y) for (int x=-1;x<=1;++x) {
             ++result.geometry_mask_checks; ++result.mask_checks;
-            if (transient_obstacle_at(source_x+dx+x,source_y+dy+y)!=0) { free=false; break; }
+            if (obstacle_at(source_x+dx+x,source_y+dy+y)!=0) { free=false; break; }
         }
         if (free) { result.selected_depth=depth; result.witness_dx=dx; result.witness_dy=dy; break; }
     }
@@ -1825,10 +1877,10 @@ World::GranularContactAdmission World::granular_contact_admission_at(
         ++result.path_checks; ++result.mask_checks;
         const bool source=dx==0 && dy==0;
         const auto x=source_x+dx,y=source_y+dy;
-        if (transient_obstacle_at(x,y)!=0) {
+        if (obstacle_at(x,y)!=0) {
             result.refusal_reason=source ? Refusal::SourceMasked:Refusal::PathMasked; return false;
         }
-        if (!MaterialRules::supports_granular_load(stored_material(x,y))) {
+        if (!MaterialRules::supports_granular_load(material_at(x,y))) {
             result.refusal_reason=source ? Refusal::SourceNonCapable:Refusal::PathNonCapable; return false;
         }
         if (!granular_sample_stable(x,y,false)) {
@@ -1858,9 +1910,7 @@ World::GranularContactAdmission World::granular_contact_admission_at(
 }
 
 Material World::stored_material(std::int64_t x, std::int64_t y) const noexcept {
-    const auto target = address(x, y);
-    const auto* chunk = find_chunk(target.chunk);
-    return chunk == nullptr ? Material::Empty : chunk->cells[target.index].material_value();
+    return material_at(x, y);
 }
 
 std::uint16_t World::stored_state_a(std::int64_t x, std::int64_t y) const noexcept {
@@ -1876,7 +1926,7 @@ std::uint8_t World::stored_state_b(std::int64_t x, std::int64_t y) const noexcep
 }
 
 std::uint16_t World::liquid_mass(std::int64_t x, std::int64_t y) const noexcept {
-    if (transient_obstacle_at(x, y) != 0U) return 0;
+    if (obstacle_at(x, y) != 0U) return 0;
     const auto target = address(x, y);
     const auto* chunk = find_chunk(target.chunk);
     if (chunk == nullptr) return 0;
@@ -1885,7 +1935,7 @@ std::uint16_t World::liquid_mass(std::int64_t x, std::int64_t y) const noexcept 
 }
 
 std::int16_t World::temperature(std::int64_t x, std::int64_t y) const noexcept {
-    if (transient_obstacle_at(x, y) != 0U) return config_.ambient_temperature;
+    if (obstacle_at(x, y) != 0U) return config_.ambient_temperature;
     return stored_temperature(x, y);
 }
 
@@ -1898,14 +1948,14 @@ std::int16_t World::stored_temperature(std::int64_t x, std::int64_t y) const noe
 }
 
 std::uint16_t World::state_a(std::int64_t x, std::int64_t y) const noexcept {
-    if (transient_obstacle_at(x, y) != 0U) return 0;
+    if (obstacle_at(x, y) != 0U) return 0;
     const auto target = address(x, y);
     const auto* chunk = find_chunk(target.chunk);
     return chunk == nullptr ? 0 : chunk->cells[target.index].state_a_value();
 }
 
 std::uint8_t World::state_b(std::int64_t x, std::int64_t y) const noexcept {
-    if (transient_obstacle_at(x, y) != 0U) return 0;
+    if (obstacle_at(x, y) != 0U) return 0;
     const auto target = address(x, y);
     const auto* chunk = find_chunk(target.chunk);
     return chunk == nullptr ? 0 : chunk->cells[target.index].state_b_value();
@@ -1922,7 +1972,7 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
     if (!definition.current_rule_available) return false;
     const auto kernel = definition.kernel;
     // wave_flow_v1 owns Water motion in bulk; the per-cell kernel never runs.
-    if (kernel == RuleKernel::Water && wave_ != nullptr) return false;
+    if (kernel == RuleKernel::Water && (wave_ != nullptr || pressure_bulk_ != nullptr)) return false;
     switch (kernel) {
         case RuleKernel::None:
             return false;
@@ -1973,7 +2023,7 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     }
     if (wave_ != nullptr && material == Material::Water && state_b_value != 0U)
         throw std::invalid_argument("wave_flow does not support coherent Water emission");
-    if (material != Material::Empty && transient_obstacle_at(x, y) != 0U) return false;
+    if (material != Material::Empty && obstacle_at(x, y) != 0U) return false;
     if (external && quantity_cause.kind == QuantityKind::KernelConversion &&
         quantity_cause.rule == kQuantityNoRule)
         quantity_cause.kind = QuantityKind::ExternalEdit;
@@ -2232,7 +2282,7 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
     if (!valid_material(static_cast<std::uint16_t>(material))) {
         throw std::invalid_argument("invalid material identifier");
     }
-    if (material != Material::Empty && transient_obstacle_at(x, y) != 0U) return;
+    if (material != Material::Empty && obstacle_at(x, y) != 0U) return;
     const auto target = address(x, y);
     if (material == Material::Empty && find_chunk(target.chunk) == nullptr) {
         return;
@@ -2316,7 +2366,7 @@ bool World::set_cell_state(std::int64_t x, std::int64_t y, Material material,
     if (!valid_material(static_cast<std::uint16_t>(material))) {
         throw std::invalid_argument("invalid material identifier");
     }
-    if (material != Material::Empty && transient_obstacle_at(x, y) != 0U) return false;
+    if (material != Material::Empty && obstacle_at(x, y) != 0U) return false;
     if (material == Material::Water && state_a_value == 0U) {
         if (find_chunk(address(x, y).chunk) == nullptr) return false;
         return write_cell(x, y, Material::Empty, 0U, 0U, nullptr, true);
@@ -2534,6 +2584,10 @@ void World::clear_transient_obstacles() {
 }
 
 std::uint16_t World::transient_obstacle_at(std::int64_t x, std::int64_t y) const noexcept {
+    return obstacle_at(x, y);
+}
+
+inline std::uint16_t World::obstacle_at(std::int64_t x, std::int64_t y) const noexcept {
     const auto& state = *transient_obstacles_;
     if (state.region.width <= 0 || state.region.height <= 0 ||
         x < state.region.x || y < state.region.y) {
@@ -2588,9 +2642,9 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
 bool World::relocate_stored_cell(std::int64_t from_x, std::int64_t from_y,
                                  std::int64_t to_x, std::int64_t to_y) {
     if (tick_failed_) return false;
-    if (stored_material(from_x, from_y) == Material::Empty ||
-        stored_material(to_x, to_y) != Material::Empty ||
-        transient_obstacle_at(to_x, to_y) != 0U) {
+    if (material_at(from_x, from_y) == Material::Empty ||
+        material_at(to_x, to_y) != Material::Empty ||
+        obstacle_at(to_x, to_y) != 0U) {
         return false;
     }
     move_cell(from_x, from_y, to_x, to_y, false, nullptr);
@@ -2654,7 +2708,7 @@ PlayerMaterialFieldResult World::apply_player_material_field(
         if (dx * dx + dy * dy > radius * radius) continue;
         const auto x = command.center_x + dx;
         const auto y = command.center_y + dy;
-        if (!inside(x, y) || stored_material(x, y) != command.material) continue;
+        if (!inside(x, y) || material_at(x, y) != command.material) continue;
         const auto quantity = water ? liquid_mass(x, y) : std::uint16_t{1};
         ++result.observed_cells;
         result.quantity += quantity;
@@ -2678,8 +2732,8 @@ PlayerMaterialFieldResult World::apply_player_material_field(
               });
     for (std::size_t index = 0; index < parcel_count; ++index) {
         const auto& parcel = parcels[index];
-        if (stored_material(parcel.x, parcel.y) != command.material ||
-            transient_obstacle_at(parcel.x, parcel.y) != 0U) {
+        if (material_at(parcel.x, parcel.y) != command.material ||
+            obstacle_at(parcel.x, parcel.y) != 0U) {
             ++result.blocked_steps;
             continue;
         }
@@ -2741,8 +2795,8 @@ PlayerMaterialFieldResult World::apply_player_material_field(
             const auto target_x = x + sx;
             const auto target_y = y + sy;
             if (!inside(target_x, target_y) ||
-                stored_material(target_x, target_y) != Material::Empty ||
-                transient_obstacle_at(target_x, target_y) != 0U) {
+                material_at(target_x, target_y) != Material::Empty ||
+                obstacle_at(target_x, target_y) != 0U) {
                 ++result.blocked_steps;
                 continue;
             }
@@ -3042,7 +3096,7 @@ ChunkInstallOutcome World::install_generated_chunk(
             static_cast<std::size_t>(size));
         const auto y = origin_y + static_cast<std::int64_t>(index /
             static_cast<std::size_t>(size));
-        if (transient_obstacle_at(x, y) != 0U)
+        if (obstacle_at(x, y) != 0U)
             return ChunkInstallOutcome::TransientOccupancy;
     }
 
@@ -3407,7 +3461,7 @@ bool World::exchange_permitted(Material source, Material target, std::int64_t x,
 
 bool World::try_move(Material material, std::int64_t x, std::int64_t y, std::int64_t target_x,
                      std::int64_t target_y, bool allow_swap, JobEffects* effects) {
-    const auto obstacle = transient_obstacle_at(target_x, target_y);
+    const auto obstacle = obstacle_at(target_x, target_y);
     if (obstacle != 0U) {
         record_physics(PhysicsEvent::BodyContact, material, Material::Empty,
                        target_x - x, target_y - y, effects);
@@ -3446,7 +3500,7 @@ std::uint16_t World::transfer_water(std::int64_t from_x, std::int64_t from_y,
     if (requested == 0 || (from_x == to_x && from_y == to_y)) return 0;
     if (pressure_ != nullptr || whole_cell_water_enabled())
         throw std::logic_error("FreeMass transfer reached a non-FreeMass Water family");
-    const auto obstacle = transient_obstacle_at(to_x, to_y);
+    const auto obstacle = obstacle_at(to_x, to_y);
     if (obstacle != 0U) {
         record_transient_contact(obstacle, Material::Water, to_x - from_x, to_y - from_y, from_x, from_y);
         return 0;
@@ -3567,7 +3621,7 @@ std::pair<std::int64_t, std::int64_t> World::mix_after_motion(Material carrier, 
     const auto& p=config_.transport_policy.pair(static_cast<std::uint8_t>(carrier),static_cast<std::uint8_t>(grain));
     if((powder && p.mixing==0) || (!powder && p.carrying==0)) return unchanged;
     if (footprint) { footprint->read(x,y); footprint->read(grain_x,grain_y); footprint->read(to_x,to_y); }
-    if(transient_obstacle_at(x,y) || transient_obstacle_at(grain_x,grain_y) || transient_obstacle_at(to_x,to_y)) return unchanged;
+    if(obstacle_at(x,y) || obstacle_at(grain_x,grain_y) || obstacle_at(to_x,to_y)) return unchanged;
     if(read(to_x,to_y)!=carrier) return unchanged;
     const auto a=address(grain_x,grain_y);const auto* chunk=find_chunk(a.chunk);
     if(!chunk || chunk->cells[a.index].epoch_value()==update_epoch_) return unchanged;
@@ -3719,8 +3773,8 @@ bool World::update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffec
     // Water's own versioned material parameter supplies the yield probability;
     // neither Paste/Slush descriptors nor fractional adhesion apply here.
     const bool potential_lateral =
-        (transient_obstacle_at(x - 1, y) == 0U && get(x - 1, y) == Material::Empty) ||
-        (transient_obstacle_at(x + 1, y) == 0U && get(x + 1, y) == Material::Empty);
+        (obstacle_at(x - 1, y) == 0U && get(x - 1, y) == Material::Empty) ||
+        (obstacle_at(x + 1, y) == 0U && get(x + 1, y) == Material::Empty);
     // Cadence owns its deadline independently of a random yield. Permanently
     // blocked pools may sleep; a legal future sampled side must retain work.
     if (!lateral_due(Material::Water, x, y, effects, potential_lateral)) return changed;
@@ -4586,7 +4640,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     // A retained authoritative cell under a transient body mask is reconciled by
     // the bounded body/cell overlap path. It must not execute a cellular kernel
     // using the body occupancy proxy as source or contact authority.
-    if (transient_obstacle_at(x, y) != 0U) return false;
+    if (obstacle_at(x, y) != 0U) return false;
     const auto& definition = MaterialRules::descriptor(material);
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
     const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor);
@@ -4684,6 +4738,8 @@ void World::begin_tick(TickStats& stats) {
     // Serial, deterministic gas topology and head preparation. It may wake
     // sleeping blocks, so it precedes the active-chunk list for this tick.
     if (pressure_ != nullptr) prepare_pressure_tick();
+    // PF renaissance B2: bulk Water transport from the just-prepared heads.
+    if (pressure_bulk_ != nullptr) advance_pressure_bulk(stats);
     // Bulk strip-parallel Water rounds; they may wake blocks for other materials.
     if (wave_ != nullptr) advance_wave_flow(stats);
 
@@ -5808,7 +5864,7 @@ void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::
         for (std::int64_t column = 0; column < region.width; ++column) {
             const auto world_x = region.x + column;
             const auto world_y = region.y + row;
-            auto material = stored_material(world_x, world_y);
+            auto material = material_at(world_x, world_y);
             if (material == Material::Water) {
                 const auto mass = config_.water_experiment_policy.normalized_mass(
                     stored_state_a(world_x, world_y));
@@ -5831,6 +5887,7 @@ void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::
 #include "world_pressure_cache.inc"
 #include "world_pressure_gas_cache.inc"
 #include "world_pressure.inc"
+#include "world_pressure_bulk.inc"
 #include "world_inertial.inc"
 #include "world_ballistic.inc"
 

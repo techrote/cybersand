@@ -1,0 +1,51 @@
+{
+  "actual_engine": "PASS_BOTH_PLATFORMS_ORIGINAL_SOURCE_RUNTIME_PROCESS_AND_ALL_FIELD_READBACK",
+  "ast_after_only_removing_utf8_read_keywords_equal": true,
+  "changed_paths": [
+    "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+    "tools/objectshard_m5/synthesis_qualification/package_windows.py",
+    "tools/objectshard_m5/synthesis_qualification/qualify_accepted_foundation.py"
+  ],
+  "fresh_actual_campaign": "ALL_SEVEN_HOSTED_JOBS_SUCCESS_AND_INDEPENDENT_RAW_READBACK",
+  "github_commit_tree_parent_independently_authenticated": true,
+  "input_count": 1623,
+  "native_compiled_includes": 47,
+  "native_runtime_source_and_fixture_source_identical_G": true,
+  "only_python_semantic_change": "Seven explicit utf-8 keywords on existing raw log read_text calls; existing errors=replace retained.",
+  "owner_physical_acceptance": false,
+  "parent": "10199f08846f06d1f91eea3437dd1e015f778a79",
+  "portable_evaluator": "PASS_EXACT_PORTABLE_INVENTORY_RUNTIME_ACTUAL_EXTRACTION_AND_LIFECYCLE",
+  "production_admission": false,
+  "readbacks": [
+    "checkpoint-i-independent-native-readback.json",
+    "checkpoint-i-independent-engine-readback.json",
+    "checkpoint-i-package-review.json"
+  ],
+  "reviewer": "Specialist C",
+  "run": 47485245231,
+  "schema": "cybersand.m5.renaissance.checkpoint-i-independent-source-custody.v1",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "source_manifest_sha256": "751895fa71969141d8afa832be49020fb88f59ce7c86e1c7e97ad3443170e799",
+  "tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "windows_native": {
+    "accepted_runtime_publication": false,
+    "actual_engine": "PASS_SEPARATE_SOURCE_MATCHED_ARTIFACT_INDEPENDENTLY_READ",
+    "actual_engine_readback": "checkpoint-i-independent-engine-readback.json",
+    "artifact_id": 15917703895,
+    "artifact_sha256": "e647bf61e72ba8189cea5495474e492034009236b22eed8f09c142ea7bcb5fc6",
+    "build_snapshot_scope": "Original build-only readback remains unchanged in raw evidence; this final audit additionally links the completed engine readback.",
+    "compiled_includes": 47,
+    "native_inputs": 144,
+    "native_manifest_sha256": "1f363030e0e16e99933dcb8b4ba808eda0ddda5b2a7d2d9be20c44983955146f",
+    "platform": "Windows",
+    "runtime": {
+      "name": "cybersand_native.windows.x86_64.dll",
+      "sha256": "b11605ddb8b203437886bb4992b6c08e6775971e9899b6ca09fa9a04363c187f",
+      "size": 8823808
+    },
+    "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+    "source_inputs": 1623,
+    "status": "PASS",
+    "tree": "a710810202326a855600dac39127351d6a0c9d41"
+  }
+}

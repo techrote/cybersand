@@ -1,0 +1,268 @@
+{
+  "schema": "cybersand.m5.root-local-regression.v1",
+  "scope": "Authenticated F native runtime plus G-script wake-only successor diagnostic; not exact-source hosted G qualification",
+  "runtime_source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "native_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+  "actual_checks": 1507,
+  "actual_failures": 0,
+  "independent_reducer": {
+    "acknowledged_slot_reuses": [
+      {
+        "generation": "5",
+        "old_generation": "1",
+        "resource": "2318",
+        "slot": 0,
+        "tick": 133
+      }
+    ],
+    "all_owner_intervals": {
+      "p50_ms": 16.393,
+      "p95_ms": 19.145,
+      "p99_ms": 44.351,
+      "samples": 168,
+      "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+      "worst_ms": 49.177
+    },
+    "authored_erased_cells": 6,
+    "case_id": "M5-R6-continuing-mixed-lifecycle-001",
+    "complete_event_custody": "PASS",
+    "completed_intervals": 168,
+    "continuing_active_mixed_cuts": [
+      {
+        "cell": 22,
+        "compact": 1,
+        "moving_native": 9,
+        "parent": "2",
+        "tick": 7
+      },
+      {
+        "cell": 22,
+        "compact": 2,
+        "moving_native": 9,
+        "parent": "6",
+        "tick": 13
+      }
+    ],
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "exact_future_continuation": "UNSUPPORTED",
+    "full_body_count": 16,
+    "loaded_mixed_intervals": 157,
+    "loaded_owner_intervals": {
+      "p50_ms": 16.465,
+      "p95_ms": 19.236,
+      "p99_ms": 44.351,
+      "samples": 157,
+      "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+      "worst_ms": 49.177
+    },
+    "maximum_active_native": 18,
+    "maximum_authoritative_compact": 2,
+    "native_deposited": "18",
+    "ok": true,
+    "retirements": [
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 9,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "1",
+        "native_tick": "133",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 3,
+        "projection_residual": 0.0009155247045709407,
+        "resource": "633"
+      }
+    ],
+    "schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+    "scope": "Actual one-World stationary-parent RedBrick cuts, selected same-space compact motion, native motion and conservative resting retirement",
+    "simultaneous_native_releases": [
+      {
+        "added": 9,
+        "earlier": 9,
+        "tick": 13
+      }
+    ],
+    "transfers": [
+      {
+        "actual_physical": {
+          "com": [
+            2.5,
+            2.5
+          ],
+          "geometry": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "inertia": 13.5,
+          "mass": 9,
+          "resource": "633",
+          "space": "26"
+        },
+        "atoms": 9,
+        "budget": {
+          "atoms": 64,
+          "shapes": 16,
+          "slots": 4
+        },
+        "component_digest": "5722751751767071771",
+        "initial_parent_motion": "STATIONARY",
+        "micro_credit": "PASS",
+        "native_tick": 1,
+        "parent_geometry": "PASS",
+        "source_partition": "PASS",
+        "transaction": "18",
+        "world_identity": "3"
+      },
+      {
+        "admitted_space": "26",
+        "atoms": 9,
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "component_digest": "5722751751767071771",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "material_tuple_partition": "PASS",
+        "motion_admission": "PASS",
+        "native_credit_payload": "PASS",
+        "native_terrain_covers_credit": "PASS",
+        "native_tick": 1,
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "physical_source_geometry": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+        "source_id": "5",
+        "source_resource": "357",
+        "transaction": "20",
+        "world_identity": "3"
+      },
+      {
+        "actual_physical": {
+          "com": [
+            2.5,
+            2.5
+          ],
+          "geometry": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "inertia": 13.5,
+          "mass": 9,
+          "resource": "657",
+          "space": "26"
+        },
+        "atoms": 9,
+        "budget": {
+          "atoms": 64,
+          "shapes": 16,
+          "slots": 4
+        },
+        "component_digest": "15523555487668413265",
+        "initial_parent_motion": "STATIONARY",
+        "micro_credit": "PASS",
+        "native_tick": 7,
+        "parent_geometry": "PASS",
+        "source_partition": "PASS",
+        "transaction": "23",
+        "world_identity": "3"
+      },
+      {
+        "admitted_space": "26",
+        "atoms": 9,
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "component_digest": "15523555487668413265",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "material_tuple_partition": "PASS",
+        "motion_admission": "PASS",
+        "native_credit_payload": "PASS",
+        "native_terrain_covers_credit": "PASS",
+        "native_tick": 13,
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "physical_source_geometry": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+        "source_id": "6",
+        "source_resource": "387",
+        "transaction": "25",
+        "world_identity": "3"
+      },
+      {
+        "actual_physical": {
+          "com": [
+            2.5,
+            2.5
+          ],
+          "geometry": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "inertia": 13.5,
+          "mass": 9,
+          "resource": "2318",
+          "space": "26"
+        },
+        "atoms": 9,
+        "budget": {
+          "atoms": 64,
+          "shapes": 16,
+          "slots": 4
+        },
+        "component_digest": "15523555487668413265",
+        "initial_parent_motion": "STATIONARY",
+        "micro_credit": "PASS",
+        "native_tick": 133,
+        "parent_geometry": "PASS",
+        "source_partition": "PASS",
+        "transaction": "29",
+        "world_identity": "3"
+      },
+      {
+        "admitted_space": "26",
+        "atoms": 9,
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "component_digest": "15523555487668413265",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "material_tuple_partition": "PASS",
+        "motion_admission": "PASS",
+        "native_credit_payload": "PASS",
+        "native_terrain_covers_credit": "PASS",
+        "native_tick": 133,
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "physical_source_geometry": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+        "source_id": "7",
+        "source_resource": "407",
+        "transaction": "31",
+        "world_identity": "3"
+      }
+    ]
+  },
+  "raw_log_sha256": "73bf6ce9c40aad1f9ee640a004bef9d7bac1de603ce89d6f7843088eaeb880e4",
+  "raw_log_bytes": 3342665,
+  "retained_correction": "Wake retained source after actual M5 geometry reactivation; this run precedes extra wake readback fields",
+  "future_gate": "Complete G Linux/Windows source-matched actual-engine campaign"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "cybersand.m5.gravity-contact-failure.v1",
+  "status": "RETAINED_ACTUAL_FAILURE",
+  "runtime_source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "execution_scope": "F native runtime plus uncommitted G scene and specimen; local diagnostic, not exact-source hosted qualification",
+  "native_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+  "executed_script_sha256": {
+    "godot/scripts/object_shard_m5_destruction_lab.gd": "cc1d9d979baded4af16dd0595119e1221314d269915e12acc3d0f1a09edae629",
+    "godot/tests/test_object_shard_m5_brick_crumble.gd": "5c4ac4ba41c08a2964aed1622fc20783713cfa60760c576c7591e15c07dbdf93",
+    "godot/scripts/object_shard_owned_session.gd": "9a14aa9b4fbf211ae2abf9670cff4562320546536b05f33e6fb6272f171f232d"
+  },
+  "raw_log_sha256": "ba93f0d1682d64731fd09ff43f1fc782d3ab7082b3d6cefd49621c588b1ef344",
+  "raw_log_bytes": 29143550,
+  "actual_checks": 139,
+  "actual_failures": [
+    "actual gravity workshop completes one shared interval"
+  ],
+  "completed_pre_cut_intervals": 90,
+  "completed_after_release_intervals": 38,
+  "retained_parent_id": "13",
+  "last_actual_parent_motion": {
+    "com": [
+      3.5,
+      3.5
+    ],
+    "contacts": [],
+    "direct_state_available": true,
+    "effective_inverse_inertia": 0.009600000455975533,
+    "effective_inverse_mass": 0.03999999910593033,
+    "effective_local_com": [
+      3.5,
+      3.5
+    ],
+    "gravity_scale": 0.15918366611003876,
+    "id": "13",
+    "inertia": 104.16666412353516,
+    "mass": 25.0,
+    "pose": [
+      71.00992584228516,
+      250.3264923095703,
+      -0.0008001679088920355
+    ],
+    "resource_id": "1195",
+    "space_id": "504",
+    "velocity": [
+      0.011937883682549,
+      97.56085968017578,
+      -0.0011329050175845623
+    ]
+  },
+  "material_counts": {
+    "initial_redbrick": 816,
+    "failure_redbrick": 815,
+    "failure_wall": 2048,
+    "explicit_cut_sink": 1,
+    "compact_atoms": 25
+  },
+  "failure_frontier": {
+    "physics_step": 515,
+    "native_tick": 129,
+    "native_tick_completed": false,
+    "consumed_delta": 0.0125,
+    "interval_delta": 0.016666666666666666,
+    "completed_segments": 2,
+    "phase": "held",
+    "occupancy_committed": true,
+    "material_effects_committed": false
+  },
+  "reason": "Mechanical continuation held: native_commit_native_material_motion_refused Create a new world to continue.",
+  "interpretation": "Retained full parent passes through floor after actual geometry replacement and reaches World boundary; do not weaken material or native boundary guard. Causal mechanical correction and successor execution required.",
+  "solver_rollback_claimed": false,
+  "historical_failure_relabelled": false
+}

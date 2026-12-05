@@ -144,8 +144,11 @@ func micro_specimen(mixed: bool, segments: int = 4) -> void:
 		label + ":actual occupied-cell unit mass")
 	for full: Dictionary in value.physical:
 		check(str(first_actual.resource_id) != str(full.rid),label + ":compact resource distinct from full bodies")
-	var capacity: Dictionary = owner.request_m5_microfragment(native_id)
-	check(not capacity.get("accepted",false),label + ":second native micro slot refused")
+	# H's one-slot capacity result is retained at its immutable source. The
+	# successor has a separate 2/4/fifth-slot fixture; keep this matched physical
+	# trajectory at one compact and refuse a genuinely missing source instead.
+	var capacity: Dictionary = owner.request_m5_microfragment(-1)
+	check(not capacity.get("accepted",false),label + ":missing source refused before debit")
 	check(owner.m5_status().get("microfragment",{}).get("inventory",[]) == captured and census(owner) == 302,
 		label + ":refusal retains source and admitted compact custody")
 	check(not value.world.object_shard_edit_cell(Vector2i(480,180),43,0,0,200).get("ok",false),

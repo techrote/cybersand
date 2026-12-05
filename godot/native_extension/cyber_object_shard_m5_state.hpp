@@ -4,6 +4,7 @@
 #include <godot_cpp/classes/physics_server2d.hpp>
 #include <godot_cpp/classes/physics_direct_body_state2d.hpp>
 #include "cybersand/object_shard_microfragment.hpp"
+#include "cybersand/object_shard_coordinator.hpp"
 #include <godot_cpp/classes/rigid_body2d.hpp>
 #include <godot_cpp/classes/static_body2d.hpp>
 #include <godot_cpp/classes/thread.hpp>
@@ -21,10 +22,55 @@ struct ObjectShardM5State {
     RID space;
     bool dynamic{};
     bool micro_destination{};
+    // A reservation owns no material. Its raw body remains separate until
+    // Registry admission identifies the exact authoritative compact slot.
     RID micro_resource;
     std::uint64_t micro_pose_serial{};
     Dictionary micro_installation;
     Dictionary micro_resource_retirement;
+    struct MicroResource {
+        RID resource;
+        std::uint64_t transaction{}, destination_generation{};
+        Dictionary installation, retirement;
+    };
+    std::array<MicroResource, cybersand::object_shard::kMicrofragmentSlots> micro_resources{};
+    // A managed cut changes material before selected-backend geometry is rebuilt.
+    // This bounded value witness binds the only admitted acknowledgement to the
+    // exact resource that was authenticated before that irreversible mutation.
+    struct ContinuingGeometry {
+        bool pending{};
+        cybersand::object_shard::Acknowledgement acknowledgement{};
+        cybersand::object_shard::PoseSample pose{};
+        std::uint64_t source_object{}, source_resource{}, owner_generation{}, native_generation{};
+        std::uint64_t world_incarnation{}, completed_tick{}, material_revision{}, topology_revision{};
+    } continuing_geometry;
+    // Prepared observations own no material. A committed authored native edit
+    // remains fenced until its actual selected terrain has been read back.
+    struct NativeEdit {
+        bool pending{}, quarantined{};
+        cybersand::object_shard::NativeEditReservation reservation{};
+        Dictionary capture;
+        Array resources, physical_before, physical_after, compact_before, compact_after;
+        Array native_before, native_after, installed_terrain;
+    } native_edit;
+    struct MicroRetirement {
+        enum class Phase { Empty, Prepared, Frozen, PartialCredit, Credited, Terrain, Complete, Quarantined };
+        Phase phase{Phase::Empty};
+        cybersand::object_shard::MicrofragmentRetirementReservation reservation{};
+        cybersand::object_shard::FragmentCapture capture;
+        std::uint32_t credited{};
+        Dictionary physical_before, physical_frozen, progress, receipt;
+        Array native_credit, native_support_prepared, native_support, installed_terrain;
+        [[nodiscard]] bool pending() const noexcept {
+            return phase!=Phase::Empty && phase!=Phase::Complete;
+        }
+    } micro_retirement;
+    [[nodiscard]] bool micro_resources_retired() const noexcept {
+        if (micro_resource.is_valid()) return false;
+        for (const auto& resource : micro_resources)
+            if (resource.resource.is_valid()) return false;
+        return !micro_resource_retirement.is_empty();
+    }
     std::uint32_t motion_admitted{};
     std::vector<m5_debris::Velocity> launch_velocities;
     Dictionary source_before, physical_before, physical_frozen, physical_after;
@@ -32,7 +78,8 @@ struct ObjectShardM5State {
     Array native_credit, installed_terrain;
     std::unique_ptr<m5_debris::world_v2::Lane> debris;
     [[nodiscard]] bool pending() const noexcept {
-        return phase!=Phase::Idle && phase!=Phase::Complete && phase!=Phase::Cancelled;
+        return (phase!=Phase::Idle && phase!=Phase::Complete && phase!=Phase::Cancelled) ||
+            micro_retirement.pending() || continuing_geometry.pending || native_edit.pending;
     }
 };
 } // namespace godot

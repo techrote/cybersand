@@ -1,0 +1,137 @@
+{
+  "schema": "cybersand.m5.renaissance.graphical-visual-review.v1",
+  "source": "10199f08846f06d1f91eea3437dd1e015f778a79",
+  "tree": "691e7a262fc876aba7a16b7ebfe75dbed1b30368",
+  "run_id": 47484618573,
+  "job_id": 145563260156,
+  "platform": "Linux hosted graphical Compatibility renderer",
+  "image": {
+    "name": "object-shard-m5-mixed-destruction-H.png",
+    "sha256": "76f06b40d15ab30327639b8d3aade2256c3815af6ce61fa2d5adbc9486d1d301",
+    "bytes": 177194,
+    "rendered_dimensions": [
+      1920,
+      1080
+    ],
+    "origin": "Actual H graphical job preview, unchanged decoded PNG; root and B independently viewed"
+  },
+  "observed_state": {
+    "full_bodies": 16,
+    "compact_fragments": 1,
+    "native_moving_cells": 5,
+    "motion_deposited_cells": 20,
+    "completed_frontier": 121,
+    "segments": 4,
+    "selected_full_body": 2,
+    "selected_full_atoms": 25,
+    "compact_slot0_atoms": 25,
+    "compact_slot0_generation": 1,
+    "complete_redbrick_census": 814
+  },
+  "visual_findings": [
+    "World viewport, actual material colours and optional representation outlines are visible.",
+    "Primary authoring/routing/retirement/pause/single-step/diagnostic controls are visible and readable at this captured size.",
+    "The right detail panel has a visible vertical scrollbar; its lower retained diagnostics require scrolling.",
+    "The instruction ending Space is fully rendered and does not overlap the scrollbar.",
+    "All four actual captures were independently viewed: initial sixteen-body capacity, static native placement, twenty-five moving native claims, and mixed compact/native simulation.",
+    "The initial world instruction explicitly states that most source structures remain stationary while released fragments move; the separate gravity-driven crumble scenario is qualified by its actual scene-control evidence."
+  ],
+  "pixel_bounds": {
+    "first_instruction_line_white_glyph_bbox_inclusive": [
+      1529,
+      790,
+      1864,
+      805
+    ],
+    "second_instruction_line_white_glyph_bbox_inclusive": [
+      1529,
+      816,
+      1869,
+      831
+    ],
+    "scrollbar_left_x": 1876,
+    "content_right_x_from_actual_layout": 1876,
+    "minimum_observed_text_scrollbar_gap_pixels": 7,
+    "method": "Independent original PNG pixel inspection: near-neutral RGB glyph pixels with each channel>160 and channel spread<35; visual review checks the complete words."
+  },
+  "scope": [
+    "Rendered image dimension is observed; OS client/desktop sizes require separate graphical receipt.",
+    "No physical correctness, motion trajectory, OS gesture, owner-hardware acceptance or I execution is inferred from this screenshot.",
+    "The prior headless layout overflow and local Xorg environment failure remain preserved in practical-control-layout-review.json."
+  ],
+  "final_candidate": "I caee385d5dc09e1f193d3db97b12d32a08be118b still requires its own fresh graphical/evaluator readback.",
+  "graphical_receipt": {
+    "sha256": "dc6b09c0dc36f90de931002a496a434f70fc4cc311f46e95c53d5e6069ea07c9",
+    "archive_sha256": "ea0a1223d37f893877e5de8d7fe41b09b5880d17348c71ab2b99e62621550c80",
+    "process": {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1920x1080x24",
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--rendering-method",
+        "gl_compatibility",
+        "--resolution",
+        "1920x1080",
+        "res://object_shard_m5_destruction.tscn",
+        "--",
+        "--m5-renaissance-smoke"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand",
+      "diagnostics": [],
+      "joined": true,
+      "label": "actual-linux-rendered-laboratory",
+      "log_sha256": "832d9a8429a9e8c4b149ef50826c977dd1fe23c188bcbcdc3c5f04a05108c5ee",
+      "marker_present": true,
+      "pid": 12554,
+      "returncode": 0,
+      "seconds": 7.282346107999956,
+      "status": "pass",
+      "timeout_seconds": 600
+    },
+    "captures": [
+      {
+        "bytes": 172244,
+        "case": "m5-capacity-before",
+        "file": "object-shard-m5-capacity-before.png",
+        "height": 1080,
+        "sha256": "626971a6d7ae53958c5254ea48f02139e38a003bd5a8fe5fc4a485e090f6fc7d",
+        "width": 1920,
+        "independently_viewed": true
+      },
+      {
+        "bytes": 168274,
+        "case": "m5-static-native-placement",
+        "file": "object-shard-m5-static-native-placement.png",
+        "height": 1080,
+        "sha256": "23c1846027d78e20087c2963cd8c88e46fb47690c882ef781604c924f14f4807",
+        "width": 1920,
+        "independently_viewed": true
+      },
+      {
+        "bytes": 171336,
+        "case": "m5-moving-native-debris",
+        "file": "object-shard-m5-moving-native-debris.png",
+        "height": 1080,
+        "sha256": "d1530bdac8859fe646d797c096783b77a5bbdd9e90e41fa1dba07b588a7fb49f",
+        "width": 1920,
+        "independently_viewed": true
+      },
+      {
+        "bytes": 177194,
+        "case": "m5-mixed-destruction",
+        "file": "object-shard-m5-mixed-destruction.png",
+        "height": 1080,
+        "sha256": "76f06b40d15ab30327639b8d3aade2256c3815af6ce61fa2d5adbc9486d1d301",
+        "width": 1920,
+        "independently_viewed": true
+      }
+    ],
+    "renderer_scope": "Actual hosted software OpenGL Compatibility display; no owner GPU or throughput acceptance"
+  }
+}

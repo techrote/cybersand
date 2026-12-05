@@ -75,6 +75,30 @@ struct WorldConfig {
     // Explicit native C2048 opt-in; 1024 is the unchanged ordinary default.
     // There is no implicit growth or live resize.
     std::uint16_t pressure_gas_compartment_capacity = PressureFlowParameters::kCompartmentCapacity;
+    // PF renaissance (experimental, opt-in, NOT exact): run the complete gas
+    // topology pass only on ticks where tick_index % cadence == 0 (1..16).
+    // Between passes labels and compartment gauges persist; kernel-vacated
+    // cells stay vacuum (gauge 0) until the next pass. Sealed-pocket pressure
+    // therefore lags by at most cadence-1 ticks. 1 is the unchanged default.
+    // A cadence other than 1 enters the physical hash domain; it is an
+    // execution choice and is not serialized (restore with the same value).
+    std::uint8_t pressure_gas_cadence = 1;
+    // PF renaissance G3 (experimental, opt-in, NOT exact; owner idea
+    // 2026-12-03): an Empty region larger than this many cells is open
+    // atmosphere (gauge 0, ~STP) rather than a trapped pocket. Discovery stops
+    // exploring a region once it exceeds the limit, so a smaller limit bounds
+    // the per-pass open-air flood. 256..16384; 16384 is the unchanged default.
+    // Non-default values enter the physical hash domain; not serialized.
+    std::uint32_t pressure_gas_atmosphere_cells = PressureFlowParameters::kCompartmentVolumeLimit;
+    // PF renaissance G4 (experimental, opt-in, NOT exact; owner idea
+    // 2026-12-03): open air keeps its atmosphere label between passes, and a
+    // huge open area does not suddenly become a pocket. With a value N >= 2,
+    // discovery treats a region that reaches a cell still labelled atmosphere
+    // as atmosphere at once, instead of re-flooding up to the volume limit.
+    // Every N-th gas pass (by tick index) floods completely, so a region that
+    // sealed while labelled atmosphere becomes a pocket within N passes.
+    // 0 or 1 = complete flood on every pass (unchanged default). 0..64.
+    std::uint8_t pressure_gas_atmosphere_recheck = 0;
     // Execution-only, opt-in for the finite desktop workbench. Each job owns
     // complete x-columns of the reference head field before row interpolation.
     bool workbench_parallel_pressure_heads = false;
@@ -87,6 +111,36 @@ struct WorldConfig {
     // WAVE-MT-001 wave_flow_v1 (experimental): opt-in bulk strip-parallel Water
     // law. Disabled leaves every Current kernel, hash and format unchanged.
     WaveFlowConfig wave_flow{};
+    // PF renaissance B1 "bulk pressure" (experimental, opt-in, NOT a
+    // PressureFlow-exact mode): the wave_flow_v1 strip-parallel engine moves
+    // Water while PressureFlow's gas topology keeps trapped air pockets and
+    // their gauges. A pocket's gauge is added to the head of the Water stack
+    // directly below it, so sealed air pushes Water back and suction pulls it
+    // up. Requires wave_flow.enabled and a gas-enabled PressureFlow Water
+    // policy; PressureFlow heads, certificates and the per-cell PF kernel do
+    // not run. Gas cadence/atmosphere options apply. Hash domain, not saved.
+    bool bulk_pressure_pockets = false;
+    // PF renaissance B2 "pressure bulk transport" (experimental, opt-in, NOT
+    // PressureFlow-exact): PressureFlow's prepared head field (hydrostatic
+    // runs, lids and gas gauges) drives a bulk, conservative, strip-parallel
+    // Water transport (column gravity pass, row momentum/levelling pass) that
+    // replaces the per-cell PressureFlow kernel. Requires a PressureFlow Water
+    // policy and no wave_flow; at most 16 activity blocks per chunk. Hash
+    // domain, not serialized.
+    bool pressure_bulk_transport = false;
+    // B2 ballistic pour (experimental, 0 = off, 1..32): per 16-row band and
+    // tick, up to this many falling-stream Water cells that move sideways
+    // leave as Ballistic Water (their velocity, then gravity), and Ballistic
+    // Water passes through falling streams. Needs pressure_bulk_transport;
+    // inert without ballistic_water. Hash domain, not serialized.
+    std::uint8_t pressure_bulk_ballistic_pour = 0;
+    // B2 inertia (experimental): sideways velocity up to
+    // PressureFlowParameters::kBulkFlowCells cells per tick (extra transport
+    // sweeps for Water that fast), body pressure gradient smoothed over 8
+    // cells inside Water, open faces launched (with ballistic pour) at their
+    // Bernoulli speed, four tapered edge-zone sweeps instead of six. Needs
+    // pressure_bulk_transport. Hash domain, not serialized.
+    bool pressure_bulk_inertia = false;
 };
 
 struct WorkerPoolDiagnostics {
@@ -300,6 +354,22 @@ public:
     // Exclusive owner readback of authoritative thermal storage, including
     // cells hidden by a transient body mask. Does not expose mutable storage.
     [[nodiscard]] std::int16_t stored_temperature(std::int64_t x, std::int64_t y) const noexcept;
+
+    // Read-only identities from the existing opt-in ObjectShard journal. These
+    // witness actual writes (including equal-payload ABA), not material custody
+    // or permission to mutate. Ordinary Worlds return an unavailable witness.
+    // watch_generation also fences disposal/re-attachment of a Coordinator in
+    // the same World; the journal's internal incarnation alone cannot do so.
+    struct StoredMutationWitness {
+        std::uint64_t watch_generation{}, incarnation{}, revision{};
+        [[nodiscard]] bool available() const noexcept {
+            return watch_generation != 0 && incarnation != 0 && revision != 0;
+        }
+        bool operator==(const StoredMutationWitness&) const = default;
+    };
+    [[nodiscard]] StoredMutationWitness stored_mutation_frontier() const noexcept;
+    [[nodiscard]] StoredMutationWitness stored_mutation_witness(
+        std::int64_t x, std::int64_t y) const noexcept;
 
     void set(std::int64_t x, std::int64_t y, Material material);
     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
@@ -622,6 +692,7 @@ private:
     // It observes committed serial writes and owner-merged worker effects only;
     // it never grants a worker transfer or Godot authority.
     std::unique_ptr<object_shard::MutationJournal> object_shard_mutations_;
+    std::uint64_t object_shard_mutation_watch_generation_{};
     void enable_object_shard_mutation_watch(RectI64 bounds);
 
     struct Chunk;
@@ -678,6 +749,13 @@ private:
     std::unique_ptr<soliding::SettledWorldDiscoveryCoordinator> settled_discovery_;
     std::unique_ptr<PressureState> pressure_;
     std::unique_ptr<WaveState> wave_;
+    struct PressureBulkState;
+    std::unique_ptr<PressureBulkState> pressure_bulk_;
+    void reserve_pressure_bulk();
+    void advance_pressure_bulk(TickStats& stats);
+    // B2: whether (x, y) was Water in a falling run at the last bulk pass
+    // (Ballistic Water passes through falling streams instead of landing).
+    [[nodiscard]] bool pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept;
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     void advance_floating_oil();
@@ -689,6 +767,7 @@ private:
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
+    void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
     void hash_wave_state(std::uint64_t& hash) const;
     void wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, std::int32_t after,
                          WaveHalf& half) noexcept;
@@ -751,6 +830,9 @@ private:
     std::uint64_t completed_tick_index_ = 0;
     std::uint8_t update_epoch_ = 0;
     bool tick_in_progress_ = false;
+    // PF bulk (B2) face launch in progress: the resting face cell itself is the
+    // spawn cell (it empties as it launches). Set only by advance_pressure_bulk.
+    bool bulk_face_spawn_ = false;
     bool tick_failed_ = false;
     std::uint64_t tick_chunk_allocations_ = 0;
     std::uint64_t tick_temperature_field_allocations_ = 0;
@@ -759,9 +841,15 @@ private:
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;
 
+    // Hot cell-lookup path (PF renaissance O2): defined inline in world.cpp,
+    // the only translation unit that uses them. The directory miss path and
+    // the public stored_material/transient_obstacle_at stay out of line.
     [[nodiscard]] Address address(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk* find_chunk(ChunkCoord coord) noexcept;
     [[nodiscard]] const Chunk* find_chunk(ChunkCoord coord) const noexcept;
+    [[nodiscard]] const Chunk* find_chunk_outside_directory(ChunkCoord coord) const noexcept;
+    [[nodiscard]] Material material_at(std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] std::uint16_t obstacle_at(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk& ensure_chunk(ChunkCoord coord);
     void ensure_temperature_field(Chunk& chunk);
     void apply_pending_explosions(TickStats& stats);

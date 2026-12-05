@@ -1,0 +1,543 @@
+{
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "native_three_modes": "checkpoint-f-independent-native-readback.json",
+  "new_loaded_crumble_diagnostic": "loaded-crumble-first-failure.json; F native + later G candidate fixture; not part of the committed F campaign",
+  "no_owner_acceptance": true,
+  "original_405": "All fully matched cases NOT_RUN;15 partial original identities remain INCONCLUSIVE. Eight supplemental paired contact inputs are separate.",
+  "original_failure": {
+    "checks": 1,
+    "completed_native_ticks": 0,
+    "correction_scope": "Successor runner supplies the required real --workbench user argument; no original test/runtime predicate change.",
+    "reason": "real --workbench launcher argument supplied",
+    "test": "test_persistent_areas_ordinary_launcher.gd"
+  },
+  "platforms": [
+    {
+      "actual_terminal_records": 41,
+      "artifact": {
+        "crc": "PASS",
+        "entries": 188,
+        "id": 15916125809,
+        "sha256": "927cbbf6e9e70e39d6bd216bc995acc953ecdc9492a99ab648f6daa0a1b32aaa"
+      },
+      "campaign_disposition": "FAIL_PRESERVED_ORDINARY_LAUNCHER_ARGUMENT_OMITTED",
+      "critical_original_raw_oracle_replays": [
+        {
+          "adverse_controls": 25,
+          "case": "micro_reuse",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "a1188856feb61fe029e16fce5cdb1e79cafb28209a449579f5720d637f39f893",
+          "raw_log_sha256": "c345f245bb92a3d8c1a160be29e99e57ed7c41e57e982971ed1722174870371a",
+          "script_checks": 516,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 28,
+          "case": "continuing_mixed",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "2c02850e3793e16452f9b3474b852b79d5df162cf1ccdaeb9f8be3eeb9b72d22",
+          "raw_log_sha256": "f6ccdc34f5bbdea0f2cd37048d8661c3d9bedcd632563c7aac0d28bd95b0a6cf",
+          "script_checks": 1507,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 34,
+          "case": "native_authoring",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "e45a974ddd8431aa01f649e97c278dfe245b34187e3757b0ce3d84830d7119c0",
+          "raw_log_sha256": "639e12b7f1169195cd877d510da734d4db314298149ab6a870157a20a18be928",
+          "script_checks": 383,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 23,
+          "case": "transition_queue",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "8a279445df935932effcafda8b8937a0b89383573bb710f836f46f026a8740c6",
+          "raw_log_sha256": "f29d18420a07aecf478295359eb465197d0bdbb82c0b8af689a7d1404b087cec",
+          "script_checks": 1232,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 22,
+          "case": "cut_geometry_boundaries",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "1078e9f4cb212ec975c0b88b39d888bb81a0fd347f0062a1901d9149891d96f7",
+          "raw_log_sha256": "7f3274b627c07ef7a16de6882710c29617ad746cfb836b71f8961d6fdac1bb10",
+          "script_checks": 410,
+          "script_failures": 0
+        }
+      ],
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "engine_processes": 47,
+      "failed_processes": [
+        {
+          "label": "accepted-test_persistent_areas_ordinary_launcher",
+          "log_sha256": "fd6a7579cfd0f488918d4392075ee980c25ab903850b3abb85559b6120954569",
+          "returncode": 1,
+          "status": "fail"
+        }
+      ],
+      "families": [
+        {
+          "name": "test_object_shard_m5_acid_severance.independent-reduction.json",
+          "schema": "cybersand.m5.acid-severance-independent-reduction.v1",
+          "sha256": "e79adbba7ece28b12747a59349fff2cf705e0db65a317c765eade4cb3b6b2866"
+        },
+        {
+          "name": "test_object_shard_m5_bounded.independent-reduction.json",
+          "schema": "cybersand.m5.bounded-independent-reduction.v1",
+          "sha256": "a70eec69f952909c08967a2ac1a28419c1a0b81678f34adea54f7ac3891e2583"
+        },
+        {
+          "name": "test_object_shard_m5_common_renaissance.independent-reduction.json",
+          "schema": "cybersand.m5.common-partial-reduction.v1",
+          "sha256": "bbf23c0d75abf65147071c1b423cf55f70ffdfbe13a84a9a54b45dbf7d09e7a7"
+        },
+        {
+          "name": "test_object_shard_m5_common_subset.independent-reduction.json",
+          "schema": "cybersand.m5.common-partial-reduction.v1",
+          "sha256": "228f25a1e60ca5ef862bbc0a8b643e861afb907aeb203081b157985a5ee92703"
+        },
+        {
+          "name": "test_object_shard_m5_compact_cost_scopes.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.compact-cost-scopes.v1",
+          "sha256": "ba28605f771f841784a7d07cdf24cc9e2673d984b36d6e1bc740210212a4137e"
+        },
+        {
+          "name": "test_object_shard_m5_continuing_mixed.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+          "sha256": "061975b5a5fc4ac8571b4bba492b8b0cc4834bc4a3988be046b925f9047e9216"
+        },
+        {
+          "name": "test_object_shard_m5_cost_scopes.independent-reduction.json",
+          "schema": "cybersand.m5.cost-scope-reduction.v1",
+          "sha256": "3b0b7f958158f2d664e006d4126d527fc86556e3b7780dc93560e9187509c161"
+        },
+        {
+          "name": "test_object_shard_m5_cut_geometry_boundaries.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-cut-geometry-boundaries-reduction.v1",
+          "sha256": "fbbc8a6785146d6287a57719a48c0c09859bdbb1cc843df68478069ebb04ffd1"
+        },
+        {
+          "name": "test_object_shard_m5_destruction_tools.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.destruction-tools-reduction.v1",
+          "sha256": "51c289619ce1ef7ab68e157c6566de67e47e1fbedb22cbdc09a41e2b58acc2d0"
+        },
+        {
+          "name": "test_object_shard_m5_disabled.independent-reduction.json",
+          "schema": "cybersand.m5.disabled-independent-reduction.v1",
+          "sha256": "bd560fe0d2cac93f309ff8b64dec62424e7cab189f512bdd79472f6cebc9ecbd"
+        },
+        {
+          "name": "test_object_shard_m5_lifecycle.independent-reduction.json",
+          "schema": "cybersand.m5.lifecycle-independent-reduction.v1",
+          "sha256": "d0c9bfd898986d578b322d33ffc0e0f8ad92ae788bf15b69952e8527b5c687a8"
+        },
+        {
+          "name": "test_object_shard_m5_matched_contacts.independent-reduction.json",
+          "schema": "cybersand.m5.paired-actual-contact-reduction.v1",
+          "sha256": "dbe37df9a97c0f42948ea2db24149bb34a1e1f57c9cc3578facd726145f4f7d8"
+        },
+        {
+          "name": "test_object_shard_m5_material_eligibility.independent-reduction.json",
+          "schema": "cybersand.m5.material-eligibility-reduction.v1",
+          "sha256": "baf844229d5abee01c2684a9331ddb7134c0a83c467209bd9f46509d24383a72"
+        },
+        {
+          "name": "test_object_shard_m5_micro_contacts.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.multiscale-contact-reduction.v1",
+          "sha256": "7d28b634918e4cbd5628447a26dc104994467a88a641cf1402b588825eaf17a5"
+        },
+        {
+          "name": "test_object_shard_m5_micro_exact_geometry.independent-reduction.json",
+          "schema": "cybersand.m5.micro-exact-geometry-reduction.v1",
+          "sha256": "301441b6fb4cf27ca8e34932e8c83b854c31f554902293a2a3f911424d653cb5"
+        },
+        {
+          "name": "test_object_shard_m5_micro_foreign_reset.independent-reduction.json",
+          "schema": "cybersand.m5.micro-foreign-reset-reduction.v1",
+          "sha256": "54a36998a9522e238f2eef91d8c5d35ce58938b1d747a70f8247d998c67cf3f5"
+        },
+        {
+          "name": "test_object_shard_m5_micro_inherited_motion.independent-reduction.json",
+          "schema": "cybersand.m5.micro-inherited-reduction.v1",
+          "sha256": "3486deec8999df05ccc4306d063ef7b1efe4aac1f912da7f98d5f4c97f378e29"
+        },
+        {
+          "name": "test_object_shard_m5_micro_lifecycle.independent-reduction.json",
+          "schema": "cybersand.m5.micro-lifecycle-reduction.v1",
+          "sha256": "1808784c8856bf5b062979587aed6a7b5b019438e1ad2b8a34c73656185d17d7"
+        },
+        {
+          "name": "test_object_shard_m5_micro_material.independent-reduction.json",
+          "schema": "cybersand.m5.micro-material-independent-reduction.v1",
+          "sha256": "e74bd0b4db8ecd788984908d220720711891c538df18d8060e9f1b923d61f6f9"
+        },
+        {
+          "name": "test_object_shard_m5_micro_reuse.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.compact-reuse-reduction.v1",
+          "sha256": "5faae6b04a5aaa85c852e0debac01d75788be6cddfbd777b294fedde6a35ab0a"
+        },
+        {
+          "name": "test_object_shard_m5_micro_roster.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.compact-roster-reduction.v1",
+          "sha256": "5cafd3a803a9f58ba5427564c6b120dfd1a940361c53e9eb8766b2bcce975709"
+        },
+        {
+          "name": "test_object_shard_m5_native_authoring.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.native-authoring-reduction.v1",
+          "sha256": "2feb9e643afb23fdd0dc89771b2744323e02fbfcdfabd1e6ae8d5729ddeddef5"
+        },
+        {
+          "name": "test_object_shard_m5_native_contact_support.independent-reduction.json",
+          "schema": "cybersand.m5.native-completed-support-reduction.v1",
+          "sha256": "e0256beb9775a309fa7aa16bd301fe311a780e4f667f1ce25cfe7e0f5949cbc4"
+        },
+        {
+          "name": "test_object_shard_m5_native_material_chemistry.independent-reduction.json",
+          "schema": null,
+          "sha256": "b92cbb497a87ce3e69a6c94b9bb9ca0767406f088bcdf5de5790091dee5f8b36"
+        },
+        {
+          "name": "test_object_shard_m5_native_population.independent-reduction.json",
+          "schema": "cybersand.m5.native-population-independent-reduction.v1",
+          "sha256": "bcade4f4d24c571b6b82b0affca18aa632d706b37dff7f45a5116b9dfa4be3a3"
+        },
+        {
+          "name": "test_object_shard_m5_native_population_4096.independent-reduction.json",
+          "schema": null,
+          "sha256": "19ed973e07d36c588367380459017fa68a8b6c04f18386d25633a5576b1d5c52"
+        },
+        {
+          "name": "test_object_shard_m5_native_wake.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-native-wake-reduction.v1",
+          "sha256": "e65488581a87656e2e627e7c8f00326f73da702bbd43d6e6f0e4b4b167a3ee3c"
+        },
+        {
+          "name": "test_object_shard_m5_partial_native_credit.independent-reduction.json",
+          "schema": "cybersand.m5.partial-native-credit-reduction.v1",
+          "sha256": "5c4244d9d978b7be987a5c8a1acf0426d7d000c49fb7bf1cc3f787bef0e3de23"
+        },
+        {
+          "name": "test_object_shard_m5_renaissance_native.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-native-reduction.v1",
+          "sha256": "22b333fc97fd6fab24ffe84757be7382349b9b711cc12d4c9a29929d20b5ec38"
+        },
+        {
+          "name": "test_object_shard_m5_synthesis.independent-reduction.json",
+          "schema": "cybersand.m5.synthesis-independent-reduction.v1",
+          "sha256": "04abd9ce78f1a04d6618bac31855078c5390bdc778c43c040baf65d44072bb39"
+        },
+        {
+          "name": "test_object_shard_m5_terrain_capacity.independent-reduction.json",
+          "schema": "cybersand.m5.terrain-capacity-reduction.v1",
+          "sha256": "c567665636d295ca52e3754512d7c326baed646a1ad4c485205468ab3b2f514b"
+        },
+        {
+          "name": "test_object_shard_m5_transition_queue.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-transition-queue-reduction.v1",
+          "sha256": "342b7e6c099c19cdf1c8134c74818203a9a4d3230b3f7087ebe5c25c11db7c8c"
+        },
+        {
+          "name": "test_object_shard_m5_translating.independent-reduction.json",
+          "schema": "cybersand.m5.translating-native-reduction.v1",
+          "sha256": "6eef11892f0febadb73cfd4697e5e0f8b2f087c4fa7c684bc41c1e4c4c303488"
+        },
+        {
+          "name": "test_object_shard_microfragment_raw_physics.independent-reduction.json",
+          "schema": null,
+          "sha256": "c04a691785c77bf100d68e4eb4be0e9876ec25444ae4b722c8c5952edbaa5ba0"
+        },
+        {
+          "name": "test_object_shard_microfragment_same_space.independent-reduction.json",
+          "schema": null,
+          "sha256": "7992bd63dad81bd3087c2de0e9adb3e780c7ecf1601888d4ad74acfb2ee54488"
+        }
+      ],
+      "graphical_and_package_execution": "SKIPPED_AFTER_CAMPAIGN_FAILURE",
+      "independently_reduced_families": 35,
+      "native_runtime_bytes": 7957480,
+      "native_runtime_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+      "native_source_inputs": 143,
+      "platform": "linux",
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "script_checks_in_exported_terminal_records": 1438050,
+      "source_and_runtime_bytes_independently_matched": true,
+      "source_inputs": 1615,
+      "successful_processes": 46
+    },
+    {
+      "actual_terminal_records": 41,
+      "artifact": {
+        "crc": "PASS",
+        "entries": 188,
+        "id": 15915847468,
+        "sha256": "fe6ba5f12bd89d136e1a3bad470c2205dea9b2a400bcc7b0059632f7914ad9cb"
+      },
+      "campaign_disposition": "FAIL_PRESERVED_ORDINARY_LAUNCHER_ARGUMENT_OMITTED",
+      "critical_original_raw_oracle_replays": [
+        {
+          "adverse_controls": 25,
+          "case": "micro_reuse",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "a1188856feb61fe029e16fce5cdb1e79cafb28209a449579f5720d637f39f893",
+          "raw_log_sha256": "2d70bb5144fc318b79a8723994155a22b5453e506312b39a01a5d381489f1b23",
+          "script_checks": 516,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 28,
+          "case": "continuing_mixed",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "2c02850e3793e16452f9b3474b852b79d5df162cf1ccdaeb9f8be3eeb9b72d22",
+          "raw_log_sha256": "311169456bce57ae92d713d9599adae542c9823c4c2451303498d38706b7349c",
+          "script_checks": 1507,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 34,
+          "case": "native_authoring",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "e45a974ddd8431aa01f649e97c278dfe245b34187e3757b0ce3d84830d7119c0",
+          "raw_log_sha256": "b141d4ef81193aebaa7294f126f24867360e71063900033a1edceb15bed9d317",
+          "script_checks": 383,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 23,
+          "case": "transition_queue",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "8a279445df935932effcafda8b8937a0b89383573bb710f836f46f026a8740c6",
+          "raw_log_sha256": "7f0a40464a1457b052899bddebd904e99eaf30b1ba0a608dece00b6141a3cd9a",
+          "script_checks": 1236,
+          "script_failures": 0
+        },
+        {
+          "adverse_controls": 22,
+          "case": "cut_geometry_boundaries",
+          "equals_hosted_reduction": true,
+          "exact_F_reducer_sha256": "1078e9f4cb212ec975c0b88b39d888bb81a0fd347f0062a1901d9149891d96f7",
+          "raw_log_sha256": "61355b38eb0f83cb41f67686b790690ca54efe211b4d002d3a0215be049626b1",
+          "script_checks": 410,
+          "script_failures": 0
+        }
+      ],
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "engine_processes": 47,
+      "failed_processes": [
+        {
+          "label": "accepted-test_persistent_areas_ordinary_launcher",
+          "log_sha256": "198132e52a1ba61be56ca39b31586c141a6e1c950170d432edb60e346e0183bf",
+          "returncode": 1,
+          "status": "fail"
+        }
+      ],
+      "families": [
+        {
+          "name": "test_object_shard_m5_acid_severance.independent-reduction.json",
+          "schema": "cybersand.m5.acid-severance-independent-reduction.v1",
+          "sha256": "598f830d5f0abdbc0e1697be639078a2367b16262632a64f39b690b1fa6d3a50"
+        },
+        {
+          "name": "test_object_shard_m5_bounded.independent-reduction.json",
+          "schema": "cybersand.m5.bounded-independent-reduction.v1",
+          "sha256": "544a0620903b81d5db43652d15ef5a68df9806cff8bd8ded0c3793e1c7bee5f6"
+        },
+        {
+          "name": "test_object_shard_m5_common_renaissance.independent-reduction.json",
+          "schema": "cybersand.m5.common-partial-reduction.v1",
+          "sha256": "51d6141a86f9cc34c449934b819551ea9438d4ac382bb1ff10ceb766c6650c3f"
+        },
+        {
+          "name": "test_object_shard_m5_common_subset.independent-reduction.json",
+          "schema": "cybersand.m5.common-partial-reduction.v1",
+          "sha256": "080075fb2dc4c25c3297c78ef9e9ff23b5dd458a6ddaafa1f3c724832b0f0584"
+        },
+        {
+          "name": "test_object_shard_m5_compact_cost_scopes.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.compact-cost-scopes.v1",
+          "sha256": "15149e6b427a153ec3559a9eec3bcacc2736e7c9b1c6f5ac8346b478a96bc9d3"
+        },
+        {
+          "name": "test_object_shard_m5_continuing_mixed.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+          "sha256": "291653bdb50013ec8169cff218680ef86a23c3c2bd1636a9a76c2c61a06dd686"
+        },
+        {
+          "name": "test_object_shard_m5_cost_scopes.independent-reduction.json",
+          "schema": "cybersand.m5.cost-scope-reduction.v1",
+          "sha256": "7f07013897b10504b293ee93155d5da4a33fd8ac2c579ca5331ae43b220ac8ca"
+        },
+        {
+          "name": "test_object_shard_m5_cut_geometry_boundaries.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-cut-geometry-boundaries-reduction.v1",
+          "sha256": "efbaf7d03b413dd8500390187e2be719c67b69de818c463b8b10c17302e0469a"
+        },
+        {
+          "name": "test_object_shard_m5_destruction_tools.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.destruction-tools-reduction.v1",
+          "sha256": "3d7fffcdfd3dea627e48347c065cd2cf2f7d87ad04d9b9d910a3e8b8a6e6e70f"
+        },
+        {
+          "name": "test_object_shard_m5_disabled.independent-reduction.json",
+          "schema": "cybersand.m5.disabled-independent-reduction.v1",
+          "sha256": "6e23e13c625133a483c03824cecdb8015b5f1a0838745993777cdaa38d32cd37"
+        },
+        {
+          "name": "test_object_shard_m5_lifecycle.independent-reduction.json",
+          "schema": "cybersand.m5.lifecycle-independent-reduction.v1",
+          "sha256": "3fe9b77c5b39bf382f30401ff739aa1a9c58512bf9fbf168a8ea1964fd9688f6"
+        },
+        {
+          "name": "test_object_shard_m5_matched_contacts.independent-reduction.json",
+          "schema": "cybersand.m5.paired-actual-contact-reduction.v1",
+          "sha256": "88ddcfd9694f742b55867794ca25026f561fc6be5df37e8f3bdef11172b72154"
+        },
+        {
+          "name": "test_object_shard_m5_material_eligibility.independent-reduction.json",
+          "schema": "cybersand.m5.material-eligibility-reduction.v1",
+          "sha256": "97950bfa4ba301510002173e492d6768f3e4d93ff1572ca4d1fa7459a2824e39"
+        },
+        {
+          "name": "test_object_shard_m5_micro_contacts.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.multiscale-contact-reduction.v1",
+          "sha256": "79b447d8f9fd915a258ef19702c7878d5999c99d6a4f02ca31431ad831be8367"
+        },
+        {
+          "name": "test_object_shard_m5_micro_exact_geometry.independent-reduction.json",
+          "schema": "cybersand.m5.micro-exact-geometry-reduction.v1",
+          "sha256": "0141e98e32e8fef7e85f0b0cc5037cee9663ec96deba0489f54ecac7892f193d"
+        },
+        {
+          "name": "test_object_shard_m5_micro_foreign_reset.independent-reduction.json",
+          "schema": "cybersand.m5.micro-foreign-reset-reduction.v1",
+          "sha256": "ac7db7af16e3467c68c8f90b167f441c4f31c1fda91b38a53952352d97345915"
+        },
+        {
+          "name": "test_object_shard_m5_micro_inherited_motion.independent-reduction.json",
+          "schema": "cybersand.m5.micro-inherited-reduction.v1",
+          "sha256": "6500f3b671e09f7692b91dca9ed9ed04ba19202ee5ef2d28324619e324d47bd8"
+        },
+        {
+          "name": "test_object_shard_m5_micro_lifecycle.independent-reduction.json",
+          "schema": "cybersand.m5.micro-lifecycle-reduction.v1",
+          "sha256": "d79ea0d71d5abcd04980f73c2de1e8aca2faf6dd05c2799006a2df4e76dc8f13"
+        },
+        {
+          "name": "test_object_shard_m5_micro_material.independent-reduction.json",
+          "schema": "cybersand.m5.micro-material-independent-reduction.v1",
+          "sha256": "2eb32cd5d02a7c419500e39083d3e4bfc2a5034e3aae0e876bf6cb430db9f266"
+        },
+        {
+          "name": "test_object_shard_m5_micro_reuse.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.compact-reuse-reduction.v1",
+          "sha256": "fd7f3f40b4d6d48bc78c72459a69704deff08d5c99429595892e441611a001ff"
+        },
+        {
+          "name": "test_object_shard_m5_micro_roster.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.compact-roster-reduction.v1",
+          "sha256": "94d3a5a6bce61565fd0d49adcfac59d7b399106f74bc89dc16fe45604e238dfd"
+        },
+        {
+          "name": "test_object_shard_m5_native_authoring.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance.native-authoring-reduction.v1",
+          "sha256": "37df5f13c31fbca94a80da17327956635da770b187e121ec993d94d60a37783f"
+        },
+        {
+          "name": "test_object_shard_m5_native_contact_support.independent-reduction.json",
+          "schema": "cybersand.m5.native-completed-support-reduction.v1",
+          "sha256": "74ff103758d205b4f6ee2b95a3f7ac83acd81cb3bf993ea88b916f7faa1b5231"
+        },
+        {
+          "name": "test_object_shard_m5_native_material_chemistry.independent-reduction.json",
+          "schema": null,
+          "sha256": "fa7e14b322ed07b8fd764e9decefb8af2d17be5d827f5c9db95586a5008acb9a"
+        },
+        {
+          "name": "test_object_shard_m5_native_population.independent-reduction.json",
+          "schema": "cybersand.m5.native-population-independent-reduction.v1",
+          "sha256": "6226b8e415bb306b38d171df5ec5c66bde1c30d0080b2f2ed9a968383a9dcd7a"
+        },
+        {
+          "name": "test_object_shard_m5_native_population_4096.independent-reduction.json",
+          "schema": null,
+          "sha256": "90e8787803daf6fe481738309ef53e804d9f15502a1e6251053dbe53cf6f6d17"
+        },
+        {
+          "name": "test_object_shard_m5_native_wake.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-native-wake-reduction.v1",
+          "sha256": "3caf3bfdf8885257581fa96a34bf41935d7bd9ebd226b5d13e56d631047310c3"
+        },
+        {
+          "name": "test_object_shard_m5_partial_native_credit.independent-reduction.json",
+          "schema": "cybersand.m5.partial-native-credit-reduction.v1",
+          "sha256": "5c012bb7636340ed830eb387d2cb846b33b5dab4f960ef5eb4c55b6b8ebc8092"
+        },
+        {
+          "name": "test_object_shard_m5_renaissance_native.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-native-reduction.v1",
+          "sha256": "f0b5d9fe8ac277aa15fe5ed57d0da97d84d692dba235a11d20346a2da2408c83"
+        },
+        {
+          "name": "test_object_shard_m5_synthesis.independent-reduction.json",
+          "schema": "cybersand.m5.synthesis-independent-reduction.v1",
+          "sha256": "8b6bda1ae2d8b737dcbe753cb4c63c48dabed166298bdaa5eed1fe81611b9449"
+        },
+        {
+          "name": "test_object_shard_m5_terrain_capacity.independent-reduction.json",
+          "schema": "cybersand.m5.terrain-capacity-reduction.v1",
+          "sha256": "84f521fd371a31f61e9a5ad33ab661c4f2659fb08f2b400f529a576f89b7b6dc"
+        },
+        {
+          "name": "test_object_shard_m5_transition_queue.independent-reduction.json",
+          "schema": "cybersand.m5.renaissance-transition-queue-reduction.v1",
+          "sha256": "d74d7caecf7b00ca647f8823ee4f4557618854e0372d75946a6e98193440e5c7"
+        },
+        {
+          "name": "test_object_shard_m5_translating.independent-reduction.json",
+          "schema": "cybersand.m5.translating-native-reduction.v1",
+          "sha256": "5bcc5f0ea66c9ce2d7300f0444e2b5a01309b9db0ac687549eb9d49d59a5852c"
+        },
+        {
+          "name": "test_object_shard_microfragment_raw_physics.independent-reduction.json",
+          "schema": null,
+          "sha256": "0ea4c14e91eec659cfc6132a50fc27ba7c6b1bc138077ce98454bdb61d5e1aa5"
+        },
+        {
+          "name": "test_object_shard_microfragment_same_space.independent-reduction.json",
+          "schema": null,
+          "sha256": "a0c0eb678e9203c479eacd0dc5b13c3ecf681ecf37f4fa4b8e3d90b0a5d652cd"
+        }
+      ],
+      "graphical_and_package_execution": "SKIPPED_AFTER_CAMPAIGN_FAILURE",
+      "independently_reduced_families": 35,
+      "native_runtime_bytes": 8819712,
+      "native_runtime_sha256": "dbb48144bb14db79ce2228af92fd3e20dcea5aa47349cae7b96e0ff9207ae736",
+      "native_source_inputs": 143,
+      "platform": "windows",
+      "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "script_checks_in_exported_terminal_records": 1438054,
+      "source_and_runtime_bytes_independently_matched": true,
+      "source_inputs": 1615,
+      "successful_processes": 46
+    }
+  ],
+  "reviewer": "Specialist C",
+  "run": 47478855692,
+  "schema": "cybersand.m5.renaissance.independent-actual-engine-readback.v1",
+  "scope": "Exact combined F native source and actual Godot/Rapier engine executions. All actual M5 families completed, with independently replayed critical R4/R6/R8 raw evidence. Complete campaign remains failed due to the newly added accepted ordinary launcher invocation.",
+  "source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "source_input_manifest_sha256": "a33fa2c1d8323c6a80e926d5c27552e2ae67aa43cbd7ca957a4a7f485a200519",
+  "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c"
+}

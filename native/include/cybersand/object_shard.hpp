@@ -104,6 +104,9 @@ struct FragmentReservation {
     std::uint64_t transaction{}, generation{}, world_incarnation{}, captured_tick{};
     std::uint64_t payload_digest{}, component_digest{}, geometry_revision{}, occupancy_revision{}, occupancy_world_token{};
     std::uint32_t reserved_atoms{};
+    // Experimental destination slot. Prepared reservations own no matter.
+    // Generation remains the monotonic transaction generation, never an index.
+    std::uint32_t micro_slot{UINT32_MAX};
     bool operator==(const FragmentReservation&) const = default;
 };
 // One bounded in-flight/reference custody record IN the existing Registry.
@@ -120,12 +123,14 @@ struct FragmentHold {
     }
 };
 
-// One experimental compact destination inside this Registry. This is not a
+// Bounded experimental compact destinations inside this Registry. These are not
 // Shard slot and does not increase any ordinary coherent-body budget.
 // Physical resources and collision masks are derived and own zero atoms.
-inline constexpr std::uint32_t kMicrofragmentSlots = 1;
+inline constexpr std::uint32_t kMicrofragmentSlots = 4;
 inline constexpr std::uint32_t kMicrofragmentAtoms = 64;
 inline constexpr std::uint32_t kMicrofragmentShapes = 16;
+inline constexpr std::uint32_t kMicrofragmentTotalAtoms = kMicrofragmentSlots*kMicrofragmentAtoms;
+inline constexpr std::uint32_t kMicrofragmentTotalShapes = kMicrofragmentSlots*kMicrofragmentShapes;
 inline constexpr std::uint64_t kMicrofragmentGeometryRevision = 1;
 struct MicrofragmentResource {
     std::uint64_t resource_id{}, space_id{}, owner_generation{}, destination_generation{};
@@ -147,14 +152,15 @@ struct MicrofragmentInstallation {
     std::uint32_t shape_count{};
 };
 struct MicrofragmentCustody {
-    bool active{}, quarantined{};
+    bool active{}, quarantined{}, retirement_pending{};
     FragmentCapture capture;
     MicrofragmentInstallation installed{};
     MicrofragmentObservation observation{}, rejected_observation{};
     std::uint64_t completed_native_tick{}, last_completed_physics_step{};
-    std::uint32_t segments_since_tick{};
+    std::uint32_t segments_since_tick{}, world_credited_atoms{};
     [[nodiscard]] std::span<const FragmentAtom> inventory() const noexcept {
-        return active ? std::span<const FragmentAtom>{capture.atoms} : std::span<const FragmentAtom>{};
+        return active ? std::span<const FragmentAtom>{capture.atoms}.subspan(world_credited_atoms)
+            : std::span<const FragmentAtom>{};
     }
 };
 
@@ -331,7 +337,16 @@ public:
     [[nodiscard]] Outcome rebuild_geometry(Handle handle, std::uint64_t semantic_tick) noexcept;
     [[nodiscard]] Counts inventory_counts() const noexcept;
     [[nodiscard]] const FragmentHold& fragment_hold() const noexcept { return fragment_hold_; }
-    [[nodiscard]] const MicrofragmentCustody& microfragment() const noexcept { return microfragment_; }
+    // Compatibility observation for the historical one-slot specimens. New
+    // consumers must iterate microfragments() for complete material custody.
+    [[nodiscard]] const MicrofragmentCustody& microfragment() const noexcept {
+        for (const auto& slot:microfragments_) if (slot.active) return slot;
+        return microfragments_[0];
+    }
+    [[nodiscard]] std::span<const MicrofragmentCustody> microfragments() const noexcept { return microfragments_; }
+    [[nodiscard]] std::uint32_t microfragment_count() const noexcept {
+        std::uint32_t count=0;for (const auto& slot:microfragments_) count+=slot.active;return count;
+    }
     [[nodiscard]] MemoryUsage memory_usage() const noexcept;
     // Explicit whole-session disposal. Returns exact disposed role counts; old
     // handles remain invalid even when their roster slots are reused.
@@ -353,7 +368,7 @@ private:
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome complete_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome credit_microfragment(const MicrofragmentInstallation& installation) noexcept;
-    MicrofragmentCustody microfragment_{};
+    std::array<MicrofragmentCustody,kMicrofragmentSlots> microfragments_{};
     FragmentHold fragment_hold_{};
     std::uint64_t fragment_hold_generation_{};
     Limits limits_{};

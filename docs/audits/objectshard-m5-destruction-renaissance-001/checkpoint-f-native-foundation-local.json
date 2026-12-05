@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "required_cases": 193,
+  "completed_cases": 193,
+  "exact_order": true,
+  "no_filter": true,
+  "log_sha256": "b5f15d76b5ce45311e41cb6494b250fb3add14dfa1c5d66aeb61242a7d45249e",
+  "scope": "Actual complete native test registry; no graphical or owner-hardware claim",
+  "adverse_controls": [
+    {
+      "case": "missing_case",
+      "refused": true
+    },
+    {
+      "case": "duplicate_case",
+      "refused": true
+    },
+    {
+      "case": "reordered_cases",
+      "refused": true
+    },
+    {
+      "case": "unknown_case",
+      "refused": true
+    },
+    {
+      "case": "filtered_total",
+      "refused": true
+    },
+    {
+      "case": "missing_terminal",
+      "refused": true
+    },
+    {
+      "case": "duplicate_terminal",
+      "refused": true
+    },
+    {
+      "case": "late_assertion",
+      "refused": true
+    },
+    {
+      "case": "address_sanitizer",
+      "refused": true
+    },
+    {
+      "case": "undefined_behavior",
+      "refused": true
+    }
+  ],
+  "compiled_input_manifest_sha256": "247fd72701b1069033bd6b2e78f0fc5fa1217eb8743fe5a5f6262e3f1f67d894",
+  "binary_sha256": "0a09d28df884a234f5c3ef62f7c41f6f1042430873303ca7af4decf5f2eaa05f",
+  "compilation": "GCC C++20 -O1 -g0 -pthread; frozen copy of combined E and accepted main native source",
+  "execution_directory": "repository root; original missing-documents execution retained separately",
+  "source_status": "Unpublished combined working source; hosted exact-commit qualification pending",
+  "previous_execution": {
+    "status": "FAIL",
+    "reason": "Isolated native copy lacked referenced repository documentation; no code change before rerun",
+    "log_sha256": "d20a573665cb8bec09d55f69adb839eabac0e1e90add5836127e997b2e3ab3bb"
+  }
+}

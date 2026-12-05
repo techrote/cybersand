@@ -375,8 +375,10 @@ bool Coordinator::fragment_hold_pending() const noexcept {
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
 }
 bool Coordinator::non_fragment_barrier_pending() const noexcept {
-    if (!world_ || quarantined_ || registry_.microfragment().quarantined || pending_->present ||
+    if (!world_ || quarantined_ || pending_->present || native_edit_pending() ||
         (motion_contacts_.pending && !motion_contacts_.applying)) return true;
+    for (const auto& micro:registry_.microfragments())
+        if (micro.quarantined || micro.retirement_pending) return true;
     for (const auto& b : bodies_) if (b.geometry_pending) return true;
     return false;
 }
@@ -438,7 +440,7 @@ OwnerReadback Coordinator::m4_owner_readback() const noexcept {
 }
 
 Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
-    if (paused() || registry_.microfragment().active) return finish({Outcome::Fenced, {}, 0, Phase::Empty, "Lab promotion/geometry barrier"});
+    if (paused() || microfragment_active()) return finish({Outcome::Fenced, {}, 0, Phase::Empty, "Lab promotion/geometry barrier"});
     if (!resident(x,y)) return finish({Outcome::NotResident});
     if (!coherent_payload(value) || (value.material==Material::Water &&
         (value.state_a==0 || value.state_a>world_->config().water_experiment_policy.maximum() ||
@@ -494,7 +496,7 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
         const auto* current=registry_.find(r.shard);
         return remember({result,r.shard,r.sequence,current ? current->phase() : Phase::Empty,detail},fingerprint);
     };
-    if (paused() || (registry_.microfragment().active && action!=ShardAction::Inspect)) return done(Outcome::Fenced,"material/physics installation barrier");
+    if (paused() || (microfragment_active() && action!=ShardAction::Inspect)) return done(Outcome::Fenced,"material/physics installation barrier");
     auto* shard=registry_.find(r.shard);auto* b=body(r.shard);
     // Keep stale/refusal semantics; identify exactly which native witness
     // failed instead of misclassifying an uncertain material edit.
@@ -598,7 +600,7 @@ BatchEditResult Coordinator::act_on_shard_batch(std::span<const ShardEditRequest
         metrics_.batch_geometry_ns+=out.stats.geometry_ns;
         return out;
     };
-    if (paused() || registry_.microfragment().active) return done(Outcome::Fenced,"material/physics installation barrier");
+    if (paused() || (microfragment_active() && !micro_edit_dispatch_)) return done(Outcome::Fenced,"material/physics installation barrier");
     auto* shard=registry_.find(first.shard);auto* physical=body(first.shard);
     if (!shard || !physical || !physical->has_body || shard->phase()!=Phase::Active)
         return done(Outcome::Stale,"no active installed shard body");
@@ -718,7 +720,7 @@ BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint6
         metrics_.batch_mutation_ns+=out.stats.mutation_ns;
         return out;
     };
-    if (paused() || registry_.microfragment().active) return done(Outcome::Fenced,"material/physics installation barrier");
+    if (paused() || microfragment_active()) return done(Outcome::Fenced,"material/physics installation barrier");
     if (world_->object_shard_mutations_->exhausted())
         return done(Outcome::GenerationExhausted,"World material witness generation exhausted");
     if (material_revision!=world_material_revision()) return done(Outcome::Stale,"World material revision changed");
@@ -939,7 +941,9 @@ Outcome Coordinator::prepare_grid_fragment_hold(Handle parent_handle,FragmentRes
             source_bounds.width,source_bounds.height})) return Outcome::PendingEvent;
     // This is not a production material/size selection rule.
     for (const auto& atom:candidate.capture.atoms) {
-        if (atom.role!=Role::Structural || atom.payload.material!=Material::RedBrick)
+        if (atom.role!=Role::Structural ||
+            (atom.payload.material!=Material::RedBrick &&
+             (!native_debris || (atom.payload.material!=Material::Wood && atom.payload.material!=Material::SteelPlate))))
             return Outcome::Unsupported;
         if (native_debris) {
             if (atom.payload.state_a || atom.payload.state_b || atom.payload.temperature!=200)
@@ -972,7 +976,7 @@ Outcome Coordinator::cancel_fragment_hold(const FragmentReservation& reservation
     if (outcome==Outcome::Cancelled) {
         fragment_hold_barrier_={};
         if (reservation.destination==FragmentDestination::Microfragment) {
-            micro_occupancy_.clear();micro_composed_immutable_.clear();
+            if (reservation.micro_slot<kMicrofragmentSlots) micro_slot_occupancy_[reservation.micro_slot].clear();
         }
     }
     return outcome;
@@ -1103,7 +1107,10 @@ Outcome Coordinator::prepare_fragment_placement(const FragmentReservation& sourc
         staged.targets.reserve(hold.inventory().size());
         staged.terrain.reserve(terrain_.size());
         for (const auto& atom:hold.inventory()) {
-            if (atom.role!=Role::Structural || atom.payload.material!=Material::RedBrick) return Outcome::Unsupported;
+            if (atom.role!=Role::Structural ||
+                (atom.payload.material!=Material::RedBrick &&
+                 (!native_completion || (atom.payload.material!=Material::Wood && atom.payload.material!=Material::SteelPlate))))
+                return Outcome::Unsupported;
             if (native_completion && (atom.payload.state_a || atom.payload.state_b || atom.payload.temperature!=200))
                 return Outcome::Unsupported;
             const auto x=static_cast<std::int64_t>(pose.x)+atom.source_index%hold.capture.source_bounds.width;
@@ -2408,7 +2415,7 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
 }
 
 Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
-    if (registry_.microfragment().active && !micro_cohort_dispatch_)
+    if (microfragment_active() && !micro_cohort_dispatch_)
         return finish({Outcome::Fenced,{},0,Phase::Suspended,
             "active microfragment requires the complete same-frontier mechanical cohort"});
     motion_diagnostic_={};
@@ -2468,7 +2475,7 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
 
 Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionConstraintPolicy policy,
         std::span<const std::uint64_t> owner_ids) {
-    if (registry_.microfragment().active)
+    if (microfragment_active())
         return finish({Outcome::Fenced,{},0,Phase::Suspended,
             "microfragment corrective cohort motion is not yet qualified"});
     const auto reject=[&](const char* predicate) {
@@ -2565,12 +2572,13 @@ Result Coordinator::begin_owner_world_tick() {
         world_->completed_tick_index() != last_owner_tick_)
         return finish({Outcome::Fenced, {}, 0, Phase::Suspended,
             "only an idle exact same-World owner may authorize its next native tick"});
-    const auto& micro=registry_.microfragment();
-    if (micro.active && (micro.quarantined || !micro.segments_since_tick ||
+    if (microfragment_active() && microfragment_domain()!=Outcome::Accepted)
+        return finish({Outcome::Fenced,{},0,Phase::Suspended,
+            "microfragment requires its admitted dry material domain"});
+    for (const auto& micro:registry_.microfragments()) if (micro.active && (micro.quarantined || !micro.segments_since_tick ||
         micro.segments_since_tick>16 || micro.completed_native_tick!=world_->completed_tick_index() ||
         micro.observation.completed_tick!=world_->completed_tick_index() ||
-        micro.observation.physics_step<=micro.last_completed_physics_step ||
-        microfragment_domain()!=Outcome::Accepted))
+        micro.observation.physics_step<=micro.last_completed_physics_step))
         return finish({Outcome::Fenced,{},0,Phase::Suspended,
             "microfragment requires actual completed motion and its admitted dry material domain"});
     last_owner_population_ = world_->quantity_ledger().material_cells;
@@ -2613,8 +2621,7 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
             static_cast<std::int64_t>(last_owner_population_[m]);
     last_owner_population_ = current;
     last_owner_tick_ = world_->completed_tick_index();
-    if (registry_.microfragment_.active) {
-        auto& micro=registry_.microfragment_;
+    for (auto& micro:registry_.microfragments_) if (micro.active) {
         micro.completed_native_tick=last_owner_tick_;
         micro.last_completed_physics_step=micro.observation.physics_step;
         micro.segments_since_tick=0;
@@ -2657,7 +2664,9 @@ Result Coordinator::set_immutable_occupancy(
         return finish({Outcome::Capacity});
     for (std::size_t i=0;i<cells.size();++i) {
         const auto& cell=cells[i];
-        if (registry_.microfragment().active && cell.body_id==kMicrofragmentBodyId)
+        if (microfragment_active() && cell.body_id<=kMicrofragmentBodyId &&
+            cell.body_id>kMicrofragmentBodyId-kMicrofragmentSlots &&
+            registry_.microfragments_[kMicrofragmentBodyId-cell.body_id].active)
             return finish({Outcome::Capacity,{},0,Phase::Suspended,"experimental microfragment mask ID is occupied"});
         if (cell.body_id==0 || cell.body_id>=kFirstMutableBodyId ||
             (i && std::pair{cells[i-1].y,cells[i-1].x}>=std::pair{cell.y,cell.x}))
@@ -2695,8 +2704,8 @@ Result Coordinator::set_immutable_occupancy(
 }
 
 bool Coordinator::can_detach() const noexcept {
-    if (!attached_ || !world_ || pending_->present || owner_tick_admitted_ ||
-        registry_.fragment_hold().stage!=FragmentHoldStage::Empty || registry_.microfragment().active ||
+    if (!attached_ || !world_ || pending_->present || native_edit_pending() || owner_tick_admitted_ ||
+        registry_.fragment_hold().stage!=FragmentHoldStage::Empty || microfragment_active() ||
         world_->is_tick_in_progress()) return false;
     for (const auto& shard:registry_.shards())
         if (shard.owns_inventory() || (shard.phase()!=Phase::Empty && shard.phase()!=Phase::Retired))
@@ -3353,7 +3362,7 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
         for (std::size_t at=0;at<shard.area();++at) if (shard.occupied(at)) ++accounting_.reset_disposed[static_cast<std::uint8_t>(shard.payload(at).material)];
     for (const auto& atom:registry_.fragment_hold().inventory())
         ++accounting_.reset_disposed[static_cast<std::uint8_t>(atom.payload.material)];
-    for (const auto& atom:registry_.microfragment().inventory())
+    for (const auto& micro:registry_.microfragments()) for (const auto& atom:micro.inventory())
         ++accounting_.reset_disposed[static_cast<std::uint8_t>(atom.payload.material)];
     Counts disposed;
     const auto session=new_session();
@@ -3361,8 +3370,9 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     if (result!=Outcome::Accepted) return finish({result});
     session_=session;world_incarnation_=session;config_.scenario=scenario;config_.seed=seed;
     pending_->present=false;pending_->cells.clear();pending_->terrain.clear();
-    fragment_hold_barrier_={};fragment_placement_={};
+    fragment_hold_barrier_={};fragment_placement_={};micro_retirement_={};native_edit_={};
     micro_occupancy_.clear();micro_composed_immutable_.clear();
+    for (auto& cells:micro_slot_occupancy_) cells.clear();
     for (auto& b:bodies_) b={};
     for (auto& r:receipts_) r={};
     for (auto& t:terrain_) {t.identity={};t.rectangles.clear();}
@@ -3427,7 +3437,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     if (include_world) snapshot_.world_materials=materials_;
     snapshot_.terrain_chunks=terrain_;
     snapshot_.shards=registry_.shards();snapshot_.fragment_hold=&registry_.fragment_hold();
-    snapshot_.microfragment=&registry_.microfragment();snapshot_.bodies=bodies_;snapshot_.accounting=accounting_;snapshot_.admission=admission_;
+    snapshot_.microfragment=&registry_.microfragment();snapshot_.microfragments=registry_.microfragments();snapshot_.bodies=bodies_;snapshot_.accounting=accounting_;snapshot_.admission=admission_;
     if (pending_->present && !pending_->reabsorption) snapshot_.promotion={true,pending_->shard,pending_->transaction,pending_->payload_digest,
         pending_->captured_tick,registry_.find(pending_->shard)->phase(),pending_->terrain,pending_->source_parent};
     if (pending_->present && pending_->reabsorption) snapshot_.reabsorption={true,pending_->world_committed,pending_->shard,
@@ -3438,6 +3448,8 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
 }
 
 #include "object_shard_microfragment.inc"
+#include "object_shard_microfragment_retirement.inc"
+#include "object_shard_native_edit_with_micro.inc"
 
 } // namespace cybersand::object_shard
 

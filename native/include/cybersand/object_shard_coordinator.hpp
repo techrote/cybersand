@@ -105,6 +105,32 @@ struct FragmentPlacementProgress {
     std::uint32_t credited_before{}, credited_after{}, total_atoms{};
     bool world_committed{};
 };
+// Research-only resting compact deposition. Native material credit precedes
+// terrain acknowledgement and actual physical retirement; the slot stays held.
+inline constexpr double kMicrofragmentRetirementMaxResidual = 0.05;
+enum class MicrofragmentRetirementStage : std::uint8_t {
+    Empty, Reserved, PartiallyCommitted, WorldCommitted, TerrainInstalled, Retired, Quarantined
+};
+struct MicrofragmentRetirementReservation {
+    std::uint32_t slot{UINT32_MAX};
+    std::uint64_t transaction{}, completed_tick{}, watch_incarnation{}, watch_revision{}, watch_generation{}, component_digest{};
+    MicrofragmentObservation source{};
+    std::int64_t projected_x{}, projected_y{};
+    double maximum_projection_residual{};
+    bool operator==(const MicrofragmentRetirementReservation&) const = default;
+};
+struct MicrofragmentRetirementProgress {
+    std::uint64_t transaction{}, completed_tick{}, watch_revision{};
+    std::uint32_t credited_before{}, credited_after{}, total_atoms{};
+    MicrofragmentRetirementStage stage{MicrofragmentRetirementStage::Empty};
+};
+// Detached read-only support evidence. This is derived occupancy, never matter.
+struct MicrofragmentSupportObservation {
+    std::int64_t x{}, y{};
+    std::uint16_t occupancy_id{}, retiring_occupancy_id{};
+    Payload payload{};
+    bool valid{}, composition_current{}, resident{}, hard{}, immutable{}, full{}, other_compact{}, pending{};
+};
 struct TerrainChunk {
     TerrainReceipt identity{};
     std::int64_t x{}, y{};
@@ -203,6 +229,7 @@ struct Snapshot {
     // Owner-local experimental readback; only inventory() is authoritative.
     const FragmentHold* fragment_hold{};
     const MicrofragmentCustody* microfragment{};
+    std::span<const MicrofragmentCustody> microfragments{};
     std::span<const BodyView> bodies{};
     Accounting accounting{};
     Metrics metrics{};
@@ -244,6 +271,33 @@ struct WorldEditTarget {
     std::int64_t x{}, y{};
     Payload expected{};
     std::uint64_t witness{};
+};
+// Explicit research authoring while a completed compact cohort remains live.
+// These values reserve no matter. A committed edit owns an acknowledgement
+// barrier until the selected owner verifies every affected terrain tile.
+inline constexpr std::uint32_t kNativeEditTargets = 64;
+enum class NativeEditStage : std::uint8_t { Empty, Committed, TerrainInstalled, Quarantined };
+struct NativeEditFrontier {
+    std::uint64_t session{}, world_identity{}, world_incarnation{}, completed_tick{};
+    std::uint64_t watch_generation{}, watch_incarnation{}, revision{};
+    bool operator==(const NativeEditFrontier&) const = default;
+};
+struct NativeEditTarget {
+    std::int64_t x{}, y{};
+    Payload expected{}, replacement{};
+    std::uint64_t witness{};
+};
+struct NativeEditReservation {
+    NativeEditFrontier frontier{};
+    std::uint64_t transaction{};
+    std::uint32_t target_count{};
+    bool operator==(const NativeEditReservation&) const = default;
+};
+struct NativeEditProgress {
+    NativeEditReservation reservation{};
+    NativeEditStage stage{NativeEditStage::Empty};
+    std::uint32_t changed_cells{}, created_cells{}, destroyed_cells{};
+    std::uint64_t completed_revision{};
 };
 struct BatchEditStats {
     std::uint32_t requested_cells{}, unique_cells{}, eligible_cells{}, changed_cells{}, removed_cells{};
@@ -306,9 +360,23 @@ public:
     // Atomic within one owner; a multi-owner gesture uses separate receipts.
     [[nodiscard]] BatchEditResult act_on_shard_batch(std::span<const ShardEditRequest> requests,
         ShardAction action, EditSelection selection = {});
+    // Explicit continuing-destruction route: separated stationary RedBrick.
+    [[nodiscard]] BatchEditResult act_on_shard_batch_with_micro(std::span<const ShardEditRequest> requests,
+        std::span<const MicrofragmentObservation> observations, EditSelection selection = {});
     [[nodiscard]] BatchEditResult act_on_world_batch(std::uint64_t session,
         std::uint64_t sequence, std::uint64_t material_revision,
         std::span<const WorldEditTarget> targets, ShardAction action, EditSelection selection = {});
+    [[nodiscard]] NativeEditFrontier native_edit_frontier() const noexcept;
+    [[nodiscard]] Outcome commit_native_edit_with_micro(const NativeEditFrontier& frontier,
+        std::span<const NativeEditTarget> targets, std::span<const PoseSample> full_poses,
+        std::span<const MicrofragmentObservation> compact_observations,
+        NativeEditReservation& reservation, NativeEditProgress& progress);
+    [[nodiscard]] bool native_edit_pending() const noexcept;
+    [[nodiscard]] const NativeEditProgress& native_edit_progress() const noexcept { return native_edit_.progress; }
+    [[nodiscard]] std::span<const NativeEditTarget> native_edit_targets() const noexcept;
+    [[nodiscard]] std::span<const TerrainReceipt> native_edit_terrain() const noexcept;
+    [[nodiscard]] Outcome acknowledge_native_edit_terrain(const NativeEditReservation& reservation,
+        std::span<const TerrainReceipt> installed);
     // Retirement without replacing the World may not dispose any owned or
     // prepared inventory. Reset/owner destruction remains explicit disposal.
     [[nodiscard]] bool can_detach() const noexcept;
@@ -330,8 +398,26 @@ public:
     [[nodiscard]] Outcome admit_microfragment(const MicrofragmentInstallation& installation);
     [[nodiscard]] Result accept_motion_with_micro(std::span<const PoseSample> poses,
         const MicrofragmentObservation& observation);
-    [[nodiscard]] bool microfragment_active() const noexcept { return registry_.microfragment().active; }
+    [[nodiscard]] Result accept_motion_with_micro(std::span<const PoseSample> poses,
+        std::span<const MicrofragmentObservation> observations);
+    [[nodiscard]] bool microfragment_active() const noexcept { return registry_.microfragment_count()!=0; }
     [[nodiscard]] Outcome microfragment_domain() const;
+    [[nodiscard]] MicrofragmentSupportObservation inspect_microfragment_support(std::uint32_t slot,
+        std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] Outcome prepare_microfragment_retirement(std::uint32_t slot,
+        std::uint64_t destination_generation, MicrofragmentRetirementReservation& result);
+    [[nodiscard]] Outcome cancel_microfragment_retirement(const MicrofragmentRetirementReservation& reservation) noexcept;
+    [[nodiscard]] Outcome advance_microfragment_retirement(const MicrofragmentRetirementReservation& reservation,
+        std::uint32_t expected_credited, std::uint32_t max_additional, MicrofragmentRetirementProgress& progress);
+    [[nodiscard]] std::span<const TerrainReceipt> microfragment_retirement_terrain() const noexcept;
+    [[nodiscard]] Outcome acknowledge_microfragment_retirement_terrain(
+        const MicrofragmentRetirementReservation& reservation,std::span<const TerrainReceipt> installed);
+    [[nodiscard]] Outcome acknowledge_microfragment_retirement(
+        const MicrofragmentRetirementReservation& reservation,const MicrofragmentResource& retired_resource);
+    [[nodiscard]] const MicrofragmentRetirementReservation& microfragment_retirement_reservation() const noexcept {
+        return micro_retirement_.reservation;
+    }
+    [[nodiscard]] MicrofragmentRetirementStage microfragment_retirement_stage() const noexcept { return micro_retirement_.stage; }
     [[nodiscard]] Outcome acknowledge_fragment_hold(const FragmentPhysicalReceipt& receipt);
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome prepare_fragment_placement(const FragmentReservation& source, FragmentPlacementReservation& result);
@@ -378,6 +464,9 @@ public:
     // Reserve one existing derived-geometry ID only while micro admission is
     // live. Ordinary full-body IDs and every World capacity remain unchanged.
     static constexpr std::uint16_t kMicrofragmentBodyId = kFirstMutableBodyId - 1;
+    [[nodiscard]] static constexpr std::uint16_t microfragment_body_id(std::uint32_t slot) noexcept {
+        return static_cast<std::uint16_t>(kMicrofragmentBodyId-slot);
+    }
     static constexpr int kStandaloneRelocationRadius = 8;
     static constexpr int kAttachedRelocationRadius = 64;
     static constexpr std::uint32_t kMaximumRelocationProbes = 1'048'576;
@@ -386,10 +475,19 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
     std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
-    bool micro_cohort_dispatch_{};
+    std::array<std::vector<World::TransientCompositionCell>,kMicrofragmentSlots> micro_slot_occupancy_;
+    bool micro_cohort_dispatch_{}, micro_edit_dispatch_{};
+    // Derived Accepted-only predicate cache for the ambient dry native domain.
+    // Global material exclusion and all Registry/held payloads are checked on
+    // every call. The mutation witness is NOT a universal native-state epoch.
+    mutable bool micro_domain_cache_valid_{};
+    mutable std::uint64_t micro_domain_cache_world_id_{};
+    mutable Bounds micro_domain_cache_bounds_{};
+    mutable World::StoredMutationWitness micro_domain_cache_frontier_{};
+    mutable std::uint64_t micro_domain_full_scans_{}, micro_domain_cache_hits_{};
     std::array<World::TransientCompositionCell,kMicrofragmentAtoms*9U> micro_mask_scratch_{};
     [[nodiscard]] Outcome build_microfragment_mask(const FragmentCapture& capture,
-        const MicrofragmentObservation& observation);
+        const MicrofragmentObservation& observation,std::uint32_t slot);
     [[nodiscard]] Outcome merge_microfragment_occupancy();
     [[nodiscard]] std::span<const World::TransientCompositionCell> effective_immutable_occupancy() const noexcept;
     World::TransientCompositionReceipt accepted_composition_{};
@@ -415,6 +513,37 @@ private:
         std::vector<Target> targets;
         std::vector<TerrainReceipt> terrain;
     } fragment_placement_{};
+    struct MicrofragmentRetirementBarrier {
+        struct Target {std::int64_t x{},y{};std::uint64_t witness{};};
+        MicrofragmentRetirementStage stage{MicrofragmentRetirementStage::Empty};
+        MicrofragmentRetirementReservation reservation{};
+        World::TransientCompositionReceipt composition{};
+        std::uint64_t credited_watch_revision{};
+        std::vector<Target> targets;
+        std::vector<TerrainReceipt> terrain;
+    } micro_retirement_{};
+    struct NativeEditBarrier {
+        struct FullFence {
+            PoseSample pose{};
+            std::uint64_t payload_digest{}, material_revision{}, topology_revision{},
+                mask_digest{}, shape_digest{};
+        };
+        struct CompactFence {
+            MicrofragmentObservation observation{};
+            std::array<FragmentAtom,kMicrofragmentAtoms> atoms{};
+            std::uint32_t count{};
+            bool active{};
+        };
+        NativeEditProgress progress{};
+        World::TransientCompositionReceipt composition{};
+        std::array<NativeEditTarget,kNativeEditTargets> targets{};
+        std::array<std::uint64_t,kNativeEditTargets> completed_witnesses{};
+        std::array<TerrainReceipt,kNativeEditTargets> terrain{};
+        std::array<FullFence,OwnerReadback::kBodySlots> full{};
+        std::array<CompactFence,kMicrofragmentSlots> compact{};
+        std::uint32_t terrain_count{}, full_count{};
+    } native_edit_{};
+    [[nodiscard]] bool native_edit_owners_current() const noexcept;
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     [[nodiscard]] bool fragment_hold_pending() const noexcept;
     [[nodiscard]] bool non_fragment_barrier_pending() const noexcept;

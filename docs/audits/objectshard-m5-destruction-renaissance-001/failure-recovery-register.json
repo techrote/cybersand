@@ -1,0 +1,414 @@
+{
+  "boundaries": [
+    {
+      "boundary": "Destination reservation and per-slot/aggregate capacity",
+      "evidence": "C actual Linux/Windows roster creates four authoritative slots/resources, refuses fifth, and retains complete material; native tests exercise atom/shape budgets.",
+      "id": "R8-01",
+      "limit": "No larger authoritative compact envelope is admitted. Capacity never relaxes eligibility.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Stale source/destination generations and queued captures",
+      "evidence": "C actual installation lifecycle refuses stale/duplicate/late values; retirement/reuse binds old generation1/new5. D Windows queue raw execution plus corrected reduction refuses an actually edited queued capture before preparation. Fresh E both platforms pass all three queue cases/23 adverse controls, independently replayed from exact E.",
+      "id": "R8-02",
+      "limit": "Original D reducer failure retained. No durable capture permission or post-crash receipt reuse.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Changed connectivity after accepted preparation",
+      "evidence": "Prepared ownership fences and native refusal controls retained. D queued-source edit occurs before preparation.",
+      "id": "R8-03",
+      "limit": "An actual topology change after accepted preparation has not executed as an independently reduced engine injection. The queue case is not a substitute.",
+      "status": "NOT_RUN_ACTUAL_ENGINE"
+    },
+    {
+      "boundary": "World identity, payload/topology ABA and watch replacement",
+      "evidence": "C native controls execute real World mutations with synthetic physical receipts. New local authoring controls additionally refuse postcommit World payload ABA, body-local payload ABA, watch replacement and mask replacement.",
+      "id": "R8-04",
+      "limit": "E core tests pass all three native modes; actual authoring engine covers stale capture/terrain and protected regions. Unspecified illicit postcommit physical/World changes remain native-core-only controls.",
+      "status": "PASS_NATIVE_CORE_SCOPE",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Destination obstruction and protected occupancy",
+      "evidence": "C actual native credit is unprotected; retirement independently observes exact Empty targets and native hard support with immutable/full/other-compact flags false. Native tests retain foreign occupancy refusals.",
+      "id": "R8-05",
+      "limit": "Actual illicit target obstruction injected after source debit is NOT_RUN.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Duplicate and late physical acknowledgement",
+      "evidence": "C installation lifecycle and known-prefix controls refuse stale/duplicate cursors and early terrain. D Linux/Windows cut-boundary reduction passes duplicate and late old-source receipts.",
+      "id": "R8-06",
+      "limit": "Native retirement close can be idempotent at the same exact frontier; later frontier/reused generation is fenced. No durable exactly-once claim.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Partial parent geometry installation",
+      "evidence": "D actual cut-boundary specimen removes one real source shape, observes refusal, restores geometry, then completes exact receipt.17 immediate boundaries/22 adverse controls reduced. Fresh E both platforms independently replayed with the same17 immediate boundaries/22 adverse controls.",
+      "id": "R8-07",
+      "limit": "Unexpected allocator interruption during shape creation remains NOT_RUN.",
+      "status": "PASS_SCOPED_FRESH_I_BOTH_PLATFORMS",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Hold after actual source debit",
+      "evidence": "C CommittedHeld actual stop retains9 atoms exclusively. Actual compact installation correction continues the same held transaction/resource.",
+      "id": "R8-08",
+      "limit": "Known stops do not establish exceptional process recovery or rollback of solver advancement.",
+      "status": "PASS_KNOWN_FORWARD_COMPLETION",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Known partial native credit",
+      "evidence": "C full-to-native actual boundary observes4 World/5 held atoms. Compact retirement observes4 World/5 compact atoms, remaining5 credit, terrain acknowledgement, exact resource free, then slot reuse.",
+      "id": "R8-09",
+      "limit": "Only known observed prefixes resume; unknown write/allocator interruption remains quarantine.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Exceptional write/allocation/terrain reconstruction",
+      "evidence": "Core quarantine inspects actual writes for attributable prefixes. New native authoring installs a pending barrier before writes.",
+      "id": "R8-10",
+      "limit": "No actual exceptional write/allocation injection has qualified these paths. No durable recovery or rollback claim.",
+      "status": "NOT_RUN_INJECTION"
+    },
+    {
+      "boundary": "Partial compact installation and changed mass",
+      "evidence": "C actual wrong-layer installation refusal retains matter and completes after correction. Active mass9\u219210 refuses advance/replacement with9 retained atoms and0 native time.",
+      "id": "R8-11",
+      "limit": "Unexpected allocation failure midway through resource installation NOT_RUN.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Physical retirement failure and premature reuse",
+      "evidence": "C actual exact resource free precedes generation5 slot reuse. Native controls refuse wrong resource/early final retirement.",
+      "id": "R8-12",
+      "limit": "Actual selected-backend free_rid failure NOT_RUN. Normal free is not failure recovery.",
+      "status": "PASS_NORMAL_RETIREMENT_NATIVE_REFUSALS",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Replacement/reset while custody pending",
+      "evidence": "C actual installation holds refuse replacement. D Linux/Windows cut boundary refuses pending reset. Local native authoring fences tick/edit/occupancy/detach/attached reset until terrain ack.",
+      "id": "R8-13",
+      "limit": "Explicit whole-World disposal is distinct from representation retirement and crash recovery.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Foreign-thread mutation/reset",
+      "evidence": "C actual diagnostic_reset and reset_demo_world foreign-thread attempts refuse with unchanged matter/time; owner continuation and resource disposal then execute.",
+      "id": "R8-14",
+      "limit": "Only tested entrypoints/context are qualified; not a universal repository threading proof.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Missing/duplicate completed cohort observations",
+      "evidence": "C native tests reject incomplete/duplicate/wrong-generation cohorts; actual-engine reducers reject corresponding forged evidence.",
+      "id": "R8-15",
+      "limit": "Actual post-solver missing-observation injection NOT_RUN. Evidence mutation is not an engine failure. No solver rollback.",
+      "status": "PASS_NATIVE_PREFLIGHT_SCOPE",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Shutdown with active material",
+      "evidence": "C actual close frees resources while Registry retains material until explicit World disposal. D queue closes actual resources after12 shared intervals.",
+      "id": "R8-16",
+      "limit": "Abnormal process termination/restart with live or pending material UNSUPPORTED.",
+      "status": "PASS_NORMAL_OWNER_DISPOSAL",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Continuing coherent cuts during active mixed simulation",
+      "evidence": "C actual Linux/Windows16full/2compact/earlier native World executes6cuts/6transfers, compact native retirement and generation reuse across168 intervals with exact custody.",
+      "id": "R8-17",
+      "limit": "Separated stationary integer-position, zero-angle/linear-velocity/spin ambient RedBrick cuts only. A component cut before motion later transfers from a translating source through compact fallback; that separate transfer does not qualify a moving-parent cut. Contacting, jointed and last-cell cuts remain unsupported/refused.",
+      "status": "PASS_SCOPED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Native wake and failed refusal hash equality",
+      "evidence": "C wake strict hash equality failed after duplicate inspection prepared occupancy; actual matter/time unchanged. D value-only preflight plus explicit preparation passes actual Linux/Windows wake reduction/11 adverses.",
+      "id": "R8-18",
+      "limit": "Original C campaign remains FAIL. Wake is explicit fresh motion admission; no automatic wake claim.",
+      "status": "PASS_FRESH_I_SCOPED_WAKE_ORIGINAL_C_FAILURE_RETAINED",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Process crash, durable pending transaction and exact live continuation",
+      "evidence": "No such qualification executed; production authored-start save schema unchanged.",
+      "id": "R8-19",
+      "limit": "No durable journal, solver-internal continuation, stale receipt replay or post-crash exactly-once semantics.",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "boundary": "Unsupported states, temperature, living/jointed relationships",
+      "evidence": "C actual three-destination stateA1/stateB1/temp201 refusals plus3 ambient controls. Native7/43/62 payloads preserve exact identity.",
+      "id": "R8-20",
+      "limit": "Compacts retain ambient RedBrick/dry Wall-RedBrick World. Thermal energy, living scheduling, joints/actuators and general chemistry with compacts unadmitted.",
+      "status": "PASS_PREDEBIT_REFUSAL_SCOPE",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Accepted-only dry predicate cache",
+      "evidence": "Exact D normal/sanitizer/MSVC each fail4 new fixture assertions. Corrected no-op restoration and occupied-cell selection passes23720 checks/102cache controls on frozen D+fixture; local authoring successor24481 total. E fresh normal/MSVC/sanitizer Coordinator gates pass; independent normal raw log reports24481/0.",
+      "id": "R8-21",
+      "limit": "Accepted-only dry predicate cache; mutation watch is not a universal native-state epoch. Unsupported native materials are excluded by an uncached global guard; full/held payloads are revalidated.",
+      "status": "PASS_FRESH_I_CACHE_CONTROLS_ORIGINAL_D_E_FAILURES_RETAINED",
+      "successor_F": "Fresh combined-source normal/sanitizer/MSVC and both actual-engine scoped execution pass; critical actual boundary families independently replayed against exact F source. Complete F engine campaign still fails unrelated ordinary launcher invocation.",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Sequential batch partial success then refusal then success",
+      "evidence": "D actual3queue cases1236checks0 Windows/1240checks0 Linux. Corrected independent reader passes3cases/23adverses on each, per-pump custody and0 admission semantic time. Fourth compact succeeds, fifth Capacity refuses, later native succeeds. Fresh E Linux and Windows actual execution plus exact frozen-oracle replay passes3cases/23adverses.",
+      "id": "R8-22",
+      "limit": "Original D reader FAIL retained. Only empty held inventory and zero-counter unpublished first native credit normalized. No atomic rollback or indivisible8ms guarantee.",
+      "status": "PASS_FRESH_I_BATCH_BOUNDARIES_ORIGINAL_D_READER_FAILURE_RETAINED",
+      "successor_F": "Fresh combined-source normal/sanitizer/MSVC and both actual-engine scoped execution pass; critical actual boundary families independently replayed against exact F source. Complete F engine campaign still fails unrelated ordinary launcher invocation.",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Native paint/erase while compact material active",
+      "evidence": "E native761 authoring controls are included in24481 Coordinator checks on all three modes. Actual Linux and Windows16full/2compact/9earlier claims execute2native edits/11changed cells, exact source/sink ledger, pending no-step/reset/transfer refusal, stale values, an actually missing terrain node, actual zero-shape tile acknowledgement and8further shared intervals. Independent exact-E raw replay passes14 immediate refusal boundaries and34 evidence mutations on each OS.",
+      "id": "R8-23",
+      "limit": "Trusted Main first full-ID-to-node binding is a scoped owner boundary. Actual exceptional allocator/write failure remains NOT_RUN; no automatic wake or crash recovery claim.",
+      "status": "PASS_FRESH_I_NATIVE_AUTHORING_BOTH_PLATFORMS",
+      "successor_F": "Fresh combined-source normal/sanitizer/MSVC and both actual-engine scoped execution pass; critical actual boundary families independently replayed against exact F source. Complete F engine campaign still fails unrelated ordinary launcher invocation.",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Historical collision control must retain its selected rest law",
+      "evidence": "All three E native modes stop at retained immediate-deposit negative control after ordinary Coordinator passes. Original two-branch peer comparison had inherited new completed-hard-support default. Explicit immediate_contact_control restores original adverse law/expected suspended6; reviewed successor local50597checks pass against frozen D objects plus current lane.",
+      "id": "R8-24",
+      "limit": "Historical fixture policy is now explicit; original E three-mode failures remain preserved. Successor execution does not relabel the older adverse collision law.",
+      "status": "F_THREE_NATIVE_MODES_PASS_E_FAILURE_PRESERVED",
+      "successor_F": "All three exact F native modes50597 owner checks and335726 Renaissance owner checks pass; native source, raw processes, logs and foundation binary independently authenticated.",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Contact specimen source preparation",
+      "evidence": "Both E actual-engine jobs fail six one-source assertions before any contact record because a detached native Wall barrier was present during promotion. Other33 reduction families pass independently.",
+      "id": "R8-25",
+      "limit": "Original E source-preparation failures remain preserved. Corrected source setup does not constitute broader collision fidelity or general CCD admission.",
+      "status": "F_ACTUAL_BOTH_PLATFORMS_PASS_E_SETUP_FAILURE_PRESERVED",
+      "successor_F": "Six actual3-material wall/ceiling contact specimens and21 adverse evidence controls pass on Linux and Windows F; no barrier crossing or unsupported retirement in these specimens.",
+      "successor_G": "Fresh exact G Linux and Windows original engine processes execute this retained scoped domain. Relevant original reduction families pass; C independently replays seven critical families and 177 adverse evidence controls per platform. The whole G campaign remains failed because its new policy reader raises KeyError before graphical/package stages.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Gravity-loaded retained source after partial geometry transfer",
+      "evidence": "loaded-crumble-first-failure.json independently binds actual out-of-domain source 13 at solver step 515/native tick 129, 790 full + 25 compact RedBrick atoms and 2,048 Wall cells with exactly one authored sink. Failed shape-owner recreation control retains the failure. Narrow actual wake after reactivation preserves the retained source RID, pose and velocity and succeeds in 191 checks across 180 intervals on the F native runtime with G candidate scripts.",
+      "id": "R8-26",
+      "limit": "No solver rollback or native residency relaxation. Installed full/compact geometry and actual contacts are observed; the native floor witness has exact terrain rectangles and terrain resource/contact identities, not a separate complete raw PhysicsServer floor-shape-basis export. General stacking/contact fidelity remains unqualified.",
+      "status": "PASS_FRESH_I_LOADED_SUCCESSOR_ORIGINAL_F_RUNTIME_FAILURE_RETAINED",
+      "successor_G": "Fresh exact G Linux and Windows execute 191 script checks, 180 completed intervals and one 25-cell compact transfer. C independently replays each original raw log and all 23 adverse controls, exactly matching the hosted reduction. Same retained RID1195 returns to y218.008865 with zero vertical velocity; native bounds are unchanged.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Original input coherent admission and whole-parent extraction",
+      "evidence": "original-input-admission-refusal.json: authenticated F native runtime plus new fixture passes 52 checks; independent Specialist B replay passes three cases and 22 adverse controls. Actual completed-zero attach/owner refuses without material or time changes. The first actual native frontier promotes one full body and observes incarnation 2, birth 1 and due 2; native/compact whole-parent capture refuses Unsupported.",
+      "id": "R8-27",
+      "limit": "All 405 original fully matched cases remain NOT_RUN. No lineage fabrication, initialization-guard change or matched physical trajectory claim.",
+      "status": "THREE_ACTUAL_SUPPLEMENTARY_REFUSALS_PASS_ORIGINAL_MATCHED_CASES_NOT_RUN",
+      "successor_G": "Fresh exact G Linux and Windows each execute 52 checks and three supplementary refusal cases. C independently replays the exact raw log and 22 adverse controls per platform; all 405 matched integrated trajectories remain NOT_RUN.",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Portable evaluator version/profile mixing",
+      "evidence": "Explicit historical Synthesis and Renaissance archive, schema, scene, terminal and READY profiles in review_package_artifact.py. Specialist A independently reviews the source and repeats two positive profile parses plus 12 metadata/marker adverse controls per profile. Existing CRC, inventory, runtime and actual Windows normal-close gates are retained. Final I verifies all1842 sealed entries, exact native/backend/engine bytes, actual independent extraction/headless/graphical/default launcher/WM_CLOSE and path/damage refusals with12 profile controls.",
+      "id": "R8-28",
+      "limit": "Hosted Windows execution does not establish physical owner acceptance. Actual Windows captures1028x578 differ from configured/logical1920x1080 and hosted desktop1024x768.",
+      "status": "PASS_COMPLETE_FRESH_I_INDEPENDENT_PORTABLE_REVIEW",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Independent policy reader before first native lane admission",
+      "evidence": "G actual policy script passes226 checks and all original processes on each platform, but its independent reader raises KeyError: debris around the first compact transfer before any native lane exists. Corrected reader independently replays original G raw output, including38 adverse mutations. H and I preserve all runtime/fixture bytes and change only the reader/qualification text respectively. Final I actual source-matched policy execution and C raw positive+38 adverse replay pass on both platforms.",
+      "id": "R8-29",
+      "limit": "Absent motion observations are allowed only before any native admission with no claims, active count or held motion; after lane creation, owner identity and exact claim preservation remain mandatory. This is a qualification-reader defect, not an injected simulation failure.",
+      "status": "PASS_FRESH_I_CORRECTED_READER_ORIGINAL_G_KEYERROR_RETAINED",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Windows original UTF-8 log versus derived terminal evidence",
+      "evidence": "windows-evidence-text-decoding-g.json authenticates exactly11 diagnostic summary strings changed from multiplication sign to UTF-8-as-cp1252 text. The raw process log/hash are intact; every other semantic leaf matches. The derived object exactly equals the original log decoded with the Windows default cp1252 policy. I adds only explicit UTF-8 to seven existing raw-log reads; replacement handling is unchanged. Final I all44 terminal records per platform match their original UTF8 JSON in every field, independently of object serialization order. All former summary mismatches are absent.",
+      "id": "R8-30",
+      "limit": "No original G/H artifact is rewritten. Derived physical metric recomputation is a separate comparison and may differ by floating-point rounding.",
+      "status": "PASS_FRESH_I_STRICT_UTF8_SEMANTIC_READBACK_ORIGINAL_G_DEFECT_RETAINED",
+      "successor_I": "Fresh exact I native modes and Linux/Windows registered actual processes pass; original evidence and source/runtime custody independently read. This does not expand the specific boundary or qualify its listed unrun injections."
+    },
+    {
+      "boundary": "Local independent readback memory and serializer assumptions",
+      "evidence": "The raw archive preserves multiple actual exit137 readback attempts, an order-sensitive JSON refusal and a Windows LF-versus-CRLF scratch hash refusal. Bounded full-grammar semantic reading, exact producer newline and a six-scalar package metadata projection complete the same original evidence checks. The principal independently reviews the helpers; original frozen runtime and artifact bytes remain unchanged.",
+      "id": "R8-31",
+      "limit": "These are local qualification-tool resource/assumption failures, not failed original hosted simulations. Official full-DOM reviewers still require sufficient memory.",
+      "status": "SUCCEEDED_WITH_REVIEWED_BOUNDED_READERS_PRIOR_LOCAL_FAILURES_RETAINED"
+    },
+    {
+      "boundary": "Cross-platform recomputation of a derived comparison metric",
+      "evidence": "I Windows paired17-cell splinter position RMS is0.14099176619794898 in the hosted reduction and0.14099176619794895 when independently recomputed on Linux. The exact source, original raw values and terminal semantics agree; all original physical/custody assertions execute. See checkpoint-i-mechanics-readback.json.",
+      "id": "R8-32",
+      "limit": "No output normalization or physical-equivalence tolerance is introduced. General comparative fidelity remains inconclusive.",
+      "status": "ONE_BINARY64_ULP_DIFFERENCE_PRESERVED"
+    },
+    {
+      "boundary": "Generic repository production-native provenance admission",
+      "errors": [
+        "windows production native provenance: Native compiled source coverage or hashes differ",
+        "linux production native provenance: Native compiled source coverage or hashes differ"
+      ],
+      "evidence": "final-documentation-and-identity-checks.json preserves the first three-error run, exact restoration of two local execution overlays, and isolated rerun exit1 with the two unchanged production native provenance errors.",
+      "id": "R8-33",
+      "limit": "Dedicated experimental I source/runtime/process/evaluator qualification does not promote production runtime bytes or metadata. Existing production provenance admission remains required.",
+      "status": "HOLD_TWO_PRODUCTION_PROVENANCE_CHECKS_FAIL"
+    }
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "production_admission_blockers": [
+    "Exceptional allocation/write/crash recovery, actual resource-free failure and post-solver missing-cohort recovery remain unqualified.",
+    "Exact live multirepresentation solver continuation and durable pending transaction replay remain unsupported.",
+    "Broader thermal/living/jointed/contacting authoring domains and original405 fully matched physical trajectories remain unadmitted.",
+    "All405 fully matched trajectories and one-parent four-way mixed outcome remain NOT_RUN.",
+    "Broader populations, a universal8ms admission bound, full standard668-case Godot campaign and physical owner acceptance remain outstanding.",
+    "Generic repository identity gate exit1: both Linux and Windows production native compiled-source coverage/hashes differ."
+  ],
+  "rules": [
+    "Actual-engine resource observations are distinct from native World/Registry tests with synthetic physical receipts.",
+    "Evidence mutations test the independent reducer; they do not execute an engine failure.",
+    "Known interruption/forward completion is distinct from unexpected commitment quarantine.",
+    "Earlier failures remain attached to their executed source and are not relabelled."
+  ],
+  "schema": "cybersand.m5.renaissance.failure-recovery-register.v1",
+  "scope": "Historical donor synthesis and Renaissance checkpoints retain exact failures. Final I independently qualifies listed normal and known-boundary execution, with unrun exceptional failures and physical-fidelity limits preserved.",
+  "sources": {
+    "C": {
+      "R2_R6": "PASS_SCOPED_BOTH_PLATFORMS",
+      "linux_job": 145519955137,
+      "run": 47471211438,
+      "source": "21a3f4e1d68e169b81861ccaff4f70a9b816b911",
+      "tree": "ba170f94deec175322a47d646a3f6120d7882dff",
+      "whole_campaign": "FAIL_WAKE_FIXTURE",
+      "windows_job": 145521464695
+    },
+    "D": {
+      "linux_engine": "FAIL_SAME_THREE_ENGINE_GATES",
+      "linux_job": 145528020226,
+      "run": 47473690935,
+      "source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+      "tree": "377275886d8ea503f6af94c2719e08520217bc1b",
+      "whole_campaign": "FAIL_NEW_CACHE_FIXTURE_AND_ENGINE_READER_UI_GATES",
+      "windows_job": 145529571190
+    },
+    "E": {
+      "coordinator_normal": "24481 checks / 0 failures",
+      "engine": "33_SCOPED_REDUCTIONS_PASS_EACH_PLATFORM_CAMPAIGN_FAIL_CONTACT_SETUP",
+      "independent_adverse_refusals_per_platform": 132,
+      "independent_critical_raw_replays_per_platform": 5,
+      "linux_job": 145537387375,
+      "native_campaign": "FAIL_HISTORICAL_REST_CONTROL_DEFAULT",
+      "native_msvc_job": 145537387441,
+      "native_normal_job": 145537387283,
+      "native_sanitizer_job": 145537387385,
+      "ordinary_seven_normal": "159255 checks / 0 failures; independently downloaded raw log",
+      "run": 47476592170,
+      "source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+      "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae",
+      "windows_job": 145538931035
+    },
+    "F": {
+      "accepted_foundation_native_cases_each_mode": 193,
+      "coordinator_checks_included": 24481,
+      "engine_reduction_families_each_platform": 35,
+      "independent_adverse_refusals_each_platform": 132,
+      "independent_critical_raw_replays_each_platform": 5,
+      "linux_job": 145544714988,
+      "native_msvc_job": 145544715096,
+      "native_normal_job": 145544715051,
+      "native_owner_checks_each_mode": 50597,
+      "native_renaissance_checks_each_mode": 335726,
+      "native_sanitizer_job": 145544714713,
+      "ordinary_checks_each_mode": 159255,
+      "parents": [
+        "e0b04e960fb0a02b1d48b9adafd381157381a719",
+        "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+      ],
+      "qualification": "NATIVE_THREE_MODES_PASS_M5_ENGINE_SCOPES_PASS_WHOLE_CAMPAIGN_FAIL_ORDINARY_LAUNCHER_ARGUMENT",
+      "run": 47478855692,
+      "source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+      "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c",
+      "windows_job": 145547151851
+    },
+    "H": {
+      "audit_only": "3925554479c106c06c17ac695cdb4c014e7c1755",
+      "programme": "Historical #917 synthesis checkpoint H; not Renaissance checkpoint H",
+      "register": "../objectshard-m5-debris-representation-synthesis-001/failure-recovery-register.json",
+      "run": 47433505211,
+      "source": "6c008c411beb9fbfb0fd8546f30850e2c7cecbdf"
+    },
+    "Renaissance_G": {
+      "actual_processes_each_platform": 50,
+      "actual_terminal_records_each_platform": 44,
+      "native_modes": "PASS_NORMAL_SANITIZER_MSVC",
+      "qualification": "FAIL_POLICY_READER_KEYERROR_DEBRIS; ALL_ORIGINAL_ENGINE_PROCESSES_PASS; GRAPHICAL_AND_PACKAGE_SKIPPED",
+      "readback": "checkpoint-g-independent-engine-readback.json",
+      "reduction_families_each_platform": 37,
+      "run": 47482379105,
+      "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+      "tree": "558b13c31d8309c6feeff1636146e8df98634103"
+    },
+    "Renaissance_H": {
+      "change": "Only scoped policy reader correction and owner guide; runtime and fixture source unchanged from G",
+      "qualification": "EARLIER_CANDIDATE; LINUX_ENGINE_AND_NATIVE_MODES_PASS; COMPLETE_INDEPENDENT_PACKAGE_READBACK_NOT_SUBSTITUTED_FOR_I",
+      "run": 47484618573,
+      "source": "10199f08846f06d1f91eea3437dd1e015f778a79",
+      "tree": "691e7a262fc876aba7a16b7ebfe75dbed1b30368"
+    },
+    "Renaissance_I": {
+      "change": "Seven explicit UTF-8 raw-log reads in three qualification harness files; native/runtime/fixture source unchanged from G",
+      "engine_processes_each_platform": 50,
+      "engine_reduction_families_each_platform": 38,
+      "engine_terminal_records_each_platform": 44,
+      "independent_critical_adverses_each_platform": 215,
+      "independent_critical_raw_replays_each_platform": 8,
+      "native_modes": 3,
+      "package": "checkpoint-i-package-review.json",
+      "package_inventory_entries": 1842,
+      "qualification": "PASS_ALL_LISTED_CROSS_PLATFORM_PROCESS_AND_INDEPENDENT_READBACK_GATES_DRAFT_HOLD",
+      "readback": "checkpoint-i-independent-source-custody.json",
+      "run": 47485245231,
+      "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "tree": "a710810202326a855600dac39127351d6a0c9d41"
+    },
+    "local_successor": {
+      "claim": "Working-tree file hashes; not exact D or hosted execution",
+      "qualification": "native-authoring-local-qualification.json"
+    }
+  }
+}

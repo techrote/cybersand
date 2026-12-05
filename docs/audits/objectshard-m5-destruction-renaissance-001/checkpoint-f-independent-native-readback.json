@@ -1,0 +1,258 @@
+{
+  "historical_D_cache_fixture_failures": "PRESERVED",
+  "historical_E_native_failure": "PRESERVED",
+  "method": "Independently downloaded SHA256/CRC-verified archives; all1615 source inputs equal the independent exact-F manifest. Raw processes joined with return0 and matching log hashes. Actual foundation binary bytes hash to its execution receipt. Full193 ordered native cases independently reduced with10 adverse mutations per completed mode.",
+  "modes": {
+    "msvc": {
+      "actual_process_joined": true,
+      "artifact": {
+        "entries": 119,
+        "id": 15914804485,
+        "sha256": "c0a66fcf4804f3387480f30aca7f40a1864466284c4c130ac445a29253abe084"
+      },
+      "foundation_adverse_refusals": 10,
+      "foundation_binary_sha256": "124a544a4d3050498cf488817cce19b59b7a8588949edd6ab2f6516d32043106",
+      "foundation_normalized_log_sha256": "9f6e4f3b996bd40bca47c90ec405c3713931b5b0e76cac105667dd457305b545",
+      "foundation_ordered_cases": 193,
+      "foundation_raw_log_sha256": "d9d56b779b8d4a338bf51ebdf6886ec6c69046599ebdfe8ac81b6b2a174185c9",
+      "historical_capture_checks": 203,
+      "historical_reference_checks": 590,
+      "historical_reference_scope": "Native reference/capture contract controls; no actual World or physical acknowledgement claim from these controls.",
+      "independent_oracle_unittests": 18,
+      "integrated_capture_debit_checks": 36,
+      "job": 145544715096,
+      "native_owners": [
+        {
+          "checks": 50597,
+          "label": "native-owner",
+          "sha256": "e990b74cb8e62a4a14fb4571ff53e7798eae4454f3e0ff5d7c86cf9abebed121",
+          "status": "PASS"
+        },
+        {
+          "checks": 335726,
+          "label": "native-renaissance-owner",
+          "sha256": "d9fe8cf93e8527261aaff4cee1d3a858cc64ba222e37df6ebbb2db8421452d1a",
+          "status": "PASS"
+        }
+      ],
+      "ordinary": [
+        {
+          "checks": 13672,
+          "failures": 0,
+          "label": "storage",
+          "sha256": "0dce54ca03fc39b5c68e1c92789807cfcb3eaeadf6c6fba4989cccf682e1088d"
+        },
+        {
+          "checks": 81255,
+          "failures": 0,
+          "label": "contact",
+          "sha256": "bad17c6f3da1f97c6b2fae2c88abdf2f51a4fb9e12827aec99f4fb783af0f8be"
+        },
+        {
+          "checks": 4472,
+          "failures": 0,
+          "label": "chemistry",
+          "sha256": "b1c7cf89ecf9d58b4aa8ea617785efc61a1e4ddd5c7e982ed0a955eac23b7a71"
+        },
+        {
+          "checks": 24481,
+          "failures": 0,
+          "label": "coordinator",
+          "sha256": "b4fca47e1dd1517258c9a4fe44cd369c779dd47cffb67961ee1c9a58fdf7a582"
+        },
+        {
+          "checks": 28092,
+          "failures": 0,
+          "label": "admission",
+          "sha256": "d7481d99ad32188f3e1e18396e0e76eda01e7bb700b0176301fca0231a05bcd4"
+        },
+        {
+          "checks": 7261,
+          "failures": 0,
+          "label": "external-fire",
+          "sha256": "bed838382e7d8896d95643863764b3aa47aff16caa61ce995e25972a78ed7abd"
+        },
+        {
+          "checks": 22,
+          "failures": 0,
+          "label": "material-census",
+          "sha256": "efb3545fbbc920d07bd4e38a38f42df94e44157d18c8f6a9f57bfdc8bd3873dc"
+        }
+      ],
+      "ordinary_checks_total": 159255,
+      "source_inputs_equal": 1615,
+      "status": "PASS"
+    },
+    "normal": {
+      "actual_process_joined": true,
+      "artifact": {
+        "entries": 62,
+        "id": 15915458490,
+        "sha256": "b8e3a0b1d4fc445ffd4ca94bd643fb72b1ddaaab081e800ce34ed04644f3b107"
+      },
+      "foundation_adverse_refusals": 10,
+      "foundation_binary_sha256": "eba128b554c39e4c1a3188962490a52fbda210975ce268fa23c7c6826a1fb56c",
+      "foundation_normalized_log_sha256": "b1b878a518fe0923c16633b9af58c60d39d7b44fe5274dd80873148d089bc560",
+      "foundation_ordered_cases": 193,
+      "foundation_raw_log_sha256": "b1b878a518fe0923c16633b9af58c60d39d7b44fe5274dd80873148d089bc560",
+      "historical_capture_checks": 203,
+      "historical_reference_checks": 590,
+      "historical_reference_scope": "Native reference/capture contract controls; no actual World or physical acknowledgement claim from these controls.",
+      "independent_oracle_unittests": 18,
+      "integrated_capture_debit_checks": 36,
+      "job": 145544715051,
+      "native_owners": [
+        {
+          "checks": 50597,
+          "label": "native-owner",
+          "sha256": "30e451ca1caaba27731bb59842d45a82c201d07fcce3b11ba6d978d368a70e70",
+          "status": "PASS"
+        },
+        {
+          "checks": 335726,
+          "label": "native-renaissance-owner",
+          "sha256": "0fc0d9df93713a45f8cf389e9da8bd7d06f38e56e3d7d46e34fae127ffcbe4ee",
+          "status": "PASS"
+        }
+      ],
+      "ordinary": [
+        {
+          "checks": 13672,
+          "failures": 0,
+          "label": "storage",
+          "sha256": "f7d779e8b78da7e83fb183c2d8cfefa16816e459ea99ccf8d3614a067a8fddc1"
+        },
+        {
+          "checks": 81255,
+          "failures": 0,
+          "label": "contact",
+          "sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7"
+        },
+        {
+          "checks": 4472,
+          "failures": 0,
+          "label": "chemistry",
+          "sha256": "06a8fc85daa6e3943d6b22f779c2e62bb84c745dcc8e0eeb0dd708fff3233bda"
+        },
+        {
+          "checks": 24481,
+          "failures": 0,
+          "label": "coordinator",
+          "sha256": "fd0929ce3b6f9033a263ef3ebf530335a6c52b47e311efc1da2ced6827aace8b"
+        },
+        {
+          "checks": 28092,
+          "failures": 0,
+          "label": "admission",
+          "sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb"
+        },
+        {
+          "checks": 7261,
+          "failures": 0,
+          "label": "external-fire",
+          "sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f"
+        },
+        {
+          "checks": 22,
+          "failures": 0,
+          "label": "material-census",
+          "sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54"
+        }
+      ],
+      "ordinary_checks_total": 159255,
+      "source_inputs_equal": 1615,
+      "status": "PASS"
+    },
+    "sanitizer": {
+      "actual_process_joined": true,
+      "all_process_log_hashes_match": true,
+      "artifact": {
+        "crc": "PASS",
+        "entries": 62,
+        "id": 15916635271,
+        "sha256": "9be33a64f04bb5bc13caee09de1afa514636ea319da3f90ca88c13f9b3f7f5a0"
+      },
+      "foundation_adverse_refusals": 10,
+      "foundation_binary_sha256": "13932ec881223d9d8cb8b6773f150cd47f0924f2332c33e250c8457b61a05c47",
+      "foundation_normalized_log_sha256": "a92c61d2924af9f9cbf15c357ec5a84f6acca4849ca6e6a49def75888f6e9a82",
+      "foundation_ordered_cases": 193,
+      "foundation_raw_log_sha256": "a92c61d2924af9f9cbf15c357ec5a84f6acca4849ca6e6a49def75888f6e9a82",
+      "historical_capture_checks": 203,
+      "historical_reference_checks": 590,
+      "historical_reference_scope": "Native reference/capture contract controls; no actual World or physical acknowledgement claim from these controls.",
+      "independent_oracle_unittests": 18,
+      "integrated_capture_debit_checks": 36,
+      "job": 145544714713,
+      "native_owners": [
+        {
+          "checks": 50597,
+          "label": "native-owner",
+          "sha256": "30e451ca1caaba27731bb59842d45a82c201d07fcce3b11ba6d978d368a70e70",
+          "status": "PASS"
+        },
+        {
+          "checks": 335726,
+          "label": "native-renaissance-owner",
+          "sha256": "0500ab925c853fdb3cf9cf5a2ac4173d95c3f73365aef6f10b44be33f963bd4b",
+          "status": "PASS"
+        }
+      ],
+      "ordinary": [
+        {
+          "checks": 13672,
+          "failures": 0,
+          "label": "storage",
+          "sha256": "f7d779e8b78da7e83fb183c2d8cfefa16816e459ea99ccf8d3614a067a8fddc1"
+        },
+        {
+          "checks": 81255,
+          "failures": 0,
+          "label": "contact",
+          "sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7"
+        },
+        {
+          "checks": 4472,
+          "failures": 0,
+          "label": "chemistry",
+          "sha256": "06a8fc85daa6e3943d6b22f779c2e62bb84c745dcc8e0eeb0dd708fff3233bda"
+        },
+        {
+          "checks": 24481,
+          "failures": 0,
+          "label": "coordinator",
+          "sha256": "5d11a9beb854d30f8c0b5bd1d0909776d3492cdd7741c33ab2f91e59d1d03502"
+        },
+        {
+          "checks": 28092,
+          "failures": 0,
+          "label": "admission",
+          "sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb"
+        },
+        {
+          "checks": 7261,
+          "failures": 0,
+          "label": "external-fire",
+          "sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f"
+        },
+        {
+          "checks": 22,
+          "failures": 0,
+          "label": "material-census",
+          "sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54"
+        }
+      ],
+      "ordinary_checks_total": 159255,
+      "sanitizer_diagnostics": "NONE_IN_INDEPENDENTLY_CHECKED_EXECUTION_LOGS",
+      "source_inputs_equal": 1615,
+      "status": "PASS",
+      "verified_processes": 25
+    }
+  },
+  "reviewer": "Specialist C",
+  "run": 47478855692,
+  "sanitizer": "PASS_INDEPENDENT_ARCHIVE_SOURCE_PROCESS_BINARY_AND_OUTPUT_READBACK",
+  "schema": "cybersand.m5.renaissance.checkpoint-f-independent-native-readback.v1",
+  "scope": "Native World and Registry/Coordinator qualification. Synthetic native fixture physical receipts do not establish actual engine resources. Fresh F actual engines and extracted evaluator remain pending.",
+  "source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c"
+}

@@ -152,6 +152,7 @@ func _make_ui() -> void:
 	navigation.add_theme_constant_override("separation",12)
 	column.add_child(navigation)
 	_button(navigation,"Physics Workshop",func() -> void: _leave_scene("res://rapier_synthesis.tscn"))
+	_button(navigation,"Destruction Workshop (Experimental)",func() -> void: _leave_scene("res://object_shard_m5_destruction.tscn"))
 	_button(navigation,"Launcher",func() -> void: get_node("/root/FeatureNavigation").return_to_launcher())
 	var timing := CheckButton.new()
 	timing.text = "Timing diagnostics"

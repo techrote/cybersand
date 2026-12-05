@@ -1,0 +1,100 @@
+{
+  "schema": "cybersand.m5.renaissance.capabilities.v1",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "qualification": "Implementation domains; consult exact-source executed checkpoint evidence",
+  "ordinary": {
+    "full_bodies": 16,
+    "body_cells": 16384,
+    "aggregate_cells": 65536,
+    "body_rectangles": 512,
+    "aggregate_material_shapes": 1024,
+    "terrain_rectangles": 32768
+  },
+  "experimental": {
+    "compact_slots": 4,
+    "compact_atoms_per_slot": 64,
+    "compact_rectangles_per_slot": 16,
+    "aggregate_compact_atoms": 256,
+    "aggregate_compact_rectangles": 64,
+    "native_transfer_atoms": 256,
+    "native_claims": 4096,
+    "queue_distinct_sources": 4,
+    "retirement_corner_residual_cells": 0.05,
+    "retirement_angle_radians": 0.005,
+    "main_budget_usec": 8000,
+    "indivisible_operation_bound": false,
+    "native_authoring_targets": 64,
+    "native_authoring_ui_targets": 16,
+    "native_authoring_protected_gap_cells": 2,
+    "native_hard_cells_after_compact_retirement": 32768,
+    "native_hard_cells_after_compact_active_native_edit": 32768,
+    "hard_cell_bound_scope": "Separate conservative native hard-material cell count for compact retirement and compact-active native authoring; not the ordinary32768 terrain-rectangle limit."
+  },
+  "materials": {
+    "native_dynamic": [
+      43,
+      7,
+      62
+    ],
+    "compact": [
+      43
+    ],
+    "compact_retirement": [
+      43
+    ],
+    "state_a": 0,
+    "state_b": 0,
+    "temperature": 200,
+    "compact_mixed_native_world": [
+      1,
+      43
+    ],
+    "active_compact_native_authoring": [
+      0,
+      1,
+      43
+    ]
+  },
+  "unsupported": [
+    "production_admission",
+    "owner_hardware_acceptance",
+    "off_grid_carriers",
+    "hot_stateful_living_transfer",
+    "jointed_transfer",
+    "fresh_coherent_discovery_after_M5",
+    "exact_live_continuation",
+    "durable_crash_recovery",
+    "arbitrary_rotation_native_projection",
+    "moving_parent_structural_cut_with_active_compact_material",
+    "automatic_support_propagation",
+    "general_rigid_body_ccd",
+    "thermal_energy_or_biological_state_continuity",
+    "full_original_405_matched_qualification"
+  ],
+  "persistent_cell_bytes": 8,
+  "experimental_policy": {
+    "implemented": true,
+    "enabled_by_default": false,
+    "qualification": "Fresh source I campaign 47485245231 passes the actual 226-check policy fixture and its independent reduction with38 adverse controls on Linux and Windows. Independent exact-source readback is recorded separately in qualification.json. G original policy-reader failure remains preserved.",
+    "route_after_cut": "Fresh inspection selects eligible lattice candidate, else eligible compact candidate, else explicit source retention; actual reservations remain authoritative",
+    "resting_retirement": {
+      "minimum_residence_completed_intervals": 60,
+      "minimum_observed_rest_intervals": 30,
+      "reevaluation_intervals": 12,
+      "refusal_cooldown_intervals": 60,
+      "maximum_candidates_per_evaluation": 1,
+      "native_owner_eligibility_bypass": false,
+      "exact_paused_repeat": "No age or candidate; preserve unchanged history",
+      "skipped_changed_or_replaced_frontier": "Reset rest history"
+    },
+    "observation": "At most four completed Registry compact observations, no full native claim population copy"
+  },
+  "not_run_expansions": [
+    "One original parent simultaneously yielding retained full, native, compact and explicit deferred outcomes",
+    "Four simultaneous64-atom/16-rectangle compact slots at aggregate maximum",
+    "More than4 authoritative compact slots",
+    "Native populations16384 or65536"
+  ],
+  "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "executed_tree": "a710810202326a855600dac39127351d6a0c9d41"
+}

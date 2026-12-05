@@ -1,0 +1,77 @@
+{
+  "actual_engine": "ALL50_ORIGINAL_PROCESSES_EACH_OS_PASS_BUT_WHOLE_CAMPAIGN_FAIL_POLICY_REDUCER",
+  "final_current_main_readback": {
+    "already_an_actual_parent_of_F": true,
+    "newer_main_source_detected": false,
+    "observed_during_utc_minute": "2026-12-05T05:28Z",
+    "ref": "refs/heads/main",
+    "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+  },
+  "historical_failure_preservation": [
+    "checkpoint-f-independent-engine-readback.json",
+    "loaded-crumble-first-failure.json",
+    "failure-recovery-register.json"
+  ],
+  "input_inventory": {
+    "all_inputs_from_exact_G": true,
+    "count": 1623,
+    "native_compiled_includes": 47,
+    "sha256": "7fda4c40cd2dc9b6dc3c342aee836b214e8bccf14d7ead6a29025b6b9cdf50f7"
+  },
+  "native_execution": {
+    "msvc": "INDEPENDENT_ARTIFACT_READBACK_PASS",
+    "normal": "INDEPENDENT_ARTIFACT_READBACK_PASS",
+    "sanitizer": "INDEPENDENT_ARTIFACT_READBACK_PASS"
+  },
+  "owner_physical_acceptance": false,
+  "parents": [
+    "55360fc199ff0cf0d1367d39cb55ad11b8908c71"
+  ],
+  "platforms": {
+    "linux_native": {
+      "compiled_includes": 47,
+      "native_inputs": 144,
+      "runtime_bytes": 7961720,
+      "runtime_sha256": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
+      "source_inputs": 1623,
+      "status": "PASS_INDEPENDENT_ARTIFACT_READBACK"
+    },
+    "windows_native": {
+      "accepted_runtime_publication": false,
+      "actual_engine": "PENDING_SEPARATE_ARTIFACT",
+      "artifact_sha256": "431145a5e58d96e992d9f6d5d2623bf2ef3e1a6fd919a0ce8aedfb685dbe70c1",
+      "compiled_includes": 47,
+      "native_inputs": 144,
+      "native_manifest_sha256": "761ba468999e853ae03385c743fd809a73bbb68732a0e6ceedb0e3b2a61c7d69",
+      "platform": "Windows",
+      "runtime": {
+        "name": "cybersand_native.windows.x86_64.dll",
+        "sha256": "0af1a0cebecec72514516ac417b498ef01c3405b9a4036c959e762f4ddcd6075",
+        "size": 8823808
+      },
+      "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+      "source_inputs": 1623,
+      "status": "PASS",
+      "tree": "558b13c31d8309c6feeff1636146e8df98634103"
+    }
+  },
+  "portable_evaluator": "NOT_PRODUCED_AFTER_ENGINE_FAILURE",
+  "production_admission": false,
+  "reviewer": "Specialist C",
+  "run": 47482379105,
+  "schema": "cybersand.m5.renaissance.checkpoint-g-independent-source-custody.v1",
+  "scope": "Exact G executable source authentication is complete. Individual build/native outcomes do not promote the complete campaign.",
+  "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+  "source_authentication": "GitHub commit object and tree independently agree with the frozen local tree; publication changed commit metadata only.",
+  "source_guards": {
+    "both_platform_marker_dispatch": [
+      "M5_RENAISSANCE_POLICY_RESULT",
+      "M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL",
+      "M5_RENAISSANCE_CRUMBLE_RESULT"
+    ],
+    "changed_binary_or_generated_overlay_committed": false,
+    "native_oracle_source_snapshot_files": 59,
+    "new_native_compact_frontier_include_inventoried": true
+  },
+  "tree": "558b13c31d8309c6feeff1636146e8df98634103"
+}

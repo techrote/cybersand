@@ -1,0 +1,76 @@
+{
+  "schema": "cybersand.m5.renaissance.final-maintenance-gates.v1",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "scope": "Final audit/operations-document working tree with exact source-I runtime inputs; separate from hosted native/actual-engine and portable qualification",
+  "records": [
+    {
+      "file": "final-docs-check.json",
+      "command": "python tools/ci/check_docs.py",
+      "exit_code": 0,
+      "bytes": 470,
+      "sha256": "a5ebf6d4b149ee80fee30dcb832a8ebbbb4ac52b50e88d41e3090333e5990081",
+      "status": "passed",
+      "errors": [],
+      "summary": {
+        "documents": 206,
+        "canonical_claims": 365,
+        "local_links": 4848,
+        "heading_anchors": 851,
+        "questions": 33
+      }
+    },
+    {
+      "file": "final-m11-check.json",
+      "command": "python tools/ci/check_m11_consistency.py",
+      "exit_code": 0,
+      "bytes": 308,
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "status": "passed",
+      "errors": [],
+      "summary": {
+        "scope": "historical M11 integrity; no current runtime acceptance",
+        "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+        "records_checked": 18,
+        "source_hashes_checked": 28
+      }
+    },
+    {
+      "file": "final-retrieval-evaluation.json",
+      "command": "python tools/docs/retrieval_eval.py",
+      "exit_code": 0,
+      "bytes": 474698,
+      "sha256": "db5d8583ed7a80e663ebbc7ed30035279a367be3e203abfa8c2f34379c42c860",
+      "status": "COMPLETED_INFORMATIONAL_RETRIEVAL_MEASUREMENT",
+      "errors": [],
+      "scope": "33 canonical retrieval questions;31top-k hits and19top-1 hits; lexical retrieval result does not establish answer sufficiency."
+    },
+    {
+      "file": "final-repository-check-with-local-overlay.json",
+      "command": "python tools/ci/check_repository.py (with mission-owned local execution overlays)",
+      "exit_code": 1,
+      "bytes": 2857,
+      "sha256": "70b180bb30ffa7c65f1988f2baf86aa2073465f6b29dab9842beba1362fd91e2",
+      "status": "failed",
+      "errors": [
+        "windows production native provenance: Native compiled source coverage or hashes differ",
+        "linux production native provenance: Native compiled source coverage or hashes differ",
+        "runtime differs from committed LFS identity: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+      ]
+    },
+    {
+      "file": "final-repository-check.json",
+      "command": "python tools/ci/check_repository.py (after restoring only local execution overlays)",
+      "exit_code": 1,
+      "bytes": 2812,
+      "sha256": "92fe7a4a65b8033199310f65fa8520e45491e7608d55c4b841f0df66a2787aba",
+      "status": "failed",
+      "errors": [
+        "windows production native provenance: Native compiled source coverage or hashes differ",
+        "linux production native provenance: Native compiled source coverage or hashes differ"
+      ]
+    }
+  ],
+  "production_repository_identity_gate": "HOLD_TWO_UNCHANGED_PRODUCTION_NATIVE_PROVENANCE_CHECKS",
+  "interpretation": "Experimental I native candidates have separate source-matched build/runtime manifests and actual qualification. Canonical production-native provenance remains unchanged and does not attest this experimental source; production publication/admission is outstanding. Local F execution overlay mismatch was isolated and removed by restoring exact committed I bytes; the first failed readback remains preserved. No checker or approval mechanism was bypassed."
+}

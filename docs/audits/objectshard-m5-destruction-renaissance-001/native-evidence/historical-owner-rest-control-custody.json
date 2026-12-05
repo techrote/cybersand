@@ -1,0 +1,46 @@
+{
+  "schema": "cybersand.m5.historical-owner-rest-control-custody.v1",
+  "status": "PASS",
+  "checks": 50597,
+  "scope": "Local native execution, exact D native object set plus current support lane and explicit original-rest historical control. Not fresh integrated engine qualification.",
+  "native_object_source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+  "source_files": {
+    "tools/objectshard_m5/native_debris/world_lane.hpp": {
+      "sha256": "8bbfad6f146c50e172c1a012e1c839eb32ec48c62f4dda2ee6903a37cff7e073",
+      "git_blob": "315b0129ac0956c09a84031a4a0f8798f8f910d4"
+    },
+    "tools/objectshard_m5/native_debris/world_owner_probe.cpp": {
+      "sha256": "131040875249ded9bf00e566fe6cc94decdb07161677e2d1d042838c463c3e54",
+      "git_blob": "f840ec3eae54c7c5be0cbdc69a8251a470eec7aa"
+    },
+    "tools/objectshard_m5/native_debris/lab.hpp": {
+      "sha256": "84b5a3dfe5cfa29c12a367139d3b30ec7056ac0b6029aa5bca8ec4537b206c11",
+      "git_blob": "ff986776666eee1b40ed156eec10a9c77634f327"
+    }
+  },
+  "native_objects": {
+    "material_rules.o": "1ff03b0cc5a22f4814af4766c0d5b06d951cf1f8b64c71e02bc30beacb6443a1",
+    "object_shard.o": "32ed5e7dfa3034eb3f3e78dff78ff163c13fc3915dc27e5f98fb0eb9dbaba199",
+    "object_shard_coordinator.o": "6ee9a53ecfaea8df8d694c97bceb05514c05654f4fda47adc20b40f8d25b9498",
+    "scheduler_geometry.o": "36b5605095334b7f9713fbf8406ac8a35107de3d7ebf076ce2cd49706bf30be4",
+    "settled_world_discovery.o": "c71d76a037c33cbd1b887d25adb680c552478c83eef440e8a171afc1e3b4cd4c",
+    "world.o": "d61eabf99198370d52310b866355aeb0312272d270d69b50b17f05d9431c79fc"
+  },
+  "raw_log": "historical-owner-rest-control-local.jsonl",
+  "raw_log_sha256": "30e451ca1caaba27731bb59842d45a82c201d07fcce3b11ba6d978d368a70e70",
+  "binary_sha256": "16dfdd954602f83dbb06b2b7cf30fcb08e5ed4079f0b2e9eda2b85e4f1dc97a0",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-pthread"
+  ],
+  "preserved_E_failure": "retained immediate-deposit negative control; historical comparison inherited changed default until explicit old RestSupport was added",
+  "raw_evidence_storage": "External raw-evidence deliverable; excluded from Git under repository AGENTS instructions",
+  "local_raw_evidence_directory": "/tmp/m5-local-evidence/native-debris",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "command": [
+    "/tmp/m5-a-world-owner-probe"
+  ],
+  "headers": "/tmp/m5-cache-check/native/include",
+  "source_directory": "/tmp/cybersand-m5-renaissance"
+}

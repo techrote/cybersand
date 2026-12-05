@@ -1,0 +1,50 @@
+name: ObjectShard M5 Renaissance retained-evidence readback
+on:
+  push:
+    branches: [renaissance/objectshard-m5-destruction-001]
+    paths: ['.github/workflows/objectshard-m5-renaissance-readback.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  checkpoint-c-wake-retained-readback:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            artifact: '15912491140'
+          - platform: windows
+            artifact: '15912129065'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ matrix.artifact }}
+          run-id: 47471211438
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: prior-evidence
+      - name: Authenticate original failed execution and independently read refusal changes
+        env:
+          READBACK_PLATFORM: ${{ matrix.platform }}
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,subprocess,sys,os
+          root=pathlib.Path('prior-evidence')
+          reports=list(root.rglob('engine-campaign.json'))
+          assert len(reports)==1,reports
+          record=json.loads(reports[0].read_text())
+          assert record['source']=='21a3f4e1d68e169b81861ccaff4f70a9b816b911',record['source']
+          assert record['tree']=='ba170f94deec175322a47d646a3f6120d7882dff',record['tree']
+          assert record['platform']==os.environ['READBACK_PLATFORM']
+          assert record['ok'] is False
+          print('CHECKPOINT_C_RETAINED_SOURCE',json.dumps({key:record[key] for key in ('source','tree','platform','ok','native_runtime_sha256','rapier_runtime_sha256')}))
+          logs=list(root.rglob('test_object_shard_m5_native_wake.log'))
+          assert len(logs)==1,logs
+          subprocess.run([sys.executable,'tools/objectshard_m5/native_debris/readback_wake_failure.py',str(logs[0])],check=True)
+          PY

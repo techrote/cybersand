@@ -4,11 +4,23 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-04
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## ObjectShard M5 Destruction Renaissance — 2026-12-05
+
+**Implemented experimental successor / Draft/HOLD:** [PR #924](https://github.com/techrote/cybersand/pull/924)
+adds four authoritative compact slots, simultaneous native releases and actual
+compact-to-native retirement with acknowledged capacity reuse on the #917
+substrate. Checkpoints C and D retain Linux/Windows R2–R6 passes while their
+overall failed campaigns remain preserved. The [evaluation guide](../operations/objectshard-m5-destruction-evaluation.md)
+separates these source-specific results from successor native authoring, completed
+support, evaluator and production gates. Full-body limits, ordinary defaults,
+material identities and production saves remain unchanged. Exact live continuation,
+durable crash recovery and physical owner acceptance remain unsupported or pending.
 
 ## Mechanical consumer convergence — 2026-12-03
 
@@ -41,6 +53,25 @@ unsupported consumer operations and physical-owner acceptance separate.
 Completion-003 retains the same Draft PR and adds source-bound [admission evidence](../../tools/rapier_production/completion-admission-register.json), strict current MSVC Job retirement, cross-World contact isolation, native property/roster frontiers and bounded owner diagnostics. The production runbook distinguishes passed candidate campaigns from pending final runtime publication, independently extracted Windows execution and physical owner acceptance.
 
 The native body preparation successor bounds clearing and traversal by the highest admitted identity while retaining all 4,097 storage slots and sparse identity semantics. Local identical-state comparisons support fresh pinned desktop qualification; their GCC 14.2 build and compiler contention do not establish release performance. Actual scene-entry qualification now covers collision-bench staging after the SceneTree root finishes attachment; fresh extracted Windows execution remains required.
+
+## PressureFlow renaissance production admission — 2026-12-04
+
+**Approved admission / implemented candidate:** the owner accepted the selected
+Water feel and authorized merging [#920](https://github.com/techrote/cybersand/pull/920)
+when source reconciliation, protected transitions, runtime publication and all
+applicable final-head gates pass. The
+[canonical contract](../architecture/pressure-optimization.md#pf-renaissance-candidate-pressureflow-performance-renaissance-001-2026-12-03)
+separates exact PressureFlow optimizations, optional approximate gas and the
+B2 alternate transport law. The explicit `--workbench` PF profile is intentional;
+other entry points retain their existing defaults. This prepublication checkpoint
+is not a claim of an accepted-main merge or fresh owner-machine testing.
+
+The [reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
+owns the four reviewed native source transitions, inherited-check diagnosis and
+qualification obligations. Downstream native, material, mechanical, ObjectShard,
+Web, thermodynamics and vehicle work must refresh from the actual admitted
+history and its qualified runtime after merge; this task grants no admission
+authority for those separate candidates.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

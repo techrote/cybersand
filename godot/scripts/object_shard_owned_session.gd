@@ -28,6 +28,11 @@ var _m5_pending: bool = false
 var _m5_source_id: int = 0
 var _m5_transaction: int = 0
 var _m5_micro_destination: RefCounted
+var _m5_retirement_pending: bool = false
+var _m5_retirement_transaction: int = 0
+var _m5_native_edit_pending: bool = false
+var _m5_stage_timings: Array[Dictionary] = []
+var _m5_record_timings: bool = false
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
@@ -182,6 +187,10 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 
 
 func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+	# A prepared or frozen transfer intentionally differs from its last live
+	# mechanical observation. Refuse before validating or stepping that resource.
+	if _m5_pending:
+		return {"accepted":false,"reason":"m5_transfer_pending"}
 	if _m5_micro_destination != null:
 		var compact_ready: Dictionary = _m5_micro_destination.validate_before_interval()
 		if not compact_ready.get("accepted",false):
@@ -258,7 +267,23 @@ func _ack_material(shard: Dictionary, kind: String, extra: Dictionary = {}) -> b
 		"payload_digest","geometry_revision","mask_digest","shape_digest"]:
 		receipt[key] = shard[key]
 	receipt.merge(extra,true)
-	var acknowledged: Dictionary = _native_world.object_shard_acknowledge(receipt)
+	var witnessed_cut: bool = false
+	if _m5_enabled and kind in ["GeometryInstalled","BodyRetired"]:
+		var status: Dictionary = m5_status()
+		if not status.get("ok",false):
+			return false
+		witnessed_cut = bool(status.get("continuing_geometry_pending",false))
+		if witnessed_cut and int(status.get("continuing_geometry_source_id",0)) != int(shard.id):
+			return false
+	var acknowledged: Dictionary
+	if witnessed_cut and kind == "GeometryInstalled":
+		if not _material_bodies.has(int(shard.id)):
+			return false
+		acknowledged = _m5_operation("cut_geometry",_material_bodies[int(shard.id)].node,{"receipt":receipt})
+	elif witnessed_cut:
+		return false
+	else:
+		acknowledged = _native_world.object_shard_acknowledge(receipt)
 	if acknowledged.get("ok",false):
 		_material_events.append({"operation":kind,"id":int(shard.id),"geometry_revision":int(shard.geometry_revision),
 			"physics_step":_manual_step_count,"native_tick":_native_world.get_tick_index()})
@@ -615,6 +640,9 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 		"incarnation":int(shard.incarnations[cell]),
 		"expected":{"material":int(shard.materials[cell]),"state_a":int(shard.states_a[cell]),
 			"state_b":int(shard.states_b[cell]),"temperature":int(shard.temperature[cell])}}
+	if _m5_enabled and operation == "erase":
+		return _m5_operation("cut",_material_bodies[id].node,
+			{"id":id,"generation":int(shard.generation),"cell":cell,"target":target})
 	return _native_world.object_shard_workbench_action({"operation":operation,"position":position,"target":target,
 		"native_instance_id":_native_instance,"shard_session":_material_session,
 		"world_incarnation":_material_incarnation})
@@ -625,10 +653,24 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}) -> D
 		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
 	request.merge(extra,true)
 	var terrain: Array = []
-	if operation == "terrain":
+	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"]:
 		for id: Variant in _material_terrain:
 			terrain.append({"id":int(id),"node":_material_terrain[id].node})
-	return _native_world.object_shard_m5_action(operation,request,node,terrain)
+	if operation in ["native_edit_inspect","native_edit_commit","native_edit_terrain"]:
+		var full_bodies: Array = []
+		for id: Variant in _material_bodies:
+			full_bodies.append({"id":int(id),"node":_material_bodies[id].node})
+		request["full_bodies"] = full_bodies
+	var started: int = Time.get_ticks_usec()
+	var receipt: Dictionary = _native_world.object_shard_m5_action(operation,request,node,terrain)
+	var elapsed: int = Time.get_ticks_usec() - started
+	receipt["owner_operation_usec"] = elapsed
+	if _m5_record_timings:
+		_m5_stage_timings.append({"operation":operation,"duration_usec":elapsed,
+			"accepted":bool(receipt.get("ok",false)),"transaction":str(receipt.get("transaction",""))})
+		if _m5_stage_timings.size() > 128:
+			_m5_stage_timings.pop_front()
+	return receipt
 
 
 func m5_status() -> Dictionary:
@@ -692,13 +734,19 @@ func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = ""
 	return continue_m5_transfer(stop_after)
 
 
-func continue_m5_transfer(stop_after: String = "") -> Dictionary:
+func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> Dictionary:
+	if _m5_native_edit_pending or _m5_retirement_pending:
+		return {"accepted":false,"reason":"m5_distinct_pending_operation","custody":m5_status()}
 	if not _material_boundary() or not _m5_pending or not _material_bodies.has(_m5_source_id):
 		return {"accepted":false,"reason":"m5_pending_owner_required"}
 	var record: Dictionary = _material_bodies[_m5_source_id]
 	var node: RigidBody2D = record.node
-	for operation_index: int in range(6):
-		var status: Dictionary = m5_status()
+	# Observe at each external entry. Successful native operations below already
+	# return their actual completed status, including the exact credited prefix.
+	# Reuse only within this synchronous Main call; every next mutation still
+	# passes the native phase, generation, geometry and resource checks.
+	var status: Dictionary = m5_status()
+	for operation_index: int in range(clampi(max_operations,1,6)):
 		var receipt: Dictionary = {}
 		match str(status.get("phase","")):
 			"Prepared":
@@ -750,6 +798,24 @@ func continue_m5_transfer(stop_after: String = "") -> Dictionary:
 				var activated: Dictionary = _activate_material_body(_find_material(_m5_source_id))
 				if not activated.get("accepted",false):
 					return activated
+				# Changed geometry must rebuild live contact support. Restoring the
+				# old completed sleeping flag after detach/reinsert can leave the
+				# selected backend's retained body without effective support.
+				# Waking changes no pose, velocity, material or semantic time.
+				var source_rid: RID = node.get_rid()
+				var was_sleeping: bool = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_SLEEPING)
+				var wake_pose: Transform2D = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+				var wake_velocity: Vector2 = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+				var wake_angular: float = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+				node.sleeping = false
+				if (bool(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_SLEEPING))
+					or not Transform2D(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_TRANSFORM)).is_equal_approx(wake_pose)
+					or not Vector2(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(wake_velocity)
+					or not is_equal_approx(float(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),wake_angular)):
+					return _material_hold("m5_parent_geometry_wake_readback")
+				status["source_geometry_wake"]={"resource_id":str(source_rid.get_id()),"sleeping_before":was_sleeping,
+					"sleeping_after":false,"unchanged_pose_and_velocity":true,"physics_step":_manual_step_count,
+					"completed_tick":_native_world.get_tick_index(),"reason":"changed_geometry_contact_support"}
 				_m5_pending = false
 				status["accepted"] = true
 				status["full_body_count"] = _material_bodies.size()
@@ -765,7 +831,8 @@ func continue_m5_transfer(stop_after: String = "") -> Dictionary:
 			return receipt
 		if not stop_after.is_empty() and str(receipt.get("phase","")) == stop_after:
 			return receipt
-	return {"accepted":false,"reason":"m5_forward_completion_deferred","custody":m5_status()}
+		status = receipt
+	return {"accepted":false,"reason":"m5_forward_completion_deferred","custody":status}
 
 
 func cancel_m5_preparation() -> Dictionary:
@@ -789,6 +856,118 @@ func cancel_m5_preparation() -> Dictionary:
 			return activated
 		_m5_pending = false
 	return receipt
+
+
+func request_m5_micro_retirement(slot: int, stop_after: String = "") -> Dictionary:
+	if not _material_boundary() or _m5_pending or _m5_micro_destination == null:
+		return {"accepted":false,"reason":"m5_retirement_owner_boundary"}
+	var status: Dictionary = m5_status()
+	var rows: Array = status.get("microfragments",[])
+	if slot < 0 or slot >= rows.size() or not bool(rows[slot].get("active",false)):
+		return {"accepted":false,"reason":"m5_retirement_active_slot_required"}
+	var prepared: Dictionary = _m5_operation("micro_retire_prepare",null,
+		{"micro_slot":slot,"destination_generation":int(rows[slot].observation.destination_generation)})
+	if not prepared.get("ok",false):
+		return prepared
+	_m5_pending = true
+	_m5_retirement_pending = true
+	_m5_retirement_transaction = int(prepared.retirement.transaction)
+	if stop_after == "Prepared":
+		return prepared
+	return continue_m5_micro_retirement(stop_after)
+
+
+func continue_m5_micro_retirement(stop_after: String = "", max_operations: int = 6) -> Dictionary:
+	if not _material_boundary() or not _m5_retirement_pending or not _m5_pending:
+		return {"accepted":false,"reason":"m5_retirement_pending_owner_required"}
+	for operation_index: int in range(clampi(max_operations,1,6)):
+		var status: Dictionary = m5_status()
+		var retirement: Dictionary = status.get("retirement",{})
+		var request: Dictionary = {"retirement_transaction":_m5_retirement_transaction}
+		var receipt: Dictionary = {}
+		match str(retirement.get("phase","")):
+			"Prepared":
+				receipt = _m5_operation("micro_retire_freeze",null,request)
+			"Frozen", "WorldPartiallyCommitted":
+				request["expected_credited"] = int(retirement.get("world_credited_atoms",0))
+				request["max_additional"] = 64
+				receipt = _m5_operation("micro_retire_credit",null,request)
+			"WorldCommitted":
+				if not _read_material_frame():
+					return {"accepted":false,"reason":"m5_retirement_world_readback"}
+				var terrain: Dictionary = _install_material_terrain()
+				if not terrain.get("accepted",false):
+					return terrain
+				receipt = _m5_operation("micro_retire_terrain",null,request)
+			"TerrainInstalled":
+				receipt = _m5_operation("micro_retire_resource",null,request)
+			"Complete":
+				if not _read_material_frame():
+					return {"accepted":false,"reason":"m5_retirement_completion_readback"}
+				var released: Dictionary = _m5_micro_destination.release_acknowledged(
+					int(retirement.original_transaction),int(retirement.destination_generation))
+				if not released.get("accepted",false):
+					return released
+				_m5_pending = false
+				_m5_retirement_pending = false
+				status["accepted"] = true
+				status["derived_shape_retirement"] = released
+				return status
+			"Quarantined":
+				return {"accepted":false,"reason":"m5_retirement_quarantined","custody":status}
+			_:
+				return {"accepted":false,"reason":"m5_retirement_unknown_phase","custody":status}
+		if not receipt.get("ok",false):
+			receipt["custody"] = m5_status()
+			return receipt
+		if not stop_after.is_empty() and str(receipt.get("retirement",{}).get("phase","")) == stop_after:
+			return receipt
+	return {"accepted":false,"deferred":true,"reason":"m5_retirement_forward_completion_deferred","custody":m5_status()}
+
+
+func request_m5_native_edit(changes: Array, stop_after: String = "") -> Dictionary:
+	if not _material_boundary() or _m5_pending or not _m5_enabled or changes.is_empty() or changes.size() > 64:
+		return {"accepted":false,"reason":"m5_native_edit_owner_boundary"}
+	var inspected: Dictionary = _m5_operation("native_edit_inspect",null,{"changes":changes})
+	if not inspected.get("ok",false) or inspected.get("noop",false):
+		return inspected
+	var committed: Dictionary = _m5_operation("native_edit_commit",null,{"capture":inspected.capture})
+	_m5_native_edit_pending = bool(committed.get("native_edit",{}).get("pending",false))
+	if not committed.get("ok",false):
+		# An exceptional failure may have happened after a material write but
+		# before a diagnostic receipt. Ask the native owner for actual custody.
+		var observed: Dictionary = m5_status()
+		_m5_native_edit_pending = bool(observed.get("native_edit",{}).get("pending",false))
+		_m5_pending = _m5_native_edit_pending or bool(observed.get("pending",false))
+		committed["custody"] = observed
+		return committed
+	_m5_pending = _m5_native_edit_pending
+	if stop_after == "Committed":
+		return committed
+	return continue_m5_native_edit()
+
+
+func continue_m5_native_edit() -> Dictionary:
+	if not _material_boundary() or not _m5_pending or not _m5_native_edit_pending:
+		return {"accepted":false,"reason":"m5_native_edit_pending_owner_required"}
+	var status: Dictionary = m5_status()
+	var edit: Dictionary = status.get("native_edit",{})
+	if str(edit.get("stage","")) == "Quarantined":
+		return {"accepted":false,"reason":"m5_native_edit_quarantined","custody":status}
+	if str(edit.get("stage","")) != "Committed":
+		return {"accepted":false,"reason":"m5_native_edit_commit_required","custody":status}
+	if not _read_material_frame():
+		return {"accepted":false,"reason":"m5_native_edit_world_readback","custody":status}
+	var terrain: Dictionary = _install_material_terrain()
+	if not terrain.get("accepted",false):
+		return terrain
+	var acknowledged: Dictionary = _m5_operation("native_edit_terrain",null,{"reservation":edit.reservation})
+	if not acknowledged.get("ok",false):
+		acknowledged["custody"] = m5_status()
+		return acknowledged
+	_m5_native_edit_pending = false
+	_m5_pending = false
+	return acknowledged
 
 
 func material_snapshot(include_world: bool = false) -> Dictionary:
@@ -845,3 +1024,22 @@ func _finish_material_retirement() -> void:
 	_material_host = null
 	_material_world_custody = null
 	_material_retirement_pending = false
+
+
+func request_m5_native_wake(cells: Array[Vector2i]) -> Dictionary:
+	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size() > 256 or not _native_world.has_method("object_shard_m5_action"):
+		return {"accepted":false,"reason":"native_wake_owner_or_cell_boundary"}
+	var synced: Dictionary = synchronize_population(false)
+	if not synced.get("accepted",false):
+		return synced
+	var observed: Dictionary = _m5_operation("inspect_native_wake",null,{"positions":cells})
+	if not observed.get("accepted",false):
+		return observed
+	var admitted: Dictionary = _m5_operation("wake_native",null,{
+		"wake_contract":observed.wake_contract,"native_world_identity":observed.native_world_identity,
+		"completed_tick":observed.completed_tick,"cells":observed.cells})
+	if admitted.get("accepted",false):
+		_m5_enabled = true
+	return admitted
+
+

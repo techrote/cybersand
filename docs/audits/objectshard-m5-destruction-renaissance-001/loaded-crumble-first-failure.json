@@ -1,0 +1,98 @@
+{
+  "complete_material_tuple_readback": {
+    "actual_authored_sink_atoms": 1,
+    "compact_atoms": 25,
+    "full_atoms": 790,
+    "held_atoms": 0,
+    "initial_redbrick": 816,
+    "native_material_counts_unchanged": true,
+    "native_wall": 2048,
+    "quarantined_compact_payload_equals_exact_capture": true,
+    "retained_full_payload_equals_exact_debited_source": true,
+    "source_sink_local_identity": [
+      [
+        13,
+        45
+      ]
+    ]
+  },
+  "completed_native_frontier": 129,
+  "corrective_action": "Do not relax World residency or invent physical rollback. Preserve failed actual solver result and exact custody. Admit a successor only after actual selected-backend correction and independent comparison.",
+  "current_interval_actual_solver_duration": 0.0125,
+  "current_interval_native_occupancy_commits": 2,
+  "disposition": "FAIL_PRESERVED_EXPERIMENTAL_DRAFT_HOLD",
+  "fixture_scope": "Principal G candidate Brick Crumble scene and actual fixture with diagnostic receipt export; not an F committed fixture or passing whole campaign",
+  "native_guard_diagnosis": {
+    "actual_backend_pose": [
+      71.00992584228516,
+      250.3264923095703,
+      -0.0008001679088920355
+    ],
+    "actual_backend_velocity": [
+      0.011937883682549,
+      97.56085968017578,
+      -0.0011329050175845623
+    ],
+    "actual_full_source": 13,
+    "detail": "combined actual cohort refused; corrective continuation is not qualified",
+    "independent_outside_occupied_cells": [
+      [
+        72,
+        256
+      ],
+      [
+        73,
+        256
+      ],
+      [
+        74,
+        256
+      ],
+      [
+        75,
+        256
+      ],
+      [
+        76,
+        256
+      ],
+      [
+        77,
+        256
+      ]
+    ],
+    "last_accepted_native_pose": [
+      71.00988006591797,
+      249.92080688476562,
+      -0.0007954277098178864
+    ],
+    "motion_diagnostic_unavailable": true,
+    "outcome": "Quarantined",
+    "source_guard": "Coordinator::rebuild_mask returns NotResident before occupancy/material publication; accept_motion_with_micro retains completed compact observation and quarantines on rejected full cohort",
+    "world_bounds": [
+      0,
+      0,
+      512,
+      256
+    ]
+  },
+  "native_runtime_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+  "native_source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "native_tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c",
+  "physical_failure": "Retained full parent13 passes through the existing selected-backend native Wall floor following partial geometry transfer; actual causal selected-owner investigation remains separate. Other15 full parents remain resident.",
+  "raw_log": "/tmp/m5-G-crumble-F-runtime-details.log",
+  "raw_log_sha256": "ba93f0d1682d64731fd09ff43f1fc782d3ab7082b3d6cefd49621c588b1ef344",
+  "remaining_requested_duration": 0.004166666666666666,
+  "schema": "cybersand.m5.loaded-crumble-failure-readback.v1",
+  "scope_limits": [
+    "Source-core inference is bound to actual occupied geometry and selected-backend poses; failed native_result does not currently export its inner NotResident code.",
+    "No successful continuing collapse or broad contact-domain equivalence is claimed.",
+    "No automatic continuation from the quarantine boundary is qualified."
+  ],
+  "script_checks": 139,
+  "script_failures": [
+    "actual gravity workshop completes one shared interval"
+  ],
+  "semantic_interval_not_completed": true,
+  "solver_completed_step": 515
+}

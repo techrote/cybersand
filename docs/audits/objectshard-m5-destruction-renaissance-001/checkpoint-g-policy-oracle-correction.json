@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.m5.policy-oracle-correction-readback.v1",
+  "executed_source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+  "executed_tree": "558b13c31d8309c6feeff1636146e8df98634103",
+  "campaign": 47482379105,
+  "linux_job": 145556085491,
+  "actual_script_checks": 226,
+  "actual_script_failures": 0,
+  "original_independent_reduction": "FAILED_KEYERROR_DEBRIS",
+  "raw_report_sha256": "04b71f48bbc93d8608359126e244e2672fd11f01242b760895eae4a40d81fcc1",
+  "raw_report_bytes": 13573926,
+  "original_failure": "The first compact-only admission preceded any native motion observation. preserve(before,after) called motion(after) unconditionally and required a nonexistent debris lane.",
+  "successor_reader_sha256": "971ad61e5104b692552256937c0043640980bc805342f216d761b11016e37ad9",
+  "correction": "Require equal presence of the native lane, exact claim-cohort equality, and strict owner/lane preservation whenever present. An absent observation is allowed only before any native admission with no motion/active/held claims. No zero lane is fabricated.",
+  "runtime_changes": false,
+  "fixture_changes": false,
+  "linux_independent_positive": "PASS",
+  "linux_adverse_controls": 38,
+  "cross_review": [
+    "A source review",
+    "C independent source review and exact G positive replay",
+    "principal source review and38-control replay"
+  ],
+  "successor_source": "10199f08846f06d1f91eea3437dd1e015f778a79",
+  "successor_tree": "691e7a262fc876aba7a16b7ebfe75dbed1b30368",
+  "successor_campaign": 47484618573,
+  "successor_execution_status": "RUNNING_AT_RECORD_CREATION",
+  "publication_scope": "Independent successor reader on original G runtime evidence; original G campaign remains failed. Fresh H campaign is separate.",
+  "final_candidate_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "final_candidate_tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "final_candidate_campaign": 47485245231,
+  "final_candidate_execution_status": "RUNNING_AT_RECORD_CREATION",
+  "windows_encoding_followup": {
+    "raw_utf8_evidence": "PRESERVED",
+    "implicit_cp1252_diagnostic_summary_differences": 11,
+    "numeric_material_resource_differences": 0,
+    "independent_root_c_b_confirmation": true,
+    "successor_change": "Seven log reads explicitly UTF-8; existing errors=replace retained; no runtime or fixture changes"
+  }
+}

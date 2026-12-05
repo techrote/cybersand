@@ -7,6 +7,7 @@ physical owner acceptance. A deliverable is copied only after complete review.
 """
 from __future__ import annotations
 import argparse
+import copy
 import hashlib
 import io
 import json
@@ -14,6 +15,29 @@ import ntpath
 from pathlib import Path, PurePosixPath
 import struct
 import zipfile
+
+
+# These are two independently versioned delivered formats. Selecting a known
+# archive name never permits mixing its schema, scene or process markers with
+# the other format. Historical synthesis evidence remains readable unchanged.
+PROFILES = {
+    "synthesis": {
+        "archive_prefix": "CyberSand-ObjectShard-M5-Synthesis-Windows-",
+        "manifest_schema": "cybersand.m5.synthesis-windows-evaluator.v1",
+        "package_schema": "cybersand.m5.synthesis-package-review.v1",
+        "scene": "res://object_shard_m5_synthesis.tscn",
+        "terminal": "M5_SYNTHESIS_LAB_RESULT",
+        "ready": "OBJECT_SHARD_M5_LAB_READY",
+    },
+    "renaissance": {
+        "archive_prefix": "CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-",
+        "manifest_schema": "cybersand.m5.renaissance-windows-evaluator.v1",
+        "package_schema": "cybersand.m5.renaissance-package-review.v1",
+        "scene": "res://object_shard_m5_destruction.tscn",
+        "terminal": "M5_RENAISSANCE_LAB_RESULT",
+        "ready": "OBJECT_SHARD_M5_RENAISSANCE_READY",
+    },
+}
 
 
 def require(ok, detail):
@@ -38,15 +62,77 @@ def normalized(path):
     return ntpath.normcase(ntpath.abspath(path))
 
 
+def select_profile(archives, source):
+    matches = [(key, value) for key, value in PROFILES.items()
+               if archives == [value["archive_prefix"]+source+".zip"]]
+    require(len(matches) == 1, "Unexpected or mixed produced evaluator archive")
+    return matches[0]
+
+
+def manifest_profile(manifest, profile):
+    require(manifest.get("m5_schema") == profile["manifest_schema"] and
+            manifest.get("scene") == profile["scene"],
+            "Archive, manifest schema and actual scene belong to different evaluator versions")
+
+
+def package_profile(package, profile):
+    require(package.get("schema") == profile["package_schema"],
+            "Completed package review belongs to a different evaluator version")
+
+
+def profile_terminal(data, profile, ready=False):
+    other_markers = tuple(value[key]+" " for value in PROFILES.values()
+                          if value is not profile for key in ("terminal", "ready"))
+    require(not any(line.startswith(other_markers) for line in data.decode("utf-8").splitlines()),
+            "Actual process contains a different evaluator version marker")
+    return terminal(data, profile["ready" if ready else "terminal"])
+
+
+def profile_adverse_controls(source, selected, manifest, package=None):
+    """Mutate actual version metadata; these are parser controls, not physics."""
+    profile = PROFILES[selected]
+    other = PROFILES[next(key for key in PROFILES if key != selected)]
+    own_name = profile["archive_prefix"]+source+".zip"
+    other_name = other["archive_prefix"]+source+".zip"
+    controls = []
+    def refused(name, operation):
+        try:
+            operation()
+        except ValueError:
+            controls.append(name)
+        else:
+            raise ValueError("Cross-profile package metadata accepted: "+name)
+    refused("missing_archive", lambda: select_profile([], source))
+    refused("multiple_version_archives", lambda: select_profile([own_name, other_name], source))
+    refused("unknown_archive_version", lambda: select_profile(["Unknown-"+own_name], source))
+    refused("other_archive_current_manifest", lambda: manifest_profile(manifest, select_profile([other_name], source)[1]))
+    for key, value, label in (("m5_schema", other["manifest_schema"], "other_manifest_schema"),
+                              ("scene", other["scene"], "other_actual_scene")):
+        changed = copy.deepcopy(manifest); changed[key] = value
+        refused(label, lambda value=changed: manifest_profile(value, profile))
+    changed = copy.deepcopy(manifest)
+    changed.update(m5_schema=other["manifest_schema"], scene=other["scene"])
+    refused("other_manifest_and_scene_current_archive", lambda: manifest_profile(changed, profile))
+    for key, ready in (("terminal", False), ("ready", True)):
+        own_log = (profile[key]+' {"ok":true}\n').encode("utf-8")
+        foreign_log = (other[key]+' {"ok":true}\n').encode("utf-8")
+        refused("other_"+key+"_marker", lambda data=foreign_log, ready=ready: profile_terminal(data, profile, ready))
+        refused("mixed_"+key+"_markers", lambda data=own_log+foreign_log, ready=ready: profile_terminal(data, profile, ready))
+    if package is not None:
+        changed_package = copy.deepcopy(package); changed_package["schema"] = other["package_schema"]
+        refused("other_complete_package_schema", lambda: package_profile(changed_package, profile))
+    return controls
+
+
 def review(path, source, tree, expected_archive_sha):
     outer_bytes = path.read_bytes()
     require(sha(outer_bytes) == expected_archive_sha, "Downloaded artifact digest differs")
-    name = "CyberSand-ObjectShard-M5-Synthesis-Windows-"+source
     with zipfile.ZipFile(io.BytesIO(outer_bytes)) as outer:
         require(outer.testzip() is None, "Outer artifact CRC failure")
         require(len(outer.namelist()) == len(set(outer.namelist())), "Duplicate outer entries")
         archives = [n for n in outer.namelist() if n.endswith(".zip")]
-        require(archives == [name+".zip"], "Unexpected produced evaluator archive")
+        selected, profile = select_profile(archives, source)
+        name = profile["archive_prefix"]+source
         produced = outer.read(archives[0])
         with zipfile.ZipFile(io.BytesIO(produced)) as payload:
             require(payload.testzip() is None, "Produced evaluator CRC failure")
@@ -60,10 +146,10 @@ def review(path, source, tree, expected_archive_sha):
             prefix = name+"/"
             manifest_bytes = payload.read(prefix+"physics-package.json")
             manifest = json.loads(manifest_bytes)
+            manifest_profile(manifest, profile)
             require(payload.read(prefix+"physics-package.sha256").decode("ascii").strip()
                     == sha(manifest_bytes), "Manifest seal mismatch")
             require(manifest["source_commit"] == source and manifest["source_tree"] == tree and
-                    manifest["m5_schema"] == "cybersand.m5.synthesis-windows-evaluator.v1" and
                     manifest["disposition"] == "Draft/HOLD" and
                     manifest["owner_physical_acceptance"] is False and
                     manifest["production_admission"] is False, "Evaluator source or disposition mismatch")
@@ -111,7 +197,7 @@ def review(path, source, tree, expected_archive_sha):
         for label in ("extracted-owner-launcher","extracted-graphical-launch"):
             process = json.loads(outer.read(evidence+label+".process.json"))
             log = outer.read(evidence+label+".log")
-            record = terminal(log)
+            record = profile_terminal(log, profile)
             require(process["returncode"] == 0 and not process.get("timed_out") and
                     not process.get("diagnostics") and
                     normalized(record["project_path"]) == normalized(ntpath.join(root,"godot")) and
@@ -141,6 +227,7 @@ def review(path, source, tree, expected_archive_sha):
         complete = package_name in outer.namelist()
         package = json.loads(outer.read(package_name)) if complete else None
         if complete:
+            package_profile(package, profile)
             require(package["ok"] is True and package["source"] == source and package["tree"] == tree and
                     package["archive_sha256"] == sha(produced) and package["archive_bytes"] == len(produced) and
                     package["manifest_sha256"] == sha(manifest_bytes) and
@@ -165,7 +252,7 @@ def review(path, source, tree, expected_archive_sha):
                     owner["wm_close"] and not owner.get("forced_cleanup") and not owner.get("diagnostics"),
                     "Default launcher was not actually closed and joined")
             ready = owner["ready_report"]
-            require(ready == terminal(owner_log,"OBJECT_SHARD_M5_LAB_READY") and
+            require(ready == profile_terminal(owner_log,profile,ready=True) and
                     owner["log_sha256"] == sha(owner_log), "Default READY/log receipt differs from original output")
             require(ready["experimental"] is True and ready["scene_path"] == manifest["scene"] and
                     normalized(ready["project_path"]) == normalized(ntpath.join(root,"godot")) and
@@ -179,7 +266,10 @@ def review(path, source, tree, expected_archive_sha):
             require(observed["configured_target"] == [1920,1080] and all(
                 [x["width"],x["height"]] == observed["rendered_viewport_pixels"] for x in captures),
                 "Completed package images differ from the actual rendered viewport")
-        result = {"schema":"cybersand.m5.independent-evaluator-artifact-review.v1",
+        result = {"schema":"cybersand.m5.independent-evaluator-artifact-review.v2",
+                  "evaluator_profile":selected,
+                  "profile_metadata_adverse_refusals":profile_adverse_controls(source,selected,manifest,package),
+                  "profile_control_scope":"Version metadata/parser controls; independent actual launch, CRC, inventory and physical review remain separately required",
                   "source":source,"tree":tree,"artifact_archive_sha256":sha(outer_bytes),
                   "artifact_archive_bytes":len(outer_bytes),"produced_archive":archives[0],
                   "produced_archive_sha256":sha(produced),"produced_archive_bytes":len(produced),

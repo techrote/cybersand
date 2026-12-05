@@ -1,0 +1,749 @@
+{
+  "actual_compact_at_failure": {
+    "admitted_space_id": "504",
+    "com": [
+      3.5,
+      3.5
+    ],
+    "contact_resource_ids": [
+      "1091",
+      "1091",
+      "1207",
+      "1207",
+      "1091",
+      "1091",
+      "1091",
+      "1091"
+    ],
+    "effective_inverse_inertia": 0.009600000455975533,
+    "effective_inverse_mass": 0.03999999910593033,
+    "inertia": 104.16666412353516,
+    "installed": true,
+    "mass": 25.0,
+    "pose": [
+      76.99325561523438,
+      218.0190887451172,
+      -0.002852075733244419,
+      0.01911061815917492,
+      -2.9789910982458423e-08,
+      0.0076176985166966915
+    ],
+    "resource_id": "2008",
+    "shape_policy": "owner-created enabled exact rectangles; external raw-RID mutation unsupported",
+    "shapes": [
+      {
+        "rectangle": [
+          1.0,
+          1.0,
+          5.0,
+          5.0
+        ],
+        "resource_id": "2009"
+      }
+    ],
+    "sleeping": false,
+    "slot": 0,
+    "space_id": "504",
+    "verified": true
+  },
+  "completed_intervals": {
+    "after_compact": 38,
+    "before_cut": 90
+  },
+  "consequential_boundary": {
+    "fault": "native_material_motion_refused",
+    "material_effects_committed": false,
+    "native_tick": 129,
+    "native_tick_before": 129,
+    "native_tick_completed": false,
+    "occupancy_committed": true,
+    "phase": "held",
+    "physics_step": 515
+  },
+  "date": "2026-12-05",
+  "disposition": "Retained actual-engine failure; later repair is a separate execution",
+  "execution_scope": "Exact F native extension and selected Rapier with then-unpublished Brick-crumble GDScripts. This is not a homogeneous F or G execution.",
+  "finding": "The retained full parent lost effective selected-backend floor support after geometry replacement/reactivation. Native floor material and derived geometry remained unchanged; no native claims existed. Bounds quarantine preserved the actual advanced mechanical frontier. No native-law change or bounds relaxation was justified.",
+  "historical_failure_oracle": [
+    {
+      "bytes": 28880044,
+      "independent_successor_reduction": "REFUSED",
+      "raw": "m5-G-crumble-F-runtime.log",
+      "reason": "Actual loaded masonry execution failed",
+      "sha256": "063c3433c62494d97aab912e9e55c6d70ef2094c90a9b841f5f012b82eeb590c"
+    },
+    {
+      "bytes": 29143550,
+      "independent_successor_reduction": "REFUSED",
+      "raw": "m5-G-crumble-F-runtime-details.log",
+      "reason": "Actual loaded masonry execution failed",
+      "sha256": "ba93f0d1682d64731fd09ff43f1fc782d3ab7082b3d6cefd49621c588b1ef344"
+    }
+  ],
+  "native_floor": {
+    "all_32_authoritative_terrain_chunks_unchanged": true,
+    "all_available_32_resource_readbacks_unchanged": true,
+    "cells": 2048,
+    "material": 1,
+    "rectangles": [
+      [
+        0,
+        224,
+        64,
+        4
+      ],
+      [
+        64,
+        224,
+        64,
+        4
+      ],
+      [
+        128,
+        224,
+        64,
+        4
+      ],
+      [
+        192,
+        224,
+        64,
+        4
+      ],
+      [
+        256,
+        224,
+        64,
+        4
+      ],
+      [
+        320,
+        224,
+        64,
+        4
+      ],
+      [
+        384,
+        224,
+        64,
+        4
+      ],
+      [
+        448,
+        224,
+        64,
+        4
+      ]
+    ],
+    "scope_limit": "Terrain rectangle/digest rows are authoritative native-derived geometry. Actual installed floor witnesses here are physical resource and contact identities; independent raw PhysicsServer floor shape/basis rows are not available.",
+    "terrain_chunks_canonical_json_sha256": "36f82bb2e187b4b4be0e5c16258570d8dc9ff9581b0979afd21d7ea45d7ff2e4"
+  },
+  "native_runtime_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+  "original_failed_checks": 139,
+  "original_failures": [
+    "actual gravity workshop completes one shared interval"
+  ],
+  "retained_raw_location": "Outside Git in mission evidence; raw logs and failed control remain separately attributable.",
+  "runtime_source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "schema": "cybersand.m5.renaissance.loaded-brick-floor-readback.v1",
+  "snapshots": [
+    {
+      "actual_retained_parent_geometry": {
+        "geometry": [
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              1.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1198",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              7.0,
+              1.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1200",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              3.0,
+              11.0,
+              1.0
+            ],
+            "resource": "1202",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              4.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1204",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              7.0,
+              4.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1206",
+            "type": 4
+          }
+        ],
+        "id": 13,
+        "installed": true,
+        "rid": "1195",
+        "shapes": 5,
+        "space": "504"
+      },
+      "actual_retained_parent_motion": {
+        "com": [
+          6.5,
+          3.5
+        ],
+        "contacts": [],
+        "direct_state_available": true,
+        "effective_inverse_inertia": 0.0015186028322204947,
+        "effective_inverse_mass": 0.019607843831181526,
+        "effective_local_com": [
+          6.5,
+          3.5
+        ],
+        "gravity_scale": 0.15918366611003876,
+        "id": "13",
+        "inertia": 658.5,
+        "mass": 51.0,
+        "pose": [
+          71.0,
+          217.0,
+          0.0
+        ],
+        "resource_id": "1195",
+        "space_id": "504",
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "label": "initial",
+      "native_claims": 0,
+      "native_wall_cells": 2048,
+      "physics_step": 0,
+      "terrain_resource_readback": [
+        "507",
+        "509",
+        "511",
+        "513",
+        "515",
+        "517",
+        "519",
+        "521",
+        "523",
+        "525",
+        "527",
+        "529",
+        "531",
+        "533",
+        "535",
+        "537",
+        "539",
+        "541",
+        "543",
+        "545",
+        "547",
+        "549",
+        "551",
+        "553",
+        "555",
+        "1207",
+        "1223",
+        "567",
+        "1239",
+        "1255",
+        "579",
+        "583"
+      ],
+      "tick": 1
+    },
+    {
+      "actual_retained_parent_geometry": {
+        "geometry": [
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              1.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1198",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              7.0,
+              1.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1200",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              3.0,
+              11.0,
+              1.0
+            ],
+            "resource": "1202",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              4.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1204",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              7.0,
+              4.0,
+              5.0,
+              2.0
+            ],
+            "resource": "1206",
+            "type": 4
+          }
+        ],
+        "id": 13,
+        "installed": true,
+        "rid": "1195",
+        "shapes": 5,
+        "space": "504"
+      },
+      "actual_retained_parent_motion": {
+        "com": [
+          6.5,
+          3.5
+        ],
+        "contacts": [],
+        "direct_state_available": true,
+        "effective_inverse_inertia": 0.0015186028322204947,
+        "effective_inverse_mass": 0.019607843831181526,
+        "effective_local_com": [
+          6.5,
+          3.5
+        ],
+        "gravity_scale": 0.15918366611003876,
+        "id": "13",
+        "inertia": 658.5,
+        "mass": 51.0,
+        "pose": [
+          71.00328826904297,
+          218.0012969970703,
+          1.250079549208749e-06
+        ],
+        "resource_id": "1195",
+        "space_id": "504",
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "label": "before_cut",
+      "native_claims": 0,
+      "native_wall_cells": 2048,
+      "physics_step": 360,
+      "terrain_resource_readback": [
+        "507",
+        "509",
+        "511",
+        "513",
+        "515",
+        "517",
+        "519",
+        "521",
+        "523",
+        "525",
+        "527",
+        "529",
+        "531",
+        "533",
+        "535",
+        "537",
+        "539",
+        "541",
+        "543",
+        "545",
+        "547",
+        "549",
+        "551",
+        "553",
+        "555",
+        "1207",
+        "1223",
+        "567",
+        "1239",
+        "1255",
+        "579",
+        "583"
+      ],
+      "tick": 91
+    },
+    {
+      "actual_retained_parent_geometry": {
+        "geometry": [
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              1.0,
+              5.0,
+              5.0
+            ],
+            "resource": "2005",
+            "type": 4
+          },
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              7.0,
+              1.0,
+              5.0,
+              5.0
+            ],
+            "resource": "2007",
+            "type": 4
+          }
+        ],
+        "id": 13,
+        "installed": true,
+        "rid": "1195",
+        "shapes": 2,
+        "space": "504"
+      },
+      "actual_retained_parent_motion": null,
+      "label": "after_cut",
+      "native_claims": 0,
+      "native_wall_cells": 2048,
+      "physics_step": 360,
+      "terrain_resource_readback": "NOT_EXPORTED_AT_THIS_EVENT",
+      "tick": 91
+    },
+    {
+      "actual_retained_parent_geometry": {
+        "geometry": [
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              1.0,
+              5.0,
+              5.0
+            ],
+            "resource": "2011",
+            "type": 4
+          }
+        ],
+        "id": 13,
+        "installed": true,
+        "rid": "1195",
+        "shapes": 1,
+        "space": "504"
+      },
+      "actual_retained_parent_motion": null,
+      "label": "after_compact",
+      "native_claims": 0,
+      "native_wall_cells": 2048,
+      "physics_step": 360,
+      "terrain_resource_readback": "NOT_EXPORTED_AT_THIS_EVENT",
+      "tick": 91
+    },
+    {
+      "actual_retained_parent_geometry": {
+        "geometry": [
+          {
+            "basis": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "rectangle": [
+              1.0,
+              1.0,
+              5.0,
+              5.0
+            ],
+            "resource": "2011",
+            "type": 4
+          }
+        ],
+        "id": 13,
+        "installed": true,
+        "rid": "1195",
+        "shapes": 1,
+        "space": "504"
+      },
+      "actual_retained_parent_motion": {
+        "com": [
+          3.5,
+          3.5
+        ],
+        "contacts": [],
+        "direct_state_available": true,
+        "effective_inverse_inertia": 0.009600000455975533,
+        "effective_inverse_mass": 0.03999999910593033,
+        "effective_local_com": [
+          3.5,
+          3.5
+        ],
+        "gravity_scale": 0.15918366611003876,
+        "id": "13",
+        "inertia": 104.16666412353516,
+        "mass": 25.0,
+        "pose": [
+          71.00979614257812,
+          249.11708068847656,
+          -0.0007858881726861
+        ],
+        "resource_id": "1195",
+        "space_id": "504",
+        "velocity": [
+          0.011952810920774937,
+          95.7320556640625,
+          -0.0011471256148070097
+        ]
+      },
+      "label": "last_completed",
+      "native_claims": 0,
+      "native_wall_cells": 2048,
+      "physics_step": 512,
+      "terrain_resource_readback": [
+        "507",
+        "509",
+        "511",
+        "513",
+        "515",
+        "517",
+        "519",
+        "521",
+        "523",
+        "525",
+        "527",
+        "529",
+        "531",
+        "533",
+        "535",
+        "537",
+        "539",
+        "541",
+        "543",
+        "545",
+        "547",
+        "549",
+        "551",
+        "553",
+        "555",
+        "1207",
+        "1223",
+        "567",
+        "1239",
+        "1255",
+        "579",
+        "583"
+      ],
+      "tick": 129
+    }
+  ],
+  "successor": {
+    "homogeneous_G_engine_qualification": "PENDING_AT_RECORD_CREATION",
+    "local_mixed_source_raw_sha256": "31cea46faea7c348ca6809f296c0f0653a0f5af6aff828435cdfc4158a65a2b2",
+    "local_reduction": {
+      "actual_compact_contact_observations": 300,
+      "actual_compact_transfer": {
+        "actual_physical": {
+          "com": [
+            3.5,
+            3.5
+          ],
+          "geometry": {
+            "occupied_collision_cells": 25,
+            "rectangles": 1
+          },
+          "inertia": 104.16666666666667,
+          "mass": 25,
+          "resource": "2008",
+          "space": "504"
+        },
+        "atoms": 25,
+        "budget": {
+          "atoms": 64,
+          "shapes": 16,
+          "slots": 4
+        },
+        "component_digest": "8766945802081634783",
+        "initial_parent_motion": "COHERENT_MICRO",
+        "micro_credit": "PASS",
+        "native_tick": 91,
+        "parent_geometry": "PASS",
+        "source_partition": "PASS",
+        "transaction": "18",
+        "world_identity": "3"
+      },
+      "actual_full_contact_observations": {
+        "compact": 240,
+        "full": 5280,
+        "terrain": 894
+      },
+      "actual_full_mass_com_inertia_pose": "PASS",
+      "actual_whole_owner_disposal": "PASS",
+      "adverse_controls": [
+        "shortened-precut",
+        "shortened-postcut",
+        "native-clock",
+        "mechanical-clock",
+        "native-floor-census",
+        "full-mass",
+        "full-inertia",
+        "full-com",
+        "full-pose",
+        "full-gravity",
+        "full-resource",
+        "full-shape-basis",
+        "declared-floor-hole",
+        "compact-mass",
+        "retained-parent-floor-contact-missing",
+        "unregistered-compact-contact",
+        "missing-source-wake",
+        "wake-wrong-resource",
+        "wake-invented-step",
+        "wake-still-sleeping",
+        "wake-changed-pose",
+        "missing-owner-disposal",
+        "leaked-helper-resource"
+      ],
+      "case_id": "M5-R13-gravity-brick-crumble-001",
+      "compact_atoms": 25,
+      "complete_material_custody": "PASS",
+      "exact_cut_sinks": 1,
+      "final_full_atoms": 790,
+      "floor_lower_face_y": 228,
+      "full_bodies": 16,
+      "maximum_full_translation_cells": 4.037340475093805,
+      "maximum_occupied_full_cell_center_y": 223.50726272448344,
+      "mechanical_segments": 4,
+      "native_wall_cells": 2048,
+      "ok": true,
+      "postcut_parent_terrain_contact_observations": 60,
+      "schema": "cybersand.m5.renaissance.brick-crumble-reduction.v1",
+      "scope": "Actual loaded cut and continuing selected mechanics; no general CCD, calibrated mechanics or owner hardware acceptance",
+      "shared_intervals_after_cut": 90,
+      "shared_intervals_before_cut": 90,
+      "source_runtime_custody": "REQUIRES_EXACT_EXTERNAL_MANIFEST",
+      "verified_retained_source_wake": {
+        "completed_tick": 91,
+        "physics_step": 360,
+        "reason": "changed_geometry_contact_support",
+        "resource_id": "1195",
+        "sleeping_after": false,
+        "sleeping_before": true,
+        "unchanged_pose_and_velocity": true
+      }
+    },
+    "repair": "Explicit, readback-verified wake after retained source geometry reactivation; preserves actual RID, pose, velocities and clocks.",
+    "source": "25fbf19673ca2e0e00408bf05c2093465462025d"
+  }
+}

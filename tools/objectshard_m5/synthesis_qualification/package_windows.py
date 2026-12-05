@@ -25,8 +25,8 @@ import importlib.util
 _spec=importlib.util.spec_from_file_location('m5_retained_package',ROOT/'tools/rapier_synthesis/package_windows.py')
 retained=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(retained)
 inventory=retained.inventory;clean_generated_products=retained.clean_generated_products;checked=retained.checked
-AUDIT='docs/audits/objectshard-m5-debris-representation-synthesis-001'
-SCENE='res://object_shard_m5_synthesis.tscn'
+AUDIT='docs/audits/objectshard-m5-destruction-renaissance-001'
+SCENE='res://object_shard_m5_destruction.tscn'
 
 
 def review_windows_display(root,gui_name,evidence,manifest):
@@ -39,15 +39,15 @@ def review_windows_display(root,gui_name,evidence,manifest):
     os.environ['CYBERSAND_PRODUCTION_CAPTURE']=str(captures)
     try:
         graphic=campaign.qualify.execute('extracted-graphical-launch',command,evidence,600,
-            'M5_SYNTHESIS_LAB_RESULT',cwd=cwd)
+            'M5_RENAISSANCE_LAB_RESULT',cwd=cwd)
     finally:
         if previous is None:os.environ.pop('CYBERSAND_PRODUCTION_CAPTURE',None)
         else:os.environ['CYBERSAND_PRODUCTION_CAPTURE']=previous
-    text=(evidence/'extracted-graphical-launch.log').read_text(errors='replace')
+    text=(evidence/'extracted-graphical-launch.log').read_text(encoding='utf-8', errors='replace')
     # The retained process wrapper parses only its registered legacy markers.
     # Bind this route to the actual M5 terminal record before checking paths.
     if graphic['status']=='pass':
-        graphic['terminal_report']=campaign.terminal(text,'M5_SYNTHESIS_LAB_RESULT')
+        graphic['terminal_report']=campaign.terminal(text,'M5_RENAISSANCE_LAB_RESULT')
         campaign.write(evidence/'extracted-graphical-launch.process.json',graphic)
     qualified=graphic['status']=='pass' and retained_artifact.verify_launched_paths(graphic,root,gui_name)
     unavailable=(unsupported_renderer(text) and graphic.get('joined') and not graphic.get('timed_out')
@@ -80,9 +80,9 @@ def review_windows_display(root,gui_name,evidence,manifest):
         campaign.require(len(pictures)==4,'Missing actual Windows scene captures')
     clean_generated_products(root,manifest['files_sha256'])
     owner=default_owner(root,cwd,gui_name,SCENE,evidence,timeout=120,
-        launcher='Open Destruction Laboratory.cmd',ready_marker='OBJECT_SHARD_M5_LAB_READY',
+        launcher='Open Destruction Laboratory.cmd',ready_marker='OBJECT_SHARD_M5_RENAISSANCE_READY',
         label='extracted-default-owner',required_ready={'experimental':True})
-    owner_text=(evidence/'extracted-default-owner.log').read_text(errors='replace')
+    owner_text=(evidence/'extracted-default-owner.log').read_text(encoding='utf-8', errors='replace')
     owner_unavailable=(unsupported_renderer(owner_text) and owner.get('joined') and not owner.get('forced_cleanup')
         and not owner.get('error') and 'M5_PACKAGE_ENGINE_START' in owner_text and 'SCRIPT ERROR:' not in owner_text)
     campaign.require(owner.get('ok') or owner_unavailable,'Default extracted owner launcher failed its actual READY/WM_CLOSE route')
@@ -103,9 +103,9 @@ def launchers(output,source,console):
     replacements={
         'Open Physics Workshop.cmd':'Open Destruction Laboratory.cmd',
         'Start Physics Workshop.ps1':'Start Destruction Laboratory.ps1',
-        'godot/rapier_synthesis.tscn':'godot/object_shard_m5_synthesis.tscn',
-        'godot/scripts/rapier_synthesis_workshop.gd':'godot/scripts/object_shard_m5_synthesis_lab.gd',
-        '--rapier-synthesis-smoke':'--m5-synthesis-smoke',
+        'godot/rapier_synthesis.tscn':'godot/object_shard_m5_destruction.tscn',
+        'godot/scripts/rapier_synthesis_workshop.gd':'godot/scripts/object_shard_m5_destruction_lab.gd',
+        '--rapier-synthesis-smoke':'--m5-renaissance-smoke',
         'RAPIER_PACKAGE_':'M5_PACKAGE_',
         'Physics workshop':'Destruction laboratory',
     }
@@ -142,7 +142,7 @@ def main():
     q=json.loads(args.qualification.read_text(encoding='utf-8'))
     require(q.get('schema')=='cybersand.m5.synthesis-engine-campaign.v1' and q.get('ok') is True and
         q.get('platform')=='windows' and q.get('source')==source and q.get('tree')==identity['tree'],
-        'Passing exact-source complete Windows synthesis campaign required')
+        'Passing exact-source complete Windows Renaissance campaign required')
     native=campaign.native_runtime.verify(ROOT,args.native_manifest.resolve(),'windows')
     require(native['runtime_sha256']==q['native_runtime_sha256'],'Delivered native bytes differ from actual qualification')
     supplement=json.loads((args.native_manifest.parent/'m5-source-inputs.json').read_text())
@@ -185,9 +185,9 @@ def main():
     rows=[checked(prefix+['--editor','--quit'],smoke/'staged-import.log',timeout=600),
         checked(prefix+['--script','res://tests/test_object_shard_m5_synthesis.gd','--','--rapier-production-owned'],
             smoke/'staged-authoritative-transfer.log','M5_SYNTHESIS_RESULT ',timeout=600),
-        checked(prefix+[SCENE,'--','--m5-synthesis-smoke','--rapier-production-owned'],smoke/'staged-laboratory.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)]
+        checked(prefix+[SCENE,'--','--m5-renaissance-smoke','--rapier-production-owned'],smoke/'staged-laboratory.log','M5_RENAISSANCE_LAB_RESULT ',timeout=600)]
     generated=clean_generated_products(output,baseline)
-    manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.synthesis-windows-evaluator.v1',
+    manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.renaissance-windows-evaluator.v1',
         'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
         'owner_physical_acceptance':False,'production_admission':False,
         'maximum_engine_launch_path_characters':240,
@@ -215,7 +215,7 @@ def main():
         'engine_path_characters':len(str(review/console.name)),'maximum_engine_path_characters':240})
     require(inventory(review)==manifest['files_sha256'],'Independent extracted payload inventory differs')
     command=[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',str(review/'Open Destruction Laboratory.cmd'),'-Smoke']
-    extracted_row=checked(command,smoke/'extracted-owner-launcher.log','M5_SYNTHESIS_LAB_RESULT ',timeout=600)
+    extracted_row=checked(command,smoke/'extracted-owner-launcher.log','M5_RENAISSANCE_LAB_RESULT ',timeout=600)
     require(retained_artifact.verify_launched_paths(extracted_row,review,gui.name),
         'Extracted launcher did not identify its own actual engine/project')
     clean_generated_products(review,manifest['files_sha256'])
@@ -247,14 +247,14 @@ def main():
     require(result.returncode!=0 and b'M5_PACKAGE_REFUSED' in result.stdout and b'M5_PACKAGE_ENGINE_START' not in result.stdout,
         'Delivered launcher failed the missing-native integrity refusal')
     require(campaign.source()==identity,'Source changed during evaluator construction')
-    report={'schema':'cybersand.m5.synthesis-package-review.v1','ok':True,'source':source,'tree':identity['tree'],
+    report={'schema':'cybersand.m5.renaissance-package-review.v1','ok':True,'source':source,'tree':identity['tree'],
         'archive':archive.name,'archive_sha256':sha(archive),'archive_bytes':archive.stat().st_size,
         'manifest_sha256':sha(output/retained_artifact.MANIFEST),'extracted_owner_launcher':extracted_row,
         'windows_display_review':display,
         'long_engine_path_refused_before_engine':True,
         'missing_native_refused_before_engine':True,'physical_owner_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
     campaign.write(smoke/'package-review.json',report)
-    print('M5_SYNTHESIS_PACKAGE '+json.dumps(report,sort_keys=True),flush=True)
+    print('M5_RENAISSANCE_PACKAGE '+json.dumps(report,sort_keys=True),flush=True)
 
 
 if __name__=='__main__':main()

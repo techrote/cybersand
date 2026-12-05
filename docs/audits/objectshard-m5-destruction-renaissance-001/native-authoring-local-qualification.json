@@ -1,0 +1,102 @@
+{
+  "base_source": "60d1721d83ea96c66161696c4a829854c0cc25e7",
+  "base_tree": "377275886d8ea503f6af94c2719e08520217bc1b",
+  "build": {
+    "flags": "c++ -std=c++20 -O0 -g0 -pthread -I native/include",
+    "ordinary_coherent_limits_changed": false,
+    "performance_qualification": false,
+    "persistent_cell_layout_changed": false,
+    "rebuilt": [
+      "object_shard_coordinator.cpp",
+      "test_object_shard_coordinator.cpp"
+    ],
+    "reused_unchanged_objects": "World, material_rules, scheduler_geometry, settled_world_discovery, object_shard from principal frozen exact-D cache-check build"
+  },
+  "controls": [
+    "Empty/no-op/duplicate/excessive targets refuse before mutation.",
+    "Wrong before payload/per-coordinate witness/frontier/complete cohort refuse.",
+    "Foreign full/compact/immutable occupancy within two cells refuses.",
+    "Prepared compact reservation fences native authoring.",
+    "Three actual World writes produce exact authored source/sink accounting with unchanged coherent/compact inventory and semantic time.",
+    "Missing/wrong/duplicate/stale terrain receipts refuse with custody retained.",
+    "All ticks, further edits, occupancy changes, detach and attached reset remain fenced while terrain pending.",
+    "Acknowledged terrain releases the authoring barrier; a later erase gets a new transaction and completes.",
+    "Illegal postcommit World payload ABA, body-local payload ABA, watch replacement or protected-mask replacement keeps the boundary pending."
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "execution": {
+    "failures": 0,
+    "new_controls": [
+      {
+        "checks": "250",
+        "failures": "0",
+        "interruption": "0",
+        "physical_scope": "SYNTHETIC_RECEIPTS"
+      },
+      {
+        "checks": "127",
+        "failures": "0",
+        "interruption": "1",
+        "physical_scope": "SYNTHETIC_RECEIPTS"
+      },
+      {
+        "checks": "130",
+        "failures": "0",
+        "interruption": "2",
+        "physical_scope": "SYNTHETIC_RECEIPTS"
+      },
+      {
+        "checks": "127",
+        "failures": "0",
+        "interruption": "3",
+        "physical_scope": "SYNTHETIC_RECEIPTS"
+      },
+      {
+        "checks": "127",
+        "failures": "0",
+        "interruption": "4",
+        "physical_scope": "SYNTHETIC_RECEIPTS"
+      }
+    ],
+    "new_native_edit_checks": 761,
+    "raw_log_location": "Principal evidence archive; transient local execution /tmp/m5-c-native-edit/coordinator.log",
+    "raw_log_sha256": "bc00395adac485dc0f00935cf27ad8a729d580530df7cac190c4bf3a0f829de4",
+    "total_checks": 24481
+  },
+  "implemented_envelope": {
+    "compact_slots": 4,
+    "explicit_source_sink_cause": "ExternalEdit",
+    "full_body_observations": 16,
+    "hard_native_cell_budget": 32768,
+    "materials": [
+      0,
+      1,
+      43
+    ],
+    "pending_barrier": "Exact affected native terrain identities, including erased-to-empty tiles, remain unacknowledged until actual selected-owner readback.",
+    "protected_gap_cells": 2,
+    "state_a": 0,
+    "state_b": 0,
+    "targets": 64,
+    "temperature": 200
+  },
+  "limitations": [
+    "Physical receipts are synthetic native-test values; actual-engine selected terrain and resource qualification is pending.",
+    "No exceptional allocation/write failure was injected. The quarantine branch is implemented but not qualified as crash recovery.",
+    "Fresh source-matched Linux optimized/sanitizer, MSVC and Godot/Rapier execution remain required.",
+    "Native claims are excluded/reconciled by the existing Main bridge and native lane, outside this core fixture.",
+    "First-inspection full-ID to node association is supplied by the existing trusted Main mechanical owner; this API is not arbitrary-caller resource authentication."
+  ],
+  "schema": "cybersand.m5.renaissance.native-authoring-local-qualification.v1",
+  "source_scope": "Working-tree successor: new bounded native-authoring contract and corrected cache fixture. Not exact D execution.",
+  "source_sha256": {
+    "native/include/cybersand/object_shard_coordinator.hpp": "33a2db0804d100f55c0fe003995cf563750ce4fdbe936d10046dd053e635c20d",
+    "native/src/object_shard_coordinator.cpp": "c484b2b0170cd449e3086f429755b2d68a3520b659072b0fa854da583aaa8ddf",
+    "native/src/object_shard_native_edit_with_micro.inc": "1a64cd67180035c2fd40fb8ce841ac9a94f74659f0fedd97859ff7d000067739",
+    "native/tests/test_object_shard_coordinator.cpp": "6dc84b1a97ea2b8dae932ea42ad5fec6788ac275d6521e8cef9b7743e909bbc5",
+    "native/tests/test_object_shard_domain_cache.inc": "0462123bb7c5e44f18420e49faea1f1b02639c415cf3fb7199649ceb2d1bf76d",
+    "native/tests/test_object_shard_native_edit_with_micro.inc": "75cfeca59802cbd47ebaa379c72cef7c6ea2d8052563fc6e63c3f43e5791166b"
+  },
+  "status": "PASS_NATIVE_CORE_SCOPE",
+  "trusted_owner_boundary": "The existing Main session owns the mapping from full coherent IDs to scene nodes. First native-edit inspection verifies actual supplied physics and uniqueness, then binds observed resource IDs through commit and terrain acknowledgement. It does not independently authenticate an arbitrary caller-provided same-space lookalike against a native RID registry."
+}

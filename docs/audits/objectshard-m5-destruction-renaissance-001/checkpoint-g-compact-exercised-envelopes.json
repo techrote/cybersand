@@ -1,0 +1,1676 @@
+{
+  "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+  "tree": "558b13c31d8309c6feeff1636146e8df98634103",
+  "platform": "Linux",
+  "scope": "Actual authoritative compact custody/installed-shape snapshots; maxima do not imply combined maximum-size cohort execution",
+  "families": [
+    {
+      "family": "micro_roster",
+      "raw_sha256": "3e14aa8932116c1b264714b107ecfb61178892b053053f25705d63dff5d393a4",
+      "maxima": {
+        "slots": {
+          "path": "/records/1/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/1/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/1/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "micro_contacts",
+      "raw_sha256": "48291f0f68c863fbd8133b15f748f76b28d20686b09c8cfce3f9614968ca44b2",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "micro_reuse",
+      "raw_sha256": "c9563b1f39a30481a23ed9fe6932c6c3e2927e822a91015e6a123498701cf0b4",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/before_retirement/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/before_retirement/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/before_retirement/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/after_retirement/micro_slots",
+          "slots": 3,
+          "atoms": 27,
+          "rectangles": 3,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/after_retirement/micro_slots",
+          "slots": 3,
+          "atoms": 27,
+          "rectangles": 3,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "continuing_mixed",
+      "raw_sha256": "cee2e63ea699c4ded74b2eafaee11cf8d2b692a367265474c4e767c1f809efda",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/checkpoints/7/m5_status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/checkpoints/7/m5_status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/checkpoints/7/m5_status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/checkpoints/2/m5_status/microfragments",
+          "slots": 1,
+          "atoms": 9,
+          "rectangles": 1,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/checkpoints/2/m5_status/microfragments",
+          "slots": 1,
+          "atoms": 9,
+          "rectangles": 1,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "common_renaissance",
+      "raw_sha256": "051908d0c556eba71f88e9428c330546eaced2544cf1df4677142791f43f578f",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/final_status/microfragments",
+          "slots": 1,
+          "atoms": 1,
+          "rectangles": 1,
+          "max_slot_atoms": 1,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 1,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/39/final_status/microfragments",
+          "slots": 1,
+          "atoms": 64,
+          "rectangles": 1,
+          "max_slot_atoms": 64,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 64,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/33/final_status/microfragments",
+          "slots": 1,
+          "atoms": 17,
+          "rectangles": 9,
+          "max_slot_atoms": 17,
+          "max_slot_rectangles": 9,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 17,
+              "rectangles": 9,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/39/final_status/microfragments",
+          "slots": 1,
+          "atoms": 64,
+          "rectangles": 1,
+          "max_slot_atoms": 64,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 64,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/33/final_status/microfragments",
+          "slots": 1,
+          "atoms": 17,
+          "rectangles": 9,
+          "max_slot_atoms": 17,
+          "max_slot_rectangles": 9,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 17,
+              "rectangles": 9,
+              "generation": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "matched_contacts",
+      "raw_sha256": "13b8aab0ac67c47091bd16741321a43276e2856a10cc275a224825cebbab862b",
+      "maxima": {
+        "slots": {
+          "path": "/records/1/admission/microfragments",
+          "slots": 1,
+          "atoms": 17,
+          "rectangles": 2,
+          "max_slot_atoms": 17,
+          "max_slot_rectangles": 2,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 17,
+              "rectangles": 2,
+              "generation": "1"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/3/admission/microfragments",
+          "slots": 1,
+          "atoms": 32,
+          "rectangles": 2,
+          "max_slot_atoms": 32,
+          "max_slot_rectangles": 2,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 32,
+              "rectangles": 2,
+              "generation": "1"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/13/admission/microfragments",
+          "slots": 1,
+          "atoms": 17,
+          "rectangles": 9,
+          "max_slot_atoms": 17,
+          "max_slot_rectangles": 9,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 17,
+              "rectangles": 9,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/3/admission/microfragments",
+          "slots": 1,
+          "atoms": 32,
+          "rectangles": 2,
+          "max_slot_atoms": 32,
+          "max_slot_rectangles": 2,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 32,
+              "rectangles": 2,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/13/admission/microfragments",
+          "slots": 1,
+          "atoms": 17,
+          "rectangles": 9,
+          "max_slot_atoms": 17,
+          "max_slot_rectangles": 9,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 17,
+              "rectangles": 9,
+              "generation": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "representation_policy",
+      "raw_sha256": "04b71f48bbc93d8608359126e244e2672fd11f01242b760895eae4a40d81fcc1",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/deferred/after/m5/microfragments",
+          "slots": 2,
+          "atoms": 50,
+          "rectangles": 2,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/deferred/after/m5/microfragments",
+          "slots": 2,
+          "atoms": 50,
+          "rectangles": 2,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/deferred/after/m5/microfragments",
+          "slots": 2,
+          "atoms": 50,
+          "rectangles": 2,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/before_reuse/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/before_reuse/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "destruction_tools",
+      "raw_sha256": "8e323a962540b2cba2e85c66a2e53e7ed29830e4304be391125b1d1032efcefc",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/events/5/after/m5/microfragments",
+          "slots": 2,
+          "atoms": 50,
+          "rectangles": 2,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/events/5/after/m5/microfragments",
+          "slots": 2,
+          "atoms": 50,
+          "rectangles": 2,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/events/5/after/m5/microfragments",
+          "slots": 2,
+          "atoms": 50,
+          "rectangles": 2,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/active_before_later_cut/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/active_before_later_cut/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "brick_crumble",
+      "raw_sha256": "e474f9499159a6afd785334f239bd2cf8a90df16fbd44f626b51649c2999a274",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/continuing/0/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/continuing/0/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/continuing/0/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/continuing/0/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/continuing/0/m5/microfragments",
+          "slots": 1,
+          "atoms": 25,
+          "rectangles": 1,
+          "max_slot_atoms": 25,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 25,
+              "rectangles": 1,
+              "generation": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "compact_cost_scopes",
+      "raw_sha256": "0b785f4bf4f15220511006b64454ca31d9f98ac02cec23a688cd61f5e5bfb690",
+      "maxima": {
+        "slots": {
+          "path": "/records/1/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/1/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/1/final/micro_slots",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/final/micro_slots",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "native_authoring",
+      "raw_sha256": "859cd70d564f192aa2917dd44683f706a617fd567270f558e77e9676fe986df0",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/edits/0/after/status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/edits/0/after/status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/edits/0/after/status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/edits/0/after/status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/edits/0/after/status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "cut_geometry_boundaries",
+      "raw_sha256": "172ded5fd2c6763e1c8aad518f666a7a242ac9b80b0d050d12d621192ca9e318",
+      "maxima": {
+        "slots": {
+          "path": "/records/0/after_inventory/micro_slots",
+          "slots": 1,
+          "atoms": 9,
+          "rectangles": 1,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/0/after_inventory/micro_slots",
+          "slots": 1,
+          "atoms": 9,
+          "rectangles": 1,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/0/after_inventory/micro_slots",
+          "slots": 1,
+          "atoms": 9,
+          "rectangles": 1,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/after_inventory/micro_slots",
+          "slots": 1,
+          "atoms": 9,
+          "rectangles": 1,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/after_inventory/micro_slots",
+          "slots": 1,
+          "atoms": 9,
+          "rectangles": 1,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "transition_queue",
+      "raw_sha256": "1f7dcd14f2572251782a4864af8c81d3bf3f4b767b697262988c69933e4dbbc1",
+      "maxima": {
+        "slots": {
+          "path": "/records/2/after_batch/m5_status/microfragments",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "atoms": {
+          "path": "/records/2/after_batch/m5_status/microfragments",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "rectangles": {
+          "path": "/records/2/after_batch/m5_status/microfragments",
+          "slots": 4,
+          "atoms": 36,
+          "rectangles": 4,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "2"
+            },
+            {
+              "slot": 2,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            },
+            {
+              "slot": 3,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "4"
+            }
+          ]
+        },
+        "max_slot_atoms": {
+          "path": "/records/0/after_batch/m5_status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        },
+        "max_slot_rectangles": {
+          "path": "/records/0/after_batch/m5_status/microfragments",
+          "slots": 2,
+          "atoms": 18,
+          "rectangles": 2,
+          "max_slot_atoms": 9,
+          "max_slot_rectangles": 1,
+          "cohort": [
+            {
+              "slot": 0,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "1"
+            },
+            {
+              "slot": 1,
+              "atoms": 9,
+              "rectangles": 1,
+              "generation": "3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "schema": "cybersand.m5.renaissance.exercised-compact-envelope.v1",
+  "declared_limits": {
+    "slots": 4,
+    "atoms_per_slot": 64,
+    "rectangles_per_slot": 16,
+    "aggregate_atoms": 256,
+    "aggregate_rectangles": 64
+  },
+  "interpretation": {
+    "largest_roster": {
+      "slots": 4,
+      "atoms_per_slot": 9,
+      "rectangles_per_slot": 1,
+      "aggregate_atoms": 36,
+      "aggregate_rectangles": 4
+    },
+    "largest_multislot_atoms": {
+      "slots": 2,
+      "atoms_per_slot": 25,
+      "rectangles_per_slot": 1,
+      "aggregate_atoms": 50,
+      "aggregate_rectangles": 2
+    },
+    "largest_single_slot_atoms": 64,
+    "largest_single_slot_rectangles": 9,
+    "four_simultaneous_maximum_atom_slots": "NOT_EXECUTED",
+    "maximum_declared_shape_cohort": "NOT_EXECUTED",
+    "original405_fully_matched": "NOT_RUN; common witnesses remain partial inputs"
+  },
+  "windows_cross_check": {
+    "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+    "scope": "Each independently selected Linux maximum snapshot path read from the original Windows terminal, with exact corresponding active slot/atom/shape/generation cohort equality. No unobserved greater Windows maximum is inferred.",
+    "families": [
+      {
+        "family": "micro_roster",
+        "terminal_sha256": "3576efed1badd7b7848bfc2842bd743d14a79b68cfb0610b8378481a94e3b033",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "micro_contacts",
+        "terminal_sha256": "a2f7fd155ebd27c1e15db9e39630e696f98a80c37569c2279cbfd79ed9e7627c",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "micro_reuse",
+        "terminal_sha256": "e60bafa1e23258c30a0934cd4f664336ad753ef08ef8b58f5d2e543154df83ff",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "continuing_mixed",
+        "terminal_sha256": "c13ce629c4025a034a44b59f8b4805bfee739294a4aea9dac1fb2866ec1716d5",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "common_renaissance",
+        "terminal_sha256": "d6e17a2252ab0c690189cbd6863bbd396100c1c9fbac542313c7fc63fd4bb178",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "matched_contacts",
+        "terminal_sha256": "b20aed47cc9d5d169fdc0774ec33b1258021133ddbb123ca570f4f13cb2f269e",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "representation_policy",
+        "terminal_sha256": "cd1104e33c8087147db39040b2b78cbf610b20c11601080c60c8add3e96456e6",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "destruction_tools",
+        "terminal_sha256": "4344205cf36e6d175fd8308f55bf2515f0b45da480ded04acd28e65806079570",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "brick_crumble",
+        "terminal_sha256": "916a2bc45b3a50371c87c96b8200b47bfda12bda056bf56f296626204e1e9aa7",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "compact_cost_scopes",
+        "terminal_sha256": "cf22dea5c79ad0e6f23974023b228d4cfd41dd94611de4622ff28ca32bbf9ede",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "native_authoring",
+        "terminal_sha256": "e8a84892f7245185a4442b5374cd10e6567be5943002b7dd38883227b298f37d",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "cut_geometry_boundaries",
+        "terminal_sha256": "2a8dc0467a9393c9fb56cb719f1e8d1e359b29ad3af9abe4a65f61e6b0ecadc1",
+        "matching_selected_maximum_witnesses": true
+      },
+      {
+        "family": "transition_queue",
+        "terminal_sha256": "2af92c782501e99d1d7e67945b4cd25b13876de187d639335fab6613b981b5ba",
+        "matching_selected_maximum_witnesses": true
+      }
+    ]
+  }
+}
