@@ -1477,9 +1477,14 @@ var _fluid_boundary_tile_budget: int = 64 # Under _mutex.
 var _fluid_boundary_trim: bool = true # Under _mutex.
 var _snapshot_fluid_boundary: PackedInt32Array = PackedInt32Array()
 var _snapshot_fluid_boundary_time_ms: float = 0.0
+var _fluid_boundary_request: int = 0 # Under _mutex.
+var _snapshot_fluid_boundary_identity: Dictionary = {}
 # Salva cell coupling (2026-12-05): the host posts the latest particle
 # observation; the worker applies it to the World once, between ticks.
 var _salva_coupling_input: Dictionary = {} # Under _mutex.
+var _salva_coupling_next_ticket := 0 # Under _mutex.
+var _salva_coupling_active_ticket := 0 # Held until explicit receipt acknowledgement.
+var _salva_coupling_receipt: Dictionary = {} # Under _mutex.
 var _salva_coupling_serial: int = 0
 var _snapshot_salva_coupling: Dictionary = {}
 var _last_hard_surface_snapshot_usec: int = -HARD_SURFACE_SNAPSHOT_INTERVAL_USEC
@@ -2584,19 +2589,57 @@ func set_engine_lab_pixel_pacing(hz: int, sample_wake: bool) -> void:
 
 
 # Block 2/4/8/16 cells, or 0 to stop. The tile budget bounds the per-tick rescan.
-func set_fluid_boundary(block: int, tile_budget: int = 64, trim_tops: bool = true) -> void:
+func set_fluid_boundary(block: int, tile_budget: int = 64, trim_tops: bool = true) -> int:
 	_mutex.lock()
 	_fluid_boundary_trim = trim_tops
-	_fluid_boundary_block = block if block in [2, 4, 8, 16] else 0
+	_fluid_boundary_block = block if block in [1, 2, 4, 8, 16] else 0
 	_fluid_boundary_tile_budget = clampi(tile_budget, 1, 4096)
+	_fluid_boundary_request += 1
+	var request: int = _fluid_boundary_request
 	_mutex.unlock()
+	return request
 
 
-# Replaces any unconsumed input: only the newest observation matters.
-func post_salva_coupling(input: Dictionary) -> void:
+# Single-flight mutation/observation: no input or receipt can be overwritten.
+func post_salva_coupling(input: Dictionary) -> int:
 	_mutex.lock()
-	_salva_coupling_input = input
+	if _salva_coupling_active_ticket != 0 or int(input.get("generation",-1)) != _world_generation:
+		_mutex.unlock()
+		return 0
+	_salva_coupling_next_ticket += 1
+	_salva_coupling_active_ticket = _salva_coupling_next_ticket
+	_salva_coupling_input = input.duplicate()
+	_salva_coupling_input["boundary_request"] = _fluid_boundary_request
+	_salva_coupling_input["ticket"] = _salva_coupling_active_ticket
+	var ticket: int = _salva_coupling_active_ticket
 	_mutex.unlock()
+	return ticket
+
+func poll_salva_coupling(ticket: int) -> Dictionary:
+	_mutex.lock()
+	var receipt: Dictionary = _salva_coupling_receipt.duplicate() if ticket > 0 and ticket == _salva_coupling_active_ticket else {}
+	_mutex.unlock()
+	return receipt
+
+func acknowledge_salva_coupling(ticket: int) -> bool:
+	_mutex.lock()
+	var accepted: bool = ticket > 0 and ticket == _salva_coupling_active_ticket and int(_salva_coupling_receipt.get("ticket",-1)) == ticket
+	if accepted:
+		_salva_coupling_receipt = {}
+		_salva_coupling_active_ticket = 0
+	_mutex.unlock()
+	return accepted
+
+# Only a not-yet-taken observation can be cancelled. Once executing, retain
+# its receipt until the main-thread owner has read it.
+func cancel_queued_salva_coupling(ticket: int) -> bool:
+	_mutex.lock()
+	var accepted: bool = ticket > 0 and ticket == _salva_coupling_active_ticket and int(_salva_coupling_input.get("ticket",-1)) == ticket
+	if accepted:
+		_salva_coupling_input = {}
+		_salva_coupling_active_ticket = 0
+	_mutex.unlock()
+	return accepted
 
 
 func set_engine_lab_ack_gated_publication(enabled: bool) -> void:
@@ -4466,6 +4509,7 @@ func _publish_workbench_physics_snapshot(source: CyberSimulationSnapshot,
 	snapshot.hard_surface_chunk_rectangles_valid = _snapshot_hard_surface_chunk_rectangles_valid
 	snapshot.fluid_boundary_chunk_rectangles = _snapshot_fluid_boundary
 	snapshot.fluid_boundary_time_ms = _snapshot_fluid_boundary_time_ms
+	snapshot.fluid_boundary_identity = _snapshot_fluid_boundary_identity
 	snapshot.salva_coupling = _snapshot_salva_coupling
 	if _last_native_tick_world_generation == _world_generation:
 		snapshot.last_native_tick_started_usec = _last_native_tick_started_usec
@@ -4693,24 +4737,49 @@ func _publish_snapshot(
 	var fluid_block: int = _fluid_boundary_block
 	var fluid_budget: int = _fluid_boundary_tile_budget
 	var fluid_trim: bool = _fluid_boundary_trim
+	var fluid_request: int = _fluid_boundary_request
 	_mutex.unlock()
-	if fluid_block > 0 and _world.has_method(&"get_fluid_boundary_chunk_rectangles"):
+	if fluid_block > 0:
 		var fluid_started: int = Time.get_ticks_usec()
-		_snapshot_fluid_boundary = _world.get_fluid_boundary_chunk_rectangles(fluid_block, fluid_budget, fluid_trim)
+		if fluid_block == 1 and _world.has_method(&"get_adaptive_fluid_boundary_chunk_rectangles"):
+			var reset_cache: bool = int(_snapshot_fluid_boundary_identity.get("request",-1)) != fluid_request \
+				or int(_snapshot_fluid_boundary_identity.get("generation",-1)) != _world_generation
+			_snapshot_fluid_boundary = _world.get_adaptive_fluid_boundary_chunk_rectangles(fluid_budget,fluid_trim,reset_cache)
+		elif fluid_block > 1 and _world.has_method(&"get_fluid_boundary_chunk_rectangles"):
+			_snapshot_fluid_boundary = _world.get_fluid_boundary_chunk_rectangles(fluid_block,fluid_budget,fluid_trim)
+		else:
+			_snapshot_fluid_boundary = PackedInt32Array()
 		_snapshot_fluid_boundary_time_ms = float(Time.get_ticks_usec() - fluid_started) / 1000.0
-	elif fluid_block == 0 and not _snapshot_fluid_boundary.is_empty():
+		_snapshot_fluid_boundary_identity = {"request":fluid_request,"mode":fluid_block,
+			"generation":_world_generation,"revision":int(_world.hard_surface_revision),
+			"available":not _snapshot_fluid_boundary.is_empty()}
+	elif not _snapshot_fluid_boundary_identity.is_empty():
 		_snapshot_fluid_boundary = PackedInt32Array()
+		_snapshot_fluid_boundary_time_ms = 0.0
+		_snapshot_fluid_boundary_identity = {}
 	_mutex.lock()
 	var coupling: Dictionary = _salva_coupling_input
 	_salva_coupling_input = {}
+	var current_boundary_request: int = _fluid_boundary_request
 	_mutex.unlock()
-	if not coupling.is_empty() and _world.has_method(&"apply_salva_coupling"):
-		var coupled: Dictionary = _world.apply_salva_coupling(coupling.water_points, coupling.water_velocities,
-			coupling.oil_points, coupling.oil_velocities, float(coupling.radius), coupling.params)
+	if not coupling.is_empty():
+		var coupled: Dictionary = {"ok":false,"code":"stale_or_unavailable_contact_observation"}
+		if current_boundary_request == fluid_request and int(coupling.get("boundary_request",-1)) == fluid_request \
+				and int(coupling.get("generation",-1)) == _world_generation and _world.has_method(&"apply_salva_coupling"):
+			var params: Dictionary = coupling.params.duplicate()
+			params["boundary_mode"] = fluid_block
+			coupled = _world.apply_salva_coupling(coupling.water_points, coupling.water_velocities,
+				coupling.oil_points, coupling.oil_velocities, float(coupling.radius), params)
 		_salva_coupling_serial += 1
 		coupled["serial"] = _salva_coupling_serial
-		coupled["generation"] = int(coupling.get("generation", -1))
+		coupled["generation"] = int(coupling.get("generation",-1))
+		coupled["ticket"] = int(coupling.get("ticket",-1))
+		coupled["boundary_request"] = int(coupling.get("boundary_request",-1))
+		coupled["observation_step"] = int(coupling.get("observation_step",-1))
 		_snapshot_salva_coupling = coupled
+		_mutex.lock()
+		_salva_coupling_receipt = coupled
+		_mutex.unlock()
 	var current_hard_surface_revision: int = int(_world.hard_surface_revision)
 	var copy_time_ms: float = float(Time.get_ticks_usec() - copy_start_usec) / 1000.0
 	var publication_start_usec: int = Time.get_ticks_usec()
@@ -4771,6 +4840,7 @@ func _publish_snapshot(
 	)
 	snapshot.fluid_boundary_chunk_rectangles = _snapshot_fluid_boundary
 	snapshot.fluid_boundary_time_ms = _snapshot_fluid_boundary_time_ms
+	snapshot.fluid_boundary_identity = _snapshot_fluid_boundary_identity
 	snapshot.salva_coupling = _snapshot_salva_coupling
 	snapshot.character_position = _character.position
 	snapshot.character_velocity = _character.velocity

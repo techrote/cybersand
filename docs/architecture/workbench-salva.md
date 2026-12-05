@@ -280,3 +280,39 @@ The baseline still applies: production defaults, native liquid laws, save schema
   - `godot/tests/test_workbench_salva_settle.gd`: 135 resting particles become 12,714 native cells (94% of 13,500), and a splash wakes the pool and re-absorbs 48–96 particles (3 of 3 runs).
   - On water-silly-adv2 the lower pool is always fed by the waterfall, so it never settles (21 particles in 30 s; 12.1 ms per step either way). The gain is for worlds that come to rest.
   - `--salva-no-settle` turns it off.
+
+
+## SALVA-LIQUID-PERFORMANCE-RENAISSANCE-002 — boundary fidelity pass
+
+Experimental / Draft / HOLD. Baseline source: `e9114e5572a51618534c1ee300a8d82f7ba44d1d` (#923). The reported owner timings above remain historical and were not reproduced here.
+
+- New opt-in mode 1 (Collider quality: Adaptive, or `--salva-boundary=1`): exact hard occupancy, four-cell packed powder (>= 50% granular, optional top trim), exact non-overlapping rectangle partition selecting the smaller row/column result. Hard-only empty passages remain empty geometrically; powder can fill gaps and physical particle radius still limits traversability. The existing automatic mode remains four-cell coarse. No guarantee that detailed brush strokes become cheaper than coarse mode.
+- Adaptive hard revisions prioritize the hard-dirty tiles by comparing the last adaptive hard-only mask against the independently current exact terrain cache; stale or absent cache identity falls back to synchronous full scan. Dynamic granular changes retain the existing bounded rescan; large-world edit cost and granular latency are unqualified. Cache limit 32,768 adaptive rectangles refuses rather than truncating. The original coarse merge now retires a prior run if a new trim starts a distinct rectangle.
+- Packet ownership includes worker request, mode, world generation and sampled hard revision. Old runtime without the new method refuses adaptive stepping, rather than calling an unsupported native method. Clear external liquid and return conservative transferred Water before changing quality. Adaptive automatic cell coupling (non-journaled absorption/chemistry) is disabled; fixed-region Hybrid Water remains available subject to its existing contract and fresh qualification.
+- Added editable cascade, channel and obstacle environments; current particle-size and inspection controls are retained. No production Wave/PressureFlow/PF bulk law or default change. Source remains stacked on #923, not cumulative production or ObjectShard.
+
+Standalone geometry reproduction (from repo root):
+
+```sh
+c++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -Igodot/native_extension godot/tests/standalone/test_salva_adaptive_boundary.cpp -o /tmp/salva_geometry
+/tmp/salva_geometry
+```
+
+Local Linux g++ execution of the exact new header and standalone test: 65,536 exhaustive 4x4 masks, 256 seeded 64x64 random masks and named powder/geometry controls pass. Selected shapes: solid 1; narrow channel 4; irregular roof 61; diagonal 61. This is exact geometry coverage, not engine physics or a measured improvement over coarse terrain. Native extension compilation, Godot import, physical containment, full hybrid accounting, source-matched windowed ABBA comparisons (r4/8/12/16), render cost, memory, dirty edit latency and portable Windows evaluator are NOT RUN. Existing #923 evidence is not successor qualification.
+
+### Installer improvement
+
+A validated packet computes changed chunks against the actual installed roster, including supersession during a partial installation. Empty chunks own no static bodies. Rectangle resources are immutable and ref-counted by dimensions; body detach precedes resource release. Cold and subsequent installation use 64 changed chunks / 2 ms between chunks. One tile is indivisible, and packet validation is separately timed; neither is a hard 2 ms frame guarantee. Displacement is based on new occupied coverage, not rectangle decomposition changes. The synthetic installer fixture covers empty chunks, bounded installation, invalid packets, shared shape lifetime, supersession and repartition-only changes. Godot fixture is authored but NOT RUN; backend resource-sharing behaviour, physical displacement and actual cost require the source-matched evaluator.
+
+### Presentation work
+
+The existing world-pixel threshold shader, 2.4r kernel reach, crest treatment, 0.6r presentation sink and fixed Compatibility MultiMesh allocation remain. Field and inspection representations no longer both upload every population frontier. A field draw culls off-camera kernels using their full support, reuploads on a camera/extent change, maps views larger than the 4096 texture cap consistently and stops its SubViewport when empty, hidden or inspecting. Separate submitted count and field-visible count are observable. This is source work, not measured GPU speedup: Compatibility rendering and visual parity are NOT RUN.
+
+### Additional geometry evidence and generation control
+
+Exact standalone geometry header and test passed both optimized C++20 warnings-as-errors and ASan/UBSan execution. A transposed roof exercises the column partition (64 row rectangles vs 61 selected). Two one-cell hard walls at x=3 and x=6 leave a two-cell gap; a four-cell snapped mask adds 384 false-solid cells and closes this synthetic gap, whereas adaptive exact hard occupancy adds none. This is a geometric reference, not evidence that finite-radius particles traverse a two-cell aperture. New adaptive request/generation identities explicitly invalidate native cache custody. The disabled boundary path does not construct a new identity or invoke the adapter each tick. Automatic coupling input is generation/request fenced; adaptive calm stepping uses detached velocities without writing native cells. Legacy unjournaled pending bucket remainders explicitly refuse quality changes. Conservative fixed-region Hybrid Water remains separate and unqualified on this head.
+
+
+## SALVA-HYBRID-LIQUID-CONVERGENCE-003 intake
+
+Two-parent checkpoint integrates latest Claude `a1c49904c9d0d235052cb3c75ff9143a2097c2e5` with Renaissance `8a958b297f931ec16c1e03ef07f201ad7f5dc953`. Historical timing and geometry results are retained as source-specific evidence. The newer radius 1–20, Oil, wet Sand, native coupling source, add-then-retire relocation, settling prototype and terrain-clipped two-kernel presentation are retained. Unjournaled transfer/thermal mutations and automatic settled handoff are disabled in this intake until a conservative exchange contract exists. Adaptive mode remains opt-in. No integrated runtime result is claimed.

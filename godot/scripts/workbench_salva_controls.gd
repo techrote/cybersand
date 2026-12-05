@@ -15,6 +15,7 @@ const MAX_SHAPE_WORK := 262144
 var bench: Control
 var host: Control
 var mode_picker: OptionButton
+var contact_toggle: CheckButton
 var scene_picker: OptionButton
 var status: Label
 var presentation: Control
@@ -91,6 +92,18 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	steps_picker.item_selected.connect(func(index: int) -> void:
 		bench.message = str(host.salva_set_steps(steps_picker.get_item_id(index)).get("reason","")))
 	row.add_child(steps_picker)
+	_label(row,"Collider quality")
+	var quality := OptionButton.new()
+	quality.name = "SalvaColliderQuality"
+	for item: Array in [[-1,"Auto · 4-cell"],[0,"Exact native"],[1,"Adaptive · exact hard / packed powder"],[2,"2-cell"],[4,"4-cell"],[8,"8-cell"],[16,"16-cell"]]:
+		quality.add_item(item[1],item[0])
+	quality.select(quality.get_item_index(int(host.salva_boundary_block())))
+	quality.tooltip_text = "Adaptive preserves hard-cell passages and merges exact occupied rectangles; packed powder is approximate. Conservative interaction domains are shown in the status; fixed-region Hybrid Water remains separate. Clear liquid before switching."
+	quality.item_selected.connect(func(index: int) -> void:
+		var receipt: Dictionary = host.salva_set_boundary_block(quality.get_item_id(index))
+		if not receipt.get("accepted",false): quality.select(quality.get_item_index(int(host.salva_boundary_block())))
+		bench.message = str(receipt.get("reason","")))
+	row.add_child(quality)
 	_button(row,"Load start as particles",load_start_as_particles).tooltip_text = "Reload this start with its native Water replaced by particle Water of the chosen size (one even lattice). Terrain and other materials stay native."
 	row = HFlowContainer.new()
 	page.add_child(row)
@@ -132,6 +145,12 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	page.add_child(row)
 	_button(row,"Return all transferred Water",hybrid_return.bind(64,true))
 	_button(row,"Retry native deposit",hybrid_retry_deposit)
+	contact_toggle = CheckButton.new()
+	contact_toggle.name = "SalvaConservativeContactExchange"
+	contact_toggle.text = "Auto contact + journaled downstream settling"
+	contact_toggle.tooltip_text = "Hybrid Waterworks, radius 4 FreeMass only. Native contact suggestions request one calibrated particle through the existing journal; downstream calm transferred particles return only after confirmed retirement. External Water/Oil stay separate."
+	contact_toggle.toggled.connect(_set_contact_exchange)
+	row.add_child(contact_toggle)
 	_label(page,"Return all is explicit recovery to the fixed native destination. If paused, Step to acknowledge retirement. An occupied destination retains the quantity in escrow; clear valid native capacity and Retry native deposit. Transferred liquid blocks Save and World replacement until every quantity has returned.").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hybrid_status = _label(page,"Hybrid exchange is inactive. Ordinary Salva Flow does not imply hybrid conversion.")
 	hybrid_status.name = "HybridWaterStatus"
@@ -480,6 +499,7 @@ func load_environment(id: String) -> bool:
 	return true
 
 func installed(candidate: Dictionary) -> void:
+	if contact_toggle != null: contact_toggle.set_pressed_no_signal(false)
 	_hybrid_environment.clear()
 	if not _pending_scene.is_empty():
 		var requested: Dictionary = _pending_scene.setup
@@ -503,6 +523,7 @@ func _finish_environment() -> void:
 	var environment := _pending_scene
 	var service := owner()
 	if not bool(service.telemetry().get("mutation_ready",false)): return
+	if not bool(host.salva_diagnostics().boundary.get("ready",false)): return
 	var oil_lattice: PackedVector2Array = environment.get("oil_points", PackedVector2Array())
 	var oil := oil_owner()
 	if not oil_lattice.is_empty() and (oil == null or not bool(oil.telemetry().get("mutation_ready",false))): return
@@ -566,8 +587,21 @@ func _hybrid_result(receipt: Dictionary, accepted_message: String) -> bool:
 	bench.message = accepted_message
 	return true
 
+func _set_contact_exchange(enabled: bool) -> void:
+	var receipt: Dictionary = host.call("salva_set_contact_exchange",enabled,_hybrid_environment)
+	if not receipt.get("accepted",false):
+		contact_toggle.set_pressed_no_signal(false)
+		bench.refuse(str(receipt.get("reason","Contact exchange refused.")))
+	else: bench.message = str(receipt.get("reason",""))
+
+func _stop_auto_contact() -> void:
+	if contact_toggle != null and contact_toggle.button_pressed:
+		contact_toggle.set_pressed_no_signal(false)
+		host.call("salva_set_contact_exchange",false,{})
+
 func hybrid_transfer(amount: int) -> bool:
 	if not _hybrid_ready(): return false
+	_stop_auto_contact()
 	var points: PackedVector2Array = _hybrid_environment.inlet
 	return _hybrid_result(host.call("salva_hybrid_convert",_hybrid_environment.source,
 		points.slice(0,clampi(amount,1,8)),Vector2.ZERO),
@@ -575,6 +609,7 @@ func hybrid_transfer(amount: int) -> bool:
 
 func hybrid_return(amount: int, all_transferred: bool = false) -> bool:
 	if not _hybrid_ready(): return false
+	_stop_auto_contact()
 	var region: Rect2 = _hybrid_environment.pickup
 	if all_transferred:
 		var snapshot: Dictionary = host.call("salva_hybrid_snapshot")
@@ -592,6 +627,7 @@ func hybrid_return(amount: int, all_transferred: bool = false) -> bool:
 
 func hybrid_retry_deposit() -> bool:
 	if not _hybrid_ready(): return false
+	_stop_auto_contact()
 	return _hybrid_result(host.call("salva_hybrid_retry_deposit",_hybrid_environment.destination),
 		"Retrying exact native deposition into the fixed return region. Unaccepted quantity stays in escrow.")
 
@@ -640,6 +676,14 @@ func refresh() -> void:
 	if host.rapier_bridge.pending_hard_surface_chunks() > 0:
 		status.text += "\nInstalling native terrain boundaries; particle authoring waits for completion."
 	elif not str(_last_snapshot.get("fault","")).is_empty(): status.text += "\n"+str(_last_snapshot.fault)
+
+	var diagnostics: Dictionary = host.salva_diagnostics()
+	var terrain: Dictionary = diagnostics.get("boundary",{})
+	status.text += "\nSalva boundary: mode %d · %d shapes · worker %.3f ms · install %.3f ms · %s" % [int(terrain.get("block",0)),int(terrain.get("shapes",0)),float(terrain.get("native_ms",0.0)),float(terrain.get("last_process_usec",0))/1000.0,"ready" if terrain.get("ready",false) else "pending / unavailable"]
+
+	var contact: Dictionary = diagnostics.get("contact_exchange",{})
+	if contact_toggle != null: contact_toggle.set_pressed_no_signal(bool(contact.get("enabled",false)))
+	status.text += "\nWet/dry Sand and nominal erosion; native Water transfer through journal only. Oil/thermal transfer held. Auto contact: "+("on" if contact.get("enabled",false) else "off")
 
 func _refresh_hybrid_status() -> void:
 	var state := _hybrid_state()

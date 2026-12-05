@@ -1,0 +1,84 @@
+{
+  "schema": "salva-convergence-003.geometry-reference.v1",
+  "source": "c0d68ef90bd247f9ecaa2a775a56bfbda52ad0a3",
+  "canvas_blob": "d110d929791429817e41068fdcdb7d59779314ef",
+  "canvas_extent": [
+    1280,
+    1024
+  ],
+  "native_hard_cells": 138272,
+  "native_water_cells": 115001,
+  "scope": "Executed independent JavaScript reconstruction of per-64x64-tile row, column and run-trim partitions. Geometry only; no native extension, Godot, Rapier, Salva, or frame timings. Legacy reproduces known dropped trimmed run; corrected retains preceding rectangle.",
+  "stats": {
+    "exact_row": {
+      "shapes": 1223,
+      "occupied_tiles": 110,
+      "unique_dimensions": 314,
+      "max_tile_shapes": 53,
+      "false_solid_cells": 0,
+      "false_empty_hard_cells": 0,
+      "initial_water_cells_covered": 0,
+      "rectangle_overlap_cells": 0
+    },
+    "adaptive_exact": {
+      "shapes": 1142,
+      "occupied_tiles": 110,
+      "unique_dimensions": 388,
+      "max_tile_shapes": 50,
+      "false_solid_cells": 0,
+      "false_empty_hard_cells": 0,
+      "initial_water_cells_covered": 0,
+      "rectangle_overlap_cells": 0
+    },
+    "coarse_2_corrected": {
+      "shapes": 672,
+      "occupied_tiles": 110,
+      "unique_dimensions": 181,
+      "max_tile_shapes": 26,
+      "false_solid_cells": 4706,
+      "false_empty_hard_cells": 0,
+      "initial_water_cells_covered": 0,
+      "rectangle_overlap_cells": 0
+    },
+    "coarse_4_legacy": {
+      "shapes": 376,
+      "occupied_tiles": 110,
+      "unique_dimensions": 119,
+      "max_tile_shapes": 13,
+      "false_solid_cells": 13360,
+      "false_empty_hard_cells": 0,
+      "initial_water_cells_covered": 5,
+      "rectangle_overlap_cells": 0
+    },
+    "coarse_4_corrected": {
+      "shapes": 376,
+      "occupied_tiles": 110,
+      "unique_dimensions": 119,
+      "max_tile_shapes": 13,
+      "false_solid_cells": 13360,
+      "false_empty_hard_cells": 0,
+      "initial_water_cells_covered": 5,
+      "rectangle_overlap_cells": 0
+    },
+    "coarse_8_corrected": {
+      "shapes": 234,
+      "occupied_tiles": 110,
+      "unique_dimensions": 77,
+      "max_tile_shapes": 6,
+      "false_solid_cells": 27872,
+      "false_empty_hard_cells": 0,
+      "initial_water_cells_covered": 33,
+      "rectangle_overlap_cells": 0
+    },
+    "coarse_16_corrected": {
+      "shapes": 161,
+      "occupied_tiles": 110,
+      "unique_dimensions": 51,
+      "max_tile_shapes": 4,
+      "false_solid_cells": 57168,
+      "false_empty_hard_cells": 0,
+      "initial_water_cells_covered": 364,
+      "rectangle_overlap_cells": 0
+    }
+  }
+}

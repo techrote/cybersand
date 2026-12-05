@@ -1,0 +1,24 @@
+{
+  "scope": "actual optimized and sanitizer standalone geometry executions, not native-extension or application qualification",
+  "compiler": "Debian g++ 14.2",
+  "header_git_blob": "435ffe98a9a56b7ff7eb11a25dd3d1b74a041b64",
+  "test_git_blob": "c2c01bbaae05e634192e7cbbac337e29fc2ff4be",
+  "results": [
+    {
+      "configuration": "-std=c++20 -O2 -Wall -Wextra -Werror -pedantic",
+      "exit": 0,
+      "elapsed_seconds": 0.617022,
+      "log_sha256": "92b4d10cd3d8b1422da0c23e440fdf5f9c9af818846d19dfadeb6ab82d8c1d14"
+    },
+    {
+      "configuration": "-std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie",
+      "exit": 0,
+      "elapsed_seconds": 5.30522,
+      "log_sha256": "f955dee2a015d082ac127d1f825097097239ed46d4a5de213f3b9b31f71a5ff5"
+    }
+  ],
+  "exhaustive_masks": 65536,
+  "random_full_tiles": 256,
+  "geometry_powder_controls": "PASS",
+  "application": "NOT_RUN"
+}

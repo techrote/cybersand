@@ -205,8 +205,15 @@ func _hold(reason: String) -> void:
 	_fault = reason
 	_phase = "held"
 
+# Native journal is idle and particle observation is committed. Internal
+# relocation changes neither journal quantity nor final particle count.
+func relocation_ready() -> bool:
+	if _phase != "ready" or _ticket != 0 or not _deferred.is_empty() or not _fault.is_empty() or _fluid == null: return false
+	var observed: Dictionary = _fluid.call("telemetry")
+	return bool(observed.get("mutation_ready",false)) and str(observed.get("fault","")).is_empty() and bool(_native.get("balanced",false)) and int(_native.get("escrow_quantity",-1)) == 0 and int(_native.get("particle_units",0)) > 0 and int(_native.get("particle_quantity",-1)) == int(observed.get("count",-2)) * int(_native.get("particle_units",0))
+
 func convert_to_particles(source: Rect2i, points: PackedVector2Array, velocity: Vector2 = Vector2.ZERO) -> Dictionary:
-	if _phase != "ready" or _ticket != 0 or points.is_empty() or not velocity.is_finite():
+	if not relocation_ready() or points.is_empty() or not velocity.is_finite():
 		return {"accepted": false, "reason": "hybrid_transfer_boundary_unavailable"}
 	var snapshot: Dictionary = _fluid.call("snapshot")
 	if int(snapshot.count) + points.size() > int(snapshot.particle_limit):
@@ -221,7 +228,7 @@ func convert_to_particles(source: Rect2i, points: PackedVector2Array, velocity: 
 	return queued
 
 func return_particles(destination: Rect2i, particle_region: Rect2, maximum_count: int = 1) -> Dictionary:
-	if _phase != "ready" or _ticket != 0 or maximum_count < 1:
+	if not relocation_ready() or maximum_count < 1:
 		return {"accepted": false, "reason": "hybrid_transfer_boundary_unavailable"}
 	var snapshot: Dictionary = _fluid.call("snapshot")
 	var indices := _indices_in(snapshot, particle_region, mini(maximum_count, 64))

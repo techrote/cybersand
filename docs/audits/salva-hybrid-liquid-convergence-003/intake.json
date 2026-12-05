@@ -1,0 +1,38 @@
+{
+  "mission": "SALVA-HYBRID-LIQUID-CONVERGENCE-003",
+  "disposition": "DRAFT/HOLD",
+  "parents": {
+    "claude": "a1c49904c9d0d235052cb3c75ff9143a2097c2e5",
+    "renaissance": "8a958b297f931ec16c1e03ef07f201ad7f5dc953",
+    "common": "e9114e5572a51618534c1ee300a8d82f7ba44d1d"
+  },
+  "workspace": {
+    "available_disk_gib": 30,
+    "available_ram_gib": 4.7,
+    "godot": "unavailable",
+    "compiler": "g++",
+    "direct_checkout": "DNS resolution failure",
+    "connector": "operational",
+    "specialists": "not available; sequential workstreams only"
+  },
+  "recovery": {
+    "published_renaissance": "recovered",
+    "unpublished": "no additional checkpoint found",
+    "adv2": {
+      "source": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+      "path": "native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt",
+      "blob": "d110d929791429817e41068fdcdb7d59779314ef",
+      "extent": [
+        1280,
+        1024
+      ],
+      "rectangles": 1530,
+      "water_cells": 115001,
+      "hard_cells": 138272,
+      "overlap": 0,
+      "out_of_bounds": 0,
+      "scope": "authentic exported material plane; original Workbench save and particle state unavailable"
+    }
+  },
+  "qualification": "NOT RUN: integrated engine, physical containment, full quantity exchange, portable runtime and performance"
+}
