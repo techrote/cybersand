@@ -1,0 +1,24 @@
+{
+  "source": "9051ac195370f8f5a10cd229b5de82a1c6f61b80",
+  "donor": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+  "predecessor": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+  "schema": 5,
+  "predecessor_schema": 4,
+  "catalogue_blobs": [
+    "55171d0ca4625d56616da5000b4af6916466328d",
+    "55171d0ca4625d56616da5000b4af6916466328d",
+    "e4eb94649144140cd4d8faf8c145b841d31f03ba"
+  ],
+  "identical_donor": true,
+  "allocated_slots": 198,
+  "valid": 197,
+  "invalid": [
+    10
+  ],
+  "material_ids_contiguous": true,
+  "predecessor_ids_preserved": true,
+  "predecessor_descriptors_equal": true,
+  "capability_mask_checks": 512,
+  "capability_mask_mismatches": [],
+  "scope": "static inspection only; no native runtime"
+}
