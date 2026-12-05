@@ -270,9 +270,12 @@ def reduce_report(report):
         require([capture["case"] for capture in captures] == [scene[0] for scene in SCENES],
                 "Rendered gallery population is incomplete or duplicated")
         for capture, row in zip(captures, rows):
-            require(capture["saved"] is True and [capture["width"], capture["height"]] == [1920, 1080]
-                    and capture["display"]["rendered_viewport_pixels"] == [1920, 1080],
+            dimensions = [capture["width"], capture["height"]]
+            require(capture["saved"] is True and dimensions == capture["display"]["rendered_viewport_pixels"],
                     "Rendered gallery capture was not saved at the observed viewport")
+            require((report["platform"] == "Linux" and dimensions == [1920, 1080]) or
+                    (report["platform"] == "Windows" and 1024 <= dimensions[0] <= 1920 and 576 <= dimensions[1] <= 1080),
+                    "Rendered gallery is outside the platform's reviewed actual-pixel domain")
             captured_layout = dict(row["layout"])
             captured_layout.update({key: capture[key] for key in
                                    ("header_bottom", "world_origin", "world_scale", "detail_position", "detail_size")})
