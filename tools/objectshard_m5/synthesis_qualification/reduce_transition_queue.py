@@ -500,7 +500,9 @@ def adverse(report):
         # 1us capacity specimen also captures this same actual first-credit
         # boundary, so select the witness from the complete executed record.
         return next(row for record in value["records"] for row in record["pumps"]
-                    if "debris" in row["m5_status"] and "motion" not in row["m5_status"])
+                    if "debris" in row["m5_status"] and row["m5_status"].get("phase") == "WorldCommitted"
+                    and digest_value(row["m5_status"]["motion_active"]) == 0
+                    and digest_value(row["m5_status"]["motion_admitted"]) == 0)
     controls = {
         "lost_full_material": lambda d: case(d, "four-distinct")["after_batch"]["inventory"]["coherent_atoms"].pop(),
         "lost_compact_material": lambda d: case(d, "four-distinct")["after_batch"]["inventory"]["micro_slots"][0]["inventory"].pop(),

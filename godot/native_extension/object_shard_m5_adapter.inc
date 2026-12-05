@@ -480,8 +480,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         // A bounded return may expose this credited prefix before terrain ack.
         // Refresh existing motion against the authoritative mutation witnesses;
         // never hide an earlier nonempty cohort behind an unavailable snapshot.
-        // The historical empty, unadmitted first-credit boundary stays explicit.
-        const bool motion_reconciled=!s.debris||s.debris->active()==0||s.debris->reconcile_owner_mutations();
+        // Previously used empty lanes also require the new completed frontier.
+        const bool motion_reconciled=!s.debris||s.debris->reconcile_owner_mutations();
         Dictionary step;step["contract_version"]=1;step["motion_reconciled"]=motion_reconciled;
         step["placement_transaction"]=number(progress.placement_transaction);
         step["completed_tick"]=number(progress.completed_tick);step["watch_revision"]=number(progress.watch_revision);
