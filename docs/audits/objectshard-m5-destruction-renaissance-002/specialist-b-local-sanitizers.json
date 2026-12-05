@@ -1,0 +1,43 @@
+{
+  "actual_binary_sha256": "1e14c6c05fff6fdb644ce513b4c8c12734033c4d5b167dc7441119871bc747b5",
+  "address_undefined_run": {
+    "assertion_failures": 0,
+    "checks": 24949,
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    },
+    "log": "m5-dynamic-asan-ubsan-no-lsan-run.log",
+    "process_exit_code": 0,
+    "status": "PASS"
+  },
+  "build_command": "nice -n 10 make -j1 CXX=/usr/bin/g++ build/test_object_shard_coordinator_sanitized",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "instrumentation": "-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer",
+  "leak_check_attempt": {
+    "log": "m5-dynamic-sanitizer-run.log",
+    "no_success_claim": true,
+    "process_exit_code": 1,
+    "reason": "LeakSanitizer fatal environment error: does not work under ptrace",
+    "status": "INCONCLUSIVE"
+  },
+  "raw_evidence": {
+    "m5-dynamic-asan-ubsan-no-lsan-run.log": {
+      "bytes": 14417,
+      "sha256": "783f572998068c4cdd085c9046fa4fa0e6a267a6131c6bc1b83837ee69cfb951"
+    },
+    "m5-dynamic-sanitizer-build.log": {
+      "bytes": 12596,
+      "sha256": "22ecfbb61dd981dbccee53900618918b9cf6dffac85b47a97af7c0e8ec01a32c"
+    },
+    "m5-dynamic-sanitizer-run.log": {
+      "bytes": 10682,
+      "sha256": "f3d79af6e4a20d401d340f7a123b636fb61a291d95c8fd66ba8a4d61564d42a3"
+    }
+  },
+  "schema": "cybersand.m5.specialist-b-local-sanitizers.v1",
+  "scope": "Native Coordinator assertions with synthetic mechanical receipts; no actual-engine or physical-owner claim; benchmark timings from instrumented run not performance evidence",
+  "source_checkpoint": "ea26c7839d0a5d6fa97955a2e6cbb16c3372c700",
+  "source_tree": "f7fa1e63c60adcd8d4dada0d2ae314888557f319",
+  "toolchain": "GCC14.2 exploratory local; canonical hosted GCC13.3 remains separate"
+}
