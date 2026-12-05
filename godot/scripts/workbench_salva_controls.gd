@@ -91,6 +91,26 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	steps_picker.item_selected.connect(func(index: int) -> void:
 		bench.message = str(host.salva_set_steps(steps_picker.get_item_id(index)).get("reason","")))
 	row.add_child(steps_picker)
+	var settle := OptionButton.new()
+	settle.name = "SalvaSettleMode"
+	for label: String in ["Settle: whole bodies", "Settle: per area (ping-pong)", "Settle: off"]: settle.add_item(label)
+	settle.tooltip_text = "Resting particle Water hands itself back to cheap native Water. Per area settles each calm 64-cell area alone; neighbouring particles then pull that Water back, so the two solvers ping-pong (an intentional curiosity)."
+	settle.item_selected.connect(func(index: int) -> void:
+		var salva_host: RefCounted = host.get("_workbench_salva_host")
+		if salva_host == null: return
+		salva_host.settle_enabled = index != 2
+		salva_host.settle_per_tile = index == 1
+		bench.message = settle.get_item_text(index))
+	row.add_child(settle)
+	_label(row,"Kernel reach")
+	var reach := OptionButton.new()
+	reach.name = "SalvaKernelReach"
+	for value: float in [2.0, 1.75, 1.5]: reach.add_item("%.2f r" % value)
+	reach.tooltip_text = "Salva smoothing length in particle radii (default 2.0). Shorter reach is about 20% cheaper and looks grainier. Applies when the particle space is next rebuilt (change Particle size or reload)."
+	reach.item_selected.connect(func(index: int) -> void:
+		ProjectSettings.set_setting("physics/rapier/fluid/fluid_smoothing_factor", [2.0, 1.75, 1.5][index])
+		bench.message = "Kernel reach %s: rebuild the particle space (change Particle size or Load start as particles) to apply." % reach.get_item_text(index))
+	row.add_child(reach)
 	_button(row,"Load start as particles",load_start_as_particles).tooltip_text = "Reload this start with its native Water replaced by particle Water of the chosen size (one even lattice). Terrain and other materials stay native."
 	row = HFlowContainer.new()
 	page.add_child(row)

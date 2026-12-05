@@ -280,3 +280,19 @@ The baseline still applies: production defaults, native liquid laws, save schema
   - `godot/tests/test_workbench_salva_settle.gd`: 135 resting particles become 12,714 native cells (94% of 13,500), and a splash wakes the pool and re-absorbs 48–96 particles (3 of 3 runs).
   - On water-silly-adv2 the lower pool is always fed by the waterfall, so it never settles (21 particles in 30 s; 12.1 ms per step either way). The gain is for worlds that come to rest.
   - `--salva-no-settle` turns it off.
+
+### Owner toggles for emergent behaviour, kernel reach, actors canvas (2026-12-05)
+
+- **Settle mode** (Salva Flow page; `--salva-settle-tiles`, `--salva-no-settle`):
+  - *Whole bodies* is the default.
+  - *Per area (ping-pong)* keeps the per-tile settling the owner asked to preserve as an intentional behaviour. Deposited native Water leaks into neighbouring particle tiles, which absorb it back. In a resting basin, one area handed 33 particles to native Water and neighbours pulled 29 back within about 600 ticks.
+  - *Off* disables settling.
+- **Kernel reach** (`physics/rapier/fluid/fluid_smoothing_factor`, default 2.0 particle radii; Salva Flow page or `--salva-smoothing=F`). It is read when a physics space is created. Windowed, brushed water-silly-adv2, 600 ticks (the owner's Godot was also running, so compare within a row):
+
+  | Size / steps | 2.0 | 1.75 | 1.5 | XSPH viscosity off (2.0) |
+  |---|---|---|---|---|
+  | 2 / 4 | 59.9 ms | 48.2 ms | 49.9 ms | 59.9 ms |
+  | 5 / 2 | 18.1 ms | — | 14.7 ms | 19.3 ms |
+
+  A shorter reach saves about 20%. Water's XSPH viscosity (0.1, `--salva-xsph=V`) costs nothing measurable. Per the owner, size 2 at 4 steps is part of the benchmark set: it fits through the narrow pipe into the lower reservoir and shows wave breaking.
+- **Actors canvas.** `setup-water-silly-adv2-clean-actors.json` is the Sand canvas plus passive physical actors dropped into the tank: reference barrel, gyrocrate, acrobat (6 articulated parts), rocker, and the Salva waterwheel in the tank's waterfall. PixelBoats are not Workbench catalog models; they use their own controller (`pixelboat_profile.gd`, `pixelboat_controller.gd`) and would need catalog integration first.

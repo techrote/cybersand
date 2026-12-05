@@ -30,7 +30,13 @@ var _last_coupling_serial := 0
 # native Water is then not absorbed again until a particle faster than
 # wake_speed comes within one tile, after which contact absorption pulls the
 # pool back into particles locally.
+var water_viscosity := 0.1
 var settle_enabled := true
+# Per-tile settling (owner toggle): settles calm tiles one by one. Deposited
+# native Water leaks into neighbouring particle tiles, which absorb it, drop
+# new particles and wake the pool: a ping-pong between the two solvers that
+# the owner wants kept as a selectable behaviour. Default: whole bodies.
+var settle_per_tile := false
 var settle_speed := 20.0
 var wake_speed := 60.0
 var settle_ticks := 180
@@ -104,6 +110,13 @@ func configure(owner: Control) -> void:
 		if value == "--salva-no-coupling": coupling_enabled = false
 		if value == "--salva-no-calm-steps": calm_steps_enabled = false
 		if value == "--salva-no-settle": settle_enabled = false
+		if value == "--salva-settle-tiles": settle_per_tile = true
+		# Solver experiments (2026-12-05): kernel reach in particle radii (read
+		# when a physics space is created) and Water XSPH viscosity.
+		if value.begins_with("--salva-smoothing="):
+			ProjectSettings.set_setting("physics/rapier/fluid/fluid_smoothing_factor", clampf(float(value.substr(18)), 1.0, 4.0))
+		if value.begins_with("--salva-xsph="):
+			water_viscosity = clampf(float(value.substr(13)), 0.0, 1.0)
 	_rebind_needed = selected
 
 func set_enabled(value: bool) -> Dictionary:
@@ -210,6 +223,7 @@ func pump() -> void:
 		if _empty_viewport == null and not _create_empty_space(): return
 		parent = _empty_viewport
 	var generation: int = host.latest_snapshot.physics_world_generation
+	host.workbench_salva.viscosity_coefficient = water_viscosity
 	var bound: Dictionary = host.workbench_salva.bind(parent, host.rapier_bridge,
 		generation, host.world_extent, radius)
 	if not bound.get("accepted", false):
@@ -763,6 +777,17 @@ func _update_settle(speeds: PackedFloat32Array) -> void:
 					visited[neighbour] = true
 					component.append(neighbour)
 		if calm: tiles.append_array(component)
+	if settle_per_tile:
+		# Ping-pong mode: up to 4 calm tiles whose particle neighbours are
+		# half-calm, regardless of the rest of their body.
+		tiles.clear()
+		for tile: int in _tile_calm:
+			if int(_tile_calm[tile]) < settle_ticks: continue
+			var calm_neighbours := true
+			for neighbour: int in _neighbours(tile, columns, count, false):
+				if present.has(neighbour) and int(_tile_calm.get(neighbour, 0)) < settle_ticks / 2: calm_neighbours = false
+			if calm_neighbours: tiles.append(tile)
+			if tiles.size() >= 4: break
 	if tiles.is_empty(): return
 	var chosen := {}
 	for tile: int in tiles: chosen[tile] = true
