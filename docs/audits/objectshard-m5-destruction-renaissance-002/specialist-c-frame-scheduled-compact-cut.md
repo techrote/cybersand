@@ -99,3 +99,35 @@ original scene PNGs plus two focus PNGs remain in the first process, and six
 Recut Workshop PNGs are captured in a separate source-matched process. Those
 graphical populations and their independent reducers remain separate from this
 new two-case button scheduling witness.
+
+## Separate rendered button process
+
+The `--recut-gallery` path additionally launches
+`test_object_shard_m5_compact_ui_pump.gd` in a third actual Compatibility-rendered
+process. The original nine scene captures, two focus captures and six tenth-scene
+captures remain unchanged. Five additional PNGs record ordinary Prepared,
+Frozen, completed, the deliberately refused pre-freeze frontier, and completion
+after explicit retry. Each waits for `RenderingServer.frame_post_draw`, binds
+the observed viewport/window dimensions, and preserves an exact before/after
+custody observation. Every bounded continuation also records its own awaited
+post-draw completion, with the material and simulation clocks held.
+
+The original 16 adverse controls remain, with seven additional controls when
+rendering is requested. Core assertion execution and graphical assertions are
+reported separately. The unchanged headless population still passes 110 checks
+and 16 adverse controls. Additional actual rendered waits can alter the number
+of no-op process frames; the exact owner-call stage population remains nine
+ordinary calls and ten calls including the deliberate refusal/retry.
+
+`graphical_gallery.py` verifies the new process's engine, source project,
+selected runtime identities, exit/log receipt and independent reduction. It
+validates every PNG chunk CRC, byte count, SHA-256 and actual observed pixels.
+Linux requires 1920×1080; constrained Windows pixels remain honestly recorded
+and do not become owner-resolution acceptance. The independently completed two
+fixtures may have identical final pixels because their authored geometry is
+identical; their distinct World/process-frame receipts remain mandatory.
+
+This graphical path is implemented and headless-regression checked locally.
+Its actual rendered result is **NOT_RUN locally** until the principal executes
+the source-matched hosted process. Neither PNG packaging nor a successful
+headless run substitutes for that result.

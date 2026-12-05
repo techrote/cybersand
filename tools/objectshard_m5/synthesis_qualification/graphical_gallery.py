@@ -16,6 +16,7 @@ import zlib
 import build_and_run as campaign
 from reduce_scene_gallery import MARKER, SCENES, adverse, reduce_report
 import reduce_recut_gallery
+import reduce_compact_ui_pump
 
 
 def png_identity(path, expected=(1920, 1080)):
@@ -96,6 +97,60 @@ def run_recut_gallery(command, out, platform, executable, engine_info):
     return {"status": "PASS", "process": process, "captures": actual, "independent": reduction,
             "independent_sha256": campaign.digest(out / "independent-recut-gallery.json"),
             "target_resolution_exercised": all((item["width"], item["height"]) == (1920, 1080) for item in actual)}
+
+
+def run_compact_ui_pump(command, out, platform, executable, engine_info):
+    captures = out / "compact-ui-pump-captures"
+    captures.mkdir()
+    keys = ["CYBERSAND_M5_COMPACT_UI_PUMP_CAPTURE", "LIBGL_ALWAYS_SOFTWARE"]
+    prior = {key: os.environ.get(key) for key in keys}
+    os.environ[keys[0]] = str(captures)
+    if platform == "linux":
+        os.environ[keys[1]] = "1"
+    label = "actual-" + platform + "-rendered-compact-ui-pump"
+    try:
+        process = campaign.qualify.execute(label, command[:-2] + ["--script", "res://tests/test_object_shard_m5_compact_ui_pump.gd"],
+                                           out, 300, reduce_compact_ui_pump.MARKER.strip(), cwd=campaign.ROOT)
+    finally:
+        for key, value in prior.items():
+            os.environ.pop(key, None) if value is None else os.environ.__setitem__(key, value)
+    campaign.require(process["status"] == "pass", "Actual rendered compact UI pump failed; process receipt/log retained")
+    terminal = campaign.terminal((out / (label + ".log")).read_text(encoding="utf-8"), reduce_compact_ui_pump.MARKER.strip())
+    campaign.require(terminal["engine_version_info"] == engine_info and terminal["platform"].lower() == platform
+                     and terminal["display"] not in ["", "headless"] and terminal["renderer"] == "gl_compatibility"
+                     and Path(terminal["executable_path"]).resolve() == executable
+                     and Path(terminal["project_path"]).resolve() == (campaign.ROOT / "godot").resolve()
+                     and terminal["rendering_requested"] is True,
+                     "Compact UI graphical process differs from the qualified engine/project/display request")
+    reduction = reduce_compact_ui_pump.reduce_report(terminal)
+    reduction["adverse_controls"] = reduce_compact_ui_pump.adverse(terminal)
+    campaign.write(out / "independent-compact-ui-pump.json", reduction)
+    campaign.require(reduction["rendered_frame_completion"] == "PASS"
+                     and [item["case"] for item in terminal["captures"]] == reduce_compact_ui_pump.CAPTURES,
+                     "All five exact compact UI stages and bounded rendered completions required")
+    actual = []
+    for item in terminal["captures"]:
+        path = Path(item["path"]).resolve()
+        dimensions = item["display"]["rendered_viewport_pixels"]
+        campaign.require(path.parent == captures and path.name == "m5-compact-ui-pump-" + item["case"] + ".png"
+                         and item["saved"] is True, "Compact UI capture path is unregistered")
+        campaign.require(dimensions == [1920, 1080] if platform == "linux" else
+                         1024 <= dimensions[0] <= 1920 and 576 <= dimensions[1] <= 1080,
+                         "Compact UI viewport is outside the qualified actual-pixel domain")
+        row = png_identity(path, dimensions)
+        row.update(case=item["case"], display_observation=item["display"], phase=item["before"]["split"]["phase"],
+                   owner_pending=item["before"]["pending"], process_frame=item["process_frame"])
+        actual.append(row)
+    # The two independently rendered completed fixtures have the same authored
+    # geometry and may legitimately produce identical pixels. Their distinct
+    # process-frame/World receipts establish execution, without editing images.
+    campaign.require(len({item["sha256"] for item in actual[:4]}) == 4
+                     and {path.name for path in captures.iterdir()} == {item["file"] for item in actual},
+                     "Distinct pending/refusal UI stages repeat bytes or include unregistered files")
+    return {"status":"PASS", "process":process, "captures":actual, "independent":reduction,
+            "independent_sha256":campaign.digest(out / "independent-compact-ui-pump.json"),
+            "completed_cases_same_pixels":actual[2]["sha256"]==actual[4]["sha256"],
+            "target_resolution_exercised":all((item["width"],item["height"])==(1920,1080) for item in actual)}
 
 
 def run(args, out, report):
@@ -233,11 +288,13 @@ def run(args, out, report):
     require({p.name for p in captures.iterdir()} == {item["file"] for item in actual + focused},
             "Unregistered captures appeared in the evidence directory")
     recut = run_recut_gallery(command, out, platform, executable, observed_engine) if args.recut_gallery else {"status": "NOT_RUN"}
+    compact_ui = run_compact_ui_pump(command, out, platform, executable, observed_engine) if args.recut_gallery else {"status": "NOT_RUN"}
     require(campaign.source() == identity and campaign.digest(native) == report["native_runtime_sha256"] and
             campaign.digest(rapier_path) == report["rapier_runtime_sha256"] and campaign.digest(executable) == executable_sha,
             "Executable source/runtime changed during actual rendering")
     report.update(ok=True, status="PASS", captures=actual, display=terminal["display"],
                   recut_gallery=recut,
+                  compact_ui_pump=compact_ui,
                   view_captures=focused, view_controls=reduction["view_controls"],
                   renderer=terminal["renderer"], rendering_driver=terminal["rendering_driver"],
                   independent_reduction_sha256=campaign.digest(out / "independent-gallery.json"),
@@ -265,7 +322,7 @@ def main():
     parser.add_argument("--live-timing", action="store_true",
                         help="Render and measure every original scene continuation interval before the separate paused sample")
     parser.add_argument("--recut-gallery", action="store_true",
-                        help="Execute the separate appended tenth scene and capture all six recut stages with the same qualified runtime")
+                        help="Execute the separate tenth scene (six captures) and actual frame-scheduled compact UI (five captures) with the same qualified runtime")
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)

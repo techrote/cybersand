@@ -13,6 +13,7 @@ MARKER = "M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT "
 PHASES = ["Prepared", "Prepared", "Reserved", "Frozen", "Installed", "Credited",
           "ResourceRetired", "Complete", "Complete"]
 DEFERRED = "micro_split_forward_completion_deferred"
+CAPTURES = ["ordinary-prepared", "ordinary-frozen", "ordinary-completed", "fault-held", "retry-completed"]
 
 
 def material(state, original):
@@ -164,13 +165,76 @@ def reduce_report(report):
     for key in ["owner_elapsed_usec", "other_main_thread_elapsed_usec", "whole_elapsed_usec"]:
         values = [op[key] for op in operations]
         summary[key] = {"population": len(values), "p50": statistics.median(values), "maximum": max(values)}
+    rendered = rendering(report)
     return {"schema":"cybersand.m5.compact-ui-pump.independent.v1", "ok":True, "status":"PASS",
             "checks":report["checks"], "engine":report["engine"], "platform":report["platform"], "display":report["display"],
             "bounded_owner_calls":len(operations), "exact_material_custody":"PASS", "pending_time_and_reset_fence":"PASS",
             "explicit_retry_after_actual_fault":"PASS", "per_call_wall_time_usec":summary,
             "request_elapsed_usec":[r["completed"]["pipeline"][-1]["elapsed_since_request_usec"] for r in rows],
-            "rendered_frame_completion":"NOT_RUN" if report["display"]=="headless" else "NOT_MEASURED",
+            "rendered_frame_completion":rendered["status"], "rendered":rendered,
             "owner_machine_responsiveness":"NOT_RUN", "scope":"Two actual process-frame cases; timings are exploratory wall observations without a matched performance baseline"}
+
+
+def rendering(report):
+    rows = report["records"]
+    frames = rows[0]["frames"] + rows[1].get("fault_frames", []) + [rows[1]["no_automatic_retry"]] + rows[1]["frames"]
+    if not report.get("rendering_requested", False):
+        require(not report.get("captures", []) and report.get("render_checks", 0)==0
+                and all(frame.get("rendered", {}).get("status", "NOT_RUN")=="NOT_RUN" for frame in frames),
+                "Unrequested rendering acquired partial evidence")
+        return {"status":"NOT_RUN", "captures":0, "observed_frames":0}
+    require(report["display"] not in ["", "headless"] and report["renderer"]=="gl_compatibility"
+            and report["render_checks"]>0, "Actual Compatibility render process required")
+    require([item["case"] for item in report["captures"]]==CAPTURES, "All five exact rendered UI stages required")
+    expected = [rows[0]["blocked"], next(f["once"] for f in rows[0]["frames"] if f["once"]["split"]["phase"]=="Frozen"),
+                rows[0]["completed"], rows[1]["faulted"], rows[1]["completed"]]
+    display = report["captures"][0]["display"]
+    dimensions = display["rendered_viewport_pixels"]
+    require(display["configured_target"]==[1920,1080] and display["logical_size"]==[1920,1080]
+            and len(dimensions)==2 and all(type(v) is int and v>0 for v in dimensions)
+            and all(dimensions[i]<=display["window_pixels"][i] for i in range(2)), "Rendered pixels differ from actual display")
+    for item, state in zip(report["captures"], expected):
+        require(item["saved"] is True and item["before"]==item["after"]==state and item["zoom"]==4
+                and [item["width"],item["height"]]==dimensions and item["display"]==display,
+                "Capture altered authority or differs from exact selected stage/display")
+        require(item["frame_post_draw_received"] is True and item["post_draw_usec"]>=item["started_usec"]
+                and item["started_usec"]>=state["pipeline"][-1]["finished_usec"]
+                and item["drawn_frames_after"]>item["drawn_frames_before"], "Capture lacks an actual completed render boundary")
+        require(item["cut_label"]=="Cut compact cell" and item["cut_disabled"] is True
+                and item["complete_label"]=="Complete pending transfer" and item["complete_disabled"] is False,
+                "Rendered pending/completed compact actions are ambiguous")
+        labels = {control["label"] for control in item["controls"]}
+        require({"Cut compact cell", "Complete pending transfer", "Resume", "Single interval"}.issubset(labels),
+                "Required visible controls missing from capture")
+        for control in item["controls"]:
+            x,y,width,height = control["rectangle"]
+            require(x>=0 and y>=0 and width>0 and height>0 and x+width<=1920 and y+height<=1080,
+                    "Actual visible control lies outside the logical viewport")
+    rendered = [frame["rendered"] for frame in frames]
+    seen = set()
+    waits = []
+    for frame, observed in zip(frames,rendered):
+        require(observed["status"]=="PASS" and observed["frame_post_draw_received"] is True
+                and observed["before"]==observed["after"]==frame["once"] and observed["display"]==display,
+                "Rendered bounded operation changed the owner frontier")
+        require(observed["post_draw_usec"]>=observed["wait_started_usec"]
+                and observed["drawn_frames_after"]>=observed["drawn_frames_before"]
+                and observed["completed_process_frame"]>=observed["process_frame"], "Rendered clocks reverse")
+        op = frame["once"]["pipeline"][-1]
+        require(observed["wait_started_usec"]>=op["finished_usec"], "Rendered completion predates its bounded owner call")
+        if op["operation"]=="continue" and op["process_frame"]==observed["process_frame"]:
+            seen.add((frame["once"]["native_instance_id"], op["process_frame"]))
+        waits.append(observed["post_draw_usec"]-observed["wait_started_usec"])
+    require(all(a["post_draw_usec"]<b["post_draw_usec"] and a["drawn_frames_after"]<b["drawn_frames_after"]
+                for a,b in zip(rendered,rendered[1:])), "Actual distinct post-draw frames are missing or reordered")
+    expected_operations = {(row["before"]["native_instance_id"],op["process_frame"])
+                           for row in rows for op in row["completed"]["pipeline"] if op["operation"]=="continue"}
+    require(seen==expected_operations, "A bounded continuation lacks its actual rendered completion")
+    return {"status":"PASS", "captures":len(CAPTURES), "observed_frames":len(rendered),
+            "bounded_continuations_rendered":len(seen), "rendered_pixels":dimensions,
+            "target_resolution_exercised":dimensions==[1920,1080], "render_checks":report["render_checks"],
+            "wait_to_post_draw_usec":{"count":len(waits),"p50":statistics.median(waits),"maximum":max(waits)},
+            "boundary":"RenderingServer.frame_post_draw; no GPU fence or physical display scanout"}
 
 
 def adverse(report):
@@ -192,6 +256,16 @@ def adverse(report):
         "fake_fault_restoration":lambda r:r["records"][1]["test_only_fault"].update(prior=[0,0]),
         "partial_child_continuation":lambda r:r["records"][0]["continued"].update(physics_step=0),
     }
+    if report.get("rendering_requested",False):
+        mutations.update({
+            "missing_rendered_stage":lambda r:r["captures"].pop(),
+            "unobserved_post_draw":lambda r:r["records"][0]["frames"][0]["rendered"].update(frame_post_draw_received=False),
+            "altered_capture_custody":lambda r:r["captures"][0]["after"].update(tick=999),
+            "invented_capture_pixels":lambda r:r["captures"][0].update(width=999),
+            "hidden_complete_button":lambda r:r["captures"][0].update(complete_disabled=True),
+            "unreachable_rendered_control":lambda r:r["captures"][0]["controls"][0].update(rectangle=[1900,0,100,30]),
+            "incomplete_drawn_frame":lambda r:r["captures"][0].update(drawn_frames_after=0),
+        })
     outcomes = []
     for name, mutate in mutations.items():
         value = copy.deepcopy(report)
