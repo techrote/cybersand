@@ -1,0 +1,279 @@
+// Included in cyber_native_cell_world.cpp (CyberNativeCellWorld scope).
+//
+// Salva core cell coupling (2026-12-05). The particle liquids live in the
+// Salva space; native cells only learn about them through this one bounded
+// call, made by the World's owner thread between ticks with the latest
+// completed particle observation. Each particle probes 8 cells just beyond its
+// radius. Everything is a game-grade emulation with explicit budgets:
+//   wet     Sand touched by particle Water becomes wet (Sand state_a 255):
+//           it no longer slides sideways and is drawn darker.
+//   erode   fast particle Water picks up the granular cell at its front and
+//           drops it a few cells downstream (sediment transport).
+//   absorb  native Water / Oil cells touching their particle liquid are
+//           removed and reported per 2r bucket; the host turns every
+//           cells_per_particle reported cells into one particle.
+//   lava    particle Water touching Lava turns it to Stone, releases Steam and
+//           reports the particle for removal.
+//   fire    particle Water touching Fire puts it out (Steam).
+//   ignite  particle Oil touching Fire or Lava is deposited back as native Oil
+//           cells (with Fire) so native burning takes over; reported for removal.
+namespace {
+struct SalvaCouplingBudget {
+    std::int64_t wet = 0, erode = 0, absorb = 0, lava = 0, fire = 0, ignite = 0;
+};
+constexpr std::array<std::array<int, 2>, 8> kSalvaProbe{{
+    {{0, 1}}, {{1, 1}}, {{-1, 1}}, {{1, 0}}, {{-1, 0}}, {{0, -1}}, {{1, -1}}, {{-1, -1}}}};
+}
+
+Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& water_points,
+        const PackedVector2Array& water_velocities, const PackedVector2Array& oil_points,
+        const PackedVector2Array& oil_velocities, double radius, const Dictionary& params) try {
+    Dictionary result;
+    if (has_failed() || world_ == nullptr || !std::isfinite(radius) || radius <= 0.0 || radius > 32.0) return result;
+    if (water_points.size() != water_velocities.size() || oil_points.size() != oil_velocities.size())
+        throw std::invalid_argument("Salva coupling arrays differ in size");
+    const auto started = std::chrono::steady_clock::now();
+    const auto flag = [&params](const char* key, bool fallback) {
+        const Variant value = params.get(key, fallback);
+        return value.get_type() == Variant::BOOL ? static_cast<bool>(value) : fallback;
+    };
+    const auto number = [&params](const char* key, double fallback) {
+        const Variant value = params.get(key, fallback);
+        return value.get_type() == Variant::FLOAT || value.get_type() == Variant::INT ? static_cast<double>(value) : fallback;
+    };
+    const bool wet = flag("wet", true), erode = flag("erode", true), absorb = flag("absorb", true);
+    const bool lava = flag("lava", true), fire = flag("fire", true), ignite = flag("ignite", true);
+    const double erode_speed = std::max(1.0, number("erode_speed", 45.0));
+    SalvaCouplingBudget budget{
+        static_cast<std::int64_t>(number("wet_budget", 4096)), static_cast<std::int64_t>(number("erode_budget", 384)),
+        static_cast<std::int64_t>(number("absorb_budget", 4096)), static_cast<std::int64_t>(number("lava_budget", 64)),
+        static_cast<std::int64_t>(number("fire_budget", 256)), static_cast<std::int64_t>(number("ignite_budget", 16))};
+    const std::int64_t ignite_cells = static_cast<std::int64_t>(number("ignite_cells", 24));
+    const auto width = static_cast<std::int64_t>(extent_.x), height = static_cast<std::int64_t>(extent_.y);
+    const auto inside = [width, height](std::int64_t x, std::int64_t y) {
+        return x >= 1 && y >= 1 && x < width - 1 && y < height - 1;
+    };
+    const auto bucket_size = std::max<std::int64_t>(1, static_cast<std::int64_t>(std::llround(2.0 * radius)));
+    std::unordered_map<std::int64_t, std::int32_t> absorbed_water, absorbed_oil;
+    const auto bucket_key = [bucket_size](std::int64_t x, std::int64_t y) {
+        return (y / bucket_size) * 65536 + (x / bucket_size);
+    };
+    PackedVector2Array quenched, ignited;
+    std::int64_t erode_fast = 0, erode_front = 0;
+    std::int64_t wetted = 0, eroded = 0, absorbed_cells = 0, lava_cells = 0, fires = 0;
+    std::uint32_t random = static_cast<std::uint32_t>(world_->tick_index() * 2654435761ULL) | 1U;
+    const auto next_random = [&random]() { random ^= random << 13U; random ^= random >> 17U; random ^= random << 5U; return random; };
+    const auto granular_movable = [](cybersand::Material material) {
+        return cybersand::MaterialRules::supports_granular_load(material) &&
+            !cybersand::MaterialRules::is_hard_surface(material) && material != cybersand::Material::Stone;
+    };
+    // Fills up to count Empty cells in growing rings around (x, y).
+    const auto deposit = [this, &inside](std::int64_t x, std::int64_t y, cybersand::Material material, std::int64_t count) {
+        std::int64_t placed = 0;
+        for (std::int64_t ring = 0; ring <= 6 && placed < count; ++ring)
+            for (std::int64_t dy = -ring; dy <= ring && placed < count; ++dy)
+                for (std::int64_t dx = -ring; dx <= ring && placed < count; ++dx) {
+                    if (std::max(std::abs(dx), std::abs(dy)) != ring || !inside(x + dx, y + dy)) continue;
+                    if (world_->get(x + dx, y + dy) != cybersand::Material::Empty) continue;
+                    world_->set(x + dx, y + dy, material);
+                    ++placed;
+                }
+        return placed;
+    };
+    const double reach = radius + 1.5;
+    // Sand sits inside the coarse boundary blocks, up to a block beyond the
+    // particles' reach: Sand probes look that much further.
+    const double sand_reach = reach + std::clamp(number("probe_extra", 4.0), 0.0, 16.0);
+    // The coarse boundary mask (if built) says where solid blocks are: far Sand
+    // probes run only into solid blocks (about 3x fewer World reads).
+    const bool have_mask = fluid_boundary_world_ == world_.get() && fluid_boundary_block_ > 0 &&
+        fluid_boundary_masks_.size() == static_cast<std::size_t>((width / 64) * (height / 64)) &&
+        fluid_boundary_interest_.size() == fluid_boundary_masks_.size();
+    // OR of the interest bits of the tiles a particle's probes can reach.
+    const auto interest_near = [this, have_mask, width, height](const Vector2& point, double distance) -> std::uint8_t {
+        if (!have_mask) return 3U;
+        const auto x0 = std::clamp<std::int64_t>(static_cast<std::int64_t>(std::floor(point.x - distance)), 0, width - 1) / 64;
+        const auto x1 = std::clamp<std::int64_t>(static_cast<std::int64_t>(std::floor(point.x + distance)), 0, width - 1) / 64;
+        const auto y0 = std::clamp<std::int64_t>(static_cast<std::int64_t>(std::floor(point.y - distance)), 0, height - 1) / 64;
+        const auto y1 = std::clamp<std::int64_t>(static_cast<std::int64_t>(std::floor(point.y + distance)), 0, height - 1) / 64;
+        std::uint8_t bits = 0U;
+        for (auto ty = y0; ty <= y1; ++ty)
+            for (auto tx = x0; tx <= x1; ++tx) bits |= fluid_boundary_interest_[static_cast<std::size_t>(ty * (width / 64) + tx)];
+        return bits;
+    };
+    std::int64_t skipped = 0;
+    const auto solid_block = [this, have_mask, width](std::int64_t x, std::int64_t y) {
+        if (!have_mask) return true;
+        const auto tile = static_cast<std::size_t>((y / 64) * (width / 64) + x / 64);
+        const auto side = 64 / fluid_boundary_block_;
+        const auto b = static_cast<std::size_t>(((y % 64) / fluid_boundary_block_) * side + (x % 64) / fluid_boundary_block_);
+        return ((fluid_boundary_masks_[tile][b >> 6U] >> (b & 63U)) & 1ULL) != 0ULL;
+    };
+    for (int index = 0; index < water_points.size(); ++index) {
+        const Vector2 point = water_points[index];
+        if (!point.is_finite()) continue;
+        const auto interest = interest_near(point, sand_reach + 1.0);
+        if (interest == 0U) { ++skipped; continue; }
+        bool removed = false;
+        // Sand work (far wetting, washing) only next to a solid block.
+        bool near_solid = !have_mask;
+        for (std::size_t probe = 0; (interest & 1U) != 0U && probe < kSalvaProbe.size() && !near_solid; ++probe) {
+            const auto& offset = kSalvaProbe[probe];
+            const double length = (offset[0] != 0 && offset[1] != 0) ? 0.7071 : 1.0;
+            const auto sx = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * sand_reach));
+            const auto sy = static_cast<std::int64_t>(std::floor(point.y + offset[1] * length * sand_reach));
+            near_solid = inside(sx, sy) && solid_block(sx, sy);
+        }
+        for (const auto& offset : kSalvaProbe) {
+            if (!near_solid && (interest & 2U) == 0U) break;
+            const double length = (offset[0] != 0 && offset[1] != 0) ? 0.7071 : 1.0;
+            const auto x = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * reach));
+            const auto y = static_cast<std::int64_t>(std::floor(point.y + offset[1] * length * reach));
+            if (!inside(x, y)) continue;
+            const auto material = world_->get(x, y);
+            if (material == cybersand::Material::Empty && wet && budget.wet > 0 && near_solid) {
+                const auto sx = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * sand_reach));
+                const auto sy = static_cast<std::int64_t>(std::floor(point.y + offset[1] * length * sand_reach));
+                if (inside(sx, sy) && solid_block(sx, sy) && world_->get(sx, sy) == cybersand::Material::Sand &&
+                    world_->stored_state_a(sx, sy) < 128U &&
+                    world_->set_cell_state(sx, sy, cybersand::Material::Sand, 255U, 0U)) { --budget.wet; ++wetted; }
+            } else if (material == cybersand::Material::Sand) {
+                if (wet && budget.wet > 0 && world_->stored_state_a(x, y) < 128U &&
+                    world_->set_cell_state(x, y, cybersand::Material::Sand, 255U, 0U)) { --budget.wet; ++wetted; }
+            } else if (material == cybersand::Material::Water) {
+                if (absorb && budget.absorb > 0) {
+                    world_->set(x, y, cybersand::Material::Empty);
+                    ++absorbed_water[bucket_key(x, y)];
+                    --budget.absorb; ++absorbed_cells;
+                }
+            } else if (material == cybersand::Material::Lava) {
+                // One particle (about (2r)^2 cells of Water) quenches every
+                // Lava cell it touches, then boils away.
+                if (lava && budget.lava > 0) {
+                    world_->set(x, y, cybersand::Material::Stone);
+                    if (!removed) {
+                        deposit(static_cast<std::int64_t>(point.x), static_cast<std::int64_t>(point.y) - 1, cybersand::Material::Steam, 4);
+                        quenched.push_back(point);
+                        removed = true;
+                    }
+                    --budget.lava; ++lava_cells;
+                }
+            } else if (material == cybersand::Material::Fire) {
+                if (fire && budget.fire > 0) { world_->set(x, y, cybersand::Material::Steam); --budget.fire; ++fires; }
+            }
+        }
+        if (removed || !near_solid || !erode || budget.erode <= 0) continue;
+        const Vector2 velocity = water_velocities[index];
+        const double speed = velocity.length();
+        if (!std::isfinite(speed) || speed < erode_speed) continue;
+        // Faster water carries more often: certain at twice the threshold.
+        if (static_cast<double>(next_random() & 1023U) > 1023.0 * (speed - erode_speed) / erode_speed) continue;
+        ++erode_fast;
+        const Vector2 direction = velocity / static_cast<real_t>(speed);
+        // Shear: the first movable granular cell touching the particle on
+        // any side (Sand usually lies along the stream, not ahead of it).
+        std::int64_t fx = 0, fy = 0;
+        auto front = cybersand::Material::Empty;
+        bool found = false;
+        for (std::size_t probe = 0; probe < kSalvaProbe.size() && !found; ++probe) {
+            const auto& offset = kSalvaProbe[probe];
+            const double length = (offset[0] != 0 && offset[1] != 0) ? 0.7071 : 1.0;
+            for (double distance = reach - 1.0; distance <= sand_reach; distance += 1.0) {
+                fx = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * distance));
+                fy = static_cast<std::int64_t>(std::floor(point.y + offset[1] * length * distance));
+                if (!inside(fx, fy)) break;
+                if (!solid_block(fx, fy)) continue;
+                front = world_->get(fx, fy);
+                if (front == cybersand::Material::Empty) continue;
+                found = granular_movable(front);
+                break;
+            }
+        }
+        if (!found) continue;
+        ++erode_front;
+        const auto state = world_->stored_state_a(fx, fy);
+        const auto carry = 2 + static_cast<int>(std::min(6.0, speed / erode_speed * 2.0));
+        // Carry it: first downstream and up (over the bank), else straight
+        // up out of the surface, else splashed back; native gravity then
+        // resettles it where the stream lets it fall.
+        bool moved = false;
+        for (int attempt = 0; attempt < 3 * carry && !moved; ++attempt) {
+            const int step = 2 + attempt % carry;
+            const int mode = attempt / carry;
+            const double ax = mode == 0 ? direction.x * step : mode == 1 ? 0.0 : -direction.x * step;
+            const double ay = mode == 0 ? direction.y * step - 2.0 : mode == 1 ? -static_cast<double>(step) : -direction.y * step - 1.0;
+            const auto tx = fx + static_cast<std::int64_t>(std::llround(ax));
+            const auto ty = fy + static_cast<std::int64_t>(std::llround(ay));
+            if (!inside(tx, ty) || world_->get(tx, ty) != cybersand::Material::Empty) continue;
+            world_->set(fx, fy, cybersand::Material::Empty);
+            if (!world_->set_cell_state(tx, ty, front, front == cybersand::Material::Sand ? state : 0U, 0U))
+                world_->set(tx, ty, front);
+            --budget.erode; ++eroded;
+            moved = true;
+        }
+    }
+    for (int index = 0; index < oil_points.size(); ++index) {
+        const Vector2 point = oil_points[index];
+        if (!point.is_finite()) continue;
+        for (const auto& offset : kSalvaProbe) {
+            const double length = (offset[0] != 0 && offset[1] != 0) ? 0.7071 : 1.0;
+            const auto x = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * reach));
+            const auto y = static_cast<std::int64_t>(std::floor(point.y + offset[1] * length * reach));
+            if (!inside(x, y)) continue;
+            const auto material = world_->get(x, y);
+            if (material == cybersand::Material::Oil) {
+                if (absorb && budget.absorb > 0) {
+                    world_->set(x, y, cybersand::Material::Empty);
+                    ++absorbed_oil[bucket_key(x, y)];
+                    --budget.absorb; ++absorbed_cells;
+                }
+            } else if ((material == cybersand::Material::Fire || material == cybersand::Material::Lava) && ignite && budget.ignite > 0) {
+                deposit(static_cast<std::int64_t>(point.x), static_cast<std::int64_t>(point.y), cybersand::Material::Oil, ignite_cells);
+                deposit(static_cast<std::int64_t>(point.x), static_cast<std::int64_t>(point.y) - 2, cybersand::Material::Fire, 2);
+                ignited.push_back(point);
+                --budget.ignite;
+                break;
+            }
+        }
+    }
+    const auto pack = [bucket_size](const std::unordered_map<std::int64_t, std::int32_t>& buckets) {
+        PackedInt32Array packed;
+        packed.resize(static_cast<std::int64_t>(buckets.size() * 3U));
+        auto* out = packed.ptrw();
+        std::size_t cursor = 0;
+        for (const auto& [key, count] : buckets) {
+            out[cursor++] = static_cast<std::int32_t>((key % 65536) * bucket_size + bucket_size / 2);
+            out[cursor++] = static_cast<std::int32_t>((key / 65536) * bucket_size + bucket_size / 2);
+            out[cursor++] = count;
+        }
+        return packed;
+    };
+    // Fastest particle speed, for the host's calm-water step reduction.
+    double max_speed = 0.0;
+    for (int index = 0; index < water_velocities.size(); ++index)
+        max_speed = std::max(max_speed, static_cast<double>(water_velocities[index].length_squared()));
+    for (int index = 0; index < oil_velocities.size(); ++index)
+        max_speed = std::max(max_speed, static_cast<double>(oil_velocities[index].length_squared()));
+    result["max_speed"] = std::sqrt(max_speed);
+    result["absorbed_water"] = pack(absorbed_water);
+    result["absorbed_oil"] = pack(absorbed_oil);
+    result["quenched"] = quenched;
+    result["ignited"] = ignited;
+    result["wetted"] = wetted;
+    result["eroded"] = eroded;
+    result["erode_fast"] = erode_fast;
+    result["erode_front"] = erode_front;
+    result["skipped"] = skipped;
+    result["absorbed_cells"] = absorbed_cells;
+    result["lava_cells"] = lava_cells;
+    result["fires"] = fires;
+    result["usec"] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now() - started).count());
+    return result;
+} catch (const std::exception& error) {
+    record_native_failure("apply_salva_coupling", error.what());
+    return {};
+} catch (...) {
+    record_native_failure("apply_salva_coupling", "unknown native exception");
+    return {};
+}

@@ -3795,6 +3795,11 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
     };
     const auto fall_as_powder = [this, material, x, y, direction, effects]() {
         if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+        // Wet Sand (state_a set by Salva particle Water, 2026-12-05) clumps:
+        // it falls straight down but slides sideways only 1 time in 16, so
+        // it keeps steep banks and castles.
+        if (material == Material::Sand && state_a(x, y) != 0U &&
+            (deterministic_random(x, y, 211U) & 15U) != 0U) return false;
         if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
         return try_move(material, x, y, x - direction, y + 1, true, effects);
     };
@@ -5362,6 +5367,11 @@ void World::quarantine_external_coupling() noexcept {
 std::uint64_t World::completed_tick_index() const noexcept { return completed_tick_index_; }
 std::uint64_t World::tick_index() const noexcept { return tick_index_; }
 std::size_t World::chunk_count() const noexcept { return chunks_.size(); }
+
+bool World::chunk_awake_at(std::int64_t x, std::int64_t y) const noexcept {
+    const auto* chunk = find_chunk(address(x, y).chunk);
+    return chunk != nullptr && (chunk->active || chunk->changed_this_tick);
+}
 
 std::size_t World::active_chunk_count() const noexcept {
     return static_cast<std::size_t>(std::count_if(chunks_.begin(), chunks_.end(), [](const auto& entry) {

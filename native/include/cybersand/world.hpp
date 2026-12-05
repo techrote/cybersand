@@ -415,6 +415,9 @@ public:
     [[nodiscard]] std::uint64_t tick_index() const noexcept;
     [[nodiscard]] std::size_t chunk_count() const noexcept;
     [[nodiscard]] std::size_t active_chunk_count() const noexcept;
+    // True when the chunk holding (x, y) is resident and awake (its cells may
+    // change next tick). A read-only hint for incremental external scans.
+    [[nodiscard]] bool chunk_awake_at(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] std::size_t resident_cell_bytes() const noexcept;
     // Owned allocation estimate for the admitted Current/FreeMass residency
     // domain. Includes vector capacities, scheduling scratch and empty body

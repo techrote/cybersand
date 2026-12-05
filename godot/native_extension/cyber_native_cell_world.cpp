@@ -239,6 +239,8 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_hard_surface_chunk_rectangles);
     ClassDB::bind_method(D_METHOD("get_fluid_boundary_chunk_rectangles", "block", "tile_budget", "trim_tops"),
                          &CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles);
+    ClassDB::bind_method(D_METHOD("apply_salva_coupling", "water_points", "water_velocities", "oil_points", "oil_velocities", "radius", "params"),
+                         &CyberNativeCellWorld::apply_salva_coupling);
     ClassDB::bind_method(D_METHOD("diagnostic_fluid_boundary_stats"),
                          &CyberNativeCellWorld::diagnostic_fluid_boundary_stats);
     ClassDB::bind_method(D_METHOD("diagnostic_full_hard_surface_chunk_rectangles"),
@@ -1899,6 +1901,8 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
     if (cold) {
         fluid_boundary_masks_.assign(count, std::vector<std::uint64_t>(cached_words, 0U));
         fluid_boundary_rectangles_.assign(count, {});
+        fluid_boundary_interest_.assign(count, 0U);
+        fluid_boundary_settled_.assign(count, 0U);
         fluid_boundary_world_ = world_.get();
         fluid_boundary_extent_ = extent_;
         fluid_boundary_block_ = block;
@@ -1918,11 +1922,32 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
     std::vector<std::uint64_t> mask(cached_words);
     const auto half = static_cast<std::uint16_t>(block * block / 2);
     bool changed_any = cold;
-    for (std::size_t scanned = 0; scanned < budget; ++scanned) {
+    // Hard terrain edits can land in sleeping chunks: rescan everything once.
+    const auto hard_revision = static_cast<std::uint64_t>(world_->hard_surface_revision());
+    if (hard_revision != fluid_boundary_hard_revision_) {
+        std::fill(fluid_boundary_settled_.begin(), fluid_boundary_settled_.end(), 0U);
+        fluid_boundary_hard_revision_ = hard_revision;
+    }
+    // Any tile whose chunk is awake now needs a (re)scan; one lookup per tile
+    // per call, so a chunk that wakes and sleeps between visits is not missed.
+    for (std::size_t index = 0; index < count; ++index) {
+        const auto tx = static_cast<std::int64_t>(index % static_cast<std::size_t>(columns)) * tile + tile / 2;
+        const auto ty = static_cast<std::int64_t>(index / static_cast<std::size_t>(columns)) * tile + tile / 2;
+        if (world_->chunk_awake_at(tx, ty)) fluid_boundary_settled_[index] = 0U;
+    }
+    // Settled tiles (scanned asleep, not woken since) cost nothing; the budget
+    // counts only real scans (and a full lap bounds the loop).
+    std::size_t scanned = 0;
+    for (std::size_t visited = 0; visited < count && scanned < budget; ++visited) {
         const auto index = fluid_boundary_cursor_;
         fluid_boundary_cursor_ = (fluid_boundary_cursor_ + 1) % count;
         const auto tile_x = static_cast<std::int32_t>(index % static_cast<std::size_t>(columns));
         const auto tile_y = static_cast<std::int32_t>(index / static_cast<std::size_t>(columns));
+        const bool awake = world_->chunk_awake_at(static_cast<std::int64_t>(tile_x) * tile + tile / 2,
+            static_cast<std::int64_t>(tile_y) * tile + tile / 2);
+        if (!cold && !awake && fluid_boundary_settled_[index] != 0U) { ++fluid_boundary_skipped_tiles_; continue; }
+        fluid_boundary_settled_[index] = awake ? 0U : 1U;
+        ++scanned;
         world_->copy_material_cells(
             {static_cast<std::int64_t>(tile_x) * tile, static_cast<std::int64_t>(tile_y) * tile, tile, tile},
             std::span<std::uint8_t>{fluid_boundary_cells_.data(), fluid_boundary_cells_.size()}, tile);
@@ -1930,18 +1955,22 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
         std::fill(hard_top.begin(), hard_top.end(), static_cast<std::uint8_t>(block));
         std::fill(granular_top.begin(), granular_top.end(), static_cast<std::uint8_t>(block));
         std::fill(mask.begin(), mask.end(), 0U);
+        std::uint8_t interest = 0U;
         for (std::int32_t y = 0; y < tile; ++y) {
             const auto* row = fluid_boundary_cells_.data() + static_cast<std::size_t>(y * tile);
             const auto block_row = (y / static_cast<std::int32_t>(block)) * side;
             for (std::int32_t x = 0; x < tile; ++x) {
                 const auto material = static_cast<cybersand::Material>(row[x]);
                 if (material == cybersand::Material::Empty) continue;
+                if (material == cybersand::Material::Water || material == cybersand::Material::Oil ||
+                    material == cybersand::Material::Lava || material == cybersand::Material::Fire) interest |= 2U;
                 const auto b = static_cast<std::size_t>(block_row + x / static_cast<std::int32_t>(block));
                 const auto in_block = static_cast<std::uint8_t>(y % static_cast<std::int32_t>(block));
                 if (cybersand::MaterialRules::is_hard_surface(material)) {
                     mask[b >> 6U] |= 1ULL << (b & 63U);
                     hard_top[b] = std::min(hard_top[b], in_block);
                 } else if (cybersand::MaterialRules::supports_granular_load(material)) {
+                    interest |= 1U;
                     ++granular[b];
                     granular_top[b] = std::min(granular_top[b], in_block);
                 }
@@ -1957,6 +1986,7 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
             trims[b] = solid && trim_tops ? std::min(hard_top[b], granular[b] >= half ? granular_top[b] : static_cast<std::uint8_t>(block)) : 0U;
         }
         ++fluid_boundary_scanned_tiles_;
+        fluid_boundary_interest_[index] = interest;
         if (!cold && mask == fluid_boundary_masks_[index]) continue;
         ++fluid_boundary_changed_tiles_;
         changed_any = true;
@@ -2040,6 +2070,7 @@ Dictionary CyberNativeCellWorld::diagnostic_fluid_boundary_stats() const {
     stats["changed_tiles"] = static_cast<std::int64_t>(fluid_boundary_changed_tiles_);
     stats["rectangles"] = static_cast<std::int64_t>(fluid_boundary_rectangle_count_);
     stats["last_usec"] = static_cast<std::int64_t>(fluid_boundary_last_usec_);
+    stats["skipped_tiles"] = static_cast<std::int64_t>(fluid_boundary_skipped_tiles_);
     return stats;
 }
 
@@ -3665,5 +3696,6 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "material_audition_adapter.inc"
 #include "mechanical_native_interval.inc"
 #include "hybrid_water_exchange.inc"
+#include "salva_cell_coupling.inc"
 
 }  // namespace godot

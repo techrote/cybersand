@@ -136,7 +136,7 @@ Status: **experimental, Draft**. The owner asked for Salva as the core liquid so
    - Particles that touch non-solid native matter (Sand, Lava, Oil, gas pockets) deposit locally, so native rules apply.
    - Large native bodies set in motion (an opened gate, a broken wall) convert to particles within an active zone.
    - Needs the journal's quantity lattice generalised beyond radius 4.
-3. **Cheaper boundaries** (the biggest lever). Build the hard-surface colliders from a terrain mask snapped to small blocks, or from simplified outlines, instead of exact row runs. Native cells stay exact; only collision shapes coarsen, by a few cells, which suits a fun emulation. The blocky adv2 copy shows the expected gain: 5× fewer shapes, 9× cheaper.
+3. **Cheaper boundaries** (the biggest lever; implemented 2026-12-05, see "Coarse liquid boundary with packed Sand" below). Build the hard-surface colliders from a terrain mask snapped to small blocks, or from simplified outlines, instead of exact row runs. Native cells stay exact; only collision shapes coarsen, by a few cells, which suits a fun emulation. The blocky adv2 copy shows the expected gain: 5× fewer shapes, 9× cheaper.
 4. **Persistence.** Saving converts particles to cells (or refuses, as now). Fall back to native particles if Salva limits bite.
 
 ### Salva Oil: the first liquid interaction (2026-12-05)
@@ -160,7 +160,72 @@ Status: **experimental, Draft**. The owner chose radius 5 at 2 steps and asked f
 
   In this solver a realistic 800 separates too slowly to read as floating; 600 reads as Oil within a few seconds.
 - **Cost.** Windowed, packaged launch settings, radius 5 at 2 steps, blocky adv2 copy with its top 16 Water blocks as Oil (`setup-water-silly-adv2-clean-oil.json`): 947 Water + 206 Oil particles run at 7.9 ms per physics step, against 7.0 ms for the same 1,153 particles as Water only. The Oil lands on the Water in the tank and stays a layer on top in the lower basin.
-- **Not yet.** Salva Oil has no native chemistry: it does not burn, and native Fire, Lava or Acid do not see it. Native Oil cells that were not converted do not interact with particles. Both need phase 2 (local deposit back to cells at interaction zones).
+- **Chemistry.** Originally Salva Oil had no native chemistry. The cell coupling below now hands particle Oil that touches Fire or Lava back to native Oil cells, which burn, and absorbs native Oil cells that touch particle Oil.
 - **Regression.** `godot/tests/test_workbench_salva_oil.gd` starts Oil under Water, converts both with Load start as particles, and requires both populations kept and drawn, saves blocked, and Oil risen at least 10 cells above Water after 600 ticks.
+
+### Coarse liquid boundary with packed Sand (phase 3, 2026-12-05)
+
+Status: **experimental, Draft**. The owner asked for Salva liquid to interact with Sand, with performance in mind.
+
+- **What it is.** Salva samples every terrain collider shape near a particle. Exact terrain (one rectangle per merged pixel run) made brush-stroke canvases several times slower than blocky ones. `CyberNativeCellWorld.get_fluid_boundary_chunk_rectangles(block, tile_budget, trim_tops)` builds a second, coarse terrain on a block grid:
+  - A block is solid when it holds any hard cell, or when at least half its cells are granular (packed Sand, Salt, Coal and the other `supports_granular_load` powders). Loose falling grains do not count.
+  - Each horizontal run of solid blocks starts at its highest solid row, so flat floors and Sand surfaces stay cell-accurate. Walls keep at least block thickness.
+  - The packet uses the hard-surface chunk format (64×64 tiles).
+  - Each call rescans at most `tile_budget` (64) tiles. Tiles whose native chunk has slept since their last scan are skipped. A per-call wake check, plus any hard-surface revision change, marks tiles for rescan.
+- **Ownership.** The simulation worker builds the packet when `set_fluid_boundary(block, budget, trim)` asks for it and publishes it on each snapshot (`fluid_boundary_chunk_rectangles`). `workbench_salva_boundary.gd` installs changed chunks as Salva-only static bodies in the Workbench physics space: at most 64 chunks per frame after the first complete install, which Salva steps wait for. Native cells are never changed by it.
+- **Collision groups** (measured): Salva pairs a fluid and a boundary when `(fluid.mask & body.mask)` or `(body.layer & fluid.layer)` is non-zero.
+  - Exact terrain stays on layer 1 / mask 1.
+  - The coarse bodies use layer 2 / mask 4.
+  - Every particle population uses layer 6 / mask 4, so it sees the coarse blocks and the other particle liquids, but not exact terrain.
+  - Bodies in the bridge roster gain layer 2, so liquid still pushes actors. Rapier keeps actors (mask 1) and the coarse blocks apart.
+- **Lift and clearance.** A particle that starts inside a boundary is blasted out by the solver, often through the floor. So:
+  - Newly solid rectangles lift covered particles to their top (Sand landing on Water displaces it upward).
+  - Admission keeps a full particle radius of clearance from the blocks.
+- **Choices** (radius 5, 2 steps):
+  - **Block size.** Default 4 cells (`--salva-boundary=N`, 0 = exact terrain). 8-cell blocks pinned part of an Oil layer under Water. 4-cell blocks did not.
+  - **Run-level trims.** Per-block trims cost 70% more Salva time on brush strokes, because they split diagonal runs.
+- **Measured** (windowed, packaged launch settings, radius 5, 2 steps):
+
+  | Canvas | Salva sees | Shapes | Physics step |
+  |---|---|---|---|
+  | water-silly-adv2 (brush strokes) | exact terrain | 1,223 | 56 ms |
+  | water-silly-adv2 | 4-cell blocks, per-block trims | 639 | 17.8–22 ms |
+  | water-silly-adv2 | 4-cell blocks, run trims (default) | 376 | 10.0–10.6 ms |
+  | water-silly-adv2 | 8-cell blocks, run trims | 234 | 8.7 ms |
+  | blocky adv2 copy | exact terrain | 233 | 8.5 ms |
+  | blocky adv2 copy | 4-cell blocks (default) | 233 | 8.2 ms |
+
+  The worker-side packet costs about 0.04 ms per tick with sleeping-tile skipping (0.4–1.0 ms before it).
+- **Sand bank.** On a settled Sand bank, no particle centre entered the bank's core in 630 samples over 300 ticks with 4- or 8-cell blocks. With exact terrain, 117 of 720 samples did (`godot/tests/test_workbench_salva_sand_boundary.gd`).
+- **Known look.** Particles rest on the block staircase of a Sand slope, so a gap of a few cells shows between the water surface and slanted Sand. Flat floors touch.
+
+### Cell coupling: wet and washed Sand, native liquids, Lava and Fire (2026-12-05)
+
+Status: **experimental, Draft**. The owner asked for Water pushing or washing Sand away, wet Sand, and native liquids meeting Salva liquids.
+
+- **Mechanism.**
+  - After each completed Salva step, the host posts the completed particle positions and velocities of Water and Oil to the simulation worker (`post_salva_coupling`). Only the newest input is kept.
+  - Between ticks the worker calls `CyberNativeCellWorld.apply_salva_coupling` once (`salva_cell_coupling.inc`). Each particle probes 8 cells just beyond its radius, and Sand probes look one block further.
+  - The result rides the next snapshot (`salva_coupling`, with a serial). The host consumes it once.
+  - Particles are skipped when the boundary scan's per-tile flags show no granular or liquid/fire cells nearby. Sand work runs only next to a solid block.
+- **Effects** (each with a per-call budget):
+  - **Wet Sand.** Sand touched by particle Water gets `state_a` 255. The Sand kernel lets wet Sand slide sideways only 1 time in 16, so it holds steep banks. The render state byte now projects Sand `state_a`, and the palette shader darkens wet Sand.
+  - **Washing.** A particle faster than `erode_speed` (45 cells/s) that touches a movable granular cell lifts it. With probability rising to certain at twice the threshold, the grain moves downstream and up, else straight up, else back. Native gravity resettles it where the stream lets it fall. Contact is by shear: grains usually lie along the stream, not ahead of it.
+  - **Absorption.** Native Water or Oil cells touching their particle liquid are removed and reported per 2r bucket. The host pools them into 4r buckets. Every (2r)² cells become one particle, placed on top of the local particle column.
+  - **Lava.** Particle Water touching Lava turns every touched Lava cell to Stone, releases Steam and is consumed.
+  - **Fire.** Particle Water turns touching Fire into Steam.
+  - **Ignition.** Particle Oil touching Fire or Lava is deposited back as 24 native Oil cells with Fire. The particle is retired.
+- **Cost.** On water-silly-adv2, 1,135 particles, about 33 µs per tick on the worker (1.2 ms before per-tile gating). Physics step time is unchanged. `--salva-no-coupling` turns it off.
+- **Measured** (`godot/tests/test_workbench_salva_cell_coupling.gd`, headless, radius 5):
+  - Scene A, a jet against a Sand bank plus a native Water pool: 176 Sand cells wetted, 236 washed, 3,578 native Water cells absorbed into 29 particles.
+  - Scene B, Water and Oil dropped on Lava pools: 40 of 40 Water particles quenched about 80–230 Lava cells, and 30 of 30 Oil particles ignited.
+- **Calm water.** The coupling result also reports the fastest particle speed. After 45 completed steps with every particle below 24 cells/s, Water and Oil run 1 solver step per tick. Any faster particle restores the configured steps on the next result. Hybrid Water keeps its own segments. `--salva-no-calm-steps` turns it off.
+  - In a resting basin it engaged at about 800 ticks and cut the physics step from about 1.4 to 1.0 ms (headless).
+  - On water-silly-adv2 it never engages, because the canvas keeps draining. It is a small win for settled worlds only.
+- **Not yet.**
+  - Wet Sand does not dry.
+  - Falling Sand is not slowed by particle Water.
+  - Absorption remainders below one particle per 4r bucket stay pending.
+  - Native Water touching a particle body is drained into it rather than balanced by pressure.
 
 The baseline still applies: production defaults, native liquid laws, save schemas and ADR-009 authority are unchanged. Salva Flow stays opt-in.

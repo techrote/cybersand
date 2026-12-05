@@ -119,6 +119,10 @@ public:
     // Sand updates within a bounded number of calls at a bounded cost.
     [[nodiscard]] PackedInt32Array get_fluid_boundary_chunk_rectangles(std::int64_t block, std::int64_t tile_budget, bool trim_tops = true) const;
     [[nodiscard]] Dictionary diagnostic_fluid_boundary_stats() const;
+    // Salva core cell coupling: wet/erode Sand, absorb native Water/Oil,
+    // quench Lava and Fire, ignite particle Oil. Owner thread, between ticks.
+    Dictionary apply_salva_coupling(const PackedVector2Array& water_points, const PackedVector2Array& water_velocities,
+        const PackedVector2Array& oil_points, const PackedVector2Array& oil_velocities, double radius, const Dictionary& params);
 
     void set_interest_center(Vector2i world_cell);
     void set_simulation_window(Vector2i view_origin, Vector2i view_size,
@@ -372,6 +376,13 @@ private:
     mutable std::uint64_t hard_surface_last_changed_tiles_ = 0;
     mutable std::vector<std::vector<std::uint64_t>> fluid_boundary_masks_;
     mutable std::vector<std::vector<HardSurfaceRectangle>> fluid_boundary_rectangles_;
+    // Per tile, from the same scan: bit 0 granular cells, bit 1 Water, Oil,
+    // Lava or Fire cells. Salva coupling skips particles in tiles with neither.
+    mutable std::vector<std::uint8_t> fluid_boundary_interest_;
+    // Per tile: scanned while its chunk slept (so it needs no rescan until the
+    // chunk wakes or hard terrain changes).
+    mutable std::vector<std::uint8_t> fluid_boundary_settled_;
+    mutable std::uint64_t fluid_boundary_hard_revision_ = UINT64_MAX, fluid_boundary_skipped_tiles_ = 0;
     mutable const cybersand::World* fluid_boundary_world_ = nullptr;
     mutable Vector2i fluid_boundary_extent_{};
     mutable std::int64_t fluid_boundary_block_ = 0;

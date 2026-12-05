@@ -255,6 +255,41 @@ func displace_out_of(rectangles: Array[Rect2]) -> int:
 	displaced += hits.size()
 	return hits.size()
 
+# Top (minimum y) of this population's particles within half_width of x, or
+# INF when the column holds none. Uses the backend's spatial query.
+func column_top(x: float, half_width: float) -> float:
+	if not is_instance_valid(_fluid): return INF
+	var found: Variant = _fluid.call("get_particles_in_aabb", Rect2(x - half_width, 0.0, 2.0 * half_width, float(_extent.y)))
+	var top := INF
+	for index: int in found:
+		if index >= 0 and index < _points.size(): top = minf(top, _points[index].y)
+	return top
+
+func snapshot_positions() -> PackedVector2Array:
+	return _points
+
+# Completed-observation velocities (a backend copy; call once per tick at most).
+func velocities() -> PackedVector2Array:
+	return _fluid.call("get_velocities") if is_instance_valid(_fluid) else PackedVector2Array()
+
+# Retires the particle nearest each position (within 1.5 radii). Returns the
+# positions that could not be matched or retired now, for a later retry.
+func retire_near(positions: PackedVector2Array) -> PackedVector2Array:
+	if positions.is_empty() or not is_instance_valid(_fluid): return PackedVector2Array()
+	if not _mutation_ready(): return positions
+	var chosen := {}
+	for point: Vector2 in positions:
+		var found: Variant = _fluid.call("get_particles_in_circle", point, _radius * 1.5)
+		for index: int in found:
+			if not chosen.has(index):
+				chosen[index] = true
+				break
+	if chosen.is_empty(): return PackedVector2Array()
+	var indices := PackedInt32Array(chosen.keys())
+	indices.sort()
+	var receipt: Dictionary = request_retirement(indices, _population_revision)
+	return PackedVector2Array() if receipt.get("accepted", false) else positions
+
 func _mutation_ready() -> bool:
 	return _enabled and _fault.is_empty() and _binding_current() and _prepared_step < 0 \
 		and _pending.is_empty() and _bridge.manual_step_count() == _observed_step \
@@ -318,7 +353,8 @@ func _admit(requested: PackedVector2Array, velocity: Vector2, transfer_token: St
 	_last_admission_usec = Time.get_ticks_usec() - started
 	var receipt: Dictionary = _receipt("admitted" if admitted.size() == requested.size() else "partially_admitted")
 	receipt.merge({"requested": requested.size(), "admitted": admitted.size(),
-		"refused_points": requested.size() - admitted.size(), "transfer_token": transfer_token})
+		"refused_points": requested.size() - admitted.size(), "transfer_token": transfer_token,
+		"admitted_points": admitted})
 	return receipt
 
 func _bucket_insert(buckets: Dictionary, point: Vector2, spacing: float) -> void:

@@ -16,6 +16,26 @@ var boundary_block := -1
 # Trim each solid block's top to its first solid row (cell-accurate floors).
 var boundary_trim := true
 var boundary := Boundary.new()
+# Salva cell coupling (2026-12-05): wet and wash Sand, absorb native Water and
+# Oil, quench Lava and Fire, ignite particle Oil. See salva_cell_coupling.inc.
+var coupling_enabled := true
+var coupling_params := {"wet": true, "erode": true, "absorb": true, "lava": true, "fire": true, "ignite": true,
+	"erode_speed": 45.0}
+var coupling_stats := {"wetted": 0, "eroded": 0, "erode_fast": 0, "erode_front": 0, "absorbed_cells": 0, "absorbed_particles": 0,
+	"lava_cells": 0, "fires": 0, "quenched": 0, "ignited": 0, "native_usec": 0, "native_usec_total": 0, "applied": 0, "posted": 0}
+var _last_coupling_serial := 0
+# Calm water (2026-12-05): when no particle has moved faster than calm_speed
+# for calm_ticks completed steps, Salva runs 1 solver step per tick instead of
+# the configured count; any faster particle restores it on the next tick.
+var calm_steps_enabled := true
+var calm_speed := 24.0
+var calm_ticks := 45
+var _calm_count := 0
+var calm_active := false
+var _absorb_water := {}
+var _absorb_oil := {}
+var _retire_water := PackedVector2Array()
+var _retire_oil := PackedVector2Array()
 const RADIUS: float = 4.0
 # Salva core (2026-12-05): selectable particle radius. Big particles keep a
 # fun, sloshy bulk at a fraction of the particle count; the presentation draws
@@ -64,6 +84,8 @@ func configure(owner: Control) -> void:
 		if value.begins_with("--salva-boundary=") and int(value.substr(17)) in BOUNDARY_BLOCKS:
 			boundary_block = int(value.substr(17))
 		if value == "--salva-boundary-untrimmed": boundary_trim = false
+		if value == "--salva-no-coupling": coupling_enabled = false
+		if value == "--salva-no-calm-steps": calm_steps_enabled = false
 	_rebind_needed = selected
 
 func set_enabled(value: bool) -> Dictionary:
@@ -105,6 +127,8 @@ func steps_per_tick() -> int:
 # Takes effect on the next tick (the session claims its segments before each step).
 func set_steps_override(steps: int) -> Dictionary:
 	steps_override = clampi(steps, 0, 4)
+	calm_active = false
+	_calm_count = 0
 	if host != null and host.workbench_salva != null:
 		host.workbench_salva.mechanical_segments = steps_per_tick()
 	if _oil_fluid != null: _oil_fluid.mechanical_segments = steps_per_tick()
@@ -125,6 +149,7 @@ func set_particle_radius(radius: float) -> Dictionary:
 
 func pump() -> void:
 	_pump_boundary()
+	_consume_coupling()
 	if _hybrid != null:
 		_hybrid.pump()
 		var hybrid_status: Dictionary = _hybrid.state()
@@ -248,6 +273,7 @@ func before_world_install(preserve: bool) -> void:
 		_handoff.clear()
 	_close_boundary()
 	_close_empty_space()
+	_reset_coupling()
 	_bound_native_generation = -1
 	_rebind_needed = selected
 
@@ -336,6 +362,7 @@ func after_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Diction
 	if result.get("accepted", false) and _oil_fluid != null:
 		result = _oil_fluid.after_step(_bound_native_generation)
 	if result.get("accepted", false):
+		_post_coupling()
 		_completed_steps += 1
 		_last_native_tick = snapshot.tick_index + int(single_step and host.physical_actor_session == null)
 		if _mechanical_usec.size() >= 2048: _mechanical_usec.remove_at(0)
@@ -352,7 +379,7 @@ func diagnostics() -> Dictionary:
 		"pending_owner": _rebind_needed, "receipt": last_receipt.duplicate(true),
 		"hybrid": hybrid_state(), "hybrid_lifecycle": _hybrid_lifecycle_receipt.duplicate(true),
 		"oil": _oil_fluid.telemetry() if _oil_fluid != null else {},
-		"boundary": boundary_telemetry()}
+		"boundary": boundary_telemetry(), "coupling": coupling_stats.duplicate()}
 
 func hybrid_enable() -> Dictionary:
 	if host == null or not selected or _rebind_needed or not host.workbench_salva.is_enabled():
@@ -485,6 +512,16 @@ func _populations() -> Array[RefCounted]:
 	if _hybrid_fluid != null: result.append(_hybrid_fluid)
 	return result
 
+func _reset_coupling() -> void:
+	_absorb_water.clear()
+	_absorb_oil.clear()
+	_absorb_attempt.clear()
+	_retire_water = PackedVector2Array()
+	_retire_oil = PackedVector2Array()
+	_last_coupling_serial = 0
+	if host != null and host.latest_snapshot != null and not host.latest_snapshot.salva_coupling.is_empty():
+		_last_coupling_serial = int(host.latest_snapshot.salva_coupling.get("serial", 0))
+
 func _close_boundary() -> void:
 	boundary.clear()
 	if host != null and host.simulation_worker != null: host.simulation_worker.set_fluid_boundary(0)
@@ -516,3 +553,104 @@ func boundary_telemetry() -> Dictionary:
 	result["block"] = block_size()
 	if host != null and host.latest_snapshot != null: result["native_ms"] = host.latest_snapshot.fluid_boundary_time_ms
 	return result
+
+# --- Cell coupling --------------------------------------------------------
+func _post_coupling() -> void:
+	if not coupling_enabled or host == null or host.simulation_worker == null: return
+	var water: RefCounted = host.workbench_salva
+	var water_points: PackedVector2Array = water.snapshot_positions() if water.has_method("snapshot_positions") else PackedVector2Array()
+	var oil_points := PackedVector2Array()
+	var oil_velocities := PackedVector2Array()
+	if _oil_fluid != null and _oil_fluid.has_owned_liquid():
+		oil_points = _oil_fluid.snapshot_positions()
+		oil_velocities = _oil_fluid.velocities()
+		if oil_velocities.size() != oil_points.size(): oil_velocities.resize(oil_points.size())
+	var water_velocities: PackedVector2Array = water.velocities()
+	if water_velocities.size() != water_points.size(): water_velocities.resize(water_points.size())
+	if water_points.is_empty() and oil_points.is_empty(): return
+	host.simulation_worker.post_salva_coupling({"water_points": water_points, "water_velocities": water_velocities,
+		"oil_points": oil_points, "oil_velocities": oil_velocities, "radius": particle_radius,
+		"params": coupling_params, "generation": _bound_native_generation})
+	coupling_stats.posted += 1
+
+func _consume_coupling() -> void:
+	if host == null or host.latest_snapshot == null or not selected or _rebind_needed: return
+	var result: Dictionary = host.latest_snapshot.salva_coupling
+	if result.is_empty() or int(result.get("serial", 0)) <= _last_coupling_serial: return
+	_last_coupling_serial = int(result.serial)
+	if int(result.get("generation", -1)) != _bound_native_generation: return
+	for key: String in ["wetted", "eroded", "erode_fast", "erode_front", "absorbed_cells", "lava_cells", "fires"]:
+		coupling_stats[key] += int(result.get(key, 0))
+	_update_calm(float(result.get("max_speed", INF)))
+	coupling_stats.native_usec = int(result.get("usec", 0))
+	coupling_stats.native_usec_total += int(result.get("usec", 0))
+	coupling_stats.applied += 1
+	_retire_water.append_array(result.get("quenched", PackedVector2Array()))
+	_retire_oil.append_array(result.get("ignited", PackedVector2Array()))
+	coupling_stats.quenched += (result.get("quenched", PackedVector2Array()) as PackedVector2Array).size()
+	coupling_stats.ignited += (result.get("ignited", PackedVector2Array()) as PackedVector2Array).size()
+	_accumulate(_absorb_water, result.get("absorbed_water", PackedInt32Array()))
+	_accumulate(_absorb_oil, result.get("absorbed_oil", PackedInt32Array()))
+	if not _retire_water.is_empty(): _retire_water = host.workbench_salva.retire_near(_retire_water)
+	if not _retire_oil.is_empty() and _oil_fluid != null: _retire_oil = _oil_fluid.retire_near(_retire_oil)
+	_admit_absorbed(_absorb_water, host.workbench_salva)
+	if _oil_fluid != null: _admit_absorbed(_absorb_oil, _oil_fluid)
+
+# Native reports per 2r bucket; pooling into 4r buckets keeps remainders from
+# stranding (2r buckets turned 3,641 absorbed cells into only 14 particles).
+func _accumulate(buckets: Dictionary, packed: PackedInt32Array) -> void:
+	var size := maxi(1, int(round(4.0 * particle_radius)))
+	for offset: int in range(0, packed.size() - 2, 3):
+		var key := Vector2i(int(floor(packed[offset] / float(size))) * size + size / 2,
+			int(floor(packed[offset + 1] / float(size))) * size + size / 2)
+		buckets[key] = int(buckets.get(key, 0)) + packed[offset + 2]
+
+# Every (2r)^2 absorbed native cells become one particle near where they were
+# taken (the same quantity as Load start as particles' lattice). One batched
+# admission per tick: each full bucket places its particle on top of the local
+# particle column (the bucket centre is usually inside the body), alternating
+# sides on later attempts.
+const ABSORB_SIDE := [0.0, -1.0, 1.0, -2.0, 2.0]
+var _absorb_attempt := {}
+
+func _admit_absorbed(buckets: Dictionary, population: RefCounted) -> void:
+	if buckets.is_empty(): return
+	var cells_per_particle := maxi(1, int(round(4.0 * particle_radius * particle_radius)))
+	var points := PackedVector2Array()
+	var owners := {}
+	for key: Vector2i in buckets:
+		if int(buckets[key]) < cells_per_particle: continue
+		var attempt: int = int(_absorb_attempt.get(key, 0))
+		_absorb_attempt[key] = attempt + 1
+		var x: float = key.x + ABSORB_SIDE[attempt % ABSORB_SIDE.size()] * 2.0 * particle_radius
+		var top: float = population.column_top(x, particle_radius)
+		var point := Vector2(x, minf(float(key.y), top - 2.0 * particle_radius) if is_finite(top) else float(key.y))
+		points.append(point)
+		owners[point] = key
+		if points.size() >= 32: break
+	if points.is_empty(): return
+	var receipt: Dictionary = population.admit(points)
+	if not receipt.get("accepted", false): return
+	for point: Vector2 in receipt.get("admitted_points", PackedVector2Array()):
+		var key: Vector2i = owners.get(point, Vector2i(-1, -1))
+		if not buckets.has(key): continue
+		buckets[key] = int(buckets[key]) - cells_per_particle
+		_absorb_attempt.erase(key)
+		coupling_stats.absorbed_particles += 1
+		if int(buckets[key]) <= 0: buckets.erase(key)
+
+func _update_calm(max_speed: float) -> void:
+	if not calm_steps_enabled or steps_per_tick() <= 1:
+		_set_calm(false)
+		return
+	_calm_count = _calm_count + 1 if max_speed < calm_speed else 0
+	_set_calm(_calm_count >= calm_ticks)
+
+# Water and Oil only: Hybrid Water keeps its qualified radius-4 segments.
+func _set_calm(value: bool) -> void:
+	if value == calm_active: return
+	calm_active = value
+	var segments := 1 if value else steps_per_tick()
+	if host != null and host.workbench_salva != null: host.workbench_salva.mechanical_segments = segments
+	if _oil_fluid != null: _oil_fluid.mechanical_segments = segments
+	if value: coupling_stats.calm_entries = int(coupling_stats.get("calm_entries", 0)) + 1
