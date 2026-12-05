@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/precision_storage.hpp"
+#include "cybersand/material_mechanical_compat.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -260,18 +261,7 @@ private:
 [[nodiscard]] const char* phase_name(Phase value) noexcept;
 [[nodiscard]] bool valid_bounds(Bounds bounds) noexcept;
 [[nodiscard]] constexpr bool structural_material_supported(Material material) noexcept {
-    // Explicitly admitted inert architecture and the continuing Wood lifecycle.
-    // Do not infer admission from hard-surface appearance or MaterialState.
-    switch (material) {
-    case Material::Wood: case Material::Wall: case Material::RedBrick:
-    case Material::Concrete: case Material::GraniteBlock:
-    case Material::IndustrialBrick: case Material::ReinforcedConcrete:
-    case Material::SteelPlate: case Material::PaintedSteel:
-    case Material::CorrugatedSteel: case Material::SteelGrating:
-    case Material::CeramicTile: case Material::ChemicalGlass: case Material::DarkGlass:
-        return true;
-    default: return false;
-    }
+    return material_mechanical::structural_supported(material);
 }
 
 } // namespace cybersand::object_shard
