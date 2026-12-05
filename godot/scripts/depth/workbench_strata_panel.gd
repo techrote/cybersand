@@ -29,6 +29,8 @@ var _authoring: Node
 var _optics: Node
 var _demo_ids: Array[String] = []
 var _scene_description := Label.new()
+var _scene_seed := SpinBox.new()
+var _demo_seeds: Array[int] = []
 
 func mount(mediator: Node) -> void:
 	controller = mediator
@@ -106,18 +108,38 @@ func mount(mediator: Node) -> void:
 			catalogue.append({"id":DEMOS[i],"label":["Industrial assembly hall", "Science-fiction arcology", "Organic / industrial cavern"][i],"description":"Native four-plane reference scene, 1024 × 768."})
 	for entry: Dictionary in catalogue:
 		_demo_ids.append(str(entry.get("id", "")))
+		_demo_seeds.append(int(entry.get("seed", -1)))
 		_demo.add_item(str(entry.get("label", entry.get("name", entry.get("id", "Scene")))))
 		_demo.set_item_metadata(_demo.item_count - 1, str(entry.get("description", "")))
 	scene_rows.add_child(_demo)
 	_scene_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	scene_rows.add_child(_scene_description)
-	_demo.item_selected.connect(func(index: int) -> void: _scene_description.text = str(_demo.get_item_metadata(index)))
-	if _demo.item_count > 0: _scene_description.text = str(_demo.get_item_metadata(0))
+	var seed_row := HBoxContainer.new()
+	var seed_label := Label.new()
+	seed_label.text = "Procedural seed"
+	seed_row.add_child(seed_label)
+	_scene_seed.min_value = 0
+	_scene_seed.max_value = 2147483647
+	_scene_seed.step = 1
+	_scene_seed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seed_row.add_child(_scene_seed)
+	scene_rows.add_child(seed_row)
+	_demo.item_selected.connect(func(index: int) -> void:
+		_scene_description.text = str(_demo.get_item_metadata(index))
+		seed_row.visible = _demo_seeds[index] >= 0
+		if seed_row.visible: _scene_seed.set_value_no_signal(_demo_seeds[index]))
+	seed_row.visible = _demo.item_count > 0 and _demo_seeds[0] >= 0
+	if _demo.item_count > 0:
+		_scene_description.text = str(_demo.get_item_metadata(0))
+		if seed_row.visible: _scene_seed.set_value_no_signal(_demo_seeds[0])
 	var demo_button := Button.new()
 	demo_button.text = "Load selected example…"
 	demo_button.tooltip_text = "Loads a new authored scene, including its play layout and actor. Save your current scene first."
 	demo_button.pressed.connect(func() -> void:
-		if controller != null and _demo.selected >= 0 and _demo.selected < _demo_ids.size(): controller.call("load_demo", _demo_ids[_demo.selected]))
+		if controller != null and _demo.selected >= 0 and _demo.selected < _demo_ids.size():
+			if _demo_seeds[_demo.selected] >= 0:
+				controller.call("load_demo", _demo_ids[_demo.selected], int(_scene_seed.value))
+			else: controller.call("load_demo", _demo_ids[_demo.selected]))
 	scene_rows.add_child(demo_button)
 	_button(scene_rows, "Fit loaded scene", "fit_scene")
 	var scene_note := Label.new()

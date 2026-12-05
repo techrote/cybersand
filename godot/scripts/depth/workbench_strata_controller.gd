@@ -16,6 +16,7 @@ const OpticalProfiles = preload("res://scripts/depth/strata_optical_profiles.gd"
 const OpticalPresets = preload("res://scripts/depth/strata_optics_presets.gd")
 const OpticalShowcases = preload("res://scripts/depth/strata_optical_showcase_scenes.gd")
 const OpticalFixtures = preload("res://scripts/depth/strata_optics_fixtures.gd")
+const WorldgenScenes = preload("res://scripts/depth/strata_worldgen_scenes.gd")
 const MAX_EDIT_CELLS := 16384
 const MAX_STROKE_POINTS := 1024
 const NONPLAY := ["scripted", "effects", "background"]
@@ -355,17 +356,21 @@ func load_document(record: Dictionary) -> bool:
 	return _say("Preparing complete layered authored start… the current scene remains live until native admission.")
 
 
-func load_demo(id: String) -> bool:
+func load_demo(id: String, seed: int = -1) -> bool:
 	if not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
 	var policy := PackedInt32Array(wb.applied.liquid_policy)
 	var scene: Dictionary = OpticalShowcases.make(id,policy) if id in OpticalShowcases.ids() else Scenes.make(id,policy)
+	if id in WorldgenScenes.ids(): scene = WorldgenScenes.make(id, policy, seed)
 	if id == OpticalFixtures.ID: scene = OpticalFixtures.make(policy)
 	if scene.has("error"): return _refuse(str(scene.error))
 	if not load_document(scene): return false
 	_demo_overview = true
 	wb._name.text = "strata-" + id
-	return _say(str(scene.get("title",id)) + " · installing the complete authored scene in Overview.")
+	var suffix := ""
+	if scene.has("generation_metrics"):
+		suffix = " · seed %d · recipe %.1f ms" % [scene.source_metadata.provenance.seed, float(scene.generation_metrics.recipe_us)/1000.0]
+	return _say(str(scene.get("title",id)) + suffix + " · installing the complete authored scene in Overview.")
 
 
 func save_named(label: String) -> bool:
@@ -804,6 +809,10 @@ func scene_catalogue() -> Array[Dictionary]:
 		var entry: Dictionary = Scenes.Showcase.metadata(id)
 		if entry.has("error"): continue
 		entry.label = "%s · %d × %d" % [entry.title, entry.extent[0], entry.extent[1]]
+		result.append(entry)
+	for id: String in WorldgenScenes.ids():
+		var entry := WorldgenScenes.metadata(id)
+		entry.label = "%s · procedural · %d × %d" % [entry.title, entry.extent[0], entry.extent[1]]
 		result.append(entry)
 	var labels := ["Industrial assembly hall", "Science-fiction arcology", "Organic / industrial cavern"]
 	for index: int in Scenes.IDS.size():
