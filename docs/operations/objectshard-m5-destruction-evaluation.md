@@ -312,6 +312,14 @@ uses the bounded `m5_presentation_status` when available and only asks for nativ
 claim positions when their optional overlay is shown; diagnostic export retains
 the complete status and includes the authored scene identity.
 
+Ambient compact fragments use the loaded native material catalogue's exact RGBA
+colour, matching the coherent pixel before transfer. That palette is read once
+and cached for display; it grants no new material or stateful transfer domain.
+The all-owner material panel includes native Wall supports and any present Water,
+Sand, Acid, Lava, Fire or Smoke so environmental changes remain visible without
+enabling representation diagnostics. These are occupied-cell counts; Water
+quantity and reaction accounting remain separate in the qualification readback.
+
 The gallery's native liquid construction retains the laboratory's existing
 FreeMass default. Flooded Foundations is a bounded native Water contact witness,
 not acceptance of general buoyancy or wet compact/native conversion. Accepted

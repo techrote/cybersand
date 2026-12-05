@@ -65,6 +65,7 @@ var _layout_queued: bool = false
 var _cell_inspection: Dictionary = {}
 var _cell_inspection_label: Label
 var _material_labels: Dictionary = {}
+var _material_colours: Dictionary = {}
 var _compact_picker: OptionButton
 
 
@@ -384,6 +385,8 @@ func _present() -> void:
 	# read them. Avoid another deep copy of the optional 4,096-claim overlay.
 	_display_compacts = status.get("microfragments",[])
 	_display_claims = status.get("motion",[])
+	if int(status.get("microfragment_count",0))>0:
+		_load_renaissance_material_presentation()
 	var counts: Array = _renaissance_census(status)
 	var lines: Array[String] = []
 	for compact: Dictionary in _display_compacts:
@@ -394,7 +397,12 @@ func _present() -> void:
 		_rate_started_usec = Time.get_ticks_usec()
 		_rate_started_tick = int(_frame.tick)
 	_status.text = "Full %d / 16   Compact %d / 4   Moving native %d   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),int(status.get("motion_active",0)),str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
-	_m5_details.text = "COMPLETE MATERIAL CENSUS\nRedBrick %d / Wood %d / SteelPlate %d\n\nCOMPACT SLOTS\n%s\n\nHeld material %d cells\nTransfer %s\nRetirement %s\n\nShift-click: batch up to four sources\nSpace: pause / resume\nPeriod: one native interval\n\nRetirement requires actual rest, ambient RedBrick, native support and projection within 0.05 cell. Ineligible fragments retain custody. Paint and chemistry may refuse while compact material is active." % [int(counts[43]),int(counts[7]),int(counts[62]),"\n".join(lines),int(status.get("held_atoms",0)),str(status.get("phase","Empty")),str(status.get("retirement",{}).get("phase","Empty"))]
+	var environmental: Array[String] = []
+	for item: Array in [[3,"Water"],[2,"Sand"],[12,"Acid"],[8,"Lava"],[6,"Fire"],[4,"Smoke"]]:
+		if int(counts[int(item[0])])>0:
+			environmental.append("%s %d" % [str(item[1]),int(counts[int(item[0])])])
+	var environmental_text: String = "\n"+" / ".join(environmental) if not environmental.is_empty() else ""
+	_m5_details.text = "MATERIAL CENSUS · ALL OWNERS\nRedBrick %d / Wood %d / SteelPlate %d\nWall %d%s\n\nCOMPACT SLOTS\n%s\n\nHeld material %d cells\nTransfer %s\nRetirement %s\n\nShift-click: batch up to four sources\nSpace: pause / resume\nPeriod: one native interval\n\nRetirement requires actual rest, ambient RedBrick, native support and projection within 0.05 cell. Ineligible fragments retain custody. Paint and chemistry may refuse while compact material is active." % [int(counts[43]),int(counts[7]),int(counts[62]),int(counts[1]),environmental_text,"\n".join(lines),int(status.get("held_atoms",0)),str(status.get("phase","Empty")),str(status.get("retirement",{}).get("phase","Empty"))]
 	if _diagnostics_enabled:
 		_m5_details.text += "\n\nOwner interval %.2f ms\nWorst transfer stage %.2f ms\nBudget checked between indivisible operations." % [float(_last_interval_usec)/1000.0,float(_last_admission_usec)/1000.0]
 	if not _component_inspection.is_empty():
@@ -455,7 +463,7 @@ func _draw_selection() -> void:
 		_overlay.draw_set_transform(_origin+Vector2(pose[0],pose[1])*_scale,float(pose[2]),Vector2.ONE*_scale)
 		for atom: Dictionary in compact.inventory:
 			var index: int = int(atom.local_index)
-			_overlay.draw_rect(Rect2(Vector2(index%width,index/width),Vector2.ONE),Color("#b75947"))
+			_overlay.draw_rect(Rect2(Vector2(index%width,index/width),Vector2.ONE),_material_colours.get(int(atom.material),Color.MAGENTA))
 		if _representation_overlay:
 			_overlay.draw_rect(Rect2(Vector2.ZERO,Vector2(compact.bounds[2],compact.bounds[3])),Color("#f0d77a"),false,0.35)
 		_overlay.draw_set_transform(Vector2.ZERO)
@@ -1049,15 +1057,24 @@ func _renaissance_body_at(screen: Vector2) -> Dictionary:
 	return {}
 
 
-func _renaissance_material_name(material: int) -> String:
+func _load_renaissance_material_presentation() -> void:
 	# A cold, read-only lookup from the loaded native catalogue. It is never
 	# consulted by authoring, chemical rules or representation eligibility.
+	# Compact admission currently requires ambient, zero-state RedBrick, so its
+	# native base colour is also the full-coherent material pixel colour.
 	if _material_labels.is_empty() and ClassDB.class_exists(&"CyberDemoBridge"):
 		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 		if bridge != null and bridge.has_method("inspect_material_catalogue"):
 			var catalogue: Dictionary = bridge.inspect_material_catalogue()
 			for entry: Dictionary in catalogue.get("materials",[]):
 				_material_labels[int(entry.id)] = str(entry.name)
+				var rgba: Array = entry.get("rgba",[])
+				if rgba.size()==4:
+					_material_colours[int(entry.id)] = Color8(int(rgba[0]),int(rgba[1]),int(rgba[2]),int(rgba[3]))
+
+
+func _renaissance_material_name(material: int) -> String:
+	_load_renaissance_material_presentation()
 	return str(_material_labels.get(material,"material %d" % material))
 
 

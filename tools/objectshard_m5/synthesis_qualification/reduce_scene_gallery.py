@@ -219,6 +219,10 @@ def reduce_report(report):
     require(catalogue["schema_version"] == 1 and len(catalogue["materials"]) == slots and
             [material["id"] for material in catalogue["materials"]] == list(range(slots)) and
             catalogue["materials"][10]["valid"] is False, "Actual loaded material identities or reserved slot changed")
+    for entry in catalogue["materials"]:
+        require(isinstance(entry["rgba"], list) and len(entry["rgba"]) == 4 and
+                all(integer(value, "native catalogue colour byte", 0, 255) == value for value in entry["rgba"]),
+                "Incomplete actual native material palette")
     for material in (1,2,3,4,6,7,8,12,43,62):
         require(catalogue["materials"][material]["valid"] is True, "An authored material is absent from the loaded catalogue")
     def read_observation(value):
@@ -235,6 +239,14 @@ def reduce_report(report):
                 and row["environment"] == environment and row["segments"] == 4 and row["continued"] is True,
                 "Registered scene/configuration/continuation changed")
         initial, final = read_observation(row["initial"]), read_observation(row["final"])
+        displayed = row["presented_material_census"]
+        require(displayed.startswith("MATERIAL CENSUS · ALL OWNERS\n") and
+                f"Wall {final['counts'][1]}" in displayed, "Native support census is absent from the presentation")
+        for material, name in ((43,"RedBrick"),(7,"Wood"),(62,"SteelPlate"),(3,"Water"),(2,"Sand"),
+                               (12,"Acid"),(8,"Lava"),(6,"Fire"),(4,"Smoke")):
+            if final["counts"][material] > 0:
+                require(f"{name} {final['counts'][material]}" in displayed,
+                        "Presented environmental material count differs from exact completed custody")
         for phase, observed in (("initial", initial), ("final", final)):
             numerical_differences.extend({"scene": key, "phase": phase, **difference} for difference in observed["raw_motion_differences"])
         require(initial["identity"] not in worlds and initial["identity"] == final["identity"], "Gallery reused or replaced an active World")
@@ -415,6 +427,8 @@ def reduce_report(report):
     expected_compact[1], expected_compact[43] = 2048, 815
     require(census(compact["before"]) == census(compact["after"]) == expected_compact,
             "Compact inspection changes the complete material census")
+    require(compact["rendered_rgba"] == compact["native_full_pixel_rgba"] == catalogue["materials"][43]["rgba"],
+            "Compact material display changes the native ambient colour during representation transfer")
     refused_states = tools["authored_state_refusals"]
     require([item["case"] for item in refused_states] == ["outside_part", "burn_overflow", "repeated_override"],
             "Authored thermal state refusal population changed")
@@ -494,6 +508,8 @@ def adverse(report):
         "inspector_burning_state_lost": lambda r: r["records"][-1]["burning_inspection"]["payload"].update(state_b=0),
         "inspector_compact_generation_stale": lambda r: r["records"][-1]["compact_inspection"]["observation"].update(generation="9"),
         "inspector_compact_snapshot_alias": lambda r: r["records"][-1]["compact_inspection"]["stored_inspection"]["payload"].update(material=1),
+        "compact_palette_drift": lambda r: r["records"][-1]["compact_inspection"].update(rendered_rgba=[183,89,71,255]),
+        "environment_census_hidden": lambda r: r["records"][4].update(presented_material_census="MATERIAL CENSUS · ALL OWNERS\nWall 3806"),
         "thermal_phase_missing": lambda r: r["records"][8]["thermal_phases"].pop(1),
         "thermal_state_laundered": lambda r: r["records"][8]["initial"]["full"][0]["states_b"].__setitem__(
             r["records"][8]["hot_joint_inspections"][0]["local_index"],0),

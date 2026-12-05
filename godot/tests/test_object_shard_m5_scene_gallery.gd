@@ -15,7 +15,7 @@ func gallery_native_catalogue() -> Dictionary:
 		var declared: Dictionary = bridge.inspect_material_catalogue()
 		var materials: Array[Dictionary] = []
 		for material: Dictionary in declared.materials:
-			materials.append({"id":material.id,"name":material.name,"valid":material.valid})
+			materials.append({"id":material.id,"name":material.name,"valid":material.valid,"rgba":Array(material.rgba)})
 		gallery_catalogue = {"schema_version":declared.schema_version,"allocated_slots":declared.allocated_slots,
 			"materials":materials,"scope":"Actual loaded catalogue identities; scene reactions cover their explicitly admitted materials"}
 	return gallery_catalogue
@@ -252,6 +252,11 @@ func gallery_case(index: int) -> void:
 					moved = true
 		check(moved,key+":gravity produces actual coherent motion")
 	workshop._present()
+	record["presented_material_census"] = workshop._m5_details.text.get_slice("\n\n",0)
+	check(record.presented_material_census.contains("Wall %d" % int(record.final.counts[1])),key+":native support material remains visible in the all-owner census")
+	for item: Array in [[3,"Water"],[2,"Sand"],[12,"Acid"],[8,"Lava"],[6,"Fire"],[4,"Smoke"]]:
+		if int(record.final.counts[int(item[0])])>0:
+			check(record.presented_material_census.contains("%s %d" % [str(item[1]),int(record.final.counts[int(item[0])])]),key+":environmental material count matches actual complete custody")
 	record["events"] = workshop._diagnostic_events.duplicate(true)
 	record["native_edit_pending"] = workshop._owner._m5_native_edit_pending
 	record["material_fault"] = workshop._owner._material_fault
@@ -415,10 +420,23 @@ func gallery_material_tools() -> void:
 		var detached_copy: Dictionary = inspected.duplicate(true)
 		inspected.payload.material = 1
 		var after_status: Dictionary = workshop._owner.m5_status()
+		var colour: Color = workshop._material_colours.get(int(atom.material),Color.MAGENTA)
+		var rendered_rgba: Array = [colour.r8,colour.g8,colour.b8,colour.a8]
+		var full_pixel: Array = []
+		for shard: Dictionary in workshop._frame.shards:
+			for index: int in range(shard.materials.size()):
+				if int(shard.materials[index])==43 and int(shard.roles[index])==1:
+					full_pixel = Array(shard.rgba.slice(index*4,index*4+4))
+					break
+			if not full_pixel.is_empty():
+				break
 		record["compact_inspection"] = {"observation":detached_copy,"inventory":compact.inventory.duplicate(true),
 			"destination_generation":str(compact.observation.destination_generation),"slot":compact.slot,
 			"before":before,"after":workshop._renaissance_census(after_status),
-			"stored_inspection":workshop._cell_inspection.duplicate(true),"receipt":compact_receipt.duplicate(true)}
+			"stored_inspection":workshop._cell_inspection.duplicate(true),"receipt":compact_receipt.duplicate(true),
+			"rendered_rgba":rendered_rgba,"native_full_pixel_rgba":full_pixel}
+		check(rendered_rgba==gallery_native_catalogue().materials[43].rgba and rendered_rgba==full_pixel,
+			"compact ambient RedBrick uses the loaded native catalogue and exact full-coherent pixel colour")
 		check(detached_copy.get("representation","")=="compact" and detached_copy.slot==0,
 			"occupied compact cell is selected through its actual completed transform")
 		check(workshop._compact_slot==0 and workshop._compact_picker.selected==0,"compact inspection selects the matching explicit retirement slot")
