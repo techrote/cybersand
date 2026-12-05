@@ -56,7 +56,7 @@ jobs:
             Expand-Archive -Path $archive -DestinationPath extracted
           }
           git rev-parse HEAD | Out-File -Encoding ascii evidence/harness-source.txt
-          git rev-parse HEAD^{tree} | Out-File -Encoding ascii evidence/harness-tree.txt
+          git rev-parse 'HEAD^{tree}' | Out-File -Encoding ascii evidence/harness-tree.txt
       - name: Install pinned browser and check harness syntax
         shell: pwsh
         run: |
