@@ -104,6 +104,7 @@ func recut_snapshot(value: Dictionary) -> Dictionary:
 		raw.append(row)
 	return {"tick":value.world.get_tick_index(),"physics_step":owner._manual_step_count,
 		"inventory":complete_inventory(owner),"full_resources":full_resource_observations(owner),
+		"native_shards":owner.material_snapshot().shards.duplicate(true),
 		"full_physical":full,"raw_resources":raw,"m5":status.duplicate(true),
 		"accounting":owner.material_snapshot().accounting.duplicate(true),
 		"helper":owner._m5_micro_destination.diagnostics().duplicate(true)}
@@ -112,7 +113,15 @@ func recut_snapshot(value: Dictionary) -> Dictionary:
 func recut_barrier(value: Dictionary, phase: String) -> Dictionary:
 	var owner: RefCounted = value.owner
 	var before: Dictionary = recut_snapshot(value)
+	var foreign := Thread.new()
+	var native_world: Object = value.world
+	var owner_generation: int = owner.generation()
+	check(foreign.start(func() -> Dictionary:
+		return native_world.mechanical_owner_retire({"generation":owner_generation}))==OK,
+		phase+": foreign-thread retirement probe starts")
+	var foreign_receipt: Dictionary = foreign.wait_to_finish()
 	var receipts: Dictionary = {"direct_native_tick":value.world.simulation_tick(),
+		"foreign_thread_retirement":foreign_receipt,
 		"owner_interval":owner.run_material_interval(4),"population":owner.synchronize_population(),
 		"promotion":value.world.object_shard_prepare_next(),
 		"native_edit":value.world.object_shard_edit_cell(Vector2i(5,5),43,0,0,200),

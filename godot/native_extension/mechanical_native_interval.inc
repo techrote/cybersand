@@ -244,6 +244,7 @@ Dictionary CyberNativeCellWorld::mechanical_owner_bind(const Dictionary& request
 }
 
 Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& request) {
+    if (!mechanical_owner()) return mechanical_result(false,"native_owner_thread");
     const bool split_disposal=object_shard_m5_&&object_shard_m5_->micro_split.pending()&&
         object_shard_m5_->micro_split.disposal_requested&&!object_shard_m5_->micro_retirement.pending()&&
         !object_shard_m5_->native_edit.pending&&!object_shard_m5_->continuing_geometry.pending&&
