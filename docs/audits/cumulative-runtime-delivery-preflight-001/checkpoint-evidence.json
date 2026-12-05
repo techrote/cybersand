@@ -1,0 +1,71 @@
+{
+  "schema": "cybersand-runtime-delivery-preflight-evidence-v1",
+  "observed_utc": "2026-12-05T22:04:47Z",
+  "disposition": "Draft/HOLD",
+  "foundation": {
+    "source": "9f5ff7bcc191220c945971708c1643c95df15a2d",
+    "tree": "38f1adb2c80023e985863dbd0a6fa44721c101e4",
+    "adverse_run": 47475732988
+  },
+  "native": {
+    "source": "0de918858a2fd60457cdf4683028f04cd83c08df",
+    "tree": "71dc082c0600b6a9955f78d28967f1710bd96ea2",
+    "run": 47573095020,
+    "attempt": 1,
+    "inputs": 161,
+    "scope_count": 12,
+    "independent_remote_scope_tree_reconstruction": true,
+    "all_original_manifest_inputs_match": true,
+    "archive_crc_and_sha_verified": true,
+    "original_build_logs_verified": true,
+    "bitwise_equal_to_foundation": true,
+    "platforms": {
+      "linux": {
+        "artifact_id": 15955068057,
+        "outer_sha256": "31d5eb8277b827cdc0b7502fe58a9c45d26ff14c7041e7d49e58a8145b25c993",
+        "binary_sha256": "6c5cb20e656636c55d3182de8e802b0d8cc1ba0b507b8345266d8295e98ee7fe",
+        "native_manifest_sha256": "b7314f9e0eb614c51507567bd6d484c53a12dcfb5ab8f6fe2413c4d179ca817f",
+        "custody_sha256": "c50bbf623d21d1cec5418955d02036f6c63b3fa3977d71f9e99aca748df4ce26",
+        "dependency_seconds": 278.19761941499996,
+        "extension_seconds": 103.87077942899998
+      },
+      "windows": {
+        "artifact_id": 15955630696,
+        "outer_sha256": "2a6aedf756ba09728133f0704e6d2e8a8b956e40abe1a6aa79556f47f26e0787",
+        "binary_sha256": "038a65c5d3015e0094096d2a5f06fd8a056a578261aba4e35d84a39dbc1caaaa",
+        "native_manifest_sha256": "02ffbd7d06bfff9fc5e92aef1cd30b5805362141d6526ce593025473d77c84bd",
+        "custody_sha256": "7eb082771774583c4b2c659ecd058ad86a1dedbbf21b5b782eaa7d78a6ccd65d",
+        "dependency_seconds": 240.121205309,
+        "extension_seconds": 83.40012332499998
+      }
+    }
+  },
+  "linux_application": {
+    "artifact_id": 15956155551,
+    "outer_sha256": "ab38707a553850af7d0d6c67666743e725f7e41dd818bac4cb723a1188ba33ea",
+    "passed": 100,
+    "original_cases": 99,
+    "import": 1,
+    "complete": true,
+    "immutable_project_unchanged": true
+  },
+  "rehearsal": {
+    "source": "6d2be8156294c6e39f7cf8c6795270389909ec80",
+    "tree": "46955efa6bdb01ecfaaabf62c32f437b5f727599",
+    "assembly_run": 47574205191,
+    "artifact_id": 15955551619,
+    "outer_sha256": "c4d1b1f61491999f529cfccf3d58ea8b33e23a184a1c8edaab801d05c5e67986",
+    "inner_sha256": "7425dab3b51673cb0298eece8828002452133424385561f273a3d6faf170acef",
+    "manifest_sha256": "7da4c2d7cab931fb75651ca4d53543ca5133213ea6e3d5c25ce5daa073dd194e",
+    "inner_bytes": 109420484,
+    "payload_files": 2837,
+    "local_short_and_spaced_extraction": "PASS",
+    "first_review": "FAIL_BEFORE_ENGINE_ARTIFACT_DIRECTORY",
+    "first_review_job": 145844302489,
+    "readback_run": 47574704008,
+    "readback": "IN_PROGRESS",
+    "product_qualification": false
+  },
+  "owner_physical_acceptance": false,
+  "production_publication": false
+}
