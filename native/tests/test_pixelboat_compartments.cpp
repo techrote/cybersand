@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <iostream>
 #include <limits>
+#include <random>
 
 namespace {
 std::uint64_t checks=0,failures=0;
@@ -11,6 +12,82 @@ void expect(bool condition,const char* name) {
     if (!condition) {++failures; if (failures<20) std::cerr<<"FAIL "<<name<<'\n';}
 }
 bool near(double a,double b,double tolerance=1e-8) {return std::abs(a-b)<=tolerance;}
+// Frozen pre-optimization relaxation reference: exact state comparison, not
+// only total water conservation. The original sort and movement budget remain.
+void legacy_relax(cybersand::pixelboat::Compartments& target,double gx,double gy,std::uint16_t quantum,std::uint64_t tick) {
+    using namespace cybersand::pixelboat;
+    auto& cells=target.cells;
+        if (!target.valid(quantum) || !std::isfinite(gx) || !std::isfinite(gy)) return;
+        // Bounded hydrostatic free-surface approximation. Order all 84 cells
+        // by gravitational potential and move at most two cell volumes per
+        // compartment per tick. This conserves integer quantity exactly and
+        // permits trim-dependent COM changes; it is not momentum-resolved CFD.
+        std::array<std::size_t,kCompartmentCells> order{};
+        for (std::size_t compartment=0;compartment<kCompartments;++compartment) {
+            for (std::size_t i=0;i<kCompartmentCells;++i) order[i]=compartment*kCompartmentCells+i;
+            const auto potential=[&](std::size_t i){return gx*Compartments::local_x(i)+gy*Compartments::local_y(i);};
+            std::sort(order.begin(),order.end(),[&](std::size_t a,std::size_t b){
+                const auto pa=potential(a),pb=potential(b);
+                if (pa!=pb) return pa>pb;
+                // Stable deterministic alternating tie preference avoids a
+                // persistent left/right numerical bias at level attitude.
+                return (tick&1U) ? a>b : a<b;
+            });
+            std::uint32_t budget=2U*quantum;
+            std::size_t high=0,low=kCompartmentCells-1;
+            while (high<low && budget) {
+                auto& dst=cells[order[high]];
+                auto& src=cells[order[low]];
+                if (dst==quantum) {++high;continue;}
+                if (!src) {--low;continue;}
+                if (potential(order[high])-potential(order[low])<=.1) break;
+                const auto moved=std::min({budget,static_cast<std::uint32_t>(src),
+                    static_cast<std::uint32_t>(quantum-dst)});
+                dst=static_cast<std::uint16_t>(dst+moved);
+                src=static_cast<std::uint16_t>(src-moved); budget-=moved;
+            }
+            // Equal-height lateral levelling is conservative and bounded.
+            if (std::abs(gx)<.05 && gy>.5) for (std::size_t y=0;y<kRows;++y)
+                for (std::size_t n=1;n<kColumns;++n) {
+                    const auto x=(tick&1U) ? kColumns-n : n;
+                    auto& a=cells[Compartments::index(compartment,x-1,y)]; auto& b=cells[Compartments::index(compartment,x,y)];
+                    const auto total=static_cast<std::uint32_t>(a)+b;
+                    a=static_cast<std::uint16_t>(total/2U);
+                    b=static_cast<std::uint16_t>(total-a);
+                }
+        }
+    }
+
+void equivalence_witnesses() {
+    using namespace cybersand::pixelboat;
+    constexpr std::uint16_t q=255;
+    std::mt19937 rng(0x940);
+    for (unsigned mode=0;mode<9;++mode) {
+        Compartments baseline,candidate;
+        for (std::size_t i=0;i<baseline.cells.size();++i) {
+            const bool bow=i>=kCompartmentCells;
+            const auto v=mode==0?0U:mode==1?static_cast<unsigned>(q):mode==2?(bow?0U:q):
+                mode==3?(bow?q:0U):mode==4?(bow?q:rng()%256U):mode==5?(bow?0U:rng()%256U):rng()%256U;
+            baseline.cells[i]=candidate.cells[i]=static_cast<std::uint16_t>(v);
+        }
+        for (unsigned tick=0;tick<4000;++tick) {
+            const double theta=std::sin(tick*.017)*3.141592653589793;
+            const double gx=tick%11==0?0:std::sin(theta),gy=tick%13==0?1:std::cos(theta);
+            if (mode>=6) {
+                const auto c=static_cast<std::size_t>(rng()%2U);
+                const auto n=static_cast<std::uint32_t>(rng()%1500U);
+                const auto m=static_cast<std::uint32_t>(rng()%1500U);
+                const auto ai=baseline.receive(c,n,q),bi=candidate.receive(c,n,q);
+                const auto ad=baseline.drain(c,m),bd=candidate.drain(c,m);
+                expect(ai==bi && ad==bd,"reference transfer ledger exact");
+            }
+            legacy_relax(baseline,gx,gy,q,tick);
+            candidate.relax(gx,gy,q,tick);
+            expect(baseline.cells==candidate.cells,"reference relaxation exact cells");
+        }
+    }
+}
+
 }
 int main() {
     using namespace cybersand::pixelboat;
@@ -65,6 +142,7 @@ int main() {
     }
     expect(tank.receive(0,100,0)==0,"zero quantum rejected");
     expect(tank.mass_properties(q,std::numeric_limits<double>::infinity()).mass==0,"invalid density rejected");
+    equivalence_witnesses();
     std::cout<<"{\"suite\":\"pixelboat_compartments\",\"checks\":"<<checks
         <<",\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":"<<failures<<"}\n";
     return failures?1:0;

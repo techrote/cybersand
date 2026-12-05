@@ -75,9 +75,20 @@ struct Compartments {
         // compartment per tick. This conserves integer quantity exactly and
         // permits trim-dependent COM changes; it is not momentum-resolved CFD.
         std::array<std::size_t,kCompartmentCells> order{};
+        std::array<double,kCompartmentCells> potentials{};
         for (std::size_t compartment=0;compartment<kCompartments;++compartment) {
-            for (std::size_t i=0;i<kCompartmentCells;++i) order[i]=compartment*kCompartmentCells+i;
-            const auto potential=[&](std::size_t i){return gx*local_x(i)+gy*local_y(i);};
+            // Empty and saturated isolated compartments are exact fixed points
+            // of both redistribution and lateral levelling, at every attitude.
+            const auto total=quantity(compartment);
+            if (!total || total==kCompartmentCells*static_cast<std::uint64_t>(quantum)) continue;
+            const auto first=compartment*kCompartmentCells;
+            for (std::size_t i=0;i<kCompartmentCells;++i) {
+                order[i]=first+i;
+                potentials[i]=gx*local_x(first+i)+gy*local_y(first+i);
+            }
+            // Compute each potential once, preserving the original arithmetic,
+            // global index tie-break, movement budget and sorted ordering.
+            const auto potential=[&](std::size_t i){return potentials[i-first];};
             std::sort(order.begin(),order.end(),[&](std::size_t a,std::size_t b){
                 const auto pa=potential(a),pb=potential(b);
                 if (pa!=pb) return pa>pb;

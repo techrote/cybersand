@@ -52,7 +52,12 @@ ballast and flooding.
 Hydrostatic redistribution sorts each 84-cell compartment by gravitational
 potential and moves at most two full-cell volumes per semantic tick. It
 conserves integer quantity and permits trim-dependent free-surface center-of-mass
-changes. It does not model resolved internal fluid velocity, slosh momentum,
+changes. Renaissance-003 bypasses redistribution for exactly empty and saturated
+compartments and computes each cell potential once per nontrivial relaxation.
+This changes neither the sort order nor the movement budget, state schema,
+compartment dimensions, or external transfer law. A frozen reference witness
+compares every integer cell across 36,000 relaxation ticks and 12,000 exchange
+ledgers, retaining the original 78,020 checks. It does not model resolved internal fluid velocity, slosh momentum,
 temperature, solutes or pressure. Native Wave retained flux supplies an explicitly
 estimated inlet velocity; skipped observations cannot recover an exact historic
 velocity field. Momentum accounting must use cumulative transfer deltas, including
