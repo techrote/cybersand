@@ -312,6 +312,12 @@ uses the bounded `m5_presentation_status` when available and only asks for nativ
 claim positions when their optional overlay is shown; diagnostic export retains
 the complete status and includes the authored scene identity.
 
+The [R2 graphical review](objectshard-m5-gallery-r2-visual-review.md) preserves
+the sixteen source-bound Linux/Windows images and their display limitations.
+UI containers now request linear filtering to improve fractional-scale text;
+material sprites and the magnifier retain nearest filtering. This correction
+still requires actual rendered Windows review and grants no owner acceptance.
+
 Ambient compact fragments use the loaded native material catalogue's exact RGBA
 colour, matching the coherent pixel before transfer. That palette is read once
 and cached for display; it grants no new material or stateful transfer domain.

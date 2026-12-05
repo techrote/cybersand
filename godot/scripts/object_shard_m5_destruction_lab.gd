@@ -130,6 +130,9 @@ func _make_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var margin := MarginContainer.new()
+	# Text should retain antialiased strokes when the hosted window is scaled
+	# below the 1920x1080 logical canvas. World material pixels stay nearest.
+	margin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	margin.add_theme_constant_override("margin_left",32)
 	margin.add_theme_constant_override("margin_right",32)
@@ -184,6 +187,7 @@ func _make_ui() -> void:
 	_notice.add_theme_color_override("font_color",Color("#e6cf89"))
 	column.add_child(_notice)
 	_detail_scroll = ScrollContainer.new()
+	_detail_scroll.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_detail_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_detail_scroll.clip_contents = true
