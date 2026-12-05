@@ -25,7 +25,13 @@ func return_to_launcher() -> void:
 	# its replacement. Navigation must cancel that pending recovery as well.
 	if (scene != null and scene.scene_file_path != "res://feature_launcher.tscn") \
 		or tree.has_meta("cybersand_playable_recovery"):
-		if scene != null and scene.has_method("cancel_playable_session_recovery"):
+		# A scene with an in-flight owner transaction must acknowledge retirement
+		# before navigation removes its nodes or its recovery metadata. The optional
+		# boolean hook leaves existing void recovery callbacks unchanged.
+		if scene != null and scene.has_method("prepare_feature_navigation_exit"):
+			if not scene.prepare_feature_navigation_exit():
+				return
+		elif scene != null and scene.has_method("cancel_playable_session_recovery"):
 			scene.cancel_playable_session_recovery()
 		if tree.has_meta("cybersand_playable_recovery"):
 			tree.remove_meta("cybersand_playable_recovery")

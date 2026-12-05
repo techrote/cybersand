@@ -1117,6 +1117,13 @@ func _retire_world() -> bool:
 	return retired
 
 
+func prepare_feature_navigation_exit() -> bool:
+	# F2 uses the same authoritative and physical retirement barrier as Reset
+	# and the ordinary-workshop button. A refused exit keeps this Lab available
+	# for explicit completion or cancellation cleanup.
+	return _retire_world()
+
+
 func _renaissance_census(status: Dictionary) -> Array:
 	var counts: Array = Array(_frame.world_material_counts)
 	for shard: Dictionary in _frame.shards:
