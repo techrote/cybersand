@@ -67,6 +67,7 @@ MECHANOGENESIS = {
     "mechanogenesis_equipment": ("machinery_lab/mechanogenesis_equipment.gd", "MECHANOGENESIS_EQUIPMENT "),
     "mechanogenesis_supports": ("machinery_lab/mechanogenesis_supports.gd", "PIXELTANKS_EQUIPMENT_OUTRIGGERS_RESULT "),
     "mechanogenesis_landscapes": ("pixeltanks/test_mechanogenesis_landscapes.gd", "MECHANOGENESIS_LANDSCAPES "),
+    "mechanical_renaissance": ("pixeltanks/test_mechanical_renaissance.gd", "MECHANICAL_RENAISSANCE "),
     "mechanogenesis_expedition": ("pixeltanks/test_mechanogenesis_expedition.gd", "PIXELTANKS_MECHANOGENESIS_EXPEDITION "),
     "mechanogenesis_workshop": ("pixeltanks/test_mechanogenesis_workshop.gd", "PIXELTANKS_MECHANOGENESIS_WORKSHOP "),
 }
@@ -94,6 +95,11 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Incomplete or failed " + name + " assertions")
         if name == "mechanogenesis_quarry_recovery" and (rows[0].get("grade_case") is not True or rows[0].get("assisted_grade") is not True or not rows[0].get("grade_recovery")):
             raise ValueError("Loaded grade recovery was not exercised")
+        if name == "mechanical_renaissance":
+            required = {"mountain_excavation", "floodplain_works", "deep_quarry", "swamp_recovery", "alpine_expedition", "industrial_construction", "cargo_route"}
+            cases = rows[0].get("cases", [])
+            if len(cases) != 7 or {case.get("case") for case in cases} != required or rows[0].get("semantic_steps") != 1680:
+                raise ValueError("Incomplete mechanical renaissance landscape campaign")
         if name == "mechanogenesis_implements":
             required = {"ordinary_terraformer_grade", "ordinary_atlas_crate", "atlas_hook_overload_refusal"}
             cases = rows[0].get("cases", [])
