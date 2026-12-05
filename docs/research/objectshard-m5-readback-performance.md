@@ -119,3 +119,18 @@ material-only partial state, malformed post-step payload and payload-time
 retirement, plus an extra advancement after successful completion. That last
 case preserves the complete prior interval without labelling it a new partial
 transaction. Its separate reader rejects thirteen altered evidence controls.
+
+World exposes a copied stored-payload query containing material, both state
+fields and authoritative temperature. It performs the same lookup and fallback
+rules as the four existing scalar stored queries, including cells hidden by a
+transient mask and ambient temperature when no thermal field exists. Coordinator
+inspection and native debris custody checks use this value to avoid resolving
+the same chunk four times. The scalar methods, Cell storage, solver laws and all
+complete payload comparisons remain unchanged.
+
+The native parity fixture compares both paths across every valid material in
+the compiled catalogue, arbitrary admitted byte states, thermal extrema,
+masked cells, absent chunks, sparse chunks outside the directory and three
+chunk sizes. It explicitly reports the catalogue size: the local qualified
+M5 descendant has 132 slots. This does not claim execution of the separate
+198-slot cumulative catalogue.
