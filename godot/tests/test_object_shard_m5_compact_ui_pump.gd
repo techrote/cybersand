@@ -48,6 +48,10 @@ func pump_state() -> Dictionary:
 				"position":[shard.position_x,shard.position_y],"rotation":shard.rotation,"velocity":[shard.vx,shard.vy,shard.angular_velocity]})
 	var split: Dictionary = status.get("compact_split",{})
 	var retirement: Dictionary = split.get("source_retirement",{})
+	var cancelled: Dictionary = {}
+	for child: Dictionary in retirement.get("cancelled_children",[]):
+		if child.get("body_freed",false):
+			cancelled[str(child.resource_id)] = child
 	var resources: Array[Dictionary] = []
 	for transaction: int in owner._m5_micro_destination._slots:
 		var raw: Dictionary = owner._m5_micro_destination._slots[transaction]
@@ -56,6 +60,8 @@ func pump_state() -> Dictionary:
 		# An acknowledged freed RID must not be read through the engine again.
 		if retirement.get("body_freed",false) and str(retirement.resource_id)==row.resource_id:
 			row["retirement"] = retirement.duplicate(true)
+		elif cancelled.has(row.resource_id):
+			row["retirement"] = cancelled[row.resource_id].duplicate(true)
 		else:
 			var pose: Transform2D = PhysicsServer2D.body_get_state(raw.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
 			var velocity: Vector2 = PhysicsServer2D.body_get_state(raw.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
