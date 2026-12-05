@@ -56,6 +56,16 @@ the same scene, confirm native readback, measure frame pacing and capture
 concurrent native ledgers. Save before replacing a canvas. Compare only matched
 gas policy and worker/core geometry. Runtime source-match is mandatory.
 
+## Source-scoped CI campaign
+
+The branch-local push workflow `water-dynamics-006-native.yml` checks the
+canonical gallery and compiles the real native benchmark on Ubuntu 24.04.
+It runs compact and large scenes across the eleven profiles and captures raw
+timings, configuration, geometry and quantity records. The short campaign is
+not a substitute for the full 600-tick counterbalanced matrix or actual
+application qualification. Artifacts are CI-only; no published runtime,
+production default, or merge authority is granted.
+
 ## Status and handoffs
 
 - Gallery and profile source: authored; engine compilation, stage/apply tests,

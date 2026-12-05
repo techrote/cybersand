@@ -46,6 +46,30 @@ def sha256(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
+def profile_matches(config, profile):
+    if len(config) != 1:
+        return False
+    c = {k: int(v) for k, v in config[0].items()}
+    wave = profile.startswith("wave")
+    bulk = profile.startswith("pf_")
+    pour = {"pf_pour": 8, "pf_inertia": 8, "pf_industrial": 24, "pf_high": 16}.get(profile, 0)
+    inertia = profile in ("pf_inertia", "pf_heavy", "pf_high")
+    if (c["wave"] != wave or c["pressure"] != profile.startswith("pf")
+            or c["bulk"] != bulk or c["pour"] != pour or c["inertia"] != inertia
+            or c["ballistic"] != (wave or pour > 0) or c["face"] != 0):
+        return False
+    if wave:
+        rounds, coast, speed, budget, capacity = {
+            "wave": (2, 32, 256, 128, 4096),
+            "wave_fast": (3, 256, 512, 1024, 32768),
+            "wave_balanced": (2, 128, 384, 512, 32768),
+        }[profile]
+        return c["spill"] == 1 and (c["rounds"], c["coast"], c["speed"], c["budget"], c["capacity"]) == (
+            rounds, coast, speed, budget, capacity)
+    if pour:
+        return c["capacity"] == (32768 if inertia else 4096)
+    return True
+
 def validated(result, hydro, ticks, total, expected_hydro, scene, workers, fine, samples):
     if len(result) != 1 or len(ticks) != total:
         return False
@@ -87,6 +111,8 @@ def main():
     if (a.ticks <= 0 or a.warmup < 0 or a.hydro < 0 or a.repeat < 1 or a.timeout <= 0
             or any(not 1 <= n <= 32 for n in a.workers)):
         p.error("invalid bounds")
+    if any(len(items) != len(set(items)) for items in (a.scene, a.profile, a.workers, a.fine)):
+        p.error("duplicate matrix selection")
     bench = a.bench.resolve(strict=True)
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -106,7 +132,7 @@ def main():
                 hydro = a.hydro if lane == "behavior" else 0
                 cmd = [str(bench), scene, f"data={DATA}", f"workers={workers}", f"fine={fine}",
                        f"ticks={a.ticks}", f"warmup={a.warmup}", f"hydro={hydro}", f"verify={hydro}",
-                       f"csv={csv_path}", "ledger=1", "gas=0", *PROFILES[profile]]
+                       f"csv={csv_path}", "ledger=1", "gas=0", "campaign=1", *PROFILES[profile]]
                 probe = PROBES[scene.removesuffix("-canvas")]
                 cmd += [f"probe_{key}={value}" for key, value in zip(("x", "y", "w", "h"), probe)]
                 row = dict(key=key, command=cmd, profile=profile, scene=scene, workers=workers,
@@ -117,15 +143,16 @@ def main():
                     (out / (key + ".stderr")).write_text(result.stderr, encoding="utf-8")
                     rr = records(result.stdout, "RESULT")
                     hh = records(result.stdout, "HYDRO")
-                    row.update(exit_code=result.returncode, result=rr, hydro=hh)
+                    cc = records(result.stdout, "CONFIG")
+                    row.update(exit_code=result.returncode, result=rr, hydro=hh, config=cc)
                     with csv_path.open(newline="", encoding="utf-8") as stream:
                         ticks = list(csv.DictReader(stream))
                     total = a.ticks + a.warmup
                     expected = [0] + list(range(hydro, total + 1, hydro)) if hydro else []
                     if hydro and expected[-1] != total:
                         expected.append(total)
-                    if result.returncode == 0 and validated(rr, hh, ticks, total, expected,
-                                                            scene, workers, fine, a.ticks):
+                    if (result.returncode == 0 and profile_matches(cc, profile)
+                            and validated(rr, hh, ticks, total, expected, scene, workers, fine, a.ticks)):
                         row["status"] = "EXECUTED"
                 except (OSError, KeyError, ValueError, subprocess.TimeoutExpired) as error:
                     row["error"] = repr(error)

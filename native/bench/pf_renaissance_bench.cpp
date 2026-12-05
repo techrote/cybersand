@@ -347,6 +347,17 @@ int main(int argc, char** argv) {
         }
         const auto cfg = make_config(a, scene.width, scene.height);
         World world(cfg);
+        if (a.num("campaign", 0) != 0) {
+            const auto& actual = world.config();
+            const auto& w = actual.wave_flow;
+            std::cout << "CONFIG wave=" << w.enabled << " rounds=" << static_cast<int>(w.substeps)
+                      << " coast=" << w.coast << " spill=" << w.spill.enabled
+                      << " speed=" << w.spill.launch_speed << " budget=" << w.spill.launch_budget
+                      << " pressure=" << world.pressure_flow_enabled() << " bulk=" << actual.pressure_bulk_transport
+                      << " pour=" << static_cast<int>(actual.pressure_bulk_ballistic_pour) << " inertia=" << actual.pressure_bulk_inertia
+                      << " ballistic=" << actual.ballistic_water.enabled << " capacity=" << actual.ballistic_water.capacity
+                      << " face=" << actual.ballistic_water.face_release << '\n';
+        }
         const RectI64 extent{0, 0, scene.width, scene.height};
         world.reserve_region(extent);
         for (const auto& r : scene.rects)
