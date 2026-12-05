@@ -345,7 +345,7 @@ jobs:
           $Engine = Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe'
           $Project = Join-Path $Installed 'godot'
           New-Item -ItemType Directory -Force build/renaissance-evidence | Out-Null
-          python tools/pixelflyers/compare_coupled_mixed.py --godot $Engine --project $Project --native-manifest (Join-Path $Project 'addons/cybersand_native/bin/runtime-provenance.json') --output build/renaissance-evidence/mixed
+          python tools/pixelflyers/compare_coupled_mixed.py --godot $Engine --project $Project --native-manifest (Join-Path $Project 'addons/cybersand_native/runtime-provenance.json') --output build/renaissance-evidence/mixed
           $Mixed = $LASTEXITCODE
           python tools/pixelflyers/run_sustained_expeditions.py --godot $Engine --project $Project --output build/renaissance-evidence/routes
           $Sustained = $LASTEXITCODE

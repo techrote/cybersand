@@ -47,6 +47,8 @@ func sustain() -> void:
 	var samples := {"worker_ms":[],"rapier_ms":[],"aero_usec":[],"air_usec":[],"headless_frame_usec":[]}
 	var start_usec := Time.get_ticks_usec()
 	var prior_frame: int = start_usec
+	var frame_intervals_seen := 0
+	var frame_cursor := 0
 	var max_x: float = origin.x
 	var min_y: float = origin.y
 	var max_y: float = origin.y
@@ -69,7 +71,14 @@ func sustain() -> void:
 	if not glide: key(KEY_W,true)
 	while Time.get_ticks_msec()<deadline:
 		var now: int = Time.get_ticks_usec()
-		samples.headless_frame_usec.append(now-prior_frame)
+		# Fixed ring: retain at most 8192 headless intervals, including late
+		# stalls, without unbounded growth during slow or uncapped runs.
+		if samples.headless_frame_usec.size()<8192:
+			samples.headless_frame_usec.append(now-prior_frame)
+		else:
+			samples.headless_frame_usec[frame_cursor] = now-prior_frame
+			frame_cursor = (frame_cursor+1)%8192
+		frame_intervals_seen+=1
 		prior_frame = now
 		if host._physical_epoch!=epoch or host.physical_actor_session.get_instance_id()!=session_id:
 			continuous = false
@@ -142,6 +151,7 @@ func sustain() -> void:
 		"cargo_before":first_cargo,"cargo_after":last_cargo,"loaded_samples":loaded_samples,"cargo_ledger_closed":ledger_ok,
 		"native_wet_samples":wet_samples,"landing_status":"NOT_RUN","delivery_status":"NOT_RUN",
 		"godot_tracked_static_peak_bytes":static_peak,"timings":timings,
+		"headless_frame_intervals_seen":frame_intervals_seen,"headless_frame_window":"latest bounded 8192 intervals",
 		"scope":"Stock launch and actual held inputs; optional stock attitude/glide assistance; no postlaunch relocation. "
 			+"Twenty semantic seconds requested. Progress and destination separate; native wet area is not qualified landing. "
 			+"Frame intervals are headless process cadence, not rendering FPS."}

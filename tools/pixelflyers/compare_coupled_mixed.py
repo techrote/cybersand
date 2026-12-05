@@ -95,8 +95,18 @@ def prepare(source, destination, revision, head):
 def execute(engine, project, output, revision, runtime_hash, run_index):
     log = output / f"{run_index:02d}-mixed.log"
     evidence = output / f"{run_index:02d}-workbench.json"
+    # Separate writable XDG roots on POSIX, and request distinct application
+    # data roots on Windows (the platform may resolve known-folder APIs).
+    user_root = output / f"{run_index:02d}-user"
+    for subdir in ("data", "config", "cache", "appdata", "localappdata"):
+        (user_root / subdir).mkdir(parents=True)
     env = os.environ | {"CYBERSAND_SOURCE_REVISION": revision,
-                        "PIXELFLYERS_WORKBENCH_EVIDENCE": str(evidence)}
+                        "PIXELFLYERS_WORKBENCH_EVIDENCE": str(evidence),
+                        "XDG_DATA_HOME": str(user_root/"data"),
+                        "XDG_CONFIG_HOME": str(user_root/"config"),
+                        "XDG_CACHE_HOME": str(user_root/"cache")}
+    if os.name == "nt":
+        env.update({"APPDATA": str(user_root/"appdata"), "LOCALAPPDATA": str(user_root/"localappdata")})
     command = [str(engine), "--headless", "--path", str(project), "--script",
                "res://tests/"+SUITE, "--", "--pixelflyers", "--pixelflyers-mixed-only"]
     row = {"source_commit": revision, "order": run_index, "status": "FAIL",
