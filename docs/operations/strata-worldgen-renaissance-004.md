@@ -1,3 +1,13 @@
+---
+title: Strata Worldgen Renaissance 004 candidate
+status: Planned
+document-kind: guide
+scope: Experimental branch source and outstanding qualification for seeded layered environments; not accepted production behavior
+canonical-for: [strata-worldgen-004-candidate]
+last-reviewed: 2026-12-05
+related-documents: [../systems/strata-environments.md, ../systems/strata-workbench.md, ../systems/strata-optics.md, ramcache-strata-integration.md]
+---
+
 # Strata Worldgen Renaissance 004 — experimental candidate
 
 Disposition: **Draft / HOLD**. Base: `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`. Accepted #785 and GEN-007 are the foundation, not evidence of qualification of this successor.
