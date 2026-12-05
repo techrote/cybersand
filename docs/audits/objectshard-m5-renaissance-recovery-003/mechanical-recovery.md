@@ -158,3 +158,38 @@ including compound bodies. Neither donor path applies to the demonstrated
 case0291 boundary condition. No selected runtime or backend source was replaced.
 The frozen fixed-ball donor remains a separate possible consumer handoff, with
 its original limitations; the experimental dynamic patch is not admitted here.
+
+## Registered continuing-lifecycle stress extension
+
+The remaining 280 original comparison identities do not have an unchanged-
+condition admission path in the recovered compact/full or native/full apparatus.
+Those identities require moving native projection, non-RedBrick or wet compact
+transfer, over-capacity geometry, or a new obstruction protocol. This checkpoint
+does not substitute a favorable subset or claim new original-case coverage.
+
+The separate `M5-R3-same-world-recut-natural-reuse-003` witness is registered
+before its first actual execution. It authors one 512×1024 World with sixteen
+full coherent bodies, the unchanged four compact slots, three 110-cell compact
+source parents, one 110-cell native source parent and twelve nine-cell roster
+members. Four explicitly authored bridge cells are removed. Fifteen native atoms
+are admitted first into a spatially separate fall channel. Three consecutive
+compact cycles each transfer fifteen cells, recut one authored cell into two
+seven-cell children, wait at most sixty actual intervals for the unchanged
+natural rest predicates, deposit both exact child inventories and acknowledge
+actual physical retirement before the next cycle.
+
+Full reserve bodies start with authored zero gravity; released compacts use the
+existing owner gravity of 156 cells/s². Separation uses the existing thirteen-
+interval bounded horizontal impulse sequence. Every interval uses four selected
+Rapier segments. Native gravity and native motion bounds are unchanged. No
+compact pose, velocity, sleep flag, projection tolerance or rest predicate is
+forced. The native channel has a separate lower floor so the earlier fifteen
+claims can remain active during all three compact lifecycles.
+
+The new independent reader checks the declared extent, exact original/native/
+compact material partition, full and compact actual geometry, all earlier native
+serials and direct material readbacks, native momentum ledger, natural support,
+backend resource retirement and strictly advancing reused slot generations.
+It also retains all refused rest preparations and the exact completed native and
+mechanical clocks. First execution is `NOT_RUN` at this registration checkpoint;
+its later source-bound execution must report actual success or failure separately.
