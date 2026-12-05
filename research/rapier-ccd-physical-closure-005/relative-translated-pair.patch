@@ -1,0 +1,148 @@
+--- a/src/dynamics/ccd/sweeps.rs
++++ b/src/dynamics/ccd/sweeps.rs
+@@ -699,6 +699,100 @@
+     }
+ }
+ 
++/// CCD005 experimental restricted relative translation. Never widen the shared
++/// broad phase: candidate bounds live only for this completed mechanical step.
++#[cfg(feature = "dim2")]
++pub(super) struct RelativePairHit {
++    pub(super) mover: RigidBodyHandle,
++    pub(super) target: RigidBodyHandle,
++    pub(super) fraction: Real,
++}
++
++#[cfg(feature = "dim2")]
++fn constant_translation(rb: &RigidBody) -> bool {
++    rb.pos.position.rotation == rb.pos.next_position.rotation
++        && rb.ccd_vels.angvel == 0.0
++        && rb.vels.angvel == 0.0
++        && rb.forces.torque == 0.0
++        && rb.forces.user_torque == 0.0
++}
++
++#[cfg(feature = "dim2")]
++pub(super) fn relative_translated_pairs(
++    bullets: &[RigidBodyHandle],
++    bodies: &RigidBodySet,
++    colliders: &ColliderSet,
++    dispatcher: &dyn QueryDispatcher,
++) -> Vec<RelativePairHit> {
++    // This research path intentionally defers dense and competing-pair cohorts.
++    // No truncation to an arbitrary first subset. The ordinary solver remains
++    // authoritative for unsupported rotation, compounds, joints and contacts.
++    if bullets.is_empty() || bullets.len() > 64 {
++        return Vec::new();
++    }
++    let mut targets = Vec::new();
++    for (ch, co) in colliders.iter_enabled() {
++        let Some(parent) = co.parent.as_ref() else { continue };
++        let Some(rb) = bodies.get(parent.handle) else { continue };
++        if !rb.is_dynamic() || is_bullet(rb) || rb.colliders.0.len() != 1
++            || !constant_translation(rb) || co.is_sensor()
++            || !co.flags.active_hooks.is_empty()
++            || !matches!(co.shape.as_ref().as_typed_shape(), TypedShape::Cuboid(_))
++        { continue; }
++        let start = rb.pos.position * parent.pos_wrt_parent;
++        let end = rb.pos.next_position * parent.pos_wrt_parent;
++        if start.translation == end.translation { continue; }
++        let bounds = co.shape.compute_aabb(&start).merged(&co.shape.compute_aabb(&end));
++        targets.push((ch, parent.handle, start, end, bounds));
++        if targets.len() > 256 { return Vec::new(); }
++    }
++    let mut hits = Vec::new();
++    for &handle in bullets {
++        let rb = &bodies[handle];
++        if rb.colliders.0.len() != 1 || !constant_translation(rb) { continue; }
++        let ch = rb.colliders.0[0];
++        let co = &colliders[ch];
++        let Some(parent) = co.parent.as_ref() else { continue };
++        if !co.is_enabled() || co.is_sensor() || !co.flags.active_hooks.is_empty()
++            || !matches!(co.shape.as_ref().as_typed_shape(), TypedShape::Ball(_))
++        { continue; }
++        let start = rb.pos.position * parent.pos_wrt_parent;
++        let end = rb.pos.next_position * parent.pos_wrt_parent;
++        let bounds = co.shape.compute_aabb(&start).merged(&co.shape.compute_aabb(&end));
++        for &(target_ch, target_handle, target_start, target_end, target_bounds) in &targets {
++            if handle == target_handle || !bounds.intersects(&target_bounds) { continue; }
++            let target = &colliders[target_ch];
++            if !co.flags.collision_groups.test(target.flags.collision_groups)
++                || !co.flags.solver_groups.test(target.flags.solver_groups) { continue; }
++            let pose = target_start.inv_mul(&start);
++            let motion = target_start.inverse_transform_vector(
++                (end.translation - start.translation)
++                - (target_end.translation - target_start.translation),
++            );
++            if motion == Vector::ZERO { continue; }
++            // Existing overlap/contact belongs to the regular contact solver.
++            if !matches!(dispatcher.contact(&pose, target.shape.as_ref(), co.shape.as_ref(), 0.0), Ok(None)) {
++                continue;
++            }
++            let options = parry::query::ShapeCastOptions {
++                max_time_of_impact: 1.0,
++                stop_at_penetration: false,
++                ..Default::default()
++            };
++            if let Ok(Some(hit)) = dispatcher.cast_shapes(
++                &pose, motion, target.shape.as_ref(), co.shape.as_ref(), options,
++            ) {
++                let f = hit.time_of_impact;
++                if hit.status == parry::query::ShapeCastStatus::Converged
++                    && f.is_finite() && f > 0.0 && f < 1.0 {
++                    hits.push(RelativePairHit { mover: handle, target: target_handle, fraction: f });
++                    if hits.len() > 256 { return Vec::new(); }
++                }
++            }
++        }
++    }
++    hits
++}
+ /// Fake hook that simply detects if hooks are enabled during CCD.
+ ///
+ /// This lets us know if another pass is needed when the hooks are non-sync.
+--- a/src/dynamics/ccd/ccd_solver.rs
++++ b/src/dynamics/ccd/ccd_solver.rs
+@@ -261,6 +261,42 @@
+                     )
+                 })
+             };
++            // CCD005: a relative cast is meaningful only if both bodies occupy
++            // the same TOI. Do not clamp just the bullet against the target's
++            // future pose. Disjoint pairs only; competing impacts are deferred.
++            #[cfg(feature = "dim2")]
++            let mut bullet_results = bullet_results;
++            #[cfg(feature = "dim2")]
++            {
++                let pairs = super::sweeps::relative_translated_pairs(
++                    &bullets, bodies, colliders, narrow_phase.query_dispatcher(),
++                );
++                for pair in &pairs {
++                    if pairs.iter().filter(|p| p.mover == pair.mover || p.target == pair.target).count() != 1 {
++                        continue;
++                    }
++                    if all_results.iter().any(|r| r.handle == pair.target && r.fraction < 1.0) {
++                        continue; // Target was already clamped by a fixed obstacle.
++                    }
++                    let Some(mover) = bullet_results.iter_mut().find(|r| r.handle == pair.mover) else { continue };
++                    if mover.fraction <= pair.fraction { continue; }
++                    mover.fraction = pair.fraction;
++                    if let Some(target) = all_results.iter_mut().find(|r| r.handle == pair.target) {
++                        target.fraction = pair.fraction;
++                        Self::apply_clamps(bodies, core::slice::from_ref(target));
++                    } else {
++                        let target = BodyContinuousResult {
++                            handle: pair.target, fraction: pair.fraction, pseudo_hits: Vec::new(),
++                        };
++                        Self::apply_clamps(bodies, core::slice::from_ref(&target));
++                        all_results.push(target);
++                    }
++                    #[cfg(feature = "std")]
++                    if std::env::var_os("CYBERSAND_CCD005_PAIRS").is_some() {
++                        std::eprintln!("CCD005_PAIR_CLAMP mover={:?} target={:?} fraction={}", pair.mover, pair.target, pair.fraction);
++                    }
++                }
++            }
+             Self::apply_clamps(bodies, &bullet_results);
+             all_results.extend(bullet_results);
+         }
