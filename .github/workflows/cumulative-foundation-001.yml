@@ -45,6 +45,10 @@ jobs:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
+      - name: Check focused selector against real registry before expensive compilation
+        timeout-minutes: 5
+        run: python3 tools/ci/test_windows_godot_regressions.py ArchitectureFocusTests
+
       - name: Acquire exact committed Windows Rapier once for this attempt
         timeout-minutes: 10
         shell: bash

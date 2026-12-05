@@ -1,4 +1,4 @@
-# CUMULATIVE-FOUNDATION-PREFLIGHT-001 — checkpoint F1
+# CUMULATIVE-FOUNDATION-PREFLIGHT-001 — checkpoint F2
 **Experimental / Draft / HOLD.** Do not merge or promote. No ObjectShard R5, native product changes, runtime pointer changes, default change or physical owner acceptance.
 
 ## Authenticated base
@@ -31,6 +31,9 @@ Earlier same-host matched observation [47361202959](https://github.com/techrote/
 
 ## Complete original campaign census
 The two pages of run 47475732988 contain 104 unique jobs: 95 successes, six failures, three skips. The first-page count was not the full campaign. Preserve Architecture Windows shard 1, Water composition native Windows shard 0, mature Megaflora performance Windows shard 31 and Linux shard 28, and both aggregate coverage/custody refusals. The #905 11-job delivery campaign is a different scope, not a complete historical Godot regression comparison.
+
+## Fresh hosted checkpoint and correction
+F0 run [47573188567](https://github.com/techrote/cybersand/actions/runs/47573188567): exact-source Windows GDExtension build PASS; candidate artifact [15955575390](https://github.com/techrote/cybersand/actions/runs/47573188567/artifacts/15955575390), ZIP SHA-256 ed1003392584914d5889e789acbf99b87caeea2b6ca2361a237c1b565e25f83c. Windows source checkout, Rapier custody and candidate verification passed. The new synthetic selector tests then failed because they erroneously marked the headless native flagship case as requiring display. No fresh Godot import or route execution occurred; this is an apparatus failure, not a product regression. F2 uses the actual registry display classification and adds a current-discovery/component-order test, plus a pre-build selector guard. F1 run [47573777893](https://github.com/techrote/cybersand/actions/runs/47573777893) retains its original outcome; do not relabel it. All subsequent qualification remains open until execution receipts exist.
 
 ## Historical runtime custody
 Exact #932 source-build artifact 15913767912 (Windows), ZIP SHA-256 c09eec23429c118688289c0e50aeaeb4c5f0c55f8bf5fd3140703442809123d7; 15913483213 (Linux), ZIP SHA-256 86fdddadc85c01a7f4d3eaec4c5c6143fa3b36e6930cfdc8be88a39b9f96ae61. Historical evidence, not new checkpoint qualification. Windows tested native DLL SHA-256 038a65c5d3015e0094096d2a5f06fd8a056a578261aba4e35d84a39dbc1caaaa; Rapier 8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22. Preserve existing manifests; no stale pointer import.
