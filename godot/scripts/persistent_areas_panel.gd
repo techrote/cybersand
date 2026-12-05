@@ -11,6 +11,8 @@ signal retry_requested
 signal recovery_requested
 signal cache_configuration_requested(configuration: Dictionary)
 signal prefetch_requested(area_id: String)
+signal prefetch_hovered(area_id: String)
+signal prefetch_unhovered(area_id: String)
 signal eviction_requested
 signal diagnostics_requested
 signal recoverable_save_requested
@@ -71,7 +73,7 @@ func _ready() -> void:
 	var travel := HFlowContainer.new()
 	travel.add_theme_constant_override("h_separation",6)
 	add_child(travel)
-	_identity.text = "PERSISTENT AREAS / experimental"
+	_identity.text = "EXPEDITION / experimental" if expedition else "PERSISTENT AREAS / experimental"
 	_identity.add_theme_font_size_override("font_size",15)
 	travel.add_child(_identity)
 	for area: Dictionary in area_specs:
@@ -80,7 +82,11 @@ func _ready() -> void:
 			func() -> void: travel_requested.emit(area_id))
 		button.name = "Travel_" + area_id
 		button.tooltip_text = area.help + ("\nEditor exits: " + ", ".join(Connectivity.adjacent(area_id,true)) if expedition else "")
-		button.mouse_entered.connect(func() -> void: prefetch_requested.emit(area_id))
+		if expedition:
+			button.mouse_entered.connect(func() -> void: prefetch_hovered.emit(area_id))
+			button.mouse_exited.connect(func() -> void: prefetch_unhovered.emit(area_id))
+		else:
+			button.mouse_entered.connect(func() -> void: prefetch_requested.emit(area_id))
 		_area_buttons[area_id] = button
 	_button(travel,"Details / limits",_open_details)
 	_button(travel,"RAM cache…",_open_cache)
@@ -277,7 +283,7 @@ func update_state(state: Dictionary) -> void:
 	var busy := bool(state.get("busy",false))
 	var ready := bool(state.get("ready",false))
 	var lifecycle := str(state.get("state","Loading"))
-	_identity.text = "PERSISTENT / %s" % ("%s · %s" % [area.letter,area.label] if not area.is_empty() else lifecycle)
+	_identity.text = "%s / %s" % ["EXPEDITION" if expedition else "PERSISTENT", ("%s · %s" % [area.letter,area.label] if not area.is_empty() else lifecycle)]
 	for id: String in _area_buttons:
 		_area_buttons[id].disabled = busy or not ready or id == area_id
 	_clock.text = "Game %.2f s · Area %.2f s · Debt %.2f s" % [
@@ -404,6 +410,8 @@ func _refresh_cache() -> void:
 	var decision: Dictionary = state.get("prediction_selection",{})
 	if bool(configuration.get("prefetch",false)) and not decision.is_empty():
 		lines.append("Automatic prediction: "+str(decision.get("summary","")))
+		if expedition:
+			lines.append("  Explicit preparation: %s; transient hover: %s" % [str(decision.get("explicit_intent","")),str(decision.get("hover_hint",""))])
 		for id: String in decision.get("skipped",{}):
 			lines.append("  %s: %s" % [id.to_upper(),str(decision.skipped[id])])
 	_cache_areas.text = "\n".join(lines)

@@ -87,6 +87,9 @@ var _last_background_msec := 0
 var _background_requested := false
 var _recent_areas: Array[String] = []
 var _prefetch_intent := ""
+var _hover_intent := ""
+var _hover_due_msec := 0
+const HOVER_DWELL_MSEC := 250
 var _prefetch_state: Dictionary = {"status":"idle","message":"Disabled"}
 var _prefetch_sequence := 0
 var _prefetch_cancel := false
@@ -118,10 +121,10 @@ var _io_metrics := {"profile_read_calls":0,"profile_read_bytes":0,"native_deseri
 	"prefetch_hits":0,"prefetch_missed_deadlines":0,"prefetch_native_ticks":0,"recovery_publications":0}
 
 
-func setup(controller: Control) -> void:
+func setup(controller: Control, profile_selection: int = -1) -> void:
 	host = controller
 	name = "PersistentAreasController"
-	_expedition = "--persistent-expedition" in OS.get_cmdline_user_args()
+	_expedition = ("--persistent-expedition" in OS.get_cmdline_user_args()) if profile_selection<0 else profile_selection==1
 	_area_ids = AreaClock.EXPEDITION_IDS if _expedition else AreaClock.AREA_IDS
 	clock = AreaClock.fresh(_area_ids)
 	panel = AreaPanel.new()
@@ -140,6 +143,8 @@ func setup(controller: Control) -> void:
 	panel.recovery_requested.connect(request_recovery)
 	panel.cache_configuration_requested.connect(request_cache_configuration)
 	panel.prefetch_requested.connect(request_prefetch)
+	panel.prefetch_hovered.connect(request_hover_prefetch)
+	panel.prefetch_unhovered.connect(clear_hover_prefetch)
 	panel.eviction_requested.connect(request_eviction)
 	panel.diagnostics_requested.connect(export_diagnostics)
 	panel.recoverable_save_requested.connect(request_save_recoverable)
@@ -238,14 +243,17 @@ func _reset_prediction_origin() -> void:
 	_prediction_origin_area = active_area
 	_previous_camera = host.camera_origin
 	_prefetch_intent = ""
+	_hover_intent = ""
+	_hover_due_msec = 0
 	_prediction_retry_after.clear()
 	_prediction_selection.clear()
 
 
 func _sample_prediction(now_msec: int) -> void:
 	_reset_prediction_origin()
+	var hover := _hover_intent if now_msec>=_hover_due_msec else ""
 	var candidates := Connectivity.rank(active_area,host.camera_origin,Vector2(host.current_view_size),
-		_previous_camera,_prefetch_intent,_recent_areas,_expedition)
+		_previous_camera,_prefetch_intent,_recent_areas,_expedition,hover)
 	_previous_camera = host.camera_origin
 	var observations := {}
 	for candidate: Dictionary in candidates:
@@ -265,7 +273,7 @@ func _sample_prediction(now_msec: int) -> void:
 	_prediction_selection = {"selected_area":str(selected.get("area_id","")),"priority":int(selected.get("priority",0)),
 		"summary":("No useful automatic preparation." if selected.is_empty() else
 			"Preparing %s: %s" % [str(selected.area_id).to_upper(),str(selected.reason)]),
-		"skipped":choice.skipped}
+		"skipped":choice.skipped,"explicit_intent":_prefetch_intent,"hover_hint":hover}
 	if not selected.is_empty(): _request_prediction(selected)
 
 
@@ -443,6 +451,8 @@ func request_cancel() -> void:
 	_prefetch_cancel = true
 	if not busy:
 		_prefetch_intent = ""
+		_hover_intent = ""
+		_hover_due_msec = 0
 		_last_prediction_msec = maxi(_last_prediction_msec,Time.get_ticks_msec()+PREDICTION_RETRY_MSEC)
 		if _prefetch_token>0: host.simulation_worker.persistent_prefetch_cancel(_prefetch_token)
 		return
@@ -1696,6 +1706,22 @@ func export_diagnostics() -> void:
 	file.close()
 	message = "Diagnostics exported to "+path
 	_refresh_panel()
+
+
+# A quick pointer crossing is not an explicit preparation request. It may
+# influence the next bounded scheduler sample only after dwell, never launch
+# work synchronously in the frame of a normal travel click.
+func request_hover_prefetch(area_id: String) -> void:
+	if not _expedition or busy or not active_ready or not area_id in Connectivity.adjacent(active_area,true): return
+	_reset_prediction_origin()
+	_hover_intent = area_id
+	_hover_due_msec = Time.get_ticks_msec()+HOVER_DWELL_MSEC
+
+
+func clear_hover_prefetch(area_id: String) -> void:
+	if _hover_intent!=area_id: return
+	_hover_intent = ""
+	_hover_due_msec = 0
 
 
 func request_prefetch(area_id: String) -> bool:

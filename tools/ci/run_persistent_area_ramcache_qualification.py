@@ -200,6 +200,9 @@ class Campaign(donor.Campaign):
                      marker="GEN006_CLOCK", timeout=300)
             self.run("expedition-prediction-ledger", self.command("test_persistent_area_cache.gd"),
                      marker="GEN006_RAMCACHE_CACHE", timeout=300)
+            self.run("expedition-launcher", self.command("fixtures/persistent_area_expedition_launcher.gd",
+                     ["--persistent-start-paused"], not self.args.headless),
+                     marker="GEN006_EXPEDITION_LAUNCHER", timeout=420)
             self.run("expedition-immutable-validation", self.command("test_persistent_area_store.gd",
                      ["--store-mode=expedition-validation",
                       f"--store-profile={self.output / 'expedition-validation-profile'}"]),

@@ -3,10 +3,15 @@ extends "res://scripts/main.gd"
 # Opt-in host: the ordinary Main scene and worker remain the gameplay owner.
 const PersistentController = preload("res://scripts/persistent_areas_controller.gd")
 var persistent_areas: Node
+@export var expedition_profile := false
 var _persistent_auto_accept_quit := true
 
 
 func _ready() -> void:
+	# Explicit launcher selection wins over process-wide CLI flags on return.
+	# Direct scene launch with the existing expedition flag remains supported.
+	var selected := str(get_tree().get_meta("cybersand_feature",""))
+	var expedition := expedition_profile or (selected!="persistent_areas" and "--persistent-expedition" in OS.get_cmdline_user_args())
 	_persistent_auto_accept_quit = get_tree().auto_accept_quit
 	get_tree().auto_accept_quit = false
 	get_tree().set_meta("cybersand_feature","shared_workbench")
@@ -22,7 +27,7 @@ func _ready() -> void:
 	get_tree().set_meta("cybersand_feature","persistent_areas")
 	persistent_areas = PersistentController.new()
 	add_child(persistent_areas)
-	persistent_areas.setup(self)
+	persistent_areas.setup(self,1 if expedition else 0)
 
 
 func persistent_bootstrap_pending() -> bool:

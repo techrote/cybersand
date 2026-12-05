@@ -10,6 +10,9 @@ on:
       - 'godot/scripts/persistent_area*.gd'
       - 'godot/tests/test_persistent_area*.gd'
       - 'godot/tests/fixtures/persistent_area_expedition_endurance.gd'
+      - 'godot/tests/fixtures/persistent_area_expedition_launcher.gd'
+      - 'godot/scripts/feature_launcher.gd'
+      - 'godot/persistent_expedition.tscn'
   workflow_dispatch:
 
 permissions:

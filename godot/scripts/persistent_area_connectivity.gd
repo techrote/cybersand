@@ -47,7 +47,7 @@ static func adjacent(area_id: String, expedition: bool = false) -> Array[String]
 
 
 static func rank(area_id: String, view_origin: Vector2, view_size: Vector2,
-		previous_origin: Vector2, explicit_intent: String = "", recent: Array = [], expedition: bool = false) -> Array[Dictionary]:
+		previous_origin: Vector2, explicit_intent: String = "", recent: Array = [], expedition: bool = false, hover_intent: String = "") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if not AREAS.has(area_id) and not (expedition and area_id in EXPEDITION_IDS): return result
 	var centre := view_origin + view_size * 0.5
@@ -65,6 +65,9 @@ static func rank(area_id: String, view_origin: Vector2, view_size: Vector2,
 			if motion.length_squared() > 0.01 and motion.normalized().dot(edge.direction) > 0.25:
 				priority = 70
 				reason = "camera moving toward authored exit"
+		if expedition and str(edge.to)==hover_intent:
+			priority = 80
+			reason = "transient hovered destination"
 		if str(edge.to) == explicit_intent:
 			priority = 100
 			reason = "explicit destination intent"

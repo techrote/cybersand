@@ -398,6 +398,22 @@ func exercise_prediction_policy() -> void:
 	check(not Connectivity.should_cancel_private({"area_id":"b","priority":10},ranked,observations,""),
 		"already-ready alternative cannot provoke speculative cancellation")
 
+	# A hovered destination can rank strongly without being an exclusive
+	# explicit intent. Leaving it restores directional priorities.
+	var hovered := Connectivity.rank("a",Vector2(400,180),Vector2(96,96),Vector2(350,180),"",[],true,"g")
+	check(hovered[0].area_id=="g" and hovered[0].priority==80,"expedition hover is a transient nonexclusive rank")
+	var released := Connectivity.rank("a",Vector2(400,180),Vector2(96,96),Vector2(350,180),"",[],true)
+	check(released[0].area_id=="b" and released[0].priority==70,"released hover restores camera-direction ranking")
+	var manual := Connectivity.rank("a",Vector2(400,180),Vector2(96,96),Vector2(350,180),"b",[],true,"g")
+	check(manual[0].area_id=="b" and manual[0].priority==100,"explicit preparation outranks hover")
+	var hints := {"b":{"residency":"COLD","debt_ticks":0,"can_prepare":true},
+		"c":{"residency":"COLD","debt_ticks":0,"can_prepare":true},
+		"g":{"residency":"HOT","debt_ticks":0,"can_prepare":true}}
+	check(Connectivity.select_prediction(hovered,hints,{},1000).selected.area_id=="b",
+		"ready hovered area does not block useful camera-directed preparation")
+	var legacy := Connectivity.rank("a",Vector2(400,180),Vector2(96,96),Vector2(350,180),"",[],false,"c")
+	check(legacy[0].area_id=="b" and legacy[0].priority==70,"legacy ignores expedition hover feature")
+
 
 func finish() -> void:
 	print("GEN006_RAMCACHE_CACHE checks=",checks," failures=",failures)
