@@ -1,8 +1,8 @@
 ---
 title: ObjectShard M5 exact readback performance
-status: Experimental
+status: Current
 document-kind: reference
-scope: Derived payload digests and bounded presentation observations for the M5 successor
+scope: Experimental Draft/HOLD derived payload digests and bounded presentation observations for the M5 successor
 canonical-for: [objectshard-m5-readback-performance]
 last-reviewed: 2026-12-05
 related-documents: [../operations/objectshard-m5-destruction-evaluation.md]
