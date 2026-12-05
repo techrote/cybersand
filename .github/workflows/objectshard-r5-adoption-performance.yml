@@ -53,10 +53,13 @@ jobs:
           python3 tools/ci/materialize_lfs.py --expected-source "$CANDIDATE_SOURCE" --output "$RUNNER_TEMP/lfs-adoption" \
             --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
             --include godot/tools/gentek_reciprocal
-          for p in godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so godot/tools/gentek_reciprocal; do
-            cmp <(git show "$BASELINE_SOURCE:$p") <(git show "$CANDIDATE_SOURCE:$p")
-            cp "$p" "$RUNNER_TEMP/r5/$p"
-          done
+          # The authored Gentek executable changed on E1. Do not substitute it
+          # into the R5 tree. Materialize each exact source pointer separately.
+          python3 tools/ci/materialize_lfs.py --root "$RUNNER_TEMP/r5" --expected-source "$BASELINE_SOURCE" --output "$RUNNER_TEMP/lfs-r5" \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/tools/gentek_reciprocal
+          p=godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          cmp "$p" "$RUNNER_TEMP/r5/$p"
           chmod +x godot/tools/gentek_reciprocal "$RUNNER_TEMP/r5/godot/tools/gentek_reciprocal"
           curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
             'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
@@ -81,5 +84,6 @@ jobs:
           path: |
             build/adoption-performance/
             ${{ runner.temp }}/lfs-adoption/
+            ${{ runner.temp }}/lfs-r5/
           if-no-files-found: warn
           retention-days: 30
