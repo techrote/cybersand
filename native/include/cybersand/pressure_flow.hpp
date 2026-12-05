@@ -18,6 +18,16 @@ struct PressureFlowParameters {
     static constexpr std::uint16_t kVersion = 1;
     // Velocity fixed point: |flow| == kFlowScale moves the whole cell quantity per tick.
     static constexpr std::int32_t kFlowScale = 1024;
+    // PF bulk (B2) with pressure_bulk_inertia only: sideways velocity up to
+    // this many cells per tick (flow up to kBulkFlowCells * kFlowScale); also the
+    // restore bound for flow in B2 Worlds.
+    static constexpr std::int32_t kBulkFlowCells = 6;
+    // ... and coyote time: gravity-free flight ticks for a thrown face blob and a
+    // peeled falling sheet (saved and hashed with the parcel in such Worlds).
+    static constexpr std::uint8_t kBulkCoyoteFace = 6, kBulkCoyoteSheet = 3;
+    // ... and overpacking: a face launch takes the face cell and the cells
+    // behind it in its row, up to this many cells in one Ballistic parcel.
+    static constexpr std::uint32_t kBulkOverpack = 4;
     // Gas regions larger than this many Empty cells are the vented atmosphere.
     static constexpr std::uint32_t kCompartmentVolumeLimit = 16384;
     static constexpr std::size_t kCompartmentCapacity = 1024;
