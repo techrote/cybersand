@@ -2,7 +2,7 @@ name: NATIVE-CREATIVE-AUTHORING-003 early Godot compilation gate
 
 on:
   push:
-    branches: [renaissance/native-creative-authoring-003]
+    branches: [renaissance/native-creative-authoring-003, checkpoint/native-creative-authoring-003-real-owner-fences]
   workflow_dispatch:
 
 permissions:
