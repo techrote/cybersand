@@ -324,8 +324,10 @@ func _run_qualification_probes() -> void:
 	# Observing the real application must not silently construct extra Worlds.
 	# CPU-heavy private qualification requires its own explicit opt-in query.
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_native_test') === '1'",true)):
-		var result: Dictionary = await preload("res://scripts/web_native_probe.gd").run(get_tree())
+		var single: bool = bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_native_pacing') === 'single'",true))
+		var result: Dictionary = await preload("res://scripts/web_native_probe.gd").run(get_tree(), 1 if single else 4)
 		JavaScriptBridge.eval("window.cybersandNativeProbe=" + JSON.stringify(result), true)
+		print("WEB_NATIVE_PUBLICATION ", JSON.stringify({"terminal":result.terminal,"ok":result.ok,"sequence":result.phase_trace.sequence}))
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_residency_test') === '1'",true)):
 		var residency: Dictionary = await preload("res://scripts/web_residency_probe.gd").new().run(get_tree())
 		JavaScriptBridge.eval("window.cybersandResidencyProbe=" + JSON.stringify(residency),true)
