@@ -10,7 +10,7 @@ var lifecycle_record: Dictionary = {"case_id":"M5-R3-actual-lab-natural-recut-re
 	"extent":[512,256],"floor":[0,224,512,4],"origins":[[30,208],[140,208]],
 	"segments":4,"workers_configured":2,"rest_interval_limit":LIFECYCLE_REST_LIMIT,
 	"authoring":[],"cuts":[],"transfers":[],"separation":[],"recuts":[],
-	"rest_attempts":[],"natural_intervals":[],"retirements":[],"continuing":[]}
+	"rest_attempts":[],"natural_intervals":[],"retirements":[],"continuing":[],"continued_painting":[]}
 var lifecycle_captures: Array[Dictionary] = []
 var lifecycle_inputs: Array[Dictionary] = []
 
@@ -311,11 +311,12 @@ func lifecycle_exercise() -> void:
 	await lifecycle_capture("authored-lifecycle")
 	var parents: Array[int] = []
 	for origin: Vector2i in [Vector2i(30,208),Vector2i(140,208)]:
+		var before: Dictionary = lifecycle_state()
 		lifecycle_tool(1)
 		lifecycle_click(Vector2(origin+Vector2i(24,0))+Vector2(0.5,0.5))
 		parents.append(lifecycle_lab._selected)
 		lifecycle_record.cuts.append({"origin":[origin.x,origin.y],"source_id":str(lifecycle_lab._selected),
-			"event":lifecycle_event("coherent-erase"),"after":lifecycle_state()})
+			"event":lifecycle_event("coherent-cell-cut"),"before":before,"after":lifecycle_state()})
 	if not check(lifecycle_record.cuts[1].after.inventory.complete_material_counts[43]==344,"two exact authored full bridge sinks"):
 		return
 	if not await lifecycle_transfer(parents[0]) or not await lifecycle_recut(true):
@@ -336,8 +337,13 @@ func lifecycle_exercise() -> void:
 		lifecycle_record.continuing.append(await lifecycle_interval())
 	lifecycle_tool(3)
 	for point: Vector2i in [Vector2i(430,40),Vector2i(431,40),Vector2i(432,40)]:
+		var paint: Dictionary = {"point":[point.x,point.y],"before":lifecycle_state()}
+		lifecycle_record.continued_painting.append(paint)
 		lifecycle_click(Vector2(point)+Vector2(0.5,0.5))
-		await lifecycle_pump()
+		paint["queued"] = lifecycle_lab._authoring_queue.duplicate(true)
+		paint["frames"] = await lifecycle_pump()
+		paint["native_receipt"] = lifecycle_event("native-authoring-terrain")
+		paint["after"] = lifecycle_state()
 	lifecycle_record["final"] = lifecycle_state()
 	var credits: Array = []
 	for retirement: Dictionary in lifecycle_record.retirements:
@@ -355,7 +361,11 @@ func run() -> void:
 	if is_instance_valid(lifecycle_lab):
 		lifecycle_record["last_frontier"] = lifecycle_frontier()
 		if not lifecycle_lab._owner._m5_pending:
+			var owner: RefCounted = lifecycle_lab._owner
+			var helper: RefCounted = owner._m5_micro_destination
 			retired = lifecycle_lab._retire_world()
+			lifecycle_record["whole_owner_retirement"] = owner._native_retirement_receipt.duplicate(true)
+			lifecycle_record["helper_empty"] = helper==null or (helper._slots.is_empty() and helper._shapes.is_empty())
 			lifecycle_lab.queue_free()
 	check(retired,"actual Lab owner and physical resource custody close after witness")
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"actual Lab releases selected-space leases")
