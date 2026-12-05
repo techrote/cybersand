@@ -1,0 +1,130 @@
+extends Node
+
+# Value-only UI. The ordinary Workbench controller owns preview and commit.
+var controller: Node
+var _ids: Array[String] = []
+var _family := OptionButton.new()
+var _seed := SpinBox.new()
+var _extent := OptionButton.new()
+var _density := OptionButton.new()
+var _spacing := OptionButton.new()
+var _palette := OptionButton.new()
+var _variation := CheckBox.new()
+var _depth := CheckBox.new()
+var _preview := TextureRect.new()
+var _receipt := Label.new()
+var _commit := Button.new()
+var _token := ""
+var _setting := false
+
+func _choice(parent: Control, label: String, control: OptionButton, choices: Array) -> void:
+	var heading := Label.new()
+	heading.text = label
+	parent.add_child(heading)
+	for item: String in choices: control.add_item(item)
+	parent.add_child(control)
+	control.item_selected.connect(func(_index: int) -> void: _invalidate())
+
+func mount(mediator: Node, tabs: TabContainer) -> void:
+	controller = mediator
+	var scroll := ScrollContainer.new()
+	scroll.name = "Native districts"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tabs.add_child(scroll)
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(rows)
+	var label := Label.new()
+	label.text = "Native GEN-007 district composition"
+	rows.add_child(label)
+	for entry: Dictionary in controller.native_worldgen_catalogue():
+		_ids.append(str(entry.id))
+		_family.add_item(str(entry.title))
+	rows.add_child(_family)
+	_seed.min_value = 0
+	_seed.max_value = 2147483647
+	_seed.step = 1
+	var seed_label := Label.new()
+	seed_label.text = "Seed"
+	rows.add_child(seed_label)
+	rows.add_child(_seed)
+	_choice(rows,"Canvas extent",_extent,["1536 × 1024 · compact","2048 × 1536 · standard","2048 × 2048 · maximum"])
+	_choice(rows,"Composition density",_density,["Two macro districts","Three macro districts","Extra upper districts where admitted"])
+	_choice(rows,"Structural spacing",_spacing,["Compact bays","Family spacing","Wide bays"])
+	_choice(rows,"Structural palette",_palette,["Family materials","Steel / glass","Stone / glass","Basalt / mineral glass"])
+	_variation.text = "Seeded district offsets"
+	_depth.text = "Additional layered environmental detail"
+	rows.add_child(_variation)
+	rows.add_child(_depth)
+	var request := Button.new()
+	request.text = "Generate read-only material schematic"
+	rows.add_child(request)
+	_preview.custom_minimum_size = Vector2(384,160)
+	_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rows.add_child(_preview)
+	_receipt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rows.add_child(_receipt)
+	_commit.text = "Install reviewed replacement…"
+	_commit.disabled = true
+	rows.add_child(_commit)
+	var note := Label.new()
+	note.text = "Preview is a material-ID schematic, not the final rendered view. Install replaces your authored start; save existing work first. Actual layered editing, native import and history remain in the ordinary Workbench. Larger 8192 × 1024 / 4096 × 2048 layers are not admitted."
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rows.add_child(note)
+	_family.item_selected.connect(func(_index: int) -> void: _reset())
+	_seed.value_changed.connect(func(_v: float) -> void: _invalidate())
+	_variation.toggled.connect(func(_v: bool) -> void: _invalidate())
+	_depth.toggled.connect(func(_v: bool) -> void: _invalidate())
+	request.pressed.connect(_generate)
+	_commit.pressed.connect(_install)
+	_reset()
+
+func _invalidate() -> void:
+	if _setting: return
+	_token = ""
+	_preview.texture = null
+	_commit.disabled = true
+	_receipt.text = "Generate a fresh preview of the selected controls."
+	if is_instance_valid(controller): controller.clear_native_worldgen_preview()
+
+func _reset() -> void:
+	if _ids.is_empty(): return
+	_setting = true
+	var value: Dictionary = controller.native_worldgen_defaults(_ids[_family.selected])
+	_seed.set_value_no_signal(float(value.seed))
+	_extent.select(int(value.extent))
+	_density.select(int(value.density)-1)
+	_spacing.select(int(value.spacing))
+	_palette.select(0)
+	_variation.set_pressed_no_signal(bool(value.variation))
+	_depth.set_pressed_no_signal(bool(value.depth_detail))
+	_setting = false
+	_invalidate()
+
+func _generate() -> void:
+	if _ids.is_empty() or not is_instance_valid(controller): return
+	_invalidate()
+	var options := {"seed":int(_seed.value),"extent":_extent.selected,"density":_density.selected+1,
+		"spacing":_spacing.selected,"variation":_variation.button_pressed,
+		"palette":["family","steel","stone","basalt"][_palette.selected],"depth_detail":_depth.button_pressed}
+	var result: Dictionary = controller.preview_native_worldgen(_ids[_family.selected],options)
+	if result.has("error"):
+		_receipt.text = str(result.error)
+		return
+	_token = str(result.token)
+	_preview.texture = ImageTexture.create_from_image(result.image)
+	var m: Dictionary = result.manifest
+	_receipt.text = "%d native districts · %d native cells · %d chunks · %.1f ms recipe\n%s" % [
+		m.regions.size(),m.native_cells,m.native_chunks,float(result.timing.recipe_us)/1000.0,JSON.stringify(options)]
+	_commit.disabled = false
+
+func _install() -> void:
+	if _token.is_empty(): return
+	var token := _token
+	_token = ""
+	_commit.disabled = true
+	if controller.commit_native_worldgen(token):
+		_receipt.text = "Reviewed native district replacement submitted to ordinary Workbench."
+	else:
+		_receipt.text = controller.status_text()

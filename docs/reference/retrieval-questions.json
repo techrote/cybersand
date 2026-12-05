@@ -15,7 +15,7 @@
         "Name verified recovery coverage and limitations; a base hash or export identity does not prove current commit or backup coverage."
       ],
       "sources": [
-        "../../SOURCE-PROVENANCE.json",
+        "operations/source-checkpoint-and-recovery.md",
         "../AGENTS.md",
         "audits/2026-09-08-documentation-audit.md"
       ],
@@ -69,7 +69,7 @@
       "sources": [
         "../tools/build_web.py",
         "../godot/native_extension/cyber_native_cell_world.cpp",
-        "../../docs/WEB_THREADING.md"
+        "operations/web-threading.md"
       ]
     },
     {
@@ -484,10 +484,10 @@
         "Use local dev wrappers and distinguish local override from historical release provenance."
       ],
       "sources": [
-        "../../tools/dev.py",
+        "operations/local-build-and-validation.md",
         "../tools/build_web.py",
         "../tools/requirements-build.txt",
-        "../../docs/LOCAL_DEVELOPMENT.md"
+        "operations/github-development-and-release.md"
       ]
     },
     {
@@ -504,7 +504,7 @@
       ],
       "sources": [
         "../tools/build_web.py",
-        "../../tools/dev.py",
+        "operations/local-build-and-validation.md",
         "audits/2026-09-08-documentation-audit.md"
       ]
     },
@@ -523,7 +523,7 @@
       "sources": [
         "audits/m11/README.md",
         "audits/2026-09-08-documentation-audit.md",
-        "../../validation/browser-results.json",
+        "reference/validation-evidence.md",
         "audits/2026-10-19-mat002-review-and-validation.md"
       ]
     },
