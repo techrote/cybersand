@@ -318,6 +318,41 @@ void sidecar_veto_fallbacks() {
     }
 }
 
+void pressure_bulk_boundary_invalidation() {
+    // B2 publishes worker-owned direct Water writes before ordinary cellular
+    // jobs. Fresh reconstruction has no derived certificates: compare it
+    // against the warmed native World, including actual serialization.
+    for (const unsigned workers : {1U, 6U}) {
+        auto config = configuration(128, workers);
+        config.scheduling_core_size = 64;
+        auto request = LiquidSolverPolicy::default_request();
+        request[21] = 3;
+        request[22] = 2;  // cached_dormant
+        const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
+        require(decoded.accepted(), "B2 botanical policy admission");
+        config.liquid_solver_policy = *decoded.policy;
+        config.pressure_bulk_transport = true;
+        World cached(config);
+        fixture(cached);
+        unchanged(cached, config, 24);
+        bool moved = false;
+        for (unsigned tick = 0; tick < 40; ++tick) {
+            compare_tick(cached, config, [tick](World& world) {
+                if (tick % 8 == 0) {
+                    // Adjacent to supported woody tissue across signed seams.
+                    world.set(-63, 19, Material::Water);
+                    world.set(1, 19, Material::Water);
+                }
+                if (tick == 12) world.set(-64, 28, Material::Empty);
+                if (tick == 20) world.set(1, 27, Material::NanoFeed);
+            });
+            if (cached.stored_material(-63, 19) != Material::Water ||
+                cached.stored_material(1, 19) != Material::Water) moved = true;
+        }
+        require(moved, "B2 botanical fixture did not observe Water leaving a donor cell");
+    }
+}
+
 void wave_boundary_invalidation() {
     // Wave can change positive Water mass without stamping the ordinary cell
     // epoch. Its complete changed bounds must invalidate before cellular jobs.
@@ -391,6 +426,7 @@ int main() {
         installation_and_retirement();
         broad_box_epoch_dependencies();
         sidecar_veto_fallbacks();
+        pressure_bulk_boundary_invalidation();
         wave_boundary_invalidation();
 #if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
         require(hits > 100 && certifications > 100, "oracle fixture must exercise real cache reuse");
