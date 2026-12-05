@@ -1,4 +1,5 @@
 name: ObjectShard R5 adoption native checkpoint
+# Cumulative appended descriptor refusal and exact ledger regression.
 on:
   push:
     branches: [preflight/objectshard-r5-adoption-001]

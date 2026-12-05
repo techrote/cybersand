@@ -64,6 +64,31 @@ void m5_dry_domain_cache_preserves_refusals() {
     owner.set(-20,-20,Material::Empty);
     CHECK(c.microfragment_domain()==Outcome::Accepted);
 
+    // Cumulative adoption guard: each appended valid descriptor must refuse
+    // compact admission even outside the watched rectangle and after a cached
+    // Accepted dry read. This is a native predicate/census test, not new
+    // chemistry admission or a physical Rapier witness.
+    unsigned appended_materials=0;
+    for (std::uint16_t id=132;id<=static_cast<std::uint16_t>(kLastMaterial);++id) {
+        if (!valid_material(id)) continue;
+        ++appended_materials;
+        const auto material=static_cast<Material>(id);
+        CHECK(!structural_material_supported(material));
+        CHECK(c.microfragment_domain()==Outcome::Accepted);
+        const auto frontier=owner.stored_mutation_frontier();
+        owner.set(-20,-20,material);
+        CHECK(owner.stored_material(-20,-20)==material);
+        CHECK(owner.quantity_ledger().material_cells[id]==1);
+        CHECK(owner.stored_mutation_frontier()==frontier);
+        CHECK(c.microfragment_domain()==Outcome::Unsupported);
+        owner.set(-20,-20,Material::Empty);
+        CHECK(owner.quantity_ledger().material_cells[id]==0);
+        CHECK(c.microfragment_domain()==Outcome::Accepted);
+    }
+    CHECK(appended_materials==66);
+    CHECK(owner.completed_tick_index()==tick);
+    std::printf("M5_CUMULATIVE_MATERIAL_REFUSALS descriptors=%u scope=PREDICATE_ONLY\n",appended_materials);
+
     // The native cache cannot hide a changed body-local payload.
     for (int y=0;y<3;++y) for (int x=0;x<3;++x)
         CHECK(c.edit(50+x,30+y,{Material::RedBrick}).outcome==Outcome::Accepted);
