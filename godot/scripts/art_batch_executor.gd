@@ -38,7 +38,8 @@ func submit(operations: Variant, scope: Rect2i, protection: Array, allowed: Arra
 	if wb.busy() or wb.applied.is_empty(): return {"status":"refused","reason":"Canvas is not ready."}
 	var human := _human_state()
 	if bool(human.busy) or not str(human.reason).is_empty():
-		return {"status":"refused","reason":str(human.reason) if not str(human.reason).is_empty() else "Wait for human paint completion."}
+		return {"status":"refused","human_authoring_busy":bool(human.busy),
+			"reason":str(human.reason) if not str(human.reason).is_empty() else "Wait for human paint completion."}
 	var candidate := Plan.new()
 	if not candidate.configure(operations,Rect2i(Vector2i.ZERO,wb.Setup.extent_of(wb.applied))): return {"status":"refused","reason":candidate.error}
 	for op: Dictionary in candidate.operations:

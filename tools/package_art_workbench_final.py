@@ -202,7 +202,19 @@ def import_descriptor_snapshot(package: Path, identity: dict) -> dict:
 
 def smoke(args: argparse.Namespace) -> None:
     identity = verify(args.output)
-    args.evidence.mkdir(parents=True, exist_ok=True)
+    package_root = args.output.resolve()
+    launch_cwd = Path(getattr(args, "launch_cwd", None) or package_root).resolve()
+    if not launch_cwd.is_dir():
+        raise ValueError("Launcher working directory does not exist")
+    independent_launch = getattr(args, "launch_cwd", None) is not None
+    if independent_launch:
+        if launch_cwd.is_relative_to(package_root) or package_root.is_relative_to(launch_cwd):
+            raise ValueError("Explicit launcher working directory must be unrelated to the installation")
+        if any((package_root / name).exists() for name in ("profile", "profile-local", "diagnostics")):
+            raise ValueError("Independent launcher requires a fresh installation without prior profiles or diagnostics")
+    # Retained callers may deliberately provide an existing evidence directory.
+    # Only the new independent route requires a fresh evidence root.
+    args.evidence.mkdir(parents=True, exist_ok=not independent_launch)
     imports_before = import_descriptor_snapshot(args.output, identity)
     env = dict(os.environ, WB_ART_EVALUATOR_SMOKE_SECONDS="5", WB_ART_EVALUATOR_SOFTWARE="1")
     log = args.evidence / "installed-launcher.log"
@@ -211,7 +223,7 @@ def smoke(args: argparse.Namespace) -> None:
     try:
         with log.open("w", encoding="utf-8") as stream:
             process = subprocess.Popen(["cmd.exe", "/d", "/c", str(args.output.resolve() / "Open Workbench.cmd")],
-                                       cwd=args.output, env=env, stdout=stream, stderr=subprocess.STDOUT)
+                                       cwd=launch_cwd, env=env, stdout=stream, stderr=subprocess.STDOUT)
             try:
                 exit_code = process.wait(timeout=240)
             except subprocess.TimeoutExpired:
@@ -230,7 +242,8 @@ def smoke(args: argparse.Namespace) -> None:
             if source.is_file(): shutil.copyfile(source, args.evidence / name)
         (args.evidence / "installed-execution.json").write_text(json.dumps({
             "source_commit":identity["source_commit"], "timed_out":timed_out,
-            "exit_code":exit_code, "watchdog_seconds":240}, indent=2) + "\n")
+            "exit_code":exit_code, "watchdog_seconds":240,
+            "launch_cwd":str(launch_cwd), "package_root":str(package_root)}, indent=2) + "\n")
     logs = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in args.evidence.glob("*.log"))
     if timed_out or exit_code != 0 or "SCRIPT ERROR:" in logs or "Parse Error:" in logs:
         raise ValueError("Installed launcher failed; original logs retained")
