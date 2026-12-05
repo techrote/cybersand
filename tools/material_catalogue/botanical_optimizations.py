@@ -21,6 +21,9 @@ PERFORMANCE_CLOSURE_MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
 NATIVE_CONVERGENCE_MISSION = "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002"
 MECHANICAL_CONVERGENCE_MISSION = "CUMULATIVE-MECHANICAL-RECONCILIATION-001"
 ADMISSION_CLOSURE_MISSION = "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001"
+LIQUID_PREFLIGHT_MISSION = "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001"
+# This single new path belongs exclusively to the accepted-liquid source join.
+LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
 # reopen any earlier botanical, native-law or descriptor scope.
 PALETTE_ADMISSION_PATHS = frozenset(("godot/shaders/material_palette.gdshader",))
@@ -45,7 +48,7 @@ ALLOWED_PATHS = frozenset((
     "native/include/cybersand/megaflora_work_census.hpp",
     "native/include/cybersand/native_work_profile.hpp",
     "native/include/cybersand/botanical_noop_cache.hpp",
-)) | ORDINARY_DISPATCH_PATHS | CUMULATIVE_ONLY_PATHS | PALETTE_ADMISSION_PATHS
+)) | ORDINARY_DISPATCH_PATHS | CUMULATIVE_ONLY_PATHS | PALETTE_ADMISSION_PATHS | LIQUID_PREFLIGHT_ONLY_PATHS
 ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
                          "native/include/cybersand/native_work_profile.hpp",
                          "native/include/cybersand/botanical_noop_cache.hpp")) | ORDINARY_DISPATCH_PATHS
@@ -53,7 +56,7 @@ ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
 # the old descriptor, species, Wave, or carrier contracts. New computation
 # paths still require a deliberate, separately reviewed scope change here.
 MISSION_PATHS = {
-    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS - CUMULATIVE_ONLY_PATHS - PALETTE_ADMISSION_PATHS,
+    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"} - ORDINARY_DISPATCH_PATHS - CUMULATIVE_ONLY_PATHS - PALETTE_ADMISSION_PATHS - LIQUID_PREFLIGHT_ONLY_PATHS,
     CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                   "native/src/world_megaflora.inc",
                                   "native/include/cybersand/botanical_noop_cache.hpp")),
@@ -68,10 +71,18 @@ MISSION_PATHS = {
     MECHANICAL_CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                               "native/src/world_base_kernels.inc", "native/src/world_quantity.inc")),
     ADMISSION_CLOSURE_MISSION: PALETTE_ADMISSION_PATHS,
+    LIQUID_PREFLIGHT_MISSION: frozenset((
+        "native/include/cybersand/world.hpp",
+        "native/src/world.cpp",
+        "native/src/world_pressure.inc",
+        "native/src/world_quantity.inc",
+        "native/src/world_wave.inc",
+        "native/src/world_inertial.inc",
+    )),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
-                 ADMISSION_CLOSURE_MISSION: 5}
+                 ADMISSION_CLOSURE_MISSION: 5, LIQUID_PREFLIGHT_MISSION: 6}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -182,6 +193,48 @@ TRANSITIONS += (
      "to_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
      "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
      "mission": ADMISSION_CLOSURE_MISSION},
+)
+
+
+# Authenticate the exact accepted-liquid/cumulative join, not any future edits.
+# This is source custody only; all resulting-source execution remains open.
+TRANSITIONS += (
+    {"path": "native/include/cybersand/world.hpp",
+     "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+     "from_lf_sha256": "c1eb17e7bbc4bad3b9491057bbea486013f524d5afa7879b229a29937f8d59d2",
+     "to_lf_sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6",
+     "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+     "mission": LIQUID_PREFLIGHT_MISSION},
+    {"path": "native/src/world.cpp",
+     "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+     "from_lf_sha256": "41b910937856bc42692bc4d126f372078cc8d7e38c4b5b213b3faee1b04ae488",
+     "to_lf_sha256": "434b12147abf565cbc11ff36b517944e7d58a2510f8c579de2626e4fafc35841",
+     "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+     "mission": LIQUID_PREFLIGHT_MISSION},
+    {"path": "native/src/world_pressure.inc",
+     "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+     "from_lf_sha256": "e7c7980c490ccf1bbc9019b2be45dbff3bcf16e3670412d458710438c4c58ec6",
+     "to_lf_sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33",
+     "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+     "mission": LIQUID_PREFLIGHT_MISSION},
+    {"path": "native/src/world_quantity.inc",
+     "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+     "from_lf_sha256": "1c8e5742eafd6540a8d31521ac1d4c3ce9531c08e062d1bb63a9a7fb102cc027",
+     "to_lf_sha256": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1",
+     "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+     "mission": LIQUID_PREFLIGHT_MISSION},
+    {"path": "native/src/world_wave.inc",
+     "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+     "from_lf_sha256": "b76e05837703c5d1977ad0dcfe7105e938db3974fdda5c551a7e4beffdc408dd",
+     "to_lf_sha256": "5d6939f3b8a6c4a8fcf520e610bc379168439ac79371f67c29d1795bbf16c6f7",
+     "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+     "mission": LIQUID_PREFLIGHT_MISSION},
+    {"path": "native/src/world_inertial.inc",
+     "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+     "from_lf_sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491",
+     "to_lf_sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+     "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+     "mission": LIQUID_PREFLIGHT_MISSION},
 )
 
 
