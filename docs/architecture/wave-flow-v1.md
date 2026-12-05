@@ -635,7 +635,7 @@ The staged **Deep pool feed** control (`spill.deep_draw`, 0–127) limits the ex
 
 ## Fast lip drain preset (2026-12-04)
 
-The Water panel's **Fast lip drain** button (Waterwall spill row) stages the gameplay Wave and spill bundle with four changes. Coast becomes 256, so bulk flow can carry the two-face donor bound (half a cell per face per round) on momentum. Rounds per tick become 3. Throw speed becomes 512/256 of √(2gh). Parcels per tick become 1024. With spill release and a launch budget above 256, the Workbench raises the Ballistic Water pool from 4096 to 32,768 slots, as it does for PF bulk inertia, so the throws are not refused into the grid. The values are `FAST_LIP_DRAIN` in `godot/scripts/workbench_water_spray_panel.gd`. On this branch an owner `--workbench` launch opens with it. Raw and gameplay defaults are unchanged.
+The Water panel's **Fast lip drain** button (Waterwall spill row) stages the gameplay Wave and spill bundle with four changes. Coast becomes 256, so bulk flow can carry the two-face donor bound (half a cell per face per round) on momentum. Rounds per tick become 3. Throw speed becomes 512/256 of √(2gh). Parcels per tick become 1024. With spill release and a launch budget above 256, the Workbench raises the Ballistic Water pool from 4096 to 32,768 slots, as it does for PF bulk inertia, to reduce refusals into the grid; the bounded pool may still saturate. The values are `FAST_LIP_DRAIN` in `godot/scripts/workbench_water_spray_panel.gd`. On this branch an owner `--workbench` launch opens with it. Raw and gameplay defaults are unchanged.
 
 Why these four, measured on the owner's water-silly-adv2 canvas with the bench scene `water-silly-adv2-canvas` and `variant=wavegame`, which mirrors `select_gameplay_water`:
 
@@ -643,7 +643,7 @@ Why these four, measured on the owner's water-silly-adv2 canvas with the bench s
 - The launch budget alone (1024) gives 60 cells per tick and is saturated beyond that.
 - Coast stops helping at 256: 81 cells per tick, ratio 0.44. Above that the two-face donor bound (`flow_share_shift` ≥ 1) limits each face to half its donor per round, about one cell per tick at two rounds.
 - Throw speed 512 adds a little more: 90 cells per tick, 21.6k left at 20 s, ratio 0.48.
-- A third round gives 111 cells per tick and 8.2k left at 20 s. A fourth round gives 129 cells per tick and 3.0k, against PF bulk's 137 and 1.6k.
+- A third round gives 111 cells per tick and 8.2k left at 20 s (historical selected brink depth ratio 0.68 versus the approximate 0.48 reference; faster drainage does not establish closer agreement with every physical reference). A fourth round gives 129 cells per tick and 3.0k, against PF bulk's 137 and 1.6k.
 - Rejected: a higher `gain` (unstable: 33 slits), the level shift, the sheet rate, the floor gain, and the deep pool feed (no effect). `flow_share_shift` 0 is refused, because the bound stops one donor being drained through both faces in the same round.
 
 Cost (ABBA ×2, 6 workers, mean ms per tick):
@@ -654,6 +654,6 @@ Cost (ABBA ×2, 6 workers, mean ms per tick):
 | deep | 7.1 | 11.6 | +62% |
 | vessels | 12.4 | 17.8 | +44% |
 
-On water-silly-adv2, PF bulk inertia costs 19.3 ms per tick, so the preset still runs 20% faster. The third round accounts for most of the increase.
+On water-silly-adv2, PF bulk inertia costs 19.3 ms per tick, so the preset has about 20% lower mean tick cost in that historical comparison. The third round accounts for most of the increase.
 
 Making bulk Wave flow faster without more rounds would mean letting a donor send its whole cell through one face when its other face draws nothing. The flux pass updates faces in place across parallel half-chunk strips, so that change needs a start-of-round flux copy and is not made here.

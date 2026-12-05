@@ -44,7 +44,7 @@ scene, equipment and tuning actions use the same Window-aware field commitment.
 
 When a saved setup requests an invalid liquid policy, the native preparation reports the refusal. The running World retains its applied policy and any paint already committed. [Refusal regression](../audits/2026-11-19-wave-oil-lava.md#ready-for-review-validation-20-november)
 
-**Fresh launcher-opened Workbench sessions retain Wave Flow with Waterfall spill and Ballistic release.** The explicit `--workbench` launch uses the owner-approved PF profile described below. Loading an ordinary authored canvas uses the current Water selection. To switch back to Wave after trying another solver, select it and press **Apply solver / tuning** or **Load / reset scene**. The active native column confirms the accepted law. Returning
+**Fresh launcher-opened Workbench sessions retain Wave Flow with Waterfall spill and Ballistic release.** The explicit `--workbench` launch in this Draft/HOLD candidate uses Fast lip Wave; the accepted PF bulk profile remains selectable as described below. Loading an ordinary authored canvas uses the current Water selection. To switch back to Wave after trying another solver, select it and press **Apply solver / tuning** or **Load / reset scene**. The active native column confirms the accepted law. Returning
 to PF/Inertial/FreeMass restores Water's law-specific requests over the current
 policy. Edits to Brine or other liquids made while Wave is active remain current.
 Remembered Water parameters return only where they belong to Water or to a
@@ -54,13 +54,15 @@ The [water ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) compare
 
 ## PressureFlow renaissance controls
 
-**Owner-authorized #920 admission candidate, 2026-12-04.** The selected Water
-feel has owner approval; source-matched publication and final-head qualification
-still determine mainline admission. A fresh explicit **`--workbench`** launch
-opens PressureFlow Water (`cached_dormant`) with **PF bulk**, **Bulk ballistic
-pour** at 8 and **PF bulk inertia** enabled. Ballistic Water has 32,768 parcel
-slots in that profile. This does not change the separate terrain-rectangle
-presentation limit or the existing Wave profile at other entry points.
+**Accepted #920 and independent Fast lip preflight.** PressureFlow merged into
+main on 2026-12-05. The Draft/HOLD Fast lip candidate changes only the explicit
+owner **`--workbench`** launch to gameplay Wave with coast 256, three rounds,
+throw speed 512 and launch budget 1024. **PF bulk**, **Bulk ballistic pour**
+at 8 and **PF bulk inertia** remain staged; choose PressureFlow Water
+(`cached_dormant`) and apply to activate them. Both selected profiles use
+32,768 Ballistic Water slots. Ordinary gameplay and raw Wave defaults and the
+separate terrain-rectangle presentation limit are unchanged. The successor
+requires fresh source-matched publication and final qualification.
 
 In **Transport & spray**, these switches stage a construction change until
 **Apply solver / tuning** or an explicit scene load:
@@ -203,7 +205,7 @@ The ordinary v2 setup records the material policy. It has no field for the Wave 
 
 ## Try the Waterwall 002 candidate
 
-Open **Water Lab → Wave**. Select **Sloshy** to stage the deep-water response and short-wave smoothing. Select **Max over-ledge** to stage the sheet, crest flight, blobs and ballistic release together. You can combine both. Press **Apply** and check the native values beside the controls. Apply resets retained Wave momentum. Reload the same starting setup for a fair comparison. Select **Fast lip drain** to stage the gameplay Wave with a lip that drains like PF bulk: coast 256, 3 rounds, double-speed throws and 1024 throws per tick, at about half again the tick cost ([evidence](../architecture/wave-flow-v1.md#fast-lip-drain-preset-2026-12-04)).
+Open **Water Lab → Wave**. Select **Sloshy** to stage the deep-water response and short-wave smoothing. Select **Max over-ledge** to stage the sheet, crest flight, blobs and ballistic release together. You can combine both. Press **Apply** and check the native values beside the controls. Apply resets retained Wave momentum. Reload the same starting setup for a fair comparison. Select **Fast lip drain** to stage the gameplay Wave with historically faster drainage (between ordinary Wave and PF bulk): coast 256, 3 rounds, double-speed throws and 1024 throws per tick, at about half again the tick cost ([evidence](../architecture/wave-flow-v1.md#fast-lip-drain-preset-2026-12-04)).
 
 **Deep gain** sets how hard a deep pool pushes back. Ordinary **Gain** controls a shallow advancing front. **Flux smoothing** reduces sharp changes in the movement of adjacent wet faces. **Sheet rate** sends deeper exposed rows through the grid while the crest can still throw. **Coyote ticks** sets how long a crest parcel travels level. Set the four new values to zero to turn off their effects. Reset Wave tuning and restore the previous spill settings to reverse a whole bundle. The [dated evaluation](../audits/2026-11-19-wave-waterwall-002.md) records the tested settings and results.
 

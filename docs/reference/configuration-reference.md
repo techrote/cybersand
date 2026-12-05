@@ -592,8 +592,7 @@ add no material/family parameter schema, default geometry or Cell ABI change.
 
 ## LCB-002 derived pressure execution limits
 
-**Current source in the owner-authorized #920 admission candidate; final
-source-matched admission pending at this checkpoint.**
+**Accepted #920 implementation, retained in the independent Wave preflight.**
 `WorldConfig::pressure_optimization` controls construction-only derived work,
 not pressure calibration: `index_chunk_capacity` 4096 chunks,
 `head_repair_cell_budget` 268,435,456 cells (2^28; 4,194,304 before the 2026-12-03 PF renaissance O1 candidate), `gas_member_capacity` 1,048,576
@@ -624,8 +623,8 @@ or serialize certificates; restore rebuilds them cold.
 
 ## PF renaissance construction and Workbench controls
 
-**Current #920 candidate source; owner-authorized admission remains conditional
-on exact-head qualification.** Sources: `WorldConfig` in
+**Accepted #920 configuration; the independent Fast lip launch successor remains
+Draft/HOLD pending exact-head qualification.** Sources: `WorldConfig` in
 [`world.hpp`](../../native/include/cybersand/world.hpp), constructor refusals in
 [`World::World`](../../native/src/world.cpp), prepared Workbench configuration in
 [`cyber_prepared_liquid_world.hpp`](../../godot/native_extension/cyber_prepared_liquid_world.hpp),
@@ -645,10 +644,12 @@ when bulk is off. A changed construction option goes through prepared
 replacement; the retained-world equality check includes every gas and B2 option.
 These controls are not hot mutations of an already-owned native World.
 
-For a fresh explicit **`--workbench`** launch, the owner-approved profile chooses
-PressureFlow Water `cached_dormant`, `pressure_bulk_transport=true`,
-`pressure_bulk_ballistic_pour=8`, `pressure_bulk_inertia=true`, Ballistic Water
-on and Wave off. **Fast PF gas remains off:** cadence 1, atmosphere threshold
+For a fresh explicit **`--workbench`** launch, the Fast lip preflight selects
+gameplay Wave on FreeMass with coast 256, three rounds, spill launch speed 512,
+launch budget 1024 and Ballistic Water. The accepted PF profile remains staged:
+`pressure_bulk_transport=true`, `pressure_bulk_ballistic_pour=8`,
+`pressure_bulk_inertia=true`; select PressureFlow Water `cached_dormant` and
+apply to activate it. **Fast PF gas remains off:** cadence 1, atmosphere threshold
 16,384 and atmosphere recheck 0. Ordinary native construction keeps B2 off and
 the other existing desktop entry points keep their selected gameplay profile.
 The exact O1/O1b derived repair budget above is a separate execution change,
@@ -656,7 +657,8 @@ not activation of B2 or approximate gas.
 
 `BallisticWaterConfig::capacity` remains 4,096 by default. The prepared Workbench
 path raises it to at least **32,768 parcel slots** when both PF bulk inertia and
-Ballistic Water are enabled. This resource is independent of the retained
+Ballistic Water are enabled, or when Wave spill and parcel release are enabled
+with a spill launch budget above 256. This resource is independent of the retained
 **32,768 terrain-rectangle presentation limit**; no terrain limit changes here.
 
 Gas/B2 construction options enter the physical hash when selected but are not

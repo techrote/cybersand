@@ -1,7 +1,7 @@
 extends SceneTree
 
 # Ordinary-host opt-in isolation regression. The actual --workbench route
-# selects the owner-approved PF bulk profile, then must acknowledge a native
+# selects the candidate Fast lip Wave profile, then must acknowledge a native
 # installation and real material progression. Early READY is not acceptance.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Contract = preload("res://scripts/microscenario_contract.gd")
@@ -91,11 +91,13 @@ func exercise() -> void:
 	var defaults: Dictionary = ClassDB.class_call_static(&"CyberNativeCellWorld",&"gameplay_water_options")
 	check(bool(defaults.get("workbench_wave_flow",false)),
 		"gameplay Water defaults remain Wave outside the explicit owner launch")
-	# This fixture supplies the real --workbench argument. Its owner-approved
-	# launch profile is PF bulk; the unflagged launcher entry and Wave tuning
-	# remain exercised by test_workbench_wave.gd through actual Main ownership.
+	# The explicit owner evaluation route selects Fast lip Wave. The ordinary
+	# gameplay profile remains exercised by test_workbench_wave.gd; the separate
+	# test_pf_bulk_workbench_apply fixture exercises actual PF bulk construction.
 	var launch_options: Dictionary = defaults.duplicate(true)
-	launch_options.merge({"workbench_wave_flow":false,"workbench_ballistic":true,
+	launch_options.merge({"workbench_wave_flow":true,"workbench_ballistic":true,
+		"workbench_wave_coast":256,"workbench_wave_substeps":3,
+		"workbench_wave_spill_launch_speed":512,"workbench_wave_spill_launch_budget":1024,
 		"pressure_bulk_transport":true,"pressure_bulk_ballistic_pour":8,"pressure_bulk_inertia":true},true)
 	for key: String in launch_options:
 		check(host.workbench_water_options.has(key) and host.workbench_water_options[key]==launch_options[key],
@@ -105,12 +107,21 @@ func exercise() -> void:
 	var water: Dictionary = {}
 	for row: Dictionary in host.tower_context.get("liquid_solver_policy",{}).get("assignments",[]):
 		if int(row.get("material",-1))==Setup.WATER: water = row
-	check(water.get("applied_family","")=="pressure_flow_v1" and water.get("applied_variant","")=="cached_dormant",
-		"actual owner-launched native World applies PressureFlow cached_dormant Water")
-	check(wave.has("enabled") and not bool(wave.enabled),"owner PressureFlow launch has no native Wave overlay")
-	for key: String in ["pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia","workbench_ballistic"]:
-		check(construction.has(key) and construction[key]==launch_options[key],
-			"actual native owner launch applies "+key)
+	check(water.get("applied_family","")=="freemass_v1" and water.get("applied_variant","")=="reference",
+		"actual owner-launched native World applies the FreeMass carrier")
+	check(wave.has("enabled") and bool(wave.enabled),"owner launch has native Wave enabled")
+	check(int(wave.get("substeps",0))==3 and int(wave.get("parameters",{}).get("coast",-1))==256,
+		"native owner launch applies Fast lip coast and rounds")
+	var spill: Dictionary = wave.get("spill",{})
+	check(bool(spill.get("enabled",false)) and bool(spill.get("parcels",false)),
+		"native owner launch applies Waterwall spill and parcel release")
+	check(int(spill.get("launch_speed",0))==512 and int(spill.get("launch_budget",0))==1024,
+		"native owner launch applies Fast lip launch speed and budget")
+	var inactive_pf := {"pressure_bulk_transport":false,"pressure_bulk_ballistic_pour":0,
+		"pressure_bulk_inertia":false,"workbench_ballistic":true}
+	for key: String in inactive_pf:
+		check(construction.has(key) and construction[key]==inactive_pf[key],
+			"native Wave launch keeps PF staged but inactive: "+key)
 	check(int(construction.get("pressure_gas_cadence",-1))==1 and int(construction.get("pressure_gas_atmosphere_recheck",-1))==0,
 		"owner launch does not enable approximate Fast PF gas")
 	check(int(wave.get("spill",{}).get("parcels_capacity",0))==32768,

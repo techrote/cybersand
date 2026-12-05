@@ -316,12 +316,10 @@ See the [current-source transition audit](../audits/2026-11-07-pr405-current-mai
 
 ## PF renaissance candidate (PRESSUREFLOW-PERFORMANCE-RENAISSANCE-001, 2026-12-03)
 
-**Source state:** owner-authorized admission candidate
-[PR #920](https://github.com/techrote/cybersand/pull/920), branch
-`claude/pressureflow-performance-renaissance-001`. On 2026-12-04 the owner
-accepted the selected Water feel and authorized admission after reconciliation,
-source-matched runtime publication and all applicable final-head gates. This
-prepublication checkpoint does not claim a completed mainline merge. The
+**Source state:** accepted [PR #920](https://github.com/techrote/cybersand/pull/920),
+merged into main at `05e8049054bc3b7ef8c87a809ffd1c57fcba972e` on 2026-12-05.
+The independent Fast lip Wave successor is Draft/HOLD and requires its own
+source-matched publication and qualification. The
 [reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
 binds protected source and admission scope; the
 [original evidence and optimization register](../audits/2026-12-03-pf-renaissance-001.md)
@@ -442,10 +440,11 @@ Neither is PressureFlow-exact; B1 remains a separate native-only experiment.
   the bulk pass runs, and any material change clears a cell's fall speed, so
   a restored World continues identically. Inertia off is otherwise the
   previous B2.
-  The owner-approved `--workbench` launch starts PressureFlow Water
-  (`cached_dormant`) with PF bulk, Bulk ballistic pour 8, PF bulk inertia and
-  Ballistic Water capacity 32,768. Other entry points keep their existing
-  selected Water policy and gameplay profile.
+  The accepted #920 profile selects PressureFlow Water (`cached_dormant`)
+  with PF bulk, Bulk ballistic pour 8, PF bulk inertia and Ballistic Water
+  capacity 32,768. The Draft/HOLD Fast lip successor starts its explicit
+  `--workbench` launch on Wave and keeps these PF options staged for selection.
+  Other entry points keep their existing Water policy and gameplay profile.
   Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
   ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
   Water and lets Ballistic Water pass through falling streams.
