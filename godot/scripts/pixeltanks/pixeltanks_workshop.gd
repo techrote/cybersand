@@ -41,6 +41,8 @@ var _rearm: bool = true
 var _slow: bool = false
 var _precision_drive: bool = false
 var _precision_button: Button
+var _terrain_assist_button: Button
+var _terrain_assist: bool = false
 var _slow_credit: float = 0.0
 var _refresh_clock: float = 0.0
 var _zoom: int = 1
@@ -175,6 +177,10 @@ func _build_ui() -> void:
 	_precision_button=_button(row,"Precision drive",func() -> void: _precision_drive=_precision_button.button_pressed)
 	_precision_button.toggle_mode=true
 	_precision_button.tooltip_text="Slower drive demand for positioning and loaded travel."
+	if _mechanogenesis:
+		_terrain_assist_button=_button(row,"Terrain assist",func() -> void: _terrain_assist=_terrain_assist_button.button_pressed)
+		_terrain_assist_button.toggle_mode=true
+		_terrain_assist_button.tooltip_text="Experimental load/slip belt demand governor; rated braking retained. Unavailable for articulation."
 	_button(row,"Save continuation",_save)
 	_button(row,"Reopen",_load)
 	_advanced_controls.append(_button(row,"Export log",_export))
@@ -439,6 +445,7 @@ func _input_state() -> Dictionary:
 		"winch":Input.is_physical_key_pressed(KEY_C),"outriggers":Input.is_physical_key_pressed(KEY_O),
 		"reel":_axis(KEY_Z,KEY_V),"tool":Input.is_physical_key_pressed(KEY_M),
 		"dump":Input.is_physical_key_pressed(KEY_N)}
+	if _mechanogenesis: action["terrain_assist"] = _terrain_assist and not _equipment_mode
 	var content: Rect2 = _content_rect()
 	var mouse: Vector2 = _canvas_pointer_position()
 	if content.has_point(mouse) and content.size.x > 0.0 and content.size.y > 0.0:
@@ -978,6 +985,10 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	for button: Button in _pose_controls: button.visible=str(equipment_state.get("kind","none"))=="excavator"
 	var details: Array[String] = []
 	if _precision_drive: details.append("Precision drive")
+	if _terrain_assist and not _equipment_mode:
+		if int(runtime.config.definition.get("section_count",1))>1: details.append("Terrain assist unavailable for articulation")
+		elif bool(vehicle_state.get("terrain_assist_active",false)): details.append("Terrain assist · %.0f%% demand" % (100.0*float(vehicle_state.get("terrain_assist_scale",1.0))))
+		else: details.append("Terrain assist selected")
 	if not _equipment_pose.is_empty(): details.append(_equipment_pose.capitalize()+" target advancing")
 	var feet: Array=equipment_state.get("outriggers",[])
 	if not feet.is_empty():

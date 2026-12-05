@@ -8,6 +8,8 @@ signal topology_changed
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const LinkedTrack = preload("res://scripts/pixeltanks/pixeltanks_linked_track.gd")
 const RaycastTrack = preload("res://track_lab/models/raycast_track.gd")
+const DriveAssist = preload("res://scripts/pixeltanks/pixeltanks_drive_assist.gd")
+const VirtualTreads = preload("res://scripts/pixeltanks/pixeltanks_virtual_treads.gd")
 const MAX_DELTA: float = 1.0 / 30.0
 const MAX_RELEASED_PAYLOADS: int = 4
 const MAX_HISTORY: int = 360
@@ -42,6 +44,9 @@ var _observation: Dictionary = {}
 var _last_input: Dictionary = {}
 var _belt_omega: float = 0.0
 var _belt_phase: float = 0.0
+var _tread_phase: float = 0.0
+var _terrain_assist_scale: float = 1.0
+var _terrain_assist_active: bool = false
 var _kick_time: float = 0.0
 var _kick_cooldown: float = 0.0
 var _kick_direction: float = 1.0
@@ -82,6 +87,9 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	_last_water_sample_key = ""
 	_belt_omega = 0.0
 	_belt_phase = 0.0
+	_tread_phase = 0.0
+	_terrain_assist_scale = 1.0
+	_terrain_assist_active = false
 	# Optional constructor stock is an authored finite inventory. Ordinary
 	# driving controls can release it, but cannot replenish or erase it.
 	ballast_mass = float(definition.get("initial_ballast_mass", 0.0))
@@ -317,7 +325,13 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	if str(definition.track_architecture) in ["suspended_wheels", "linked_tracks"]:
 		_physical_wheel_tick(drive, brake, delta, material_probe)
 	elif _raycast_track != null:
-		_raycast_track_tick(drive, brake, delta, material_probe)
+		# Do not give independently governed demands to a shared hinge.
+		_terrain_assist_active = bool(input.get("terrain_assist",false)) and not _coupled_suspension and int(definition.get("section_count",1))==1
+		_terrain_assist_scale = 1.0
+		if _terrain_assist_active:
+			_terrain_assist_scale = DriveAssist.demand_scale(drive,brake,_locomotion_mass(),float(definition.chassis_mass),_completed_tick>0 and _completed_tick==_tick,_wheel_rows,_transport_velocity.dot(_pose(_chassis).x))
+		_raycast_track_tick(drive*_terrain_assist_scale, brake, delta, material_probe)
+		_tread_phase = fposmod(_tread_phase+_belt_omega*float(definition.wheel_radius)*delta/VirtualTreads.PITCH,1.0)
 	else:
 		_sampled_track_tick(drive, brake, delta, material_probe)
 	_belt_phase = fposmod(_belt_phase + _belt_omega * delta, TAU)
@@ -807,6 +821,7 @@ func refresh_observation() -> Dictionary:
 		"effective_weight": _assembly_mass() * float(definition.gravity) * effective_gravity_multiplier,
 		"motor_torque": _motor_torque, "kick_active": _kick_time > 0.0, "track_speed": _belt_omega * float(definition.wheel_radius),
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
+		"terrain_assist_active": _terrain_assist_active, "terrain_assist_scale": _terrain_assist_scale,
 		"contact_count": contacts, "normal_load_estimate": load, "traction_force_model": _applied_traction,
 		# Reconstructed poses do not fabricate a controller contact sample.
 		# This describes the last completed turn, not a fresh paused-world ray.
@@ -848,6 +863,8 @@ func history() -> Array[Dictionary]:
 	return _history.duplicate(true)
 
 func clear_actions() -> void:
+	_terrain_assist_active = false
+	_terrain_assist_scale = 1.0
 	_water_observation["thrust_force"] = 0.0
 	_water_observation["control_active"] = false
 	_last_input.clear()
@@ -1043,7 +1060,14 @@ func _draw() -> void:
 		var row: Dictionary = _wheel_rows[index]
 		var fallback: Vector2 = pose * (_mounts[index] + Vector2.DOWN * float(definition.suspension_rest))
 		centers.append(local_from_world * Vector2(row.get("center", fallback)))
-	if centers.size() > 1 and _linked_track == null:
+	if centers.size()>1 and _raycast_track!=null:
+		var forward: Vector2=((local_from_world*(pose.origin+pose.x))-(local_from_world*pose.origin)).normalized()
+		var belt: PackedVector2Array=VirtualTreads.outline(centers,forward,radius+1.0)
+		if belt.size()>1:
+			draw_polyline(belt,Color(0.12,0.15,0.17),3.0,false)
+			for mark: Vector4 in VirtualTreads.marks(belt,_tread_phase):
+				draw_line(Vector2(mark.x,mark.y),Vector2(mark.z,mark.w),Color(0.39,0.43,0.45),0.8,false)
+	elif centers.size() > 1 and _linked_track == null:
 		var outline := PackedVector2Array()
 		for center: Vector2 in centers:
 			outline.append(center + Vector2.UP * (radius + 1.0))
