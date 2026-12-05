@@ -1,0 +1,1266 @@
+{
+  "schema": "cybersand.m5.renaissance.local-integrated-checkpoint.v1",
+  "source": "0c6419d3c974f64487a076cab0359208f0298fd6",
+  "tree": "ba889745254f7b23a05b625a3515ca349442050a",
+  "source_input_count": 1656,
+  "source_input_inventory_sha256": "4d369deb988189ead15c6c8bcc9e0b9378dd591e94a6b4c2c11990533e35a06c",
+  "runtime": {
+    "current_native_source_matches_build": true,
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_build_checkpoint": "0c6419d3",
+    "native_sha256": "cdb910aca7b731f1632c583aa70fe67941e5882044baa8173c4ea3546a351863",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "toolchain": "GCC14.2 exploratory; not pinned hosted qualification"
+  },
+  "records": [
+    {
+      "case": "presentation_observation",
+      "status": "PASS",
+      "assertions": 1507,
+      "process_exit": 0,
+      "raw_log_sha256": "bee18f842fd10c9bc39fbf7b80212c69cb5e423f4ae9a96b45e43a8682854bd1",
+      "independent_reader_sha256": "1e27995f8188cc723cb0c26a9fc3dc5f4a1db3652141d9edbf232250c11b6aad",
+      "independent_reduction": {
+        "adverse_controls": [
+          "missing_frontier",
+          "changed_authority",
+          "wrong_compact_material",
+          "missing_native_motion",
+          "unbounded_source_copy",
+          "missing_timing"
+        ],
+        "assertions": 1507,
+        "ok": true,
+        "rows": [
+          {
+            "full_bytes": 20045,
+            "label": "mixed-native-and-compact",
+            "presentation_bytes": 8837,
+            "query_batches_usec": {
+              "full": [
+                1317,
+                1123,
+                1146,
+                1109,
+                1120,
+                1108,
+                1123,
+                1642,
+                2473,
+                2401,
+                2273,
+                2647,
+                1684,
+                1822,
+                1615,
+                1741,
+                1951,
+                1899,
+                2202,
+                1927,
+                1826,
+                2035,
+                2173,
+                1766,
+                1633,
+                1941,
+                1661,
+                1159,
+                1122,
+                1116,
+                1219,
+                1124
+              ],
+              "presentation": [
+                443,
+                424,
+                433,
+                423,
+                439,
+                435,
+                425,
+                435,
+                422,
+                434,
+                422,
+                422,
+                435,
+                604,
+                444,
+                423,
+                437,
+                423,
+                435,
+                423,
+                423,
+                432,
+                437,
+                434,
+                421,
+                433,
+                422,
+                421,
+                455,
+                420,
+                432,
+                420
+              ]
+            },
+            "reads_per_batch": 8
+          },
+          {
+            "full_bytes": 20382,
+            "label": "completed-moving-population",
+            "presentation_bytes": 8921,
+            "query_batches_usec": {
+              "full": [
+                1244,
+                1220,
+                1128,
+                1218,
+                1204,
+                1206,
+                1120,
+                1118,
+                1108,
+                1198,
+                1129,
+                1127,
+                1131,
+                1114,
+                1112,
+                1114,
+                1133,
+                1113,
+                1116,
+                1147,
+                1114,
+                1204,
+                1179,
+                1490,
+                1260,
+                1408,
+                1161,
+                1132,
+                1118,
+                1137,
+                1115,
+                1196
+              ],
+              "presentation": [
+                441,
+                423,
+                480,
+                503,
+                423,
+                442,
+                471,
+                443,
+                421,
+                441,
+                421,
+                438,
+                433,
+                422,
+                434,
+                422,
+                432,
+                422,
+                422,
+                432,
+                435,
+                434,
+                422,
+                433,
+                422,
+                435,
+                436,
+                422,
+                457,
+                421,
+                447,
+                420
+              ]
+            },
+            "reads_per_batch": 8
+          }
+        ],
+        "schema": "cybersand.m5.presentation-independent.v1",
+        "scope": "completed material/pose equivalence for two observed frontiers; no FPS claim"
+      }
+    },
+    {
+      "case": "fast_return",
+      "status": "PASS",
+      "assertions": 847,
+      "process_exit": 0,
+      "raw_log_sha256": "b87bc72b7b020b07e7aa0bd452196b4d95cdde533d67af0a69e5e05d5451205d",
+      "independent_reader_sha256": "7ce13b7770b9ef24188bfff73d172711d1b21e033a3cf1091a38286d87d215c5",
+      "independent_reduction": {
+        "actual_physical_refusal": "PASS",
+        "adverse_controls": {
+          "count": 15,
+          "refused": [
+            "missing_frontier",
+            "boolean_assertion_count",
+            "not_bounded_request",
+            "lost_full_source_evidence",
+            "early_source_mask_release",
+            "lost_held_atom",
+            "changed_actual_native_payload",
+            "accepted_stale_cursor",
+            "refusal_mutated_native_world",
+            "physical_fault_not_observed",
+            "lost_failure_full_custody",
+            "replayed_committed_prefix",
+            "lost_global_material",
+            "extra_physical_time",
+            "duplicated_actual_resource"
+          ]
+        },
+        "complete_material_count": 303,
+        "deferred_frontiers": [
+          "CommittedHeld",
+          "SourceGeometryInstalled",
+          "DestinationReserved"
+        ],
+        "exact_source_partition": {
+          "admitted_space": "26",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "5722751751767071771",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 1,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "281",
+          "transaction": "18",
+          "world_identity": "3"
+        },
+        "fixture_checks": 847,
+        "full_external_evidence": "PASS",
+        "known_native_prefix": 4,
+        "limits": "Source-matched hosted qualification and physical owner acceptance remain separate",
+        "ok": true,
+        "remaining_native_suffix": 5,
+        "schema": "cybersand.m5.fast-return-independent-reduction.v1",
+        "stale_prefix_no_write": "PASS"
+      }
+    },
+    {
+      "case": "receipt_isolation",
+      "status": "PASS",
+      "assertions": 1971,
+      "process_exit": 0,
+      "raw_log_sha256": "b31f2ee562bae71e82f340c893f46285dc668ed5b36ff8b28be726af7f3f2ff0",
+      "independent_reader_sha256": "ca7e8ebc1cd5802df0b1f5a578ef2f5aab16746eab82e3342d93cb6717a24b11",
+      "independent_reduction": {
+        "adverse_controls": 12,
+        "checks": 1971,
+        "coherent_populations": [
+          2,
+          16
+        ],
+        "eight_material_carriers": "ISOLATED",
+        "observations": 184,
+        "physical_equivalence": "NOT_CLAIMED",
+        "public_nested_mutation": "ISOLATED",
+        "result": "PASS",
+        "runtime_attribution": "REQUIRES_SOURCE_MATCHED_BUILD_AND_EXECUTION",
+        "segments_per_interval": [
+          1,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "case": "interval_frontier",
+      "status": "PASS",
+      "assertions": 621,
+      "process_exit": 0,
+      "raw_log_sha256": "fc355da5ee64d975437af8c4fbb4807baf267ace61646f1a80c6d5fe35600299",
+      "independent_reader_sha256": "657d8b383296c0aab0c3277efb8e204f91d5e4df6df35444fb532e6aae20eb96",
+      "independent_reduction": {
+        "actual_mixed_material_census": 302,
+        "adverse_cases": [
+          "unconsumed-cancel",
+          "stale-generation",
+          "consumed-partial",
+          "native-only-partial",
+          "invalid-payload",
+          "retired-payload",
+          "completed-boundary"
+        ],
+        "adverse_controls": 13,
+        "bounded_completed_segments": 11,
+        "checks": 621,
+        "default_full_segments": 10,
+        "full_default_and_adverse_custody": "PASS",
+        "native_frontiers": 26,
+        "physical_equivalence": "NOT_CLAIMED",
+        "result": "PASS",
+        "runtime_attribution": "REQUIRES_SOURCE_MATCHED_BUILD_AND_EXECUTION",
+        "scalar_frontier_exactness": "PASS"
+      }
+    },
+    {
+      "case": "dynamic_destruction",
+      "status": "PASS",
+      "assertions": 898,
+      "process_exit": 0,
+      "raw_log_sha256": "538988a474ae8a12e93ec0d5df12cd2238f20688132c26e7d7e16dc3e212a2ae",
+      "independent_reader_sha256": "43932ef00f8061aa9cf7e863b990594980abce3498fbd48cf4b8efe20d57a1d9",
+      "independent_reduction": {
+        "adverse_controls": [
+          "missing_case",
+          "incomplete_execution",
+          "stale_generation_accepted",
+          "missing_sink",
+          "moving_parent_frozen",
+          "changed_retained_velocity",
+          "coherent_but_wrong_point_velocity",
+          "missing_actual_full_resource",
+          "lost_compact_atom",
+          "missing_actual_resource",
+          "wrong_actual_mass",
+          "invented_native_tick",
+          "missing_disposal"
+        ],
+        "cases": [
+          {
+            "actual_resource_disposal": "PASS",
+            "case_id": "M5-R2-dynamic-recursive-w1-001",
+            "compacts": 3,
+            "configured_workers": 1,
+            "cut_sinks": [
+              {
+                "cell": 22,
+                "erased_unit_cell_momentum": [
+                  12.0,
+                  -3.0,
+                  -1072.3749840582695
+                ],
+                "linear_and_angular_residual": [
+                  0.0,
+                  0.0,
+                  -1.9073468138230965e-06
+                ],
+                "surviving_point_velocities_checked": 18
+              },
+              {
+                "cell": 11,
+                "erased_unit_cell_momentum": [
+                  12.785706221525022,
+                  -34.25864491554473,
+                  -7034.862804062551
+                ],
+                "linear_and_angular_residual": [
+                  1.252230074300087e-06,
+                  -1.0632551429523573e-05,
+                  -0.0021056943996882183
+                ],
+                "surviving_point_velocities_checked": 8
+              },
+              {
+                "cell": 20,
+                "erased_unit_cell_momentum": [
+                  12.074587062008142,
+                  -34.497017500539314,
+                  -7062.15286452143
+                ],
+                "linear_and_angular_residual": [
+                  -1.1473963397179432e-06,
+                  1.203789339854211e-05,
+                  0.002378117666921753
+                ],
+                "surviving_point_velocities_checked": 7
+              },
+              {
+                "cell": 29,
+                "erased_unit_cell_momentum": [
+                  11.36960645778008,
+                  -34.75293215664821,
+                  -7091.533016780751
+                ],
+                "linear_and_angular_residual": [
+                  5.139603302950491e-07,
+                  -1.3455495135872297e-06,
+                  -0.0002770429973679711
+                ],
+                "surviving_point_velocities_checked": 6
+              }
+            ],
+            "erased_momentum_accounting": "PASS",
+            "full_bodies": 16,
+            "material_custody": "PASS",
+            "native_intervals": 53,
+            "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+            "repeated_moving_component_transfers": [
+              9,
+              3
+            ],
+            "surviving_point_velocity": "PASS"
+          },
+          {
+            "actual_resource_disposal": "PASS",
+            "case_id": "M5-R2-dynamic-recursive-w4-001",
+            "compacts": 3,
+            "configured_workers": 4,
+            "cut_sinks": [
+              {
+                "cell": 22,
+                "erased_unit_cell_momentum": [
+                  12.0,
+                  -3.0,
+                  -1072.3749840582695
+                ],
+                "linear_and_angular_residual": [
+                  0.0,
+                  0.0,
+                  -1.9073468138230965e-06
+                ],
+                "surviving_point_velocities_checked": 18
+              },
+              {
+                "cell": 11,
+                "erased_unit_cell_momentum": [
+                  12.785706221525022,
+                  -34.25864491554473,
+                  -7034.862804062551
+                ],
+                "linear_and_angular_residual": [
+                  1.252230074300087e-06,
+                  -1.0632551429523573e-05,
+                  -0.0021056943996882183
+                ],
+                "surviving_point_velocities_checked": 8
+              },
+              {
+                "cell": 20,
+                "erased_unit_cell_momentum": [
+                  12.074587062008142,
+                  -34.497017500539314,
+                  -7062.15286452143
+                ],
+                "linear_and_angular_residual": [
+                  -1.1473963397179432e-06,
+                  1.203789339854211e-05,
+                  0.002378117666921753
+                ],
+                "surviving_point_velocities_checked": 7
+              },
+              {
+                "cell": 29,
+                "erased_unit_cell_momentum": [
+                  11.36960645778008,
+                  -34.75293215664821,
+                  -7091.533016780751
+                ],
+                "linear_and_angular_residual": [
+                  5.139603302950491e-07,
+                  -1.3455495135872297e-06,
+                  -0.0002770429973679711
+                ],
+                "surviving_point_velocities_checked": 6
+              }
+            ],
+            "erased_momentum_accounting": "PASS",
+            "full_bodies": 16,
+            "material_custody": "PASS",
+            "native_intervals": 53,
+            "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+            "repeated_moving_component_transfers": [
+              9,
+              3
+            ],
+            "surviving_point_velocity": "PASS"
+          }
+        ],
+        "general_trajectory_equivalence": "NOT_ADMITTED",
+        "ok": true,
+        "readback_tolerance": "Existing actual-resource 1e-5 predicate",
+        "rotated_native_deposition": "NOT_SUPPORTED_BY_THIS_EXTENSION",
+        "schema": "cybersand.m5.renaissance2.dynamic-destruction.v1",
+        "source_runtime_custody": "EXTERNAL_MANIFEST_REQUIRED"
+      }
+    },
+    {
+      "case": "dynamic_native_boundary",
+      "status": "PASS",
+      "assertions": 363,
+      "process_exit": 0,
+      "raw_log_sha256": "2dd8f7869210b7a86c73255a457eb7c1f9a80550c343a414673d3f6955524038",
+      "independent_reader_sha256": "7ffd60c7978c8a5c6ed72e66dcdafb9ba50ac4c07974dced580e173b4995a707",
+      "independent_reduction": {
+        "actual_native_cell_and_mask_readback": "PASS",
+        "adverse_controls": [
+          "masked_native_claim",
+          "erased_native_material",
+          "foreign_native_owner",
+          "missing_native_claim",
+          "changed_native_payload",
+          "missing_moving_cut"
+        ],
+        "case_id": "M5-R2-moving-native-padding-boundary-001",
+        "compacts": 1,
+        "cuts": [
+          {
+            "cell": 12,
+            "erased_unit_cell_momentum": [
+              0.7115783148270776,
+              -2.2134529245697667,
+              -140.47532487355792
+            ],
+            "linear_and_angular_residual": [
+              -5.291097338044892e-09,
+              -3.682769129653707e-07,
+              -1.772386022480532e-05
+            ],
+            "native_claims_inside_padded_extent": 9,
+            "nearest_native_claim_distance_cells": 1.9569313825363874,
+            "surviving_point_velocities_checked": 8
+          },
+          {
+            "cell": 21,
+            "erased_unit_cell_momentum": [
+              -0.03748437964018869,
+              -2.2509372588367285,
+              -111.9945350218054
+            ],
+            "linear_and_angular_residual": [
+              -4.077643485089766e-07,
+              -2.0301629888308526e-07,
+              4.354692691777018e-06
+            ],
+            "native_claims_inside_padded_extent": 9,
+            "nearest_native_claim_distance_cells": 2.006862617933609,
+            "surviving_point_velocities_checked": 7
+          }
+        ],
+        "exact_material_custody": "PASS",
+        "full_bodies": 16,
+        "native_claims": 9,
+        "native_intervals": 6,
+        "ok": true,
+        "physical_resource_disposal": "PASS",
+        "schema": "cybersand.m5.dynamic-native-boundary.v1",
+        "scope": "local full-owned cell erasure; no native material projection or wet-domain expansion",
+        "source_runtime_custody": "EXTERNAL_MANIFEST_REQUIRED"
+      }
+    },
+    {
+      "case": "compact_envelope",
+      "status": "PASS",
+      "assertions": 2074,
+      "process_exit": 0,
+      "raw_log_sha256": "b77052527af1aad03369e8925b5d6f317fe9696cc29b595155871d26eef717fe",
+      "independent_reader_sha256": "087234134608a9d1fd24d9a1d46c98fb42d96b00beba71af47d8b9b941573490",
+      "independent_reduction": {
+        "adverse_controls": [
+          "missing_case",
+          "missing_interval",
+          "fifth_slot_admitted",
+          "lost_authoritative_atom",
+          "lost_actual_shape",
+          "changed_shared_shape",
+          "duplicate_actual_resource",
+          "stale_generation",
+          "wrong_inertia",
+          "invented_time",
+          "missing_disposal"
+        ],
+        "cases": [
+          {
+            "actual_whole_owner_disposal": "PASS",
+            "aggregate_atoms": 256,
+            "aggregate_rectangles": 64,
+            "atoms_per_compact": 64,
+            "authoritative_compacts": 4,
+            "case_id": "M5-R2-compact256-rect64-w2-001",
+            "compact_translation_cells": {
+              "789": 6.46058748903987,
+              "797": 6.460483578590907,
+              "802": 6.46046090722407,
+              "807": 6.460551592699578
+            },
+            "complete_material_partition": "PASS",
+            "completed_native_intervals": 64,
+            "configured_workers": 2,
+            "exact_geometry_and_mass_properties": "PASS",
+            "fifth_slot_refusal": "PASS",
+            "full_bodies": 16,
+            "natural_retirement_and_reuse_at_maximum": "NOT_RUN_IN_THIS_SPECIMEN",
+            "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+            "rectangles_per_compact": 16,
+            "shared_immutable_shapes": 3
+          },
+          {
+            "actual_whole_owner_disposal": "PASS",
+            "aggregate_atoms": 256,
+            "aggregate_rectangles": 64,
+            "atoms_per_compact": 64,
+            "authoritative_compacts": 4,
+            "case_id": "M5-R2-compact256-rect64-w6-001",
+            "compact_translation_cells": {
+              "1579": 6.46058748903987,
+              "1587": 6.460483578590907,
+              "1592": 6.46046090722407,
+              "1597": 6.460551592699578
+            },
+            "complete_material_partition": "PASS",
+            "completed_native_intervals": 64,
+            "configured_workers": 6,
+            "exact_geometry_and_mass_properties": "PASS",
+            "fifth_slot_refusal": "PASS",
+            "full_bodies": 16,
+            "natural_retirement_and_reuse_at_maximum": "NOT_RUN_IN_THIS_SPECIMEN",
+            "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+            "rectangles_per_compact": 16,
+            "shared_immutable_shapes": 3
+          }
+        ],
+        "general_trajectory_equivalence": "NOT_ADMITTED",
+        "ok": true,
+        "schema": "cybersand.m5.renaissance2.compact-envelope.v1",
+        "source_runtime_custody": "EXTERNAL_MANIFEST_REQUIRED"
+      }
+    },
+    {
+      "case": "compact_envelope_reuse",
+      "status": "PASS",
+      "assertions": 1581,
+      "process_exit": 0,
+      "raw_log_sha256": "a8bd2b3acedf232ee6f41ebfe597318f3c1093cbb1be9cc36b0ab7503cb174ac",
+      "independent_reader_sha256": "ce4471d5ee0ebd9a0e6f47e8061111a76e6022eae520aaf28c3266c565f00798",
+      "independent_reduction": {
+        "acknowledged_slot_reuses": [
+          {
+            "maximum_aggregate_restored": true,
+            "new_generation": "5",
+            "new_resource": "1284",
+            "old_generation": "1",
+            "old_resource": "1225",
+            "slot": 0
+          },
+          {
+            "maximum_aggregate_restored": true,
+            "new_generation": "6",
+            "new_resource": "1325",
+            "old_generation": "2",
+            "old_resource": "1233",
+            "slot": 1
+          },
+          {
+            "maximum_aggregate_restored": true,
+            "new_generation": "7",
+            "new_resource": "1372",
+            "old_generation": "3",
+            "old_resource": "1238",
+            "slot": 2
+          },
+          {
+            "maximum_aggregate_restored": true,
+            "new_generation": "8",
+            "new_resource": "1413",
+            "old_generation": "4",
+            "old_resource": "1243",
+            "slot": 3
+          }
+        ],
+        "adverse_controls": [
+          "dropped_maximum_owner",
+          "early_capacity_acceptance",
+          "lost_native_prefix",
+          "lost_compact_suffix",
+          "stale_credit_cursor_accepted",
+          "moving_retirement",
+          "sleep_forced_by_report",
+          "unbounded_projection",
+          "unfreed_actual_resource",
+          "surviving_retired_resource",
+          "stale_reused_generation",
+          "wrong_reused_slot",
+          "missing_actual_shape",
+          "lost_ordinary_full_body",
+          "missing_second_natural_retirement",
+          "leaked_immutable_shape_references",
+          "erased_final_native_cell",
+          "protected_final_native_cell",
+          "missing_final_native_cell"
+        ],
+        "all_eight_actual_compact_resources_retired_before_shutdown": true,
+        "case_id": "M5-R2-compact256-rect64-two-generation-retirement-001",
+        "complete_material_custody": "PASS",
+        "configured_workers": 2,
+        "final_compact_shape_pool_references": 0,
+        "final_full_redbrick_cells": 656,
+        "final_native_redbrick_cells": 512,
+        "full_bodies": 16,
+        "native_intervals": 327,
+        "native_projection_limit_cells": 0.05,
+        "natural_retirements": [
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 176.0015869140625,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 11,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "1",
+            "native_tick": "134",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 29,
+            "projection_residual": 0.001586914055792477,
+            "resource": "1225",
+            "slot": 0
+          },
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 176.0015869140625,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 11,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "2",
+            "native_tick": "146",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 29,
+            "projection_residual": 0.001586914055792477,
+            "resource": "1233",
+            "slot": 1
+          },
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 176.00140380894365,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 11,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "3",
+            "native_tick": "158",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 29,
+            "projection_residual": 0.0013918958352125295,
+            "resource": "1238",
+            "slot": 2
+          },
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 176.0015869140625,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 25,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "4",
+            "native_tick": "195",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 29,
+            "projection_residual": 0.0015869140567019715,
+            "resource": "1243",
+            "slot": 3
+          },
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 176.0015869140625,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 16,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "8",
+            "native_tick": "328",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 29,
+            "projection_residual": 0.0015869140569861886,
+            "resource": "1413",
+            "slot": 3
+          },
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 176.00022888260057,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 18,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "5",
+            "native_tick": "328",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 27,
+            "projection_residual": 0.0005562315612576408,
+            "resource": "1284",
+            "slot": 0
+          },
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 176.0015869140625,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 18,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "6",
+            "native_tick": "328",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 29,
+            "projection_residual": 0.0015869214851425388,
+            "resource": "1325",
+            "slot": 1
+          },
+          {
+            "acknowledged_physical_retirement": "PASS",
+            "actual_terrain_geometry": "PASS",
+            "actual_translation_before_rest": 175.99990844730794,
+            "atoms": 64,
+            "completed_steps_with_reported_contacts": 16,
+            "exact_native_payload": "PASS",
+            "final_native_support_masks": "PASS_REMOVED",
+            "foreign_support_owner_observations": "PASS_NONE",
+            "generation": "7",
+            "native_tick": "328",
+            "old_resource_absent": true,
+            "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+            "prepared_own_mask_support_cells": 27,
+            "projection_residual": 0.0007511112810884995,
+            "resource": "1372",
+            "slot": 2
+          }
+        ],
+        "observed_maximum_population_snapshots": 91,
+        "ok": true,
+        "partial_native_credit": {
+          "native_prefix": 17,
+          "remaining_compact_atoms": 47
+        },
+        "participating_workers": "NOT_MEASURED_BY_THIS_WITNESS",
+        "schema": "cybersand.m5.compact-envelope-reuse.v1",
+        "scope": "Two actual four-by64-cell/16-rectangle cohorts; authored flat-bottom inverted comb and disjoint receiving columns; unchanged rest and capacity policies",
+        "simultaneous_compact_atoms": 256,
+        "simultaneous_compact_rectangles": 64,
+        "source_runtime_custody": "EXTERNAL_MANIFEST_REQUIRED"
+      }
+    },
+    {
+      "case": "scene_gallery",
+      "status": "PASS",
+      "assertions": 4158,
+      "process_exit": 0,
+      "raw_log_sha256": "f71397048edec7461d857cafbd82da3e6e71f9a4d7ad5ff6333f5b0b08cb63d2",
+      "independent_reader_sha256": "78b31dfa6891582a2fdf6ef0f5b7ee21d5686cc7dc9ed56208d693a833892a04",
+      "independent_reduction": {
+        "actual_assertions": 4158,
+        "adverse_controls": [
+          {
+            "case": "missing_scene",
+            "refused": true
+          },
+          {
+            "case": "failed_execution",
+            "refused": true
+          },
+          {
+            "case": "unretired_owner",
+            "refused": true
+          },
+          {
+            "case": "trajectory_laundering",
+            "refused": true
+          },
+          {
+            "case": "changed_worker_config",
+            "refused": true
+          },
+          {
+            "case": "missing_resource",
+            "refused": true
+          },
+          {
+            "case": "wrong_space",
+            "refused": true
+          },
+          {
+            "case": "lost_shape",
+            "refused": true
+          },
+          {
+            "case": "wrong_geometry",
+            "refused": true
+          },
+          {
+            "case": "created_material",
+            "refused": true
+          },
+          {
+            "case": "support_not_erased",
+            "refused": true
+          },
+          {
+            "case": "support_refusal_admitted",
+            "refused": true
+          },
+          {
+            "case": "unattributed_corrosion",
+            "refused": true
+          },
+          {
+            "case": "acid_strength_created",
+            "refused": true
+          },
+          {
+            "case": "water_lost",
+            "refused": true
+          },
+          {
+            "case": "water_contact_missing",
+            "refused": true
+          },
+          {
+            "case": "false_water_contact",
+            "refused": true
+          },
+          {
+            "case": "replaced_native_world",
+            "refused": true
+          },
+          {
+            "case": "wrong_mechanical_time",
+            "refused": true
+          },
+          {
+            "case": "partial_intervals",
+            "refused": true
+          },
+          {
+            "case": "hidden_pending_edit",
+            "refused": true
+          },
+          {
+            "case": "stateful_transfer_admitted",
+            "refused": true
+          },
+          {
+            "case": "thermal_inventory_lost",
+            "refused": true
+          },
+          {
+            "case": "thermal_time_stalled",
+            "refused": true
+          },
+          {
+            "case": "missing_control",
+            "refused": true
+          },
+          {
+            "case": "offscreen_control",
+            "refused": true
+          },
+          {
+            "case": "clipped_detail_inspector",
+            "refused": true
+          },
+          {
+            "case": "collapsed_optional_controls",
+            "refused": true
+          },
+          {
+            "case": "inspector_owns_material",
+            "refused": true
+          },
+          {
+            "case": "inspector_water_state_lost",
+            "refused": true
+          },
+          {
+            "case": "inspector_burning_state_lost",
+            "refused": true
+          },
+          {
+            "case": "inspector_compact_generation_stale",
+            "refused": true
+          },
+          {
+            "case": "inspector_compact_snapshot_alias",
+            "refused": true
+          },
+          {
+            "case": "compact_palette_drift",
+            "refused": true
+          },
+          {
+            "case": "environment_census_hidden",
+            "refused": true
+          },
+          {
+            "case": "thermal_phase_missing",
+            "refused": true
+          },
+          {
+            "case": "thermal_state_laundered",
+            "refused": true
+          },
+          {
+            "case": "thermal_load_never_falls",
+            "refused": true
+          },
+          {
+            "case": "thermal_fire_unattributed",
+            "refused": true
+          },
+          {
+            "case": "reaction_ledger_incomplete",
+            "refused": true
+          },
+          {
+            "case": "physical_pose_stale",
+            "refused": true
+          },
+          {
+            "case": "invalid_authored_state_admitted",
+            "refused": true
+          },
+          {
+            "case": "native_scan_count_mismatch",
+            "refused": true
+          },
+          {
+            "case": "native_scan_stale",
+            "refused": true
+          },
+          {
+            "case": "resident_scan_incomplete",
+            "refused": true
+          },
+          {
+            "case": "outside_native_material_mismatch",
+            "refused": true
+          },
+          {
+            "case": "catalogue_invented_capacity",
+            "refused": true
+          },
+          {
+            "case": "reserved_identity_reassigned",
+            "refused": true
+          }
+        ],
+        "approximate_motion_criterion_admitted": false,
+        "approximate_motion_equivalence": "INCONCLUSIVE",
+        "authoring_and_stateful_refusal": "PASS",
+        "canonical_405_matched_cases": "NOT_RUN",
+        "captures": [],
+        "catalogue_198_slot_semantic_coverage": "NOT_RUN",
+        "engine": "4.7-stable (official)",
+        "live_rendered_timing": [],
+        "live_rendered_timing_status": "NOT_RUN",
+        "native_catalogue_slots": 132,
+        "ok": true,
+        "platform": "Linux",
+        "position_storage_check": "Exact selected binary32 encoding; no empirical epsilon",
+        "raw_native_backend_comparison": "FAIL",
+        "raw_native_backend_differences": [
+          {
+            "actual_backend": [
+              -1.6822031767560475e-08,
+              8.402642492910672e-08
+            ],
+            "body": "2",
+            "field": "velocity",
+            "native": [
+              -1.6822034237070146e-08,
+              8.402642452560758e-08
+            ],
+            "phase": 32,
+            "raw_exact_comparison": "FAIL",
+            "scene": "timber-workshop"
+          },
+          {
+            "actual_backend": [
+              198.00030517578125,
+              158.0001678466797
+            ],
+            "body": "9",
+            "field": "position",
+            "native": [
+              198.00030517498976,
+              158.00016404424514
+            ],
+            "phase": 32,
+            "raw_exact_comparison": "FAIL",
+            "scene": "timber-workshop"
+          },
+          {
+            "actual_backend": [
+              -5.170205952254037e-08,
+              7.155455250540399e-08
+            ],
+            "body": "9",
+            "field": "velocity",
+            "native": [
+              -5.170205929533182e-08,
+              7.155455393972544e-08
+            ],
+            "phase": 32,
+            "raw_exact_comparison": "FAIL",
+            "scene": "timber-workshop"
+          }
+        ],
+        "rendered_frame_timing": [],
+        "rendered_timing_status": "NOT_RUN",
+        "scenes": [
+          {
+            "environment": "dry",
+            "final_bodies": 12,
+            "initial_bodies": 12,
+            "native_intervals": 120,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 60,
+            "scene": "masonry-cascade",
+            "status": "PASS",
+            "workers_configured": 1,
+            "workers_observed": 1
+          },
+          {
+            "environment": "dry",
+            "final_bodies": 9,
+            "initial_bodies": 9,
+            "native_intervals": 120,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 40,
+            "scene": "suspension-failure",
+            "status": "PASS",
+            "workers_configured": 2,
+            "workers_observed": 2
+          },
+          {
+            "environment": "dry",
+            "final_bodies": 8,
+            "initial_bodies": 8,
+            "native_intervals": 120,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 210,
+            "scene": "industrial-demolition",
+            "status": "PASS",
+            "workers_configured": 4,
+            "workers_observed": 3
+          },
+          {
+            "environment": "dry",
+            "final_bodies": 16,
+            "initial_bodies": 16,
+            "native_intervals": 120,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 63,
+            "scene": "fragmentation-tower",
+            "status": "PASS",
+            "workers_configured": 6,
+            "workers_observed": 3
+          },
+          {
+            "environment": "water",
+            "final_bodies": 8,
+            "initial_bodies": 8,
+            "native_intervals": 120,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 90,
+            "scene": "flooded-foundations",
+            "status": "PASS",
+            "workers_configured": 1,
+            "workers_observed": 1
+          },
+          {
+            "environment": "acid",
+            "final_bodies": 6,
+            "initial_bodies": 3,
+            "native_intervals": 180,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 0,
+            "scene": "acid-undercut",
+            "status": "PASS",
+            "workers_configured": 2,
+            "workers_observed": 2
+          },
+          {
+            "environment": "granular",
+            "final_bodies": 8,
+            "initial_bodies": 8,
+            "native_intervals": 120,
+            "outside_viewport_material": {
+              "2": 11
+            },
+            "removed_native_support_cells": 114,
+            "scene": "landslide-rubble",
+            "status": "PASS",
+            "workers_configured": 4,
+            "workers_observed": 2
+          },
+          {
+            "environment": "dry",
+            "final_bodies": 12,
+            "initial_bodies": 12,
+            "native_intervals": 120,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 78,
+            "scene": "impact-cascade",
+            "status": "PASS",
+            "workers_configured": 6,
+            "workers_observed": 3
+          },
+          {
+            "environment": "thermal",
+            "final_bodies": 9,
+            "initial_bodies": 6,
+            "native_intervals": 120,
+            "outside_viewport_material": {},
+            "removed_native_support_cells": 0,
+            "scene": "timber-workshop",
+            "status": "PASS",
+            "workers_configured": 2,
+            "workers_observed": 2
+          }
+        ],
+        "schema": "cybersand.m5.gallery.independent-readback.v1",
+        "scope": "Bounded authored scene input, exact material/resource/clock readback and native environmental interaction"
+      }
+    }
+  ],
+  "total_assertions": 14020,
+  "status": "PASS scoped local actual-engine checks and independent readers",
+  "representation_equivalence": "INCONCLUSIVE; gallery raw-motion differences retained in its independent reduction",
+  "graphical_execution": "NOT_RUN in this headless local suite",
+  "owner_physical_acceptance": false,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}
