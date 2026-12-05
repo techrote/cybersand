@@ -1,0 +1,50 @@
+{
+  "schema": "cybersand.m5.renaissance-002.source-authentication.v1",
+  "observed_utc": "2026-12-05T10:18:00Z",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "starting_source": "9ede8876533ca175b8c41dfa80176bdcdcb26b61",
+  "starting_tree": "4648ddc809522b20bcd13ef7ff5785262cbb90e2",
+  "executed_baseline": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "executed_baseline_tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "publication_delta": {
+    "files": 43,
+    "scope": "documentation_only"
+  },
+  "source_input_count": 1623,
+  "all_source_inputs_match_executed_baseline": true,
+  "qualification_run": 47485245231,
+  "linux_artifact": {
+    "id": 15918692612,
+    "bytes": 70037279,
+    "sha256": "721cd504ac96ce7cccb56907d58dd62e6706f42cc90c3c71486296b0e0f1487f",
+    "downloaded_and_rehashed": true,
+    "native_sha256": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
+    "engine_campaign_ok": true,
+    "engine_terminal_records": 44
+  },
+  "prior_claims_preserved": {
+    "compact_slots": 4,
+    "compact_atoms_per_slot": 64,
+    "compact_rectangles_per_slot": 16,
+    "compact_aggregate_atoms": 256,
+    "compact_aggregate_rectangles": 64,
+    "compact_full_aggregate": "NOT_RUN",
+    "native_active_claims_witness": 4096,
+    "original_405_matched_trajectories": "NOT_RUN",
+    "representation_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE",
+    "windows_loaded_p50_ms": 17.371,
+    "windows_loaded_p99_ms": 20.583,
+    "windows_max_whole_admission_ms": 101.842,
+    "original_indivisible_target_ms": 8,
+    "physical_owner_acceptance": false
+  },
+  "ownership": {
+    "principal": "integration, source custody, matched performance, workflow, final qualification and delivery",
+    "specialist_a": "native hot paths, exact digest cache, bounded status, scalable material custody",
+    "specialist_b": "dynamic continuing cuts, conservative transformed bounds, full compact envelope",
+    "specialist_c": "authored gallery, integrated controls, environmental witnesses and presentation"
+  },
+  "selected_backend": "Unchanged #886 selected Godot 4.7/addon 0.35.2/Rapier2D 0.35.1; #933 research not adopted",
+  "scope": "Authentication of prior evidence, not qualification of future edits"
+}
