@@ -1,0 +1,4109 @@
+{
+  "schema": "cybersand.m5.bounded-sync-snapshot-local.v1",
+  "implementation_commit": "052e1a29fd9711339b3d68221d9be2966bf130c7",
+  "source_tree": "9113409f2fd2fcd4b51f5ec99810293eee500875",
+  "native_build_checkpoint": "b45db3f8; 052e1a29 changes interpreted owner lookup/tests/docs only, with identical native build inputs",
+  "platform": "Local Linux x86_64, actual Godot 4.7 and selected Rapier. GCC 14.2 exploratory runtime; canonical GCC 13.3 hosted builds remain separate.",
+  "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "build_command": "CYBERSAND_ALLOW_TOOLCHAIN_DRIFT=1 GODOT_CPP_ROOT=<independent pinned godot-cpp> LINUX_CXX=g++ CYBERSAND_NATIVE_OUTPUT=<output> tools/build_native_extension.sh",
+  "engine_command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/<name>.gd",
+  "engine_timeout_seconds": 120,
+  "regressions": [
+    {
+      "test": "test_object_shard_owned_session",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "2963bf98c7f1d6b6b1e997785ed30ee9ec5760f09b63e3b6a4851a5e5c4f5d1e",
+      "ok": true,
+      "checks": 1099,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_owned_chemistry",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "575cbb0b943086c28bb57cb3a984ba3ed534545d0885ef10d78c2dc4969799fc",
+      "ok": true,
+      "checks": 2072,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_owned_lifecycle",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "097aeb3afa84489b2e1d312c104ebc948b75b4a7e3305c97cbb16798409cb440",
+      "ok": true,
+      "checks": 4580,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_native_cancellation",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "74ba20161a33c7368fa8594b533ba2fc17919c2c685d7e15e288a20855ffa260",
+      "ok": true,
+      "checks": 75,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_native_material_chemistry",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "ca2ad9c483c15282a917372b1da5536913a3f3900f2c31f16314cf6f931197de",
+      "ok": true,
+      "checks": 25018,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_synthesis",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "709d4eec0a654b0392a59d47979ef645f822bd52200f1e16fb4dcf217fa0e4dc",
+      "ok": true,
+      "checks": 1890,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_partial_native_credit",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "666c84561cb5d8c5dcafebac1668b540578c2a762a56fea27c6facd41fab43c5",
+      "ok": true,
+      "checks": 626,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_lifecycle",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "08b8086c721c7e05fae6ad98d7e00614cfc906744b2289915c62c756d8805145",
+      "ok": true,
+      "checks": 6026,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_fast_return",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "acd4d3095b35f81fc3b80a9302c0f50714ed94b6f83ec75b2545f5ec6378c194",
+      "ok": true,
+      "checks": 847,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_receipt_isolation",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "b31f2ee562bae71e82f340c893f46285dc668ed5b36ff8b28be726af7f3f2ff0",
+      "ok": true,
+      "checks": 1971,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_interval_frontier",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "fc355da5ee64d975437af8c4fbb4807baf267ace61646f1a80c6d5fe35600299",
+      "ok": true,
+      "checks": 621,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_sync_snapshot",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "fe566ddeff87958dad41e744fc29f704028c589694b72320a0bca71b17197d0a",
+      "ok": true,
+      "checks": 1287,
+      "failures": []
+    },
+    {
+      "test": "test_mechanical_material_view_isolation",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "a1a9f2c65dac59cbca7a4597e811d5dcb5df572f94d0e3d9ad9c00f3cd00008b",
+      "ok": true,
+      "checks": 11,
+      "failures": []
+    },
+    {
+      "test": "test_mechanical_material_flight",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "284efe9d3aff821292d8a4a39ac405e8f2adfb4f7610999861a31dbecf9cf466",
+      "ok": true,
+      "checks": 40420,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_transition_queue",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "1282e03150a2f2b684f43ad1bb4335411481032cc0431c976894481cb71510de",
+      "ok": true,
+      "checks": 1232,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_native_contact_support",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "e6ff599e6bd133843a9adc1354ca4cc005103f10a9d92129d53be8229b69a80f",
+      "ok": true,
+      "checks": 15328,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_continuing_mixed",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "75973282c92b2430abb0c512426c48b9ef4a394f57ea70aae7f1df4cd1e1e040",
+      "ok": true,
+      "checks": 1507,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_acid_severance",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "8b96805fd5b3412fb9d12559838eb27f36c6e39190ebf2e3a7cd4a6475f2a0ef",
+      "ok": true,
+      "checks": 2912,
+      "failures": []
+    },
+    {
+      "test": "test_object_shard_m5_material_eligibility",
+      "exit": 0,
+      "terminal_count": 1,
+      "log_sha256": "f8627501c5788d1507a8e348767558c789c72c7772c4dae651a5af8ca7610156",
+      "ok": true,
+      "checks": 598,
+      "failures": []
+    }
+  ],
+  "actual_engine_checks": 108120,
+  "independent_reductions": {
+    "partial": {
+      "schema": "cybersand.m5.partial-native-credit-reduction.v1",
+      "ok": true,
+      "case_id": "M5-supp-native-partial-credit-forward-completion-001",
+      "transfer": {
+        "transaction": "18",
+        "world_identity": "3",
+        "source_id": "1",
+        "component_digest": "5722751751767071771",
+        "atoms": 9,
+        "material_tuple_partition": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "native_credit_payload": "PASS",
+        "physical_source_geometry": "PASS",
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "native_terrain_covers_credit": "PASS",
+        "source_resource": "281",
+        "admitted_space": "26",
+        "native_tick": 1,
+        "motion_admission": "PASS",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+      },
+      "native_prefix": 4,
+      "held_suffix": 5,
+      "full_body_resources": 16,
+      "exact_global_material_partition": "PASS",
+      "attributable_known_prefix_forward_completion": "PASS",
+      "refusals": [
+        "actual_frozen_mass_changed",
+        "duplicate_cursor",
+        "early_terrain_acknowledgement",
+        "future_cursor",
+        "missing_cursor",
+        "over_budget",
+        "stale_transaction",
+        "zero_budget"
+      ],
+      "completed_native_intervals": 12,
+      "completed_mechanical_segments": 48,
+      "actual_native_motion_payload_readbacks": 108,
+      "single_whole_main_owner_call_usec": {
+        "bounded_prefix_owner_call": 344,
+        "known_suffix_owner_call": 972,
+        "terrain_acknowledgement_and_reactivation": 3342
+      },
+      "timing_scope": "Includes readback and final reconstruction; no pure native-credit or 8-ms guarantee",
+      "native_lineage_scope": "Canonical audit association; native World has no added persistent lineage fields",
+      "scope": "Deterministic budget interruption; unknown exceptional commitment remains quarantined",
+      "source_runtime_custody": "Requires external exact-source build and execution manifests",
+      "adverse_controls": {
+        "count": 30,
+        "refused": [
+          "lost_held_atom",
+          "boolean_holder_counter",
+          "boolean_progress_counter",
+          "replayed_native_prefix",
+          "missing_actual_native_atom",
+          "wrong_native_temperature",
+          "uncredited_suffix_written",
+          "protected_native_credit",
+          "prefix_advances_native_time",
+          "prefix_advances_physics",
+          "changed_world_identity",
+          "lost_source_resource",
+          "early_motion_admission",
+          "prefix_falsely_complete",
+          "resume_from_wrong_cursor",
+          "unchanged_material_frontier",
+          "duplicate_cursor_accepted",
+          "refusal_wrote_native_material",
+          "changed_refusal_request",
+          "replacement_accepted",
+          "owner_disposed_with_custody",
+          "missing_physical_terrain",
+          "all_credit_double_counted",
+          "changed_complete_material_census",
+          "changed_canonical_digest",
+          "duplicate_full_body_resource",
+          "missing_motion_readback",
+          "lost_continuation_cell",
+          "extra_continuation_time",
+          "duplicate_specimen"
+        ]
+      }
+    },
+    "lifecycle": {
+      "schema": "cybersand.m5.lifecycle-independent-reduction.v1",
+      "ok": true,
+      "execution_disposition": "PASS_SCOPED",
+      "original_failures": [],
+      "failed_observations": [],
+      "transfers": [
+        {
+          "transaction": "4",
+          "world_identity": "3",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "121",
+          "admitted_space": "26",
+          "native_tick": 1,
+          "motion_admission": "NOT_REQUESTED",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-after-cancellation"
+        },
+        {
+          "transaction": "3",
+          "world_identity": "7",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "244",
+          "admitted_space": "149",
+          "native_tick": 1,
+          "motion_admission": "NOT_REQUESTED",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-terrain-forward-completion"
+        },
+        {
+          "transaction": "5",
+          "world_identity": "12",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "377",
+          "admitted_space": "272",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-repeat-first"
+        },
+        {
+          "transaction": "7",
+          "world_identity": "12",
+          "source_id": "2",
+          "component_digest": "15523555487668413265",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "401",
+          "admitted_space": "272",
+          "native_tick": 114,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-repeat-second"
+        },
+        {
+          "transaction": "3",
+          "world_identity": "16",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "2344",
+          "admitted_space": "2249",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-controlled-revocation"
+        },
+        {
+          "transaction": "3",
+          "world_identity": "20",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "2467",
+          "admitted_space": "2372",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-native-chemistry"
+        }
+      ],
+      "records": [
+        {
+          "case_id": "synthesis-lifecycle-precommit-cancellation",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "precommit_cancellation": "PASS"
+        },
+        {
+          "case_id": "synthesis-lifecycle-postcredit-forward-completion",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "postcredit_forward_completion": "PASS",
+          "partial_native_credit": "NOT_EXERCISED"
+        },
+        {
+          "case_id": "synthesis-lifecycle-repeat-second-frontier",
+          "completed_tick": 114,
+          "completed_idle_frontier": "PASS",
+          "motion": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 8505,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -8505,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 9,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          }
+        },
+        {
+          "case_id": "synthesis-lifecycle-repeated-release",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 36
+          },
+          "population": 2084,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "first_rest": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 8505,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -8505,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 9,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "completed_intervals": 110,
+            "timing": {
+              "samples": 110,
+              "p50_ms": 2.096,
+              "p95_ms": 3.595,
+              "p99_ms": 18.107,
+              "worst_ms": 19.984,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+            }
+          },
+          "second_rest": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 17010,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -17010,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 0,
+            "admitted": 18,
+            "deposited": 18,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "completed_intervals": 110,
+            "timing": {
+              "samples": 110,
+              "p50_ms": 2.243,
+              "p95_ms": 3.522,
+              "p99_ms": 4.56,
+              "worst_ms": 5.18,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+            }
+          },
+          "repeated_release": "PASS"
+        },
+        {
+          "case_id": "synthesis-lifecycle-controlled-motion-revocation",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "before": {
+            "represented_momentum_q": [
+              0,
+              81
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 81,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 9,
+            "admitted": 9,
+            "deposited": 0,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          },
+          "barrier": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 81,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "revoked_x": 0,
+              "revoked_y": -81
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 0,
+            "revoked": 9,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          },
+          "after": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 81,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "revoked_x": 0,
+              "revoked_y": -81
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 0,
+            "revoked": 9,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          },
+          "controlled_motion_revocation": "PASS",
+          "automatic_re_admission": false
+        },
+        {
+          "case_id": "synthesis-lifecycle-native-rest-support-acid",
+          "authored_support_removal_cells": 3,
+          "rested_redbrick_cells": 9,
+          "chemical_intervals": 90,
+          "observed_material_deltas": {
+            "43": -9
+          },
+          "chemical_scope": "EXISTING_WORLD_LAW_OBSERVATION_ONLY",
+          "closed_inventory_transformations": "NOT_REGISTERED",
+          "automatic_native_wake": false
+        }
+      ],
+      "complete_material_state_census": "NOT_EXPORTED",
+      "canonical_405_matched_cases": "NOT_RUN",
+      "chemical_closed_inventory": "NOT_REGISTERED",
+      "physical_fidelity": "INCONCLUSIVE",
+      "source_runtime_custody": "REQUIRES_EXTERNAL_RECEIPTS",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+    },
+    "fast_return": {
+      "schema": "cybersand.m5.fast-return-independent-reduction.v1",
+      "ok": true,
+      "fixture_checks": 847,
+      "deferred_frontiers": [
+        "CommittedHeld",
+        "SourceGeometryInstalled",
+        "DestinationReserved"
+      ],
+      "known_native_prefix": 4,
+      "remaining_native_suffix": 5,
+      "complete_material_count": 303,
+      "exact_source_partition": {
+        "transaction": "18",
+        "world_identity": "3",
+        "source_id": "1",
+        "component_digest": "5722751751767071771",
+        "atoms": 9,
+        "material_tuple_partition": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "native_credit_payload": "PASS",
+        "physical_source_geometry": "PASS",
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "native_terrain_covers_credit": "PASS",
+        "source_resource": "281",
+        "admitted_space": "26",
+        "native_tick": 1,
+        "motion_admission": "PASS",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+      },
+      "full_external_evidence": "PASS",
+      "actual_physical_refusal": "PASS",
+      "stale_prefix_no_write": "PASS",
+      "limits": "Source-matched hosted qualification and physical owner acceptance remain separate",
+      "adverse_controls": {
+        "count": 15,
+        "refused": [
+          "missing_frontier",
+          "boolean_assertion_count",
+          "not_bounded_request",
+          "lost_full_source_evidence",
+          "early_source_mask_release",
+          "lost_held_atom",
+          "changed_actual_native_payload",
+          "accepted_stale_cursor",
+          "refusal_mutated_native_world",
+          "physical_fault_not_observed",
+          "lost_failure_full_custody",
+          "replayed_committed_prefix",
+          "lost_global_material",
+          "extra_physical_time",
+          "duplicated_actual_resource"
+        ]
+      }
+    },
+    "receipt_isolation": {
+      "result": "PASS",
+      "checks": 1971,
+      "observations": 184,
+      "coherent_populations": [
+        2,
+        16
+      ],
+      "segments_per_interval": [
+        1,
+        4,
+        16
+      ],
+      "public_nested_mutation": "ISOLATED",
+      "eight_material_carriers": "ISOLATED",
+      "physical_equivalence": "NOT_CLAIMED",
+      "runtime_attribution": "REQUIRES_SOURCE_MATCHED_BUILD_AND_EXECUTION",
+      "adverse_controls": 12
+    },
+    "interval_frontier": {
+      "result": "PASS",
+      "checks": 621,
+      "native_frontiers": 26,
+      "bounded_completed_segments": 11,
+      "default_full_segments": 10,
+      "adverse_cases": [
+        "unconsumed-cancel",
+        "stale-generation",
+        "consumed-partial",
+        "native-only-partial",
+        "invalid-payload",
+        "retired-payload",
+        "completed-boundary"
+      ],
+      "full_default_and_adverse_custody": "PASS",
+      "scalar_frontier_exactness": "PASS",
+      "actual_mixed_material_census": 302,
+      "physical_equivalence": "NOT_CLAIMED",
+      "runtime_attribution": "REQUIRES_SOURCE_MATCHED_BUILD_AND_EXECUTION",
+      "adverse_controls": 13
+    },
+    "native_chemistry": {
+      "version": "cybersand.m5.native-material-acid-wells.v1",
+      "case_id": "renaissance-native-material-acid-wells-v1",
+      "existing_rule": "int.kernel.acid.corrosion.v1",
+      "actual_transfers": 3,
+      "transferred_cells": 27,
+      "simultaneous_native_materials": [
+        43,
+        7,
+        62
+      ],
+      "full_coherent_bodies": 16,
+      "natural_depositions": 27,
+      "actual_native_dissolutions_by_material": {
+        "43": 9,
+        "7": 9,
+        "62": 9
+      },
+      "actual_acid_cells_retained": 9,
+      "exact_acid_strength_consumed": 648,
+      "complete_registered_material_custody": "PASS",
+      "retained_coherent_payloads": "PASS",
+      "actual_selected_terrain_retirement": "PASS",
+      "release_motion": {
+        "completed_intervals": 24,
+        "independent_native_payload_readbacks": 486,
+        "admitted_native_cells": 27,
+        "completed_ticks_per_measured_second": 255.4305601379325,
+        "actual_participating_workers_min": 2,
+        "actual_participating_workers_max": 4,
+        "owner_interval": {
+          "samples": 24,
+          "p50_ms": 3.562,
+          "p95_ms": 5.46,
+          "p99_ms": 6.403,
+          "worst_ms": 6.403,
+          "sum_ms": 93.959,
+          "scope": "direct owner call; diagnostics excluded"
+        },
+        "native_world_tick": {
+          "samples": 24,
+          "p50_ms": 0.144005,
+          "p95_ms": 0.270384,
+          "p99_ms": 2.0239949999999998,
+          "worst_ms": 2.0239949999999998,
+          "sum_ms": 5.660024999999999,
+          "scope": "nested inside owner call; never add to owner duration"
+        },
+        "native_motion": {
+          "samples": 24,
+          "p50_ms": 0.002444,
+          "p95_ms": 0.01388,
+          "p99_ms": 0.023174,
+          "worst_ms": 0.023174,
+          "sum_ms": 0.11877700000000001,
+          "scope": "nested inside owner call"
+        },
+        "native_publication": {
+          "samples": 24,
+          "p50_ms": 0.001212,
+          "p95_ms": 0.0027040000000000002,
+          "p99_ms": 0.002915,
+          "worst_ms": 0.002915,
+          "sum_ms": 0.031372,
+          "scope": "nested inside owner call"
+        }
+      },
+      "chemical_intervals": 180,
+      "chemically_loaded_intervals": 17,
+      "chemical_idle_intervals": 163,
+      "native_tick_seconds": 0.016666666666666666,
+      "actual_participating_workers_min": 2,
+      "actual_participating_workers_max": 4,
+      "admission": {
+        "samples": 3,
+        "p50_ms": 4.307,
+        "p95_ms": 4.436,
+        "p99_ms": 4.436,
+        "worst_ms": 4.436,
+        "sum_ms": 13.014,
+        "scope": "whole synchronous source-to-native admission; not bounded by pump budget"
+      },
+      "owner_interval": {
+        "samples": 180,
+        "p50_ms": 3.197,
+        "p95_ms": 4.687,
+        "p99_ms": 7.303,
+        "worst_ms": 13.682,
+        "sum_ms": 623.525,
+        "scope": "direct owner call; all raw diagnostics excluded"
+      },
+      "chemically_loaded_owner": {
+        "samples": 17,
+        "p50_ms": 4.079,
+        "p95_ms": 5.572,
+        "p99_ms": 5.572,
+        "worst_ms": 5.572,
+        "sum_ms": 73.015,
+        "scope": "only completed intervals with actual target dissolution"
+      },
+      "chemical_idle_owner": {
+        "samples": 163,
+        "p50_ms": 3.173,
+        "p95_ms": 3.975,
+        "p99_ms": 7.303,
+        "worst_ms": 13.682,
+        "sum_ms": 550.51,
+        "scope": "no target dissolution during the measured interval"
+      },
+      "native_world_tick": {
+        "samples": 180,
+        "p50_ms": 0.14715899999999998,
+        "p95_ms": 0.226909,
+        "p99_ms": 4.207741,
+        "worst_ms": 10.243870000000001,
+        "sum_ms": 44.233971,
+        "scope": "nested inside owner interval; never add enclosing scopes"
+      },
+      "native_motion": {
+        "samples": 180,
+        "p50_ms": 0.0001,
+        "p95_ms": 0.000331,
+        "p99_ms": 0.00044,
+        "worst_ms": 0.0005110000000000001,
+        "sum_ms": 0.022091999999999997,
+        "scope": "nested empty-claim lane scope"
+      },
+      "native_publication": {
+        "samples": 180,
+        "p50_ms": 0.00028000000000000003,
+        "p95_ms": 0.000671,
+        "p99_ms": 0.001031,
+        "worst_ms": 0.001212,
+        "sum_ms": 0.06064,
+        "scope": "nested claim publication scope"
+      },
+      "completed_ticks_per_measured_second": 288.68128783930075,
+      "thermal_energy_continuity": "NOT_CLAIMED",
+      "common_405_matched_cases": "NOT_RUN",
+      "source_runtime_custody": "REQUIRES_MATCHING_BUILD_AND_LAUNCH_RECEIPTS",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "adverse_controls": [
+        {
+          "case": "invented-acid-strength",
+          "refused": true
+        },
+        {
+          "case": "unregistered-native-sink",
+          "refused": true
+        },
+        {
+          "case": "steel-substituted-for-generic-powder",
+          "refused": true
+        },
+        {
+          "case": "hidden-retained-source-state-change",
+          "refused": true
+        },
+        {
+          "case": "duplicated-chemical-frontier",
+          "refused": true
+        },
+        {
+          "case": "false-acid-source-input",
+          "refused": true
+        },
+        {
+          "case": "unretired-dissolved-terrain",
+          "refused": true
+        },
+        {
+          "case": "invented-transformation-law",
+          "refused": true
+        },
+        {
+          "case": "fabricated-final-material-loss",
+          "refused": true
+        }
+      ]
+    },
+    "synthesis": {
+      "schema": "cybersand.m5.synthesis-independent-reduction.v1",
+      "ok": true,
+      "transfer_count": 5,
+      "transfers": [
+        {
+          "transaction": "3",
+          "world_identity": "3",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "121",
+          "admitted_space": "26",
+          "native_tick": 1,
+          "motion_admission": "NOT_REQUESTED",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "full1-static-complete-w1-s4",
+          "actual_full_body_count": 1,
+          "ordinary_capacity_relief": "NOT_REQUESTED",
+          "complete_redbrick_census": "PASS",
+          "completed_intervals": 12,
+          "mechanical_segments": 4,
+          "interval_timing": {
+            "samples": 12,
+            "p50_ms": 1.094,
+            "p95_ms": 3.148,
+            "p99_ms": 3.148,
+            "worst_ms": 3.148,
+            "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+          }
+        },
+        {
+          "transaction": "18",
+          "world_identity": "7",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "404",
+          "admitted_space": "149",
+          "native_tick": 1,
+          "motion_admission": "NOT_REQUESTED",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "full16-static-complete-w1-s4",
+          "actual_full_body_count": 16,
+          "ordinary_capacity_relief": "PASS",
+          "complete_redbrick_census": "PASS",
+          "completed_intervals": 12,
+          "mechanical_segments": 4,
+          "interval_timing": {
+            "samples": 12,
+            "p50_ms": 3.039,
+            "p95_ms": 3.989,
+            "p99_ms": 3.989,
+            "worst_ms": 3.989,
+            "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+          }
+        },
+        {
+          "transaction": "18",
+          "world_identity": "11",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "1021",
+          "admitted_space": "766",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "AUTHORITATIVE_RELOCATION_OBSERVED",
+          "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "debris": {
+            "active": "6",
+            "deposited": "3",
+            "revoked": "0",
+            "contacts": "12",
+            "queries": "2910",
+            "relocations": "729",
+            "intervals": "100"
+          },
+          "case_id": "full16-moving-complete-w1-s4",
+          "actual_full_body_count": 16,
+          "ordinary_capacity_relief": "PASS",
+          "complete_redbrick_census": "PASS",
+          "completed_intervals": 100,
+          "mechanical_segments": 4,
+          "interval_timing": {
+            "samples": 100,
+            "p50_ms": 3.911,
+            "p95_ms": 4.985,
+            "p99_ms": 5.691,
+            "worst_ms": 5.907,
+            "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+          }
+        },
+        {
+          "transaction": "18",
+          "world_identity": "15",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "2432",
+          "admitted_space": "2177",
+          "native_tick": 1,
+          "motion_admission": "NOT_REQUESTED",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "full16-static-CommittedHeld-w1-s4",
+          "actual_full_body_count": 16,
+          "ordinary_capacity_relief": "PASS",
+          "complete_redbrick_census": "PASS",
+          "completed_intervals": 12,
+          "mechanical_segments": 4,
+          "interval_timing": {
+            "samples": 12,
+            "p50_ms": 3.156,
+            "p95_ms": 21.164,
+            "p99_ms": 21.164,
+            "worst_ms": 21.164,
+            "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+          }
+        },
+        {
+          "transaction": "18",
+          "world_identity": "19",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "3049",
+          "admitted_space": "2794",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "AUTHORITATIVE_RELOCATION_OBSERVED",
+          "complete_world_inventory": "OTHER_MATERIALS_NOT_EXPORTED",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "debris": {
+            "active": "6",
+            "deposited": "3",
+            "revoked": "0",
+            "contacts": "12",
+            "queries": "2910",
+            "relocations": "729",
+            "intervals": "100"
+          },
+          "case_id": "full16-moving-WorldCommitted-w1-s4",
+          "actual_full_body_count": 16,
+          "ordinary_capacity_relief": "PASS",
+          "complete_redbrick_census": "PASS",
+          "completed_intervals": 100,
+          "mechanical_segments": 4,
+          "interval_timing": {
+            "samples": 100,
+            "p50_ms": 4.109,
+            "p95_ms": 5.141,
+            "p99_ms": 6.184,
+            "worst_ms": 6.529,
+            "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+          }
+        }
+      ],
+      "interruptions": [
+        {
+          "case_id": "interrupted-full16-static-CommittedHeld-w1-s4",
+          "phase": "CommittedHeld",
+          "atoms": 9,
+          "custody_counters": "PASS",
+          "partial_credit_failure": "NOT_EXERCISED"
+        },
+        {
+          "case_id": "interrupted-full16-moving-WorldCommitted-w1-s4",
+          "phase": "WorldCommitted",
+          "atoms": 9,
+          "custody_counters": "PASS",
+          "partial_credit_failure": "NOT_EXERCISED"
+        }
+      ],
+      "canonical_fixture_registry": "405_MATCHED_CASES_REMAIN_NOT_RUN",
+      "microfragment_material_admission": "NOT_PROVEN_BY_COMPACT_MECHANICS_CONTROLS",
+      "overall_physical_fidelity": "INCONCLUSIVE",
+      "source_runtime_custody": "REQUIRES_EXTERNAL_BUILD_AND_EXECUTION_RECEIPTS",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+    },
+    "sync_snapshot": {
+      "schema": "cybersand.m5.sync-snapshot-reduction.v1",
+      "ok": true,
+      "actual_checks": 1287,
+      "exact_projection_frontiers": 18,
+      "bounded_success_frontiers": 12,
+      "forced_full_custody_frontiers": 6,
+      "changed_payload_and_geometry": "PASS",
+      "caller_mutation_isolation": "PASS",
+      "clock_and_material_preservation": "PASS",
+      "off_owner_refusals": 18,
+      "scope": "Exact current export and public carrier isolation; no general mechanical equivalence claim",
+      "adverse_controls": {
+        "count": 15,
+        "refused": [
+          "missing_frontier",
+          "changed_tick",
+          "foreign_inspection",
+          "changed_census",
+          "changed_world",
+          "missing_full_carrier",
+          "unexpected_bounded_carrier",
+          "changed_terrain",
+          "changed_identity",
+          "changed_geometry",
+          "bounded_source_lookup",
+          "partial_credit_omitted",
+          "stale_public_payload",
+          "wrong_ignition",
+          "wrong_debit"
+        ]
+      }
+    },
+    "transition_queue": {
+      "schema": "cybersand.m5.renaissance-transition-queue-reduction.v1",
+      "ok": true,
+      "cases": [
+        {
+          "case_id": "M5-R8-queue-four-distinct-001",
+          "value_requests": 4,
+          "individually_accepted": 4,
+          "individually_refused": 0,
+          "ordinary_allocated_full_resources": 16,
+          "authoritative_compacts": 2,
+          "admitted_native_cells": 18,
+          "complete_material_custody": "PASS",
+          "successful_outcomes_retained_across_later_refusal": "NOT_APPLICABLE",
+          "stale_capture_preparation_refusal": "NOT_APPLICABLE",
+          "prepared_or_committed_pump_boundaries": 3,
+          "native_ticks_during_admission": 0,
+          "mechanical_steps_during_admission": 0,
+          "subsequent_shared_intervals": 12,
+          "actual_compact_resources_freed_at_close": 2,
+          "enqueue_usec": 226,
+          "pump": {
+            "samples": 4,
+            "p50_ms": 8.547,
+            "p95_ms": 8.871,
+            "p99_ms": 8.871,
+            "worst_ms": 8.871,
+            "sum_ms": 30.363,
+            "scope": "complete Main queue pump; excludes detached evidence inspection"
+          },
+          "nested_native_admission": {
+            "samples": 4,
+            "p50_ms": 1.273,
+            "p95_ms": 2.959,
+            "p99_ms": 2.959,
+            "worst_ms": 2.959,
+            "sum_ms": 7.326,
+            "scope": "nested inside queue pump; do not add to containing pump"
+          },
+          "worst_indivisible_stage_usec": 2516,
+          "indivisible_stage_overruns_8000_usec": 0,
+          "continuing_owner": {
+            "samples": 12,
+            "p50_ms": 4.009,
+            "p95_ms": 6.422,
+            "p99_ms": 6.422,
+            "worst_ms": 6.422,
+            "sum_ms": 51.105,
+            "scope": "complete shared native/mechanical owner interval"
+          },
+          "main_budget_usec": 8000,
+          "individual_stage_budget_guaranteed": false,
+          "atomic": false
+        },
+        {
+          "case_id": "M5-R8-queue-stale-capture-001",
+          "value_requests": 1,
+          "individually_accepted": 0,
+          "individually_refused": 1,
+          "ordinary_allocated_full_resources": 16,
+          "authoritative_compacts": 0,
+          "admitted_native_cells": 0,
+          "complete_material_custody": "PASS",
+          "successful_outcomes_retained_across_later_refusal": "NOT_APPLICABLE",
+          "stale_capture_preparation_refusal": "PASS",
+          "prepared_or_committed_pump_boundaries": 0,
+          "native_ticks_during_admission": 0,
+          "mechanical_steps_during_admission": 0,
+          "subsequent_shared_intervals": 12,
+          "actual_compact_resources_freed_at_close": 0,
+          "enqueue_usec": 43,
+          "pump": {
+            "samples": 1,
+            "p50_ms": 0.398,
+            "p95_ms": 0.398,
+            "p99_ms": 0.398,
+            "worst_ms": 0.398,
+            "sum_ms": 0.398,
+            "scope": "complete Main queue pump; excludes detached evidence inspection"
+          },
+          "nested_native_admission": {
+            "samples": 1,
+            "p50_ms": 0.078,
+            "p95_ms": 0.078,
+            "p99_ms": 0.078,
+            "worst_ms": 0.078,
+            "sum_ms": 0.078,
+            "scope": "nested inside queue pump; do not add to containing pump"
+          },
+          "worst_indivisible_stage_usec": 373,
+          "indivisible_stage_overruns_8000_usec": 0,
+          "continuing_owner": {
+            "samples": 12,
+            "p50_ms": 3.646,
+            "p95_ms": 4.213,
+            "p99_ms": 4.213,
+            "worst_ms": 4.213,
+            "sum_ms": 44.318,
+            "scope": "complete shared native/mechanical owner interval"
+          },
+          "main_budget_usec": 8000,
+          "individual_stage_budget_guaranteed": false,
+          "atomic": false
+        },
+        {
+          "case_id": "M5-R8-queue-capacity-after-success-001",
+          "value_requests": 3,
+          "individually_accepted": 2,
+          "individually_refused": 1,
+          "ordinary_allocated_full_resources": 16,
+          "authoritative_compacts": 4,
+          "admitted_native_cells": 9,
+          "complete_material_custody": "PASS",
+          "successful_outcomes_retained_across_later_refusal": "PASS",
+          "stale_capture_preparation_refusal": "NOT_APPLICABLE",
+          "prepared_or_committed_pump_boundaries": 10,
+          "native_ticks_during_admission": 0,
+          "mechanical_steps_during_admission": 0,
+          "subsequent_shared_intervals": 12,
+          "actual_compact_resources_freed_at_close": 4,
+          "enqueue_usec": 146,
+          "pump": {
+            "samples": 13,
+            "p50_ms": 1.552,
+            "p95_ms": 1.981,
+            "p99_ms": 1.981,
+            "worst_ms": 1.981,
+            "sum_ms": 19.696,
+            "scope": "complete Main queue pump; excludes detached evidence inspection"
+          },
+          "nested_native_admission": {
+            "samples": 13,
+            "p50_ms": 0.17,
+            "p95_ms": 0.817,
+            "p99_ms": 0.817,
+            "worst_ms": 0.817,
+            "sum_ms": 3.399,
+            "scope": "nested inside queue pump; do not add to containing pump"
+          },
+          "worst_indivisible_stage_usec": 1905,
+          "indivisible_stage_overruns_8000_usec": 0,
+          "continuing_owner": {
+            "samples": 12,
+            "p50_ms": 3.887,
+            "p95_ms": 5.212,
+            "p99_ms": 5.212,
+            "worst_ms": 5.212,
+            "sum_ms": 48.996,
+            "scope": "complete shared native/mechanical owner interval"
+          },
+          "main_budget_usec": 8000,
+          "individual_stage_budget_guaranteed": false,
+          "atomic": false
+        }
+      ],
+      "material_owner": "Existing single Registry/Coordinator; queue owns zero material",
+      "atomic_multi_holder_transaction": "NOT_CLAIMED",
+      "source_runtime_custody": "REQUIRES_MATCHING_BUILD_AND_LAUNCH_RECEIPTS",
+      "allocation_process_rss_rendering": "NOT_INSTRUMENTED",
+      "common_405_matched_cases": "NOT_RUN",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "adverse_controls": [
+        "lost_full_material",
+        "lost_compact_material",
+        "duplicated_actual_compact_resource",
+        "stale_compact_generation",
+        "changed_native_credit_payload",
+        "changed_actual_native_payload",
+        "unavailable_active_motion",
+        "unadmitted_lane_has_claims",
+        "unadmitted_lane_wrong_owner",
+        "missing_individual_result",
+        "capacity_refusal_relabelled_success",
+        "stale_capture_relabelled_success",
+        "changed_canonical_order",
+        "duplicate_queued_parent",
+        "duplicated_held_atom",
+        "admission_consumed_native_time",
+        "duplicated_mechanical_frontier",
+        "negative_pump_timing",
+        "invented_worst_stage",
+        "lost_prior_native_claim",
+        "replaced_full_resource",
+        "missing_actual_retirement",
+        "atomic_outcome_claim"
+      ]
+    },
+    "native_contact": {
+      "schema": "cybersand.m5.native-completed-support-reduction.v1",
+      "ok": true,
+      "cases": [
+        {
+          "case_id": "M5-R3-native-supported-contact-43-wall",
+          "material": 43,
+          "geometry": "wall",
+          "actual_canonical_transfer": {
+            "transaction": "3",
+            "world_identity": "3",
+            "source_id": "1",
+            "component_digest": "15523555487668413265",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "137",
+            "admitted_space": "26",
+            "native_tick": 2,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "source_launch": "actual same-space one-shot impulse",
+          "source_brake": "actual same-space one-shot impulse after release",
+          "native_velocity_q256": [
+            1792,
+            0
+          ],
+          "inherited_velocity_residual_q256": [
+            0.0,
+            0.0
+          ],
+          "native_cells": 9,
+          "ordinary_full_bodies": 1,
+          "complete_material_custody": "PASS",
+          "actual_thin_barrier_crossings": 0,
+          "retained_unsupported_observations": 9,
+          "actual_adjacent_wall_contact_observations": 3,
+          "unsupported_after_actual_wall_contact": 3,
+          "completed_hard_support_deposition": "PASS",
+          "completed_intervals": 109,
+          "independent_active_payload_readbacks": 909,
+          "maximum_observed_cell_displacement": [
+            7,
+            4
+          ],
+          "admission_usec": 2828,
+          "owner_interval": {
+            "samples": 109,
+            "p50_ms": 2.081,
+            "p95_ms": 2.445,
+            "p99_ms": 3.782,
+            "worst_ms": 4.63,
+            "sum_ms": 231.26,
+            "scope": "loaded direct owner call; diagnostics excluded"
+          },
+          "native_world_tick": {
+            "samples": 109,
+            "p50_ms": 0.032839,
+            "p95_ms": 0.10767,
+            "p99_ms": 0.125988,
+            "worst_ms": 0.22141,
+            "sum_ms": 5.909534,
+            "scope": "nested owner scope; do not add to owner interval"
+          },
+          "native_motion": {
+            "samples": 109,
+            "p50_ms": 0.006269,
+            "p95_ms": 0.007922,
+            "p99_ms": 0.009944000000000001,
+            "worst_ms": 0.035594,
+            "sum_ms": 0.654694,
+            "scope": "nested owner scope"
+          },
+          "native_publication": {
+            "samples": 109,
+            "p50_ms": 0.000691,
+            "p95_ms": 0.0012720000000000001,
+            "p99_ms": 0.0015329999999999999,
+            "worst_ms": 0.003585,
+            "sum_ms": 0.082959,
+            "scope": "nested owner scope"
+          },
+          "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+          "general_rigid_body_ccd": "NOT_CLAIMED",
+          "automatic_retired_material_wake": "NOT_SUPPORTED"
+        },
+        {
+          "case_id": "M5-R3-native-supported-contact-43-ceiling",
+          "material": 43,
+          "geometry": "ceiling",
+          "actual_canonical_transfer": {
+            "transaction": "3",
+            "world_identity": "7",
+            "source_id": "1",
+            "component_digest": "15523555487668413265",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "2538",
+            "admitted_space": "2437",
+            "native_tick": 2,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "source_launch": "actual same-space one-shot impulse",
+          "source_brake": "actual same-space one-shot impulse after release",
+          "native_velocity_q256": [
+            0,
+            -1792
+          ],
+          "inherited_velocity_residual_q256": [
+            0.0,
+            0.0
+          ],
+          "native_cells": 9,
+          "ordinary_full_bodies": 1,
+          "complete_material_custody": "PASS",
+          "actual_thin_barrier_crossings": 0,
+          "retained_unsupported_observations": 9,
+          "actual_adjacent_wall_contact_observations": 3,
+          "unsupported_after_actual_wall_contact": 3,
+          "completed_hard_support_deposition": "PASS",
+          "completed_intervals": 114,
+          "independent_active_payload_readbacks": 972,
+          "maximum_observed_cell_displacement": [
+            0,
+            7
+          ],
+          "admission_usec": 4691,
+          "owner_interval": {
+            "samples": 114,
+            "p50_ms": 2.661,
+            "p95_ms": 4.515,
+            "p99_ms": 5.782,
+            "worst_ms": 14.101,
+            "sum_ms": 316.184,
+            "scope": "loaded direct owner call; diagnostics excluded"
+          },
+          "native_world_tick": {
+            "samples": 114,
+            "p50_ms": 0.055373,
+            "p95_ms": 0.168462,
+            "p99_ms": 0.306798,
+            "worst_ms": 0.384514,
+            "sum_ms": 7.301643,
+            "scope": "nested owner scope; do not add to owner interval"
+          },
+          "native_motion": {
+            "samples": 114,
+            "p50_ms": 0.007241,
+            "p95_ms": 0.014162000000000001,
+            "p99_ms": 0.023655000000000002,
+            "worst_ms": 0.036054,
+            "sum_ms": 0.90103,
+            "scope": "nested owner scope"
+          },
+          "native_publication": {
+            "samples": 114,
+            "p50_ms": 0.001092,
+            "p95_ms": 0.002564,
+            "p99_ms": 0.003084,
+            "worst_ms": 0.026079,
+            "sum_ms": 0.156911,
+            "scope": "nested owner scope"
+          },
+          "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+          "general_rigid_body_ccd": "NOT_CLAIMED",
+          "automatic_retired_material_wake": "NOT_SUPPORTED"
+        },
+        {
+          "case_id": "M5-R3-native-supported-contact-7-wall",
+          "material": 7,
+          "geometry": "wall",
+          "actual_canonical_transfer": {
+            "transaction": "3",
+            "world_identity": "11",
+            "source_id": "1",
+            "component_digest": "10121864376985095309",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "3669",
+            "admitted_space": "3558",
+            "native_tick": 2,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "source_launch": "actual same-space one-shot impulse",
+          "source_brake": "actual same-space one-shot impulse after release",
+          "native_velocity_q256": [
+            1792,
+            0
+          ],
+          "inherited_velocity_residual_q256": [
+            0.0,
+            0.0
+          ],
+          "native_cells": 9,
+          "ordinary_full_bodies": 1,
+          "complete_material_custody": "PASS",
+          "actual_thin_barrier_crossings": 0,
+          "retained_unsupported_observations": 9,
+          "actual_adjacent_wall_contact_observations": 3,
+          "unsupported_after_actual_wall_contact": 3,
+          "completed_hard_support_deposition": "PASS",
+          "completed_intervals": 109,
+          "independent_active_payload_readbacks": 909,
+          "maximum_observed_cell_displacement": [
+            7,
+            4
+          ],
+          "admission_usec": 2714,
+          "owner_interval": {
+            "samples": 109,
+            "p50_ms": 2.11,
+            "p95_ms": 2.45,
+            "p99_ms": 2.755,
+            "worst_ms": 2.78,
+            "sum_ms": 230.251,
+            "scope": "loaded direct owner call; diagnostics excluded"
+          },
+          "native_world_tick": {
+            "samples": 109,
+            "p50_ms": 0.030806,
+            "p95_ms": 0.09500199999999999,
+            "p99_ms": 0.144125,
+            "worst_ms": 0.22066,
+            "sum_ms": 5.555358,
+            "scope": "nested owner scope; do not add to owner interval"
+          },
+          "native_motion": {
+            "samples": 109,
+            "p50_ms": 0.0060490000000000006,
+            "p95_ms": 0.007161,
+            "p99_ms": 0.007842,
+            "worst_ms": 0.009654,
+            "sum_ms": 0.606759,
+            "scope": "nested owner scope"
+          },
+          "native_publication": {
+            "samples": 109,
+            "p50_ms": 0.000501,
+            "p95_ms": 0.000842,
+            "p99_ms": 0.001222,
+            "worst_ms": 0.023034,
+            "sum_ms": 0.081062,
+            "scope": "nested owner scope"
+          },
+          "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+          "general_rigid_body_ccd": "NOT_CLAIMED",
+          "automatic_retired_material_wake": "NOT_SUPPORTED"
+        },
+        {
+          "case_id": "M5-R3-native-supported-contact-7-ceiling",
+          "material": 7,
+          "geometry": "ceiling",
+          "actual_canonical_transfer": {
+            "transaction": "3",
+            "world_identity": "15",
+            "source_id": "1",
+            "component_digest": "10121864376985095309",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "6070",
+            "admitted_space": "5969",
+            "native_tick": 2,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "source_launch": "actual same-space one-shot impulse",
+          "source_brake": "actual same-space one-shot impulse after release",
+          "native_velocity_q256": [
+            0,
+            -1792
+          ],
+          "inherited_velocity_residual_q256": [
+            0.0,
+            0.0
+          ],
+          "native_cells": 9,
+          "ordinary_full_bodies": 1,
+          "complete_material_custody": "PASS",
+          "actual_thin_barrier_crossings": 0,
+          "retained_unsupported_observations": 9,
+          "actual_adjacent_wall_contact_observations": 3,
+          "unsupported_after_actual_wall_contact": 3,
+          "completed_hard_support_deposition": "PASS",
+          "completed_intervals": 114,
+          "independent_active_payload_readbacks": 972,
+          "maximum_observed_cell_displacement": [
+            0,
+            7
+          ],
+          "admission_usec": 2606,
+          "owner_interval": {
+            "samples": 114,
+            "p50_ms": 2.056,
+            "p95_ms": 3.427,
+            "p99_ms": 4.267,
+            "worst_ms": 4.488,
+            "sum_ms": 245.128,
+            "scope": "loaded direct owner call; diagnostics excluded"
+          },
+          "native_world_tick": {
+            "samples": 114,
+            "p50_ms": 0.038928,
+            "p95_ms": 0.111106,
+            "p99_ms": 0.14133099999999998,
+            "worst_ms": 0.202703,
+            "sum_ms": 5.98842,
+            "scope": "nested owner scope; do not add to owner interval"
+          },
+          "native_motion": {
+            "samples": 114,
+            "p50_ms": 0.006078999999999999,
+            "p95_ms": 0.011375999999999999,
+            "p99_ms": 0.026399000000000002,
+            "worst_ms": 0.25402,
+            "sum_ms": 0.927556,
+            "scope": "nested owner scope"
+          },
+          "native_publication": {
+            "samples": 114,
+            "p50_ms": 0.0005809999999999999,
+            "p95_ms": 0.0012410000000000001,
+            "p99_ms": 0.001823,
+            "worst_ms": 0.006099,
+            "sum_ms": 0.08115,
+            "scope": "nested owner scope"
+          },
+          "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+          "general_rigid_body_ccd": "NOT_CLAIMED",
+          "automatic_retired_material_wake": "NOT_SUPPORTED"
+        },
+        {
+          "case_id": "M5-R3-native-supported-contact-62-wall",
+          "material": 62,
+          "geometry": "wall",
+          "actual_canonical_transfer": {
+            "transaction": "3",
+            "world_identity": "19",
+            "source_id": "1",
+            "component_digest": "790687614702400452",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "7201",
+            "admitted_space": "7090",
+            "native_tick": 2,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "source_launch": "actual same-space one-shot impulse",
+          "source_brake": "actual same-space one-shot impulse after release",
+          "native_velocity_q256": [
+            1792,
+            0
+          ],
+          "inherited_velocity_residual_q256": [
+            0.0,
+            0.0
+          ],
+          "native_cells": 9,
+          "ordinary_full_bodies": 1,
+          "complete_material_custody": "PASS",
+          "actual_thin_barrier_crossings": 0,
+          "retained_unsupported_observations": 9,
+          "actual_adjacent_wall_contact_observations": 3,
+          "unsupported_after_actual_wall_contact": 3,
+          "completed_hard_support_deposition": "PASS",
+          "completed_intervals": 109,
+          "independent_active_payload_readbacks": 909,
+          "maximum_observed_cell_displacement": [
+            7,
+            4
+          ],
+          "admission_usec": 3038,
+          "owner_interval": {
+            "samples": 109,
+            "p50_ms": 2.308,
+            "p95_ms": 3.274,
+            "p99_ms": 4.422,
+            "worst_ms": 4.63,
+            "sum_ms": 258.953,
+            "scope": "loaded direct owner call; diagnostics excluded"
+          },
+          "native_world_tick": {
+            "samples": 109,
+            "p50_ms": 0.033079,
+            "p95_ms": 0.12639799999999998,
+            "p99_ms": 0.179518,
+            "worst_ms": 0.374679,
+            "sum_ms": 6.945183,
+            "scope": "nested owner scope; do not add to owner interval"
+          },
+          "native_motion": {
+            "samples": 109,
+            "p50_ms": 0.00667,
+            "p95_ms": 0.008983000000000001,
+            "p99_ms": 0.022624,
+            "worst_ms": 0.678723,
+            "sum_ms": 1.3556599999999999,
+            "scope": "nested owner scope"
+          },
+          "native_publication": {
+            "samples": 109,
+            "p50_ms": 0.0007009999999999999,
+            "p95_ms": 0.0009609999999999999,
+            "p99_ms": 0.0012720000000000001,
+            "worst_ms": 0.001552,
+            "sum_ms": 0.077602,
+            "scope": "nested owner scope"
+          },
+          "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+          "general_rigid_body_ccd": "NOT_CLAIMED",
+          "automatic_retired_material_wake": "NOT_SUPPORTED"
+        },
+        {
+          "case_id": "M5-R3-native-supported-contact-62-ceiling",
+          "material": 62,
+          "geometry": "ceiling",
+          "actual_canonical_transfer": {
+            "transaction": "3",
+            "world_identity": "23",
+            "source_id": "1",
+            "component_digest": "790687614702400452",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "9602",
+            "admitted_space": "9501",
+            "native_tick": 2,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "source_launch": "actual same-space one-shot impulse",
+          "source_brake": "actual same-space one-shot impulse after release",
+          "native_velocity_q256": [
+            0,
+            -1792
+          ],
+          "inherited_velocity_residual_q256": [
+            0.0,
+            0.0
+          ],
+          "native_cells": 9,
+          "ordinary_full_bodies": 1,
+          "complete_material_custody": "PASS",
+          "actual_thin_barrier_crossings": 0,
+          "retained_unsupported_observations": 9,
+          "actual_adjacent_wall_contact_observations": 3,
+          "unsupported_after_actual_wall_contact": 3,
+          "completed_hard_support_deposition": "PASS",
+          "completed_intervals": 114,
+          "independent_active_payload_readbacks": 972,
+          "maximum_observed_cell_displacement": [
+            0,
+            7
+          ],
+          "admission_usec": 4322,
+          "owner_interval": {
+            "samples": 114,
+            "p50_ms": 2.138,
+            "p95_ms": 3.114,
+            "p99_ms": 3.582,
+            "worst_ms": 3.645,
+            "sum_ms": 257.793,
+            "scope": "loaded direct owner call; diagnostics excluded"
+          },
+          "native_world_tick": {
+            "samples": 114,
+            "p50_ms": 0.031086,
+            "p95_ms": 0.11214700000000001,
+            "p99_ms": 0.238146,
+            "worst_ms": 0.263453,
+            "sum_ms": 6.275723,
+            "scope": "nested owner scope; do not add to owner interval"
+          },
+          "native_motion": {
+            "samples": 114,
+            "p50_ms": 0.005358,
+            "p95_ms": 0.007962,
+            "p99_ms": 0.013550000000000001,
+            "worst_ms": 0.188221,
+            "sum_ms": 0.800018,
+            "scope": "nested owner scope"
+          },
+          "native_publication": {
+            "samples": 114,
+            "p50_ms": 0.000691,
+            "p95_ms": 0.001332,
+            "p99_ms": 0.001703,
+            "worst_ms": 0.0033650000000000004,
+            "sum_ms": 0.089434,
+            "scope": "nested owner scope"
+          },
+          "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+          "general_rigid_body_ccd": "NOT_CLAIMED",
+          "automatic_retired_material_wake": "NOT_SUPPORTED"
+        }
+      ],
+      "physical_scope": "finite-cell native approximation with completed local hard support",
+      "historical_control": "separate native probe retains point and immediate-contact failures",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "adverse_controls": [
+        {
+          "case": "wrong_source_translation",
+          "refused": true
+        },
+        {
+          "case": "rotated_installed_rectangle",
+          "refused": true
+        },
+        {
+          "case": "invented_source_material",
+          "refused": true
+        },
+        {
+          "case": "missing_actual_barrier",
+          "refused": true
+        },
+        {
+          "case": "false_actual_barrier_payload",
+          "refused": true
+        },
+        {
+          "case": "changed_actual_native_payload",
+          "refused": true
+        },
+        {
+          "case": "changed_motion_identity",
+          "refused": true
+        },
+        {
+          "case": "false_completed_below_support",
+          "refused": true
+        },
+        {
+          "case": "duplicated_native_interval",
+          "refused": true
+        },
+        {
+          "case": "duplicated_mechanical_interval",
+          "refused": true
+        },
+        {
+          "case": "unacknowledged_retained_geometry",
+          "refused": true
+        },
+        {
+          "case": "omitted_loaded_update",
+          "refused": true
+        },
+        {
+          "case": "changed_source_brake",
+          "refused": true
+        },
+        {
+          "case": "unsupported_final_deposit",
+          "refused": true
+        },
+        {
+          "case": "lost_final_native_material",
+          "refused": true
+        },
+        {
+          "case": "hidden_claim_revocation",
+          "refused": true
+        },
+        {
+          "case": "false_completed_support_counter",
+          "refused": true
+        },
+        {
+          "case": "peer_contacts_substituted_for_wall",
+          "refused": true
+        },
+        {
+          "case": "unsupported_wall_retention_removed",
+          "refused": true
+        },
+        {
+          "case": "false_barrier_probe_material",
+          "refused": true
+        },
+        {
+          "case": "retired_material_crossed_barrier",
+          "refused": true
+        }
+      ]
+    },
+    "continuing_mixed": {
+      "schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+      "ok": true,
+      "case_id": "M5-R6-continuing-mixed-lifecycle-001",
+      "complete_event_custody": "PASS",
+      "authored_erased_cells": 6,
+      "full_body_count": 16,
+      "maximum_authoritative_compact": 2,
+      "continuing_active_mixed_cuts": [
+        {
+          "parent": "2",
+          "cell": 22,
+          "tick": 7,
+          "compact": 1,
+          "moving_native": 9
+        },
+        {
+          "parent": "6",
+          "cell": 22,
+          "tick": 13,
+          "compact": 2,
+          "moving_native": 9
+        }
+      ],
+      "simultaneous_native_releases": [
+        {
+          "tick": 13,
+          "earlier": 9,
+          "added": 9
+        }
+      ],
+      "transfers": [
+        {
+          "transaction": "18",
+          "world_identity": "3",
+          "atoms": 9,
+          "component_digest": "5722751751767071771",
+          "source_partition": "PASS",
+          "micro_credit": "PASS",
+          "parent_geometry": "PASS",
+          "actual_physical": {
+            "geometry": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "resource": "633",
+            "space": "26"
+          },
+          "native_tick": 1,
+          "budget": {
+            "slots": 4,
+            "atoms": 64,
+            "shapes": 16
+          },
+          "initial_parent_motion": "STATIONARY"
+        },
+        {
+          "transaction": "20",
+          "world_identity": "3",
+          "source_id": "5",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "357",
+          "admitted_space": "26",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+        },
+        {
+          "transaction": "23",
+          "world_identity": "3",
+          "atoms": 9,
+          "component_digest": "15523555487668413265",
+          "source_partition": "PASS",
+          "micro_credit": "PASS",
+          "parent_geometry": "PASS",
+          "actual_physical": {
+            "geometry": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "resource": "657",
+            "space": "26"
+          },
+          "native_tick": 7,
+          "budget": {
+            "slots": 4,
+            "atoms": 64,
+            "shapes": 16
+          },
+          "initial_parent_motion": "STATIONARY"
+        },
+        {
+          "transaction": "25",
+          "world_identity": "3",
+          "source_id": "6",
+          "component_digest": "15523555487668413265",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "387",
+          "admitted_space": "26",
+          "native_tick": 13,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+        },
+        {
+          "transaction": "29",
+          "world_identity": "3",
+          "atoms": 9,
+          "component_digest": "15523555487668413265",
+          "source_partition": "PASS",
+          "micro_credit": "PASS",
+          "parent_geometry": "PASS",
+          "actual_physical": {
+            "geometry": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "resource": "2318",
+            "space": "26"
+          },
+          "native_tick": 133,
+          "budget": {
+            "slots": 4,
+            "atoms": 64,
+            "shapes": 16
+          },
+          "initial_parent_motion": "STATIONARY"
+        },
+        {
+          "transaction": "31",
+          "world_identity": "3",
+          "source_id": "7",
+          "component_digest": "15523555487668413265",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "407",
+          "admitted_space": "26",
+          "native_tick": 133,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+        }
+      ],
+      "retirements": [
+        {
+          "atoms": 9,
+          "resource": "633",
+          "generation": "1",
+          "native_tick": "133",
+          "projection_residual": 0.0009155247045709407,
+          "prepared_own_mask_support_cells": 3,
+          "foreign_support_owner_observations": "PASS_NONE",
+          "final_native_support_masks": "PASS_REMOVED",
+          "exact_native_payload": "PASS",
+          "actual_terrain_geometry": "PASS",
+          "acknowledged_physical_retirement": "PASS",
+          "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual"
+        }
+      ],
+      "acknowledged_slot_reuses": [
+        {
+          "slot": 0,
+          "old_generation": "1",
+          "generation": "5",
+          "resource": "2318",
+          "tick": 133
+        }
+      ],
+      "completed_intervals": 168,
+      "loaded_mixed_intervals": 157,
+      "maximum_active_native": 18,
+      "all_owner_intervals": {
+        "samples": 168,
+        "p50_ms": 5.08,
+        "p95_ms": 7.307,
+        "p99_ms": 9.608,
+        "worst_ms": 15.256,
+        "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+      },
+      "loaded_owner_intervals": {
+        "samples": 157,
+        "p50_ms": 5.082,
+        "p95_ms": 7.268,
+        "p99_ms": 7.467,
+        "worst_ms": 7.481,
+        "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+      },
+      "native_deposited": "18",
+      "scope": "Actual one-World stationary-parent RedBrick cuts, selected same-space compact motion, native motion and conservative resting retirement",
+      "exact_future_continuation": "UNSUPPORTED",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "adverse_controls": [
+        "invented_native_serial",
+        "changed_native_owner",
+        "changed_native_lane",
+        "authored_sink_count",
+        "native_credit_payload",
+        "native_motion_not_admitted",
+        "compact_generation",
+        "duplicate_compact_resource",
+        "compact_wrong_mass",
+        "native_actual_state",
+        "native_protected_cell",
+        "retirement_without_free",
+        "retirement_prepared_full_overlap",
+        "retirement_prepared_immutable_overlap",
+        "retirement_prepared_other_compact_overlap",
+        "retirement_prepared_foreign_mask",
+        "retirement_prepared_wrong_own_mask",
+        "retirement_prepared_missing_support",
+        "retirement_final_support_still_masked",
+        "retirement_prepared_support_not_hard",
+        "retirement_prepared_stale_composition",
+        "retirement_wrong_credit",
+        "retirement_projection_residual",
+        "retirement_wrong_slot",
+        "duplicate_semantic_tick",
+        "duplicated_mechanical_step",
+        "full_roster_increase",
+        "unretired_shutdown"
+      ]
+    },
+    "acid_severance": {
+      "schema": "cybersand.m5.acid-severance-independent-reduction.v1",
+      "chemistry_schema": "cybersand.m5.native-acid-structural-severance.v1",
+      "ok": true,
+      "records": [
+        {
+          "case_id": "M5-supp-acid-severance-native-capacity-relief-001",
+          "chemical_tick": 8,
+          "source_id": "1",
+          "chemistry": {
+            "authored_native": {
+              "12": 1
+            },
+            "kernel_destroyed": {
+              "12": 1,
+              "43": 1
+            },
+            "other_material_deltas": {},
+            "exact_source_bridge": 22,
+            "oracle": "PASS"
+          },
+          "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+          "ordinary_parent_deferred_flag": true,
+          "transfer": {
+            "transaction": "17",
+            "world_identity": "3",
+            "source_id": "1",
+            "component_digest": "15523555487668413265",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "281",
+            "admitted_space": "26",
+            "native_tick": 8,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "retirement": {
+            "loaded_intervals": 110,
+            "direct_native_payload_readbacks": 936,
+            "naturally_deposited_total": 9,
+            "momentum_ledger": {
+              "represented_momentum_q": [
+                0,
+                0
+              ],
+              "contributions_q": {
+                "launch_x": 0,
+                "launch_y": 0,
+                "gravity_y": 8505,
+                "clamp_y": 0,
+                "contact_x": 0,
+                "contact_y": -8505,
+                "revoked_x": 0,
+                "revoked_y": 0
+              },
+              "active": 0,
+              "admitted": 9,
+              "deposited": 9,
+              "revoked": 0,
+              "motion_custody": "PASS",
+              "represented_momentum": "PASS",
+              "units": "unit gameplay mass times 1/256 cell per native interval",
+              "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+            },
+            "complete_closed_inventory": "PASS",
+            "prior_deposited_payload_preserved": "PASS"
+          }
+        },
+        {
+          "case_id": "M5-supp-acid-severance-after-deposition-001",
+          "chemical_tick": 121,
+          "source_id": "2",
+          "chemistry": {
+            "authored_native": {
+              "12": 1
+            },
+            "kernel_destroyed": {
+              "12": 1,
+              "43": 1
+            },
+            "other_material_deltas": {},
+            "exact_source_bridge": 22,
+            "oracle": "PASS"
+          },
+          "actual_parent_geometry": "19_TO_18_EXACT_CELLS_SAME_RID",
+          "ordinary_parent_deferred_flag": false,
+          "transfer": {
+            "transaction": "19",
+            "world_identity": "3",
+            "source_id": "2",
+            "component_digest": "15523555487668413265",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "305",
+            "admitted_space": "26",
+            "native_tick": 121,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          },
+          "retirement": {
+            "loaded_intervals": 110,
+            "direct_native_payload_readbacks": 936,
+            "naturally_deposited_total": 18,
+            "momentum_ledger": {
+              "represented_momentum_q": [
+                0,
+                0
+              ],
+              "contributions_q": {
+                "launch_x": 0,
+                "launch_y": 0,
+                "gravity_y": 17010,
+                "clamp_y": 0,
+                "contact_x": 0,
+                "contact_y": -17010,
+                "revoked_x": 0,
+                "revoked_y": 0
+              },
+              "active": 0,
+              "admitted": 18,
+              "deposited": 18,
+              "revoked": 0,
+              "motion_custody": "PASS",
+              "represented_momentum": "PASS",
+              "units": "unit gameplay mass times 1/256 cell per native interval",
+              "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+            },
+            "complete_closed_inventory": "PASS",
+            "prior_deposited_payload_preserved": "PASS"
+          }
+        }
+      ],
+      "actual_full_bodies": 16,
+      "same_world": "3",
+      "registered_authored_acid_cells": 2,
+      "registered_acid_sinks": 2,
+      "registered_redbrick_sinks": 2,
+      "final_native_redbrick": 18,
+      "final_coherent_redbrick": 284,
+      "complete_material_custody": "PASS",
+      "native_loaded_intervals": 220,
+      "direct_native_payload_readbacks": 1872,
+      "common_405_matched_cases": "NOT_RUN",
+      "physical_fidelity": "INCONCLUSIVE_EXPERIMENTAL_LATTICE",
+      "lineage_scope": "Exact canonical source birth/due/incarnation at transfer; native scheduler establishes destination lifecycle. No persistent cross-representation native cell lineage.",
+      "runtime_custody": "REQUIRES_EXTERNAL_EXACT_SOURCE_BUILD_AND_EXECUTION_MANIFESTS",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+    },
+    "material_eligibility": {
+      "schema": "cybersand.m5.material-eligibility-reduction.v1",
+      "ok": true,
+      "predebit_refusals": 9,
+      "actual_ambient_controls": 3,
+      "records": [
+        {
+          "case_id": "M5-supp-material-eligibility-static-state-a-001",
+          "canonical_capture": {
+            "canonical_component_digest": "6680436611380134266",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "static",
+          "payload": {
+            "state_a": 1,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "53"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-static-state-b-001",
+          "canonical_capture": {
+            "canonical_component_digest": "2173359369671668570",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "static",
+          "payload": {
+            "state_a": 0,
+            "state_b": 1,
+            "temperature": 200
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "102"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-static-temperature-001",
+          "canonical_capture": {
+            "canonical_component_digest": "3238089611996754746",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "static",
+          "payload": {
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 201
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "151"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-static-ambient-001",
+          "canonical_capture": {
+            "canonical_component_digest": "5722751751767071771",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "static",
+          "payload": {
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "disposition": "ACTUAL_NATIVE_ADMISSION",
+          "transfer": {
+            "transaction": "3",
+            "world_identity": "15",
+            "source_id": "1",
+            "component_digest": "5722751751767071771",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "200",
+            "admitted_space": "173",
+            "native_tick": 1,
+            "motion_admission": "NOT_REQUESTED",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          }
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-dynamic-state-a-001",
+          "canonical_capture": {
+            "canonical_component_digest": "6680436611380134266",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "dynamic",
+          "payload": {
+            "state_a": 1,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "255"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-dynamic-state-b-001",
+          "canonical_capture": {
+            "canonical_component_digest": "2173359369671668570",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "dynamic",
+          "payload": {
+            "state_a": 0,
+            "state_b": 1,
+            "temperature": 200
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "304"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-dynamic-temperature-001",
+          "canonical_capture": {
+            "canonical_component_digest": "3238089611996754746",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "dynamic",
+          "payload": {
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 201
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "353"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-dynamic-ambient-001",
+          "canonical_capture": {
+            "canonical_component_digest": "5722751751767071771",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "dynamic",
+          "payload": {
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "disposition": "ACTUAL_NATIVE_ADMISSION",
+          "transfer": {
+            "transaction": "3",
+            "world_identity": "31",
+            "source_id": "1",
+            "component_digest": "5722751751767071771",
+            "atoms": 9,
+            "material_tuple_partition": "PASS",
+            "retained_schedule_lineage": "PASS",
+            "native_credit_payload": "PASS",
+            "physical_source_geometry": "PASS",
+            "parent_shapes_before": {
+              "occupied_collision_cells": 18,
+              "rectangles": 2
+            },
+            "parent_shapes_after": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "native_terrain_covers_credit": "PASS",
+            "source_resource": "402",
+            "admitted_space": "375",
+            "native_tick": 1,
+            "motion_admission": "PASS",
+            "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+            "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+            "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+            "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+          }
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-micro-state-a-001",
+          "canonical_capture": {
+            "canonical_component_digest": "6680436611380134266",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "micro",
+          "payload": {
+            "state_a": 1,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "457"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-micro-state-b-001",
+          "canonical_capture": {
+            "canonical_component_digest": "2173359369671668570",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "micro",
+          "payload": {
+            "state_a": 0,
+            "state_b": 1,
+            "temperature": 200
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "506"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-micro-temperature-001",
+          "canonical_capture": {
+            "canonical_component_digest": "3238089611996754746",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "micro",
+          "payload": {
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 201
+          },
+          "disposition": "PREDEBIT_REFUSAL",
+          "unchanged_complete_inventory": "PASS",
+          "actual_source_resource": "555"
+        },
+        {
+          "case_id": "M5-supp-material-eligibility-micro-ambient-001",
+          "canonical_capture": {
+            "canonical_component_digest": "5722751751767071771",
+            "captured_atoms": 9,
+            "mass_policy": "unit-square-structural-and-cargo-v1",
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "scope": "native_value_oracle",
+            "physical_acknowledgement": "NOT_PROVEN"
+          },
+          "route": "micro",
+          "payload": {
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "disposition": "ACTUAL_COMPACT_ADMISSION",
+          "physical": {
+            "geometry": {
+              "occupied_collision_cells": 9,
+              "rectangles": 1
+            },
+            "mass": 9,
+            "com": [
+              2.5,
+              2.5
+            ],
+            "inertia": 13.5,
+            "resource": "622",
+            "space": "577"
+          }
+        }
+      ],
+      "scope": "Actual three-route ambient domain enforcement; preserved legacy native reference API is separate",
+      "source_runtime_custody": "Requires external exact-source build and execution manifests",
+      "adverse_controls": {
+        "count": 23,
+        "refused": [
+          "unsupported_payload_accepted",
+          "unrelated_refusal_reason",
+          "relabelled_authored_state",
+          "changed_capture_digest",
+          "changed_actual_source_resource",
+          "phantom_source_geometry",
+          "changed_actual_source_mass",
+          "actual_inspection_not_verified",
+          "wrong_source_generation",
+          "native_time_consumed",
+          "mechanical_time_consumed",
+          "boolean_time_counter",
+          "refusal_lost_source_atom",
+          "refusal_changed_world",
+          "refusal_started_reservation",
+          "refusal_mutated_native_material",
+          "ambient_control_refused",
+          "ambient_native_geometry_missing",
+          "ambient_dynamic_motion_missing",
+          "ambient_micro_atom_missing",
+          "ambient_micro_shadow_space",
+          "missing_route_case",
+          "duplicate_route_case"
+        ]
+      }
+    }
+  },
+  "local_incremental_abba": {
+    "baseline_implementation": "ae16588e885702ae151a3d402ccec34089248ca7",
+    "baseline_runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+    "candidate_runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+    "workers_requested": 1,
+    "order": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "apparatus_sha256": "8af155680386ad36c1006ecf6351dfbd93d643c941967d66a844325138968c8b",
+    "apparatus_scope": "Identical benchmark and all other GDScript. Each side uses its matching owner synchronization call sites and native library; both script and runtime hashes recorded per execution.",
+    "profiles": {
+      "empty": {
+        "exact_raw_traces_all_four_runs": true,
+        "trace_count_per_run": 13,
+        "pooled_distribution": {
+          "owner_interval_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 1259.5,
+              "p95": 1510,
+              "p99": 2423,
+              "max": 3787
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 925.0,
+              "p95": 1610,
+              "p99": 4789,
+              "max": 9605
+            },
+            "candidate_change_percent": {
+              "p50": -26.558157999206035,
+              "p95": 6.62251655629138,
+              "p99": 97.64754436648782,
+              "max": 153.63084235542647
+            }
+          },
+          "native_tick_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 7.516,
+              "p95": 9.594999999999999,
+              "p99": 123.174,
+              "max": 168.56199999999998
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 5.709,
+              "p95": 8.652999999999999,
+              "p99": 147.931,
+              "max": 206.37800000000001
+            },
+            "candidate_change_percent": {
+              "p50": -24.04204364023417,
+              "p95": -9.817613340281394,
+              "p99": 20.099209248705098,
+              "max": 22.434475148610034
+            }
+          },
+          "motion_ns": {
+            "baseline": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate_change_percent": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          "status_observation_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 4.0,
+              "p95": 5,
+              "p99": 6,
+              "max": 7
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 3.0,
+              "p95": 5,
+              "p99": 42,
+              "max": 62
+            },
+            "candidate_change_percent": {
+              "p50": -25.0,
+              "p95": 0.0,
+              "p99": 600.0,
+              "max": 785.7142857142858
+            }
+          },
+          "publication_ns": {
+            "baseline": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate_change_percent": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        }
+      },
+      "intact16": {
+        "exact_raw_traces_all_four_runs": true,
+        "trace_count_per_run": 13,
+        "pooled_distribution": {
+          "owner_interval_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 3951.5,
+              "p95": 5020,
+              "p99": 8198,
+              "max": 102065
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 3572.0,
+              "p95": 5566,
+              "p99": 7920,
+              "max": 11098
+            },
+            "candidate_change_percent": {
+              "p50": -9.603947867898267,
+              "p95": 10.876494023904382,
+              "p99": -3.391070992925105,
+              "max": -89.12653701072846
+            }
+          },
+          "native_tick_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 109.333,
+              "p95": 182.16199999999998,
+              "p99": 326.177,
+              "max": 777.06
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 109.32849999999999,
+              "p95": 219.047,
+              "p99": 311.855,
+              "max": 351.30499999999995
+            },
+            "candidate_change_percent": {
+              "p50": -0.004115866206910734,
+              "p95": 20.248460161833993,
+              "p99": -4.390867535111309,
+              "max": -54.790492368671664
+            }
+          },
+          "motion_ns": {
+            "baseline": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate_change_percent": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          "status_observation_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 5.0,
+              "p95": 9,
+              "p99": 40,
+              "max": 1141
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 4.0,
+              "p95": 10,
+              "p99": 32,
+              "max": 75
+            },
+            "candidate_change_percent": {
+              "p50": -19.999999999999996,
+              "p95": 11.111111111111116,
+              "p99": -19.999999999999996,
+              "max": -93.42681858019282
+            }
+          },
+          "publication_ns": {
+            "baseline": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "candidate_change_percent": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          }
+        }
+      },
+      "mixed_compact_native": {
+        "exact_raw_traces_all_four_runs": true,
+        "trace_count_per_run": 13,
+        "pooled_distribution": {
+          "owner_interval_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 4698.5,
+              "p95": 6106,
+              "p99": 10516,
+              "max": 32676
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 4438.5,
+              "p95": 5506,
+              "p99": 9263,
+              "max": 44511
+            },
+            "candidate_change_percent": {
+              "p50": -5.5336809620091465,
+              "p95": -9.826400262037339,
+              "p99": -11.915176873335865,
+              "max": 36.219243481454285
+            }
+          },
+          "native_tick_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 713.3745,
+              "p95": 1227.061,
+              "p99": 1417.365,
+              "max": 2103.2000000000003
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 693.991,
+              "p95": 1234.7630000000001,
+              "p99": 1595.241,
+              "max": 3118.164
+            },
+            "candidate_change_percent": {
+              "p50": -2.717156276261634,
+              "p95": 0.6276786565623249,
+              "p99": 12.549766644442318,
+              "max": 48.25808292126283
+            }
+          },
+          "motion_ns": {
+            "baseline": {
+              "count": 384,
+              "p50": 4802.5,
+              "p95": 10525,
+              "p99": 18628,
+              "max": 66880
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 4452.0,
+              "p95": 11838,
+              "p99": 49323,
+              "max": 199668
+            },
+            "candidate_change_percent": {
+              "p50": -7.298282144716294,
+              "p95": 12.475059382422792,
+              "p99": 164.7788275713979,
+              "max": 198.54665071770336
+            }
+          },
+          "status_observation_usec": {
+            "baseline": {
+              "count": 384,
+              "p50": 230.0,
+              "p95": 328,
+              "p99": 612,
+              "max": 6010
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 228.0,
+              "p95": 311,
+              "p99": 464,
+              "max": 988
+            },
+            "candidate_change_percent": {
+              "p50": -0.8695652173912993,
+              "p95": -5.182926829268297,
+              "p99": -24.183006535947715,
+              "max": -83.56073211314477
+            }
+          },
+          "publication_ns": {
+            "baseline": {
+              "count": 384,
+              "p50": 646.0,
+              "p95": 1322,
+              "p99": 2434,
+              "max": 15653
+            },
+            "candidate": {
+              "count": 384,
+              "p50": 661.0,
+              "p95": 1352,
+              "p99": 2043,
+              "max": 3765
+            },
+            "candidate_change_percent": {
+              "p50": 2.3219814241486114,
+              "p95": 2.26928895612708,
+              "p99": -16.064092029580934,
+              "max": -75.9471027917971
+            }
+          }
+        }
+      },
+      "dense4096": {
+        "exact_raw_traces_all_four_runs": true,
+        "trace_count_per_run": 26,
+        "pooled_distribution": {
+          "owner_interval_usec": {
+            "baseline": {
+              "count": 800,
+              "p50": 9615.0,
+              "p95": 15094,
+              "p99": 30635,
+              "max": 119863
+            },
+            "candidate": {
+              "count": 800,
+              "p50": 9561.5,
+              "p95": 14689,
+              "p99": 23596,
+              "max": 83450
+            },
+            "candidate_change_percent": {
+              "p50": -0.5564222568902766,
+              "p95": -2.68318537167086,
+              "p99": -22.976987106251023,
+              "max": -30.378849186154188
+            }
+          },
+          "native_tick_usec": {
+            "baseline": {
+              "count": 800,
+              "p50": 1669.3764999999999,
+              "p95": 2654.171,
+              "p99": 4094.2610000000004,
+              "max": 12464.054
+            },
+            "candidate": {
+              "count": 800,
+              "p50": 1722.271,
+              "p95": 2497.468,
+              "p99": 3629.647,
+              "max": 7904.664000000001
+            },
+            "candidate_change_percent": {
+              "p50": 3.168518306086132,
+              "p95": -5.9040280373796605,
+              "p99": -11.347933119065946,
+              "max": -36.58031327527945
+            }
+          },
+          "motion_ns": {
+            "baseline": {
+              "count": 800,
+              "p50": 426882.0,
+              "p95": 950619,
+              "p99": 1531025,
+              "max": 8257896
+            },
+            "candidate": {
+              "count": 800,
+              "p50": 432265.5,
+              "p95": 937500,
+              "p99": 1672798,
+              "max": 5483705
+            },
+            "candidate_change_percent": {
+              "p50": 1.2611213403235455,
+              "p95": -1.380048158094882,
+              "p99": 9.260005551836192,
+              "max": -33.594404676445436
+            }
+          },
+          "status_observation_usec": {
+            "baseline": {
+              "count": 800,
+              "p50": 4284.5,
+              "p95": 6148,
+              "p99": 8740,
+              "max": 36329
+            },
+            "candidate": {
+              "count": 800,
+              "p50": 4365.5,
+              "p95": 6070,
+              "p99": 7515,
+              "max": 49240
+            },
+            "candidate_change_percent": {
+              "p50": 1.8905356517679994,
+              "p95": -1.2687052700065093,
+              "p99": -14.016018306636157,
+              "max": 35.53910099369651
+            }
+          },
+          "publication_ns": {
+            "baseline": {
+              "count": 800,
+              "p50": 94771.5,
+              "p95": 260989,
+              "p99": 372286,
+              "max": 2428084
+            },
+            "candidate": {
+              "count": 800,
+              "p50": 104086.0,
+              "p95": 251605,
+              "p99": 439656,
+              "max": 979342
+            },
+            "candidate_change_percent": {
+              "p50": 9.828376674422156,
+              "p95": -3.595553835602272,
+              "p99": 18.09630230521695,
+              "max": -59.66605768169471
+            }
+          }
+        }
+      }
+    },
+    "runs": [
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1301.0,
+        "p95": 1818,
+        "p99": 2855,
+        "max": 3787,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "bb39e2f300ecc82cf5dfedce977e685105e6d6efec195f41182301bb756013d3"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3997.0,
+        "p95": 5106,
+        "p99": 13462,
+        "max": 102065,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "7d9315320cfdcfc81354cffb1ec077617df5bee0a0b91c540f891c264cc60e52"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4902.5,
+        "p95": 6638,
+        "p99": 18805,
+        "max": 32676,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "089f77e056f585614b44fff61fea6e7a4a6f2b4bc84e87123826eebb223d66f5"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 10025.5,
+        "p95": 16449,
+        "p99": 45765,
+        "max": 119863,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "f45418f9e621d7d58d5587839ec3d7a8576efa7d68965592a51865342ef2e5a7"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 966.5,
+        "p95": 2184,
+        "p99": 5374,
+        "max": 9605,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "33b7fdf5019e2861e622f10e01fa634db54d35e04aeebd13f7fbfe8b72e9289c"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3521.0,
+        "p95": 3954,
+        "p99": 6593,
+        "max": 6796,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "e321779e353b725f0c9fe9f450a4d8020b073e11cd029d78660752e819b6b783"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4393.0,
+        "p95": 5481,
+        "p99": 14798,
+        "max": 44511,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "37b37ca9ed0c75d34ddceabf867f5250bc84717dbad232a2975ad4910067db4b"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 9896.5,
+        "p95": 15399,
+        "p99": 27105,
+        "max": 83450,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "88ca983f6a57f3678f9e3e9bba16da68046dfc9d130500c89c2e2d03b386b477"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 895.0,
+        "p95": 1107,
+        "p99": 2514,
+        "max": 6668,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "27b5f40859cc50f20365f85680e9dc62430de68f6f27550f1844fd1c84507b78"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3817.0,
+        "p95": 5955,
+        "p99": 10410,
+        "max": 11098,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "0cdea3e2dee902473b7d2523e0de21bfb9f30eb2afe491ed623b95060144387c"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4438.5,
+        "p95": 5927,
+        "p99": 7403,
+        "max": 9263,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "b8d54b6315a9874507dc628936e7ba524ef3819ea43444da4755784a0811d485"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 9091.0,
+        "p95": 14311,
+        "p99": 21656,
+        "max": 74349,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "24863a923ac6f1cd50fb9d881201b2df160597e4d89f59b5162016036f63be4a",
+        "log_sha256": "701e17d4e6bdf493a221baeb28d81deda920388cc643e5679ada94b5afc32c71"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1214.0,
+        "p95": 1357,
+        "p99": 1741,
+        "max": 1887,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "25871032ca57c43bb78317479254a8643da748e0430c710f17d4d7c73624ed4d"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3934.5,
+        "p95": 4790,
+        "p99": 7664,
+        "max": 29235,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "498954070d3b25ee3e9897e516a11204b37a2d65ac4bb78b8aa17e4d005ee547"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4657.0,
+        "p95": 5355,
+        "p99": 7783,
+        "max": 10516,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "c0b5c850aa71d78561cac5bc5368053e927bc9bfa098a2c82d403f483e0d1c4f"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 9259.0,
+        "p95": 13269,
+        "p99": 18196,
+        "max": 73288,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "48b02940a528446a5d24ea828c6c235c06ca46aed040886f1466909fd2a0a0aa"
+      }
+    ]
+  },
+  "preserved_fixture_failure": {
+    "log_sha256": "3f22b6837ac6c7ff055aeee9a94099213da34aa5e217781d363ed60695304d61",
+    "checks": 1215,
+    "failures": [
+      "actual Wood ignition changes payload",
+      "later full read rebuilds changed native payload carriers",
+      "actual geometric debit",
+      "geometry-install-pending: exact current native projection",
+      "geometry-install-pending: complete custody overrides projection",
+      "later public geometry observes actual new occupied shape",
+      "later public payload corresponds to changed shape"
+    ],
+    "cause": "Initial fixture requested fixed cell index 1 inside the authoritative empty halo. Both edits correctly refused. Corrected fixture selects an actual material cell from the native full carrier and its independent reader binds that exact index."
+  },
+  "retained_lookup_failure": {
+    "result": "FAIL",
+    "reader": "reduce_native_material_chemistry.reduce_report",
+    "exception": "KeyError: materials in cut.source_after from retained _find_material",
+    "log_sha256": "f4e04ea309520e1d4b8fe00438f8485a3d3f0cafd619b65c716160791c11070b",
+    "process_checks": 25018,
+    "process_ok": true,
+    "disposition": "Retained independent reduction failure; complete lookup refresh required"
+  },
+  "retained_lookup_correction": "052e1a29 refreshes a complete current frame in _find_material when the retained synchronization frame is bounded; all original scientific readers remain unchanged.",
+  "review_correction": {
+    "commit": "b45db3f8",
+    "predecessor": "983f9255",
+    "reason": "Source review moved the original shard_owner refusal before aggregate mutable pending-state inspection. Eighteen actual foreign-thread requests subsequently returned empty without authority changes. This is not a thread-sanitizer claim."
+  },
+  "limits": [
+    "Incremental local comparison only; these results do not replace original #924-to-final pinned hosted campaigns.",
+    "Whole-owner quantiles include scheduling and allocation costs. Every adverse tail and inter-run variation is retained; no universal speedup or 8 ms indivisible bound.",
+    "Full public material export remains required by its actual consumers. The bounded private read avoids repeated export; it does not count excluded presentation as native CPU savings.",
+    "Exact raw trace equality applies only to the registered samples; the original 405-case trajectory population and general representation equivalence remain separate.",
+    "The new split barrier is covered by aggregate pending/pause source contracts; execution of the integrated split implementation requires its independent witness.",
+    "Windows, MSVC and physical owner acceptance are not established by this local execution."
+  ],
+  "unadopted_prelookup_abba": {
+    "implementation": "b45db3f8",
+    "qualification": "NOT_ACCEPTED: unchanged native chemistry reader fails because retained source rows lack carriers",
+    "summary_sha256": "99b755ed87985db357e3d60eafba57ee2be8edf94c1305c5790a68d13a474158",
+    "runs": [
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1189.5,
+        "p95": 1296,
+        "p99": 1460,
+        "max": 1569,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "37a8a5f581d1c0ae0e427653a5f600343288af9761f0fe1ff0532c6f03884998"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3902.5,
+        "p95": 4495,
+        "p99": 5878,
+        "max": 6362,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "5de9d80b386c168df9c3fbc35be82857443f021a3e1910b8cefc3150cfb2ff30"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4714.0,
+        "p95": 6141,
+        "p99": 17662,
+        "max": 19471,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "cb2a814183f2108c83649b679ac283265ed0aefe938dba2218025a6710297de2"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 8811.5,
+        "p95": 14174,
+        "p99": 16521,
+        "max": 68425,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "5e2a317152e275e479c35fec5c972e7ceb272e94e8c563980b025c8e21aefe12"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 940.0,
+        "p95": 1110,
+        "p99": 1494,
+        "max": 1702,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "ede2f4618016d0125bff080a77cb8ed0198e57538e381c775f4d93a877a2d55c"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3462.5,
+        "p95": 3746,
+        "p99": 4682,
+        "max": 5626,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "0fb0b83b144e0044bd152685ab17b873f72a5bd4ebb4528102da836dd6211ab7"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4441.0,
+        "p95": 5054,
+        "p99": 10455,
+        "max": 35355,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "fc44d011b6669b521b518571a679d072f48c210db7a58b592a1627ff16975233"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 9518.5,
+        "p95": 14257,
+        "p99": 17228,
+        "max": 18851,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "f367aeb147fb25f64a8d2c51cb809a189556c67c75ce647ba9c56d1db3bb82a2"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 872.0,
+        "p95": 966,
+        "p99": 1635,
+        "max": 2202,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "6c18853d541ca8508b215b366a74974ec87eae9d24518e3600fcfed329397ce0"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3495.0,
+        "p95": 5499,
+        "p99": 13974,
+        "max": 25508,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "de2d0fc39e8798ed560e9704871ed341408019dd7df761252b563e8df7f6e3e3"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4455.5,
+        "p95": 5344,
+        "p99": 8361,
+        "max": 8698,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "48b6570b7072809298c7cd96f807a24ae7dd49c21d2a6c74f6d26e214fa35b90"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 8426.0,
+        "p95": 12455,
+        "p99": 23191,
+        "max": 77797,
+        "runtime_sha256": "e171f746ec9400218d68b5139d6f9a1e22486ce19d9364518e2b3bbc7c82addb",
+        "owner_script_sha256": "70564388ce9af903e890d376bfe1514c4697b857daafb0f051fa09e39f5584a7",
+        "log_sha256": "9a9b607facb86f000f648bc286ec147d1c0b2762a315dc8ce290b40d52ea434b"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1087.0,
+        "p95": 1195,
+        "p99": 1499,
+        "max": 1798,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "73ab606f69d43125f877972e050383ce6d398e9dfb49e5fc1df2b14d23963240"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3802.5,
+        "p95": 4198,
+        "p99": 5075,
+        "max": 5569,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "af95526cbad449ad59c59552e84b464b2c50b14d2d5ea44ed32c30ed9cdb1e39"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4745.0,
+        "p95": 5472,
+        "p99": 9440,
+        "max": 36914,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "bc250823fbf81923249f803783cef7b858e6e9f46f590cb31e19af56e96017b8"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 8989.5,
+        "p95": 12641,
+        "p99": 14287,
+        "max": 41568,
+        "runtime_sha256": "430a3103fad788eb8afd3640271ebaa0a788a78d4e352f84a787f584cf33321f",
+        "owner_script_sha256": "e55bc9b352d30488ea0c855fbfad4801ad272848c6bb319b08cd31ba4d9524a6",
+        "log_sha256": "adba1e81b3264b3d9cf0c4dba34c898cf7713b6e6d44399bb65c80b20ae2023c"
+      }
+    ]
+  },
+  "retained_consumer_review": {
+    "_material_frame": "Private terrain/population synchronization; cold action reads default full. No presentation cache aliases this frame.",
+    "_find_material": "Existing authoring, transition-policy and evidence complete-row contract restored by refresh when retained frame is bounded.",
+    "_material_bodies.native": "Current own and integrated source consumers use scalar identities, generations, dimensions and mass; all retained in bounded export.",
+    "mechanical_material_consumer_owner": "Reads a fresh full material_snapshot for command capture, retaining only scalar identity comparisons against body.native.",
+    "public_material_snapshot": "Always requests a fresh default-full native snapshot; material revisions rebuild all eight carrier caches as required."
+  },
+  "documentation_checks": {
+    "git_diff_check": "PASS",
+    "check_docs": {
+      "status": "failed",
+      "documents": 207,
+      "navigation_link_documents": 8,
+      "canonical_claims": 366,
+      "local_links": 4853,
+      "heading_anchors": 851,
+      "questions": 33,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    }
+  }
+}

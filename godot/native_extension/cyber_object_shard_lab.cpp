@@ -786,10 +786,14 @@ Dictionary CyberObjectShardLab::cancel(std::int64_t transaction) {
     catch (const std::exception& error) { return fail(error.what()); }
 }
 
-Dictionary CyberObjectShardLab::snapshot(bool include_world) {
+Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence) {
     if (!owned()) return refusal("Fenced");
     try {
         const auto& source = coordinator_->snapshot(include_world);
+        // A synchronization projection is only an export optimization. Native
+        // snapshot construction and every fresh authoritative observation still
+        // run. Aggregate pause/quarantine forces complete payload evidence.
+        full_evidence = full_evidence || include_world || source.paused || source.quarantined;
         Dictionary output;
         output["ok"] = !source.quarantined;
         output["session"] = static_cast<std::int64_t>(source.session);
@@ -809,10 +813,12 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world) {
         }
         output["world_materials"] = materials; output["world_rgba"] = pixels;
         output["world_pixels_included"] = include_world;
-        PackedInt64Array world_counts;
-        for (const auto count:coordinator_->world().quantity_ledger().material_cells)
-            world_counts.push_back(static_cast<std::int64_t>(count));
-        output["world_material_counts"]=world_counts;
+        if (full_evidence) {
+            PackedInt64Array world_counts;
+            for (const auto count:coordinator_->world().quantity_ledger().material_cells)
+                world_counts.push_back(static_cast<std::int64_t>(count));
+            output["world_material_counts"]=world_counts;
+        }
         Array chunks;
         for (const auto& chunk : source.terrain_chunks) {
             Dictionary row = terrain_identity(chunk.identity);
@@ -926,39 +932,50 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world) {
                 rectangles.push_back(rect.width); rectangles.push_back(rect.height);
             }
             row["rectangles"] = rectangles;
-            if (cached.handle!=handle || cached.material_revision!=shard.material_revision()) {
-            PackedInt32Array states_a, states_b, temperature, roles, incarnations;
-            PackedByteArray cell_materials, cell_pixels, render_cells;
-            cell_materials.resize(shard.area()); cell_pixels.resize(shard.area() * 4);
-            render_cells.resize(shard.area() * 2);
-            for (std::size_t index = 0; index < shard.area(); ++index) {
-                const auto cell = shard.payload(index);
-                cell_materials.ptrw()[index] = static_cast<std::uint8_t>(cell.material);
-                // The ordinary palette consumes material + projected visual
-                // condition. Reuse that read-only contract for owned cells;
-                // raw state_a is not a universal condition channel.
-                render_cells.ptrw()[index * 2] = static_cast<std::uint8_t>(cell.material);
-                render_cells.ptrw()[index * 2 + 1] = cybersand::project_visual_state(
-                    cell.material, cell.state_a, cell.state_b,
-                    coordinator_->world().config().water_experiment_policy);
-                states_a.push_back(cell.state_a); states_b.push_back(cell.state_b);
-                temperature.push_back(cell.temperature); roles.push_back(static_cast<std::int32_t>(shard.role(index)));
-                incarnations.push_back(static_cast<std::int32_t>(shard.schedule(index).incarnation));
-                rgba(cell_pixels, index, cell, true);
+            if (full_evidence) {
+                if (cached.handle!=handle || cached.material_revision!=shard.material_revision()) {
+                PackedInt32Array states_a, states_b, temperature, roles, incarnations;
+                PackedByteArray cell_materials, cell_pixels, render_cells;
+                cell_materials.resize(shard.area()); cell_pixels.resize(shard.area() * 4);
+                render_cells.resize(shard.area() * 2);
+                for (std::size_t index = 0; index < shard.area(); ++index) {
+                    const auto cell = shard.payload(index);
+                    cell_materials.ptrw()[index] = static_cast<std::uint8_t>(cell.material);
+                    // The ordinary palette consumes material + projected visual
+                    // condition. Reuse that read-only contract for owned cells;
+                    // raw state_a is not a universal condition channel.
+                    render_cells.ptrw()[index * 2] = static_cast<std::uint8_t>(cell.material);
+                    render_cells.ptrw()[index * 2 + 1] = cybersand::project_visual_state(
+                        cell.material, cell.state_a, cell.state_b,
+                        coordinator_->world().config().water_experiment_policy);
+                    states_a.push_back(cell.state_a); states_b.push_back(cell.state_b);
+                    temperature.push_back(cell.temperature); roles.push_back(static_cast<std::int32_t>(shard.role(index)));
+                    incarnations.push_back(static_cast<std::int32_t>(shard.schedule(index).incarnation));
+                    rgba(cell_pixels, index, cell, true);
+                }
+                Dictionary carriers;
+                carriers["materials"] = cell_materials; carriers["rgba"] = cell_pixels;
+                carriers["render_cells"] = render_cells;
+                carriers["states_a"] = states_a; carriers["states_b"] = states_b; carriers["temperature"] = temperature;
+                carriers["roles"] = roles; carriers["incarnations"] = incarnations;
+                cached={handle,shard.material_revision(),carriers};
+                }
+                // Variant-held packed arrays can retain the same mutable wrapper
+                // across Dictionary publication. Copy each carrier at this public
+                // boundary: caller fill()/resize() must not poison the native cache
+                // or a separately completed material observation.
+                for (const char* name : {"materials", "rgba", "render_cells"})
+                    row[name] = PackedByteArray(cached.values[name]).duplicate();
+                for (const char* name : {"states_a", "states_b", "temperature", "roles", "incarnations"})
+                    row[name] = PackedInt32Array(cached.values[name]).duplicate();
             }
-            Dictionary carriers;
-            carriers["materials"] = cell_materials; carriers["rgba"] = cell_pixels;
-            carriers["render_cells"] = render_cells;
-            carriers["states_a"] = states_a; carriers["states_b"] = states_b; carriers["temperature"] = temperature;
-            carriers["roles"] = roles; carriers["incarnations"] = incarnations;
-            cached={handle,shard.material_revision(),carriers};
-            }
-            // Godot's packed values are copy-on-write. A later caller mutation
-            // cannot alter the native cache or another published observation.
-            row.merge(cached.values);
             shards.push_back(row);
         }
         output["shards"] = shards;
+        if (!full_evidence) {
+            output["evidence_scope"] = "synchronization";
+            return output;
+        }
         Dictionary accounting;
 #define COPY_COUNTS(name) { PackedInt64Array counts; for (auto value : source.accounting.name) counts.push_back(static_cast<std::int64_t>(value)); accounting[#name] = counts; }
         COPY_COUNTS(promoted); COPY_COUNTS(ingested); COPY_COUNTS(emitted);
@@ -1036,7 +1053,7 @@ void CyberObjectShardLab::_bind_methods() {
     ClassDB::bind_method(D_METHOD("prepare_next"), &CyberObjectShardLab::prepare_next);
     ClassDB::bind_method(D_METHOD("acknowledge", "receipt"), &CyberObjectShardLab::acknowledge);
     ClassDB::bind_method(D_METHOD("cancel", "transaction"), &CyberObjectShardLab::cancel);
-    ClassDB::bind_method(D_METHOD("snapshot", "include_world"), &CyberObjectShardLab::snapshot, DEFVAL(true));
+    ClassDB::bind_method(D_METHOD("snapshot", "include_world", "full_evidence"), &CyberObjectShardLab::snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("inspect", "position"), &CyberObjectShardLab::inspect);
     ClassDB::bind_method(D_METHOD("capabilities"), &CyberObjectShardLab::capabilities);
     ClassDB::bind_method(D_METHOD("metrics"), &CyberObjectShardLab::metrics);

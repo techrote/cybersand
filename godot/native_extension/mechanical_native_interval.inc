@@ -168,7 +168,7 @@ Dictionary CyberNativeCellWorld::mechanical_readback() const {
     return out;
 }
 
-Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
+Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readback) const {
     Dictionary out;
     if (!mechanical_owner()) { out["ok"] = false; out["reason"] = "native_owner_thread"; return out; }
     const char* phase = "idle";
@@ -205,7 +205,13 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
     out["committed_native_operations"] = static_cast<std::int64_t>(mechanical_.committed_native_operations);
     out["native_tick_completed"] = mechanical_.phase == MechanicalPhase::Complete;
     out["fault"] = mechanical_.fault;
-    out["readback"] = mechanical_readback();
+    // Internal scalar-frontier checks do not consume a second cohort export.
+    // Authoritative commit still takes its own independent fresh readback.
+    // Adverse held/partial/retired states always retain complete diagnostics.
+    if (include_readback || mechanical_.phase == MechanicalPhase::Held ||
+        mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Retired)
+        out["readback"] = mechanical_readback();
+    else out["observation_scope"] = "native-interval-frontier";
     return out;
 }
 
@@ -418,7 +424,9 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
     mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     mechanical_.prepared_revision = revision_;
     mechanical_.prepared_material_revision = static_cast<std::int64_t>(proof["material_revision"]);
-    mechanical_.prepared_cohort = Array(proof["cohort"]).duplicate(true);
+    // mechanical_readback constructed this detached cohort for this private
+    // call. Retain it until commit; no public response exposes this Array.
+    mechanical_.prepared_cohort = Array(proof["cohort"]);
     mechanical_.prepared_delta = segment + 1U == mechanical_.segment_count
         ? mechanical_.interval_delta - mechanical_.consumed_delta
         : mechanical_.interval_delta / static_cast<double>(mechanical_.segment_count);
@@ -504,7 +512,10 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         ? MechanicalPhase::AwaitingNativeTick : MechanicalPhase::Ready;
     auto result = mechanical_result(true, "native_segment_committed");
     result["identity"] = identity.duplicate(true);
-    result["native_result"] = native_result.duplicate(true);
+    // The completed native receipt is a fresh value, with no stored authority
+    // behind its arrays. Transfer it into this fresh response without copying
+    // the complete pose echo a second time. Caller identity remains detached.
+    result["native_result"] = native_result;
     return result;
 } catch (const std::exception& error) {
     mechanical_.internal_operation = false;

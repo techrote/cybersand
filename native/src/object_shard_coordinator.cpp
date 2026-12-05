@@ -306,7 +306,8 @@ bool Coordinator::immutable_occupied(std::int64_t x, std::int64_t y) const noexc
 }
 Payload Coordinator::inspect_world(std::int64_t x, std::int64_t y) const noexcept {
     if (!world_) return {};
-    return {world_->stored_material(x,y), world_->stored_state_a(x,y), world_->stored_state_b(x,y), world_->stored_temperature(x,y)};
+    const auto value = world_->stored_payload(x,y);
+    return {value.material, value.state_a, value.state_b, value.temperature};
 }
 std::uint64_t Coordinator::world_witness(std::int64_t x,std::int64_t y) const noexcept {
     if (!world_ || !world_->object_shard_mutations_) return 0;

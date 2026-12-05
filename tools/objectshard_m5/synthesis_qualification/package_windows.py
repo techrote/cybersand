@@ -29,6 +29,41 @@ AUDIT='docs/audits/objectshard-m5-destruction-renaissance-002'
 SCENE='res://object_shard_m5_destruction.tscn'
 
 
+def verify_scientific_evidence(identity, qualification, reports):
+    """Bind retained failures to this executable without relabelling acceptance."""
+    require=campaign.require
+    expected={
+        'original-motion':('cybersand.m5.original-motion-campaign.v1',60),
+        'original-native':('cybersand.m5.original-native-campaign.v1',65),
+    }
+    require(set(reports)==set(expected),'Both original comparative reports are required')
+    for name,(schema,population) in expected.items():
+        report=reports[name]
+        require(report.get('schema')==schema and report.get('execution_complete') is True and
+            report.get('evidence_reduction')=='PASS' and report.get('platform')=='windows' and
+            report.get('source')==identity['commit'] and report.get('tree')==identity['tree'] and
+            report.get('native_runtime_sha256')==qualification['native_runtime_sha256'] and
+            report.get('rapier_runtime_sha256')==qualification['rapier_runtime_sha256'] and
+            report.get('partial_original_ids')==population,
+            'Incomplete, stale or different-runtime scientific evidence: '+name)
+        require(report.get('accepted') is False and report.get('owner_physical_acceptance') is False and
+            report.get('original_405_fully_matched')=='NOT_RUN' and
+            report.get('representation_equivalence')=='INCONCLUSIVE' and
+            report.get('disposition')=='EXPERIMENTAL_DRAFT_HOLD',
+            'Scientific evidence changed the retained admission boundaries: '+name)
+    require(reports['original-native'].get('actual_trajectories')==130 and
+        reports['original-native'].get('actual_native_intervals')==15600 and
+        reports['original-native'].get('material_custody')=='PASS',
+        'Original native population or material custody incomplete')
+    # Physical FAIL is intentionally retained. Successful packaging certifies
+    # executable identity and evidence completeness, never physical equivalence.
+    return {name:{key:report.get(key) for key in (
+        'physical_execution_disposition','occupancy_qualification','material_custody',
+        'partial_original_ids','physical_failures','physical_predicate_failures',
+        'original_405_fully_matched','representation_equivalence')}
+        for name,report in reports.items()}
+
+
 def review_windows_display(root,gui_name,evidence,manifest):
     """Keep actual display/WM_CLOSE separate from the mandatory headless gate."""
     from package_window_close import run as default_owner, unsupported_renderer
@@ -139,6 +174,8 @@ def main():
     p.add_argument('--native-manifest',type=Path,required=True)
     p.add_argument('--dependencies',type=Path,required=True)
     p.add_argument('--comparison',type=Path,required=True)
+    p.add_argument('--original-motion',type=Path,required=True)
+    p.add_argument('--original-native',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--zip',type=Path,required=True)
     args=p.parse_args()
@@ -157,6 +194,15 @@ def main():
         comparison.get('baseline_source')=='caee385d5dc09e1f193d3db97b12d32a08be118b' and
         comparison.get('executed_processes')==comparison.get('expected_processes')==168,
         'Complete exact-source Windows comparative execution required; performance acceptance remains separate')
+    scientific_paths={'original-motion':args.original_motion,'original-native':args.original_native}
+    scientific_reports={name:json.loads(path.read_text(encoding='utf-8'))
+        for name,path in scientific_paths.items()}
+    scientific=verify_scientific_evidence(identity,q,scientific_reports)
+    for name,path in scientific_paths.items():
+        require(scientific_reports[name].get('qualification_sha256')==sha(args.qualification) and
+            scientific_reports[name].get('independent_reduction_sha256')==
+                sha(path.parent/('independent-'+name+'.json')),
+            'Scientific qualification or independent reduction bytes differ: '+name)
     native=campaign.native_runtime.verify(ROOT,args.native_manifest.resolve(),'windows')
     require(native['runtime_sha256']==q['native_runtime_sha256'],'Delivered native bytes differ from actual qualification')
     supplement=json.loads((args.native_manifest.parent/'m5-source-inputs.json').read_text())
@@ -192,6 +238,14 @@ def main():
         ('native-source-inputs.json',args.native_manifest.parent/'m5-source-inputs.json'),
         ('matched-performance.json',args.comparison),
         ('matched-performance-inputs.json',args.comparison.parent/'inputs.json')]:shutil.copy2(path,output/name)
+    for name,path in scientific_paths.items():
+        shutil.copy2(path,output/(name+'-campaign.json'))
+        shutil.copy2(path.parent/('independent-'+name+'.json'),output/('independent-'+name+'.json'))
+    campaign.write(output/'scientific-status.json',{
+        'source':source,'tree':identity['tree'],'disposition':'EXPERIMENTAL_DRAFT_HOLD',
+        'owner_physical_acceptance':False,'original_comparisons':scientific,
+        'catalogue_slots':132,'catalogue_schema':1,'cumulative_198_slot_schema5_integration':'NOT_RUN',
+        'scope':'Exact executable custody; retained physical failures remain failures'})
     guide=campaign.git('show',source+':'+AUDIT+'/owner-guide.md')
     (output/'READ-ME.md').write_text(guide+'\n\nExact evaluator source: `'+source+'`; tree `'+identity['tree']+'`.\n',encoding='utf-8')
     launchers(output,source,console.name)
@@ -205,12 +259,14 @@ def main():
     generated=clean_generated_products(output,baseline)
     manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.renaissance-windows-evaluator.v1',
         'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
-        'default_gallery_scene':'masonry-cascade','gallery_scene_count':8,
+        'default_gallery_scene':'masonry-cascade','gallery_scene_count':10,
         'owner_physical_acceptance':False,'production_admission':False,
         'maximum_engine_launch_path_characters':240,
         'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],
         'vc_runtime_sha256':vc_sha,'qualification_sha256':sha(args.qualification),
         'matched_performance_sha256':sha(args.comparison),'packaged_smoke':rows,
+        'scientific_evidence_sha256':{name:sha(path) for name,path in scientific_paths.items()},
+        'scientific_status':scientific,
         'native_historical_provenance':'godot/addons/cybersand_native/runtime-provenance.reference.json',
         'native_candidate_manifest':'native-candidate.json','omitted_regenerated_imports':omitted,
         'generated_smoke_products':generated,'files_sha256':inventory(output)}

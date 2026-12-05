@@ -16,6 +16,10 @@ The [experimental evaluation guide](../operations/objectshard-m5-destruction-eva
 owns representation custody, bounded capacity, reusable compact lifecycle,
 continuing authoring and owner controls. The [focused questions](retrieval-questions-objectshard-m5.json)
 keep that candidate scope distinct from accepted main and physical owner acceptance.
+Renaissance 002 / #941 continues #924 with moving cuts, full compact-capacity
+reuse and nine authored environmental scenes. The guide preserves the original
+405-case obligation and identifies the 132-slot source versus separately owned
+198-slot/Megaflora integration boundary.
 The [readback performance reference](../research/objectshard-m5-readback-performance.md)
 defines exact payload caching, bounded display observations and the distinction
 between scoped local timings and integrated application qualification.

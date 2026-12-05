@@ -69,14 +69,32 @@ def before_geometry_targets(actual, source):
 
 
 def reduce_report(report):
-    require(report.get("ok") is True and report.get("failures") == [] and
-            integer(report.get("checks"), "fixture assertions", 847, 847) == 847,
-            "Bounded-response actual-engine assertion population changed or failed")
+    require(report.get("ok") is True and report.get("failures") == [],
+            "Bounded-response actual-engine assertions failed")
     rows = report["records"]
     require(isinstance(rows, list) and len(rows) == 4 and
             tuple(row.get("stage") for row in rows) == STAGES + ("partial-refusal-recovery",),
             "Missing, duplicate or reordered bounded-response frontiers")
     row = rows[-1]
+    # The unchanged fixture compares every field of eight full receipts. The
+    # recut protocol adds one independently observed field at each frontier;
+    # all original 847 assertions remain. Retained pre-recut logs keep their
+    # original exact count and are never relabelled as recut observations.
+    frontiers = [row["prepared_observation"]["status"],
+        *[item["actual"]["status"] for item in rows[:3]],
+        row["partial_observation"]["status"],row["stale_after"]["status"],
+        row["invalid_after"]["status"],row["completed_observation"]["status"]]
+    additions = sum("compact_split" in item for item in frontiers)
+    require(additions in (0,8), "Incomplete compact split full-receipt population")
+    for item in frontiers:
+        if "compact_split" in item:
+            split=item["compact_split"]
+            require(split.get("phase")=="Empty" and split.get("pending") is False and
+                split.get("material_committed") is False and split.get("children")==[] and
+                digest_value(split.get("transaction"))==0,
+                "Unrequested compact split changed bounded-transfer custody")
+    require(integer(report.get("checks"), "fixture assertions",847+additions,847+additions)==847+additions,
+            "Original 847 and additional full-receipt assertions changed")
     require(row.get("bounded_full_evidence_requested") is False and
             integer(row["initial_physics_step"], "initial physical frontier", 0, 0) == 0,
             "Specimen did not request the registered bounded-response path")
@@ -180,6 +198,7 @@ def adverse_controls(report):
     controls = [
         ("missing_frontier", lambda r: r["records"].pop(1)),
         ("boolean_assertion_count", lambda r: r.__setitem__("checks", True)),
+        ("missing_original_assertion", lambda r: r.__setitem__("checks",r["checks"]-1)),
         ("not_bounded_request", lambda r: last(r).__setitem__("bounded_full_evidence_requested", True)),
         ("lost_full_source_evidence", lambda r: r["records"][0]["result"]["custody"].pop("source_before")),
         ("early_source_mask_release", lambda r: last(r)["prepared_observation"]["targets"][0].__setitem__("rigid_body_id", 0)),
@@ -194,6 +213,11 @@ def adverse_controls(report):
         ("extra_physical_time", lambda r: r["records"][1]["actual"].__setitem__("physics_step", 1)),
         ("duplicated_actual_resource", lambda r: last(r)["physical_roster"][1].__setitem__("rid", last(r)["physical_roster"][0]["rid"])),
     ]
+    if "compact_split" in report["records"][0]["actual"]["status"]:
+        controls.extend([
+            ("missing_compact_frontier",lambda r:r["records"][0]["actual"]["status"].pop("compact_split")),
+            ("unrequested_compact_custody",lambda r:r["records"][0]["actual"]["status"]["compact_split"].__setitem__("pending",True)),
+        ])
     refused = []
     for name, mutate in controls:
         changed = copy.deepcopy(report)

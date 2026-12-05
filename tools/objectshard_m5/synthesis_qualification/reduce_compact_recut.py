@@ -378,8 +378,12 @@ def disposal(record,fault_required=True):
                 fault["injected"]==fault["expected"]+1,"Actual resource fault changed")
         require(not record["refused"]["accepted"] and not record["cancel_refusal"]["accepted"],"Corrupt resource silently accepted/cancelled")
         barrier(record["barrier_after_failure"],True)
+        unchanged(record["before_fault"],before,True)
         actual=next(r for r in before["raw_resources"] if r["resource_id"]==fault["resource_id"])
         require(actual["physical"]["mass"]==fault["injected"],"Fault was not applied to actual selected RID")
+        for resource in before["raw_resources"]:
+            if resource["resource_id"]!=fault["resource_id"] and "physical" in resource:
+                geometry(resource["physical"],list(zip(resource["occupied"][::2],resource["occupied"][1::2])))
     require(before["m5"]["compact_split"]["pending"] and before["m5"]["pending"],"Failure lost explicit pending custody")
     disposed=record["disposal"];require(disposed["accepted"] and disposed["requires_world_replacement"] and
             disposed["world_replacement_allowed"] and not disposed["disposal_pending"] and
@@ -462,7 +466,7 @@ def disposal_retry(record):
 
 
 def reduce_report(report):
-    require(report.get("ok") is True and report.get("failures")==[] and report["checks"]>=4180,"Actual recut test failed/incomplete")
+    require(report.get("ok") is True and report.get("failures")==[] and report["checks"]>=5051,"Actual recut test failed/incomplete")
     records=report["records"];require(len(records)==17,"Fixed recut witness population changed")
     result=[moving(records[0]),refusal(records[1]),refusal(records[2])]
     require([(r["requested_phase"],r["unregistered"]) for r in records[3:7]]==[
@@ -529,6 +533,8 @@ def adverse(report):
     control("premature_disposal_acknowledgement_accepted",16,disposal_retry,lambda r:r["premature_disposal_acknowledgement"].update(accepted=True))
     control("missing_actual_disposal_acknowledgement",7,disposal,lambda r:r["disposal"]["disposal_acknowledgement"].update(accepted=False))
     control("full_node_not_actually_retired",7,disposal,lambda r:r["held_after_disposal"]["compact_split"]["disposal_acknowledgement"].update(full_instances_absent=15))
+    control("unaffected_full_pose_changed_after_fault",7,disposal,lambda r:r["before_disposal"]["full_physical"][1]["physical"]["pose"].__setitem__(0,999))
+    control("unaffected_compact_geometry_changed_after_fault",8,disposal,lambda r:r["before_disposal"]["raw_resources"][0]["physical"].update(mass=999))
     return rejected
 
 
