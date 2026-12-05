@@ -208,11 +208,11 @@ func recut_stage_case() -> void:
 	records.append(record)
 
 
-func recut_cancel_case(phase: String, unregistered: bool = false) -> void:
+func recut_cancel_case(phase: String, unregistered: bool = false, release_retry: bool = false) -> void:
 	var value: Dictionary = recut_fixture()
 	var owner: RefCounted = value.owner
-	var record: Dictionary = {"case_id":"M5-R2-compact-recut-cancel-"+phase+("-unregistered" if unregistered else ""),
-		"preparation":value.preparation,"kind":"cancel","requested_phase":phase,"unregistered":unregistered}
+	var record: Dictionary = {"case_id":"M5-R2-compact-recut-cancel-"+phase+("-unregistered" if unregistered else "")+("-release-retry" if release_retry else ""),
+		"preparation":value.preparation,"kind":"cancel","requested_phase":phase,"unregistered":unregistered,"release_retry":release_retry}
 	if not value.valid:
 		records.append(record)
 		close(value)
@@ -233,6 +233,19 @@ func recut_cancel_case(phase: String, unregistered: bool = false) -> void:
 		record["unregistered_resource"] = str(physical.get("rid",RID()).get_id())
 		record["registration_refusal"] = refused
 	record["held"] = recut_snapshot(value)
+	if release_retry:
+		var native_cancelled: Dictionary = owner._m5_split_operation("micro_split_cancel")
+		check(native_cancelled.get("accepted",false),"native cancellation frees actual children before derived release")
+		var helper: RefCounted = owner._m5_micro_destination
+		var bound: WeakRef = helper._owner
+		helper._owner = null
+		var first_release: Dictionary = owner.cancel_m5_micro_split()
+		check(not first_release.get("accepted",false) and owner._m5_pending and owner._m5_split_pending,
+			"refused helper release preserves explicit cancellation retry")
+		record["release_failure"] = {"native":native_cancelled.duplicate(true),"receipt":first_release.duplicate(true),
+			"after":recut_snapshot(value),"owner_pending":owner._m5_pending,"split_pending":owner._m5_split_pending,
+			"interval_refusal":owner.run_material_interval(4)}
+		helper._owner = bound
 	var cancelled: Dictionary = owner.cancel_m5_micro_split()
 	check(cancelled.get("accepted",false),"pre-freeze cancellation releases actual detached children")
 	record["cancelled"] = cancelled.duplicate(true)
@@ -300,7 +313,8 @@ func recut_explicit_disposal(value: Dictionary, record: Dictionary) -> void:
 	var owner: RefCounted = value.owner
 	var helper: RefCounted = owner._m5_micro_destination
 	var old_transaction: int = owner._m5_split_transaction
-	record["before_disposal"] = recut_snapshot(value)
+	if owner._native_world != null:
+		record["before_disposal"] = recut_snapshot(value)
 	var disposed: Dictionary = owner.dispose_m5_micro_split_owner()
 	record["disposal"] = disposed.duplicate(true)
 	check(disposed.get("accepted",false),"explicit split-only whole-owner disposal completes actual resources")
@@ -362,6 +376,48 @@ func recut_fault_case(phase: String) -> void:
 	records.append(record)
 
 
+func recut_disposal_retry_case(post_native: bool) -> void:
+	var value: Dictionary = recut_fixture()
+	var owner: RefCounted = value.owner
+	var record: Dictionary = {"case_id":"M5-R2-compact-recut-disposal-retry-"+("derived" if post_native else "native"),
+		"kind":"disposal-retry","post_native":post_native,"preparation":value.preparation}
+	if not value.valid:
+		records.append(record)
+		close(value)
+		return
+	record["before"] = recut_snapshot(value)
+	var source: Dictionary = record.before.m5.microfragments[0]
+	var prepared: Dictionary = owner.request_m5_micro_split(0,int(source.inventory[7].local_index),"Reserved",source.observation,source.inventory[7])
+	check(prepared.get("accepted",false),"disposal retry reserves both exact children")
+	record["prepared"] = prepared.duplicate(true)
+	record["before_fault"] = recut_snapshot(value)
+	record["before_disposal"] = record.before_fault.duplicate(true)
+	var helper: RefCounted = owner._m5_micro_destination
+	var bound: WeakRef = helper._owner
+	var child: Dictionary = helper._slots[int(prepared.compact_split.children[0].transaction)]
+	if post_native:
+		helper._owner = null
+	else:
+		PhysicsServer2D.body_attach_object_instance_id(child.rid,value.host.get_instance_id())
+	var refused: Dictionary = owner.dispose_m5_micro_split_owner()
+	check(not refused.get("accepted",false) and owner._m5_split_disposal_pending and owner._m5_pending and owner._m5_split_pending,
+		"failed disposal retains explicit pending recovery entry")
+	record["disposal_refusal"] = refused.duplicate(true)
+	record["refused_owner"] = {"initialized":owner._initialized,"native_reference_held":owner._native_world != null,
+		"disposal_world_held":owner._m5_split_disposal_world == value.world,"disposal_pending":owner._m5_split_disposal_pending,
+		"owner_pending":owner._m5_pending,"split_pending":owner._m5_split_pending,"helper":helper.diagnostics(),
+		"native":value.world.object_shard_m5_status().duplicate(true),"world":value.world.object_shard_snapshot(false).duplicate(true)}
+	record["interval_refusal"] = owner.run_material_interval(4)
+	check(not record.interval_refusal.get("accepted",false),"pending disposal cannot resume simulation")
+	check(value.world.get_tick_index()==int(record.before_fault.tick),"refused disposal neither steps nor resets World")
+	if post_native:
+		helper._owner = bound
+	else:
+		PhysicsServer2D.body_attach_object_instance_id(child.rid,0)
+	recut_explicit_disposal(value,record)
+	records.append(record)
+
+
 func run() -> void:
 	recut_stage_case()
 	recut_refusal_case(false)
@@ -371,6 +427,9 @@ func run() -> void:
 	recut_cancel_case("Prepared",true)
 	for phase: String in ["Child0Reserved","Reserved","Frozen","Child0Installed","Installed","Credited","ResourceRetired"]:
 		recut_fault_case(phase)
+	recut_cancel_case("Reserved",false,true)
+	recut_disposal_retry_case(false)
+	recut_disposal_retry_case(true)
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"recut all owner leases retired")
 	print("M5_COMPACT_RECUT_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures,
 		"records":records,"scope":"actual compact recut, existing four slots; Experimental Draft HOLD"},"",true,true))
