@@ -35,14 +35,28 @@ slot reuse, all ten scenes and the quarantined-observation correction.
 Additional surviving work includes the pending-cut Cancel control and original
 rest census. New engineering fixes its lazy-Idle reader, permits one child
 installation per requested operation, retains visible pending-cleanup guidance
-and precisely invalidates cached occupied bounds. These fixes are new code,
-not byte-identical historical recovery.
+and improves cancellation recovery guidance. These fixes are new code,
+not byte-identical historical recovery. A new occupied-bounds cache experiment
+was excluded from the evaluator after repeated whole-owner results failed to
+establish a benefit; its source, tests and negative evidence remain in history.
+The recovered payload/digest caches remain unchanged.
+
+A narrowly measured successful-native preparation path omits an unused internal
+full receipt. External completion, compact preparation, explicit interruption,
+ordinary refusal and partial commitment retain their existing fresh custody
+observations. Its [matched admission evidence](native-prepare-receipt.md)
+records dense whole-admission median p50 improvement of 24.31% and p99 improvement
+of 49.96% across four alternating pairs, while retaining dense loaded-owner p50
+regression of 3.32% and p99 regression of 0.94%. This is local admission evidence,
+not loaded-owner or final hosted performance acceptance.
 
 Use the [owner guide](owner-guide.md), canonical
 [evaluation contract](../../operations/objectshard-m5-destruction-evaluation.md),
 [mechanical recovery record](mechanical-recovery.md) and
 [native optimisation evidence](native-occupied-bounds.md). Microbenchmark gains
 and mixed whole-owner tails remain separately attributed to tested sources.
+The [Workbench recovery record](workbench-recovery.md) binds genuine rendered
+captures to their actual historical and corrected source identities.
 
 ## Qualification and limitations
 
@@ -60,7 +74,11 @@ pairs repeat existing IDs and do not increase unique coverage.
 The corrected-source workflow retains the original native/compiler/engine,
 168-process performance, 60-moving and 65-native populations. It adds recovered
 65-admission/15-pair compact-rest evidence and separate budget/cancellation
-witnesses. Packaging requires source-matched Windows execution, the original
+witnesses, preparation-custody checks and a three-cycle same-World destruction
+stress programme. The stress evidence preserves its initial process-kill FAIL;
+the corrected evidence carrier executes the same physical workload and
+independently accounts for all 42 final deposited cells. Packaging requires
+source-matched Windows execution, the original
 scientific reports, the recovered rest report and four independently reduced
 programmes executed from a fresh extraction. Physical failures remain visible.
 
@@ -68,6 +86,14 @@ Complete 198-slot/Megaflora integration, general motion equivalence, physical
 Windows 11/NVIDIA acceptance, universal 8 ms operations and final matched
 performance acceptance remain open. This lineage contains 132 catalogue slots.
 No backend migration, capacity increase or mainline merge occurs.
+
+The production-runtime repository check currently reports FAIL: committed
+production native manifests do not describe the experimental native sources,
+and the retained local runtime is not the committed production LFS artifact.
+No production manifest is relabelled. The qualification workflow builds fresh
+candidate runtimes and requires their separate source-bound build and execution
+receipts before packaging. Documentation, historical M11 integrity and workflow
+policy checks retain their independent dispositions.
 
 ## Resources
 
@@ -78,3 +104,5 @@ CPUs. The [telemetry recorder](../../../tools/objectshard_m5/synthesis_qualifica
 records filesystem bytes/inodes, memory/CPU limits, versions and source identity
 at intake, qualification and later checkpoints. Original mission files and
 other programmes remain preserved.
+Read the [recorded resource observations](resource-observations.json) for
+separate principal and specialist samples.

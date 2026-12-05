@@ -79,7 +79,7 @@ jobs:
           python-version: '3.12'
       - name: Record visible resources before qualification
         run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase intake --output build/m5-synthesis/resource-telemetry.jsonl
-      - name: Execute ten ordinary ObjectShard tests, original controls and native debris with MSVC
+      - name: Execute nine ordinary ObjectShard tests, original controls and native debris with MSVC
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -157,6 +157,7 @@ jobs:
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
             --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
             --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
+            --test test_object_shard_m5_prepare_custody.gd=M5_PREPARE_CUSTODY_RESULT \
             --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
             --test test_object_shard_m5_dynamic_native_boundary.gd=M5_DYNAMIC_NATIVE_BOUNDARY_RESULT \
             --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
@@ -168,6 +169,7 @@ jobs:
             --test test_object_shard_m5_compact_step_budget.gd=M5_COMPACT_STEP_BUDGET_RESULT \
             --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
+            --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
@@ -394,6 +396,7 @@ jobs:
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
             --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
             --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
+            --test test_object_shard_m5_prepare_custody.gd=M5_PREPARE_CUSTODY_RESULT \
             --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
             --test test_object_shard_m5_dynamic_native_boundary.gd=M5_DYNAMIC_NATIVE_BOUNDARY_RESULT \
             --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
@@ -405,6 +408,7 @@ jobs:
             --test test_object_shard_m5_compact_step_budget.gd=M5_COMPACT_STEP_BUDGET_RESULT \
             --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
+            --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \

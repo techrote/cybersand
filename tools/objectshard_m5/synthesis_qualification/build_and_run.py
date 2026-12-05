@@ -73,6 +73,7 @@ from reduce_compact_ui import reduce_report as reduce_compact_ui, adverse as com
 from reduce_compact_ui_pump import reduce_report as reduce_compact_ui_pump, adverse as compact_ui_pump_adverse
 from reduce_recut_gallery import reduce_report as reduce_recut_gallery, adverse as recut_gallery_adverse
 from reduce_recut_retirement_reuse import reduce_report as reduce_recut_retirement_reuse, adverse as recut_retirement_reuse_adverse
+from reduce_recut_continuing_stress import reduce_report as reduce_recut_continuing_stress, adverse as recut_continuing_stress_adverse
 from reduce_compact_step_budget import reduce_report as reduce_compact_step_budget, adverse as compact_step_budget_adverse
 from reduce_compact_ui_cancel import reduce_report as reduce_compact_ui_cancel, adverse as compact_ui_cancel_adverse
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "native/bench", "godot/native_extension", "godot/scripts",
@@ -413,6 +414,9 @@ def engine(args):
             elif marker=="M5_RECUT_RETIREMENT_REUSE_RESULT":
                 reduction=reduce_recut_retirement_reuse(report)
                 reduction["adverse_controls"]=recut_retirement_reuse_adverse(report)
+            elif marker=="M5_RECUT_CONTINUING_STRESS_RESULT":
+                reduction=reduce_recut_continuing_stress(report)
+                reduction["adverse_controls"]=recut_continuing_stress_adverse(report)
             elif marker=="M5_MICRO_MATERIAL_RESULT":
                 reduction=reduce_micro_report(report)
             elif marker=="M5_MICRO_INHERITANCE_RESULT":
