@@ -1,0 +1,68 @@
+name: Cumulative liquid executable observations 002
+on:
+  push:
+    branches: [qualification/cumulative-liquid-executable-observations-002]
+    paths:
+      - '.github/workflows/cumulative-liquid-executable-observations-002.yml'
+      - 'tools/qualification/cumulative_liquid_observations_002.py'
+permissions:
+  contents: read
+concurrency:
+  group: cumulative-liquid-executable-observations-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  matched:
+    name: matched / ${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [deep-exact, rooms-fast-gas, vessels-b2, owner-b2]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 05e8049054bc3b7ef8c87a809ffd1c57fcba972e
+          path: accepted
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9f5ff7bcc191220c945971708c1643c95df15a2d
+          path: candidate
+          persist-credentials: false
+      - name: Authenticate and compile both exact source trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          out="$PWD/evidence"
+          test "$(git -C accepted rev-parse HEAD)" = 05e8049054bc3b7ef8c87a809ffd1c57fcba972e
+          test "$(git -C accepted rev-parse 'HEAD^{tree}')" = 596592a843aaddbb3bca35fa20e0998bd19ccddc
+          test "$(git -C candidate rev-parse HEAD)" = 9f5ff7bcc191220c945971708c1643c95df15a2d
+          test "$(git -C candidate rev-parse 'HEAD^{tree}')" = 38f1adb2c80023e985863dbd0a6fa44721c101e4
+          g++-13 --version > "$out/compiler.txt"
+          lscpu > "$out/cpu.txt"
+          for src in accepted candidate; do
+            (
+              cd "$src"
+              git rev-parse HEAD 'HEAD^{tree}' > "$out/$src.source.txt"
+              test "$(git rev-parse HEAD:native/bench/pf_renaissance_bench.cpp)" = 8192243e6fcebfdfb6bdc797f80b615cc4ea4174
+              test "$(git rev-parse HEAD:native/bench/data/pf_renaissance/water-silly-adv-canvas.txt)" = efd859be24ed5109998f4f21608f1ba7cd7d547f
+              git ls-tree -r HEAD native/include native/src native/bench/pf_renaissance_bench.cpp native/bench/data/pf_renaissance/water-silly-adv-canvas.txt > "$out/$src.inputs.txt"
+              g++-13 -std=c++20 -O3 -DNDEBUG -pthread -Inative/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/bench/pf_renaissance_bench.cpp -o "$out/bench-$src" > "$out/$src.build.log" 2>&1
+              sha256sum "$out/bench-$src" > "$out/$src.binary.sha256"
+            )
+          done
+      - name: Execute matched observations and retain all differences
+        run: python3 harness/tools/qualification/cumulative_liquid_observations_002.py "${{ matrix.case }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-liquid-observations-${{ matrix.case }}-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
