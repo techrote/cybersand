@@ -181,15 +181,28 @@ def rendering(report):
 
 def reduce_report(report):
     schemas = {"cybersand.m5.compact-ui-cancel.actual-engine.v1":PHASES_V1,
-               "cybersand.m5.compact-ui-cancel.actual-engine.v2":PHASES_V2}
+               "cybersand.m5.compact-ui-cancel.actual-engine.v2":PHASES_V2,
+               "cybersand.m5.compact-ui-cancel.actual-engine.v3":PHASES_V2}
     require(report.get("schema") in schemas
             and report["ok"] is True and not report["failures"] and report["retired"] is True,
             "Actual cancellation UI execution or owner retirement failed")
     require([row["case"] for row in report["records"]] == CASES, "Original five cancellation cases are incomplete")
     for row in report["records"]:
         cancellation(row, schemas[report["schema"]])
+    if report["schema"].endswith(".v3"):
+        for row in report["records"]:
+            for name in ["prepared", "held", "first_cancel", "blocked_completion", "blocked_controls", "cancelled", "completed"]:
+                if name not in row:
+                    continue
+                state = row[name]
+                phase = authority(state)["split"].get("phase", "unknown")
+                message = ""
+                if authority(state)["split_pending"]:
+                    message = ("Cut cleanup held. Retry Cancel pending cut." if phase == "Cancelled" else
+                               "Cut pending at %s. Simulation and reset remain held." % phase)
+                require(state["pending_message"] == message, "A refused input hides the current pending cleanup action")
     rendered = rendering(report)
-    return {"schema":"cybersand.m5.compact-ui-cancel.independent.v2", "ok":True, "status":"PASS",
+    return {"schema":"cybersand.m5.compact-ui-cancel.independent.v3", "ok":True, "status":"PASS",
             "source_report_schema":report["schema"],
             "checks":report["checks"], "cases":CASES, "engine":report["engine"], "platform":report["platform"],
             "display":report["display"], "precommit_cancellation":"PASS", "cancelled_cleanup_retry":"PASS",
@@ -220,6 +233,8 @@ def adverse(report):
         "missing_final_retirement":lambda v:authority(row(v,4)["completed"])["split"]["source_retirement"].update(slot_released=False),
         "missing_continuation_intervals":lambda v:authority(row(v,4)["continued"]).update(tick=0),
     }
+    if report["schema"].endswith(".v3"):
+        mutations["hidden_cleanup_guidance"] = lambda v:row(v,2)["blocked_controls"].update(pending_message="")
     if report.get("rendering_requested", False):
         mutations.update({
             "missing_capture_stage":lambda v:v["captures"].pop(),

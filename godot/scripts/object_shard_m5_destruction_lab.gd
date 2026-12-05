@@ -88,6 +88,7 @@ var _compact_cut_pumping: bool = false
 var _compact_cut_last_frame: int = -1
 var _compact_cut_started_usec: int = 0
 var _compact_cut_pipeline: Array[Dictionary] = []
+var _compact_pending_message: String = ""
 
 
 
@@ -435,6 +436,7 @@ func _complete_pending() -> void:
 
 
 func _present() -> void:
+	_compact_pending_message = ""
 	super._present()
 	# The clipping container is presentation only. Its child transform cancels
 	# its placement, preserving the existing World-to-screen coordinate map.
@@ -460,6 +462,12 @@ func _present() -> void:
 		_rate_started_usec = Time.get_ticks_usec()
 		_rate_started_tick = int(_frame.tick)
 	_status.text = "Full %d / 16   Compact %d / 4   Moving native %d   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),int(status.get("motion_active",0)),str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
+	if _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
+		var cut_phase: String = str(status.get("compact_split",{}).get("phase","unknown"))
+		_compact_pending_message = "Cut cleanup held. Retry Cancel pending cut." if cut_phase=="Cancelled" else "Cut pending at %s. Simulation and reset remain held." % cut_phase
+		# This persistent state line is separate from the last input notice:
+		# a refused Reset or Step must not hide the required cleanup action.
+		_status.text += "\n" + _compact_pending_message
 	var environmental: Array[String] = []
 	for item: Array in [[3,"Water"],[2,"Sand"],[12,"Acid"],[8,"Lava"],[6,"Fire"],[4,"Smoke"]]:
 		if int(counts[int(item[0])])>0:
