@@ -532,6 +532,10 @@ def adverse(report):
         "missing_actual_retirement": lambda d: case(d, "four-distinct")["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"].pop(),
         "atomic_outcome_claim": lambda d: case(d, "four-distinct")["queue_final"].update(atomic=True),
     }
+    # The corrected bridge publishes even the empty first-credit cohort.
+    # Historical raw reports may retain the strict unavailable-zero boundary.
+    if "motion" in unadmitted_pump(report)["m5_status"]:
+        controls["unavailable_reconciled_empty_motion"] = lambda d: unadmitted_pump(d)["m5_status"].pop("motion")
     rejected = []
     for name, mutate in controls.items():
         changed = copy.deepcopy(report)
