@@ -192,7 +192,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_erase_shard", "receipt"), &CyberNativeCellWorld::object_shard_erase_shard);
     ClassDB::bind_method(D_METHOD("object_shard_ignite_shard", "id", "generation", "cell"), &CyberNativeCellWorld::object_shard_ignite_shard);
     ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
-    ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes"), &CyberNativeCellWorld::object_shard_m5_action);
+    ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes", "full_evidence"), &CyberNativeCellWorld::object_shard_m5_action, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);

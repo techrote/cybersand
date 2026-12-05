@@ -648,7 +648,7 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 		"world_incarnation":_material_incarnation})
 
 
-func _m5_operation(operation: String, node: Object, extra: Dictionary = {}) -> Dictionary:
+func _m5_operation(operation: String, node: Object, extra: Dictionary = {}, full_evidence: bool = true) -> Dictionary:
 	var request: Dictionary = {"native_instance_id":_native_instance,"owner_generation":_generation,
 		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
 	request.merge(extra,true)
@@ -662,7 +662,7 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}) -> D
 			full_bodies.append({"id":int(id),"node":_material_bodies[id].node})
 		request["full_bodies"] = full_bodies
 	var started: int = Time.get_ticks_usec()
-	var receipt: Dictionary = _native_world.object_shard_m5_action(operation,request,node,terrain)
+	var receipt: Dictionary = _native_world.object_shard_m5_action(operation,request,node,terrain,full_evidence)
 	var elapsed: int = Time.get_ticks_usec() - started
 	receipt["owner_operation_usec"] = elapsed
 	if _m5_record_timings:
@@ -685,6 +685,15 @@ func m5_presentation_status(include_motion: bool = false) -> Dictionary:
 	if not _on_owner_thread() or not _native_is_current() or not _native_world.has_method("object_shard_m5_presentation_status"):
 		return {"ok":false,"reason":"source_matched_m5_presentation_runtime_required"}
 	return _native_world.object_shard_m5_presentation_status(include_motion)
+
+
+# Before returning from synchronous orchestration, reconstruct the complete
+# current owner evidence and preserve operation outcome/timing metadata.
+func _m5_full_custody(receipt: Dictionary) -> Dictionary:
+	var result: Dictionary = m5_status()
+	for field: String in ["ok","accepted","reason","outcome","owner_operation_usec"]:
+		if receipt.has(field): result[field] = receipt[field]
+	return result
 
 
 func request_m5_microfragment(id: int, stop_after: String = "") -> Dictionary:
@@ -754,6 +763,7 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 	# Reuse only within this synchronous Main call; every next mutation still
 	# passes the native phase, generation, geometry and resource checks.
 	var status: Dictionary = m5_status()
+	var full_evidence: bool = not stop_after.is_empty()
 	for operation_index: int in range(clampi(max_operations,1,6)):
 		var receipt: Dictionary = {}
 		match str(status.get("phase","")):
@@ -765,7 +775,7 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 				var detached: Dictionary = _reconcile_material_members()
 				if not detached.get("accepted",false):
 					return detached
-				receipt = _m5_operation("frozen",node)
+				receipt = _m5_operation("frozen",node,{},full_evidence)
 			"CommittedHeld":
 				if not _read_material_frame():
 					return {"accepted":false,"reason":"m5_parent_readback"}
@@ -774,7 +784,7 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 					var installed: Dictionary = _install_material_geometry(shard)
 					if not installed.get("accepted",false):
 						return installed
-				receipt = _m5_operation("geometry",node)
+				receipt = _m5_operation("geometry",node,{},full_evidence)
 			"SourceGeometryInstalled":
 				if str(status.get("destination","")) == "microfragment":
 					var slot: Dictionary = _m5_micro_destination._slots[_m5_transaction]
@@ -782,21 +792,21 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 						var installed: Dictionary = _m5_micro_destination.install_physics(_m5_transaction,int(status.destination_generation))
 						if not installed.get("accepted",false):
 							return installed
-					receipt = _m5_operation("micro_install",node)
+					receipt = _m5_operation("micro_install",node,{},full_evidence)
 				else:
-					receipt = _m5_operation("reserve_placement",node)
+					receipt = _m5_operation("reserve_placement",node,{},full_evidence)
 			"DestinationReserved", "WorldPartiallyCommitted":
 				# Read the known prefix before each intentional continuation. A
 				# repeated old cursor cannot silently credit another batch.
 				receipt = _m5_operation("commit_placement",node,{
-					"expected_credited":int(status.get("world_credited_atoms",0)),"max_additional":256})
+					"expected_credited":int(status.get("world_credited_atoms",0)),"max_additional":256},full_evidence)
 			"WorldCommitted":
 				if not _read_material_frame():
 					return {"accepted":false,"reason":"m5_world_readback"}
 				var terrain: Dictionary = _install_material_terrain()
 				if not terrain.get("accepted",false):
 					return terrain
-				receipt = _m5_operation("terrain",node)
+				receipt = _m5_operation("terrain",node,{},full_evidence)
 			"Complete":
 				if not _read_material_frame():
 					return {"accepted":false,"reason":"m5_completion_readback"}
@@ -821,6 +831,7 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 					or not Vector2(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(wake_velocity)
 					or not is_equal_approx(float(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),wake_angular)):
 					return _material_hold("m5_parent_geometry_wake_readback")
+				status = _m5_full_custody(status)
 				status["source_geometry_wake"]={"resource_id":str(source_rid.get_id()),"sleeping_before":was_sleeping,
 					"sleeping_after":false,"unchanged_pose_and_velocity":true,"physics_step":_manual_step_count,
 					"completed_tick":_native_world.get_tick_index(),"reason":"changed_geometry_contact_support"}
@@ -830,9 +841,9 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 				status["active_full_body_count"] = roster_status().body_ids.size()
 				return status
 			"Quarantined":
-				return {"accepted":false,"reason":"m5_quarantined_custody_requires_supported_recovery","custody":status}
+				return {"accepted":false,"reason":"m5_quarantined_custody_requires_supported_recovery","custody":_m5_full_custody(status)}
 			_:
-				return {"accepted":false,"reason":"m5_unknown_phase","status":status}
+				return {"accepted":false,"reason":"m5_unknown_phase","status":_m5_full_custody(status)}
 		if not receipt.get("ok",false):
 			# Preserve committed debit/credit. Never invent rollback or blind retry.
 			receipt["custody"] = m5_status()
@@ -840,7 +851,7 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 		if not stop_after.is_empty() and str(receipt.get("phase","")) == stop_after:
 			return receipt
 		status = receipt
-	return {"accepted":false,"reason":"m5_forward_completion_deferred","custody":status}
+	return {"accepted":false,"reason":"m5_forward_completion_deferred","custody":_m5_full_custody(status)}
 
 
 func cancel_m5_preparation() -> Dictionary:

@@ -42,3 +42,13 @@ It measures repeated exact payload hashing only. Its improvements are not whole
 admission, owner interval, rendered FPS, or owner-hardware qualification. Final
 integrated Linux/Windows execution and the original lifecycle/physical gates
 remain independently required.
+
+The existing native action accepts an optional `full_evidence=true` argument.
+Its default keeps the complete public return. The synchronous owned-session
+continuation requests bounded successful intermediate results, then reconstructs
+full current custody before an external completion or deferred return. Explicit
+stop-after boundaries keep full results throughout. Mutation, actual physical
+observation, partial-credit accounting and all refusing predicates execute
+unchanged. This avoids repeatedly constructing full history and native-motion
+arrays during a single admitted multi-stage operation; it does not stage or
+weaken authoritative commitment.

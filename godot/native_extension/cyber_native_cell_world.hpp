@@ -84,7 +84,8 @@ public:
     [[nodiscard]] bool object_shard_retire();
     // Experimental Main-only physical observation. No caller-made receipt.
     [[nodiscard]] Dictionary object_shard_m5_action(const String& operation,
-        const Dictionary& identity, Object* source_body, const Array& terrain_nodes);
+        const Dictionary& identity, Object* source_body, const Array& terrain_nodes,
+        bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_m5_status() const;
     [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;

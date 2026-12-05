@@ -241,7 +241,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
 }
 
 Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
-        const Dictionary& identity,Object* source_body,const Array& terrain_nodes) try {
+        const Dictionary& identity,Object* source_body,const Array& terrain_nodes,bool full_evidence) try {
     using namespace m5_bridge;
     auto refuse=[&](const char* reason){
         Dictionary d;d["ok"]=false;d["accepted"]=false;d["reason"]=reason;return d;
@@ -256,6 +256,12 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         mechanical_.phase==MechanicalPhase::Ready||mechanical_.phase==MechanicalPhase::Prepared||mechanical_.phase==MechanicalPhase::AwaitingNativeTick||
         mechanical_.phase==MechanicalPhase::Partial||mechanical_.phase==MechanicalPhase::Held)
         return refuse("mechanical_interval_pending");
+    // This flag changes successful return serialization only. Every actual
+    // owner/phase/resource/material check below is identical in both modes.
+    // Refusals and exceptional custody retain their complete existing evidence.
+    auto successful_status=[&]() {
+        return full_evidence?object_shard_m5_status():object_shard_m5_presentation_status(false);
+    };
     auto& c=*shard_lab_->coordinator_;const auto proof=c.m4_owner_readback();
     std::uint64_t native{},generation{},world_id{};
     // Godot RefCounted ObjectIDs use the high uint64 bit. Variant carries the
@@ -276,7 +282,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
                 object_shard_m5_->debris->before_managed_edit();
             if(!allowed)return refuse("motion_claim_boundary");
         }
-        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+        auto d=successful_status();d["ok"]=true;d["accepted"]=true;return d;
     }
     #include "object_shard_m5_native_edit.inc"
     #include "object_shard_m5_native_wake.inc"
@@ -353,7 +359,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         s.launch_velocities=std::move(launch);
         s.physical_frozen={};s.physical_after={};s.last_credit_progress={};s.physical_credit_source={};
         s.native_credit.clear();s.installed_terrain.clear();
-        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+        auto d=successful_status();d["ok"]=true;d["accepted"]=true;return d;
     }
 
     if(!object_shard_m5_)return refuse("no_transfer");
@@ -543,7 +549,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(!motion_complete){auto d=object_shard_m5_status();d["ok"]=false;d["accepted"]=false;
             d["reason"]="material_credited_motion_admission_incomplete";return d;}
     }else return refuse("unknown_operation");
-    auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+    auto d=successful_status();d["ok"]=true;d["accepted"]=true;return d;
 }catch(const std::exception& error){
     if(object_shard_m5_&&object_shard_m5_->native_edit.pending)
         object_shard_m5_->native_edit.quarantined=true;
