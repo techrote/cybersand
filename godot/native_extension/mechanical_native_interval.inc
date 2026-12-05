@@ -244,7 +244,13 @@ Dictionary CyberNativeCellWorld::mechanical_owner_bind(const Dictionary& request
 }
 
 Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& request) {
-    if (object_shard_m5_ && object_shard_m5_->pending())
+    const bool split_disposal=object_shard_m5_&&object_shard_m5_->micro_split.pending()&&
+        object_shard_m5_->micro_split.disposal_requested&&!object_shard_m5_->micro_retirement.pending()&&
+        !object_shard_m5_->native_edit.pending&&!object_shard_m5_->continuing_geometry.pending&&
+        (object_shard_m5_->phase==ObjectShardM5State::Phase::Idle||
+         object_shard_m5_->phase==ObjectShardM5State::Phase::Complete||
+         object_shard_m5_->phase==ObjectShardM5State::Phase::Cancelled);
+    if (object_shard_m5_ && object_shard_m5_->pending() && !split_disposal)
         return mechanical_result(false, "m5_pending_custody_requires_live_owner");
     using namespace mechanical_interval_detail;
     std::uint64_t generation{};
@@ -273,8 +279,35 @@ Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& reque
                     stored.destination_generation!=slots[slot].observation.resource.destination_generation)
                     return mechanical_result(false,"m5_micro_retirement_resource_required");
             }
+            std::array<std::uint64_t,cybersand::object_shard::kMicrofragmentSlots> seen{};
+            std::size_t seen_count=0;
+            for(std::size_t slot=0;slot<slots.size();++slot) {
+                const auto& stored=state.micro_resources[slot];if(!stored.resource.is_valid())continue;
+                for(std::size_t at=0;at<seen_count;++at)if(seen[at]==stored.resource.get_id())
+                    return mechanical_result(false,"m5_micro_retirement_duplicate_resource");
+                seen[seen_count++]=stored.resource.get_id();
+                if(slots[slot].active)continue;
+                const auto& split=state.micro_split;bool attributed=false;
+                if(split_disposal) {
+                    attributed=slot==split.source_slot&&stored.resource.get_id()==split.source.resource.resource_id&&
+                        stored.transaction==split.source.transaction&&stored.destination_generation==split.source.resource.destination_generation;
+                    for(std::size_t child=0;child<2;++child)if(split.reserved[child]) {
+                        const auto& reserved=split.children[child].reservation;
+                        if(slot==reserved.micro_slot&&stored.transaction==reserved.transaction&&
+                            stored.destination_generation==reserved.generation)attributed=true;
+                    }
+                }
+                if(!attributed||server->body_get_object_instance_id(stored.resource)!=0||
+                    (server->body_get_space(stored.resource).is_valid()&&server->body_get_space(stored.resource)!=state.space))
+                    return mechanical_result(false,"m5_micro_retirement_unattributed_held_resource");
+            }
             Array rows;
-            for(std::size_t slot=0;slot<slots.size();++slot)if(slots[slot].active) {
+            for(std::size_t slot=0;slot<slots.size();++slot) {
+                auto& prior=state.micro_resources[slot];
+                if(!prior.resource.is_valid()&&bool(prior.retirement.get("body_freed",false))) {
+                    rows.push_back(prior.retirement.duplicate(true));continue;
+                }
+                if(!prior.resource.is_valid())continue;
                 auto& stored=state.micro_resources[slot];Dictionary retired;
                 retired["slot"]=int(slot);
                 retired["transaction"]=String::utf8(std::to_string(stored.transaction).c_str());
@@ -284,9 +317,11 @@ Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& reque
                 retired["owner_generation"]=String::utf8(std::to_string(mechanical_.generation).c_str());
                 retired["completed_tick"]=String::utf8(std::to_string(world_->completed_tick_index()).c_str());
                 retired["shape_count"]=server->body_get_shape_count(stored.resource);
-                server->free_rid(stored.resource);stored.resource=RID();
-                retired["body_freed"]=true;retired["scope"]="explicit_whole_owner_disposal";
+                retired["material_slot_active_at_disposal"]=slots[slot].active;
+                if(split_disposal)retired["split_transaction"]=String::utf8(std::to_string(state.micro_split.transaction).c_str());
+                retired["body_freed"]=false;retired["scope"]="explicit_whole_owner_disposal";
                 retired["natural_material_retirement"]=false;stored.retirement=retired;rows.push_back(retired);
+                server->free_rid(stored.resource);stored.resource=RID();retired["body_freed"]=true;
             }
             if(rows.is_empty())return mechanical_result(false,"m5_micro_retirement_roster_missing");
             // The first receipt remains a compatibility view; every resource
@@ -295,6 +330,10 @@ Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& reque
             state.micro_resource_retirement["resources"]=rows;
             state.micro_resource_retirement["all_bodies_freed"]=true;
         }
+    }
+    if(split_disposal) {
+        object_shard_m5_->micro_split.phase=ObjectShardM5State::MicroSplit::Phase::Disposed;
+        object_shard_m5_->micro_resource_retirement["split_material_disposal"]="only upon explicit World replacement; Registry custody retained";
     }
     // The material/consumed-time ledger survives mechanical resource retirement.
     // Reconstructing another solver from these values is not solver rollback.

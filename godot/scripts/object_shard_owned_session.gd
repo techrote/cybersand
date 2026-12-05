@@ -757,7 +757,7 @@ func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = ""
 
 
 func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> Dictionary:
-	if _m5_native_edit_pending or _m5_retirement_pending:
+	if _m5_native_edit_pending or _m5_retirement_pending or _m5_split_pending:
 		return {"accepted":false,"reason":"m5_distinct_pending_operation","custody":m5_status()}
 	if not _material_boundary() or not _m5_pending or not _material_bodies.has(_m5_source_id):
 		return {"accepted":false,"reason":"m5_pending_owner_required"}
@@ -1064,5 +1064,163 @@ func request_m5_native_wake(cells: Array[Vector2i]) -> Dictionary:
 	if admitted.get("accepted",false):
 		_m5_enabled = true
 	return admitted
+
+
+# Explicit compact recut. Ordinary routing policies remain unchanged.
+var _m5_split_pending: bool = false
+var _m5_split_transaction: int = 0
+
+
+func _m5_split_operation(operation: String, extra: Dictionary = {}) -> Dictionary:
+	var full_bodies: Array = []
+	for id: Variant in _material_bodies:
+		full_bodies.append({"id":int(id),"node":_material_bodies[id].node})
+	var request: Dictionary = {"split_transaction":_m5_split_transaction,
+		"full_bodies":full_bodies,"physics_helper":_m5_micro_destination}
+	request.merge(extra,true)
+	return _m5_operation(operation,null,request)
+
+
+func request_m5_micro_split(slot: int, local_index: int, stop_after: String = "",
+		expected_source: Dictionary = {}, expected_atom: Dictionary = {}) -> Dictionary:
+	if not _material_boundary() or _m5_pending or _m5_micro_destination == null:
+		return {"accepted":false,"reason":"micro_split_owner_boundary"}
+	var status: Dictionary = m5_status()
+	var rows: Array = status.get("microfragments",[])
+	if slot < 0 or slot >= rows.size() or not rows[slot].get("active",false):
+		return {"accepted":false,"reason":"micro_split_active_slot_required"}
+	var selected: Dictionary = {}
+	for atom: Dictionary in rows[slot].inventory:
+		if int(atom.local_index) == local_index:
+			selected = atom.duplicate(true)
+	if selected.is_empty():
+		return {"accepted":false,"reason":"micro_split_exact_occupied_cell_required"}
+	if (not expected_source.is_empty() and expected_source != rows[slot].observation) or (not expected_atom.is_empty() and expected_atom != selected):
+		return {"accepted":false,"reason":"micro_split_stale_selection"}
+	var prepared: Dictionary = _m5_split_operation("micro_split_prepare",{"micro_slot":slot,
+		"local_index":local_index,"source":rows[slot].observation.duplicate(true),"atom":selected})
+	if not prepared.get("accepted",false):
+		return prepared
+	_m5_pending = true
+	_m5_split_pending = true
+	_m5_split_transaction = int(prepared.compact_split.transaction)
+	if stop_after == "Prepared":
+		return prepared
+	return continue_m5_micro_split(stop_after)
+
+
+func _reserve_m5_split_child(child: Dictionary) -> Dictionary:
+	var transaction: int = int(child.transaction)
+	if not _m5_micro_destination._slots.has(transaction):
+		var occupied := PackedInt32Array()
+		var width: int = int(child.bounds[2])
+		for atom: Dictionary in child.atoms:
+			occupied.append(int(atom.local_index) % width)
+			occupied.append(int(atom.local_index) / width)
+		var pose: Array = child.proposed_pose
+		var mass: Array = child.mass
+		var specification: Dictionary = {"transaction":transaction,
+			"reservation_generation":int(child.destination_generation),"destination_generation":int(child.destination_generation),
+			"geometry_revision":1,"material_revision":int(child.material_revision),"completed_tick":int(child.captured_tick),
+			"component_digest":str(child.component_digest),"occupied":occupied,
+			"position":Vector2(pose[0],pose[1]),"rotation":float(pose[2]),"velocity":Vector2(pose[3],pose[4]),
+			"angular_velocity":float(pose[5]),"mass":float(mass[0]),"com":Vector2(mass[1],mass[2]),"inertia":float(mass[3])}
+		var reserved: Dictionary = _m5_micro_destination.reserve_physics(specification)
+		if not reserved.get("accepted",false):
+			return reserved
+	return {"accepted":true,"transaction":transaction,"rid":_m5_micro_destination._slots[transaction].rid}
+
+
+func continue_m5_micro_split(stop_after: String = "", max_operations: int = 10) -> Dictionary:
+	if not _material_boundary() or not _m5_pending or not _m5_split_pending or _m5_micro_destination == null:
+		return {"accepted":false,"reason":"micro_split_pending_owner_required"}
+	for operation_index: int in range(clampi(max_operations,1,10)):
+		var status: Dictionary = m5_status()
+		var split: Dictionary = status.get("compact_split",{})
+		var receipt: Dictionary = {}
+		match str(split.get("phase","")):
+			"Prepared":
+				for child_index: int in range(2):
+					var child: Dictionary = split.children[child_index]
+					if child.get("reserved",false):
+						continue
+					var reserved: Dictionary = _reserve_m5_split_child(child)
+					if not reserved.get("accepted",false):
+						return _m5_refusal_with_custody(reserved)
+					receipt = _m5_split_operation("micro_split_reserved",{"child":child_index,"destination_resource":reserved.rid})
+					if receipt.get("accepted",false) and stop_after == "Child%dReserved" % child_index:
+						return receipt
+					break
+			"Reserved":
+				receipt = _m5_split_operation("micro_split_freeze")
+			"Frozen":
+				for child_index: int in range(2):
+					var child: Dictionary = split.children[child_index]
+					var raw: Dictionary = _m5_micro_destination._slots[int(child.transaction)]
+					if raw.installed:
+						continue
+					var installed: Dictionary = _m5_micro_destination.install_physics(int(child.transaction),int(child.destination_generation))
+					if not installed.get("accepted",false):
+						return _m5_refusal_with_custody(installed)
+					if stop_after == "Child%dInstalled" % child_index:
+						var observed: Dictionary = m5_status()
+						observed["accepted"] = true
+						observed["installed_child"] = installed
+						return observed
+				receipt = _m5_split_operation("micro_split_installed")
+			"Installed":
+				receipt = _m5_split_operation("micro_split_credit")
+			"Credited":
+				receipt = _m5_split_operation("micro_split_retire")
+			"ResourceRetired":
+				var released: Dictionary = _m5_micro_destination.release_split_source(_m5_split_transaction)
+				if not released.get("accepted",false):
+					return _m5_refusal_with_custody(released)
+				receipt = _m5_split_operation("micro_split_complete")
+			"Complete":
+				_m5_pending = false
+				_m5_split_pending = false
+				status["accepted"] = true
+				return status
+			_:
+				return {"accepted":false,"reason":"micro_split_held_custody_requires_explicit_completion_or_world_replacement","custody":status}
+		if not receipt.get("accepted",false):
+			return _m5_refusal_with_custody(receipt)
+		if not stop_after.is_empty() and str(receipt.get("compact_split",{}).get("phase","")) == stop_after:
+			return receipt
+	return {"accepted":false,"deferred":true,"reason":"micro_split_forward_completion_deferred","custody":m5_status()}
+
+
+func cancel_m5_micro_split() -> Dictionary:
+	if not _material_boundary() or not _m5_pending or not _m5_split_pending:
+		return {"accepted":false,"reason":"micro_split_precommit_owner_required"}
+	var cancelled: Dictionary = _m5_split_operation("micro_split_cancel")
+	if not cancelled.get("accepted",false):
+		return cancelled
+	var released: Dictionary = _m5_micro_destination.release_split_cancelled(_m5_split_transaction)
+	if not released.get("accepted",false):
+		return _m5_refusal_with_custody(released)
+	_m5_pending = false
+	_m5_split_pending = false
+	cancelled["derived_shape_retirement"] = released
+	return cancelled
+
+
+func dispose_m5_micro_split_owner() -> Dictionary:
+	# Explicit exceptional recovery only. No failed operation calls this method.
+	if not _material_boundary() or not _m5_pending or not _m5_split_pending:
+		return {"accepted":false,"reason":"micro_split_explicit_disposal_boundary"}
+	var held: Dictionary = m5_status()
+	var requested: Dictionary = _m5_split_operation("micro_split_dispose")
+	if not requested.get("accepted",false):
+		return requested
+	_m5_pending = false
+	_m5_split_pending = false
+	shutdown()
+	return {"accepted":not _initialized and not _native_retirement_pending and _native_world == null
+		and _m5_micro_destination == null and _material_bodies.is_empty() and _material_terrain.is_empty() and _material_fault.is_empty(),
+		"requires_world_replacement":true,"natural_material_retirement":false,
+		"held_material_before_disposal":held,"resource_retirement":_native_retirement_receipt.duplicate(true),
+		"material_fault":_material_fault,"scope":"explicit whole-owner resource disposal; native matter remains until World replacement"}
 
 

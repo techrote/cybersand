@@ -118,6 +118,7 @@ Dictionary body(RigidBody2D* node,const os::Shard& shard,const os::PoseSample& p
 }
 #include "object_shard_m5_micro_readback.inc"
 #include "object_shard_m5_native_edit_readback.inc"
+#include "object_shard_m5_micro_split_readback.inc"
 } // namespace m5_bridge
 
 
@@ -185,6 +186,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
     d["microfragment_capacity_atoms"]=int(os::kMicrofragmentSlots*os::kMicrofragmentAtoms);
     d["microfragment_capacity_shapes"]=int(os::kMicrofragmentSlots*os::kMicrofragmentShapes);
     d["retirement"]=micro_retirement_status(s.micro_retirement,full);
+    d["compact_split"]=micro_split_status(c,s,full);
     d["native_edit"]=native_edit_status(c,s,full);
     d["transaction"]=number(s.reservation.transaction);
     d["destination_generation"]=number(s.reservation.generation);
@@ -278,6 +280,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         native!=get_instance_id()||generation!=mechanical_.generation||world_id!=proof.world_incarnation)
         return refuse("stale_owner_identity");
     #include "object_shard_m5_full_payload_readback.inc"
+    if(object_shard_m5_&&object_shard_m5_->micro_split.pending()&&!operation.begins_with("micro_split_"))
+        return refuse("micro_split_exclusive_pending_custody");
     #include "object_shard_m5_compact_frontier.inc"
     if(operation=="edit_barrier"||operation=="revoke_motion"){
         if(object_shard_m5_&&object_shard_m5_->pending())return refuse("committed_or_prepared_custody_pending");
@@ -292,6 +296,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     #include "object_shard_m5_native_wake.inc"
 #include "object_shard_m5_continuing_edit.inc"
     #include "object_shard_m5_micro_retirement.inc"
+    #include "object_shard_m5_micro_split.inc"
     auto* node=Object::cast_to<RigidBody2D>(source_body);
     if(operation=="inspect"||operation=="prepare"||operation=="prepare_micro"){
         if(object_shard_m5_&&object_shard_m5_->pending())return refuse("transfer_pending");
