@@ -101,10 +101,12 @@ specimen can be authored without a script:
    laboratory pauses, shows its slot, generation and exact local cell, and changes
    the action to **Cut compact cell**. A 4× focused view makes this small cell
    easier to select. Click the neck again after changing to a current view if needed.
-5. Use **Cut compact cell**. For this admitted specimen, the owner removes one
-   authored cell, installs two nine-cell children and retires the original resource
-   and slot. Select a child to inspect its own generation, or **Select next body**
-   to restore the full-parent controls.
+5. Use **Cut compact cell**. The laboratory prepares the exact selected source,
+   then advances one bounded owner call per process frame while the World stays
+   paused. For this admitted specimen, the owner removes one authored cell,
+   installs two nine-cell children and retires the original resource and slot.
+   After completion, select a child to inspect its own generation, or
+   **Select next body** to restore the full-parent controls.
 
 The operation needs two already-free compact slots, ambient zero-state RedBrick,
 exactly two connected children after the erasure, no contact and a clear two-cell
@@ -113,10 +115,15 @@ capacity. The inspector displays the actual refusal reason. Stepping after
 selection makes the old click stale; reselect the current cell before retrying.
 An ordinary rectangular child usually cannot be split by removing a single cell.
 
-If the owner retains a pending transaction, simulation and reset remain blocked.
-**Complete pending transfer** explicitly continues that same transaction; it
+During pending custody, simulation, reset and target/tool changes remain blocked.
+Expected intermediate stages continue from the original Cut action. A real
+refusal stops this progression and displays its actual reason. **Complete pending
+transfer** explicitly retries the same retained transaction in bounded calls; it
 does not resume simulation or dispose held material. A successfully retired
 selection stays labelled as the old source until you select a new target.
+Optional diagnostics show the separate owner call, other main-thread work and
+elapsed request wall times; the last includes scheduling between frames. These
+observations do not establish the 8 ms target or physical owner-machine FPS.
 Older evaluators without the recut backend refuse explicitly. Consult the
 source-bound qualification register for this evaluator's platform results.
 
