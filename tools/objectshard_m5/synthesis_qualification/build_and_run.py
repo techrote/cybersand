@@ -61,6 +61,7 @@ from reduce_presentation_observation import reduce_report as reduce_presentation
 from reduce_dynamic_destruction import reduce_report as reduce_dynamic_destruction, adverse as dynamic_destruction_adverse
 from reduce_compact_envelope import reduce_report as reduce_compact_envelope, adverse as compact_envelope_adverse
 from reduce_scene_gallery import reduce_report as reduce_scene_gallery, adverse as scene_gallery_adverse
+from reduce_fast_return import reduce_report as reduce_fast_return, adverse_controls as fast_return_adverse
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
@@ -357,6 +358,9 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_GALLERY_RESULT":
                 reduction=reduce_scene_gallery(report)
                 reduction["adverse_controls"]=scene_gallery_adverse(report)
+            elif marker=="M5_FAST_RETURN_RESULT":
+                reduction=reduce_fast_return(report)
+                reduction["adverse_controls"]=fast_return_adverse(report)
             elif marker=="M5_MICRO_MATERIAL_RESULT":
                 reduction=reduce_micro_report(report)
             elif marker=="M5_MICRO_INHERITANCE_RESULT":

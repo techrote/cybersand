@@ -82,10 +82,22 @@ def reduce_report(report, profile, workers):
     admissions = report.get("admissions", [])
     require(len(admissions) == ADMISSIONS[profile] and all(a.get("accepted") is True for a in admissions),
             "Missing/refused registered admissions")
+    stages = {}
     for admission in admissions:
         number(admission.get("whole_admission_usec"), "whole admission")
         require(admission.get("representation") in ("native", "compact") and admission.get("stages"),
                 "Missing actual admission stage measurements")
+        expected = (["prepare_micro", "micro_reserved", "frozen", "geometry", "micro_install"]
+                    if admission["representation"] == "compact" else
+                    ["prepare", "frozen", "geometry", "reserve_placement", "commit_placement", "terrain"])
+        require([s.get("operation") for s in admission["stages"]] == expected,
+                "Registered authoritative admission stages changed")
+        for stage in admission["stages"]:
+            require(stage.get("accepted") is True, "Failed admission stage hidden by final receipt")
+            duration = number(stage.get("duration_usec"), "bridge call")
+            stages.setdefault(stage["operation"], []).append(duration)
+        require(sum(s["duration_usec"] for s in admission["stages"]) <= admission["whole_admission_usec"],
+                "Nested admission timing exceeds enclosing API interval")
     traces = report.get("traces", [])
     require(len(traces) == 1 + count // 16 and traces[0]["tick"] == rows[0]["tick"] - 1 and
             traces[-1]["tick"] == rows[-1]["tick"], "Incomplete semantic observations")
@@ -106,6 +118,11 @@ def reduce_report(report, profile, workers):
             "native_publication_usec": distribution(r["publication_ns"] / 1000 for r in rows),
             "last_mechanical_segment_usec": distribution(r["last_mechanical_segment_usec"] for r in rows),
             "admission_usec": distribution(a["whole_admission_usec"] for a in admissions),
+            "preparation_usec": number(report.get("preparation_usec"), "complete fixture preparation"),
+            "bridge_call_usec_by_operation": {k: distribution(v) for k, v in sorted(stages.items())},
+            "longest_measured_bridge_call_usec": max((x for v in stages.values() for x in v), default=0),
+            "owner_work_outside_measured_bridge_calls_usec": distribution(
+                a["whole_admission_usec"] - sum(s["duration_usec"] for s in a["stages"]) for a in admissions),
             "cut_api_usec": distribution(report["cut_api_usec"]),
             "shutdown_usec": number(report.get("shutdown_usec"), "shutdown"),
             "wave_workers_observed": sorted({r["wave_workers_observed"] for r in rows}),
@@ -154,6 +171,11 @@ def adverse_controls(report):
     def false_history(r): r["canonical_405_matched_cases"] = "PASS"
     controls = (short_rows, duplicate_tick, broken_custody, material_loss, missing_trace, not_finite,
                 wrong_workers, extra_body, false_history)
+    if report["admissions"]:
+        def missing_stage(r): r["admissions"][0]["stages"].pop()
+        def false_stage_success(r): r["admissions"][0]["stages"][0]["accepted"] = False
+        def impossible_nested_time(r): r["admissions"][0]["stages"][0]["duration_usec"] = r["admissions"][0]["whole_admission_usec"] + 1
+        controls += (missing_stage, false_stage_success, impossible_nested_time)
     rejected = []
     for control in controls:
         bad = copy.deepcopy(report); control(bad)

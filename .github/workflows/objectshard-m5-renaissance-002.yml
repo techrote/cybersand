@@ -144,6 +144,7 @@ jobs:
             --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
             --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
+            --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
             --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
             --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
             --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
@@ -222,6 +223,10 @@ jobs:
             --godot-archive "$RUNNER_TEMP/godot.zip" \
             --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
             --output build/m5-synthesis/linux-graphical
+          xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/objectshard_m5/synthesis_qualification/graphical_gallery.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --output build/m5-synthesis/linux-gallery
       - name: Preserve Linux source build and actual-engine receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -329,6 +334,7 @@ jobs:
             --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
             --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
             --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
+            --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
             --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
             --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
             --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
@@ -399,6 +405,12 @@ jobs:
             --baseline-native-manifest "$RUNNER_TEMP/m5-reference/windows-native/native-candidate.json" \
             --candidate-native-manifest build/m5-synthesis/windows-native/native-candidate.json \
             --workers 1,2,4,6 --repeats 3 --output build/m5-synthesis/windows-matched
+      - name: Render all eight authored scenes on the actual Windows display
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/graphical_gallery.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --output build/m5-synthesis/windows-gallery
       - name: Capture portable Windows dependency custody after actual-engine qualification
         shell: pwsh
         run: |
@@ -410,6 +422,7 @@ jobs:
             --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
             --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
             --dependencies "$RUNNER_TEMP/m5-windows-dependencies" \
+            --comparison build/m5-synthesis/windows-matched/comparison.json \
             --output "$RUNNER_TEMP/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-$GITHUB_SHA" \
             --zip "build/m5-synthesis/windows-evaluator/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-$GITHUB_SHA.zip"
       - name: Preserve evaluator archive and independent package evidence
