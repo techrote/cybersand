@@ -732,8 +732,11 @@ func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = ""
 	if not synced.get("accepted",false) or not _read_material_frame() or not _material_bodies.has(id):
 		return {"accepted":false,"reason":"m5_source_missing","synchronization":synced}
 	var shard: Dictionary = _find_material(id)
+	# Only synchronous native preparation can omit its unused full receipt.
+	# Compact installation consumes capture; explicit frontiers expose custody.
+	# Native refusals and partial outcomes retain full current evidence.
 	var prepared: Dictionary = _m5_operation("prepare_micro" if compact else "prepare",_material_bodies[id].node,
-		{"id":id,"generation":int(shard.generation),"dynamic":dynamic})
+		{"id":id,"generation":int(shard.generation),"dynamic":dynamic},compact or not stop_after.is_empty())
 	if not prepared.get("ok",false):
 		return prepared
 	_m5_enabled = true

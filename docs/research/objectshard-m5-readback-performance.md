@@ -65,6 +65,17 @@ unchanged. This avoids repeatedly constructing full history and native-motion
 arrays during a single admitted multi-stage operation; it does not stage or
 weaken authoritative commitment.
 
+Recovery 003 also applies that existing bounded-success flag to the initial
+native prepare call when the caller requests uninterrupted synchronous
+completion. That intermediate return is consumed only for its actual operation
+outcome and transaction. Compact preparation still returns the full capture
+needed to construct its physical resource, and every explicit stop-after
+frontier keeps its complete receipt. Native refusal and partial-return policy,
+the fresh continuation read, and the final full external custody are unchanged.
+The preparation-custody witness independently checks complete native/compact
+returns and an actual mass-mismatch refusal followed by repaired fresh retry;
+the original fast-return interruption population remains separate.
+
 The [bounded-response interruption witness](../audits/objectshard-m5-destruction-renaissance-002/fast-return-interruption-local.json)
 executes three deferred owner frontiers, a four-atom native prefix, a refused
 stale cursor and an actual frozen-source mass mismatch before restoring and
