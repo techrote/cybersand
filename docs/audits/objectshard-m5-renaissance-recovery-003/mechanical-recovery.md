@@ -248,3 +248,40 @@ destinations requiring a separately admitted custody protocol. This stress test
 therefore adds zero original comparison identities; the original 405 denominator,
 125 partially exercised identities, zero exact original matched executions and
 all physical failures remain unchanged.
+
+## Complete stress evidence with a bounded campaign entry
+
+The separately registered continuing-stress programme produces an 89,456,780-byte
+canonical terminal report on the retained `6b7c367b25e4` execution. Appending that
+complete object to `engine-campaign.json` keeps a second large decoded report
+alive with every earlier programme. The optional follow-up storage path replaces
+only a successfully reduced stress entry's inline `records` with a source-bound
+reference to the complete terminal, raw log and independent reduction. It does
+not change engine execution, physical predicates or any historical programme.
+Unsuccessful stress reports retain their complete inline evidence.
+
+All three files have fixed registered names, byte counts and SHA-256 digests.
+The process must have exited zero, joined, emitted its marker and retained no
+engine diagnostics. The complete independent reduction, including all twenty
+adverse controls, remains embedded in the campaign entry as well as in its own
+file. Repackaging verifies every referenced byte and copies all three files beside
+`hosted-qualification.json` before the evaluator's full archive inventory is
+recorded. A relocated package therefore has no dependency on the build machine's
+qualification directory. Existing campaigns need no additional files.
+
+A storage-only replay of the retained complete terminal reconstructed the
+original parsed report exactly, repeated the unchanged physical reduction and
+all twenty adverse controls, and verified relocated package copies byte for
+byte. The new campaign report is 1,204 bytes; the original 89,456,780-byte terminal
+and 89,457,035-byte raw log are both retained. Thirteen focused custody and package
+tests also pass, including stale source, modified evidence, missing files,
+incomplete adverse controls, failed processes, historical input compatibility
+and Linux/Windows newline formats. Exact input and result hashes are recorded in
+[stress-aggregate-custody.json](stress-aggregate-custody.json).
+
+This result establishes evidence-storage equivalence for the retained exploratory
+execution. It is not a new engine campaign, actual Windows packaging run or
+physical acceptance result. Other programme reports still remain inline; this
+change does not claim to solve all campaign memory costs. Including complete
+stress evidence increases the evaluator's uncompressed evidence payload. The
+current frozen hosted campaign was not modified by this follow-up investigation.

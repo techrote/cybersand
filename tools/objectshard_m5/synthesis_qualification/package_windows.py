@@ -13,6 +13,7 @@ import struct
 import tempfile
 
 import build_and_run as campaign
+from stress_evidence import stage_references as stage_stress_references
 ROOT=campaign.ROOT
 sys.path.insert(0,str(ROOT/'tools'))
 sys.path.insert(0,str(ROOT/'tools/rapier_synthesis'))
@@ -294,6 +295,7 @@ def main():
         ('native-source-inputs.json',args.native_manifest.parent/'m5-source-inputs.json'),
         ('matched-performance.json',args.comparison),
         ('matched-performance-inputs.json',args.comparison.parent/'inputs.json')]:shutil.copy2(path,output/name)
+    referenced_stress_evidence=stage_stress_references(q,args.qualification,output)
     for name,path in scientific_paths.items():
         shutil.copy2(path,output/(name+'-campaign.json'))
         shutil.copy2(path.parent/('independent-'+name+'.json'),output/('independent-'+name+'.json'))
@@ -320,6 +322,7 @@ def main():
         'maximum_engine_launch_path_characters':240,
         'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],
         'vc_runtime_sha256':vc_sha,'qualification_sha256':sha(args.qualification),
+        'referenced_stress_evidence':referenced_stress_evidence,
         'matched_performance_sha256':sha(args.comparison),'packaged_smoke':rows,
         'scientific_evidence_sha256':{name:sha(path) for name,path in scientific_paths.items()},
         'scientific_status':scientific,
