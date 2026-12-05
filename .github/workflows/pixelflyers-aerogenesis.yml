@@ -1,7 +1,7 @@
 name: PixelFlyers source build and Windows evaluator (Draft HOLD)
 on:
   push:
-    branches: [integration/pixelflyers-aerogenesis-001, integration/pixelflyers-aerogenesis-preflight-001, integration/pixelflyers-aerogenesis-002]
+    branches: [integration/pixelflyers-aerogenesis-001, integration/pixelflyers-aerogenesis-preflight-001, integration/pixelflyers-aerogenesis-002, renaissance/pixelflyers-atmospheric-003]
   workflow_dispatch:
     inputs:
       publish_runtimes:
@@ -180,6 +180,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Extracted Windows qualification failed' }
           & (Join-Path $Installed 'Verify-Package.ps1')
           if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during tests' }
+      - name: Matched Wind Lab source comparison
+        if: github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/compare_wind_samples.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/wind-comparison
+          if ($LASTEXITCODE -ne 0) { throw 'Matched wind comparison failed' }
       - name: Render the actual extracted Compatibility application and Flight Lab
         shell: powershell
         run: |
@@ -200,6 +209,17 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Actual integrated atmosphere/destruction/Water gallery failed' }
           & (Join-Path $Installed 'Verify-Package.ps1')
           if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during integrated gallery' }
+      - name: Render six Renaissance expeditions in the extracted application
+        if: github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/run_renaissance_rendered.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/renaissance-gallery
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Renaissance gallery failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during Renaissance gallery' }
       - name: Qualify focused live Flight Lab input and measured displays
         shell: powershell
         run: |
