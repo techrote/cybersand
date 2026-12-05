@@ -39,6 +39,10 @@ from reduce_micro_roster import reduce_report as reduce_micro_roster, adverse as
 from reduce_micro_reuse import reduce_report as reduce_micro_reuse, adverse as micro_reuse_adverse
 from reduce_micro_contacts import reduce_report as reduce_micro_contacts, adverse as micro_contacts_adverse
 from reduce_common_renaissance import reduce_common_renaissance
+from reduce_native_wake import reduce_report as reduce_native_wake, adverse_controls as native_wake_adverse
+from reduce_native_material_chemistry import reduce_report as reduce_native_material_chemistry, adverse_controls as native_material_chemistry_adverse
+from reduce_continuing_mixed import reduce_report as reduce_continuing_mixed, adverse as continuing_mixed_adverse
+from reduce_compact_cost_scopes import reduce_report as reduce_compact_cost_scopes, adverse as compact_cost_adverse
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -276,11 +280,11 @@ def engine(args):
         filename,marker=specification.split("=",1)
         suffix="tscn" if is_scene else "gd"
         require(re.fullmatch(r"[a-zA-Z0-9_]+\."+suffix,filename) is not None and marker,"Invalid registered test")
-        require(not is_scene or filename=="object_shard_m5_synthesis.tscn", "Unregistered experimental scene")
+        require(not is_scene or filename in ("object_shard_m5_synthesis.tscn","object_shard_m5_destruction.tscn"), "Unregistered experimental scene")
         path=ROOT/("godot" if is_scene else "godot/tests")/filename
         require(path.is_file(),"Registered engine test missing: "+filename)
         label=Path(filename).stem
-        command=[*prefix,"res://"+filename,"--","--rapier-production-owned","--m5-synthesis-smoke"] if is_scene else \
+        command=[*prefix,"res://"+filename,"--","--rapier-production-owned",("--m5-renaissance-smoke" if filename=="object_shard_m5_destruction.tscn" else "--m5-synthesis-smoke")] if is_scene else \
             [*prefix,"--script","res://tests/"+filename,"--","--rapier-production-owned"]
         row=qualify.execute(label,[str(x) for x in command],out,1200,marker=marker)
         report=None;reduction=None
@@ -326,6 +330,23 @@ def engine(args):
                 reduction["adverse_controls"]=micro_contacts_adverse(report)
             elif marker=="M5_RENAISSANCE_COMMON_RESULT":
                 reduction=reduce_common_renaissance(report)
+                write(out/"common-405-renaissance-execution-register.json",annotate_partial(reduction,{
+                    "source":identity["commit"],"tree":identity["tree"],"platform":args.platform,
+                    "native_runtime_sha256":native_record["runtime_sha256"],"log_sha256":row["log_sha256"],
+                    "test":filename,"workflow_run":os.environ.get("GITHUB_RUN_ID"),
+                    "workflow_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}))
+            elif marker=="M5_RENAISSANCE_NATIVE_CHEMISTRY":
+                reduction=reduce_native_material_chemistry(report)
+                reduction["adverse_controls"]=native_material_chemistry_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_WAKE":
+                reduction=reduce_native_wake(report)
+                reduction["adverse_controls"]=native_wake_adverse(report)
+            elif marker=="M5_RENAISSANCE_MIXED_RESULT":
+                reduction=reduce_continuing_mixed(report)
+                reduction["adverse_controls"]=continuing_mixed_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMPACT_COST_RESULT":
+                reduction=reduce_compact_cost_scopes(report)
+                reduction["adverse_controls"]=compact_cost_adverse(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":
@@ -357,6 +378,13 @@ def engine(args):
             if isinstance(report,dict):
                 print("M5_FAILURE_SUMMARY "+json.dumps({"test":filename,"ok":report.get("ok"),
                     "checks":report.get("checks"),"failures":report.get("failures",[])},sort_keys=True),flush=True)
+            if isinstance(report,dict):
+                for failed_record in report.get("records",[]):
+                    if failed_record.get("failure"):
+                        print("M5_FAILURE_DETAIL "+json.dumps({"test":filename,
+                            "case_id":failed_record.get("case_id"),"failure":failed_record["failure"]},sort_keys=True),flush=True)
+                    for refusal in failed_record.get("retirement_refusals",[])[-2:]:
+                        print("M5_RETIREMENT_REFUSAL "+json.dumps(refusal,sort_keys=True),flush=True)
             print("M5_FAILURE_TAIL "+label+": "+str(error),flush=True)
             print((out/(label+".log")).read_text(errors="replace")[-12000:],flush=True)
         results.append({"test":filename,"test_sha256":digest(path),"process":row,"report":report,

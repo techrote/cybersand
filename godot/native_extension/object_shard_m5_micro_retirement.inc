@@ -19,6 +19,32 @@ if(operation.begins_with("micro_retire_")) {
             near(actual.angular_velocity,frozen?0.:expected.angular_velocity)&&
             (frozen||actual.sleeping==expected.sleeping);
     };
+    auto read_support=[&]() {
+        Array rows;
+        for(const auto& a:r.capture.atoms) {
+            const auto lx=a.local_index%r.capture.bounds.width,ly=a.local_index/r.capture.bounds.width;
+            const bool internal=std::any_of(r.capture.atoms.begin(),r.capture.atoms.end(),[&](const auto& other) {
+                return other.local_index%r.capture.bounds.width==lx&&other.local_index/r.capture.bounds.width==ly+1;
+            });
+            if(internal)continue;
+            const auto x=r.reservation.projected_x+lx,y=r.reservation.projected_y+ly+1;
+            const auto actual=c.inspect_microfragment_support(r.reservation.slot,x,y);
+            Dictionary support;
+            support["x"]=actual.x;support["y"]=actual.y;
+            support["material"]=static_cast<int>(actual.payload.material);
+            support["state_a"]=actual.payload.state_a;support["state_b"]=actual.payload.state_b;
+            support["temperature"]=actual.payload.temperature;
+            support["native_occupancy"]=actual.occupancy_id!=0;
+            support["occupancy_id"]=actual.occupancy_id;
+            support["retiring_occupancy_id"]=actual.retiring_occupancy_id;
+            support["valid"]=actual.valid;support["composition_current"]=actual.composition_current;
+            support["resident"]=actual.resident;support["hard"]=actual.hard;
+            support["immutable"]=actual.immutable;support["full"]=actual.full;
+            support["other_compact"]=actual.other_compact;support["pending"]=actual.pending;
+            rows.push_back(support);
+        }
+        return rows;
+    };
     if(operation=="micro_retire_prepare") {
         if(s.pending())return refuse("micro_retirement_other_custody_pending");
         std::uint64_t slot{},destination_generation{};
@@ -39,24 +65,17 @@ if(operation.begins_with("micro_retire_")) {
             return refuse("micro_retirement_actual_completed_readback");
         // Allocate the detached capture before preparing the authoritative
         // reservation, so an allocation failure cannot conceal pending custody.
-        if(!compose_shard_with_workbench_occupancy())return refuse("micro_retirement_completed_composition_refresh");
         auto captured=micro.capture;os::MicrofragmentRetirementReservation reservation;
+        // A completed native tick invalidates the older composition frontier,
+        // including when the actual resting poses stayed unchanged. Publish
+        // this observed cohort at the current native frontier without stepping.
+        if(!compose_shard_with_workbench_occupancy())return refuse("micro_retirement_completed_composition_refresh");
         const auto prepared=c.prepare_microfragment_retirement(static_cast<std::uint32_t>(slot),
             destination_generation,reservation);
         if(prepared!=os::Outcome::Accepted)return outcome(prepared);
         r={};r.phase=RP::Prepared;r.reservation=reservation;r.capture=std::move(captured);r.physical_before=physical;
-        for(const auto& a:r.capture.atoms) {
-            const auto lx=a.local_index%r.capture.bounds.width,ly=a.local_index/r.capture.bounds.width;
-            const bool internal=std::any_of(r.capture.atoms.begin(),r.capture.atoms.end(),[&](const auto& other) {
-                return other.local_index%r.capture.bounds.width==lx&&other.local_index/r.capture.bounds.width==ly+1;
-            });
-            if(internal)continue;
-            const auto x=r.reservation.projected_x+lx,y=r.reservation.projected_y+ly+1;
-            const auto payload=c.inspect_world(x,y);Dictionary support;
-            support["x"]=x;support["y"]=y;support["material"]=static_cast<int>(payload.material);
-            support["state_a"]=payload.state_a;support["state_b"]=payload.state_b;support["temperature"]=payload.temperature;
-            support["native_occupancy"]=world_->transient_obstacle_at(x,y)!=0;r.native_support.push_back(support);
-        }
+        r.native_support=read_support();
+        r.native_support_prepared=r.native_support.duplicate(true);
         return finished(true,"");
     }
     std::uint64_t transaction{};
@@ -122,6 +141,8 @@ if(operation.begins_with("micro_retire_")) {
             item["state_a"]=payload.state_a;item["state_b"]=payload.state_b;item["temperature"]=payload.temperature;
             item["native_occupancy"]=world_->transient_obstacle_at(x,y)!=0;r.native_credit.push_back(item);
         }
+        // Keep the prepared witness separate from actual current native support.
+        r.native_support=read_support();
         if(progress.credited_after>progress.credited_before)++revision_;
         if(credited==os::Outcome::Quarantined||!motion_reconciled)r.phase=RP::Quarantined;
         else if(credited==os::Outcome::Accepted)

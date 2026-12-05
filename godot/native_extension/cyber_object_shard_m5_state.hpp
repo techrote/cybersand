@@ -34,6 +34,16 @@ struct ObjectShardM5State {
         Dictionary installation, retirement;
     };
     std::array<MicroResource, cybersand::object_shard::kMicrofragmentSlots> micro_resources{};
+    // A managed cut changes material before selected-backend geometry is rebuilt.
+    // This bounded value witness binds the only admitted acknowledgement to the
+    // exact resource that was authenticated before that irreversible mutation.
+    struct ContinuingGeometry {
+        bool pending{};
+        cybersand::object_shard::Acknowledgement acknowledgement{};
+        cybersand::object_shard::PoseSample pose{};
+        std::uint64_t source_object{}, source_resource{}, owner_generation{}, native_generation{};
+        std::uint64_t world_incarnation{}, completed_tick{}, material_revision{}, topology_revision{};
+    } continuing_geometry;
     struct MicroRetirement {
         enum class Phase { Empty, Prepared, Frozen, PartialCredit, Credited, Terrain, Complete, Quarantined };
         Phase phase{Phase::Empty};
@@ -41,7 +51,7 @@ struct ObjectShardM5State {
         cybersand::object_shard::FragmentCapture capture;
         std::uint32_t credited{};
         Dictionary physical_before, physical_frozen, progress, receipt;
-        Array native_credit, native_support, installed_terrain;
+        Array native_credit, native_support_prepared, native_support, installed_terrain;
         [[nodiscard]] bool pending() const noexcept {
             return phase!=Phase::Empty && phase!=Phase::Complete;
         }
@@ -60,7 +70,7 @@ struct ObjectShardM5State {
     std::unique_ptr<m5_debris::world_v2::Lane> debris;
     [[nodiscard]] bool pending() const noexcept {
         return (phase!=Phase::Idle && phase!=Phase::Complete && phase!=Phase::Cancelled) ||
-            micro_retirement.pending();
+            micro_retirement.pending() || continuing_geometry.pending;
     }
 };
 } // namespace godot

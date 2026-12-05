@@ -28,7 +28,7 @@ bool admit_renaissance_micro(Coordinator& c,Handle parent,std::uint64_t rid,
     return admitted==Outcome::Accepted;
 }
 
-void m5_renaissance_roster_retirement_and_continuing_cut() {
+void m5_renaissance_roster_retirement_and_continuing_cut(double resting_y_offset=0.) {
     WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
     wc.initial_chunk_reserve=64;wc.maximum_chunk_count=256;wc.active_chunk_capacity=256;wc.active_core_capacity=256;
     World owner(wc);const RectI64 domain{0,0,256,256};
@@ -87,7 +87,9 @@ void m5_renaissance_roster_retirement_and_continuing_cut() {
     CHECK(c.registry().fragment_hold().inventory().empty());
     std::vector<MicrofragmentObservation> cohort;
     for (const auto& micro:c.registry().microfragments()) {
-        auto next=micro.observation;++next.physics_step;++next.pose_serial;cohort.push_back(next);
+        auto next=micro.observation;++next.physics_step;++next.pose_serial;
+        if (next.resource==installed[0].observation.resource) next.y+=resting_y_offset;
+        cohort.push_back(next);
     }
     auto poses=next_poses(c);auto bad=cohort;bad.pop_back();
     CHECK(c.accept_motion_with_micro(poses,bad).outcome==Outcome::Stale);
@@ -102,10 +104,42 @@ void m5_renaissance_roster_retirement_and_continuing_cut() {
     if (!cut(parents[5],true)) return;
     total-=3;CHECK(owned_population(c,Material::RedBrick)==total);check_population_balance(c);
     const auto old_resource=c.registry().microfragments()[0].observation.resource;
+    // Native-only controlled support projection: exact grid and a 1/1024-cell
+    // resting penetration use identical matter and physical-receipt scope.
+    const auto& first_micro=c.registry().microfragments()[0];
+    const auto& lower_atom=first_micro.capture.atoms.back();
+    const auto support_x=static_cast<std::int64_t>(std::llround(first_micro.observation.x))+
+        lower_atom.local_index%first_micro.capture.bounds.width;
+    const auto support_y=static_cast<std::int64_t>(std::llround(first_micro.observation.y))+
+        lower_atom.local_index/first_micro.capture.bounds.width+1;
+    const auto own_support=c.inspect_microfragment_support(0,support_x,support_y);
+    CHECK(own_support.valid && own_support.composition_current && own_support.resident && own_support.hard);
+    CHECK(!own_support.immutable && !own_support.full && !own_support.other_compact && !own_support.pending);
+    CHECK(own_support.occupancy_id==(resting_y_offset>0. ? own_support.retiring_occupancy_id : 0));
+    const auto& other_micro=c.registry().microfragments()[1];const auto& other_atom=other_micro.capture.atoms.front();
+    const auto other_x=static_cast<std::int64_t>(other_micro.observation.x)+other_atom.local_index%other_micro.capture.bounds.width;
+    const auto other_y=static_cast<std::int64_t>(other_micro.observation.y)+other_atom.local_index/other_micro.capture.bounds.width;
+    CHECK(c.inspect_microfragment_support(0,other_x,other_y).other_compact);
+    const auto* retained=c.registry().find(parents[0]);const auto* retained_body=CoordinatorTestAccess::body(c,parents[0]);
+    bool full_seen=false;
+    for (std::uint32_t at=0;at<retained->area();++at) if (retained->occupied(at)) {
+        full_seen=c.inspect_microfragment_support(0,
+            static_cast<std::int64_t>(retained_body->pose.x)+at%retained->bounds().width,
+            static_cast<std::int64_t>(retained_body->pose.y)+at/retained->bounds().width).full;
+        break;
+    }
+    CHECK(full_seen);
     MicrofragmentRetirementReservation retirement;
+    const std::array<World::TransientCompositionCell,1> foreign_support{{{support_x,support_y,1}}};
+    CHECK(c.set_immutable_occupancy(foreign_support).outcome==Outcome::Accepted);
+    CHECK(c.inspect_microfragment_support(0,support_x,support_y).immutable);
+    CHECK(c.prepare_microfragment_retirement(0,old_resource.destination_generation,retirement)==Outcome::Unsupported);
+    CHECK(!c.paused() && c.registry().microfragment_count()==4 && owned_population(c,Material::RedBrick)==total);
+    CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
     CHECK(c.prepare_microfragment_retirement(0,old_resource.destination_generation+1,retirement)==Outcome::Stale);
     CHECK(c.prepare_microfragment_retirement(0,old_resource.destination_generation,retirement)==Outcome::Accepted);
-    CHECK(c.paused() && retirement.maximum_projection_residual==0.);
+    CHECK(c.paused() && std::abs(retirement.maximum_projection_residual-resting_y_offset)<1e-12);
+    CHECK(retirement.maximum_projection_residual<=kMicrofragmentRetirementMaxResidual);
     CHECK(c.cancel_microfragment_retirement(retirement)==Outcome::Cancelled);
     CHECK(c.prepare_microfragment_retirement(0,old_resource.destination_generation,retirement)==Outcome::Accepted);
     MicrofragmentRetirementProgress progress;
@@ -113,6 +147,12 @@ void m5_renaissance_roster_retirement_and_continuing_cut() {
     CHECK(c.advance_microfragment_retirement(retirement,0,2,progress)==Outcome::Accepted);
     CHECK(progress.credited_before==0 && progress.credited_after==2 && progress.total_atoms==15);
     CHECK(c.registry().microfragments()[0].inventory().size()==13 && world_population(c,Material::RedBrick)==2);
+    for (const auto& atom:c.registry().microfragments()[0].capture.atoms)
+        CHECK(owner.transient_obstacle_at(retirement.projected_x+atom.local_index%first_micro.capture.bounds.width,
+            retirement.projected_y+atom.local_index/first_micro.capture.bounds.width)==0);
+    CHECK(owner.transient_obstacle_at(other_x,other_y)!=0);
+    const auto support_after_credit=c.inspect_microfragment_support(0,support_x,support_y);
+    CHECK(support_after_credit.valid && support_after_credit.hard && support_after_credit.occupancy_id==0);
     CHECK(owned_population(c,Material::RedBrick)==total);check_population_balance(c);
     CHECK(c.cancel_microfragment_retirement(retirement)==Outcome::Fenced);
     CHECK(c.advance_microfragment_retirement(retirement,0,2,progress)==Outcome::Stale);
@@ -134,7 +174,8 @@ void m5_renaissance_roster_retirement_and_continuing_cut() {
     if (!admit_renaissance_micro(c,parents[5],1010,reused)) return;
     CHECK(reused.reservation.micro_slot==0 && reused.observation.resource.destination_generation>old_resource.destination_generation);
     CHECK(c.acknowledge_microfragment_retirement(retirement,old_resource)==Outcome::Stale);
+    CHECK(c.advance_microfragment_retirement(retirement,15,1,progress)==Outcome::Stale);
     CHECK(c.registry().microfragment_count()==4 && c.m4_owner_readback().active_count==16);
     CHECK(owned_population(c,Material::RedBrick)==total);check_population_balance(c);
-    std::printf("M5_RENAISSANCE_NATIVE slots=4 compact_atoms=60 native_retired=15 continuing_cuts=1 live_reuses=1 physical_receipts=SYNTHETIC\n");
+    std::printf("M5_RENAISSANCE_NATIVE slots=4 compact_atoms=60 native_retired=15 continuing_cuts=1 live_reuses=1 resting_y_offset=%.12g physical_receipts=SYNTHETIC\n",resting_y_offset);
 }

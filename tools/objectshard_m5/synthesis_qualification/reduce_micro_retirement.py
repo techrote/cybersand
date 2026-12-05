@@ -1,7 +1,7 @@
 """Independent actual compact-to-native material and resource retirement oracle."""
 from collections import Counter
 import math
-from canonical import digest_value, require, verify_exact_rectangles
+from canonical import digest_value, integer, require, verify_exact_rectangles
 from reduce_engine import atoms, close, grid_integer, mass_properties, vector
 
 
@@ -27,6 +27,53 @@ def physical(record, captured, width, resource, space, installed):
         shared[rid] = rectangle[2:]; rectangles.append(rectangle)
     verify_exact_rectangles(captured, width, rectangles)
     return vector(record['pose'], 6, 'actual compact pose')
+
+
+def occupied_square_overlaps_cell(atom, width, pose, point):
+    """Independent vertex projection on separating axes; no candidate imports."""
+    x, y, angle = pose[:3]; cs, sn = math.cos(angle), math.sin(angle)
+    lx, ly = atom['local_index'] % width, atom['local_index'] // width
+    square = [(x+cs*(lx+dx)-sn*(ly+dy), y+sn*(lx+dx)+cs*(ly+dy))
+              for dx, dy in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    cell = [(point[0]+dx, point[1]+dy) for dx, dy in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    for ax, ay in ((1., 0.), (0., 1.), (cs, sn), (-sn, cs)):
+        projected = [px*ax+py*ay for px, py in square]
+        native = [px*ax+py*ay for px, py in cell]
+        if min(max(projected), max(native))-max(min(projected), min(native)) <= 1e-9:
+            return False
+    return True
+
+
+def native_support_witnesses(record, captured, width, pose, required):
+    # Protected source contract: 4096 native obstacle IDs, ordinary full IDs
+    # 4081..4096, four compact IDs 4080..4077. These own no additional matter.
+    slot = integer(record['slot'], 'retiring compact slot', 0, 3)
+    own_id = 4080-slot
+    prepared, current = {}, {}
+    for field, destination, final in (('native_support_prepared', prepared, False),
+                                      ('native_support', current, True)):
+        require(isinstance(record[field], list), 'Missing native support witness cohort')
+        for row in record[field]:
+            point = (grid_integer(row['x'], 'support x'), grid_integer(row['y'], 'support y'))
+            require(point in required and point not in destination, 'Missing or duplicated exact lower-edge support')
+            for key in ('valid', 'composition_current', 'resident', 'hard'):
+                require(row.get(key) is True, 'Unsupported native support boundary: '+key)
+            for key in ('immutable', 'full', 'other_compact', 'pending'):
+                require(row.get(key) is False, 'Retirement overlaps foreign support owner/event: '+key)
+            mask = integer(row['occupancy_id'], 'actual native support occupancy ID', 0, 4096)
+            require(integer(row['retiring_occupancy_id'], 'retiring derived mask ID', 1, 4096) == own_id and
+                    row['native_occupancy'] is bool(mask), 'Support mask identity or Boolean differs')
+            require(row['material'] in (1, 43), 'Support is outside existing dry hard native materials')
+            overlap = any(occupied_square_overlaps_cell(a, width, pose, point) for a in captured)
+            require(mask == (0 if final or not overlap else own_id),
+                    'Prepared support mask is not exact own-cell overlap, or final mask was not removed')
+            destination[point] = row
+        require(set(destination) == required, 'Incomplete exact lower-edge native support')
+    for point in required:
+        require(all(prepared[point][key] == current[point][key]
+                    for key in ('material', 'state_a', 'state_b', 'temperature')),
+                'Native hard support payload changed across held retirement')
+    return sum(row['occupancy_id'] != 0 for row in prepared.values())
 
 
 def reduce_retirement(record, capture, original_observation):
@@ -75,13 +122,8 @@ def reduce_retirement(record, capture, original_observation):
         require(all(credit[k] == expected[k] for k in ('material', 'state_a', 'state_b', 'temperature',
                                                       'source_index', 'local_index', 'role', 'incarnation')),
                 'Native payload/source partition mismatch'); seen.add(point)
-    required_support = {(x, y+1) for x, y in positions if (x, y+1) not in positions}; support = set()
-    for cell in record['native_support']:
-        point = (grid_integer(cell['x'], 'support x'), grid_integer(cell['y'], 'support y'))
-        require(point not in support and point in required_support and cell['material'] in (1, 43) and
-                cell['native_occupancy'] is False, 'Missing, duplicated or non-native dry support')
-        support.add(point)
-    require(support == required_support, 'Incomplete lower-edge native support')
+    required_support = {(x, y+1) for x, y in positions if (x, y+1) not in positions}
+    own_support_masks = native_support_witnesses(record, captured, width, before, required_support)
     coverage = Counter(); terrain_resources = set()
     for chunk in record['installed_terrain']:
         rid = digest_value(chunk['resource_id'])
@@ -106,5 +148,7 @@ def reduce_retirement(record, capture, original_observation):
             receipt['slot'] == record['slot'], 'Retirement receipt transaction/frontier mismatch')
     return {'atoms': len(captured), 'resource': str(resource), 'generation': str(digest_value(source['destination_generation'])),
             'native_tick': str(digest_value(record['completed_tick'])), 'projection_residual': maximum,
+            'prepared_own_mask_support_cells': own_support_masks, 'foreign_support_owner_observations': 'PASS_NONE',
+            'final_native_support_masks': 'PASS_REMOVED',
             'exact_native_payload': 'PASS', 'actual_terrain_geometry': 'PASS', 'acknowledged_physical_retirement': 'PASS',
             'physical_scope': 'Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual'}

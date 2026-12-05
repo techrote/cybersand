@@ -4,8 +4,10 @@
 #include "lab.hpp"
 #include "cybersand/world.hpp"
 #include "cybersand/material_rules.hpp"
+#include <array>
 #include <atomic>
 #include <chrono>
+#include <span>
 #include <thread>
 #include <unordered_map>
 
@@ -64,6 +66,12 @@ struct Observation {
     std::uint64_t world{},session{},lane_generation{},completed_tick{};
     std::vector<Piece> motion; // value-only; never material credit
     Stats stats{};
+};
+struct Adoption {
+    Pos position{};
+    Cell expected{};
+    Velocity velocity{};
+    cybersand::World::StoredMutationWitness witness{};
 };
 class Lane {
     cybersand::World& w_;
@@ -189,14 +197,18 @@ public:
     Lane(const Lane&)=delete; Lane& operator=(const Lane&)=delete;
     bool held()const noexcept{return held_;}
     std::size_t active()const noexcept{return live_.size();}
+    bool has_motion_claim(Pos position)const noexcept {
+        if(std::this_thread::get_id()!=owner_thread_||!inside(position))return true;
+        return claims_.contains(key(position));
+    }
     const Stats& stats()const noexcept{return stats_;}
     std::size_t storage_lower_bound()const noexcept {
         return (live_.capacity()+published_.capacity())*sizeof(Piece)+
             claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(Witness));
     }
-    // ALL other exclusive owner edit paths must fence before editing.
-    // Hard-surface revision additionally catches unmediated hard/empty ABA.
-    // There is no general hard-to-hard or same-state mutation serial in World.
+    // Explicit historical revoke-all control. Owner-mediated edits use the
+    // watched boundary below. Standalone unwatched Worlds retain only the
+    // coarse hard-surface revision fence and cannot authenticate payload ABA.
     bool before_external_edit() noexcept {
         if(std::this_thread::get_id()!=owner_thread_)return false;
         if(interval_open_)return false;
@@ -251,6 +263,53 @@ public:
         if(expected_world!=world_||expected_tick!=tick_||!inside(position))return Admission::invalid;
         if(read(position)!=expected)return Admission::unsupported;
         return admit(position,velocity);
+    }
+    // Fresh explicit current-World motion admission. No Registry transfer is
+    // replayed and no native material changes. All allocations and payload/
+    // identity checks precede insertion into the live motion cohort. A failed
+    // map insertion removes only newly staged keys before propagating failure.
+    Admission adopt_material_batch(std::uint64_t expected_world,std::uint64_t expected_tick,
+            std::span<const Adoption> requests) {
+        if(std::this_thread::get_id()!=owner_thread_)return Admission::held;
+        if(interval_open_||!fence())return Admission::held;
+        if(expected_world!=world_||expected_tick!=tick_||requests.empty()||requests.size()>256)
+            return Admission::invalid;
+        const auto count=static_cast<std::uint64_t>(requests.size());
+        if(live_.size()+requests.size()>cap_||serial_>UINT64_MAX-count||
+            stats_.admitted>1'000'000'000ULL-count)return Admission::capacity;
+        std::unordered_map<std::uint64_t,Witness> prepared;
+        prepared.reserve(requests.size());
+        std::array<Piece,256> additions{};
+        for(std::size_t i=0;i<requests.size();++i){
+            const auto& request=requests[i];const auto p=request.position;
+            if(!inside(p)||request.velocity.x < -speed_cap||request.velocity.x>speed_cap||
+                request.velocity.y < -speed_cap||request.velocity.y>speed_cap)return Admission::invalid;
+            if(masked(p)||claims_.contains(key(p)))return Admission::occupied;
+            const auto witness=w_.stored_mutation_witness(p.x,p.y);
+            if(!witness.available()||witness!=request.witness||read(p)!=request.expected||
+                !admissible(request.expected)||!cybersand::MaterialRules::is_hard_surface(
+                    static_cast<cybersand::Material>(request.expected.material)))return Admission::unsupported;
+            if(!prepared.emplace(key(p),witness).second)return Admission::occupied;
+            additions[i]={serial_+i+1,request.expected,centre(p),request.velocity,false};
+        }
+        try{
+            for(const auto& request:requests){
+                auto node=prepared.extract(key(request.position));
+                if(!claims_.insert(std::move(node)).inserted)
+                    throw std::logic_error("fresh motion admission lost exclusive owner");
+            }
+        }catch(...){
+            for(const auto& request:requests)claims_.erase(key(request.position));
+            throw;
+        }
+        // The vectors reserve cap_ at construction. Piece and ledger operations
+        // cannot allocate or throw after the complete claim-map cohort is ready.
+        for(std::size_t i=0;i<requests.size();++i){
+            live_.push_back(additions[i]);published_.push_back(additions[i]);
+            stats_.launch_x+=additions[i].v.x;stats_.launch_y+=additions[i].v.y;
+        }
+        serial_+=count;stats_.admitted+=count;
+        return Admission::accepted;
     }
     // The application owner calls begin_interval once before its existing
     // native tick, then finish_interval once at that tick's completed frontier.

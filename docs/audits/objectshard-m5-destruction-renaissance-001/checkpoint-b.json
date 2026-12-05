@@ -1,0 +1,104 @@
+{
+  "schema": "cybersand.m5.renaissance.checkpoint.v1",
+  "source": "d7249952e2fbad138b5a604d0f772cefb0add249",
+  "tree": "e92a19f01d41a10fdfcc6527f4b2db43e8c21c24",
+  "run": 47468651998,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_INCOMPLETE",
+  "jobs": [
+    {
+      "id": 145511591086,
+      "name": "native-normal",
+      "conclusion": "success"
+    },
+    {
+      "id": 145511590882,
+      "name": "native-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 145511591176,
+      "name": "native-msvc",
+      "conclusion": "success"
+    },
+    {
+      "id": 145511591123,
+      "name": "windows-source-build",
+      "conclusion": "success"
+    },
+    {
+      "id": 145511591121,
+      "name": "linux-engine",
+      "conclusion": "failure"
+    },
+    {
+      "id": 145513934121,
+      "name": "windows-engine",
+      "conclusion": "failure"
+    }
+  ],
+  "actual_engine": {
+    "multiple_authoritative_compact_slots": "2 and4 independently reduced; same-space resource/custody/cohort controls pass",
+    "continuing_native": {
+      "checks": 246109,
+      "failures": 2,
+      "reason": "further cut installs actual retained-parent geometry",
+      "scope": "managed source cut now commits; actual installed geometry acknowledgement still fenced"
+    },
+    "compact_reuse": {
+      "checks": 945,
+      "failures": 1,
+      "outcome": "Unsupported",
+      "physical_pose": [
+        23,
+        216.000915527344,
+        -2.65970889756773e-9,
+        0,
+        0,
+        0
+      ],
+      "sleeping": true,
+      "completed_tick": 589,
+      "scope": "native support is conservatively covered by retiring own mask; no retirement/reuse success"
+    },
+    "common15": {
+      "checks": 4654,
+      "engine_failures": 0,
+      "reducer": "FAIL",
+      "reason": "Original fixture numeric value changed",
+      "mismatches": 10,
+      "scope": "Godot default JSON precision changes fractional17-cell COM observations; strict original input oracle remains unchanged",
+      "matched_executions": 0,
+      "physical_disposition": "INCONCLUSIVE"
+    }
+  },
+  "independent_raw_readback": {
+    "audit_only_commit": "78e26eb71fa877e1f78b4c74e51641dca8b00578",
+    "audit_only_tree": "156b7fda02304763ee771c081179e72e880a0a40",
+    "run": 47470344116,
+    "job": 145517124003,
+    "artifact": 15910789097,
+    "scope": "Retained B archive readback, not new physical execution"
+  },
+  "loaded_owner_ms": {
+    "four_compact_four_segments": {
+      "linux_p50": 11.41,
+      "windows_p50": 11.246,
+      "loaded_intervals": 123,
+      "total_intervals": 180
+    },
+    "two_compact_one_segment": {
+      "linux_p50": 6.696,
+      "windows_p50": 5.783,
+      "loaded_intervals": 128,
+      "total_intervals": 180
+    },
+    "scope": "Same hosted specimen across checkpoints; admission remains roughly10–12ms, no8ms indivisible bound or owner-hardware claim"
+  },
+  "historical_failures_preserved": [
+    "CheckpointA native actual cut refusal",
+    "CheckpointA compact natural-rest Stale refusal",
+    "CheckpointB geometry-ack refusal",
+    "CheckpointB compact support Unsupported refusal",
+    "CheckpointB common15 numeric serialization failure"
+  ]
+}

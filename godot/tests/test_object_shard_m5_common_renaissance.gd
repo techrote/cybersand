@@ -76,5 +76,5 @@ func run() -> void:
 		"failures":failures,"records":records,"common_registry_sha256":subset.common_registry_sha256,
 		"scope":"fifteen original identities, actual paired Registry fragmentation and selected mechanics; PARTIAL_COMPARISON / INCONCLUSIVE",
 		"additional_retained_source_cells":93,"matched_execution_count":0,
-		"original_case_count":405,"executed_original_ids":15}))
+		"original_case_count":405,"executed_original_ids":15},"",true,true))
 	quit(0 if failures.is_empty() else 1)

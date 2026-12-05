@@ -132,6 +132,9 @@ Dictionary CyberNativeCellWorld::object_shard_m5_status() const {
     d["native_instance_id"]=number(get_instance_id());
     if(!object_shard_m5_){d["phase"]="Idle";return d;}
     const auto& s=*object_shard_m5_;const auto& c=*shard_lab_->coordinator_;
+    d["continuing_geometry_pending"]=s.continuing_geometry.pending;
+    d["continuing_geometry_source_id"]=number(s.continuing_geometry.acknowledgement.shard.id);
+    d["continuing_geometry_revision"]=number(s.continuing_geometry.acknowledgement.geometry_revision);
     d["phase"]=phase(s.phase);d["pending"]=s.pending();d["dynamic"]=s.dynamic;
     d["destination"]=s.micro_destination?"microfragment":"native_lattice";
     Array compact_rows;Dictionary first_compact;std::size_t active_compacts=0,compact_atoms=0;
@@ -253,7 +256,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         }
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
     }
-    #include "object_shard_m5_continuing_edit.inc"
+    #include "object_shard_m5_native_wake.inc"
+#include "object_shard_m5_continuing_edit.inc"
     #include "object_shard_m5_micro_retirement.inc"
     auto* node=Object::cast_to<RigidBody2D>(source_body);
     if(operation=="inspect"||operation=="prepare"||operation=="prepare_micro"){

@@ -124,6 +124,13 @@ struct MicrofragmentRetirementProgress {
     std::uint32_t credited_before{}, credited_after{}, total_atoms{};
     MicrofragmentRetirementStage stage{MicrofragmentRetirementStage::Empty};
 };
+// Detached read-only support evidence. This is derived occupancy, never matter.
+struct MicrofragmentSupportObservation {
+    std::int64_t x{}, y{};
+    std::uint16_t occupancy_id{}, retiring_occupancy_id{};
+    Payload payload{};
+    bool valid{}, composition_current{}, resident{}, hard{}, immutable{}, full{}, other_compact{}, pending{};
+};
 struct TerrainChunk {
     TerrainReceipt identity{};
     std::int64_t x{}, y{};
@@ -357,6 +364,8 @@ public:
         std::span<const MicrofragmentObservation> observations);
     [[nodiscard]] bool microfragment_active() const noexcept { return registry_.microfragment_count()!=0; }
     [[nodiscard]] Outcome microfragment_domain() const;
+    [[nodiscard]] MicrofragmentSupportObservation inspect_microfragment_support(std::uint32_t slot,
+        std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Outcome prepare_microfragment_retirement(std::uint32_t slot,
         std::uint64_t destination_generation, MicrofragmentRetirementReservation& result);
     [[nodiscard]] Outcome cancel_microfragment_retirement(const MicrofragmentRetirementReservation& reservation) noexcept;

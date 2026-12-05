@@ -119,6 +119,9 @@ func cut_material(value: Dictionary, index: int, material: int) -> Dictionary:
 			return {"ok":false,"receipt":edited}
 		var synced: Dictionary = value.owner.synchronize_population(false)
 		if not check(synced.get("accepted",false),"further cut installs actual retained-parent geometry"):
+			print("M5_NATIVE_GEOMETRY_REFUSAL ",JSON.stringify({"source_id":int(shard.id),"material":material,
+				"native_tick":value.world.get_tick_index(),"active_claims":int(prior.get("motion_active",0)),"receipt":synced,
+				"owner_fault":value.owner._material_fault,"events":value.owner._material_events}))
 			return {"ok":false,"receipt":synced}
 		var after: Array[int] = complete_material_counts(value.owner)
 		var expected: Array[int] = before.duplicate()

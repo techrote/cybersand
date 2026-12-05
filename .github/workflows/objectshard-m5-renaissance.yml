@@ -9,6 +9,7 @@ on:
       - 'godot/native_extension/**'
       - 'godot/scripts/**'
       - 'godot/object_shard_m5_synthesis.tscn'
+      - 'godot/object_shard_m5_destruction.tscn'
       - 'godot/tests/test_object_shard*.gd'
       - 'tools/objectshard_m5/**'
       - '.github/workflows/objectshard-m5-renaissance.yml'
@@ -147,6 +148,10 @@ jobs:
             --test test_object_shard_m5_micro_reuse.gd=M5_RENAISSANCE_REUSE_RESULT \
             --test test_object_shard_m5_micro_contacts.gd=M5_RENAISSANCE_CONTACT_RESULT \
             --test test_object_shard_m5_common_renaissance.gd=M5_RENAISSANCE_COMMON_RESULT \
+            --test test_object_shard_m5_native_wake.gd=M5_RENAISSANCE_NATIVE_WAKE \
+            --test test_object_shard_m5_native_material_chemistry.gd=M5_RENAISSANCE_NATIVE_CHEMISTRY \
+            --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
+            --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
@@ -170,6 +175,7 @@ jobs:
             --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
             --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
             --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
+            --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
             --output build/m5-synthesis/linux-engine
       - name: Review the qualified experimental laboratory through the real graphical renderer
         run: |
@@ -290,6 +296,10 @@ jobs:
             --test test_object_shard_m5_micro_reuse.gd=M5_RENAISSANCE_REUSE_RESULT \
             --test test_object_shard_m5_micro_contacts.gd=M5_RENAISSANCE_CONTACT_RESULT \
             --test test_object_shard_m5_common_renaissance.gd=M5_RENAISSANCE_COMMON_RESULT \
+            --test test_object_shard_m5_native_wake.gd=M5_RENAISSANCE_NATIVE_WAKE \
+            --test test_object_shard_m5_native_material_chemistry.gd=M5_RENAISSANCE_NATIVE_CHEMISTRY \
+            --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
+            --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
@@ -313,6 +323,7 @@ jobs:
             --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
             --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
             --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
+            --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
             --output build/m5-synthesis/windows-engine
       - name: Capture portable Windows dependency custody after actual-engine qualification
         shell: pwsh

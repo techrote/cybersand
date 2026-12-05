@@ -166,12 +166,40 @@ void explicit_support_wake(){
     check(lane.before_managed_edit(),"support edit boundary");world.set(8,18,Material::Empty);
     check(lane.reconcile_owner_mutations()&&lane.active()==0,"support edit does not invent automatic wake");
     const auto expected=inventory(world);
-    check(lane.adopt_material(world.material_audition_world_id(),world.completed_tick_index(),{8,17},Cell{0,200,7,0},{})==Admission::accepted,
+    const Adoption fresh{{8,17},Cell{0,200,7,0},{},world.stored_mutation_witness(8,17)};
+    check(lane.adopt_material_batch(world.material_audition_world_id(),world.completed_tick_index(),std::span(&fresh,1))==Admission::accepted,
         "fresh exact native admission after support removal");
     check(lane.completed().motion.front().id>original,"support wake fresh motion identity");
     for(unsigned i=0;i<160&&lane.active();++i){interval(world,lane);check(inventory(world)==expected,"wake preserves complete material inventory");}
     check(lane.active()==0&&lane.stats().deposited==2&&world.stored_material(8,59)==Material::Wood,"readmitted Wood falls and deposits on lower support");
     std::cout<<"{\"case\":\"renaissance-native-explicit-support-wake\",\"status\":\"PASS\",\"admissions\":2,\"depositions\":2,\"automatic_wake\":false}\n";
+}
+void bounded_batch_wake(){
+    World world;setup(world);world.set(8,8,Material::RedBrick);world.set(16,8,Material::Wood);world.set(24,8,Material::SteelPlate);
+    os::Coordinator coordinator(world,configuration());Lane lane(world,402,64,64,3,Contact::finite);
+    check(lane.admit({8,8},{0,128})==Admission::accepted,"batch wake earlier active claim");
+    const auto original=lane.completed().motion.front();const auto expected=inventory(world);
+    std::array<Adoption,2> requests{{
+        {{16,8},Cell{0,200,7,0},{},world.stored_mutation_witness(16,8)},
+        {{24,8},Cell{0,200,62,0},{},world.stored_mutation_witness(24,8)}}};
+    const auto world_id=world.material_audition_world_id(),tick=world.completed_tick_index();
+    auto duplicate=requests;duplicate[1]=duplicate[0];
+    check(lane.adopt_material_batch(world_id,tick,duplicate)==Admission::occupied&&lane.active()==1,
+        "duplicate fresh wake cell refuses whole motion batch");
+    world.set(24,8,Material::Wall);world.set(24,8,Material::SteelPlate);
+    check(lane.adopt_material_batch(world_id,tick,requests)==Admission::unsupported&&lane.active()==1,
+        "late stale witness refuses without admitting valid earlier prefix");
+    requests[1].witness=world.stored_mutation_witness(24,8);
+    check(lane.adopt_material_batch(world_id,tick+1,requests)==Admission::invalid&&lane.active()==1,
+        "future native wake frontier refuses");
+    check(lane.adopt_material_batch(world_id,tick,requests)==Admission::accepted&&lane.active()==3,
+        "complete fresh current native cohort admitted");
+    const auto observed=lane.completed();
+    check(observed.motion.front().id==original.id&&observed.motion.front().v.y==original.v.y&&
+        observed.motion.front().q==original.q,"fresh batch preserves earlier native motion exactly");
+    check(lane.stats().admitted==3&&lane.stats().revoked==0&&inventory(world)==expected,
+        "fresh motion changes no material and counts one exact cohort");
+    std::cout<<"{\"case\":\"renaissance-native-bounded-batch-wake\",\"status\":\"PASS\",\"new_claims\":2,\"preserved_claims\":1,\"material_writes\":0}\n";
 }
 void simultaneous_population(std::size_t population){
     constexpr int width=256,height=256;
@@ -218,7 +246,7 @@ void simultaneous_population(std::size_t population){
 }
 int main(){
     try{
-        targeted_mutation_and_aba();watch_lifetime_and_foreign_thread();completed_watch_replacement();explicit_support_wake();
+        targeted_mutation_and_aba();watch_lifetime_and_foreign_thread();completed_watch_replacement();explicit_support_wake();bounded_batch_wake();
         for(const auto contact:{Contact::point,Contact::finite})for(unsigned workers:{1U,2U,4U,6U})simultaneous_materials(workers,contact);
         simultaneous_population(64);simultaneous_population(256);simultaneous_population(1024);
         std::cout<<"{\"case\":\"renaissance-native-owner-total\",\"status\":\"PASS\",\"checks\":"<<checks<<"}\n";

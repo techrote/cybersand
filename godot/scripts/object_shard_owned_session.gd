@@ -266,7 +266,23 @@ func _ack_material(shard: Dictionary, kind: String, extra: Dictionary = {}) -> b
 		"payload_digest","geometry_revision","mask_digest","shape_digest"]:
 		receipt[key] = shard[key]
 	receipt.merge(extra,true)
-	var acknowledged: Dictionary = _native_world.object_shard_acknowledge(receipt)
+	var witnessed_cut: bool = false
+	if _m5_enabled and kind in ["GeometryInstalled","BodyRetired"]:
+		var status: Dictionary = m5_status()
+		if not status.get("ok",false):
+			return false
+		witnessed_cut = bool(status.get("continuing_geometry_pending",false))
+		if witnessed_cut and int(status.get("continuing_geometry_source_id",0)) != int(shard.id):
+			return false
+	var acknowledged: Dictionary
+	if witnessed_cut and kind == "GeometryInstalled":
+		if not _material_bodies.has(int(shard.id)):
+			return false
+		acknowledged = _m5_operation("cut_geometry",_material_bodies[int(shard.id)].node,{"receipt":receipt})
+	elif witnessed_cut:
+		return false
+	else:
+		acknowledged = _native_world.object_shard_acknowledge(receipt)
 	if acknowledged.get("ok",false):
 		_material_events.append({"operation":kind,"id":int(shard.id),"geometry_revision":int(shard.geometry_revision),
 			"physics_step":_manual_step_count,"native_tick":_native_world.get_tick_index()})
@@ -932,3 +948,22 @@ func _finish_material_retirement() -> void:
 	_material_host = null
 	_material_world_custody = null
 	_material_retirement_pending = false
+
+
+func request_m5_native_wake(cells: Array[Vector2i]) -> Dictionary:
+	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size() > 256 or not _native_world.has_method("object_shard_m5_action"):
+		return {"accepted":false,"reason":"native_wake_owner_or_cell_boundary"}
+	var synced: Dictionary = synchronize_population(false)
+	if not synced.get("accepted",false):
+		return synced
+	var observed: Dictionary = _m5_operation("inspect_native_wake",null,{"positions":cells})
+	if not observed.get("accepted",false):
+		return observed
+	var admitted: Dictionary = _m5_operation("wake_native",null,{
+		"wake_contract":observed.wake_contract,"native_world_identity":observed.native_world_identity,
+		"completed_tick":observed.completed_tick,"cells":observed.cells})
+	if admitted.get("accepted",false):
+		_m5_enabled = true
+	return admitted
+
+

@@ -1,5 +1,31 @@
 // Included by object_shard_coordinator.cpp. The existing Registry retains the
 // uncredited suffix; no second material owner, new World or physical clock.
+MicrofragmentSupportObservation Coordinator::inspect_microfragment_support(std::uint32_t slot,
+        std::int64_t x,std::int64_t y) const noexcept {
+    MicrofragmentSupportObservation out;out.x=x;out.y=y;
+    if (!attached_ || !world_ || slot>=kMicrofragmentSlots) return out;
+    out.valid=true;out.retiring_occupancy_id=microfragment_body_id(slot);
+    out.composition_current=world_->transient_composition_current(accepted_composition_);
+    out.resident=resident(x,y);
+    if (!out.resident) return out;
+    out.payload=inspect_world(x,y);out.hard=MaterialRules::is_hard_surface(out.payload.material);
+    out.occupancy_id=world_->transient_obstacle_at(x,y);
+    const auto found=std::lower_bound(immutable_occupancy_.begin(),immutable_occupancy_.end(),std::pair{y,x},
+        [](const auto& cell,const auto& key){return std::pair{cell.y,cell.x}<key;});
+    out.immutable=found!=immutable_occupancy_.end() && found->x==x && found->y==y;
+    const auto bounds=config_.world_bounds;
+    const auto wi=static_cast<std::size_t>(y-bounds.y)*bounds.width+static_cast<std::size_t>(x-bounds.x);
+    if (wi>=proposed_mask_.size()) {out.valid=false;return out;}
+    // This raw full-body raster precedes compact/immutable composition priority.
+    // A full-body corner hidden by the retiring slot's mask must still refuse.
+    out.full=proposed_mask_[wi]!=0 || owned_material_at(x,y);
+    for (std::uint32_t other=0;other<kMicrofragmentSlots;++other) if (other!=slot)
+        for (const auto& cell:micro_slot_occupancy_[other])
+            if (cell.x==x && cell.y==y) out.other_compact=true;
+    out.pending=pending_conflict({x,y,1,1});
+    return out;
+}
+
 Outcome Coordinator::prepare_microfragment_retirement(std::uint32_t slot,
         std::uint64_t destination_generation,MicrofragmentRetirementReservation& result) {
     result={};
@@ -17,11 +43,6 @@ Outcome Coordinator::prepare_microfragment_retirement(std::uint32_t slot,
         return Outcome::Unsupported;
     if (!world_->transient_composition_current(accepted_composition_)) return Outcome::Stale;
     if (next_transaction_==UINT64_MAX) return Outcome::GenerationExhausted;
-    const auto immutable_conflict=[&](std::int64_t x,std::int64_t y) {
-        const auto found=std::lower_bound(immutable_occupancy_.begin(),immutable_occupancy_.end(),std::pair{y,x},
-            [](const auto& cell,const auto& key){return std::pair{cell.y,cell.x}<key;});
-        return found!=immutable_occupancy_.end() && found->x==x && found->y==y;
-    };
     const auto bounds=config_.world_bounds;
     if (observation.x<bounds.x-65536. || observation.x>bounds.x+bounds.width+65536. ||
         observation.y<bounds.y-65536. || observation.y>bounds.y+bounds.height+65536.) return Outcome::NotResident;
@@ -59,13 +80,11 @@ Outcome Coordinator::prepare_microfragment_retirement(std::uint32_t slot,
             const auto y=py+atom.local_index/micro.capture.bounds.width;
             if (!resident(x,y)) return Outcome::NotResident;
             if (pending_conflict({x,y,1,1})) return Outcome::PendingEvent;
-            const auto obstacle=world_->transient_obstacle_at(x,y);
-            if (inspect_world(x,y).material!=Material::Empty || immutable_conflict(x,y) ||
-                (obstacle && obstacle!=microfragment_body_id(slot)) || owned_material_at(x,y))
+            const auto occupancy=inspect_microfragment_support(slot,x,y);
+            if (!occupancy.valid || !occupancy.composition_current ||
+                occupancy.payload.material!=Material::Empty || occupancy.immutable || occupancy.full || occupancy.other_compact ||
+                (occupancy.occupancy_id && occupancy.occupancy_id!=occupancy.retiring_occupancy_id))
                 return Outcome::DestinationUnavailable;
-            for (std::uint32_t other=0;other<kMicrofragmentSlots;++other) if (other!=slot)
-                for (const auto& cell:micro_slot_occupancy_[other])
-                    if (cell.x==x && cell.y==y) return Outcome::DestinationUnavailable;
             prepared.targets.push_back({x,y,world_witness(x,y)});
         }
         // All exposed lower edges must already rest on native hard matter.
@@ -74,10 +93,15 @@ Outcome Coordinator::prepare_microfragment_retirement(std::uint32_t slot,
             const bool internal=std::any_of(prepared.targets.begin(),prepared.targets.end(),[&](const auto& other) {
                 return other.x==target.x && other.y==target.y+1;
             });
-            if (!internal && (!resident(target.x,target.y+1) ||
-                !MaterialRules::is_hard_surface(inspect_world(target.x,target.y+1).material) ||
-                world_->transient_obstacle_at(target.x,target.y+1) ||
-                pending_conflict({target.x,target.y+1,1,1}))) return Outcome::Unsupported;
+            if (internal) continue;
+            const auto support=inspect_microfragment_support(slot,target.x,target.y+1);
+            // A bounded resting corner may conservatively rasterize into its
+            // native hard support. Only this retiring slot's derived mask is
+            // exempt; every independent foreign owner remains a refusal.
+            if (!support.valid || !support.composition_current || !support.resident || !support.hard ||
+                support.immutable || support.full || support.other_compact || support.pending ||
+                (support.occupancy_id && support.occupancy_id!=support.retiring_occupancy_id))
+                return Outcome::Unsupported;
         }
     } catch (const std::bad_alloc&) {return Outcome::Capacity;}
     prepared.stage=MicrofragmentRetirementStage::Reserved;

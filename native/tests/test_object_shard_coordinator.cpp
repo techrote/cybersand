@@ -4336,6 +4336,7 @@ int main() {
     m5_full_roster_reference_hold_preserves_inventory();
     m5_microfragment_single_slot_custody();
     m5_renaissance_roster_retirement_and_continuing_cut();
+    m5_renaissance_roster_retirement_and_continuing_cut(1./1024.);
     m5_native_debris_translation_preserves_exact_custody();
     m5_native_debris_state_and_material_refusals();
     m5_partial_native_prefix_custody_and_forward_completion();

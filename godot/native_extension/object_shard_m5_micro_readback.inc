@@ -42,6 +42,7 @@ Dictionary micro_retirement_status(const ObjectShardM5State::MicroRetirement& r)
     Array atoms;for(const auto& a:r.capture.atoms)atoms.push_back(atom(a));d["captured_atoms"]=atoms;
     d["physical_before"]=r.physical_before.duplicate(true);d["physical_frozen"]=r.physical_frozen.duplicate(true);
     d["progress"]=r.progress.duplicate(true);d["native_credit"]=r.native_credit.duplicate(true);
+    d["native_support_prepared"]=r.native_support_prepared.duplicate(true);
     d["native_support"]=r.native_support.duplicate(true);
     d["installed_terrain"]=r.installed_terrain.duplicate(true);d["receipt"]=r.receipt.duplicate(true);
     d["scope"]="ambient RedBrick resting native deposition; bounded explicit projection residual";

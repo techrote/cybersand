@@ -1,0 +1,55 @@
+{
+  "schema": "cybersand.m5.renaissance.capabilities.v1",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "qualification": "Implementation domains; consult exact-source executed checkpoint evidence",
+  "ordinary": {
+    "full_bodies": 16,
+    "body_cells": 16384,
+    "aggregate_cells": 65536,
+    "body_rectangles": 512,
+    "aggregate_material_shapes": 1024,
+    "terrain_rectangles": 32768
+  },
+  "experimental": {
+    "compact_slots": 4,
+    "compact_atoms_per_slot": 64,
+    "compact_rectangles_per_slot": 16,
+    "aggregate_compact_atoms": 256,
+    "aggregate_compact_rectangles": 64,
+    "native_transfer_atoms": 256,
+    "native_claims": 4096,
+    "queue_distinct_sources": 4,
+    "retirement_corner_residual_cells": 0.05,
+    "retirement_angle_radians": 0.005,
+    "main_budget_usec": 8000,
+    "indivisible_operation_bound": false
+  },
+  "materials": {
+    "native_dynamic": [
+      43,
+      7,
+      62
+    ],
+    "compact": [
+      43
+    ],
+    "compact_retirement": [
+      43
+    ],
+    "state_a": 0,
+    "state_b": 0,
+    "temperature": 200
+  },
+  "unsupported": [
+    "production_admission",
+    "owner_hardware_acceptance",
+    "automatic_routing",
+    "off_grid_carriers",
+    "hot_stateful_living_transfer",
+    "jointed_transfer",
+    "fresh_coherent_discovery_after_M5",
+    "exact_live_continuation",
+    "durable_crash_recovery"
+  ],
+  "persistent_cell_bytes": 8
+}
