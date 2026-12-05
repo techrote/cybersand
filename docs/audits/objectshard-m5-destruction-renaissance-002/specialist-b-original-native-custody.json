@@ -1,0 +1,353 @@
+{
+  "actual_assertions": 63258,
+  "actual_engine_exit": 0,
+  "actual_failures": 0,
+  "cumulative_partial_original_ids": 125,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "distinct_new_original_ids": 50,
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "known_source_base": "4b9a645d",
+  "native_intervals": 15600,
+  "occupancy_qualification": "FAIL",
+  "original405_matched": "NOT_RUN",
+  "partial_pairs": 65,
+  "physical_predicate_failures": [
+    {
+      "case_id": "M5-v1-0291-32-compact-43-rest",
+      "disposition": "FAIL",
+      "observations": [
+        {
+          "interval": 92,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 93,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 94,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 95,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 96,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 97,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 98,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 101,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 102,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 103,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 104,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 105,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 106,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 107,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 108,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 109,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 110,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 111,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 112,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 113,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 116,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 117,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 118,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 119,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        },
+        {
+          "interval": 120,
+          "motion_claim": "REVOKED",
+          "native_mask_id": 4081,
+          "native_material_retained": true,
+          "position": [
+            64,
+            87
+          ]
+        }
+      ],
+      "predicate": "all_native_constituents_outside_full_occupancy",
+      "representation": "native"
+    }
+  ],
+  "platform": "Linux x86_64, GCC14.2 drift from canonical GCC13.3, Godot4.7, selected Rapier0.35.2",
+  "preceding_native_runtime_sha256": "14c6ba4b32dc70b7af6a6654e98f2431b49ead2339d2d5e9f38d9cfdad8d4253",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "raw_evidence": {
+    "m5-original-native-engine-r1.log": {
+      "bytes": 704028307,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-engine-r1.log",
+      "sha256": "9b1982a2f671388152e28ab2ca9dc299042da212686fc04b73e77e617e1ebd13"
+    },
+    "m5-original-native-independent-final.json": {
+      "bytes": 698457,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-independent-final.json",
+      "sha256": "70fbc8b03e13240ad4814e725d2d88ea8c42f768255675dbc8ac0509dc8cc2de"
+    },
+    "m5-original-native-independent-r3.json": {
+      "bytes": 692412,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-independent-r3.json",
+      "sha256": "9f83a125565ed9927e619886a0ede5ccf42ce58c2fb08c7facf83a35b28ea4c7"
+    },
+    "m5-original-native-probe-r1.log": {
+      "bytes": 16150968,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-probe-r1.log",
+      "sha256": "20fee2c1c589ea0a64b7e822eda1400460e9cb576cd53680a58c5dc2ab8e2215"
+    },
+    "m5-original-native-reducer-final.log": {
+      "bytes": 140,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-reducer-final.log",
+      "sha256": "128726510e2ebe53ad87e677926fd4e1cc0d492a0983ca9a06c1cb9a83fc5509"
+    },
+    "m5-original-native-reducer-r1.log": {
+      "bytes": 1894,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-reducer-r1.log",
+      "sha256": "c9c1847cb118a0d9fdbd64b7748d1af1098706a690c5e3e51b8f4b0fe1c2d99f"
+    },
+    "m5-original-native-reducer-r2.log": {
+      "bytes": 1940,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-reducer-r2.log",
+      "sha256": "642663f07e4af8463d5cc46198ea583718942e72646323c20568225b98bda767"
+    },
+    "m5-original-native-reducer-r3.log": {
+      "bytes": 140,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-original-native-reducer-r3.log",
+      "sha256": "128726510e2ebe53ad87e677926fd4e1cc0d492a0983ca9a06c1cb9a83fc5509"
+    }
+  },
+  "reader_adverse_rejections": 21,
+  "reader_corrections": {
+    "r1": "Fixed192x128 pixel census does not cover Sand which physically leaves the observation rectangle; global ledger preserved and target constituent cells all independently observed.",
+    "r2": "Revoked native motion claim can leave material beneath a later full-owner occupancy projection. This is now an explicit occupancy FAIL with exact positions/frontiers, not discarded material or accepted general placement."
+  },
+  "reader_exit": 0,
+  "representation_equivalence": "INCONCLUSIVE_NO_TOLERANCE",
+  "runtime_custody_limit": "Exploratory run used preceding locally built integration. Dedicated before/after run source inventory was not frozen; hosted exact-source reexecution is required. New compact recut edits are not qualified by this run.",
+  "runtime_source_base": "59c5f9add54a1fb3be52956e5722a9448ceef580",
+  "schema": "cybersand.m5.specialist-b-original-native-custody.v1",
+  "source_files": {
+    "godot/tests/fixtures/object_shard_m5_original_native.json": {
+      "bytes": 982354,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/godot/tests/fixtures/object_shard_m5_original_native.json",
+      "sha256": "602948d0236e8c9740cc3228f722bb654fc8d1cc6cd6f6a5b585137d9af6d2c8"
+    },
+    "godot/tests/test_object_shard_m5_original_native.gd": {
+      "bytes": 11884,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/godot/tests/test_object_shard_m5_original_native.gd",
+      "sha256": "0148b8e4da5a1ef3ae067fd8b85dbf71bebb23757785a83083799bc590c039ae"
+    },
+    "tools/objectshard_m5/synthesis_qualification/original_native_inputs.py": {
+      "bytes": 5668,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/tools/objectshard_m5/synthesis_qualification/original_native_inputs.py",
+      "sha256": "a8e65c507300d3df8340d8c94bed52486fd122d7d6d3fc74e25d2df767eafafe"
+    },
+    "tools/objectshard_m5/synthesis_qualification/reduce_original_native.py": {
+      "bytes": 30449,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/tools/objectshard_m5/synthesis_qualification/reduce_original_native.py",
+      "sha256": "9d55bf0613350a2ab83d9f5da238cae63d1884f881a831aa4df4b6e6879df997"
+    }
+  },
+  "trajectories": 130,
+  "trajectory_execution": "COMPLETED"
+}

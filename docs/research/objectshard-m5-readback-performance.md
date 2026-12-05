@@ -1,0 +1,73 @@
+---
+title: ObjectShard M5 exact readback performance
+status: Current
+document-kind: reference
+scope: Experimental Draft/HOLD derived payload digests and bounded presentation observations for the M5 successor
+canonical-for: [objectshard-m5-readback-performance]
+last-reviewed: 2026-12-05
+related-documents: [../operations/objectshard-m5-destruction-evaluation.md]
+---
+
+# ObjectShard M5 exact readback performance
+
+The Renaissance 002 candidate caches the existing canonical payload digest on
+its exclusive native owner. The digest still hashes every carrier, role and
+scheduling field, in exactly the existing order. Payload writes, clock-only
+`set_due`, direct fragment clock installation, partial commitment, preparation
+and retirement invalidate the cache. A material-revision-only cache would be
+incorrect because `set_due` does not increment that revision. This adds a bounded
+per-shard derived value; it does not change the eight-byte native Cell, material
+identity, save schema, ownership or representation limits.
+
+`object_shard_m5_status()` remains the complete evidence observation.
+`object_shard_m5_presentation_status(include_motion=false)` and the owned-session
+wrapper `m5_presentation_status` return current scalar custody, at most four
+compact inventories and their detached completed observations, held material,
+retirement/native-edit metadata and debris counters. They omit historical source
+snapshots, native-credit histories and repeated live PhysicsServer verification.
+The caller may explicitly include copied native trajectories for an overlay.
+These presentation values provide no acknowledgement or permission to transfer
+material; all authoritative actions still perform their existing checks.
+
+The native exact-cache test independently reconstructs the canonical byte stream
+from public payload/clock observations across mutations, clock-only writes,
+refusals, partial commitment, reset, fragment transfer, retirement, generation
+reuse and Registry move. The actual-engine presentation specimen compares the
+stated projection against full observations, checks native state and both clocks
+are unchanged, and mutates returned dictionaries to check observation isolation.
+
+The [local microbenchmark](../audits/objectshard-m5-destruction-renaissance-002/native-readback-microbenchmark.json)
+records all 101 raw samples in every cohort against authenticated #924 source.
+It measures repeated exact payload hashing only. Its improvements are not whole
+admission, owner interval, rendered FPS, or owner-hardware qualification. Final
+integrated Linux/Windows execution and the original lifecycle/physical gates
+remain independently required.
+
+The existing native action accepts an optional `full_evidence=true` argument.
+Its default keeps the complete public return. The synchronous owned-session
+continuation requests bounded successful intermediate results, then reconstructs
+full current custody before an external completion or deferred return. Explicit
+stop-after boundaries keep full results throughout. Known partial commitment
+and refused bounded native calls return full evidence; synchronous application
+readback or installation failures also attach current custody. Mutation, actual physical
+observation, partial-credit accounting and all refusing predicates execute
+unchanged. This avoids repeatedly constructing full history and native-motion
+arrays during a single admitted multi-stage operation; it does not stage or
+weaken authoritative commitment.
+
+The [bounded-response interruption witness](../audits/objectshard-m5-destruction-renaissance-002/fast-return-interruption-local.json)
+executes three deferred owner frontiers, a four-atom native prefix, a refused
+stale cursor and an actual frozen-source mass mismatch before restoring and
+completing the exact five-atom suffix. Its separate reader recomputes source
+and global material partitions and checks actual resources, native targets,
+retained protection and complete returned evidence. The original partial-credit
+and lifecycle readers remain independent, unchanged gates.
+
+The native debris lane reads only material for occupancy/support predicates.
+It no longer locates the same World chunk for unused state and temperature
+fields in those predicates. Full payload equality and watched-coordinate
+identity checks remain in every custody/current/relocation validation. The
+original native owner and Renaissance owner probes remain unchanged. A local
+ABBA run preserves every non-timing observation exactly; its large-population
+whole-interval medians are mixed, so this scoped result does not claim a general
+application speedup.

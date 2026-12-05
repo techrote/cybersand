@@ -65,6 +65,23 @@ struct ObjectShardM5State {
             return phase!=Phase::Empty && phase!=Phase::Complete;
         }
     } micro_retirement;
+    struct MicroSplit {
+        enum class Phase { Empty, Prepared, Reserved, Frozen, Installed, Credited, ResourceRetired, Complete, Cancelled, Quarantined, Disposed };
+        Phase phase{Phase::Empty};
+        std::uint64_t transaction{}, helper_object{};
+        std::uint32_t source_slot{UINT32_MAX};
+        cybersand::object_shard::MicrofragmentObservation source{};
+        cybersand::object_shard::FragmentCapture source_capture;
+        cybersand::object_shard::FragmentAtom removed{};
+        std::array<cybersand::object_shard::MicrofragmentSplitChild,2> children;
+        std::array<bool,2> reserved{};
+        bool disposal_requested{};
+        Dictionary source_before, source_frozen, source_retirement;
+        Array full_resources, full_before, compact_before, prepared_children, installed_children;
+        [[nodiscard]] bool pending() const noexcept {
+            return phase!=Phase::Empty && phase!=Phase::Complete && phase!=Phase::Cancelled && phase!=Phase::Disposed;
+        }
+    } micro_split;
     [[nodiscard]] bool micro_resources_retired() const noexcept {
         if (micro_resource.is_valid()) return false;
         for (const auto& resource : micro_resources)
@@ -79,7 +96,7 @@ struct ObjectShardM5State {
     std::unique_ptr<m5_debris::world_v2::Lane> debris;
     [[nodiscard]] bool pending() const noexcept {
         return (phase!=Phase::Idle && phase!=Phase::Complete && phase!=Phase::Cancelled) ||
-            micro_retirement.pending() || continuing_geometry.pending || native_edit.pending;
+            micro_retirement.pending() || micro_split.pending() || continuing_geometry.pending || native_edit.pending;
     }
 };
 } // namespace godot

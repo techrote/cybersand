@@ -4298,12 +4298,15 @@ void m4_matched_native_batch_performance() {
 }
 
 #include "test_object_shard_microfragment.inc"
+#include "test_object_shard_microfragment_split.inc"
 #include "test_object_shard_renaissance.inc"
+#include "test_object_shard_m5_dynamic.inc"
 #include "test_object_shard_domain_cache.inc"
 #include "test_object_shard_native_edit_with_micro.inc"
 #include "test_object_shard_native_debris.inc"
 
 int main() {
+    m5_completed_moving_parent_cuts_preserve_custody();
     m5_dry_domain_cache_preserves_refusals();
     for (int interruption=0;interruption<=4;++interruption)
         m5_native_edit_with_completed_compact(interruption);
@@ -4342,6 +4345,7 @@ int main() {
     m4_sixteen_attached_owners_preserve_seventeenth_inventory();
     m5_full_roster_reference_hold_preserves_inventory();
     m5_microfragment_single_slot_custody();
+    m5_microfragment_split_custody();
     m5_renaissance_roster_retirement_and_continuing_cut();
     m5_renaissance_roster_retirement_and_continuing_cut(1./1024.);
     m5_native_debris_translation_preserves_exact_custody();

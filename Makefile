@@ -18,13 +18,14 @@ CORE_HEADERS := $(wildcard native/include/cybersand/*.hpp native/include/cybersa
 OBJECTSHARD_SOURCES := $(SIMULATION_SOURCES) native/src/object_shard.cpp native/src/object_shard_coordinator.cpp
 OBJECTSHARD_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/%.o,$(OBJECTSHARD_SOURCES))
 OBJECTSHARD_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/sanitized/%.o,$(OBJECTSHARD_SOURCES))
-OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census
+OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census digest_cache
+OBJECTSHARD_TEST_INCLUDES := $(wildcard native/tests/test_object_shard_*.inc)
 
 $(BUILD_DIR)/objectshard-objects/%.o: native/src/%.cpp $(CORE_HEADERS)
 	mkdir -p $(@D)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -c $< -o $@
 
-$(BUILD_DIR)/test_object_shard_%: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_OBJECTS) $(CORE_HEADERS)
+$(BUILD_DIR)/test_object_shard_%: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_OBJECTS) $(CORE_HEADERS) $(OBJECTSHARD_TEST_INCLUDES)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $< $(OBJECTSHARD_OBJECTS) -o $@
 
 .PHONY: objectshard-test
@@ -35,7 +36,7 @@ $(BUILD_DIR)/objectshard-objects/sanitized/%.o: native/src/%.cpp $(CORE_HEADERS)
 	mkdir -p $(@D)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer -c $< -o $@
 
-$(BUILD_DIR)/test_object_shard_%_sanitized: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_SAN_OBJECTS) $(CORE_HEADERS)
+$(BUILD_DIR)/test_object_shard_%_sanitized: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_SAN_OBJECTS) $(CORE_HEADERS) $(OBJECTSHARD_TEST_INCLUDES)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer $< $(OBJECTSHARD_SAN_OBJECTS) -o $@
 
 .PHONY: objectshard-sanitize
@@ -664,7 +665,7 @@ worldgen-test: gentek-showcases-test
 worldgen-sanitize: gentek-showcases-sanitize
 
 # SCRIPT-HOTPATH-001: isolated pure-C++ kernel qualification (no Godot required).
-$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp | $(BUILD_DIR)
+$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp native/include/cybersand/material.hpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@
 
 .PHONY: script-hotpath-native-test

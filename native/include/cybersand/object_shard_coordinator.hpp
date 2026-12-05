@@ -131,6 +131,22 @@ struct MicrofragmentSupportObservation {
     Payload payload{};
     bool valid{}, composition_current{}, resident{}, hard{}, immutable{}, full{}, other_compact{}, pending{};
 };
+// Prepared child captures own no material. The original compact remains the
+// only authority until both actual children and final occupancy are accepted.
+enum class MicrofragmentSplitStage : std::uint8_t { Empty, Prepared, Frozen, Credited, Complete, Quarantined };
+struct MicrofragmentSplitChild {
+    FragmentCapture capture;
+    FragmentReservation reservation{};
+    MicrofragmentObservation proposed{};
+};
+struct MicrofragmentSplitPlan {
+    MicrofragmentSplitStage stage{MicrofragmentSplitStage::Empty};
+    std::uint64_t transaction{}, completed_native_tick{};
+    std::uint32_t source_slot{UINT32_MAX};
+    MicrofragmentObservation source{};
+    FragmentAtom removed{};
+    std::array<MicrofragmentSplitChild,2> children;
+};
 struct TerrainChunk {
     TerrainReceipt identity{};
     std::int64_t x{}, y{};
@@ -360,7 +376,8 @@ public:
     // Atomic within one owner; a multi-owner gesture uses separate receipts.
     [[nodiscard]] BatchEditResult act_on_shard_batch(std::span<const ShardEditRequest> requests,
         ShardAction action, EditSelection selection = {});
-    // Explicit continuing-destruction route: separated stationary RedBrick.
+    // Explicit continuing-destruction route: separated ambient RedBrick at a
+    // completed finite pose, including translation, spin and rotated bounds.
     [[nodiscard]] BatchEditResult act_on_shard_batch_with_micro(std::span<const ShardEditRequest> requests,
         std::span<const MicrofragmentObservation> observations, EditSelection selection = {});
     [[nodiscard]] BatchEditResult act_on_world_batch(std::uint64_t session,
@@ -418,6 +435,21 @@ public:
         return micro_retirement_.reservation;
     }
     [[nodiscard]] MicrofragmentRetirementStage microfragment_retirement_stage() const noexcept { return micro_retirement_.stage; }
+    [[nodiscard]] Outcome prepare_microfragment_split(std::uint32_t slot,
+        const MicrofragmentObservation& expected, std::uint32_t local_index,
+        std::uint32_t incarnation, Payload payload, std::span<const PoseSample> full,
+        std::span<const MicrofragmentObservation> compact);
+    [[nodiscard]] Outcome cancel_microfragment_split(std::uint64_t transaction) noexcept;
+    [[nodiscard]] Outcome freeze_microfragment_split(std::uint64_t transaction) noexcept;
+    [[nodiscard]] Outcome commit_microfragment_split(std::uint64_t transaction,
+        std::span<const MicrofragmentInstallation> children);
+    [[nodiscard]] Outcome acknowledge_microfragment_split(std::uint64_t transaction,
+        const MicrofragmentResource& retired_source) noexcept;
+    [[nodiscard]] const MicrofragmentSplitPlan& microfragment_split_plan() const noexcept { return micro_split_.plan; }
+    [[nodiscard]] bool microfragment_split_pending() const noexcept {
+        const auto stage=micro_split_.plan.stage;
+        return stage!=MicrofragmentSplitStage::Empty && stage!=MicrofragmentSplitStage::Complete;
+    }
     [[nodiscard]] Outcome acknowledge_fragment_hold(const FragmentPhysicalReceipt& receipt);
     [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
     [[nodiscard]] Outcome prepare_fragment_placement(const FragmentReservation& source, FragmentPlacementReservation& result);
@@ -522,6 +554,16 @@ private:
         std::vector<Target> targets;
         std::vector<TerrainReceipt> terrain;
     } micro_retirement_{};
+    struct MicrofragmentSplitBarrier {
+        MicrofragmentSplitPlan plan;
+        World::TransientCompositionReceipt composition{};
+        std::uint64_t watch_incarnation{}, watch_revision{};
+        std::array<PoseSample,OwnerReadback::kBodySlots> full{};
+        std::array<std::uint64_t,OwnerReadback::kBodySlots> full_payload{};
+        std::array<MicrofragmentObservation,kMicrofragmentSlots> compact{};
+        std::uint32_t full_count{}, compact_count{};
+    } micro_split_{};
+    [[nodiscard]] bool microfragment_split_owners_current() const noexcept;
     struct NativeEditBarrier {
         struct FullFence {
             PoseSample pose{};

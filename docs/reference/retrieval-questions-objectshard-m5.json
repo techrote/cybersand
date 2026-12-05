@@ -23,6 +23,13 @@
       "canonical": ["operations/objectshard-m5-destruction-evaluation.md"],
       "facts": ["A bounded remote Empty/Wall/RedBrick route uses exact target witnesses, complete actual resource cohorts and a terrain acknowledgement barrier.", "Hot/stateful material, active claims, protected occupancy and nearby targets refuse; successor source needs its own actual-engine qualification.", "Fresh full-body promotion after M5 starts remains unsupported."],
       "sources": ["../native/src/object_shard_native_edit_with_micro.inc", "../godot/native_extension/object_shard_m5_native_edit.inc"]
+    },
+    {
+      "id": "OBJECTSHARD-M5-04",
+      "query": "Can bounded M5 presentation observations or cached payload digests authorize material transfer?",
+      "canonical": ["research/objectshard-m5-readback-performance.md"],
+      "facts": ["The cached digest preserves the existing byte stream and is invalidated by payload, clock and direct custody writes.", "Bounded presentation observations omit historical evidence and provide no transfer acknowledgement; authoritative actions retain existing validation and public full evidence remains the default.", "Local digest and native-query timings do not establish whole-admission, application FPS or owner-hardware performance."],
+      "sources": ["../native/src/object_shard.cpp", "../godot/native_extension/object_shard_m5_adapter.inc", "../godot/scripts/object_shard_owned_session.gd"]
     }
   ]
 }

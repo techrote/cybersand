@@ -432,3 +432,64 @@ func diagnostics() -> Dictionary:
 		"fault":_fault,"owner_generation":_generation,"space_id":_space.get_id(),"completed_tick":_last_tick,
 		"physics_step":_last_step,"last_transaction":_last_transaction,
 		"scope":"physical_resources_only","authoritative_material_cells":0}
+
+
+func release_split_source(split_transaction: int) -> Dictionary:
+	if not _at_boundary():
+		return _refuse("split_source_release_boundary")
+	var owner: RefCounted = _current_owner()
+	var split: Dictionary = owner.m5_status().get("compact_split",{})
+	var receipt: Dictionary = split.get("source_retirement",{})
+	if (int(split.get("transaction",0)) != split_transaction or str(split.get("phase","")) != "ResourceRetired"
+		or not receipt.get("body_freed",false) or not receipt.get("native_material_partition_committed",false)
+		or str(receipt.get("owner_generation","")) != str(_generation)):
+		return _refuse("actual_split_source_retirement_required")
+	var transaction: int = int(receipt.get("transaction",0))
+	if not _slots.has(transaction):
+		return {"accepted":true,"already_released":true,"material_credit":false,"receipt":receipt.duplicate(true)}
+	var slot: Dictionary = _slots[transaction]
+	if (not slot.installed or str(slot.rid.get_id()) != str(receipt.get("resource_id",""))
+		or int(slot.destination_generation) != int(receipt.get("destination_generation",0))):
+		return _refuse("split_source_resource_generation")
+	_release_shapes(slot.shape_keys)
+	_slots.erase(transaction)
+	return {"accepted":true,"material_credit":false,"resource_retired":true,
+		"derived_shape_references_released":true,"receipt":receipt.duplicate(true)}
+
+
+func release_split_cancelled(split_transaction: int) -> Dictionary:
+	if not _at_boundary():
+		return _refuse("split_cancel_release_boundary")
+	var owner: RefCounted = _current_owner()
+	var status: Dictionary = owner.m5_status()
+	var split: Dictionary = status.get("compact_split",{})
+	if int(split.get("transaction",0)) != split_transaction or str(split.get("phase","")) != "Cancelled":
+		return _refuse("actual_split_cancellation_required")
+	var released: Array[Dictionary] = []
+	for child: Dictionary in split.get("children",[]):
+		var transaction: int = int(child.transaction)
+		if not _slots.has(transaction):
+			continue
+		var slot: Dictionary = _slots[transaction]
+		if slot.installed or int(slot.destination_generation) != int(child.destination_generation):
+			return _refuse("split_cancel_live_or_stale_child")
+		if not child.get("reserved",false):
+			var cancelled: Dictionary = cancel_prepared(transaction,int(slot.destination_generation))
+			if not cancelled.get("accepted",false):
+				return cancelled
+			cancelled["resource_id"] = str(slot.rid.get_id())
+			cancelled["transaction"] = str(transaction)
+			cancelled["destination_generation"] = str(slot.destination_generation)
+			cancelled["body_freed"] = true
+			cancelled["scope"] = "cancelled_unregistered_compact_split_child"
+			released.append(cancelled)
+			continue
+		var receipt: Dictionary = status.microfragments[int(child.slot)].get("resource_retirement",{})
+		if (not receipt.get("body_freed",false) or str(receipt.get("transaction","")) != str(transaction)
+			or str(receipt.get("resource_id","")) != str(slot.rid.get_id())
+			or int(receipt.get("destination_generation",0)) != int(slot.destination_generation)):
+			return _refuse("split_cancel_actual_native_free_required")
+		_release_shapes(slot.shape_keys)
+		_slots.erase(transaction)
+		released.append(receipt.duplicate(true))
+	return {"accepted":true,"material_credit":false,"derived_shape_references_released":true,"resources":released}

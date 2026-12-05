@@ -123,6 +123,18 @@ point velocity. Structural separation admits real new fragments from native
 inventory. Material and mechanical ownership are distinct ledgers, and neither
 a collider nor a detached observation creates material authority.
 
+The experimental M5 Renaissance successor admits local-cell RedBrick cuts on a
+moving or rotated full parent while separate compact material remains active.
+The bridge reads the actual completed source and every compact resource before
+commitment. A conservative transformed parent bounding box retains the existing
+two-cell compact exclusion, including padded/empty corners. The existing local
+cell inventory remains authoritative; this operation introduces no rotated
+native material projection. Changed geometry, mass and COM require actual
+same-resource acknowledgement before the next interval. Erasure preserves the
+velocity of surviving material points; the removed material carries its own
+linear/angular momentum out of the observed parent. Wet compact Worlds and
+direct cuts into compact-owned inventory remain outside this domain.
+
 The whole-world material census and completed-pose witnesses belong to the native
 coordinator. A mechanical capture cannot reconstruct this inventory by itself.
 Reabsorption after motion uses the supported native destination/occupancy
