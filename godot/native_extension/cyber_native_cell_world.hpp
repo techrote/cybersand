@@ -378,6 +378,10 @@ private:
     mutable std::uint64_t hard_surface_last_invalidated_tiles_ = 0;
     mutable std::uint64_t hard_surface_last_changed_tiles_ = 0;
     mutable std::vector<std::vector<std::uint64_t>> fluid_boundary_masks_;
+    // Exact hard-only rows from the last adaptive scan, tile-major. Independent
+    // of the packed-powder union so edits hidden by powder are still observed.
+    mutable std::vector<std::uint64_t> fluid_boundary_hard_masks_;
+    mutable std::uint64_t fluid_boundary_priority_tiles_ = 0, fluid_boundary_hard_cache_hits_ = 0;
     mutable std::vector<std::vector<HardSurfaceRectangle>> fluid_boundary_rectangles_;
     // Per tile, from the same scan: bit 0 granular cells, bit 1 Water, Oil,
     // Lava or Fire cells. Salva coupling skips particles in tiles with neither.

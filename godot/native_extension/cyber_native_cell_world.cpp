@@ -1904,6 +1904,7 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
         fluid_boundary_block_ != block || fluid_boundary_trim_ != trim_tops || fluid_boundary_masks_.size() != count;
     if (cold) {
         fluid_boundary_masks_.assign(count, std::vector<std::uint64_t>(cached_words, 0U));
+        fluid_boundary_hard_masks_.assign(adaptive ? count * tile : 0U, 0U);
         fluid_boundary_rectangles_.assign(count, {});
         fluid_boundary_interest_.assign(count, 0U);
         fluid_boundary_settled_.assign(count, 0U);
@@ -1914,8 +1915,7 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
         fluid_boundary_cursor_ = 0;
         fluid_boundary_packet_ = PackedInt32Array();
     }
-    const auto current_hard_revision = static_cast<std::uint64_t>(world_->hard_surface_revision());
-    const auto budget = (cold || (adaptive && current_hard_revision != fluid_boundary_hard_revision_)) ? count
+    const auto budget = cold ? count
         : static_cast<std::size_t>(std::clamp<std::int64_t>(tile_budget, 1, static_cast<std::int64_t>(count)));
     fluid_boundary_cells_.resize(static_cast<std::size_t>(tile * tile));
     std::vector<std::uint16_t> granular(static_cast<std::size_t>(side * side));
@@ -1927,12 +1927,43 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
     std::vector<std::uint64_t> mask(cached_words);
     const auto half = static_cast<std::uint16_t>(block * block / 2);
     bool changed_any = cold;
-    // Hard terrain edits can land in sleeping chunks: rescan everything once.
+    // On adaptive hard edits, consult the existing exact terrain cache without
+    // consuming World invalidation a second time. If its identity is stale or
+    // absent, fall back to a complete synchronous scan. All hard-dirty tiles
+    // are visited before the ordinary granular budget.
     const auto hard_revision = static_cast<std::uint64_t>(world_->hard_surface_revision());
+    std::vector<std::size_t> priority;
+    std::vector<std::uint8_t> priority_flags;
     if (hard_revision != fluid_boundary_hard_revision_) {
-        std::fill(fluid_boundary_settled_.begin(), fluid_boundary_settled_.end(), 0U);
+        if (adaptive && !cold) {
+            const bool exact_cache_current = hard_surface_cache_valid_ &&
+                hard_surface_cache_world_ == world_.get() && hard_surface_cache_extent_ == extent_ &&
+                hard_surface_chunk_rectangles_revision_ == hard_revision &&
+                hard_surface_bits_.size() == count * tile &&
+                fluid_boundary_hard_masks_.size() == count * tile;
+            if (exact_cache_current) ++fluid_boundary_hard_cache_hits_;
+            priority_flags.assign(count, 0U);
+            for (std::size_t index = 0; index < count; ++index) {
+                bool dirty = !exact_cache_current;
+                if (exact_cache_current) {
+                    const auto x = index % static_cast<std::size_t>(columns);
+                    const auto y = index / static_cast<std::size_t>(columns) * tile;
+                    for (std::size_t row = 0; row < tile && !dirty; ++row)
+                        dirty = fluid_boundary_hard_masks_[index * tile + row] !=
+                            hard_surface_bits_[(y + row) * static_cast<std::size_t>(columns) + x];
+                }
+                if (dirty) {
+                    priority.push_back(index);
+                    priority_flags[index] = 1U;
+                    fluid_boundary_settled_[index] = 0U;
+                }
+            }
+        } else {
+            std::fill(fluid_boundary_settled_.begin(), fluid_boundary_settled_.end(), 0U);
+        }
         fluid_boundary_hard_revision_ = hard_revision;
     }
+    fluid_boundary_priority_tiles_ = priority.size();
     // Any tile whose chunk is awake now needs a (re)scan; one lookup per tile
     // per call, so a chunk that wakes and sleeps between visits is not missed.
     for (std::size_t index = 0; index < count; ++index) {
@@ -1943,14 +1974,23 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
     // Settled tiles (scanned asleep, not woken since) cost nothing; the budget
     // counts only real scans (and a full lap bounds the loop).
     std::size_t scanned = 0;
-    for (std::size_t visited = 0; visited < count && scanned < budget; ++visited) {
-        const auto index = fluid_boundary_cursor_;
-        fluid_boundary_cursor_ = (fluid_boundary_cursor_ + 1) % count;
+    for (std::size_t visited = 0, urgent = 0;
+         urgent < priority.size() || (visited < count && scanned < budget);) {
+        const bool prioritized = urgent < priority.size();
+        std::size_t index;
+        if (prioritized) {
+            index = priority[urgent++];
+        } else {
+            index = fluid_boundary_cursor_;
+            fluid_boundary_cursor_ = (fluid_boundary_cursor_ + 1) % count;
+            ++visited;
+            if (!priority_flags.empty() && priority_flags[index]) continue;
+        }
         const auto tile_x = static_cast<std::int32_t>(index % static_cast<std::size_t>(columns));
         const auto tile_y = static_cast<std::int32_t>(index / static_cast<std::size_t>(columns));
         const bool awake = world_->chunk_awake_at(static_cast<std::int64_t>(tile_x) * tile + tile / 2,
             static_cast<std::int64_t>(tile_y) * tile + tile / 2);
-        if (!cold && !awake && fluid_boundary_settled_[index] != 0U) { ++fluid_boundary_skipped_tiles_; continue; }
+        if (!cold && !prioritized && !awake && fluid_boundary_settled_[index] != 0U) { ++fluid_boundary_skipped_tiles_; continue; }
         fluid_boundary_settled_[index] = awake ? 0U : 1U;
         ++scanned;
         world_->copy_material_cells(
@@ -1973,6 +2013,7 @@ PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
                     }
                 }
             }
+            std::copy(hard.begin(), hard.end(), fluid_boundary_hard_masks_.begin() + index * tile);
             const auto cells = cybersand::salva_boundary::packed_mask(hard, powder, trim_tops);
             ++fluid_boundary_scanned_tiles_;
             fluid_boundary_interest_[index] = interest;
@@ -2114,6 +2155,8 @@ Dictionary CyberNativeCellWorld::diagnostic_fluid_boundary_stats() const {
     stats["rectangles"] = static_cast<std::int64_t>(fluid_boundary_rectangle_count_);
     stats["last_usec"] = static_cast<std::int64_t>(fluid_boundary_last_usec_);
     stats["skipped_tiles"] = static_cast<std::int64_t>(fluid_boundary_skipped_tiles_);
+    stats["priority_tiles"] = static_cast<std::int64_t>(fluid_boundary_priority_tiles_);
+    stats["hard_cache_hits"] = static_cast<std::int64_t>(fluid_boundary_hard_cache_hits_);
     return stats;
 }
 
