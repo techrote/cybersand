@@ -17,6 +17,10 @@ var last_error: String = ""
 var _config: Dictionary = default_config()
 # Present only for the opt-in authored Wind Lab backend; old saves remain v1.
 var _lab_field: Variant = null
+var _legacy_time: float = -1.0
+var _legacy_seed_phase: float = 0.0
+var _legacy_phase: float = 0.0
+var _legacy_gust := Vector2.ZERO
 
 
 static func default_config() -> Dictionary:
@@ -95,6 +99,7 @@ func configure(candidate: Dictionary) -> bool:
 			return false
 	_config = value.duplicate(true)
 	_lab_field = candidate_field
+	_legacy_time = -1.0
 	return true
 
 
@@ -374,11 +379,19 @@ func sample(position: Vector2, time_seconds: float) -> Dictionary:
 	var density: float = clampf(float(_config.density) * exp(clampf(-altitude / float(_config.density_scale_height), -80.0, 8.0)),
 		float(_config.minimum_density), 4.0)
 	var wind: Vector2 = _vector(_config.wind) + _vector(_config.shear) * clampf(altitude / 1024.0, -4.0, 4.0)
-	var seed_phase: float = fposmod(float(_config.seed) * 0.6180339887498948, 1.0) * TAU
-	var gust_phase: float = fposmod(time_seconds, float(_config.gust_period)) / float(_config.gust_period) * TAU + seed_phase
-	var gust := Vector2(sin(gust_phase), 0.23 * sin(gust_phase * 2.0 + 0.7)) * float(_config.gust_amplitude)
+	# COM and surface queries at the same completed host time share only
+	# position-independent terms. A retune invalidates even at equal time;
+	# backward/debug samples simply recompute. No spatial approximation.
+	if time_seconds != _legacy_time:
+		_legacy_seed_phase = fposmod(float(_config.seed) * 0.6180339887498948, 1.0) * TAU
+		var gust_phase: float = fposmod(time_seconds, float(_config.gust_period)) / float(_config.gust_period) * TAU + _legacy_seed_phase
+		_legacy_gust = Vector2(sin(gust_phase), 0.23 * sin(gust_phase * 2.0 + 0.7)) * float(_config.gust_amplitude)
+		_legacy_phase = fposmod(time_seconds, float(_config.turbulence_period) * 11.0) / float(_config.turbulence_period) * TAU
+		_legacy_time = time_seconds
+	var seed_phase: float = _legacy_seed_phase
+	var gust: Vector2 = _legacy_gust
 	var space_scale: float = float(_config.turbulence_scale)
-	var phase: float = fposmod(time_seconds, float(_config.turbulence_period) * 11.0) / float(_config.turbulence_period) * TAU
+	var phase: float = _legacy_phase
 	# Two bounded, deterministic waves. The integer frequency relationship
 	# keeps the wrapped time phase continuous; no RNG or tick-local impulses.
 	var x_phase: float = fposmod(float(position.x) / space_scale, TAU)

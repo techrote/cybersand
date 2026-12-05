@@ -450,7 +450,7 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 		"assistance": state.assistance = str(values.get("value","manual"))
 		"flight":
 			var field := str(values.get("field",""))
-			if field not in ["max_thrust","torque","aero_scale","wing_area","angular_damping","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale","manual_aero_control_speed"]: return workbench.refuse("Unsupported live flight field.")
+			if field not in ["max_thrust","torque","aero_scale","wing_area","angular_damping","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale","manual_aero_control_speed","separate_drag_centers"]: return workbench.refuse("Unsupported live flight field.")
 			state.flight[field] = float(values.get("value",0.0))
 			state.erase("actuators")
 		"damage_wing":

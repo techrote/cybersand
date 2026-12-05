@@ -570,6 +570,88 @@ func test_renaissance_expeditions() -> void:
 	measurements.mountain_wave = {"rise":rise,"sink":sink}
 
 
+func test_single_step_preparation() -> void:
+	var old = Flight.new()
+	var combined = Flight.new()
+	check(old.configure({"model":"surfaces"}) and combined.configure({"model":"surfaces"}),"matched preparation profiles")
+	var calls: Array[Vector2] = []
+	var sampler := func(point: Vector2) -> Dictionary:
+		calls.append(point)
+		return air(0.8+point.y*0.0002,Vector2(point.x*0.02,point.y*0.01))
+	for tick: int in range(96):
+		var state: Dictionary = motion(Vector2(100+tick,-15),0.15)
+		state.center_of_mass = Vector2(2,3)
+		state.angular_velocity = 0.6
+		var material: Dictionary = {"aerodynamic_surfaces":[{"id":"main_wing","area_fraction":1.0,
+			"supported_fraction":0.5 if tick>=48 else 1.0,"center":Vector2(3,2) if tick>=48 else Vector2.ZERO,
+			"drag_center":Vector2(7,6)}],"control_authority":0.5 if tick>=48 else 1.0}
+		var controls: Dictionary = {"thrust":0.5,"torque":-0.3}
+		var base: Dictionary = sampler.call(Vector2(state.position)+Vector2(state.center_of_mass).rotated(float(state.angle)))
+		var points: Array = old.sampling_points(state,material)
+		base.surface_samples = []
+		for point: Dictionary in points:
+			var sample: Dictionary = sampler.call(point.position)
+			sample.id = point.id
+			base.surface_samples.append(sample)
+		var first: Dictionary = old.advance(state,controls,base,DT,material)
+		var old_calls: Array[Vector2] = calls.duplicate()
+		calls.clear()
+		var receipt: Dictionary = combined.advance_sampled(state,controls,sampler,DT,material)
+		var second: Dictionary = receipt.forces
+		check(first.valid and second.valid and old_calls==calls,"single-step positions and validity retained "+str(tick))
+		first.erase("aerodynamic_usec")
+		second.erase("aerodynamic_usec")
+		check(first==second and old.continuation_state()==combined.continuation_state(),"exact same-step force and actuator receipt "+str(tick))
+		calls.clear()
+	var state: Dictionary = motion(Vector2(100,0),0.0)
+	state.center_of_mass = Vector2(2,0)
+	state.angular_velocity = 1.0
+	var material: Dictionary = {"aerodynamic_surfaces":[{"id":"main_wing","area_fraction":1.0,
+		"supported_fraction":0.5,"attached_fraction":1.0,"center":Vector2(0,0),"drag_center":Vector2(5,6)}]}
+	check(not combined.configure({"separate_drag_centers":0.5}),"non-binary drag mode refused")
+	check(combined.configure({"model":"surfaces","separate_drag_centers":1.0,"max_thrust":0.0}),"independent drag proxy admitted")
+	var output: Dictionary = combined.advance_sampled(state,{},sampler,DT,material)
+	var result: Dictionary = output.forces
+	check(result.valid and calls.size()==4,"one COM, two lift and one distinct drag sample")
+	if result.valid:
+		var wing: Dictionary = result.surfaces[0]
+		var drag_point := Vector2(state.position)+Vector2(5,6)
+		var expected_relative := Vector2(94,3)-Vector2(drag_point.x*0.02,drag_point.y*0.01)
+		check(wing.offset==Vector2.ZERO and wing.drag_offset==Vector2(5,6),"distinct native lift and attached centroids")
+		check(Vector2(wing.drag_relative_velocity).distance_to(expected_relative)<0.001,"drag uses its own rotating point and wind")
+		check(Vector2(wing.drag).dot(expected_relative)<=0.0,"independent drag opposes local relative air")
+		var torque: float = float(result.control_torque)
+		for entry: Dictionary in result.forces:
+			torque += (Vector2(entry.offset)-Vector2(result.center_of_mass_world_offset)).cross(Vector2(entry.force))
+		check(absf(torque-float(result.total_torque))<0.001,"separate drag moment accounted exactly once")
+		var bad: Dictionary = output.atmosphere.duplicate(true)
+		bad.surface_samples[0].erase("drag_sample")
+		check(not combined.advance(state,{},bad,DT,material).valid,"missing distinct point air sample refused")
+	measurements.independent_drag = {"valid":result.valid,"samples":calls.size()}
+
+
+func test_legacy_phase_cache() -> void:
+	var shared = Atmosphere.new()
+	var fresh = Atmosphere.new()
+	for preset_id: String in ["gusts","storm","thermals","clear"]:
+		var config: Dictionary = Atmosphere.preset(preset_id)
+		config.seed = 713
+		check(shared.configure(config),"legacy phase configuration "+preset_id)
+		for seconds: float in [0.0,0.5,0.5,8.0,0.5,100.0]:
+			for index: int in range(8):
+				var point := Vector2(index*149,index*89)
+				check(fresh.configure(config),"uncached reference config")
+				var a: Dictionary = shared.sample(point,seconds)
+				var b: Dictionary = fresh.sample(point,seconds)
+				a.erase("sample_usec")
+				b.erase("sample_usec")
+				check(a==b,"same phase exact point receipt after retune/backward time")
+		config.seed = 29
+		check(shared.configure(config) and fresh.configure(config),"legacy same-time retune")
+		check(shared.sample(Vector2(200,200),100.0).wind==fresh.sample(Vector2(200,200),100.0).wind,
+			"configuration change invalidates phase at unchanged time")
+
+
 func test_bounded_stress() -> void:
 	var flight = Flight.new()
 	flight.configure({"model": "surfaces"})
@@ -623,6 +705,8 @@ func run() -> void:
 	test_manual_pressure_authority()
 	test_wind_sample_consistency()
 	test_renaissance_expeditions()
+	test_single_step_preparation()
+	test_legacy_phase_cache()
 	test_bounded_stress()
 	var report: Dictionary = {"suite": "pixelflyers_flight_model", "engine": Engine.get_version_info().string,
 		"assertions": assertions, "failures": failures, "passed": failures.is_empty(),
