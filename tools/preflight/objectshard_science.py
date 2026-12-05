@@ -60,7 +60,7 @@ def apparatus(lane, probe=False):
         '\t\thits += 1',
     ]
     if probe:
-        lines[8] = '\tvar selected: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://m5_science_preflight_input.json"))'
+        lines[7] = '\tvar selected: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://m5_science_preflight_input.json"))'
     if lane == "compact_rest":
         lines += ['\t\tadmission = compact_rest_preflight(entry,selected.admission_contract)',
                   '\t\tif entry.input.compact_expected_admitted:',
