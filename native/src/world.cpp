@@ -1865,6 +1865,65 @@ Material World::stored_material(std::int64_t x, std::int64_t y) const noexcept {
     return material_at(x, y);
 }
 
+bool World::copy_stored_authoring_row(std::int64_t x, std::int64_t y,
+    std::span<Material> materials, std::span<std::uint16_t> bodies) const noexcept {
+    const auto count = materials.size();
+    if (tick_failed_ || tick_in_progress_ || count == 0 || count > 4096U ||
+        bodies.size() != count ||
+        x > std::numeric_limits<std::int64_t>::max() - static_cast<std::int64_t>(count - 1U))
+        return false;
+
+    // Walk resident chunk-row runs, including the same Empty value as
+    // stored_material for missing chunks. Chunk storage may have state/epoch
+    // bits, so copy decoded material values, not the raw cell bytes.
+    std::size_t processed = 0;
+    while (processed < count) {
+        const auto first = address(x + static_cast<std::int64_t>(processed), y);
+        const auto* chunk = find_chunk(first.chunk);
+        const auto run = std::min(count - processed,
+            static_cast<std::size_t>(config_.chunk_size - first.local_x));
+        auto* out = materials.data() + processed;
+        if (chunk == nullptr) {
+            std::fill_n(out, run, Material::Empty);
+        } else {
+            for (std::size_t i = 0; i < run; ++i)
+                out[i] = chunk->cells[first.index + i].material_value();
+        }
+        processed += run;
+    }
+
+    // Intersect the requested row with the authoritative dense actor mask.
+    // Unsigned subtraction is well-defined even for opposite int64 extremes;
+    // only narrow a distance after proving it fits the bounded row/domain.
+    std::fill(bodies.begin(), bodies.end(), std::uint16_t{0});
+    const auto& mask = *transient_obstacles_;
+    if (mask.region.width <= 0 || mask.region.height <= 0 ||
+        y < mask.region.y) return true;
+    const auto local_y = static_cast<std::uint64_t>(y) -
+                         static_cast<std::uint64_t>(mask.region.y);
+    if (local_y >= static_cast<std::uint64_t>(mask.region.height)) return true;
+    std::size_t leading = 0;
+    if (x < mask.region.x) {
+        const auto gap = static_cast<std::uint64_t>(mask.region.x) -
+                         static_cast<std::uint64_t>(x);
+        if (gap >= count) return true;
+        leading = static_cast<std::size_t>(gap);
+    }
+    const auto first_x = x + static_cast<std::int64_t>(leading);
+    const auto local_x = static_cast<std::uint64_t>(first_x) -
+                         static_cast<std::uint64_t>(mask.region.x);
+    const auto width = static_cast<std::uint64_t>(mask.region.width);
+    if (local_x >= width) return true;
+    // configure_transient_obstacles already checks width*height against
+    // size_t and provisions body_ids. Retain the scalar query's bounds guard.
+    const auto first_index = static_cast<std::size_t>(local_y * width + local_x);
+    if (first_index >= mask.body_ids.size()) return true;
+    const auto run = std::min({count - leading,
+        static_cast<std::size_t>(width - local_x), mask.body_ids.size() - first_index});
+    std::copy_n(mask.body_ids.data() + first_index, run, bodies.data() + leading);
+    return true;
+}
+
 std::uint16_t World::stored_state_a(std::int64_t x, std::int64_t y) const noexcept {
     const auto target = address(x, y);
     const auto* chunk = find_chunk(target.chunk);

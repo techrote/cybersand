@@ -3,6 +3,7 @@ extends Control
 # Presentation only: pointer/World authority remains with the existing host.
 # Preview IDs come from the copied native-material packet, never RG8 pixels.
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
+const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
 const MAX_PREVIEW_CELLS: int = 16384
 const MAX_MATERIAL_SPANS: int = 16384
 const PREVIEW := Color(0.35, 0.85, 1.0, 0.36)
@@ -28,6 +29,10 @@ var _stroke_cells: Dictionary = {}
 var _stroke_spans: Array[Rect2i] = []
 var _stroke_bounds := Rect2i()
 var _stroke_bounds_only: bool = false
+var _procedural_key: Array = []
+var _procedural_clip: Dictionary = {}
+var _procedural_plan: Dictionary = {}
+var _procedural_spans: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -46,6 +51,10 @@ func _process(_delta: float) -> void:
 
 func invalidate() -> void:
 	_line_key.clear()
+	_procedural_key.clear()
+	_procedural_clip={}
+	_procedural_plan={}
+	_procedural_spans.clear()
 	_clipboard = {}
 	_reset_stroke()
 	queue_redraw()
@@ -78,6 +87,10 @@ func _draw() -> void:
 	var tint: Color = ERASE if erasing else PREVIEW
 	var edge: Color = Color(1.0, 0.6, 0.5, 0.95) if erasing else EDGE
 	var radius: int = editor.radius()
+	if tool in Procedural.TOOLS and not erasing:
+		_draw_procedural(tool,cursor,radius,edge)
+		_reset_stroke()
+		return
 	if tool == "Paste":
 		_draw_paste(cursor, editor.clipboard)
 		_reset_stroke()
@@ -99,9 +112,9 @@ func _draw() -> void:
 		_draw_stroke(editor.stroke, radius, tint, edge)
 	else:
 		_reset_stroke()
-	if tool in ["Brush", "Eraser", "Line"]:
-		var from_cell: Vector2i = editor.anchor if editor.dragging and tool == "Line" else cursor
-		_draw_line_preview(from_cell, cursor, radius, tint, edge)
+	if tool in ["Brush", "Eraser", "Line", "Taper Line"]:
+		var from_cell: Vector2i = editor.anchor if editor.dragging and tool in ["Line", "Taper Line"] else cursor
+		_draw_line_preview(from_cell, cursor, radius, tint, edge, tool == "Taper Line" and not erasing)
 	elif tool == "Fill":
 		var centre: Vector2 = _point(Vector2(cursor) + Vector2(0.5, 0.5))
 		draw_line(centre - Vector2(6, 0), centre + Vector2(6, 0), edge, 1.0)
@@ -158,14 +171,14 @@ func _reasonable_preview(a: Vector2i, b: Vector2i, radius: int) -> bool:
 	return (absi(a.x - b.x) + absi(a.y - b.y) + diameter) * diameter <= MAX_PREVIEW_CELLS
 
 
-func _draw_line_preview(a: Vector2i, b: Vector2i, radius: int, tint: Color, edge: Color) -> void:
-	var key: Array = [a, b, radius, _extent]
+func _draw_line_preview(a: Vector2i, b: Vector2i, radius: int, tint: Color, edge: Color, taper: bool = false) -> void:
+	var key: Array = [a, b, radius, _extent, taper]
 	if key != _line_key:
 		_line_key = key
 		_line_spans.clear()
 		_line_bounds_only = not _reasonable_preview(a, b, radius)
 		if not _line_bounds_only:
-			var plan: Dictionary = Shapes.line(a, b, radius, _extent, MAX_PREVIEW_CELLS)
+			var plan: Dictionary = Shapes.line(a, b, radius, _extent, MAX_PREVIEW_CELLS, taper)
 			_line_bounds_only = not plan.get("accepted", false)
 			if not _line_bounds_only:
 				_line_spans = _cell_spans(plan.cells)
@@ -251,6 +264,56 @@ func _draw_stroke(points: Array[Vector2i], radius: int, tint: Color, edge: Color
 		_stroke_spans = _cell_spans(cells)
 	for span: Rect2i in _stroke_spans:
 		_draw_region(span, tint)
+
+
+func _draw_procedural(tool: String,to: Vector2i,radius: int,edge: Color) -> void:
+	var from: Vector2i = editor.anchor if editor.dragging else to
+	var p: Dictionary = editor.procedural_options
+	var clip: Dictionary = editor.clipboard
+	var selection: Rect2i = editor.selection
+	var region: Rect2i = Procedural.bounds(tool,from,to,radius,_extent,p,clip,selection)
+	if not region.has_area(): return
+	if not Rect2i(Vector2i.ZERO,_extent).encloses(region):
+		_draw_region(region,Color.TRANSPARENT,Color(1.0,0.35,0.3,0.95))
+		_note(to,"outside canvas")
+		return
+	# Replacement must capture actual stored IDs on release. Bounds are not
+	# presented as an exact affected-cell preview before source capture.
+	if tool=="Replace Material":
+		_draw_region(region,Color(0.6,0.7,1.0,0.12),edge)
+		_note(to,"replace: capture on release")
+		return
+	if region.get_area()>MAX_PREVIEW_CELLS:
+		_draw_region(region,Color.TRANSPARENT,edge)
+		_note(to,"bounds preview · %d cells max" % region.get_area())
+		return
+	var key: Array = [tool,from,to,radius,_extent,editor.material_id,p.duplicate(),selection]
+	if key!=_procedural_key or not is_same(_procedural_clip,clip):
+		_procedural_key=key
+		_procedural_clip=clip
+		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.material_id),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
+		_procedural_spans.clear()
+		if _procedural_plan.get("accepted",false):
+			var cells: PackedInt32Array = _procedural_plan.cells
+			var i: int = 0
+			while i<cells.size():
+				var start: int = cells[i]
+				var y: int = cells[i+1]
+				var material: int = cells[i+2]
+				var finish: int = start+1
+				i+=3
+				while i<cells.size() and cells[i]==finish and cells[i+1]==y and cells[i+2]==material:
+					finish+=1
+					i+=3
+				_procedural_spans.append({"region":Rect2i(start,y,finish-start,1),"material":material})
+	if not _procedural_plan.get("accepted",false):
+		_draw_region(region,Color.TRANSPARENT,Color(1.0,0.35,0.3,0.95))
+		_note(to,"preview refused")
+		return
+	for span: Dictionary in _procedural_spans:
+		_draw_region(span.region,_material_tint(int(span.material)))
+	_draw_region(region,Color.TRANSPARENT,edge)
+	_note(to,"%d cells" % int(_procedural_plan.count))
 
 
 func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
