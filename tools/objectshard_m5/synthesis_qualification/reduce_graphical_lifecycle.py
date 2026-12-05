@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+from collections import Counter
 from pathlib import Path
 from canonical import digest_value, require
 from reduce_engine import atoms, capture, close
@@ -329,9 +330,18 @@ def reduce_report(report):
                 digest_value(row["transaction"]) == digest_value(item["observation"]["transaction"]) and
                 digest_value(row["completed_tick"]) == case["final"]["tick"], "Final child disposal identity or acknowledgement differs")
     inputs = report["inputs"]
-    require(inputs and {row["kind"] for row in inputs} == {"button", "mouse"} and
-            all(row.get("label", "") not in ("Complete pending transfer", "Resume") for row in inputs),
-            "Lifecycle skipped bounded pumping or enabled autonomous physical advancement")
+    require(inputs and {row["kind"] for row in inputs} == {"button", "mouse"}, "Actual control inputs missing")
+    buttons = Counter(row["label"] for row in inputs if row["kind"] == "button")
+    require(buttons == Counter({"Reset selected scenario": 1, "Promote painted structures": 1,
+            "Release compact": 2, "Impulse selected": 4, "Single interval": intervals - 4,
+            "Cut compact cell": 2, "Retire if eligible": len(case["rest_attempts"])}),
+            "Actual declared button population changed")
+    mouse = [row for row in inputs if row["kind"] == "mouse"]
+    tools = [6] * 18 + [1, 1, 0, 0, 0, 0, 0, 3, 3, 3, 0]
+    require(len(mouse) == 2 * len(tools) and all(
+            mouse[2 * index]["tool"] == mouse[2 * index + 1]["tool"] == tool and
+            mouse[2 * index]["pressed"] is True and mouse[2 * index + 1]["pressed"] is False
+            for index, tool in enumerate(tools)), "Actual rectangle/cut/selection/paint input population changed")
     captures = report["captures"]
     if report["rendering_requested"]:
         require(report["display"] != "headless" and report["renderer"] == "gl_compatibility" and
@@ -371,9 +381,23 @@ def reduce_report(report):
                 "Visible stages do not match actual retirement and reused capacity")
     else:
         require(captures == [], "Unrequested render evidence")
-    require(report["checks"] >= 537, "Actual assertion population unexpectedly reduced")
+    pump_groups = ("authoring", "transfers", "recuts", "retirements", "continued_painting")
+    pump_calls = sum(len(case[group]) for group in pump_groups)
+    pump_operations = sum(len(row["frames"]) for group in pump_groups for row in case[group])
+    refused = sum(row["receipt"].get("accepted") is not True for row in case["rest_attempts"])
+    # Seventeen fixed checks: blank/promotion/cuts/final-paint (4), two full
+    # selections + transfers + compact selections + completed recuts (8), two
+    # admitted retirements (2), bounded natural closure (1), final owner/lease
+    # cleanup (2). Every variable control/frame/interval/refusal is counted
+    # from the independently validated population, not an observed rest time.
+    assertion_population = {"fixed": 17, "input_events": len(inputs), "pump_calls": pump_calls,
+                            "pump_operations": pump_operations, "render_boundaries": 2 * len(captures),
+                            "completed_intervals": intervals, "natural_refusals": refused}
+    expected_checks = sum(assertion_population.values())
+    require(report["checks"] == expected_checks, "Actual assertion population differs from declared controls and frontiers")
     return {"schema": "cybersand.m5.graphical-lifecycle-reduction.v1", "ok": True, "evidence_reduction": "PASS",
             "functional_checks": report["checks"], "actual_native_intervals": intervals, "independent_snapshots": observed,
+            "assertion_population": assertion_population,
             "recuts": recuts, "natural_retirements": retirements, "slot_reuses": reuses,
             "natural_refusals": sum(row["receipt"].get("accepted") is not True for row in case["rest_attempts"]),
             "natural_wait_intervals": len(case["natural_intervals"]), "captures": len(captures),
@@ -405,6 +429,8 @@ def adverse(report):
         ("owner_resource_cleanup_missing", lambda r: r["record"].update(helper_empty=False)),
         ("final_child_disposal_missing", lambda r: r["record"]["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"].pop()),
         ("final_child_not_freed", lambda r: r["record"]["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"][-1].update(body_freed=False)),
+        ("missing_actual_input", lambda r: r["inputs"].pop()),
+        ("reduced_assertion_population", lambda r: r.update(checks=r["checks"] - 1)),
     ]
     if report["rendering_requested"]:
         mutations += [
