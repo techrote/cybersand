@@ -1,0 +1,14 @@
+{
+  "schema": "ci-renaissance-original-evidence-bundles-v1",
+  "bundles": [
+    {
+      "filename": "cybersand-ci-renaissance-original-evidence-checkpoint-001.tar.gz",
+      "bytes": 73329909,
+      "sha256": "90e5a17b88e03047c669c8da8fa4f4e95ecc67fac9400f450fbdb48211f7b92f",
+      "files": 492,
+      "scope": "Historical originals, accepted-main baseline and retry, first extension proof, corrected Windows proof, local controls; predates later dependency/checkout/full-candidate results",
+      "manifest_sha256": "408930e9662764fbb5b70f28ad85a95f9efe00673713e549c045e660f19a38ce"
+    }
+  ],
+  "retention": "Original archives retained whole. Source/dossier remain in Git; raw logs, archives and generated runtimes are separate downloadable evidence."
+}

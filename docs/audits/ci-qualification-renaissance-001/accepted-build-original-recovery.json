@@ -1,0 +1,895 @@
+{
+  "schema": "ci-renaissance-accepted-build-recovery-v1",
+  "method": "Original ZIP digest, raw receipts/logs/scientific outputs, clean source before/after, identical host and command/test inventories independently checked",
+  "records": [
+    {
+      "artifact": {
+        "id": 14731021438,
+        "name": "ci-opt003-soliding-soliding-asan-44961498877-1",
+        "digest": "sha256:3cd95df73c231f7b305f8b8c724f460528625a56cce0836c4fe7685d8d5d54b3",
+        "size_in_bytes": 81290,
+        "workflow_run": {
+          "id": 44961498877,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "ci/ci-opt-003-soliding-proof-20261121",
+          "head_sha": "fd4921ace2c4f97f06c70b887778b2366d7a9f0f"
+        }
+      },
+      "proof_source": {
+        "fingerprints": {
+          ".github/workflows/ci-opt003-soliding-proof.yml": "fbbbd2e974d93379efcb36b8302d353885e9cf5a7c6a7b8f968b5d045d04c9c6",
+          "tools/ci/ci_opt003_soliding_proof/README.md": "08e1c4bd8869bb50e9efc5a964e71e18dbe29d511fb68733d1d7c386caa679eb",
+          "tools/ci/ci_opt003_soliding_proof/common.py": "4a74cfee014a3555e8192974e11bd1f8062fbc090815f49c6d8818db3aefb8df",
+          "tools/ci/ci_opt003_soliding_proof/compare_pair.py": "ab0be75fd3cd58d0af24a2bd44b9dff392bbb6c73ab8729217b53c40dd6a573a",
+          "tools/ci/ci_opt003_soliding_proof/proof.py": "a878536d26f892e7037b8ad334a47e7dae479ba97902e70a83bf68751c1f45f9",
+          "tools/ci/ci_opt003_soliding_proof/run_arm.sh": "535716cf96f048d39e143b90e9e1af38dd6525b04fc085a0e336e2575d820ad0",
+          "tools/ci/ci_opt003_soliding_proof/test_compare_pair.py": "3fd7e44e5569c9f5a77b98fea8617bc6b285e7e246e0a3e73bf148fef86b68c1"
+        },
+        "sha": "fd4921ace2c4f97f06c70b887778b2366d7a9f0f",
+        "tree": "c0ef9677e8f3d652c0b4ab19b25b721e1b974219"
+      },
+      "run_id": 44961498877,
+      "attempt": 1,
+      "suite": "soliding-asan",
+      "arms": {
+        "baseline": {
+          "source": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+          "tree": "1232a6e825561ce8b5cd125e1bad7fa6aa7e1590",
+          "family_seconds": 1285.2321405760001,
+          "commands": [
+            {
+              "label": "build-settled-regions-sanitized",
+              "argv": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "build/test_settled_regions_sanitized"
+              ],
+              "seconds": 578.847723928
+            },
+            {
+              "label": "build-soliding-sanitized",
+              "argv": [
+                "make",
+                "build/test_soliding_lifecycle_sanitized",
+                "build/test_settled_discovery_sanitized",
+                "build/test_settled_regions_sanitized",
+                "build/test_settled_world_discovery_sanitized",
+                "build/test_stage3b_runtime_storage_sanitized",
+                "build/test_stage3b_bounded_spatial_index_sanitized",
+                "build/test_stage3b_sparse_mutation_witness_sanitized",
+                "build/test_stage3b_sparse_activity_deadline_sanitized"
+              ],
+              "seconds": 703.5645546320001
+            },
+            {
+              "label": "soliding-sanitize",
+              "argv": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "make",
+                "soliding-sanitize"
+              ],
+              "seconds": 1.91220399000008
+            }
+          ],
+          "observed_tests": {
+            "ordered": [
+              "./build/test_soliding_lifecycle_sanitized",
+              "./build/test_settled_discovery_sanitized",
+              "./build/test_settled_regions_sanitized",
+              "./build/test_settled_world_discovery_sanitized",
+              "./build/test_stage3b_runtime_storage_sanitized",
+              "./build/test_stage3b_bounded_spatial_index_sanitized",
+              "./build/test_stage3b_sparse_mutation_witness_sanitized",
+              "./build/test_stage3b_sparse_activity_deadline_sanitized"
+            ]
+          },
+          "verified_raw_command_files": 12,
+          "verified_scientific_outputs": 0,
+          "original_receipt_sha256": "1449f75f5b09116064f64dd16f5614194659c1e058d38796f10a223ad64784c8",
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "environment": {
+              "CC": "gcc-13",
+              "CXX": "g++-13",
+              "CYBERSAND_CI_WATCHDOG_SCALE": "1",
+              "GNUMAKEFLAGS": "",
+              "MAKEFILES": "",
+              "MAKEFLAGS": "",
+              "MFLAGS": ""
+            },
+            "image": "ubuntu24",
+            "image_version": "20261116.376.1",
+            "job": "pair",
+            "logical_cpu_count": 4,
+            "runner_environment": "github-hosted",
+            "runner_name_sha256": "4a07ef5d0f716efce95eadb679ad19e4ff5baa50fd1e82c9b81f6c2536f42b32",
+            "runner_os": "Linux",
+            "tools": {
+              "g++-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+                "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                "target": "x86_64-linux-gnu",
+                "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "gcc-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+                "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                "target": "x86_64-linux-gnu",
+                "version": "gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "ld": {
+                "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+                "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+              },
+              "make": {
+                "path": "/usr/bin/make",
+                "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+                "version": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n"
+              }
+            }
+          }
+        },
+        "candidate": {
+          "source": "cd32ed95b1c3da1d5e8bbecc8020f68e13fe1d55",
+          "tree": "062f8ec0df0e9f1cb548c11860968301cad0ae16",
+          "family_seconds": 809.2501570490001,
+          "commands": [
+            {
+              "label": "build-settled-regions-sanitized",
+              "argv": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "build/test_settled_regions_sanitized"
+              ],
+              "seconds": 584.297976281
+            },
+            {
+              "label": "build-soliding-sanitized",
+              "argv": [
+                "make",
+                "build/test_soliding_lifecycle_sanitized",
+                "build/test_settled_discovery_sanitized",
+                "build/test_settled_regions_sanitized",
+                "build/test_settled_world_discovery_sanitized",
+                "build/test_stage3b_runtime_storage_sanitized",
+                "build/test_stage3b_bounded_spatial_index_sanitized",
+                "build/test_stage3b_sparse_mutation_witness_sanitized",
+                "build/test_stage3b_sparse_activity_deadline_sanitized"
+              ],
+              "seconds": 222.70223748099988
+            },
+            {
+              "label": "soliding-sanitize",
+              "argv": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "make",
+                "soliding-sanitize"
+              ],
+              "seconds": 1.8576057919999585
+            }
+          ],
+          "observed_tests": {
+            "ordered": [
+              "./build/test_soliding_lifecycle_sanitized",
+              "./build/test_settled_discovery_sanitized",
+              "./build/test_settled_regions_sanitized",
+              "./build/test_settled_world_discovery_sanitized",
+              "./build/test_stage3b_runtime_storage_sanitized",
+              "./build/test_stage3b_bounded_spatial_index_sanitized",
+              "./build/test_stage3b_sparse_mutation_witness_sanitized",
+              "./build/test_stage3b_sparse_activity_deadline_sanitized"
+            ]
+          },
+          "verified_raw_command_files": 12,
+          "verified_scientific_outputs": 0,
+          "original_receipt_sha256": "28a1f9b51aa1316524c1ee41eaa1e10eaae9258ff63f83c87b7a9ccbbab78be6",
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "environment": {
+              "CC": "gcc-13",
+              "CXX": "g++-13",
+              "CYBERSAND_CI_WATCHDOG_SCALE": "1",
+              "GNUMAKEFLAGS": "",
+              "MAKEFILES": "",
+              "MAKEFLAGS": "",
+              "MFLAGS": ""
+            },
+            "image": "ubuntu24",
+            "image_version": "20261116.376.1",
+            "job": "pair",
+            "logical_cpu_count": 4,
+            "runner_environment": "github-hosted",
+            "runner_name_sha256": "4a07ef5d0f716efce95eadb679ad19e4ff5baa50fd1e82c9b81f6c2536f42b32",
+            "runner_os": "Linux",
+            "tools": {
+              "g++-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+                "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                "target": "x86_64-linux-gnu",
+                "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "gcc-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+                "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                "target": "x86_64-linux-gnu",
+                "version": "gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "ld": {
+                "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+                "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+              },
+              "make": {
+                "path": "/usr/bin/make",
+                "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+                "version": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n"
+              }
+            }
+          }
+        }
+      },
+      "seconds_saved": 475.981983527,
+      "percent_saved": 37.03470902258016,
+      "reviewed_command_delta": "No outer command argument changes",
+      "status": "originals independently authenticated",
+      "scope": "paired-family-only",
+      "limitation": "One baseline-then-candidate cold same-worker pair; no percentile or population speedup claim. Family elapsed times exclude hosted setup, queue, capture and upload; obtain job runner-minutes separately."
+    },
+    {
+      "artifact": {
+        "id": 14730300616,
+        "name": "ci-opt003-soliding-soliding-normal-44961498877-1",
+        "digest": "sha256:350a46cfd441cd24920829231a05ffb6c6a60614c7c6aeea198fb9d36e19d413",
+        "size_in_bytes": 207765,
+        "workflow_run": {
+          "id": 44961498877,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "ci/ci-opt-003-soliding-proof-20261121",
+          "head_sha": "fd4921ace2c4f97f06c70b887778b2366d7a9f0f"
+        }
+      },
+      "proof_source": {
+        "fingerprints": {
+          ".github/workflows/ci-opt003-soliding-proof.yml": "fbbbd2e974d93379efcb36b8302d353885e9cf5a7c6a7b8f968b5d045d04c9c6",
+          "tools/ci/ci_opt003_soliding_proof/README.md": "08e1c4bd8869bb50e9efc5a964e71e18dbe29d511fb68733d1d7c386caa679eb",
+          "tools/ci/ci_opt003_soliding_proof/common.py": "4a74cfee014a3555e8192974e11bd1f8062fbc090815f49c6d8818db3aefb8df",
+          "tools/ci/ci_opt003_soliding_proof/compare_pair.py": "ab0be75fd3cd58d0af24a2bd44b9dff392bbb6c73ab8729217b53c40dd6a573a",
+          "tools/ci/ci_opt003_soliding_proof/proof.py": "a878536d26f892e7037b8ad334a47e7dae479ba97902e70a83bf68751c1f45f9",
+          "tools/ci/ci_opt003_soliding_proof/run_arm.sh": "535716cf96f048d39e143b90e9e1af38dd6525b04fc085a0e336e2575d820ad0",
+          "tools/ci/ci_opt003_soliding_proof/test_compare_pair.py": "3fd7e44e5569c9f5a77b98fea8617bc6b285e7e246e0a3e73bf148fef86b68c1"
+        },
+        "sha": "fd4921ace2c4f97f06c70b887778b2366d7a9f0f",
+        "tree": "c0ef9677e8f3d652c0b4ab19b25b721e1b974219"
+      },
+      "run_id": 44961498877,
+      "attempt": 1,
+      "suite": "soliding-normal",
+      "arms": {
+        "baseline": {
+          "source": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+          "tree": "1232a6e825561ce8b5cd125e1bad7fa6aa7e1590",
+          "family_seconds": 190.81170139,
+          "commands": [
+            {
+              "label": "soliding-test",
+              "argv": [
+                "make",
+                "soliding-test"
+              ],
+              "seconds": 153.17193296199997
+            },
+            {
+              "label": "soliding-benchmark-smoke",
+              "argv": [
+                "make",
+                "soliding-benchmark-smoke"
+              ],
+              "seconds": 1.5882645369999864
+            },
+            {
+              "label": "soliding-stage3b-validation-apparatus-test",
+              "argv": [
+                "make",
+                "soliding-stage3b-validation-apparatus-test"
+              ],
+              "seconds": 0.6239144970000439
+            },
+            {
+              "label": "soliding-stage3-cost-smoke",
+              "argv": [
+                "make",
+                "soliding-stage3-cost-smoke"
+              ],
+              "seconds": 31.390450289
+            }
+          ],
+          "observed_tests": {
+            "ordered": [
+              "./build/test_soliding_lifecycle",
+              "./build/test_settled_discovery",
+              "./build/test_settled_regions",
+              "./build/test_settled_world_discovery",
+              "./build/test_stage3b_runtime_storage",
+              "./build/test_stage3b_bounded_spatial_index",
+              "./build/test_stage3b_sparse_mutation_witness",
+              "./build/test_stage3b_sparse_activity_deadline"
+            ]
+          },
+          "verified_raw_command_files": 15,
+          "verified_scientific_outputs": 2,
+          "original_receipt_sha256": "b54664d362e0227dfbf19116e48deef81bf058f082d68ff309b32f0db708348b",
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "environment": {
+              "CC": "gcc-13",
+              "CXX": "g++-13",
+              "CYBERSAND_CI_WATCHDOG_SCALE": "1",
+              "GNUMAKEFLAGS": "",
+              "MAKEFILES": "",
+              "MAKEFLAGS": "",
+              "MFLAGS": ""
+            },
+            "image": "ubuntu24",
+            "image_version": "20261116.376.1",
+            "job": "pair",
+            "logical_cpu_count": 4,
+            "runner_environment": "github-hosted",
+            "runner_name_sha256": "222bc1ef6c46eb0e820b158e6e70d01e7eae2b0d9b4a0ba09a23de61644eb35b",
+            "runner_os": "Linux",
+            "tools": {
+              "g++-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+                "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                "target": "x86_64-linux-gnu",
+                "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "gcc-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+                "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                "target": "x86_64-linux-gnu",
+                "version": "gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "ld": {
+                "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+                "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+              },
+              "make": {
+                "path": "/usr/bin/make",
+                "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+                "version": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n"
+              }
+            }
+          }
+        },
+        "candidate": {
+          "source": "cd32ed95b1c3da1d5e8bbecc8020f68e13fe1d55",
+          "tree": "062f8ec0df0e9f1cb548c11860968301cad0ae16",
+          "family_seconds": 108.00614587799998,
+          "commands": [
+            {
+              "label": "soliding-test",
+              "argv": [
+                "make",
+                "soliding-test"
+              ],
+              "seconds": 71.423789914
+            },
+            {
+              "label": "soliding-benchmark-smoke",
+              "argv": [
+                "make",
+                "soliding-benchmark-smoke"
+              ],
+              "seconds": 1.551776695000001
+            },
+            {
+              "label": "soliding-stage3b-validation-apparatus-test",
+              "argv": [
+                "make",
+                "soliding-stage3b-validation-apparatus-test"
+              ],
+              "seconds": 0.6477548650000244
+            },
+            {
+              "label": "soliding-stage3-cost-smoke",
+              "argv": [
+                "make",
+                "soliding-stage3-cost-smoke"
+              ],
+              "seconds": 30.243580036000026
+            }
+          ],
+          "observed_tests": {
+            "ordered": [
+              "./build/test_soliding_lifecycle",
+              "./build/test_settled_discovery",
+              "./build/test_settled_regions",
+              "./build/test_settled_world_discovery",
+              "./build/test_stage3b_runtime_storage",
+              "./build/test_stage3b_bounded_spatial_index",
+              "./build/test_stage3b_sparse_mutation_witness",
+              "./build/test_stage3b_sparse_activity_deadline"
+            ]
+          },
+          "verified_raw_command_files": 15,
+          "verified_scientific_outputs": 2,
+          "original_receipt_sha256": "66d3914ae0ecbbbce4239698049da05e9fb9ea19a4a45b66248982798aa58346",
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "environment": {
+              "CC": "gcc-13",
+              "CXX": "g++-13",
+              "CYBERSAND_CI_WATCHDOG_SCALE": "1",
+              "GNUMAKEFLAGS": "",
+              "MAKEFILES": "",
+              "MAKEFLAGS": "",
+              "MFLAGS": ""
+            },
+            "image": "ubuntu24",
+            "image_version": "20261116.376.1",
+            "job": "pair",
+            "logical_cpu_count": 4,
+            "runner_environment": "github-hosted",
+            "runner_name_sha256": "222bc1ef6c46eb0e820b158e6e70d01e7eae2b0d9b4a0ba09a23de61644eb35b",
+            "runner_os": "Linux",
+            "tools": {
+              "g++-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+                "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                "target": "x86_64-linux-gnu",
+                "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "gcc-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+                "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                "target": "x86_64-linux-gnu",
+                "version": "gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "ld": {
+                "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+                "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+              },
+              "make": {
+                "path": "/usr/bin/make",
+                "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+                "version": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n"
+              }
+            }
+          }
+        }
+      },
+      "seconds_saved": 82.80555551200001,
+      "percent_saved": 43.39647668816377,
+      "reviewed_command_delta": "No outer command argument changes",
+      "status": "originals independently authenticated",
+      "scope": "paired-family-only",
+      "limitation": "One baseline-then-candidate cold same-worker pair; no percentile or population speedup claim. Family elapsed times exclude hosted setup, queue, capture and upload; obtain job runner-minutes separately."
+    },
+    {
+      "artifact": {
+        "id": 14732380696,
+        "name": "ci-opt003-worldgen-runtime-44963259696-1",
+        "digest": "sha256:9411292cbcf416dd56600c37e3e19d85c9b3ca4e1fdf885e6b2bff4cbd4e5238",
+        "size_in_bytes": 443487,
+        "workflow_run": {
+          "id": 44963259696,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "ci/ci-opt-003-worldgen-runtime-proof-20261121",
+          "head_sha": "cc22fb8ffbba2a7c18a0bc1c0ad60413ad5c3147"
+        }
+      },
+      "proof_source": {
+        "fingerprints": {
+          ".github/workflows/ci-opt003-worldgen-runtime-proof.yml": "33da340a4395e5df339abb61a26d20844cf8a0a823b0bca9acd7be5ba41a4cc6",
+          "tools/ci/ci_opt003_worldgen_runtime_proof/README.md": "e416eb78ea616207b769ba83b76622bd4cd583bd0c6f435db74a78c66d8f20dc",
+          "tools/ci/ci_opt003_worldgen_runtime_proof/common.py": "8263b339bde686eb41dc3d4de1471ecbe60ac79e47b0b5075b269b6018c750d4",
+          "tools/ci/ci_opt003_worldgen_runtime_proof/compare_pair.py": "6579cc7476996764cb21b4bfabd90bd3948d55c5e1d1c7c29b10e3c31c06a7a5",
+          "tools/ci/ci_opt003_worldgen_runtime_proof/proof.py": "d47fc2519b382bdbda96cfec6043059a3d09c1c5d47b59a2c57fc62bf1ba8818",
+          "tools/ci/ci_opt003_worldgen_runtime_proof/run_arm.sh": "9e751281223e25f0d04c99d8ac1d42aa3847a226fbca3611bc072d7d40be1e84",
+          "tools/ci/ci_opt003_worldgen_runtime_proof/test_compare_pair.py": "29dbbc08c97e2e5e17fb7a7344f66a2c0c7d8837ebe7fbed87f7ad8d3044f77a"
+        },
+        "sha": "cc22fb8ffbba2a7c18a0bc1c0ad60413ad5c3147",
+        "tree": "915d0be2d54adafa23637023c009044c9e5ce9a4"
+      },
+      "run_id": 44963259696,
+      "attempt": 1,
+      "suite": "worldgen",
+      "arms": {
+        "baseline": {
+          "source": "cd32ed95b1c3da1d5e8bbecc8020f68e13fe1d55",
+          "tree": "062f8ec0df0e9f1cb548c11860968301cad0ae16",
+          "family_seconds": 1748.6402667920001,
+          "commands": [
+            {
+              "label": "physics-characterisation-sanitize",
+              "argv": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+                "make",
+                "physics-characterisation-sanitize"
+              ],
+              "seconds": 98.95050707799999
+            },
+            {
+              "label": "worldgen-test",
+              "argv": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "worldgen-test"
+              ],
+              "seconds": 241.54531365999998
+            },
+            {
+              "label": "worldgen-sanitize",
+              "argv": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "worldgen-sanitize"
+              ],
+              "seconds": 1407.494205153
+            }
+          ],
+          "observed_tests": {
+            "worldgen-sanitize": {
+              "observed": [
+                "build/test_megatruss_station_sanitized",
+                "build/test_seeded_typology_megablock_sanitized",
+                "build/test_metabolist_spine_sanitized",
+                "build/test_interlaced_viaduct_sanitized",
+                "build/test_rosework_gatehouse_sanitized",
+                "build/test_interlock_brutalism_sanitized",
+                "build/test_suspended_arcology_sanitized",
+                "build/test_world_generation_sanitized",
+                "build/test_world_generation_install_sanitized",
+                "build/test_generation_fields_sanitized",
+                "build/test_generation_modifiers_sanitized",
+                "build/test_generation_typed_sanitized",
+                "build/test_generation_typed_integration_sanitized",
+                "build/test_generation_spatial_sanitized",
+                "build/test_generation_grammar_sanitized",
+                "build/test_generation_planes_sanitized"
+              ],
+              "ordered_main": [
+                "build/test_world_generation_sanitized",
+                "build/test_world_generation_install_sanitized",
+                "build/test_generation_fields_sanitized",
+                "build/test_generation_modifiers_sanitized",
+                "build/test_generation_typed_sanitized",
+                "build/test_generation_typed_integration_sanitized",
+                "build/test_generation_spatial_sanitized",
+                "build/test_generation_grammar_sanitized",
+                "build/test_generation_planes_sanitized"
+              ],
+              "independent_showcases": [
+                "build/test_megatruss_station_sanitized",
+                "build/test_seeded_typology_megablock_sanitized",
+                "build/test_metabolist_spine_sanitized",
+                "build/test_interlaced_viaduct_sanitized",
+                "build/test_rosework_gatehouse_sanitized",
+                "build/test_interlock_brutalism_sanitized",
+                "build/test_suspended_arcology_sanitized"
+              ]
+            },
+            "worldgen-test": {
+              "observed": [
+                "build/test_megatruss_station",
+                "build/test_seeded_typology_megablock",
+                "build/test_metabolist_spine",
+                "build/test_interlaced_viaduct",
+                "build/test_rosework_gatehouse",
+                "build/test_interlock_brutalism",
+                "build/test_suspended_arcology",
+                "build/test_world_generation",
+                "build/test_world_generation_install",
+                "build/test_generation_fields",
+                "build/test_generation_modifiers",
+                "build/test_generation_typed",
+                "build/test_generation_typed_integration",
+                "build/test_generation_spatial",
+                "build/test_generation_grammar",
+                "build/test_generation_planes"
+              ],
+              "ordered_main": [
+                "build/test_world_generation",
+                "build/test_world_generation_install",
+                "build/test_generation_fields",
+                "build/test_generation_modifiers",
+                "build/test_generation_typed",
+                "build/test_generation_typed_integration",
+                "build/test_generation_spatial",
+                "build/test_generation_grammar",
+                "build/test_generation_planes"
+              ],
+              "independent_showcases": [
+                "build/test_megatruss_station",
+                "build/test_seeded_typology_megablock",
+                "build/test_metabolist_spine",
+                "build/test_interlaced_viaduct",
+                "build/test_rosework_gatehouse",
+                "build/test_interlock_brutalism",
+                "build/test_suspended_arcology"
+              ]
+            }
+          },
+          "verified_raw_command_files": 12,
+          "verified_scientific_outputs": 310,
+          "original_receipt_sha256": "a9bae19fe29a32e225b66878872a48bbbff61a54ea097d402998bcbc083f9e55",
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "environment": {
+              "CC": "gcc-13",
+              "CXX": "g++-13",
+              "CYBERSAND_CI_WATCHDOG_SCALE": "1",
+              "GNUMAKEFLAGS": "",
+              "MAKEFILES": "",
+              "MAKEFLAGS": "",
+              "MFLAGS": ""
+            },
+            "image": "ubuntu24",
+            "image_version": "20261116.133.1",
+            "job": "pair",
+            "logical_cpu_count": 4,
+            "memory_kib": 16078416,
+            "nproc": 4,
+            "runner_environment": "github-hosted",
+            "runner_name_sha256": "0633cb9392dc8e0b46a3ccd6b4873b0914f540b379bd2005e380e099d026487f",
+            "runner_os": "Linux",
+            "tools": {
+              "g++-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+                "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                "target": "x86_64-linux-gnu",
+                "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "gcc-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+                "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                "target": "x86_64-linux-gnu",
+                "version": "gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "ld": {
+                "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+                "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+              },
+              "make": {
+                "path": "/usr/bin/make",
+                "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+                "version": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n"
+              }
+            }
+          }
+        },
+        "candidate": {
+          "source": "19023b4016facfda2b13b9a1503742e4a9fe1982",
+          "tree": "39b658c5de9c5e541312b5190bd5d8ba797c6bed",
+          "family_seconds": 1232.409097826,
+          "commands": [
+            {
+              "label": "physics-characterisation-sanitize",
+              "argv": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+                "make",
+                "physics-characterisation-sanitize"
+              ],
+              "seconds": 97.21171354299986
+            },
+            {
+              "label": "worldgen-test",
+              "argv": [
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "--output-sync=target",
+                "worldgen-test"
+              ],
+              "seconds": 188.02442952599995
+            },
+            {
+              "label": "worldgen-sanitize",
+              "argv": [
+                "env",
+                "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
+                "UBSAN_OPTIONS=halt_on_error=1",
+                "/usr/bin/time",
+                "-v",
+                "make",
+                "-j2",
+                "--output-sync=target",
+                "worldgen-sanitize"
+              ],
+              "seconds": 946.7405877800002
+            }
+          ],
+          "observed_tests": {
+            "worldgen-sanitize": {
+              "observed": [
+                "build/test_megatruss_station_sanitized",
+                "build/test_seeded_typology_megablock_sanitized",
+                "build/test_metabolist_spine_sanitized",
+                "build/test_interlaced_viaduct_sanitized",
+                "build/test_interlock_brutalism_sanitized",
+                "build/test_rosework_gatehouse_sanitized",
+                "build/test_suspended_arcology_sanitized",
+                "build/test_world_generation_sanitized",
+                "build/test_world_generation_install_sanitized",
+                "build/test_generation_fields_sanitized",
+                "build/test_generation_modifiers_sanitized",
+                "build/test_generation_typed_sanitized",
+                "build/test_generation_typed_integration_sanitized",
+                "build/test_generation_spatial_sanitized",
+                "build/test_generation_grammar_sanitized",
+                "build/test_generation_planes_sanitized"
+              ],
+              "ordered_main": [
+                "build/test_world_generation_sanitized",
+                "build/test_world_generation_install_sanitized",
+                "build/test_generation_fields_sanitized",
+                "build/test_generation_modifiers_sanitized",
+                "build/test_generation_typed_sanitized",
+                "build/test_generation_typed_integration_sanitized",
+                "build/test_generation_spatial_sanitized",
+                "build/test_generation_grammar_sanitized",
+                "build/test_generation_planes_sanitized"
+              ],
+              "independent_showcases": [
+                "build/test_megatruss_station_sanitized",
+                "build/test_seeded_typology_megablock_sanitized",
+                "build/test_metabolist_spine_sanitized",
+                "build/test_interlaced_viaduct_sanitized",
+                "build/test_rosework_gatehouse_sanitized",
+                "build/test_interlock_brutalism_sanitized",
+                "build/test_suspended_arcology_sanitized"
+              ]
+            },
+            "worldgen-test": {
+              "observed": [
+                "build/test_megatruss_station",
+                "build/test_seeded_typology_megablock",
+                "build/test_metabolist_spine",
+                "build/test_interlaced_viaduct",
+                "build/test_interlock_brutalism",
+                "build/test_rosework_gatehouse",
+                "build/test_suspended_arcology",
+                "build/test_world_generation",
+                "build/test_world_generation_install",
+                "build/test_generation_fields",
+                "build/test_generation_modifiers",
+                "build/test_generation_typed",
+                "build/test_generation_typed_integration",
+                "build/test_generation_spatial",
+                "build/test_generation_grammar",
+                "build/test_generation_planes"
+              ],
+              "ordered_main": [
+                "build/test_world_generation",
+                "build/test_world_generation_install",
+                "build/test_generation_fields",
+                "build/test_generation_modifiers",
+                "build/test_generation_typed",
+                "build/test_generation_typed_integration",
+                "build/test_generation_spatial",
+                "build/test_generation_grammar",
+                "build/test_generation_planes"
+              ],
+              "independent_showcases": [
+                "build/test_megatruss_station",
+                "build/test_seeded_typology_megablock",
+                "build/test_metabolist_spine",
+                "build/test_interlaced_viaduct",
+                "build/test_rosework_gatehouse",
+                "build/test_interlock_brutalism",
+                "build/test_suspended_arcology"
+              ]
+            }
+          },
+          "verified_raw_command_files": 12,
+          "verified_scientific_outputs": 324,
+          "original_receipt_sha256": "cf77ed07e0adeb86887fae763d7164536763c0d000e92bdb28131b6a58dcf766",
+          "host": {
+            "architecture": "x86_64",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "environment": {
+              "CC": "gcc-13",
+              "CXX": "g++-13",
+              "CYBERSAND_CI_WATCHDOG_SCALE": "1",
+              "GNUMAKEFLAGS": "",
+              "MAKEFILES": "",
+              "MAKEFLAGS": "",
+              "MFLAGS": ""
+            },
+            "image": "ubuntu24",
+            "image_version": "20261116.133.1",
+            "job": "pair",
+            "logical_cpu_count": 4,
+            "memory_kib": 16078416,
+            "nproc": 4,
+            "runner_environment": "github-hosted",
+            "runner_name_sha256": "0633cb9392dc8e0b46a3ccd6b4873b0914f540b379bd2005e380e099d026487f",
+            "runner_os": "Linux",
+            "tools": {
+              "g++-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+                "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                "target": "x86_64-linux-gnu",
+                "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "gcc-13": {
+                "full_version": "13.3.0",
+                "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+                "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                "target": "x86_64-linux-gnu",
+                "version": "gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+              },
+              "ld": {
+                "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+                "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+              },
+              "make": {
+                "path": "/usr/bin/make",
+                "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+                "version": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n"
+              }
+            }
+          }
+        }
+      },
+      "seconds_saved": 516.231168966,
+      "percent_saved": 29.521862144525663,
+      "reviewed_command_delta": "Only two explicit --output-sync=target flags for worldgen evidence serialization",
+      "status": "originals independently authenticated",
+      "scope": "paired-family-only",
+      "limitation": "One baseline-then-candidate cold same-worker pair; no percentile or population speedup claim. Family elapsed times exclude hosted setup, queue, capture and upload; obtain job runner-minutes separately."
+    }
+  ],
+  "run_job_originals_sha256": "ac79f006679e1edc72b7c7c3f718dd0f8f226aefb9127e5992e33d4e823cb77e",
+  "job_counts": {
+    "44961498877": 2,
+    "44963259696": 1
+  },
+  "limitations": [
+    "Original binary payloads and individual local-reuse object files were not included in these historical artifacts; their recorded digests cannot be rehashed from absent bytes.",
+    "Soliding hidden Make object recipes do not echo each compiler command;44-to14 is the accepted source graph, not a count inferred solely from stdout.",
+    "Single baseline-then-candidate pairs; no contemporary workflow speedup claim."
+  ]
+}
