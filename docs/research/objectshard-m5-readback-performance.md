@@ -165,6 +165,8 @@ eighteen actual projections, mutates their returned nested values, and observes
 fresh public reads. It includes actual Wood ignition without a geometry change,
 an actual occupied-cell debit with geometry installation pending, and six
 forced-full custody frontiers through a four-atom native prefix. Its independent
-reader checks exact projection and subsequent public values and rejects thirteen
-altered-evidence controls. Existing owner, chemistry, cancellation and lifecycle
+reader checks exact projection and subsequent public values and rejects fourteen
+altered-evidence controls. Eighteen actual off-owner requests refuse through the
+existing native owner fence before inspection of mutable pending state. Existing
+owner, chemistry, cancellation and lifecycle
 gates remain required.

@@ -69,6 +69,8 @@ def reduce_report(report):
                     ("tick", "step", "world_hash", "census")),
                 "Observation consumed authority time, changed material or native World")
         require(before["tick"] == row["tick"], "Snapshot is not bound to actual completed native tick")
+        require(row.get("foreign_started") is True and row.get("foreign_result") == {},
+                "Off-owner snapshot inspection was accepted or not actually requested")
         if label in FULL:
             require(before.get("paused") is True or before.get("quarantined") is True,
                     "Forced full witness lacks an actual paused/quarantined authority barrier")
@@ -105,7 +107,7 @@ def reduce_report(report):
             "actual_checks": report["checks"], "exact_projection_frontiers": len(observations),
             "bounded_success_frontiers": len(BOUNDED), "forced_full_custody_frontiers": len(FULL),
             "changed_payload_and_geometry": "PASS", "caller_mutation_isolation": "PASS",
-            "clock_and_material_preservation": "PASS",
+            "clock_and_material_preservation": "PASS", "off_owner_refusals": len(observations),
             "scope": "Exact current export and public carrier isolation; no general mechanical equivalence claim"}
 
 
@@ -119,6 +121,7 @@ def adverse_controls(report):
         return next(item for item in value["records"] if item.get("label") == label)
     changed("missing_frontier", lambda value: value["records"].pop())
     changed("changed_tick", lambda value: row(value, "mixed:initial").__setitem__("tick_after", -1))
+    changed("foreign_inspection", lambda value: row(value, "native-partial-credit").__setitem__("foreign_result", {"paused": True}))
     changed("changed_census", lambda value: row(value, "mixed:initial").__setitem__("census_after", -1))
     changed("changed_world", lambda value: row(value, "mixed:initial").__setitem__("world_hash_after", "other"))
     changed("missing_full_carrier", lambda value: row(value, "transfer-prepared")["returned"]["shards"][0].pop("materials"))

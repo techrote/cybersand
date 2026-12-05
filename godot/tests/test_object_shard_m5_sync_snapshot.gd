@@ -60,6 +60,14 @@ func projection(value: Dictionary, label: String, forced_full: bool = false) -> 
 			check(shard.has(field), label + ": public full carrier " + field)
 	var returned: Dictionary = plain(actual)
 	var before: Dictionary = plain(stable_fields(full))
+	# Existing native adapter foreign-thread refusal contract; the worker only
+	# calls this fenced value API. Scene-tree/PhysicsServer work stays here.
+	var worker := Thread.new()
+	var started: Error = worker.start(func() -> Dictionary:
+		return value.world.object_shard_snapshot(false, false))
+	check(started == OK, label + ": foreign snapshot request started")
+	var foreign_result: Dictionary = worker.wait_to_finish() if started == OK else {"not_started":true}
+	check(foreign_result.is_empty(), label + ": foreign snapshot refused before mutable pending-state inspection")
 	corrupt(actual)
 	var after: Dictionary = value.owner.material_snapshot()
 	check(plain(stable_fields(after)) == before, label + ": bounded mutation cannot corrupt public material or terrain")
@@ -70,6 +78,7 @@ func projection(value: Dictionary, label: String, forced_full: bool = false) -> 
 	check(census(value.owner) == counts, label + ": exact material census unchanged")
 	records.append({"kind":"projection", "label":label, "forced_full":forced_full,
 		"full_before":before, "returned":returned, "full_after":plain(stable_fields(after)),
+		"foreign_started":started == OK, "foreign_result":foreign_result,
 		"tick":tick, "tick_after":value.world.get_tick_index(), "step":step,
 		"step_after":value.owner.manual_step_count(), "world_hash":world_hash,
 		"world_hash_after":str(value.world.get_physical_state_hash()), "census":counts,

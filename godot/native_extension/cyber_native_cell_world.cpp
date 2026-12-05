@@ -672,10 +672,11 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
 }
 
 Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world, bool full_evidence) {
+    if (!shard_owner()) return {};
     // Aggregate pending() includes every M5 custody barrier, including compact
     // split/retirement extensions. Never select a bounded read in that state.
     full_evidence = full_evidence || (object_shard_m5_ && object_shard_m5_->pending());
-    return shard_owner() ? shard_lab_->snapshot(include_world, full_evidence) : Dictionary{};
+    return shard_lab_->snapshot(include_world, full_evidence);
 }
 Dictionary CyberNativeCellWorld::object_shard_workbench_action(const Dictionary& request) {
     if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
