@@ -7,53 +7,44 @@ permissions:
   contents: read
   actions: read
 jobs:
-  checkpoint-b-retained-readback:
+  checkpoint-c-wake-retained-readback:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            artifact: '15912491140'
+          - platform: windows
+            artifact: '15912129065'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: d7249952e2fbad138b5a604d0f772cefb0add249
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          artifact-ids: '15910789097'
-          run-id: 47468651998
+          artifact-ids: ${{ matrix.artifact }}
+          run-id: 47471211438
           github-token: ${{ github.token }}
           merge-multiple: true
           path: prior-evidence
-      - name: Diagnose original source-matched failed receipts without replay
+      - name: Authenticate original failed execution and independently read refusal changes
+        env:
+          READBACK_PLATFORM: ${{ matrix.platform }}
         run: |
           python3 - <<'PY'
-          import pathlib,json,math
+          import pathlib,json,subprocess,sys,os
           root=pathlib.Path('prior-evidence')
-          for name in ['test_object_shard_m5_renaissance_native','test_object_shard_m5_micro_reuse']:
-              paths=list(root.rglob(name+'.terminal.json'))
-              assert len(paths)==1,(name,paths)
-              report=json.loads(paths[0].read_text())
-              print('CHECKPOINT_B_FAILURES',json.dumps({'source':'d7249952e2fbad138b5a604d0f772cefb0add249','test':name,'checks':report.get('checks'),'failures':report.get('failures',[])}))
-              for row in report.get('records',[]):
-                  failure=row.get('failure',{})
-                  if failure:
-                      print('CHECKPOINT_B_RECORD_FAILURE',json.dumps({'case_id':row.get('case_id'),'failure':failure,'keys':list(row)}))
-                  for refusal in row.get('retirement_refusals',[])[-2:]:
-                      print('CHECKPOINT_B_RETIREMENT_REFUSAL',json.dumps(refusal))
-          paths=list(root.rglob('test_object_shard_m5_common_renaissance.terminal.json'))
-          assert len(paths)==1,paths
-          report=json.loads(paths[0].read_text())
-          original=json.loads(pathlib.Path('godot/tests/fixtures/object_shard_m5_common_renaissance.json').read_text())
-          index={entry['fixture']['case_id']:entry['fixture'] for entry in original['cases']}
-          differences=[]
-          def compare(actual,expected,path):
-              if isinstance(expected,dict):
-                  for k in expected: compare(actual.get(k),expected[k],path+'.'+k)
-              elif isinstance(expected,list):
-                  for i,(a,e) in enumerate(zip(actual,expected)): compare(a,e,path+'['+str(i)+']')
-              elif actual!=expected:
-                  differences.append({'path':path,'actual':actual,'expected':expected})
-          for row in report.get('records',[]):
-              if 'original_fixture' in row:
-                  expected=index[row['original_fixture']['case_id']]
-                  compare(row['original_fixture'],expected,expected['case_id']+'/'+str(row.get('representation')))
-          print('CHECKPOINT_B_COMMON_INPUT_MISMATCH',json.dumps({'count':len(differences),'first':differences[:24]}))
+          reports=list(root.rglob('engine-campaign.json'))
+          assert len(reports)==1,reports
+          record=json.loads(reports[0].read_text())
+          assert record['source']=='21a3f4e1d68e169b81861ccaff4f70a9b816b911',record['source']
+          assert record['tree']=='ba170f94deec175322a47d646a3f6120d7882dff',record['tree']
+          assert record['platform']==os.environ['READBACK_PLATFORM']
+          assert record['ok'] is False
+          print('CHECKPOINT_C_RETAINED_SOURCE',json.dumps({key:record[key] for key in ('source','tree','platform','ok','native_runtime_sha256','rapier_runtime_sha256')}))
+          logs=list(root.rglob('test_object_shard_m5_native_wake.log'))
+          assert len(logs)==1,logs
+          subprocess.run([sys.executable,'tools/objectshard_m5/native_debris/readback_wake_failure.py',str(logs[0])],check=True)
           PY

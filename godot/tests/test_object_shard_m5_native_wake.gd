@@ -53,10 +53,47 @@ func record_refusal(value: Dictionary, label: String, action: String, request: D
 	check(not receipt.get("accepted",false) and str(receipt.get("reason","")) == expected_reason,
 		label+": exact native wake refusal")
 	for key: String in ["tick","physics_step","world_hash","material_counts","material_readback"]:
-		check(before[key] == after[key],label+": no material, native tick or mechanical step changed")
+		check(before[key] == after[key],label+": unchanged "+key)
 	check(before.status.get("motion",[]) == after.status.get("motion",[]),label+": existing live motion preserved")
 	return {"case_id":label,"action":action,"request":request,"receipt":receipt,"before":before,"after":after,
 		"actual_targets":actual_targets}
+
+
+func wake_material_and_mask_readback(value: Dictionary) -> Dictionary:
+	var native: Array = []
+	var masks: Array = []
+	for y: int in range(256):
+		for x: int in range(512):
+			var mask: int = value.world.rigid_body_id_at(x,y)
+			if mask != 0:
+				masks.append([x,y,mask])
+			var material: int = value.world.stored_material_at(x,y)
+			if material == 0:
+				continue
+			var actual: Dictionary = value.world.object_shard_inspect_cell(Vector2i(x,y))
+			native.append([x,y,material,int(actual.get("material",-1)),int(actual.get("state_a",-1)),
+				int(actual.get("state_b",-1)),int(actual.get("temperature",-1)),actual.get("owner","") == "World"])
+	var coherent: Array[Dictionary] = []
+	for shard: Dictionary in value.owner.material_snapshot().shards:
+		if shard.owns_inventory:
+			coherent.append(shard.duplicate(true))
+	return {"native":native,"coherent":coherent,"masks":masks}
+
+
+func prepare_wake_composition(value: Dictionary, positions: Array[Vector2i]) -> Dictionary:
+	var before: Dictionary = wake_observation(value)
+	var before_payloads: Dictionary = wake_material_and_mask_readback(value)
+	var prepared: Dictionary = value.owner._m5_operation("inspect_native_wake",null,{"positions":positions})
+	var after: Dictionary = wake_observation(value)
+	var after_payloads: Dictionary = wake_material_and_mask_readback(value)
+	check(prepared.get("accepted",false) and prepared.get("owns_material",true) == false,
+		"valid wake inspection prepares completed occupancy without material ownership")
+	for key: String in ["tick","physics_step","material_counts","material_readback"]:
+		check(before[key] == after[key],"completed wake occupancy preparation changes no material or semantic time")
+	check(before_payloads.native == after_payloads.native and before_payloads.coherent == after_payloads.coherent,
+		"complete raw native and coherent payloads unchanged by derived occupancy preparation")
+	return {"before":before,"after":after,"receipt":prepared,"before_payloads":before_payloads,"after_payloads":after_payloads,
+		"scope":"expired composition receipt refresh with unchanged occupied cells; native activity may change; zero material or semantic time"}
 
 
 func support_removal_wake() -> void:
@@ -119,6 +156,10 @@ func support_removal_wake() -> void:
 		"support removal alone does not fabricate automatic structural motion")
 	var refusals: Array[Dictionary] = []
 	refusals.append(record_refusal(value,"duplicate-native-wake","inspect_native_wake",{"positions":[positions[0],positions[0]]},"native_wake_duplicate_cell"))
+	var composition_preparation: Dictionary = prepare_wake_composition(value,positions)
+	if not composition_preparation.receipt.get("accepted",false):
+		close(value)
+		return
 	refusals.append(record_refusal(value,"protected-native-wake","inspect_native_wake",{"positions":[Vector2i(20,40)]},"native_wake_protected_or_already_claimed"))
 	refusals.append(record_refusal(value,"empty-native-wake","inspect_native_wake",{"positions":[Vector2i(1,1)]},"native_wake_ambient_structural_payload_required"))
 	refusals.append(record_refusal(value,"outside-native-wake","inspect_native_wake",{"positions":[Vector2i(-1,1)]},"native_wake_position_outside_world"))
@@ -182,7 +223,8 @@ func support_removal_wake() -> void:
 		"two releases plus fresh wake all naturally deposit with complete reusable motion custody")
 	records.append({"case_id":"renaissance-native-explicit-support-wake","initial":initial,"first_cut":first_cut,
 		"first_transfer":first,"settled":settled,"deposited_before":deposited,"support_removal":removal,
-		"first_witness":observed,"after_aba_witness":aba_fresh,"aba_intermediate":aba_intermediate,
+		"first_witness":observed,"composition_preparation":composition_preparation,
+		"after_aba_witness":aba_fresh,"aba_intermediate":aba_intermediate,
 		"aba_kind":"temperature-200-201-200","refusals":refusals,"second_cut":second_cut,
 		"second_transfer":second,"wake_before":wake_before,"wake_receipt":wake,"wake_after":wake_after,
 		"wake_usec":wake_usec,"samples":samples,"final":wake_observation(value),"physical_full_roster":value.physical,

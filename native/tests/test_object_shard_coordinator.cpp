@@ -26,6 +26,8 @@ struct MutationJournalTestAccess {
     }
 };
 struct CoordinatorTestAccess {
+    static std::uint64_t micro_domain_scans(const Coordinator& c) { return c.micro_domain_full_scans_; }
+    static std::uint64_t micro_domain_hits(const Coordinator& c) { return c.micro_domain_cache_hits_; }
     static Bounds acid_scan_bounds(const Coordinator& coordinator) { return coordinator.acid_scan_bounds(); }
     static World& world(Coordinator& coordinator) { return *coordinator.world_; }
     static Registry& registry(Coordinator& coordinator) { return coordinator.registry_; }
@@ -4297,9 +4299,11 @@ void m4_matched_native_batch_performance() {
 
 #include "test_object_shard_microfragment.inc"
 #include "test_object_shard_renaissance.inc"
+#include "test_object_shard_domain_cache.inc"
 #include "test_object_shard_native_debris.inc"
 
 int main() {
+    m5_dry_domain_cache_preserves_refusals();
     acid_wood_ownership_continuity();
     acid_grounded_missed_lane_retains_native_deadline();
     acid_attached_owner_cuts_and_fragment_handoff();

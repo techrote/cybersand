@@ -439,6 +439,14 @@ private:
     std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
     std::array<std::vector<World::TransientCompositionCell>,kMicrofragmentSlots> micro_slot_occupancy_;
     bool micro_cohort_dispatch_{}, micro_edit_dispatch_{};
+    // Derived Accepted-only predicate cache for the ambient dry native domain.
+    // Global material exclusion and all Registry/held payloads are checked on
+    // every call. The mutation witness is NOT a universal native-state epoch.
+    mutable bool micro_domain_cache_valid_{};
+    mutable std::uint64_t micro_domain_cache_world_id_{};
+    mutable Bounds micro_domain_cache_bounds_{};
+    mutable World::StoredMutationWitness micro_domain_cache_frontier_{};
+    mutable std::uint64_t micro_domain_full_scans_{}, micro_domain_cache_hits_{};
     std::array<World::TransientCompositionCell,kMicrofragmentAtoms*9U> micro_mask_scratch_{};
     [[nodiscard]] Outcome build_microfragment_mask(const FragmentCapture& capture,
         const MicrofragmentObservation& observation,std::uint32_t slot);

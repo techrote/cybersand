@@ -224,6 +224,7 @@ if(operation=="cut") {
     if(!motion_reconciled){receipt["accepted"]=false;receipt["ok"]=false;
         receipt["reason"]="m5_cut_committed_motion_reconciliation_required";}
     receipt["world_revision"]=number(revision_);
-    receipt["scope"]="remote stationary ambient RedBrick cut with complete compact physical cohort";
+    receipt["scope"]=count ? "remote stationary ambient RedBrick cut with complete compact physical cohort" :
+        "ordinary admitted structural cut with actual native-motion witness reconciliation";
     return receipt;
 }

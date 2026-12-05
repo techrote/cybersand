@@ -1,0 +1,95 @@
+{
+  "schema": "cybersand.m5.renaissance-r4-stale-frontier-diagnosis.v1",
+  "source": "def6153ed400717b5bdc28deaf7d31c53562ecb6",
+  "tree": "10e91b070efcb8e20be32597183902373ac7ef95",
+  "original_campaign": 47466527317,
+  "independent_readback_campaign": 47468651998,
+  "readback_job": 145511591225,
+  "raw_refusals": [
+    {
+      "interval": 576,
+      "observation": {
+        "completed_tick": "577",
+        "component_digest": "5722751751767071771",
+        "destination_generation": "1",
+        "geometry_revision": "1",
+        "owner_generation": "1",
+        "physics_step": "2308",
+        "pose": [
+          23,
+          216.000915527344,
+          -2.65970889756773e-9,
+          0,
+          0,
+          0
+        ],
+        "pose_serial": "9233",
+        "reservation_generation": "1",
+        "resource_id": "649",
+        "sleeping": true,
+        "space_id": "26",
+        "transaction": "22"
+      },
+      "result": {
+        "accepted": false,
+        "ok": false,
+        "outcome": "Stale",
+        "owner_operation_usec": 46,
+        "reason": "Stale"
+      }
+    },
+    {
+      "interval": 588,
+      "observation": {
+        "completed_tick": "589",
+        "component_digest": "5722751751767071771",
+        "destination_generation": "1",
+        "geometry_revision": "1",
+        "owner_generation": "1",
+        "physics_step": "2356",
+        "pose": [
+          23,
+          216.000915527344,
+          -2.65970889756773e-9,
+          0,
+          0,
+          0
+        ],
+        "pose_serial": "9425",
+        "reservation_generation": "1",
+        "resource_id": "649",
+        "sleeping": true,
+        "space_id": "26",
+        "transaction": "22"
+      },
+      "result": {
+        "accepted": false,
+        "ok": false,
+        "outcome": "Stale",
+        "owner_operation_usec": 26,
+        "reason": "Stale"
+      }
+    }
+  ],
+  "executed_failure": "Stale",
+  "observed_rest": {
+    "sleeping": true,
+    "linear_velocity": [
+      0,
+      0
+    ],
+    "angular_velocity": 0,
+    "occupied_local_cells": "3x3 at local x/y1..3 in padded5x5 capture",
+    "declared_projection_limit_cells": 0.05,
+    "recomputed_maximum_corner_residual_cells": 0.000915524684364041,
+    "native_floor_y": 220,
+    "actual_bottom_upper_bound": 220.0009155246843
+  },
+  "cause": "World tick expires accepted transient composition; actual retirement prepare originally omitted explicit completed-cohort recomposition.",
+  "successor": "d7249952e2fbad138b5a604d0f772cefb0add249 adds completed composition refresh before retirement prepare; preserve original Stale result.",
+  "next_predicate": {
+    "status": "PREDICTED_FROM_ACTUAL_POSE_AND_SOURCE_NOT_YET_EXECUTED",
+    "reason": "Current support requires zero derived occupancy. Observed0.000915cell floor penetration makes conservative own-slot mask include native floor carrier220 despite bounded valid projection.",
+    "constraints": "Any successor allowance must remain limited to the retiring own derived mask, reject immutable/full/othercompact/pending support, preserve ambient RedBrick actual rest and0.05corner residual."
+  }
+}

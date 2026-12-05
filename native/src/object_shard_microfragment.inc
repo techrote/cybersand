@@ -28,24 +28,58 @@ Outcome Registry::credit_microfragment(const MicrofragmentInstallation& installa
 Outcome Coordinator::microfragment_domain() const {
     if (!attached_ || !world_) return Outcome::Unsupported;
     if (world_->has_failed() || world_->is_tick_in_progress() ||
-        world_->object_shard_mutations_->exhausted()) return Outcome::Fenced;
-    // This first compact slot has no chemistry/thermal adapter. Explicitly
-    // refuse other material laws before their next semantic interval; do not
-    // suppress their chemistry while claiming participation.
+        !world_->object_shard_mutations_ || world_->object_shard_mutations_->exhausted()) {
+        micro_domain_cache_valid_=false;
+        return Outcome::Fenced;
+    }
+    // This experimental compact domain has no chemistry/thermal adapter.
+    // This GLOBAL exclusion must precede every cache lookup: e.g. WaveFlow
+    // Water state is not universally observed by the dry mutation witness.
     const auto quantities=world_->quantity_ledger();
     for (std::size_t m=1;m<kQuantityMaterialSlots;++m)
         if (m!=static_cast<std::uint8_t>(Material::Wall) &&
             m!=static_cast<std::uint8_t>(Material::RedBrick) &&
-            quantities.material_cells[m]) return Outcome::Unsupported;
-    const auto bounds=config_.world_bounds;
-    for (std::int64_t y=bounds.y;y<bounds.y+bounds.height;++y)
-        for (std::int64_t x=bounds.x;x<bounds.x+bounds.width;++x) {
-            const auto value=inspect_world(x,y);
-            if (value.material==Material::Empty) continue;
-            if ((value.material!=Material::Wall && value.material!=Material::RedBrick) ||
-                value.state_a || value.state_b || value.temperature!=200)
-                return Outcome::Unsupported;
+            quantities.material_cells[m]) {
+            micro_domain_cache_valid_=false;
+            return Outcome::Unsupported;
         }
+    const auto bounds=config_.world_bounds;
+    const auto frontier=world_->stored_mutation_frontier();
+    const auto first=world_->stored_mutation_witness(bounds.x,bounds.y);
+    const auto last=world_->stored_mutation_witness(bounds.x+bounds.width-1,
+        bounds.y+bounds.height-1);
+    // The watch is one rectangular region. Both opposite corners, with the
+    // same live generation/incarnation, establish complete bounded coverage.
+    if (!frontier.available() || !first.available() || !last.available() ||
+        first.watch_generation!=frontier.watch_generation ||
+        last.watch_generation!=frontier.watch_generation ||
+        first.incarnation!=frontier.incarnation || last.incarnation!=frontier.incarnation) {
+        micro_domain_cache_valid_=false;
+        return Outcome::Fenced;
+    }
+    const auto world_id=world_->material_audition_world_id();
+    const bool cached=micro_domain_cache_valid_ &&
+        micro_domain_cache_world_id_==world_id && micro_domain_cache_bounds_==bounds &&
+        micro_domain_cache_frontier_==frontier;
+    if (cached) {
+        if (micro_domain_cache_hits_!=UINT64_MAX) ++micro_domain_cache_hits_;
+    } else {
+        micro_domain_cache_valid_=false;
+        if (micro_domain_full_scans_!=UINT64_MAX) ++micro_domain_full_scans_;
+        for (std::int64_t y=bounds.y;y<bounds.y+bounds.height;++y)
+            for (std::int64_t x=bounds.x;x<bounds.x+bounds.width;++x) {
+                const auto value=inspect_world(x,y);
+                if (value.material==Material::Empty) continue;
+                if ((value.material!=Material::Wall && value.material!=Material::RedBrick) ||
+                    value.state_a || value.state_b || value.temperature!=200)
+                    return Outcome::Unsupported;
+            }
+        if (world_->stored_mutation_frontier()!=frontier) return Outcome::Fenced;
+        micro_domain_cache_world_id_=world_id;
+        micro_domain_cache_bounds_=bounds;
+        micro_domain_cache_frontier_=frontier;
+        micro_domain_cache_valid_=true;
+    }
     for (const auto& shard:registry_.shards()) if (shard.owns_inventory())
         for (std::size_t at=0;at<shard.area();++at) if (shard.occupied(at)) {
             const auto value=shard.payload(at);

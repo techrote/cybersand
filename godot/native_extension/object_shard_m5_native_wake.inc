@@ -4,11 +4,7 @@
 if(operation=="inspect_native_wake"||operation=="wake_native") {
     if(!object_shard_m5_||object_shard_m5_->pending()||c.paused())
         return refuse("native_wake_completed_owner_required");
-    if(!compose_shard_with_workbench_occupancy())
-        return refuse("native_wake_completed_composition_refresh");
     auto& state=*object_shard_m5_;
-    if(state.debris&&!state.debris->before_managed_edit())
-        return refuse("native_wake_motion_witness_boundary");
     const auto world_identity=world_->material_audition_world_id();
     const auto tick=world_->completed_tick_index();
     const bool inspect=operation=="inspect_native_wake";
@@ -29,7 +25,9 @@ if(operation=="inspect_native_wake"||operation=="wake_native") {
     if((state.debris?state.debris->active():0)+static_cast<std::size_t>(input.size())>
         ObjectShardM5State::debris_capacity)return refuse("native_wake_claim_capacity");
     std::array<m5_debris::world_v2::Adoption,256> requests{};
-    Array witnesses;
+    // Value-only malformed/stale requests refuse before completed occupancy
+    // preparation can refresh masks or native activity. Prepared destinations
+    // still own no matter; valid inspection refreshes its actual cohort below.
     for(int64_t i=0;i<input.size();++i) {
         Vector2i position;Dictionary expected;
         if(inspect) {
@@ -50,6 +48,25 @@ if(operation=="inspect_native_wake"||operation=="wake_native") {
         const m5_debris::Pos at{position.x,position.y};
         for(int64_t j=0;j<i;++j)
             if(requests[static_cast<std::size_t>(j)].position==at)return refuse("native_wake_duplicate_cell");
+        if(!inspect) {
+            for(const auto* key:{"material","state_a","state_b","temperature"})
+                if(!expected.has(key)||expected[key].get_type()!=Variant::INT)
+                    return refuse("native_wake_payload_witness_required");
+            for(const auto* key:{"watch_generation","watch_incarnation","write_revision"})
+                if(!expected.has(key)||expected[key].get_type()!=Variant::STRING)
+                    return refuse("native_wake_payload_witness_required");
+        }
+        requests[static_cast<std::size_t>(i)].position=at;
+    }
+    if(!compose_shard_with_workbench_occupancy())
+        return refuse("native_wake_completed_composition_refresh");
+    if(state.debris&&!state.debris->before_managed_edit())
+        return refuse("native_wake_motion_witness_boundary");
+    Array witnesses;
+    for(int64_t i=0;i<input.size();++i) {
+        const auto at=requests[static_cast<std::size_t>(i)].position;
+        const Vector2i position{at.x,at.y};
+        Dictionary expected;if(!inspect)expected=input[i];
         if(world_->transient_obstacle_at(position.x,position.y)!=0||
            (state.debris&&state.debris->has_motion_claim(at)))
             return refuse("native_wake_protected_or_already_claimed");

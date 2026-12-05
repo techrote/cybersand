@@ -13,7 +13,7 @@ from pathlib import Path
 
 from reduce_renaissance_native import (
     amount, check_transfer, coherent_identities, counts, cut_inventory, digest_value,
-    direct_claims, inventory, motion, owner_identity, preserve, require, timing,
+    direct_claims, inventory, motion, owner_identity, preserve, require, timing, snapshot_payload, grid_integer,
 )
 from reduce_engine import rectangle_rows
 from reduce_native_population import deposited_payloads, full_roster
@@ -97,6 +97,90 @@ def terrain_coverage(rows, targets, space):
     return result
 
 
+
+def preparation_payloads(value, observation_value, identities):
+    native = value["native"]
+    require(isinstance(native,list), "Complete pre/post preparation native payload required")
+    coordinates, native_counts = set(), [0]*256
+    for cell in native:
+        require(isinstance(cell,list) and len(cell) == 8, "Malformed preparation native tuple")
+        at = (amount(cell[0],"native payload x",0,511),amount(cell[1],"native payload y",0,255))
+        material = amount(cell[2],"native payload material",1,255)
+        require(at not in coordinates and material in (1,43) and cell[3:7] == [material,0,0,200] and cell[7] is True,
+                "Duplicate/changed native payload during completed composition preparation")
+        coordinates.add(at)
+        native_counts[material] += 1
+    require(native_counts == counts(observation_value["material_readback"]["native_material_counts"]),
+            "Preparation raw native payload does not close complete native census")
+    raw = value["coherent"]
+    require(isinstance(raw,list) and len(raw) == 16, "Complete retained source payloads required at preparation")
+    expected, source_masks, seen = {}, {}, set()
+    inventory_rows = {digest_value(body["id"]):body for body in observation_value["material_readback"]["coherent"]}
+    for source in raw:
+        identity = digest_value(source["id"])
+        require(identity in identities and identity not in seen and digest_value(source["generation"]) == identities[identity],
+                "Preparation changed source identity/generation")
+        seen.add(identity)
+        stored = snapshot_payload(source)
+        materials = inventory_rows[identity]["materials"]
+        materials = json.loads(materials) if isinstance(materials,str) else materials
+        require({index:cell[0] for index,cell in stored.items()} ==
+                {index:int(material) for index,material in enumerate(materials) if material},
+                "Preparation retained raw payload differs from independently observed census")
+        require(source["rotation"] == 0, "This controlled occupancy preparation requires actual zero-angle source poses")
+        px,py = grid_integer(source["position_x"],"source completed x"),grid_integer(source["position_y"],"source completed y")
+        width = amount(source["width"],"source width",1,16384)
+        for index,cell in stored.items():
+            require(cell[:5] == (43,0,0,200,1), "Changed retained structural payload during preparation")
+            at = (px+index%width,py+index//width)
+            require(at not in expected and at not in coordinates, "Prepared full/native material overlap")
+            expected[at] = identity
+        source_masks[identity] = set()
+    masks = {}
+    for cell in value["masks"]:
+        require(isinstance(cell,list) and len(cell) == 3, "Malformed actual native occupancy row")
+        at = (amount(cell[0],"mask x",0,511),amount(cell[1],"mask y",0,255))
+        require(at not in masks and at in expected, "Unexpected/duplicate coherent occupancy")
+        masks[at] = amount(cell[2],"actual coherent mask identity",1,4096)
+        source_masks[expected[at]].add(masks[at])
+    return expected,masks,source_masks
+
+
+def composition_preparation(row, identities, expected_counts, settled_positions):
+    prep = row["composition_preparation"]
+    before,after = prep["before"],prep["after"]
+    observation(before,expected_counts,identities)
+    observation(after,expected_counts,identities)
+    for key in ("tick","physics_step","material_counts","material_readback"):
+        require(before[key] == after[key], "Completed occupancy preparation changed matter or semantic time")
+    require(motion(before["status"]) == motion(after["status"]) and
+            owner_identity(before["status"]) == owner_identity(after["status"]),
+            "Completed occupancy preparation altered existing native motion custody")
+    left,right = prep["before_payloads"],prep["after_payloads"]
+    require(left["native"] == right["native"] and left["coherent"] == right["coherent"],
+            "Completed occupancy preparation changed raw native/coherent material state")
+    expected,before_masks,_ = preparation_payloads(left,before,identities)
+    after_expected,after_masks,groups = preparation_payloads(right,after,identities)
+    require(expected == after_expected and before_masks == after_masks and set(after_masks) == set(expected) and
+            all(len(ids) == 1 for ids in groups.values()) and
+            len({next(iter(ids)) for ids in groups.values()}) == 16,
+            "Successful inspection changed the complete sixteen-body occupancy footprint")
+    require(before["world_hash"] != after["world_hash"],
+            "Physical-state hash failed to witness the completed composition/activity refresh")
+    witnessed = witnesses(prep["receipt"])
+    require(set(witnessed) == settled_positions and digest_value(prep["receipt"]["completed_tick"]) == before["tick"],
+            "Prepared native wake witnesses do not match the actual current settled material")
+    duplicate = next(value for value in row["refusals"] if value["case_id"] == "duplicate-native-wake")
+    require(duplicate["after"]["world_hash"] == before["world_hash"] and duplicate["after"]["tick"] == before["tick"],
+            "Malformed duplicate request mutated occupancy before explicit preparation")
+    protected = next(value for value in row["refusals"] if value["case_id"] == "protected-native-wake")
+    require(protected["before"]["world_hash"] == after["world_hash"] and protected["before"]["tick"] == after["tick"],
+            "Refusal controls did not use the actual explicitly prepared completed frontier")
+    return {"native_cells":len(right["native"]),"coherent_cells":len(expected),
+            "before_mask_cells":len(before_masks),"after_mask_cells":len(after_masks),
+            "zero_material_or_time":"PASS","derived_physical_hash_changed":True}
+
+
 def reduce_report(report):
     require(report.get("ok") is True and report.get("failures") == [] and
             report.get("canonical_405_matched_cases") == "NOT_RUN", "Native wake engine specimen did not pass")
@@ -135,6 +219,7 @@ def reduce_report(report):
     require(set(terrain_coverage(removal["terrain_before"], supports, space).values()) == {1} and
             set(terrain_coverage(removal["terrain_after"], supports, space).values()) == {0},
             "Actual selected-backend support geometry did not follow native removal")
+    prepared_composition = composition_preparation(row,identities,expected_removed,set(before))
     old_witness, new_witness = witnesses(row["first_witness"]), witnesses(row["after_aba_witness"])
     require(set(old_witness) == set(new_witness) == set(before), "Wake targets differ from actual settled matter")
     changed = [point for point in old_witness if old_witness[point] != new_witness[point]]
@@ -241,7 +326,7 @@ def reduce_report(report):
     return {"schema":"cybersand.m5.renaissance-native-wake-reduction.v1","ok":True,"case_id":CASE,
             "actual_full_bodies":16,"registry_transferred_cells":18,"fresh_native_wake_cells":9,
             "preserved_earlier_active_claims":9,"natural_depositions":27,"actual_refusals":len(refusals),
-            "complete_material_custody":"PASS","actual_support_geometry_removal":"PASS",
+            "complete_material_custody":"PASS","actual_support_geometry_removal":"PASS","completed_occupancy_preparation":prepared_composition,
             "completed_intervals":len(values),"unsupported_idle_intervals":idle,
             "wake_admission":timing([amount(row["wake_usec"], "complete wake admission duration")],
                                     "complete synchronous motion-only owner wake request"),
@@ -263,6 +348,9 @@ def adverse_controls(report):
         "fabricated-protected-refusal": lambda d: next(r for r in d["records"][0]["refusals"] if r["case_id"] == "protected-native-wake")["actual_targets"][0].__setitem__("mask", 0),
         "duplicated-loaded-interval": lambda d: d["records"][0]["samples"].insert(1, copy.deepcopy(d["records"][0]["samples"][0])),
         "false-lower-deposition": lambda d: d["records"][0]["deposited_after"][0].__setitem__("y", 43),
+        "false-preparation-native-payload": lambda d: d["records"][0]["composition_preparation"]["after_payloads"]["native"][0].__setitem__(6,201),
+        "missing-prepared-coherent-mask": lambda d: d["records"][0]["composition_preparation"]["after_payloads"]["masks"].pop(),
+        "hidden-duplicate-occupancy-mutation": lambda d: next(x for x in d["records"][0]["refusals"] if x["case_id"] == "duplicate-native-wake")["after"].__setitem__("world_hash","unwitnessed"),
     }
     result = []
     for name, mutate in controls.items():

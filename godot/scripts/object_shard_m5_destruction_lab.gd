@@ -32,6 +32,8 @@ var _retirement_pumping: bool = false
 var _diagnostic_events: Array[Dictionary] = []
 var _last_admission_usec: int = 0
 var _representation_overlay: bool = true
+var _last_diagnostic_export: Dictionary = {}
+var _component_inspection: Dictionary = {}
 
 
 
@@ -207,6 +209,7 @@ func _replace_world() -> void:
 	_authoring_queue.clear()
 	_batch_selection.clear()
 	_diagnostic_events.clear()
+	_component_inspection.clear()
 	_static_release.disabled = not _owner.has_method("request_m5_transfer") or not _owner.m5_status().get("ok",false)
 	_moving_release.disabled = _static_release.disabled
 	_compact_release.disabled = _static_release.disabled or not _owner.has_method("request_m5_microfragment")
@@ -314,6 +317,15 @@ func _present() -> void:
 	_m5_details.text = "COMPLETE MATERIAL CENSUS\nRedBrick %d / Wood %d / SteelPlate %d\n\nCOMPACT SLOTS\n%s\n\nHeld material %d cells\nTransfer %s\nRetirement %s\n\nShift-click: batch up to four sources\nSpace: pause / resume\nPeriod: one native interval\n\nRetirement requires actual rest, ambient RedBrick, native support and projection within 0.05 cell. Ineligible fragments retain custody. Paint and chemistry may refuse while compact material is active." % [int(counts[43]),int(counts[7]),int(counts[62]),"\n".join(lines),int(status.get("held_atoms",0)),str(status.get("phase","Empty")),str(status.get("retirement",{}).get("phase","Empty"))]
 	if _diagnostics_enabled:
 		_m5_details.text += "\n\nOwner interval %.2f ms\nWorst transfer stage %.2f ms\nBudget checked between indivisible operations." % [float(_last_interval_usec)/1000.0,float(_last_admission_usec)/1000.0]
+	if not _component_inspection.is_empty():
+		var inspected: Dictionary = _component_inspection
+		var selected: Dictionary = _selected_shard()
+		var captured: Dictionary = inspected.get("capture",{})
+		var fresh: bool = str(selected.get("id",0))==str(inspected.get("source_id",-1)) and str(selected.get("material_revision",0))==str(inspected.get("material_revision",-1))
+		fresh = fresh and str(selected.get("generation",0))==str(captured.get("source_generation",-1)) and str(selected.get("geometry_revision",0))==str(captured.get("geometry_revision",-1))
+		fresh = fresh and str(_frame.get("tick",0))==str(captured.get("captured_tick",-1))
+		_m5_details.text += "\n\nCOMPONENT INSPECTION\n"+("Fresh capture" if fresh else "Stale capture: inspect again")
+		_m5_details.text += "\n"+str(inspected.get("summary","No supported detached component."))
 	_overlay.queue_redraw()
 
 
@@ -465,6 +477,7 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	row.add_child(slots)
 	_button(row,"Retire if eligible",_retire_renaissance_compact)
 	_button(row,"Impulse selected",_pulse_selected)
+	_button(row,"Inspect component",_inspect_renaissance_component)
 	_button(row,"Export diagnostics",_export_renaissance_diagnostics)
 
 
@@ -621,13 +634,14 @@ func _export_renaissance_diagnostics() -> void:
 	var report: Dictionary = {"schema":"cybersand.m5.renaissance.owner-diagnostic.v1","scene":scene_file_path,
 		"engine":Engine.get_version_info(),"platform":OS.get_name(),"display":_display_observation(),
 		"native_tick":_world.get_tick_index(),"complete_material_counts":_renaissance_census(status),
-		"m5":status,"events":_diagnostic_events,"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
+		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
 	var path: String = "user://m5-renaissance-%d.json" % Time.get_unix_time_from_system()
 	var file: FileAccess = FileAccess.open(path,FileAccess.WRITE)
 	if file == null:
 		_notice.text = "Diagnostic export failed: "+str(FileAccess.get_open_error())
 		return
 	file.store_string(JSON.stringify(report,"\t",true,true))
+	_last_diagnostic_export = {"path":path,"bytes":file.get_length(),"schema":report.schema}
 	file.close()
 	_notice.text = "Diagnostics written to "+ProjectSettings.globalize_path(path)
 
@@ -816,3 +830,58 @@ func _renaissance_timing(enabled: bool) -> void:
 	_diagnostics_enabled = enabled
 	if _owner != null:
 		_owner._m5_record_timings = enabled
+
+
+func _inspect_renaissance_component() -> Dictionary:
+	if _renaissance_busy():
+		return {"accepted":false,"reason":"workshop_transition_pending"}
+	_pause_renaissance_edit()
+	var source: Dictionary = _selected_shard()
+	if source.is_empty():
+		return {"accepted":false,"reason":"select_coherent_source"}
+	var inspected: Dictionary = _owner._m5_operation("inspect",_owner._material_bodies[int(source.id)].node,
+		{"id":int(source.id),"generation":int(source.generation)})
+	if not inspected.get("ok",false):
+		_notice.text = "Inspection refused: "+str(inspected.get("reason",inspected.get("outcome","unknown")))
+		_record_renaissance_event("component-inspection",inspected)
+		return inspected
+	var captured: Dictionary = inspected.capture
+	var width: int = int(captured.bounds[2])
+	var height: int = int(captured.bounds[3])
+	var occupied := PackedInt32Array()
+	var native_material: bool = true
+	var compact_material: bool = true
+	var materials: Dictionary = {}
+	for atom: Dictionary in captured.atoms:
+		var material: int = int(atom.material)
+		var ambient: bool = int(atom.state_a)==0 and int(atom.state_b)==0 and int(atom.temperature)==200 and int(atom.role)==1
+		native_material = native_material and ambient and material in [43,7,62]
+		compact_material = compact_material and ambient and material==43
+		materials[material] = int(materials.get(material,0))+1
+		var local: int = int(atom.local_index)
+		occupied.append_array(PackedInt32Array([local%width,local/width]))
+	# Geometry-only helper use: no initialization, resource creation or ownership.
+	var geometry: RefCounted = preload("res://scripts/object_shard_microfragment_destination.gd").new()
+	var rectangles: PackedInt32Array = geometry._cover(occupied)
+	var pose: Array = captured.parent_pose
+	var native_pose: bool = float(pose[0])==floorf(float(pose[0])) and float(pose[1])==floorf(float(pose[1])) and float(pose[2])==0.0 and float(pose[5])==0.0
+	var status: Dictionary = _owner.m5_status()
+	var native_reasons: Array[String] = []
+	var compact_reasons: Array[String] = []
+	if not native_material: native_reasons.append("material/state")
+	if not native_pose: native_reasons.append("grid/angle/spin")
+	if captured.atoms.size()>256: native_reasons.append("256-atom transfer budget")
+	if int(status.get("motion_active",0))+captured.atoms.size()>4096: native_reasons.append("4096-claim budget")
+	if not compact_material: compact_reasons.append("ambient RedBrick required")
+	if captured.atoms.size()>64: compact_reasons.append("64-atom slot budget")
+	if rectangles.size()/4>16: compact_reasons.append("16 exact rectangles")
+	if int(status.get("microfragment_count",0))>=4: compact_reasons.append("all four slots retained")
+	var summary: String = "%d occupied cells / %d×%d / %d exact rectangles\nMaterials %s\nNative: %s\nCompact: %s\nActual reservation and physical eligibility remain required." % [captured.atoms.size(),width,height,rectangles.size()/4,str(materials),"candidate" if native_reasons.is_empty() else ", ".join(native_reasons),"candidate" if compact_reasons.is_empty() else ", ".join(compact_reasons)]
+	_component_inspection = {"source_id":str(source.id),"material_revision":str(source.material_revision),
+		"capture":captured.duplicate(true),"actual_source":inspected.physical.duplicate(true),"materials":materials,
+		"exact_rectangles":Array(rectangles),"native_refusals":native_reasons,"compact_refusals":compact_reasons,
+		"summary":summary,"admission_granted":false,"owns_material":false}
+	_notice.text = "Detached component inspected. Routing still uses a fresh authoritative reservation."
+	_record_renaissance_event("component-inspection",_component_inspection)
+	_present()
+	return _component_inspection.duplicate(true)

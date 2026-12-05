@@ -43,6 +43,10 @@ from reduce_native_wake import reduce_report as reduce_native_wake, adverse_cont
 from reduce_native_material_chemistry import reduce_report as reduce_native_material_chemistry, adverse_controls as native_material_chemistry_adverse
 from reduce_continuing_mixed import reduce_report as reduce_continuing_mixed, adverse as continuing_mixed_adverse
 from reduce_compact_cost_scopes import reduce_report as reduce_compact_cost_scopes, adverse as compact_cost_adverse
+from reduce_native_population_4096 import reduce_report as reduce_native_population_4096, adverse_controls as native_population_4096_adverse
+from reduce_transition_queue import reduce_report as reduce_transition_queue, adverse as transition_queue_adverse
+from reduce_cut_geometry_boundaries import reduce_report as reduce_cut_geometry_boundaries, adverse as cut_geometry_adverse
+from reduce_destruction_tools import reduce_report as reduce_destruction_tools, adverse as destruction_tools_adverse
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -191,6 +195,11 @@ def native(args):
         [compiler,*flags,"tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",*object_files]+
         (["/Fe:"+str(renaissance)] if mode=="msvc" else ["-o",str(renaissance)]),out))
     records.append(execute_native("native-renaissance-owner",renaissance,out,1200))
+    for line in (out/"native-renaissance-owner.log").read_text(encoding="utf-8").splitlines():
+        if line.startswith("{"):
+            print("M5_NATIVE_RENAISSANCE_OBSERVATION "+json.dumps({"source":identity["commit"],
+                "tree":identity["tree"],"mode":mode,"observation":json.loads(line)},sort_keys=True),flush=True)
+
     require(source()==identity,"Native source changed during execution")
     summary={"schema":"cybersand.m5.synthesis-native-campaign.v1","source":identity["commit"],
         "tree":identity["tree"],"mode":mode,"ok":True,"records":records,"ordinary_objectshard_tests":list(OBJECT_TESTS),
@@ -347,6 +356,18 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_COMPACT_COST_RESULT":
                 reduction=reduce_compact_cost_scopes(report)
                 reduction["adverse_controls"]=compact_cost_adverse(report)
+            elif marker=="M5_RENAISSANCE_NATIVE_4096":
+                reduction=reduce_native_population_4096(report)
+                reduction["adverse_controls"]=native_population_4096_adverse(report)
+            elif marker=="M5_RENAISSANCE_BATCH_RESULT":
+                reduction=reduce_transition_queue(report)
+                reduction["adverse_controls"]=transition_queue_adverse(report)
+            elif marker=="M5_RENAISSANCE_CUT_GEOMETRY_RESULT":
+                reduction=reduce_cut_geometry_boundaries(report)
+                reduction["adverse_controls"]=cut_geometry_adverse(report)
+            elif marker=="M5_RENAISSANCE_TOOLS_RESULT":
+                reduction=reduce_destruction_tools(report)
+                reduction["adverse_controls"]=destruction_tools_adverse(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":

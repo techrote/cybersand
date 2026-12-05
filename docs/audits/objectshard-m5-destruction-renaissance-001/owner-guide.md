@@ -35,3 +35,9 @@ Optional overlays show actual compact poses and native claims. The panel reports
 Timing diagnostics expose owner costs. The 8 ms pump budget is checked between operations; individual operations can exceed it. Export diagnostics writes detached JSON under Godot's user-data directory and displays its path. It is not a live save.
 
 Native motion uses a finite-cell approximation, not general rigid-body CCD. Material custody and comparative physical fidelity are distinct. Historical adverse 17-cell / 32-cell comparisons remain retained. Hot, stateful, living or jointed transfers, automatic routing, off-grid carriers, exact live continuation and durable crash recovery are unsupported. Retain Draft/HOLD; production admission and physical owner assessment remain outstanding.
+
+## Component inspection and material boundaries
+
+Select a coherent parent and use **Inspect component** to read its exact detached payload, occupied extent, material identities and coalesced rectangle count. Candidate labels are provisional: the actual owner still reserves and validates every transfer. The capture is marked stale after a material, generation, geometry or completed-frontier change.
+
+Native ambient RedBrick, Wood and SteelPlate have separate executing material-preserving routes. The currently admitted compact mixed World remains ambient dry Wall/RedBrick only. Native Wood, SteelPlate and Acid specimens do not establish permission to combine those material laws with live compact fragments. Use the respective native-only scenes for those material interactions.
