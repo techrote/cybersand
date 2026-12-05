@@ -2012,6 +2012,11 @@ var _ambient_sources_absent := false
 var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
 var _vapour_history_possible := false
+# Opt-in, read-only per-callback accounting. No scheduler or render waits.
+var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
+var _foundation_process_usec: int = 0
+var _foundation_material_usec: int = 0
+var _foundation_shader_usec: int = 0
 
 var material_appearance_lut: ImageTexture
 var material_appearance_program: ImageTexture
@@ -2514,6 +2519,7 @@ var _launcher_ready_progress_count: int = 0
 var _launcher_ready_progress_next_msec: int = 0
 
 func _process(delta: float) -> void:
+	var foundation_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	_retry_physics_retirements()
 	if workbench_mechanics != null: workbench_mechanics.process_owner()
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
@@ -2538,12 +2544,14 @@ func _process(delta: float) -> void:
 			_pubpres_terrain_budget(32, 1000, "process", null)
 		else:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
+	var foundation_material_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	consume_worker_snapshot()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
 	_drain_material_steps()
+	if _foundation_timing: _foundation_material_usec = Time.get_ticks_usec() - foundation_material_start
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("material_consumption", material_started_usec, latest_snapshot,
 			{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
@@ -2597,7 +2605,9 @@ func _process(delta: float) -> void:
 			_present_physical_actor_overlay({})
 	if _flight_pacing: _service_held_flight_callback()
 	update_worker_frame_state()
+	var foundation_shader_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	if not workbench_presentation_submission_enabled(): update_shader_parameters()
+	if _foundation_timing: _foundation_shader_usec = Time.get_ticks_usec() - foundation_shader_start
 	_workbench_mapping_locked = false
 
 	status_accumulator += delta
@@ -2614,6 +2624,7 @@ func _process(delta: float) -> void:
 	if not _launcher_ready_receipt.is_empty(): _write_launcher_ready_receipt()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
+	if _foundation_timing: _foundation_process_usec = Time.get_ticks_usec() - foundation_start
 
 
 # Opt-in installed-launcher qualification. Ordinary sessions never enter this
@@ -7865,9 +7876,10 @@ func view_content_rect() -> Rect2:
 
 
 # The palette projects growth, sparks and fumes into neighbouring Empty
-# cells. These four IDs can never seed those effects. Classify the actual
-# first channel of published bytes, independently of authored scene labels,
-# native statistics, condition, and simulation revisions.
+# cells. The four original IDs cannot seed those effects. Cold Wood and
+# uncharged Metal also qualify, but only from actual RG8 bytes proving that
+# every condition byte in the certified region is zero. Never use scene
+# labels, native statistics or the absence of a new publication as a proof.
 func _ambient_id_plane(plane: Image) -> Image:
 	var ids := plane
 	if plane.get_format() == Image.FORMAT_RG8:
@@ -7876,9 +7888,24 @@ func _ambient_id_plane(plane: Image) -> Image:
 	return ids
 
 
-func _no_ambient_source(ids: Image) -> bool:
+func _no_ambient_source(plane: Image, ids: Image = null) -> bool:
+	if plane == null or plane.is_empty() or plane.has_mipmaps() \
+			or plane.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8]:
+		return false
+	if ids == null: ids = _ambient_id_plane(plane)
 	var bytes := ids.get_data()
-	return bytes.count(0) + bytes.count(2) + bytes.count(3) + bytes.count(58) == bytes.size()
+	var count_empty: int = bytes.count(0)
+	var ordinary: int = count_empty + bytes.count(2) + bytes.count(3) + bytes.count(58)
+	if ordinary == bytes.size(): return true
+	# Wood can seed embers through its condition channel; Metal can emit
+	# charge through the live appearance program. Never certify either from
+	# a material-only plane. Counting all zeros in interleaved RG8, less the
+	# zeros already accounted for in the R8 IDs, proves all G bytes are zero.
+	if plane.get_format() != Image.FORMAT_RG8 \
+			or ordinary + bytes.count(7) + bytes.count(28) != bytes.size():
+		return false
+	var raw := plane.get_data()
+	return raw.size() == bytes.size() * 2 and raw.count(0) - count_empty == bytes.size()
 
 
 func _reset_ambient_bounds(plane: Image) -> void:
@@ -7889,7 +7916,7 @@ func _reset_ambient_bounds(plane: Image) -> void:
 		and plane.get_format() in [Image.FORMAT_R8, Image.FORMAT_RG8]
 	if not _ambient_bounds_valid: return
 	var ids := _ambient_id_plane(plane)
-	_ambient_sources_absent = _no_ambient_source(ids)
+	_ambient_sources_absent = _no_ambient_source(plane, ids)
 	if _ambient_sources_absent: return
 	# Whole-image edits can introduce sources anywhere. Classify at most 16
 	# disjoint rectangles. Normal patch publications expand this bound directly.
@@ -7899,7 +7926,7 @@ func _reset_ambient_bounds(plane: Image) -> void:
 		for x in range(0, extent.x, block.x):
 			var start := Vector2i(x, y)
 			var area := Rect2i(start, block.min(extent - start))
-			if not _no_ambient_source(ids.get_region(area)):
+			if not _no_ambient_source(plane.get_region(area), ids.get_region(area)):
 				_ambient_source_bounds = _ambient_source_bounds.merge(area) if _ambient_source_bounds.has_area() else area
 
 
@@ -7907,7 +7934,7 @@ func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
 	if not _ambient_bounds_valid: return
 	# The old bound already contains every possible source in this patch.
 	if _ambient_source_bounds.has_area() and _ambient_source_bounds.encloses(area): return
-	if _no_ambient_source(_ambient_id_plane(plane)): return
+	if _no_ambient_source(plane): return
 	_ambient_source_bounds = _ambient_source_bounds.merge(area) if _ambient_source_bounds.has_area() else area
 	_ambient_sources_absent = false
 

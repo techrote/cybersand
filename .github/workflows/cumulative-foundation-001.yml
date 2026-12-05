@@ -8,6 +8,9 @@ on:
       - 'tools/ci/test_windows_godot_regressions.py'
       - 'godot/tests/test_architecture_gameplay.gd'
       - 'godot/scripts/**'
+      - 'godot/shaders/**'
+      - 'godot/tests/probe_foundation_static_effects.gd'
+      - 'godot/tests/probe_cumulative_architecture_recovery.gd'
       - 'godot/native_extension/**'
       - 'native/**'
 permissions:
@@ -20,6 +23,10 @@ concurrency:
 
 env:
   CYBERSAND_CI_WATCHDOG_SCALE: "1"
+  # F3 explicitly evaluates an existing opt-in presentation path. The
+  # production default remains OFF; all registered case scripts/predicates
+  # and the Windows Compatibility backend remain unchanged.
+  CYBERSAND_WORKBENCH_EMPTY_EFFECTS: "1"
   # Official release asset, identical to the locked Linux editor bytes.
   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
@@ -284,6 +291,23 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      - name: Independent static effects proof and actual graphical equivalence
+        if: always() && (steps.original.outcome == 'success' || steps.original.outcome == 'failure')
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          mkdir -p build/godot-regressions/foundation-effects
+          "$RUNNER_TEMP/godot-windows/Godot_v4.7-stable_win64_console.exe" --path godot --script res://tests/probe_foundation_static_effects.gd 2>&1 | tee build/godot-regressions/foundation-effects/probe.log
+
+      - name: Retain separate static effects graphical proof
+        if: always() && (steps.original.outcome == 'success' || steps.original.outcome == 'failure')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-static-effects-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/foundation-effects/
+          if-no-files-found: error
+          retention-days: 90
+
   windows-observed:
     name: conditional Windows Architecture observation (separate hosted runner)
     needs: [windows-build, windows-regression]
@@ -379,6 +403,8 @@ jobs:
 
       - name: Execute the four registered Architecture cases (observed)
         id: observed
+        env:
+          CYBERSAND_FOUNDATION_TIMING: "1"
         timeout-minutes: 240
         run: |
           set -euo pipefail

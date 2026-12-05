@@ -3140,11 +3140,8 @@ void fragment() {
 	vec2 cell_fraction = fract(continuous_world_pixel);
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
-	vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
-	int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 	float condition = cell_sample.g;
-	float previous_condition = previous_cell_sample.g;
 	int material_id = displayed_material_id(
 		stored_material_id,
 		condition,
@@ -3152,31 +3149,29 @@ void fragment() {
 		cell_fraction,
 		false
 	);
-	int previous_material_id = displayed_material_id(
-		previous_stored_material_id,
-		previous_condition,
-		world_pixel,
-		cell_fraction,
-		true
-	);
 	vec4 colour = material_colour(inside_view ? material_id : 0,
 		inside_view ? condition : 0.0, world_pixel, false);
-	if (
-		inside_view && previous_material_id != material_id
-		&& (
-			is_temporally_smoothed_material(material_id)
-			|| is_temporally_smoothed_material(previous_material_id)
-		)
-	) {
+	// A completed blend cannot use the previous colour. Avoid reading or
+	// projecting the old plane on the settled path (including static worlds).
+	if (inside_view && snapshot_blend != 1.0) {
+		vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
+		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
+		float previous_condition = previous_cell_sample.g;
+		int previous_material_id = displayed_material_id(
+			previous_stored_material_id, previous_condition, world_pixel, cell_fraction, true);
+		if (previous_material_id != material_id
+			&& (is_temporally_smoothed_material(material_id)
+				|| is_temporally_smoothed_material(previous_material_id))) {
 #ifdef CYBER_BOUNDED_CROSSFADE
-		// ANGLE only: fade from the base colour, so the full finish inlines once.
-		int previous_flair;
-		vec4 previous_colour = material_base_colour(
-			previous_material_id, previous_condition, world_pixel, previous_flair);
+			// ANGLE only: fade from the base colour, so the full finish inlines once.
+			int previous_flair;
+			vec4 previous_colour = material_base_colour(
+				previous_material_id, previous_condition, world_pixel, previous_flair);
 #else
-		vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
+			vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
 #endif
-		colour = mix(previous_colour, colour, snapshot_blend);
+			colour = mix(previous_colour, colour, snapshot_blend);
+		}
 	}
 	if (material_id == 0 && inside_view) {
 		// Growth, sparks, embers and fumes sample the current publication at

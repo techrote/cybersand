@@ -56,9 +56,19 @@ func native_tick() -> int:
 		"native_completed_usec": snapshot.last_native_tick_completed_usec,
 		"pending_hard_chunks": host.rapier_bridge.pending_hard_surface_chunks(),
 		"last_collider_ms": host.rapier_bridge.last_hard_surface_build_time_ms(),
+		"foundation_main_callback_usec": host._foundation_process_usec,
+		"foundation_material_consumption_usec": host._foundation_material_usec,
+		"foundation_shader_parameter_usec": host._foundation_shader_usec,
+		"foundation_timing_enabled": host._foundation_timing,
+		"ambient_proof_enabled": host._check_ambient_sources,
+		"ambient_sources_absent": host._ambient_sources_absent,
+		"ambient_bounds_valid": host._ambient_bounds_valid,
+		"ambient_source_bounds": str(host._ambient_source_bounds),
+		"render_channels": host.render_channels,
+		"snapshot_blend": host.world_shader.get_shader_parameter("snapshot_blend") if host.world_shader != null else -1.0,
 		"native_rendezvous": host.native_rendezvous_status(),
 		"frame_error": str(host.get("_workbench_frame_error")),
-		"scope": "Sampled immutable publication and frame counters/durations; no CPU accounting or GPU-completion claim"
+		"scope": "Sampled immutable publication, prior main callback elapsed intervals and frame counters; no GPU-completion claim"
 	}
 	print("CUMULATIVE_ARCHITECTURE_OBSERVATION ", JSON.stringify(row))
 	_recovery_samples = 0

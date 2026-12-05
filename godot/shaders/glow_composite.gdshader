@@ -16,11 +16,22 @@ bool zero_emission_endpoints(int material_id) {
 	return all(equal(texelFetch(material_program_lut, ivec2(2, material_id), 0).zw, vec2(0.0)));
 }
 
+bool zero_cold_emission(int material_id) {
+	vec2 curve = texelFetch(material_program_lut, ivec2(1, material_id), 0).xy;
+	float endpoint = texelFetch(material_program_lut, ivec2(2, material_id), 0).z;
+	return curve.x >= 0.0 && curve.y > curve.x && endpoint == 0.0;
+}
+
 void vertex() {
-	// A certified four-ID source still uses the live appearance program.
-	// Test both emission endpoints on the quad, including in-place LUT edits.
-	zero_source = float(ambient_sources_absent && zero_emission_endpoints(0)
-		&& zero_emission_endpoints(2) && zero_emission_endpoints(3) && zero_emission_endpoints(58));
+	// The four ordinary IDs may have arbitrary condition. The additional
+	// cold structural IDs are only admitted at zero condition. Recheck the
+	// current live LUT on every draw, including in-place edits.
+	zero_source = 0.0;
+	if (ambient_sources_absent && all(equal(textureSize(material_program_lut, 0), ivec2(4, 256)))) {
+		zero_source = float(zero_emission_endpoints(0) && zero_emission_endpoints(2)
+			&& zero_emission_endpoints(3) && zero_emission_endpoints(58)
+			&& zero_cold_emission(7) && zero_cold_emission(28));
+	}
 }
 
 void fragment() {

@@ -11,8 +11,9 @@ uniform vec2 world_size_px = vec2(1024.0, 1024.0);
 uniform vec2 view_size_px = vec2(320.0, 180.0);
 uniform vec2 camera_origin_px = vec2(0.0);
 uniform float condition_projection_enabled = 0.0;
-// Main proves that the published material plane contains only Empty, Sand,
-// Water and reinforced concrete. The live appearance program remains editable.
+// Main certifies Empty, Sand, Water and reinforced concrete, plus Wood/Metal
+// only when the region's published condition channel is exactly zero.
+// The live appearance program remains editable.
 uniform bool ambient_sources_absent = false;
 uniform bool ambient_bounds_valid = false;
 uniform vec4 ambient_source_bounds = vec4(0.0);
@@ -89,9 +90,29 @@ vec3 emission_at(vec2 world_pixel) {
 	return emission_program.rgb * intensity * multiplier;
 }
 
-bool zero_emission_endpoints(float material_id) {
-	vec2 endpoints = texture(material_program_lut, vec2(0.625, (material_id + 0.5) / 256.0)).zw;
-	return all(equal(endpoints, vec2(0.0)));
+// Uniform proof evaluated once per quad, not once per output texel.
+// Explicit shape guard prevents interpreting unrelated/custom textures as
+// the four-column appearance program.
+varying flat float zero_source_program;
+
+bool zero_emission_endpoints(int material_id) {
+	return all(equal(texelFetch(material_program_lut, ivec2(2, material_id), 0).zw, vec2(0.0)));
+}
+
+bool zero_cold_emission(int material_id) {
+	vec2 curve = texelFetch(material_program_lut, ivec2(1, material_id), 0).xy;
+	float endpoint = texelFetch(material_program_lut, ivec2(2, material_id), 0).z;
+	return curve.x >= 0.0 && curve.y > curve.x && endpoint == 0.0;
+}
+
+void vertex() {
+	zero_source_program = 0.0;
+	if ((ambient_sources_absent || ambient_bounds_valid)
+			&& all(equal(textureSize(material_program_lut, 0), ivec2(4, 256)))) {
+		zero_source_program = float(zero_emission_endpoints(0) && zero_emission_endpoints(2)
+			&& zero_emission_endpoints(3) && zero_emission_endpoints(58)
+			&& zero_cold_emission(7) && zero_cold_emission(28));
+	}
 }
 
 void fragment() {
@@ -102,8 +123,7 @@ void fragment() {
 	bool outside_sources = ambient_bounds_valid && (
 		any(lessThan(sample_origin, ambient_source_bounds.xy - reach)) ||
 		any(greaterThanEqual(sample_origin, ambient_source_bounds.zw + reach)));
-	if ((ambient_sources_absent || outside_sources) && zero_emission_endpoints(0.0) && zero_emission_endpoints(2.0)
-			&& zero_emission_endpoints(3.0) && zero_emission_endpoints(58.0)) {
+	if ((ambient_sources_absent || outside_sources) && zero_source_program > 0.5) {
 		COLOR = vec4(0.0);
 	} else {
 		float radius = sample_radius_px;
