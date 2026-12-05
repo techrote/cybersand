@@ -1,6 +1,12 @@
 class_name CyberSimulationWorker
 extends RefCounted
 
+var _rrc_trace := preload("res://scripts/workbench_readiness_trace.gd").new("native-owner")
+var _rrc_latch_count: int = 0
+var _rrc_snapshot_count: int = 0
+var _rrc_seen_request: int = -1
+var _rrc_seen_applied: bool = false
+
 # Observers connect deferred. Only the immutable mailbox carries physical authority.
 signal workbench_sample_completed
 var _notify_sample_completion := OS.get_environment("CYBERSAND_WORKBENCH_FLIGHT_PACING") == "1"
@@ -622,6 +628,7 @@ func complete_prepared_physical_liquid(identity: Dictionary, ready: bool, reason
 
 func _retire_prepared_physical_liquid(reason: String = "") -> void:
 	if _pending_physical_liquid.is_empty(): return
+	_rrc_mark_worker("physical_candidate_retire",{"token":int(_pending_physical_liquid.token),"reason":reason})
 	_pending_physical_liquid.bridge.discard_liquid_world(_world,int(_pending_physical_liquid.token))
 	_pending_physical_liquid = {}
 	_mutex.lock()
@@ -712,6 +719,7 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 			_prepared_physical_publication = values
 			_prepared_physical_ready = {}
 		_mutex.unlock()
+		_rrc_mark_worker("physical_candidate_publish",{"token":token,"incoming":int(command.get("scenario_request_serial",0)),"accepted":current})
 		return {"deferred":true} if current else false
 	if _controlled_liquid_prepare_barrier.is_valid(): _controlled_liquid_prepare_barrier.call()
 	# Retain the previous sessions through the no-fail swap; refusal never calls
@@ -720,6 +728,7 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 	var retire_generic_body_packet: bool = physical.is_empty() and definition.get("id", "") == CyberMicroScenarioContract.WORKBENCH_ID
 	var retained_actors: CyberActorPrototypeSession = _actor_session
 	var retained_usables: CyberUsableSession = _usable_session
+	_rrc_mark_worker("commit_lock_enter",{"token":token,"request_revision":request_revision,"settings_revision":settings_revision})
 	_mutex.lock()
 	var current: bool = _running and not _reset_requested and request_revision == _lab_request_revision \
 		and settings_revision == _construction_settings_revision
@@ -787,6 +796,7 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 			_cadence_lod_enabled = owner_execution.cadence_lod_enabled
 			_liquid_surface_adhesion_enabled = owner_execution.liquid_surface_adhesion_enabled
 	_mutex.unlock()
+	_rrc_mark_worker("commit_lock_return",{"token":token,"committed":committed,"current":current})
 	# These references intentionally remain alive until after the mutex fence.
 	retained_actors = null
 	retained_usables = null
@@ -1517,6 +1527,8 @@ func stop_worker() -> void:
 		_persistent_finish_stopped_prefetch()
 		return
 	_thread.wait_to_finish()
+	_rrc_mark_worker("worker_joined",{"latches":_rrc_latch_count,"snapshots":_rrc_snapshot_count})
+	_rrc_trace.finish()
 	_mutex.lock()
 	_published_physics_snapshot = null
 	_mutex.unlock()
@@ -3606,6 +3618,7 @@ func _apply_emissions(local_emissions: Array, local_cell_emissions: Array) -> vo
 	_consume_art()
 
 func _worker_loop() -> void:
+	_rrc_mark_worker("worker_entry")
 	var next_tick_usec: int = Time.get_ticks_usec()
 	var lockstep_hold_start_usec: int = -1
 	var lockstep_hold_timed_out: bool = false
@@ -3619,6 +3632,7 @@ func _worker_loop() -> void:
 		if not persistent_running:
 			_persistent_retire_candidate()
 			_retire_prepared_physical_liquid()
+			_rrc_mark_worker("worker_retire")
 			return
 		if persistent_holding:
 			OS.delay_usec(1000)
@@ -3693,6 +3707,9 @@ func _worker_loop() -> void:
 		var local_player_environment_profile: Dictionary = {}
 		var local_lab: Dictionary = {}
 		var workbench_serial: int = -1
+		if _rrc_trace.enabled:
+			_rrc_latch_count += 1
+			if _rrc_latch_count <= 8: _rrc_mark_worker("mailbox_latch_enter")
 
 		_mutex.lock()
 		local_running = _running
@@ -3767,9 +3784,12 @@ func _worker_loop() -> void:
 			if int(event.body_sample) != _workbench_prepared_sample or _world_change_inflight or physical_wait:
 				_append_render_cadence_event_locked(event,local_trace_generation)
 		_mutex.unlock()
+		if _rrc_trace.enabled and (_rrc_latch_count <= 8 or local_lab.has("scenario_reset")):
+			_rrc_mark_worker("mailbox_latch_return",{"latch":_rrc_latch_count,"incoming":int(local_lab.get("scenario_request_serial",0)),"revision":int(local_lab.get("_owner_request_revision",0)),"settings_revision":local_settings_revision,"paused":local_paused})
 
 		if not local_running:
 			_retire_prepared_physical_liquid()
+			_rrc_mark_worker("worker_retire")
 			return
 
 		var step_start_usec: int = Time.get_ticks_usec()
@@ -3805,7 +3825,11 @@ func _worker_loop() -> void:
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()
 			continue
+		if _rrc_trace.enabled and local_lab.has("scenario_reset"):
+			_rrc_mark_worker("apply_lab_enter",{"incoming":int(local_lab.get("scenario_request_serial",0))})
 		var lab_applied := _apply_lab(local_lab)
+		if _rrc_trace.enabled and local_lab.has("scenario_reset"):
+			_rrc_mark_worker("apply_lab_return",{"incoming":int(local_lab.get("scenario_request_serial",0)),"result":lab_applied})
 		if not persistent_command.is_empty():
 			var commit_token := _persistent_commit_token
 			_persistent_commit_token = 0
@@ -4832,6 +4856,12 @@ func _publish_snapshot(
 			_trace_workbench_handoff_locked(snapshot,trace_generation,"combined")
 	_published_snapshot = snapshot
 	_mutex.unlock()
+	if _rrc_trace.enabled:
+		_rrc_snapshot_count += 1
+		if _rrc_snapshot_count <= 4 or _rrc_seen_request != _scenario_request_serial or _rrc_seen_applied != _scenario_request_applied:
+			_rrc_seen_request = _scenario_request_serial
+			_rrc_seen_applied = _scenario_request_applied
+			_rrc_mark_worker("snapshot_published",{"snapshot":snapshot.serial,"tick":snapshot.tick_index,"render_generation":snapshot.render_world_generation})
 
 	if workbench_physics: _notify_workbench_completion(rigid_body_epoch)
 
@@ -4979,3 +5009,11 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 	_pending_render_snapshot_serial = maxi(_pending_render_snapshot_serial+1,packet_serial)
 	_pending_render_channels = packet_channels
 	_pending_render_payload_generation += 1
+
+# Called only by the active native owner (or its joined/startup predecessor).
+func _rrc_mark_worker(event: String, extra: Dictionary = {}) -> void:
+	if not _rrc_trace.enabled: return
+	var values: Dictionary = {"worker_id":get_instance_id(),"generation":_world_generation,
+		"request":_scenario_request_serial,"applied":_scenario_request_applied}
+	values.merge(extra,true)
+	_rrc_trace.mark(event,values)
