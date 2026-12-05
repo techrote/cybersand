@@ -91,6 +91,18 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	steps_picker.item_selected.connect(func(index: int) -> void:
 		bench.message = str(host.salva_set_steps(steps_picker.get_item_id(index)).get("reason","")))
 	row.add_child(steps_picker)
+	_label(row,"Collider quality")
+	var quality := OptionButton.new()
+	quality.name = "SalvaColliderQuality"
+	for item: Array in [[-1,"Auto · 4-cell"],[0,"Exact native"],[1,"Adaptive · exact hard / packed powder"],[2,"2-cell"],[4,"4-cell"],[8,"8-cell"],[16,"16-cell"]]:
+		quality.add_item(item[1],item[0])
+	quality.select(quality.get_item_index(int(host.salva_boundary_block())))
+	quality.tooltip_text = "Adaptive preserves hard-cell passages and merges exact occupied rectangles; packed powder is approximate. Automatic cell chemistry is disabled in adaptive mode; fixed-region Hybrid Water remains separate. Clear liquid before switching."
+	quality.item_selected.connect(func(index: int) -> void:
+		var receipt: Dictionary = host.salva_set_boundary_block(quality.get_item_id(index))
+		if not receipt.get("accepted",false): quality.select(quality.get_item_index(int(host.salva_boundary_block())))
+		bench.message = str(receipt.get("reason","")))
+	row.add_child(quality)
 	_button(row,"Load start as particles",load_start_as_particles).tooltip_text = "Reload this start with its native Water replaced by particle Water of the chosen size (one even lattice). Terrain and other materials stay native."
 	row = HFlowContainer.new()
 	page.add_child(row)
@@ -503,6 +515,7 @@ func _finish_environment() -> void:
 	var environment := _pending_scene
 	var service := owner()
 	if not bool(service.telemetry().get("mutation_ready",false)): return
+	if not bool(host.salva_diagnostics().boundary.get("ready",false)): return
 	var oil_lattice: PackedVector2Array = environment.get("oil_points", PackedVector2Array())
 	var oil := oil_owner()
 	if not oil_lattice.is_empty() and (oil == null or not bool(oil.telemetry().get("mutation_ready",false))): return
@@ -640,6 +653,8 @@ func refresh() -> void:
 	if host.rapier_bridge.pending_hard_surface_chunks() > 0:
 		status.text += "\nInstalling native terrain boundaries; particle authoring waits for completion."
 	elif not str(_last_snapshot.get("fault","")).is_empty(): status.text += "\n"+str(_last_snapshot.fault)
+	var terrain: Dictionary = host.salva_diagnostics().get("boundary",{})
+	status.text += "\nSalva boundary: mode %d · %d shapes · worker %.3f ms · install %.3f ms · %s" % [int(terrain.get("block",0)),int(terrain.get("shapes",0)),float(terrain.get("native_ms",0.0)),float(terrain.get("last_process_usec",0))/1000.0,"ready" if terrain.get("ready",false) else "pending / unavailable"]
 
 func _refresh_hybrid_status() -> void:
 	var state := _hybrid_state()
