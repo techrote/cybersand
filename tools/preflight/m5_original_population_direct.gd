@@ -45,6 +45,14 @@ func original_full_case(spec: Dictionary) -> Dictionary:
 		view.free()
 		return record
 	world.set_simulation_window_enabled(false)
+	record["derived_warm_empty"] = bool(spec.get("derived_warm_empty",false))
+	if record.derived_warm_empty:
+		# Explicit derived experiment: initialize native infrastructure on an empty
+		# World, then author the original untouched terrain and cells at tick 1.
+		record["empty_initial_tick"] = world.simulation_tick()
+		if not record.empty_initial_tick:
+			view.free()
+			return record
 	var fills: Array[Dictionary] = []
 	for terrain: Dictionary in spec.terrain_regions:
 		var rect: Array = terrain.rect

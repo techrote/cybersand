@@ -118,7 +118,7 @@ def reduce_direct(record, f, digest):
     return {"initial_field_checks":checks,"all_observed_initial_fields_match":all(checks.values()),
             "expected_mass":n,"expected_inertia":inertia,"completed_intervals":len(rows),
             "clock_check":clocks if rows else None,"complete_census":custody if rows else None,
-            "execution":record["execution"],"original_matched_execution":"NOT_RUN",
+            "execution":record["execution"],"derived_warm_empty":record.get("derived_warm_empty",False),"original_matched_execution":"NOT_RUN",
             "qualification":"DIRECT_FULL_LANE_ONLY; compact/debris paired initial state, effective laws and original ownership lineage not established"}
 
 def reduce_trace(log, terminal, entry):
@@ -153,9 +153,11 @@ def main():
     p.add_argument("--shard-index",type=int,default=0)
     p.add_argument("--shard-count",type=int,default=48)
     p.add_argument("--trace0291",action="store_true")
+    p.add_argument("--warm-empty",action="store_true",help="Separate derived tick-one parent-free authoring; no exact credit")
     p.add_argument("--resume",action="store_true")
     a=p.parse_args()
     root,out=a.root.resolve(),a.output.resolve()
+    require(not (a.trace0291 and a.warm_empty),"Derived warm-up cannot alter original 0291 trace")
     require(0<=a.shard_index<a.shard_count<=405,"Invalid shard")
     require(not out.exists() or a.resume,"Existing output requires --resume")
     out.mkdir(parents=True,exist_ok=True)
@@ -168,7 +170,7 @@ def main():
     historical,entries,_=plan(root)
     selection=[r for i,r in enumerate(rows) if (r["fixture"]["case_id"]==ORIGINAL if a.trace0291 else i%a.shard_count==a.shard_index)]
     write(out/"register.json",{"source":R5,"tree":TREE,"denominator":405,"exact_original_matched_executions":0,"rows":rows})
-    write(out/"selection.json",{"ids":[r["fixture"]["case_id"] for r in selection],"trace0291":a.trace0291})
+    write(out/"selection.json",{"ids":[r["fixture"]["case_id"] for r in selection],"trace0291":a.trace0291,"derived_warm_empty":a.warm_empty})
     require(a.archive is not None and a.godot_archive is not None, "Pinned runtime inputs required")
     arch = a.archive.resolve()
     q = arch / (a.platform + "-engine")
@@ -206,11 +208,13 @@ def main():
     for row in selection:
         f=row["fixture"]; cid=f["case_id"]; digest=row["fixture_sha256"]
         folder=out/cid; folder.mkdir(exist_ok=True)
+        actual_input=canonical({**f,"fixture_sha256":digest,"derived_warm_empty":a.warm_empty})
+        input_sha=hashlib.sha256(actual_input).hexdigest()
         done=folder/"reduction.json"; logfile=folder/"actual-case.log"
         if a.resume and done.exists():
             saved=load(done)
             require(saved["runtime"]==runtime and saved["fixture_sha256"]==digest and saved["case_id"]==cid and
-                    saved["apparatus"]==apparatus_hashes and saved["runner_sha256"]==runner_hash and
+                    saved["apparatus"]==apparatus_hashes and saved["runner_sha256"]==runner_hash and saved["execution_input_sha256"]==input_sha and
                     saved["log_sha256"]==sha(logfile),"Resume custody mismatch")
             saved_results.append(saved)
             continue
@@ -222,7 +226,7 @@ def main():
                 if file.is_file(): file.rename(previous/file.name)
         paths={root/"godot"/name:data for name,data in apparatus.items()}
         if not a.trace0291:
-            paths[root/"godot/m5_original_population_input.json"]=canonical({**f,"fixture_sha256":digest})
+            paths[root/"godot/m5_original_population_input.json"]=actual_input
         require(not any(path.exists() for path in paths),"Supplemental apparatus path occupied")
         try:
             for path,data in paths.items(): path.write_bytes(data)
@@ -237,7 +241,7 @@ def main():
             reduced=reduce_trace(log,terminal,entries["native"][cid]) if a.trace0291 else reduce_direct(terminal["record"],f,digest)
             require(campaign.source()==identity and sha(target)==native["runtime_sha256"] and sha(library)==rapier["sha256"] and sha(godot)==engine["binary_sha256"],"Runtime/source moved")
             saved={"case_id":cid,"fixture_sha256":digest,"runtime":runtime,"apparatus":apparatus_hashes,
-                   "runner_sha256":runner_hash,"log_sha256":sha(log),"process":receipt,"engine_failures":terminal["failures"],
+                   "runner_sha256":runner_hash,"execution_input_sha256":input_sha,"log_sha256":sha(log),"process":receipt,"engine_failures":terminal["failures"],
                    "reduction":reduced,"original_matched_execution":"NOT_RUN"}
             write(done,saved); saved_results.append(saved)
         finally:

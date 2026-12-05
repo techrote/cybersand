@@ -1,4 +1,4 @@
-name: ObjectShard R5 original authored population 002
+name: ObjectShard R5 original authored population 002 derived earliest frontier
 on:
   push:
     branches: [preflight/objectshard-original-scientific-population-002]
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cohort: [0, 5, 17, 36, trace0291]
+        cohort: [0, 5, 17, 36, 10, 20, 30, 40]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -54,19 +54,19 @@ jobs:
           set -euo pipefail
           cohort="${{ matrix.cohort }}"
           args=(--shard-count 48)
-          if [[ "$cohort" == trace0291 ]]; then args+=(--trace0291); else args+=(--shard-index "$cohort"); fi
+          args+=(--shard-index "$cohort" --warm-empty)
           python apparatus/tools/preflight/objectshard_original_population.py --root r5 \
             --archive "$RUNNER_TEMP/r5-evidence" --godot-archive "$RUNNER_TEMP/godot.zip" \
             --platform linux "${args[@]}" --output "$RUNNER_TEMP/original-population"
       - name: Verify real resume without rerunning completed cases
-        if: matrix.cohort != 'trace0291'
+        if: matrix.cohort == 0
         shell: bash
         run: |
           set -euo pipefail
           find "$RUNNER_TEMP/original-population" -name actual-case.log -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/logs-before.txt"
           python apparatus/tools/preflight/objectshard_original_population.py --root r5 \
             --archive "$RUNNER_TEMP/r5-evidence" --godot-archive "$RUNNER_TEMP/godot.zip" \
-            --platform linux --shard-count 48 --shard-index "${{ matrix.cohort }}" \
+            --platform linux --shard-count 48 --shard-index "${{ matrix.cohort }}" --warm-empty \
             --output "$RUNNER_TEMP/original-population" --resume
           sha256sum -c "$RUNNER_TEMP/logs-before.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
