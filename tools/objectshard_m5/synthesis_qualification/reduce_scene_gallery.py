@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""Independent exact material/geometry/environment readback for the authored M5 gallery.
+
+This is a bounded application witness. It grants no general trajectory, fluid,
+thermal-transfer, CCD or physical owner acceptance. Original trajectory inputs
+and qualification remain separate.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import copy
+import json
+import math
+from pathlib import Path
+
+from canonical import digest_value, integer, require
+from reduce_engine import grid_integer, vector
+
+MARKER = "M5_RENAISSANCE_GALLERY_RESULT "
+# Independently counted authored structures and rooted native terrain. These are
+# scene inputs, not trajectory tolerances inferred from favourable final motion.
+SCENES = [
+    ("masonry-cascade", 12, 1, {1: 2288, 43: 1272}, 60, "dry"),
+    ("suspension-failure", 9, 2, {1: 7040, 43: 1254}, 40, "dry"),
+    ("industrial-demolition", 8, 4, {1: 4168, 43: 1760, 62: 1120}, 210, "dry"),
+    ("fragmentation-tower", 16, 6, {1: 2552, 43: 1584}, 63, "dry"),
+    ("flooded-foundations", 8, 1, {1: 3896, 3: 19128, 43: 1216}, 90, "water"),
+    ("acid-undercut", 3, 2, {1: 2465, 7: 99, 43: 99, 62: 99}, 0, "acid"),
+    ("landslide-rubble", 8, 4, {1: 3890, 2: 10116, 43: 792}, 114, "granular"),
+    ("impact-cascade", 12, 6, {1: 2768, 43: 2648}, 78, "dry"),
+]
+
+
+def census(values):
+    require(isinstance(values, list) and len(values) == 256, "Complete 256-slot observation required")
+    result = [integer(v, "material census", 0, 1 << 31) for v in values]
+    require(result[0] == result[10] == 0, "Empty/reserved identity claims material custody")
+    return result
+
+
+def observe(row):
+    tick = integer(row["tick"], "native frontier", 1, 1 << 40)
+    integer(row["physics_step"], "selected frontier", 0, 1 << 40)
+    # Godot exposes RefCounted ObjectIDs through signed Variant integers. Keep
+    # that exact decimal identity instead of treating it as an unsigned digest.
+    native_text = row["native_instance_id"]
+    require(isinstance(native_text, str) and native_text.isascii() and
+            str(int(native_text)) == native_text, "Noncanonical actual ObjectID")
+    native_id = int(native_text)
+    space = digest_value(row["space_id"])
+    require(-(1 << 63) <= native_id < (1 << 63) and native_id != 0 and space > 0,
+            "Missing actual World/selected-space identity")
+    total, native = census(row["counts"]), census(row["world_counts"])
+    reconstructed = native.copy()
+    bodies = {}
+    for body in row["full"]:
+        identity = digest_value(body["id"])
+        require(identity > 0 and identity not in bodies and body.get("has_body") is True,
+                "Missing or duplicate actual coherent owner")
+        require(digest_value(body["generation"]) > 0 and digest_value(body["geometry_revision"]) ==
+                digest_value(body["applied_physics_revision"]), "Unacknowledged coherent geometry")
+        width = integer(body["width"], "body width", 1, 4096)
+        height = integer(body["height"], "body height", 1, 4096)
+        require(width * height <= 4096, "Existing full-body area capacity exceeded")
+        arrays = [body[k] for k in ("materials", "states_a", "states_b", "temperature", "roles")]
+        require(all(isinstance(a, list) and len(a) == width * height for a in arrays), "Incomplete coherent payload")
+        for index, material in enumerate(body["materials"]):
+            material = integer(material, "coherent material", 0, 255)
+            require(material != 10, "Reserved material identity reused")
+            integer(body["states_a"][index], "state A", 0, 65535)
+            integer(body["states_b"][index], "state B", 0, 255)
+            integer(body["temperature"][index], "temperature", -32768, 32767)
+            role = integer(body["roles"][index], "material role", 0, 3)
+            require((material == 0) == (role == 0), "Material payload and occupied role disagree")
+            if material:
+                reconstructed[material] += 1
+        vector(body["position"], 2, "actual body position")
+        vector(body["velocity"], 2, "actual body velocity")
+        require(all(math.isfinite(float(body[k])) for k in ("rotation", "angular_velocity", "mass", "inertia"))
+                and float(body["mass"]) > 0 and float(body["inertia"]) >= 0, "Invalid mechanical properties")
+        bodies[identity] = body
+    require(reconstructed == total, "Native and exact coherent payloads do not close the complete census")
+    require(len(bodies) == integer(row["full_count"], "actual full count", 0, 16), "Ordinary coherent capacity/count mismatch")
+    physical = {}
+    for actual in row["physical"]:
+        identity, resource = digest_value(actual["id"]), digest_value(actual["rid"])
+        require(identity in bodies and identity not in physical and resource > 0 and
+                digest_value(actual["space"]) == space and actual.get("installed") is True,
+                "Actual coherent resource is missing, duplicate or in a foreign space")
+        body = bodies[identity]
+        expected = {(i % body["width"], i // body["width"]) for i, role in enumerate(body["roles"]) if role == 1}
+        covered = Counter()
+        require(actual["shapes"] == len(actual["geometry"]) and 0 < actual["shapes"] <= 512,
+                "Actual coherent shape envelope changed")
+        for shape in actual["geometry"]:
+            require(digest_value(shape["resource"]) > 0 and shape["type"] == 4 and
+                    vector(shape["basis"], 4, "rectangle basis") == [1, 0, 0, 1], "Noncanonical collision rectangle")
+            x, y, w, h = [grid_integer(v, "local exact rectangle") for v in vector(shape["rectangle"], 4, "rectangle")]
+            require(w > 0 and h > 0 and w * h <= 4096, "Invalid exact occupied rectangle")
+            covered.update((xx, yy) for yy in range(y, y + h) for xx in range(x, x + w))
+        require(set(covered) == expected and all(n == 1 for n in covered.values()),
+                "Actual physical geometry differs from authoritative occupied material")
+        physical[identity] = resource
+    require(set(physical) == set(bodies) and len(set(physical.values())) == len(physical), "Physical roster aliases material owners")
+    water = row["water"]
+    require(integer(water["tick"], "Water frontier", 1, 1 << 40) == tick, "Stale Water observation")
+    quantity = integer(water["water_visible"], "visible Water quantity", 0, 1 << 40)
+    quantity += integer(water["water_overfill"], "PF Water overfill", 0, 1 << 40)
+    require(quantity == integer(water["water_integer"], "native Water quantity", 0, 1 << 40), "Native Water quantity omitted overfill")
+    quantity += sum(body["states_a"][i] for body in bodies.values()
+                    for i, material in enumerate(body["materials"]) if material == 3)
+    require(quantity == integer(row["water_units"], "complete Water quantity", 0, 1 << 40), "Water quantity omitted coherent custody")
+    return {"tick": tick, "counts": total, "bodies": bodies, "native": native,
+            "identity": (native_id, space), "water": quantity}
+
+
+def native_cells(rows, material):
+    positions = set()
+    for cell in rows:
+        point = tuple(grid_integer(v, "native cell coordinate") for v in vector(cell["position"], 2, "native position"))
+        require(point not in positions and 0 <= point[0] < 512 and 0 <= point[1] < 256, "Invalid/repeated native cell")
+        actual = cell["actual"]
+        require(actual.get("ok") is True and actual["owner"] == "World" and
+                actual["material"] == cell["stored_material"] == material and cell["mask"] == 0,
+                "Direct native payload, stored material and protected occupancy disagree")
+        positions.add(point)
+    return positions
+
+
+def reduce_report(report):
+    require(report.get("schema") == "cybersand.m5.gallery.actual-engine.v1" and
+            report.get("ok") is True and report.get("failures") == [] and report.get("retired") is True,
+            "Actual gallery execution failed or did not retire")
+    require(report.get("canonical_405_matched_cases") == "NOT_RUN", "Gallery launders original trajectory qualification")
+    rows = report["records"]
+    expected_ids = ["M5-R2-gallery-" + s[0] + "-v1" for s in SCENES] + ["M5-R2-gallery-material-tools-v1"]
+    require([row["case_id"] for row in rows] == expected_ids, "Incomplete or replaced registered gallery population")
+    worlds = set()
+    summaries = []
+    for row, (key, population, workers, authored, removed, environment) in zip(rows, SCENES):
+        require(row["key"] == key and row["expected_bodies"] == population and row["workers_requested"] == workers
+                and row["environment"] == environment and row["segments"] == 4 and row["continued"] is True,
+                "Registered scene/configuration/continuation changed")
+        initial, final = observe(row["initial"]), observe(row["final"])
+        require(initial["identity"] not in worlds and initial["identity"] == final["identity"], "Gallery reused or replaced an active World")
+        worlds.add(initial["identity"])
+        expected = [authored.get(i, 0) for i in range(256)]
+        require(initial["counts"] == expected and len(initial["bodies"]) == population, "Authored scene exact input population changed")
+        require(row["authored_receipt"].get("accepted") is True and row["authored_receipt"]["key"] == key,
+                "No actual scene authoring receipt")
+        intervals = 180 if environment == "acid" else 120
+        require(row["intervals"] == intervals and final["tick"] == initial["tick"] + intervals and
+                row["final"]["physics_step"] == row["initial"]["physics_step"] + intervals * 4,
+                "Skipped or duplicated native/mechanical continuation")
+        require(row["native_edit_pending"] is False and row["material_fault"] == "", "Unacknowledged owner work hidden by scene")
+        observed_workers = integer(row["final"]["wave"]["workers_observed"], "participating workers", 1, workers)
+        require(row["final"]["wave"]["workers_requested"] == workers, "Configured and observed native workers confused")
+        if removed:
+            before = native_cells(row["support_before"], 1)
+            after = native_cells(row["support_after"], 0)
+            require(before == after and len(before) == removed, "Incomplete exact support erasure")
+            queued = row["support_queue"]
+            require(queued.get("accepted") is True and queued["committed"] is False and
+                    queued["queued_cells"] == removed, "Preparation falsely claims material commitment")
+            expected[1] -= removed
+            observed = observe(row["after_support"])
+            require(observed["identity"] == initial["identity"] and observed["tick"] == initial["tick"]
+                    and observed["counts"] == expected, "Support action mutates other material or advances time")
+            refusal = row["support_repeat_refusal"]
+            require(refusal.get("accepted") is False and refusal["reason"] == "marked_support_changed", "Stale marker can erase replacement matter")
+        if environment == "acid":
+            require(row["reagent_queue"].get("accepted") is True and row["reagent_queue"]["queued_cells"] == 3 and
+                    row["reagent_repeat_refusal"].get("accepted") is False, "Native Acid source/occupied-inlet refusal missing")
+            require(len(native_cells(row["reagent_readback"], 12)) == 3 and
+                    all(cell["actual"]["state_a"] == 255 and cell["actual"]["state_b"] == 0
+                        and cell["actual"]["temperature"] == 200 for cell in row["reagent_readback"]),
+                    "Acid charge payload changed")
+            expected[12] += 3
+            total_loss = 0
+            for material in (7, 43, 62):
+                loss = initial["counts"][material] - final["counts"][material]
+                require(0 < loss <= 99 and integer(row["observed_corrosion_losses"][str(material)], "recorded corrosion", 0, 99) == loss,
+                        "Actual independent material corrosion missing or inconsistent")
+                require(row["final"]["accounting"]["destroyed"][material] - row["initial"]["accounting"]["destroyed"][material] == loss,
+                        "Chemical material sink is not attributed to the native reaction")
+                expected[material] -= loss
+                total_loss += loss
+            require(final["counts"] == expected and len(final["bodies"]) > population, "Chemical severance failed material census or continuing fragment admission")
+            acid = row["final"]["acid"]
+            require(len(acid) == 3 and len({tuple(a["position"]) for a in acid}) == 3 and
+                    all(a["actual"]["owner"] == "World" and a["actual"]["material"] == 12 for a in acid),
+                    "Complete direct native Acid inventory missing")
+            require(sum(integer(a["actual"]["state_a"], "Acid strength", 0, 255) for a in acid) == 765 - 24 * total_loss,
+                    "Existing native Acid strength debit does not account for material dissolution")
+        else:
+            for material in (1, 2, 7, 43, 62):
+                require(final["counts"][material] == expected[material], "Nonreactive material conservation changed")
+            require(any(identity in final["bodies"] and (body["position"] != final["bodies"][identity]["position"] or
+                        body["rotation"] != final["bodies"][identity]["rotation"]) for identity, body in initial["bodies"].items()),
+                    "Authored gravity scene never moved")
+        if environment == "water":
+            require(initial["water"] == final["water"] == 19128 * 255, "Closed Water quantity lost or duplicated")
+            contacts = row["final"]["water_contacts"]
+            require(row["initial"]["water_contacts"] == [] and 0 < len(contacts) <= 64, "Actual later native Water contact absent")
+            for contact in contacts:
+                body = final["bodies"][digest_value(contact["body_id"])]
+                cell = integer(contact["local_cell"], "contact coherent cell", 0, len(body["roles"]) - 1)
+                require(body["roles"][cell] == 1 and contact["actual_water"]["material"] == 3, "Water contact is not between actual materials")
+                a, b = contact["structural_world_cell"], contact["native_water_cell"]
+                require(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1, "Water contact is not a native boundary neighbour")
+        if key == "industrial-demolition":
+            selected = row["occupied_selection"]
+            require(selected["empty"] == {} and selected["frame"] and selected["empty_mask"] == 0
+                    and selected["empty_native"]["material"] == 0, "Frame hole falsely selects material")
+        summaries.append({"scene": key, "initial_bodies": population, "final_bodies": len(final["bodies"]),
+                          "native_intervals": intervals, "workers_configured": workers,
+                          "workers_observed": observed_workers, "removed_native_support_cells": removed,
+                          "environment": environment, "status": "PASS"})
+    tools = rows[-1]
+    require(tools["tool_readback"][0]["stored_material"] == 1 and tools["tool_readback"][1]["stored_material"] == 3
+            and tools["tool_readback"][1]["actual"]["state_a"] == 255 and tools["tool_readback"][2]["stored_material"] == 8
+            and tools["tool_readback"][2]["actual"]["temperature"] == 1200, "Environmental authoring payload changed")
+    ignited, retained, continued = (observe(tools[k]) for k in ("ignited", "after_stateful_refusal", "thermal_after"))
+    require(ignited["identity"] == retained["identity"] == continued["identity"] and
+            tools["stateful_transfer"].get("accepted") is False and tools["stateful_transfer"].get("ok") is False
+            and ignited["counts"] == retained["counts"], "Unsupported thermal transfer loses material or replaces World")
+    burning = sum(b["states_b"][i] for b in ignited["bodies"].values() for i, m in enumerate(b["materials"]) if m == 7)
+    later = sum(b["states_b"][i] for b in continued["bodies"].values() for i, m in enumerate(b["materials"]) if m == 7)
+    require(burning > 0 and 0 < later < burning and tools["thermal_continued"] is True
+            and continued["tick"] == retained["tick"] + 24, "Refused stateful material does not continue its real combustion state")
+    return {"schema": "cybersand.m5.gallery.independent-readback.v1", "ok": True,
+            "engine": report["engine"], "platform": report["platform"], "scenes": summaries,
+            "authoring_and_stateful_refusal": "PASS", "actual_assertions": report["checks"],
+            "captures": report.get("captures", []), "canonical_405_matched_cases": "NOT_RUN",
+            "scope": "Bounded authored scene input, exact material/resource/clock readback and native environmental interaction"}
+
+
+def adverse(report):
+    mutations = {
+        "missing_scene": lambda r: r["records"].pop(0),
+        "failed_execution": lambda r: r.update(ok=False),
+        "unretired_owner": lambda r: r.update(retired=False),
+        "trajectory_laundering": lambda r: r.update(canonical_405_matched_cases="PASS"),
+        "changed_worker_config": lambda r: r["records"][0].update(workers_requested=6),
+        "missing_resource": lambda r: r["records"][0]["initial"]["physical"].pop(),
+        "wrong_space": lambda r: r["records"][0]["initial"]["physical"][0].update(space="0"),
+        "lost_shape": lambda r: r["records"][0]["initial"]["physical"][0]["geometry"].pop(),
+        "wrong_geometry": lambda r: r["records"][0]["initial"]["physical"][0]["geometry"][0].update(rectangle=[0,0,1,1]),
+        "created_material": lambda r: r["records"][0]["final"]["counts"].__setitem__(43,1),
+        "support_not_erased": lambda r: r["records"][0]["support_after"][0].update(stored_material=1),
+        "support_refusal_admitted": lambda r: r["records"][0]["support_repeat_refusal"].update(accepted=True),
+        "unattributed_corrosion": lambda r: r["records"][5]["final"]["accounting"]["destroyed"].__setitem__(7,0),
+        "acid_strength_created": lambda r: r["records"][5]["final"]["acid"][0]["actual"].update(state_a=255),
+        "water_lost": lambda r: r["records"][4]["final"].update(water_units=1),
+        "water_contact_missing": lambda r: r["records"][4]["final"].update(water_contacts=[]),
+        "false_water_contact": lambda r: r["records"][4]["final"]["water_contacts"][0]["actual_water"].update(material=1),
+        "replaced_native_world": lambda r: r["records"][0]["final"].update(native_instance_id="1"),
+        "wrong_mechanical_time": lambda r: r["records"][0]["final"].update(physics_step=1),
+        "partial_intervals": lambda r: r["records"][0].update(intervals=1),
+        "hidden_pending_edit": lambda r: r["records"][0].update(native_edit_pending=True),
+        "stateful_transfer_admitted": lambda r: r["records"][-1]["stateful_transfer"].update(accepted=True),
+        "thermal_inventory_lost": lambda r: r["records"][-1]["after_stateful_refusal"]["counts"].__setitem__(7,1),
+        "thermal_time_stalled": lambda r: r["records"][-1]["thermal_after"].update(tick=1),
+    }
+    results = []
+    for name, mutate in mutations.items():
+        changed = copy.deepcopy(report)
+        mutate(changed)
+        try:
+            reduce_report(changed)
+        except (ValueError, KeyError, TypeError, IndexError):
+            results.append({"case": name, "refused": True})
+        else:
+            raise ValueError("Adverse gallery evidence was accepted: " + name)
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    text = args.input.read_text(encoding="utf-8")
+    if text.lstrip().startswith("{"):
+        report = json.loads(text)
+    else:
+        rows = [json.loads(line.split(MARKER, 1)[1]) for line in text.splitlines() if line.startswith(MARKER)]
+        require(len(rows) == 1, "Exactly one actual gallery terminal required")
+        require("SCRIPT ERROR:" not in text and "ERROR:" not in text, "Engine diagnostics contain an execution error")
+        report = rows[0]
+    result = reduce_report(report)
+    result["adverse_controls"] = adverse(report)
+    encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.write_text(encoded, encoding="utf-8")
+    else:
+        print(encoded, end="")
+
+
+if __name__ == "__main__":
+    main()

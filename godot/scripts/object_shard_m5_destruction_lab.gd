@@ -18,6 +18,7 @@ var _display_micro: Dictionary = {}
 var _lab_mixed_receipt: Dictionary = {}
 const TransitionQueue = preload("res://scripts/object_shard_m5_transition_queue.gd")
 const RepresentationPolicy = preload("res://scripts/object_shard_m5_representation_policy.gd")
+const SceneGallery = preload("res://scripts/object_shard_m5_scene_gallery.gd")
 const RENAISSANCE_SCENARIOS: Array[String] = ["Capacity relief tower","Timber splinters","Steel frame","Blank authoring","Moving structure","Rubble basin","Compact lifecycle","Mixed destruction","Population challenge","Chemical destruction","Brick crumble"]
 var _renaissance_queue: RefCounted
 var _scenario: int = 0
@@ -33,7 +34,7 @@ var _retirement_pumping: bool = false
 var _native_edit_pumping: bool = false
 var _diagnostic_events: Array[Dictionary] = []
 var _last_admission_usec: int = 0
-var _representation_overlay: bool = true
+var _representation_overlay: bool = false
 var _last_diagnostic_export: Dictionary = {}
 var _component_inspection: Dictionary = {}
 var _representation_policy: RefCounted = RepresentationPolicy.new()
@@ -43,6 +44,24 @@ var _policy_resume_after_retirement: bool = false
 var _last_policy_frontier: Dictionary = {}
 var _last_policy_usec: int = 0
 var _detail_scroll: ScrollContainer
+var _control_column: VBoxContainer
+var _scene_picker: OptionButton
+var _tool_picker: OptionButton
+var _support_picker: OptionButton
+var _scene_help: Label
+var _support_action: Button
+var _reagent_action: Button
+var _gallery_recipe: Dictionary = {}
+var _gallery_support_group: int = 0
+var _gallery_authored_receipt: Dictionary = {}
+var _active_scenario: int = 0
+var _impulse_direction: int = 0
+var _impulse_speed: float = 18.0
+var _rectangle_material: int = 43
+var _cursor_cell := Vector2i(-1,-1)
+var _show_supports: bool = true
+var _advanced_controls: VBoxContainer
+var _layout_queued: bool = false
 
 
 
@@ -51,6 +70,13 @@ func _ready() -> void:
 	_extent = Vector2i(512,256)
 	_population = 16
 	_lab_smoke = OS.get_cmdline_user_args().has("--m5-renaissance-smoke")
+	for argument: String in OS.get_cmdline_user_args():
+		if argument == "--m5-gallery":
+			_scenario = SceneGallery.FIRST_SCENARIO
+		elif argument.begins_with("--m5-scene="):
+			var requested: int = SceneGallery.scenario_for_key(argument.trim_prefix("--m5-scene="))
+			if requested >= 0:
+				_scenario = requested
 	_make_ui()
 	_world_sprite = Sprite2D.new()
 	_world_sprite.centered = false
@@ -67,6 +93,8 @@ func _ready() -> void:
 		"scene_path":scene_file_path,"project_path":ProjectSettings.globalize_path("res://"),
 		"executable_path":OS.get_executable_path(),"display":DisplayServer.get_name(),
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"experimental":true,
+		"scenario":_active_scenario,"scene_key":_gallery_recipe.get("key","original-fixture"),
+		"startup_failures":_failures,"startup_notice":_notice.text,
 		"display_observation":_display_observation()}))
 	if _lab_smoke:
 		_run_lab_smoke.call_deferred()
@@ -103,17 +131,19 @@ func _make_ui() -> void:
 	margin.add_theme_constant_override("margin_top",20)
 	layer.add_child(margin)
 	var column := VBoxContainer.new()
+	_control_column = column
 	column.add_theme_constant_override("separation",8)
 	margin.add_child(column)
+	column.resized.connect(_queue_renaissance_layout)
 	var heading := Label.new()
-	heading.text = "CYBERSAND / DESTRUCTION WORKSHOP"
+	heading.text = "CYBERSAND / DESTRUCTION LABORATORY"
 	heading.add_theme_font_size_override("font_size",26)
 	heading.add_theme_color_override("font_color",Color("#86e2ca"))
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "EXPERIMENTAL · DRAFT / HOLD     16 full bodies · native structural debris · 4 reusable compact slots · one simulation"
+	subtitle.text = "EXPERIMENTAL · DRAFT / HOLD     Create · cut · collapse · repeat     Space pauses · Period steps · F2 returns"
 	column.add_child(subtitle)
-	var controls := HBoxContainer.new()
+	var controls := HFlowContainer.new()
 	controls.add_theme_constant_override("separation",10)
 	column.add_child(controls)
 	_button(controls,"Reset selected scenario",func() -> void: _mixed_mode = false; _replace_world())
@@ -123,26 +153,29 @@ func _make_ui() -> void:
 	_static_release = _button(controls,"Promote painted structures",_promote_renaissance_structures)
 	_moving_release = _button(controls,"Release native",func() -> void: _queue_renaissance_route(false))
 	_compact_release = _button(controls,"Release compact",func() -> void: _queue_renaissance_route(true))
-	var settings := HBoxContainer.new()
+	var settings := HFlowContainer.new()
 	settings.add_theme_constant_override("separation",10)
 	column.add_child(settings)
 	_segment_picker = _selector(settings,"Mechanical segments",SEGMENTS,2,func(index: int) -> void: _segments = SEGMENTS[index])
+	_worker_picker = _selector(settings,"Native workers on reset",WORKERS,0,func(index: int) -> void: _workers = WORKERS[index])
 	var timing := CheckButton.new()
 	timing.text = "Timing diagnostics"
 	timing.toggled.connect(_renaissance_timing)
 	settings.add_child(timing)
 	var overlay_toggle := CheckButton.new()
 	overlay_toggle.text = "Representation overlay"
-	overlay_toggle.button_pressed = true
-	overlay_toggle.toggled.connect(func(enabled: bool) -> void: _representation_overlay = enabled)
+	overlay_toggle.button_pressed = _representation_overlay
+	overlay_toggle.toggled.connect(func(enabled: bool) -> void: _representation_overlay = enabled; _present())
 	settings.add_child(overlay_toggle)
 	_button(settings,"New mixed demonstration",_start_mixed)
 	_button(settings,"Complete pending transfer",_complete_pending)
 	_button(settings,"Ordinary material workshop",func() -> void: _leave_scene("res://object_shard_workshop.tscn"))
 	_make_renaissance_controls(column)
 	_status = Label.new()
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_status)
 	_notice = Label.new()
+	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice.add_theme_color_override("font_color",Color("#e6cf89"))
 	column.add_child(_notice)
 	_detail_scroll = ScrollContainer.new()
@@ -176,6 +209,10 @@ func _make_ui() -> void:
 func _replace_world() -> void:
 	if not _retire_world():
 		return
+	_active_scenario = _scenario
+	_gallery_recipe = SceneGallery.recipe(_active_scenario)
+	_gallery_authored_receipt.clear()
+	_gallery_support_group = 0
 	_paused = true
 	_pause_button.text = "Resume"
 	_stopped = false
@@ -192,9 +229,10 @@ func _replace_world() -> void:
 	_host = Node2D.new()
 	_viewport.add_child(_host)
 	_world = ClassDB.instantiate(&"CyberNativeCellWorld")
-	if _world == null or not _world.diagnostic_reset({"extent":_extent,"workbench":true,"workers":1}):
+	if _world == null or not _world.diagnostic_reset({"extent":_extent,"workbench":true,"workers":_workers}):
 		_stop("The source-matched native World is unavailable.")
 		return
+	_active_workers = _workers
 	_world.set_simulation_window_enabled(false)
 	if _scenario == 5:
 		_world.diagnostic_fill_rect(Vector2i(8,160),Vector2i(3,64),1)
@@ -203,20 +241,27 @@ func _replace_world() -> void:
 		_stop("Native terrain setup was refused.")
 		return
 	_owner = MaterialOwner.new()
-	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),156.0)
+	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),float(_gallery_recipe.get("gravity",156.0)))
 	if not admitted.get("accepted",false):
 		_stop("The material owner refused initialization.")
 		return
 	# Fixed, grid-aligned parents isolate the current conservative placement
 	# domain. Released lattice claims use their separately declared motion law.
-	var population: int = 0 if _scenario == 3 else 16
-	for index: int in range(population):
-		if not _author_renaissance_parent(index):
-			_stop("Structural scenario authoring was refused.")
+	var population: int = int(_gallery_recipe.expected_bodies) if not _gallery_recipe.is_empty() else (0 if _scenario == 3 else 16)
+	if not _gallery_recipe.is_empty():
+		_gallery_authored_receipt = _author_gallery_recipe()
+		if not _gallery_authored_receipt.get("accepted",false):
+			_stop("Gallery authoring refused: " + str(_gallery_authored_receipt.get("reason","unknown")))
 			return
+	else:
+		for index: int in range(population):
+			if not _author_renaissance_parent(index):
+				_stop("Structural scenario authoring was refused.")
+				return
 	var synchronized: Dictionary = _owner.synchronize_population()
 	if not synchronized.get("accepted",false) or _owner._material_bodies.size() != population:
-		_stop("The selected scenario did not install its expected coherent population.")
+		_gallery_authored_receipt["synchronization"] = synchronized.duplicate(true)
+		_stop("The selected scenario installed %d / %d coherent bodies (%s)." % [_owner._material_bodies.size(),population,str(synchronized.get("reason","unknown"))])
 		return
 	_hold_renaissance_sources()
 	_renaissance_queue = TransitionQueue.new()
@@ -232,6 +277,7 @@ func _replace_world() -> void:
 	_moving_release.disabled = _static_release.disabled
 	_compact_release.disabled = _static_release.disabled or not _owner.has_method("request_m5_microfragment")
 	_notice.text = "Select a structure, cut its bridge, then choose native or compact routing. Paint on empty terrain and promote it in the blank scenario. Most scenario sources remain stationary; released fragments move."
+	_refresh_gallery_controls()
 	if _static_release.disabled:
 		_stop("This native runtime does not expose source-matched M5 transfer admission.")
 		return
@@ -321,7 +367,7 @@ func _present() -> void:
 	super._present()
 	if _owner == null or _stopped or not _frame.get("ok",false):
 		return
-	var status: Dictionary = _owner.m5_status()
+	var status: Dictionary = _owner.m5_presentation_status(_representation_overlay) if _owner.has_method("m5_presentation_status") else _owner.m5_status()
 	_display_compacts = status.get("microfragments",[]).duplicate(true)
 	_display_claims = status.get("motion",[]).duplicate(true)
 	var counts: Array = _renaissance_census(status)
@@ -347,6 +393,10 @@ func _present() -> void:
 		_m5_details.text += "\n\nCOMPONENT INSPECTION\n"+("Fresh capture" if fresh else "Stale capture: inspect again")
 		_m5_details.text += "\n"+str(inspected.get("summary","No supported detached component."))
 	_m5_details.text += "\n\nPOLICY\nRoute after cut: %s / resting retirement: %s" % ["on" if _auto_route_after_cut else "off","on" if _auto_retire_resting else "off"]
+	if not _gallery_recipe.is_empty():
+		_m5_details.text += "\n\nSCENE\n" + str(_gallery_recipe.title) + "\n" + str(_gallery_recipe.domain)
+	if not _batch_selection.is_empty():
+		_m5_details.text += "\n\nSELECTED BATCH\n" + str(_batch_selection)
 	if _diagnostics_enabled and _auto_retire_resting:
 		_m5_details.text += "\nCompact policy observation %.3f ms" % (float(_last_policy_usec)/1000.0)
 	_overlay.queue_redraw()
@@ -354,6 +404,27 @@ func _present() -> void:
 
 func _draw_selection() -> void:
 	super._draw_selection()
+	if _show_supports and not _gallery_recipe.is_empty():
+		var groups: Array = _gallery_recipe.get("support_groups",[])
+		if _gallery_support_group>=0 and _gallery_support_group<groups.size():
+			for rectangle: Rect2i in groups[_gallery_support_group].rectangles:
+				_overlay.draw_rect(Rect2(_origin+Vector2(rectangle.position)*_scale,Vector2(rectangle.size)*_scale),Color("#f0d77a"),false,1.5)
+		for reagent: Dictionary in _gallery_recipe.get("reagent",[]):
+			_overlay.draw_circle(_origin+(Vector2(reagent.position)+Vector2(0.5,0.5))*_scale,maxf(3.0,_scale*1.5),Color("#7ee76c"),false,1.5)
+	if _rectangle_start.x>=0 and _cursor_cell.x>=0:
+		var first := Vector2i(mini(_rectangle_start.x,_cursor_cell.x),mini(_rectangle_start.y,_cursor_cell.y))
+		var size := Vector2i(absi(_rectangle_start.x-_cursor_cell.x)+1,absi(_rectangle_start.y-_cursor_cell.y)+1)
+		var colour := Color("#86e2ca") if size.x*size.y<=256 else Color("#ff867d")
+		_overlay.draw_rect(Rect2(_origin+Vector2(first)*_scale,Vector2(size)*_scale),Color(colour,0.12),true)
+		_overlay.draw_rect(Rect2(_origin+Vector2(first)*_scale,Vector2(size)*_scale),colour,false,1.5)
+	for id: int in _batch_selection:
+		if _sprites.has(id):
+			var sprite: Sprite2D = _sprites[id]
+			var points := PackedVector2Array()
+			var size: Vector2 = sprite.texture.get_size()
+			for point: Vector2 in [Vector2.ZERO,Vector2(size.x,0),size,Vector2(0,size.y),Vector2.ZERO]:
+				points.append(sprite.transform*point)
+			_overlay.draw_polyline(points,Color("#d4b6ff"),2.0)
 	for compact: Dictionary in _display_compacts:
 		if not compact.get("active",false):
 			continue
@@ -476,37 +547,189 @@ func _author_renaissance_parent(index: int) -> bool:
 
 
 func _hold_renaissance_sources() -> void:
-	if _scenario not in [4,10]:
+	if (not _gallery_recipe.is_empty() and bool(_gallery_recipe.hold_sources)) or (_gallery_recipe.is_empty() and _active_scenario not in [4,10]):
 		for row: Dictionary in _owner._material_bodies.values():
 			row.node.gravity_scale = 0.0
 
 
+func _author_gallery_recipe() -> Dictionary:
+	var prepared: Dictionary = SceneGallery.payloads(_gallery_recipe)
+	if not prepared.get("accepted",false):
+		return {"accepted":false,"reason":"invalid_authored_recipe","errors":prepared.errors}
+	var expected: Dictionary = {}
+	var written: int = 0
+	for cell: Dictionary in prepared.cells:
+		var payload: Dictionary = _renaissance_authoring_payload(cell)
+		var receipt: Dictionary = _world.object_shard_edit_cell(payload.position,payload.material,
+			payload.state_a,payload.state_b,payload.temperature)
+		if not receipt.get("ok",false):
+			return {"accepted":false,"reason":"native_gallery_write","written":written,"cell":payload,"receipt":receipt}
+		written += 1
+		expected[int(payload.material)] = int(expected.get(int(payload.material),0))+1
+	return {"accepted":true,"key":_gallery_recipe.key,"schema":_gallery_recipe.schema,
+		"authored_cells":written,"authored_material_counts":expected,"expected_bodies":_gallery_recipe.expected_bodies,
+		"environment":_gallery_recipe.environment,"workers_requested":_active_workers}
+
+
+func _refresh_gallery_controls() -> void:
+	_support_picker.clear()
+	for group: Dictionary in _gallery_recipe.get("support_groups",[]):
+		_support_picker.add_item(str(group.name))
+	_support_picker.disabled = _support_picker.item_count == 0
+	_support_action.disabled = _support_picker.disabled
+	_reagent_action.disabled = (_gallery_recipe.get("reagent",[]) as Array).is_empty()
+	if _gallery_recipe.is_empty():
+		_scene_help.text = "Choose a Gallery scene for authored collapse experiments, or use Blank authoring to build your own. Shift-click selects up to four sources."
+	else:
+		_scene_help.text = str(_gallery_recipe.title) + " · " + str(_gallery_recipe.instructions)
+		_notice.text = str(_gallery_recipe.domain)
+	if is_instance_valid(_scene_picker):
+		_scene_picker.select(_active_scenario)
+	_queue_renaissance_layout()
+
+
+func _remove_gallery_supports() -> Dictionary:
+	_pause_renaissance_edit()
+	if _renaissance_busy():
+		return {"accepted":false,"reason":"workshop_transition_pending"}
+	var cells: Array[Vector2i] = SceneGallery.support_cells(_gallery_recipe,_gallery_support_group)
+	if cells.is_empty() or cells.size()>256:
+		return {"accepted":false,"reason":"support_group_unavailable_or_over_capacity"}
+	# A marker is an authored location, not a right to erase new material.
+	# Preflight the entire gesture; a body, edited terrain or previous removal
+	# causes an explicit no-write refusal before the queue is populated.
+	for point: Vector2i in cells:
+		var actual: Dictionary = _world.object_shard_inspect_cell(point)
+		if actual.get("owner","") != "World" or int(actual.get("material",-1)) != 1:
+			var refused: Dictionary = {"accepted":false,"reason":"marked_support_changed","position":point,"actual":actual}
+			_notice.text = "Marked support changed or is occupied. Inspect it or erase selected native cells explicitly."
+			_record_renaissance_event("gallery-support-refusal",refused)
+			return refused
+	for point: Vector2i in cells:
+		_authoring_queue.append({"position":point,"material":0,"expected_material":1})
+	var receipt: Dictionary = {"accepted":true,"scene":_gallery_recipe.key,
+		"group":_gallery_support_group,"queued_cells":cells.size(),"committed":false}
+	_notice.text = "Marked supports queued for ordinary native erasure. Resume after acknowledgement to continue the collapse."
+	_record_renaissance_event("gallery-support-queued",receipt)
+	return receipt
+
+
+func _add_gallery_reagent() -> Dictionary:
+	_pause_renaissance_edit()
+	if _renaissance_busy():
+		return {"accepted":false,"reason":"workshop_transition_pending"}
+	var cells: Array = _gallery_recipe.get("reagent",[])
+	if cells.is_empty() or cells.size()>256:
+		return {"accepted":false,"reason":"gallery_reagent_unavailable"}
+	for cell: Dictionary in cells:
+		var actual: Dictionary = _world.object_shard_inspect_cell(cell.position)
+		if actual.get("owner","") != "World" or int(actual.get("material",-1)) != 0:
+			_notice.text = "A marked reagent inlet is occupied. Wait for it to clear before adding another charge."
+			return {"accepted":false,"reason":"gallery_reagent_destination_occupied","actual":actual}
+	for cell: Dictionary in cells:
+		var queued: Dictionary = cell.duplicate(true)
+		queued["expected_material"] = 0
+		_authoring_queue.append(queued)
+	var receipt: Dictionary = {"accepted":true,"scene":_gallery_recipe.key,"queued_cells":cells.size(),"committed":false}
+	_record_renaissance_event("gallery-reagent-queued",receipt)
+	_notice.text = "Reagent charges queued. Resume after native acknowledgement to observe the actual material reaction."
+	return receipt
+
+
+func _select_next_renaissance_body() -> void:
+	if _owner == null:
+		return
+	var ids: Array = _owner._material_bodies.keys()
+	ids.sort()
+	if ids.is_empty():
+		return
+	var index: int = ids.find(_selected)
+	_selected = int(ids[(index+1)%ids.size()])
+	_batch_selection.clear()
+	_present()
+
+
 func _make_renaissance_controls(column: VBoxContainer) -> void:
-	var row := HBoxContainer.new()
+	var row := HFlowContainer.new()
 	row.add_theme_constant_override("separation",9)
 	column.add_child(row)
-	var scenarios := OptionButton.new()
+	_scene_picker = OptionButton.new()
 	for label: String in RENAISSANCE_SCENARIOS:
-		scenarios.add_item(label)
-	scenarios.item_selected.connect(func(index: int) -> void: _scenario = index)
-	row.add_child(scenarios)
-	var tools := OptionButton.new()
-	for label: String in ["Select","Cut coherent cell","Erase support","Paint RedBrick","Paint Wood","Paint SteelPlate","Rectangle RedBrick","Place Acid","Wake native cell"]:
-		tools.add_item(label)
-	tools.item_selected.connect(func(index: int) -> void: _tool = index)
-	row.add_child(tools)
+		_scene_picker.add_item(label)
+	for entry: Dictionary in SceneGallery.ENTRIES:
+		_scene_picker.add_item("Gallery · " + str(entry.title))
+	_scene_picker.select(_scenario)
+	_scene_picker.tooltip_text = "Choose an authored scene, then Reset selected scenario. Existing experiments retain their original indices."
+	_scene_picker.item_selected.connect(func(index: int) -> void:
+		_scenario = index
+		_notice.text = "Selected " + _scene_picker.get_item_text(index) + ". Reset selected scenario to load its authored start.")
+	row.add_child(_scene_picker)
+	_tool_picker = OptionButton.new()
+	for label: String in ["Select / inspect","Cut coherent cell","Erase native cell","Paint RedBrick","Paint Wood","Paint SteelPlate","Rectangle material","Place Acid","Wake native cell","Place Wall support","Paint Water","Paint Sand","Place Lava","Ignite coherent Wood"]:
+		_tool_picker.add_item(label)
+	_tool_picker.item_selected.connect(func(index: int) -> void:
+		_tool = index
+		_rectangle_start = Vector2i(-1,-1)
+		_last_painted = Vector2i(-1,-1)
+		_notice.text = "Tool: " + _tool_picker.get_item_text(index) + (". Drag a region; maximum 256 cells." if index == 6 else ". Click or drag inside the World."))
+	row.add_child(_tool_picker)
+	var rectangle_material := OptionButton.new()
+	for material: Dictionary in [{"label":"Region: RedBrick","id":43},{"label":"Region: Wood","id":7},
+		{"label":"Region: SteelPlate","id":62},{"label":"Region: Wall support","id":1},
+		{"label":"Region: Water","id":3},{"label":"Region: Sand","id":2},{"label":"Region: erase","id":0}]:
+		rectangle_material.add_item(material.label,int(material.id))
+	rectangle_material.item_selected.connect(func(index: int) -> void: _rectangle_material = rectangle_material.get_item_id(index))
+	row.add_child(rectangle_material)
+	var direction := OptionButton.new()
+	for label: String in ["Push up","Push right","Push down","Push left","Spin clockwise","Spin anticlockwise"]:
+		direction.add_item(label)
+	direction.item_selected.connect(func(index: int) -> void: _impulse_direction = index)
+	row.add_child(direction)
+	var strength := OptionButton.new()
+	for speed: int in [8,18,36,60]:
+		strength.add_item("Impulse " + str(speed),speed)
+	strength.select(1)
+	strength.item_selected.connect(func(index: int) -> void: _impulse_speed = float(strength.get_item_id(index)))
+	row.add_child(strength)
+	_button(row,"Impulse selected",_pulse_selected)
+	var gallery_row := HFlowContainer.new()
+	gallery_row.add_theme_constant_override("separation",9)
+	column.add_child(gallery_row)
+	_support_picker = OptionButton.new()
+	_support_picker.item_selected.connect(func(index: int) -> void: _gallery_support_group = index; _overlay.queue_redraw())
+	gallery_row.add_child(_support_picker)
+	_support_action = _button(gallery_row,"Remove marked supports",_remove_gallery_supports)
+	_reagent_action = _button(gallery_row,"Add marked reagent",_add_gallery_reagent)
+	var supports := CheckButton.new()
+	supports.text = "Mark scene supports"
+	supports.button_pressed = _show_supports
+	supports.toggled.connect(func(enabled: bool) -> void: _show_supports = enabled; _overlay.queue_redraw())
+	gallery_row.add_child(supports)
+	_button(gallery_row,"Select next body",_select_next_renaissance_body)
+	_button(gallery_row,"Inspect component",_inspect_renaissance_component)
+	_button(gallery_row,"Export diagnostics",_export_renaissance_diagnostics)
+	_scene_help = Label.new()
+	_scene_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_scene_help.add_theme_color_override("font_color",Color("#a8c6ce"))
+	column.add_child(_scene_help)
+	var advanced_toggle := CheckButton.new()
+	advanced_toggle.text = "Representation policies and compact retirement"
+	advanced_toggle.toggled.connect(func(enabled: bool) -> void: _advanced_controls.visible = enabled; _queue_renaissance_layout())
+	column.add_child(advanced_toggle)
+	_advanced_controls = VBoxContainer.new()
+	_advanced_controls.visible = false
+	column.add_child(_advanced_controls)
+	var compact_row := HFlowContainer.new()
+	_advanced_controls.add_child(compact_row)
 	var slots := OptionButton.new()
 	for slot: int in range(4):
 		slots.add_item("Compact slot %d" % slot)
 	slots.item_selected.connect(func(index: int) -> void: _compact_slot = index)
-	row.add_child(slots)
-	_button(row,"Retire if eligible",_retire_renaissance_compact)
-	_button(row,"Impulse selected",_pulse_selected)
-	_button(row,"Inspect component",_inspect_renaissance_component)
-	_button(row,"Export diagnostics",_export_renaissance_diagnostics)
-	var policy_row := HBoxContainer.new()
+	compact_row.add_child(slots)
+	_button(compact_row,"Retire if eligible",_retire_renaissance_compact)
+	var policy_row := HFlowContainer.new()
 	policy_row.add_theme_constant_override("separation",12)
-	column.add_child(policy_row)
+	_advanced_controls.add_child(policy_row)
 	var route_toggle := CheckButton.new()
 	route_toggle.text = "Route after cut (experimental)"
 	route_toggle.toggled.connect(func(enabled: bool) -> void: _auto_route_after_cut = enabled)
@@ -521,15 +744,28 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 
 
 func _layout() -> void:
+	_layout_queued = false
+	if not is_instance_valid(_world_sprite) or not is_instance_valid(_detail_scroll):
+		return
 	var size: Vector2 = get_viewport_rect().size
-	_scale = maxf(1.0,minf((size.y-350.0)/float(_extent.y),(size.x-440.0)/float(_extent.x)))
-	_origin = Vector2(36,310)
+	var top: float = maxf(310.0,_control_column.global_position.y+_control_column.size.y+18.0)
+	_scale = maxf(0.5,minf((size.y-top-30.0)/float(_extent.y),(size.x-440.0)/float(_extent.x)))
+	_origin = Vector2(36,top)
 	_world_sprite.position = _origin
 	_world_sprite.scale = Vector2.ONE * _scale
 	_detail_scroll.position = Vector2(_origin.x+float(_extent.x)*_scale+32,_origin.y)
-	_detail_scroll.size = Vector2(maxf(300.0,size.x-_detail_scroll.position.x-36),maxf(160.0,size.y-_origin.y-24.0))
-	_detail_panel.custom_minimum_size = Vector2(maxf(280.0,_detail_scroll.size.x-22.0),0)
+	var detail_width: float = maxf(300.0,size.x-_detail_scroll.position.x-36)
+	# Derive the child minimum from the requested width, not a container size
+	# clamped by its previous child minimum during a wrapping-header resize.
+	_detail_panel.custom_minimum_size = Vector2(maxf(280.0,detail_width-22.0),0)
+	_detail_scroll.size = Vector2(detail_width,maxf(160.0,size.y-_origin.y-24.0))
 	_present()
+
+
+func _queue_renaissance_layout() -> void:
+	if not _layout_queued:
+		_layout_queued = true
+		_layout.call_deferred()
 
 
 func _renaissance_busy() -> bool:
@@ -699,6 +935,10 @@ func _export_renaissance_diagnostics() -> void:
 		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
 	report["representation_policy"] = _representation_policy.status()
 	report["policy_enabled"] = {"route_after_cut":_auto_route_after_cut,"resting_retirement":_auto_retire_resting}
+	report["authored_scene"] = {"scenario":_active_scenario,"key":_gallery_recipe.get("key","original-fixture"),
+		"title":_gallery_recipe.get("title",RENAISSANCE_SCENARIOS[_active_scenario] if _active_scenario<RENAISSANCE_SCENARIOS.size() else ""),
+		"environment":_gallery_recipe.get("environment","original"),"recipe_receipt":_gallery_authored_receipt,
+		"workers_requested":_active_workers,"support_group":_gallery_support_group}
 	var path: String = "user://m5-renaissance-%d.json" % Time.get_unix_time_from_system()
 	var file: FileAccess = FileAccess.open(path,FileAccess.WRITE)
 	if file == null:
@@ -711,19 +951,41 @@ func _export_renaissance_diagnostics() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		_cursor_cell = Vector2i(_world_sprite.to_local(event.position).floor())
+		if _rectangle_start.x>=0:
+			_overlay.queue_redraw()
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_TAB:
+			_select_next_renaissance_body()
+			get_viewport().set_input_as_handled()
+			return
+		if event.keycode == KEY_ESCAPE:
+			_rectangle_start = Vector2i(-1,-1)
+			_batch_selection.clear()
+			_overlay.queue_redraw()
+			return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		var at := Vector2i(_world_sprite.to_local(event.position).floor())
 		if not Rect2i(Vector2i.ZERO,_extent).has_point(at):
+			if not event.pressed:
+				_rectangle_start = Vector2i(-1,-1)
+				_last_painted = Vector2i(-1,-1)
+				_overlay.queue_redraw()
 			return
 		if _tool == 0:
 			if event.pressed and event.shift_pressed:
 				_select_renaissance_batch(event.position)
-			else:
+			elif event.pressed:
 				_batch_selection.clear()
-				super._unhandled_input(event)
+				var hit: Dictionary = _renaissance_body_at(event.position)
+				if not hit.is_empty():
+					_selected = int(hit.id)
+					_present()
 		elif _tool == 6:
 			if event.pressed:
 				_rectangle_start = at
+				_cursor_cell = at
 			elif _rectangle_start.x>=0:
 				_queue_renaissance_rectangle(_rectangle_start,at)
 				_rectangle_start = Vector2i(-1,-1)
@@ -731,7 +993,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_apply_renaissance_tool(at,event.position)
 		else:
 			_last_painted = Vector2i(-1,-1)
-	elif event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_LEFT)!=0 and _tool in [2,3,4,5,7]:
+	elif event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_LEFT)!=0 and _tool in [2,3,4,5,7,9,10,11,12]:
 		var at := Vector2i(_world_sprite.to_local(event.position).floor())
 		if Rect2i(Vector2i.ZERO,_extent).has_point(at):
 			_apply_renaissance_tool(at,event.position)
@@ -740,17 +1002,31 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _select_renaissance_batch(screen: Vector2) -> void:
+	var hit: Dictionary = _renaissance_body_at(screen)
+	if hit.is_empty():
+		return
+	_selected = int(hit.id)
+	if _batch_selection.has(_selected):
+		_batch_selection.erase(_selected)
+	elif _batch_selection.size()<4:
+		_batch_selection.append(_selected)
+	_notice.text = "Batch sources: "+str(_batch_selection)
+	_present()
+
+
+func _renaissance_body_at(screen: Vector2) -> Dictionary:
+	if _owner == null:
+		return {}
 	for id: Variant in _sprites:
 		var sprite: Sprite2D = _sprites[id]
-		if Rect2(Vector2.ZERO,sprite.texture.get_size()).has_point(sprite.transform.affine_inverse()*screen):
-			_selected = int(id)
-			if _batch_selection.has(int(id)):
-				_batch_selection.erase(int(id))
-			elif _batch_selection.size()<4:
-				_batch_selection.append(int(id))
-			_notice.text = "Batch sources: "+str(_batch_selection)
-			_present()
-			return
+		var local := Vector2i((sprite.transform.affine_inverse()*screen).floor())
+		var shard: Dictionary = _owner._find_material(int(id))
+		if shard.is_empty() or not Rect2i(0,0,int(shard.width),int(shard.height)).has_point(local):
+			continue
+		var cell: int = local.y*int(shard.width)+local.x
+		if cell<shard.roles.size() and int(shard.roles[cell]) == 1:
+			return {"id":int(id),"cell":cell,"local":local}
+	return {}
 
 
 func _queue_renaissance_rectangle(first: Vector2i, last: Vector2i) -> void:
@@ -764,49 +1040,66 @@ func _queue_renaissance_rectangle(first: Vector2i, last: Vector2i) -> void:
 	_pause_renaissance_edit()
 	for y: int in range(size.y):
 		for x: int in range(size.x):
-			_authoring_queue.append({"position":origin+Vector2i(x,y),"material":43})
+			_authoring_queue.append({"position":origin+Vector2i(x,y),"material":_rectangle_material})
 
 
 func _apply_renaissance_tool(at: Vector2i, screen: Vector2) -> void:
 	_pause_renaissance_edit()
 	if _owner == null or _stopped or _owner._m5_pending or (_renaissance_queue != null and _renaissance_queue.has_work()):
 		return
-	if _tool == 1 and _authoring_queue.is_empty():
-		_cut_renaissance_cell(screen)
+	if _tool in [1,13] and _authoring_queue.is_empty():
+		_coherent_renaissance_cell(screen,"erase" if _tool == 1 else "ignite")
 	elif _tool == 8 and _authoring_queue.is_empty():
 		var cells: Array[Vector2i] = [at]
 		var receipt: Dictionary = _owner.request_m5_native_wake(cells)
 		_record_renaissance_event("native-fresh-wake",receipt)
 		_notice.text = "Fresh native motion admitted." if receipt.get("accepted",false) else "Wake refused: "+str(receipt.get("reason","unknown"))
 		_present()
-	elif _tool in [2,3,4,5,7] and at != _last_painted and _authoring_queue.size()<256:
-		var material: int = {2:0,3:43,4:7,5:62,7:12}[_tool]
+	elif _tool in [2,3,4,5,7,9,10,11,12] and at != _last_painted and _authoring_queue.size()<256:
+		var material: int = {2:0,3:43,4:7,5:62,7:12,9:1,10:3,11:2,12:8}[_tool]
 		_authoring_queue.append({"position":at,"material":material})
 		_last_painted = at
 
 
 func _cut_renaissance_cell(screen: Vector2) -> void:
-	for id: Variant in _sprites:
-		var sprite: Sprite2D = _sprites[id]
-		var local := Vector2i((sprite.transform.affine_inverse() * screen).floor())
-		var shard: Dictionary = _owner._find_material(int(id))
-		if not Rect2i(0,0,int(shard.width),int(shard.height)).has_point(local):
-			continue
-		var cell: int = local.y * int(shard.width) + local.x
-		var receipt: Dictionary = _owner.request_material_action(int(id),cell,"erase")
-		var geometry_ready: bool = false
-		_record_renaissance_event("coherent-cell-cut",{"id":int(id),"cell":cell,"receipt":receipt})
-		if receipt.get("ok",false):
-			var installed: Dictionary = _owner.synchronize_population(false)
-			geometry_ready = bool(installed.get("accepted",false))
-			_notice.text = "Cut committed; route any disconnected component." if installed.get("accepted",false) else "Changed geometry remains held."
-		else:
-			_notice.text = "Cut refused: " + str(receipt.get("reason",receipt.get("outcome","unknown")))
-		_selected = int(id)
-		_present()
-		if geometry_ready and _auto_route_after_cut:
-			_policy_route_after_cut(int(id))
+	_coherent_renaissance_cell(screen,"erase")
+
+
+func _coherent_renaissance_cell(screen: Vector2, operation: String) -> void:
+	var hit: Dictionary = _renaissance_body_at(screen)
+	if hit.is_empty():
+		_notice.text = "Point at an occupied coherent material cell. Empty shape bounds are not material."
 		return
+	var id: int = int(hit.id)
+	var receipt: Dictionary = _owner.request_material_action(id,int(hit.cell),operation)
+	var geometry_ready: bool = false
+	_record_renaissance_event("coherent-cell-cut" if operation == "erase" else "coherent-cell-ignition",{"id":id,"cell":hit.cell,"receipt":receipt})
+	if receipt.get("ok",false):
+		var installed: Dictionary = _owner.synchronize_population(false)
+		geometry_ready = bool(installed.get("accepted",false))
+		_notice.text = ("Cut committed; route any disconnected component." if operation == "erase" else "Existing Wood combustion admitted. Resume to observe it; stateful transfer checks remain in force.") if geometry_ready else "Changed material remains held."
+	else:
+		_notice.text = "Material action refused: " + str(receipt.get("reason",receipt.get("outcome","unknown")))
+	_selected = id
+	_present()
+	if geometry_ready and _auto_route_after_cut and operation == "erase":
+		_policy_route_after_cut(id)
+
+
+func _renaissance_authoring_payload(request: Dictionary) -> Dictionary:
+	var payload: Dictionary = request.duplicate()
+	var material: int = int(payload.material)
+	var default_state: int = 24 if material == 12 else 0
+	if material == 3:
+		default_state = int(_world.get_water_experiment_policy().get("maximum",255))
+	# A recipe can request a default Water charge with state zero. Real
+	# imported states are not passed through this authored-start helper.
+	payload["state_a"] = int(request.get("state_a",default_state))
+	if material == 3 and int(payload.state_a) == 0:
+		payload.state_a = default_state
+	payload["state_b"] = int(request.get("state_b",0))
+	payload["temperature"] = int(request.get("temperature",1200 if material == 8 else 200))
+	return payload
 
 
 func _pump_renaissance_authoring() -> void:
@@ -814,6 +1107,15 @@ func _pump_renaissance_authoring() -> void:
 	if _owner == null or _owner._m5_pending:
 		return
 	var start: int = Time.get_ticks_usec()
+	for request: Dictionary in _authoring_queue:
+		if not request.has("expected_material"):
+			continue
+		var actual: Dictionary = _world.object_shard_inspect_cell(request.position)
+		if actual.get("owner","") != "World" or int(actual.get("material",-1)) != int(request.expected_material):
+			_record_renaissance_event("authored-gesture-refused",{"reason":"queued_native_destination_changed","request":request,"actual":actual})
+			_notice.text = "Queued native destination changed; remaining gesture refused before further writes."
+			_authoring_queue.clear()
+			return
 	if _owner._m5_enabled and int(_owner.m5_status().get("microfragment_count",0))>0:
 		var changes: Array = []
 		var positions: Dictionary = {}
@@ -823,8 +1125,9 @@ func _pump_renaissance_authoring() -> void:
 				break
 			positions[next.position] = true
 			_authoring_queue.pop_front()
-			changes.append({"position":next.position,"material":next.material,
-				"state_a":24 if int(next.material)==12 else 0,"state_b":0,"temperature":200})
+			var payload: Dictionary = _renaissance_authoring_payload(next)
+			changes.append({"position":payload.position,"material":payload.material,
+				"state_a":payload.state_a,"state_b":payload.state_b,"temperature":payload.temperature})
 		var receipt: Dictionary = _owner.request_m5_native_edit(changes,"Committed")
 		_last_admission_usec = Time.get_ticks_usec()-start
 		_record_renaissance_event("native-authoring-batch",{"changes":changes,"receipt":receipt,
@@ -841,7 +1144,7 @@ func _pump_renaissance_authoring() -> void:
 	while not _authoring_queue.is_empty() and operations < 16:
 		if operations > 0 and Time.get_ticks_usec() - start >= 8000:
 			break
-		var request: Dictionary = _authoring_queue.pop_front()
+		var request: Dictionary = _renaissance_authoring_payload(_authoring_queue.pop_front())
 		if _owner._m5_enabled:
 			var boundary: Dictionary = _owner._m5_operation("edit_barrier",null)
 			if not boundary.get("ok",false):
@@ -849,7 +1152,7 @@ func _pump_renaissance_authoring() -> void:
 				_authoring_queue.clear()
 				break
 		var before: Dictionary = _world.object_shard_inspect_cell(request.position)
-		var receipt: Dictionary = _world.object_shard_edit_cell(request.position,request.material,24 if int(request.material) == 12 else 0,0,200)
+		var receipt: Dictionary = _world.object_shard_edit_cell(request.position,request.material,request.state_a,request.state_b,request.temperature)
 		operations += 1
 		_record_renaissance_event("native-authoring",{"position":[request.position.x,request.position.y],"material":request.material,"before":before,"receipt":receipt})
 		if not receipt.get("ok",false):
@@ -973,8 +1276,18 @@ func _pulse_selected() -> void:
 	var shard: Dictionary = _selected_shard()
 	if shard.is_empty():
 		return
+	var speed: float = clampf(_impulse_speed,8.0,60.0)
+	var direction := Vector2.ZERO
+	var angular: float = 0.0
+	match _impulse_direction:
+		0: direction = Vector2.UP
+		1: direction = Vector2.RIGHT
+		2: direction = Vector2.DOWN
+		3: direction = Vector2.LEFT
+		4: angular = speed/36.0
+		5: angular = -speed/36.0
 	var commands: Array[Dictionary] = [{"kind":"impulse","body_id":int(shard.id),
-		"impulse":Vector2(10.0,-18.0)*float(shard.mass),"torque":0.5*float(shard.inertia)}]
+		"impulse":direction*speed*float(shard.mass),"torque":angular*float(shard.inertia)}]
 	var accepted: bool = _step(commands)
 	_record_renaissance_event("owner-impulse",{"accepted":accepted,"commands":commands})
 	_notice.text = "One impulse consumed by the selected owner. Subsequent routing still requires valid motion and placement."
