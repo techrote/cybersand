@@ -1,0 +1,44 @@
+{
+  "schema": "cybersand.m5.experimental-cache-exclusion.v1",
+  "base_commit": "c0329c9ec20f581d5de25a7a005194708f15d7d9",
+  "experimental_commit": "697b6057f78da702e95197f0e04815b0210baf84",
+  "adverse_followup_commit": "424c086672bbaf5e21d0794266f1088f885a9b8e",
+  "decision": "Exclude new occupied-bound cache from evaluator; whole-owner benefit not established; preserve experiment source/fixture in reachable history.",
+  "restored": [
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "sha256": "c94db9cf937f98a495785780c2e150c4af1bb03218b80be2d80bff24b3ae08ba",
+      "exact_recovered_bytes": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_contact.hpp",
+      "sha256": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc",
+      "exact_recovered_bytes": true
+    },
+    {
+      "path": "native/src/object_shard.cpp",
+      "sha256": "665c32ec34612df928342bb63e888fbd3dca3794262016b10495c7a6546d4092",
+      "exact_recovered_bytes": true
+    },
+    {
+      "path": "Makefile",
+      "sha256": "8a60905236088bafa92cbd0af388922567ba312b2f61e8933914861b6cdc4f71",
+      "exact_recovered_bytes": true
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "sha256": "7fe6f3f9283a6b9a9a6299867004ffb125305dfdfd227ed8fe3fa68f9f76dab5",
+      "exact_recovered_bytes": true
+    }
+  ],
+  "preserved": [
+    "Recovered payload-digest caching and existing freshness corrections",
+    "Exact recovered motion readback benchmark",
+    "All original and repeated adverse performance evidence",
+    "Experimental implementation and independent fixture in reachable history"
+  ],
+  "native_fixture_count": 9,
+  "validation": "Exact restored source comparison; final integrated compiled qualification remains independent.",
+  "native_and_bridge_diff_to_recovered_source": "",
+  "restored_native_runtime_sha256": "7822c45b7b478cd401650335f5d3135c157a2db26852cfddd00c04a22826f9ef"
+}

@@ -10,16 +10,15 @@ related-documents: [../operations/objectshard-m5-destruction-evaluation.md]
 
 # ObjectShard M5 exact readback performance
 
-Recovery 003 additionally retains an exact material-local occupied enclosure on
-the exclusive Shard owner. Empty/non-Empty carrier transitions, preparation,
-partial-quarantine debits and disposal invalidate it. Product boundaries do not
-need a rigid-geometry rebuild to become visible, and each motion-domain query
-still reads current mass/COM. This bounded per-Shard value adds no per-cell bytes
-or capacity. The [recovered benchmark and native qualification](../audits/objectshard-m5-renaissance-recovery-003/native-occupied-bounds.md)
-separate exact new-fixture/native execution and domain-query microtimings from
-the later 28-process same-compiler owner ABBA. That local run retains small dense
-median improvement, larger same-parent/mixed improvements and adverse tails;
-final integrated/pinned/Windows results remain separate obligations.
+Recovery 003 explored an exact material-local occupied enclosure on the
+exclusive Shard owner. Its independent fixture and domain-query microbenchmark
+pass, but the [whole-owner follow-up and adverse evidence](../audits/objectshard-m5-renaissance-recovery-003/native-occupied-bounds.md)
+do not establish a useful whole-owner benefit. The six-pair follow-up retains
+flat loaded medians and unfavorable tails, so the principal selected exclusion
+of this new cache from the first evaluator. Its source, fixture and measurements
+remain in reachable history; original recovered payload-digest optimizations
+are unchanged. This is not performance closure, and final pinned Linux/Windows
+qualification remains separately required.
 
 The Renaissance 002 candidate caches the existing canonical payload digest on
 its exclusive native owner. The digest still hashes every carrier, role and
