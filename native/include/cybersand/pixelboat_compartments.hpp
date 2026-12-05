@@ -68,6 +68,22 @@ struct Compartments {
         }
         return requested-amount;
     }
+    // Actuated, distributed internal equalization manifold. Transfer at most
+    // the caller's integer budget toward equal quantities; no external cell or
+    // ingress/discharge ledger is touched. Stage both sides atomically. This
+    // is not an unvented pressure law or a resolved sloshing velocity field.
+    std::uint32_t equalize(std::uint16_t quantum,std::uint32_t limit) {
+        if (!limit || !valid(quantum)) return 0;
+        const auto aft=quantity(0),fore=quantity(1);
+        const auto difference=aft>fore ? aft-fore : fore-aft;
+        const auto amount=static_cast<std::uint32_t>(std::min<std::uint64_t>(limit,difference/2U));
+        if (!amount) return 0;
+        const std::size_t source=aft>fore ? 0U : 1U;
+        auto staged=*this;
+        if (staged.drain(source,amount)!=amount || staged.receive(1U-source,amount,quantum)!=amount) return 0;
+        cells=staged.cells;
+        return amount;
+    }
     void relax(double gx,double gy,std::uint16_t quantum,std::uint64_t tick) {
         if (!valid(quantum) || !std::isfinite(gx) || !std::isfinite(gy)) return;
         // Bounded hydrostatic free-surface approximation. Order all 84 cells
@@ -75,9 +91,20 @@ struct Compartments {
         // compartment per tick. This conserves integer quantity exactly and
         // permits trim-dependent COM changes; it is not momentum-resolved CFD.
         std::array<std::size_t,kCompartmentCells> order{};
+        std::array<double,kCompartmentCells> potentials{};
         for (std::size_t compartment=0;compartment<kCompartments;++compartment) {
-            for (std::size_t i=0;i<kCompartmentCells;++i) order[i]=compartment*kCompartmentCells+i;
-            const auto potential=[&](std::size_t i){return gx*local_x(i)+gy*local_y(i);};
+            // Empty and saturated isolated compartments are exact fixed points
+            // of both redistribution and lateral levelling, at every attitude.
+            const auto total=quantity(compartment);
+            if (!total || total==kCompartmentCells*static_cast<std::uint64_t>(quantum)) continue;
+            const auto first=compartment*kCompartmentCells;
+            for (std::size_t i=0;i<kCompartmentCells;++i) {
+                order[i]=first+i;
+                potentials[i]=gx*local_x(first+i)+gy*local_y(first+i);
+            }
+            // Compute each potential once, preserving the original arithmetic,
+            // global index tie-break, movement budget and sorted ordering.
+            const auto potential=[&](std::size_t i){return potentials[i-first];};
             std::sort(order.begin(),order.end(),[&](std::size_t a,std::size_t b){
                 const auto pa=potential(a),pb=potential(b);
                 if (pa!=pb) return pa>pb;

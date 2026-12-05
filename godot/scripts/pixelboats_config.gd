@@ -6,6 +6,9 @@ extends RefCounted
 const VERSION := 1
 const MODEL := "pixelboat_motor"
 const KEY := "pixelboats"
+# Authored expedition starts use the same Workbench and selected physical vessel.
+const EXPEDITIONS := {"archipelago":"pixelboat_rescue","coastal_trench":"pixelboat_tug",
+	"reef_passage":"pixelboat_survey","cargo_route":"pixelboat_platform"}
 const SCENES := [
 	{"id":"inlet","label":"Wavy Boats inlet","help":"Leave the sheltered harbour, cross the submerged breakwater and meet the swell. Paint or erase the shore while piloting."},
 	{"id":"flotation","label":"Still-water harbour","help":"Let the boat settle, change loading, coast and watch the natural rocking. The wave driver starts off."},
@@ -19,6 +22,10 @@ const SCENES := [
 	{"id":"flooding_lab","label":"Flooding Laboratory","help":"Two real Water compartments, independent valves, trim and bilge recovery in deep water."},
 	{"id":"channel_run","label":"Channel Run","help":"A compact coastal navigation route through shallow passages and harbour structures."},
 	{"id":"long_coast","label":"Long Coast","help":"The principal 1024-high × 8192-wide voyage: ten landmarks, channels, shoals, open water and a distant harbour."},
+	{"id":"archipelago","label":"Rocky Archipelago","help":"Navigate submerged skerries and alternating deep channels."},
+	{"id":"coastal_trench","label":"Coastal Trench","help":"Explore deep water with ballast and recovery equipment."},
+	{"id":"reef_passage","label":"Reef Passage","help":"Negotiate shallow shelves with careful draft control."},
+	{"id":"cargo_route","label":"Open Water Cargo Route","help":"Carry payloads between distant harbours."},
 ]
 const SEAS := [
 	{"id":"harbour","label":"Harbour","amplitude":1.5,"period_ticks":180,"current":0.0},

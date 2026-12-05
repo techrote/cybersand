@@ -19,6 +19,10 @@ var releases: int = 0
 var breaks: int = 0
 var last_kick := Vector2.ZERO
 var last_release: Dictionary = {}
+# Transient held-control winch. No new actor, Water owner or persisted cable.
+var cargo_target: int = -1
+var cargo_load: float = 0.0
+var cargo_recoveries: int = 0
 
 func configure(owner: Node2D, value: Dictionary) -> void:
 	rig=owner
@@ -33,6 +37,8 @@ func configure(owner: Node2D, value: Dictionary) -> void:
 func cancel() -> void:
 	previous_buttons.clear()
 	last_kick=Vector2.ZERO
+	cargo_target=-1
+	cargo_load=0.0
 
 func anchor_attachment() -> Vector2:
 	return Vector2(geometry.anchor_attachment)+Vector2(float(settings.anchor_offset_x),float(settings.anchor_offset_y))
@@ -157,6 +163,48 @@ func _load_tether(forces: Array,torques: Array,part: int,attachment: Vector2,tar
 		torques[part]-=(target-_pose(part)*rig._parts[part].center_of_mass).cross(force)
 	return receipt
 
+# Recover only existing, detached payload parts of this vessel. A finite
+# equal/opposite cradle winch moves them physically; stow binds their actual
+# retained pose only after proximity and relative velocity are acceptable.
+func _recover_cargo(forces: Array,torques: Array,dt: float) -> int:
+	var hull: RigidBody2D=rig._parts[0]
+	var hull_pose: Transform2D=_pose(0)
+	if not payload_parts.has(cargo_target) or not rig._detached.has(cargo_target):
+		cargo_target=-1
+		var best: float=48.0
+		for part: int in payload_parts:
+			if not rig._detached.has(part): continue
+			var distance: float=_pose(part).origin.distance_to(hull_pose*Vector2(rig._part_defs[part].offset))
+			if distance<best:
+				best=distance
+				cargo_target=part
+	if cargo_target<0: return -1
+	var part: int=cargo_target
+	var cargo: RigidBody2D=rig._parts[part]
+	var cargo_pose: Transform2D=_pose(part)
+	var a: Vector2=hull_pose*Vector2(rig._part_defs[part].offset)
+	var b: Vector2=cargo_pose*cargo.center_of_mass
+	var distance: float=a.distance_to(b)
+	var va: Vector2=_velocity(0,a)
+	var vb: Vector2=_velocity(part,b)
+	if not is_finite(distance) or not va.is_finite() or not vb.is_finite() or distance>64.0:
+		cargo_target=-1
+		return -1
+	var spin_difference: float=absf(float(PhysicsServer2D.body_get_state(hull.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))-float(PhysicsServer2D.body_get_state(cargo.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)))
+	if distance<=4.5 and (vb-va).length()<=6.0 and spin_difference<=2.5 and _stow(part):
+		cargo_target=-1
+		cargo_recoveries+=1
+		return part
+	var reduced_mass: float=1.0/(1.0/hull.mass+1.0/cargo.mass)
+	var receipt:=tether(a,b,va,vb,0.0,0.5,48.0,12.0,160.0,0.0,dt,reduced_mass)
+	var force: Vector2=receipt.force
+	cargo_load=float(receipt.load)
+	forces[0]+=force
+	torques[0]+=(a-hull_pose*hull.center_of_mass).cross(force)
+	forces[part]-=force
+	torques[part]-=(b-cargo_pose*cargo.center_of_mass).cross(force)
+	return -1
+
 func advance(action: Dictionary,dt: float,gravity_multiplier: float) -> Dictionary:
 	var buttons:=Controller.normalized_buttons(action.get("boat",{}))
 	var edges: Dictionary={}
@@ -187,6 +235,13 @@ func advance(action: Dictionary,dt: float,gravity_multiplier: float) -> Dictiona
 			forces[part]=Vector2(0,rig._parts[part].mass*rig._gravity*(gravity_multiplier-1.0))
 	anchor_load=0.0
 	drogue_load=0.0
+	cargo_load=0.0
+	if bool(buttons.get("recover",false)) and not bool(edges.drop):
+		var captured: int=_recover_cargo(forces,torques,dt)
+		if captured>=0:
+			attached_mass+=rig._parts[captured].mass
+			forces[captured]+=Vector2(0,rig._parts[captured].mass*rig._gravity*(gravity_multiplier-1.0))
+	else: cargo_target=-1
 	if anchor_state=="laboratory":
 		var receipt:=_load_tether(forces,torques,-1,anchor_attachment(),anchor_point,anchor_length,dt)
 		anchor_load=float(receipt.load)
@@ -234,6 +289,7 @@ func observation() -> Dictionary:
 		"drogue_attachment":Vector2(rig._part_defs[drogue_part].offset) if drogue_state=="retrieving" else Vector2(geometry.drogue_attachment),
 		"anchor_load":anchor_load,"anchor_part":anchor_part,"drogue_state":drogue_state,"drogue_length":drogue_length,
 		"drogue_load":drogue_load,"drogue_part":drogue_part,"payload_count":payload_count,
+		"cargo_target":cargo_target,"cargo_load":cargo_load,"cargo_recoveries":cargo_recoveries,
 		"payload_releases":payload_parts.size()-payload_count,"equipment_releases":releases,
 		"constraint_breaks":breaks,"kick_cooldown":cooldown,"last_kick":last_kick,"last_release":last_release.duplicate(true),
 		"tether_law":"unilateral implicit spring-damper; force and overload bounded",

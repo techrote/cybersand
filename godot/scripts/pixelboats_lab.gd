@@ -3,7 +3,7 @@ extends RefCounted
 # A bounded recorder and physics-tick input scheduler. Every experiment uses
 # ordinary runtime input and parameter commands; this class owns no physics.
 const HISTORY_LIMIT := 900
-const BUTTONS := ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge"]
+const BUTTONS := ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge","recover"]
 const PRESETS := [
 	{"id":"static_equilibrium","label":"Static Equilibrium","help":"Reset first. Measure draft and buoyancy at fixed ballast for 900 physics ticks."},
 	{"id":"pump_oscillation","label":"Pump Oscillation","help":"Repeated normal Ctrl Pump holds excite the actual vessel and Water."},

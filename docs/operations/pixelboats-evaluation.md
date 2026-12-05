@@ -23,6 +23,24 @@ extraction. Open **Open Pixelboats.cmd**. The launcher verifies the sealed paylo
 prepares a separate runnable copy for Godot's mutable imports and opens Pixelboats
 inside the ordinary shared Workbench. No development commands are required.
 
+The cumulative Hydrodynamic Renaissance-003 source adds four expedition
+entries for newly sealed evaluators, each starting the ordinary Workbench at
+1024 high × 8192 wide with the associated physical vessel. These are fresh
+authored starts, not teleports or an assertion of completed route qualification.
+
+| Direct entry | Initial vessel |
+|---|---|
+| Open Rocky Archipelago.cmd | Coastal Rescue Runner |
+| Open Coastal Trench.cmd | Harbour Tug |
+| Open Reef Passage.cmd | Shallow Survey Launch |
+| Open Water Cargo Route.cmd | Floating Engineering Platform |
+
+Each direct entry uses its own source- and expedition-keyed user-data folder.
+Existing saves and the ordinary Open Pixelboats entry remain separate.
+Existing recovered session data takes precedence over an authored start.
+The new entries are also available through the in-app feature launcher.
+Press P after native world admission; no automatic pilot is installed.
+
 Start with the compact Mechanical Basin and Workboat. **World / vessel** exposes
 seven canvas presets, including **1024 high × 8192 wide** as a normal selection.
 Selecting the principal canvas also selects Long Coast. Compact laboratories do
@@ -51,6 +69,7 @@ measured owner-hardware performance.
 | Shift ballast trim | Q / E |
 | Propulsion impulse | F |
 | Release physical payload | G |
+| Recover own nearby released payload | Hold H (winch) |
 | Deploy / retrieve drogue | C |
 | Toggle bilge pump | V |
 | Physics Lab | F9 or Boating strip |
@@ -75,7 +94,13 @@ The default laboratory anchor is a unilateral spring/damper tether to a world
 point. Physical mode deploys a real equipment body. Drogue drag depends on its
 wet native observation and relative velocity. There are two payloads; released
 bodies remain in that vessel's finite physical roster until the roster is replaced
-or the world is reset. Payload refill requires a fresh vessel; there is no live refill.
+or the world is reset. The experimental H winch can recover the same released payload body within reach;
+there is no creation or live refill of replacement payload bodies. The Rescue
+Runner alone opts into bounded free-surface planing pressure. In the flooding
+lab, valve bit 4 (internal equalization) transfers Water between isolated hull
+compartments without changing external Water ownership or total vessel mass.
+These features require their own source-matched receipts; prior checkpoints
+do not qualify them.
 
 ## Physical evaluation route
 

@@ -23,6 +23,8 @@ var started_ms := 0
 var begun_usec := 0
 var start_native := 0
 var start_physical := 0
+var expedition_route := "long_coast"
+var expedition_model: StringName = &"pixelboat_motor"
 var first_x := 0.0
 var furthest_x := 0.0
 var edit_acknowledged := false
@@ -227,6 +229,14 @@ func traverse() -> void:
 	check(initial_counts==final_counts,"owned body and joint populations stable")
 
 func run() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var index: int = args.find("--expedition")
+	if index>=0:
+		if not check(index+1<args.size() and args.count("--expedition")==1 and Config.EXPEDITIONS.has(args[index+1]),"explicit valid expedition request"):
+			finish()
+			return
+		expedition_route=args[index+1]
+		expedition_model=StringName(Config.EXPEDITIONS[expedition_route])
 	root.size=Vector2i(1920,1080)
 	set_meta("cybersand_feature","shared_workbench")
 	set_meta("cybersand_pixelboats_start","mechanical_basin")
@@ -242,10 +252,10 @@ func run() -> void:
 	if not await until(installed,"compact baseline acknowledged"):
 		finish()
 		return
-	var settings := Config.defaults("long_coast")
+	var settings := Config.defaults(expedition_route)
 	settings.enabled=false
-	var selected: bool = ui.pixelboats.load_scene("long_coast",settings,Vector2i(WIDTH,HEIGHT))
-	if not check(selected,"principal Long Coast selected through normal UI / "+str(ui.message)):
+	var selected: bool = ui.pixelboats.load_scene(expedition_route,settings,Vector2i(WIDTH,HEIGHT),expedition_model if expedition_route!="long_coast" else &"")
+	if not check(selected,"principal "+expedition_route+" selected through normal UI / "+str(ui.message)):
 		finish()
 		return
 	if not await until(installed,"principal world and physical roster acknowledged",180000):
@@ -253,6 +263,9 @@ func run() -> void:
 		return
 	check(host.world_extent==Vector2i(WIDTH,HEIGHT),"actual owner principal dimensions")
 	check(ui.pilot_id()==1,"actual human pilot selected")
+	if not check(str(ui.actor(ui.applied,1).get("model",""))==str(expedition_model),"exact requested expedition vessel admitted"):
+		finish()
+		return
 	check(host.paused,"new world starts paused")
 	if await paint_far_edge():
 		release_keys()
@@ -269,6 +282,7 @@ func finish() -> void:
 	var elapsed_usec := maxi(1,Time.get_ticks_usec()-begun_usec) if begun_usec>0 else 1
 	var result := {"suite":"pixelboats_principal_physical_traversal","source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"passed":failures.is_empty(),"checks":checks,"failures":failures,"extent":[WIDTH,HEIGHT],"headless":DisplayServer.get_name()=="headless",
+		"route":expedition_route,"vessel":str(expedition_model),
 		"platform":OS.get_name(),"godot":Engine.get_version_info(),"first_x":first_x,"furthest_x":furthest_x,"destination_x":WIDTH-208,
 		"semantic_ticks":native_tick()-start_native,"physical_ticks":physical_tick()-start_physical,"elapsed_usec":elapsed_usec,
 		"semantic_steps_per_second":float(native_tick()-start_native)*1000000.0/elapsed_usec,"render_fps":Engine.get_frames_per_second(),

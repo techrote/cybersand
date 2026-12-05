@@ -26,6 +26,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         Fluid result;
         result.known=true;
         result.wet=world_->whole_cell_water_enabled() ? 1. : std::clamp(mass/maximum,0.,1.);
+        if (!(result.wet>0.)) return result;
         if (world_->wave_flow_enabled()) {
             const double flux=.5*(static_cast<double>(world_->wave_flow_flux(x-1,y))+world_->wave_flow_flux(x,y));
             const double velocity=flux/4096./std::max(1.,std::min(mass,maximum))*
@@ -40,7 +41,8 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     };
     const auto blend=[](Fluid a,Fluid b,double t) {
         t=std::clamp(t,0.,1.);
-        return Fluid{a.wet+(b.wet-a.wet)*t,a.velocity*(1.-t)+b.velocity*t,a.known||b.known};
+        return Fluid{a.wet+(b.wet-a.wet)*t,
+            cybersand::hydro::blend_water_velocity(a.velocity,a.wet,b.velocity,b.wet,t),a.known||b.known};
     };
     const auto observe=[&](Row& row,int y) {
         row.a=fluid(static_cast<int>(row.left),y);
@@ -132,7 +134,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     };
     cybersand::hydro::Accumulator accumulation{owner.hydro,
         {{body.com.x,body.com.y},{body.velocity.x,body.velocity.y},body.angular_velocity,
-         body.mass,body.inertia,owner.gravity,body.dt}};
+         body.mass,body.inertia,owner.gravity,body.dt,body.rotation}};
     for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
         const auto& shape=current_bodies_[proxy];
         const double c=std::cos(shape.rotation),s=std::sin(shape.rotation);
@@ -151,6 +153,13 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         polygon.vertices[1]=transform( width*.5,-height*.5)-origin;
         polygon.vertices[2]=transform( width*.5, height*.5)-origin;
         polygon.vertices[3]=transform(-width*.5, height*.5)-origin;
+        // Skip only bands provably disjoint from this rectangle. The retained
+        // polygon, clipping, accumulation order and capacity remain unchanged.
+        double polygon_low=polygon.vertices[0].y,polygon_high=polygon_low;
+        for (std::size_t vertex=1;vertex<polygon.size;++vertex) {
+            polygon_low=std::min(polygon_low,polygon.vertices[vertex].y);
+            polygon_high=std::max(polygon_high,polygon.vertices[vertex].y);
+        }
         const auto coefficient=[&](const Row& row,double local_x) -> std::array<double,2> {
             if (!row.valid) return {0.,0.};
             const double x=local_x+body.com.x;
@@ -161,6 +170,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         };
         for (int row=0;row+1<row_count;++row) {
             const double bottom=first_y+row+.5-body.com.y;
+            if (bottom+1.<polygon_low || bottom>polygon_high) continue;
             const auto strip=geometry::clip(polygon,1,bottom,bottom+1.);
             if (strip.size<3) continue;
             double left=1e9,right=-1e9;
@@ -223,6 +233,9 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     value["impulse"]=sampled_vec(result.impulse.x,result.impulse.y); value["torque"]=result.torque;
     value["buoyancy_impulse"]=sampled_vec(result.buoyancy.x,result.buoyancy.y);
     value["resistance_impulse"]=sampled_vec(result.resistance.x,result.resistance.y);
+    value["planing_impulse"]=sampled_vec(result.planing_impulse.x,result.planing_impulse.y);
+    value["planing_torque"]=result.planing_torque;
+    value["planing_coefficient"]=owner.hydro.planing;
     value["buoyancy_torque"]=result.buoyancy_torque; value["resistance_torque"]=result.resistance_torque;
     value["wet_area"]=result.wet_area; value["area"]=result.area; value["wetted_surface"]=result.wetted_surface;
     value["mean_flow"]=sampled_vec(result.flow.x,result.flow.y); value["propulsor_wetness"]=propulsor;

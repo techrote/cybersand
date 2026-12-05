@@ -357,15 +357,73 @@ func multiple_vessel_witness() -> void:
 	metrics.multiple_vessels={"semantic_steps":360,"bodies":10,"proxies":20,"remaining_joints":12}
 
 func lifecycle_witnesses() -> void:
+	var new_models: Array[StringName]=[&"pixelboat_rescue",&"pixelboat_tug",&"pixelboat_survey",&"pixelboat_platform"]
+	var successor_navigation: Array[Dictionary]=[]
 	for model: StringName in Boat.IDS:
 		chosen_model=model
 		if not start_boat() or not steps(90): return
 		var rig: CyberPhysicalActorRig=session._rigs[0]
 		check(rig.bodies().size()==5 and rig.physical_joint_count()==8,"fresh vessel reconstructs all apparatus: "+str(model))
+		if model not in new_models: continue
+		# Real compact-basin motion; no pose assignment or relocation after
+		# admission. Record adverse progress and keep the four new hulls in HOLD.
+		if not steps(150): return
+		var rest: Dictionary=session.observation(0)
+		var water_start: String=world.get_wave_flow_status().water_quantity
+		var start_tick: int=semantic_steps
+		var wet_peak: float=0.0
+		var thrust_peak: float=0.0
+		for tick: int in 120:
+			if not real_step({"move":Vector2.UP}): return
+			wet_peak=maxf(wet_peak,float(rig._hydro_observation.get("propulsor_wetness",0.0)))
+			thrust_peak=maxf(thrust_peak,Vector2(session.observation(0).applied_impulse).length())
+		var forward: Dictionary=session.observation(0)
+		var progress: float=float(forward.position.x)-float(rest.position.x)
+		var conserved: bool=world.get_wave_flow_status().water_quantity==water_start
+		check(wet_peak>0.0 and thrust_peak>0.0,"actual wet propulsion on "+str(model))
+		check(progress>5.0,"actual positive forward travel on "+str(model))
+		check(conserved,"closed basin retains exact Water on "+str(model))
+		successor_navigation.append({"model":str(model),"steps":semantic_steps-start_tick,"progress":progress,
+			"peak_propulsor_wetness":wet_peak,"peak_applied_impulse":thrust_peak,"water_conserved":conserved})
+	metrics.successor_navigation=successor_navigation
+	check(successor_navigation.size()==4,"all four new models complete compact navigation trials")
 	chosen_model=Boat.ID
 	for cycle: int in 3:
 		if not start_boat() or not steps(90) or not pulse("drop") or not pulse("anchor") or not pulse("drogue"): return
 		check(session._rigs[0].bodies().size()==5,"repeat teardown/recreation retains exact bounded body roster")
+
+func cargo_recovery_witness() -> void:
+	chosen_model=&"pixelboat_platform"
+	if not start_boat() or not steps(240): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var equipment: RefCounted=rig._boat_runtime.equipment
+	var start: Vector2=session.observation(0).position
+	var original_mass: float=rig.pixelboat_state().attached_mass
+	var body: RigidBody2D=rig.bodies()[1]
+	var identity: RID=body.get_rid()
+	var payload_mass: float=body.mass
+	var conserved: String=world.get_wave_flow_status().water_quantity
+	if not steps(60,{"move":Vector2.UP,"boat":{"brace":true}}) or not steps(90): return
+	var progress: float=Vector2(session.observation(0).position).x-start.x
+	check(progress>5.0,"engineering platform transports existing physical payload")
+	if not pulse("drop") or not steps(18): return
+	check(rig._detached.has(1) and rig.physical_joint_count()==6 and body.get_rid()==identity,"transported cargo is released as the same actual body")
+	var peak_load: float=0.0
+	var recovered: bool=false
+	for tick: int in 360:
+		if not real_step({"boat":{"recover":true,"brace":true}}): return
+		peak_load=maxf(peak_load,float(equipment.cargo_load))
+		if not rig._detached.has(1):
+			recovered=true
+			break
+	check(recovered and rig.physical_joint_count()==8 and body.get_rid()==identity and body.mass==payload_mass,"finite winch recovers the released payload with original identity and mass")
+	check(peak_load>0.0 and peak_load<=160.0001,"real finite cargo winch is exercised")
+	check(is_equal_approx(float(rig.pixelboat_state().attached_mass),original_mass),"recovery restores attached mass without duplication")
+	if not real_step(): return
+	check(equipment.cargo_target==-1 and equipment.cargo_load==0.0,"releasing held recovery neutralizes winch")
+	check(world.get_wave_flow_status().water_quantity==conserved,"cargo operation retains exact closed-basin Water")
+	metrics.cargo_recovery={"travel":progress,"peak_load":peak_load,"captured":recovered,"recoveries":equipment.cargo_recoveries,"same_body":body.get_rid()==identity}
+	chosen_model=Boat.ID
 
 func run() -> void:
 	pure_witnesses()
@@ -390,6 +448,7 @@ func run() -> void:
 	if failures==0: compound_witness()
 	if failures==0: multiple_vessel_witness()
 	if failures==0: lifecycle_witnesses()
+	if failures==0: cargo_recovery_witness()
 	if session!=null:
 		session.close()
 		session.free()
@@ -397,7 +456,8 @@ func run() -> void:
 	if not step_times.is_empty():
 		step_times.sort()
 		metrics.step_timing_us={"count":step_times.size(),"p50":step_times[int(step_times.size()*0.5)],
-			"p95":step_times[mini(step_times.size()-1,int(step_times.size()*0.95))],"maximum":step_times[-1]}
+			"p95":step_times[mini(step_times.size()-1,int(step_times.size()*0.95))],
+			"p99":step_times[mini(step_times.size()-1,int(step_times.size()*0.99))],"maximum":step_times[-1]}
 	metrics.total_semantic_steps=semantic_steps
 	metrics.simulated_seconds=semantic_steps*DT
 	print("PIXELBOATS_RENAISSANCE_METRICS ",JSON.stringify(plain(metrics)))

@@ -3,7 +3,7 @@ extends RefCounted
 # Only forces/torques and effective weight. Native Water gravity stays fixed.
 const Profile = preload("res://scripts/pixelboat_profile.gd")
 const STEERING_TORQUE: float = 3200.0
-const BUTTON_KEYS: Array[String] = ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge"]
+const BUTTON_KEYS: Array[String] = ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge","recover"]
 const EDGE_KEYS: Array[String] = ["anchor","ballast","kick","drop","drogue","bilge"]
 var throttle: float=0.0
 var trim: float=0.0

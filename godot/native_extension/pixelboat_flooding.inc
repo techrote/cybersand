@@ -21,7 +21,7 @@ bool CyberNativeCellWorld::parse_pixelboat_flood(WorkbenchBody& next,const Workb
         value.get("bilge",Variant()).get_type()!=Variant::BOOL) return false;
     const auto mask=pixelboat_integer(value,"valve_mask");
     double ingress=0,bilge=0;
-    if (mask<0 || mask>3 || !pixelboat_number(value,"ingress_per_second",0,32,ingress) ||
+    if (mask<0 || mask>7 || !pixelboat_number(value,"ingress_per_second",0,32,ingress) ||
         !pixelboat_number(value,"bilge_per_second",0,64,bilge)) return false;
     if (live && !previous.flood.enabled) return false;
     next.flood={true,static_cast<bool>(value["bilge"]),static_cast<std::int32_t>(mask),ingress,bilge};
@@ -125,6 +125,13 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
                 changed=outlet=true;
             }
             if (budget && !outlet) ++state.blocked_outlets;
+        }
+        // Bit 2 opens the independent internal equalization manifold. Its
+        // metered pump transfers only between the two existing local owners;
+        // ingress/discharge counters and external World revision are unchanged.
+        if ((owner.flood.valve_mask&4)!=0) {
+            const auto budget=static_cast<std::uint32_t>(std::clamp(12.*quantum*body.dt,0.,static_cast<double>(quantum)));
+            state.water.equalize(quantum,budget);
         }
         state.water.relax(std::sin(body.rotation),std::cos(body.rotation),quantum,tick);
         ++state.revision;

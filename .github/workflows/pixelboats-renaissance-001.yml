@@ -1,7 +1,7 @@
-name: PIXELBOATS-RENAISSANCE-001 source-bound evaluation
+name: PIXELBOATS-RENAISSANCE source-bound evaluation
 on:
   push:
-    branches: [integration/pixelboats-renaissance-001]
+    branches: [integration/pixelboats-renaissance-001, renaissance/pixelboats-hydrodynamic-002]
     paths:
       - '.github/workflows/pixelboats-renaissance-001.yml'
       - 'tools/pixelboats/renaissance-request.json'
@@ -24,7 +24,7 @@ env:
 jobs:
   runtimes:
     name: Build and attest identical native runtimes
-    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001'
+    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002'
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -197,7 +197,7 @@ jobs:
 
   native:
     name: Water, hydromechanics and ownership regressions
-    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001'
+    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -406,6 +406,188 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pixelboats-windows-extracted-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  expeditions_linux:
+    name: Continuous Linux expedition (${{ matrix.route }})
+    needs: runtimes
+    if: ${{ !cancelled() && github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' && needs.runtimes.outputs.linux_candidate_ready == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        route: [archipelago, coastal_trench, reef_passage, cargo_route]
+    env:
+      CYBERSAND_LAB_CXX: /usr/bin/g++-13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelboats-linux-runtime-${{ github.sha }}-${{ github.run_id }}-${{ needs.runtimes.outputs.artifact_attempt }}
+          path: build/candidate-linux
+      - name: Install attested runtime and authenticate engine
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/godot"
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/tools/gentek_reciprocal' --exclude=''
+          python3 tools/ci/run_workbench_actor_qualification.py install --platform linux --candidate build/candidate-linux
+          timeout 600 curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip' > evidence/godot-download.log 2>&1
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Continuous physical expedition (no relocation)
+        env:
+          EXPEDITION: ${{ matrix.route }}
+        run: |
+          set -euo pipefail
+          python3 tools/pixelboats/qualify.py --godot "$GODOT_BIN" --candidate build/candidate-linux --output evidence/expedition --case test_pixelboats_large_world --expedition "$EXPEDITION"
+      - name: Surface bounded original diagnostics
+        if: always()
+        run: python3 tools/pixelboats/summarize_evidence.py evidence
+      - name: Retain every original Linux result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixelboats-expedition-linux-${{ matrix.route }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+
+  expeditions_windows:
+    name: Continuous Windows expedition (${{ matrix.route }})
+    needs: runtimes
+    if: ${{ !cancelled() && github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' && needs.runtimes.outputs.windows_candidate_ready == 'success' }}
+    runs-on: windows-2022
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        route: [archipelago, coastal_trench, reef_passage, cargo_route]
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelboats-windows-runtime-${{ github.sha }}-${{ github.run_id }}-${{ needs.runtimes.outputs.artifact_attempt }}
+          path: build/candidate-windows
+      - name: Install exact candidate and retained dependencies
+        id: identity
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          "attempt=$env:GITHUB_RUN_ATTEMPT" | Out-File -Append -FilePath $env:GITHUB_OUTPUT
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained dependency acquisition failed' }
+          python tools/ci/run_workbench_actor_qualification.py install --platform windows --candidate build/candidate-windows
+          if ($LASTEXITCODE -ne 0) { throw 'Native source or byte identity mismatch' }
+      - name: Authenticate official Windows engine
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Pinned engine archive mismatch' }
+          $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
+          Expand-Archive -Path $zip -DestinationPath $output
+          'GODOT_EXE=' + (Join-Path $output 'Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Continuous physical expedition (no relocation)
+        shell: pwsh
+        env:
+          EXPEDITION: ${{ matrix.route }}
+        run: |
+          python tools/pixelboats/qualify.py --godot $env:GODOT_EXE --candidate build/candidate-windows --output evidence/expedition --case test_pixelboats_large_world --expedition $env:EXPEDITION
+          if ($LASTEXITCODE -ne 0) { throw 'Continuous expedition failed' }
+      - name: Surface bounded original diagnostics
+        if: always()
+        shell: pwsh
+        run: python tools/pixelboats/summarize_evidence.py evidence
+      - name: Retain every expedition result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixelboats-expedition-windows-${{ matrix.route }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  expedition_entries:
+    name: Independently extracted expedition entry (${{ matrix.route }})
+    needs: [runtimes, windows]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' && needs.windows.result == 'success' }}
+    runs-on: windows-2022
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - route: archipelago
+            entry: 'Open Rocky Archipelago.cmd'
+          - route: coastal_trench
+            entry: 'Open Coastal Trench.cmd'
+          - route: reef_passage
+            entry: 'Open Reef Passage.cmd'
+          - route: cargo_route
+            entry: 'Open Water Cargo Route.cmd'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelboats-windows-runtime-${{ github.sha }}-${{ github.run_id }}-${{ needs.runtimes.outputs.artifact_attempt }}
+          path: build/candidate-windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelboats-windows-evaluator-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows.outputs.artifact_attempt }}
+          path: build/sealed
+      - name: Authenticate and launch exact distributed expedition
+        shell: pwsh
+        env:
+          EXPEDITION: ${{ matrix.route }}
+          ENTRY: ${{ matrix.entry }}
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $package = Join-Path $env:RUNNER_TEMP 'Pixelboats Expedition'
+          python tools/pixelboats/package.py extract --candidate build/candidate-windows --archive build/sealed/CyberSand-Pixelboats-Windows.zip --receipt build/sealed/CyberSand-Pixelboats-Windows.json --output $package --expected-source $env:GITHUB_SHA *> evidence/extraction.log
+          if ($LASTEXITCODE -ne 0) { throw 'Independent expedition extraction refused' }
+          $pin = (Get-Content build/sealed/CyberSand-Pixelboats-Windows.json -Raw | ConvertFrom-Json).manifest_sha256
+          & (Join-Path $package $env:ENTRY) -ExpectedManifestSha256 $pin -SmokeTest *> evidence/entry.log
+          if ($LASTEXITCODE -ne 0 -or -not (Select-String -Path evidence/entry.log -SimpleMatch 'PIXELBOATS OWNER LAUNCH COMPLETE: Boat')) { throw 'Actual expedition entry failed' }
+      - name: Retain original expedition launcher diagnostics
+        if: always()
+        shell: pwsh
+        env:
+          EXPEDITION: ${{ matrix.route }}
+        run: |
+          $logs = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('CyberSand-Pixelboats-'+$env:GITHUB_SHA.Substring(0,12)+'-exp-'+$env:EXPEDITION+'/Logs')
+          if (Test-Path -LiteralPath $logs) { Copy-Item -LiteralPath $logs -Destination evidence/owner-process-logs -Recurse }
+      - name: Retain original entry execution and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixelboats-expedition-entry-${{ matrix.route }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           if-no-files-found: warn
           retention-days: 90

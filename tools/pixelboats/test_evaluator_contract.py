@@ -56,7 +56,7 @@ class QualificationEvidence(unittest.TestCase):
         text = {
             "test_pixelboats_legacy_import": "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1\n",
             "test_pixelboats_cruise": "PIXELBOATS_CRUISE_RESULT "+json.dumps(cruise)+"\n",
-            "test_pixelboats_actor_canvas": "PIXELBOATS_ACTOR_CANVAS PASS checks=163 actual_physics_ticks=288 ordinary_canvas_presets=7 principal_vessel_types=5\n",
+            "test_pixelboats_actor_canvas": "PIXELBOATS_ACTOR_CANVAS PASS checks=225 actual_physics_ticks=384 ordinary_canvas_presets=7 principal_vessel_types=9\n",
             "test_pixelboats_hydro_geometry": "PIXELBOATS_HYDRO_GEOMETRY: 50 checks, 0 failures\n",
             "test_pixelboats_rectangle_sweep": "PIXELBOATS_RECTANGLES PASS checks=1000\n",
             "test_pixelboats_large_world_native": "PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=2000 canvases=7 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true\n",
@@ -157,6 +157,8 @@ class QualificationEvidence(unittest.TestCase):
     def test_failed_and_duplicate_footers_refuse(self):
         for name,text in (
             ("test_pixelboats_worker","PIXELBOATS_WORKER: 23 checks, 1 failures\n"),
+            ("test_pixelboats_actor_canvas","PIXELBOATS_ACTOR_CANVAS PASS checks=225 actual_physics_ticks=384 ordinary_canvas_presets=7 principal_vessel_types=5\n"),
+            ("test_pixelboats_actor_canvas","PIXELBOATS_ACTOR_CANVAS PASS checks=225 actual_physics_ticks=288 ordinary_canvas_presets=7 principal_vessel_types=9\n"),
             ("test_pixelboats_hydromechanics","PIXELBOATS_HYDROMECHANICS: 0 checks, 0 failures\n"),
             ("test_pixelboats_water_driver","PIXELBOATS_WATER_DRIVER: PASS\n"),
             ("test_pixelboats_workbench",'PIXELBOATS_WORKBENCH_RESULT {"checks":1,"passed":true,"failures":["force missing"]}\n'),

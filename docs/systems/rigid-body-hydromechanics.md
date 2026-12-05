@@ -58,6 +58,23 @@ surfaces remain approximations. One wall no longer automatically halves the
 lift of a fully immersed hull. Existing overlap ejection can raise the adjacent
 surface above the original authored waterline.
 
+## Experimental free-surface planing correction (#940)
+
+An optional immutable `planing` coefficient (0–1; absent means zero) adds
+bounded pressure on actual exposed wet keel samples. The forward local
+Water-relative point speed must exceed 18 cells/s and enter the surface;
+reverse, inverted and separating surfaces contribute no planing. The term is
+scaled by the partially immersed volume fraction, zero in air and at full
+immersion, and limited to 45% of sampled hull weight as a per-step wrench
+before the existing common resistance and capacity bounds. The normal
+impulse and its moment join the existing resistance wrench, with separate
+receipt fields `planing_impulse`, `planing_torque`, and `planing_coefficient`.
+This is a planar uncalibrated approximation, not a validated planing-hull CFD
+law or an upright servo. Initially only the new Rescue Runner enables 0.65;
+auxiliary bodies and all five predecessor hulls retain their original model.
+Native mathematical tests and prescribed native Water fixtures are separate
+from sustained actual free-vessel qualification.
+
 ## Resistance, entry and material feedback
 
 Only exposed perimeter samples contribute resistance; internal rectangle seams
@@ -70,7 +87,14 @@ independently of exact volume integration.
 Wave Water supplies approximate horizontal velocity from retained face flux,
 quantity, solver substeps and sampled timestep. Inertial Water supplies its q16
 velocity. Current Water has no comparable retained field and supplies zero
-flow. These observations remain different approximations of different families;
+flow. On the experimental #940 successor, interpolation weights velocity by
+observed Water occupancy: a dry endpoint contributes no liquid momentum, while
+the independently interpolated wet extent still scales surface resistance. Two
+dry endpoints yield zero flow. The polygon integrator rejects row bands
+provably disjoint from each rectangle without changing the integrated field.
+These changes are source implementations pending exact-source native and engine
+qualification; no improvement in measured interactive performance is claimed.
+These observations remain different approximations of different families;
 inferred flow is bounded to two cells per sampled timestep.
 
 The resistance limiter avoids overshooting kinetic energy in the sampled

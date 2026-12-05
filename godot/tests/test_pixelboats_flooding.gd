@@ -105,6 +105,27 @@ func _initialize() -> void:
 	_expect(int(latest.quantity)==0,"bilge fully recovers local inventory")
 	_expect(_quantity()==initial_quantity,"bilge returns exact Water to world")
 	_expect(int(latest.cumulative_ingress)==int(latest.cumulative_discharge),"transfer ledger closes")
+	# Exercise a fresh asymmetric inventory, isolate both external ports and
+	# run the actual native internal manifold, then isolate it again and bilge.
+	flood.bilge=false
+	flood.valve_mask=1
+	for i: int in 120: _step()
+	var asymmetric: Dictionary=latest.duplicate(true)
+	_expect(int(asymmetric.quantity)>0 and int(asymmetric.compartment_quantities[1])==0,"manifold trial starts with actual aft Water")
+	var external_before: int=_quantity()
+	flood.valve_mask=4
+	for i: int in 240: _step()
+	var equalized: Dictionary=latest.duplicate(true)
+	_expect(int(equalized.quantity)==int(asymmetric.quantity) and _quantity()==external_before,"isolated internal manifold conserves both owners")
+	_expect(int(equalized.cumulative_ingress)==int(asymmetric.cumulative_ingress) and int(equalized.cumulative_discharge)==int(asymmetric.cumulative_discharge),"manifold does not manufacture external transfer receipts")
+	_expect(int(equalized.compartment_quantities[1])>0 and absi(int(equalized.compartment_quantities[0])-int(equalized.compartment_quantities[1]))<=1,"metered manifold balances actual local inventory")
+	_expect(is_equal_approx(float(equalized.mass),float(asymmetric.mass)) and float(equalized.center_of_mass_local.x)>float(asymmetric.center_of_mass_local.x)+1.0,"internal transfer shifts COM without changing mass")
+	flood.valve_mask=0
+	for i: int in 60: _step()
+	_expect(latest.compartment_quantities==equalized.compartment_quantities,"closed internal manifold isolates retained quantities")
+	flood.bilge=true
+	for i: int in 240: _step()
+	_expect(int(latest.quantity)==0 and _quantity()==initial_quantity,"manifold inventory recovered through existing conservative bilge")
 	center.y = 22
 	flood.bilge = false
 	flood.valve_mask = 3
@@ -113,6 +134,9 @@ func _initialize() -> void:
 	var invalid := flood.duplicate()
 	invalid.ingress_per_second = INF
 	_expect(not _sample(invalid),"non-finite rate refused")
+	invalid=flood.duplicate()
+	invalid.valve_mask=8
+	_expect(not _sample(invalid),"unknown valve bit refused")
 	var after: Dictionary = world.call("get_pixelboat_flooding_state")
 	_expect(int(after.quantity)==0,"refused command cannot alter inventory")
 	var restore: Dictionary = world.call("restore_pixelboat_flooding_state",before)
