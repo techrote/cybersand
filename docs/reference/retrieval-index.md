@@ -10,6 +10,13 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Backlog review and conditional retirement
+
+Use the [source-bound portfolio guide](../tools/backlog-register.md) for complete
+pagination, exact-head reviews, applicable gate evidence and failure/artifact
+custody. [Focused questions](retrieval-questions-backlog-register.json) supplement
+the unchanged frozen sets. Branch-target metadata is not scientific execution order.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

@@ -30,6 +30,13 @@ build inputs. Keep the [explicit Workbench profile](../reference/configuration-r
 and ordinary defaults distinct; retained donor Windows/local results are not
 new-source qualification. The historical audit remains unchanged.
 
+## Source-bound portfolio review — 2026-12-04
+
+The [offline backlog register](../tools/backlog-register.md) accepts complete
+captured REST pages and explicit exact-head reviews. Refresh main and selected
+heads before owner action. Keep historical decisions outside ordinary retrieval,
+preserve failures, and do not infer retirement from age or ancestry.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.
