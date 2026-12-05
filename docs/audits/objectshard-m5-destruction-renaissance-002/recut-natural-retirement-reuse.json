@@ -1,0 +1,160 @@
+{
+  "actual_checks": 541,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "linux_hosted": "NOT_RUN",
+  "native_runtime_sha256": "6e9b50ef697ab017e10cdb3b7872fc2bf8583d0cbafb97b9603a5a39d3c186fa",
+  "new_witness_checkpoint": "b0a5d1697eb790e416d3bc41d50265bc5369ee06",
+  "owner_physical_acceptance": false,
+  "previous_executed_attempt": {
+    "actual_checks": 541,
+    "independent_reduction": "NOT_RUN: earlier fixture lacks separately exported actual helper roster; final attempt2 supplies it",
+    "inputs": {
+      "native_sha256": "4f77fa6bee9f4c4eeae4ef18c455a18d8efdf2c8b63096a23bf97920a64a8d8c",
+      "runtime_scope": "GCC14.2 exploratory build with pinned Godot4.7/godot-cpp/Rapier; new test overlay only",
+      "script_sha256": "9cbd23d53fb974e0c72c2bf093dbefa8ac334c8a21424b2ef5b9ae079788e393",
+      "source": "f29178fce"
+    },
+    "process_exit_code": 0,
+    "raw_log_sha256": "d17bc77e12303b65f8206f186ff34da5ce365cd385db0ffa4fb69e3d16f542cf"
+  },
+  "process_exit_code": 0,
+  "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "raw_diagnostics": [],
+  "raw_log_bytes": 26098288,
+  "raw_log_sha256": "4d6de2a3bc516ceaacd58ed64ae54a4ab02eb0b74ed51e4df9ffaf7dde2aad15",
+  "reader_development_failures": [
+    {
+      "failure": "Missing archived native_debris reducer dependency; recovered exact825 source files",
+      "log": "reduction-attempt1.log"
+    },
+    {
+      "failure": "Reader used wrong source dictionary key; corrected to exact captured source_id",
+      "log": "reduction-attempt2.log"
+    }
+  ],
+  "reduction": {
+    "actual_native_intervals": 171,
+    "adverse_controls": [
+      "missing_fall_interval",
+      "duplicate_completed_clock",
+      "missing_actual_child",
+      "changed_actual_mass",
+      "lost_compact_material",
+      "extra_authored_sink",
+      "accepted_capacity_refusal",
+      "accepted_falling_retirement",
+      "changed_native_prefix",
+      "accepted_stale_credit",
+      "lost_native_credit",
+      "nonresting_retirement",
+      "widened_projection_limit",
+      "missing_native_support",
+      "missing_actual_RID_free",
+      "old_destination_generation",
+      "lost_shape_reference",
+      "changed_deposited_material",
+      "missing_continuing_interval",
+      "missing_final_disposal",
+      "pooled_helper_not_closed"
+    ],
+    "capacity_refusal_recovered": true,
+    "checks": 541,
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "evidence_reduction": "PASS",
+    "final_material_partition": {
+      "authored": 346,
+      "authored_sinks": 4,
+      "coherent": 314,
+      "compact": 21,
+      "native": 7
+    },
+    "independent_snapshots": 86,
+    "log_sha256": "4d6de2a3bc516ceaacd58ed64ae54a4ab02eb0b74ed51e4df9ffaf7dde2aad15",
+    "native_prefix_atoms": 1,
+    "natural_retirement": {
+      "acknowledged_physical_retirement": "PASS",
+      "actual_terrain_geometry": "PASS",
+      "actual_translation_before_rest": 52.92083740234375,
+      "atoms": 7,
+      "completed_contact_observations": 11,
+      "exact_native_payload": "PASS",
+      "final_native_support_masks": "PASS_REMOVED",
+      "foreign_support_owner_observations": "PASS_NONE",
+      "generation": "2",
+      "native_tick": "148",
+      "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+      "prepared_own_mask_support_cells": 7,
+      "projection_residual": 0.0026550293223408516,
+      "resource": "313"
+    },
+    "ok": true,
+    "owner_physical_acceptance": false,
+    "physical_disposition": "PASS_BOUNDED_DOMAIN",
+    "recuts": [
+      {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "child_generations": [
+          2,
+          3
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_prepared_point_error": 0.0,
+        "point_velocity": "PASS",
+        "source_atoms": 15,
+        "source_resource": "307",
+        "source_slot": 0
+      },
+      {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "child_generations": [
+          5,
+          6
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_prepared_point_error": 0.0,
+        "point_velocity": "PASS",
+        "source_atoms": 15,
+        "source_resource": "316",
+        "source_slot": 0
+      }
+    ],
+    "remaining_actual_compacts_explicitly_disposed": 3,
+    "representation_equivalence": "INCONCLUSIVE",
+    "rest_refusals": 0,
+    "schema": "cybersand.m5.recut-natural-retirement-reuse.v1",
+    "slot_reuse": {
+      "new_generation": 5,
+      "new_resource": "328",
+      "old_generation": 2,
+      "old_resource": "313",
+      "slot": 1
+    },
+    "supported_domain": "Moving zero-angular ambient RedBrick; natural flat-floor rest; unchanged <=0.05-cell projection and <=0.005-radian angle"
+  },
+  "schema": "cybersand.m5.recut-retirement-reuse-execution.v1",
+  "source": "82524875fb714f0ef7b0d8a73bf0d891398b0370",
+  "source_inputs_sha256": {
+    "godot/scripts/object_shard_owned_session.gd": "60ee0089d6137efc3c1d03a09dced42330462773df74c6ba498d5e18a648133d",
+    "godot/tests/test_object_shard_m5_compact_recut.gd": "e61cdadf9fa5d7a514d825e0f6ea213cc773e7c6eb3f23922c5825927fd6905b",
+    "godot/tests/test_object_shard_m5_recut_retirement_reuse.gd": "a82fe0fca0ef564896575f5c538ab9e0ebe7588f85d33e60f332c24997d58bd6",
+    "tools/objectshard_m5/synthesis_qualification/reduce_compact_envelope_reuse.py": "ce4471d5ee0ebd9a0e6f47e8061111a76e6022eae520aaf28c3266c565f00798",
+    "tools/objectshard_m5/synthesis_qualification/reduce_compact_recut.py": "0503ae96ee98ba5c151fa681f55955aee05d7a6757a2d6d06d12f98545a57be1",
+    "tools/objectshard_m5/synthesis_qualification/reduce_dynamic_destruction.py": "43932ef00f8061aa9cf7e863b990594980abce3498fbd48cf4b8efe20d57a1d9",
+    "tools/objectshard_m5/synthesis_qualification/reduce_micro_retirement.py": "408a8a6b865659281e4c7f2478a4a0267d40d7332e2be0443a1162b075a1e0df",
+    "tools/objectshard_m5/synthesis_qualification/reduce_micro_roster.py": "69a1c0426ef845ee14f62da4236d6302b6b4f9a4aa06a9d13a6f51cd6adef725",
+    "tools/objectshard_m5/synthesis_qualification/reduce_recut_retirement_reuse.py": "8eb4043ceb3dedc9ed48893c107fe376aec28e2ea23b8e98c989f42c2d622baa"
+  },
+  "source_scope": "Archived B825 source with only new GDScript witness overlay; source-matched exploratory native at that checkpoint. Independent reader added after actual execution.",
+  "toolchain_scope": "Exploratory GCC14.2; canonical GCC13.3 source-matched hosted execution remains required. Pinned Godot4.7 and selected Rapier.",
+  "tree": "35b5743bdbc6e441160b51a2a772b1c826f098a7",
+  "windows_actual": "NOT_RUN"
+}
