@@ -3701,6 +3701,25 @@ bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
     return false;
 }
 
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_SPECIALIZED_DISPATCH)
+// Compile the exact shared botanical kernel and rule prelude in a narrow
+// dispatch domain. No changes to pair order, quantities, temporal lanes or
+// biological laws. Keep the general dispatcher as a literal comparison path.
+bool World::update_botanical_rule_kernel(Material source_material,
+    std::int64_t x, std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    , BotanicalEvaluation* botanical_evaluation
+#endif
+    ) {
+    constexpr auto kernel = RuleKernel::Megaflora;
+#include "world_rule_prelude.inc"
+    switch (kernel) {
+#include "world_megaflora.inc"
+        default: return false;
+    }
+}
+#endif
+
 bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                                std::int64_t x, std::int64_t y,
                                JobEffects* effects, const KernelReadCursor& cursor
@@ -3917,6 +3936,14 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 #if !defined(CYBERSAND_DISABLE_ORDINARY_DISPATCH)
         kernel <= RuleKernel::Foam ?
             update_base_rule_kernel(kernel, material, x, y, effects, cursor) :
+#endif
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_SPECIALIZED_DISPATCH)
+        kernel == RuleKernel::Megaflora ?
+            update_botanical_rule_kernel(material, x, y, effects, cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+            , &observed
+#endif
+            ) :
 #endif
         update_rule_kernel(kernel, material, x, y, effects, cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
