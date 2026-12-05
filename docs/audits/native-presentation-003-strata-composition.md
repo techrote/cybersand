@@ -1,0 +1,3 @@
+# Frozen Strata presentation composition — DRAFT/HOLD
+
+Parent: Strata #946 3af38ea9635445c4e415fef8acd688859fd26649. Presentation donor #948 561d2161955a3a380e6097c95d0bdbeac33ca3eb. Original eleven-scene catalogue byte-identical to corrected d4fa6690c6b14b93a28d1f05b37e7d3fcf11b4d1. The composition adds explicit presentation overlays and qualification/package apparatus, not a merge candidate or consumer-branch edit. Compare full and compact/static geometry on same host, native hashes, camera, Classic and Diorama Rear 1.3, and fresh authored reopen. Preserve historical runs. Native inputs authenticated before execution. No physical acceptance.

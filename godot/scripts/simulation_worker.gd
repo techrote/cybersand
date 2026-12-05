@@ -41,6 +41,7 @@ const DEFAULT_RENDER_SNAPSHOT_INTERVAL_USEC: int = 16667
 const HARD_SURFACE_SNAPSHOT_INTERVAL_USEC: int = 250000
 const RENDER_PATCH_METADATA_STRIDE: int = 6
 const MAX_PENDING_RENDER_PATCHES: int = 256
+const RenderPendingPressure = preload("res://scripts/render_pending_pressure.gd")
 const MAX_BRUSH_FOOTPRINT_CELLS: int = 4096
 const MAX_PENDING_BRUSH_COMMANDS: int = 8
 const PARTICIPATION_SAMPLE_INTERVAL_USEC: int = 250000
@@ -1353,6 +1354,10 @@ var _pending_render_payload_generation: int = 0
 # shares the original byte and rectangle limits until an accepted ACK.
 var _pending_render_baseline_bytes: int = 0
 var _pending_render_recovery_required: bool = false
+var _render_pending_compact: bool = OS.get_environment("CYBERSAND_RENDER_PENDING_COMPACT") == "1"
+var _render_pending_compactions: int = 0
+var _render_pending_removed_rectangles: int = 0
+var _render_pending_compaction_usec: int = 0
 var _last_attempted_render_revision: int = -1
 var _published_render_payload_generation: int = -1
 var _published_render_patch_rectangles: PackedInt32Array = PackedInt32Array()
@@ -4406,7 +4411,10 @@ func _publish_snapshot(
 			"world_generation":_world_generation,"tick_index":int(_world.tick_index),
 			"pending_render_serial":_pending_render_snapshot_serial,
 			"pending_patch_count":_pending_render_patch_rectangles.size()/RENDER_PATCH_METADATA_STRIDE,
-			"pending_patch_bytes":_pending_render_patch_cells.size()},trace_generation)
+			"pending_patch_bytes":_pending_render_patch_cells.size(),
+			"pending_compactions":_render_pending_compactions,
+			"pending_removed_rectangles":_render_pending_removed_rectangles,
+			"pending_compaction_usec":_render_pending_compaction_usec},trace_generation)
 		_render_cadence_trace_last_ack = acknowledged_render_serial
 	render_full_refresh_requested = _render_full_refresh_requested
 	_render_full_refresh_requested = false
@@ -4905,28 +4913,44 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 		var baseline_metadata: int = RENDER_PATCH_METADATA_STRIDE if _pending_render_baseline_bytes > 0 else 0
 		if packet_channels not in [1, 2] \
 				or (data_offset_base > 0 and packet_channels != _pending_render_channels) \
-				or packet_rectangles.size() % RENDER_PATCH_METADATA_STRIDE != 0 \
-				or data_offset_base - _pending_render_baseline_bytes + packet_cells.size() > dirty_budget \
-				or _pending_render_patch_rectangles.size() - baseline_metadata + packet_rectangles.size() \
-					> MAX_PENDING_RENDER_PATCHES * RENDER_PATCH_METADATA_STRIDE:
+				or packet_rectangles.size() % RENDER_PATCH_METADATA_STRIDE != 0:
 			_pending_render_recovery_required = true
 			return
-		if baseline_metadata > 0 and data_offset_base == _pending_render_baseline_bytes:
-			_pending_render_patch_cells = _pending_render_patch_cells.duplicate()
-		_pending_render_patch_cells.append_array(packet_cells)
-		for metadata_offset: int in range(
-			0,
-			packet_rectangles.size(),
-			RENDER_PATCH_METADATA_STRIDE
-		):
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset])
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 1])
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 2])
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 3])
-			_pending_render_patch_rectangles.append(
-				packet_rectangles[metadata_offset + 4] + data_offset_base
-			)
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 5])
+		var pressure: bool = data_offset_base - _pending_render_baseline_bytes + packet_cells.size() > dirty_budget \
+			or _pending_render_patch_rectangles.size() - baseline_metadata + packet_rectangles.size() \
+				> MAX_PENDING_RENDER_PATCHES * RENDER_PATCH_METADATA_STRIDE
+		if pressure:
+			var compacted: Dictionary = {}
+			if _render_pending_compact:
+				var compact_started: int = Time.get_ticks_usec()
+				compacted = RenderPendingPressure.compact(_pending_render_patch_rectangles,
+					_pending_render_patch_cells, packet_rectangles, packet_cells, extent, packet_channels,
+					_pending_render_baseline_bytes, dirty_budget, MAX_PENDING_RENDER_PATCHES)
+				_render_pending_compaction_usec += Time.get_ticks_usec()-compact_started
+			if compacted.is_empty():
+				_pending_render_recovery_required = true
+				return
+			_pending_render_patch_rectangles = compacted.rectangles
+			_pending_render_patch_cells = compacted.cells
+			_render_pending_compactions += 1
+			_render_pending_removed_rectangles += int(compacted.removed_rectangles)
+		else:
+			if baseline_metadata > 0 and data_offset_base == _pending_render_baseline_bytes:
+				_pending_render_patch_cells = _pending_render_patch_cells.duplicate()
+			_pending_render_patch_cells.append_array(packet_cells)
+			for metadata_offset: int in range(
+				0,
+				packet_rectangles.size(),
+				RENDER_PATCH_METADATA_STRIDE
+			):
+				_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset])
+				_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 1])
+				_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 2])
+				_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 3])
+				_pending_render_patch_rectangles.append(
+					packet_rectangles[metadata_offset + 4] + data_offset_base
+				)
+				_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 5])
 
 	# Native exchange serials restart on validated World replacement. Desktop
 	# acknowledgements belong to the worker lifetime and must remain monotonic.

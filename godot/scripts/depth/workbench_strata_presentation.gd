@@ -54,6 +54,10 @@ var _content := Rect2()
 var _origin := Vector2.ZERO
 var _view_size := Vector2.ONE
 var _rejected_packets: int = 0
+var _skip_equal_geometry: bool = OS.get_environment("CYBERSAND_STRATA_GEOMETRY_CACHE") == "1"
+var _geometry_writes: int = 0
+var _geometry_skips: int = 0
+var _geometry_sync_usec: int = 0
 var _optics = OpticalRenderer.new()
 
 func prepare(authored_extent: Vector2i) -> bool:
@@ -299,17 +303,40 @@ func sync_view() -> void:
 	_view_size = Vector2(host.get("current_view_size"))
 	_content = host.call("view_content_rect")
 	if not _content.has_area() or _view_size.x <= 0.0 or _view_size.y <= 0.0: return
-	_clip.position = _content.position
-	_clip.size = _content.size
-	for id: String in REAR_IDS:
-		var drawable: TextureRect = _drawables[id]
-		drawable.position = _logical_for_layer(Vector2.ZERO, id) / _view_size * _content.size
-		drawable.size = Vector2(extent) / _view_size * _content.size
-		_atmospheres[id].scale = drawable.size / Vector2(extent)
+	var geometry_started: int = Time.get_ticks_usec()
+	if _skip_equal_geometry:
+		_set_geometry(_clip,"position",_content.position)
+		_set_geometry(_clip,"size",_content.size)
+		for id: String in REAR_IDS:
+			var drawable: TextureRect = _drawables[id]
+			_set_geometry(drawable,"position",_logical_for_layer(Vector2.ZERO,id)/_view_size*_content.size)
+			_set_geometry(drawable,"size",Vector2(extent)/_view_size*_content.size)
+			_set_geometry(_atmospheres[id],"scale",drawable.size/Vector2(extent))
+	else:
+		# Retain the original direct property path as the timing control.
+		_clip.position = _content.position
+		_clip.size = _content.size
+		for id: String in REAR_IDS:
+			var drawable: TextureRect = _drawables[id]
+			drawable.position = _logical_for_layer(Vector2.ZERO,id)/_view_size*_content.size
+			drawable.size = Vector2(extent)/_view_size*_content.size
+			_atmospheres[id].scale = drawable.size/Vector2(extent)
+		_geometry_writes += 11
+	_geometry_sync_usec += Time.get_ticks_usec()-geometry_started
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
 	_optics.sync_view(extent, _origin, _view_size,
 		float(_document.get("presentation", {}).get("parallax_strength", 0.75)), _private_shader, actor_bounds)
+
+
+func _set_geometry(node: Object, property: StringName, value: Vector2) -> void:
+	# Read the actual property (not a potentially stale local cache), and
+	# still synchronize the optical Play mask/actors every callback.
+	if _skip_equal_geometry and node.get(property) == value:
+		_geometry_skips += 1
+		return
+	node.set(property,value)
+	_geometry_writes += 1
 
 
 func _presented_actor_bounds() -> Array[Rect2]:
@@ -363,6 +390,8 @@ func diagnostics() -> Dictionary:
 		"view_size":_view_size, "content_rect":_content, "play_effective_visible":effective_visible("play"),
 		"layers":layers, "full_rg8_uploads":uploads, "full_rg8_uploaded_bytes":bytes,
 		"rejected_packets":_rejected_packets, "last_error":last_error,
+		"geometry_cache":_skip_equal_geometry, "geometry_writes":_geometry_writes,
+		"geometry_skips":_geometry_skips, "geometry_sync_usec":_geometry_sync_usec,
 		"additional_native_play_worlds":0, "additional_play_texture_uploads":0,
 		"decorative_surface_count":_surfaces.size(), "decorative_rg8_capacity_bytes":extent.x * extent.y * 2 * _surfaces.size(),
 		"decorative_rgba_capacity_bytes":extent.x * extent.y * 4 * _surfaces.size(),
