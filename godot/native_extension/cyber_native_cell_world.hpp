@@ -62,6 +62,8 @@ public:
     [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
     // Optional same-World native operations, worker exclusive and value-only.
     [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds);
+    [[nodiscard]] Dictionary object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
+        const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
@@ -219,6 +221,8 @@ protected:
     static void _bind_methods();
 
 private:
+    [[nodiscard]] Dictionary object_shard_attach_impl(Rect2i bounds,
+        std::optional<cybersand::object_shard::OriginalInitialFixture> original);
     // The demo adapter exchanges owned byte arrays, never native pointers.
     // Both adapters must be called by the same exclusive tick-boundary owner.
     friend class CyberDemoBridge;

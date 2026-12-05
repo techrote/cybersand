@@ -5,6 +5,7 @@
 #include "cybersand/world.hpp"
 #include <array>
 #include <memory>
+#include <optional>
 #include <span>
 #include <vector>
 
@@ -12,6 +13,13 @@ namespace cybersand::object_shard {
 
 // One exclusive native owner, deliberately independent of Workbench/streaming.
 // RIDs never enter this API; main supplies generation-bound value receipts.
+// Isolated scientific initial condition, not a live transfer or pose command.
+struct OriginalInitialFixture {
+    std::vector<std::uint32_t> indices;
+    Material material{Material::Empty};
+    std::int64_t origin_x{}, origin_y{};
+    double angle{}, vx{}, vy{}, omega{};
+};
 struct Config {
     Bounds world_bounds{0, 0, 192, 128};
     Limits limits{};
@@ -28,6 +36,8 @@ struct Config {
     // Attached World displacement has a global candidate-work limit, in
     // addition to its finite radius and preallocated relocation inventory.
     std::uint32_t relocation_probe_budget{1'048'576};
+    // Absent for ordinary production attachments and standalone Labs.
+    std::optional<OriginalInitialFixture> original_initial;
 };
 struct PoseSample {
     Handle shard{};

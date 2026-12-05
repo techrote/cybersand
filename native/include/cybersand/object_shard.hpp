@@ -360,6 +360,8 @@ public:
 
 private:
     friend class Coordinator;
+    // Only explicit scientific creation before World debit or reservation.
+    [[nodiscard]] Outcome seed_original_structural(Handle handle, std::size_t index, Payload value) noexcept;
     // Only the exclusive Coordinator and the legacy rigid wrapper may stage
     // their own fresh capture. External copies confer no transfer authority.
     [[nodiscard]] Outcome stage_fragment(const FragmentCapture& capture,

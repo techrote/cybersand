@@ -145,6 +145,25 @@ Coordinator::Coordinator(Config config, World* owner_world)
         config_.max_rotation_per_step > .25 || config_.relocation_probe_budget==0 ||
         config_.relocation_probe_budget>kMaximumRelocationProbes)
         throw std::invalid_argument("ObjectShard Lab configuration outside bounded M0-M2 envelope");
+    if (config_.original_initial) {
+        const auto& f=*config_.original_initial;
+        if (!attached_ || owner_world->completed_tick_index()!=0 || config_.scenario!=0 ||
+            bounds!=Bounds{0,0,192,128} || f.origin_x!=64 || f.origin_y!=32 ||
+            f.indices.empty() || f.indices.size()>64 ||
+            (static_cast<unsigned>(f.material)!=7 && static_cast<unsigned>(f.material)!=43 &&
+             static_cast<unsigned>(f.material)!=62) ||
+            !std::isfinite(f.angle) || !std::isfinite(f.vx) || !std::isfinite(f.vy) || !std::isfinite(f.omega) ||
+            (f.angle!=0.0 && f.angle!=0.35) || std::abs(f.vx)>256 || std::abs(f.vy)>256 || std::abs(f.omega)>2.0)
+            throw std::invalid_argument("Original scientific fixture outside authenticated v1 envelope");
+        auto sorted=f.indices;
+        std::sort(sorted.begin(),sorted.end());
+        if (std::adjacent_find(sorted.begin(),sorted.end())!=sorted.end() ||
+            std::any_of(sorted.begin(),sorted.end(),[&](std::uint32_t at){
+                return at>=area || at%bounds.width<64 || at%bounds.width>=128 ||
+                    at/bounds.width<32 || at/bounds.width>=96;
+            }))
+            throw std::invalid_argument("Original scientific fixture coordinates invalid");
+    }
     discovery_ = std::make_unique<ComponentDiscovery>(config_.world_bounds, config_.limits, attached_);
     component_.reserve(config_.limits.max_area);
     proposed_mask_.resize(area); materials_.resize(area);
@@ -209,7 +228,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     // The host created, reserved, configured and ticked this same World. No
     // scenario authoring, tick, simulation-region change or private World.
     if (owner.has_failed() || owner.is_tick_in_progress() || owner.object_shard_mutations_ ||
-        owner.completed_tick_index() == 0 || owner.config().chunk_size < 1 ||
+        (owner.completed_tick_index() == 0 && !config_.original_initial) || owner.config().chunk_size < 1 ||
         !owner.simulation_region().has_value() ||
         config_.limits.max_shards > OwnerReadback::kBodySlots ||
         owner.transient_occupancy_capacity() < config_.limits.max_total_area)
@@ -816,6 +835,17 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
         !discovery_->members(root,component_)) return Outcome::Stale;
     const auto w = config_.world_bounds.width;
     const auto b = config_.world_bounds;
+    const bool original=config_.original_initial.has_value() && world_->completed_tick_index()==0;
+    if (original) {
+        const auto& fixture=*config_.original_initial;
+        if (component_.size()!=fixture.indices.size() ||
+            !std::is_permutation(component_.begin(),component_.end(),fixture.indices.begin()))
+            return Outcome::Unsupported;
+        for (auto at:component_) {
+            if (inspect_world(b.x+at%w,b.y+at/w)!=Payload{fixture.material,0,0,200})
+                return Outcome::Unsupported;
+        }
+    }
     // One Empty ring provides spatial product carriers without changing the
     // stable lattice origin as structural edges erode.
     Bounds bounds{b.x+candidate.min_x-1,b.y+candidate.min_y-1,
@@ -842,7 +872,9 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
             (void)registry_.cancel_precommit(handle); return Outcome::Unsupported;
         }
         const auto local = static_cast<std::uint32_t>((y-bounds.y)*bounds.width + x-bounds.x);
-        if (shard->set_cell(local,p,Role::Structural,world_->completed_tick_index()) != Outcome::Accepted) {
+        const auto seeded=original ? registry_.seed_original_structural(handle,local,p) :
+            shard->set_cell(local,p,Role::Structural,world_->completed_tick_index());
+        if (seeded != Outcome::Accepted) {
             (void)registry_.cancel_precommit(handle); return Outcome::Capacity;
         }
         pending_->cells.push_back({x,y,local,p,world_->object_shard_mutations_->witness(x,y)});
@@ -863,6 +895,15 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     if (slot == bodies_.end()) { (void)registry_.cancel_precommit(handle); pending_->present=false; return Outcome::Capacity; }
     *slot = {}; slot->shard=handle; slot->transaction=pending_->transaction; slot->body_generation=handle.generation;
     slot->pose={handle,handle.generation,shard->geometry().revision,0,static_cast<double>(bounds.x),static_cast<double>(bounds.y)};
+    if (original) {
+        const auto& f=*config_.original_initial;
+        const auto dx=static_cast<double>(bounds.x-f.origin_x),dy=static_cast<double>(bounds.y-f.origin_y);
+        const auto c=std::cos(f.angle),s=std::sin(f.angle);
+        slot->pose.x=static_cast<double>(f.origin_x)+c*dx-s*dy;
+        slot->pose.y=static_cast<double>(f.origin_y)+s*dx+c*dy;
+        slot->pose.rotation=f.angle; slot->pose.vx=f.vx; slot->pose.vy=f.vy;
+        slot->pose.angular_velocity=f.omega;
+    }
     slot->previous_pose=slot->pose;
     pause_started_ns_=now_ns(); pause_calls_=0;
     return Outcome::Accepted;
@@ -1616,7 +1657,8 @@ Result Coordinator::prepare_next() {
     if (next_transaction_==std::numeric_limits<std::uint64_t>::max()) return finish({Outcome::GenerationExhausted});
     if (paused()) return finish({Outcome::Busy, pending_->shard, pending_->transaction,
         pending_->present ? registry_.find(pending_->shard)->phase() : Phase::Suspended, "barrier already pending"});
-    if (world_->has_failed() || world_->is_tick_in_progress() || world_->completed_tick_index()==0 ||
+    if (world_->has_failed() || world_->is_tick_in_progress() ||
+        (world_->completed_tick_index()==0 && !config_.original_initial) ||
         world_->object_shard_mutations_->exhausted()) return finish({Outcome::Quarantined});
     if (attached_) for (const auto& shard:registry_.shards()) {
         if (shard.phase()!=Phase::Active || !shard.geometry().split_pending) continue;

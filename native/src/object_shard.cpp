@@ -478,6 +478,26 @@ Outcome Registry::prepare(Bounds bounds, std::uint64_t tick, Handle& result) {
     return Outcome::Accepted;
 }
 
+Outcome Registry::seed_original_structural(Handle handle, std::size_t index, Payload value) noexcept {
+    auto* shard=find(handle);
+    if (!shard || shard->phase_!=Phase::Prepared || shard->authoritative_ ||
+        shard->captured_tick_!=0 || index>=shard->area() || shard->occupied(index) ||
+        shard->schedule_[index].incarnation!=1 || shard->schedule_[index].birth_tick!=0 ||
+        shard->payload(index).material!=Material::Empty)
+        return Outcome::Fenced;
+    if ((static_cast<unsigned>(value.material)!=7 && static_cast<unsigned>(value.material)!=43 &&
+         static_cast<unsigned>(value.material)!=62) || value.state_a!=0 || value.state_b!=0 || value.temperature!=200)
+        return Outcome::Unsupported;
+    const auto admitted=shard->validate_cell_write(index,value,Role::Structural,0);
+    if (admitted!=Outcome::Accepted) return admitted;
+    // Empty slots own no material identity. The existing incrementing write
+    // creates incarnation 1; no active or occupied identity is rewritten.
+    shard->schedule_[index].incarnation=0;
+    const auto result=shard->set_cell(index,value,Role::Structural,0);
+    if (result!=Outcome::Accepted) shard->schedule_[index].incarnation=1;
+    return result;
+}
+
 Outcome Registry::finish_preparation(Handle handle) noexcept {
     auto* shard = find(handle);
     if (!shard) return Outcome::Stale;
