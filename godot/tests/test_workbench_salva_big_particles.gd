@@ -1,8 +1,8 @@
 extends SceneTree
 
 # Salva core phase 1 (2026-12-05): a start's native Water reloads as big
-# particle Water. Particle size 8 must reach the Salva space with two solver
-# segments, every Water cell's lattice point must be admitted, the
+# particle Water. Particle size 8 must reach the Salva space with one solver
+# segment, every Water cell's lattice point must be admitted, the
 # interpolated surface must present them, and the World must keep running.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Watchdogs = preload("res://tests/support/ci_execution_policy.gd")
@@ -54,7 +54,8 @@ func _run() -> void:
 		return
 	var telemetry: Dictionary = host.workbench_salva.telemetry()
 	_require(is_equal_approx(float(telemetry.get("radius", 0.0)), 8.0), "space radius is not 8: " + str(telemetry.get("radius")))
-	_require(int(host.workbench_salva.mechanical_segments) == 2, "radius 8 should use two solver segments")
+	_require(int(host.workbench_salva.mechanical_segments) == 1, "radius 8 should use one solver segment")
+	_require(bool(host.salva_set_steps(2).get("accepted", false)) and int(host.workbench_salva.mechanical_segments) == 2, "steps override not applied")
 	# 64 x 32 cells on a 16-cell lattice: 4 x 2 particles.
 	_require(int(controls.last_environment.get("seeded_count", 0)) == 8, "expected 8 particles, got " + str(controls.last_environment.get("seeded_count")))
 	if host.paused: bench.toggle_pause()

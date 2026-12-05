@@ -113,8 +113,20 @@ Status: **experimental, Draft**. The owner asked for Salva as the core liquid so
 **Design** (phases):
 
 1. **Big particles and one pixel surface** (this change).
-   - Particle radius 4, 8, 12 or 16 (Water Lab → Salva Flow → Particle size, or `--salva-radius=N`).
-   - Solver segments follow the radius: 4, 2, 1, 1.
+   - Particle radius 4, 5, 6, 7, 8, 12 or 16 (Water Lab → Salva Flow → Particle size, or `--salva-radius=N`).
+   - Solver segments follow the radius: 4 for radius 4 (the qualified profile), 2 for radius 5–6 and 1 for radius 7 and above.
+   - **Steps per tick** (or `--salva-segments=N`) overrides the segments, 1–4, from the next tick.
+   - Steps per tick on the blocky adv2 copy (packaged launch settings, windowed, 10 s; "escaped" counts particles that left the canvas through a wall):
+
+     | Radius | Particles | 4 steps | 3 steps | 2 steps | 1 step |
+     |---|---|---|---|---|---|
+     | 4 | 1,807 | 18.3 ms | 13.6 ms | 9.7 ms (1 escaped) | 6.7 ms (50 escaped) |
+     | 5 | 1,153 | — | 11.4 ms | 7.6 ms | 4.7 ms (5 escaped) |
+     | 6 | 806 | — | 9.4 ms | 5.9 ms | 3.8 ms |
+     | 7 | 581 | — | — | 6.5 ms | 3.8 ms |
+
+     Cost falls almost in proportion to steps. The look stays close to radius 4 at 4 steps down to radius 5 at 2 steps; radius 6–7 at 1 step gives slightly bigger droplets.
+   - The surface mesh has fixed, very large bounds. Godot's bounds for it did not follow the moving particles, and with a camera offset the whole surface was culled at times.
    - The presentation adds each particle's (1−d²)² kernel, reach 2r, into a world-pixel field (one texel per cell). A threshold shader draws every texel above half density as Water, with a lighter band just inside the free surface.
    - The body reads as one pixel liquid rather than discs. **Inspect individual particles** still shows the discs.
    - Hybrid native exchange keeps the qualified radius-4 lattice and refuses other sizes.

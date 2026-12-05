@@ -65,7 +65,7 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	_label(row,"Particle size")
 	var size_picker := OptionButton.new()
 	size_picker.name = "SalvaParticleSize"
-	for radius: int in [4, 8, 12, 16]:
+	for radius: int in [4, 5, 6, 7, 8, 12, 16]:
 		size_picker.add_item("%d%s" % [radius, " · fine" if radius == 4 else (" · big" if radius == 16 else "")], radius)
 	size_picker.select(size_picker.get_item_index(int(host.salva_particle_radius())) if host.has_method("salva_particle_radius") else 0)
 	size_picker.tooltip_text = "Particle radius in cells. Bigger particles: fewer of them, fewer solver segments (4 → 2 → 1), bolder motion. Changing size needs no particle Water present (Clear particle liquid first)."
@@ -75,6 +75,16 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 			size_picker.select(size_picker.get_item_index(int(host.salva_particle_radius())))
 		bench.message = str(receipt.get("reason", "")))
 	row.add_child(size_picker)
+	_label(row,"Steps per tick")
+	var steps_picker := OptionButton.new()
+	steps_picker.name = "SalvaStepsPerTick"
+	steps_picker.add_item("Auto",0)
+	for steps: int in [1, 2, 3, 4]: steps_picker.add_item(str(steps),steps)
+	steps_picker.select(steps_picker.get_item_index(int(host.salva_steps_override())) if host.has_method("salva_steps_override") else 0)
+	steps_picker.tooltip_text = "Salva solver steps per native tick. Auto follows the particle size (4 → 4, 5–6 → 2, 7+ → 1). Fewer steps cost less; too few can let fast particles pass thin walls. Applies from the next tick."
+	steps_picker.item_selected.connect(func(index: int) -> void:
+		bench.message = str(host.salva_set_steps(steps_picker.get_item_id(index)).get("reason","")))
+	row.add_child(steps_picker)
 	_button(row,"Load start as particles",load_start_as_particles).tooltip_text = "Reload this start with its native Water replaced by particle Water of the chosen size (one even lattice). Terrain and other materials stay native."
 	row = HFlowContainer.new()
 	page.add_child(row)

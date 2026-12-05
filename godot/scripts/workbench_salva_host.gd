@@ -11,8 +11,10 @@ const RADIUS: float = 4.0
 # one interpolated pixel surface from them. Solver segments follow the radius
 # (a bigger particle tolerates a longer step). Hybrid native exchange keeps
 # the qualified radius-4 lattice.
-const RADII := [4.0, 8.0, 12.0, 16.0]
+const RADII := [4.0, 5.0, 6.0, 7.0, 8.0, 12.0, 16.0]
 var particle_radius: float = RADIUS
+# 0: steps per tick follow the particle size; 1..4: fixed (owner experiment).
+var steps_override := 0
 var host: Control
 var selected := false
 var last_receipt: Dictionary = {}
@@ -36,6 +38,8 @@ func configure(owner: Control) -> void:
 	for value: String in OS.get_cmdline_user_args():
 		if value.begins_with("--salva-radius=") and float(value.substr(15)) in RADII:
 			particle_radius = float(value.substr(15))
+		if value.begins_with("--salva-segments="):
+			steps_override = clampi(int(value.substr(17)), 0, 4)
 	_rebind_needed = selected
 
 func set_enabled(value: bool) -> Dictionary:
@@ -62,8 +66,22 @@ func set_enabled(value: bool) -> Dictionary:
 func requested_radius() -> float:
 	return particle_radius if selected else 0.0
 
+# Measured on the owner's blocky adv2 canvas (2026-12-05): 5 and 6 keep every
+# particle at 2 segments, 7+ at 1. Radius 4 keeps its qualified 4 (at 2 one
+# particle and at 1 fifty passed a wall). The Steps per tick override can go lower.
 static func segments_for(radius: float) -> int:
-	return 1 if radius >= 12.0 else (2 if radius >= 8.0 else 4)
+	if radius < 5.0: return 4
+	return 2 if radius < 7.0 else 1
+
+func steps_per_tick() -> int:
+	return steps_override if steps_override > 0 else segments_for(particle_radius)
+
+# Takes effect on the next tick (the session claims its segments before each step).
+func set_steps_override(steps: int) -> Dictionary:
+	steps_override = clampi(steps, 0, 4)
+	if host != null and host.workbench_salva != null:
+		host.workbench_salva.mechanical_segments = steps_per_tick()
+	return _receipt(true, "Salva steps per tick: %s." % ("automatic (%d)" % steps_per_tick() if steps_override == 0 else str(steps_override)))
 
 # Changing the radius rebuilds the particle space (Salva copies the radius
 # when a space is created), so it requires no particle-owned Water.
@@ -120,7 +138,7 @@ func pump() -> void:
 	if not bound.get("accepted", false):
 		last_receipt = bound
 		return
-	host.workbench_salva.mechanical_segments = segments_for(radius)
+	host.workbench_salva.mechanical_segments = steps_override if steps_override > 0 else segments_for(radius)
 	var enabled: Dictionary = host.workbench_salva.set_enabled(true)
 	if not enabled.get("accepted", false):
 		last_receipt = enabled

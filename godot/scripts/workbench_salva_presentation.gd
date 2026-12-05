@@ -36,6 +36,11 @@ var _field_viewport := SubViewport.new()
 var _field_mesh := MultiMesh.new()
 var _field_instances := MultiMeshInstance2D.new()
 var _field_rect := TextureRect.new()
+# Allocated once at MAX_PRESENTED: resizing a MultiMesh every frame left the
+# field SubViewport drawing an empty buffer under the Compatibility renderer
+# (the reallocation is uploaded after the sub-viewport has drawn). Only the
+# visible count and the buffer contents change per frame.
+var _field_buffer := PackedFloat32Array()
 
 func mount(owner: Control) -> void:
 	host = owner
@@ -48,6 +53,7 @@ func mount(owner: Control) -> void:
 	quad.size = Vector2.ONE
 	_mesh.transform_format = MultiMesh.TRANSFORM_2D
 	_mesh.mesh = quad
+	_mesh.custom_aabb = AABB(Vector3(-1.0e6, -1.0e6, -1.0), Vector3(2.0e6, 2.0e6, 2.0))
 	_instances.multimesh = _mesh
 	_instances.modulate = Color("367fc1")
 	add_child(_instances)
@@ -79,6 +85,12 @@ func mount(owner: Control) -> void:
 	field_quad.size = Vector2.ONE
 	_field_mesh.transform_format = MultiMesh.TRANSFORM_2D
 	_field_mesh.mesh = field_quad
+	_field_mesh.instance_count = MAX_PRESENTED
+	# Never culled: the multimesh bounds are not recomputed as instances move,
+	# and with the camera offset a stale box fell outside the field viewport.
+	_field_mesh.custom_aabb = AABB(Vector3(-1.0e6, -1.0e6, -1.0), Vector3(2.0e6, 2.0e6, 2.0))
+	_field_mesh.visible_instance_count = 0
+	_field_buffer.resize(MAX_PRESENTED*8)
 	_field_instances.multimesh = _field_mesh
 	_field_instances.texture = ImageTexture.create_from_image(kernel)
 	var additive := CanvasItemMaterial.new()
@@ -149,18 +161,16 @@ func present(snapshot: Dictionary) -> void:
 	# Kernel reach 2.4r: neighbours on the 2r particle lattice overlap well, so
 	# the interior stays above threshold and a free surface sits a little more
 	# than r outside the outermost particle centres.
-	var field_buffer := PackedFloat32Array()
-	field_buffer.resize(presented_count*8)
 	var reach := radius_value*4.8
 	for index: int in presented_count:
 		var point := positions[index]
 		var at := index*8
-		field_buffer[at] = reach
-		field_buffer[at+3] = point.x
-		field_buffer[at+5] = reach
-		field_buffer[at+7] = point.y
-	_field_mesh.instance_count = presented_count
-	_field_mesh.buffer = field_buffer
+		_field_buffer[at] = reach
+		_field_buffer[at+3] = point.x
+		_field_buffer[at+5] = reach
+		_field_buffer[at+7] = point.y
+	_field_mesh.buffer = _field_buffer
+	_field_mesh.visible_instance_count = presented_count
 	upload_count += 1
 	visible = presented_count > 0
 	last_render_usec = Time.get_ticks_usec()-started
@@ -169,7 +179,7 @@ func clear() -> void:
 	_frontier.clear()
 	presented_count = 0
 	_mesh.instance_count = 0
-	_field_mesh.instance_count = 0
+	_field_mesh.visible_instance_count = 0
 	hide()
 
 func world_to_local(point: Vector2) -> Vector2:

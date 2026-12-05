@@ -113,6 +113,12 @@ func salva_particle_radius() -> float:
 func salva_set_particle_radius(radius: float) -> Dictionary:
 	return _workbench_salva_host.set_particle_radius(radius)
 
+func salva_steps_override() -> int:
+	return _workbench_salva_host.steps_override
+
+func salva_set_steps(steps: int) -> Dictionary:
+	return _workbench_salva_host.set_steps_override(steps)
+
 func salva_diagnostics() -> Dictionary:
 	return _workbench_salva_host.diagnostics()
 
