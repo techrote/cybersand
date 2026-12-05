@@ -198,3 +198,14 @@ the 30% objectives remain unmet. The review retains every component-level
 regression, actual worker participation, memory change and admission timing.
 It establishes neither physical owner acceptance nor the 8 ms indivisible
 operation target.
+
+The [third hosted Windows independent review](../audits/objectshard-m5-destruction-renaissance-002/third-hosted-windows-independent-performance-review.md)
+completes the same 168-process population on Windows. Across both platforms,
+the strengthened independent reader verifies 336 raw processes, 168 matched
+pairs and 1,680 additional published timing values. All sampled traces match.
+Dense Windows loaded p50 improves 23.41–25.38% and p99 improves 20.99–21.58%;
+single-cut/four-worker loaded p99 instead regresses 9.45%, and the empty/six-worker
+whole-owner p99 regresses 2.23%. The largest Windows admission changes from
+104.691 to 58.790 ms. The measured longest bridge call is 13.433 ms, so even that
+subset exceeds 8 ms. These results retain their exact R3 source identity and do
+not qualify the later stored-payload or bounded-snapshot changes.
