@@ -177,8 +177,13 @@ static func _compile_region(region: Dictionary, options: Dictionary) -> Dictiona
 		styles.append({"enabled":true,"share":50.0,"preset":preset})
 	project.styles = styles
 	var compiled := Project.compile(project)
-	if not compiled.get("ok",false): return {"error":str(compiled.get("error","Native project compilation refused."))}
-	return compiled
+	if not compiled.get("ok",false):
+		var reason := str(compiled.get("error",""))
+		return {"error":reason if not reason.is_empty() else "Native project compilation refused."}
+	# Project.compile includes error:"" on success. Normalize the boundary to
+	# this compositor's disjoint recipe/error result contract.
+	if not compiled.has("recipe"): return {"error":"GEN-007 compiler returned no recipe."}
+	return {"recipe":compiled.recipe}
 
 # Row runs with exact vertical coalescing. No raster resampling and no Empty
 # overwrite of existing authored foundations. Per-region receipt retains the
