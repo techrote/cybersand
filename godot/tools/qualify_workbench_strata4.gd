@@ -3,6 +3,7 @@ extends "res://tools/qualify_workbench_strata.gd"
 ## Exact-source graphical gallery witness. Separate OS processes share only
 ## one isolated authored save. Neither process invents prior native state.
 const Gallery = preload("res://scripts/depth/strata_worldgen_scenes.gd")
+const NativeDistricts = preload("res://scripts/depth/strata_native_districts.gd")
 
 func _import_trial() -> bool:
 	var origin := Vector2i(160,200)
@@ -61,7 +62,7 @@ func run() -> void:
 		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"completed":false,
 		"display_server":DisplayServer.get_name(),"rendering_method":RenderingServer.get_current_rendering_method(),
 		"rendering_adapter":RenderingServer.get_video_adapter_name(),"process_id":OS.get_process_id()}
-	if not check(DisplayServer.get_name() != "headless","graphical display required") or not check(scene_id in Gallery.ids() and phase in ["install","reopen"] and not output.is_empty(),"explicit scene and phase"):
+	if not check(DisplayServer.get_name() != "headless","graphical display required") or not check((scene_id in Gallery.ids() or scene_id in NativeDistricts.ids()) and phase in ["install","reopen"] and not output.is_empty(),"explicit scene and phase"):
 		finish(); return
 	DirAccess.make_dir_recursive_absolute(output)
 	root.size = Vector2i(1600,1000)
@@ -73,12 +74,28 @@ func run() -> void:
 	for control: SpinBox in wb._extent: control.value = 512
 	if not await until(idle,"ordinary bootstrap",180000): finish(); return
 	strata = wb.ensure_strata()
-	record.seed = Gallery.metadata(scene_id).seed
+	var meta := NativeDistricts.metadata(scene_id) if scene_id in NativeDistricts.ids() else Gallery.metadata(scene_id)
+	record.seed = meta.seed
 	record.memory_before_bytes = Performance.get_monitor(Performance.MEMORY_STATIC)
 	var began := Time.get_ticks_usec()
 	if phase == "install":
 		if not check(not FileAccess.file_exists(Setup._path(save_name)),"pristine isolated authored save"): finish(); return
-		if not check(strata.load_demo(scene_id,int(record.seed)),"ordinary gallery request: "+str(wb.message)): finish(); return
+		if scene_id in NativeDistricts.ids():
+			var before := await play_bytes()
+			var identity := play_identity()
+			var prior: Dictionary = wb.applied.duplicate(true)
+			var review: Dictionary = strata.preview_native_worldgen(scene_id,NativeDistricts.defaults(scene_id))
+			if not check(not review.has("error"),"bounded native composition preview: "+str(review.get("error",""))): finish(); return
+			check(review.image is Image and not review.image.is_empty(),"material schematic is available")
+			check(wb.applied==prior and await play_bytes()==before,"preview writes no Play state")
+			stable_identity(identity,play_identity(),"preview retains actual owner")
+			check(not strata.commit_native_worldgen("stale-token"),"unreviewed token refused")
+			check(wb.applied==prior,"invalid token changes no authored state")
+			record.composition = review.manifest
+			record.generation_metrics = review.timing
+			if not check(strata.commit_native_worldgen(str(review.token)),"reviewed native composition submitted: "+str(wb.message)): finish(); return
+		else:
+			if not check(strata.load_demo(scene_id,int(record.seed)),"ordinary gallery request: "+str(wb.message)): finish(); return
 	else:
 		wb._name.text = save_name
 		if not check(wb.load_setup(),"fresh process requests ordinary saved start"): finish(); return
@@ -86,6 +103,7 @@ func run() -> void:
 	if not await until(func() -> bool: return idle() and strata.has_document() and host.physical_actor_session != null,"complete four-plane native admission",180000):
 		finish(); return
 	record.request_to_admission_us = Time.get_ticks_usec() - began
+	record.admission_breakdown = strata.scene_admission_metrics()
 	await RenderingServer.frame_post_draw
 	record.request_to_first_observed_post_admission_frame_us = Time.get_ticks_usec() - began
 	record.memory_after_bytes = Performance.get_monitor(Performance.MEMORY_STATIC)
@@ -94,11 +112,15 @@ func run() -> void:
 	check(host.paused,"authored start is paused")
 	if not host.paused: finish(); return
 	check(strata.optics_state().configuration.profile == "classic","Classic remains default")
-	check(Array(strata.document().extent) == Gallery.metadata(scene_id).extent,"large authored extent matches selected recipe")
+	check(Array(strata.document().extent) == meta.extent,"large authored extent matches selected recipe")
 	if phase == "install":
 		await capture("gallery-classic")
+		var history_started := Time.get_ticks_usec()
 		if not await _history_trial(): finish(); return
+		record.history_us = Time.get_ticks_usec()-history_started
+		var import_started := Time.get_ticks_usec()
 		if not await _import_trial(): finish(); return
+		record.import_us = Time.get_ticks_usec()-import_started
 		check(strata.select_optics_profile("diorama") and strata.set_plane_optics("scripted",{"depth":1.3}),"owner Diorama Rear 1.3 remains reproducible")
 		await capture("gallery-diorama-rear-1-3")
 		check(strata.select_optics_profile("classic"),"return to Classic")

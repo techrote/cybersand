@@ -21,6 +21,11 @@ SCENES = (
     "grand-reservoir-aqueduct", "native-architecture-quarter",
 )
 
+NATIVE_SCENES = (
+    "industrial-canyon-metropolis", "subterranean-megastructure", "mountainside-transit-arcology",
+    "flooded-industrial-underworks", "terraced-coastal-settlement", "suspension-bridge-complex",
+)
+
 
 def require(condition, message):
     if not condition:
@@ -36,9 +41,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--scenes", nargs="+", choices=SCENES, required=True)
+    parser.add_argument("--scenes", nargs="+", choices=SCENES + NATIVE_SCENES, required=True)
+    parser.add_argument("--native-expansion", action="store_true")
     args = parser.parse_args()
     require(len(set(args.scenes)) == len(args.scenes), "Duplicate scene")
+    expected = NATIVE_SCENES if args.native_expansion else SCENES
+    require(set(args.scenes) == set(expected), "Campaign must preserve its complete registered scene population")
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -63,14 +71,15 @@ def main():
     try:
         env = case_environment(output / "bootstrap-userdata")
         run("import-project", ["--headless", "--editor", "--quit"], env)
-        run("source-regression", ["--headless", "--script", "res://tests/test_strata_worldgen.gd"], env)
+        script = "test_strata_native_districts" if args.native_expansion else "test_strata_worldgen"
+        marker = "STRATA_NATIVE_DISTRICTS " if args.native_expansion else "STRATA_WORLDGEN "
+        run("source-regression", ["--headless", "--script", f"res://tests/{script}.gd"], env)
         log = (output / "source-regression/process.log").read_text(encoding="utf-8")
-        markers = [line.removeprefix("STRATA_WORLDGEN ") for line in log.splitlines()
-                   if line.startswith("STRATA_WORLDGEN ")]
+        markers = [line.removeprefix(marker) for line in log.splitlines() if line.startswith(marker)]
         require(len(markers) == 1, "Missing or repeated source regression marker")
         source_result = json.loads(markers[0])
-        require(not source_result["failures"] and len(source_result["observations"]) == 11,
-                "Incomplete eleven-scene source regression")
+        require(not source_result["failures"] and len(source_result["observations"]) == len(expected),
+                "Incomplete registered source regression")
         report["source_regression"] = source_result
     except Exception as error:
         report["errors"].append(str(error))
@@ -99,6 +108,9 @@ def main():
                 saved = Path(observed["save"]["path"]).resolve()
                 require(saved.is_relative_to((output / scene / "userdata").resolve()) and
                         sha(saved) == observed["save"]["sha256"], "Save identity or scope mismatch")
+                if args.native_expansion and phase == "install":
+                    require(observed["composition"]["regions"] and observed["generation_metrics"]["regions"],
+                            "Missing native composition execution evidence")
                 entry[phase] = observed
                 persist()
             require(entry["install"]["process_id"] != entry["reopen"]["process_id"],

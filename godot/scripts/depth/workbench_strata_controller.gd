@@ -37,6 +37,8 @@ var _keep_on_apply := false
 var _demo_overview := false
 var _district_preview: Dictionary = {}
 var _district_preview_serial := 0
+var _scene_admission_metrics: Dictionary = {}
+var _scene_apply_started_us := 0
 var _window: Window
 var _panel: Control
 var _indicator: Label
@@ -159,16 +161,24 @@ func _prepare(doc: Dictionary) -> bool:
 	if not _host_admits_strata(): return false
 	if authoring_busy(): return _refuse("Finish or stop the native authoring prefix before replacing its scene.")
 	if not _pending.is_empty() or _apply_serial > 0: return _refuse("A scene replacement is already preparing.")
+	var started := Time.get_ticks_usec()
+	_scene_admission_metrics = {}
 	var error := Document.validate(doc)
 	if not error.is_empty(): return _refuse(error)
+	_scene_admission_metrics.document_validation_us = Time.get_ticks_usec()-started
+	started = Time.get_ticks_usec()
 	var admitted: Dictionary = layer_owner.prepare(doc,layer_owner.generation())
+	_scene_admission_metrics.decorative_native_prepare_us = Time.get_ticks_usec()-started
 	if not admitted.get("ok",false): return _refuse(str(admitted.get("error","Native decorative candidate refused.")))
 	var token := int(admitted.token)
 	var candidate: Control = Presentation.new()
+	started = Time.get_ticks_usec()
 	if not candidate.prepare(Document.extent_of(doc)):
 		layer_owner.cancel(token)
 		candidate.free()
 		return _refuse("The complete decorative presentation could not be prepared.")
+	_scene_admission_metrics.presentation_allocate_us = Time.get_ticks_usec()-started
+	started = Time.get_ticks_usec()
 	# All copied packets and textures must be admitted before requesting a play
 	# World replacement. Adoption below performs no native construction.
 	var packets: Dictionary = layer_owner.prepared_packets(token)
@@ -190,16 +200,20 @@ func _prepare(doc: Dictionary) -> bool:
 			layer_owner.cancel(token)
 			candidate.free()
 			return _refuse("Candidate " + id + " publication was refused before changing the play World.")
+	_scene_admission_metrics.decorative_packet_publication_us = Time.get_ticks_usec()-started
+	started = Time.get_ticks_usec()
 	if not candidate.prepare_host(wb.host):
 		layer_owner.cancel(token)
 		candidate.free()
 		return _refuse("The borrowed play drawable could not be prepared; the active scene is unchanged.")
+	_scene_admission_metrics.borrowed_play_prepare_us = Time.get_ticks_usec()-started
 	_pending = {"token":token,"presenter":candidate,"document":doc.duplicate(true),"sources":sources}
 	return true
 
 
 func _adopt() -> bool:
 	if _pending.is_empty(): return false
+	var started := Time.get_ticks_usec()
 	var candidate: Control = _pending.presenter
 	var previous: Control = presenter
 	if is_instance_valid(previous): previous.detach()
@@ -230,6 +244,7 @@ func _adopt() -> bool:
 	clipboard.clear()
 	set_process(enabled() or authoring_busy())
 	_refresh_panel()
+	_scene_admission_metrics.layer_adoption_us = Time.get_ticks_usec()-started
 	return true
 
 
@@ -317,6 +332,9 @@ func play_apply_submitted(serial: int, keep: bool) -> void:
 
 func play_installed() -> void:
 	if not _pending.is_empty():
+		if _scene_apply_started_us > 0:
+			_scene_admission_metrics.play_apply_to_install_us = Time.get_ticks_usec()-_scene_apply_started_us
+			_scene_apply_started_us = 0
 		_adopt()
 	elif not _keep_on_apply:
 		_clear_scene()
@@ -336,6 +354,7 @@ func _show_overview() -> void:
 
 
 func play_apply_failed() -> void:
+	_scene_apply_started_us = 0
 	cancel_candidate()
 	_apply_serial = 0
 	_keep_on_apply = false
@@ -353,10 +372,16 @@ func load_document(record: Dictionary) -> bool:
 	if not error.is_empty(): return _refuse(error)
 	if Setup.extent_of(record.setup) != Document.extent_of(record.document): return _refuse("Play and layer extents differ.")
 	if not _prepare(record.document): return false
+	_scene_apply_started_us = Time.get_ticks_usec()
 	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{})):
+		_scene_apply_started_us = 0
 		cancel_candidate()
 		return false
 	return _say("Preparing complete layered authored start… the current scene remains live until native admission.")
+
+
+func scene_admission_metrics() -> Dictionary:
+	return _scene_admission_metrics.duplicate(true)
 
 
 func native_worldgen_catalogue() -> Array[Dictionary]:
@@ -422,6 +447,8 @@ func load_demo(id: String, seed: int = -1) -> bool:
 		if authoring_busy(): return _refuse("Finish or stop the native authoring prefix before generating its replacement.")
 		scene = WorldgenScenes.make(id, policy, seed)
 	if id in NativeDistricts.ids():
+		# Fixed gallery Load is the explicit replacement request. The adjustable
+		# Native districts tab uses a separate review/commit token.
 		var options := NativeDistricts.defaults(id)
 		if seed != -1: options.seed = seed
 		var reviewed := preview_native_worldgen(id,options)
