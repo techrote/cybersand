@@ -149,7 +149,8 @@ func lifecycle_capture(label: String) -> void:
 		"before":before,"after":after,"display":lifecycle_lab._display_observation(true),
 		"process_frame":Engine.get_process_frames(),"drawn_frames_before":drawn_before,
 		"drawn_frames_after":Engine.get_frames_drawn(),"frame_post_draw_received":true,
-		"notice":lifecycle_lab._notice.text,"inspector":lifecycle_lab._detail.text,"controls":controls,
+		"notice":lifecycle_lab._notice.text,"inspector":lifecycle_lab._detail.text,
+		"inspection":lifecycle_lab._cell_inspection.duplicate(true),"controls":controls,
 		"boundary":"RenderingServer.frame_post_draw; not GPU fence or physical display scanout"})
 
 
@@ -331,6 +332,10 @@ func lifecycle_exercise() -> void:
 	if not await lifecycle_natural_retirement():
 		return
 	lifecycle_record["deposited"] = lifecycle_state()
+	lifecycle_option(lifecycle_lab._view_picker,0)
+	lifecycle_tool(0)
+	var deposited_cell: Dictionary = lifecycle_record.retirements[0].complete.retirement.native_credit[0]
+	lifecycle_click(Vector2(deposited_cell.x,deposited_cell.y)+Vector2(0.5,0.5))
 	await lifecycle_capture("native-deposition")
 	if not await lifecycle_transfer(parents[1]) or not await lifecycle_recut(false):
 		return
@@ -356,6 +361,8 @@ func lifecycle_exercise() -> void:
 	lifecycle_record["painted_native"] = chain_native_cells(lifecycle_value(),[{"x":430,"y":40},{"x":431,"y":40},{"x":432,"y":40}])
 	check(lifecycle_record.final.inventory.complete_material_counts[43]==345 and lifecycle_record.final.m5.microfragment_count==2,
 		"continued actual native painting retains full cohort and reused compact children")
+	lifecycle_tool(0)
+	lifecycle_click(Vector2(432.5,40.5))
 	await lifecycle_capture("continued-authoring")
 
 

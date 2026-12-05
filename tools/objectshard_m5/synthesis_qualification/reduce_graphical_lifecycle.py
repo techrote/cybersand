@@ -346,6 +346,24 @@ def reduce_report(report):
                     c["rectangle"][2] > 0 and c["rectangle"][3] > 0 and c["rectangle"][0] + c["rectangle"][2] <= 1920 and
                     c["rectangle"][1] + c["rectangle"][3] <= 1080 for c in row["controls"]), "Control outside logical owner viewport")
         capture_map = {row["case"]: row for row in captures}
+        settled = case["retirements"][0]["before"]
+        require(len([row for row in settled["m5"]["microfragments"] if row["active"]]) == 2 and
+                all(row["observation"]["sleeping"] is True for row in settled["m5"]["microfragments"] if row["active"]),
+                "Settled-children capture lacks two actually sleeping observations")
+        stage_states = {"authored-lifecycle": case["authored"], "compact-selected": case["recuts"][0]["before"],
+                        "recut-children": case["recuts"][0]["after"], "natural-fall": case["natural_intervals"][5]["after"],
+                        "settled-children": settled, "retirement-pending": next(row["after"] for row in case["rest_attempts"] if row["receipt"].get("accepted")),
+                        "native-deposition": case["deposited"], "reused-compact-children": case["reused"], "continued-authoring": case["final"]}
+        for label, expected in stage_states.items():
+            frontier = capture_map[label]["before"]
+            require(clocks(frontier) == clocks(expected) and all(frontier["m5"].get(key) == value for key, value in expected["m5"].items()),
+                    "Rendered stage does not match its actual lifecycle authority: " + label)
+        for label, expected_points in (("native-deposition", set(deposited)), ("continued-authoring", set(paint))):
+            inspected = capture_map[label]["inspection"]
+            require(inspected["representation"] == "native" and inspected["owner_label"] == "Native World" and
+                    tuple(inspected["world_cell"]) in expected_points and inspected["tick"] == capture_map[label]["before"]["tick"] and
+                    all(inspected["payload"][key] == value for key, value in dict(material=43, state_a=0, state_b=0, temperature=200).items()),
+                    "Rendered native material inspection is stale or identifies the wrong deposited/authored cell")
         require(capture_map["retirement-pending"]["before"]["owner_pending"] is True and
                 capture_map["retirement-pending"]["before"]["retirement_pumping"] is True and
                 capture_map["native-deposition"]["before"]["m5"]["microfragment_count"] == 0 and
@@ -394,6 +412,8 @@ def adverse(report):
             ("invented_post_draw_boundary", lambda r: r["captures"][3].update(frame_post_draw_received=False)),
             ("rendered_pending_state_hidden", lambda r: r["captures"][5]["before"].update(owner_pending=False)),
             ("changed_actual_pixel_domain", lambda r: r["captures"][6].update(width=1)),
+            ("substituted_capture_authority", lambda r: (r["captures"][3]["before"].update(tick=1), r["captures"][3]["after"].update(tick=1))),
+            ("stale_rendered_native_inspection", lambda r: r["captures"][6]["inspection"].update(tick=1)),
         ]
     rejected = []
     for name, mutate in mutations:
