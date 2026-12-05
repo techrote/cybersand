@@ -296,3 +296,7 @@ The baseline still applies: production defaults, native liquid laws, save schema
 
   A shorter reach saves about 20%. Water's XSPH viscosity (0.1, `--salva-xsph=V`) costs nothing measurable. Per the owner, size 2 at 4 steps is part of the benchmark set: it fits through the narrow pipe into the lower reservoir and shows wave breaking.
 - **Actors canvas.** `setup-water-silly-adv2-clean-actors.json` is the Sand canvas plus passive physical actors dropped into the tank: reference barrel, gyrocrate, acrobat (6 articulated parts), rocker, and the Salva waterwheel in the tank's waterfall. PixelBoats are not Workbench catalog models; they use their own controller (`pixelboat_profile.gd`, `pixelboat_controller.gd`) and would need catalog integration first.
+
+### Salva solver experiment (2026-12-05)
+
+Profiling a locally built godot-rapier 0.35.2 showed two things. Per-boundary parallel loops cost about 5 ms per Salva step, because godot-rapier registers one boundary per collider. Pressure tolerance and substep settings had no measurable effect. A reviewable, unshipped salva2d patch, its build steps and the measurements are in [tools/salva_patches](../../tools/salva_patches/README.md). It brings size 5 from 18.3 to 7.7 ms and size 2 at 4 steps from 52.4 to 34.9 ms. Adopting it means replacing the pinned runtime (an owner decision) or upstreaming the change.
