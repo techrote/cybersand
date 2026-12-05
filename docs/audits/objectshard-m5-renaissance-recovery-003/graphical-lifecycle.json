@@ -1,0 +1,548 @@
+{
+  "actual_execution": {
+    "actual_native_intervals": 94,
+    "actual_rendering": "PASS",
+    "adverse_controls": {
+      "cases": [
+        "missing_original_rectangle",
+        "weakened_natural_wait_limit",
+        "missing_parent_separation_interval",
+        "unregistered_compact_command",
+        "omitted_retirement_refusal",
+        "hidden_retirement_pending",
+        "sleep_not_observed",
+        "weakened_projection_limit",
+        "lost_native_credit",
+        "native_resource_not_freed",
+        "recut_resource_not_freed",
+        "reused_generation_changed",
+        "retained_native_cell_missing",
+        "retained_native_temperature_changed",
+        "post_m5_paint_unacknowledged",
+        "post_m5_native_cell_missing",
+        "two_recut_operations_one_frame",
+        "owner_resource_cleanup_missing",
+        "final_child_disposal_missing",
+        "final_child_not_freed",
+        "missing_rendered_lifecycle_stage",
+        "invented_post_draw_boundary",
+        "rendered_pending_state_hidden",
+        "changed_actual_pixel_domain",
+        "substituted_capture_authority",
+        "stale_rendered_native_inspection"
+      ],
+      "ok": true,
+      "rejected": 26
+    },
+    "captures": 9,
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "evidence_reduction": "PASS",
+    "final_material_partition": {
+      "authored": 349,
+      "authored_sinks": 4,
+      "coherent": 314,
+      "compact": 14,
+      "native": 17
+    },
+    "functional_checks": 559,
+    "independent_snapshots": 302,
+    "natural_refusals": 88,
+    "natural_retirements": [
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "2",
+        "native_tick": "58",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0016784750934566183,
+        "resource": "9152"
+      },
+      {
+        "acknowledged_physical_retirement": "PASS",
+        "actual_terrain_geometry": "PASS",
+        "atoms": 7,
+        "exact_native_payload": "PASS",
+        "final_native_support_masks": "PASS_REMOVED",
+        "foreign_support_owner_observations": "PASS_NONE",
+        "generation": "3",
+        "native_tick": "58",
+        "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+        "prepared_own_mask_support_cells": 7,
+        "projection_residual": 0.0017343963476211097,
+        "resource": "9231"
+      }
+    ],
+    "natural_wait_intervals": 44,
+    "ok": true,
+    "original405_new_comparison_identities": 0,
+    "owner_physical_acceptance": false,
+    "physical_scope": "Bounded dry ambient RedBrick natural rest; existing projection <=0.05 cell",
+    "recuts": [
+      {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_prepared_point_error": 0.0,
+        "point_velocity": "PASS",
+        "source_atoms": 15
+      },
+      {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_prepared_point_error": 0.0,
+        "point_velocity": "PASS",
+        "source_atoms": 15
+      }
+    ],
+    "representation_equivalence": "INCONCLUSIVE",
+    "schema": "cybersand.m5.graphical-lifecycle-reduction.v1",
+    "slot_reuses": [
+      {
+        "new_generation": 4,
+        "new_resource": 18978,
+        "old_generation": 1,
+        "old_resource": 6686,
+        "slot": 0
+      },
+      {
+        "new_generation": 5,
+        "new_resource": 21123,
+        "old_generation": 2,
+        "old_resource": 9152,
+        "slot": 1
+      },
+      {
+        "new_generation": 6,
+        "new_resource": 21200,
+        "old_generation": 3,
+        "old_resource": 9231,
+        "slot": 2
+      }
+    ]
+  },
+  "captured_stages": [
+    {
+      "bytes": 182015,
+      "case": "authored-lifecycle",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-authored-lifecycle.png",
+      "height": 1080,
+      "native_tick": 1,
+      "owner_pending": false,
+      "physics_step": 0,
+      "process_frame": 31,
+      "sha256": "461ff3dde2ded83ed0eb6d01873562ac889fc3a61cbe0546e797bb368cadbea8",
+      "width": 1920
+    },
+    {
+      "bytes": 217127,
+      "case": "compact-selected",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-compact-selected.png",
+      "height": 1080,
+      "native_tick": 14,
+      "owner_pending": false,
+      "physics_step": 52,
+      "process_frame": 47,
+      "sha256": "e492cda98b76118348ad1862f591046da6aa445ef36428c13c7f4c5f00a13563",
+      "width": 1920
+    },
+    {
+      "bytes": 214722,
+      "case": "recut-children",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-recut-children.png",
+      "height": 1080,
+      "native_tick": 14,
+      "owner_pending": false,
+      "physics_step": 52,
+      "process_frame": 59,
+      "sha256": "f316c320ebe12c16d95693427d1fbfeeab8478f352062016b7466bda21bdee8f",
+      "width": 1920
+    },
+    {
+      "bytes": 221336,
+      "case": "natural-fall",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-natural-fall.png",
+      "height": 1080,
+      "native_tick": 20,
+      "owner_pending": false,
+      "physics_step": 76,
+      "process_frame": 68,
+      "sha256": "8eefaf5bab0efb05c41bb67ce416aec7b26c334f589dd42db69273549b6b17f8",
+      "width": 1920
+    },
+    {
+      "bytes": 221295,
+      "case": "settled-children",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-settled-children.png",
+      "height": 1080,
+      "native_tick": 58,
+      "owner_pending": false,
+      "physics_step": 228,
+      "process_frame": 108,
+      "sha256": "76ddb00ea3bbe66c94675741e76ad95fe0e4663e1dd324ce1492432acb5bdb8f",
+      "width": 1920
+    },
+    {
+      "bytes": 224677,
+      "case": "retirement-pending",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-retirement-pending.png",
+      "height": 1080,
+      "native_tick": 58,
+      "owner_pending": true,
+      "physics_step": 228,
+      "process_frame": 110,
+      "sha256": "b83873d948f6718071f0031583b611cd1769a1a10e49f2ebbaef860947e40c8b",
+      "width": 1920
+    },
+    {
+      "bytes": 203074,
+      "case": "native-deposition",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-native-deposition.png",
+      "height": 1080,
+      "native_tick": 58,
+      "owner_pending": false,
+      "physics_step": 228,
+      "process_frame": 122,
+      "sha256": "4f24a47448aad6847c8e5cbaf12389e2dfbc0e27562a6caa7ba4563e9ac830c2",
+      "width": 1920
+    },
+    {
+      "bytes": 228285,
+      "case": "reused-compact-children",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-reused-compact-children.png",
+      "height": 1080,
+      "native_tick": 71,
+      "owner_pending": false,
+      "physics_step": 280,
+      "process_frame": 149,
+      "sha256": "0d8d7d8222d98377d0a3f230a08181740fe6c6baf40046ee500dea91ac9e7b9b",
+      "width": 1920
+    },
+    {
+      "bytes": 204179,
+      "case": "continued-authoring",
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1920,
+          1080
+        ],
+        "screen_pixels": [
+          1920,
+          1080
+        ],
+        "window_pixels": [
+          1920,
+          1080
+        ]
+      },
+      "file": "m5-graphical-lifecycle-continued-authoring.png",
+      "height": 1080,
+      "native_tick": 95,
+      "owner_pending": false,
+      "physics_step": 376,
+      "process_frame": 181,
+      "sha256": "b495b82cab8f2a37d84f7729ff17500aeff2f199d44ec8f9aee2c32c9a4fb9ca",
+      "width": 1920
+    }
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "evidence_archive": "objectshard-m5-graphical-lifecycle-evidence.zip",
+  "native_source_equivalence": {
+    "candidate": "869e3540c9238a7685a3d3466b0f19eb60d78b54",
+    "changed_native_inputs": [],
+    "compiler_scope": "Retained GCC14.2 exploratory runtime; exact C++ input equivalence, not a new pinned-toolchain build",
+    "original_build_checkpoint": "882e1433b",
+    "unchanged_tracked_native_inputs": 149
+  },
+  "private_xorg_reaped": true,
+  "raw_evidence_directory": "workbench-qualification/lifecycle-registered-r4",
+  "recorded_utc": "2026-12-05T15:53:02.774396+00:00",
+  "registered_helper": {
+    "direct_helper_execution": true,
+    "entry_point": "graphical_gallery.py --lifecycle-ui",
+    "full_source_engine_campaign_prerequisite": "Not invoked by the local standalone helper apparatus; remains required by graphical_gallery.py main",
+    "independent_sha256": "2121981d6e949fe0ea1ed9592cbef34e80709967ec7a5204211999d820df75e8",
+    "process": {
+      "command": [
+        "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/e6cc12d4008b/m5-workbench/godot",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3",
+        "--resolution",
+        "1920x1080",
+        "--script",
+        "res://tests/test_object_shard_m5_graphical_lifecycle.gd"
+      ],
+      "cwd": "/workspace/scratch/e6cc12d4008b/m5-workbench",
+      "diagnostics": [],
+      "joined": true,
+      "label": "actual-linux-rendered-graphical-lifecycle",
+      "log_sha256": "52cc731e39a16eb13ff31e6fafbc2d30c07d3c3f3a75e99b8cd884444623009d",
+      "marker_present": true,
+      "pid": 174,
+      "returncode": 0,
+      "seconds": 13.899445922997984,
+      "status": "pass",
+      "timeout_seconds": 300
+    },
+    "target_resolution_exercised": true
+  },
+  "retained_development_evidence": [
+    {
+      "directory": "lifecycle-first-control-run",
+      "scope": "Headless first control run; 537 assertions; no independent qualification claim; initial cut event used an absent diagnostic key",
+      "source": "23b778d655c237c635c520f5be8a255c3f535df5"
+    },
+    {
+      "directory": "lifecycle-control-reader-r2",
+      "scope": "Headless 538 assertions; initial independent adversary accepted mismatched duplicate status generation; corrected reader requires status/inventory equality",
+      "source": "b5f06fd97"
+    },
+    {
+      "directory": "lifecycle-rendered-r3",
+      "scope": "First actual nine-stage rendering:555 assertions,24 adverse rejections; retained before stronger per-stage authority and native inspector checks",
+      "source": "009d20768"
+    }
+  ],
+  "runtime": {
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "7822c45b7b478cd401650335f5d3135c157a2db26852cfddd00c04a22826f9ef",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "scope": "Actual Linux Xorg dummy/Mesa software rendering; no owner hardware acceptance",
+    "source": "869e3540c9238a7685a3d3466b0f19eb60d78b54",
+    "tree": "81ef7044f25a48b6010209ca57eeca15ab35d019"
+  },
+  "schema": "cybersand.m5.graphical-lifecycle-qualification.v1",
+  "scope": {
+    "actual_1920x1080_compatibility_rendering": true,
+    "forced_compact_pose_velocity_or_sleep": false,
+    "manual_ui_callback_and_input_event_witness": true,
+    "native_authority": true,
+    "new_gallery_scene_count": 0,
+    "original405_new_comparison_identities": 0,
+    "os_gesture_automation": false,
+    "physical_owner_acceptance": false,
+    "product_source_change": false,
+    "selected_rapier_authority": true,
+    "universal_motion_equivalence": "INCONCLUSIVE",
+    "windows_execution_of_new_witness": "NOT_RUN"
+  },
+  "source": {
+    "application_reference_commit": "0a4870d8aaa3e31ace58581d02cbd3f2b5177332",
+    "application_reference_published_commit": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+    "application_reference_tree": "b1c8fec227464ab639178515582fba2aff71353e",
+    "application_source_changed": false,
+    "classification": "NEW_QUALIFICATION_IMPLEMENTATION",
+    "commit": "869e3540c9238a7685a3d3466b0f19eb60d78b54",
+    "complete_git_delta_from_application_reference": [
+      "docs/operations/objectshard-m5-destruction-evaluation.md",
+      "godot/tests/test_object_shard_m5_graphical_lifecycle.gd",
+      "tools/objectshard_m5/synthesis_qualification/graphical_gallery.py",
+      "tools/objectshard_m5/synthesis_qualification/reduce_graphical_lifecycle.py"
+    ],
+    "source_manifest_sha256": "a96c60c1940e4823a3e60a3a86aaca9c5b503bd60ad785d998352dc1b96c45d9",
+    "tree": "81ef7044f25a48b6010209ca57eeca15ab35d019"
+  },
+  "source_runtime_unchanged_through_execution": true,
+  "status": "PASS_BOUNDED_DOMAIN"
+}

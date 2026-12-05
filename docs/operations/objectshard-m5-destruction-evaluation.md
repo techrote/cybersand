@@ -64,6 +64,15 @@ authored sinks, selected resources, unchanged unaffected owners and every bounde
 clearance attempt. The process and its reader fail independently; an archive
 containing its images is not itself physical qualification.
 
+The separate optional `--lifecycle-ui` programme exercises actual **Blank authoring**
+controls through compact recutting, natural fall and rest, exact native deposition,
+acknowledged child-resource retirement, reuse of those same compact slots at newer
+generations, and further native painting. Its nine rendered stages are independently
+bound to the recorded material and physical frontiers. It adds no authored gallery
+scene or original405 comparison identity. The [dated natural lifecycle witness](../audits/objectshard-m5-renaissance-recovery-003/graphical-lifecycle.md)
+records its exact Linux source, runtime, 559 assertions, 94 intervals and remaining
+platform/scientific limits; no later source or Windows execution inherits that result.
+
 ## Material owners and completed time
 
 One native World, Registry and Coordinator retain all material authority.

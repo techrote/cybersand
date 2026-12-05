@@ -18,6 +18,7 @@ from reduce_scene_gallery import MARKER, SCENES, adverse, reduce_report
 import reduce_recut_gallery
 import reduce_compact_ui_pump
 import reduce_compact_ui_cancel
+import reduce_graphical_lifecycle
 
 
 def png_identity(path, expected=(1920, 1080)):
@@ -212,6 +213,60 @@ def run_compact_ui_cancel(command, out, platform, executable, engine_info):
             "target_resolution_exercised":all((item["width"],item["height"])==(1920,1080) for item in actual)}
 
 
+def run_graphical_lifecycle(command, out, platform, executable, engine_info):
+    captures = out / "graphical-lifecycle-captures"
+    captures.mkdir()
+    keys = ["CYBERSAND_M5_GRAPHICAL_LIFECYCLE_CAPTURE", "LIBGL_ALWAYS_SOFTWARE"]
+    prior = {key: os.environ.get(key) for key in keys}
+    os.environ[keys[0]] = str(captures)
+    if platform == "linux":
+        os.environ[keys[1]] = "1"
+    label = "actual-" + platform + "-rendered-graphical-lifecycle"
+    try:
+        process = campaign.qualify.execute(label, command[:-2] + ["--script", "res://tests/test_object_shard_m5_graphical_lifecycle.gd"],
+                                           out, 300, reduce_graphical_lifecycle.MARKER.strip(), cwd=campaign.ROOT)
+    finally:
+        for key, value in prior.items():
+            os.environ.pop(key, None) if value is None else os.environ.__setitem__(key, value)
+    campaign.require(process["status"] == "pass", "Actual rendered natural lifecycle failed; process receipt/log retained")
+    terminal = campaign.terminal((out / (label + ".log")).read_text(encoding="utf-8"), reduce_graphical_lifecycle.MARKER.strip())
+    campaign.require(terminal["engine_version_info"] == engine_info and terminal["platform"].lower() == platform
+                     and terminal["display"] not in ["", "headless"] and terminal["renderer"] == "gl_compatibility"
+                     and Path(terminal["executable_path"]).resolve() == executable
+                     and Path(terminal["project_path"]).resolve() == (campaign.ROOT / "godot").resolve()
+                     and terminal["rendering_requested"] is True,
+                     "Natural lifecycle differs from the qualified engine/project/display request")
+    reduction = reduce_graphical_lifecycle.reduce_report(terminal)
+    reduction["adverse_controls"] = reduce_graphical_lifecycle.adverse(terminal)
+    campaign.write(out / "independent-graphical-lifecycle.json", reduction)
+    campaign.require(reduction["actual_rendering"] == "PASS" and
+                     [row["case"] for row in terminal["captures"]] == reduce_graphical_lifecycle.CAPTURES,
+                     "All nine actual natural lifecycle stages are required")
+    actual = []
+    for item in terminal["captures"]:
+        path = Path(item["path"]).resolve(); observed = item["display"]
+        dimensions = [item["width"], item["height"]]
+        campaign.require(path.parent == captures and path.name == "m5-graphical-lifecycle-" + item["case"] + ".png"
+                         and item["saved"] is True, "Natural lifecycle capture path is unregistered")
+        campaign.require(dimensions == observed["rendered_viewport_pixels"] and observed["configured_target"] == [1920, 1080]
+                         and observed["logical_size"] == [1920, 1080]
+                         and all(0 < dimensions[i] <= observed["window_pixels"][i] for i in range(2)),
+                         "Natural lifecycle capture/window observations disagree")
+        campaign.require(dimensions == [1920, 1080] if platform == "linux" else
+                         1024 <= dimensions[0] <= 1920 and 576 <= dimensions[1] <= 1080,
+                         "Natural lifecycle viewport is outside the qualified actual-pixel domain")
+        row = png_identity(path, dimensions)
+        row.update(case=item["case"], display_observation=observed, native_tick=item["before"]["tick"],
+                   physics_step=item["before"]["physics_step"], owner_pending=item["before"]["owner_pending"],
+                   process_frame=item["process_frame"])
+        actual.append(row)
+    campaign.require({path.name for path in captures.iterdir()} == {row["file"] for row in actual},
+                     "Unregistered natural lifecycle captures appeared")
+    return {"status": "PASS", "process": process, "captures": actual, "independent": reduction,
+            "independent_sha256": campaign.digest(out / "independent-graphical-lifecycle.json"),
+            "target_resolution_exercised": all((row["width"], row["height"]) == (1920, 1080) for row in actual)}
+
+
 def run(args, out, report):
     require = campaign.require
     identity = campaign.source()
@@ -349,6 +404,7 @@ def run(args, out, report):
     recut = run_recut_gallery(command, out, platform, executable, observed_engine) if args.recut_gallery else {"status": "NOT_RUN"}
     compact_ui = run_compact_ui_pump(command, out, platform, executable, observed_engine) if args.recut_gallery else {"status": "NOT_RUN"}
     compact_cancel = run_compact_ui_cancel(command, out, platform, executable, observed_engine) if args.cancel_ui else {"status": "NOT_RUN"}
+    graphical_lifecycle = run_graphical_lifecycle(command, out, platform, executable, observed_engine) if args.lifecycle_ui else {"status": "NOT_RUN"}
     require(campaign.source() == identity and campaign.digest(native) == report["native_runtime_sha256"] and
             campaign.digest(rapier_path) == report["rapier_runtime_sha256"] and campaign.digest(executable) == executable_sha,
             "Executable source/runtime changed during actual rendering")
@@ -356,6 +412,7 @@ def run(args, out, report):
                   recut_gallery=recut,
                   compact_ui_pump=compact_ui,
                   compact_ui_cancel=compact_cancel,
+                  graphical_lifecycle=graphical_lifecycle,
                   view_captures=focused, view_controls=reduction["view_controls"],
                   renderer=terminal["renderer"], rendering_driver=terminal["rendering_driver"],
                   independent_reduction_sha256=campaign.digest(out / "independent-gallery.json"),
@@ -386,6 +443,8 @@ def main():
                         help="Execute the separate tenth scene (six captures) and actual frame-scheduled compact UI (five captures) with the same qualified runtime")
     parser.add_argument("--cancel-ui", action="store_true",
                         help="Execute five actual cancellation/retry/refusal cases and six rendered stages with the same qualified runtime")
+    parser.add_argument("--lifecycle-ui", action="store_true",
+                        help="Execute the separate nine-stage actual Lab natural recut, deposition, resource reuse and continued authoring witness")
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
