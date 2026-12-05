@@ -265,9 +265,16 @@ func _find_material(id: int) -> Dictionary:
 	# Authoring, transition policies and independent evidence callers already
 	# consume complete rows here. Upgrade a private bounded synchronization
 	# frame from current native authority before satisfying that contract.
-	if (_material_frame.get("evidence_scope", "") == "synchronization"
-		and not _read_material_frame()):
-		return {}
+	if _material_frame.get("evidence_scope", "") == "synchronization":
+		_read_material_frame()
+		# Quarantine makes the success predicate false, but native still returns
+		# complete, current custody for this exact owner. Keep that observation
+		# available to diagnostics; all mutations retain their existing gates.
+		if (int(_material_frame.get("session",0)) != _material_session
+			or int(_material_frame.get("world_incarnation",0)) != _material_incarnation
+			or _material_frame.has("evidence_scope")
+			or (not _material_frame.get("ok",false) and not _material_frame.get("quarantined",false))):
+			return {}
 	for shard: Dictionary in _material_frame.get("shards",[]):
 		if int(shard.id) == id:
 			return shard
