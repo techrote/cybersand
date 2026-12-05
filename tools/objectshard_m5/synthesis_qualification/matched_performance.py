@@ -6,6 +6,7 @@ Correctness receipts and advisory timing remain separate.
 """
 from __future__ import annotations
 import argparse
+import ast
 import copy
 import ctypes
 import hashlib
@@ -20,6 +21,7 @@ import build_and_run as campaign
 MARKER = "M5_RENAISSANCE_BENCHMARK"
 MEMORY_MARKER = "M5_BENCHMARK_PROCESS_MEMORY"
 APPARATUS = "godot/tests/test_object_shard_m5_renaissance_benchmark.gd"
+CUSTODY_DECLARATION = "tools/objectshard_m5/synthesis_qualification/build_and_run.py"
 BASELINE = "caee385d5dc09e1f193d3db97b12d32a08be118b"
 BASELINE_BINARIES = {"linux": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
                      "windows": "b11605ddb8b203437886bb4992b6c08e6775971e9899b6ca09fa9a04363c187f"}
@@ -185,16 +187,39 @@ def adverse_controls(report):
     return rejected
 
 
+def declared_source_scopes(root):
+    # A frozen predecessor supplement describes its own builder's inventory.
+    # Read the literal from its immutable Git tree; never import old code or
+    # derive a permissive inventory from the downloaded manifest's keys.
+    declaration = git(root, "show", "HEAD:" + CUSTODY_DECLARATION)
+    values = [node.value for node in ast.parse(declaration).body
+              if isinstance(node, ast.Assign) and
+              any(isinstance(target, ast.Name) and target.id == "SCOPES" for target in node.targets)]
+    require(len(values) == 1, "Missing or ambiguous committed source inventory declaration")
+    scopes = ast.literal_eval(values[0])
+    require(isinstance(scopes, list) and scopes and all(isinstance(p, str) and p for p in scopes) and
+            len(scopes) == len(set(scopes)), "Invalid committed source inventory declaration")
+    return scopes
+
+
 def source_state(root, apparatus_overlay=False):
-    paths = git(root, "ls-files", "--", *campaign.SCOPES).splitlines()
+    scopes = declared_source_scopes(root)
+    # Keep the successor's expanded dirty/untracked coverage, including
+    # native/bench, even when the frozen predecessor did not inventory it.
+    guard_scopes = list(dict.fromkeys([*campaign.SCOPES, *scopes]))
+    paths = git(root, "ls-files", "--", *scopes).splitlines()
     require(paths, "Empty source inventory")
-    git(root, "diff", "--exit-code", "HEAD", "--", *campaign.SCOPES)
-    untracked = git(root, "ls-files", "--others", "--exclude-standard", "--", *campaign.SCOPES).splitlines()
+    git(root, "diff", "--exit-code", "HEAD", "--", *guard_scopes)
+    untracked = git(root, "ls-files", "--others", "--exclude-standard", "--", *guard_scopes).splitlines()
     untracked = [p for p in untracked if not p.endswith((".uid", ".import", ".pyc")) and "/__pycache__/" not in p]
     require(not untracked or apparatus_overlay and untracked == [APPARATUS], "Unexpected uncommitted benchmark inputs")
     return {"source": git(root, "rev-parse", "HEAD"), "tree": git(root, "rev-parse", "HEAD^{tree}"),
             "inputs": {p: hashlib.sha256((root / p).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in paths},
-            "apparatus_sha256": sha(root / APPARATUS), "apparatus_is_supplemental_overlay": apparatus_overlay}
+            "apparatus_sha256": sha(root / APPARATUS), "apparatus_is_supplemental_overlay": apparatus_overlay,
+            "inventory_declaration": {"path": CUSTODY_DECLARATION,
+                                      "git_blob": git(root, "rev-parse", "HEAD:" + CUSTODY_DECLARATION),
+                                      "scopes": scopes},
+            "dirty_and_untracked_guard_scopes": guard_scopes}
 
 
 def runtime(root, manifest, platform, godot, source_identity):
