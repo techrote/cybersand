@@ -161,23 +161,33 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 				if controlled_setup.has(key): options[key] = controlled_setup[key]
 		# Only the exclusive owner retains this opaque token between its two
 		# preparation turns. Revalidation above still precedes final commit.
+		var readiness_trace := preload("res://scripts/workbench_readiness_trace.gd").new("native-preparation")
+		readiness_trace.mark("prepare_enter",{"definition":str(candidate.get("id","")),"continuation_token":prepared_token})
 		var token: int = prepared_token
 		if token == 0:
 			token = bridge.prepare_liquid_world(world, PackedInt32Array(candidate.rectangles),
 				checked.transport.packed, PackedInt32Array(candidate.water_semantics),
 				PackedInt32Array(candidate.partial_water_fills), request, options)
+		readiness_trace.mark("prepare_return",{"token":token})
 		if token == 0:
+			readiness_trace.finish()
 			last_liquid_policy_refusal = bridge.get_last_liquid_policy_refusal()
 			last_error = str(bridge.get_last_error())
 			return false
+		readiness_trace.mark("observation_enter",{"token":token})
 		var observed: Dictionary = _prepare_liquid_host_observation(bridge,world,token,checked,mode,instrumentation,options)
+		readiness_trace.mark("observation_return",{"token":token,"ok":bool(observed.get("ok",false))})
 		if not observed.get("ok",false):
+			readiness_trace.finish()
 			bridge.discard_liquid_world(world,token)
 			last_error = str(observed.get("error","Prepared host observation refused; prior session retained"))
 			return false
 		staged_observation = observed.evidence
 		staged_identity = observed.identity
+		readiness_trace.mark("guard_enter",{"token":token})
 		var result: Variant = commit_guard.call(bridge, token) if commit_guard.is_valid() else bridge.commit_liquid_world(world, token)
+		readiness_trace.mark("guard_return",{"token":token,"deferred":result is Dictionary and result.get("deferred",false),"committed":result is bool and result})
+		readiness_trace.finish()
 		if result is Dictionary and result.get("deferred", false):
 			# The exclusive owner retains the candidate while main prepares its
 			# permanent physics space. No host cursor or World has been installed.

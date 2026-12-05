@@ -1,5 +1,11 @@
 extends Control
 
+var _rrc_trace := preload("res://scripts/workbench_readiness_trace.gd").new("main")
+var _rrc_process_sequence: int = 0
+var _rrc_physics_sequence: int = 0
+var _rrc_seen_request: int = -1
+var _rrc_seen_applied: bool = false
+
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
@@ -1265,6 +1271,7 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 	return true
 
 func _microscenario_installed(definition: Dictionary) -> void:
+	_rrc_mark_main("microscenario_installed")
 	_liquid_tower_active = false
 	_liquid_water_active = false
 	microscenario_error = ""
@@ -1635,7 +1642,9 @@ func tower_command(command: Dictionary) -> bool:
 	if command.has("step"): paused = true
 	var request: Dictionary = command.duplicate(true)
 	request["scenario_mode"] = microscenario_mode
+	_rrc_mark_main("queue_lab_enter",{"request":int(request.get("scenario_request_serial",0))})
 	simulation_worker.queue_lab(request)
+	_rrc_mark_main("queue_lab_return",{"request":int(request.get("scenario_request_serial",0))})
 	return true
 
 func tower_floor_select(index: int) -> void:
@@ -2171,6 +2180,7 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	_rrc_mark_main("ready_enter")
 	if _flight_pacing:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
 		RenderingServer.frame_post_draw.connect(_service_held_flight_callback)
@@ -2282,7 +2292,9 @@ func _ready() -> void:
 	update_worker_frame_state()
 	_publish_physical_body_state()
 	simulation_worker.set_render_snapshot_hz(render_snapshot_hz)
+	_rrc_mark_main("worker_start_enter")
 	worker_start_error = simulation_worker.start_worker(CHARACTER_SPAWN)
+	_rrc_mark_main("worker_start_return",{"error":worker_start_error})
 	if worker_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
@@ -2350,7 +2362,9 @@ func _ready() -> void:
 	var feature: String = str(get_tree().get_meta("cybersand_feature", ""))
 	if feature == "shared_workbench":
 		shared_workbench = load("res://scripts/shared_workbench.gd").new()
+		_rrc_mark_main("workbench_setup_enter")
 		shared_workbench.setup(self,recovery.get("workbench",{}))
+		_rrc_mark_main("workbench_setup_return")
 		# These legacy launchers are normally hidden behind the Workbench. If a
 		# caller reveals either, refresh its text and enabled state immediately.
 		actor_prototype_button.visibility_changed.connect(refresh_actor_prototypes)
@@ -2380,6 +2394,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	_rrc_mark_main("exit_tree_enter")
 	if _owner_gameplay != null:
 		RenderingServer.frame_post_draw.disconnect(_owner_gameplay.draw)
 		_owner_gameplay.close()
@@ -2397,8 +2412,12 @@ func _exit_tree() -> void:
 	_close_pending_physical_candidate()
 	_close_prepared_reference_bodies()
 	_close_physical_actors()
+	_rrc_mark_main("worker_stop_enter")
 	simulation_worker.stop_worker()
+	_rrc_mark_main("worker_stop_return")
 	rapier_bridge.shutdown()
+	_rrc_mark_main("exit_tree_return")
+	_rrc_trace.finish()
 
 
 var _publication_detail_trace: bool = OS.get_environment("CYBERSAND_DIAG_COMMON_OBSERVER") != "1"
@@ -2406,6 +2425,9 @@ var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY
 var _launcher_ready_frames: int = 0
 
 func _process(delta: float) -> void:
+	if _rrc_trace.enabled:
+		_rrc_process_sequence += 1
+		if _rrc_process_sequence <= 8 or _rrc_process_sequence % 240 == 0: _rrc_mark_main("process_enter")
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
 	var causal_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if _pubpres_trace_enabled:
@@ -2429,7 +2451,9 @@ func _process(delta: float) -> void:
 		else:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
+	if _rrc_trace.enabled and _rrc_process_sequence <= 8: _rrc_mark_main("snapshot_take_enter")
 	consume_worker_snapshot()
+	if _rrc_trace.enabled and _rrc_process_sequence <= 8: _rrc_mark_main("snapshot_take_return")
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
@@ -2438,7 +2462,9 @@ func _process(delta: float) -> void:
 		_pubpres_packet_observed("material_consumption", material_started_usec, latest_snapshot,
 			{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
 	if _flight_pacing: _service_held_flight_callback()
+	if _rrc_trace.enabled and _rrc_process_sequence <= 8: _rrc_mark_main("candidate_observe_enter")
 	_advance_prepared_physical_candidate()
+	if _rrc_trace.enabled and _rrc_process_sequence <= 8: _rrc_mark_main("candidate_observe_return")
 	if shared_workbench != null and physical_actor_session != null:
 		physical_actor_session.ingest_ambient_snapshot(latest_snapshot)
 		if physical_actor_session.take_ambient_refresh_request(): simulation_worker.request_render_full_refresh()
@@ -2486,7 +2512,9 @@ func _process(delta: float) -> void:
 		else:
 			_present_physical_actor_overlay({})
 	if _flight_pacing: _service_held_flight_callback()
+	if _rrc_trace.enabled and _rrc_process_sequence <= 8: _rrc_mark_main("frame_state_enter")
 	update_worker_frame_state()
+	if _rrc_trace.enabled and _rrc_process_sequence <= 8: _rrc_mark_main("frame_state_return")
 	if not workbench_presentation_submission_enabled(): update_shader_parameters()
 	_workbench_mapping_locked = false
 
@@ -2504,6 +2532,7 @@ func _process(delta: float) -> void:
 	if not _launcher_ready_receipt.is_empty(): _write_launcher_ready_receipt()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
+	if _rrc_trace.enabled and (_rrc_process_sequence <= 8 or _rrc_process_sequence % 240 == 0): _rrc_mark_main("process_return")
 
 
 # Opt-in installed-launcher qualification. Ordinary sessions never enter this
@@ -2554,6 +2583,9 @@ func _write_launcher_ready_receipt() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if _rrc_trace.enabled:
+		_rrc_physics_sequence += 1
+		if _rrc_physics_sequence <= 8: _rrc_mark_main("physics_enter")
 	if _flight_pacing: _service_held_flight_callback()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,
@@ -2642,7 +2674,9 @@ func _physics_process(_delta: float) -> void:
 				if _workbench_same_frame_enabled: _arm_same_frame_continuation(_delta, physics_snapshot)
 				_cadence_physics_hold("native_sample",physics_snapshot)
 				return
+	if _rrc_trace.enabled and _rrc_physics_sequence <= 8: _rrc_mark_main("physics_complete_enter")
 	_complete_physics_callback(_delta, single_step, physics_snapshot)
+	if _rrc_trace.enabled and _rrc_physics_sequence <= 8: _rrc_mark_main("physics_complete_return")
 
 
 func _refresh_retired_workbench_sample(snapshot: CyberSimulationSnapshot) -> bool:
@@ -3923,6 +3957,13 @@ func consume_worker_snapshot() -> void:
 			"native_tick":snapshot.tick_index,"worker_handoff_usec":snapshot.worker_handoff_usec})
 	_reconcile_actor_prototype_reset()
 	tower_context = snapshot.lab_context
+	if _rrc_trace.enabled:
+		var rrc_request: int = int(tower_context.get("scenario_request_serial",0))
+		var rrc_applied: bool = bool(tower_context.get("scenario_request_applied",false))
+		if rrc_request != _rrc_seen_request or rrc_applied != _rrc_seen_applied:
+			_rrc_seen_request = rrc_request
+			_rrc_seen_applied = rrc_applied
+			_rrc_mark_main("snapshot_request_observed")
 	if shared_workbench != null and not str(tower_context.get("workbench_refusal","")).is_empty():
 		if not paused: cancel_playable_course_input()
 		paused = true
@@ -8860,3 +8901,18 @@ func material_name(material_id: int) -> String:
 			if material_id >= CyberCellWorld.FIRST_BUILDING_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
 				return CyberCellWorld.BUILDING_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_BUILDING_MATERIAL]
 			return "material-%d" % material_id
+
+# Copy only Main-owned identity and immutable snapshot scalars.
+func _rrc_mark_main(event: String, extra: Dictionary = {}) -> void:
+	if not _rrc_trace.enabled: return
+	var values: Dictionary = {"host_id":get_instance_id(),
+		"process_frame":Engine.get_process_frames(),"process_sequence":_rrc_process_sequence,
+		"physics_sequence":_rrc_physics_sequence,"pending":int(pending_microscenario_apply.get("serial",0)),
+		"physical_epoch":_physical_epoch,"owner_present":physical_actor_session != null,
+		"candidate_id":_pending_physical_candidate.get_instance_id() if _pending_physical_candidate != null else 0}
+	if latest_snapshot != null:
+		values.merge({"snapshot":latest_snapshot.serial,"generation":latest_snapshot.render_world_generation,
+			"tick":latest_snapshot.tick_index,"snapshot_request":int(latest_snapshot.lab_context.get("scenario_request_serial",0)),
+			"snapshot_applied":bool(latest_snapshot.lab_context.get("scenario_request_applied",false))})
+	values.merge(extra,true)
+	_rrc_trace.mark(event,values)
