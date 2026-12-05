@@ -256,6 +256,11 @@ private:
     std::uint64_t world_incarnation_{}, captured_tick_{};
     std::uint64_t material_revision_{}, topology_revision_{}, applied_physics_revision_{};
     std::uint64_t geometry_dirty_tick_{};
+    // Exact derived readback, owned by the same exclusive Registry owner.
+    // Scheduling participates in the digest but not material_revision_, so
+    // every payload/clock writer invalidates explicitly (including set_due).
+    mutable std::uint64_t cached_payload_digest_{};
+    mutable bool payload_digest_dirty_{true};
     Bounds bounds_{};
     Phase phase_{Phase::Empty};
     bool authoritative_{}, geometry_dirty_{};
