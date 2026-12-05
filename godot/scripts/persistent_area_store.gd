@@ -38,6 +38,7 @@ var _previous_sha := ""
 var _pending: Dictionary = {}
 var _last_commit: Dictionary = {}
 var _quarantined := false
+var _expedition_validation := {"full_records":0, "reused_records":0, "read_bytes":0, "elapsed_us":0}
 var _test_fault := ""
 var _test_barrier_phase := ""
 var _test_barrier_gate: Semaphore
@@ -217,6 +218,9 @@ func io_telemetry() -> Dictionary:
 	if not _io.has_method("telemetry"): return {"available":false,"error":"Runtime has no profile I/O instrumentation"}
 	var result: Dictionary = _io.call("telemetry")
 	result["available"] = true
+	if _profile_id == Clock.EXPEDITION_PROFILE_ID:
+		for field: String in _expedition_validation:
+			result["expedition_validation_" + field] = _expedition_validation[field]
 	return result
 
 
@@ -232,6 +236,7 @@ func open_profile(absolute_path: String, profile_id: String, compatibility: Stri
 		_io = null
 		return locked
 	_profile_id = profile_id
+	_expedition_validation = {"full_records":0, "reused_records":0, "read_bytes":0, "elapsed_us":0}
 	_area_ids = Clock.profile_area_ids(profile_id)
 	_compatibility = compatibility
 	for file: Dictionary in locked.files:
@@ -488,7 +493,13 @@ func _manifest_error(manifest: Variant) -> String:
 	return ""
 
 
-func _decode_manifest(bytes: PackedByteArray, verify_areas: bool) -> Dictionary:
+func _decode_manifest(bytes: PackedByteArray, verify_areas: bool, reuse_committed_records: bool = false) -> Dictionary:
+	# A publication may reuse semantic validation only for a byte-identical
+	# record already admitted by this locked store. Reopen/recovery decoding
+	# always uses full validation. The native read and whole-file SHA-256
+	# remain mandatory even for unchanged records.
+	var started := Time.get_ticks_usec()
+	var validation := {"full_records":0, "reused_records":0, "read_bytes":0, "elapsed_us":0}
 	if bytes.size() > MAX_MANIFEST_BYTES: return _fail("Persistent manifest exceeds its capacity")
 	var container := _unwrap(bytes, MANIFEST_MAGIC, MAX_MANIFEST_BYTES - HEADER_BYTES, 0)
 	if not container.get("ok", false): return container
@@ -508,9 +519,25 @@ func _decode_manifest(bytes: PackedByteArray, verify_areas: bool) -> Dictionary:
 		if verify_areas:
 			var file: Dictionary = _io.call("read_file", manifest.areas[id].blob, MAX_FILE_BYTES)
 			if not file.get("ok", false) or not file.get("exists", false): return _fail("Persistent area checkpoint is unavailable: " + id)
+			validation.read_bytes += file.bytes.size()
+			var exact_prior: bool = reuse_committed_records and _profile_id == Clock.EXPEDITION_PROFILE_ID \
+				and manifest.profile_id == _manifest.get("profile_id", "") \
+				and manifest.session_id == _manifest.get("session_id", "") \
+				and manifest.compatibility == _manifest.get("compatibility", "") \
+				and manifest.areas[id] == _manifest.get("areas", {}).get(id, {})
+			if exact_prior:
+				# Native read_file hashes the complete bounded bytes returned
+				# by the filesystem. Never accept a stale cache/hash or skip
+				# rereading a file referenced by the staged manifest.
+				if file.get("sha256", "") != manifest.areas[id].sha256:
+					return _fail("Persistent area " + id + " refused: unchanged checkpoint byte identity differs from its manifest")
+				validation.reused_records += 1
+				continue
 			var area := _decode_area(file.bytes, manifest.areas[id], manifest.session_id)
 			if not area.get("ok", false): return _fail("Persistent area " + id + " refused: " + str(area.error))
-	return {"ok":true, "manifest":manifest}
+			validation.full_records += 1
+	validation.elapsed_us = Time.get_ticks_usec() - started
+	return {"ok":true, "manifest":manifest, "validation":validation}
 
 
 func read_area(area_id: String) -> Dictionary:
@@ -630,10 +657,13 @@ func commit_prepared(receipt: Dictionary, current_owner_fence: Dictionary) -> Di
 	var current: Dictionary = _io.call("read_file", CURRENT, MAX_MANIFEST_BYTES)
 	if not current.get("ok", false) or str(current.get("sha256", "")) != _current_sha:
 		return _fail("Persistent current manifest changed after prepare; publication refused")
-	var checked := _decode_manifest(_pending.bytes, true)
+	var checked := _decode_manifest(_pending.bytes, true, _profile_id == Clock.EXPEDITION_PROFILE_ID)
 	if not checked.get("ok", false):
 		_quarantined = true
 		return _fail("Prepared checkpoint integrity changed before commit: " + str(checked.error), {"quarantined":true})
+	if _profile_id == Clock.EXPEDITION_PROFILE_ID:
+		for field: String in _expedition_validation:
+			_expedition_validation[field] += checked.validation[field]
 	if not _current_bytes.is_empty():
 		var previous_stage := "previous-" + str(receipt.operation_nonce) + ".tmp"
 		var written: Dictionary = _io.call("write_new", previous_stage, _current_bytes)
@@ -660,6 +690,7 @@ func commit_prepared(receipt: Dictionary, current_owner_fence: Dictionary) -> Di
 		return _fail("Injected lost acknowledgement after atomic manifest publication; reopen this profile", {"published":true, "quarantined":true})
 	var collected := _collect_garbage()
 	return {"ok":true, "idempotent":false, "manifest":current_manifest(),
+		"checkpoint_validation":checked.validation,
 		"cleanup_warning":"" if collected.get("ok", false) else str(collected.error)}
 
 

@@ -352,6 +352,84 @@ func process_mode() -> void:
 	finish()
 
 
+func expedition_validation() -> void:
+	# Real native fixture, actual filesystem reads/writes, exact seven-area
+	# profile. This is an isolated storage oracle, not seven different Worlds.
+	var store := Store.new()
+	var opened := store.open_profile(profile, Clock.EXPEDITION_PROFILE_ID, COMPATIBILITY)
+	if not check(opened.get("ok", false) and opened.get("fresh", false), "fresh expedition profile acquires"):
+		store.close_profile(); finish(); return
+	var captured := capsule()
+	var updates := {}
+	for id: String in Clock.EXPEDITION_IDS: updates[id] = update(captured, Store.new_nonce())
+	var fence := owner_fence()
+	var clock := Clock.fresh(Clock.EXPEDITION_IDS)
+	var prepared := store.prepare_commit({"active_area":"a", "clock":clock}, updates, 0, Store.new_nonce(), fence)
+	if not check(prepared.get("ok", false), "seven complete capsules stage"):
+		store.close_profile(); finish(); return
+	var first := store.commit_prepared(prepared.receipt, fence)
+	if not check(first.get("ok", false), "first expedition publication succeeds"):
+		store.close_profile(); finish(); return
+	check(first.checkpoint_validation.full_records == 7 and first.checkpoint_validation.reused_records == 0,
+		"initial authority receives seven full validations")
+	var first_read_bytes: int = first.checkpoint_validation.read_bytes
+	var io_before := store.io_telemetry()
+	fence = owner_fence()
+	prepared = store.prepare_commit({"active_area":"g", "clock":clock}, {}, 1, Store.new_nonce(), fence)
+	if not check(prepared.get("ok", false), "unchanged checkpoint selection stages"):
+		store.close_profile(); finish(); return
+	var second := store.commit_prepared(prepared.receipt, fence)
+	if not check(second.get("ok", false), "unchanged checkpoint selection publishes"):
+		store.close_profile(); finish(); return
+	check(second.checkpoint_validation.full_records == 0 and second.checkpoint_validation.reused_records == 7
+		and second.checkpoint_validation.read_bytes == first_read_bytes, "all seven unchanged checkpoints are fully reread and hash-bound")
+	var io_after := store.io_telemetry()
+	check(io_after.checkpoint_read_bytes - io_before.checkpoint_read_bytes == first_read_bytes,
+		"native storage observes real whole-file checkpoint reads for every reused record")
+	check(second.manifest.areas == first.manifest.areas, "unchanged area records remain exact")
+	var changed := update(captured, second.manifest.areas.a.incarnation, 1)
+	changed.authoring.camera.origin = Vector2i(33, 41)
+	fence = owner_fence()
+	prepared = store.prepare_commit({"active_area":"a", "clock":clock}, {"a":changed}, 2, Store.new_nonce(), fence)
+	if not check(prepared.get("ok", false), "changed authoring generation stages"):
+		store.close_profile(); finish(); return
+	var third := store.commit_prepared(prepared.receipt, fence)
+	if not check(third.get("ok", false), "changed generation publishes"):
+		store.close_profile(); finish(); return
+	check(third.checkpoint_validation.full_records == 1 and third.checkpoint_validation.reused_records == 6,
+		"changed checkpoint receives full validation while identical prior records reuse it")
+	check(third.manifest.areas.a.blob != second.manifest.areas.a.blob
+		and third.manifest.areas.a.authoring_sha256 != second.manifest.areas.a.authoring_sha256,
+		"new authoring owns a new immutable checkpoint")
+	var full := store._decode_manifest(FileAccess.get_file_as_bytes(profile.path_join(Store.CURRENT)), true)
+	check(full.get("ok", false) and full.validation.full_records == 7 and full.validation.reused_records == 0,
+		"ordinary complete manifest decoding never uses publication-only reuse")
+	var prior := FileAccess.get_file_as_bytes(profile.path_join(Store.CURRENT))
+	var unchanged_path := profile.path_join(third.manifest.areas.g.blob)
+	var original := FileAccess.get_file_as_bytes(unchanged_path)
+	fence = owner_fence()
+	prepared = store.prepare_commit({"active_area":"g", "clock":clock}, {}, 3, Store.new_nonce(), fence)
+	if not check(prepared.get("ok", false) and original.size() > Store.HEADER_BYTES, "unchanged candidate stages before fault"):
+		store.close_profile(); finish(); return
+	var corrupted := original.duplicate()
+	corrupted[corrupted.size() - 1] = corrupted[corrupted.size() - 1] ^ 1
+	write_raw(unchanged_path, corrupted)
+	var refused := store.commit_prepared(prepared.receipt, fence)
+	check(not refused.get("ok", false) and refused.get("quarantined", false)
+		and FileAccess.get_file_as_bytes(profile.path_join(Store.CURRENT)) == prior,
+		"real same-size corruption of an unchanged checkpoint refuses publication and preserves current manifest")
+	store.close_profile()
+	write_raw(unchanged_path, original)
+	var reopened := Store.new()
+	var recovered := reopened.open_profile(profile, Clock.EXPEDITION_PROFILE_ID, COMPATIBILITY)
+	check(recovered.get("ok", false) and recovered.manifest.revision == 3
+		and recovered.manifest.areas == third.manifest.areas, "original authoritative profile reopens exactly after restoring fault fixture")
+	reopened.close_profile()
+	print("GEN006_EXPEDITION_VALIDATION_TIMINGS ", JSON.stringify({"initial":first.checkpoint_validation,
+		"selection":second.checkpoint_validation,"changed":third.checkpoint_validation}))
+	finish()
+
+
 func finish() -> void:
 	print("GEN006_STORE checks=", checks, " failures=", failures, " mode=", mode, " profile=", profile)
 	quit(0 if failures == 0 else 1)
@@ -363,4 +441,5 @@ func run() -> void:
 	fixture = Fixture.create()
 	if not check(not fixture.has("error"), "real native fixture starts: " + str(fixture.get("error", ""))): finish(); return
 	if mode == "unit": unit()
+	elif mode == "expedition-validation": expedition_validation()
 	else: process_mode()

@@ -198,6 +198,10 @@ class Campaign(donor.Campaign):
                      marker="GEN006_CLOCK", timeout=300)
             self.run("expedition-prediction-ledger", self.command("test_persistent_area_cache.gd"),
                      marker="GEN006_RAMCACHE_CACHE", timeout=300)
+            self.run("expedition-immutable-validation", self.command("test_persistent_area_store.gd",
+                     ["--store-mode=expedition-validation",
+                      f"--store-profile={self.output / 'expedition-validation-profile'}"]),
+                     marker="GEN006_STORE", timeout=300)
             self.expedition_workbench()
             if not self.record_custody("after-campaign"):
                 raise RuntimeError("Expedition source/runtime custody changed")
