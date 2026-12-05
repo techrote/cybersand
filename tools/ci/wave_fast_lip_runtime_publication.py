@@ -78,6 +78,8 @@ engine.BUILD_EXACT = (set(engine.BUILD_EXACT) - {_historical_workflow, _historic
     "docs/architecture/wave-flow-v1.md", "docs/architecture/pressure-optimization.md",
     "docs/operations/workbench-water-lab.md", "docs/reference/configuration-reference.md",
     "docs/reference/retrieval-questions-pf-renaissance.json",
+    "README.md", "docs/README.md", "docs/reference/status-and-roadmap.md",
+    "docs/reference/retrieval-index.md", "docs/operations/cybersand-codex-development-handover.md",
     "tools/ci/wave_fast_lip_runtime_publication.py",
     "tools/ci/test_wave_fast_lip_runtime_publication.py",
     ".github/workflows/pf-gas-exact-windows-native.yml", "build_windows_msvc.bat",

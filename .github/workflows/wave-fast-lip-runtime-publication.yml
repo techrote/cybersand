@@ -86,7 +86,8 @@ jobs:
           python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
           if test -f 'tools/ci/wave_fast_lip_publish_request.json'; then
             python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
-            git diff --check HEAD^ HEAD
+            git merge-base --is-ancestor 05e8049054bc3b7ef8c87a809ffd1c57fcba972e "$GITHUB_SHA"
+            git diff --check 05e8049054bc3b7ef8c87a809ffd1c57fcba972e "$GITHUB_SHA"
             timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py
             timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check
             mkdir -p build/wave-fast-lip-preflight

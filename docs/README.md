@@ -12,16 +12,18 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 ## PressureFlow renaissance admission — 2026-12-04
 
-The owner authorized [PR #920](https://github.com/techrote/cybersand/pull/920)
-for mainline admission after exact-source qualification. Read the
+[PR #920](https://github.com/techrote/cybersand/pull/920) merged into main on
+2026-12-05 after owner-authorized admission. Read the
 [PressureFlow contract](architecture/pressure-optimization.md#pf-renaissance-candidate-pressureflow-performance-renaissance-001-2026-12-03)
 for exact optimizations versus approximate gas and B2;
 [configuration](reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
 and [Water Lab controls](operations/workbench-water-lab.md#pressureflow-renaissance-controls)
-for the explicit `--workbench` profile. The
+for the selectable PF profile and the Draft/HOLD Fast lip Wave successor's
+explicit `--workbench` launch. The
 [reconciliation record](audits/2026-12-04-pf-production-reconciliation-001.md)
-binds reviewed transitions and publication prerequisites. This candidate
-checkpoint does not assert that the merge or final runtime gates have completed.
+preserves the historical reviewed transitions and publication prerequisites.
+The [independent Wave preflight](audits/2026-12-05-wave-fast-lip-production-admission-preflight-001.md)
+is separate and requires fresh runtime and final-head qualification.
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
