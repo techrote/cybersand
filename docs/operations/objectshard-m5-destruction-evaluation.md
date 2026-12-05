@@ -127,8 +127,9 @@ structural payload is ambient zero-state RedBrick and its actual installed
 resource, geometry, mass and completed pose are fresh. The complete compact cohort
 must be observed at the same finished semantic interval. Parent–compact contact
 or a compact occupied projection within two cells of the transformed padded
-parent bounds causes a conservative refusal. This concerns cuts on full coherent
-parents; direct cutting of an active compact fragment remains unadmitted.
+parent bounds causes a conservative refusal. This describes cuts on full coherent
+parents. The separately gated compact-cell recut control described below requires
+its own exact-source native implementation and qualification.
 Existing unrelated compact resources
 and native claims remain in the same continuing World. A modified parent must
 be recaptured before another transfer.
@@ -295,13 +296,50 @@ a rectangle outside the World cancels the gesture without writing.
 Clicking occupied full or compact material, or a native cell, now shows the
 actual material name, state A/B and stored temperature above the body inspector.
 Full and compact selection uses the completed transform and exact occupied local
-cell, so a frame hole does not intercept another material. A compact click also
-selects its explicit retirement slot. Native and compact inspection remain
-separate from the selected full body's cutting controls. The payload is a
+cell, so a frame hole does not intercept another material. A compact click pauses
+at the completed observation, selects its explicit retirement slot and changes
+the action to **Cut compact cell**. Its inspector shows the selected slot,
+generation, local cell and current free-slot count. Full-parent release, impulse
+and component actions are disabled while a compact target is selected. The payload is a
 detached snapshot: its observed tick and the current tick stay visible, and
 another click refreshes it. Inspection itself owns no material and grants no
 transfer eligibility. Environmental state remains inspectable when an unsupported
 stateful transfer refuses. Diagnostic export includes this snapshot.
+
+**Cut compact cell** passes the exact clicked source observation and material atom
+to the selected owner's explicit compact recut transaction. A later step or
+generation change makes that click stale; select the current cell again. The
+admitted native domain requires ambient zero-state RedBrick, one erased cell
+that separates exactly two nonempty cardinal-connected children, two slots that
+are already free, no contact and a clear two-cell transformed-source halo.
+Children retain the ordinary 64-cell / 16-rectangle limit. The UI reports the
+actual owner refusal string. It does not retire another fragment to manufacture
+capacity. A successful cut remains selected as a retired source until the user
+chooses a child; pending custody blocks simulation and reset, and the existing
+**Complete pending transfer** explicitly continues the same transaction.
+An evaluator lacking the new backend refuses `compact_recut_backend_unavailable`.
+The control alone is not evidence that the native recut domain has qualified.
+
+For a scriptless recut specimen, choose **Blank authoring**, reset, then select
+**Stamp recut module** and click empty space. The tool preflights a 15×3 footprint
+and queues 39 RedBrick cells: four 3×3 blocks connected by three one-cell necks.
+**Promote painted structures**, then **Cut selected**, removes the central neck.
+**Release compact** routes one 19-cell half. Advance it until it has cleared the
+held parent, select its remaining neck with **Select / inspect**, then use
+**Cut compact cell**. Current owner eligibility still decides whether the
+operation can proceed. Stamping into occupied or out-of-World cells refuses
+before writes; it does not silently replace terrain.
+
+**View: whole World**, **View: 2×**, **View: 4×** and **Focus selection** change
+only presentation. A fixed clipping rectangle keeps enlarged material out of
+the controls and inspector. Input uses the same translated/scaled material
+transform, and clicks or drags outside the canvas cannot edit hidden in-World
+cells. **Focus selection** recentres on the selected full body, compact fragment
+or inspected native cell; the whole-World option restores the original default
+mapping. Matter outside the focused view continues under its existing owner.
+The additional gallery view witness retains the original nine default captures,
+records both focus views separately and checks unchanged material, physical
+resources and time. Actual rendered clipping remains `NOT_RUN` in headless runs.
 
 Controls wrap within the available width, important scene instructions remain
 visible, and representation policies/retirement controls expand on demand. Native

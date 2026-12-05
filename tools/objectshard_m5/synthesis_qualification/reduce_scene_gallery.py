@@ -189,8 +189,11 @@ def layout(row, expanded=False):
                     for a, b, w, h in rectangles), "Visible gallery controls overlap")
         rectangles.append((x, y, width, height))
     labels = {control["label"] for control in controls}
+    require(row.get("cut_target", "full") in {"full", "compact"}, "Unknown cut target")
+    cut_label = "Cut compact cell" if row.get("cut_target", "full") == "compact" else "Cut selected"
     require({"Reset selected scenario", "Single interval", "Select next body", "Remove marked supports",
-             "Add marked reagent", "Cut selected", "Impulse selected", "Release compact", "Release native"} <= labels,
+             "Add marked reagent", cut_label, "Impulse selected", "Release compact", "Release native",
+             "View: whole World", "Focus selection", "Representation policies and compact retirement"} <= labels,
             "Essential destruction actions are not exposed")
     if expanded:
         require({"Retire if eligible", "Route after cut (experimental)", "Retire eligible resting fragments"} <= labels,
@@ -335,6 +338,70 @@ def live_rendered_timing(scene, capture):
             "max_fps": timing["max_fps"], "vsync_mode": timing["vsync_mode"],
             "low_processor_usage_mode": timing["low_processor_usage_mode"],
             "performance_acceptance": "NOT_EVALUATED", "physical_owner_fps": "NOT_RUN"}
+
+
+def view_controls(report, first_scene):
+    view = report["view_controls"]
+    require(view["before"] == view["after"] and view["before"]["tick"] == first_scene["final"]["tick"]
+            and view["before"]["counts"] == first_scene["final"]["counts"]
+            and view["before"]["full_payloads"] == first_scene["final"]["full"]
+            and view["before"]["paused"] is True and view["before"]["process_enabled"] is False
+            and view["before"]["pending_authoring"] == 0 and view["before"]["native_edit_pending"] is False,
+            "Focus view changes material, mechanical geometry, time or owner custody")
+    require(view["extent"] == [512, 256] and view["restored_zoom"] == 1
+            and view["restored_origin"] == view["default_origin"] and view["restored_scale"] == view["default_scale"],
+            "Whole-World view does not restore the original native extent and coordinate map")
+    clip = vector(view["clip"], 4, "World clipping rectangle")
+    scale = float(view["default_scale"])
+    require(clip[:2] == view["default_origin"] and clip[2:] == [512 * scale, 256 * scale]
+            and view["detail_position"] == [clip[0] + clip[2] + 32, clip[1]],
+            "Default view or adjacent inspector geometry differs")
+    require([row["zoom"] for row in view["cases"]] == [2, 4], "Focus view population changed")
+    for row in view["cases"]:
+        require(row["clip"] == clip and row["clip_enabled"] is True
+                and row["content_global_transform"] == [1, 0, 0, 1, 0, 0]
+                and row["detail_position"] == view["detail_position"] and row["scale"] == scale * row["zoom"],
+                "Focus view moves the clipping container, inspector or global material mapping")
+        origin = vector(row["origin"], 2, "focused origin")
+        screen = vector(row["screen_point"], 2, "focused selected cell")
+        body = next((body for body in view["before"]["full_payloads"] if body["id"] == row["selected_id"]), None)
+        require(body is not None, "Focused material source is absent")
+        index = integer(row["selected_local_index"], "focused occupied local index", 0, len(body["roles"]) - 1)
+        require(body["roles"][index] == 1 and row["selected_local_point"] == [index % body["width"] + .5, index // body["width"] + .5]
+                and row["hit"]["id"] == int(body["id"]) and row["hit"]["cell"] == index
+                and row["inspection"]["representation"] == "full" and row["inspection"]["local_index"] == index,
+                "Focused picking does not resolve the same exact occupied material cell")
+        # Independent inversion yields a discrete cell index. No motion tolerance
+        # is introduced; fixture samples are the centres of occupied cells.
+        dx = (screen[0] - origin[0]) / row["scale"] - body["position"][0]
+        dy = (screen[1] - origin[1]) / row["scale"] - body["position"][1]
+        cosine, sine = math.cos(body["rotation"]), math.sin(body["rotation"])
+        local = [math.floor(cosine * dx + sine * dy), math.floor(-sine * dx + cosine * dy)]
+        require(local == [index % body["width"], index // body["width"]], "Focused screen coordinate selects another cell")
+        hidden = vector(row["hidden_screen"], 2, "hidden screen input")
+        hidden_cell = [math.floor((hidden[i] - origin[i]) / row["scale"]) for i in range(2)]
+        require(hidden[0] > clip[0] + clip[2] and hidden_cell == row["hidden_world_cell"]
+                and 0 <= hidden_cell[0] < 512 and 0 <= hidden_cell[1] < 256
+                and row["queued_before"] == row["queued_after"] == 0
+                and row["hidden_inspection"] == {"ok": False, "reason": "outside_view"},
+                "Hidden in-World cell can be painted or inspected through the canvas margin")
+    captures = report["view_captures"]
+    require(view["rendered_status"] == ("PASS" if captures else "NOT_RUN"), "Unexecuted focus rendering is claimed")
+    if report.get("captures"):
+        require([item["zoom"] for item in captures] == [2, 4], "Rendered focus view population incomplete")
+        dimensions = [report["captures"][0]["width"], report["captures"][0]["height"]]
+        for item in captures:
+            require(item["saved"] is True and [item["width"], item["height"]] == dimensions
+                    and item["display"]["rendered_viewport_pixels"] == dimensions
+                    and item["outside_clip_rgba"] == [13, 21, 27, 255], "Rendered focused material escapes its actual clipping margin")
+            logical = item["outside_clip_logical"]
+            require(logical == [clip[0] + clip[2] + 8, clip[1] + clip[3] / 2]
+                    and item["outside_clip_pixel"] == [math.floor(logical[i] * dimensions[i] / [1920, 1080][i]) for i in range(2)],
+                    "Clipping pixel observation is not bound to the actual rendered viewport")
+    else:
+        require(not captures, "Focus capture cannot be detached from its actual gallery campaign")
+    return {"input_and_custody": "PASS", "rendered_clipping": view["rendered_status"], "zoom_population": [2, 4],
+            "world_extent": [512, 256], "owner_resolution_acceptance": "NOT_RUN"}
 
 
 def reduce_report(report):
@@ -573,6 +640,7 @@ def reduce_report(report):
                 and item["native_instance_id"] == compact["observation"]["native_instance_id"],
                 "Invalid authored state writes material, advances time or replaces the World")
     captures = report.get("captures", [])
+    focus = view_controls(report, rows[0])
     frame_timings = []
     live_timings = []
     if captures:
@@ -601,6 +669,7 @@ def reduce_report(report):
             "rendered_timing_status": "PASS" if frame_timings else "NOT_RUN",
             "live_rendered_timing": live_timings,
             "live_rendered_timing_status": "PASS" if live_timings else "NOT_RUN",
+            "view_controls": focus, "view_captures": report["view_captures"],
             "raw_native_backend_differences": numerical_differences,
             "raw_native_backend_comparison": "FAIL" if numerical_differences else "PASS",
             "position_storage_check": "Exact selected binary32 encoding; no empirical epsilon",
@@ -652,6 +721,13 @@ def adverse(report):
         "inspector_compact_generation_stale": lambda r: r["records"][-1]["compact_inspection"]["observation"].update(generation="9"),
         "inspector_compact_snapshot_alias": lambda r: r["records"][-1]["compact_inspection"]["stored_inspection"]["payload"].update(material=1),
         "compact_palette_drift": lambda r: r["records"][-1]["compact_inspection"].update(rendered_rgba=[183,89,71,255]),
+        "focus_material_erased": lambda r: r["view_controls"]["after"]["counts"].__setitem__(43,0),
+        "focus_native_extent_changed": lambda r: r["view_controls"].update(extent=[256,128]),
+        "focus_original_view_lost": lambda r: r["view_controls"].update(restored_scale=1),
+        "focus_clipping_disabled": lambda r: r["view_controls"]["cases"][0].update(clip_enabled=False),
+        "focus_wrong_occupied_cell": lambda r: r["view_controls"]["cases"][1]["hit"].update(cell=0),
+        "focus_hidden_paint": lambda r: r["view_controls"]["cases"][0].update(queued_after=1),
+        "focus_hidden_inspection": lambda r: r["view_controls"]["cases"][0]["hidden_inspection"].update(ok=True),
         "environment_census_hidden": lambda r: r["records"][4].update(presented_material_census="MATERIAL CENSUS · ALL OWNERS\nWall 3806"),
         "thermal_phase_missing": lambda r: r["records"][8]["thermal_phases"].pop(1),
         "thermal_state_laundered": lambda r: r["records"][8]["initial"]["full"][0]["states_b"].__setitem__(
@@ -674,6 +750,9 @@ def adverse(report):
             "missing_rendered_scene": lambda r: r["captures"].pop(),
             "unsaved_rendered_scene": lambda r: r["captures"][0].update(saved=False),
             "wrong_rendered_viewport": lambda r: r["captures"][0]["display"].update(rendered_viewport_pixels=[960,540]),
+            "missing_rendered_focus": lambda r: r["view_captures"].pop(),
+            "rendered_focus_leaks": lambda r: r["view_captures"][0].update(outside_clip_rgba=[163,80,59,255]),
+            "rendered_focus_pixel_mismatch": lambda r: r["view_captures"][0].update(outside_clip_pixel=[0,0]),
             "missing_timed_frame": lambda r: r["captures"][0]["rendered_timing"]["frames"].pop(30),
             "sampled_warmup_laundering": lambda r: r["captures"][0]["rendered_timing"]["frames"][29].update(phase="sample"),
             "stale_rendered_counter": lambda r: r["captures"][0]["rendered_timing"]["frames"][30].update(drawn_frame=0),
