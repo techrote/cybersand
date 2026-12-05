@@ -4,6 +4,7 @@
 from contextlib import contextmanager
 import argparse
 from collections import Counter
+from dataclasses import replace
 import hashlib
 import json
 import os
@@ -211,6 +212,30 @@ def tested_inputs(root: Path) -> dict[str, str]:
     }
 
 
+ARCHITECTURE_CASES = (
+    "test_architecture_flagships_native", "test_architecture_flagships_render",
+    "test_architecture_gameplay", "test_architecture_gameplay_reopen",
+)
+
+
+def select_architecture_cases(cases: list[runner.Case], arm: str) -> list[runner.Case]:
+    """Explicit focused scope; never substitute for full Windows coverage."""
+    if arm not in {"original", "observed"}:
+        raise ValueError("Unknown Architecture arm")
+    matched = [case for case in cases if case.name in ARCHITECTURE_CASES]
+    if Counter(case.name for case in matched) != Counter(ARCHITECTURE_CASES):
+        raise ValueError("Architecture population is missing or duplicated")
+    if not all(runner.architecture_context.windows_applicable(case) for case in matched):
+        raise ValueError("Architecture population is not fully Windows applicable")
+    if arm == "observed":
+        matched = [
+            replace(case, flags=("--script", "res://tests/probe_cumulative_architecture_recovery.gd"))
+            if case.name == "test_architecture_gameplay" else case
+            for case in matched
+        ]
+    return matched
+
+
 def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shard_index: int) -> list[runner.Case]:
     if shard_count < 1 or not 0 <= shard_index < shard_count:
         raise ValueError("Windows shard index/count must describe one valid shard")
@@ -223,7 +248,9 @@ def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shar
     if not assigned:
         raise RuntimeError("Windows shard must have at least one applicable case")
     report.update({
-        "scope": "Actual Windows headless tests, profiles, scene startup and registered Architecture/Batch graphical cases; Linux owns other rendered pixel cases",
+        "scope": ("FOCUSED Windows Architecture component; not full regression coverage"
+                  if report.get("architecture_arm") else
+                  "Actual Windows headless tests, profiles, scene startup and registered Architecture/Batch graphical cases; Linux owns other rendered pixel cases"),
         "all_discovered_case_count": len(cases), "applicable_case_count": len(selected),
         "out_of_scope_graphical_cases": [case.name for case in excluded],
         "applicable_cases": [case.name for case in selected],
@@ -290,7 +317,11 @@ def main() -> int:
                         help="same-run source-built candidate directory; retained provenance stays unchanged")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
+    parser.add_argument("--architecture-arm", choices=("original", "observed"),
+                        help="Focused four-case Architecture component; observed arm uses existing read-only probe")
     args = parser.parse_args()
+    if args.architecture_arm and (args.shard_count != 1 or args.shard_index != 0):
+        parser.error("Focused Architecture component must stay together")
     if args.shard_count < 1 or not 0 <= args.shard_index < args.shard_count:
         parser.error("--shard-index must be within the positive --shard-count")
     output = args.output.resolve()
@@ -305,6 +336,11 @@ def main() -> int:
     try:
         budget = runner.scheduling.ExecutionBudget(args.execution_seconds, started=started)
         cases = runner.discover_cases()
+        if args.architecture_arm:
+            report.update(architecture_arm=args.architecture_arm,
+                          full_regression_qualification=False,
+                          original_discovered_case_count=len(cases))
+            cases = select_architecture_cases(cases, args.architecture_arm)
         plan_cases(report, cases, shard_count=args.shard_count, shard_index=args.shard_index)
         report["execution_budget"] = budget.metadata()
         runner.write_json(output / "windows-execution.json", report)

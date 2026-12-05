@@ -211,10 +211,12 @@ func run_route(descriptor: Dictionary) -> void:
 	var start_usec:=Time.get_ticks_usec()
 	# The physical tick budget is fixed by the route. A separate finite watchdog
 	# retains stalled/failed attempts instead of waiting for a nonexistent tick.
-	var watchdog:=Time.get_ticks_msec()+mini(180000,Watchdogs.milliseconds("operation_seconds"))
+	var wall_budget_msec:=mini(180000,Watchdogs.milliseconds("operation_seconds"))
+	var watchdog:=Time.get_ticks_msec()+wall_budget_msec
 	var last_progress:=Time.get_ticks_msec()
 	var last_reported:=actor_begin
-	var stop_reason:="route-budget"
+	# Preserve the original wall and physical limits, but distinguish them.
+	var stop_reason:="route-wall-watchdog"
 	while Time.get_ticks_msec()<watchdog:
 		var view: Dictionary=wb.actor_observation(actor_id,true)
 		var tick:=int(view.get("tick",-1))
@@ -228,9 +230,11 @@ func run_route(descriptor: Dictionary) -> void:
 		if tick-last_reported>=120:
 			last_reported=tick
 			print("ARCHITECTURE_GAMEPLAY_PROGRESS ",JSON.stringify({"id":identity,"actor_tick":tick,"native_tick":native_tick(),"render_cached_native_tick":render_cached_native_tick(),"position":Witness._json(view.get("position",Vector2.ZERO)),"target_index":target_index,"contacts":contacts,"suspended":view.get("suspended",false),"fault":view.get("fault","")}))
-		if tick-actor_begin>int(descriptor.max_ticks): break
+		if tick-actor_begin>int(descriptor.max_ticks):
+			stop_reason="route-tick-budget"; break
 		var position: Vector2=view.get("position",Vector2.ZERO)
-		if not position.is_finite() or not str(view.get("fault","")).is_empty(): break
+		if not position.is_finite() or not str(view.get("fault","")).is_empty():
+			stop_reason="nonfinite-position-or-actor-fault"; break
 		if target_index<waypoints.size() and position.distance_to(Setup.point(waypoints[target_index]))<=radius:
 			waypoint_ticks.append({"index":target_index,"tick":tick,"position":[position.x,position.y]})
 			target_index+=1
@@ -257,7 +261,7 @@ func run_route(descriptor: Dictionary) -> void:
 	var record:={"id":identity,"model":"midge","definition_sha256":Catalog.definition_hash("midge"),"authored_start_sha256":Module.digest(Module.json_bytes(start)),
 		"spawn":descriptor.spawn,"waypoints":waypoints,"landing":[landing.x,landing.y],"corridor":descriptor.get("corridor",[]),"max_ticks":descriptor.max_ticks,
 		"status":outcome,"waypoints_reached":target_index,"waypoint_ticks":waypoint_ticks,"contact_samples":contacts,"command_refusals":refusals,
-		"stop_reason":stop_reason,"worker_failed":host.simulation_worker.has_failed(),"actor_fault":latest.get("fault",""),
+		"stop_reason":stop_reason,"wall_budget_msec":wall_budget_msec,"worker_failed":host.simulation_worker.has_failed(),"actor_fault":latest.get("fault",""),
 		"native_diagnostic":native_diagnostic,
 		"source_derivation":descriptor.get("source_derivation",{}),
 		"last_observation":Witness._json(latest),"workbench_frame_error":str(host.get("_workbench_frame_error")),
