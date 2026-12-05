@@ -20,10 +20,11 @@ var boundary := Boundary.new()
 # Oil, quench Lava and Fire, ignite particle Oil. See salva_cell_coupling.inc.
 var coupling_enabled := true
 var coupling_params := {"wet": true, "erode": true, "absorb": true, "lava": true, "fire": true, "ignite": true,
-	"erode_speed": 45.0}
-var coupling_stats := {"wetted": 0, "eroded": 0, "erode_fast": 0, "erode_front": 0, "absorbed_cells": 0, "absorbed_particles": 0,
+	"erode_speed": 45.0, "soaked_ticks": 120, "damp_ticks": 1800}
+var coupling_stats := {"wetted": 0, "dried": 0, "eroded": 0, "erode_fast": 0, "erode_front": 0, "absorbed_cells": 0, "absorbed_particles": 0,
 	"lava_cells": 0, "fires": 0, "quenched": 0, "ignited": 0, "native_usec": 0, "native_usec_total": 0, "applied": 0, "posted": 0}
 var _last_coupling_serial := 0
+var _wet_queue := 0
 # Calm water (2026-12-05): when no particle has moved faster than calm_speed
 # for calm_ticks completed steps, Salva runs 1 solver step per tick instead of
 # the configured count; any faster particle restores it on the next tick.
@@ -155,6 +156,7 @@ func set_particle_radius(radius: float) -> Dictionary:
 func pump() -> void:
 	_pump_boundary()
 	_consume_coupling()
+	_post_drying_only()
 	if _hybrid != null:
 		_hybrid.pump()
 		var hybrid_status: Dictionary = _hybrid.state()
@@ -506,9 +508,12 @@ func _pump_boundary() -> void:
 	# changes stream in a bounded number of chunks per frame.
 	boundary.process(4096 if not boundary.installed_once else 64, 0 if not boundary.installed_once else 2000)
 	if not boundary.added.is_empty():
-		var lifted := 0
-		for population: RefCounted in _populations(): lifted += population.displace_out_of(boundary.added)
-		boundary.added.clear()
+		# A population that cannot mutate now (a retirement awaiting its step)
+		# keeps the rectangles until the next frame.
+		var deferred := false
+		for population: RefCounted in _populations():
+			if population.displace_out_of(boundary.added) < 0: deferred = true
+		if not deferred or boundary.added.size() > 2048: boundary.added.clear()
 
 func _populations() -> Array[RefCounted]:
 	var result: Array[RefCounted] = []
@@ -572,11 +577,25 @@ func _post_coupling() -> void:
 		if oil_velocities.size() != oil_points.size(): oil_velocities.resize(oil_points.size())
 	var water_velocities: PackedVector2Array = water.velocities()
 	if water_velocities.size() != water_points.size(): water_velocities.resize(water_points.size())
-	if water_points.is_empty() and oil_points.is_empty(): return
+	# With no particles left, keep calling while wet Sand still has to dry.
+	if water_points.is_empty() and oil_points.is_empty() and _wet_queue == 0: return
 	host.simulation_worker.post_salva_coupling({"water_points": water_points, "water_velocities": water_velocities,
 		"oil_points": oil_points, "oil_velocities": oil_velocities, "radius": particle_radius,
 		"params": coupling_params, "generation": _bound_native_generation})
 	coupling_stats.posted += 1
+
+# Without particles no mechanical step completes (and none posts coupling);
+# wet Sand still has to dry, so post an empty input once per native tick.
+var _drying_posted_tick := -1
+func _post_drying_only() -> void:
+	if _wet_queue <= 0 or not coupling_enabled or host == null or host.latest_snapshot == null or not selected: return
+	if host.workbench_salva.has_owned_liquid() or (_oil_fluid != null and _oil_fluid.has_owned_liquid()): return
+	var tick: int = int(host.latest_snapshot.tick_index)
+	if tick == _drying_posted_tick: return
+	_drying_posted_tick = tick
+	host.simulation_worker.post_salva_coupling({"water_points": PackedVector2Array(), "water_velocities": PackedVector2Array(),
+		"oil_points": PackedVector2Array(), "oil_velocities": PackedVector2Array(), "radius": particle_radius,
+		"params": coupling_params, "generation": _bound_native_generation})
 
 func _consume_coupling() -> void:
 	if host == null or host.latest_snapshot == null or not selected or _rebind_needed: return
@@ -584,8 +603,9 @@ func _consume_coupling() -> void:
 	if result.is_empty() or int(result.get("serial", 0)) <= _last_coupling_serial: return
 	_last_coupling_serial = int(result.serial)
 	if int(result.get("generation", -1)) != _bound_native_generation: return
-	for key: String in ["wetted", "eroded", "erode_fast", "erode_front", "absorbed_cells", "lava_cells", "fires"]:
+	for key: String in ["wetted", "dried", "eroded", "erode_fast", "erode_front", "absorbed_cells", "lava_cells", "fires"]:
 		coupling_stats[key] += int(result.get(key, 0))
+	_wet_queue = int(result.get("wet_queue", 0))
 	_update_calm(float(result.get("max_speed", INF)))
 	coupling_stats.native_usec = int(result.get("usec", 0))
 	coupling_stats.native_usec_total += int(result.get("usec", 0))

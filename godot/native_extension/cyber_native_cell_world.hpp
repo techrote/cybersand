@@ -22,6 +22,7 @@
 
 #include <algorithm>
 #include <array>
+#include <deque>
 #include <cstdint>
 #include <memory>
 #include <thread>
@@ -382,6 +383,13 @@ private:
     // Per tile: scanned while its chunk slept (so it needs no rescan until the
     // chunk wakes or hard terrain changes).
     mutable std::vector<std::uint8_t> fluid_boundary_settled_;
+    // Salva wet Sand drying, per 64x64 tile (soaked grains keep sinking, so
+    // cell positions go stale): the tick a tile last soaked a cell. A tile
+    // untouched for soaked_ticks turns its soaked (255) Sand damp (160); after
+    // damp_ticks more, dry (0). Particle Water rewets anything still touched.
+    std::vector<std::uint64_t> salva_wet_tile_tick_;
+    std::vector<std::uint8_t> salva_wet_tile_stage_;
+    std::size_t salva_wet_cursor_ = 0;
     mutable std::uint64_t fluid_boundary_hard_revision_ = UINT64_MAX, fluid_boundary_skipped_tiles_ = 0;
     mutable const cybersand::World* fluid_boundary_world_ = nullptr;
     mutable Vector2i fluid_boundary_extent_{};

@@ -21,6 +21,7 @@ namespace {
 struct SalvaCouplingBudget {
     std::int64_t wet = 0, erode = 0, absorb = 0, lava = 0, fire = 0, ignite = 0;
 };
+constexpr std::uint16_t kSoaked = 255, kDamp = 160, kRewetBelow = 200;
 constexpr std::array<std::array<int, 2>, 8> kSalvaProbe{{
     {{0, 1}}, {{1, 1}}, {{-1, 1}}, {{1, 0}}, {{-1, 0}}, {{0, -1}}, {{1, -1}}, {{-1, -1}}}};
 }
@@ -80,6 +81,47 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
                 }
         return placed;
     };
+    // Drying first: wet tiles untouched for soaked_ticks become damp, then
+    // dry after damp_ticks more; at most 4 tile passes per call.
+    const auto tick = world_->tick_index();
+    const auto soaked_ticks = static_cast<std::uint64_t>(std::clamp(number("soaked_ticks", 120.0), 1.0, 1.0e6));
+    const auto damp_ticks = static_cast<std::uint64_t>(std::clamp(number("damp_ticks", 1800.0), 1.0, 1.0e7));
+    const auto tile_columns = static_cast<std::size_t>(width / 64), tile_count = tile_columns * static_cast<std::size_t>(height / 64);
+    if (salva_wet_tile_tick_.size() != tile_count) {
+        salva_wet_tile_tick_.assign(tile_count, 0U);
+        salva_wet_tile_stage_.assign(tile_count, 0U);
+        salva_wet_cursor_ = 0;
+    }
+    std::int64_t dried = 0, wet_tiles = 0;
+    std::array<std::uint8_t, 64 * 64> tile_cells{};
+    for (std::size_t visited = 0, passes = 0; visited < tile_count && passes < 4; ++visited) {
+        const auto index = salva_wet_cursor_;
+        salva_wet_cursor_ = (salva_wet_cursor_ + 1) % tile_count;
+        const auto stage = salva_wet_tile_stage_[index];
+        if (stage == 0U) continue;
+        const auto age = tick - salva_wet_tile_tick_[index];
+        if ((stage == 1U && age < soaked_ticks) || (stage == 2U && age < soaked_ticks + damp_ticks)) continue;
+        ++passes;
+        const auto x0 = static_cast<std::int64_t>(index % tile_columns) * 64, y0 = static_cast<std::int64_t>(index / tile_columns) * 64;
+        world_->copy_material_cells({x0, y0, 64, 64}, std::span<std::uint8_t>{tile_cells.data(), tile_cells.size()}, 64);
+        const std::uint16_t target = stage == 1U ? kDamp : 0U;
+        for (std::size_t cell = 0; cell < tile_cells.size(); ++cell) {
+            if (tile_cells[cell] != static_cast<std::uint8_t>(cybersand::Material::Sand)) continue;
+            const auto x = x0 + static_cast<std::int64_t>(cell % 64U), y = y0 + static_cast<std::int64_t>(cell / 64U);
+            const auto state = world_->stored_state_a(x, y);
+            if (state == 0U || state <= target) continue;
+            if (world_->set_cell_state(x, y, cybersand::Material::Sand, target, 0U) && target == 0U) ++dried;
+        }
+        salva_wet_tile_stage_[index] = stage == 1U ? 2U : 0U;
+    }
+    const auto soak = [this, tick, tile_columns](std::int64_t x, std::int64_t y) {
+        if (world_->stored_state_a(x, y) >= kRewetBelow) return false;
+        if (!world_->set_cell_state(x, y, cybersand::Material::Sand, kSoaked, 0U)) return false;
+        const auto tile = static_cast<std::size_t>(y / 64) * tile_columns + static_cast<std::size_t>(x / 64);
+        salva_wet_tile_tick_[tile] = tick;
+        salva_wet_tile_stage_[tile] = 1U;
+        return true;
+    };
     const double reach = radius + 1.5;
     // Sand sits inside the coarse boundary blocks, up to a block beyond the
     // particles' reach: Sand probes look that much further.
@@ -125,7 +167,9 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
             near_solid = inside(sx, sy) && solid_block(sx, sy);
         }
         for (const auto& offset : kSalvaProbe) {
-            if (!near_solid && (interest & 2U) == 0U) break;
+            // Loose grains (no solid block) still get the near probes in
+            // Sand tiles, so Sand falling through the liquid is soaked.
+            if (!near_solid && interest == 0U) break;
             const double length = (offset[0] != 0 && offset[1] != 0) ? 0.7071 : 1.0;
             const auto x = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * reach));
             const auto y = static_cast<std::int64_t>(std::floor(point.y + offset[1] * length * reach));
@@ -135,11 +179,9 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
                 const auto sx = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * sand_reach));
                 const auto sy = static_cast<std::int64_t>(std::floor(point.y + offset[1] * length * sand_reach));
                 if (inside(sx, sy) && solid_block(sx, sy) && world_->get(sx, sy) == cybersand::Material::Sand &&
-                    world_->stored_state_a(sx, sy) < 128U &&
-                    world_->set_cell_state(sx, sy, cybersand::Material::Sand, 255U, 0U)) { --budget.wet; ++wetted; }
+                    soak(sx, sy)) { --budget.wet; ++wetted; }
             } else if (material == cybersand::Material::Sand) {
-                if (wet && budget.wet > 0 && world_->stored_state_a(x, y) < 128U &&
-                    world_->set_cell_state(x, y, cybersand::Material::Sand, 255U, 0U)) { --budget.wet; ++wetted; }
+                if (wet && budget.wet > 0 && soak(x, y)) { --budget.wet; ++wetted; }
             } else if (material == cybersand::Material::Water) {
                 if (absorb && budget.absorb > 0) {
                     world_->set(x, y, cybersand::Material::Empty);
@@ -260,6 +302,9 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     result["quenched"] = quenched;
     result["ignited"] = ignited;
     result["wetted"] = wetted;
+    result["dried"] = dried;
+    for (const auto stage : salva_wet_tile_stage_) wet_tiles += stage != 0U ? 1 : 0;
+    result["wet_queue"] = wet_tiles;
     result["eroded"] = eroded;
     result["erode_fast"] = erode_fast;
     result["erode_front"] = erode_front;

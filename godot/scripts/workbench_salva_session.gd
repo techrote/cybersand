@@ -233,27 +233,49 @@ func set_collision_groups(layer: int, mask: int) -> void:
 		_fluid.set("collision_mask", mask if mask > 0 else 1)
 
 # Lifts particles out of newly solid boundary rectangles (Sand landing on the
-# liquid): each covered particle moves to just above its rectangle and keeps
-# no downward speed. Called between steps; the population count is unchanged.
+# liquid). The backend has no in-place move (set_points_and_velocities
+# appends, measured 2026-12-05, and delete_points takes effect at the next
+# step), so a lift is a relocation: lifted copies are added now, just above
+# their rectangle and with no downward speed, and the covered originals are
+# retired through the ordinary deferred retirement. The count is unchanged
+# after the next step. Returns -1 when the population cannot mutate now (the
+# caller keeps the rectangles for later), else the number lifted.
 func displace_out_of(rectangles: Array[Rect2]) -> int:
-	if not is_instance_valid(_fluid) or _prepared_step >= 0 or not _fault.is_empty() or rectangles.is_empty(): return 0
+	if rectangles.is_empty(): return 0
+	if not is_instance_valid(_fluid): return 0
+	if _authority != "external" or not _mutation_ready(): return -1
 	var hits := {}
 	for rectangle: Rect2 in rectangles:
 		var found: Variant = _fluid.call("get_particles_in_aabb", Rect2(rectangle.position - Vector2.ONE * _radius * 0.5, rectangle.size + Vector2.ONE * _radius))
 		for index: int in found:
-			if not hits.has(index): hits[index] = rectangle
+			if index >= 0 and index < _points.size() and not hits.has(index): hits[index] = rectangle
 	if hits.is_empty(): return 0
-	var points: PackedVector2Array = _fluid.call("get_points")
 	var velocities: PackedVector2Array = _fluid.call("get_velocities")
+	var indices := PackedInt32Array()
+	var lifted := PackedVector2Array()
+	var lifted_velocities := PackedVector2Array()
 	for index: int in hits:
-		if index < 0 or index >= points.size(): continue
 		var rectangle: Rect2 = hits[index]
-		points[index] = Vector2(points[index].x, rectangle.position.y - _radius)
-		velocities[index] = Vector2(velocities[index].x, minf(velocities[index].y, 0.0))
-	_fluid.call("set_points_and_velocities", points, velocities)
-	_points = points
-	displaced += hits.size()
-	return hits.size()
+		indices.append(index)
+		lifted.append(Vector2(_points[index].x, rectangle.position.y - _radius))
+		var velocity: Vector2 = velocities[index] if index < velocities.size() else Vector2.ZERO
+		lifted_velocities.append(Vector2(velocity.x, minf(velocity.y, 0.0)))
+	indices.sort()
+	_fluid.call("add_points_and_velocities", lifted, lifted_velocities)
+	var before := _expected_count
+	_observe()
+	if not _fault.is_empty() or _points.size() != before + lifted.size():
+		_quarantine("lift_admission_unconfirmed")
+		return 0
+	_expected_count = _points.size()
+	_created += lifted.size()
+	_population_revision += 1
+	var receipt: Dictionary = request_retirement(indices, _population_revision)
+	if not receipt.get("accepted", false):
+		_quarantine("lift_retirement_refused")
+		return 0
+	displaced += lifted.size()
+	return lifted.size()
 
 # Top (minimum y) of this population's particles within half_width of x, or
 # INF when the column holds none. Uses the backend's spatial query.

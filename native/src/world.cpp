@@ -3794,6 +3794,12 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                           effects);
     };
     const auto fall_as_powder = [this, material, x, y, direction, effects]() {
+        // Soaked Sand (state_a 255, set by particle Water it is sinking
+        // through) falls on alternate ticks: it drifts down through liquid.
+        // Strict alternation (not a random skip) never leaves a lone grain
+        // quiet long enough for its chunk to sleep mid-fall.
+        if (material == Material::Sand && state_a(x, y) >= 250U &&
+            ((tick_index_ + static_cast<std::uint64_t>(x)) & 1U) != 0U) return false;
         if (try_move(material, x, y, x, y + 1, true, effects)) return true;
         // Wet Sand (state_a set by Salva particle Water, 2026-12-05) clumps:
         // it falls straight down but slides sideways only 1 time in 16, so

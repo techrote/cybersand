@@ -231,7 +231,14 @@ Status: **experimental, Draft**. The owner asked for Water pushing or washing Sa
   - The result rides the next snapshot (`salva_coupling`, with a serial). The host consumes it once.
   - Particles are skipped when the boundary scan's per-tile flags show no granular or liquid/fire cells nearby. Sand work runs only next to a solid block.
 - **Effects** (each with a per-call budget):
-  - **Wet Sand.** Sand touched by particle Water gets `state_a` 255. The Sand kernel lets wet Sand slide sideways only 1 time in 16, so it holds steep banks. The render state byte now projects Sand `state_a`, and the palette shader darkens wet Sand.
+  - **Wet Sand.** Sand touched by particle Water is soaked (`state_a` 255). The Sand kernel lets wet Sand slide sideways only 1 time in 16, so it holds steep banks. The render state byte now projects Sand `state_a`, and the palette shader darkens wet Sand.
+  - **Sinking.** Soaked Sand falls on alternate ticks, so it drifts down through the liquid. Strict tick-parity alternation (not a random skip) never leaves a lone grain quiet long enough for its chunk to sleep mid-fall.
+    - A 40×10 Sand drop settled after 165 ticks through air and 237–264 through particle Water.
+    - Newly packed Sand lifts the covered particles, so Water rises above the bed.
+  - **Drying** (per 64×64 tile, because soaked grains keep sinking and cell positions go stale). A tile records the tick it last soaked a cell. After `soaked_ticks` (120) without new contact, its soaked Sand turns damp (160): still dark and clumping, no longer slow. After `damp_ticks` (1,800) more, it is dry.
+    - At most 4 tile passes per call.
+    - Sand still touching particle Water is re-soaked (anything under 200).
+    - With no particles left, the host keeps posting empty coupling inputs once per native tick until no tile is wet.
   - **Washing.** A particle faster than `erode_speed` (45 cells/s) that touches a movable granular cell lifts it. With probability rising to certain at twice the threshold, the grain moves downstream and up, else straight up, else back. Native gravity resettles it where the stream lets it fall. Contact is by shear: grains usually lie along the stream, not ahead of it.
   - **Absorption.** Native Water or Oil cells touching their particle liquid are removed and reported per 2r bucket. The host pools them into 4r buckets. Every (2r)² cells become one particle, placed on top of the local particle column.
   - **Lava.** Particle Water touching Lava turns every touched Lava cell to Stone, releases Steam and is consumed.
@@ -244,9 +251,14 @@ Status: **experimental, Draft**. The owner asked for Water pushing or washing Sa
 - **Calm water.** The coupling result also reports the fastest particle speed. After 45 completed steps with every particle below 24 cells/s, Water and Oil run 1 solver step per tick. Any faster particle restores the configured steps on the next result. Hybrid Water keeps its own segments. `--salva-no-calm-steps` turns it off.
   - In a resting basin it engaged at about 800 ticks and cut the physics step from about 1.4 to 1.0 ms (headless).
   - On water-silly-adv2 it never engages, because the canvas keeps draining. It is a small win for settled worlds only.
+- **Lift is a relocation.** The backend has no in-place move: `set_points_and_velocities` and `set_points` append (measured), and `delete_points` takes effect at the next step. Lifted copies are therefore added immediately, and the covered originals are retired through the ordinary deferred retirement. A population with a retirement still awaiting its step keeps the rectangles for the next frame.
+  - The first lift implementation called `set_points_and_velocities`. It duplicated the lifted particles and tripped the `completed_particle_population_mismatch` quarantine when Sand sank into Water. `godot/tests/test_workbench_salva_wet_sand.gd` covers this path.
+- **Final cost** (windowed, packaged launch settings, 900 ticks, worker-side coupling and boundary times in parentheses):
+  - Blocky adv2 copy with a Sand bed (`setup-water-silly-adv2-clean-sand.json`): radius 5 at 10.6 ms (coupling 0.25 ms, boundary scan 0.42 ms); radius 3 at 14.1 ms (0.38 ms, 0.49 ms).
+  - Brushed water-silly-adv2: radius 5 at 12.2 ms; radius 3 at 15.6 ms.
+  - Moving and soaking Sand keeps its chunks awake, so the boundary scan costs more on Sand canvases than on bare terrain.
 - **Not yet.**
-  - Wet Sand does not dry.
-  - Falling Sand is not slowed by particle Water.
+  - A wet grain that leaves its tile without being re-soaked stays wet.
   - Absorption remainders below one particle per 4r bucket stay pending.
   - Native Water touching a particle body is drained into it rather than balanced by pressure.
 
