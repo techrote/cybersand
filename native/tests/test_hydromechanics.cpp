@@ -105,8 +105,48 @@ void wet_flow_witnesses() {
     resting.surface({-5,0},{-1,0},10,.25,partial);
     check(resting.finish().resistance.x>0.,"partially immersed surface still receives current momentum");
 }
+void planing_witnesses() {
+    const auto trial=[](double gain, double angle, double speed, double fraction, Vec water={}, double omega=0.) {
+        auto a=response({speed+water.x,water.y},omega);
+        a.config.planing=gain;
+        a.body.rotation=angle;
+        // Reconstruct the accumulator after setting immutable orientation/config.
+        Accumulator sample(a.config,a.body);
+        sample.volume({0,0},200.,fraction);
+        const Vec down{-std::sin(angle),std::cos(angle)};
+        sample.surface({8.,4.},down,20.,fraction,water);
+        return sample.finish();
+    };
+    const auto control=trial(0.,-.2,60.,.5), active=trial(1.,-.2,60.,.5);
+    check(length(control.planing_impulse)==0. && control.planing_torque==0.,"legacy default has no dynamic planing correction");
+    check(active.planing_impulse.y<0. && active.planing_impulse.x<0.,"wet inclined keel adds lift and forward resistance");
+    check(active.buoyancy.x==control.buoyancy.x && active.buoyancy.y==control.buoyancy.y,"hydrostatic displacement unchanged by planing");
+    check(active.planing_torque<0.,"off-centre keel pressure supplies real moment");
+    check(length(trial(1.,-.2,60.,0.).planing_impulse)==0.,"dry keel has no planing");
+    check(length(trial(1.,-.2,60.,1.).planing_impulse)==0.,"fully submerged keel has no free-surface correction");
+    check(length(trial(1.,-.2,12.,.5).planing_impulse)==0.,"low forward speed has no planing");
+    check(length(trial(1.,-.2,-60.,.5).planing_impulse)==0.,"reverse motion has no forward planing");
+    check(length(trial(1.,.2,60.,.5).planing_impulse)==0.,"separating keel has no planing");
+    check(length(trial(1.,3.0,-60.,.5).planing_impulse)==0.,"inverted keel has no upright assistance");
+    check(length(trial(1.,-.2,0.,.5,{60.,0.}).planing_impulse)==0.,"co-moving water has no planing");
+    check(length(trial(1.,-.2,60.,.5,{31.,-12.}).planing_impulse-active.planing_impulse)<1e-9,"planing is frame covariant");
+    const auto extreme=trial(1.,-.6,2000.,.5);
+    check(std::isfinite(extreme.planing_torque) && length(extreme.planing_impulse)<=.45*3.5*156./60.+1e-9,"dynamic impulse is bounded by sampled hull weight");
+    for (double angle:std::array<double,5>{-.6,-.3,-.1,0.,.3})
+        for (double speed:std::array<double,5>{20.,40.,60.,120.,300.}) {
+            const auto q=trial(1.,angle,speed,.5,{},.3);
+            const auto v=Vec{speed,0}+q.resistance*(1./3.5);
+            const double w=.3+q.resistance_torque/700.;
+            check(energy(v,w,3.5,700.)<=energy({speed,0},.3,3.5,700.)+1e-8,"still-water combined resistance remains dissipative");
+        }
+    Config invalid{true,.02,1.,1.,1.01};
+    check(!valid(invalid),"planing coefficient above one refused");
+    invalid.planing=NAN;
+    check(!valid(invalid),"nonfinite planing coefficient refused");
+}
 int main() {
     geometry_witnesses();
+    planing_witnesses();
     wet_flow_witnesses();
     auto calm=response();
     calm.volume({-4,2},40,.5); calm.volume({4,2},40,.5);

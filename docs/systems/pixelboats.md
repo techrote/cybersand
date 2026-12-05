@@ -62,6 +62,7 @@ boat action active.
 | Brace | Left Shift | Bounded angular damping while held |
 | Kick | F | Cooldown-limited stern impulse |
 | Drop Weight | G | Release an existing physical payload body |
+| Recover cargo | Hold H | Finite winch on the nearest own released payload; release H to stop |
 | Drogue | C | Deploy/retrieve the physical drag device |
 | Bilge | V | Toggle discharge of owned internal cellular Water |
 | Physics Lab | F9 / panel entry | Live parameters, plots, experiments and explicit export |
@@ -136,6 +137,20 @@ mass. Detached bodies remain in the ordinary actor roster, interact with native
 materials and are cleaned up with that roster. Full reset retires bodies, joints,
 callbacks and native ownership together. Saved voyages reconstruct equipment
 state and carrying topology on fresh owners before continuing simulation.
+
+## Experimental cargo recovery (#940)
+
+The held H control selects an existing detached payload belonging to the same
+vessel within 48 cells of its cradle. A bounded 160-force unilateral
+spring-damper pulls the actual two bodies toward each other with equal and
+opposite forces and their corresponding COM moments. A cable beyond 64 cells
+is released. Capture requires the actual payload to be within 4.5 cells, with
+low relative point speed and angular-speed difference; the original two
+carrying pins rebind at the retained pose. No body is respawned or relocated.
+Release, input cancellation, or simultaneous Drop clears the transient winch;
+only the existing detached roster/joints persist. This is own-cargo recovery,
+not cross-vessel towing, arbitrary cargo ownership transfer, or completed
+physical voyage qualification.
 
 ## Cellular flooding and bilge
 

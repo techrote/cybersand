@@ -392,6 +392,39 @@ func lifecycle_witnesses() -> void:
 		if not start_boat() or not steps(90) or not pulse("drop") or not pulse("anchor") or not pulse("drogue"): return
 		check(session._rigs[0].bodies().size()==5,"repeat teardown/recreation retains exact bounded body roster")
 
+func cargo_recovery_witness() -> void:
+	chosen_model=&"pixelboat_platform"
+	if not start_boat() or not steps(240): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var equipment: RefCounted=rig._boat_runtime.equipment
+	var start: Vector2=session.observation(0).position
+	var original_mass: float=rig.pixelboat_state().attached_mass
+	var body: RigidBody2D=rig.bodies()[1]
+	var identity: RID=body.get_rid()
+	var payload_mass: float=body.mass
+	var conserved: String=world.get_wave_flow_status().water_quantity
+	if not steps(60,{"move":Vector2.UP,"boat":{"brace":true}}) or not steps(90): return
+	var progress: float=Vector2(session.observation(0).position).x-start.x
+	check(progress>5.0,"engineering platform transports existing physical payload")
+	if not pulse("drop") or not steps(18): return
+	check(rig._detached.has(1) and rig.physical_joint_count()==6 and body.get_rid()==identity,"transported cargo is released as the same actual body")
+	var peak_load: float=0.0
+	var recovered: bool=false
+	for tick: int in 360:
+		if not real_step({"boat":{"recover":true,"brace":true}}): return
+		peak_load=maxf(peak_load,float(equipment.cargo_load))
+		if not rig._detached.has(1):
+			recovered=true
+			break
+	check(recovered and rig.physical_joint_count()==8 and body.get_rid()==identity and body.mass==payload_mass,"finite winch recovers the released payload with original identity and mass")
+	check(peak_load>0.0 and peak_load<=160.0001,"real finite cargo winch is exercised")
+	check(is_equal_approx(float(rig.pixelboat_state().attached_mass),original_mass),"recovery restores attached mass without duplication")
+	if not real_step(): return
+	check(equipment.cargo_target==-1 and equipment.cargo_load==0.0,"releasing held recovery neutralizes winch")
+	check(world.get_wave_flow_status().water_quantity==conserved,"cargo operation retains exact closed-basin Water")
+	metrics.cargo_recovery={"travel":progress,"peak_load":peak_load,"captured":recovered,"recoveries":equipment.cargo_recoveries,"same_body":body.get_rid()==identity}
+	chosen_model=Boat.ID
+
 func run() -> void:
 	pure_witnesses()
 	if "--pure" in OS.get_cmdline_user_args():
@@ -415,6 +448,7 @@ func run() -> void:
 	if failures==0: compound_witness()
 	if failures==0: multiple_vessel_witness()
 	if failures==0: lifecycle_witnesses()
+	if failures==0: cargo_recovery_witness()
 	if session!=null:
 		session.close()
 		session.free()

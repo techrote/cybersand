@@ -54,8 +54,10 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             if (row["hydromechanics"].get_type()!=Variant::DICTIONARY ||
                 row.get("hydromechanical_probe",Variant()).get_type()!=Variant::VECTOR2) return false;
             const Dictionary hydro=row["hydromechanics"];
-            if (hydro.size()!=3 || !hydro.has("density") || !hydro.has("drag") || !hydro.has("slam")) return false;
-            next_owner.hydro={true,number(hydro,"density"),number(hydro,"drag"),number(hydro,"slam")};
+            if ((hydro.size()!=3 && (hydro.size()!=4 || !hydro.has("planing"))) ||
+                !hydro.has("density") || !hydro.has("drag") || !hydro.has("slam")) return false;
+            next_owner.hydro={true,number(hydro,"density"),number(hydro,"drag"),number(hydro,"slam"),
+                hydro.has("planing")?number(hydro,"planing"):0.};
             next_owner.hydro_probe=row["hydromechanical_probe"];
             if (row.has("hydromechanical_com_offset")) {
                 if (row["hydromechanical_com_offset"].get_type()!=Variant::VECTOR2) return false;

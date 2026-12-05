@@ -134,7 +134,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     };
     cybersand::hydro::Accumulator accumulation{owner.hydro,
         {{body.com.x,body.com.y},{body.velocity.x,body.velocity.y},body.angular_velocity,
-         body.mass,body.inertia,owner.gravity,body.dt}};
+         body.mass,body.inertia,owner.gravity,body.dt,body.rotation}};
     for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
         const auto& shape=current_bodies_[proxy];
         const double c=std::cos(shape.rotation),s=std::sin(shape.rotation);
@@ -233,6 +233,9 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     value["impulse"]=sampled_vec(result.impulse.x,result.impulse.y); value["torque"]=result.torque;
     value["buoyancy_impulse"]=sampled_vec(result.buoyancy.x,result.buoyancy.y);
     value["resistance_impulse"]=sampled_vec(result.resistance.x,result.resistance.y);
+    value["planing_impulse"]=sampled_vec(result.planing_impulse.x,result.planing_impulse.y);
+    value["planing_torque"]=result.planing_torque;
+    value["planing_coefficient"]=owner.hydro.planing;
     value["buoyancy_torque"]=result.buoyancy_torque; value["resistance_torque"]=result.resistance_torque;
     value["wet_area"]=result.wet_area; value["area"]=result.area; value["wetted_surface"]=result.wetted_surface;
     value["mean_flow"]=sampled_vec(result.flow.x,result.flow.y); value["propulsor_wetness"]=propulsor;

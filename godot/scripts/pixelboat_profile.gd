@@ -42,8 +42,12 @@ static func boat_defaults() -> Dictionary:
 		"tether_damping":28.0,"tether_max_force":3500.0,"break_threshold":5000.0,"drogue_drag":8.0,"reel_speed":24.0}
 
 
-static func hydro_defaults() -> Dictionary:
-	return {"density":0.02, "drag":1.0, "slam":1.0}
+static func hydro_defaults(id: StringName = ID) -> Dictionary:
+	var value := {"density":0.02, "drag":1.0, "slam":1.0}
+	# New rescue hull only. All five predecessor definitions and equipment
+	# retain the original hydro coefficient set.
+	if id==&"pixelboat_rescue": value["planing"]=0.65
+	return value
 
 
 static func _range(value: Variant, low: float, high: float) -> bool:
@@ -68,10 +72,11 @@ static func resolved_tuning(value: Dictionary) -> Dictionary:
 
 
 static func validate_hydro(value: Variant) -> String:
-	if not value is Dictionary or value.size()!=3 or not value.has_all(["density","drag","slam"]):
+	if not value is Dictionary or (value.size()!=3 and (value.size()!=4 or not value.has("planing"))) or not value.has_all(["density","drag","slam"]):
 		return "Water-body tuning requires density, drag and entry resistance."
 	if not _range(value.density,0.002,0.08) or not _range(value.drag,0.0,4.0) or not _range(value.slam,0.0,4.0):
 		return "Water density must be 0.002–0.08; drag and entry resistance must be 0–4."
+	if value.has("planing") and not _range(value.planing,0.0,1.0): return "Planing correction must be 0–1."
 	return ""
 
 
@@ -156,7 +161,7 @@ static func definition(id: StringName = ID) -> Dictionary:
 		"description":"Compact stepped-hull motorboat with distributed flotation, stern propulsion and free pitching. Pilot the actual simulated water.",
 		"color":colour,"channels":["movement","effort","trim","boat"],
 		"controller_id":"pixelboats/hydromechanics/v3","equipment_preparation":"none","equipment_managed":true,
-		"hydromechanics":hydro_defaults(),"boat":tuning,"boat_thrust":float(vessel.thrust),"propulsor_mount":mount,
+		"hydromechanics":hydro_defaults(id),"boat":tuning,"boat_thrust":float(vessel.thrust),"propulsor_mount":mount,
 		"boat_equipment":{"anchor_attachment":Vector2(17,-3)*scale-centroid,"drogue_attachment":Vector2(-23,-2)*scale-centroid,
 			"ballast_capacity":float(vessel.ballast_capacity),"ballast_travel":11.0*scale.x,"ballast_height":2.0*scale.y,"hull_bounds":hull_bounds},
 		"parts":parts,"joints":joints,"mounts":[],"part_count":parts.size(),

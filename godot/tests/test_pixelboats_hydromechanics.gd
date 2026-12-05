@@ -59,9 +59,10 @@ func sample_at(position: Vector2, velocity: Vector2 = Vector2.ZERO, angle: float
 			"gravity":156.0,"external_drive":false,"hydromechanics":Boat.hydro_defaults(),"hydromechanical_probe":Vector2(-14,3)}]}
 
 
-func native_response(position: Vector2, velocity: Vector2 = Vector2.ZERO, angle: float = 0.0, wave: bool = true) -> Dictionary:
+func native_response(position: Vector2, velocity: Vector2 = Vector2.ZERO, angle: float = 0.0, wave: bool = true, planing: float = 0.0) -> Dictionary:
 	world=ClassDB.instantiate(&"CyberNativeCellWorld")
 	var sample := sample_at(position,velocity,angle)
+	if planing>0.0: sample.bodies[0].hydromechanics["planing"]=planing
 	if not check(prepare(sample,wave),"prepare native hydro body"): return {}
 	if not check(world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,1,1,true),"native hydro sample accepted"): return {}
 	var packet: Dictionary=world.workbench_coupling_results()
@@ -124,6 +125,18 @@ func static_witnesses() -> void:
 		invalid.bodies[0].hydromechanics=bad
 		world=ClassDB.instantiate(&"CyberNativeCellWorld")
 		check(not prepare(invalid),"native rejects malformed/nonfinite hydro profile")
+	# Actual native adapter reads a prescribed moving, inclined hull against
+	# real Water. This is a force receipt witness, not free vessel navigation.
+	var planing:=native_response(Vector2(128,96),Vector2(60,0),-0.2,true,1.0)
+	var no_planing:=native_response(Vector2(128,96),Vector2(60,0),-0.2,true)
+	if not planing.is_empty() and not no_planing.is_empty():
+		check(Vector2(planing.planing_impulse).y<0.0 and float(planing.planing_coefficient)==1.0,"native wet inclined keel reports actual dynamic lift")
+		check(Vector2(no_planing.planing_impulse)==Vector2.ZERO,"native opt-out leaves no added planing impulse")
+		check(Vector2(planing.buoyancy_impulse).distance_to(Vector2(no_planing.buoyancy_impulse))<0.001,"planing does not alter hydrostatic displacement")
+	var planing_dry:=native_response(Vector2(128,70),Vector2(60,0),-0.2,true,1.0)
+	var planing_deep:=native_response(Vector2(128,125),Vector2(60,0),-0.2,true,1.0)
+	if not planing_dry.is_empty() and not planing_deep.is_empty():
+		check(Vector2(planing_dry.planing_impulse).length()<0.00001 and Vector2(planing_deep.planing_impulse).length()<0.00001,"dry and fully submerged native receipts have no free-surface correction")
 	var maximum:=sample_at(Vector2(190,128),Vector2.ZERO,PI/4.0)
 	maximum.states[4]=128.0; maximum.states[5]=128.0
 	maximum.geometry=PackedFloat64Array([0,0,128,128])

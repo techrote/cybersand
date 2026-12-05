@@ -87,7 +87,7 @@ func mount(workbench: Control) -> void:
 	wb._button(strip,"Open voyage…",persistence.choose_open)
 	_view_button = wb._button(strip,"Boating view",func() -> void: set_pilot_view(not _pilot_view))
 	metrics.text = "W/S thrust · A/D torque · Ctrl Pump · Space Unweight · X Anchor · F Kick · F9 Lab"
-	metrics.tooltip_text = Boat.controls()+" Brush / Eraser remain available during play."
+	metrics.tooltip_text = Boat.controls()+" Hold H to winch your nearest released payload back to its cradle. Brush / Eraser remain available during play."
 	strip.add_child(metrics)
 	navigation = Navigation.new()
 	strip.add_child(navigation)
@@ -379,7 +379,7 @@ func _profile_options(id: String, model: StringName = Boat.ID) -> Dictionary:
 	var options := Setup.DEFAULT_OPTIONS.duplicate(true)
 	options.mass_multiplier = profile.get("mass",1.0)
 	options.inertia_multiplier = profile.get("inertia",1.0)
-	options["hydromechanics"] = Boat.hydro_defaults()
+	options["hydromechanics"] = Boat.hydro_defaults(model)
 	options.hydromechanics.drag = profile.get("drag",1.0)
 	options.hydromechanics.slam = profile.get("slam",1.0)
 	options["boat"] = Boat.definition(model).get("boat",Boat.boat_defaults()).duplicate(true)
@@ -397,7 +397,12 @@ func apply_hull_fields() -> bool:
 	var options: Dictionary = wb.actor(wb.applied,id).options.duplicate(true)
 	options.mass_multiplier = mass.value
 	options.inertia_multiplier = inertia.value
-	options["hydromechanics"] = {"density":float(Boat.hydro_defaults().density)*flotation.value,"drag":drag.value,"slam":slam.value}
+	var model := StringName(str(wb.actor(wb.applied,id).get("model",Boat.ID)))
+	var hydro: Dictionary = options.get("hydromechanics",Boat.hydro_defaults(model)).duplicate(true)
+	hydro.density=float(Boat.hydro_defaults().density)*flotation.value
+	hydro.drag=drag.value
+	hydro.slam=slam.value
+	options["hydromechanics"]=hydro
 	var rig: Variant = selected_rig()
 	options["boat"] = rig.pixelboat_state().get("parameters",options.get("boat",Boat.boat_defaults())).duplicate(true) if rig != null else options.get("boat",Boat.boat_defaults()).duplicate(true)
 	options.boat.thrust_multiplier = thrust.value
@@ -511,7 +516,9 @@ func refresh(context: Dictionary) -> void:
 			str(mechanics.get("anchor_state","stowed")),str(mechanics.get("drogue_state","stowed")),
 			float(mechanics.get("ballast",0)),float(mechanics.get("trim",0)),int(mechanics.get("payload_count",0)),
 			float(mechanics.get("water_mass",0)),"on" if bool(flood.get("bilge",false)) else "off"]
-	metrics.tooltip_text = _status+"\nNative tick rate is measured independently of rendering. Reset boat retains evolved Water; Restore start rebuilds the authored scene."
+		if int(mechanics.get("cargo_target",-1))>=0:
+			metrics.text+=" · Cargo winch %.0f" % float(mechanics.get("cargo_load",0.0))
+	metrics.tooltip_text = _status+"\nHold H to recover nearby released payloads. Release H to stop the winch. Native tick rate is measured independently of rendering. Reset boat retains evolved Water; Restore start rebuilds the authored scene."
 
 func _load_preferences() -> void:
 	var config := ConfigFile.new()

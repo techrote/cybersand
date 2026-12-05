@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "mission": "PIXELBOATS-HYDRODYNAMIC-RENAISSANCE-003",
-  "checkpoint": 2,
+  "checkpoint": 3,
   "disposition": "Draft/HOLD pending owner physical Windows evaluation",
   "principal_canvas_height_width": [
     1024,
     8192
   ],
-  "purpose": "Cumulative checkpoint 01 plus exact-state compartment relaxation fast paths. Preserve 78,020 existing compartment checks; add 36,000 per-tick exact grid comparisons and 12,000 exact exchange ledger checks. Run all original application, native, graphical, voyage and extracted Windows evaluator gates at this exact source. Draft/HOLD; no promotion."
+  "purpose": "Cumulative checkpoints 01–02 plus opt-in native exposed-keel free-surface planing pressure, actual receipt validation and prescribed native witnesses; physical own-payload winch recovery and transport/release/recovery witness; preserve all predecessor test families, source and independently extracted Windows evaluator gates. Draft/HOLD; no promotion."
 }
