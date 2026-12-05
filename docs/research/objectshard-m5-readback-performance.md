@@ -134,3 +134,16 @@ masked cells, absent chunks, sparse chunks outside the directory and three
 chunk sizes. It explicitly reports the catalogue size: the local qualified
 M5 descendant has 132 slots. This does not claim execution of the separate
 198-slot cumulative catalogue.
+
+The [stored-payload local qualification](../audits/objectshard-m5-destruction-renaissance-002/stored-payload-local.json)
+binds this query to implementation ae16588e and an exploratory GCC 14.2 runtime.
+It records 20,268 parity checks under both optimization and ASan/UBSan,
+182,144 checks across the complete original native ObjectShard suite plus the
+two added fixtures, and 40,245 actual-engine checks. The unchanged chemistry,
+partial-credit, lifecycle and synthesis readers pass alongside the new
+interruption and mutation-isolation readers. A local four-run ABBA comparison
+retains exact sampled traces and reduces pooled whole-owner medians from
+4,978 to 4,661 microseconds for mixed debris and from 9,574.5 to 9,041 for
+4,096 claims. Mixed and dense p99 results regress in this run, so these median
+observations do not establish a general tail-latency improvement. Pinned
+hosted comparison and Windows qualification remain separate obligations.
