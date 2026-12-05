@@ -46,7 +46,10 @@ static func metadata(id: String) -> Dictionary:
 # Independent, portable integer lanes. Avoid global RNG and floating-point
 # noise decisions, including when a new decorative layer is added later.
 static func _lane(seed: int, index: int, salt: int, limit: int) -> int:
-	return posmod(seed * 48271 + index * 69621 + salt * 104729, 2147483647) % limit
+	var value := (seed ^ (index * 0x45d9f3b) ^ (salt * 0x119de1f3)) & 0x7fffffff
+	value = ((value ^ (value >> 16)) * 0x45d9f3b) & 0x7fffffff
+	value = ((value ^ (value >> 16)) * 0x45d9f3b) & 0x7fffffff
+	return (value ^ (value >> 16)) % limit
 
 static func _triangle(x: int, period: int, amplitude: int) -> int:
 	var phase := posmod(x, period)
@@ -250,8 +253,9 @@ static func source(id: String, requested_seed: int = -1) -> Dictionary:
 				var inset := 260 + tier * 126
 				var y := ground - 80 - tier * 102
 				_r(p, inset, y, w - 2 * inset, 24, 98)
-				_r(p, inset + 24, y + 24, 28, 80, 13)
-				_r(p, w - inset - 52, y + 24, 28, 80, 13)
+				var pier_depth := 128 if tier == 0 else 80
+				_r(p, inset + 24, y + 24, 28, pier_depth, 13)
+				_r(p, w - inset - 52, y + 24, 28, pier_depth, 13)
 				_r(s, inset, y + 26, w - 2 * inset, 74, 57)
 				for x: int in range(inset + 16, w - inset - 18, 44):
 					_r(s, x, y - 20, 18, 20, 98)
@@ -300,8 +304,8 @@ static func source(id: String, requested_seed: int = -1) -> Dictionary:
 			_basin(p, 620, ground - 116, 460, 132, 8, 101)
 			for x: int in [250, 1180, 1550]:
 				_r(p, x, ground - 200, 180, 18, 100)
-				_r(p, x, ground - 182, 20, 200, 100)
-				_r(p, x + 160, ground - 182, 20, 200, 100)
+				_r(p, x, ground - 182, 20, 230, 100)
+				_r(p, x + 160, ground - 182, 20, 230, 100)
 				_frame(s, x, ground - 500, 240, 380, 18, 100)
 				_r(s, x + 52, ground - 456, 136, 38, 131)
 				_r(s, x + 90, ground - 610, 60, 110, 65)
@@ -334,8 +338,10 @@ static func source(id: String, requested_seed: int = -1) -> Dictionary:
 			skyline_accent = 97
 			for x: int in range(230, w - 250, 240):
 				_r(p, x, ground - 94, 204, 24, 98)
-				_r(p, x + 10, ground - 70, 24, 96, 13)
-				_r(p, x + 170, ground - 70, 24, 96, 13)
+				_r(p, x + 10, ground - 70, 24, 118, 13)
+				_r(p, x + 170, ground - 70, 24, 118, 13)
+				_r(p, x + 42, ground - 134, 6, 40, 46)
+				_r(p, x + 156, ground - 134, 6, 40, 46)
 				_r(p, x + 52, ground - 108, 94, 14, 109)
 				_r(p, x + 78, ground - 112, 2, 4, 19)
 				_arch(s, x, ground - 540, 216, 100, 286, 16, 98)
@@ -356,7 +362,7 @@ static func source(id: String, requested_seed: int = -1) -> Dictionary:
 			for x: int in range(240, w - 190, 210):
 				var yy := ground - 140 - _lane(seed, x, 29, 300)
 				_r(p, x, yy, 156, 22, 100)
-				_r(p, x + 24, yy + 22, 16, 84, 13)
+				_r(p, x + 24, yy + 22, 16, ground + 52 - yy - 22, 13)
 				_r(s, x, 300, 40, yy - 250, 101)
 				for vein: int in 5:
 					_r(s, x + 12 + vein * 7, yy - 50 - vein * 22, 8, 58, 122)
@@ -416,6 +422,13 @@ static func source(id: String, requested_seed: int = -1) -> Dictionary:
 	p = terrain
 	layers.play = p
 	_horizon(b, w, ground - 60, seed, mountain, distant, skyline_accent)
+	if id in ["industrial-valley", "coastal-megastructure", "abandoned-research-city", NATIVE_ID]:
+		for x: int in range(96, w - 150, 192):
+			var high := 150 + _lane(seed, x, 51, 245)
+			var width := 90 + _lane(seed, x, 52, 55)
+			_r(b, x, ground - high, width, high, 130)
+			_r(b, x + width / 3, ground - high - 28, width / 3, 28, 64)
+			_windows(b, x, ground - high, width, high, seed + x, 72)
 	# Sparse foreground/effects framing, never a physical obstacle.
 	for x: int in [34, w - 64]:
 		_r(e, x, ground - 100, 20, 160, 130)

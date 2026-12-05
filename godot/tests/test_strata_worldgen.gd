@@ -60,6 +60,10 @@ func _initialize() -> void:
 		var corrupted := raw.duplicate(true)
 		corrupted.play_rectangles[0][0] = 0
 		check(not Recipes.validate_source(corrupted,id,Gallery.ids(),Gallery.GENERATOR,1).is_empty(), id + " rejects boundary mutation")
+	for id: String in ["industrial-valley", "ancient-mountain-citadel", "deep-geological-cavern"]:
+		for edge_seed: int in [0, Gallery.MAX_SEED]:
+			var edge := Gallery.source(id,edge_seed)
+			check(not edge.has("error") and Recipes.validate_source(edge,id,Gallery.ids(),Gallery.GENERATOR,1).is_empty(), id + " extreme seed remains admitted")
 	check(Gallery.source("../escape").has("error"), "unknown scene refused")
 	check(Gallery.source("industrial-valley", -2).has("error"), "negative seed refused")
 	check(Gallery.source("industrial-valley", 2147483648).has("error"), "out-of-range seed refused")

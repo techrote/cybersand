@@ -361,7 +361,9 @@ func load_demo(id: String, seed: int = -1) -> bool:
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
 	var policy := PackedInt32Array(wb.applied.liquid_policy)
 	var scene: Dictionary = OpticalShowcases.make(id,policy) if id in OpticalShowcases.ids() else Scenes.make(id,policy)
-	if id in WorldgenScenes.ids(): scene = WorldgenScenes.make(id, policy, seed)
+	if id in WorldgenScenes.ids():
+		if authoring_busy(): return _refuse("Finish or stop the native authoring prefix before generating its replacement.")
+		scene = WorldgenScenes.make(id, policy, seed)
 	if id == OpticalFixtures.ID: scene = OpticalFixtures.make(policy)
 	if scene.has("error"): return _refuse(str(scene.error))
 	if not load_document(scene): return false
@@ -369,7 +371,9 @@ func load_demo(id: String, seed: int = -1) -> bool:
 	wb._name.text = "strata-" + id
 	var suffix := ""
 	if scene.has("generation_metrics"):
-		suffix = " · seed %d · recipe %.1f ms" % [scene.source_metadata.provenance.seed, float(scene.generation_metrics.recipe_us)/1000.0]
+		var actual_seed: int = int(scene.source_metadata.provenance.seed)
+		wb._name.text += "-" + str(actual_seed)
+		suffix = " · seed %d · recipe %.1f ms" % [actual_seed, float(scene.generation_metrics.recipe_us)/1000.0]
 	return _say(str(scene.get("title",id)) + suffix + " · installing the complete authored scene in Overview.")
 
 
