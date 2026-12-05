@@ -1,4 +1,5 @@
 name: ObjectShard R5 cumulative actual engine preflight
+# Includes exact R5 native-debris headers compiled by cyber_object_shard_m5_state.hpp.
 on:
   push:
     branches: [preflight/objectshard-r5-adoption-001]
