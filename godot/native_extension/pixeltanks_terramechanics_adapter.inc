@@ -121,6 +121,9 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
         row["resistance_q8"]=static_cast<std::int64_t>(q.resistance_q8);
         row["sinkage_q8"]=static_cast<std::int64_t>(q.sinkage_q8);
         row["compaction_q8"]=static_cast<std::int64_t>(q.compaction_q8);
+        row["pressure_moves"]=static_cast<std::int64_t>(q.pressure_moves);
+        row["shear_moves"]=static_cast<std::int64_t>(q.shear_moves);
+        row["max_sinkage_q8"]=static_cast<std::int64_t>(q.max_sinkage_q8);
         row["supported_columns"]=static_cast<std::int64_t>(q.supported_columns);
         row["examined_cells"]=static_cast<std::int64_t>(q.examined_cells);
         row["removed_cells"]=static_cast<std::int64_t>(q.removed_cells);
