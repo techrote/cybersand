@@ -3,6 +3,19 @@ extends "res://tests/test_object_shard_m5_compact_ui.gd"
 ## The visible Cut and Complete buttons, using real process frames. Rendering
 ## and physical owner-machine responsiveness remain separate observations.
 var pump_evidence: Array[Dictionary] = []
+var pump_captures: Array[Dictionary] = []
+var pump_render_checks: int = 0
+
+
+func pump_render_check(value: bool, label: String) -> bool:
+	pump_render_checks += 1
+	if not value:
+		failures.append("rendered compact pump: "+label)
+	return value
+
+
+func pump_rendering_enabled() -> bool:
+	return not OS.get_environment("CYBERSAND_M5_COMPACT_UI_PUMP_CAPTURE").is_empty() and DisplayServer.get_name()!="headless"
 
 
 func pump_fixture() -> bool:
@@ -71,7 +84,23 @@ func pump_once() -> Dictionary:
 	workshop._pump_renaissance_work()
 	var twice: Dictionary = pump_state()
 	check(once==twice,"a second pump in one process frame performs no owner operation")
-	return {"once":once,"twice":twice}
+	var rendered: Dictionary = {"status":"NOT_RUN"}
+	if pump_rendering_enabled():
+		var started: int = Time.get_ticks_usec()
+		var drawn_before: int = Engine.get_frames_drawn()
+		var process_frame: int = Engine.get_process_frames()
+		await RenderingServer.frame_post_draw
+		rendered = {"status":"PASS","wait_started_usec":started,"post_draw_usec":Time.get_ticks_usec(),
+			"frame_post_draw_received":true,
+			"process_frame":process_frame,"completed_process_frame":Engine.get_process_frames(),
+			"drawn_frames_before":drawn_before,"drawn_frames_after":Engine.get_frames_drawn(),
+			"display":workshop._display_observation(true),"before":once,"after":pump_state(),
+			"boundary":"RenderingServer.frame_post_draw; not GPU fence or physical display scanout"}
+		pump_render_check(rendered.before==rendered.after,"drawing preserves the paused owner frontier")
+		# Engine's global drawn-frame counter may increment after the signal;
+		# the awaited signal itself is the recorded completion boundary.
+		pump_render_check(rendered.drawn_frames_after>=drawn_before,"actual drawn-frame counter remains monotonic at post_draw")
+	return {"once":once,"twice":twice,"rendered":rendered}
 
 
 func pump_case(fault: bool) -> void:
@@ -97,6 +126,8 @@ func pump_case(fault: bool) -> void:
 	workshop._pump_renaissance_work()
 	record["blocked"] = pump_state()
 	check(record.prepared==record.blocked,"resume step reset retarget tool-change and same-frame pump cannot cross Prepared custody")
+	if not fault:
+		await pump_capture("ordinary-prepared")
 	if fault:
 		var raw: Dictionary = workshop._owner._m5_micro_destination._slots[int(record.selected.source.observation.transaction)]
 		var rid: RID = raw.rid
@@ -111,6 +142,7 @@ func pump_case(fault: bool) -> void:
 		record["faulted"] = pump_state()
 		check(not workshop._compact_cut_pumping and workshop._owner._m5_split_pending,
 			"actual source mismatch stops background advancement and retains pending custody")
+		await pump_capture("fault-held")
 		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,prior)
 		record["restored"] = pump_state()
 		record["no_automatic_retry"] = await pump_once()
@@ -122,14 +154,67 @@ func pump_case(fault: bool) -> void:
 		if not workshop._compact_cut_pumping:
 			break
 		record.frames.append(await pump_once())
+		if not fault and workshop._last_compact_cut_receipt.phase=="Frozen":
+			await pump_capture("ordinary-frozen")
 	record["completed"] = pump_state()
 	check(not record.completed.pending and not record.completed.pumping and record.completed.split.phase=="Complete"
 		and record.completed.target.get("retired",false) and record.completed.paused,
 		"bounded frame sequence completes material and resource acknowledgement without resuming time")
 	check(record.completed.counts[43]==37 and record.completed.accounting.authored_destroyed[43]==2,
 		"frame-scheduled recut preserves exact one-cell authored destruction accounting")
+	await pump_capture("retry-completed" if fault else "ordinary-completed")
 	if not record.completed.pending and tool_intervals(12):
 		record["continued"] = pump_state()
+
+
+func pump_capture(label: String) -> void:
+	if not pump_rendering_enabled():
+		return
+	var before: Dictionary = pump_state()
+	var notice: String = workshop._notice.text
+	workshop._set_renaissance_view(4)
+	workshop._notice.text = notice
+	var started: int = Time.get_ticks_usec()
+	var drawn_before: int = Engine.get_frames_drawn()
+	await process_frame
+	await process_frame
+	workshop._present()
+	await RenderingServer.frame_post_draw
+	var completed: int = Time.get_ticks_usec()
+	var rendered: Image = root.get_texture().get_image()
+	var directory: String = OS.get_environment("CYBERSAND_M5_COMPACT_UI_PUMP_CAPTURE")
+	DirAccess.make_dir_recursive_absolute(directory)
+	var path: String = directory.path_join("m5-compact-ui-pump-"+label+".png")
+	var saved: bool = rendered!=null and rendered.save_png(path)==OK
+	var after: Dictionary = pump_state()
+	var controls: Array[Dictionary] = []
+	pump_button_rects(workshop._control_column,controls)
+	for control: Dictionary in controls:
+		var rect: Array = control.rectangle
+		pump_render_check(rect[0]>=0 and rect[1]>=0 and rect[2]>0 and rect[3]>0 and rect[0]+rect[2]<=1920 and rect[1]+rect[3]<=1080,
+			"visible control remains inside logical viewport: "+str(control.label))
+	pump_render_check(saved and before==after and workshop._paused and not workshop.is_processing(),
+		"capture preserves its exact paused material/physical frontier: "+label)
+	pump_render_check(Engine.get_frames_drawn()>drawn_before,"capture follows actual frame_post_draw: "+label)
+	pump_captures.append({"case":label,"path":path,"saved":saved,
+		"width":rendered.get_width() if rendered!=null else 0,"height":rendered.get_height() if rendered!=null else 0,
+		"display":workshop._display_observation(true),"before":before,"after":after,
+		"started_usec":started,"post_draw_usec":completed,"drawn_frames_before":drawn_before,"drawn_frames_after":Engine.get_frames_drawn(),
+		"frame_post_draw_received":true,
+		"process_frame":Engine.get_process_frames(),"zoom":workshop._view_zoom,"notice":workshop._notice.text,
+		"cut_label":workshop._cut_action.text,"cut_disabled":workshop._cut_action.disabled,
+		"complete_label":workshop._complete_action.text,"complete_disabled":workshop._complete_action.disabled,
+		"inspector":workshop._detail.text,"controls":controls,
+		"boundary":"RenderingServer.frame_post_draw; not GPU fence or physical display scanout"})
+
+
+func pump_button_rects(node: Node, values: Array[Dictionary]) -> void:
+	if node is BaseButton and node.is_visible_in_tree():
+		var rectangle: Rect2 = node.get_global_rect()
+		values.append({"label":node.text,"disabled":node.disabled,
+			"rectangle":[rectangle.position.x,rectangle.position.y,rectangle.size.x,rectangle.size.y]})
+	for child: Node in node.get_children():
+		pump_button_rects(child,values)
 
 
 func run() -> void:
@@ -143,5 +228,10 @@ func run() -> void:
 	print("M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT ",JSON.stringify({"schema":"cybersand.m5.compact-ui-pump.actual-engine.v1",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":pump_evidence,"retired":retired,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"display":DisplayServer.get_name(),
+		"engine_version_info":Engine.get_version_info(),"executable_path":OS.get_executable_path(),
+		"project_path":ProjectSettings.globalize_path("res://"),"renderer":RenderingServer.get_current_rendering_method(),
+		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
+		"rendering_requested":not OS.get_environment("CYBERSAND_M5_COMPACT_UI_PUMP_CAPTURE").is_empty(),
+		"captures":pump_captures,"render_checks":pump_render_checks,
 		"scope":"Actual visible button callbacks and process-frame gate; no GPU completion or physical owner-machine responsiveness claim"},"",true,true))
 	quit(0 if failures.is_empty() else 1)
