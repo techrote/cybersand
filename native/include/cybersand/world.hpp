@@ -40,6 +40,7 @@
 #include <optional>
 #include <span>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace cybersand {
@@ -664,6 +665,13 @@ private:
     bool flow_mixing_enabled_ = false;
     bool flow_carrying_enabled_ = false;
     std::unordered_map<ChunkCoord, std::unique_ptr<Chunk>, ChunkCoordHash> chunks_;
+    // Owner-only traversal cache in exactly chunks_' iteration order. Membership
+    // and rehash changes invalidate it; capacity is admitted with chunk storage,
+    // so rebuilding the view at a tick boundary does not allocate.
+    std::vector<std::pair<ChunkCoord, Chunk*>> resident_order_;
+    bool resident_order_stale_ = true;
+    void reserve_resident_order(std::size_t required);
+    void refresh_resident_order();
     // Dense, authoritative mirror of chunks_ inside one reserved coordinate
     // window (owner-maintained; read-only during jobs). Coordinates outside it
     // use the hash map. Pointers are stable: chunks are only inserted or

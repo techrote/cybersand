@@ -2910,6 +2910,13 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             any_active = any_active || block.active;
         }
         chunk.active = any_active;
+        // Derived summary: rebuild exactly from restored authoritative deadlines.
+        for (const auto& block : chunk.activity_blocks) {
+            const auto due = block.next_interaction_tick;
+            if (due != 0 && (chunk.earliest_interaction_tick == 0 ||
+                             due < chunk.earliest_interaction_tick))
+                chunk.earliest_interaction_tick = due;
+        }
         chunk.quiet_ticks = any_active ? 0U : w.config_.sleep_after_quiet_ticks;
         std::size_t non_empty = 0;
         for (auto& cell : chunk.cells) {
