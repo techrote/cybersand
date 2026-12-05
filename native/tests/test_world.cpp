@@ -3472,6 +3472,43 @@ void test_wet_sand_opt_in() {
     }
 }
 
+void test_wet_sand_spreads_sideways_and_dries() {
+    // Round 3: dampness travels sideways a bounded distance from Water, and
+    // an isolated damp layer keeps its blocks awake until it has dried.
+    World world;
+    world.reserve_region({0, 0, 128, 128});
+    world.set_sand_wetting_enabled(true);
+    for (std::int64_t x = 40; x <= 90; ++x) world.set(x, 100, Material::Wall);
+    for (std::int64_t y = 80; y < 100; ++y) {
+        world.set(40, y, Material::Wall);
+        world.set(90, y, Material::Wall);
+    }
+    for (std::int64_t y = 80; y < 97; ++y) world.set(51, y, Material::Wall);
+    for (std::int64_t y = 97; y < 100; ++y)
+        for (std::int64_t x = 41; x < 90; ++x) world.set(x, y, Material::Sand);
+    for (std::int64_t y = 92; y < 97; ++y)
+        for (std::int64_t x = 41; x < 51; ++x) world.set(x, y, Material::Water);
+    for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+    require(world.stored_material(58, 98) == Material::Sand && world.stored_state_a(58, 98) != 0U,
+            "dampness did not spread sideways under the partition");
+    require(world.stored_material(88, 98) == Material::Sand && world.stored_state_a(88, 98) == 0U,
+            "dampness spread without a distance limit");
+
+    World dry;
+    dry.reserve_region({0, 0, 128, 128});
+    dry.set_sand_wetting_enabled(true);
+    for (std::int64_t x = 40; x <= 80; ++x) dry.set(x, 100, Material::Wall);
+    for (std::int64_t y = 97; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x)
+            require(dry.set_cell_state(x, y, Material::Sand, 255U, 0U), "damp layer setup failed");
+    for (int tick = 0; tick < 6000; ++tick) (void)dry.tick();
+    std::size_t damp = 0;
+    for (std::int64_t y = 90; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x)
+            if (dry.stored_material(x, y) == Material::Sand && dry.stored_state_a(x, y) != 0U) ++damp;
+    require(damp == 0, "isolated damp Sand did not dry");
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4237,6 +4274,7 @@ int main(int argc, char** argv) {
         {"optional temperature movement", test_optional_temperature_moves_across_chunk},
         {"serialized relocation preserves payload", test_serialized_relocation_preserves_payload},
         {"opt-in wet Sand soaks under Water", test_wet_sand_opt_in},
+        {"wet Sand spreads sideways a bounded distance and dries", test_wet_sand_spreads_sideways_and_dries},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},
         {"smoke", test_smoke_rises},

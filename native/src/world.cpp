@@ -3746,26 +3746,41 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 
         case RuleKernel::Sand:
             if (sand_wetting_enabled_ && material == Material::Sand) {
-                // Graded dampness (owner feedback): Water contact sets 255; Sand
-                // under damp Sand takes the cell above's wetness minus 24, so
-                // dampness reaches about 10 cells from Water and a lone Water
-                // cell cannot keep a whole pile damp. Wetting rises with a
-                // 1-in-4 chance per update (spreads gradually); drying falls
-                // by 8 about every 64th update. Writes only on change.
+                // Graded dampness (owner feedback, round 3): Water contact
+                // sets 255. Otherwise wetness is the best Sand neighbour's
+                // wetness minus a distance cost that depends on direction:
+                // 12 downward, 16 sideways, 40 upward (capillary rise is
+                // weakest). So dampness spreads sideways and down about
+                // 15-20 cells and up about 6, and a cluster with no Water
+                // source decays to dry. Wetting rises with a 1-in-4 chance
+                // per update; drying falls by 8 about every 64th update. A
+                // cell whose wetness differs from its target keeps its block
+                // awake so settled piles keep drying. Writes only on change.
+                const auto from = [&](std::int64_t nx, std::int64_t ny, std::uint16_t cost) -> std::uint16_t {
+                    if (cursor.visible(nx, ny) != Material::Sand) return 0U;
+                    const auto w = state_a(nx, ny);
+                    return w > cost ? static_cast<std::uint16_t>(w - cost) : 0U;
+                };
                 const bool touching = cursor.visible(x, y + 1) == Material::Water ||
                     cursor.visible(x, y - 1) == Material::Water ||
                     cursor.visible(x + 1, y) == Material::Water ||
                     cursor.visible(x - 1, y) == Material::Water;
-                std::uint16_t target = touching ? 255U : 0U;
-                if (!touching && cursor.visible(x, y - 1) == Material::Sand) {
-                    const auto above = state_a(x, y - 1);
-                    target = above > 24U ? static_cast<std::uint16_t>(above - 24U) : 0U;
+                std::uint16_t target = 255U;
+                if (!touching) {
+                    target = std::max({from(x, y - 1, 12U), from(x - 1, y, 16U),
+                                       from(x + 1, y, 16U), from(x, y + 1, 40U)});
                 }
                 const auto wetness = state_a(x, y);
-                if (target > wetness && (touching || (deterministic_random(x, y, 214U) & 3U) == 0U)) {
-                    (void)write_cell(x, y, Material::Sand, target, 0U, effects);
-                } else if (target < wetness && (deterministic_random(x, y, 213U) & 63U) == 0U) {
-                    (void)write_cell(x, y, Material::Sand, wetness > target + 8U ? static_cast<std::uint16_t>(wetness - 8U) : target, 0U, effects);
+                if (target > wetness) {
+                    if (touching || (deterministic_random(x, y, 214U) & 3U) == 0U)
+                        (void)write_cell(x, y, Material::Sand, target, 0U, effects);
+                    else
+                        keep_cell_active(x, y, effects);
+                } else if (target < wetness) {
+                    if ((deterministic_random(x, y, 213U) & 63U) == 0U)
+                        (void)write_cell(x, y, Material::Sand, wetness > target + 8U ? static_cast<std::uint16_t>(wetness - 8U) : target, 0U, effects);
+                    else
+                        keep_cell_active(x, y, effects);
                 }
             }
             return fall_as_powder();

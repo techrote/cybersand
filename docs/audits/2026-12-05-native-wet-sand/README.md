@@ -6,10 +6,10 @@ Status: **experimental, opt-in, default off.** A port of the wet-Sand behaviour 
 - **Soaking.** Sand with a Water cell above, below, left or right becomes soaked (`state_a` = 255) when it updates.
 - **Soaked Sand** (`state_a` ≥ 200) skips a random half of its fall updates. Per-column parity and global parity both left a strobing slug when Sand was brushed over Water. The owner should check whether that strobe also happens with the switch off, in which case it is not caused by wet Sand. so it sinks slowly through Water. A lone grain is never quiet long enough for its chunk to fall asleep mid-fall.
 - **Wet Sand** (`state_a` > 0) slides sideways only 1 time in 16, so it clumps and holds steeper banks.
-- **Drying.** Away from Water, each update has a 1-in-64 chance to lower `state_a` by 8, so fully soaked Sand dries in about 2,000 updates (owner feedback). The first rate, 1 in 16 by 16, dried too quickly. Sand only updates while its chunk is awake, so resting wet Sand stays wet and costs nothing.
-- **Graded dampness** (second owner round). Water contact sets 255. Sand under damp Sand takes the wetness of the cell above minus 24, so dampness reaches about 10 cells from Water.
+- **Drying.** Away from Water, each update has a 1-in-64 chance to lower `state_a` by 8, so fully soaked Sand dries in about 2,000 updates (owner feedback). The first rate, 1 in 16 by 16, dried too quickly. A Sand cell whose wetness differs from its target keeps its activity block awake, so settled piles keep drying (third round: before this, resting piles fell asleep and never dried). Once every cell matches its target the block sleeps again.
+- **Graded dampness** (second and third owner rounds). Water contact sets 255. Otherwise a Sand cell takes its dampest Sand neighbour's wetness minus a distance cost: 12 from above, 16 from the side, 40 from below. Dampness reaches about 20 cells down, 15 sideways and 6 upwards from Water, and a damp cluster with no Water decays to dry.
   - Wetting rises with a 1-in-4 chance per update.
-  - Dampness never travels sideways or upwards.
+  - The second round only passed dampness downwards. The owner saw horizontal spread crippled and piles not drying, so the third round added sideways and upward spread and the awake rule above.
   - The owner found that ungraded seeping spread far too fast, and that one partly filled Water cell kept a whole pile damp. Grading bounds both.
 - **Rendering.** Sand's visual state byte now carries `state_a`, and the palette shader darkens wet Sand.
 
