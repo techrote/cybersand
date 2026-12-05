@@ -53,6 +53,64 @@ static func rank(area_id: String, view_origin: Vector2, view_size: Vector2,
 	return result
 
 
+# Rank describes intent; selection only considers useful work. The observation
+# contains scalar scheduling hints, never a receipt or ownership permission.
+static func select_prediction(ranked: Array[Dictionary], observations: Dictionary,
+		retry_after: Dictionary, now_msec: int, explicit_intent: String = "") -> Dictionary:
+	var selected: Dictionary = {}
+	var skipped := {}
+	var best_score := -1
+	for candidate: Dictionary in ranked:
+		var id := str(candidate.area_id)
+		if not explicit_intent.is_empty() and id != explicit_intent:
+			skipped[id] = "explicit intent"
+			continue
+		var observed: Dictionary = observations.get(id,{})
+		var tier := str(observed.get("residency",""))
+		var debt := int(observed.get("debt_ticks",-1))
+		if tier not in ["HOT","WARM","COLD"] or debt < 0:
+			skipped[id] = "unavailable"
+			continue
+		if tier == "HOT" and debt == 0:
+			skipped[id] = "already HOT and caught up"
+			continue
+		if now_msec < int(retry_after.get(id,0)):
+			skipped[id] = "retry cooldown"
+			continue
+		if not bool(observed.get("can_prepare",false)):
+			skipped[id] = "memory or publication pressure"
+			continue
+		# Missing owners outrank routine HOT maintenance for weak hints only.
+		# Strong directional or manual intent always wins.
+		var priority := int(candidate.priority)
+		var score := priority + (15 if priority <= 20 and tier != "HOT" else 0)
+		if score > best_score:
+			selected = candidate
+			best_score = score
+	return {"selected":selected,"skipped":skipped}
+
+
+static func should_cancel_private(current: Dictionary, ranked: Array[Dictionary],
+		observations: Dictionary, explicit_intent: String) -> bool:
+	if current.is_empty() or bool(current.get("advance_only",false)) or not explicit_intent.is_empty():
+		return false
+	if int(current.get("priority",0)) >= 100: return false
+	var current_priority := 0
+	var alternative := false
+	for candidate: Dictionary in ranked:
+		var id := str(candidate.area_id)
+		if id == str(current.get("area_id","")):
+			current_priority = int(candidate.priority)
+			continue
+		var observed: Dictionary = observations.get(id,{})
+		var tier := str(observed.get("residency",""))
+		var debt := int(observed.get("debt_ticks",-1))
+		# Recheck resource admission after the obsolete reservation retires.
+		if int(candidate.priority) >= 70 and tier in ["HOT","WARM","COLD"] and debt >= 0:
+			alternative = alternative or tier != "HOT" or debt > 0
+	return alternative and current_priority <= 50
+
+
 static func metadata() -> Dictionary:
 	var result := {}
 	for id: String in AREAS:

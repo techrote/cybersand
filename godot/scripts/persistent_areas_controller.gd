@@ -106,6 +106,10 @@ var _recovery_save_pending: Dictionary = {}
 var _uncached_authoring_dirty := false
 var _last_prediction_msec := 0
 var _previous_camera := Vector2.ZERO
+var _prediction_origin_area := ""
+var _prediction_retry_after: Dictionary = {}
+var _prediction_selection: Dictionary = {}
+const PREDICTION_RETRY_MSEC := 3000
 var _io_metrics := {"profile_read_calls":0,"profile_read_bytes":0,"native_deserializations":0,
 	"source_constructions":0,"synchronous_publications":0,"background_publications":0,
 	"hot_handoffs":0,"prefetch_requests":0,"prefetch_completed":0,"prefetch_cancelled":0,
@@ -216,13 +220,46 @@ func _process(_delta: float) -> void:
 				_background_requested = true
 				_begin("background_save",active_area)
 				_run_cached_operation.call_deferred(0)
-		if _cache_configuration.prefetch and not _prefetch_busy and not busy \
+		if _cache_configuration.enabled and _cache_configuration.prefetch and not busy \
 				and Time.get_ticks_msec()-_last_prediction_msec>=1000:
 			_last_prediction_msec = Time.get_ticks_msec()
-			var candidates := Connectivity.rank(active_area,host.camera_origin,Vector2(host.current_view_size),
-				_previous_camera,_prefetch_intent,_recent_areas)
-			_previous_camera = host.camera_origin
-			if not candidates.is_empty(): _request_prediction(candidates[0])
+			_sample_prediction(_last_prediction_msec)
+
+
+func _reset_prediction_origin() -> void:
+	if _prediction_origin_area == active_area: return
+	_prediction_origin_area = active_area
+	_previous_camera = host.camera_origin
+	_prefetch_intent = ""
+	_prediction_retry_after.clear()
+	_prediction_selection.clear()
+
+
+func _sample_prediction(now_msec: int) -> void:
+	_reset_prediction_origin()
+	var candidates := Connectivity.rank(active_area,host.camera_origin,Vector2(host.current_view_size),
+		_previous_camera,_prefetch_intent,_recent_areas)
+	_previous_camera = host.camera_origin
+	var observations := {}
+	for candidate: Dictionary in candidates:
+		var id := str(candidate.area_id)
+		var observed: Dictionary = _cache.prediction_observation(id)
+		observed["debt_ticks"] = AreaClock.debt(clock,id)
+		observations[id] = observed
+	if _prefetch_busy:
+		if not _prefetch_cancel and Connectivity.should_cancel_private(_prefetch_operation,candidates,observations,_prefetch_intent):
+			_prefetch_cancel = true
+			if _prefetch_token>0: host.simulation_worker.persistent_prefetch_cancel(_prefetch_token)
+			_prediction_selection = {"summary":"Obsolete private preparation cancelled after directional reversal."}
+		return
+	if _io_busy or _writeback.busy(): return
+	var choice := Connectivity.select_prediction(candidates,observations,_prediction_retry_after,now_msec,_prefetch_intent)
+	var selected: Dictionary = choice.selected
+	_prediction_selection = {"selected_area":str(selected.get("area_id","")),"priority":int(selected.get("priority",0)),
+		"summary":("No useful automatic preparation." if selected.is_empty() else
+			"Preparing %s: %s" % [str(selected.area_id).to_upper(),str(selected.reason)]),
+		"skipped":choice.skipped}
+	if not selected.is_empty(): _request_prediction(selected)
 
 
 func status() -> Dictionary:
@@ -264,7 +301,7 @@ func status() -> Dictionary:
 		"recovery_close":_recovery_close_state(),
 		"cache":cache_status,"cache_configuration":_cache_configuration.duplicate(true),
 		"writeback":_writeback_state.duplicate(true),"prefetch":_prefetch_state.duplicate(true),
-		"resident_clock_dirty":_resident_clock_dirty}
+		"resident_clock_dirty":_resident_clock_dirty,"prediction_selection":_prediction_selection.duplicate(true)}
 
 
 func _camera_stamp() -> Array:
@@ -397,7 +434,11 @@ func request_exit(destination: String) -> bool:
 
 func request_cancel() -> void:
 	_prefetch_cancel = true
-	if not busy: return
+	if not busy:
+		_prefetch_intent = ""
+		_last_prediction_msec = maxi(_last_prediction_msec,Time.get_ticks_msec()+PREDICTION_RETRY_MSEC)
+		if _prefetch_token>0: host.simulation_worker.persistent_prefetch_cancel(_prefetch_token)
+		return
 	_cancel_requested = true
 	operation.cancel_requested = true
 	operation.detail = "Cancelling at the next safe boundary. A durable publication already in progress must finish."
@@ -1646,6 +1687,7 @@ func export_diagnostics() -> void:
 
 func request_prefetch(area_id: String) -> bool:
 	if not area_id in Connectivity.adjacent(active_area) or area_id==active_area: return false
+	_reset_prediction_origin()
 	_prefetch_intent = area_id
 	if not _cache_configuration.enabled or not _cache_configuration.prefetch: return false
 	if _prefetch_busy:
@@ -1663,22 +1705,22 @@ func _request_prediction(prediction: Dictionary) -> void:
 	if _prefetch_busy or busy or not active_ready or not _cache_open \
 			or not _cache_configuration.enabled or not _cache_configuration.prefetch \
 			or _io_busy or _writeback.busy() or target==active_area or not target in Connectivity.adjacent(active_area): return
-	var entry: Dictionary = _cache.entry(target)
-	if not entry.hot.is_empty() and AreaClock.debt(clock,target)==0: return
+	var observed: Dictionary = _cache.prediction_observation(target)
+	if observed.is_empty() or (observed.residency=="HOT" and AreaClock.debt(clock,target)==0): return
 	_prefetch_sequence += 1
 	_prefetch_busy = true
 	_prefetch_cancel = false
 	_prefetch_operation = {"operation_id":AreaStore.new_nonce(),"sequence":_prefetch_sequence,
-		"area_id":target,"incarnation":entry.incarnation,"priority":int(prediction.get("priority",10)),
+		"area_id":target,"incarnation":observed.incarnation,"priority":int(prediction.get("priority",10)),
 		"reason":str(prediction.get("reason","adjacency")),"started_msec":Time.get_ticks_msec(),
 		"started_usec":Time.get_ticks_usec(),"active_area_at_start":active_area,
 		"active_native_tick_at_start":int(clock.areas[active_area].native_ticks),"game_tick_at_start":int(clock.game_ticks),
 		"frame_observations":0,"max_main_frame_ms":0.0,"reserved_bytes":0,
 		"worst_frame_start_usec":0,"worst_frame_end_usec":0,"phase_timestamps":{},
-		"source_residency":"HOT" if not entry.hot.is_empty() else ("WARM" if not entry.warm.is_empty() else "COLD"),
+		"source_residency":str(observed.residency),
 		"io_before":_io_metrics.duplicate(true),
-		"source_mutation_generation":int(entry.mutation_generation),"source_tick":int(entry.completed_tick),
-		"advance_only":not entry.hot.is_empty()}
+		"source_mutation_generation":int(observed.mutation_generation),"source_tick":int(observed.completed_tick),
+		"advance_only":observed.residency=="HOT"}
 	_prefetch_state = {"status":"preparing","message":"Preparing %s before travel (%s)…" % [target.to_upper(),_prefetch_operation.reason],
 		"operation":_prefetch_operation.duplicate(true)}
 	_io_metrics.prefetch_requests += 1
@@ -1706,14 +1748,15 @@ func _run_prediction() -> void:
 		request.max_us = 5000
 	else:
 		_prediction_stamp("resource_admission_started_usec")
-		var active_entry: Dictionary = _cache.entry(active_area)
-		var native_estimate := maxi(int(active_entry.hot.get("native_reservation_bytes",active_entry.native_bytes)),16*1024*1024)
-		var reserved := _cache.reserve(str(spec.operation_id),target,3*native_estimate+64*1024*1024,0)
+		var resources: Dictionary = _cache.prediction_observation(target)
+		var native_estimate := int(resources.native_estimate)
+		var reservation_bytes := int(resources.reservation_bytes)
+		var reserved := _cache.reserve(str(spec.operation_id),target,reservation_bytes,0)
 		if not reserved.get("ok",false):
 			_finish_prediction("Preparation deferred: cache reservation would exceed the budget.",false)
 			return
 		reservation = str(spec.operation_id)
-		_prefetch_operation.reserved_bytes = 3*native_estimate+64*1024*1024
+		_prefetch_operation.reserved_bytes = reservation_bytes
 		_prediction_stamp("resource_admission_finished_usec")
 		var loaded: Dictionary
 		_prediction_stamp("checkpoint_load_started_usec")
@@ -1736,7 +1779,7 @@ func _run_prediction() -> void:
 			return
 		request["authoring"] = authoring
 		request["capture"] = loaded.capture
-		request["reservation_bytes"] = 3*native_estimate+64*1024*1024
+		request["reservation_bytes"] = reservation_bytes
 		request["max_native_bytes"] = native_estimate
 	_prediction_stamp("worker_admission_started_usec")
 	var admitted: Dictionary = host.simulation_worker.persistent_prefetch_request(request)
@@ -1804,6 +1847,8 @@ func _run_prediction() -> void:
 
 
 func _finish_prediction(detail: String, ready: bool, cancelled: bool = false) -> void:
+	if not ready:
+		_prediction_retry_after[str(_prefetch_operation.area_id)] = Time.get_ticks_msec()+PREDICTION_RETRY_MSEC
 	if cancelled: _io_metrics.prefetch_cancelled += 1
 	_record_prediction_terminal("completed" if ready else ("cancelled" if cancelled else "deferred"),{},detail)
 	_prefetch_state = {"status":"ready" if ready else ("cancelled" if cancelled else "deferred"),
@@ -1825,6 +1870,7 @@ func _record_prediction_terminal(outcome: String, native_work: Dictionary = {}, 
 		spec.worst_frame_end_usec = ended
 	var record := {"operation_id":str(spec.operation_id),"sequence":int(spec.sequence),
 		"area_id":str(spec.area_id),"source_residency":str(spec.source_residency),"status":outcome,"detail":detail,
+		"priority":int(spec.priority),"reason":str(spec.reason),
 		"start_usec":int(spec.started_usec),"end_usec":ended,"elapsed_us":ended-int(spec.started_usec),
 		"active_area_at_start":origin,"active_area_at_end":active_area,
 		"active_native_ticks":int(clock.areas[origin].native_ticks)-int(spec.active_native_tick_at_start),
@@ -2324,6 +2370,7 @@ func _finish(detail: String) -> void:
 	_quarantined = false
 	_owner_recovery_requires_restore = false
 	if active_area.is_empty(): active_area = str(manifest.active_area)
+	_reset_prediction_origin()
 	_last_world_generation = int(host.latest_snapshot.render_world_generation)
 	_last_clock_snapshot_serial = int(host.latest_snapshot.serial)
 	if _cache_open and not _cache.entry(active_area).hot.is_empty():

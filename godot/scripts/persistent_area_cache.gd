@@ -83,6 +83,27 @@ func entry(area_id: String) -> Dictionary:
 	return result
 
 
+# Scheduling preflight: no deep copy of authoring, WARM payload or native
+# receipt. reserve() still checks and owns the actual admission decision.
+func prediction_observation(area_id: String) -> Dictionary:
+	if not _entries.has(area_id): return {}
+	var item: Dictionary = _entries[area_id]
+	var active: Dictionary = _entries.get(active_area,{})
+	var active_hot: Dictionary = active.get("hot",{})
+	var native_estimate := maxi(int(active_hot.get("native_reservation_bytes",active.get("native_bytes",0))),16*1024*1024)
+	var hot: bool = not item.hot.is_empty()
+	var reservation_bytes := 0 if hot else 3*native_estimate+64*1024*1024
+	return {"residency":"HOT" if hot else ("WARM" if not item.warm.is_empty() else "COLD"),
+		"incarnation":str(item.incarnation),"mutation_generation":int(item.mutation_generation),
+		"completed_tick":int(item.completed_tick),"native_estimate":native_estimate,
+		"reservation_bytes":reservation_bytes,
+		"can_prepare":enabled and _publication.is_empty() and (hot or _can_reserve_bytes(reservation_bytes))}
+
+
+func _can_reserve_bytes(bytes: int) -> bool:
+	return enabled and _publication.is_empty() and _reservations.size()<MAX_RESERVATIONS and bytes>=0 and bytes<=MAX_BUDGET_BYTES and _used_bytes()+_reserved_bytes()+bytes<=budget_bytes
+
+
 func _touch(area_id: String) -> void:
 	_sequence += 1
 	_entries[area_id].last_use = _sequence
@@ -129,7 +150,7 @@ func reserve(operation_id: String, area_id: String, bytes: int, priority: int = 
 		if existing.area_id == area_id and int(existing.bytes) == bytes and int(existing.priority) == priority:
 			return {"ok":true,"idempotent":true,"reservation":existing.duplicate(true)}
 		return _fail("An existing cache reservation cannot change its identity or size")
-	if not enabled or not _publication.is_empty() or _reservations.size() >= MAX_RESERVATIONS or _used_bytes()+_reserved_bytes()+bytes > budget_bytes:
+	if not _can_reserve_bytes(bytes):
 		_counters.reservation_refusals += 1
 		return {"ok":false,"error":"Cache admission exceeds the configured retained and reserved memory budget",
 			"evictions":eviction_candidates(bytes),"used_bytes":_used_bytes(),"reserved_bytes":_reserved_bytes()}

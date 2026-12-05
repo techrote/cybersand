@@ -9,6 +9,7 @@ const Clock = preload("res://scripts/persistent_area_clock.gd")
 const Fixture = preload("res://tests/fixtures/persistent_area_native_fixture.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
+const Connectivity = preload("res://scripts/persistent_area_connectivity.gd")
 var checks := 0
 var failures := 0
 var fixture: Dictionary
@@ -38,6 +39,7 @@ func _initialize() -> void:
 
 
 func run() -> void:
+	exercise_prediction_policy()
 	fixture = Fixture.create()
 	if not check(not fixture.has("error"),"real supported native fixture constructs"): finish(); return
 	capture = fixture.bridge.capture_workbench_continuation(fixture.world)
@@ -62,6 +64,12 @@ func run() -> void:
 		check(cache.admit_hot(id,receipt(id,Clock.AREA_IDS.find(id)+1),authoring,0,op).ok,"native opaque receipt admitted with matching authoring")
 	check(cache.status().hot_count == 3 and cache.status().warm_count == 0,"three true-handle ledger entries remain distinct from warm bytes")
 	check(cache.set_active("a").ok,"one active owner is pinned")
+	var observed := cache.prediction_observation("b")
+	check(observed.residency=="HOT" and observed.reservation_bytes==0 and observed.can_prepare,
+		"scalar HOT prediction needs no new native reservation")
+	check(not observed.has("hot") and not observed.has("warm") and not observed.has("authoring"),
+		"prediction observation exports no native receipt or authored payload")
+	check(cache.prediction_observation("unknown").is_empty(),"unknown area has no speculative observation")
 	var changed: Dictionary = cache.entry("b")
 	changed.authoring.setup.edits.clear()
 	check(cache.entry("b").authoring.setup.edits.size() == 1,"returned host envelope cannot mutate retained authoring")
@@ -88,6 +96,9 @@ func run() -> void:
 	check(cache.mark_dirty("b",0,1).ok and cache.entry("b").dirty,"material edit without completed tick is explicitly dirty")
 	check(not cache.complete_eviction("b",1,2,false).ok,"dirty only copy cannot be evicted")
 	check(cache.complete_eviction("c",1,3,false).ok and cache.entry("c").residency == "COLD","durable inactive native release acknowledges COLD")
+	var cold := cache.prediction_observation("c")
+	check(cold.residency=="COLD" and cold.reservation_bytes==3*cold.native_estimate+64*1024*1024
+		and not cold.can_prepare,"scalar cold preflight sees actual bounded reservation pressure")
 	check(not cache.reserve("5".repeat(32),"c",8*1024*1024).ok,"budget lower than pinned authority refuses extra allocations")
 	cache.configure(true,40*1024*1024)
 	check(cache.retain_warm("b",capture,authoring,1,manifest.areas.b.incarnation).ok,"dirty current complete capture may remain warm")
@@ -346,6 +357,46 @@ func exercise_admitted_authoring() -> void:
 			"Flatten changes the authored baseline without replacing original geometry or dynamic state")
 	check(fixture.bridge.capture_workbench_continuation(fixture.world).sha256==capture.sha256,
 		"cache source checks and material capture never mutate the real native World")
+
+
+func exercise_prediction_policy() -> void:
+	var ranked: Array[Dictionary] = [
+		{"area_id":"b","priority":20,"reason":"recent"},
+		{"area_id":"c","priority":10,"reason":"adjacent"}]
+	var observations := {
+		"b":{"residency":"HOT","debt_ticks":0,"can_prepare":true},
+		"c":{"residency":"COLD","debt_ticks":0,"can_prepare":true}}
+	var chosen := Connectivity.select_prediction(ranked,observations,{},1000)
+	check(chosen.selected.get("area_id","")=="c" and chosen.skipped.get("b","")=="already HOT and caught up",
+		"ready high-ranked HOT neighbour cannot starve useful cold work")
+	observations.b.debt_ticks = 50
+	chosen = Connectivity.select_prediction(ranked,observations,{},1000)
+	check(chosen.selected.get("area_id","")=="c","weak intent prioritises missing owner over routine HOT debt")
+	ranked[0].priority = 70
+	chosen = Connectivity.select_prediction(ranked,observations,{},1000)
+	check(chosen.selected.get("area_id","")=="b","strong directional intent outranks missing owner")
+	observations.b.can_prepare = false
+	chosen = Connectivity.select_prediction(ranked,observations,{},1000)
+	check(chosen.selected.get("area_id","")=="c" and chosen.skipped.get("b","")=="memory or publication pressure",
+		"automatic prediction skips pressure without mutating admission counters")
+	chosen = Connectivity.select_prediction(ranked,observations,{"c":2000},1000)
+	check(chosen.selected.is_empty() and chosen.skipped.get("c","")=="retry cooldown",
+		"refused or cancelled speculation backs off")
+	chosen = Connectivity.select_prediction(ranked,observations,{},1000,"b")
+	check(chosen.selected.is_empty() and chosen.skipped.get("c","")=="explicit intent",
+		"manual intent does not silently redirect preparation")
+	observations.b.can_prepare = true
+	ranked[0].priority = 10
+	ranked[1].priority = 70
+	check(Connectivity.should_cancel_private({"area_id":"b","priority":10,"advance_only":false},ranked,observations,""),
+		"directional reversal supersedes obsolete private preparation")
+	check(not Connectivity.should_cancel_private({"area_id":"b","priority":10,"advance_only":true},ranked,observations,""),
+		"routine camera reversal never cancels authoritative HOT ticks")
+	check(not Connectivity.should_cancel_private({"area_id":"b","priority":100},ranked,observations,""),
+		"automatic direction cannot supersede explicit preparation")
+	observations.c = {"residency":"HOT","debt_ticks":0,"can_prepare":true}
+	check(not Connectivity.should_cancel_private({"area_id":"b","priority":10},ranked,observations,""),
+		"already-ready alternative cannot provoke speculative cancellation")
 
 
 func finish() -> void:

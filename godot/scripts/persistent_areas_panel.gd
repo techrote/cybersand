@@ -393,6 +393,11 @@ func _refresh_cache() -> void:
 	var saving: Dictionary = state.get("writeback",{})
 	lines.append("Background publication: "+str(saving.get("status","idle")))
 	lines.append("Destination preparation: "+str(state.get("prefetch",{}).get("message","idle")))
+	var decision: Dictionary = state.get("prediction_selection",{})
+	if bool(configuration.get("prefetch",false)) and not decision.is_empty():
+		lines.append("Automatic prediction: "+str(decision.get("summary","")))
+		for id: String in decision.get("skipped",{}):
+			lines.append("  %s: %s" % [id.to_upper(),str(decision.skipped[id])])
 	_cache_areas.text = "\n".join(lines)
 	var busy := bool(state.get("busy",false))
 	_cache_apply.disabled = busy
