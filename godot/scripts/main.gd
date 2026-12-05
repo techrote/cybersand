@@ -140,6 +140,12 @@ func salva_hybrid_state() -> Dictionary:
 func salva_hybrid_snapshot() -> Dictionary:
 	return _workbench_salva_host.hybrid_snapshot()
 
+func salva_set_boundary_block(block: int) -> Dictionary:
+	return _workbench_salva_host.set_boundary_block(block)
+
+func salva_boundary_block() -> int:
+	return _workbench_salva_host.boundary_block
+
 func salva_oil() -> RefCounted:
 	return _workbench_salva_host.oil()
 

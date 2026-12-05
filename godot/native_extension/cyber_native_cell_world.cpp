@@ -237,6 +237,10 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_hard_surface_rectangles);
     ClassDB::bind_method(D_METHOD("get_hard_surface_chunk_rectangles"),
                          &CyberNativeCellWorld::get_hard_surface_chunk_rectangles);
+    ClassDB::bind_method(D_METHOD("get_fluid_boundary_chunk_rectangles", "block", "tile_budget", "trim_tops"),
+                         &CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles);
+    ClassDB::bind_method(D_METHOD("diagnostic_fluid_boundary_stats"),
+                         &CyberNativeCellWorld::diagnostic_fluid_boundary_stats);
     ClassDB::bind_method(D_METHOD("diagnostic_full_hard_surface_chunk_rectangles"),
                          &CyberNativeCellWorld::diagnostic_full_hard_surface_chunk_rectangles);
     ClassDB::bind_method(D_METHOD("diagnostic_hard_surface_packet_stats"),
@@ -1874,6 +1878,169 @@ PackedInt32Array CyberNativeCellWorld::get_hard_surface_rectangles() const try {
 } catch (...) {
     record_native_failure("get_hard_surface_rectangles", "unknown native exception");
     return {};
+}
+
+PackedInt32Array CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles(
+        std::int64_t block, std::int64_t tile_budget, bool trim_tops) const try {
+    if (has_failed() || world_ == nullptr) return {};
+    constexpr std::int32_t tile = 64;
+    if (block != 2 && block != 4 && block != 8 && block != 16)
+        throw std::invalid_argument("Fluid boundary block must be 2, 4, 8 or 16");
+    if (extent_.x <= 0 || extent_.y <= 0 || extent_.x % tile || extent_.y % tile)
+        throw std::invalid_argument("Invalid fluid boundary extent");
+    const auto started = std::chrono::steady_clock::now();
+    const auto columns = extent_.x / tile, rows = extent_.y / tile;
+    const auto count = static_cast<std::size_t>(columns) * static_cast<std::size_t>(rows);
+    const auto side = static_cast<std::int32_t>(tile / block);  // blocks per tile side
+    const auto words = static_cast<std::size_t>((side * side + 63) / 64);
+    const auto cached_words = words + static_cast<std::size_t>((side * side + 7) / 8);
+    const bool cold = fluid_boundary_world_ != world_.get() || fluid_boundary_extent_ != extent_ ||
+        fluid_boundary_block_ != block || fluid_boundary_trim_ != trim_tops || fluid_boundary_masks_.size() != count;
+    if (cold) {
+        fluid_boundary_masks_.assign(count, std::vector<std::uint64_t>(cached_words, 0U));
+        fluid_boundary_rectangles_.assign(count, {});
+        fluid_boundary_world_ = world_.get();
+        fluid_boundary_extent_ = extent_;
+        fluid_boundary_block_ = block;
+        fluid_boundary_trim_ = trim_tops;
+        fluid_boundary_cursor_ = 0;
+        fluid_boundary_packet_ = PackedInt32Array();
+    }
+    const auto budget = cold ? count
+        : static_cast<std::size_t>(std::clamp<std::int64_t>(tile_budget, 1, static_cast<std::int64_t>(count)));
+    fluid_boundary_cells_.resize(static_cast<std::size_t>(tile * tile));
+    std::vector<std::uint16_t> granular(static_cast<std::size_t>(side * side));
+    // Per block: first row holding a hard cell / a granular cell. A solid
+    // block's rectangle starts at its first solid row, so floors and Sand
+    // surfaces stay cell-accurate while walls keep at least block thickness.
+    std::vector<std::uint8_t> hard_top(static_cast<std::size_t>(side * side));
+    std::vector<std::uint8_t> granular_top(static_cast<std::size_t>(side * side));
+    std::vector<std::uint64_t> mask(cached_words);
+    const auto half = static_cast<std::uint16_t>(block * block / 2);
+    bool changed_any = cold;
+    for (std::size_t scanned = 0; scanned < budget; ++scanned) {
+        const auto index = fluid_boundary_cursor_;
+        fluid_boundary_cursor_ = (fluid_boundary_cursor_ + 1) % count;
+        const auto tile_x = static_cast<std::int32_t>(index % static_cast<std::size_t>(columns));
+        const auto tile_y = static_cast<std::int32_t>(index / static_cast<std::size_t>(columns));
+        world_->copy_material_cells(
+            {static_cast<std::int64_t>(tile_x) * tile, static_cast<std::int64_t>(tile_y) * tile, tile, tile},
+            std::span<std::uint8_t>{fluid_boundary_cells_.data(), fluid_boundary_cells_.size()}, tile);
+        std::fill(granular.begin(), granular.end(), 0U);
+        std::fill(hard_top.begin(), hard_top.end(), static_cast<std::uint8_t>(block));
+        std::fill(granular_top.begin(), granular_top.end(), static_cast<std::uint8_t>(block));
+        std::fill(mask.begin(), mask.end(), 0U);
+        for (std::int32_t y = 0; y < tile; ++y) {
+            const auto* row = fluid_boundary_cells_.data() + static_cast<std::size_t>(y * tile);
+            const auto block_row = (y / static_cast<std::int32_t>(block)) * side;
+            for (std::int32_t x = 0; x < tile; ++x) {
+                const auto material = static_cast<cybersand::Material>(row[x]);
+                if (material == cybersand::Material::Empty) continue;
+                const auto b = static_cast<std::size_t>(block_row + x / static_cast<std::int32_t>(block));
+                const auto in_block = static_cast<std::uint8_t>(y % static_cast<std::int32_t>(block));
+                if (cybersand::MaterialRules::is_hard_surface(material)) {
+                    mask[b >> 6U] |= 1ULL << (b & 63U);
+                    hard_top[b] = std::min(hard_top[b], in_block);
+                } else if (cybersand::MaterialRules::supports_granular_load(material)) {
+                    ++granular[b];
+                    granular_top[b] = std::min(granular_top[b], in_block);
+                }
+            }
+        }
+        for (std::size_t b = 0; b < granular.size(); ++b)
+            if (granular[b] >= half) mask[b >> 6U] |= 1ULL << (b & 63U);
+        // Pack the solid blocks' top trims after the bit words (one byte each)
+        // so an unchanged tile compares equal and a changed trim rebuilds it.
+        auto* trims = reinterpret_cast<std::uint8_t*>(mask.data() + words);
+        for (std::size_t b = 0; b < granular.size(); ++b) {
+            const bool solid = ((mask[b >> 6U] >> (b & 63U)) & 1ULL) != 0ULL;
+            trims[b] = solid && trim_tops ? std::min(hard_top[b], granular[b] >= half ? granular_top[b] : static_cast<std::uint8_t>(block)) : 0U;
+        }
+        ++fluid_boundary_scanned_tiles_;
+        if (!cold && mask == fluid_boundary_masks_[index]) continue;
+        ++fluid_boundary_changed_tiles_;
+        changed_any = true;
+        fluid_boundary_masks_[index] = mask;
+        // Greedy merge on the block grid: row runs, then identical runs downwards.
+        auto& completed = fluid_boundary_rectangles_[index];
+        completed.clear();
+        struct Open { std::int32_t x, width; HardSurfaceRectangle rectangle; };
+        const auto* trim_of = reinterpret_cast<const std::uint8_t*>(mask.data() + words);
+        std::vector<Open> active, next;
+        const auto solid = [&mask, side](std::int32_t bx, std::int32_t by) {
+            const auto b = static_cast<std::size_t>(by * side + bx);
+            return ((mask[b >> 6U] >> (b & 63U)) & 1ULL) != 0ULL;
+        };
+        const auto x0 = tile_x * tile, y0 = tile_y * tile;
+        const auto size = static_cast<std::int32_t>(block);
+        for (std::int32_t by = 0; by < side; ++by) {
+            next.clear();
+            for (std::int32_t bx = 0; bx < side;) {
+                if (!solid(bx, by)) { ++bx; continue; }
+                // One trim per run (its highest solid row): flat floors stay
+                // cell-accurate and diagonal strokes are not split per block
+                // (per-block trims cost 70% more Salva time on brush strokes).
+                std::int32_t end = bx;
+                auto trim = trim_of[by * side + bx];
+                while (end < side && solid(end, by)) { trim = std::min(trim, trim_of[by * side + end]); ++end; }
+                const auto width = end - bx;
+                const auto previous = trim != 0U ? active.end() : std::find_if(active.begin(), active.end(),
+                    [bx, width](const Open& open) { return open.x == bx && open.width == width; });
+                next.push_back({bx, width, previous == active.end()
+                    ? HardSurfaceRectangle{x0 + bx * size, y0 + by * size + trim, width * size, size - trim}
+                    : HardSurfaceRectangle{previous->rectangle.x, previous->rectangle.y,
+                          previous->rectangle.width, previous->rectangle.height + size}});
+                bx = end;
+            }
+            for (const auto& open : active)
+                if (std::none_of(next.begin(), next.end(), [&open](const Open& candidate) {
+                        return candidate.x == open.x && candidate.width == open.width; }))
+                    completed.push_back(open.rectangle);
+            active.swap(next);
+        }
+        for (const auto& open : active) completed.push_back(open.rectangle);
+    }
+    if (changed_any || fluid_boundary_packet_.is_empty()) {
+        std::size_t rectangle_count = 0;
+        for (const auto& rectangles : fluid_boundary_rectangles_) rectangle_count += rectangles.size();
+        const auto header_size = count + 2U;
+        PackedInt32Array result;
+        result.resize(static_cast<std::int64_t>(header_size + rectangle_count * 4U));
+        auto* packed = result.ptrw();
+        packed[0] = static_cast<std::int32_t>(count);
+        auto cursor = header_size;
+        for (std::size_t chunk = 0; chunk < count; ++chunk) {
+            packed[1U + chunk] = static_cast<std::int32_t>(cursor);
+            for (const auto& rectangle : fluid_boundary_rectangles_[chunk]) {
+                packed[cursor++] = rectangle.x;
+                packed[cursor++] = rectangle.y;
+                packed[cursor++] = rectangle.width;
+                packed[cursor++] = rectangle.height;
+            }
+        }
+        packed[1U + count] = static_cast<std::int32_t>(cursor);
+        fluid_boundary_packet_ = result;
+        fluid_boundary_rectangle_count_ = rectangle_count;
+    }
+    fluid_boundary_last_usec_ = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now() - started).count());
+    return fluid_boundary_packet_;
+} catch (const std::exception& error) {
+    record_native_failure("get_fluid_boundary_chunk_rectangles", error.what());
+    return {};
+} catch (...) {
+    record_native_failure("get_fluid_boundary_chunk_rectangles", "unknown native exception");
+    return {};
+}
+
+Dictionary CyberNativeCellWorld::diagnostic_fluid_boundary_stats() const {
+    Dictionary stats;
+    stats["block"] = fluid_boundary_block_;
+    stats["scanned_tiles"] = static_cast<std::int64_t>(fluid_boundary_scanned_tiles_);
+    stats["changed_tiles"] = static_cast<std::int64_t>(fluid_boundary_changed_tiles_);
+    stats["rectangles"] = static_cast<std::int64_t>(fluid_boundary_rectangle_count_);
+    stats["last_usec"] = static_cast<std::int64_t>(fluid_boundary_last_usec_);
+    return stats;
 }
 
 PackedInt32Array CyberNativeCellWorld::get_hard_surface_chunk_rectangles() const try {

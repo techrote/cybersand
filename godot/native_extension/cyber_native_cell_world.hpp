@@ -112,6 +112,13 @@ public:
     [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false);
     [[nodiscard]] PackedInt32Array get_hard_surface_rectangles() const;
     [[nodiscard]] PackedInt32Array get_hard_surface_chunk_rectangles() const;
+    // Salva core (2026-12-05): a coarse liquid boundary in the hard packet's
+    // 64x64 chunk format. A block is solid when it holds any hard cell or is
+    // at least half granular (packed Sand and other powders). Each call
+    // rescans at most tile_budget tiles (all on a cold start), so moving
+    // Sand updates within a bounded number of calls at a bounded cost.
+    [[nodiscard]] PackedInt32Array get_fluid_boundary_chunk_rectangles(std::int64_t block, std::int64_t tile_budget, bool trim_tops = true) const;
+    [[nodiscard]] Dictionary diagnostic_fluid_boundary_stats() const;
 
     void set_interest_center(Vector2i world_cell);
     void set_simulation_window(Vector2i view_origin, Vector2i view_size,
@@ -363,6 +370,17 @@ private:
     mutable std::uint64_t hard_surface_recovery_full_refreshes_ = 0;
     mutable std::uint64_t hard_surface_last_invalidated_tiles_ = 0;
     mutable std::uint64_t hard_surface_last_changed_tiles_ = 0;
+    mutable std::vector<std::vector<std::uint64_t>> fluid_boundary_masks_;
+    mutable std::vector<std::vector<HardSurfaceRectangle>> fluid_boundary_rectangles_;
+    mutable const cybersand::World* fluid_boundary_world_ = nullptr;
+    mutable Vector2i fluid_boundary_extent_{};
+    mutable std::int64_t fluid_boundary_block_ = 0;
+    mutable bool fluid_boundary_trim_ = true;
+    mutable std::size_t fluid_boundary_cursor_ = 0;
+    mutable std::uint64_t fluid_boundary_scanned_tiles_ = 0, fluid_boundary_changed_tiles_ = 0;
+    mutable std::uint64_t fluid_boundary_last_usec_ = 0, fluid_boundary_rectangle_count_ = 0;
+    mutable PackedInt32Array fluid_boundary_packet_;
+    mutable std::vector<std::uint8_t> fluid_boundary_cells_;
     mutable std::uint64_t render_cells_revision_ = UINT64_MAX;
     mutable std::uint64_t hard_surface_rectangles_revision_ = UINT64_MAX;
     mutable std::uint64_t hard_surface_chunk_rectangles_revision_ = UINT64_MAX;

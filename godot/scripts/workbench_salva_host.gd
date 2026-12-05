@@ -5,6 +5,17 @@ const Bridge = preload("res://scripts/workbench_physics_bridge.gd")
 const PhysicalSession = preload("res://scripts/physical_actor_session.gd")
 const FluidSession = preload("res://scripts/workbench_salva_session.gd")
 const HybridWater = preload("res://scripts/workbench_hybrid_water.gd")
+const Boundary = preload("res://scripts/workbench_salva_boundary.gd")
+# Coarse liquid boundary (2026-12-05): block size in cells, 0 = exact terrain,
+# -1 = automatic (4). On a settled Sand bank no radius-5 particle entered the
+# Sand with 4- or 8-cell blocks (exact terrain: 117 of 720 samples did); 8-cell
+# blocks pinned part of an Oil layer under Water, 4-cell blocks did not.
+const BOUNDARY_BLOCKS := [-1, 0, 2, 4, 8, 16]
+const BOUNDARY_TILE_BUDGET := 64
+var boundary_block := -1
+# Trim each solid block's top to its first solid row (cell-accurate floors).
+var boundary_trim := true
+var boundary := Boundary.new()
 const RADIUS: float = 4.0
 # Salva core (2026-12-05): selectable particle radius. Big particles keep a
 # fun, sloshy bulk at a fraction of the particle count; the presentation draws
@@ -50,6 +61,9 @@ func configure(owner: Control) -> void:
 			particle_radius = float(value.substr(15))
 		if value.begins_with("--salva-segments="):
 			steps_override = clampi(int(value.substr(17)), 0, 4)
+		if value.begins_with("--salva-boundary=") and int(value.substr(17)) in BOUNDARY_BLOCKS:
+			boundary_block = int(value.substr(17))
+		if value == "--salva-boundary-untrimmed": boundary_trim = false
 	_rebind_needed = selected
 
 func set_enabled(value: bool) -> Dictionary:
@@ -65,6 +79,7 @@ func set_enabled(value: bool) -> Dictionary:
 		host.workbench_salva.shutdown("empty_particle_owner_disabled")
 		_close_hybrid("empty_particle_owner_disabled")
 		_close_oil("empty_particle_owner_disabled")
+		_close_boundary()
 		selected = false
 		_rebind_needed = false
 		_close_empty_space()
@@ -109,6 +124,7 @@ func set_particle_radius(radius: float) -> Dictionary:
 	return set_enabled(true)
 
 func pump() -> void:
+	_pump_boundary()
 	if _hybrid != null:
 		_hybrid.pump()
 		var hybrid_status: Dictionary = _hybrid.state()
@@ -169,6 +185,7 @@ func pump() -> void:
 		host.microscenario_error = "Salva Oil could not join this Workbench owner: " + str(oil.get("reason", ""))
 		return
 	_bound_native_generation = generation
+	_bind_boundary()
 	_last_native_tick = host.latest_snapshot.tick_index
 	_rebind_needed = false
 	_owner_rebuild_requested = false
@@ -229,6 +246,7 @@ func before_world_install(preserve: bool) -> void:
 		host.workbench_salva.shutdown("explicit_world_replacement")
 		_close_oil("explicit_world_replacement")
 		_handoff.clear()
+	_close_boundary()
 	_close_empty_space()
 	_bound_native_generation = -1
 	_rebind_needed = selected
@@ -263,6 +281,7 @@ func close() -> void:
 	_close_hybrid("whole_unsaved_workbench_closed")
 	host.workbench_salva.shutdown("workbench_closed")
 	_close_oil("workbench_closed")
+	_close_boundary()
 	_handoff.clear()
 	_close_empty_space()
 	selected = false
@@ -283,6 +302,9 @@ func before_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictio
 		return {"accepted": false, "reason": "salva_native_generation"}
 	if not host._workbench_terrain_installed(snapshot):
 		return {"accepted": false, "reason": "salva_terrain_pending"}
+	if block_size() > 0 and not boundary.ready():
+		return {"accepted": false, "reason": "salva_boundary_pending"}
+	_join_bodies_to_boundary_layer()
 	if host.physical_actor_session == null and not single_step and snapshot.tick_index <= _last_native_tick:
 		return {"accepted": false, "reason": "salva_native_tick_pending"}
 	# Both populations observe one owner interval. Validate all read-only
@@ -329,7 +351,8 @@ func diagnostics() -> Dictionary:
 		"mechanical_usec": _mechanical_usec.duplicate(), "handoff_owned": not _handoff.is_empty(),
 		"pending_owner": _rebind_needed, "receipt": last_receipt.duplicate(true),
 		"hybrid": hybrid_state(), "hybrid_lifecycle": _hybrid_lifecycle_receipt.duplicate(true),
-		"oil": _oil_fluid.telemetry() if _oil_fluid != null else {}}
+		"oil": _oil_fluid.telemetry() if _oil_fluid != null else {},
+		"boundary": boundary_telemetry()}
 
 func hybrid_enable() -> Dictionary:
 	if host == null or not selected or _rebind_needed or not host.workbench_salva.is_enabled():
@@ -342,6 +365,10 @@ func hybrid_enable() -> Dictionary:
 	var parent: Node = host.physical_actor_session if host.physical_actor_session != null else _empty_viewport
 	var service := FluidSession.new()
 	service.particle_limit = 64 # Fixed-region experimental ownership and one-batch recovery.
+	if block_size() > 0:
+		service.collision_layer = Boundary.FLUID_LAYER
+		service.collision_mask = Boundary.FLUID_MASK
+		service.admission_blocker = boundary.blocks
 	var bound: Dictionary = service.bind(parent, host.rapier_bridge,
 		_bound_native_generation, host.world_extent, RADIUS, "native_transfer")
 	if not bound.get("accepted", false): return bound
@@ -424,3 +451,68 @@ func oil() -> RefCounted:
 
 func oil_snapshot() -> Dictionary:
 	return _oil_fluid.snapshot() if _oil_fluid != null else {}
+
+# --- Coarse liquid boundary -------------------------------------------------
+func _bind_boundary() -> void:
+	var mask := Boundary.FLUID_MASK if block_size() > 0 else 0
+	var blocker := boundary.blocks if block_size() > 0 else Callable()
+	for population: RefCounted in _populations():
+		population.set_collision_groups(Boundary.FLUID_LAYER, mask)
+		population.admission_blocker = blocker
+	if block_size() <= 0:
+		_close_boundary()
+		return
+	boundary.bind(host.rapier_bridge.physics_space())
+	boundary.columns = maxi(1, host.world_extent.x / Boundary.CHUNK)
+	host.simulation_worker.set_fluid_boundary(block_size(), BOUNDARY_TILE_BUDGET, boundary_trim)
+
+func _pump_boundary() -> void:
+	if host == null or not boundary.is_bound() or host.latest_snapshot == null: return
+	var packet: PackedInt32Array = host.latest_snapshot.fluid_boundary_chunk_rectangles
+	if not packet.is_empty(): boundary.queue(packet)
+	# The first install is complete before Salva may step; later sand and terrain
+	# changes stream in a bounded number of chunks per frame.
+	boundary.process(4096 if not boundary.installed_once else 64, 0 if not boundary.installed_once else 2000)
+	if not boundary.added.is_empty():
+		var lifted := 0
+		for population: RefCounted in _populations(): lifted += population.displace_out_of(boundary.added)
+		boundary.added.clear()
+
+func _populations() -> Array[RefCounted]:
+	var result: Array[RefCounted] = []
+	if host != null and host.workbench_salva != null: result.append(host.workbench_salva)
+	if _oil_fluid != null: result.append(_oil_fluid)
+	if _hybrid_fluid != null: result.append(_hybrid_fluid)
+	return result
+
+func _close_boundary() -> void:
+	boundary.clear()
+	if host != null and host.simulation_worker != null: host.simulation_worker.set_fluid_boundary(0)
+
+# The particles mask exact terrain (layer 1) out; bodies that liquid should
+# push keep layer 1 for terrain and gain the boundary layer for Salva.
+func _join_bodies_to_boundary_layer() -> void:
+	if block_size() <= 0: return
+	var rids: Variant = host.rapier_bridge.get("_body_rids")
+	if not rids is Array: return
+	for rid: RID in rids:
+		if not rid.is_valid(): continue
+		var layer: int = PhysicsServer2D.body_get_collision_layer(rid)
+		if layer & Boundary.LAYER == 0: PhysicsServer2D.body_set_collision_layer(rid, layer | Boundary.LAYER)
+
+func block_size() -> int:
+	return boundary_block if boundary_block >= 0 else 4
+
+func set_boundary_block(block: int) -> Dictionary:
+	if not block in BOUNDARY_BLOCKS: return _receipt(false, "Unsupported boundary block size.")
+	boundary_block = block
+	if selected and not _rebind_needed and host.workbench_salva.is_enabled():
+		_close_boundary()
+		_bind_boundary()
+	return _receipt(true, "Salva boundary: %s." % ("exact terrain" if block_size() == 0 else "%d-cell blocks with packed powders" % block_size()))
+
+func boundary_telemetry() -> Dictionary:
+	var result := boundary.telemetry()
+	result["block"] = block_size()
+	if host != null and host.latest_snapshot != null: result["native_ms"] = host.latest_snapshot.fluid_boundary_time_ms
+	return result

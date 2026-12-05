@@ -69,6 +69,9 @@ var hard_surface_rectangles: PackedInt32Array = PackedInt32Array()
 var hard_surface_rectangles_valid: bool = false
 var hard_surface_chunk_rectangles: PackedInt32Array = PackedInt32Array()
 var hard_surface_chunk_rectangles_valid: bool = false
+# Salva coarse liquid boundary, same chunk packet format; empty when unused.
+var fluid_boundary_chunk_rectangles: PackedInt32Array = PackedInt32Array()
+var fluid_boundary_time_ms: float = 0.0
 
 var character_position: Vector2 = Vector2.ZERO
 var character_velocity: Vector2 = Vector2.ZERO

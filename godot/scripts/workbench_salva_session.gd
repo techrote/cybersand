@@ -11,6 +11,14 @@ var density := 1000.0
 # Genuine selected-backend XSPH effect. Not native Water chemistry or SI tuning.
 var viscosity_coefficient := 0.1
 var mechanical_segments := 4
+var displaced := 0
+# 0 keeps the backend default. Salva core sets the coarse boundary layer so
+# the particles sample block walls, not exact pixel-run terrain.
+var collision_mask := 0
+var collision_layer := 0
+# Optional point test (Callable(point, radius) -> bool) that refuses admission
+# inside the coarse liquid boundary.
+var admission_blocker: Callable
 var _parent: Node
 var _bridge: CyberRapierOwnedSession
 var _world: World2D
@@ -209,10 +217,43 @@ func _ensure_fluid() -> bool:
 		_fluid.set("effects",effects)
 	_fluid.set_process(false)
 	_fluid.set_physics_process(false)
+	if collision_mask > 0:
+		_fluid.set("collision_layer", collision_layer)
+		_fluid.set("collision_mask", collision_mask)
 	if _fluid.get_world_2d() != _world or absf(float(_fluid.get("radius")) - _radius) > 0.0001:
 		_fault = "fluid_space_or_radius_mismatch"
 		return false
 	return true
+
+func set_collision_groups(layer: int, mask: int) -> void:
+	collision_layer = layer
+	collision_mask = mask
+	if is_instance_valid(_fluid):
+		_fluid.set("collision_layer", layer if mask > 0 else 1)
+		_fluid.set("collision_mask", mask if mask > 0 else 1)
+
+# Lifts particles out of newly solid boundary rectangles (Sand landing on the
+# liquid): each covered particle moves to just above its rectangle and keeps
+# no downward speed. Called between steps; the population count is unchanged.
+func displace_out_of(rectangles: Array[Rect2]) -> int:
+	if not is_instance_valid(_fluid) or _prepared_step >= 0 or not _fault.is_empty() or rectangles.is_empty(): return 0
+	var hits := {}
+	for rectangle: Rect2 in rectangles:
+		var found: Variant = _fluid.call("get_particles_in_aabb", Rect2(rectangle.position - Vector2.ONE * _radius * 0.5, rectangle.size + Vector2.ONE * _radius))
+		for index: int in found:
+			if not hits.has(index): hits[index] = rectangle
+	if hits.is_empty(): return 0
+	var points: PackedVector2Array = _fluid.call("get_points")
+	var velocities: PackedVector2Array = _fluid.call("get_velocities")
+	for index: int in hits:
+		if index < 0 or index >= points.size(): continue
+		var rectangle: Rect2 = hits[index]
+		points[index] = Vector2(points[index].x, rectangle.position.y - _radius)
+		velocities[index] = Vector2(velocities[index].x, minf(velocities[index].y, 0.0))
+	_fluid.call("set_points_and_velocities", points, velocities)
+	_points = points
+	displaced += hits.size()
+	return hits.size()
 
 func _mutation_ready() -> bool:
 	return _enabled and _fault.is_empty() and _binding_current() and _prepared_step < 0 \
@@ -254,6 +295,7 @@ func _admit(requested: PackedVector2Array, velocity: Vector2, transfer_token: St
 	for point: Vector2 in requested:
 		if admitted.size() >= limit - _expected_count: break
 		if not bounds.has_point(point) or _near_particle(buckets, point, spacing): continue
+		if admission_blocker.is_valid() and bool(admission_blocker.call(point, _radius)): continue
 		query.transform = Transform2D(0.0, point)
 		if not state.intersect_shape(query, 1).is_empty(): continue
 		admitted.append(point)
