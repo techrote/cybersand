@@ -66,6 +66,7 @@ from reduce_dynamic_native_boundary import reduce_report as reduce_dynamic_nativ
 from reduce_compact_envelope_reuse import reduce_report as reduce_compact_envelope_reuse, adverse as compact_envelope_reuse_adverse
 from reduce_receipt_isolation import reduce_report as reduce_receipt_isolation, adverse_controls as receipt_isolation_adverse
 from reduce_interval_frontier import reduce_report as reduce_interval_frontier, adverse_controls as interval_frontier_adverse
+from reduce_sync_snapshot import reduce_report as reduce_sync_snapshot, adverse_controls as sync_snapshot_adverse
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
@@ -377,6 +378,9 @@ def engine(args):
             elif marker=="M5_INTERVAL_FRONTIER_RESULT":
                 reduction=reduce_interval_frontier(report)
                 reduction["adverse_controls"]=interval_frontier_adverse(report)
+            elif marker=="M5_SYNC_SNAPSHOT_RESULT":
+                reduction=reduce_sync_snapshot(report)
+                reduction["adverse_controls"]=sync_snapshot_adverse(report)
             elif marker=="M5_MICRO_MATERIAL_RESULT":
                 reduction=reduce_micro_report(report)
             elif marker=="M5_MICRO_INHERITANCE_RESULT":

@@ -25,10 +25,10 @@ def file_sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def execute_stream(command, out, timeout):
+def execute_stream(command, out, timeout, label="original-motion", marker=MARKER):
     """Keep the large trajectory log on disk throughout execution and review."""
-    log = out / "actual-original-motion.log"
-    receipt = out / "actual-original-motion.process.json"
+    log = out / ("actual-"+label+".log")
+    receipt = out / ("actual-"+label+".process.json")
     row = {"command": command, "cwd": str(campaign.ROOT), "timeout_seconds": timeout,
            "status": "RUNNING", "log_storage": "streamed directly to file"}
     campaign.write(receipt, row)
@@ -57,7 +57,7 @@ def execute_stream(command, out, timeout):
         for line in stream:
             if re.match(r"\s*(SCRIPT ERROR:|ERROR:|FATAL:|Parse Error:)", line):
                 diagnostics.append(line[:1000].strip())
-            terminal_count += int(line.startswith(MARKER))
+            terminal_count += int(line.startswith(marker))
     row.update(seconds=time.monotonic()-started, joined=process.poll() is not None,
         log_sha256=file_sha(log), log_bytes=log.stat().st_size, diagnostics=diagnostics,
         terminal_count=terminal_count, status="PROCESS_EXITED" if process.poll() is not None else "INCOMPLETE")

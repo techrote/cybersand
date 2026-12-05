@@ -151,6 +151,7 @@ jobs:
             --test test_object_shard_m5_compact_envelope_reuse.gd=M5_COMPACT_ENVELOPE_REUSE_RESULT \
             --test test_object_shard_m5_receipt_isolation.gd=M5_RECEIPT_ISOLATION_RESULT \
             --test test_object_shard_m5_interval_frontier.gd=M5_INTERVAL_FRONTIER_RESULT \
+            --test test_object_shard_m5_sync_snapshot.gd=M5_SYNC_SNAPSHOT_RESULT \
             --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
             --test test_object_shard_m5_renaissance_native.gd=M5_RENAISSANCE_NATIVE \
             --test test_object_shard_m5_micro_roster.gd=M5_RENAISSANCE_COMPACT_RESULT \
@@ -203,6 +204,13 @@ jobs:
             --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
             --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
             --output build/m5-synthesis/linux-original-motion
+      - name: Record all admitted original native comparisons including protected overlap
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_native_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
+            --output build/m5-synthesis/linux-original-native
       - name: Acquire authenticated executed M5 reference
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -353,6 +361,7 @@ jobs:
             --test test_object_shard_m5_compact_envelope_reuse.gd=M5_COMPACT_ENVELOPE_REUSE_RESULT \
             --test test_object_shard_m5_receipt_isolation.gd=M5_RECEIPT_ISOLATION_RESULT \
             --test test_object_shard_m5_interval_frontier.gd=M5_INTERVAL_FRONTIER_RESULT \
+            --test test_object_shard_m5_sync_snapshot.gd=M5_SYNC_SNAPSHOT_RESULT \
             --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
             --test test_object_shard_m5_renaissance_native.gd=M5_RENAISSANCE_NATIVE \
             --test test_object_shard_m5_micro_roster.gd=M5_RENAISSANCE_COMPACT_RESULT \
@@ -405,6 +414,13 @@ jobs:
             --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
             --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
             --output build/m5-synthesis/windows-original-motion
+      - name: Record all admitted original native comparisons including protected overlap
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_native_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --output build/m5-synthesis/windows-original-native
       - name: Acquire authenticated executed M5 reference
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
