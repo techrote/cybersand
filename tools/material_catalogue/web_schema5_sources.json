@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "web_source": "2c3fefa21f1aa89136345b124afae6afa4ca45e3",
+  "web_tree": "3f6dde192b1a17d39b564750ded9858cd494ac7e",
+  "donor_source": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+  "donor_tree": "baa6053d24f0122d42e41c987097c6cd8d16e65f",
+  "disposition": "Draft/HOLD",
+  "scope": "exact-source compatibility candidate; no World or runtime qualification",
+  "inputs": [
+    {
+      "path": "docs/reference/liquid-policy-wire-vectors.json",
+      "web_blob": "5402d933ad58244b196aab3ce38d7379ebab43a4",
+      "donor_blob": "5402d933ad58244b196aab3ce38d7379ebab43a4",
+      "selected": "shared"
+    },
+    {
+      "path": "docs/reference/liquid-run-receipt-vectors.json",
+      "web_blob": "4828694db27503a20ba2872f4d5c3bcb2ea2e334",
+      "donor_blob": "4828694db27503a20ba2872f4d5c3bcb2ea2e334",
+      "selected": "shared"
+    },
+    {
+      "path": "docs/reference/liquid-solver-capability-matrix.json",
+      "web_blob": "5c70240e49b87a87a914cf78dd8d31d6326ff111",
+      "donor_blob": "5c70240e49b87a87a914cf78dd8d31d6326ff111",
+      "selected": "shared"
+    },
+    {
+      "path": "docs/reference/water-normalization-vectors.json",
+      "web_blob": "42aba04323395f52d24494223daa8c9be44f150c",
+      "donor_blob": "42aba04323395f52d24494223daa8c9be44f150c",
+      "selected": "shared"
+    },
+    {
+      "path": "godot/scripts/cell_world.gd",
+      "web_blob": "6bf2a94939028fcdd8672b6765b239da633a95a8",
+      "donor_blob": "6bf2a94939028fcdd8672b6765b239da633a95a8",
+      "selected": "shared"
+    },
+    {
+      "path": "godot/scripts/interaction_policy.gd",
+      "web_blob": "7965406b78d38d977287401ebee0095efdbe585e",
+      "donor_blob": "7965406b78d38d977287401ebee0095efdbe585e",
+      "selected": "shared"
+    },
+    {
+      "path": "godot/scripts/material_appearance_lut.gd",
+      "web_blob": "4cfc6d088773371819580b43a00061a8bdf80887",
+      "donor_blob": "4cfc6d088773371819580b43a00061a8bdf80887",
+      "selected": "shared"
+    },
+    {
+      "path": "godot/scripts/transport_profiles.gd",
+      "web_blob": "2e30a7809815335b193294c13f93774cc9019170",
+      "donor_blob": "2e30a7809815335b193294c13f93774cc9019170",
+      "selected": "shared"
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "web_blob": "21a36410a1f9f5bad2c0c0d4a2c454abe5977ffa",
+      "donor_blob": "811ca57a309d339bd9f010cc767a16f635fefa74",
+      "selected": "web"
+    },
+    {
+      "path": "materials/catalogue/catalogue.json",
+      "web_blob": "55171d0ca4625d56616da5000b4af6916466328d",
+      "donor_blob": "55171d0ca4625d56616da5000b4af6916466328d",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/botanical_noop_cache.hpp",
+      "web_blob": "5cb6bcaeccb750b19c3da3209ce8af984d063688",
+      "donor_blob": "5cb6bcaeccb750b19c3da3209ce8af984d063688",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/interaction_rules.hpp",
+      "web_blob": "b70fc9dc2599f648e5374f06e4cc0ae9cb868d79",
+      "donor_blob": "b70fc9dc2599f648e5374f06e4cc0ae9cb868d79",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+      "web_blob": "b0b2dbedf8071305f926ac05e61fb2bbf482354b",
+      "donor_blob": "b0b2dbedf8071305f926ac05e61fb2bbf482354b",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "web_blob": "052b6ea6ba7c18ca5997c310abb1951f6b56cd77",
+      "donor_blob": "052b6ea6ba7c18ca5997c310abb1951f6b56cd77",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/material.hpp",
+      "web_blob": "4e008599ca597b8fe4ee2fe093ab54007d09169f",
+      "donor_blob": "4e008599ca597b8fe4ee2fe093ab54007d09169f",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/material_appearance.hpp",
+      "web_blob": "02f4451591dc8fdd84f2adad9f380bc9e7937ce3",
+      "donor_blob": "02f4451591dc8fdd84f2adad9f380bc9e7937ce3",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/material_audition.hpp",
+      "web_blob": "fe65bcf4b07938e83ce8ad78d89b28767870b30d",
+      "donor_blob": "fe65bcf4b07938e83ce8ad78d89b28767870b30d",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/material_capabilities.hpp",
+      "web_blob": "7ed9d12ce0018ab36536e0b7aa36247b8618d5a0",
+      "donor_blob": "7ed9d12ce0018ab36536e0b7aa36247b8618d5a0",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/material_rules.hpp",
+      "web_blob": "7ddd89aea49c9f22c3afedb329ab5b6efde0650b",
+      "donor_blob": "7ddd89aea49c9f22c3afedb329ab5b6efde0650b",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/megaflora.hpp",
+      "web_blob": "278f7772c8c47ab0693b9046e079e51b07b6ea65",
+      "donor_blob": "278f7772c8c47ab0693b9046e079e51b07b6ea65",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/megaflora_colonies.hpp",
+      "web_blob": "41bca41c652cf16a560aabcc6c224c69af65f7c4",
+      "donor_blob": "41bca41c652cf16a560aabcc6c224c69af65f7c4",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/megaflora_fungal.hpp",
+      "web_blob": "3f34f75f5fed46a4342d77aa209b6ee42fd7630e",
+      "donor_blob": "3f34f75f5fed46a4342d77aa209b6ee42fd7630e",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/megaflora_woody.hpp",
+      "web_blob": "8303c571586a39926b321c059055e15310ab6529",
+      "donor_blob": "8303c571586a39926b321c059055e15310ab6529",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/megaflora_work_census.hpp",
+      "web_blob": "7ab72d02598fed6062636d090d5725fd0fbe39cf",
+      "donor_blob": "7ab72d02598fed6062636d090d5725fd0fbe39cf",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/native_work_profile.hpp",
+      "web_blob": "efc830c8334b5a6d48383a105804c4eb8fcebd83",
+      "donor_blob": "efc830c8334b5a6d48383a105804c4eb8fcebd83",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/precision_storage.hpp",
+      "web_blob": "92788b111182b977ba7a781f367732560fefb8fc",
+      "donor_blob": "92788b111182b977ba7a781f367732560fefb8fc",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/quantity_ledger.hpp",
+      "web_blob": "85fce61383b55161cef1fd5bf3ebfc8b07cbaba6",
+      "donor_blob": "85fce61383b55161cef1fd5bf3ebfc8b07cbaba6",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/transport_policy.hpp",
+      "web_blob": "9998aa1c327bc58b98f64e24813a8dc51aa73674",
+      "donor_blob": "9998aa1c327bc58b98f64e24813a8dc51aa73674",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/water_experiment_policy.hpp",
+      "web_blob": "009664f99889797242522b3a76240ebde8867316",
+      "donor_blob": "009664f99889797242522b3a76240ebde8867316",
+      "selected": "shared"
+    },
+    {
+      "path": "native/include/cybersand/world.hpp",
+      "web_blob": "36e3e722452772fce7b4812f908cfe4d88901ae6",
+      "donor_blob": "c8c2e3eb05febe9f920b23329e56a14864c49d1d",
+      "selected": "web"
+    },
+    {
+      "path": "native/src/material_renaissance002_artistic.inc",
+      "web_blob": "dc3a463dbe83e46cd2411f19278808820250aa99",
+      "donor_blob": "dc3a463dbe83e46cd2411f19278808820250aa99",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/material_renaissance002_living.inc",
+      "web_blob": "efeb0c0fb8068b923f7a589b5335a8ea0966056a",
+      "donor_blob": "efeb0c0fb8068b923f7a589b5335a8ea0966056a",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/material_renaissance_exotic.inc",
+      "web_blob": "14689f833d0224f50f6f1aca78a83ecb921fd713",
+      "donor_blob": "14689f833d0224f50f6f1aca78a83ecb921fd713",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/material_rules.cpp",
+      "web_blob": "42971c901cc8d7bdedf184cb5a5e9e982a089a21",
+      "donor_blob": "42971c901cc8d7bdedf184cb5a5e9e982a089a21",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world.cpp",
+      "web_blob": "d155ff5714eb2bd39a78080f54e5e332edecd9fb",
+      "donor_blob": "d2492a315e04901eff1018171940503fd3027839",
+      "selected": "web"
+    },
+    {
+      "path": "native/src/world_base_kernels.inc",
+      "web_blob": "17aec2d4d6d7ec84925a40906d34f3b4c8d378ab",
+      "donor_blob": "17aec2d4d6d7ec84925a40906d34f3b4c8d378ab",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world_inertial.inc",
+      "web_blob": "da44b76b699bb459d88128b8dbc5106f24ddaa17",
+      "donor_blob": "da44b76b699bb459d88128b8dbc5106f24ddaa17",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world_living_kernels.inc",
+      "web_blob": "74a9c1b7e1156181571e33c33472616f76611cf1",
+      "donor_blob": "74a9c1b7e1156181571e33c33472616f76611cf1",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world_megaflora.inc",
+      "web_blob": "87c0475507cc58f760ac0ecfca1be16ae3c3304f",
+      "donor_blob": "87c0475507cc58f760ac0ecfca1be16ae3c3304f",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world_pair_reaction.inc",
+      "web_blob": "0dd872d54f026ea6bcdf3a51d509c1adf0d75fe8",
+      "donor_blob": "0dd872d54f026ea6bcdf3a51d509c1adf0d75fe8",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world_pressure.inc",
+      "web_blob": "70d398b0a7493ea25e6b3f334f984c471604e5f7",
+      "donor_blob": "4f942975dddb9d376be053b72ede636efc2967fd",
+      "selected": "web"
+    },
+    {
+      "path": "native/src/world_quantity.inc",
+      "web_blob": "2daec56a88b4fe815d4518f74391657ab1436517",
+      "donor_blob": "60125b4b2f987755dd1e81bade2c66761a700c84",
+      "selected": "web"
+    },
+    {
+      "path": "native/src/world_rule_prelude.inc",
+      "web_blob": "0d8976d18f3cd0fb06007b0c81e21c21c078505a",
+      "donor_blob": "0d8976d18f3cd0fb06007b0c81e21c21c078505a",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world_water_rule.inc",
+      "web_blob": "bd495a27310243a5861e7af2bec09df628d787cd",
+      "donor_blob": "bd495a27310243a5861e7af2bec09df628d787cd",
+      "selected": "shared"
+    },
+    {
+      "path": "native/src/world_wave.inc",
+      "web_blob": "1459510a64d5301598d05a15c653667f0cca41a4",
+      "donor_blob": "55501dda6a1667ab081cec1a8ff5f0cfeca73ba6",
+      "selected": "web"
+    },
+    {
+      "path": "tools/lcb/derive_capability_matrix.py",
+      "web_blob": "d38647630f1731c4fdd800d412f39c15007580b3",
+      "donor_blob": "d38647630f1731c4fdd800d412f39c15007580b3",
+      "selected": "shared"
+    },
+    {
+      "path": "tools/lcb/native_policy_artifacts.py",
+      "web_blob": "e1f84d81326f3238160024d1bc8a9a255d92013a",
+      "donor_blob": "e1f84d81326f3238160024d1bc8a9a255d92013a",
+      "selected": "shared"
+    },
+    {
+      "path": "tools/lcb/policy_contract.py",
+      "web_blob": "4f6364c045afbd313b68028df300ebdbb551ee6d",
+      "donor_blob": "4f6364c045afbd313b68028df300ebdbb551ee6d",
+      "selected": "shared"
+    },
+    {
+      "path": "tools/material_catalogue/compiler.py",
+      "web_blob": "60c69c2e26b19352998f30e88386fb0b2f54993c",
+      "donor_blob": "0d9b719cfc79c45fa6763856310702e41e048183",
+      "selected": "donor"
+    },
+    {
+      "path": "tools/material_catalogue/native_capabilities.py",
+      "web_blob": "246035de1f9044d5c488c848b1c803da40b38469",
+      "donor_blob": "546db3d3ee6695e9b17059cf8a3c2e3cd62308ca",
+      "selected": "donor"
+    }
+  ]
+}

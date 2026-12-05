@@ -82,7 +82,7 @@ class WorldCandidateAdmissionTests(unittest.TestCase):
     def test_scenario_bounds_types_and_candidate_presence(self):
         candidate = lab.create_candidate(2)
         base = world.admit(candidate)[2]
-        cases = [(key, value) for key in ("first", "second") for value in (10, 132, -1, True, "2")]
+        cases = [(key, value) for key in ("first", "second") for value in (10, 198, -1, True, "2")]
         cases += [("ticks", value) for value in (0, 601, True, 2.0)]
         cases += [("seed", value) for value in (-1, 0x80000000, False)]
         cases += [("workers", value) for value in (0, 2, 3, 5, True)]
@@ -228,10 +228,19 @@ class WorldCandidateAdmissionTests(unittest.TestCase):
             reference = world._stage(root / "reference", sources, lab.baseline(), candidate=False)
             authored = world._stage(root / "candidate", sources, catalogue, candidate=True, definition=normalized)
             source = "native/src/world.cpp"
-            self.assertEqual((root / "reference" / source).read_bytes(), sources[source])
+            pair = "native/src/world_pair_reaction.inc"
+            prelude = "native/src/world_rule_prelude.inc"
+            for name in (source, pair, prelude):
+                self.assertEqual((root / "reference" / name).read_bytes(), sources[name])
             self.assertEqual(reference["transformations"], [])
-            self.assertNotEqual((root / "candidate" / source).read_bytes(), sources[source])
-            self.assertEqual(authored["transformations"][-1]["kind"], "external-endpoint-effects-v2")
+            effects = [row for row in authored["transformations"] if row["kind"] == "external-endpoint-effects-v2"]
+            self.assertEqual({row["path"] for row in effects}, {source, pair})
+            for row in effects:
+                after = (root / "candidate" / row["path"]).read_bytes()
+                self.assertNotEqual(after, sources[row["path"]])
+                self.assertEqual(row["before_sha256"], hashlib.sha256(sources[row["path"]]).hexdigest())
+                self.assertEqual(row["after_sha256"], hashlib.sha256(after).hexdigest())
+            self.assertEqual((root / "candidate" / prelude).read_bytes(), sources[prelude])
             self.assertIn("generated/lab-reaction-effects.hpp", authored["files_sha256"])
             self.assertNotIn("generated/lab-reaction-effects.hpp", reference["files_sha256"])
             world._verify_stage(root / "candidate", authored)
@@ -292,11 +301,11 @@ class NativeWorldCandidateTests(unittest.TestCase):
             self.assertEqual(native["worker_1"]["physical_state_hash"], native["worker_4"]["physical_state_hash"])
             self.assertEqual(native["final"]["physical_state_hash"], native["restored"]["physical_state_hash"])
             self.assertEqual(native["final"]["material_cells"][10], 0)
-            self.assertEqual(sum(native["final"]["material_cells"][132:]), 0)
+            self.assertEqual(sum(native["final"]["material_cells"][198:]), 0)
             grid = native["final"]["grid"]
             self.assertEqual(sum(row[0] for row in grid["runs"]), 132 * 184)
-            self.assertTrue(all(len(row) == 5 and 0 <= row[1] < 132 and row[1] != 10 for row in grid["runs"]))
-            self.assertEqual(len(native["palette_rgba"]), 132)
+            self.assertTrue(all(len(row) == 5 and 0 <= row[1] < 198 and row[1] != 10 for row in grid["runs"]))
+            self.assertEqual(len(native["palette_rgba"]), 198)
         return receipt
 
     def test_unchanged_tables_match_untouched_world(self):
@@ -304,6 +313,18 @@ class NativeWorldCandidateTests(unittest.TestCase):
         self.assertTrue(receipt["checks"]["unchanged_candidate_parity"])
         self.assertTrue(receipt["comparison"]["equal"])
         self.assertEqual(receipt["candidate"]["final"]["grid"], receipt["reference"]["final"]["grid"])
+
+    def test_last_megaflora_identity_reaches_real_native_world_probe(self):
+        receipt = self.assert_native(world.compile_world_test(lab.create_candidate(185),
+            scenario={"first": 185, "second": 1, "seed": 2, "ticks": 16, "workers": 4}))
+        self.assertTrue(receipt["checks"]["unchanged_candidate_parity"])
+        self.assertTrue(receipt["comparison"]["equal"])
+        for side in ("reference", "candidate"):
+            self.assertEqual(receipt[side]["descriptor_readback"]["id"], 185)
+            # Census retains the complete byte domain so unallocated residue
+            # remains observable; the separately checked palette has 198 rows.
+            self.assertEqual(len(receipt[side]["final"]["material_cells"]), 256)
+            self.assertGreater(receipt[side]["initial"]["material_cells"][185], 0)
 
     def test_short_static_persistence_uses_complete_physical_owner(self):
         receipt = self.assert_native(world.compile_world_test(lab.create_candidate(35),

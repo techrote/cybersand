@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
+import {mkdirSync, writeFileSync, readFileSync, appendFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
@@ -33,6 +33,9 @@ const report = {schema:'cybersand-browser-qualification-v1',status:'running',bro
   qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='browser-shell'?'ordinary-browser-controls-focus-fullscreen-files':scenario==='material-corpus'?'isolated-expanded-material-and-botanical-envelopes':scenario==='performance'?'isolated-native-reference-and-ordinary-pacing-comparison':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
+report.native_probe_pacing=args.get('--native-probe-pacing')||'bounded';
+if(!['single','bounded'].includes(report.native_probe_pacing))throw new Error('Unknown native probe pacing');
+report.native_probe_phases={count:0,last:null,invalid:0,dropped:0,publication:null};
 report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
@@ -216,7 +219,27 @@ try {
     // already-crashed page so the existing failure path records it promptly.
     if(event==='crash')page.close().catch(()=>{});
   }});
-  page.on('console',message=>{report.console.push({type:message.type(),text:message.text(),phase,elapsed_ms:performance.now()-started});if(message.type()==='error')save();});
+  page.on('console',message=>{
+    const line=message.text(), elapsed_ms=performance.now()-started;
+    report.console.push({type:message.type(),text:line,phase,elapsed_ms});
+    const prefix='WEB_NATIVE_PHASE ', publication='WEB_NATIVE_PUBLICATION ';
+    if(nativeProbeRequested&&line.startsWith(prefix)){
+      const trace=report.native_probe_phases;
+      try{
+        const value=JSON.parse(line.slice(prefix.length));
+        if(value.schema!=='cybersand-web-native-phase-v1'||!Number.isInteger(value.sequence)||
+           value.sequence!==trace.count+1||!Number.isInteger(value.completed)||value.completed<0||
+           !Number.isFinite(value.elapsed_usec)||value.elapsed_usec<0||
+           (trace.last&&value.elapsed_usec<trace.last.elapsed_usec))throw new Error('phase sequence/clock/identity');
+        trace.count++;trace.last=value;
+        if(trace.count<=512)appendFileSync(output+'/native-probe-phases.jsonl',JSON.stringify({host_elapsed_ms:elapsed_ms,...value})+'\n');
+        else trace.dropped++;
+      }catch{trace.invalid++;}
+    }else if(nativeProbeRequested&&line.startsWith(publication)){
+      try{report.native_probe_phases.publication=JSON.parse(line.slice(publication.length));}catch{report.native_probe_phases.invalid++;}
+    }
+    if(message.type()==='error')save();
+  });
   page.on('pageerror',error=>{report.page_errors.push({text:error.stack||String(error),elapsed_ms:performance.now()-started});save();});
   page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure()}));
   await context.addInitScript(()=>{
@@ -260,7 +283,7 @@ try {
   if(scenario==='performance')url.searchParams.set('web_performance_test','1');
   if(scenario==='material-corpus')url.searchParams.set('web_material_corpus_test','1');
   if(scenario==='goblin')url.pathname=new URL('goblin.html',url).pathname;
-  if(nativeProbeRequested)url.searchParams.set('web_native_test','1');
+  if(nativeProbeRequested){url.searchParams.set('web_native_test','1');url.searchParams.set('web_native_pacing',report.native_probe_pacing);}
   if(args.get('--render-quality'))url.searchParams.set('render_quality',args.get('--render-quality'));
   if(args.get('--residency-probe')==='true')url.searchParams.set('web_residency_test','1');
   if(args.get('--memory-probe')==='true')url.searchParams.set('web_memory_test','1');
@@ -293,9 +316,16 @@ try {
   const launcherImage=await capture('01-launcher');
   check(scenario==='goblin'?'isolated-goblin-visible-rendered-pixels':'launcher-visible-rendered-pixels',launcherImage.colors>=20&&launcherImage.lit_fraction>0.01,launcherImage);
   if(nativeProbeRequested){
+    phase='native-probe';
     await waitState(()=>window.cybersandNativeProbe?.terminal===true);
     report.native_probe=await page.evaluate(()=>window.cybersandNativeProbe);
     check('real-wasm-authority-parity-rejection-lifecycle',report.native_probe.ok,{failures:report.native_probe.failures});
+    if(report.native_probe.phase_trace){
+      const trace=report.native_probe_phases;
+      check('native-probe-phase-custody',trace.invalid===0&&trace.dropped===0&&trace.count===report.native_probe.phase_trace.sequence&&trace.last?.phase==='terminal-report-ready',{trace});
+      check('native-probe-material-pacing-identity',report.native_probe.material_sample?.pacing?.batch===(report.native_probe_pacing==='single'?1:4),{pacing:report.native_probe.material_sample?.pacing});
+    }
+    phase='startup';
   }else report.native_probe={omitted:true,reason:'Explicit --skip-native-probe; this run makes no private-probe pass claim'};
   if(args.get('--residency-probe')==='true'){
     await waitState(()=>window.cybersandResidencyProbe?.terminal===true);

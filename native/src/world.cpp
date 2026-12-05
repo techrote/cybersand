@@ -287,6 +287,10 @@ struct World::Chunk {
     std::size_t non_empty_cell_count = 0;
     bool active = false;
     bool changed_this_tick = false;
+    // Derived lower bound of nonzero block deadlines (zero means none). A
+    // stale earlier bound only adds work; it must never hide a required wake.
+    // Only the owner writes it, including the barrier merge of worker effects.
+    std::uint64_t earliest_interaction_tick = 0;
     // Conservative derived certificate: false proves that every stored epoch
     // is zero. Fresh/restored chunks start uncertified. Owner-side tick entry
     // harvests the existing serialized mutation witness; workers never write
@@ -870,6 +874,7 @@ World::World(WorldConfig config)
     // The default bucket table stays cache-friendly. reserve_region() expands
     // it to the exact planned interest region before inserting chunk payloads.
     chunks_.reserve(config_.initial_chunk_reserve);
+    resident_order_.reserve(config_.initial_chunk_reserve);
     active_chunk_scratch_.reserve(config_.active_chunk_capacity);
     active_core_scratch_.reserve(config_.active_core_capacity);
     pending_explosions_.reserve(config_.deferred_event_capacity);
@@ -1761,6 +1766,9 @@ World::Chunk& World::ensure_chunk(ChunkCoord coord) {
     if (chunks_.size() >= config_.maximum_chunk_count) {
         throw std::runtime_error("maximum chunk capacity exhausted");
     }
+    // Admit traversal capacity before publishing another resident chunk. This
+    // grows geometrically for direct edits; reserve_region admits it in bulk.
+    reserve_resident_order(chunks_.size() + 1U);
     auto chunk = std::make_unique<Chunk>(config_.chunk_size, config_.activity_block_size);
     if (pressure_ != nullptr) {
         chunk->pressure = std::make_unique<PressureChunk>(chunk->cells.size(), pressure_->cache != nullptr,
@@ -1778,6 +1786,7 @@ World::Chunk& World::ensure_chunk(ChunkCoord coord) {
     }
     const auto [iterator, inserted] = chunks_.try_emplace(coord, std::move(chunk));
     if (inserted) {
+        resident_order_stale_ = true;
         const auto dx = static_cast<std::uint64_t>(coord.x - chunk_directory_x_);
         const auto dy = static_cast<std::uint64_t>(coord.y - chunk_directory_y_);
         if (dx < static_cast<std::uint64_t>(chunk_directory_width_) &&
@@ -2286,6 +2295,9 @@ void World::schedule_interaction_wake(std::int64_t x, std::int64_t y, std::uint6
             return;
         }
         next = due;
+        if (due != 0 && (chunk->earliest_interaction_tick == 0 ||
+                         due < chunk->earliest_interaction_tick))
+            chunk->earliest_interaction_tick = due;
         chunk->resting_metadata_certified = false;
         if (settled_discovery_ != nullptr) {
             (void)settled_discovery_->schedule_deadline(
@@ -2953,7 +2965,9 @@ void World::reserve_region(RectI64 region) {
     if (missing > config_.maximum_chunk_count - chunks_.size()) {
         throw std::runtime_error("reserve region exceeds remaining chunk capacity");
     }
+    resident_order_.reserve(chunks_.size() + missing);
     chunks_.reserve(chunks_.size() + missing);
+    resident_order_stale_ = true;  // reserve may rehash even without insertion.
     cover_chunk_directory(minimum_address.chunk, maximum_address.chunk);
     for (auto chunk_y = minimum_address.chunk.y; chunk_y <= maximum_address.chunk.y; ++chunk_y) {
         for (auto chunk_x = minimum_address.chunk.x; chunk_x <= maximum_address.chunk.x; ++chunk_x) {
@@ -3137,6 +3151,8 @@ void World::clear() {
     settled_discovery_.reset();
     tick_failed_ = false;
     clear_transient_obstacles();
+    resident_order_.clear();
+    resident_order_stale_ = true;
     chunks_.clear();
     std::fill(chunk_directory_.begin(), chunk_directory_.end(), nullptr);
     granular_arrival_storage_bytes_ = 0;
@@ -4019,13 +4035,64 @@ void World::begin_tick(TickStats& stats) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
         NativePhaseTimer epoch_timer(stats.native_work.epoch_clear_ns);
 #endif
+        const auto in_directory = [this](ChunkCoord coord) noexcept {
+            // Convert before subtracting: legal sparse coordinates can be
+            // farther apart than the signed range. Match find_chunk membership.
+            const auto dx = static_cast<std::uint64_t>(coord.x) - static_cast<std::uint64_t>(chunk_directory_x_);
+            const auto dy = static_cast<std::uint64_t>(coord.y) - static_cast<std::uint64_t>(chunk_directory_y_);
+            return dx < static_cast<std::uint64_t>(chunk_directory_width_) &&
+                   dy < static_cast<std::uint64_t>(chunk_directory_height_);
+        };
+        // Fixed bounded fan-out amortizes dispatch over at least four slots
+        // per task. The directory owns no chunks and lists each in-window
+        // resident exactly once; dispatch returns before its borrowed context
+        // or World storage can change. Sparse outliers are cleared by the owner.
+        constexpr std::size_t epoch_clear_tasks = 16U;
+        constexpr std::size_t minimum_parallel_directory = 4U * epoch_clear_tasks;
+        const auto directory_size = chunk_directory_.size();
+        if (parallel_ != nullptr && parallel_->pool != nullptr &&
+            directory_size >= minimum_parallel_directory) {
+            struct EpochContext {
+                Chunk* const* directory;
+                std::size_t size;
+                std::size_t tasks;
+            } context{chunk_directory_.data(), directory_size, epoch_clear_tasks};
+            const auto clear_slice = +[](void* raw, std::size_t task) noexcept {
+                const auto& c = *static_cast<EpochContext*>(raw);
+                const auto first = c.size * task / c.tasks, last = c.size * (task + 1U) / c.tasks;
+                for (auto i = first; i < last; ++i)
+                    if (auto* chunk = c.directory[i]; chunk != nullptr &&
+                        (chunk->epochs_may_be_nonzero || chunk->changed_this_tick))
+                        for (auto& cell : chunk->cells) cell.set_epoch(0);
+            };
+            parallel_->pool->dispatch(context.tasks, &context, clear_slice);
+            for (auto& [coord, chunk] : chunks_) {
+                if (in_directory(coord)) continue;
+                if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick)
+                    for (auto& cell : chunk->cells) cell.set_epoch(0);
+            }
+#if defined(CYBERSAND_EPOCH_CLEAR_VERIFY)
+            std::size_t in_window = 0, listed = 0;
+            for (const auto* entry : chunk_directory_) listed += entry != nullptr ? 1U : 0U;
+            for (const auto& [coord, chunk] : chunks_) {
+                if (in_directory(coord)) {
+                    ++in_window;
+                    if (find_chunk(coord) != chunk.get()) std::terminate();
+                }
+                for (const auto& cell : chunk->cells) if (cell.epoch_value() != 0) std::terminate();
+            }
+            if (in_window != listed) std::terminate();  // each in-window chunk listed exactly once
+#endif
+        } else {
+            for (auto& [coord, chunk] : chunks_) {
+                (void)coord;
+                if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick)
+                    for (auto& cell : chunk->cells) cell.set_epoch(0);
+            }
+        }
         for (auto& [coord, chunk] : chunks_) {
             (void)coord;
-            // A chunk that has stayed untouched since its last full reset is
-            // already canonical. Include between-tick edits and the preceding
-            // tick's worker/Wave writes before clearing their change witness.
             if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick) {
-                for (auto& cell : chunk->cells) cell.set_epoch(0);
                 chunk->epochs_may_be_nonzero = false;
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
                 ++stats.native_work.epoch_clear_chunks;
@@ -4036,8 +4103,6 @@ void World::begin_tick(TickStats& stats) {
             else ++stats.native_work.epoch_skip_chunks;
 #endif
 #if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
-            // Qualification-only oracle: no skipped nonzero stamp may survive
-            // a wrap, including on Empty or excluded-region cells.
             for (const auto& cell : chunk->cells)
                 if (cell.epoch_value() != 0U) std::terminate();
 #endif
@@ -4077,29 +4142,35 @@ void World::begin_tick(TickStats& stats) {
         if (outcome == soliding::DiscoveryOutcome::Accepted)
             reconcile_discovery_inclusion();
     }
-    // Reuse the existing metadata pass, with no cell scan or region-sized
-    // allocation. Coalesced/equivalent windows do not repeatedly wake blocks.
+    // Preserve ordered resident traversal and deadline skipping. Harvest the
+    // previous epoch-write witness before any resting-chunk fast path.
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     stats.native_work.metadata_chunks += chunks_.size();
 #endif
-    for (auto& [coord, chunk] : chunks_) {
-        const bool skip_resting_metadata = !chunk->active &&
-            chunk->resting_metadata_certified && !chunk->changed_this_tick && !transition;
-        // All admitted epoch-writing paths publish changed_this_tick directly
-        // or through their phase barrier. Harvest it before reset, including
-        // ordinary authoring performed while simulation was paused. On the
-        // wrap tick the earlier sweep has already consumed this witness.
+    refresh_resident_order();
+    for (auto& [coord, chunk] : resident_order_) {
         if (!epoch_wrapped && chunk->changed_this_tick)
             chunk->epochs_may_be_nonzero = true;
-        chunk->changed_this_tick = false;
-        if (skip_resting_metadata) {
+        if (!transition && !chunk->active && !chunk->changed_this_tick &&
+            (chunk->earliest_interaction_tick == 0 ||
+             chunk->earliest_interaction_tick > tick_index_)) {
 #if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
-            for (const auto& block : chunk->activity_blocks)
-                if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+            if (chunk->resting_metadata_certified)
+                for (const auto& block : chunk->activity_blocks)
+                    if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                        std::terminate();
+#endif
+#if defined(CYBERSAND_VERIFY_ACTIVITY_SUMMARIES)
+            for (const auto& block : chunk->activity_blocks) {
+                if (block.changed_this_tick || block.active ||
+                    (block.next_interaction_tick != 0 && block.next_interaction_tick <= tick_index_))
                     std::terminate();
+            }
 #endif
             continue;
         }
+        chunk->changed_this_tick = false;
+        std::uint64_t earliest = 0;
         for (std::size_t index = 0; index < chunk->activity_blocks.size(); ++index) {
             auto& block = chunk->activity_blocks[index];
             block.changed_this_tick = false;
@@ -4120,6 +4191,11 @@ void World::begin_tick(TickStats& stats) {
                     }
                 }
             }
+            // Excluded due blocks keep their deadline. Leaving the summary
+            // overdue is conservative: region pause can never suppress re-entry.
+            if (block.next_interaction_tick != 0 &&
+                (earliest == 0 || block.next_interaction_tick < earliest))
+                earliest = block.next_interaction_tick;
             if (!transition) continue;
             const auto bounds = block_core_range(coord, index);
             const auto included = clip_core_range(bounds, selected_core_region_);
@@ -4138,6 +4214,7 @@ void World::begin_tick(TickStats& stats) {
                 }
             }
         }
+        chunk->earliest_interaction_tick = earliest;
     }
 
     // Gameplay events are committed only at a tick boundary. Applying them
@@ -4173,7 +4250,10 @@ void World::begin_tick(TickStats& stats) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     stats.native_work.metadata_chunks += chunks_.size();
 #endif
-    for (const auto& [coord, chunk] : chunks_) {
+    // Events and Wave growth above may have admitted chunks since the metadata
+    // pass. Rebuild the same-order view before collecting active residents.
+    refresh_resident_order();
+    for (const auto& [coord, chunk] : resident_order_) {
         if (chunk->active) {
             if (active_chunk_scratch_.size() >= config_.active_chunk_capacity) {
                 throw std::runtime_error("active chunk capacity exhausted");
@@ -4203,6 +4283,37 @@ World::CoreRange World::clip_core_range(CoreRange block, std::optional<CoreRange
             std::min(block.max_x, region->max_x), std::min(block.max_y, region->max_y)};
 }
 
+void World::reserve_resident_order(std::size_t required) {
+    const auto capacity = resident_order_.capacity();
+    if (required <= capacity) return;
+    const auto growth = std::min(capacity, config_.maximum_chunk_count - capacity);
+    resident_order_.reserve(std::max(required, capacity + growth));
+}
+
+void World::refresh_resident_order() {
+    if (resident_order_stale_) {
+#if defined(CYBERSAND_VERIFY_RESIDENT_ORDER)
+        if (chunks_.size() > resident_order_.capacity()) std::terminate();
+#endif
+        resident_order_.clear();
+        // Every membership admission reserves this space before insertion.
+        // Keep the traversal view non-authoritative and preserve map order.
+        for (auto& [coord, chunk] : chunks_)
+            resident_order_.emplace_back(coord, chunk.get());
+        resident_order_stale_ = false;
+    }
+#if defined(CYBERSAND_VERIFY_RESIDENT_ORDER)
+    std::size_t index = 0;
+    for (const auto& [coord, chunk] : chunks_) {
+        if (index >= resident_order_.size() || resident_order_[index].first != coord ||
+            resident_order_[index].second != chunk.get())
+            std::terminate();
+        ++index;
+    }
+    if (index != resident_order_.size()) std::terminate();
+#endif
+}
+
 void World::finish_tick(TickStats& stats) {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     // Serial requests alone need this cold-header walk. In particular, ordinary
@@ -4226,13 +4337,34 @@ void World::finish_tick(TickStats& stats) {
     NativePhaseTimer finish_timer(stats.native_work.finish_ns);
     stats.native_work.metadata_chunks += chunks_.size();
 #endif
-    for (auto& [coord, chunk] : chunks_) {
-        if (!chunk->active && chunk->resting_metadata_certified && !chunk->changed_this_tick) {
-#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+    refresh_resident_order();
+    for (auto& [coord, chunk] : resident_order_) {
+#if defined(CYBERSAND_VERIFY_ACTIVITY_SUMMARIES)
+        if (!chunk->active)
             for (const auto& block : chunk->activity_blocks)
-                if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
-                    std::terminate();
-            if (chunk->quiet_ticks != config_.sleep_after_quiet_ticks) std::terminate();
+                if (block.active) std::terminate();
+#endif
+        if (!chunk->active) {
+            // Native's inactive fast path is valid even with a future deadline.
+            // That lower-bound summary is not the stronger material certificate.
+            // Only establish the latter after a complete inactive metadata check.
+            if (chunk->changed_this_tick || chunk->earliest_interaction_tick != 0) {
+                chunk->resting_metadata_certified = false;
+            } else if (!chunk->resting_metadata_certified) {
+                chunk->resting_metadata_certified =
+                    std::all_of(chunk->activity_blocks.begin(), chunk->activity_blocks.end(),
+                        [](const Chunk::ActivityBlock& block) {
+                            return !block.active && !block.changed_this_tick && block.next_interaction_tick == 0;
+                        });
+            }
+            chunk->quiet_ticks = config_.sleep_after_quiet_ticks;
+#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+            if (chunk->resting_metadata_certified) {
+                for (const auto& block : chunk->activity_blocks)
+                    if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                        std::terminate();
+                if (chunk->quiet_ticks != config_.sleep_after_quiet_ticks) std::terminate();
+            }
 #endif
             if (chunk->dirty) ++stats.dirty_chunks;
             continue;
@@ -4263,6 +4395,7 @@ void World::finish_tick(TickStats& stats) {
         chunk->active = any_active_block;
         chunk->quiet_ticks = any_active_block ? 0 : config_.sleep_after_quiet_ticks;
         chunk->resting_metadata_certified = !any_active_block &&
+            chunk->earliest_interaction_tick == 0 &&
             std::all_of(chunk->activity_blocks.begin(), chunk->activity_blocks.end(),
                 [](const Chunk::ActivityBlock& block) {
                     return !block.active && !block.changed_this_tick && block.next_interaction_tick == 0;
@@ -4692,6 +4825,9 @@ void World::merge_job_effects(const JobEffects& effects) {
             block.next_interaction_tick = due;
             chunk->resting_metadata_certified = false;
         }
+        if (due != 0 && (chunk->earliest_interaction_tick == 0 ||
+                         due < chunk->earliest_interaction_tick))
+            chunk->earliest_interaction_tick = due;
     }
 
     if (settled_discovery_ == nullptr) return;
@@ -4992,6 +5128,7 @@ std::size_t World::current_resident_storage_bytes() const noexcept {
     // report this as an estimate, never as measured process RSS.
     std::size_t result = sizeof(*this) + chunks_.bucket_count() * sizeof(void*);
     result += chunks_.size() * (sizeof(decltype(chunks_)::value_type) + 2 * sizeof(void*));
+    result += resident_order_.capacity() * sizeof(decltype(resident_order_)::value_type);
     result += chunk_directory_.capacity() * sizeof(Chunk*);
     result += active_chunk_scratch_.capacity() * sizeof(ChunkCoord);
     result += active_core_scratch_.capacity() * sizeof(SchedulingCoreCoord);
@@ -5054,6 +5191,9 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
 #endif
     }
     const auto missing=config_.maximum_chunk_count>chunks_.size()?config_.maximum_chunk_count-chunks_.size():0;
+    const auto order_missing = config_.maximum_chunk_count > resident_order_.capacity()
+        ? config_.maximum_chunk_count - resident_order_.capacity() : 0U;
+    result += order_missing * sizeof(decltype(resident_order_)::value_type);
     result+=missing*(sizeof(Chunk)+cells*(sizeof(Chunk::Cell)+sizeof(std::int16_t)+sizeof(std::uint64_t))+
         activity*sizeof(Chunk::ActivityBlock)+2*sizeof(std::vector<std::uint8_t>)+
         sizeof(decltype(chunks_)::value_type)+6*sizeof(void*));
