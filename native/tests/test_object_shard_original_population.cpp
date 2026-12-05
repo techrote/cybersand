@@ -13,7 +13,7 @@ struct Point {int x,y;};
 struct Terrain {int m,x,y,w,h;};
 void must(bool b,const char* why){if(!b)throw std::runtime_error(why);}
 Config cfg(){Config c;c.scenario=0;c.world_bounds={0,0,192,128};c.limits.max_shards=16;c.limits.max_area=16384;c.limits.max_total_area=24576;c.limits.max_shapes=512;return c;}
-void reserve(World& w){w.reserve_region({0,0,192,128});w.reserve_temperature_region({0,0,192,128});w.set_simulation_region({0,0,192,128});w.configure_transient_obstacles({0,0,192,128},true);}
+void reserve(World& w){w.reserve_region({0,0,192,128});w.reserve_temperature_region({0,0,192,128});w.set_simulation_region(RectI64{0,0,192,128});w.configure_transient_obstacles({0,0,192,128},true);}
 WorldConfig wc(unsigned workers){WorldConfig c;c.worker_threads=workers;c.maximum_chunk_count=128;c.active_chunk_capacity=128;c.active_core_capacity=1024;return c;}
 void adverse(){
     World w(wc(1));reserve(w);

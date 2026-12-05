@@ -25,7 +25,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Build native Coordinator and Registry
-        run: make -j2 CXX=g++-13 build/test_object_shard_original_population build/test_object_shard_storage build/test_object_shard_admission
+        run: |
+          set -euo pipefail
+          mkdir -p build/original-initial
+          make -j2 CXX=g++-13 build/test_object_shard_original_population build/test_object_shard_storage build/test_object_shard_admission 2>&1 | tee build/original-initial/build.log
       - name: Verify ordinary storage and admission regressions
         run: |
           set -euo pipefail
