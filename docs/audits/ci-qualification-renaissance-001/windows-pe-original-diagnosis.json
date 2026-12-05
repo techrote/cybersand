@@ -1,0 +1,433 @@
+{
+  "schema": "ci-renaissance-windows-pe-original-diagnosis-v1",
+  "artifact_id": 15666258475,
+  "artifact_sha256": "bc29ea85cd91545092cad97519af481695c24b46129b677411b9d419fdd8b869",
+  "run_id": 46994186488,
+  "attempt": 1,
+  "source": "598fee78337703965a68debdb2335954e8cabbc3",
+  "tree": "ee5cb22862270e6610eaa5adadcac8a47cf5cd80",
+  "original_status": "failed",
+  "original_failures": [
+    "Paired runtime bytes differ"
+  ],
+  "arms": [
+    {
+      "index": 1,
+      "jobs": 1,
+      "seconds": 55.48585925499992,
+      "runtime_sha256": "cc341e1a048dfeafbbc074005913fe81c20cad45709a6d6f958f968db09dbe9c",
+      "size": 6901760,
+      "export_dll_basename": ".runtime.dll.partial.uccnBo",
+      "differing_byte_count_from_arm1": 0,
+      "difference_ranges": [],
+      "sections": [
+        {
+          "name": ".text",
+          "offset": 1024,
+          "bytes": 4160000,
+          "sha256": "0139f403d8369ca76e4a851972aca72acf18c61241b1a8c25b0b1daf04c689f6"
+        },
+        {
+          "name": ".rdata",
+          "offset": 4161024,
+          "bytes": 873984,
+          "sha256": "5626081757b715082692f685dc337b6adc490d09ed4fbaddc2ccaf053921c677"
+        },
+        {
+          "name": ".buildid",
+          "offset": 5035008,
+          "bytes": 512,
+          "sha256": "6434204a8e53f538a85e781e403f8842c51d6671c83cdb3c9ab6fb592ad79f2d"
+        },
+        {
+          "name": ".data",
+          "offset": 5035520,
+          "bytes": 1536,
+          "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+        },
+        {
+          "name": ".pdata",
+          "offset": 5037056,
+          "bytes": 81920,
+          "sha256": "4fb01a460a3a8a69e98f9e00a5e36e688a9bb1734be37d221c66046e8318f275"
+        },
+        {
+          "name": ".tls",
+          "offset": 5118976,
+          "bytes": 512,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "name": ".reloc",
+          "offset": 5119488,
+          "bytes": 19456,
+          "sha256": "9c814e795ea8d1d78720ff5ecc7b306f9c023472a76a34fd929cfd2068d516d2"
+        },
+        {
+          "name": "/4",
+          "offset": 5138944,
+          "bytes": 15872,
+          "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+        },
+        {
+          "name": "/18",
+          "offset": 5154816,
+          "bytes": 512,
+          "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+        },
+        {
+          "name": "/58",
+          "offset": 5155328,
+          "bytes": 73216,
+          "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+        },
+        {
+          "name": "/70",
+          "offset": 5228544,
+          "bytes": 60416,
+          "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+        },
+        {
+          "name": "/82",
+          "offset": 5288960,
+          "bytes": 132096,
+          "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+        },
+        {
+          "name": "/33",
+          "offset": 5421056,
+          "bytes": 12288,
+          "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+        },
+        {
+          "name": "/47",
+          "offset": 5433344,
+          "bytes": 35328,
+          "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+        }
+      ],
+      "all_original_receipt_and_command_log_hashes_verified": true
+    },
+    {
+      "index": 2,
+      "jobs": 2,
+      "seconds": 30.16976359199998,
+      "runtime_sha256": "ab69a9fbbdbc527fc5c5dc240dbb04123db620e70a8d3b8f4efb53c562053b68",
+      "size": 6901760,
+      "export_dll_basename": ".runtime.dll.partial.mEOWfJ",
+      "differing_byte_count_from_arm1": 14,
+      "difference_ranges": [
+        [
+          4575141,
+          4575147
+        ],
+        [
+          5035040,
+          5035048
+        ]
+      ],
+      "sections": [
+        {
+          "name": ".text",
+          "offset": 1024,
+          "bytes": 4160000,
+          "sha256": "0139f403d8369ca76e4a851972aca72acf18c61241b1a8c25b0b1daf04c689f6"
+        },
+        {
+          "name": ".rdata",
+          "offset": 4161024,
+          "bytes": 873984,
+          "sha256": "a70c5a4abcfebba5362a86a01333682a12113c914fa981571960f7efe3bf47b5"
+        },
+        {
+          "name": ".buildid",
+          "offset": 5035008,
+          "bytes": 512,
+          "sha256": "f72427cb602a7243f1218aa4cbaa880649ae3970e13660d329a8d10fb0987a33"
+        },
+        {
+          "name": ".data",
+          "offset": 5035520,
+          "bytes": 1536,
+          "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+        },
+        {
+          "name": ".pdata",
+          "offset": 5037056,
+          "bytes": 81920,
+          "sha256": "4fb01a460a3a8a69e98f9e00a5e36e688a9bb1734be37d221c66046e8318f275"
+        },
+        {
+          "name": ".tls",
+          "offset": 5118976,
+          "bytes": 512,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "name": ".reloc",
+          "offset": 5119488,
+          "bytes": 19456,
+          "sha256": "9c814e795ea8d1d78720ff5ecc7b306f9c023472a76a34fd929cfd2068d516d2"
+        },
+        {
+          "name": "/4",
+          "offset": 5138944,
+          "bytes": 15872,
+          "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+        },
+        {
+          "name": "/18",
+          "offset": 5154816,
+          "bytes": 512,
+          "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+        },
+        {
+          "name": "/58",
+          "offset": 5155328,
+          "bytes": 73216,
+          "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+        },
+        {
+          "name": "/70",
+          "offset": 5228544,
+          "bytes": 60416,
+          "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+        },
+        {
+          "name": "/82",
+          "offset": 5288960,
+          "bytes": 132096,
+          "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+        },
+        {
+          "name": "/33",
+          "offset": 5421056,
+          "bytes": 12288,
+          "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+        },
+        {
+          "name": "/47",
+          "offset": 5433344,
+          "bytes": 35328,
+          "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+        }
+      ],
+      "all_original_receipt_and_command_log_hashes_verified": true
+    },
+    {
+      "index": 3,
+      "jobs": 2,
+      "seconds": 30.27242714299996,
+      "runtime_sha256": "0d41e5a1793989576502742ced41d29cccc3662ec4cf20da810f4e9a27f0df32",
+      "size": 6901760,
+      "export_dll_basename": ".runtime.dll.partial.9x1pmk",
+      "differing_byte_count_from_arm1": 14,
+      "difference_ranges": [
+        [
+          4575141,
+          4575147
+        ],
+        [
+          5035040,
+          5035048
+        ]
+      ],
+      "sections": [
+        {
+          "name": ".text",
+          "offset": 1024,
+          "bytes": 4160000,
+          "sha256": "0139f403d8369ca76e4a851972aca72acf18c61241b1a8c25b0b1daf04c689f6"
+        },
+        {
+          "name": ".rdata",
+          "offset": 4161024,
+          "bytes": 873984,
+          "sha256": "c1382b0f9c298e975c9a09dd72660918f5c156f0d80a92a6aee0f079b4d0a7af"
+        },
+        {
+          "name": ".buildid",
+          "offset": 5035008,
+          "bytes": 512,
+          "sha256": "04562a14e3a0ef47ce4afc8a5bbc95473c018c874cfcc0ed895777c93d6c70c2"
+        },
+        {
+          "name": ".data",
+          "offset": 5035520,
+          "bytes": 1536,
+          "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+        },
+        {
+          "name": ".pdata",
+          "offset": 5037056,
+          "bytes": 81920,
+          "sha256": "4fb01a460a3a8a69e98f9e00a5e36e688a9bb1734be37d221c66046e8318f275"
+        },
+        {
+          "name": ".tls",
+          "offset": 5118976,
+          "bytes": 512,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "name": ".reloc",
+          "offset": 5119488,
+          "bytes": 19456,
+          "sha256": "9c814e795ea8d1d78720ff5ecc7b306f9c023472a76a34fd929cfd2068d516d2"
+        },
+        {
+          "name": "/4",
+          "offset": 5138944,
+          "bytes": 15872,
+          "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+        },
+        {
+          "name": "/18",
+          "offset": 5154816,
+          "bytes": 512,
+          "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+        },
+        {
+          "name": "/58",
+          "offset": 5155328,
+          "bytes": 73216,
+          "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+        },
+        {
+          "name": "/70",
+          "offset": 5228544,
+          "bytes": 60416,
+          "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+        },
+        {
+          "name": "/82",
+          "offset": 5288960,
+          "bytes": 132096,
+          "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+        },
+        {
+          "name": "/33",
+          "offset": 5421056,
+          "bytes": 12288,
+          "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+        },
+        {
+          "name": "/47",
+          "offset": 5433344,
+          "bytes": 35328,
+          "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+        }
+      ],
+      "all_original_receipt_and_command_log_hashes_verified": true
+    },
+    {
+      "index": 4,
+      "jobs": 1,
+      "seconds": 55.61270797999987,
+      "runtime_sha256": "aa49963432574b26b89eb444d47233fadb199de7c9f1def0114f3d2cd4d1e9f8",
+      "size": 6901760,
+      "export_dll_basename": ".runtime.dll.partial.gZI9DW",
+      "differing_byte_count_from_arm1": 14,
+      "difference_ranges": [
+        [
+          4575141,
+          4575147
+        ],
+        [
+          5035040,
+          5035048
+        ]
+      ],
+      "sections": [
+        {
+          "name": ".text",
+          "offset": 1024,
+          "bytes": 4160000,
+          "sha256": "0139f403d8369ca76e4a851972aca72acf18c61241b1a8c25b0b1daf04c689f6"
+        },
+        {
+          "name": ".rdata",
+          "offset": 4161024,
+          "bytes": 873984,
+          "sha256": "f12d9932b7140ca8e8147c4672f6eae7f0e514ba9e43b473d024a5440a1aaa8d"
+        },
+        {
+          "name": ".buildid",
+          "offset": 5035008,
+          "bytes": 512,
+          "sha256": "db3b1b9931d1baff7567c24e53b9694116ffc1d79e4383db8b3f6355240e61b7"
+        },
+        {
+          "name": ".data",
+          "offset": 5035520,
+          "bytes": 1536,
+          "sha256": "1c7e997b09a82a4ddeb523d357a1c4d99ac0e4668d3197557f32a6334746a745"
+        },
+        {
+          "name": ".pdata",
+          "offset": 5037056,
+          "bytes": 81920,
+          "sha256": "4fb01a460a3a8a69e98f9e00a5e36e688a9bb1734be37d221c66046e8318f275"
+        },
+        {
+          "name": ".tls",
+          "offset": 5118976,
+          "bytes": 512,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "name": ".reloc",
+          "offset": 5119488,
+          "bytes": 19456,
+          "sha256": "9c814e795ea8d1d78720ff5ecc7b306f9c023472a76a34fd929cfd2068d516d2"
+        },
+        {
+          "name": "/4",
+          "offset": 5138944,
+          "bytes": 15872,
+          "sha256": "cd969ed90851e1182cbe257ac951ec2a65b9633786c59c2b1d6fb131ac9faa20"
+        },
+        {
+          "name": "/18",
+          "offset": 5154816,
+          "bytes": 512,
+          "sha256": "a2848050ff0b94eb16d1ff7494ae70d017ebc3fddffbd68651c6427bfb492a6f"
+        },
+        {
+          "name": "/58",
+          "offset": 5155328,
+          "bytes": 73216,
+          "sha256": "c53316b4680261d69d93bd80e26807aa2e4391f8a9c5360dbc91d57ea356ba1f"
+        },
+        {
+          "name": "/70",
+          "offset": 5228544,
+          "bytes": 60416,
+          "sha256": "14ba6dccc39acdbf28f7e6bb48a230437dc29d1ec069d2a3bf1a01272f3bc712"
+        },
+        {
+          "name": "/82",
+          "offset": 5288960,
+          "bytes": 132096,
+          "sha256": "fdc543cc976d102b6342d8b2c47658a0209d1093148b1a15ba87e4ee8fc29aee"
+        },
+        {
+          "name": "/33",
+          "offset": 5421056,
+          "bytes": 12288,
+          "sha256": "1cd6ca557ffbd6ffaa3604d15e8c9db24c1f20f9de5936f33992c03aabe8e986"
+        },
+        {
+          "name": "/47",
+          "offset": 5433344,
+          "bytes": 35328,
+          "sha256": "ac16e6195ef58af66b262ba4bc607a1f796665fd338dfc39b598da3e2675b59c"
+        }
+      ],
+      "all_original_receipt_and_command_log_hashes_verified": true
+    }
+  ],
+  "conclusion": "All original executions passed naturally; the registered exact-byte gate correctly failed. Every compared DLL differs in six random temporary output-basename bytes and eight build identity bytes; even original serial repeats differ.",
+  "proposed_correction": "Keep the final DLL basename in a unique same-filesystem private temporary directory, preserving atomic replacement. Require a fresh pinned Windows ABBA proof with full unmodified byte equality.",
+  "limitations": "No byte normalization or Windows runtime acceptance; subsequent basename correction must be qualified independently."
+}

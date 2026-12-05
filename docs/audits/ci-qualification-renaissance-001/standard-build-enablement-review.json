@@ -1,0 +1,234 @@
+{
+  "schema": "ci-renaissance-standard-build-enablement-review-v1",
+  "scope": "Source/identity compatibility review of the two named existing build steps, before final candidate freeze; not hosted qualification of the integration tree",
+  "integration_head_at_review": "aff9bf0e069afed963d29f4b29144f62a846fa7c",
+  "workflow_snapshot_sha256": "50eb8d59900158683486174ed235192ca03f68ba8614b6571a40a18680796318",
+  "workflow_was_uncommitted": true,
+  "reviewed_files": {
+    "tools/build_native_extension.sh": {
+      "sha256": "5677527c55e24a52820488a5906b1f3e0b4b6eee8c533ce7f7080a36369c9075",
+      "matches_proof": {
+        "linux": true,
+        "windows": true
+      }
+    },
+    "tools/build_native_extension_windows.sh": {
+      "sha256": "7f83e839cd8cbe10982442592e02f4b609ddcbcb49d08e2f6e58c20ff09ed8e6",
+      "matches_proof": {
+        "linux": false,
+        "windows": true
+      }
+    },
+    "tools/ci/parallel_native_compile.py": {
+      "sha256": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c",
+      "matches_proof": {
+        "linux": true,
+        "windows": true
+      }
+    },
+    "tools/ci/run_timed_command.py": {
+      "sha256": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+      "matches_proof": {
+        "linux": true,
+        "windows": true
+      }
+    },
+    "tools/build_pinned_godot_cpp.sh": {
+      "sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+      "matches_proof": {
+        "linux": true,
+        "windows": true
+      }
+    },
+    "tools/requirements-build.txt": {
+      "sha256": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+      "matches_proof": {
+        "linux": true,
+        "windows": true
+      }
+    }
+  },
+  "global_dependency_pins": {
+    "GODOT_CPP_COMMIT": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "LLVM_MINGW_URL": "https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz",
+    "LLVM_MINGW_SHA256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
+  },
+  "jobs": {
+    "linux-build": {
+      "runs_on": "ubuntu-24.04",
+      "build_step_environment": {
+        "GODOT_CPP_ROOT": "${{ runner.temp }}/godot-cpp",
+        "SCONS_PYTHON": "${{ runner.temp }}/scons/bin/python",
+        "SCONS_JOBS": "2",
+        "CYBERSAND_NATIVE_BUILD_JOBS": "2",
+        "CYBERSAND_REAL_CXX": "/usr/bin/g++-13",
+        "LINUX_CXX": "/usr/bin/g++-13",
+        "CYBERSAND_NATIVE_OUTPUT": "${{ runner.temp }}/libcybersand_native.linux.x86_64.so"
+      },
+      "build_step_run": "python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label godot-cpp-linux --output-dir build/build-timing/godot-cpp-linux -- tools/build_pinned_godot_cpp.sh linux\npython3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label extension-linux --output-dir build/build-timing/extension-linux -- tools/build_native_extension.sh\nfile \"$CYBERSAND_NATIVE_OUTPUT\" | tee \"$RUNNER_TEMP/linux-file.txt\"\ngrep -q 'ELF 64-bit.*x86-64' \"$RUNNER_TEMP/linux-file.txt\"\n",
+      "timeout_minutes": 240,
+      "recommended_additions": {
+        "CYBERSAND_NATIVE_BUILD_JOBS": "2",
+        "CYBERSAND_NATIVE_BUILD_EVIDENCE": "build/build-timing/extension-linux/compilation"
+      }
+    },
+    "windows-build": {
+      "runs_on": "ubuntu-24.04",
+      "build_step_environment": {
+        "GODOT_CPP_ROOT": "${{ runner.temp }}/godot-cpp",
+        "SCONS_PYTHON": "${{ runner.temp }}/scons/bin/python",
+        "SCONS_JOBS": "2",
+        "CYBERSAND_NATIVE_BUILD_JOBS": "2",
+        "LLVM_MINGW_ROOT": "${{ runner.temp }}/llvm-mingw",
+        "WINDOWS_CXX": "${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++",
+        "CYBERSAND_NATIVE_OUTPUT": "${{ runner.temp }}/cybersand_native.windows.x86_64.dll"
+      },
+      "build_step_run": "python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label godot-cpp-windows --output-dir build/build-timing/godot-cpp-windows -- tools/build_pinned_godot_cpp.sh windows\npython3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label extension-windows --output-dir build/build-timing/extension-windows -- tools/build_native_extension_windows.sh\nfile \"$CYBERSAND_NATIVE_OUTPUT\" | tee \"$RUNNER_TEMP/windows-file.txt\"\ngrep -q 'PE32+ executable (DLL).*x86-64' \"$RUNNER_TEMP/windows-file.txt\"\n\"$LLVM_MINGW_ROOT/bin/llvm-objdump\" -p \"$CYBERSAND_NATIVE_OUTPUT\" > \"$RUNNER_TEMP/windows-imports.txt\"\nsha256sum \"$CYBERSAND_NATIVE_OUTPUT\"\n",
+      "timeout_minutes": 255,
+      "recommended_additions": {
+        "CYBERSAND_NATIVE_BUILD_JOBS": "2",
+        "CYBERSAND_NATIVE_BUILD_EVIDENCE": "build/build-timing/extension-windows/compilation"
+      }
+    }
+  },
+  "conclusions": [
+    "Both standard jobs execute on Ubuntu24 and invoke the same reviewed Linux process owner, helper and target builder bytes as their successful pinned target proofs.",
+    "The two explicit step settings affect fresh extension compilation only. SCONS_JOBS remains2, dependency and extension phases remain sequential, and no matrix concurrency or runner count changes.",
+    "The source list, original flag grammar, dependency archive/link order, runtime filename, timeout envelope, artifact names/IDs and source/candidate verification remain unchanged.",
+    "Windows requires the reviewed private-directory/fixed-basename correction; that exact script is present.",
+    "Retain optional helper evidence beneath each existing extension timing directory so existing always-upload preserves original per-TU diagnostics without adding another artifact or changing custody.",
+    "Standalone builder defaults remain serial. Invalid bounds/unsupported flags/process outcomes fail closed; no object/test cache is introduced.",
+    "Final exact-source complete applicable Linux/Windows qualification remains mandatory, including independent consumers/reducers and original natural exits."
+  ],
+  "resource_tradeoffs": {
+    "linux": {
+      "measured_wall_reduction_percent": 45.28551249620356,
+      "measured_child_cpu_increase_percent": 16.1094401408,
+      "peak_sampled_parallel_tree_rss_bytes": 1397280768
+    },
+    "windows": {
+      "measured_wall_reduction_percent": 39.97631875133693,
+      "measured_child_cpu_increase_percent": 37.246477537906216,
+      "peak_sampled_parallel_tree_rss_bytes": 910241792
+    }
+  },
+  "rollback": "Remove the two named CYBERSAND_NATIVE_BUILD_JOBS overrides to restore original serial compilation; the evidence setting can be removed independently. Keep fixed Windows basename for its separately demonstrated reproducibility correction.",
+  "successful_target_proofs": {
+    "linux": {
+      "run_id": "46994186488",
+      "run_attempt": "1",
+      "source": "598fee78337703965a68debdb2335954e8cabbc3",
+      "artifact_id": 15665954256,
+      "original_comparison_sha256": "0c374e797d4be402221dd064dcd6121bd2ee67b25453a9c5876d147cf7c5eb7f",
+      "compiler": {
+        "components": {
+          "as": {
+            "path": "/usr/bin/as",
+            "resolved": "/usr/bin/x86_64-linux-gnu-as",
+            "sha256": "21aff249b692b5c31a44007491f922dcb49f41323e362c57d2ada3f52eddb7f0",
+            "size": 745768
+          },
+          "cc1plus": {
+            "path": "/usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus",
+            "resolved": "/usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus",
+            "sha256": "840b332fb62ec6f694ac77d91fe69ef7f80b0d69512ed89374af0ee7a506255d",
+            "size": 32675168
+          },
+          "driver": {
+            "path": "/usr/bin/g++-13",
+            "resolved": "/usr/bin/x86_64-linux-gnu-g++-13",
+            "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+            "size": 1027128
+          },
+          "ld": {
+            "path": "/usr/bin/ld",
+            "resolved": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b",
+            "size": 1359128
+          }
+        },
+        "target": "x86_64-linux-gnu",
+        "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      },
+      "dependency_source": {
+        "commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "tracked_status": "",
+        "tree": "1a7d1ea86a686531bde1db3538dda04b609fcc59"
+      },
+      "dependency_archive_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+      "observed_environment": {
+        "CC": null,
+        "CCC_OVERRIDE_OPTIONS": null,
+        "CFLAGS": null,
+        "CLANG_SPAWN_CC1": null,
+        "CPPFLAGS": null,
+        "CXX": null,
+        "CXXFLAGS": null,
+        "CYBERSAND_REAL_CXX": "/usr/bin/g++-13",
+        "GCC_COMPARE_DEBUG": null,
+        "LDFLAGS": null,
+        "LINUX_CXX": "/usr/bin/g++-13",
+        "SCONS_JOBS": "2",
+        "WINDOWS_CXX": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+      }
+    },
+    "windows": {
+      "run_id": "46997812612",
+      "run_attempt": "1",
+      "source": "83a1a61086c1371ad1133ddfdc469b64e7325f9b",
+      "artifact_id": 15667748251,
+      "original_comparison_sha256": "d766a5fb5ccb14a01b3af44cd446e0eba4cdf2f567f146a9f99602a8e5cce313",
+      "compiler": {
+        "components": {
+          "clang": {
+            "path": "/home/runner/work/_temp/llvm-mingw/bin/clang",
+            "resolved": "/home/runner/work/_temp/llvm-mingw/bin/clang-23",
+            "sha256": "bab7f174d7e136ae093ad232d5a894ee00f0a8f9051bcff4eb6a70c132898248",
+            "size": 110184
+          },
+          "driver": {
+            "path": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++",
+            "resolved": "/home/runner/work/_temp/llvm-mingw/bin/clang-target-wrapper.sh",
+            "sha256": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+            "size": 2988
+          },
+          "ld.lld": {
+            "path": "/home/runner/work/_temp/llvm-mingw/bin/ld.lld",
+            "resolved": "/home/runner/work/_temp/llvm-mingw/bin/lld",
+            "sha256": "dcda7c2610feb4f37c6cb65de5455f6ad897f0938e2af056df8a0e97854d97a7",
+            "size": 5904320
+          },
+          "llvm-ar": {
+            "path": "/home/runner/work/_temp/llvm-mingw/bin/llvm-ar",
+            "resolved": "/home/runner/work/_temp/llvm-mingw/bin/llvm-ar",
+            "sha256": "139ac1d7fef4a794e18f112519a01be1896d9590d850f8dad75845e74880ed05",
+            "size": 72296
+          }
+        },
+        "target": "x86_64-w64-windows-gnu",
+        "version": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg"
+      },
+      "dependency_source": {
+        "commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "tracked_status": "",
+        "tree": "1a7d1ea86a686531bde1db3538dda04b609fcc59"
+      },
+      "dependency_archive_sha256": "7cd0196c4a532fc929d7e670957e90dd499235bade59fcd94206a3be8c70256e",
+      "observed_environment": {
+        "CC": null,
+        "CCC_OVERRIDE_OPTIONS": null,
+        "CFLAGS": null,
+        "CLANG_SPAWN_CC1": null,
+        "CPPFLAGS": null,
+        "CXX": null,
+        "CXXFLAGS": null,
+        "CYBERSAND_REAL_CXX": "/usr/bin/g++-13",
+        "GCC_COMPARE_DEBUG": null,
+        "LDFLAGS": null,
+        "LINUX_CXX": "/usr/bin/g++-13",
+        "SCONS_JOBS": "2",
+        "WINDOWS_CXX": "/home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+      }
+    }
+  }
+}
