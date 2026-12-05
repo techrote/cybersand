@@ -1,0 +1,89 @@
+name: Cumulative liquid wet and prepared witnesses 002
+on:
+  push:
+    branches: [qualification/cumulative-liquid-executable-observations-002]
+    paths:
+      - '.github/workflows/cumulative-liquid-wet-prepared-002.yml'
+      - 'tools/qualification/cumulative_liquid_wet_002.cpp'
+permissions:
+  contents: read
+concurrency:
+  group: cumulative-liquid-wet-prepared-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  executable:
+    name: executable / ${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [prepared-original, wave, b2-bulk, b2-inertia]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9f5ff7bcc191220c945971708c1643c95df15a2d
+          path: candidate
+          persist-credentials: false
+      - name: Build exact E1 native World and independent witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          out="$PWD/evidence"
+          harness="$PWD/harness"
+          cd candidate
+          test "$(git rev-parse HEAD)" = 9f5ff7bcc191220c945971708c1643c95df15a2d
+          test "$(git rev-parse 'HEAD^{tree}')" = 38f1adb2c80023e985863dbd0a6fa44721c101e4
+          git rev-parse HEAD 'HEAD^{tree}' > "$out/source.txt"
+          git ls-tree -r HEAD native/include native/src native/tests/test_material_convergence_prepared.cpp native/tests/test_megaflora.cpp > "$out/source-inputs.txt"
+          g++-13 --version > "$out/compiler.txt"
+          lscpu > "$out/cpu.txt"
+          flags=(-std=c++20 -O2 -g -pthread -Inative/include -DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE -DCYBERSAND_BOTANICAL_NOOP_CENSUS -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE -DCYBERSAND_PHYSICAL_HASH_ORACLE)
+          printf '%s\n' "${flags[@]}" > "$out/flags.txt"
+          objs=()
+          for source in world material_rules scheduler_geometry settled_world_discovery; do
+            g++-13 "${flags[@]}" -c "native/src/$source.cpp" -o "$out/$source.o"
+            objs+=("$out/$source.o")
+          done
+          if [[ "${{ matrix.case }}" == prepared-original ]]; then
+            for name in test_material_convergence_prepared test_megaflora; do
+              g++-13 "${flags[@]}" "native/tests/$name.cpp" "${objs[@]}" -o "$out/$name"
+              sha256sum "$out/$name" >> "$out/binaries.sha256"
+            done
+          else
+            sha256sum "$harness/tools/qualification/cumulative_liquid_wet_002.cpp" > "$out/witness-source.sha256"
+            g++-13 "${flags[@]}" "$harness/tools/qualification/cumulative_liquid_wet_002.cpp" "${objs[@]}" -o "$out/wet-witness"
+            sha256sum "$out/wet-witness" > "$out/binaries.sha256"
+          fi
+          rm "$out"/*.o
+      - name: Execute without substituting historical expectations
+        shell: bash
+        run: |
+          set -uo pipefail
+          out="$PWD/evidence"
+          status=0
+          if [[ "${{ matrix.case }}" == prepared-original ]]; then
+            for name in test_material_convergence_prepared test_megaflora; do
+              timeout 75m "$out/$name" 2>&1 | tee "$out/$name.log"
+              code=${PIPESTATUS[0]}
+              echo "$name $code" >> "$out/results.txt"
+              if [[ "$code" != 0 ]]; then status=1; fi
+            done
+          else
+            timeout 150m "$out/wet-witness" "${{ matrix.case }}" 2>&1 | tee "$out/wet-witness.log"
+            status=${PIPESTATUS[0]}
+            echo "wet-witness $status" >> "$out/results.txt"
+          fi
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-liquid-wet-prepared-${{ matrix.case }}-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
