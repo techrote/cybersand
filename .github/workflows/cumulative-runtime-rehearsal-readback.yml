@@ -1,0 +1,125 @@
+name: Cumulative Windows apparatus-only independent archive readback
+on:
+  push:
+    branches: [preflight/cumulative-runtime-delivery-001]
+    paths: ['.github/workflows/cumulative-runtime-rehearsal-readback.yml']
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Exact delivered source commit
+        required: true
+        default: '6d2be8156294c6e39f7cf8c6795270389909ec80'
+      run_id:
+        description: Exact packaging run ID
+        required: true
+        default: '47574205191'
+      artifact_id:
+        description: Exact original packaging artifact ID
+        required: true
+        default: '15955551619'
+      outer_sha256:
+        description: Exact original outer Actions artifact SHA-256
+        required: true
+        default: 'c4d1b1f61491999f529cfccf3d58ea8b33e23a184a1c8edaab801d05c5e67986'
+      inner_sha256:
+        description: Exact delivered inner ZIP SHA-256
+        required: true
+        default: '7425dab3b51673cb0298eece8828002452133424385561f273a3d6faf170acef'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cumulative-rehearsal-readback-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  DELIVERED_SOURCE: ${{ inputs.source || '6d2be8156294c6e39f7cf8c6795270389909ec80' }}
+  PACKAGING_RUN: ${{ inputs.run_id || '47574205191' }}
+  PACKAGING_ARTIFACT: ${{ inputs.artifact_id || '15955551619' }}
+  OUTER_SHA: ${{ inputs.outer_sha256 || 'c4d1b1f61491999f529cfccf3d58ea8b33e23a184a1c8edaab801d05c5e67986' }}
+  INNER_SHA: ${{ inputs.inner_sha256 || '7425dab3b51673cb0298eece8828002452133424385561f273a3d6faf170acef' }}
+jobs:
+  readback:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source bytes and Windows long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.DELIVERED_SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download original archive bytes and validate original metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build/rehearsal-download
+          python - <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_production')
+          import fetch_builds as fetch
+          import run_candidate_adversarial as admission
+          root = Path('.').resolve()
+          source = os.environ['DELIVERED_SOURCE']
+          run = int(os.environ['PACKAGING_RUN'])
+          artifact = int(os.environ['PACKAGING_ARTIFACT'])
+          outer = os.environ['OUTER_SHA']
+          inner = os.environ['INNER_SHA']
+          admission.require(admission.SHA1.fullmatch(source) and admission.git(root, 'rev-parse', 'HEAD') == source
+              and admission.SHA256.fullmatch(outer) and admission.SHA256.fullmatch(inner), 'Malformed or wrong exact readback identities')
+          endpoint = fetch.API + '/actions/artifacts/' + str(artifact)
+          with fetch.request(endpoint) as response:
+              meta = json.load(response)
+          admission.require(meta['name'].startswith('cumulative-apparatus-only-' + str(run) + '-')
+              and meta['workflow_run']['head_sha'] == source and meta['workflow_run']['id'] == run
+              and meta['id'] == artifact and meta['expired'] is False and meta['digest'] == 'sha256:' + outer,
+              'Original archive metadata mismatch')
+          with fetch.request(fetch.API + '/actions/runs/' + str(run)) as response:
+              info = json.load(response)
+          admission.require(info['head_sha'] == source and info['path'].split('@')[0] == '.github/workflows/cumulative-runtime-rehearsal-001.yml',
+              'Wrong original packaging workflow')
+          with fetch.request(fetch.API + '/actions/runs/' + str(run) + '/jobs?per_page=100') as response:
+              jobs = json.load(response)['jobs']
+          admission.require(any(j['name'] == 'assemble' and j['status'] == 'completed' and j['conclusion'] == 'success' for j in jobs),
+              'Original assembly was not successful')
+          target = root / 'build/rehearsal-download'
+          archive = target / 'original.zip'
+          with fetch.request(endpoint + '/zip') as response, archive.open('xb') as stream:
+              size = 0
+              while chunk := response.read(1024*1024):
+                  size += len(chunk)
+                  admission.require(size <= 512*1024*1024, 'Outer archive exceeds bound')
+                  stream.write(chunk)
+          admission.require(archive.stat().st_size == meta['size_in_bytes'] and admission.digest(archive) == outer,
+              'Original outer archive bytes differ')
+          payload = target / 'payload'
+          fetch.extract(archive, payload)
+          expected = 'CyberSand-APPARATUS-ONLY-' + source
+          admission.require({p.name for p in payload.iterdir()} == {expected + '.zip', expected + '.json'}, 'Wrong original outer archive membership')
+          admission.require(admission.digest(payload / (expected + '.zip')) == inner, 'Original inner archive hash mismatch')
+          (target / 'original-artifact-metadata.json').write_text(json.dumps(meta, indent=2) + '\n', encoding='utf-8')
+          PY
+      - name: Execute only independent fresh extracted GUI witnesses
+        run: |
+          archive="build/rehearsal-download/payload/CyberSand-APPARATUS-ONLY-$DELIVERED_SOURCE.zip"
+          python tools/ci/cumulative_runtime_rehearsal.py review --zip "$archive" --receipt "${archive%.zip}.json" --output build/rehearsal-evidence
+      - name: Retain immutable original metadata and independent result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-apparatus-only-readback-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rehearsal-download/original-artifact-metadata.json
+            build/rehearsal-evidence/
+          retention-days: 90
+          if-no-files-found: warn

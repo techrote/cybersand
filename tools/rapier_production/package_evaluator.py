@@ -100,9 +100,11 @@ def write_launchers(output, source, console, profile='production-physics'):
     (output/'Open Collision Bench.cmd').write_text(
         ordinary.replace('-Workbench %*', '-CollisionBench %*'), encoding='utf-8', newline='\r\n')
     if profile == 'cumulative-mechanical':
-        (output/'Open Cumulative Workbench.cmd').write_text(
+        (output/'Open CyberSand Cumulative Workbench.cmd').write_text(
             ordinary.replace('-Workbench %*', '-Workbench -CumulativeMechanical %*'),
             encoding='utf-8', newline='\r\n')
+    if profile == 'cumulative-mechanical':
+        shutil.copy2(output/'Open CyberSand Cumulative Workbench.cmd', output/'Open Cumulative Workbench.cmd')
     artifact.write_launchers(output, source, console, 'res://rapier_synthesis.tscn')
     path = output/'Start Physics Workshop.ps1'
     script = path.read_text()
@@ -147,6 +149,7 @@ def write_launchers(output, source, console, profile='production-physics'):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--godot-archive', type=Path, required=True)
+    p.add_argument('--native-input-custody', type=Path)
     p.add_argument('--qualification', type=Path, required=True)
     p.add_argument('--rapier-build', type=Path, required=True)
     p.add_argument('--native-build', type=Path, required=True)
@@ -220,6 +223,11 @@ def main():
     shutil.copy2(a.qualification,output/'hosted-qualification.json')
     shutil.copy2(a.rapier_build,output/'backend-build.json')
     shutil.copy2(a.native_build,output/'native-candidate.json')
+    if a.native_input_custody:
+        sys.path.insert(0, str(ROOT / 'tools/cumulative_runtime_preflight'))
+        import custody
+        custody.verify(ROOT, a.native_input_custody, a.native_build, 'windows')
+        shutil.copy2(a.native_input_custody, output/'native-input-custody.json')
     guide = owner_guide(source)
     guide_identity = {'edition': 'production-physics'}
     if a.profile == 'cumulative-mechanical':
@@ -227,6 +235,8 @@ def main():
             'owner_quickstart_recovery.md' if a.guide_edition == 'admission-recovery-002' else 'owner_guide.md')
         guide_raw = subprocess.check_output(['git', '-C', str(ROOT), 'show', source + ':' + guide_path], timeout=60)
         guide = guide_raw.decode('utf-8').replace('{{SOURCE}}', source).replace('{{ARCHIVE}}', archive.name)
+        if a.native_input_custody:
+            guide = guide.replace('Open Cumulative Workbench.cmd', 'Open CyberSand Cumulative Workbench.cmd')
         guide_identity = {'edition': a.guide_edition, 'source_path': guide_path,
                           'source_sha256': hashlib.sha256(guide_raw).hexdigest()}
         if a.guide_edition == 'admission-recovery-002':
@@ -259,7 +269,7 @@ def main():
         'disposition':'Draft/HOLD','owner_physical_acceptance':False,'scene':'res://rapier_synthesis.tscn',
         'delivery_profile':a.profile,
         'owner_guide':guide_identity,
-        'primary_launcher':'Open Cumulative Workbench.cmd' if a.profile=='cumulative-mechanical' else 'Open Physics Workshop.cmd',
+        'primary_launcher':('Open CyberSand Cumulative Workbench.cmd' if a.native_input_custody else 'Open Cumulative Workbench.cmd') if a.profile=='cumulative-mechanical' else 'Open Physics Workshop.cmd',
         'primary_scene':'res://main.tscn' if a.profile=='cumulative-mechanical' else 'res://rapier_synthesis.tscn',
         'engine':engine,'runtime':{'rapier':backend,'native':native},'vc_runtime_sha256':vc,
         'runtime_provenance_layout':provenance_layout,
@@ -276,7 +286,7 @@ def main():
                     str(output/'Open Collision Bench.cmd'),'-Smoke'],'RAPIER_COLLISION_BENCH')]
     if a.profile == 'cumulative-mechanical':
         launches.append(('cumulative-workbench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
-            str(output/'Open Cumulative Workbench.cmd'),'-Smoke'],'CUMULATIVE_MECHANICAL_WORKBENCH'))
+            str(output/'Open CyberSand Cumulative Workbench.cmd'),'-Smoke'],'CUMULATIVE_MECHANICAL_WORKBENCH'))
     launcher_rows = []
     for label,command,marker in launches:
         row = qualify.execute(label,command,smoke_dir,600,marker)

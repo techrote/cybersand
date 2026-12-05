@@ -140,9 +140,15 @@ def validate_archive(archive, delivery, expected_source, expected_tree):
             and delivery.get('delivery_profile', 'production-physics') == profile,
             'Delivery profile differs from sealed archive')
         if profile == 'cumulative-mechanical':
-            admission.require(manifest.get('primary_launcher') == 'Open Cumulative Workbench.cmd'
+            # Preserve historic exact-source deliveries and their original
+            # tests. The fresh preflight package must use the new primary
+            # launcher and seal its added native custody record.
+            primary = ('Open CyberSand Cumulative Workbench.cmd'
+                       if 'native-input-custody.json' in inventory
+                       else 'Open Cumulative Workbench.cmd')
+            admission.require(manifest.get('primary_launcher') == primary
                 and manifest.get('primary_scene') == 'res://main.tscn'
-                and 'Open Cumulative Workbench.cmd' in inventory,
+                and primary in inventory,
                 'Cumulative delivery must open the ordinary Workbench')
         admission.require(isinstance(inventory, dict) and bool(inventory)
             and set(bundle.namelist()) == set(inventory) | artifact.METADATA, 'Evaluator inventory differs')
@@ -158,6 +164,19 @@ def validate_archive(archive, delivery, expected_source, expected_tree):
                 'Delivered runtime differs from qualified runtime')
             admission.require(runtime['candidate_source'] == expected_source and runtime['candidate_tree'] == expected_tree
                 and runtime['accepted_runtime_publication'] is False, 'Runtime candidate scope differs')
+        if 'native-input-custody.json' in inventory:
+            custody = strict_payload(bundle.read('native-input-custody.json'))
+            native = manifest['runtime']['native']
+            original = native['manifest']
+            admission.require(custody.get('schema') == 'cybersand.cumulative-native-input-custody.v1'
+                and custody.get('source_commit') == original.get('source_commit')
+                and custody.get('source_tree') == original.get('source_tree')
+                and custody.get('platform') == 'windows'
+                and custody.get('native_manifest_sha256') == native['manifest_sha256']
+                and custody.get('native_sha256') == native['runtime_sha256']
+                and custody.get('accepted_runtime_publication') is False
+                and isinstance(custody.get('inputs'), dict) and bool(custody['inputs']),
+                'Packaged native input custody differs from admitted runtime')
         qualification_raw = bundle.read('hosted-qualification.json')
         admission.require(hashlib.sha256(qualification_raw).hexdigest() == manifest['qualification_sha256'],
             'Packaged qualification receipt differs')
@@ -270,7 +289,7 @@ def main():
                     ready_path = evidence / (label + '-ready.json')
                     os.environ['CYBERSAND_LAUNCH_READY_RECEIPT'] = str(ready_path)
                     command = [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/c',
-                               str(extracted / 'Open Cumulative Workbench.cmd'), '-Smoke']
+                               str(extracted / manifest['primary_launcher']), '-Smoke']
                     if graphical_mode:
                         command.append('-GraphicalSmoke')
                     result = qualify.execute(label, command, evidence, 600, 'CUMULATIVE_MECHANICAL_WORKBENCH',
@@ -303,7 +322,7 @@ def main():
                                CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=args.expected_source)
             graphical = window_close.run(extracted, Path(review['unrelated_cwd']),
                 'Godot_v4.7-stable_win64.exe', 'res://main.tscn', evidence,
-                launcher='Open Cumulative Workbench.cmd', ready_marker='WORKBENCH_LAUNCH_READY',
+                launcher=manifest['primary_launcher'], ready_marker='WORKBENCH_LAUNCH_READY',
                 label='fresh-zip-cumulative-default', environment=environment,
                 required_ready={'workbench_installed': True, 'production_owned_requested': True})
             record['cumulative_default'] = {'qualified': graphical['ok'], 'process': graphical}

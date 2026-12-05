@@ -1,0 +1,216 @@
+{
+  "schema": "cybersand-runtime-delivery-preflight-evidence-v1",
+  "observed_utc": "2026-12-05T22:14:03Z",
+  "disposition": "Draft/HOLD",
+  "foundation": {
+    "source": "9f5ff7bcc191220c945971708c1643c95df15a2d",
+    "tree": "38f1adb2c80023e985863dbd0a6fa44721c101e4",
+    "adverse_run": 47475732988,
+    "adverse_job_counts": {
+      "success": 95,
+      "failure": 6,
+      "skipped": 3,
+      "total": 104
+    },
+    "original_execution_plan": {
+      "artifact_id": 15913977128,
+      "outer_sha256": "b21653c3c982a73e887fbe6e05bd54923ca4ca61ef49820eb368da7952241ed5",
+      "member": "execution-plan.json",
+      "member_sha256": "f93121e98e713049965740b809f7977f18bef11acf3eda66730210b4b6f31ff9",
+      "linux": {
+        "cases": 680,
+        "shards": 43
+      },
+      "windows": {
+        "cases": 648,
+        "shards": 41
+      },
+      "exact_source_verified": true,
+      "all_shard_case_counts_verified": true
+    }
+  },
+  "native": {
+    "source": "0de918858a2fd60457cdf4683028f04cd83c08df",
+    "tree": "71dc082c0600b6a9955f78d28967f1710bd96ea2",
+    "run": 47573095020,
+    "attempt": 1,
+    "inputs": 161,
+    "scope_count": 12,
+    "independent_remote_scope_tree_reconstruction": true,
+    "all_original_manifest_inputs_match": true,
+    "archive_crc_and_sha_verified": true,
+    "original_build_logs_verified": true,
+    "bitwise_equal_to_foundation": true,
+    "platforms": {
+      "linux": {
+        "artifact_id": 15955068057,
+        "outer_sha256": "31d5eb8277b827cdc0b7502fe58a9c45d26ff14c7041e7d49e58a8145b25c993",
+        "binary_sha256": "6c5cb20e656636c55d3182de8e802b0d8cc1ba0b507b8345266d8295e98ee7fe",
+        "native_manifest_sha256": "b7314f9e0eb614c51507567bd6d484c53a12dcfb5ab8f6fe2413c4d179ca817f",
+        "custody_sha256": "c50bbf623d21d1cec5418955d02036f6c63b3fa3977d71f9e99aca748df4ce26",
+        "dependency_seconds": 278.19761941499996,
+        "extension_seconds": 103.87077942899998
+      },
+      "windows": {
+        "artifact_id": 15955630696,
+        "outer_sha256": "2a6aedf756ba09728133f0704e6d2e8a8b956e40abe1a6aa79556f47f26e0787",
+        "binary_sha256": "038a65c5d3015e0094096d2a5f06fd8a056a578261aba4e35d84a39dbc1caaaa",
+        "native_manifest_sha256": "02ffbd7d06bfff9fc5e92aef1cd30b5805362141d6526ce593025473d77c84bd",
+        "custody_sha256": "7eb082771774583c4b2c659ecd058ad86a1dedbbf21b5b782eaa7d78a6ccd65d",
+        "dependency_seconds": 240.121205309,
+        "extension_seconds": 83.40012332499998
+      }
+    }
+  },
+  "linux_application": {
+    "artifact_id": 15956155551,
+    "outer_sha256": "ab38707a553850af7d0d6c67666743e725f7e41dd818bac4cb723a1188ba33ea",
+    "passed": 100,
+    "original_cases": 99,
+    "import": 1,
+    "complete": true,
+    "immutable_project_unchanged": true
+  },
+  "rehearsal": {
+    "source": "6d2be8156294c6e39f7cf8c6795270389909ec80",
+    "tree": "46955efa6bdb01ecfaaabf62c32f437b5f727599",
+    "assembly_run": 47574205191,
+    "artifact_id": 15955551619,
+    "outer_sha256": "c4d1b1f61491999f529cfccf3d58ea8b33e23a184a1c8edaab801d05c5e67986",
+    "inner_sha256": "7425dab3b51673cb0298eece8828002452133424385561f273a3d6faf170acef",
+    "manifest_sha256": "7da4c2d7cab931fb75651ca4d53543ca5133213ea6e3d5c25ce5daa073dd194e",
+    "inner_bytes": 109420484,
+    "payload_files": 2837,
+    "local_short_and_spaced_extraction": "PASS",
+    "first_review": "FAIL_BEFORE_ENGINE_ARTIFACT_DIRECTORY",
+    "first_review_job": 145844302489,
+    "readback_run": 47574704008,
+    "readback": "FAIL_ACTUAL_GUI_READY_TIMEOUT",
+    "product_qualification": false,
+    "readback_artifact_id": 15955214967,
+    "readback_outer_sha256": "2ad0cc3198e57433ab3095b7387c17fa1d1589a6125998857052267a0ef76eac",
+    "short_witness": {
+      "actual_gui": true,
+      "ready": false,
+      "timed_out": true,
+      "seconds": 90.157,
+      "wm_close": false,
+      "natural_exit": false,
+      "forced_cleanup": true,
+      "post_integrity": "NOT_RUN_AFTER_FAILURE",
+      "log_sha256": "8f7e79c1bced9ad5003dcd732a4ac459bee37f6c6f299e884f053554175570f1"
+    },
+    "remaining_witnesses": {
+      "run": 47575234925,
+      "artifact_id": 15956390877,
+      "outer_sha256": "041cebd1e81a21e8dd8e07b361eaf78bc1bc5db272383c91558dae6eee521908",
+      "receipt_sha256": "f14e4773f7fda5efe1288ad27dac94baf87d1ef7d9be1372cd4143417c85e692",
+      "original_archive_sha256": "7425dab3b51673cb0298eece8828002452133424385561f273a3d6faf170acef",
+      "all_remaining_diagnostics_pass": true,
+      "overall_rehearsal_pass": false,
+      "cases": [
+        {
+          "label": "spaced-workbench",
+          "seconds": 75.406,
+          "cmd_pid": 1280,
+          "gui_wm_close_pid": 7920,
+          "exit": 0,
+          "ready": true,
+          "natural_exit": true,
+          "fresh_profile": true,
+          "post_integrity": true,
+          "generated_products": 1234,
+          "log_sha256": "a8d108526def3c248303df357f6a8f912a66f450548b16892155a639388b4979"
+        },
+        {
+          "label": "direct-workshop",
+          "seconds": 15.859,
+          "cmd_pid": 5676,
+          "gui_wm_close_pid": 7148,
+          "exit": 0,
+          "ready": true,
+          "natural_exit": true,
+          "fresh_profile": true,
+          "post_integrity": true,
+          "generated_products": 1234,
+          "log_sha256": "c36d4c1386c7176b054f13e0002db08bb9c83664188af0e1e30790425b8ece09"
+        }
+      ]
+    }
+  },
+  "owner_physical_acceptance": false,
+  "production_publication": false,
+  "windows_application": {
+    "artifact_id": 15955168407,
+    "outer_sha256": "6404c0875144bb2a2b6743559940ec7b3667f4c77827f87c28e381b3136bc3e0",
+    "receipt_sha256": "33149b21ed6adb70ac29266dd94bd19a7b12e9449b3b49743128e8bc3eeb9b10",
+    "passed": 100,
+    "original_cases": 99,
+    "import": 1,
+    "complete": true,
+    "immutable_project_unchanged": true
+  },
+  "windows_graphical": {
+    "artifact_id": 15955967939,
+    "outer_sha256": "39f2366416c28e4c89d87196830f493addb3d904733a0a23ca41d373bec0ffb0",
+    "receipt_sha256": "0c93b9a2c5128f00eb387ee7e3d9cdf124a2e3144053b7ad834ef2f70b2e44cc",
+    "passed": true,
+    "original_cases": 11,
+    "import": 1,
+    "immutable_project_unchanged": true
+  },
+  "strict_campaign_jobs": [
+    {
+      "id": 145840189610,
+      "name": "native-build (linux)",
+      "status": "completed",
+      "conclusion": "success",
+      "current_steps": []
+    },
+    {
+      "id": 145840189939,
+      "name": "native-build (windows)",
+      "status": "completed",
+      "conclusion": "success",
+      "current_steps": []
+    },
+    {
+      "id": 145842285592,
+      "name": "windows",
+      "status": "completed",
+      "conclusion": "success",
+      "current_steps": []
+    },
+    {
+      "id": 145842285675,
+      "name": "linux",
+      "status": "completed",
+      "conclusion": "success",
+      "current_steps": []
+    },
+    {
+      "id": 145847697445,
+      "name": "windows-evaluator",
+      "status": "in_progress",
+      "conclusion": null,
+      "current_steps": [
+        "Assemble and execute the exact-source portable Windows evaluator"
+      ]
+    }
+  ],
+  "coordination": {
+    "foundation_pr": 958,
+    "foundation_comments": [
+      7446380882,
+      7446483186
+    ],
+    "science_pr": 959,
+    "science_comment": 7446482661
+  },
+  "resources_final": {
+    "utc": "2026-12-05T22:13:17Z",
+    "disk_free_gib_approx": 29,
+    "memory_current_bytes": 583704576,
+    "memory_limit_bytes": 4294967296
+  }
+}
