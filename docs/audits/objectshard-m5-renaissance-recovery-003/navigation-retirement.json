@@ -1,0 +1,141 @@
+{
+  "schema": "cybersand.m5.recovery-navigation-correction.v1",
+  "recorded_utc": "2026-12-05T17:01:50.923751+00:00",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "recovery_classification": "RECONSTRUCTED_IMPLEMENTATION",
+  "problem": "The frozen R2 global F2 path discarded a pending Lab after ignoring its void retirement callback; all three observed pending states left a selected-space lease and an ObjectDB warning.",
+  "failing_source": {
+    "local": "e9cbf4a117593966e52af18a0410ad182599c245",
+    "published": "94de261f2f44d287f3f4f984d6c8b7986ba6dd93",
+    "tree": "0acc14a2ef97536394365b2a4ce85704ee246cd6",
+    "phases": [
+      "Prepared",
+      "Frozen",
+      "Cancelled with helper cleanup held"
+    ],
+    "ordinary_button_preserved_authority": true,
+    "f2_pending_scene_destroyed": true,
+    "remaining_selected_space_leases_per_case": 1,
+    "archive": {
+      "archive": "/workspace/scratch/84a6ed9f0f4b/recovery/objectshard-m5-r2-navigation-defect-evidence.zip",
+      "bytes": 324822,
+      "sha256": "6a5334b131409764cd081ad1c85d66725fa6a47f058667c5bf15dd0162d92b15",
+      "status": "PASS_ARCHIVE_CUSTODY_OF_FAILED_EXECUTION",
+      "source": "e9cbf4a117593966e52af18a0410ad182599c245",
+      "tree": "0acc14a2ef97536394365b2a4ce85704ee246cd6",
+      "original_failure_preserved": true
+    }
+  },
+  "correction": {
+    "initial_commit": "158723ec16b4cc39fe8eabf611f08057236c17b4",
+    "qualified_source": "126d2a3a732fa755b3d1f790c0252ad51be2f14b",
+    "qualified_tree": "59f1fbce58c7be418dba40966039dbce73ac0a60",
+    "files": [
+      "godot/scripts/feature_navigation.gd",
+      "godot/scripts/object_shard_m5_destruction_lab.gd"
+    ],
+    "behavior": "Optional Lab boolean pre-exit acknowledgement precedes global navigation metadata removal and scene scheduling; persistent-area priority and legacy void callbacks remain unchanged."
+  },
+  "qualification": {
+    "source_inputs": 1748,
+    "source_and_runtime_unchanged": true,
+    "native_source_equivalence_checkpoint": "882e1433bed7e1026331804c7706c6455b5a25bb",
+    "native_source_inputs": 149,
+    "runtime_before_sha256": "14ac93ac24573ccc354ac9dd010c2dde6df098839348d5eb39e735ddefc31231",
+    "runtime_after_sha256": "3f6d1f4cd4bfb0d37a34310e268333d6baee5ca51ccdb0f29abe48a274170bd3",
+    "native_runtime_scope": "Recovered GCC14.2 exploratory Linux build, exact unchanged native C++/bridge inputs; no newly compiled pinned binary is claimed.",
+    "actual_navigation_assertions": 295,
+    "assertion_population": {
+      "fixture": 156,
+      "fixed_case_checks": 30,
+      "global_cleanup": 1,
+      "button_inputs": 29,
+      "native_cancellation": 2,
+      "refusal_checks": 48,
+      "pump_frames": 24,
+      "completed_cuts": 2,
+      "legacy_returns": 3
+    },
+    "cases": 6,
+    "actual_fixture_intervals": 144,
+    "pending_navigation_refusals": 24,
+    "acknowledged_scene_exits": 6,
+    "ordinary_legacy_returns": 3,
+    "actual_input_records": 65,
+    "adverse_rejections": 25,
+    "existing_mechanical_navigation_assertions": 64,
+    "engine_diagnostics": [],
+    "final_selected_space_leases": 0,
+    "actual_programmes": [
+      {
+        "script": "res://tests/test_object_shard_m5_navigation_retirement.gd",
+        "raw_log_sha256": "a5e1223a94844314525d21b285444fb29c18eb49f920aa6c0f972341c2f318da",
+        "assertions": 295,
+        "returncode": 0
+      },
+      {
+        "script": "res://tests/test_mechanical_workshop_navigation.gd",
+        "raw_log_sha256": "b997f8f1bc92afbf18c38c3a58f0a306a65606b74295a6799eaa89b5fc68adc5",
+        "assertions": 64,
+        "returncode": 0
+      }
+    ]
+  },
+  "retained_development_failures": [
+    {
+      "source": "158723ec16b4cc39fe8eabf611f08057236c17b4",
+      "status": "FAIL_DIAGNOSTICS",
+      "functional_assertions": 295,
+      "detail": "The witness requested absent feature metadata with a null default; Godot emitted 12 ERROR diagnostics. The unchanged functional population was replayed after fixing that observation to an empty-string default."
+    },
+    {
+      "source": "f39502d67922affb165a293c4f0878b2d5fc66b1",
+      "status": "PASS_EXECUTION_READER_SUPERSEDED",
+      "detail": "Independent mechanical review found duplicate/mismatched cancelled-child receipts were not fully rejected. Actual receipts were correct. The final reader binds exact unique child resource, transaction, destination generation and retained whole-owner cancellation acknowledgement; three adverse controls were added."
+    }
+  ],
+  "corrected_evidence_archive": {
+    "path": "/workspace/scratch/84a6ed9f0f4b/recovery/objectshard-m5-navigation-correction-evidence.zip",
+    "bytes": 3043800,
+    "sha256": "68adda28c1701d4d40b63dec2a789d571a60b03ce049a28ca08757bd3f1d5d79",
+    "payload_count": 24,
+    "crc_and_all_payload_digests": "PASS",
+    "scope": "Includes first test-observation diagnostic failure, intermediate execution and final corrected-source strict readback; no runtime binaries."
+  },
+  "limits": {
+    "windows_on_corrected_source": "PENDING_HOSTED_EXECUTION",
+    "fresh_windows_package": "PENDING_CORRECTED_SOURCE_DELIVERY",
+    "persistent_area_exit_campaign": "NOT_RUN_BY_THIS_FOCUSED_WITNESS",
+    "physical_owner_acceptance": false,
+    "scientific_representation_equivalence": "UNCHANGED_HOLD",
+    "original_405_population": "UNCHANGED"
+  },
+  "independent_final_reviews": {
+    "source": "126d2a3a732fa755b3d1f790c0252ad51be2f14b",
+    "specialists": [
+      "native_recovery",
+      "compact_mechanics"
+    ],
+    "actual_rerun_by_reviewers": false,
+    "raw_evidence_reduction": "PASS",
+    "archive": {
+      "path": "/workspace/scratch/84a6ed9f0f4b/recovery/objectshard-m5-navigation-independent-reviews.zip",
+      "bytes": 4107,
+      "sha256": "079bad862f524f01cd5e101f715685f91f79d946aa84390464f8e762bef888c5",
+      "payload_count": 2,
+      "crc_and_all_payload_digests": "PASS"
+    },
+    "receipts": [
+      {
+        "path": "independent-final-navigation-review.json",
+        "bytes": 3089,
+        "sha256": "3c2991521967260dcd917ec3e5e4d75f83018be74bfe73d1593581621b139302"
+      },
+      {
+        "path": "independent-navigation-retirement-mechanics-review.json",
+        "bytes": 7467,
+        "sha256": "32fa40cdeb1f2d1988a02b9f2ebdce914ee91220436c59520a43a1e2c11b5772"
+      }
+    ]
+  }
+}
