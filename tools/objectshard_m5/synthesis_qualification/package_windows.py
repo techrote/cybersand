@@ -43,7 +43,7 @@ def review_windows_display(root,gui_name,evidence,manifest):
     finally:
         if previous is None:os.environ.pop('CYBERSAND_PRODUCTION_CAPTURE',None)
         else:os.environ['CYBERSAND_PRODUCTION_CAPTURE']=previous
-    text=(evidence/'extracted-graphical-launch.log').read_text(errors='replace')
+    text=(evidence/'extracted-graphical-launch.log').read_text(encoding='utf-8', errors='replace')
     # The retained process wrapper parses only its registered legacy markers.
     # Bind this route to the actual M5 terminal record before checking paths.
     if graphic['status']=='pass':
@@ -82,7 +82,7 @@ def review_windows_display(root,gui_name,evidence,manifest):
     owner=default_owner(root,cwd,gui_name,SCENE,evidence,timeout=120,
         launcher='Open Destruction Laboratory.cmd',ready_marker='OBJECT_SHARD_M5_RENAISSANCE_READY',
         label='extracted-default-owner',required_ready={'experimental':True})
-    owner_text=(evidence/'extracted-default-owner.log').read_text(errors='replace')
+    owner_text=(evidence/'extracted-default-owner.log').read_text(encoding='utf-8', errors='replace')
     owner_unavailable=(unsupported_renderer(owner_text) and owner.get('joined') and not owner.get('forced_cleanup')
         and not owner.get('error') and 'M5_PACKAGE_ENGINE_START' in owner_text and 'SCRIPT ERROR:' not in owner_text)
     campaign.require(owner.get('ok') or owner_unavailable,'Default extracted owner launcher failed its actual READY/WM_CLOSE route')

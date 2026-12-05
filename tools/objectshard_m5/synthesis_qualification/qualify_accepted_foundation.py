@@ -72,7 +72,7 @@ def run(root: Path, prefix: list, out: Path, execute) -> dict:
         try:
             if process["status"] != "pass":
                 raise ValueError("Actual accepted-foundation process failed")
-            text = (out / (label + ".log")).read_text(errors="replace")
+            text = (out / (label + ".log")).read_text(encoding="utf-8", errors="replace")
             record["terminal"] = read_terminal(filename, text)
             controls = []
             for name, changed in (("missing", ""), ("duplicate", text + "\n" + text), ("engine_error", text + "\nERROR: injected adverse diagnostic\n")):
@@ -86,7 +86,7 @@ def run(root: Path, prefix: list, out: Path, execute) -> dict:
         except (ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
             errors.append({"test": filename, "reason": str(error)})
             print("M5_ACCEPTED_FOUNDATION_FAILURE " + json.dumps(errors[-1]), flush=True)
-            print((out / (label + ".log")).read_text(errors="replace")[-8000:], flush=True)
+            print((out / (label + ".log")).read_text(encoding="utf-8", errors="replace")[-8000:], flush=True)
         records.append(record)
     result = {"schema": "cybersand.m5.accepted-foundation-engine.v1", "ok": not errors,
               "cases": records, "errors": errors,

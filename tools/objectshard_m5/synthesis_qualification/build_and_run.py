@@ -113,7 +113,7 @@ def execute(label, command, out, timeout=1800, marker=None, cwd=ROOT):
     row = qualify.execute(label, [str(x) for x in command], out, timeout, marker=marker, cwd=cwd)
     if row["status"] != "pass":
         print("M5_FAILURE_TAIL "+label, flush=True)
-        print((out/(label+".log")).read_text(errors="replace")[-12000:], flush=True)
+        print((out/(label+".log")).read_text(encoding="utf-8", errors="replace")[-12000:], flush=True)
     require(row["status"]=="pass", label+" failed; original receipt retained")
     return row
 
@@ -330,7 +330,7 @@ def engine(args):
         row=qualify.execute(label,[str(x) for x in command],out,1200,marker=marker)
         report=None;reduction=None
         try:
-            log_text=(out/(label+".log")).read_text(errors="replace")
+            log_text=(out/(label+".log")).read_text(encoding="utf-8", errors="replace")
             observed=[line[len(marker)+1:] for line in log_text.splitlines() if line.startswith(marker+" ")]
             if len(observed)==1:
                 report=json.loads(observed[0])
@@ -457,7 +457,7 @@ def engine(args):
                     for refusal in failed_record.get("retirement_refusals",[])[-2:]:
                         print("M5_RETIREMENT_REFUSAL "+json.dumps(refusal,sort_keys=True),flush=True)
             print("M5_FAILURE_TAIL "+label+": "+str(error),flush=True)
-            print((out/(label+".log")).read_text(errors="replace")[-12000:],flush=True)
+            print((out/(label+".log")).read_text(encoding="utf-8", errors="replace")[-12000:],flush=True)
         results.append({"test":filename,"test_sha256":digest(path),"process":row,"report":report,
             "independent_reduction":reduction})
     accepted_foundation = run_accepted_foundation(ROOT, prefix, out, qualify.execute) if args.accepted_foundation else None
