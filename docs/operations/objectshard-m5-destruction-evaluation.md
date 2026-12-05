@@ -165,13 +165,20 @@ authoritative full-ID-to-node mapping; the bridge validates actual resources and
 seals that mapping through acknowledgement. This is a trusted Main owner
 interface, not authentication of arbitrary scripts or fabricated lookalike nodes.
 
-Commit preflights every target before the first write. The bounded domain excludes
-active native claims and cells within two lattice cells of protected coherent
-occupancy. Writes are recorded as authored sources or sinks. No native interval,
+Commit preflights every target before the first write. This native structural
+painting domain requires ambient zero-state Empty, Wall or RedBrick payloads;
+hot or stateful material refuses. It excludes active native claims and cells
+within two lattice cells of protected coherent occupancy. Writes are recorded
+as authored sources or sinks. No native interval,
 reset or further edit can pass the committed edit barrier until the selected
 owner reconstructs affected terrain and the bridge observes the actual installed
 shape resources, including an actual zero-shape node for a required emptied tile.
 Unexpected partial failure quarantines the boundary; it does not invent rollback.
+
+Newly painted structures can undergo ordinary discovery promotion before the
+first M5 transfer. Fresh full-body promotion after M5 starts remains unsupported.
+The successor edit implementation requires its own exact-source actual-engine
+qualification.
 
 Source: `native/src/object_shard_native_edit_with_micro.inc`,
 `godot/native_extension/object_shard_m5_native_edit.inc`, and
@@ -215,6 +222,12 @@ a restorable live save. Pending custody blocks destructive reset or replacement.
 scrolls within the viewport, including long component inspections.
 
 ### Authored destruction gallery in Renaissance-002
+
+The gallery belongs to the experimental [PR #941 successor](https://github.com/techrote/cybersand/pull/941)
+of the qualified [PR #924 reference](https://github.com/techrote/cybersand/pull/924).
+Both retain Draft/HOLD disposition outside accepted main. Continuing destruction
+preserves the ordinary sixteen-body capacity; compact and native representations
+have their separate bounded experimental capacities above.
 
 Pass `--m5-gallery` to open **Masonry Cascade**, or
 `--m5-scene=fragmentation-tower` to choose a stable gallery key. The existing
