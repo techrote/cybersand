@@ -477,13 +477,18 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 
 # Gameplay Wave and spill, then the fast lip drain values (Wave on).
 func stage_fast_lip_drain() -> void:
+	if not host.pending_microscenario_apply.is_empty():
+		_wave_notice.text = "Wait for the current solver application before staging Fast lip drain."
+		return
+	if not _option_on("workbench_wave_flow"):
+		_wave.button_pressed = true
+		if not _option_on("workbench_wave_flow"): return
 	for index: int in WAVE_PRESETS.size():
 		if WAVE_PRESETS[index].get("gameplay",false): _select_wave_preset(index)
 	for key: String in FAST_LIP_DRAIN:
 		host.workbench_water_options[key] = int(FAST_LIP_DRAIN[key])
 		if _wave_fields.has(key): _wave_fields[key].set_value_no_signal(int(FAST_LIP_DRAIN[key]))
 		if _spill_fields.has(key): _spill_fields[key].set_value_no_signal(int(FAST_LIP_DRAIN[key]))
-	if not _option_on("workbench_wave_flow"): _wave.button_pressed = true
 	_fallback_message = "Fast lip drain staged (gameplay Wave). Apply solver / tuning to use it."
 	_wave_notice.text = _fallback_message
 
