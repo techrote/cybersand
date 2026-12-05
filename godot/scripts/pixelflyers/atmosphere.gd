@@ -33,7 +33,7 @@ static func preset(id: String, world_size: Vector2 = Vector2(8192, 1024)) -> Dic
 	match id:
 		"clear":
 			pass
-		"expedition", "thermal_frontier", "canyon", "archipelago", "storm_front", "stratos":
+		"expedition", "thermal_frontier", "canyon", "archipelago", "storm_front", "stratos", "alpine_soaring","canyon_descent","thermal_archipelago","storm_corridor","industrial_airlift","mountain_wave":
 			value = _expedition_preset(id, world_size)
 		"lab_clear", "lab_headwind", "lab_tailwind", "lab_crosswind", "lab_gust_damage":
 			# Presence of this key opts in; existing fields remain editable by the Lab sliders.
@@ -251,6 +251,48 @@ static func _expedition_preset(id: String, world_size: Vector2) -> Dictionary:
 				gust.start_tick = index * 300
 				primitives.append(gust)
 			primitives.append(WindLab.make_primitive("downdraft", world_size * Vector2(0.61, 0.48), Vector2(200, world_size.y * 0.40), 42.0, "storm-sink"))
+		"alpine_soaring":
+			value.wind = [35.0,0.0]
+			value.shear = [12.0,0.0]
+			for ridge: Array in [[0.25,0.09],[0.51,0.11],[0.79,0.09]]:
+				primitives.append(WindLab.make_primitive("ridge",world_size*Vector2(ridge[0],0.92),world_size*Vector2(ridge[1],0.60),38.0,"alpine-ridge-"+str(primitives.size())))
+		"canyon_descent":
+			value.wind = [18.0,0.0]
+			value.turbulence = 5.0
+			for index: int in 5:
+				primitives.append(WindLab.make_primitive("valley",world_size*Vector2(0.12+0.18*index,0.32+0.12*index),world_size*Vector2(0.11,0.15),24.0,"descent-flow-"+str(index)))
+		"thermal_archipelago":
+			value.wind = [15.0,0.0]
+			value.transport.humidity = 0.65
+			value.transport.cloud_cover = 0.55
+			for x: float in [0.095,0.335,0.59,0.875]:
+				primitives.append(WindLab.make_primitive("thermal",world_size*Vector2(x,0.55),world_size*Vector2(0.045,0.39),48.0,"island-lift-"+str(primitives.size())))
+			for x: float in [0.21,0.465,0.725]:
+				primitives.append(WindLab.make_primitive("sea_breeze",world_size*Vector2(x,0.78),world_size*Vector2(0.07,0.20),26.0,"sea-flow-"+str(primitives.size())))
+		"storm_corridor":
+			value.wind = [28.0,0.0]
+			value.shear = [-38.0,4.0]
+			value.turbulence = 24.0
+			value.transport.cloud_cover = 1.3
+			value.transport.humidity = 0.90
+			for index: int in 3:
+				var gust: Dictionary = WindLab.make_primitive("gust",world_size*Vector2(0.16+index*0.27,0.43),world_size*Vector2(0.075,0.35),60.0,"corridor-front-"+str(index))
+				gust.propagation = [20.0,0.0]
+				gust.lifetime_ticks = 3600
+				primitives.append(gust)
+			for x: float in [0.33,0.62,0.79]:
+				primitives.append(WindLab.make_primitive("downdraft",world_size*Vector2(x,0.44),world_size*Vector2(0.045,0.32),45.0,"corridor-sink-"+str(primitives.size())))
+		"industrial_airlift":
+			value.wind = [-10.0,0.0]
+			value.turbulence = 4.0
+			for x: float in [0.44,0.57,0.71]:
+				primitives.append(WindLab.make_primitive("canopy",world_size*Vector2(x,0.66),world_size*Vector2(0.038,0.18),35.0,"tower-wake-"+str(primitives.size())))
+		"mountain_wave":
+			value.wind = [36.0,0.0]
+			value.shear = [20.0,0.0]
+			value.transport.cloud_cover = 0.70
+			for x: float in [0.39,0.75]:
+				primitives.append(WindLab.make_primitive("mountain_wave",world_size*Vector2(x,0.30),world_size*Vector2(0.20,0.27),62.0,"mountain-wave-"+str(primitives.size())))
 		"stratos":
 			value.wind = [6.0, 0.0]
 			value.shear = [30.0, 0.0]

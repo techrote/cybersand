@@ -10,7 +10,7 @@ const MAX_AUTHORED: int = 32
 const MAX_DYNAMIC: int = 32
 const MAX_VELOCITY: float = 320.0
 const MAX_TICK: int = 2147483647
-const KINDS: Array[String] = ["gust", "thermal", "downdraft", "vortex", "ridge", "valley", "canopy", "sea_breeze"]
+const KINDS: Array[String] = ["gust", "thermal", "downdraft", "vortex", "ridge", "valley", "canopy", "sea_breeze", "mountain_wave"]
 var last_error: String = ""
 var _config: Dictionary = default_config()
 var _dynamic: Array[Dictionary] = []
@@ -253,6 +253,9 @@ func _primitive_velocity(primitive: Dictionary, position: Vector2, tick: int, pr
 			var lee_center := Vector2(float(center.x) + signf(prevailing.x) * float(radius.x) * 0.6, float(center.y) - float(radius.y) * 0.44528)
 			var lee: Vector2 = _vortex(position - lee_center, radius * Vector2(0.42, 0.38), strength * 0.28 * signf(prevailing.x))
 			return (Vector2(0.0, deflection) + lee * profile * smoothstep(0.0, float(radius.y) * 0.05, above)) * envelope
+		"mountain_wave":
+			# Compact authored lift/sink; no solved stratification or terrain phase.
+			return Vector2(0.0,-strength * sin(normalized.x * TAU) * weight * signf(prevailing.x))
 		"valley":
 			# Side-view corridor speed-up, not three-dimensional valley flow.
 			return Vector2(signf(prevailing.x) * strength * weight, 0.0)

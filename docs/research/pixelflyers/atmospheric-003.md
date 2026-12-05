@@ -13,3 +13,12 @@ Experimental / Draft / HOLD. Parent e78ee70b03696f8a9e49b1afb11f7ac25b20463a, tr
 
 ## Gates
 All new Godot/native, actual application, graphics, performance and packaging gates NOT_RUN at checkpoint. Predecessor campaign 46811760618 remains historical only. No new evaluator, no owner acceptance. No changes to native World, Rapier, material IDs, cell size, rectangle limits or production defaults. No physical rotor-wash or 3-D model claim. Remaining scope includes expedition gallery, actual-engine qualification, source-matched packaging, matched performance, structural cohort rebuild investigation.
+
+## Checkpoint 02 — six authored expedition candidates
+- Alpine Soaring — alpine_soaring
+- Canyon Descent — canyon_descent
+- Thermal Archipelago — thermal_archipelago
+- Storm Corridor — storm_corridor
+- Industrial Airlift — industrial_airlift
+- Mountain Wave — mountain_wave
+Each retains sparse bounded native terrain and existing World loader. New weather presets use the shared clock. Mountain-wave primitive is an approximate compact alternating vertical field, not a terrain-derived stratified wave. New sailplane starts in Alpine/Mountain Wave opt into manual dynamic pressure authority; old launches unchanged. Lab parameter and field selectors, direct Windows launcher source and gallery recipe/wave-oracle tests extended. No actual graphical, route traversal or cargo-operation result claimed; authored routes unqualified. Original eleven environment identities, eight canvases and ten aircraft retained. No native runtime changes.

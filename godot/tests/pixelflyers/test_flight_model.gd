@@ -2,6 +2,8 @@ extends SceneTree
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const DT: float = 1.0 / 60.0
+const Environments = preload("res://scripts/pixelflyers/environments.gd")
+const WindLab = preload("res://scripts/atmosphere_lab/wind_field.gd")
 var assertions: int = 0
 var failures: Array[String] = []
 var measurements: Dictionary = {}
@@ -540,6 +542,34 @@ func test_wind_sample_consistency() -> void:
 			check(sample.wind == field.sample(position, seconds).wind, "repeat semantic sample " + id + "/" + str(index))
 
 
+func test_renaissance_expeditions() -> void:
+	var field = Atmosphere.new()
+	for id: String in ["alpine_soaring","canyon_descent","thermal_archipelago","storm_corridor","industrial_airlift","mountain_wave"]:
+		for extent: Vector2i in [Environments.DEFAULTS[id],Vector2i(512,512)]:
+			var scene: Dictionary = Environments.build(id,extent)
+			check(not scene.is_empty(),"new expedition recipe "+id)
+			if scene.is_empty(): continue
+			check(scene.edits.size() <= Environments.MAX_RECTANGLES and scene.landmarks.size() >= 3,"bounded native terrain and objectives "+id)
+			check(field.configure(scene.atmosphere),"new expedition field "+id)
+			check(field.sample(scene.spawn,0.5).valid,"valid launch weather "+id)
+			for edit: Array in scene.edits:
+				var region := Rect2(float(edit[0]),float(edit[1]),float(edit[2]),float(edit[3]))
+				check(region.size.x > 0 and region.size.y > 0 and Rect2(Vector2.ZERO,Vector2(extent)).encloses(region),"in-bounds terrain "+id)
+				check(int(edit[4])!=Environments.WALL or not region.has_point(scene.spawn),"launch outside terrain "+id)
+			for landmark: Dictionary in scene.landmarks:
+				check(Rect2(Vector2.ZERO,Vector2(extent)).has_point(landmark.position),"in-bounds landmark "+id)
+	var wave = WindLab.new()
+	var primitive: Dictionary = WindLab.make_primitive("mountain_wave",Vector2(500,500),Vector2(200,100),40.0,"wave")
+	check(wave.configure({"prevailing":[30.0,0.0],"shear":[0.0,0.0],"turbulence":0.0,"primitives":[primitive]}),"mountain wave admits bounded field")
+	var rise: Vector2 = wave.velocity(Vector2(550,500),0)
+	var sink: Vector2 = wave.velocity(Vector2(450,500),0)
+	check(rise.y < -30.0 and sink.y > 30.0,"wave alternating lift and sink")
+	check(wave.velocity(Vector2(700,500),0).y==0.0,"wave compact edge")
+	check(wave.configure({"prevailing":[-30.0,0.0],"shear":[0.0,0.0],"turbulence":0.0,"primitives":[primitive]}),"reversed wave wind")
+	check(wave.velocity(Vector2(550,500),0).y > 30.0,"wave phase reverses with wind")
+	measurements.mountain_wave = {"rise":rise,"sink":sink}
+
+
 func test_bounded_stress() -> void:
 	var flight = Flight.new()
 	flight.configure({"model": "surfaces"})
@@ -592,6 +622,7 @@ func run() -> void:
 	test_surface_atmosphere()
 	test_manual_pressure_authority()
 	test_wind_sample_consistency()
+	test_renaissance_expeditions()
 	test_bounded_stress()
 	var report: Dictionary = {"suite": "pixelflyers_flight_model", "engine": Engine.get_version_info().string,
 		"assertions": assertions, "failures": failures, "passed": failures.is_empty(),
