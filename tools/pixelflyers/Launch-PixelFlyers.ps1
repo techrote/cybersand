@@ -1,5 +1,5 @@
 param([switch]$CheckOnly,
-    [ValidateSet('aerolab','skyline','stratos','archipelago','tempest','velocity_range','relay','canyon_run','thermal_frontier','firewatch','airframe_range')]
+    [ValidateSet('aerolab','skyline','stratos','archipelago','tempest','velocity_range','relay','canyon_run','thermal_frontier','firewatch','airframe_range','alpine_soaring','canyon_descent','thermal_archipelago','storm_corridor','industrial_airlift','mountain_wave')]
     [string]$Environment = 'aerolab',
     [ValidateSet('pxf_wisp','pxf_albatross','pxf_kestrel','pxf_stratus','pxf_helix','pxf_atlas','pxf_nimbus','pxf_pelican','pxf_icarus','pxf_zephyr')]
     [string]$Aircraft = 'pxf_wisp')

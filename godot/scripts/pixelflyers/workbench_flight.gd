@@ -63,15 +63,17 @@ func load_environment(id: String, extent: Vector2i, model: String, prepared: Dic
 	candidate.edits = scene.edits.duplicate(true)
 	candidate.actors = [Setup.instance(model,1,scene.spawn)]
 	candidate.actors[0].pixelflyers.atmosphere = scene.atmosphere.duplicate(true)
-	candidate.actors[0].pixelflyers["impact_damage"] = id in ["canyon_run","thermal_frontier","firewatch","airframe_range"]
+	candidate.actors[0].pixelflyers["impact_damage"] = id in ["canyon_run","thermal_frontier","firewatch","airframe_range","canyon_descent","storm_corridor","industrial_airlift"]
 	candidate.selected = 1
 	candidate.next_id = 2
 	candidate.sandbox_capacity = {"version":1,"logical_limit":32,"body_limit":128,"proxy_limit":2048}
 	candidate["pixelflyers_environment"] = {"version":1,"id":id,"seed":1}
-	if prepared.is_empty() and id=="thermal_frontier" and model=="pxf_zephyr":
+	if prepared.is_empty() and id in ["thermal_frontier","alpine_soaring","mountain_wave"] and model=="pxf_zephyr":
 		# Explicit sailplane air launch, not a continuing velocity override.
 		candidate.actors[0]["pixelflyers_motion"] = {"velocity":[140.0,0.0],"angular_velocity":0.0}
 		candidate.actors[0].pixelflyers.assistance = "glide"
+	if prepared.is_empty() and id in ["alpine_soaring","mountain_wave"] and model=="pxf_zephyr":
+		candidate.actors[0].pixelflyers.flight.manual_aero_control_speed = 80.0
 	if not prepared.is_empty():
 		candidate.actors[0].spawn = [prepared.initial_position.x,prepared.initial_position.y]
 		candidate.actors[0].spawn_rotation_degrees = rad_to_deg(float(prepared.initial_angle))
@@ -448,7 +450,7 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 		"assistance": state.assistance = str(values.get("value","manual"))
 		"flight":
 			var field := str(values.get("field",""))
-			if field not in ["max_thrust","torque","aero_scale","wing_area","angular_damping","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale"]: return workbench.refuse("Unsupported live flight field.")
+			if field not in ["max_thrust","torque","aero_scale","wing_area","angular_damping","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale","manual_aero_control_speed","separate_drag_centers"]: return workbench.refuse("Unsupported live flight field.")
 			state.flight[field] = float(values.get("value",0.0))
 			state.erase("actuators")
 		"damage_wing":

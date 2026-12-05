@@ -128,14 +128,9 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	var body: RigidBody2D = _parts[0]
 	var motion := {"position":_transforms[0].origin,"velocity":_velocities[0],"angle":_transforms[0].get_rotation(),"angular_velocity":_angular_velocities[0],"mass":body.mass,"inertia":body.inertia,"center_of_mass":body.center_of_mass}
 	var mechanical := structure.mechanical_state()
-	_air_sample = _sample_air(motion.position+motion.center_of_mass.rotated(float(motion.angle)))
-	var surface_samples: Array = []
-	for point: Dictionary in flight.sampling_points(motion,mechanical):
-		var sample := _sample_air(point.position)
-		sample["id"] = point.id
-		surface_samples.append(sample)
-	if not surface_samples.is_empty(): _air_sample["surface_samples"] = surface_samples
-	_flight_forces = flight.advance(motion,controls,_air_sample,delta,mechanical)
+	var sampled: Dictionary = flight.advance_sampled(motion,controls,_sample_air,delta,mechanical)
+	_air_sample = sampled.atmosphere
+	_flight_forces = sampled.forces
 	if not bool(_flight_forces.get("valid",false)):
 		fault = "Flight rejected: " + str(_flight_forces.get("reason","invalid state"))
 		cancel()
@@ -150,7 +145,7 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	_aircraft_state.elapsed = float(_aircraft_state.elapsed)+delta
 	_tick += 1
 	_sense()
-	_publish_observation()
+	_publish_with_structure(mechanical)
 
 func bind_weather_sampler(sampler: Callable, configuration: Dictionary = {}) -> void:
 	_weather_sampler = sampler
@@ -225,11 +220,16 @@ func cancel() -> void:
 	super.cancel()
 
 func _publish_observation() -> void:
+	_publish_with_structure(structure.mechanical_state())
+
+func _publish_with_structure(mechanical: Dictionary) -> void:
+	# Advance has already copied the revision-bound value; no structural
+	# mutation occurs during force application or the read-only sense pass.
 	super._publish_observation()
 	if _parts.is_empty(): return
 	var body: RigidBody2D = _parts[0]
-	_observation["pixelflyers"] = {"model":str(rig_id),"flight_model":str(_aircraft_state.get("flight",{}).get("model","")),"forces":_flight_forces.duplicate(true),"atmosphere":_air_sample.duplicate(true),"structure":structure.mechanical_state(),"payload":_aircraft_state.get("payload",{}).duplicate(true),"payload_receipt":_cargo_receipt.duplicate(true),"mass":body.mass,"inertia":body.inertia,"center_of_mass":body.center_of_mass,"acceleration":_acceleration,"ballast":float(_aircraft_state.get("ballast",0.0)),"energy":float(_aircraft_state.get("energy",100.0)),"unlimited_energy":bool(_aircraft_state.get("unlimited_energy",true)),"trim":float(_aircraft_state.get("trim",0.0)),"glide":bool(_aircraft_state.get("glide",false)),"elapsed":float(_aircraft_state.get("elapsed",0.0)),"mass_revision":_mass_revision,"held":_held.duplicate(true)}
-	_observation.pixelflyers["leaking"] = compartment_leaking()
+	_observation["pixelflyers"] = {"model":str(rig_id),"flight_model":str(_aircraft_state.get("flight",{}).get("model","")),"forces":_flight_forces.duplicate(true),"atmosphere":_air_sample.duplicate(true),"structure":mechanical,"payload":_aircraft_state.get("payload",{}).duplicate(true),"payload_receipt":_cargo_receipt.duplicate(true),"mass":body.mass,"inertia":body.inertia,"center_of_mass":body.center_of_mass,"acceleration":_acceleration,"ballast":float(_aircraft_state.get("ballast",0.0)),"energy":float(_aircraft_state.get("energy",100.0)),"unlimited_energy":bool(_aircraft_state.get("unlimited_energy",true)),"trim":float(_aircraft_state.get("trim",0.0)),"glide":bool(_aircraft_state.get("glide",false)),"elapsed":float(_aircraft_state.get("elapsed",0.0)),"mass_revision":_mass_revision,"held":_held.duplicate(true)}
+	_observation.pixelflyers["leaking"] = _compartment_leaking(mechanical)
 	_observation.pixelflyers["environment_damage"] = bool(_aircraft_state.get("environment_damage",false))
 	_observation.pixelflyers["assistance"] = str(_aircraft_state.get("assistance","manual"))
 	_observation.pixelflyers["installed_max_thrust"] = float(_aircraft_state.get("flight",{}).get("max_thrust",0.0))
@@ -267,7 +267,11 @@ func retune(state: Dictionary) -> String:
 
 func compartment_leaking() -> bool:
 	if int(_aircraft_state.get("payload",{}).get("stock",0))<=0: return false
-	for compartment: Dictionary in structure.mechanical_state().get("compartments",[]):
+	return _compartment_leaking(structure.mechanical_state())
+
+func _compartment_leaking(mechanical: Dictionary) -> bool:
+	if int(_aircraft_state.get("payload",{}).get("stock",0))<=0: return false
+	for compartment: Dictionary in mechanical.get("compartments",[]):
 		if bool(compartment.get("breached",false)): return true
 	return false
 

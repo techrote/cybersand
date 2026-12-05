@@ -9,10 +9,10 @@ const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Experiments = preload("res://scripts/pixelflyers/lab_experiments.gd")
 const Timing = preload("res://scripts/pixelflyers/timing_observation.gd")
-const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear","lab_clear","lab_headwind","lab_tailwind","lab_crosswind","lab_gust_damage","expedition","thermal_frontier","canyon","archipelago","storm_front","stratos"]
-const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear","Lab: calm","Lab: headwind","Lab: tailwind","Lab: vertical crosswind","Lab: gust / thermal / downdraft","Expedition cloud banks","Thermal frontier","Canyon ridge and lee flow","Coastal sea breeze","Moving storm front","Stratospheric layers"]
-const FLIGHT_FIELDS := ["max_thrust","torque","angular_damping","aero_scale","wing_area","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale"]
-const FLIGHT_LABELS := ["Maximum thrust","Steering torque","Angular damping","Aerodynamic force scale","Lumped wing area","Body drag coefficient","Pump weight multiplier","Unweight multiplier","Assistance strength (0 off / 1 full)"]
+const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear","lab_clear","lab_headwind","lab_tailwind","lab_crosswind","lab_gust_damage","expedition","thermal_frontier","canyon","archipelago","storm_front","stratos","alpine_soaring","canyon_descent","thermal_archipelago","storm_corridor","industrial_airlift","mountain_wave"]
+const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear","Lab: calm","Lab: headwind","Lab: tailwind","Lab: vertical crosswind","Lab: gust / thermal / downdraft","Expedition cloud banks","Thermal frontier","Canyon ridge and lee flow","Coastal sea breeze","Moving storm front","Stratospheric layers","Alpine Soaring","Canyon Descent","Thermal Archipelago","Storm Corridor","Industrial Airlift","Mountain Wave"]
+const FLIGHT_FIELDS := ["max_thrust","torque","angular_damping","aero_scale","wing_area","body_drag_coefficient","pump_multiplier","unweight_multiplier","assistance_scale","manual_aero_control_speed","separate_drag_centers"]
+const FLIGHT_LABELS := ["Maximum thrust","Steering torque","Angular damping","Aerodynamic force scale","Lumped wing area","Body drag coefficient","Pump weight multiplier","Unweight multiplier","Assistance strength (0 off / 1 full)","Manual aero reference speed (0 = direct)","Separate attached drag center (0/1)"]
 
 var workbench: Control
 var host: Control

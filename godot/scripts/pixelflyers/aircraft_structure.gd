@@ -12,6 +12,7 @@ const BALLAST_DEFAULT_OFFSET := Vector2(0.0,22.0)
 var _native: RefCounted
 var _cached_revision: int = -1
 var _snapshot: Dictionary = {}
+var _mechanical_snapshot: Dictionary = {}
 
 
 func available() -> bool:
@@ -39,7 +40,9 @@ func configure_support(topology: Dictionary) -> Dictionary:
 	if _native == null: return _unconfigured()
 	if not _native.has_method(&"configure_support"):
 		return {"accepted":false,"reason":"native_support_topology_unavailable"}
-	return _native.call("configure_support",topology)
+	var receipt: Dictionary = _native.call("configure_support",topology)
+	if bool(receipt.get("accepted",false)): _invalidate()
+	return receipt
 
 
 func restore(state: Dictionary) -> Dictionary:
@@ -72,6 +75,7 @@ func mechanical_state() -> Dictionary:
 	# Cheap per-step view. Material cells/render runs are copied only when the
 	# revision changes and never scanned by the flight force calculation.
 	_refresh()
+	if not _mechanical_snapshot.is_empty(): return _mechanical_snapshot.duplicate(true)
 	var result: Dictionary = {}
 	for key: String in ["configured", "revision", "signature", "mass", "center_of_mass", "inertia",
 		"occupied_cells", "initial_cells", "occupancy_fraction", "component_count",
@@ -84,13 +88,16 @@ func mechanical_state() -> Dictionary:
 		if _snapshot.has(key): result[key] = _snapshot[key]
 	# Version-one saves retain their named historical proxy. Fresh catalogue
 	# structures use the authoritative support/linkage topology instead.
-	if bool(_snapshot.get("support_topology",false)): return result.duplicate(true)
+	if bool(_snapshot.get("support_topology",false)):
+		_mechanical_snapshot = result
+		return _mechanical_snapshot.duplicate(true)
 	for surface: Dictionary in result.get("aerodynamic_surfaces", []):
 		if surface.id == "tail" and int(surface.get("authored_cells", 0)) > 0:
 			result["control_authority"] = float(surface.area_fraction)
 			result["control_authority_source"] = "native_tail_occupancy_proxy"
 			break
-	return result.duplicate(true)
+	_mechanical_snapshot = result
+	return _mechanical_snapshot.duplicate(true)
 
 
 func remove_rect(rect: Rect2i) -> Dictionary:
@@ -187,17 +194,20 @@ func adopt_fragments(plan: Dictionary, generation: int) -> Dictionary:
 func _refresh() -> void:
 	if _native == null:
 		_snapshot = {}
+		_mechanical_snapshot = {}
 		_cached_revision = -1
 		return
 	var current: int = revision()
 	if current != _cached_revision:
 		_snapshot = _native.call("snapshot")
+		_mechanical_snapshot = {}
 		_cached_revision = current
 
 
 func _invalidate() -> void:
 	_cached_revision = -1
 	_snapshot = {}
+	_mechanical_snapshot = {}
 
 
 static func _unconfigured() -> Dictionary:

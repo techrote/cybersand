@@ -110,6 +110,12 @@ def build(args: argparse.Namespace) -> dict:
         ("Archipelago", "archipelago", "pxf_pelican"),
         ("Firewatch", "firewatch", "pxf_nimbus"),
         ("Airframe Range", "airframe_range", "pxf_wisp"),
+        ("Alpine Soaring", "alpine_soaring", "pxf_zephyr"),
+        ("Canyon Descent", "canyon_descent", "pxf_kestrel"),
+        ("Thermal Archipelago", "thermal_archipelago", "pxf_pelican"),
+        ("Storm Corridor", "storm_corridor", "pxf_stratus"),
+        ("Industrial Airlift", "industrial_airlift", "pxf_atlas"),
+        ("Mountain Wave", "mountain_wave", "pxf_zephyr"),
     ]
     for label, environment, aircraft in expeditions:
         command = ('@echo off\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '
