@@ -1,8 +1,5 @@
 name: Cumulative runtime apparatus-only Windows rehearsal
 on:
-  push:
-    branches: [preflight/cumulative-runtime-delivery-001]
-    paths: ['.github/workflows/cumulative-runtime-rehearsal-001.yml']
   workflow_dispatch:
     inputs:
       producer_run:
@@ -159,6 +156,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.assemble.outputs.archive_id }}
           path: build/rehearsal-download
+          merge-multiple: true
       - name: Authenticate original package and execute actual fresh extracted GUI
         env:
           EXPECTED_SHA: ${{ needs.assemble.outputs.archive_sha }}
