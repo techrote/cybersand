@@ -194,6 +194,7 @@ jobs:
             --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
             --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
             --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
+            --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
             --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
@@ -436,6 +437,7 @@ jobs:
             --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
             --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
             --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
+            --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
             --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
