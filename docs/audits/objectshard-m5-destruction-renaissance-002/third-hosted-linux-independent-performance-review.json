@@ -14909,6 +14909,13 @@
       "longest_measured_bridge_usec": 820
     }
   },
+  "published_additional_timings_bound_to_raw": [
+    "bridge_call_usec_by_operation",
+    "owner_work_outside_measured_bridge_calls_usec",
+    "longest_measured_bridge_call_usec",
+    "preparation_usec",
+    "shutdown_usec"
+  ],
   "statistic": "Each stratum uses median of its three paired candidate/baseline quantile ratios; positive delta is slower/higher. Ranges and all regressed repeat counts retained. Not pooled quantiles.",
   "limitations": [
     "This review applies only to the exact candidate source/tree and runtime inputs recorded above; other checkpoints need separate execution.",
@@ -14918,21 +14925,28 @@
     "Passing data reduction does not mean every performance objective passed."
   ],
   "independent_review_provenance": {
-    "reader_commit": "0c6419d3",
+    "reader_commit": "15e5949119279cf111d6ddbd6a90bb181c590b09",
     "reader_path": "tools/objectshard_m5/synthesis_qualification/review_hosted_performance.py",
-    "reader_sha256": "6b053582e7e166da92c87bc9d880340ae56e3c7b39940a94886dbad6e2f8ca3a",
+    "reader_sha256": "cffde7ed1af8e40f753c46e5e06e31a1701c56bd0069b40b80ca41e661f4086b",
     "inputs_sha256": "64737c1bf207fbfeb7662de5dfa1d50c41aadd7f8f87e80acfb37cedfcc6c418",
-    "source_scope": "R3 Linux only; predates stored_payload and bounded synchronization snapshot changes",
-    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "source_scope": "R3 linux only; predates stored_payload and bounded synchronization snapshot changes",
     "runtime_sha256": {
       "baseline": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
       "candidate": "faaeb6c87617ee6a80ba76f81b64653e041a5fd34f80d557d1f33d4308f1fb10"
+    },
+    "engine_sha256": {
+      "baseline": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "candidate": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
     },
     "rapier_sha256": {
       "baseline": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
       "candidate": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
     },
+    "supplied_manifest_source_and_tree_consistency": "PASS; actual build/source artifact authentication remains the separate campaign obligation",
     "all_original_raw_logs_independently_read": true,
+    "published_additional_value_comparisons": 840,
+    "reader_unit_tests": 6,
+    "reader_corrupted_value_controls": 29,
     "public_native_and_mechanical_scientific_qualification": "NOT ESTABLISHED by this performance reader"
   }
 }
