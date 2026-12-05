@@ -1,0 +1,8 @@
+{
+  "schema": "pf-renaissance-runtime-publish-request-v1",
+  "family": "pressure_flow_v1",
+  "variant": "exact-pressure-and-opt-in-fast-gas-bulk-b2",
+  "scope": "pf-renaissance-production-reconciliation-mergedown-001",
+  "intent": "publish-source-matched-runtimes",
+  "request_sequence": 4
+}

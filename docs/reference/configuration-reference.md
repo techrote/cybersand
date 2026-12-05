@@ -4,7 +4,7 @@ document-kind: reference
 canonical-for: [current-configuration-values, adapter-worker-policy]
 status: Current
 scope: Exact native, adapter, fallback, presentation, and Web defaults; construction constraints and unimplemented production schema
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-04
 related-documents: [../operations/configuration-and-capacity-budgets.md, ../systems/world-storage-and-interest-region.md, ../systems/depth-layers-and-parallax.md, ../operations/deepworks-exhibition.md, ../architecture/rigid-body-and-cellular-coupling.md, level-saves-and-replay.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -592,13 +592,21 @@ add no material/family parameter schema, default geometry or Cell ABI change.
 
 ## LCB-002 derived pressure execution limits
 
-**Current in `codex/lcb002-pressure-variants`; final acceptance pending.**
+**Current source in the owner-authorized #920 admission candidate; final
+source-matched admission pending at this checkpoint.**
 `WorldConfig::pressure_optimization` controls construction-only derived work,
 not pressure calibration: `index_chunk_capacity` 4096 chunks,
-`head_repair_cell_budget` 4,194,304 cells, `gas_member_capacity` 1,048,576
+`head_repair_cell_budget` 268,435,456 cells (2^28; 4,194,304 before the 2026-12-03 PF renaissance O1 candidate), `gas_member_capacity` 1,048,576
 members and `gas_invalidation_pair_budget` 4,194,304 classification pairs.
 Incomplete head/index or gas discovery selects the complete admitted reference
 operator, with explicit status and charged fallback work.
+
+**PF renaissance admission candidate (2026-12-04).** Approximate gas
+execution fields retain their exact ordinary defaults and are outside the save format:
+`pressure_gas_cadence` 1..16 (default 1), `pressure_gas_atmosphere_cells`
+256..16384 (default 16384) and `pressure_gas_atmosphere_recheck` 0..64
+(default 0). Workbench option keys use the same names; **Fast PF gas** stages
+cadence 4 with recheck 8. See [pressure optimization](../architecture/pressure-optimization.md#pf-renaissance-candidate-pressureflow-performance-renaissance-001-2026-12-03).
 
 Execution3 uses one eligible ordinary warmup visit and eight deferred eligible
 visits after failed proof. Whole-layer admission requires usable heads and prior
@@ -613,6 +621,51 @@ Godot copied budgets/capacities/counters use exact unsigned decimal strings;
 they are not live settings or rest authority. Reference has no optimization
 extension identity. Derived budgets and caches do not alter physical authority
 or serialize certificates; restore rebuilds them cold.
+
+## PF renaissance construction and Workbench controls
+
+**Current #920 candidate source; owner-authorized admission remains conditional
+on exact-head qualification.** Sources: `WorldConfig` in
+[`world.hpp`](../../native/include/cybersand/world.hpp), constructor refusals in
+[`World::World`](../../native/src/world.cpp), prepared Workbench configuration in
+[`cyber_prepared_liquid_world.hpp`](../../godot/native_extension/cyber_prepared_liquid_world.hpp),
+and the owner launch in [`main.gd`](../../godot/scripts/main.gd) and
+[`SharedWorkbench._owner_test_policy`](../../godot/scripts/shared_workbench.gd).
+
+| Construction option | Native default and admitted values | Scope |
+|---|---|---|
+| `pressure_bulk_transport` | false; boolean | B2 alternate approximate Water transport on the PressureFlow head field. Requires PressureFlow Water, no Wave or B1, and at most 4×4 activity blocks per chunk. |
+| `pressure_bulk_ballistic_pour` | 0; integer 0..32 | Zero disables pour. A nonzero native request requires B2; actual parcel launch also needs Ballistic Water. The Workbench toggle stages 8 when enabled. |
+| `pressure_bulk_inertia` | false; boolean | Requires B2; selected lateral speed cap is `PressureFlowParameters::kBulkFlowCells` = 6 cells/tick. |
+| `bulk_pressure_pockets` | false; boolean | Separate native-only B1 experiment, requiring Wave and gas-enabled PressureFlow Water; no Workbench switch. |
+
+The adapter accepts the B2 option names above with strict boolean/integer types.
+It applies them only to a PressureFlow destination and clears pour/inertia
+when bulk is off. A changed construction option goes through prepared
+replacement; the retained-world equality check includes every gas and B2 option.
+These controls are not hot mutations of an already-owned native World.
+
+For a fresh explicit **`--workbench`** launch, the owner-approved profile chooses
+PressureFlow Water `cached_dormant`, `pressure_bulk_transport=true`,
+`pressure_bulk_ballistic_pour=8`, `pressure_bulk_inertia=true`, Ballistic Water
+on and Wave off. **Fast PF gas remains off:** cadence 1, atmosphere threshold
+16,384 and atmosphere recheck 0. Ordinary native construction keeps B2 off and
+the other existing desktop entry points keep their selected gameplay profile.
+The exact O1/O1b derived repair budget above is a separate execution change,
+not activation of B2 or approximate gas.
+
+`BallisticWaterConfig::capacity` remains 4,096 by default. The prepared Workbench
+path raises it to at least **32,768 parcel slots** when both PF bulk inertia and
+Ballistic Water are enabled. This resource is independent of the retained
+**32,768 terrain-rectangle presentation limit**; no terrain limit changes here.
+
+Gas/B2 construction options enter the physical hash when selected but are not
+serialized. Exact native continuation therefore requires the same construction
+configuration on restore. B2 fall speed and inertia parcel coyote state are
+saved and hashed; the corrected falling query does not depend on unsaved
+covered-pass bits. Authored Workbench starting setups and ordinary CYSD1 retain
+their separate persistence scope. See the
+[solver and continuation contract](../architecture/pressure-optimization.md#configuration-continuation-and-admission-limits).
 
 ## Finite native adapter overrides
 

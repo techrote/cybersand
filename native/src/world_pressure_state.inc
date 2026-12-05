@@ -31,6 +31,8 @@ struct World::PressureState {
     PressureOptimizationCounters optimization;
     std::vector<PressureKernelWork> job_optimization;
     bool gas_fixed_point = false;
+    // Bulk pressure (B1): any gas-relevant write since the last gas pass.
+    bool bulk_gas_dirty = true;
     struct Compartment {
         std::uint32_t id = 0;
         std::uint32_t generation = 0;
