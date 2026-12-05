@@ -159,6 +159,7 @@ def run(args, out, report):
                                               for control in scene_layout["controls"]) for axis in (0, 1)]
         row["control_count"] = len(scene_layout["controls"])
         row.update(case=item["case"], display_observation=observed)
+        row["rendered_frame_timing"] = reduction["rendered_frame_timing"][len(actual)]
         actual.append(row)
     require(len({item["sha256"] for item in actual}) == len(expected), "Different gallery scenes reuse identical rendered bytes")
     require({p.name for p in captures.iterdir()} == {item["file"] for item in actual},
@@ -174,6 +175,9 @@ def run(args, out, report):
                   raw_native_backend_difference_count=len(reduction["raw_native_backend_differences"]),
                   approximate_motion_equivalence=reduction["approximate_motion_equivalence"],
                   native_catalogue_slots=reduction["native_catalogue_slots"],
+                  rendered_timing_status=reduction["rendered_timing_status"],
+                  rendered_frame_timing=reduction["rendered_frame_timing"],
+                  timed_frame_population=sum(item["observed_frames"] for item in reduction["rendered_frame_timing"]),
                   target_resolution_exercised=all((item["width"], item["height"]) == (1920, 1080) for item in actual))
 
 

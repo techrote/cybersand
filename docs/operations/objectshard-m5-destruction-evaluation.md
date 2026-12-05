@@ -320,6 +320,25 @@ Sand, Acid, Lava, Fire or Smoke so environmental changes remain visible without
 enabling representation diagnostics. These are occupied-cell counts; Water
 quantity and reaction accounting remain separate in the qualification readback.
 
+The rendered gallery witness records one anchor frame, then 30 fixed warmup
+frames and 120 consecutive measured frames for each of the nine scenes. The
+World is paused at the already observed final scene frontier. Each measured
+frame makes one explicit presentation call; ordinary interactive presentation
+keeps its existing 10 Hz cadence. Raw monotonic timestamps separate presentation
+CPU work, process-frame to render notification time, and completion spacing.
+The boundary is Godot's documented
+[`RenderingServer.frame_post_draw`](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#class-renderingserver-signal-frame-post-draw)
+notification after viewport updates, not a GPU fence or physical display scanout
+measurement. All 150 frame records are retained, and the independent reader
+requires consecutive process and drawn-frame counters, unchanged material and
+mechanical frontiers, and stable actual rendered pixel dimensions. It derives
+nearest-rank p50/p95/p99, minimum and maximum from all 120 samples. PNG readback,
+export and material scans stay outside the measured population. VSync, frame cap
+and low-processor settings remain recorded rather than being silently changed.
+Hosted rendering timings do not establish owner-machine FPS or satisfy an
+unmeasured performance target. Headless gallery execution marks these timings
+**NOT_RUN**.
+
 The gallery's native liquid construction retains the laboratory's existing
 FreeMass default. Flooded Foundations is a bounded native Water contact witness,
 not acceptance of general buoyancy or wet compact/native conversion. Accepted
