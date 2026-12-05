@@ -500,6 +500,7 @@ func _bind_boundary() -> void:
 		return
 	boundary.bind(host.rapier_bridge.physics_space())
 	boundary.columns = maxi(1, host.world_extent.x / Boundary.CHUNK)
+	boundary.rows = maxi(1, host.world_extent.y / Boundary.CHUNK)
 	_boundary_request = host.simulation_worker.set_fluid_boundary(block_size(), BOUNDARY_TILE_BUDGET, boundary_trim)
 
 func _pump_boundary() -> void:
@@ -515,9 +516,9 @@ func _pump_boundary() -> void:
 	if not boundary.queue(packet):
 		_boundary_available = false
 		return
-	# The first install is complete before Salva may step; later sand and terrain
-	# changes stream in a bounded number of chunks per frame.
-	boundary.process(4096 if not boundary.installed_once else 64, 0 if not boundary.installed_once else 2000)
+	# Cold and subsequent installs are budgeted. Salva will not step or admit
+	# liquid until the actual changed-chunk roster has finished.
+	boundary.process(64, 2000)
 	if not boundary.added.is_empty():
 		var lifted := 0
 		for population: RefCounted in _populations(): lifted += population.displace_out_of(boundary.added)
