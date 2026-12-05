@@ -8,6 +8,9 @@ var inspect_particles := false
 var last_render_usec := 0
 var upload_count := 0
 var presented_count := 0
+var field_visible_count := 0
+var field_upload_count := 0
+var inspection_upload_count := 0
 var _mesh := MultiMesh.new()
 var _instances := MultiMeshInstance2D.new()
 var _surface_texture: ImageTexture
@@ -79,7 +82,7 @@ func mount(owner: Control) -> void:
 			kernel.set_pixel(x,y,Color(k,k,k,1.0))
 	_field_viewport.transparent_bg = true
 	_field_viewport.disable_3d = true
-	_field_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_field_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_field_viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR
 	_field_viewport.size = Vector2i(2,2)
 	add_child(_field_viewport)
@@ -109,15 +112,23 @@ func mount(owner: Control) -> void:
 	_field_rect.material = threshold
 	add_child(_field_rect)
 	_instances.visible = false
+	_field_rect.visible = false
+	visibility_changed.connect(_update_field_activity)
+
+func _update_field_activity() -> void:
+	_field_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if is_visible_in_tree() and not inspect_particles and field_visible_count > 0 else SubViewport.UPDATE_DISABLED
 
 func set_inspection(enabled: bool) -> void:
 	if inspect_particles == enabled: return
 	inspect_particles = enabled
 	_instances.texture = _inspection_texture if enabled else _surface_texture
 	_instances.visible = enabled
-	_field_rect.visible = not enabled
+	_field_rect.visible = false # Do not show the stale field before next present.
+	_field_mesh.visible_instance_count = 0
+	field_visible_count = 0
 	_instances.modulate = _palette[2] if enabled else _palette[3]
 	_frontier.clear()
+	_update_field_activity()
 
 # Another particle liquid (Salva Oil) reuses this presentation in its own colours.
 func set_palette(body: Color, crest_colour: Color, inspection: Color) -> void:
@@ -135,70 +146,87 @@ func present(snapshot: Dictionary) -> void:
 	var extent: Vector2i = host.current_view_size
 	if not content.has_area() or extent.x <= 0 or extent.y <= 0:
 		hide()
+		_update_field_activity()
 		return
 	var scale_value := content.size / Vector2(extent)
 	var origin := Vector2(host.camera_origin).floor()
 	_instances.transform = Transform2D(Vector2(scale_value.x,0),Vector2(0,scale_value.y),content.position-origin*scale_value)
-	# The field covers exactly the visible world rectangle, one texel per cell.
-	var field_size := Vector2i(clampi(extent.x,1,4096),clampi(extent.y,1,4096))
-	if _field_viewport.size != field_size: _field_viewport.size = field_size
-	_field_instances.transform = Transform2D(Vector2(1,0),Vector2(0,1),-origin)
-	_field_rect.position = content.position
-	_field_rect.size = content.size
+	if not inspect_particles:
+		var field_size := Vector2i(clampi(extent.x,1,4096),clampi(extent.y,1,4096))
+		if _field_viewport.size != field_size: _field_viewport.size = field_size
+		# Exact one-texel-per-cell below the field cap; larger views still map
+		# consistently instead of stretching a clipped 4096-cell subset.
+		var field_scale := Vector2(field_size) / Vector2(extent)
+		_field_instances.transform = Transform2D(Vector2(field_scale.x,0),Vector2(0,field_scale.y),-origin*field_scale)
+		_field_rect.position = content.position
+		_field_rect.size = content.size
+		(_field_rect.material as ShaderMaterial).set_shader_parameter("band_cells",maxf(1.0,2.0*field_scale.y))
 	var positions: PackedVector2Array = snapshot.get("positions",PackedVector2Array())
+	var radius_value := maxf(0.25,float(snapshot.get("radius",1.0)))
 	var frontier := [snapshot.get("generation",-1),snapshot.get("population_revision",-1),
-		snapshot.get("steps",-1),positions.size(),inspect_particles]
-	# Camera transforms do not reupload an unchanged detached population.
+		snapshot.get("steps",-1),positions.size(),radius_value,inspect_particles]
+	# Field culling depends on the camera; inspection keeps world-space points
+	# and changes only its transform when the camera moves.
+	if not inspect_particles: frontier.append_array([origin,extent])
 	if frontier == _frontier:
 		visible = presented_count > 0
+		_update_field_activity()
 		return
 	_frontier = frontier
 	var started := Time.get_ticks_usec()
-	var radius_value := maxf(0.25,float(snapshot.get("radius",1.0)))
 	presented_count = mini(positions.size(),MAX_PRESENTED)
-	_mesh.instance_count = presented_count
-	var buffer := PackedFloat32Array()
-	buffer.resize(presented_count*8)
-	var diameter := maxf(1.0,radius_value*(0.7 if inspect_particles else 2.4))
-	for index: int in presented_count:
-		var point := positions[index]
-		# Quantization is presentation-only; physics remains continuous.
-		if not inspect_particles: point = point.floor()+Vector2(0.5,0.5)
-		var at := index*8
-		buffer[at] = diameter
-		buffer[at+3] = point.x
-		buffer[at+5] = diameter
-		buffer[at+7] = point.y
-	_mesh.buffer = buffer
-	# Kernel reach 2.4r: neighbours on the 2r particle lattice overlap well, so
-	# the interior stays above threshold and a free surface sits a little more
-	# than r outside the outermost particle centres.
-	var reach := radius_value*4.8
-	# Particles rest about a radius above the coarse boundary, which left a dark
-	# gap under the surface on floors and Sand. Drawing each kernel a little
-	# lower (and slightly wider) lets the pixel liquid meet the ground; the
-	# free surface drops by the same amount. Presentation only.
-	var sink := radius_value*0.6
-	reach *= 1.1
-	for index: int in presented_count:
-		var point := positions[index]
-		var at := index*8
-		_field_buffer[at] = reach
-		_field_buffer[at+3] = point.x
-		_field_buffer[at+5] = reach
-		_field_buffer[at+7] = point.y + sink
-	_field_mesh.buffer = _field_buffer
-	_field_mesh.visible_instance_count = presented_count
+	if inspect_particles:
+		# Do not upload an unused interpolated field while inspecting particles.
+		if _mesh.instance_count != presented_count: _mesh.instance_count = presented_count
+		var buffer := PackedFloat32Array()
+		buffer.resize(presented_count*8)
+		var diameter := maxf(1.0,radius_value*0.7)
+		for index: int in presented_count:
+			var at := index*8
+			buffer[at] = diameter
+			buffer[at+3] = positions[index].x
+			buffer[at+5] = diameter
+			buffer[at+7] = positions[index].y
+		if presented_count > 0: _mesh.buffer = buffer
+		_field_mesh.visible_instance_count = 0
+		field_visible_count = 0
+		inspection_upload_count += 1
+	else:
+		# Retain the fixed field allocation required by the Compatibility
+		# renderer. Submit only kernels intersecting the visible world region.
+		if _mesh.instance_count != 0: _mesh.instance_count = 0
+		var reach := radius_value*4.8*1.1
+		var sink := radius_value*0.6
+		var visible_kernel_centres := Rect2(origin,Vector2(extent)).grow(reach*0.5)
+		field_visible_count = 0
+		for index: int in presented_count:
+			var point := positions[index]+Vector2(0.0,sink)
+			if not point.is_finite() or not visible_kernel_centres.has_point(point): continue
+			var at := field_visible_count*8
+			_field_buffer[at] = reach
+			_field_buffer[at+3] = point.x
+			_field_buffer[at+5] = reach
+			_field_buffer[at+7] = point.y
+			field_visible_count += 1
+		if field_visible_count > 0: _field_mesh.buffer = _field_buffer
+		_field_mesh.visible_instance_count = field_visible_count
+		field_upload_count += 1
+	_instances.visible = inspect_particles and presented_count > 0
+	_field_rect.visible = not inspect_particles and field_visible_count > 0
 	upload_count += 1
 	visible = presented_count > 0
+	_update_field_activity()
 	last_render_usec = Time.get_ticks_usec()-started
 
 func clear() -> void:
 	_frontier.clear()
 	presented_count = 0
+	field_visible_count = 0
 	_mesh.instance_count = 0
 	_field_mesh.visible_instance_count = 0
+	_field_rect.visible = false
 	hide()
+	_update_field_activity()
 
 func world_to_local(point: Vector2) -> Vector2:
 	return _instances.transform * point
