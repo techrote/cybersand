@@ -380,6 +380,16 @@ The recovered controls and the separate five-case
 compact-pump cases. Execution, rendering and owner-machine acceptance remain
 separate source-specific observations.
 
+The Lab's **F2** return and **Ordinary material workshop** exit retain the same
+pending material and physical cleanup barriers. A refused exit keeps the current
+scene, selected-space lease and recovery metadata available for explicit
+completion or cancellation cleanup. Only acknowledged whole-owner retirement
+permits scene replacement. The separate six-case
+`test_object_shard_m5_navigation_retirement.gd` programme checks repeated refusal,
+successful exits through both controls, and the ordinary workshop's existing F2
+route. Its independent reader binds actual input records and exact retired
+resource identities; it makes no natural-deposition or physical-owner claim.
+
 For a scriptless recut specimen, choose **Blank authoring**, reset, then select
 **Stamp recut module** and click empty space. The tool preflights a 15×3 footprint
 and queues 39 RedBrick cells: four 3×3 blocks connected by three one-cell necks.
