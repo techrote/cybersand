@@ -82,3 +82,38 @@ evidence controls. The complete source inventory is unchanged before/after.
 This confirms those specific native/selected-Rapier paths on the new binary;
 it does not replace broader original physical comparisons or pinned final-head
 platform qualification.
+
+## Repeated tails and evaluator disposition
+
+The [predefined six-pair follow-up](native-occupied-bounds-tail-replay.json)
+repeats the dense and multiple-parent profiles, alternating AB/BA order with the
+same two binaries. All 24 processes pass 139,440 assertions and the original
+independent numeric/population reader; every sampled semantic trace agrees.
+No original negative observation is replaced by this follow-up.
+
+| Workload and metric | Median paired change | Candidate larger |
+|---|---:|---:|
+| Dense loaded p50 | −0.17% | 3/6 pairs |
+| Dense loaded p99 | +4.86% | 4/6 pairs |
+| Dense admission p50 | +6.95% | 5/6 pairs |
+| Multiple-parent loaded p50 | +1.14% | 4/6 pairs |
+| Multiple-parent loaded p99 | +23.36% | 4/6 pairs |
+| Multiple-parent admission p50 | −2.68% | 0/6 pairs |
+
+These observations do not establish a causal cache regression, but they do not
+justify admitting this new optimization into the first evaluator. The principal
+therefore selected exclusion of the occupied-bound cache while preserving its
+reachable source, independent fixture, benchmark and adverse evidence. The
+original recovered payload-digest optimizations remain separate and unchanged.
+The fixture gate returns to the original nine native ObjectShard suites.
+
+The [temporary admission profile](native-admission-profile.json) passes another
+23,240 assertions across four actual-engine processes. It records nested timing
+events and exact source restoration. Dense whole admission medians are 22.6 and
+23.0 ms: the initial full continuation status alone costs approximately 2.94–3.03
+ms, followed by the separately required final full-custody read at 3.30–3.47 ms.
+These inclusive nested totals must not be summed with their parent scopes.
+Instrumentation measures attribution; it is not a new throughput comparison.
+The source exposes an existing bounded successful intermediate receipt, making
+unnecessary initial full serialization a narrow follow-up candidate. Refused,
+partial, explicit-frontier and externally returned custody remain mandatory.
