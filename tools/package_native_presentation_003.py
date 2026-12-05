@@ -70,6 +70,9 @@ def mode_environment(mode):
 
 def mode_launcher(source,scene,mode):
     text=launcher(source,scene).replace("--rendering-driver opengl3 ","--rendering-driver opengl3_angle ")
+    if scene is None:
+        text=text.replace('--path "%~dp0godot" %* -- --workbench','--path "%~dp0godot" --rendering-method gl_compatibility --rendering-driver opengl3_angle %* -- --workbench')
+    text=text.replace("userdata\\roaming","userdata\\"+mode+"\\roaming").replace("userdata\\local","userdata\\"+mode+"\\local")
     marker="@echo off"
     require(marker in text.lower(),"Launcher header changed")
     index=text.lower().index(marker)+len(marker)
@@ -127,7 +130,7 @@ def build(dependencies,output,archive):
             label="Workbench" if scene is None else scene
             (output/(label+"-"+mode+".cmd")).write_text(mode_launcher(source,scene,mode),encoding="utf-8",newline="\r\n")
         for extent in EXTENTS:
-            script='@echo off\nsetlocal\ncd /d "%~dp0"\n'+mode_environment(mode)+f'set "CYBERSAND_SOURCE_REVISION={source["source_commit"]}"\nset "CYBERSAND_PRESENTATION_BENCH_MODE={mode}"\nset "CYBERSAND_PRESENTATION_BENCH_EXTENT={extent}"\nset "CYBERSAND_PRESENTATION_BENCH_OUTPUT=%~dp0evidence\\{extent}-{mode}-%RANDOM%-%RANDOM%.json"\n"%~dp0Godot_v4.7-stable_win64_console.exe" --path "%~dp0godot" --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script res://tools/benchmark_native_presentation_003.gd\nexit /b %ERRORLEVEL%\n'
+            script='@echo off\nsetlocal\ncd /d "%~dp0"\n'+mode_environment(mode)+f'set "CYBERSAND_SOURCE_REVISION={source["source_commit"]}"\nset "CYBERSAND_PRESENTATION_BENCH_MODE={mode}"\nset "CYBERSAND_PRESENTATION_BENCH_EXTENT={extent}"\nset "CYBERSAND_PRESENTATION_BENCH_OUTPUT=%~dp0evidence\\{extent}-{mode}-%RANDOM%-%RANDOM%.json"\nset "APPDATA=%~dp0userdata\\\\bench-%RANDOM%-%RANDOM%"\nset "LOCALAPPDATA=%APPDATA%"\n"%~dp0Godot_v4.7-stable_win64_console.exe" --headless --path "%~dp0godot" --editor --quit\nif errorlevel 1 exit /b 1\n"%~dp0Godot_v4.7-stable_win64_console.exe" --path "%~dp0godot" --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script res://tools/benchmark_native_presentation_003.gd\nexit /b %ERRORLEVEL%\n'
             (output/("Benchmark-"+extent+"-"+mode+".cmd")).write_text(script,encoding="utf-8",newline="\r\n")
     (output/"PHYSICAL-PRESENTATION.md").write_text(
         "# Physical owner comparison — Draft/HOLD\n\n"
