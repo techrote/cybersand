@@ -10,17 +10,20 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
-## ObjectShard M5 Destruction Renaissance — 2026-12-05
+## ObjectShard M5 Renaissance Recovery 003 — 2026-12-05
 
 Continue [Draft PR #941](https://github.com/techrote/cybersand/pull/941), the
-Renaissance 002 successor of authenticated #924 and #917. The
+recovered Renaissance 002 successor of authenticated #924 and #917. The
 [evaluation guide](objectshard-m5-destruction-evaluation.md) owns admitted moving
-cuts, four reusable compact material slots, native motion and the nine-scene
-environmental authoring gallery. The [mission record](../audits/objectshard-m5-destruction-renaissance-002/README.md)
+cuts, four reusable compact material slots, native motion and the ten-scene
+environmental authoring gallery. The [recovery record](../audits/objectshard-m5-renaissance-recovery-003/README.md)
 binds executed source, runtime and package custody; [readback performance](../research/objectshard-m5-readback-performance.md)
 separates exact caches and private receipt reuse from public custody and measured
 owner timings. Preserve historical H, failed A–D, numerical divergences and all
 405 original comparison obligations. Prior passes do not qualify changed source.
+Exact recovered compact recutting, pre-freeze cancellation, explicit cleanup retries
+and one-child-per-operation installation retain authoritative material custody.
+The original R4 engine failures and incomplete original405 coverage remain explicit.
 Keep the sixteen full-body limit, default Structures-off state, selected backend,
 native semantic interval and independently owned cumulative/solver programmes.
 The #924/accepted-main source contains 132 catalogue slots; frozen cumulative

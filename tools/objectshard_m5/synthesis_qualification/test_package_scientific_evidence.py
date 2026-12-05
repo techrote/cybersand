@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from package_windows import verify_scientific_evidence
+from package_windows import verify_scientific_evidence, verify_compact_rest_evidence
 
 
 class ScientificPackageEvidence(unittest.TestCase):
@@ -53,6 +53,41 @@ class ScientificPackageEvidence(unittest.TestCase):
         del self.reports['original-native']
         with self.assertRaises(ValueError):
             verify_scientific_evidence(self.identity,self.qualification,self.reports)
+
+
+class RecoveredRestPackageEvidence(unittest.TestCase):
+    def setUp(self):
+        self.identity={'commit':'a'*40,'tree':'b'*40}
+        self.qualification={'native_runtime_sha256':'c'*64,'rapier_runtime_sha256':'d'*64}
+        self.report={
+            'schema':'cybersand.m5.original-compact-rest-campaign.v1',
+            'execution_complete':True,'evidence_reduction':'PASS','platform':'windows',
+            'source':self.identity['commit'],'tree':self.identity['tree'],**self.qualification,
+            'admission_count':65,'paired_case_count':15,'accepted':False,
+            'owner_physical_acceptance':False,'original405_matched_executions':0,
+            'original_405_fully_matched':'NOT_RUN','representation_equivalence':'INCONCLUSIVE_NO_TOLERANCE',
+            'disposition':'EXPERIMENTAL_DRAFT_HOLD','physical_execution_disposition':'FAIL',
+            'admission_dispositions':{'Prepared':15,'Refused':50},
+            'refusal_reasons':{'unsupported original conditions':50}}
+
+    def test_complete_failed_rest_evidence_is_preserved(self):
+        result=verify_compact_rest_evidence(self.identity,self.qualification,self.report)
+        self.assertEqual(result['physical_execution_disposition'],'FAIL')
+        self.assertEqual(result['refusal_reasons'],self.report['refusal_reasons'])
+        self.assertEqual(result['original405_matched_executions'],0)
+
+    def test_stale_population_and_promotion_are_refused(self):
+        mutations={'schema':'other','execution_complete':False,'evidence_reduction':'FAIL',
+            'platform':'linux','source':'e'*40,'tree':'e'*40,'native_runtime_sha256':'e'*64,
+            'rapier_runtime_sha256':'e'*64,'admission_count':64,'paired_case_count':14,
+            'accepted':True,'owner_physical_acceptance':True,'original405_matched_executions':15,
+            'original_405_fully_matched':'PASS','representation_equivalence':'PASS',
+            'disposition':'READY','physical_execution_disposition':'NOT_RUN'}
+        for key,value in mutations.items():
+            with self.subTest(field=key):
+                changed=copy.deepcopy(self.report);changed[key]=value
+                with self.assertRaises(ValueError):
+                    verify_compact_rest_evidence(self.identity,self.qualification,changed)
 
 
 if __name__=='__main__':

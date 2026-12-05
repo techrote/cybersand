@@ -10,17 +10,18 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
-## ObjectShard M5 Destruction Renaissance 002 — 2026-12-05
+## ObjectShard M5 Renaissance Recovery 003 — 2026-12-05
 
 **Implemented experimental successor / Draft/HOLD, qualification in progress:**
 [PR #941](https://github.com/techrote/cybersand/pull/941) preserves #924 ancestry
 and adds exact payload caching, bounded presentation and successful interval
 observations, isolated public material carriers, moving-parent severance and
-nine authored destruction scenes. Dedicated witnesses exercise the full
+ten authored destruction scenes, bounded compact recutting, explicit cancellation
+and continued natural deposition. Dedicated witnesses exercise the full
 256-atom/64-rectangle compact population and its natural retirement/reuse.
 The [evaluation guide](../operations/objectshard-m5-destruction-evaluation.md)
 defines dry compact, native-release, Water, Acid and thermal domains; the
-[mission record](../audits/objectshard-m5-destruction-renaissance-002/README.md)
+[recovery record](../audits/objectshard-m5-renaissance-recovery-003/README.md)
 keeps source-specific execution and comparative performance separate from
 physical equivalence or owner acceptance. The original 405 matched trajectories,
 general motion equivalence and cumulative 198-slot/Megaflora integration remain

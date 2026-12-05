@@ -72,7 +72,9 @@ from reduce_compact_ui import reduce_report as reduce_compact_ui, adverse as com
 from reduce_compact_ui_pump import reduce_report as reduce_compact_ui_pump, adverse as compact_ui_pump_adverse
 from reduce_recut_gallery import reduce_report as reduce_recut_gallery, adverse as recut_gallery_adverse
 from reduce_recut_retirement_reuse import reduce_report as reduce_recut_retirement_reuse, adverse as recut_retirement_reuse_adverse
-SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
+from reduce_compact_step_budget import reduce_report as reduce_compact_step_budget, adverse as compact_step_budget_adverse
+from reduce_compact_ui_cancel import reduce_report as reduce_compact_ui_cancel, adverse as compact_ui_cancel_adverse
+SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "native/bench", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
           "tools/requirements-build.txt", "tools/toolchains/g++",
@@ -389,6 +391,12 @@ def engine(args):
             elif marker=="M5_COMPACT_RECUT_RESULT":
                 reduction=reduce_compact_recut(report)
                 reduction["adverse_controls"]=compact_recut_adverse(report)
+            elif marker=="M5_COMPACT_STEP_BUDGET_RESULT":
+                reduction=reduce_compact_step_budget(report)
+                reduction["adverse_controls"]=compact_step_budget_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT":
+                reduction=reduce_compact_ui_cancel(report)
+                reduction["adverse_controls"]=compact_ui_cancel_adverse(report)
             elif marker=="M5_RENAISSANCE_COMPACT_UI_RESULT":
                 reduction=reduce_compact_ui(report)
                 reduction["adverse_controls"]=compact_ui_adverse(report)
