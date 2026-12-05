@@ -87,7 +87,7 @@ def plan(root):
     for lane, (suffix, _, _) in LANES.items():
         generated = importlib.import_module(suffix + "_inputs").inputs()
         committed = load(root / ("godot/tests/fixtures/object_shard_m5_" + suffix + ".json"))
-        require(generated == committed, "Committed fixture differs from generator: " + lane)
+        require(canonical(generated) == canonical(committed), "Committed fixture differs from generator: " + lane)
         require(generated["original_case_count"] == 405 and generated["original_matched_executions"] == 0, "Original matching relabelled")
         entries[lane] = {}
         for entry in generated["cases"] + generated.get("capacity_refusals", []):
@@ -184,6 +184,15 @@ def main():
                         saved["log_sha256"]==sha(folder/"actual-case.log"), "Resume custody mismatch")
                 results.append(saved)
                 continue
+            if (folder / "actual-case.log").exists():
+                n = 1
+                while (folder / ("previous-attempt-%03d" % n)).exists():
+                    n += 1
+                archived = folder / ("previous-attempt-%03d" % n)
+                archived.mkdir()
+                for prior in list(folder.iterdir()):
+                    if prior.is_file():
+                        prior.rename(archived / prior.name)
             path = root / "godot/m5_science_preflight_case.gd"
             require(not path.exists(), "Supplemental script path occupied")
             path.write_bytes(source.encode())
