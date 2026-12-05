@@ -347,3 +347,72 @@ In-game check with the automatic cap at size 5: 5.8–5.9 ms, against 8.6–8.8 
   | 2 / 4 | 25.3 ms | 142 |
 
 - **Conclusion.** Compound merging gives the boundary-count win, but merged walls leak like hollow outlines, and the fluid group behaviour differs. Adopting 0.36.1 needs both investigated first. This is recorded for techrote/godot-rapier-physics-pixelmod#11.
+
+### Known issue: non-deterministic runs (owner report, 2026-12-05; not investigated)
+
+The owner observed this on `water-silly-adv2-clean-actors` at particle size 5 with 2 steps (thread cap on, stock runtime). Repeated loads of the same start diverge:
+
+- **Common outcome on the first or second load:** the gyrocrate is bumped sideways early, lands in a swirl of Water with Water overhead, then twitches and throws a burst or shower of particles across the canvas. At least three slightly different variants of this were seen.
+- **Other loads:** the gyrocrate falls a little later, produces no burst, and floats on the surface with the other actors. Several minor variants were seen.
+
+At the owner's request (limited quota) this was not investigated. Likely contributors, all unverified:
+
+1. Salva's Rayon-parallel loops, which accumulate floats in a thread-dependent order; the thread cap changes the scheduling.
+2. The cell coupling's asynchronous mailbox. The worker applies the newest posted observation when it captures a snapshot, so which tick an absorption, erosion or rescue lands on depends on timing.
+3. Lift and relocation (add plus deferred retire), which depends on when a sand or boundary change is installed. The boundary installs at most 64 chunks per frame.
+4. Main-thread frame pacing relative to the native worker.
+
+The burst itself looks like the "particle starting inside a boundary is blasted out" effect. A body or block appearing over particles, or a relocation landing inside a moving body, would trigger it. Strict deterministic replay of Salva Flow is not claimed anywhere; the repository's determinism contracts cover native cells and fixtures, not this experimental mode.
+
+### Handover (2026-12-05)
+
+Status: **experimental, Draft** (PR techrote/cybersand#923, stacked on #893). It is ready for rework, integration and reconciliation by another agent.
+
+**Branch contents.** Commits `6f8cf9d56` to the head of `claude/salva-core-big-particles`. Each commit message carries its measurements. In order:
+- big particles and the pixel surface;
+- sizes and steps;
+- Oil;
+- the coarse block boundary with packed Sand;
+- cell coupling (wet and washed Sand, absorption, Lava, Fire, Oil ignition);
+- soaked and drying Sand, and the add-then-retire lift;
+- sizes 1–20, the terrain-clipped surface and settled handoff;
+- settle-mode and kernel-reach toggles;
+- the thread cap;
+- the wall-packing experiments;
+- the Salva patch notes.
+
+**Native changes** (GDExtension DLL not committed; built locally with `rebuild_and_test.sh`):
+- `get_fluid_boundary_chunk_rectangles` and `diagnostic_fluid_boundary_stats` in `cyber_native_cell_world.*`;
+- `apply_salva_coupling` in `salva_cell_coupling.inc`;
+- `World::chunk_awake_at`;
+- the Sand kernel's wet and soaked rules in `world.cpp`;
+- Sand's visual state in `material_appearance.hpp`.
+
+Native core tests (192) pass. A runtime publication still has to follow the repository's normal publication path.
+
+**GDScript:**
+- `workbench_salva_host.gd`, `_session.gd`, `_controls.gd` and `_presentation.gd`;
+- new `workbench_salva_boundary.gd`;
+- `simulation_worker.gd` and `simulation_snapshot.gd` (boundary packet, coupling mailbox);
+- `main.gd` accessors;
+- the palette shader's wet Sand tint.
+
+**Tests** (all pass on the stock runtime): `test_workbench_salva_big_particles`, `_oil`, `_sand_boundary`, `_cell_coupling`, `_wet_sand`, `_settle`, plus the existing `_session`, `_ui`, `_physics` and `test_workbench_hybrid_water`.
+
+**Evidence and tooling:**
+- `godot/tests/probe_workbench_salva_timing.gd` (windowed timing probe);
+- the canvases in `godot/tests/fixtures/salva_canvases/` (the owner's brushed water-silly-adv2, its blocky copy and the Oil, Sand and actor variants);
+- `tools/salva_patches/` (unshipped Salva 0.10.0 patch and measurements).
+
+**Launch flags** (all opt-in except the thread cap):
+- `--salva-flow`, `--salva-radius=1..20`, `--salva-segments=1..8`;
+- `--salva-boundary=-1|0|2|4|8|16`, `--salva-boundary-untrimmed|-packed|-oriented|-convex`;
+- `--salva-no-coupling`, `--salva-no-calm-steps`, `--salva-no-settle`, `--salva-settle-tiles`;
+- `--salva-smoothing=F`, `--salva-xsph=V`, `--salva-threads=N`.
+
+**Reconciliation notes for the integrator:**
+- **Base and publication.** PR #923 is stacked on #893 (Salva Workbench integration) and touches the shared worker, snapshot and native world adapter. Rebase it onto whatever #893 becomes. Runtime publication is required for the native changes.
+- **Collision-group convention.** The convention here (fluids layer 6 / mask 4, Salva-only boundary layer 2 / mask 4, actors gain layer 2) is tuned to godot-rapier 0.35.2. On 0.36.1 it breaks (see the trial above and techrote/godot-rapier-physics-pixelmod#11).
+- **Determinism.** See the known issue above. Any qualification or replay claim for Salva Flow needs a decision on synchronous coupling and on single-threaded or fixed-order Salva first.
+- **Owner preferences** to preserve as toggles: per-area settle ping-pong, tiny-particle clip-through, huge-particle globules, wave breaking at size 2 with 4 steps, and short kernel reach. Always include size 2 at 4 steps in test sets.
+- **Off-repo work.** Salva and godot-rapier performance work is planned in techrote/salvaformance#10 and #11 and techrote/godot-rapier-physics-pixelmod#11 and #12.
