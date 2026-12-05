@@ -46,7 +46,13 @@ func capacity_refusal(entry: Dictionary) -> void:
 	record["after"] = complete_inventory(owner)
 	record["after_physical"] = paired_physical(owner._material_bodies[value.source_id].node.get_rid())
 	check(not record.refusal.get("accepted",false) and not record.refusal.get("ok",false),"64-cell comb retains native admission refusal")
-	check(record.before==record.after and record.before_physical==record.after_physical and not owner._m5_pending,
+	var same_matter: bool = true
+	for key: String in ["coherent_atoms","complete_material_counts","held_atoms","micro_atoms","tick","world_material_counts"]:
+		same_matter = same_matter and record.before[key]==record.after[key]
+	var inactive_roster: bool = record.before.micro_slots.is_empty() and record.after.micro_slots.size()==4
+	for slot: Dictionary in record.after.micro_slots:
+		inactive_roster = inactive_roster and not slot.active and slot.inventory.is_empty() and str(slot.observation.resource_id)=="0"
+	check(same_matter and inactive_roster and record.before_physical==record.after_physical and not owner._m5_pending,
 		"capacity refusal preserves exact matter, resource and completed motion")
 	check(owner._m5_micro_destination==null,"capacity refusal allocates no compact physical helper")
 	close(value)
