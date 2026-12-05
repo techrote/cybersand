@@ -104,7 +104,8 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 	var right := w-side-192
 	var center := (w-side)/2
 	var xs: Array[int] = [left,center,right]
-	var slots: Array[int] = [0,2] if options.density == 1 else [0,1,2]
+	var slots: Array[int] = [0,2]
+	if options.density != 1: slots.insert(1,1)
 	var regions: Array = []
 	for slot: int in slots:
 		var pair: Array = spec[4][slot]

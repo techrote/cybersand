@@ -41,7 +41,7 @@ func _initialize() -> void:
 	for id: String in Districts.ids():
 		var options := Districts.defaults(id)
 		var planned := Districts.plan(id,options)
-		if not check(not planned.has("error"),id+" default placement plan"): continue
+		if not check(not planned.has("error") and planned.has_all(["regions","native_cells","native_chunks"]),id+" default placement plan"): continue
 		var invalid := options.duplicate(true)
 		invalid.extent = 3
 		check(Districts.plan(id,invalid).has("error"),id+" larger than admitted canvas rejected")
@@ -54,8 +54,7 @@ func _initialize() -> void:
 				changed.extent=extent
 				changed.density=density
 				var candidate := Districts.plan(id,changed)
-				check(not candidate.has("error"),id+" bounded placement extent/density "+str([extent,density]))
-				if not candidate.has("error"):
+				if check(not candidate.has("error") and candidate.has_all(["native_cells","native_chunks"]),id+" bounded placement extent/density "+str([extent,density])):
 					check(candidate.native_cells<=Districts.MAX_NATIVE_CELLS and candidate.native_chunks<=Districts.MAX_CHUNKS,
 						id+" finite native preparation budget")
 		var built := Districts.make(id,PackedInt32Array([1]),options)
