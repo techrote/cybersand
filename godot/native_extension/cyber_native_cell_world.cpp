@@ -177,7 +177,7 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::simulation_tick);
     ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds"), &CyberNativeCellWorld::object_shard_attach);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
-    ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true));
+    ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
     ClassDB::bind_method(D_METHOD("object_shard_edit_cell", "cell", "material", "state_a", "state_b", "temperature"), &CyberNativeCellWorld::object_shard_edit_cell);
     ClassDB::bind_method(D_METHOD("object_shard_inspect_cell", "cell"), &CyberNativeCellWorld::object_shard_inspect_cell);
@@ -671,8 +671,12 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     return status;
 }
 
-Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world) {
-    return shard_owner() ? shard_lab_->snapshot(include_world) : Dictionary{};
+Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world, bool full_evidence) {
+    if (!shard_owner()) return {};
+    // Aggregate pending() includes every M5 custody barrier, including compact
+    // split/retirement extensions. Never select a bounded read in that state.
+    full_evidence = full_evidence || (object_shard_m5_ && object_shard_m5_->pending());
+    return shard_lab_->snapshot(include_world, full_evidence);
 }
 Dictionary CyberNativeCellWorld::object_shard_workbench_action(const Dictionary& request) {
     if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");

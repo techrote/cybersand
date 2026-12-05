@@ -85,8 +85,10 @@ func _material_hold(reason: String, detail: Dictionary = {}) -> Dictionary:
 		"requires_world_replacement":true,"consumed_delta":_consumed_delta}
 
 
-func _read_material_frame() -> bool:
-	_material_frame = _native_world.object_shard_snapshot(false)
+func _read_material_frame(full_evidence: bool = true) -> bool:
+	# This private synchronization frame is never a public/presentation cache.
+	# material_snapshot() always asks native for fresh complete current carriers.
+	_material_frame = _native_world.object_shard_snapshot(false,full_evidence)
 	return (_material_frame.get("ok",false) and int(_material_frame.get("session",0)) == _material_session
 		and int(_material_frame.get("world_incarnation",0)) == _material_incarnation)
 
@@ -100,7 +102,7 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
 	for operation: int in range(maximum_operations):
-		if not _read_material_frame():
+		if not _read_material_frame(false):
 			return _material_hold("native_material_readback")
 		var reabsorption: Dictionary = _material_frame.get("reabsorption",{})
 		if reabsorption.get("present",false):
@@ -175,7 +177,7 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				continue
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
-			if not _read_material_frame():
+			if not _read_material_frame(false):
 				return _material_hold("native_discovery_readback")
 			if not _material_frame.admission.get("census_complete",false):
 				continue
@@ -260,6 +262,12 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 
 
 func _find_material(id: int) -> Dictionary:
+	# Authoring, transition policies and independent evidence callers already
+	# consume complete rows here. Upgrade a private bounded synchronization
+	# frame from current native authority before satisfying that contract.
+	if (_material_frame.get("evidence_scope", "") == "synchronization"
+		and not _read_material_frame()):
+		return {}
 	for shard: Dictionary in _material_frame.get("shards",[]):
 		if int(shard.id) == id:
 			return shard

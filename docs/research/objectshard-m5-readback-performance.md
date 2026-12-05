@@ -147,3 +147,29 @@ retains exact sampled traces and reduces pooled whole-owner medians from
 4,096 claims. Mixed and dense p99 results regress in this run, so these median
 observations do not establish a general tail-latency improvement. Pinned
 hosted comparison and Windows qualification remain separate obligations.
+
+The native snapshot API additionally accepts full_evidence, defaulting to true.
+Only the private population-synchronization loop requests a bounded export.
+That export retains every current scalar, identity, geometry, mass property,
+terrain chunk and transaction field; it omits the eight cell carrier arrays,
+material-count export, accounting and metrics serialization. Native snapshot
+construction, terrain preparation and all actual commitment validation still
+execute. Any aggregate M5 pending state or Coordinator pause/quarantine forces
+the full response. This includes compact split and retirement barriers through
+their shared pending predicates, without a separate phase list.
+
+The private synchronization frame never serves public material or presentation
+reads. Those calls obtain fresh full native snapshots and regenerate carriers
+when material revisions change. The retained _find_material lookup also upgrades
+an abbreviated private frame before returning a complete row to existing
+authoring, transition-policy and independent-evidence consumers. The
+M5_SYNC_SNAPSHOT_RESULT witness compares
+eighteen actual projections, mutates their returned nested values, and observes
+fresh public reads. It includes actual Wood ignition without a geometry change,
+an actual occupied-cell debit with geometry installation pending, and six
+forced-full custody frontiers through a four-atom native prefix. Its independent
+reader checks exact projection and subsequent public values and rejects fifteen
+altered-evidence controls. Eighteen actual off-owner requests refuse through the
+existing native owner fence before inspection of mutable pending state. Existing
+owner, chemistry, cancellation and lifecycle
+gates remain required.
