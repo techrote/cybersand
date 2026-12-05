@@ -360,7 +360,8 @@ public:
     // Atomic within one owner; a multi-owner gesture uses separate receipts.
     [[nodiscard]] BatchEditResult act_on_shard_batch(std::span<const ShardEditRequest> requests,
         ShardAction action, EditSelection selection = {});
-    // Explicit continuing-destruction route: separated stationary RedBrick.
+    // Explicit continuing-destruction route: separated ambient RedBrick at a
+    // completed finite pose, including translation, spin and rotated bounds.
     [[nodiscard]] BatchEditResult act_on_shard_batch_with_micro(std::span<const ShardEditRequest> requests,
         std::span<const MicrofragmentObservation> observations, EditSelection selection = {});
     [[nodiscard]] BatchEditResult act_on_world_batch(std::uint64_t session,

@@ -4299,11 +4299,13 @@ void m4_matched_native_batch_performance() {
 
 #include "test_object_shard_microfragment.inc"
 #include "test_object_shard_renaissance.inc"
+#include "test_object_shard_m5_dynamic.inc"
 #include "test_object_shard_domain_cache.inc"
 #include "test_object_shard_native_edit_with_micro.inc"
 #include "test_object_shard_native_debris.inc"
 
 int main() {
+    m5_completed_moving_parent_cuts_preserve_custody();
     m5_dry_domain_cache_preserves_refusals();
     for (int interruption=0;interruption<=4;++interruption)
         m5_native_edit_with_completed_compact(interruption);
