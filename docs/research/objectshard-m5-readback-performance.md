@@ -98,3 +98,24 @@ duplicates all eight cached packed carrier arrays at publication. Internal
 owner synchronization can therefore retain its private detached snapshot row.
 The original false copy-on-write assumption and the failed observation witness
 remain recorded; the correction does not debit, credit or replace native matter.
+
+The synchronous material-owner loop also requests a bounded successful segment
+return. The public advance_segment method defaults to complete detached
+observations. Its explicit false argument returns exact completed generation,
+interval, segment and consumed-time accounting after all existing validation
+and native commitment. Refusals restore complete owner status and fresh full
+native custody, or explicitly report a retired native reference alongside its
+retained full retirement receipt. Partial material or mechanical progress stays
+explicit.
+
+Native mechanical_interval_status defaults to its complete readback. An
+explicit false argument omits the cohort export for internal scalar identity
+and clock checks; held, partial and retired states always retain full readback.
+The independent native preparation/commit cohort and material validations
+remain unchanged. The M5_INTERVAL_FRONTIER_RESULT witness checks the exact
+projection, default complete responses, mixed stepping and seven adverse cases:
+ordinary cancellation, stale native generation, consumed partial state,
+material-only partial state, malformed post-step payload and payload-time
+retirement, plus an extra advancement after successful completion. That last
+case preserves the complete prior interval without labelling it a new partial
+transaction. Its separate reader rejects thirteen altered evidence controls.

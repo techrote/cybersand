@@ -213,7 +213,9 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 		var prepared: Dictionary = prepare_segment()
 		if not prepared.get("accepted",false):
 			return prepared
-		var advanced: Dictionary = advance_segment()
+		# This synchronous owner consumes only success/accounting here. Any
+		# interrupted or refused segment still returns full current custody.
+		var advanced: Dictionary = advance_segment(false)
 		if not advanced.get("accepted",false):
 			return advanced
 	var completed: Dictionary = complete_interval()
