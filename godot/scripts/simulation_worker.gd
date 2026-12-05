@@ -63,7 +63,11 @@ func _init(gameplay_water: bool = false) -> void:
 	_physical_usable_cancelled_generations.resize(PhysicalUsables.MAX_ACTORS)
 	_physical_usable_cancelled_generations.fill(-1)
 	_gameplay_water = gameplay_water
+	var construction_started: int = Time.get_ticks_usec()
 	_world = _create_world()
+	if OS.get_environment("CYBERSAND_WORKBENCH_STARTUP_TRACE") == "1":
+		print("WORKBENCH_STARTUP_PHASE ",JSON.stringify({"phase":"initial_native_world_construction",
+			"worker_instance":get_instance_id(),"start_usec":construction_started,"end_usec":Time.get_ticks_usec()}))
 var _character: CyberSampledCharacter = CyberSampledCharacter.new()
 var _actor_session: CyberActorPrototypeSession = ActorSession.new()
 var _usable_session: CyberUsableSession = UsableSession.new()
@@ -462,6 +466,9 @@ var _actor_prototype_result_serial: int = 0
 var _actor_prototype_reset_applied: bool = false
 var _lab_request: Dictionary = {} # One bounded pending control command; newest wins.
 var _lab_request_revision: int = 0
+# Mutex-owned live scenario outcomes. No unacknowledged outcome is evicted.
+const LIVE_SCENARIO_RECEIPT_CAPACITY: int = 32
+var _live_scenario_receipts: Dictionary = {}
 var _construction_settings_revision: int = 0
 var _prepared_frame_hold: Dictionary = {}
 var _prepared_frame_serial: int = 0
@@ -540,6 +547,41 @@ var _water_current_integer: int = 0
 var _water_explicit_source: int = 0
 var _water_explicit_sink: int = 0
 
+# Bind terminal outcomes to both the caller serial and owner admission revision.
+func _finish_live_scenario_locked(command: Dictionary, status: String, reason: String) -> bool:
+	var serial: int = int(command.get("scenario_request_serial",0))
+	var receipt: Dictionary = _live_scenario_receipts.get(serial,{})
+	if receipt.is_empty() or receipt.status != "pending" or int(receipt.revision) != int(command.get("_owner_request_revision",-1)):
+		return false
+	receipt.status = status
+	receipt.reason = reason
+	receipt.completed_usec = Time.get_ticks_usec()
+	return true
+
+func live_scenario_outcome(serial: int) -> Dictionary:
+	_mutex.lock()
+	var result: Dictionary = _live_scenario_receipts.get(serial,{}).duplicate(true)
+	if not result.is_empty(): result.owner_running = _running
+	_mutex.unlock()
+	return result
+
+func acknowledge_live_scenario_outcome(serial: int) -> void:
+	_mutex.lock()
+	var receipt: Dictionary = _live_scenario_receipts.get(serial,{})
+	if not receipt.is_empty() and receipt.status != "pending":
+		_live_scenario_receipts.erase(serial)
+	_mutex.unlock()
+
+func _finish_stopped_live_scenarios() -> void:
+	_mutex.lock()
+	for serial: int in _live_scenario_receipts:
+		var receipt: Dictionary = _live_scenario_receipts[serial]
+		if receipt.status == "pending":
+			receipt.status = "stopped"
+			receipt.reason = "Simulation worker stopped before scenario completion."
+			receipt.completed_usec = Time.get_ticks_usec()
+	_mutex.unlock()
+
 func queue_lab(command: Dictionary, require_running: bool = false) -> bool:
 	# Legacy direct laboratory callers may stage a command before starting the
 	# owner. Live application callers require an accepting worker instead.
@@ -553,13 +595,22 @@ func queue_lab(command: Dictionary, require_running: bool = false) -> bool:
 		_persistent_refusal = "The area continuation owner is frozen; retry after the operation."
 		_mutex.unlock()
 		return false
+	var serial: int = int(command.get("scenario_request_serial",0))
+	var track: bool = require_running and serial > 0 and str(command.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
+	if track and (_live_scenario_receipts.has(serial) or _live_scenario_receipts.size() >= LIVE_SCENARIO_RECEIPT_CAPACITY):
+		_mutex.unlock()
+		return false
 	if _persistent_lease: _persistent_refusal = ""
+	_finish_live_scenario_locked(_lab_request,"superseded","A newer scene command replaced the queued scenario.")
 	_material_audition.refuse_pending("A scene control command superseded the pending configuration.","scene_command")
 	_lab_request_revision += 1
 	_paint_epoch += 1
 	_invalidate_art_locked("Canvas command changed")
 	_lab_request = command.duplicate(true)
 	_lab_request["_owner_request_revision"] = _lab_request_revision
+	if track:
+		_live_scenario_receipts[serial] = {"serial":serial,"revision":_lab_request_revision,
+			"status":"pending","reason":"","admitted_usec":Time.get_ticks_usec()}
 	_pending_physical_effects.clear()
 	_cancel_physical_usables_locked()
 	if command.has("step") or command.has("reset") or command.has("water_reset") or command.has("scenario_reset") or command.has("default_liquid_reset") or command.has("floor"): _paused = true
@@ -628,9 +679,12 @@ func complete_prepared_physical_liquid(identity: Dictionary, ready: bool, reason
 
 func _retire_prepared_physical_liquid(reason: String = "") -> void:
 	if _pending_physical_liquid.is_empty(): return
+	var retired_command: Dictionary = _pending_physical_liquid.command
 	_pending_physical_liquid.bridge.discard_liquid_world(_world,int(_pending_physical_liquid.token))
 	_pending_physical_liquid = {}
 	_mutex.lock()
+	if not reason.is_empty():
+		_finish_live_scenario_locked(retired_command,"refused",reason)
 	_prepared_physical_publication = {};_prepared_physical_ready = {}
 	_mutex.unlock()
 	if not reason.is_empty(): _lab_status = "Prepared physical replacement refused; " + reason
@@ -1524,6 +1578,7 @@ func stop_worker() -> void:
 		_persistent_retire_candidate()
 		_retire_prepared_physical_liquid()
 		_persistent_finish_stopped_prefetch()
+		_finish_stopped_live_scenarios()
 		return
 	_thread.wait_to_finish()
 	_mutex.lock()
@@ -1536,6 +1591,7 @@ func stop_worker() -> void:
 		_resident_prefetch_thread.wait_to_finish()
 		_resident_prefetch_thread = null
 	_persistent_finish_stopped_prefetch()
+	_finish_stopped_live_scenarios()
 	_actor_session.set_suspended(true)
 
 
@@ -3451,6 +3507,8 @@ func queue_reset(
 		_mutex.unlock()
 		return
 	_material_audition.refuse_pending("Canvas reset retired the pending material configuration.","scene_command")
+	if _finish_live_scenario_locked(_lab_request,"superseded","An ordinary reset replaced the queued scenario."):
+		_lab_request = {}
 	_lab_request_revision += 1
 	_paint_epoch += 1
 	_invalidate_art_locked("Canvas reset")
@@ -3802,6 +3860,9 @@ func _worker_loop() -> void:
 			_scenario_request_serial = int(local_lab.get("scenario_request_serial",0))
 			_scenario_request_applied = false
 			_lab_status = "Prepared physical replacement refused by an admitted reset"
+			_mutex.lock()
+			_finish_live_scenario_locked(local_lab,"refused",_lab_status)
+			_mutex.unlock()
 			local_lab = {}
 		if retain_cells and not _simulation_failed:
 			# All accepted edits ordered before this rebuild participate in its
@@ -3818,6 +3879,12 @@ func _worker_loop() -> void:
 			next_tick_usec = Time.get_ticks_usec()
 			continue
 		var lab_applied := _apply_lab(local_lab)
+		# A deferred candidate remains pending until the same revision commits or retires.
+		if not local_lab.is_empty() and _pending_physical_liquid.is_empty() and _persistent_candidate.is_empty():
+			_mutex.lock()
+			_finish_live_scenario_locked(local_lab,"committed" if lab_applied else "refused",
+				"" if lab_applied else _lab_status)
+			_mutex.unlock()
 		if not persistent_command.is_empty():
 			var commit_token := _persistent_commit_token
 			_persistent_commit_token = 0

@@ -45,7 +45,8 @@ def main():
         if (repeat + int(tracing)) % 2 == 0:
             kinds.reverse()
         plan.extend({"repeat": repeat, "fixture": kind, "status": "not_executed"} for kind in kinds)
-    if os.environ.get("GITHUB_REF_NAME") == "research/windows-application-reliability-003":
+    successor = os.environ.get("GITHUB_REF_NAME") == "integration/workbench-application-reliability-004"
+    if successor or os.environ.get("GITHUB_REF_NAME") == "research/windows-application-reliability-003":
         plan.append({"repeat": 1, "fixture": "lifecycle", "status": "not_executed"})
     report = {**identity, "trace_enabled": tracing, "runtime": c.runtime(ROOT),
               "parent": binding, "plan": plan,
@@ -109,7 +110,7 @@ def main():
                     raise ValueError("Lifecycle fixture process failed")
                 footer = re.findall(r"MICROSCENARIO_WORKBENCH_LIFECYCLE: (\d+) assertions; (\d+) failures",
                                     logfile.read_text(encoding="utf-8", errors="replace"))
-                if len(footer) != 1 or int(footer[0][0]) != 19 or int(footer[0][1]) != 0:
+                if len(footer) != 1 or int(footer[0][0]) != (26 if successor else 19) or int(footer[0][1]) != 0:
                     raise ValueError("Lifecycle fixture missing complete assertion witness")
                 row["assertions"] = {"count": int(footer[0][0]), "failures": int(footer[0][1])}
                 row["status"] = "passed"
