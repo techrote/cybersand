@@ -53,10 +53,10 @@ void test_pressure_optimization_identity_readback() {
         // Independent Python hashlib/struct '<6Q' known answers: execution
         // version, variant and the four requested budgets after the domain.
         const auto expected = variant == 1
-            ? "d1f15e0e704bc27fba8b58eef92a045bb04806fb10eb2469ffdb34a072187107"
-            : "ca4180747c95741dab518f991b96a84df2bc3144c6b5cb67e1e1915ed170e05b";
+            ? "8c5b8dd9fa36196f5131a2b0657972dc098423003351ddfa04514f24619f6039"
+            : "5d98cf05119be678333ebadc0d6a0055a511805136f5502f6dd5d80554e3e3d6";
         require(identity && cybersand::Sha256::hex(*identity) == expected && extensions[0].extension_identity_version == 1U,
-                "cached/dormant execution4 has its declared native identity encoding1");
+                "cached/dormant execution5 has its declared native identity encoding1");
         const auto full = world->physical_state_hash();
         std::vector<std::array<std::uint8_t,32>> observations{*identity};
         for (int field = 0; field < 4; ++field) {

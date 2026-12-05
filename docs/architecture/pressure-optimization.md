@@ -4,7 +4,7 @@ status: Current
 document-kind: design
 scope: Accepted-main LCB-002 cached and cached_dormant implementation — derived head and sealed-component caches, conservative motion certificates, execution identity, source-qualified cost and remaining product/platform boundaries
 canonical-for: [pressure-optimization, pressure-motion-certificates]
-last-reviewed: 2026-11-04
+last-reviewed: 2026-12-04
 related-documents: [pressure-flow-v1.md, liquid-solver-family-policy.md, liquid-state-transition-matrix.md, liquid-prepared-setup-and-receipts.md, ../reference/configuration-reference.md, ../reference/invariants.md, ../audits/2026-10-25-lcb002-pressure-variants.md, ../audits/2026-11-04-lcb201-pressure-idle-cost.md]
 ---
 
@@ -31,8 +31,10 @@ and `cached_dormant` (2), with the same physical parameters, material stages,
 gas identity and Water quantity law. Other material/family compatibility remains
 source-derived; unsupported requests refuse before session replacement.
 
-The production Water default remains `freemass_v1`. A cache miss or incomplete
-derived result executes the complete admitted pressure reference operator.
+The ordinary native `WorldConfig` Water policy remains `freemass_v1`. Desktop
+gameplay selects its Wave profile separately; the explicit `--workbench` launch
+configuration is described in the PF renaissance section below. A cache miss or
+incomplete derived result executes the complete admitted pressure reference operator.
 Reference capacity failure retains the failed-World quarantine contract. These
 variants never substitute FreeMass, a default material kernel or GDScript.
 The [pressure reference](pressure-flow-v1.md) owns the physical law; this page
@@ -137,7 +139,7 @@ slower outcomes stay visible.
 | `WorldConfig::pressure_optimization` field | Default | Outcome when incomplete |
 |---|---:|---|
 | `index_chunk_capacity` | 4096 | Complete reference preparation |
-| `head_repair_cell_budget` | 4,194,304 | Complete reference preparation |
+| `head_repair_cell_budget` | 268,435,456 (2^28; 4,194,304 before PF renaissance O1) | Complete reference preparation |
 | `gas_member_capacity` | 1,048,576 | Complete gas discovery |
 | `gas_invalidation_pair_budget` | 4,194,304 | Complete gas discovery |
 
@@ -311,3 +313,176 @@ Static, FreeMass, inertial and no-camera gas-free controls were within about
 0.4–2.0% of baseline. These data do not claim Windows/Godot performance,
 universal speedup or cross-platform gameplay replay exactness.
 See the [current-source transition audit](../audits/2026-11-07-pr405-current-main-reconciliation.md).
+
+## PF renaissance candidate (PRESSUREFLOW-PERFORMANCE-RENAISSANCE-001, 2026-12-03)
+
+**Source state:** owner-authorized admission candidate
+[PR #920](https://github.com/techrote/cybersand/pull/920), branch
+`claude/pressureflow-performance-renaissance-001`. On 2026-12-04 the owner
+accepted the selected Water feel and authorized admission after reconciliation,
+source-matched runtime publication and all applicable final-head gates. This
+prepublication checkpoint does not claim a completed mainline merge. The
+[reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
+binds protected source and admission scope; the
+[original evidence and optimization register](../audits/2026-12-03-pf-renaissance-001.md)
+retain measurements, rejected experiments, adverse results and earlier gaps.
+
+Exact changes (physical hash streams equal to main for default configuration):
+
+- **O1/O1b head-repair selection (execution version 5).** The default
+  `head_repair_cell_budget` is now 2^28 cells. A complete cached repair is
+  estimated at about twice the resident cells; with the old 4 Mi default every
+  World above 2048×1024 (C128) fell back to the reference operator on its
+  warm-up rebuild, went cold and repeated that every tick, even when settled.
+  Estimates at or below `kDenseRepairFloorCells` (4 Mi) keep the v4 choice.
+  Above it, a dense repair (dirty columns ≥ 3/4 of indexed cells) uses the
+  reference operator, except an admitted warm-up after an index rebuild; a
+  dense tick right after a warm-up backs further warm-ups off for 8–256 ticks.
+  Budget 0 still forces the reference fallback. Identity digests change.
+- **O2 inline lookups.** `address`, `find_chunk` and private
+  `material_at`/`obstacle_at` are inline in `world.cpp`; the public
+  `stored_material`/`transient_obstacle_at` forward to them.
+- **P2a warm fixed-point gas.** A gas pass that is a fixed point (no
+  compartment, label or chunk-allocation change) no longer marks every column
+  dirty, resets every wake bit or colds dormant certificates. Mask and producer
+  edits keep their own precise invalidation. This narrows the Planned P2 above
+  only for the unchanged-result case.
+
+Approximate gas modes (owner direction 2026-12-03: gas only needs rough
+air-pocket preservation). All default off; each non-default value enters the
+physical hash domain and is not serialized (restore with the same execution
+configuration):
+
+| `WorldConfig` field | Range (default) | Effect |
+|---|---|---|
+| `pressure_gas_cadence` | 1..16 (1) | Gas topology passes run only when `tick_index % cadence == 0`; labels and gauges persist between passes. |
+| `pressure_gas_atmosphere_cells` | 256..16384 (16384) | Empty regions larger than this are open atmosphere (~STP). |
+| `pressure_gas_atmosphere_recheck` | 0..64 (0) | With N ≥ 2, a region reaching a cell still labelled atmosphere is atmosphere at once; every N-th pass floods completely. |
+
+The desktop Workbench exposes **Fast PF gas** (cadence 4, recheck 8) as a staged
+construction option; the adapter also accepts the three integers individually.
+
+### Experimental alternate solvers (PF renaissance B1/B2, 2026-12-03)
+
+Both are opt-in `WorldConfig` modes in the #920 candidate. Their construction
+options are outside the save format and marked in the physical hash domain.
+Neither is PressureFlow-exact; B1 remains a separate native-only experiment.
+
+- **B1 `bulk_pressure_pockets`** runs the `wave_flow_v1` strip-parallel engine
+  on a gas-enabled PressureFlow Water policy (Wave admits the PF carrier only
+  in this mode). PressureFlow's uncached gas topology keeps trapped air; a
+  pocket's gauge is added to the head of the Water stack directly below it,
+  and cells Wave drains become vacuum. Wave's head response is limited to the
+  top `active_rows` of a stack, so deep pressure does not reach pockets.
+  Native-only (no Workbench switch).
+- **B2 `pressure_bulk_transport`** keeps PressureFlow's prepared head field
+  and gas topology and replaces only the per-cell Water kernel with
+  `world_pressure_bulk.inc`. Per tick: a read-only covered pass; a row task
+  per 16-row band (PF velocity update from an array stencil equal to
+  `pressure_lateral_gradient` plus a B2-only overfill stiffness head, one
+  momentum or surface-levelling proposal per cell, incompressible-chain
+  acceptance where a cell takes its visible room plus its own accepted
+  outflow, resting cells may compress and moving cells only 1/16 cell, and a
+  refused push hands its momentum to the cell ahead); then a column task per
+  chunk column, even chunk columns before odd ones (gravity straight and
+  diagonal, downward compaction of touching runs, and a run-level overfill
+  relay venting at most one cell per tick into the lowest nearby open
+  surface cell, gas-pocket gauge permitting). Mass moves only between owned
+  cells (a diagonal fall may write the idle neighbour column's edge), so the
+  Water quantity is conserved exactly; the owner applies the population and
+  visible/overfill ledger shift, render dirt, activity, perimeter wakes and
+  head/gas invalidation. Worker-count deterministic. It omits coherence,
+  Water-kernel reactions and flow mixing. Workbench switch: **PF bulk**.
+  Water in a falling run keeps its sideways velocity and never compresses or
+  compacts; it falls as a unit at a per-cell speed (`PressureChunk::fall`,
+  hashed and serialized) that gains gravity each tick up to Ballistic Water's
+  cap, and turns into a sideways splash on landing. A covered cell beside an
+  open drop at atmospheric pressure spills diagonally so faces over a lip
+  draw down; face release skips falling Water. Sideways, B2 weighs head and
+  air gauge 4× in the push (half Ballistic Water's gravity; overfill
+  stiffness unchanged), and deep Water (≥ 4 rows of head) beside open
+  atmospheric Empty or a sheet already falling over a lip leaves at its
+  Torricelli speed (capped at one cell per tick), so open faces draw down and
+  pours leave a lip as a thrown sheet. Each row band then gives every edge
+  zone (cells within 16 of an open face found that tick) six extra
+  transport-only sweeps: supported Water there moves up to seven cells per
+  tick sideways, never across the zone's ends, never out of a cell with Water
+  above it, and falling Water is left alone, so the stretch before a lip
+  outruns the body and the surface draws down over the lip. Opt-in
+  `pressure_bulk_inertia` (Workbench **PF bulk inertia**) keeps sideways
+  velocity up to `kBulkFlowCells` (6) cells per tick — each cell per tick above
+  one is a transport sweep over the runs of supported Water that fast —,
+  smooths the body's pressure gradient over 8 cells inside Water (column heads
+  under a ragged surface are cell-scale noise; within two cells of air, solids
+  or gaps the stencil stays), launches open faces as Ballistic Water at their
+  Bernoulli speed sqrt(2gd + u²) when Bulk ballistic pour is on (own per-band
+  budget, spawning in the face cell) with six gravity-free coyote ticks
+  (peeled sheets three; coyote is saved and hashed per parcel in inertia
+  Worlds), peels a whole face column off as a blob once its bottom cell
+  spills over an open drop, tapers the edge zone (48 cells, four moves fading
+  linearly from full at the face to none at the zone end, so no step at the
+  zone boundary), and lets a landing splash reach the inertia speed. Face
+  launches happen before any proposal in a band's first sweep: over a real
+  drop (the open side stays open eight rows down within the band), the face
+  cell and up to three cells behind it leave the grid at once as one
+  overpacked parcel (`kBulkOverpack`; parcel quantity up to four cells in
+  such Worlds), so the body flows into the gap that sweep; each band takes at
+  most 4x pour launches and only its share of free parcel slots. A real open
+  face needs open air (or a falling run) eight cells out with true air within
+  the first four (`kFaceOpenCells`): a thin sheet over a lip counts, a slit in
+  the body or a drain's falling column beside a pool does not. Inertia also
+  uses up to six cells per tick (`kBulkFlowCells`) and a 16x head push within
+  160 cells of a real open face, tapering to 8x beyond (`kPushReach`), and the
+  Workbench raises Ballistic capacity to 32,768. A landing parcel's remainder
+  that finds no room within the deposit radius joins the full Water it hit as
+  overfill (the relay vents it at the lowest nearby surface) instead of
+  climbing its Water column. Ballistic Water asks whether Water is falling
+  from saved state only (fall speed, or the current cells: Water down to open
+  Empty within 96 cells); the covered pass's falling bits answer only while
+  the bulk pass runs, and any material change clears a cell's fall speed, so
+  a restored World continues identically. Inertia off is otherwise the
+  previous B2.
+  The owner-approved `--workbench` launch starts PressureFlow Water
+  (`cached_dormant`) with PF bulk, Bulk ballistic pour 8, PF bulk inertia and
+  Ballistic Water capacity 32,768. Other entry points keep their existing
+  selected Water policy and gameplay profile.
+  Opt-in `pressure_bulk_ballistic_pour` (Workbench **Bulk
+  ballistic pour**) turns sideways-moving falling-stream Water into Ballistic
+  Water and lets Ballistic Water pass through falling streams.
+  Owner-feedback revision and evidence: the
+  [PF renaissance audit](../audits/2026-12-03-pf-renaissance-001.md#b2-owner-feedback-revision-2026-12-04-9d8306e75).
+
+### Configuration, continuation and admission limits
+
+The exact O1/O1b, O2 and P2a changes keep the ordinary PressureFlow law and
+matched physical hash stream. The larger default derived repair budget and
+execution-version 5 identities are intentional exact execution changes. The
+approximate gas options, B1 and B2 are separate physical-law choices; **Fast PF
+gas** remains off in the owner launch as well as ordinary construction.
+
+`World::World` in `native/src/world.cpp` refuses B2 without PressureFlow Water,
+with Wave/B1, or above 4×4 activity blocks per chunk. B2 bypasses the per-cell
+Water kernel and therefore omits its coherence, reactions and flow mixing.
+Native pool tasks own disjoint row bands or phased columns and call no Godot
+APIs; the serialized native owner applies their quantity and activity changes.
+These limits are unchanged by admission. Gas-on B2 is not a claim of exact
+trapped-air fidelity or a substitute for the ordinary PressureFlow reference.
+
+`WorldConfig`'s gas/B2 options are not serialized: construct a restore target
+with the same options. B2 fall speed and inertia parcel coyote state are saved
+and hashed. `World::pressure_bulk_falling` in `world_pressure_bulk.inc` uses
+covered-pass bits only during the pass; outside it, Ballistic Water observes
+saved fall speed/current cells. `World::reset_pressure_cell` clears stale fall
+speed when material changes. The retained pour tests restore every tenth tick
+through tick 100, with inertia both on and off. This scoped native continuation
+contract does not turn an authored starting-canvas save or ordinary CYSD1 into
+a complete application replay.
+
+The [configuration reference](../reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
+owns exact option ranges, launch overrides and the independent parcel/terrain
+capacities. The [Water Lab guide](../operations/workbench-water-lab.md#pressureflow-renaissance-controls)
+owns player controls. Historical same-machine measurements remain specific to
+their source, scene, compiler, workers and configuration; the selected final
+spike/restore correction deliberately retains the recorded cost trade-offs.
+Fresh Linux/Windows runtime and final-head gates must qualify the actual
+published source before mainline admission; older local DLL results do not.

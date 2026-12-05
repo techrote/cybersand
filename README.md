@@ -18,7 +18,7 @@ WASD moves, mouse aims, Q/E trims, Z/X reels and Space/Shift/C invoke the select
 rig's abilities. M uses its tool, N releases a held item and U reattaches a nearby
 item. Sampled rigs and the original physical hull trials remain reference choices.
 
-New sandbox and Shared Workbench sessions start with Wave Flow, waterfall spill and ballistic release. Open **Water Lab** to tune the flat-ground surge or select an earlier Water law. [Water controls](docs/operations/workbench-water-lab.md)
+New sandbox and launcher-opened Shared Workbench sessions retain Wave Flow, waterfall spill and ballistic release. In the owner-authorized #920 candidate, a fresh explicit **`--workbench`** launch instead opens PressureFlow Water with PF bulk, ballistic pour 8, inertia and 32,768 Ballistic Water slots. **Fast PF gas** remains off. Open **Water Lab** to choose and apply Water settings. [Water controls and admission scope](docs/operations/workbench-water-lab.md#pressureflow-renaissance-controls)
 
 ## Player playground
 
