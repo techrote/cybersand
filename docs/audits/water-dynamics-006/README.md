@@ -70,6 +70,10 @@ production default, or merge authority is granted.
 
 [Independent reduction and retained trade-offs](campaign-47511385100.md). Original five-job run passed at `f9c8c7efc1a0a17f0d01b30fcadb90cfb31efc03`; all five archives were downloaded and SHA-256 verified. Historical checkpoint below retains its original NOT RUN scope.
 
+## Sustained comparative decision (2026-12-05)
+
+See [frozen sustained decision and independent raw readback](sustained-decision-54f5c626.md). Original exact head passes all three campaigns; the existing owner ZIP remains the delivered candidate. New core sampling-prune trial is compile-time opt-in only and requires separate paired qualification.
+
 ## Status and handoffs
 
 - Gallery and profile source: authored; engine compilation, stage/apply tests,
