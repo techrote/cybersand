@@ -98,9 +98,10 @@ static func classify(extent: Vector2i, rectangles: PackedInt32Array) -> Dictiona
 		var last: Vector2i = (rect.end - Vector2i.ONE) / tile_side
 		tiles += (last.x-first.x+1)*(last.y-first.y+1)
 	# Conservative upper bounds, not a claim of exact unique dirty coverage.
+	var dense: bool = pixels*4 >= area or tiles*4 >= total_tiles
 	return {"pixels_upper":pixels, "tiles_upper":tiles, "total_tiles":total_tiles,
-		"sparse":rectangles.size() <= MAX_REGIONS*STRIDE and pixels*16 <= area and tiles <= MAX_SPARSE_TILES,
-		"dense":pixels*4 >= area or tiles*4 >= total_tiles}
+		"sparse":not dense and rectangles.size() <= MAX_REGIONS*STRIDE and pixels*16 <= area and tiles <= MAX_SPARSE_TILES,
+		"dense":dense}
 
 
 func status() -> Dictionary:
