@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: strata-worldgen-004-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   GIT_CONFIG_COUNT: '2'
@@ -30,6 +30,22 @@ env:
   PYTHONUTF8: '1'
 
 jobs:
+  documentation:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/strata-worldgen-004'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify documentation and provider policy independently
+        run: |
+          set -euo pipefail
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 tools/ci/check_docs.py
+
   linux:
     if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/strata-worldgen-004'
     runs-on: ubuntu-24.04
@@ -63,7 +79,6 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ci/check_ci_provider_policy.py
-          python3 tools/ci/check_docs.py
           xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' python3 tools/ci/qualify_strata_worldgen.py --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --output "$RUNNER_TEMP/strata-worldgen-linux" --scenes industrial-valley ancient-mountain-citadel flooded-underground-metropolis coastal-megastructure volcanic-foundry alpine-viaduct overgrown-botanical-temple deep-geological-cavern abandoned-research-city grand-reservoir-aqueduct native-architecture-quarter
       - name: Retain source-bound graphical evidence and failures
         if: always()
