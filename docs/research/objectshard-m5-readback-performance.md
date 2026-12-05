@@ -17,7 +17,9 @@ need a rigid-geometry rebuild to become visible, and each motion-domain query
 still reads current mass/COM. This bounded per-Shard value adds no per-cell bytes
 or capacity. The [recovered benchmark and native qualification](../audits/objectshard-m5-renaissance-recovery-003/native-occupied-bounds.md)
 separate exact new-fixture/native execution and domain-query microtimings from
-unmeasured whole-owner benefit and pending final integrated/Windows results.
+the later 28-process same-compiler owner ABBA. That local run retains small dense
+median improvement, larger same-parent/mixed improvements and adverse tails;
+final integrated/pinned/Windows results remain separate obligations.
 
 The Renaissance 002 candidate caches the existing canonical payload digest on
 its exclusive native owner. The digest still hashes every carrier, role and
