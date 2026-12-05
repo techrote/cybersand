@@ -9,6 +9,7 @@ on:
       - 'tools/ci/run_persistent_areas_qualification.py'
       - 'godot/scripts/persistent_area*.gd'
       - 'godot/tests/test_persistent_area*.gd'
+      - 'godot/tests/fixtures/persistent_area_expedition_endurance.gd'
   workflow_dispatch:
 
 permissions:
@@ -61,7 +62,7 @@ jobs:
           LP_NUM_THREADS: '2'
         run: |
           set -euo pipefail
-          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_persistent_area_ramcache_qualification.py --godot "$RUNNER_TEMP/gen006-engine/Godot_v4.7-stable_linux.x86_64" --project godot --evidence build/gen006-expedition-linux --include-expedition --expedition-only --require-clean-source
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_persistent_area_ramcache_qualification.py --godot "$RUNNER_TEMP/gen006-engine/Godot_v4.7-stable_linux.x86_64" --project godot --evidence build/gen006-expedition-linux --include-expedition --expedition-only --expedition-endurance --require-clean-source
       - name: Record final resources
         if: always()
         run: |
@@ -117,7 +118,7 @@ jobs:
         shell: pwsh
         run: |
           $engine = Join-Path $env:RUNNER_TEMP 'gen006-engine/Godot_v4.7-stable_win64.exe'
-          python tools/ci/run_persistent_area_ramcache_qualification.py --godot $engine --project godot --evidence build/gen006-expedition-windows --include-expedition --expedition-only --require-clean-source
+          python tools/ci/run_persistent_area_ramcache_qualification.py --godot $engine --project godot --evidence build/gen006-expedition-windows --include-expedition --expedition-only --expedition-endurance --require-clean-source
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Record final resources
         if: always()

@@ -79,7 +79,7 @@ func run() -> void:
 		var isolated := false
 		for arg: String in OS.get_cmdline_user_args():
 			if arg.begins_with("--persistent-profile=") and arg.trim_prefix("--persistent-profile=")!="": isolated = true
-		if not check(isolated and mode in ["write","reopen"],"expedition campaign requires an explicit isolated profile and write/reopen mode"):
+		if not check(isolated and (mode in ["write","reopen"] or (mode=="crash" and "--persistent-expedition-endurance" in OS.get_cmdline_user_args())),"expedition campaign requires an explicit isolated profile and supported mode"):
 			await _finish()
 			return
 	DirAccess.make_dir_recursive_absolute(output)
@@ -138,6 +138,7 @@ func run() -> void:
 	await screenshot("initial-"+mode)
 	if expedition:
 		if mode=="write": await exercise_expedition_write()
+		elif mode=="crash": await exercise_expedition_crash()
 		else: await exercise_expedition_reopen()
 		await _finish()
 		return
@@ -261,6 +262,10 @@ func exercise_expedition_write() -> void:
 			"completed_tick":record.completed_tick,"authored_source_sha256":record.authored_source_sha256}
 	write_json(output.path_join("expected-expedition-reopen.json"),expected)
 	await screenshot("expedition-write-final")
+
+
+func exercise_expedition_crash() -> void:
+	check(false,"expedition crash requires the dedicated endurance fixture")
 
 
 func exercise_expedition_reopen() -> void:

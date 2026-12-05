@@ -172,6 +172,8 @@ class Campaign(donor.Campaign):
         self.report["expedition"] = {"status": "not_requested"}
         if getattr(self.args, "include_expedition", False):
             self.expedition_workbench()
+            if getattr(self.args, "expedition_endurance", False):
+                self.expedition_workbench(endurance=True)
 
     def execute_expedition_only(self) -> dict:
         """Independent, explicitly scoped gate; never a legacy-suite pass."""
@@ -203,6 +205,8 @@ class Campaign(donor.Campaign):
                       f"--store-profile={self.output / 'expedition-validation-profile'}"]),
                      marker="GEN006_STORE", timeout=300)
             self.expedition_workbench()
+            if self.args.expedition_endurance:
+                self.expedition_workbench(endurance=True)
             if not self.record_custody("after-campaign"):
                 raise RuntimeError("Expedition source/runtime custody changed")
             self.report.update(status="passed", completed=True, input_custody="passed")
@@ -223,21 +227,49 @@ class Campaign(donor.Campaign):
             donor.write(self.output / "qualification.json", self.report)
         return self.report
 
-    def expedition_workbench(self) -> None:
-        """Run seven-area native write/reopen in two independent processes."""
-        folder = self.output / "world-continuity-expedition"
+    def expedition_workbench(self, endurance: bool = False) -> None:
+        """Explicit seven-area gate, with optional longer circuits and external crash."""
+        prefix = "workbench-expedition-endurance" if endurance else "world-continuity-expedition"
+        folder = self.output / prefix
         if (folder / "profile").exists() or (folder / "expected-expedition-reopen.json").exists():
             raise RuntimeError("Expedition qualification requires a new isolated evidence/profile directory")
         proof = {}
-        for mode in ("write", "reopen"):
+        for mode in (("write", "crash", "reopen") if endurance else ("write", "reopen")):
             arguments = [f"--persistent-profile={folder / 'profile'}", f"--persistent-evidence={folder}",
                          f"--persistent-test-mode={mode}", "--persistent-test-workers=1",
                          "--persistent-start-paused", "--persistent-expedition"]
             if not self.args.headless:
                 arguments.append("--persistent-require-graphics")
-            row = self.run("world-continuity-expedition-" + mode,
-                self.command("test_persistent_areas_workbench.gd", arguments, not self.args.headless),
-                marker="PERSISTENT_AREAS_WORKBENCH", timeout=1800)
+            script = "test_persistent_areas_workbench.gd"
+            if endurance:
+                script = "fixtures/persistent_area_expedition_endurance.gd"
+                arguments.append("--persistent-expedition-endurance")
+            if mode == "crash":
+                arguments.append("--persistent-crash-phase=source_durable")
+            row = self.run(prefix + "-" + mode, self.command(script, arguments, not self.args.headless),
+                marker="" if mode == "crash" else "PERSISTENT_AREAS_WORKBENCH",
+                crash_marker="GEN006_TRANSITION_CRASH_READY" if mode == "crash" else "", timeout=1800)
+            if mode == "crash":
+                boundary = json.loads((folder / "crash-receipt-source_durable.json").read_text(encoding="utf-8"))
+                if (not row.get("forced_termination") or boundary.get("pid") != row["pid"]
+                        or boundary.get("phase") != "source_durable"
+                        or boundary.get("operation_id") != row["boundary"].get("operation_id")
+                        or boundary["before_native"]["clock"] != boundary["after_native"]["clock"]
+                        or boundary["before_native"]["areas"]["a"]["physical_hash"] == boundary["after_native"]["areas"]["a"]["physical_hash"]):
+                    raise RuntimeError("Missing actual source-durable edit and process-death witness")
+                frozen = folder / "frozen-crash"
+                frozen.mkdir()
+                for path in sorted((folder / "profile").iterdir()):
+                    if path.is_file() and path.suffix in {".cypm", ".cypa"}:
+                        shutil.copy2(path, frozen / path.name)
+                        if donor.sha(path) != donor.sha(frozen / path.name):
+                            raise RuntimeError("Crash checkpoint copy differs")
+                shutil.copy2(folder / "expected-expedition-reopen.json", frozen / "expected-expedition-reopen.json")
+                proof["crash"] = {"pid":row["pid"],"forced_termination":True,"boundary":boundary,
+                    "frozen_profile":str(frozen.relative_to(self.output)),
+                    "profile_files":[{"name":p.name,"bytes":p.stat().st_size,"sha256":donor.sha(p)}
+                                     for p in sorted(frozen.iterdir())]}
+                continue
             receipt = json.loads((folder / f"workbench-{mode}.json").read_text(encoding="utf-8"))
             if receipt.get("expedition") is not True or receipt.get("mode") != mode \
                     or receipt.get("failures") != [] or receipt.get("process_id") != row["pid"] \
@@ -245,7 +277,7 @@ class Campaign(donor.Campaign):
                     or receipt.get("assertions", 0) + 1 != row["completion"]["checks"] \
                     or receipt.get("graphical") != (not self.args.headless):
                 raise RuntimeError("Expedition receipt differs from the measured native process")
-            if mode == "reopen" and row["pid"] == proof["write"]["pid"]:
+            if mode == "reopen" and row["pid"] in {value["pid"] for value in proof.values()}:
                 raise RuntimeError("Expedition reopen requires a distinct OS process")
             operations = receipt.get("evidence", {}).get("metrics", {}).get("operation_records", [])
             arrivals = [record for record in operations if record.get("kind") == "travel"
@@ -267,6 +299,7 @@ class Campaign(donor.Campaign):
                 shutil.copy2(source, target)
                 if target.stat().st_size != item["bytes"] or donor.sha(target) != item["sha256"]:
                     raise RuntimeError("Frozen original checkpoint bytes changed during readback")
+            shutil.copy2(folder / "expected-expedition-reopen.json", frozen / "expected-expedition-reopen.json")
             predictions = receipt.get("evidence", {}).get("metrics", {}).get("prefetch_records", [])
             proof[mode] = {"pid": row["pid"], "assertions": row["completion"]["checks"],
                            "whole_process_peak_rss_bytes": row["os_peak_rss_bytes"],
@@ -282,7 +315,21 @@ class Campaign(donor.Campaign):
                            "prediction_outcomes": {outcome: sum(record.get("status") == outcome for record in predictions)
                                                    for outcome in sorted({str(record.get("status")) for record in predictions})},
                            "receipt": str((folder / f"workbench-{mode}.json").relative_to(self.output))}
-        self.report["expedition"] = {"status": "passed", "graphical": not self.args.headless, "runs": proof}
+        if endurance:
+            pairs = json.loads((folder / "expedition-waterworks-pairs.json").read_text(encoding="utf-8"))
+            if pairs.get("process_id") != proof["write"]["pid"] or len(pairs.get("pairs", [])) != 4:
+                raise RuntimeError("Controlled Waterworks pairing lacks the measured writer process")
+            for index, pair in enumerate(pairs["pairs"]):
+                c, h = pair["control"], pair["prepared"]
+                if (pair["pair"] != index or pair["order"] != ("control-prepared" if index % 2 == 0 else "prepared-control")
+                        or c["frontier"] != h["frontier"] or c["arrival"]["residency"] != "COLD"
+                        or h["arrival"]["residency"] != "HOT" or not h["arrival"]["prefetch_hit"]
+                        or c["arrival"]["native_ticks_executed"] != 0 or h["arrival"]["native_ticks_executed"] != 0):
+                    raise RuntimeError("Waterworks pair is not matched by native frontier and actual admission")
+            self.report["expedition_endurance"] = {"status":"passed","graphical":not self.args.headless,
+                "runs":proof,"waterworks_pairs":pairs}
+        else:
+            self.report["expedition"] = {"status": "passed", "graphical": not self.args.headless, "runs": proof}
 
     def cross_authoring(self) -> None:
         folder = self.output / "cross-authoring"
@@ -518,7 +565,11 @@ def main() -> int:
                         help="Additionally qualify the opt-in seven-area write/reopen campaign")
     parser.add_argument("--expedition-only", action="store_true",
                         help="Run the isolated seven-area gate first, without claiming legacy-suite coverage")
+    parser.add_argument("--expedition-endurance", action="store_true",
+                        help="Run longer circuits, paired Waterworks arrivals and actual source-durable interruption")
     args = parser.parse_args()
+    if args.expedition_endurance and not args.include_expedition:
+        parser.error("--expedition-endurance requires --include-expedition")
     if args.expedition_only and not args.include_expedition:
         parser.error("--expedition-only requires explicit --include-expedition")
     campaign = Campaign(args)
