@@ -24,6 +24,30 @@ qualify the successor's changed application. New scene execution is recorded by
 `godot/tests/test_object_shard_m5_scene_gallery.gd` and independently reduced by
 `tools/objectshard_m5/synthesis_qualification/reduce_scene_gallery.py`.
 
+The separate `graphical_gallery.py` helper requires a passing engine campaign
+from the exact current commit and tree, its complete source inventory and its
+native/engine/selected-Rapier runtime receipt. It executes the same eight scenes
+on a real Compatibility display, preserves the process receipt and raw log,
+runs the independent scene and adverse readers, and verifies eight distinct
+1920×1080 PNG files against the actual viewport observations. A failed render
+keeps a failed `graphical-gallery.json`; packaging does not imply acceptance.
+Linux supplies its display externally, for example:
+
+```sh
+xvfb-run -a -s '-screen 0 1920x1080x24' python3 \
+  tools/objectshard_m5/synthesis_qualification/graphical_gallery.py \
+  --godot-archive /path/to/pinned-godot.zip \
+  --qualification /path/to/exact-source/engine-campaign.json \
+  --output /path/to/new-gallery-evidence
+```
+
+Windows uses the same helper on its actual desktop display without `xvfb-run`.
+The optional `--rendering-driver opengl3_angle` selects the existing Compatibility
+driver for hosts that need it; the receipt records the actual driver. Hosted
+software rendering demonstrates executable appearance, not owner GPU speed or
+physical owner acceptance. The original `graphical_lab.py` and its four captures
+remain a separate unchanged witness.
+
 ## Material owners and completed time
 
 One native World, Registry and Coordinator retain all material authority.
