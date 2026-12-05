@@ -69,6 +69,7 @@ MECHANOGENESIS = {
     "mechanogenesis_landscapes": ("pixeltanks/test_mechanogenesis_landscapes.gd", "MECHANOGENESIS_LANDSCAPES "),
     "mechanical_renaissance": ("pixeltanks/test_mechanical_renaissance.gd", "MECHANICAL_RENAISSANCE "),
     "engineering_implements": ("pixeltanks/test_engineering_implements.gd", "ENGINEERING_IMPLEMENTS "),
+    "engineering_work_cycles": ("pixeltanks/test_engineering_work_cycles.gd", "ENGINEERING_WORK_CYCLES "),
     "mechanogenesis_expedition": ("pixeltanks/test_mechanogenesis_expedition.gd", "PIXELTANKS_MECHANOGENESIS_EXPEDITION "),
     "mechanogenesis_workshop": ("pixeltanks/test_mechanogenesis_workshop.gd", "PIXELTANKS_MECHANOGENESIS_WORKSHOP "),
 }
@@ -96,6 +97,26 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Incomplete or failed " + name + " assertions")
         if name == "mechanogenesis_quarry_recovery" and (rows[0].get("grade_case") is not True or rows[0].get("assisted_grade") is not True or not rows[0].get("grade_recovery")):
             raise ValueError("Loaded grade recovery was not exercised")
+        if name == "engineering_work_cycles":
+            cases = rows[0].get("cases", [])
+            required = {"grading_dozer", "front_loader", "precision_excavator", "recovery_crawler"}
+            if len(cases) != 4 or {case.get("case") for case in cases} != required:
+                raise ValueError("Incomplete productive work-cycle population")
+            by_name = {case["case"]: case for case in cases}
+            if rows[0].get("semantic_steps", 0) != sum(case.get("steps", 0) for case in cases):
+                raise ValueError("Work-cycle stage ledger differs")
+            if rows[0].get("checks", 0) < 190 or by_name["grading_dozer"].get("acknowledged_pushes", 0) < 32 or by_name["grading_dozer"].get("work_distance", 0) <= 25:
+                raise ValueError("Missing productive grading work")
+            for key in ("front_loader", "precision_excavator"):
+                case = by_name[key]
+                if case.get("collected", 0) < 12 or case.get("placed_in_receiver", 0) < case["collected"]:
+                    raise ValueError("Incomplete native bucket work cycle: " + key)
+            recovery = by_name["recovery_crawler"]
+            if recovery.get("peer_travel", 0) <= 10 or recovery.get("wet_contact_rows", 0) <= 0 or recovery.get("peak_force", 0) <= 0:
+                raise ValueError("Missing loaded wet recovery")
+            for case in cases:
+                if case.get("steps", 0) <= 0 or case.get("maximum_examined", 99999) > 24576 or case.get("maximum_moves", 999) > 48:
+                    raise ValueError("Unqualified work-cycle bounds")
         if name == "engineering_implements":
             required = {"grading_dozer", "front_loader", "precision_excavator", "recovery_crawler"}
             cases = rows[0].get("cases", [])
@@ -209,6 +230,8 @@ def main() -> int:
                        CYBERSAND_PIXELTANKS_TRACK_REPORT=str(artifacts / "tracks.json"),
                        CYBERSAND_SOURCE_REVISION=source, MECHANOGENESIS_SOURCE_SHA=source, GODOT_SILENCE_ROOT_WARNING="1")
             env.update({key: str(profile) for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+            if case.name == "engineering_work_cycles":
+                env["CYBERSAND_ENGINEERING_CASE"] = ""
             if case.name == "mechanogenesis_implements":
                 env["CYBERSAND_IMPLEMENTS_CASE"] = ""
             if case.name in ("mechanogenesis_quarry", "mechanogenesis_quarry_recovery"):
