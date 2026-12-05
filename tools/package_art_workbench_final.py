@@ -206,10 +206,15 @@ def smoke(args: argparse.Namespace) -> None:
     launch_cwd = Path(getattr(args, "launch_cwd", None) or package_root).resolve()
     if not launch_cwd.is_dir():
         raise ValueError("Launcher working directory does not exist")
-    if getattr(args, "launch_cwd", None) is not None and (
-            launch_cwd.is_relative_to(package_root) or package_root.is_relative_to(launch_cwd)):
-        raise ValueError("Explicit launcher working directory must be unrelated to the installation")
-    args.evidence.mkdir(parents=True, exist_ok=False)
+    independent_launch = getattr(args, "launch_cwd", None) is not None
+    if independent_launch:
+        if launch_cwd.is_relative_to(package_root) or package_root.is_relative_to(launch_cwd):
+            raise ValueError("Explicit launcher working directory must be unrelated to the installation")
+        if any((package_root / name).exists() for name in ("profile", "profile-local", "diagnostics")):
+            raise ValueError("Independent launcher requires a fresh installation without prior profiles or diagnostics")
+    # Retained callers may deliberately provide an existing evidence directory.
+    # Only the new independent route requires a fresh evidence root.
+    args.evidence.mkdir(parents=True, exist_ok=not independent_launch)
     imports_before = import_descriptor_snapshot(args.output, identity)
     env = dict(os.environ, WB_ART_EVALUATOR_SMOKE_SECONDS="5", WB_ART_EVALUATOR_SOFTWARE="1")
     log = args.evidence / "installed-launcher.log"

@@ -360,6 +360,8 @@ jobs:
             Set-Location $root
             python tools/package_creative_workflow_003.py verify --output .
             if ($LASTEXITCODE -ne 0) { throw "Extracted inventory rejected: $variant" }
+            python -c "import json,sys; from pathlib import Path; m=json.loads(Path('candidate-manifest.json').read_text()); sys.exit(0 if (m['source_commit'],m['source_tree']) == tuple(sys.argv[1:]) else 1)" "$env:GITHUB_SHA" "${{ needs.windows-source.outputs.application_tree }}"
+            if ($LASTEXITCODE -ne 0) { throw "Extracted source/tree identity rejected: $variant" }
             python tools/package_creative_workflow_003.py smoke --output . --evidence "$env:EVIDENCE/launcher-$variant" --launch-cwd "$env:LAUNCH_CWD"
             if ($LASTEXITCODE -ne 0) { throw "Actual extracted launcher failed: $variant" }
             python tools/package_creative_workflow_003.py verify --output .
