@@ -1,0 +1,226 @@
+name: Native cumulative reconciliation 005 focused qualification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'native/src/world.cpp'
+      - 'native/src/world_pressure.inc'
+      - 'native/include/cybersand/world.hpp'
+      - 'native/tests/test_native_cumulative_005.cpp'
+      - 'tools/experiments/native005_hash_forensics.py'
+      - '.github/workflows/native-cumulative-005.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-cumulative-005-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+
+jobs:
+  matched-native:
+    if: github.head_ref == 'preflight/native-cumulative-reconciliation-005'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        family: [quiet, pressure, wave, flora]
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: 2c3fefa21f1aa89136345b124afae6afa4ca45e3
+      FAMILY: ${{ matrix.family }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Build matched source trees and execute literal trace and elapsed-time controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/native005
+          out="$PWD/build/native005"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD HEAD^{tree} > "$out/candidate-identity.txt"
+          python3 tools/ci/check_ci_provider_policy.py > "$out/provider.json"
+          base="$RUNNER_TEMP/native005-base"
+          git worktree add --detach "$base" "$BASE_SHA"
+          git -C "$base" rev-parse HEAD HEAD^{tree} > "$out/baseline-identity.txt"
+          sha256sum native/tests/test_native_cumulative_005.cpp > "$out/fixture.sha256"
+          g++ --version > "$out/compiler.txt"
+          sources=(native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp)
+          flags=(-std=c++20 -O2 -DNDEBUG -pthread -I native/include)
+          g++ "${flags[@]}" "${sources[@]}" native/tests/test_native_cumulative_005.cpp -o "$out/candidate"
+          (cd "$base"; g++ "${flags[@]}" "${sources[@]}" "$GITHUB_WORKSPACE/native/tests/test_native_cumulative_005.cpp" -o "$out/baseline")
+          sha256sum "$out/candidate" "$out/baseline" > "$out/runtime.sha256"
+          python3 - <<'PY'
+          import json, os, pathlib, statistics, subprocess
+          out = pathlib.Path('build/native005').resolve()
+          family = os.environ['FAMILY']
+          rows = []
+          control = None
+          for workers in (1, 2, 4):
+              for repetition in range(3):
+                  records = {}
+                  for name in (('baseline', 'candidate') if repetition % 2 == 0 else ('candidate', 'baseline')):
+                      command = [str(out / name), str(workers), family]
+                      if name == 'candidate':
+                          command.append('--require-parallel-epoch')
+                      proc = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
+                      (out / f'{name}-{workers}-{repetition}.log').write_text(proc.stdout)
+                      if proc.returncode != 0 or 'NATIVE005 PASS' not in proc.stdout:
+                          raise RuntimeError(f'{name} {family} {workers} {repetition}: {proc.returncode}')
+                      lines = proc.stdout.splitlines()
+                      trace = [s for s in lines if s.startswith('TRACE,')]
+                      assert len(trace) == 20
+                      timing = next(s.split(',') for s in lines if s.startswith('TIMING,'))
+                      assert int(timing[3]) == 500
+                      records[name] = (trace, list(map(float, timing[4:])))
+                  left, right = records['baseline'], records['candidate']
+                  if control is None:
+                      control = left[0]
+                  rows.append(dict(workers=workers, repetition=repetition,
+                                   matched=left[0] == right[0],
+                                   worker_invariant=left[0] == right[0] == control,
+                                   baseline_ms=left[1], candidate_ms=right[1],
+                                   candidate_over_baseline=[b/a for a,b in zip(left[1],right[1])]))
+          receipt = dict(source=os.environ['SOURCE_SHA'], baseline=os.environ['BASE_SHA'], family=family,
+                         quantiles=['p50','p95','p99'], paired_rows=rows,
+                         ratios={str(w): [statistics.median(r['candidate_over_baseline'][i] for r in rows if r['workers']==w)
+                                         for i in range(3)] for w in (1,2,4)})
+          (out / 'paired.json').write_text(json.dumps(receipt, indent=2))
+          print(json.dumps(receipt, indent=2))
+          if not all(r['matched'] and r['worker_invariant'] for r in rows):
+              raise SystemExit('strict source/worker trace mismatch')
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native005-matched-${{ matrix.family }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/native005/*.txt
+            build/native005/*.sha256
+            build/native005/*.json
+            build/native005/*.log
+          if-no-files-found: error
+          retention-days: 90
+
+  sanitizer-certificates:
+    if: github.head_ref == 'preflight/native-cumulative-reconciliation-005'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [address, undefined]
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      SANITIZER: ${{ matrix.sanitizer }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          lfs: false
+      - name: Execute full World certificate and lifecycle witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/native005
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD HEAD^{tree} > build/native005/identity.txt
+          g++ --version > build/native005/compiler.txt
+          g++ -std=c++20 -O1 -g1 -pthread -I native/include \
+            -fsanitize="$SANITIZER" -fno-sanitize-recover=all -fno-omit-frame-pointer \
+            -DCYBERSAND_EPOCH_CLEAR_VERIFY -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE \
+            -DCYBERSAND_VERIFY_RESIDENT_ORDER -DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES \
+            -DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE -DCYBERSAND_PHYSICAL_HASH_ORACLE \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp \
+            native/src/settled_world_discovery.cpp native/tests/test_native_cumulative_005.cpp \
+            -o build/native005/candidate
+          sha256sum build/native005/candidate > build/native005/runtime.sha256
+          export ASAN_OPTIONS=halt_on_error=1
+          export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+          for case in '4 quiet' '2 pressure' '4 wave' '1 flora'; do
+            read -r workers family <<< "$case"
+            timeout 240s build/native005/candidate "$workers" "$family" --require-parallel-epoch 2>&1 | tee "build/native005/$family.log"
+          done
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native005-${{ matrix.sanitizer }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/native005/*.txt
+            build/native005/*.sha256
+            build/native005/*.log
+          if-no-files-found: error
+          retention-days: 90
+
+  pressure-literal-forensics:
+    if: github.head_ref == 'preflight/native-cumulative-reconciliation-005'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      HISTORICAL_SHA: 81bbd5ff5cf366159e2b8a630609359c13560080
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Independent literal byte capture and strict identity diagnosis
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/native005
+          out="$PWD/build/native005"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          probe="$PWD/tools/experiments/native005_hash_forensics.py"
+          python3 "$probe" self-test > "$out/policy-self-test.json"
+          g++ --version > "$out/compiler.txt"
+          sha256sum native/bench/pf_gas_exact_pairs.cpp "$probe" > "$out/apparatus.sha256"
+          for name in historical expanded; do
+            sha="$SOURCE_SHA"
+            if test "$name" = historical; then sha="$HISTORICAL_SHA"; fi
+            scratch="$RUNNER_TEMP/native005-$name"
+            git worktree add --detach "$scratch" "$sha"
+            python3 "$probe" instrument "$scratch" "$sha" > "$out/$name-source.json"
+            (
+              cd "$scratch"
+              g++ -std=c++20 -O2 -DNDEBUG -pthread -I native/include \
+                native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp \
+                native/src/settled_world_discovery.cpp "$GITHUB_WORKSPACE/native/bench/pf_gas_exact_pairs.cpp" \
+                -o "$out/$name"
+            )
+          done
+          sha256sum "$out/historical" "$out/expanded" > "$out/runtime.sha256"
+          status=0
+          for case in '0 0 1 0 41' '1 1 4 1 3'; do
+            read -r gas variant workers mask count <<< "$case"
+            for name in historical expanded; do
+              CYBERSAND_NATIVE005_LITERAL_PREFIX="$out/$gas-$name" CYBERSAND_NATIVE005_LITERAL_LIMIT="$count" \
+                timeout 240s "$out/$name" "$gas" "$variant" "$workers" "$mask" 0 > "$out/$gas-$name.json"
+            done
+            python3 "$probe" compare "$out/$gas-historical.json" "$out/$gas-expanded.json" \
+              "$out/$gas-historical" "$out/$gas-expanded" "$out/$gas-comparison.json" --count "$count" || status=1
+            cat "$out/$gas-comparison.json"
+          done
+          exit "$status"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native005-pressure-literal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/native005/*.json
+            build/native005/*.txt
+            build/native005/*.sha256
+            build/native005/*.bin
+          if-no-files-found: error
+          retention-days: 90
