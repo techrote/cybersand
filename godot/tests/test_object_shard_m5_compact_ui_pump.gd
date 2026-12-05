@@ -160,7 +160,8 @@ func pump_case(fault: bool) -> void:
 		if not workshop._compact_cut_pumping:
 			break
 		record.frames.append(await pump_once())
-		if not fault and workshop._last_compact_cut_receipt.phase=="Frozen":
+		if not fault and workshop._last_compact_cut_receipt.phase=="Frozen" and not record.get("frozen_capture_recorded",false):
+			record["frozen_capture_recorded"] = true
 			await pump_capture("ordinary-frozen")
 	record["completed"] = pump_state()
 	check(not record.completed.pending and not record.completed.pumping and record.completed.split.phase=="Complete"
@@ -231,7 +232,7 @@ func run() -> void:
 	if is_instance_valid(workshop):
 		workshop.queue_free()
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"staged compact UI releases selected-space leases")
-	print("M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT ",JSON.stringify({"schema":"cybersand.m5.compact-ui-pump.actual-engine.v1",
+	print("M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT ",JSON.stringify({"schema":"cybersand.m5.compact-ui-pump.actual-engine.v2",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":pump_evidence,"retired":retired,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"display":DisplayServer.get_name(),
 		"engine_version_info":Engine.get_version_info(),"executable_path":OS.get_executable_path(),

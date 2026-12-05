@@ -344,6 +344,20 @@ chooses a child; pending custody blocks simulation and reset, and the existing
 An evaluator lacking the new backend refuses `compact_recut_backend_unavailable`.
 The control alone is not evidence that the native recut domain has qualified.
 
+**Cancel pending cut** stops the scheduled forward work and asks the same owner
+to cancel a Prepared or Reserved cut. Successful cancellation retains the exact
+source material and physical body, releases the new child reservations and
+advances their slot generations before reuse. Cancellation after source freeze
+refuses; use **Complete pending transfer** to continue that retained transaction.
+If native cancellation has already succeeded but derived helper cleanup refuses,
+the laboratory keeps simulation and reset blocked. **Complete pending transfer**
+then explains the retained cleanup state; only an explicit **Cancel pending cut**
+retry attempts that cleanup again. The action is disabled after acknowledgement.
+The recovered controls and the separate five-case
+`test_object_shard_m5_compact_ui_cancel.gd` witness preserve the original two
+compact-pump cases. Execution, rendering and owner-machine acceptance remain
+separate source-specific observations.
+
 For a scriptless recut specimen, choose **Blank authoring**, reset, then select
 **Stamp recut module** and click empty space. The tool preflights a 15×3 footprint
 and queues 39 RedBrick cells: four 3×3 blocks connected by three one-cell necks.
