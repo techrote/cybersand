@@ -251,3 +251,22 @@ Status: **experimental, Draft**. The owner asked for Water pushing or washing Sa
   - Native Water touching a particle body is drained into it rather than balanced by pressure.
 
 The baseline still applies: production defaults, native liquid laws, save schemas and ADR-009 authority are unchanged. Salva Flow stays opt-in.
+
+
+## SALVA-LIQUID-PERFORMANCE-RENAISSANCE-002 — boundary fidelity pass
+
+Experimental / Draft / HOLD. Baseline source: `e9114e5572a51618534c1ee300a8d82f7ba44d1d` (#923). The reported owner timings above remain historical and were not reproduced here.
+
+- New opt-in mode 1 (Collider quality: Adaptive, or `--salva-boundary=1`): exact hard occupancy, four-cell packed powder (>= 50% granular, optional top trim), exact non-overlapping rectangle partition selecting the smaller row/column result. Hard-only empty passages remain empty geometrically; powder can fill gaps and physical particle radius still limits traversability. The existing automatic mode remains four-cell coarse. No guarantee that detailed brush strokes become cheaper than coarse mode.
+- Adaptive hard revisions synchronously rescan the tile roster to avoid admitting hard edits before their geometry. Dynamic granular changes retain the existing bounded rescan; large-world edit cost and granular latency are unqualified. Cache limit 32,768 adaptive rectangles refuses rather than truncating. The original coarse merge now retires a prior run if a new trim starts a distinct rectangle.
+- Packet ownership includes worker request, mode, world generation and sampled hard revision. Old runtime without the new method refuses adaptive stepping, rather than calling an unsupported native method. Clear external liquid and return conservative transferred Water before changing quality. Adaptive automatic cell coupling (non-journaled absorption/chemistry) is disabled; fixed-region Hybrid Water remains available subject to its existing contract and fresh qualification.
+- Added editable cascade, channel and obstacle environments; current particle-size and inspection controls are retained. No production Wave/PressureFlow/PF bulk law or default change. Source remains stacked on #923, not cumulative production or ObjectShard.
+
+Standalone geometry reproduction (from repo root):
+
+```sh
+c++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic -Igodot/native_extension godot/tests/standalone/test_salva_adaptive_boundary.cpp -o /tmp/salva_geometry
+/tmp/salva_geometry
+```
+
+Local Linux g++ execution of the exact new header and standalone test: 65,536 exhaustive 4x4 masks, 256 seeded 64x64 random masks and named powder/geometry controls pass. Selected shapes: solid 1; narrow channel 4; irregular roof 61; diagonal 61. This is exact geometry coverage, not engine physics or a measured improvement over coarse terrain. Native extension compilation, Godot import, physical containment, full hybrid accounting, source-matched windowed ABBA comparisons (r4/8/12/16), render cost, memory, dirty edit latency and portable Windows evaluator are NOT RUN. Existing #923 evidence is not successor qualification.

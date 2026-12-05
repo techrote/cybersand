@@ -118,6 +118,9 @@ public:
     // rescans at most tile_budget tiles (all on a cold start), so moving
     // Sand updates within a bounded number of calls at a bounded cost.
     [[nodiscard]] PackedInt32Array get_fluid_boundary_chunk_rectangles(std::int64_t block, std::int64_t tile_budget, bool trim_tops = true) const;
+    [[nodiscard]] PackedInt32Array get_adaptive_fluid_boundary_chunk_rectangles(std::int64_t tile_budget, bool trim_tops) const {
+        return get_fluid_boundary_chunk_rectangles(1, tile_budget, trim_tops);
+    }
     [[nodiscard]] Dictionary diagnostic_fluid_boundary_stats() const;
     // Salva core cell coupling: wet/erode Sand, absorb native Water/Oil,
     // quench Lava and Fire, ignite particle Oil. Owner thread, between ticks.

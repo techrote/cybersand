@@ -59,6 +59,13 @@ func queue(packet: PackedInt32Array) -> bool:
 	if count <= 0 or packet.size() < count + 2 or packet[1] != count + 2 or packet[count + 1] != packet.size():
 		return false
 	if packet == _pending or (_remaining == 0 and packet == _installed_packet): return true
+	if not _installed.is_empty() and count != _installed.size(): return false
+	for chunk: int in range(count):
+		var first: int = packet[chunk + 1]
+		var last: int = packet[chunk + 2]
+		if first < count + 2 or last < first or last > packet.size() or (last - first) % 4 != 0: return false
+		for offset: int in range(first,last,4):
+			if packet[offset + 2] <= 0 or packet[offset + 3] <= 0: return false
 	_pending = packet
 	_remaining = count
 	_cursor %= count
@@ -124,6 +131,7 @@ func _replace(chunk: int, rectangles: PackedInt32Array) -> void:
 
 # True when a disc of the given radius at point overlaps an installed block.
 func blocks(point: Vector2, radius: float) -> bool:
+	if not ready(): return true
 	if _installed.is_empty(): return false
 	var low := Vector2i(((point - Vector2.ONE * radius) / CHUNK).floor())
 	var high := Vector2i(((point + Vector2.ONE * radius) / CHUNK).floor())
