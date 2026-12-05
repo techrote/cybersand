@@ -8,9 +8,9 @@ const CANVASES: Array[Vector2i] = [Vector2i(512,512),Vector2i(1024,512),
 	Vector2i(2048,512),Vector2i(2048,1024),Vector2i(4096,1024),
 	Vector2i(8192,1024),Vector2i(4096,2048),Vector2i(8192,2048)]
 const ENVIRONMENTS: Array[String] = ["suspension","traction","granular","constraints",
-	"excavation","articulation","traverse","ascent","amphibious","mechanogenesis","expedition","quarry_works","floodplain","vertical_frontier","proving_ground","open_sandbox"]
+	"excavation","articulation","traverse","ascent","amphibious","mechanogenesis","expedition","quarry_works","floodplain","vertical_frontier","proving_ground","open_sandbox","mountain_excavation","floodplain_works","deep_quarry","swamp_recovery","alpine_expedition","industrial_construction","cargo_route"]
 const NAMES: Array[String] = ["Suspension Laboratory","Traction Laboratory","Granular Laboratory",
-	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory","Mechanogenesis Tracked Excavation","Mechanogenesis Expedition","Quarry Works","Floodplain Engineering","Vertical Frontier","Mechanical Proving Ground","Open Sandbox"]
+	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory","Mechanogenesis Tracked Excavation","Mechanogenesis Expedition","Quarry Works","Floodplain Engineering","Vertical Frontier","Mechanical Proving Ground","Open Sandbox","Mountain Excavation","Floodplain Works","Deep Quarry","Swamp Recovery","Alpine Expedition","Industrial Construction","Long-distance Cargo Route"]
 const CONCRETE: int = 58 # Existing ReinforcedConcrete; native Wall is material 1.
 const SAND: int = 2
 const WATER: int = 3
