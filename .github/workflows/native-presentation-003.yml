@@ -1,15 +1,18 @@
 name: Native Presentation Renaissance 003 focused qualification
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
+  push:
+    branches: [renaissance/native-presentation-003]
+    paths:
+      - 'godot/**'
+      - 'tools/native_presentation_003/**'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: native-presentation-003-${{ github.event.pull_request.number || github.run_id }}
+  group: native-presentation-003-${{ github.run_id }}
   cancel-in-progress: false
 
 env:
@@ -22,17 +25,13 @@ env:
 
 jobs:
   focused_linux:
-    if: >-
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.head.ref == 'renaissance/native-presentation-003') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/renaissance/native-presentation-003')
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/native-presentation-003'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
           lfs: false
           persist-credentials: false
@@ -44,7 +43,7 @@ jobs:
       - name: Exact-head focused qualification
         shell: bash
         run: |
-          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' python tools/native_presentation_003/qualify.py --expected-head "${{ github.event.pull_request.head.sha || github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine"
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' python tools/native_presentation_003/qualify.py --expected-head "${{ github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -52,17 +51,13 @@ jobs:
           path: native-presentation-evidence/
           if-no-files-found: warn
   focused_windows:
-    if: >-
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.head.ref == 'renaissance/native-presentation-003') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/renaissance/native-presentation-003')
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/native-presentation-003'
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
           lfs: false
           persist-credentials: false
@@ -72,7 +67,7 @@ jobs:
       - name: Exact-head focused qualification
         shell: bash
         run: |
-          python tools/native_presentation_003/qualify.py --expected-head "${{ github.event.pull_request.head.sha || github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine"
+          python tools/native_presentation_003/qualify.py --expected-head "${{ github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -80,21 +75,18 @@ jobs:
           path: native-presentation-evidence/
           if-no-files-found: warn
   compare_linux:
-    if: >-
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.head.ref == 'renaissance/native-presentation-003') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/renaissance/native-presentation-003')
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/native-presentation-003'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         extent: [512x512, 2048x1024, 2048x2048, 4096x1024, 8192x1024]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
           lfs: false
           persist-credentials: false
@@ -106,7 +98,7 @@ jobs:
       - name: Exact-head runtime and import
         shell: bash
         run: |
-          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' python tools/native_presentation_003/qualify.py --expected-head "${{ github.event.pull_request.head.sha || github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine" --prepare-only
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' python tools/native_presentation_003/qualify.py --expected-head "${{ github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine" --prepare-only
       - name: Execute eight matched fresh-process publication arms
         shell: bash
         run: |
@@ -118,21 +110,18 @@ jobs:
           path: native-presentation-evidence/
           if-no-files-found: warn
   compare_windows:
-    if: >-
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.head.ref == 'renaissance/native-presentation-003') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/renaissance/native-presentation-003')
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/native-presentation-003'
     runs-on: windows-2022
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         extent: [512x512, 2048x1024, 2048x2048, 4096x1024, 8192x1024]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
           lfs: false
           persist-credentials: false
@@ -142,7 +131,7 @@ jobs:
       - name: Exact-head runtime and import
         shell: bash
         run: |
-          python tools/native_presentation_003/qualify.py --expected-head "${{ github.event.pull_request.head.sha || github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine" --prepare-only
+          python tools/native_presentation_003/qualify.py --expected-head "${{ github.sha }}" --output native-presentation-evidence/prepared --engine-dir "$RUNNER_TEMP/native-presentation-engine" --prepare-only
       - name: Execute eight matched fresh-process publication arms
         shell: bash
         run: |
