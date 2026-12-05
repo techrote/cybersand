@@ -418,7 +418,14 @@ func recut_disposal_retry_case(post_native: bool) -> void:
 	var blocked_reset: bool = value.world.diagnostic_reset({"extent":Vector2i(512,256),"workbench":true,"workers":4})
 	var reset_after: Dictionary = value.world.object_shard_snapshot(true).duplicate(true)
 	check(not blocked_reset,"direct native reset refuses until actual helper and full-body disposal acknowledgement")
-	check(reset_before==reset_after,"refused direct reset preserves incarnation, time and complete native custody")
+	var semantic_before: Dictionary = reset_before.duplicate(true)
+	var semantic_after: Dictionary = reset_after.duplicate(true)
+	# The two independent readback calls measure their own wall-clock cost.
+	# Retain both raw values, comparing every non-timing field exactly.
+	for scope: String in ["metrics","lifetime_metrics"]:
+		semantic_before[scope].erase("snapshot_ns")
+		semantic_after[scope].erase("snapshot_ns")
+	check(semantic_before==semantic_after,"refused direct reset preserves incarnation, time and complete native custody")
 	record["direct_reset_refusal"] = {"accepted":blocked_reset,"before":reset_before,"after":reset_after}
 	var premature: Dictionary = value.world.object_shard_m5_action("micro_split_disposal_complete",{
 		"native_instance_id":owner._native_instance,"owner_generation":owner._generation,

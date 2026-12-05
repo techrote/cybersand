@@ -446,7 +446,10 @@ def disposal_retry(record):
         require(failed["resource_retirement"]["reason"]=="m5_micro_retirement_unattributed_held_resource",
                 "Native pre-free roster fault was not checked")
     reset=record["direct_reset_refusal"]
-    require(reset["accepted"] is False and reset["before"]==reset["after"] and
+    semantic_before=copy.deepcopy(reset["before"]);semantic_after=copy.deepcopy(reset["after"])
+    for scope in ("metrics","lifetime_metrics"):
+        semantic_before[scope].pop("snapshot_ns");semantic_after[scope].pop("snapshot_ns")
+    require(reset["accepted"] is False and semantic_before==semantic_after and
             reset["before"]["world_incarnation"]==owner["world"]["world_incarnation"],
             "Direct reset altered pending disposal incarnation/time/material")
     premature=record["premature_disposal_acknowledgement"]
