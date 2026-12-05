@@ -75,6 +75,8 @@ held, the UI keeps simulation and reset blocked and asks for an explicit
 **Cancel pending cut** retry. **Complete pending transfer** does not restart that
 cancelled operation. The cancellation action becomes disabled after final
 acknowledgement. No failed operation silently disposes the source material.
+While cleanup is held, its retry instruction remains in the status line even
+after another blocked action reports its own notice.
 
 Open **Representation policies and compact retirement** to inspect optional
 retirement controls. **Retire if eligible** requires actual rest, supported native

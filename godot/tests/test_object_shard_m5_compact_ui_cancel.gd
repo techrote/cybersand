@@ -13,7 +13,7 @@ func pump_rendering_enabled() -> bool:
 func cancellation_state() -> Dictionary:
 	return {"authority":pump_state(),"cancel_label":workshop._cancel_compact_action.text,
 		"cancel_disabled":workshop._cancel_compact_action.disabled,"notice":workshop._notice.text,
-		"inspector":workshop._detail.text}
+		"inspector":workshop._detail.text,"pending_message":workshop._compact_pending_message}
 
 
 func cancellation_phase(target: String, frames: Array) -> bool:
@@ -86,6 +86,8 @@ func cancellation_case(phase: String, cleanup_retry: bool = false) -> void:
 			and row.first_cancel.authority==row.blocked_controls.authority
 			and row.first_cancel.authority==row.no_automatic_retry.once,
 			"Cancelled cleanup cannot continue, advance time, reset or retry implicitly")
+		check(row.blocked_controls.pending_message=="Cut cleanup held. Retry Cancel pending cut.",
+			"blocked input notices cannot hide the current cleanup retry action")
 		await cancellation_capture("cancelled-cleanup-held")
 		helper._owner = prior_binding
 		row["restored"] = cancellation_state()
@@ -176,7 +178,7 @@ func run() -> void:
 	if is_instance_valid(workshop):
 		workshop.queue_free()
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"cancellation UI releases actual selected-space leases")
-	print("M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT ",JSON.stringify({"schema":"cybersand.m5.compact-ui-cancel.actual-engine.v2",
+	print("M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT ",JSON.stringify({"schema":"cybersand.m5.compact-ui-cancel.actual-engine.v3",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":cancellation_evidence,"retired":retired,
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"display":DisplayServer.get_name(),
 		"engine_version_info":Engine.get_version_info(),"executable_path":OS.get_executable_path(),
