@@ -9,6 +9,7 @@ import collections
 import hashlib
 import json
 import math
+import re
 import statistics
 from pathlib import Path
 
@@ -47,6 +48,8 @@ def quantiles(values):
 
 def read_raw(path):
     lines = path.read_text(encoding="utf-8-sig").splitlines()
+    require(not any(re.match(r"\s*(SCRIPT ERROR:|ERROR:|FATAL:)", line) for line in lines),
+            "Actual engine diagnostics cannot be hidden by a later terminal")
     texts = [line.split(" ", 1)[1] for line in lines
              if line.startswith("M5_RENAISSANCE_BENCHMARK ")]
     memory = [line.split(" ", 1)[1] for line in lines
@@ -138,6 +141,23 @@ def ratio_summary(rows, metric, quantile="p50"):
 
 def review(path):
     source = json.loads(path.read_text())
+    require(source["baseline_source"] == "caee385d5dc09e1f193d3db97b12d32a08be118b" and
+            re.fullmatch(r"[0-9a-f]{40}", source["source"]) is not None and
+            re.fullmatch(r"[0-9a-f]{40}", source["tree"]) is not None,
+            "Missing exact authenticated reference or candidate identity")
+    inputs = json.loads((path.parent / "inputs.json").read_text())
+    identities, runtimes = inputs["sources"], inputs["runtimes"]
+    require(identities["baseline"]["source"] == source["baseline_source"] and
+            identities["candidate"]["source"] == source["source"] and
+            identities["candidate"]["tree"] == source["tree"] and
+            identities["baseline"]["apparatus_sha256"] == identities["candidate"]["apparatus_sha256"],
+            "Comparative source/tree or identical apparatus custody differs")
+    require(runtimes["baseline"]["engine_sha256"] == runtimes["candidate"]["engine_sha256"] and
+            runtimes["baseline"]["rapier_sha256"] == runtimes["candidate"]["rapier_sha256"] and
+            inputs["workers"] == [1, 2, 4, 6] and inputs["profiles"] == list(PROFILES) and
+            inputs["repeats"] == 3 and inputs["warmup_discard"] == 0 and
+            inputs["quantile"] == "nearest rank" and inputs["owner_acceptance"] is False,
+            "Runtime, fixed comparative population or measurement scope differs")
     expected = {(p, w, r) for p in PROFILES for w in (1, 2, 4, 6) for r in range(3)}
     rows = source["pairs"]
     require(len(rows) == 84 and {(r["profile"], r["workers"], r["repeat"]) for r in rows} == expected and
@@ -195,7 +215,7 @@ def review(path):
             "matched_pairs": 84, "strata": strata, "semantic_differences": mismatches,
             "raw_log_sha256": raw_inputs, "admission_decomposition": decompositions,
             "statistic": "Each stratum uses median of its three paired candidate/baseline quantile ratios; positive delta is slower/higher. Ranges and all regressed repeat counts retained. Not pooled quantiles.",
-            "limitations": ["This source is the first frozen hosted checkpoint, before private receipt/frontier optimizations.",
+            "limitations": ["This review applies only to the exact candidate source/tree and runtime inputs recorded above; other checkpoints need separate execution.",
                            "Sampled semantic equality is limited to the registered workload and observations; original405 remains NOT_RUN.",
                            "Hosted p99/maxima include scheduling noise; no physical owner FPS or indivisible8ms bound.",
                            "Configured workers and observed participating native workers are distinct.",

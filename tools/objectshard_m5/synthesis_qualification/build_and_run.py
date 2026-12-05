@@ -78,7 +78,7 @@ SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/nat
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
-OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census", "digest_cache")
+OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census", "digest_cache", "stored_payload")
 
 def require(ok, detail):
     if not ok: raise ValueError(detail)
