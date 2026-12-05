@@ -19,7 +19,7 @@ func _initialize() -> void:
 	var policy: PackedInt32Array = bridge.call(&"default_liquid_policy")
 	check(not policy.is_empty(),"native liquid policy")
 	var descriptions := Starts.descriptions()
-	check(descriptions.size() == 5,"five new starts")
+	check(descriptions.size() == 8,"five original and three expanded living starts")
 	var seen := {}
 	for descriptor: Dictionary in descriptions:
 		var id := str(descriptor.id)
@@ -50,6 +50,11 @@ func _initialize() -> void:
 			else:
 				check(not saw_seed,"terrain must precede all seed placements: "+id)
 		check(seed_positions.size() > 5,"substantial seed population: "+id)
+		var save_name := "living-006-recipe-"+id
+		check(Setup.write_named(save_name,start).is_empty(),"authored start saves: "+id)
+		var reopened := Setup.read_named(save_name)
+		check(not reopened.has("error") and reopened.get("setup",{}) == start,"exact authored start reopens: "+id)
+		DirAccess.remove_absolute(Setup._path(save_name))
 		print("LIVING_LANDSCAPE_006 ",id," extent=",start.extent," rectangles=",start.edits.size()," seeds=",seed_positions.size())
 	check(Starts.create("missing",policy).is_empty(),"unknown scene refuses")
 	print("LIVING_LANDSCAPES_006_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures}))

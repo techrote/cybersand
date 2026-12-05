@@ -12,10 +12,10 @@ func scene_entries() -> Array:
 	return LivingStarts.descriptions()
 
 func expected_scene_count() -> int:
-	return 5
+	return 8
 
 func megaflora_play_target(id: String) -> int:
-	return 4096 if id == "megaflora006-redwood-valley" else 2048
+	return 4096 if id in ["megaflora006-redwood-valley","megaflora006-redwood-ravine"] else 2048
 
 func megaflora_play_timeout(id: String) -> int:
-	return 1200 if id == "megaflora006-redwood-valley" else 600
+	return 1200 if id in ["megaflora006-redwood-valley","megaflora006-redwood-ravine"] else 600
