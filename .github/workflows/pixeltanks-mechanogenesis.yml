@@ -1,7 +1,7 @@
 name: PIXELTANKS-MECHANOGENESIS-001 exact-source qualification
 on:
   push:
-    branches: [integration/pixeltanks-mechanogenesis-001]
+    branches: [integration/pixeltanks-mechanogenesis-001, renaissance/pixeltanks-mechanical-002]
     paths:
       - '.github/pixeltanks-mechanogenesis-request.json'
   workflow_dispatch:
